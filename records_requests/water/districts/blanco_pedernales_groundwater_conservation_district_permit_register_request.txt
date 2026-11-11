@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Blanco
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Blanco
 Website on record: https://bpgcd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.blancogroundwatertx.gov/, https://www.blancogroundwatertx.gov/forms-permits, https://blancopedernales.hydroscloud.com/pub/#/pub/maps/well?focus=well&ln=-10953781.121117815&lt=3539211.979738047&zoom=10, https://www.blancogroundwatertx.gov/documents
 Already held, NOT asked for: nothing: the well database's data route redirects to a login and was not entered

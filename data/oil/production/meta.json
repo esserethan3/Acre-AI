@@ -1,0 +1,70 @@
+{
+ "a_month":"f holds a month's state from s on: Y filed, N not filed, - outside the reporting cycle. A month not filed has null volumes, never 0; a month filed with nothing produced is 0",
+ "an_entity":"an oil lease, which may hold many wells and reports them together, or a gas well, which reports alone; a lease's production is the lease's and is never split among its wells",
+ "built":"2026-11-10",
+ "closed_through":"2024-12",
+ "counties":256,
+ "counts":{
+  "flag_?":6915,
+  "flag_N":14181927,
+  "flag_Y":65185227,
+  "not_filed_months_with_a_figure":181,
+  "rows":79374069,
+  "rows_past_the_latest_month":713915
+ },
+ "districts":{
+  "01":"01",
+  "02":"02",
+  "03":"03",
+  "04":"04",
+  "05":"05",
+  "06":"06",
+  "07":"6E",
+  "08":"7B",
+  "09":"7C",
+  "10":"08",
+  "11":"8A",
+  "13":"09",
+  "14":"10",
+  "20":"20"
+ },
+ "entities":386812,
+ "entities_with_wells":386319,
+ "gas_wells":222565,
+ "is_not":"what operators reported to RRC, as RRC holds it on the dump's date: not a sale, a revenue statement, an allocation to wells, a reserve or a forecast",
+ "kept":"RRC's entity key (oil lease number or gas well identification number, with its district), the operator (P-5) number that reported each month, the wells' API numbers, the filed flag and the four volumes as RRC holds them (Ethan, 2026-11-10: lease and operator numbers kept, names never)",
+ "latest_month":"2026-08",
+ "not_kept":"lease, operator, field and well names; field numbers; well numbers",
+ "oil_leases":164247,
+ "published":"2026-10-27",
+ "recent_from":"2025-01",
+ "retrieved":"2026-11-09",
+ "source":"RRC Production Data Query dump (PDQ_DSV.zip), its lease cycle and well completion tables",
+ "source_bytes":3705468067,
+ "source_link":"https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d",
+ "streams":{
+  "cnd":{
+   "column":"LEASE_COND_PROD_VOL",
+   "unit":"bbl"
+  },
+  "csg":{
+   "column":"LEASE_CSGD_PROD_VOL",
+   "unit":"mcf"
+  },
+  "gas":{
+   "column":"LEASE_GAS_PROD_VOL",
+   "unit":"mcf"
+  },
+  "oil":{
+   "column":"LEASE_OIL_PROD_VOL",
+   "unit":"bbl"
+  }
+ },
+ "the_key":"oil or gas, the dump's district number and RRC's six-digit lease or gas identification number, as the dump files them: O-10-012345 is an oil lease in RRC's District 08, by `districts`",
+ "version":"oil-production-1",
+ "well_links":{
+  "added_by_the_wellbore_file":226728,
+  "completion_table":806635
+ },
+ "wells_from":"the dump's completion table, which links a well to the entity it reports on now, and RRC's Full Wellbore file, whose completion segments name every entity a well bore's own filings name, a lease it has since left among them"
+}

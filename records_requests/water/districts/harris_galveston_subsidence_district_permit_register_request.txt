@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Galveston, Harris
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Galveston, Harris
 Website on record: https://hgsubsidence.org/
 Locator finding: SITE_REFUSED (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register — 15,206 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2026-04-24), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service

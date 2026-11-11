@@ -1,14 +1,14 @@
 {
  "meta": {
-  "version": "gcd-counties-2",
-  "built": "2026-11-06",
+  "version": "gcd-counties-3",
+  "built": "2026-11-10",
   "districts": 101,
   "source_boundaries": "TCEQ's groundwater conservation district layer (data/overlays/gcd.geojson, build_gcd_overlay.py; TWDB's November 2019 file until 2026-11-06)",
   "source_counties": "US Census TIGER county boundaries (data/boundaries/tx_counties.geojson)",
   "the_extent_is_the_polygon_not_the_name": "A district's counties come from intersecting ITS OWN published boundary with county boundaries. Nothing is read from the district's name. 'Brewster County GCD' is the temptation this rule exists for: a district named after a county is not thereby confined to it, and TWDB flags 33 of its 101 districts Delimitation rather than Coextensive precisely because their boundaries do not follow county lines.",
   "twdb_checks_this": "Every district carries CNTIESNUM, the boundary publisher's own count of the counties it covers (TCEQ's layer now; the record's keys keep the 'twdb' names they had on TWDB's file). Where our intersect disagrees with that count the district is listed under disagreements rather than quietly published \u2014 a silent disagreement with the publisher is how a crosswalk goes wrong without anybody noticing.",
-  "agree": 80,
-  "disagree": 21,
+  "agree": 84,
+  "disagree": 17,
   "disagreements": [
    {
     "district": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
@@ -114,17 +114,6 @@
     ]
    },
    {
-    "district": "MCMULLEN GROUNDWATER CONSERVATION DISTRICT",
-    "twdb_says": 1,
-    "we_find": 3,
-    "boundary_type": "Coextensive",
-    "counties": [
-     "McMullen",
-     "Atascosa",
-     "La Salle"
-    ]
-   },
-   {
     "district": "MEDINA COUNTY GROUNDWATER CONSERVATION DISTRICT",
     "twdb_says": 1,
     "we_find": 2,
@@ -132,18 +121,6 @@
     "counties": [
      "Medina",
      "Frio"
-    ]
-   },
-   {
-    "district": "MESQUITE GROUNDWATER CONSERVATION DISTRICT",
-    "twdb_says": 3,
-    "we_find": 4,
-    "boundary_type": "Delimitation",
-    "counties": [
-     "Collingsworth",
-     "Hall",
-     "Childress",
-     "Briscoe"
     ]
    },
    {
@@ -160,26 +137,13 @@
    {
     "district": "MIDDLE TRINITY GROUNDWATER CONSERVATION DISTRICT",
     "twdb_says": 2,
-    "we_find": 5,
+    "we_find": 4,
     "boundary_type": "Coextensive",
     "counties": [
      "Erath",
      "Coryell",
      "Bosque",
-     "Comanche",
-     "Eastland"
-    ]
-   },
-   {
-    "district": "NORTH TEXAS GROUNDWATER CONSERVATION DISTRICT",
-    "twdb_says": 3,
-    "we_find": 4,
-    "boundary_type": "Coextensive",
-    "counties": [
-     "Denton",
-     "Cooke",
-     "Collin",
-     "Tarrant"
+     "Comanche"
     ]
    },
    {
@@ -230,16 +194,6 @@
     ]
    },
    {
-    "district": "SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
-    "twdb_says": 1,
-    "we_find": 2,
-    "boundary_type": "Delimitation",
-    "counties": [
-     "Sutton",
-     "Schleicher"
-    ]
-   },
-   {
     "district": "UVALDE COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
     "twdb_says": 1,
     "we_find": 2,
@@ -253,7 +207,9 @@
   "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 542 county touches were rejected on that floor and each is named on its district.",
   "min_share": 0.005,
   "min_km2": 5.0,
-  "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter.",
+  "the_enabling_law_settles_an_edge": "A county the 5 km2 leg alone admits (under 0.5% of the district) is set aside where the district's enabling law (district_enabling_laws.json, the Special District Local Laws Code) names the counties it was created in and not this one AND the publisher's own count says fewer counties than found, smallest first until the count is met: 6 set aside, each listed on its district under set_aside_by_enabling_law and among its slivers. Neither statement alone is enough: a chapter names a district's first counties and annexations follow, and the count understates real multi-county districts.",
+  "enabling_laws_read": 71,
+  "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter; the enabling acts are now read (the_enabling_law_settles_an_edge).",
   "boundary_types": {
    "Coextensive": 66,
    "Delimitation": 33,
@@ -2089,37 +2045,39 @@
    "name": "MCMULLEN GROUNDWATER CONSERVATION DISTRICT",
    "normalised": "MCMULLEN GCD",
    "counties": [
-    "McMullen",
-    "Atascosa",
-    "La Salle"
+    "McMullen"
    ],
    "overlap": [
     {
      "county": "McMullen",
      "share_of_district": 0.9962,
      "km2": 2869.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Duval",
+    "Live Oak",
+    "Webb",
+    "La Salle",
+    "Atascosa"
+   ],
+   "polygons": 1,
+   "set_aside_by_enabling_law": [
+    {
+     "county": "La Salle",
+     "share_of_district": 0.0018,
+     "km2": 5.2
     },
     {
      "county": "Atascosa",
      "share_of_district": 0.002,
      "km2": 5.6
-    },
-    {
-     "county": "La Salle",
-     "share_of_district": 0.0018,
-     "km2": 5.2
     }
-   ],
-   "boundary_type": "Coextensive",
-   "twdb_county_count": 1,
-   "counties_found": 3,
-   "agrees_with_twdb": false,
-   "slivers_rejected": [
-    "Duval",
-    "Live Oak",
-    "Webb"
-   ],
-   "polygons": 1
+   ]
   },
   "MEDINA COUNTY GCD": {
    "name": "MEDINA COUNTY GROUNDWATER CONSERVATION DISTRICT",
@@ -2209,8 +2167,7 @@
    "counties": [
     "Collingsworth",
     "Hall",
-    "Childress",
-    "Briscoe"
+    "Childress"
    ],
    "overlap": [
     {
@@ -2227,24 +2184,27 @@
      "county": "Childress",
      "share_of_district": 0.0231,
      "km2": 114.2
-    },
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Cottle",
+    "Donley",
+    "Motley",
+    "Wheeler",
+    "Briscoe"
+   ],
+   "polygons": 1,
+   "set_aside_by_enabling_law": [
     {
      "county": "Briscoe",
      "share_of_district": 0.0015,
      "km2": 7.6
     }
-   ],
-   "boundary_type": "Delimitation",
-   "twdb_county_count": 3,
-   "counties_found": 4,
-   "agrees_with_twdb": false,
-   "slivers_rejected": [
-    "Cottle",
-    "Donley",
-    "Motley",
-    "Wheeler"
-   ],
-   "polygons": 1
+   ]
   },
   "MID EAST TEXAS GCD": {
    "name": "MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT",
@@ -2322,8 +2282,7 @@
     "Erath",
     "Coryell",
     "Bosque",
-    "Comanche",
-    "Eastland"
+    "Comanche"
    ],
    "overlap": [
     {
@@ -2345,16 +2304,11 @@
      "county": "Comanche",
      "share_of_district": 0.2313,
      "km2": 2435.9
-    },
-    {
-     "county": "Eastland",
-     "share_of_district": 0.0006,
-     "km2": 6.3
     }
    ],
    "boundary_type": "Coextensive",
    "twdb_county_count": 2,
-   "counties_found": 5,
+   "counties_found": 4,
    "agrees_with_twdb": false,
    "slivers_rejected": [
     "Bell",
@@ -2367,9 +2321,17 @@
     "McLennan",
     "Mills",
     "Palo Pinto",
-    "Somervell"
+    "Somervell",
+    "Eastland"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "set_aside_by_enabling_law": [
+    {
+     "county": "Eastland",
+     "share_of_district": 0.0006,
+     "km2": 6.3
+    }
+   ]
   },
   "NECHES TRINITY VALLEYS GCD": {
    "name": "NECHES & TRINITY VALLEYS GROUNDWATER CONSERVATION DISTRICT",
@@ -2488,8 +2450,7 @@
    "counties": [
     "Denton",
     "Cooke",
-    "Collin",
-    "Tarrant"
+    "Collin"
    ],
    "overlap": [
     {
@@ -2506,17 +2467,12 @@
      "county": "Collin",
      "share_of_district": 0.3222,
      "km2": 2308.6
-    },
-    {
-     "county": "Tarrant",
-     "share_of_district": 0.0017,
-     "km2": 12.3
     }
    ],
    "boundary_type": "Coextensive",
    "twdb_county_count": 3,
-   "counties_found": 4,
-   "agrees_with_twdb": false,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
    "slivers_rejected": [
     "Dallas",
     "Fannin",
@@ -2524,9 +2480,17 @@
     "Hunt",
     "Montague",
     "Rockwall",
-    "Wise"
+    "Wise",
+    "Tarrant"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "set_aside_by_enabling_law": [
+    {
+     "county": "Tarrant",
+     "share_of_district": 0.0017,
+     "km2": 12.3
+    }
+   ]
   },
   "NORTHERN TRINITY GCD": {
    "name": "NORTHERN TRINITY GROUNDWATER CONSERVATION DISTRICT",
@@ -3435,33 +3399,35 @@
    "name": "SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
    "normalised": "SUTTON COUNTY UWCD",
    "counties": [
-    "Sutton",
-    "Schleicher"
+    "Sutton"
    ],
    "overlap": [
     {
      "county": "Sutton",
      "share_of_district": 0.9973,
      "km2": 3680.5
-    },
-    {
-     "county": "Schleicher",
-     "share_of_district": 0.002,
-     "km2": 7.3
     }
    ],
    "boundary_type": "Delimitation",
    "twdb_county_count": 1,
-   "counties_found": 2,
-   "agrees_with_twdb": false,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
    "slivers_rejected": [
     "Crockett",
     "Edwards",
     "Kimble",
     "Menard",
-    "Val Verde"
+    "Val Verde",
+    "Schleicher"
    ],
-   "polygons": 1
+   "polygons": 1,
+   "set_aside_by_enabling_law": [
+    {
+     "county": "Schleicher",
+     "share_of_district": 0.002,
+     "km2": 7.3
+    }
+   ]
   },
   "TERRELL GCD": {
    "name": "TERRELL GROUNDWATER CONSERVATION DISTRICT",

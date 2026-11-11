@@ -15,7 +15,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 8 pages
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Burnet
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Burnet
 Website on record: https://www.centraltexasgcd.org/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://centraltexasgcd.org/, https://centraltexasgcd.org/statement-on-permitting-quarries/, https://centraltexasgcd.org/meeting-permit-other-public-notices/public-notices/, https://centraltexasgcd.org/asphalt-inc-permit-application/
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit

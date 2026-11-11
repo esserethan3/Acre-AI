@@ -955,8 +955,6 @@
    "website": "https://www.mcmullengcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Atascosa",
-    "La Salle",
     "McMullen"
    ],
    "already_held": "",
@@ -1058,7 +1056,6 @@
    "website": "http://mesquitegcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
-    "Briscoe",
     "Childress",
     "Collingsworth",
     "Hall"
@@ -1089,7 +1086,6 @@
     "Bosque",
     "Comanche",
     "Coryell",
-    "Eastland",
     "Erath"
    ],
    "already_held": "the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers",
@@ -1144,8 +1140,7 @@
    "counties_by_boundary": [
     "Collin",
     "Cooke",
-    "Denton",
-    "Tarrant"
+    "Denton"
    ],
    "already_held": "",
    "ask": "the permit register and five years of reported production (the template's two records)",

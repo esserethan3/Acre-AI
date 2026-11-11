@@ -5800,8 +5800,6 @@
    "about_groundwater":"says groundwater 101 times",
    "characters":125512,
    "counties":[
-    "Atascosa",
-    "La Salle",
     "McMullen"
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf?ver=1781279586369",
@@ -6687,7 +6685,6 @@
     "Bosque",
     "Comanche",
     "Coryell",
-    "Eastland",
     "Erath"
    ],
    "document_url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf",
@@ -7248,8 +7245,7 @@
    "counties":[
     "Collin",
     "Cooke",
-    "Denton",
-    "Tarrant"
+    "Denton"
    ],
    "document_url":"https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1",
    "download":"already on disk",
@@ -11039,7 +11035,6 @@
    "about_groundwater":"says groundwater 109 times",
    "characters":148025,
    "counties":[
-    "Schleicher",
     "Sutton"
    ],
    "document_url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023_District_Rules_-_Amended_11.14.2023.pdf",

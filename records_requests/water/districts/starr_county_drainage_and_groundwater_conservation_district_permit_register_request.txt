@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Starr
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Starr
 Website on record: (none on record)
 Locator finding: NO_WEBSITE (read 2026-09-22); pages read: none
 Already held, NOT asked for: the District's well register (1,649 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website))

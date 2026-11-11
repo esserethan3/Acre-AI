@@ -14,7 +14,7 @@ not asked.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
-Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area or 5 km2; not the District's own statement): Concho, Kimble, Mason, McCulloch, Menard, San Saba
+Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Concho, Kimble, Mason, McCulloch, Menard, San Saba
 Website on record: https://hickoryuwcd.org
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.hickoryuwcd.org/, https://www.hickoryuwcd.org/san-angelo-wellfield-history, https://www.hickoryuwcd.org/rainfall, https://www.hickoryuwcd.org/transparency.html
 Already held, NOT asked for: rainfall at the District's gauges (its published layers), its well register as its own 'Public' web map draws it (6,135 wells: use, formation, depth, static level and yield as filed; no volume) and its water-level layers 2016–2026, all from its own ArcGIS Online account

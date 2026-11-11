@@ -26157,7 +26157,13 @@ _left = [r for r in _dfc["records"] if r.get("counties_unresolved_because")]
 check(not _left, f"  no adopted condition is left naming a district and no county ({len(_left)})")
 _fromplan = [r for r in _dfc["records"]
              if "management plan" in str(r.get("how_the_counties_were_resolved", ""))]
-check(len(_fromplan) == 15, f"  15 conditions resolved from a district's own plan ({len(_fromplan)})")
+# 14 since 2026-11-10 (15 before): McMullen's two edges are set aside by its enabling law and TCEQ's count, so its boundary
+# and the publisher's count agree on its county and its condition no longer needs the district's plan.
+check(len(_fromplan) == 14, f"  14 conditions resolved from a district's own plan ({len(_fromplan)})")
+_mcm = [r for r in _dfc["records"] if str(r.get("how_the_counties_were_resolved", "")).upper().startswith("MCMULLEN ")]
+check(_mcm and all("own published boundary" in r["how_the_counties_were_resolved"] for r in _mcm)
+      and not any(r in _fromplan for r in _mcm),
+      "  McMullen's condition takes its county from its own boundary, the publisher's count agreeing, not from its plan")
 check(all(r.get("what_the_other_two_sources_said") for r in _fromplan),
       "  each of them keeps what the polygon and the publisher's count had said")
 check(all(not r.get("counties") for r in _fromplan),
@@ -33240,6 +33246,12 @@ check(_u11["production"]["basis"] == "well" and _u11["production"]["last"] == "2
 check(_v11["production"]["basis"] == "lease of 3 wells" and "m12" in _v11["production"] and not _v11["horizontal"]
       and "water_estimate_bbl" not in _v11,
       "  a well on a lease of three is the lease's production, said so, and gets no water-to-date figure")
+_twice11 = _bow11.record({"api": "32912345", "loc": [32.0, -102.0], "td": 9800, "keys": ["O-08-41234", "O-08-041234"]},
+                         _L11, {}, {}, {}, {}, _C11())["production"]
+check(_twice11["cum"] == [400000, 900000, 0, 0] and _twice11["m12"] == [150000, 300000, 0, 0]
+      and _twice11["last12"] == [20000, 60000] and _twice11["basis"] == "well",
+      f"  a well whose filings name its lease twice (five digits and six) has the lease's figures once and keeps its "
+      f"windows: {_twice11}")
 _p11, _pc11 = _bow11.parent_child([
     {"api": "A", "lat": 32.0, "lon": -102.0, "blat": 32.025, "blon": -102.0, "lateral_ft": 8000, "production": {"first": "2017-01"}, "field": "F"},
     {"api": "B", "lat": 32.0, "lon": -101.998, "blat": 32.025, "blon": -101.998, "lateral_ft": 8000, "production": {"first": "2019-06"}, "field": "F"},
@@ -34283,6 +34295,225 @@ check("ch. 8883" in _cs_el and "Railroad Commission on an injection well applica
       f"Commission, no water supply; Jeff Davis: no tax, $1 an acre-foot and 17¢ per 1,000 gallons), says nothing for a "
       f"district with no chapter, and the linter finds nothing in any clause: {_hits_el[:1]}")
 release_stores()
+# ---------------------------------------------------------------- the enabling law against an edge (2026-11-10)
+print("\ndistrict counties: a county the 5 km2 leg alone admits is set aside where the enabling law and the publisher's count both say no")
+import build_gcd_counties as _gc242                                         # noqa: E402
+
+# Three one-degree counties and a district that covers A and reaches 0.0005 degrees into B: about 5.2 km2, 0.05% of the
+# district, so the 5 km2 leg alone admits B.
+_sq242 = lambda x0, y0, x1, y1: {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
+
+
+def _run242(published, named) -> dict:
+    with tempfile.TemporaryDirectory() as _t:
+        _c, _g, _e, _o = (os.path.join(_t, f) for f in ("c.json", "g.json", "e.json", "o.json"))
+        json.dump({"features": [{"properties": {"name": "Alpha"}, "geometry": _sq242(0, 0, 1, 1)},
+                                {"properties": {"name": "Beta"}, "geometry": _sq242(1, 0, 2, 1)},
+                                {"properties": {"name": "Gamma"}, "geometry": _sq242(0, 1, 1, 2)}]}, open(_c, "w"))
+        json.dump({"features": [{"properties": {"DISTNAME": "Test GCD", "CNTIESNUM": published, "BNDTYPE": "Coextensive"},
+                                 "geometry": _sq242(0, 0, 1.0005, 0.9999)}]}, open(_g, "w"))
+        json.dump({"chapters": {} if named is None else {"9999": {"title": "TEST GROUNDWATER CONSERVATION DISTRICT",
+                                                                  "territory": [{"counties": named}]}}}, open(_e, "w"))
+        _old = (_gc242.COUNTIES, _gc242.GCD)
+        _gc242.COUNTIES, _gc242.GCD = _c, _g
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                _gc242.build(_o, _e)
+        finally:
+            _gc242.COUNTIES, _gc242.GCD = _old
+        return json.load(open(_o))["districts"]["TEST GCD"]
+
+
+_a242 = _run242(1, ["Alpha"])          # the law names Alpha alone and the count says 1: Beta set aside
+_b242 = _run242(1, ["Alpha", "Beta"])  # the law names Beta: kept
+_c242 = _run242(2, ["Alpha"])          # the count leaves room: kept
+_d242 = _run242(1, None)               # no chapter names counties: kept
+check(_a242["counties"] == ["Alpha"] and [h["county"] for h in _a242["set_aside_by_enabling_law"]] == ["Beta"]
+      and "Beta" in _a242["slivers_rejected"] and _a242["agrees_with_twdb"]
+      and all(r["counties"] == ["Alpha", "Beta"] and "set_aside_by_enabling_law" not in r for r in (_b242, _c242, _d242)),
+      "  a county the 5 km2 leg alone admits is set aside only where the district's chapter names its counties without "
+      "it AND the publisher's count says fewer; the law naming it, a count with room, or no chapter keeps it")
+
+# On the state: the six edges set aside, High Plains No. 1's 107 km2 of Potter County kept (the count supports it), the
+# Edwards Aquifer Authority's three kept (its act is not in the code), and no county the share leg admits touched.
+_v242 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8"))
+_sa242 = {(k, h["county"]) for k, d in _v242["districts"].items() for h in (d.get("set_aside_by_enabling_law") or [])}
+_by242 = _v242["districts"]
+check(_sa242 == {("MCMULLEN GCD", "Atascosa"), ("MCMULLEN GCD", "La Salle"), ("MESQUITE GCD", "Briscoe"),
+                 ("MIDDLE TRINITY GCD", "Eastland"), ("NORTH TEXAS GCD", "Tarrant"), ("SUTTON COUNTY UWCD", "Schleicher")}
+      and all(h["share_of_district"] < _gc242.MIN_SHARE for d in _by242.values() for h in (d.get("set_aside_by_enabling_law") or []))
+      and "Potter" in _by242["HIGH PLAINS UWCD NO 1"]["counties"]
+      and {"Atascosa", "Frio", "Zavala"} <= set(_by242["EDWARDS AQUIFER AUTHORITY"]["counties"])
+      and _by242["MCMULLEN GCD"]["counties"] == ["McMullen"] and _v242["meta"]["enabling_laws_read"] >= 60,
+      f"  {len(_sa242)} edge counties set aside on the state's districts (McMullen's Atascosa and La Salle, Mesquite's "
+      f"Briscoe, Middle Trinity's Eastland, North Texas's Tarrant, Sutton's Schleicher), each under 0.5% of its "
+      f"district; High Plains No. 1 keeps Potter and the Edwards Aquifer Authority its three")
+
+# A chapter is matched to its district by the district's name on the boundary layer, through the directory: Calhoun
+# County GCD's chapter reaches the layer's CALHOUN GROUNDWATER CONSERVATION DISTRICT, which its own title would not.
+_lc242 = _gc242.law_counties()
+check(_lc242.get("CALHOUN GCD") == ["Calhoun"] and "CALHOUN COUNTY GCD" not in _lc242
+      and _lc242.get("SANTA RITA UWCD") == ["Reagan"] and len(_lc242) == _v242["meta"]["enabling_laws_read"],
+      f"  {len(_lc242)} chapters' counties keyed by their district's name on the boundary layer, Calhoun County GCD's "
+      f"by the layer's CALHOUN GROUNDWATER CONSERVATION DISTRICT")
+release_stores()
+# ---------------------------------------------------------------- RRC's monthly production by reporting entity (2026-11-10)
+print("\noil production: each lease's and gas well's months, a month not filed never a zero, each entity counted once")
+import gzip, re, tempfile, zipfile                                           # noqa: E402
+import build_oil_production as _bop                                          # noqa: E402
+import oilproduction as _opr                                                 # noqa: E402
+
+_LC244 = ("OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}CYCLE_YEAR}CYCLE_MONTH}CYCLE_YEAR_MONTH}LEASE_NO_DISTRICT_NO}OPERATOR_NO}"
+          "FIELD_NO}FIELD_TYPE}GAS_WELL_NO}PROD_REPORT_FILED_FLAG}LEASE_OIL_PROD_VOL}LEASE_OIL_ALLOW}LEASE_OIL_ENDING_BAL}"
+          "LEASE_GAS_PROD_VOL}LEASE_GAS_ALLOW}LEASE_GAS_LIFT_INJ_VOL}LEASE_COND_PROD_VOL}LEASE_COND_LIMIT}"
+          "LEASE_COND_ENDING_BAL}LEASE_CSGD_PROD_VOL}LEASE_CSGD_LIMIT}LEASE_CSGD_GAS_LIFT}LEASE_OIL_TOT_DISP}"
+          "LEASE_GAS_TOT_DISP}LEASE_COND_TOT_DISP}LEASE_CSGD_TOT_DISP}DISTRICT_NAME}LEASE_NAME}OPERATOR_NAME}FIELD_NAME")
+
+
+def _row244(code, dist, lease, ym, op, flag, oil=0, gas=0, cnd=0, csg=0):
+    v = ["0"] * 32
+    v[0], v[1], v[2], v[3], v[4], v[5], v[7], v[11] = code, dist, lease, ym[:4], ym[4:], ym, op, flag
+    v[12], v[15], v[18], v[21] = str(oil), str(gas), str(cnd), str(csg)
+    v[28], v[29], v[30], v[31] = "10", "SMITH, JANE 1", "ACME } OPERATING", "SPRABERRY (TREND AREA)"   # a brace in a name
+    return "}".join(v)
+
+
+def _dump244(path, rows, wc_extra=""):
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(_bop.LC, _LC244 + "\n" + "\n".join(rows) + "\n")
+        z.writestr(_bop.WC, "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+                            "O}10}012345}329}43977\nO}10}012345}329}44001\nG}09}654321}383}00099\n" + wc_extra)
+        z.writestr(_bop.GD, "DISTRICT_NO}DISTRICT_NAME}OFFICE_PHONE_NO}OFFICE_LOCATION\n10}08}0}X\n09}7C}0}Y\n02}02}0}Z\n")
+    json.dump({"listed_modified": "2026-10-27T06:01:52", "downloaded": "2026-11-09T17:06:29Z"}, open(path + ".json", "w"))
+
+
+def _wb244(path, recs):
+    """Full Wellbore records (wba091), one a line: a root (01) and its completion segments (02), an oil lease in five
+    digits at columns 4-10, a gas identification number at 4-9 with its district at 17-18."""
+    lines = []
+    for api, comps in recs:
+        lines.append(("01" + api).ljust(247))
+        for code, dist, num in comps:
+            r = list(("02" + code).ljust(247))
+            if code == "O":
+                r[3:5], r[5:10] = dist, num
+            elif code == "G":
+                r[16:18], r[3:9] = dist, num
+            lines.append("".join(r))
+    with gzip.open(path, "wt", encoding="latin-1") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+_quiet244 = lambda *_a: None                                                  # noqa: E731
+with tempfile.TemporaryDirectory() as _t244:
+    _p244, _o244 = os.path.join(_t244, "PDQ_DSV.zip"), os.path.join(_t244, "prod")
+    _rows244 = [_row244("O", "10", "012345", "202408", "111111", "Y", oil=900, csg=1500),
+                _row244("O", "10", "012345", "202407", "111111", "Y", oil=1000, csg=1600),
+                _row244("G", "09", "654321", "202501", "222222", "Y", gas=5000, cnd=40),
+                _row244("O", "10", "012345", "202409", "111111", "N"),
+                _row244("O", "10", "012345", "202410", "333333", "Y"),
+                _row244("O", "10", "012345", "202509", "333333", "Y", oil=500, csg=700),
+                _row244("G", "09", "654321", "202412", "222222", "Y", gas=6000, cnd=50),
+                _row244("O", "02", "000777", "202601", "444444", "Y", oil=10),
+                _row244("G", "09", "654321", "202603", "222222", "N")]
+    _dump244(_p244, _rows244)
+    _wbp244 = os.path.join(_t244, "dbf900.txt.gz")
+    _wb244(_wbp244, [("32943977", [("O", "10", "12345")]),       # the lease in five digits: the link the table has
+                     ("38300123", [("G", "09", "654321")]),      # a well the completion table no longer puts on it
+                     ("32900000", [("O", "10", "99999")]),       # no unique number: not a well
+                     ("32970001", [("X", "10", "12345")])])      # neither oil nor gas
+    _m244 = _bop.build(_p244, _o244, log=_quiet244, wellbore=_wbp244)
+    _c244 = _bop._read(os.path.join(_o244, "closed", "329.json.gz"))["entities"]["O-10-012345"]
+    _r244 = _bop._read(os.path.join(_o244, "recent.json.gz"))["entities"]
+    _i244 = _bop._read(os.path.join(_o244, "index.json.gz"))["entities"]
+    check(_m244["latest_month"] == "2026-01" and _m244["closed_through"] == "2024-12"
+          and _m244["counts"]["rows_past_the_latest_month"] == 1 and _m244["districts"]["10"] == "08",
+          "  the latest month is the latest with production reported, the cycle's coming months past it dropped, the "
+          "history closed in December two years before it, the dump's district 10 named RRC's District 08")
+    check(_c244["f"] == "YYNY" and _c244["oil"] == [1000, 900, None, 0] and _c244["csg"] == [1600, 1500, None, 0]
+          and "gas" not in _c244 and _c244["op"] == [["2024-07", "111111"], ["2024-10", "333333"]]
+          and _r244["O-10-012345"]["s"] == "2025-09" and _r244["O-10-012345"]["oil"] == [500]
+          and _i244["O-10-012345"]["wells"] == ["32943977", "32944001"] and _i244["O-02-000777"]["cc"] == "000",
+          "  rows out of order in month order; a month not filed is null, a month filed with nothing 0; the operator kept "
+          "with the month it took over; the lease's two wells on it; an entity with no well filed under 000")
+    check(_m244["well_links"] == {"completion_table": 3, "added_by_the_wellbore_file": 1}
+          and _i244["G-09-654321"]["wells"] == ["38300099", "38300123"],
+          "  the Full Wellbore file puts on a gas id the well its own filings name and the completion table no longer does; "
+          "a lease written in five digits is the same lease, and a root with no unique number is not a well")
+    _blob244 = b"".join(gzip.decompress(open(os.path.join(dp, f), "rb").read()) if f.endswith(".gz")
+                        else open(os.path.join(dp, f), "rb").read() for dp, _d, fs in os.walk(_o244) for f in fs)
+    check(b"SMITH" not in _blob244 and b"ACME" not in _blob244 and b"SPRABERRY" not in _blob244,
+          "  no lease, operator or field name reaches the store, a brace inside a name included")
+    _rows2_244 = [r for r in _rows244 if "}202408}" not in r and "}202409}" not in r] + [
+        _row244("O", "10", "012345", "202408", "111111", "Y", oil=950, csg=1500),
+        _row244("O", "10", "012345", "202409", "111111", "Y", oil=800, csg=1400),
+        _row244("G", "09", "654321", "202411", "222222", "Y", gas=7000)]           # a closed month the history lacked
+    # The refresh's completion table also puts three wells in Upton County on the gas id, most of its wells now.
+    _dump244(_p244, _rows2_244, wc_extra="G}09}654321}461}00001\nG}09}654321}461}00002\nG}09}654321}461}00003\n")
+    _m2_244 = _bop.build(_p244, _o244, log=_quiet244, wellbore=_wbp244)
+    _i2_244 = _bop._read(os.path.join(_o244, "index.json.gz"))["entities"]
+    _ch244 = {(c[0], c[1]): (c[2], c[3]) for c in json.load(open(os.path.join(_o244, "revisions.json")))["refreshes"][-1]["changes"]}
+    _old_opr = _opr.DIR
+    _opr.DIR = _o244
+    _opr.reload()
+    _s244 = {r["month"]: r for r in _opr.series("O-10-012345")}
+    _g244 = {r["month"]: r for r in _opr.series("G-09-654321")}
+    _tot244 = _opr.total(["32943977", "32944001"], last=None)
+    _opr.DIR = _old_opr
+    _opr.reload()
+    check(_ch244 == {("O-10-012345", "2024-08"): (["Y", 900, None, None, 1500], ["Y", 950, None, None, 1500]),
+                     ("O-10-012345", "2024-09"): (["N", None, None, None, None], ["Y", 800, None, None, 1400]),
+                     ("G-09-654321", "2024-11"): (["-"], ["Y", None, 7000, 0, None])}
+          and _bop._read(os.path.join(_o244, "closed", "329.json.gz"))["entities"]["O-10-012345"]["oil"][1] == 900
+          and _s244["2024-08"]["oil"] == 950 and _s244["2024-08"].get("revised") and _s244["2024-09"]["state"] == "filed",
+          "  a refresh logs a corrected month, a late-filed one and one the history lacked, the figure that was and the one "
+          "that is, and leaves the closed history as it was; the reader applies the revision and marks the month revised")
+    check(_i2_244["G-09-654321"]["cc"] == "383" and not os.path.exists(os.path.join(_o244, "closed", "461.json.gz"))
+          and _m2_244["counts"].get("entities_kept_in_the_county_their_history_is_filed_under") == 1
+          and _g244["2024-11"]["gas"] == 7000 and _g244["2024-11"].get("revised") and _g244["2024-11"]["operator"] is None
+          and list(_g244) == sorted(_g244),
+          "  a gas id whose wells are now mostly in another county stays in the county its history is filed under, and the "
+          "month the history lacked is read in its place, revised, its operator not logged")
+    check(_tot244["entities"] == 1 and _tot244["wells_on_them"] == 2 and _tot244["oil"] == 1000 + 950 + 800 + 0 + 500
+          and _tot244["months_not_filed"] == 0,
+          f"  two wells of one lease total the lease once, never its figure twice ({_tot244})")
+
+# The store as built: its latest month is the wells store's, and every well whose entities are its own (no other well
+# on any of them) has, summed over them here, the very cumulative volumes and first month the wells store gives it.
+_pm244 = _opr.meta()
+_wm244 = json.load(open(os.path.join(_REPO, "data", "oil", "wells.meta.json"), encoding="utf-8"))
+_bad244, _n244 = [], 0
+for _cc244 in ("003", "135", "255", "329", "383", "461"):
+    _ws244 = json.load(gzip.open(os.path.join(_REPO, "data", "oil", "wells", f"{_cc244}.json.gz")))["wells"]
+    for _w244 in [w for w in _ws244 if (w.get("production") or {}).get("basis") == "well"][:40]:
+        _e244 = _opr.entities_of([_w244["api"]])
+        if not _e244 or any(ws != [_w244["api"]] for ws in _e244.values()):
+            continue
+        _rs244 = [r for k in _e244 for r in _opr.series(k)]
+        _cum244 = [sum((r[s] or 0) for r in _rs244) for s in _opr.STREAMS]
+        _f244 = min((r["month"] for r in _rs244 if any(r[s] for s in _opr.STREAMS)), default=None)
+        _n244 += 1
+        if _cum244 != _w244["production"]["cum"] or _f244 != _w244["production"]["first"]:
+            _bad244.append(_w244["api"])
+check(_pm244["latest_month"] == _wm244["production"]["latest_month"] and _pm244["entities"] > 350000
+      and _pm244["oil_leases"] > 150000 and _pm244["gas_wells"] > 200000 and _pm244["districts"]["10"] == "08"
+      and _pm244["well_links"]["added_by_the_wellbore_file"] > 0 and _n244 >= 80 and not _bad244,
+      f"  {_pm244['entities']:,} entities through {_pm244['latest_month']}; {_n244} wells whose entities are their own "
+      f"have the wells store's cumulative volumes and first month here; differing: {_bad244[:3]}")
+
+# No name anywhere in the store: once its keys and nulls are taken out, the only letters left are the O and G of an
+# entity key and the Y and N of a month's state (and ? for a row RRC flags neither way).
+_names244 = []
+for _f244 in ("index.json.gz", "recent.json.gz", os.path.join("closed", "329.json.gz"), os.path.join("closed", "000.json.gz")):
+    _txt244 = gzip.decompress(open(os.path.join(_opr.DIR, _f244), "rb").read()).decode("utf-8")
+    _txt244 = re.sub(r'"[a-z_]+":', "", _txt244).replace("null", "")
+    _odd244 = set(re.findall(r"[A-FH-MP-XZa-z]", _txt244))
+    if _odd244:
+        _names244.append((_f244, sorted(_odd244)[:10]))
+    del _txt244
+check(not _names244, f"  no name in the store: its strings are keys, months, states and numbers ({_names244[:2]})")
+_opr.reload()
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402
@@ -34833,13 +35064,13 @@ check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for 
 _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
-check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-3"
+check(_drw["meta"]["version"] == "design-read-3" and _drw["meta"]["wells_store"] == "oil-wells-4"
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]
               for kind in part.values() for v in kind.values())
       and 0 < _tested["oil"] + _tested["gas"] <= _drw["n"],
-      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-3): the Midland Basin's oil wells in "
+      f"  the read on disk keeps the water on test (design-read-3 over oil-wells-4): the Midland Basin's oil wells in "
       f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
       f"of {_drw['n']:,}")
 

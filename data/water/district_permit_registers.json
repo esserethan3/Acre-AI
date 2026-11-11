@@ -3333,8 +3333,6 @@
    "candidates": [],
    "website": "https://www.mcmullengcd.org/",
    "counties": [
-    "Atascosa",
-    "La Salle",
     "McMullen"
    ],
    "read_on": "2026-09-22"
@@ -3417,7 +3415,6 @@
    "candidates": [],
    "website": "http://mesquitegcd.org/",
    "counties": [
-    "Briscoe",
     "Childress",
     "Collingsworth",
     "Hall"
@@ -3700,7 +3697,6 @@
     "Bosque",
     "Comanche",
     "Coryell",
-    "Eastland",
     "Erath"
    ],
    "read_on": "2026-09-22",
@@ -3877,8 +3873,7 @@
    "counties": [
     "Collin",
     "Cooke",
-    "Denton",
-    "Tarrant"
+    "Denton"
    ],
    "read_on": "2026-09-22",
    "reclassified_on": "2026-09-22"
@@ -6394,7 +6389,6 @@
    "page_budget": 8,
    "website": "http://suttoncountyuwcd.org/",
    "counties": [
-    "Schleicher",
     "Sutton"
    ],
    "read_on": "2026-09-22",

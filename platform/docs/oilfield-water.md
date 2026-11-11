@@ -4000,6 +4000,17 @@ record cites by hash is on `main`.
   restarted from it. The push that merged it ran the full job on `main`, run 3374 (id 42972218968), which passed every
   suite and the type check over every module (06:24 to 06:43 UTC), its ETL suite in just over eight minutes (06:26 to
   06:34 UTC).
+- *2026-11-11, #116:* an entity's own drilling permits in its dossier, by API number, `317f74e1`. `checks.sh` passed
+  in full on `317f74e1`, 26 minutes. Its smoke job, tests run 3375 (id 42977262197), passed every step from 07:08 to
+  07:13 UTC. #116 merged with a merge commit, `98d49a58`, at 07:15 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3376 (id 42978235809), which passed every suite and the type
+  check over every module (07:16 to 07:37 UTC), its ETL suite in just over nine minutes (07:17 to 07:26 UTC).
+- *2026-11-11, #117:* each well bore's dates in date order and the twelve months to an entity's last filed month
+  against the twelve before, in its dossier, with #115's CI record, `59c16fe9` to `132f3fed`. `checks.sh` passed in
+  full on `132f3fed`, 23 minutes. Its smoke job, tests run 3377 (id 42985313358), passed every step from 08:13 to
+  08:20 UTC. #117 merged with a merge commit, `f5504f2d`, at 08:20 UTC, and the session's branch restarted from it.
+  The push that merged it ran the full job on `main`, run 3378 (id 42986230748), which passed every suite and the type
+  check over every module (08:20 to 08:43 UTC), its ETL suite in ten and a half minutes (08:22 to 08:32 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

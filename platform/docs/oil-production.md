@@ -102,8 +102,9 @@ are an entity key's O and G and a month's Y, N or ?.
 
 ## Next
 
-Two stores are built from the same dump after this one: where each month's oil and gas went, gas vented or flared
-among it (`oil-dispositions.md`), and what RRC holds about each operator number, with what the number reported in the
-last twelve months (`oil-operators.md`). EIA's prices by month are a store of their own, for context
-(`oil-prices.md`). The county table, which splits a lease crossing a county line, is a pass of its own still to come;
-with it, the statewide layers are what Ethan set as the bar for the Martin County proof of concept.
+Three stores are built from the same dump after this one: where each month's oil and gas went, gas vented or
+flared among it (`oil-dispositions.md`); what RRC holds about each operator number, with what the number reported in
+the last twelve months (`oil-operators.md`); and the county or counties each entity's wells are in, with RRC's
+estimate of how a lease in more than one county divides between them (`oil-counties.md`). EIA's prices by month are a
+store of their own, for context (`oil-prices.md`). With these the statewide layers Ethan set as the bar for the
+Martin County proof of concept are in place.

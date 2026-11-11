@@ -1045,6 +1045,18 @@ stores:
       Built by hand from a Claude Code session. The pages are public and small, so a refresh job could run
       the builder; none does yet. A build over the store records the months EIA revised, the figure that
       was and the one that is.
+  oil/counties/meta.json:
+    source: "Railroad Commission of Texas, from its download server: the Production Data Query dump (PDQ_DSV.zip), its table of production by lease and county, its table by county and its county list"
+    source_cadence: "monthly: the PDQ dump on the last Saturday of each month"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-11-09: Production Data Query Dump, 'Last Saturday each month'. Dated by the dump's download and its listed date, as the production store is"
+    recheck_days: 40
+    builder: "python3 platform/bulk/build_oil_counties.py"
+    note: >-
+      Built by hand from a Claude Code session, after build_oil_production.py and from the same dump: the
+      builder refuses a dump the production store was not built from. entities.json.gz, split.json.gz and
+      months.json.gz are the store and this file its record. No refresh workflow runs it, since no GitHub
+      runner has been shown to reach RRC's download server.
   oil/design_read.json:
     source: derived here from the wells store (data/oil/wells/) — a gradient-boosted model fit to its horizontals, with its held-out skill; nothing is fetched
     derived: true

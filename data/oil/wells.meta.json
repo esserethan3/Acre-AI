@@ -1,5 +1,5 @@
 {
- "version": "oil-wells-5",
+ "version": "oil-wells-6",
  "built": "2026-11-11",
  "retrieved": "2026-11-08",
  "published": "2026-10-15",
@@ -40,7 +40,8 @@
   "latest_month": "2026-08",
   "last12_from": "2025-09",
   "leases": 403294,
-  "producing_leases": 324547
+  "producing_leases": 324547,
+  "months_not_filed_with_a_figure": 181
  },
  "counts": {
   "encoding_ascii": 1,
@@ -1962,6 +1963,7 @@
    "lead_months": 6
   },
   "volumes": "[oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; last12 = [oil+condensate bbl, gas+casinghead mcf]; peak = [oil+condensate bbl in the best month, the month]",
+  "months": "only a month RRC flags as filed is summed; a figure the dump holds for a month not filed is left out (production.months_not_filed_with_a_figure counts them); y12 = [months filed, months with production] among the first twelve from the first month with production, counted to the dump's latest month, on a record with an m12",
   "casing": "[size in, weight lb/ft, depth set ft, multistage tool ft, cement sacks, hole size in, top of cement]",
   "liners": "[size in, sacks, top ft, bottom ft]",
   "forms": "[formation, top ft] as the completion filings record them",

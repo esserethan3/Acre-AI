@@ -125,6 +125,18 @@ def _months_to(first: str, latest: str) -> int:
     return (int(latest[:4]) - int(first[:4])) * 12 + int(latest[5:7]) - int(first[5:7]) + 1
 
 
+def first_year_months_phrase(p: dict) -> str:
+    """What a first twelve months' figure must say of its months: nothing where all twelve are filed and produced (or
+    the store is older than the count); else how many are filed, and how many of those produced. A month not filed is
+    not a zero, and a year with months shut in is not twelve months of output."""
+    y = p.get("y12")
+    if not y or (y[0] >= 12 and y[1] >= 12):
+        return ""
+    if y[0] < 12:
+        return f", {y[0]} of them filed" + (f" and production in {y[1]}" if y[1] < y[0] else "")
+    return f", production in {y[1]} of them"
+
+
 def production_phrase(w: dict) -> str | None:
     p = w.get("production")
     if not p:
@@ -147,7 +159,7 @@ def production_phrase(w: dict) -> str | None:
     # the data's first month began before it, and its first twelve months on file are not its first twelve months
     if p.get("m12") and p["basis"] == "well" and latest and _months_to(p["first"], latest) >= 12 and p["first"] > start:
         mo, mg, mc, mh = p["m12"]
-        parts.append(f"its first 12 months {_n(mo + mc)} bbl and {_n(mg + mh)} mcf")
+        parts.append(f"its first 12 months {_n(mo + mc)} bbl and {_n(mg + mh)} mcf{first_year_months_phrase(p)}")
     l12 = p.get("last12") or [0, 0]
     if sum(l12):
         parts.append(f"the last 12 months reported {_n(l12[0])} bbl and {_n(l12[1])} mcf")

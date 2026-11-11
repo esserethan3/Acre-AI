@@ -278,15 +278,22 @@ def _months(a: str, b: str) -> int:
 def leases(path: str, log=print) -> tuple[dict, dict]:
     """({lease key: production}, meta). Two passes over OG_LEASE_CYCLE (the windows count from each lease's first month
     with production), then OG_WELL_COMPLETION for the wells on each lease and OG_FIELD_DW for field names. Volumes are
-    [oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; Texas reports no water on these reports."""
+    [oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; Texas reports no water on these reports.
+
+    A month is summed only where the table flags its report as filed (PROD_REPORT_FILED_FLAG "Y"). A month not filed is
+    not a zero, and a figure the table holds for one is left out and counted (meta "months_not_filed_with_a_figure"),
+    as the production store's reader leaves it out of every sum. "y12" is [months filed, months with production]
+    among the lease's first twelve, counted up to the dump's latest month: a first year on file as a year is [12, 12]
+    or near it, and a reader says the months where they are fewer."""
     z = zipfile.ZipFile(path)
     first, last, field, nrows = {}, {}, {}, 0
     it = _lines(z, LC)
     hdr = next(it)
     ix = {h: i for i, h in enumerate(hdr)}
     io_, ig, ic, ih = ix["LEASE_OIL_PROD_VOL"], ix["LEASE_GAS_PROD_VOL"], ix["LEASE_COND_PROD_VOL"], ix["LEASE_CSGD_PROD_VOL"]
-    iym, ifl = ix["CYCLE_YEAR_MONTH"], ix["FIELD_NO"]
-    cut = max(io_, ig, ic, ih, iym, ifl) + 1                     # nothing past the volumes is split out: no names
+    iym, ifl, ifd = ix["CYCLE_YEAR_MONTH"], ix["FIELD_NO"], ix["PROD_REPORT_FILED_FLAG"]
+    cut = max(io_, ig, ic, ih, iym, ifl, ifd) + 1                # nothing past the volumes is split out: no names
+    unfiled = 0
 
     def vol(f, i):
         s = f[i]
@@ -300,10 +307,13 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
             continue
         ym = f[iym]
         if vol(f, io_) or vol(f, ig) or vol(f, ic) or vol(f, ih):
-            if k not in first or ym < first[k]:
-                first[k] = ym
-            if k not in last or ym > last[k]:
-                last[k] = ym
+            if f[ifd].strip() != "Y":
+                unfiled += 1                                     # a figure for a month not flagged filed: never summed
+            else:
+                if k not in first or ym < first[k]:
+                    first[k] = ym
+                if k not in last or ym > last[k]:
+                    last[k] = ym
         fl = f[ifl].strip()
         if fl and (k not in field or ym >= field[k][0]):
             field[k] = (ym, fl)
@@ -315,21 +325,27 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
         while m <= 0:
             m, y = m + 12, y - 1
         l12 = f"{y:04d}{m:02d}"
-    agg: dict = defaultdict(lambda: [0] * 21)
+    agg: dict = defaultdict(lambda: [0] * 23)
     it = _lines(z, LC)
     next(it)
     for line in it:
         f = line.split("}", cut)
         k = lease_key(f[0], f[1], f[2])
-        if k is None or k not in first:
-            continue
+        if k is None or k not in first or f[ifd].strip() != "Y":
+            continue                                             # a month not flagged filed is never summed
+        ym = f[iym]
+        if latest and ym > latest:
+            continue                                             # the cycle's coming months, not reports
+        age = _months(first[k], ym)
+        a = agg[k]
+        if 0 <= age < 12:
+            a[21] += 1                                           # a month of the first twelve that is filed
         o, g, c, h = vol(f, io_), vol(f, ig), vol(f, ic), vol(f, ih)
         if not (o or g or c or h):
             continue
-        a = agg[k]
+        if 0 <= age < 12:
+            a[22] += 1                                           # and one of them with production
         a[0] += o; a[1] += g; a[2] += c; a[3] += h                          # noqa: E702
-        ym = f[iym]
-        age = _months(first[k], ym)
         for base, lim in ((4, 6), (8, 12), (12, 24)):
             if 0 <= age < lim:
                 a[base] += o; a[base + 1] += g; a[base + 2] += c; a[base + 3] += h      # noqa: E702
@@ -360,7 +376,7 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
             rec["first"], rec["last"] = f"{first[k][:4]}-{first[k][4:]}", f"{last[k][:4]}-{last[k][4:]}"
         a = agg.get(k)
         if a:
-            rec.update(cum=a[0:4], m6=a[4:8], m12=a[8:12], m24=a[12:16], months=a[18], last12=a[19:21],
+            rec.update(cum=a[0:4], m6=a[4:8], m12=a[8:12], m24=a[12:16], months=a[18], last12=a[19:21], y12=a[21:23],
                        peak=[a[16], f"{str(a[17])[:4]}-{str(a[17])[4:]}" if a[17] else None])
         if k in field:
             rec["field"] = names.get(field[k][1]) or None
@@ -368,7 +384,8 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
     earliest = min(first.values()) if first else None
     meta = {"rows_read": nrows, "first_month": earliest and f"{earliest[:4]}-{earliest[4:]}",
             "latest_month": latest and f"{latest[:4]}-{latest[4:]}",
-            "last12_from": l12 and f"{l12[:4]}-{l12[4:]}", "leases": len(out), "producing_leases": len(first)}
+            "last12_from": l12 and f"{l12[:4]}-{l12[4:]}", "leases": len(out), "producing_leases": len(first),
+            "months_not_filed_with_a_figure": unfiled}
     return out, meta
 
 

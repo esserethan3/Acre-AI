@@ -27,6 +27,9 @@ PRODUCTION BASIS. Texas reports oil by lease and gas by gas well. A lease with o
 and most allocation and production-sharing horizontals (each gets its own lease number), is that well's production:
 basis "well". A lease with more wells on it is reported as the lease's, with its well count ("lease of N wells"), and is
 never split among them. The dump starts in January 1993, so a well producing before then has its volumes since 1993.
+Only a month RRC flags as filed is summed: a month not filed is not a zero, and a figure the dump holds for one is
+left out (oil_sources.leases). A record with a first twelve months ("m12") says beside it how many of those months are
+filed and how many produced ("y12"), so a reader can say a first year as the months it is.
 A lease's wells are counted from two records together: the dump's completion table, which puts a well on the lease it
 is on now, and the Full Wellbore file's filings, which name every lease a well bore has reported on. A lease another
 bore reported on before is not one well's own, whatever the completion table says today.
@@ -105,11 +108,13 @@ TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
 LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
          "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
-VERSION = "oil-wells-5"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
+VERSION = "oil-wells-6"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
                                               # 4: a lease a well's filings name twice counted once, not once a mention;
                                               # 5: a lease's wells from the completion table and the filings together;
                                               #    every filing's dates, plugging records, permit numbers, the 14(b)(2)
                                               #    extension, H-15 reports, elevation, survey and inclination flags
+                                              # 6: only months flagged filed are summed; y12, the first twelve months'
+                                              #    [filed, with production], beside m12
 MIN_WELLS = 1_000_000
 HZ_DISPLACEMENT_FT = 1500
 HZ_PERF_PAST_TD_FT = 1000
@@ -215,6 +220,8 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
         out["leases"] = len(use)          # the record is that many leases' total, and a reader must say so
         for k in ("m6", "m12", "m24"):
             out.pop(k)
+    elif use[0][0].get("y12"):
+        out["y12"] = list(use[0][0]["y12"])           # of the first twelve months: [filed, with production]
     # A well bore whose own lease stopped reporting and that reports since on a lease of several wells (a unitised or
     # consolidated lease, a recompletion): its own record stops where that lease's begins to carry it, and the lease it
     # reports on now is kept beside it, the lease's whole and never split, so the well reads as producing where it is.
@@ -494,6 +501,10 @@ def build(log=print) -> dict:
                                        "min_overlap": MIN_OVERLAP, "tvd_band_ft": TVD_BAND_FT, "lead_months": LEAD_MONTHS},
                       "volumes": "[oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; last12 = [oil+condensate bbl, "
                                  "gas+casinghead mcf]; peak = [oil+condensate bbl in the best month, the month]",
+                      "months": "only a month RRC flags as filed is summed; a figure the dump holds for a month not "
+                                "filed is left out (production.months_not_filed_with_a_figure counts them); y12 = "
+                                "[months filed, months with production] among the first twelve from the first month "
+                                "with production, counted to the dump's latest month, on a record with an m12",
                       "casing": "[size in, weight lb/ft, depth set ft, multistage tool ft, cement sacks, hole size in, "
                                 "top of cement]", "liners": "[size in, sacks, top ft, bottom ft]",
                       "forms": "[formation, top ft] as the completion filings record them",

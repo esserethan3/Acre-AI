@@ -35178,6 +35178,188 @@ _code239 = " ".join(ln for p in (_ch239[1]["provisions"] if _ch239 else []) if p
 check(_ph239 in _rrc239 and _ph239 in _code239,
       "  the act's line on appearing before the Railroad Commission is the one the code restates")
 release_stores()
+# ---------------------------------------------------------------- a reporting entity's dossier (2026-11-11)
+print("\noil dossier: one reporting entity under the roadmap's ten questions, each statement with its basis and its stores")
+import build_dossier_cases as _bdc                                           # noqa: E402
+import oilcounties as _ocy245                                                # noqa: E402
+import oildispositions as _odi245                                            # noqa: E402
+import oildossier as _ods                                                    # noqa: E402
+import oiloperators as _oop245                                               # noqa: E402
+import oilproduction as _opr245                                              # noqa: E402
+
+_S245 = ("oil", "gas", "cnd", "csg")
+_Q245 = ["What exactly is the asset or interest being evaluated?",
+         "Which wells, underground paths and documented units relate to it?",
+         "What production is actually reported, for which entity, through which month?",
+         "How does it compare with genuinely similar wells?",
+         "What do geology and completion evidence support, and what is missing?",
+         "Which rights and fractions are documented, and what title questions remain?",
+         "What water, disposal, power and transport options have evidence behind them?",
+         "Which permits, operating issues or closure obligations need investigation?",
+         "What cash-flow range follows from the disclosed ownership, price and cost assumptions?",
+         "Which three unanswered questions could most change the decision?"]
+check([q for _i, q in _ods.QUESTIONS] == _Q245 and _ods.BASES == ("reported", "estimate", "calculated", "context")
+      and _ods._api("31738469") == "42-317-38469" and _ods._months_apart("2022-04", "2019-10") == 30
+      and str(_oop245.means("p5_status", _ods.P5_ACTIVE) or "").startswith("active"),
+      "  the ten questions are the roadmap's word for word, an API number prints as RRC prints it, and the P-5 status "
+      "taken as active is the one the operators store's code table gives as active")
+
+
+def _r245(i, state="filed", oil=0):
+    return {"month": f"2025-{i:02d}", "state": state, "oil": oil, "gas": 0, "cnd": 0, "csg": 0, "operator": "000001"}
+
+
+def _q245(rows, wells, status="A"):
+    ops = [{"from": "2020-01", "operator": {"number": "000001", "p5": {
+        "status": status, "status_means": _oop245.means("p5_status", status)}}}]
+    return [s["says"] for s in _ods._open(rows, wells, ops)["statements"]]
+
+
+_on245 = [_r245(i, oil=100) for i in range(1, 13)]
+_w1_245 = [{"api": "31700001", "also_on": []}]
+_w2_245 = _w1_245 + [{"api": "31700002", "also_on": ["O-10-000002"], "shut_in": "2025-01"}]
+_qa245, _qb245 = _q245(_on245, _w1_245), _q245(_on245, _w2_245)
+_qc245 = _q245([_r245(i, "filed" if i < 7 else "not_filed") for i in range(1, 13)], _w2_245, "D")
+_qd245 = _q245([_r245(i) for i in range(1, 13)], _w1_245)
+check(all(len(x) == 3 and x[0].startswith("Who owns what") for x in (_qa245, _qb245, _qc245, _qd245))
+      and _qa245[1].startswith("What the oil and gas actually sold for")
+      and _qa245[2] == "What it will cost to plug its well and who bears it."
+      and _qb245[1].startswith("What its 1 well bore that also reported on another entity")
+      and _qb245[2].startswith("Which of its 2 wells make the production")
+      and _qc245[1].startswith("Why 6 of its last twelve months are not filed")
+      and _qc245[2].startswith("What its operator's standing means for it") and "delinquent" in _qc245[2]
+      and _qd245[1].startswith("What it will cost to plug its well") and _qd245[2].startswith("Whether anything would bring it back"),
+      "  the three open questions follow the rule: title first; then, for a producing lease, a shared well bore before "
+      "which wells make it and the price before the plugging; for one that made nothing, its months not filed and its "
+      "operator's standing before the plugging and what would bring it back")
+
+# The stores as built: entities chosen by a rule from Martin County's, their dossiers without the rows around the wells.
+_in245 = _ocy245.entities_in("317")
+
+
+def _first245(pred):
+    for _k in _in245:
+        _e = _opr245.entity(_k)
+        if _e and pred(_k, _e):
+            return _k
+    return None
+
+
+def _totals245(d):
+    return next((x["detail"]["totals"] for x in d["sections"][2]["statements"] if "totals" in (x.get("detail") or {})), None)
+
+
+def _sound245(k, d):
+    secs = d["sections"]
+    sts = [x for s in secs for x in s["statements"]]
+    filed = [r for r in _opr245.series(k) if r["state"] == "filed"]
+    mine = {s: sum(r[s] or 0 for r in filed) for s in _S245}
+    return ([s["question"] for s in secs] == _Q245 and [s["n"] for s in secs] == list(range(1, 11))
+            and all(x["basis"] in _ods.BASES and x["says"].strip() and isinstance(x["stores"], dict) for x in sts)
+            and all(v and os.path.exists(os.path.join(_REPO, p)) for x in sts for p, v in x["stores"].items())
+            and (_totals245(d) == mine if any(mine.values()) else _totals245(d) is None)
+            and [w["api"] for w in d["wells"]] == (_opr245.entity(k) or {}).get("wells")
+            and all("not multiplied" in x["says"] for x in secs[8]["statements"] if "$" in x["says"])
+            and all(s["unknown"] for s in secs[:9]) and len(secs[9]["statements"]) == 3
+            and _ods.text(d)[0].startswith("Dossier of ") and "not a title opinion" in _ods.text(d)[-1])
+
+
+_ks245 = {"an oil lease of one well bore": _first245(lambda k, e: k[0] == "O" and len(e["wells"]) == 1),
+          "an oil lease of three or more": _first245(lambda k, e: k[0] == "O" and len(e["wells"]) >= 3),
+          "a gas well": _first245(lambda k, e: k[0] == "G"),
+          "an entity in more than one county": _first245(lambda k, e: len(_ocy245.counties_of(k)) > 1)}
+_ds245 = {n: _ods.dossier(k, around=False) for n, k in _ks245.items() if k}
+check(len(_ds245) >= 3 and all(_sound245(_ks245[n], d) for n, d in _ds245.items())
+      and _ods.dossier("O-99-999999") is None and _opr245.entity("O-99-999999") is None,
+      f"  on the stores as built, the dossier of {', '.join(f'{n} ({_ks245[n]})' for n in _ds245)}: ten sections in the "
+      "roadmap's order, every statement with a basis and stores that exist and are dated, its production the sum of the "
+      "entity's filed months, a price never multiplied by a volume, and what is not known said in every section; a key "
+      "the store does not hold has none")
+_mc245 = _ds245.get("an entity in more than one county")
+check(_mc245 is None or any(x["basis"] == "estimate" and "RRC's estimate" in x["says"] for x in _mc245["sections"][0]["statements"])
+      or not any(_ocy245.shares(_mc245["key"], s) for s in ("oil", "gas")),
+      "  an entity in more than one county has its split said as RRC's estimate, never as a report")
+_sh245 = next((a for k in _in245 for a in (_opr245.entity(k) or {}).get("wells", []) if len(_opr245.entities_of([a])) > 1), None)
+_fw245 = _ods.for_wells([_sh245], around=False) if _sh245 else []
+_tt245 = _opr245.total([_sh245], last=None) if _sh245 else {}
+check(_sh245 is not None and len(_fw245) >= 2 and [d["key"] for d in _fw245] == sorted(_opr245.entities_of([_sh245]))
+      and {s: sum((_totals245(d) or {}).get(s, 0) for d in _fw245) for s in _S245} == {s: _tt245[s] for s in _S245},
+      f"  a well bore on more than one entity (API {_sh245}) gives one dossier for each entity, {len(_fw245)} here, and "
+      "their production adds up to the total that counts each entity once")
+
+# The second reading: its comparison sees a difference, and its pass keeps no name.
+_kc245 = _ks245["an oil lease of one well bore"]
+
+
+def _src245(key, bump=0):
+    rows = _opr245.series(key)
+    lh = ["OIL_GAS_CODE", "DISTRICT_NO", "LEASE_NO", "CYCLE_YEAR_MONTH", "PROD_REPORT_FILED_FLAG", "OPERATOR_NO",
+          "LEASE_OIL_PROD_VOL", "LEASE_GAS_PROD_VOL", "LEASE_COND_PROD_VOL", "LEASE_CSGD_PROD_VOL"]
+    lr = [[key[0], key[2:4], key[5:], r["month"].replace("-", ""), "Y" if r["state"] == "filed" else "N",
+           r["operator"] or "", str((r["oil"] or 0) + (bump if i == 0 else 0)), str(r["gas"] or 0), str(r["cnd"] or 0),
+           str(r["csg"] or 0)] for i, r in enumerate(rows)]
+    by = _odi245.by_year(key)
+    codes = sorted({c for d in by.values() for c in d})
+    up = {"oil": "OIL", "gas": "GAS", "cnd": "COND", "csg": "CSGD"}
+    dh = ["CYCLE_YEAR_MONTH"] + [f"LEASE_{up[c[:3]]}_DISPCD{c[3:]}_VOL" for c in codes]
+    dr = [[f"{y}01"] + [str(d.get(c, 0)) for c in codes] for y, d in by.items()]
+    ch = ["CYCLE_YEAR_MONTH", "COUNTY_NO", "CNTY_LSE_OIL_PROD_VOL", "CNTY_LSE_GAS_PROD_VOL", "CNTY_LSE_COND_PROD_VOL",
+          "CNTY_LSE_CSGD_PROD_VOL"]
+    cr = [[rows[0]["month"].replace("-", ""), c, "0", "0", "0", "0"] for c in _ocy245.counties_of(key)]
+    return {"lease": {"header": lh, "rows": {key: lr}}, "dispositions": {"header": dh, "rows": {key: dr}},
+            "counties": {"header": ch, "rows": {key: cr}}}
+
+
+_same245 = _bdc.compare(_kc245, _src245(_kc245)) if _kc245 else {}
+_off245 = _bdc.compare(_kc245, _src245(_kc245, bump=1)) if _kc245 else {}
+check(bool(_same245.get("reconciled")) and _same245["months"]["equal"] == _same245["months"]["in_the_store"] > 0
+      and _off245.get("reconciled") is False and len(_off245["months"]["differing"]) == 1,
+      f"  the comparison holds a store to rows made from it ({_same245.get('months', {}).get('equal')} months of {_kc245} "
+      "equal), and a single barrel changed in one month is a difference it reports")
+_td245 = tempfile.mkdtemp()
+_zp245 = os.path.join(_td245, "PDQ_DSV.zip")
+with zipfile.ZipFile(_zp245, "w") as _z245:
+    _z245.writestr(_bdc.TABLES["lease"],
+                   "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}CYCLE_YEAR_MONTH}LEASE_OIL_PROD_VOL}DISTRICT_NAME}LEASE_NAME}OPERATOR_NAME\n"
+                   "O}10}45664}202601}12}08}SMITH, JANE 1}ACME } OPERATING\n"
+                   "O}10}99999}202601}7}08}DOE UNIT}OTHER OIL CO\n")
+_sr245 = _bdc.source_rows((_zp245, "lease", ["O-10-045664"]))
+check(_sr245["header"] == ["OIL_GAS_CODE", "DISTRICT_NO", "LEASE_NO", "CYCLE_YEAR_MONTH", "LEASE_OIL_PROD_VOL"]
+      and _sr245["rows"] == {"O-10-045664": [["O", "10", "45664", "202601", "12"]]} and _sr245["rows_read"] == 2
+      and "SMITH" not in json.dumps(_sr245) and "ACME" not in json.dumps(_sr245),
+      "  the second reading keeps a line only as far as its first name column, so a lease's and an operator's name, a "
+      "brace inside one among them, never reach it; and only the entities asked for")
+
+# The record of Martin County's five cases, held to the stores it was built beside.
+_cr245 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))
+_cc245 = _cr245["cases"]
+check(sorted(_cc245) == ["horizontal", "inactive", "multi-well", "single-well", "transferred"] and _cr245["all_reconciled"]
+      and len({c["key"] for c in _cc245.values()}) == 5 and sorted(_cr245["rule"]["tests"]) == sorted(_cc245)
+      and all(c["held_to_the_dump"]["reconciled"] and not c["held_to_the_dump"]["months"]["differing"]
+              and not c["held_to_the_dump"]["months"]["operator_numbers_differing"]
+              and c["held_to_the_dump"]["months"]["equal"] == c["held_to_the_dump"]["months"]["in_the_dump"]
+              == c["held_to_the_dump"]["months"]["in_the_store"] > 0
+              and not c["held_to_the_dump"]["dispositions"]["years_differing"]
+              and c["held_to_the_dump"]["counties"]["in_the_dump"] == c["held_to_the_dump"]["counties"]["in_the_store"]
+              for c in _cc245.values())
+      and _cr245["counted_once"]["well_bores"] == sum(c["facts"]["well_bores"] for c in _cc245.values()),
+      f"  Martin County's record: five cases, each a different entity, {sum(c['held_to_the_dump']['months']['equal'] for c in _cc245.values()):,} "
+      "months in all, every one equal to the dump's own row in its filed flag, four volumes and operator number, every "
+      "disposition code-year equal and every county the same")
+_pk245 = _bdc.pick("317")
+_ok245 = _cr245["published"] == _opr245.meta().get("published") and _cr245["stores"]["production"] == _opr245.meta().get("version")
+for _n245, _c245 in _cc245.items():
+    _rw245 = _opr245.series(_c245["key"])
+    _fl245 = [r for r in _rw245 if r["state"] == "filed"]
+    _ok245 = (_ok245 and len(_rw245) == _c245["held_to_the_dump"]["months"]["in_the_store"]
+              and {s: sum(r[s] or 0 for r in _fl245) for s in _S245} == _c245["held_to_the_dump"]["months"]["totals_of_filed_months"]
+              and _sound245(_c245["key"], _ods.dossier(_c245["key"], around=False)))
+check(_ok245 and {n: c["key"] for n, c in _pk245["cases"].items()} == {n: c["key"] for n, c in _cc245.items()}
+      and _pk245["pool"] == _cr245["pool"]["entities"],
+      f"  and it is of the dump the stores hold (listed {_cr245['published']}; a refresh of the production store runs "
+      f"build_dossier_cases.py again): the rule picks the same five from the pool of {_pk245['pool']:,} today, each "
+      "case's totals are the store's, and each has a sound dossier")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

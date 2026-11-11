@@ -2,7 +2,7 @@
  "meta":{
   "built":"2026-11-11",
   "by_status":{
-   "DERIVED":7,
+   "DERIVED":8,
    "FRESH":164,
    "MISSING":1,
    "ONE_OFF":14,
@@ -10,9 +10,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":223,
+  "files_the_declarations_name":224,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":200,
+  "stores":201,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -4572,6 +4572,29 @@
    "store":"oil/design_read.json",
    "superseded_by":"",
    "version":"design-read-3"
+  },
+  {
+   "age_days":2,
+   "also_files":[],
+   "basis":"not a source \u2014 rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_dossier_cases.py 317",
+   "bytes":7671,
+   "derived":true,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"2026-10-27",
+   "recheck_days":null,
+   "refreshed":"2026-11-11",
+   "retrieved":"2026-11-09",
+   "source":"derived here from the production, disposition and county stores and a second reading of the dump they were built from (PDQ_DSV.zip), for five Martin County entities chosen by rule; nothing is fetched",
+   "source_cadence":"",
+   "status":"DERIVED",
+   "store":"oil/dossier_cases/317.json",
+   "superseded_by":"",
+   "version":""
   },
   {
    "age_days":42,

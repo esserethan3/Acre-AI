@@ -79,6 +79,12 @@ def _boe_per_kft(w: dict) -> float | None:
     return boe / w["lateral_ft"] * 1000 if boe > 0 else None
 
 
+def first_year_boe_per_kft(w: dict) -> float | None:
+    """A well's first twelve months in barrels of oil equivalent (gas at 6 mcf to the barrel) per 1,000 ft of lateral,
+    where its first year is reported for the well alone and a lateral length is on file; None otherwise."""
+    return _boe_per_kft(w)
+
+
 def _bounds(cfg: dict) -> tuple:
     """The model's own ranges (build_oil_design.CFG as the read was fit with), so the offsets are the wells it reads."""
     return ((cfg.get("lateral_min", 3000.0), cfg.get("lateral_max", 20000.0)), tuple(cfg.get("prop_ft_bounds", (100, 6000))),

@@ -1,0 +1,657 @@
+"""A reporting entity's dossier: what the stores hold about one RRC oil lease or gas well, in the order of the
+oil-and-gas roadmap's ten questions (its section 7), every statement with the kind of fact it is and the stores it
+opens to, and what no store holds said in its place.
+
+    import oildossier
+    d = oildossier.dossier("O-10-012345")        # None for a key the production store does not hold
+    print("\n".join(oildossier.text(d)))
+
+A STATEMENT is {"says", "basis", "stores": {path: the date its source was read}} with, on some, a "detail" the
+sentence summarises. `basis` is one of BASES:
+
+    reported     as an operator or an agency filed or published it, and its source holds it
+    estimate     the source's own estimate, or a rough figure a store derives and labels as one
+    calculated   arithmetic here on reported figures, the arithmetic stated in the sentence
+    context      a published benchmark, or what the stores hold around the wells: not a fact about this entity
+
+A sentence labelled reported carries a figure a store derives only where the sentence itself says how (a landing
+formation "by the formation tops filed", a water figure "an estimate, not a measurement").
+
+Each section ends with `unknown`: what its question asks that no store read here holds. Nothing is guessed, and an
+unknown is never filled in from a neighbour.
+
+THE ENTITY IS THE UNIT. Texas reports oil by lease and gas by gas well. A dossier is of one reporting entity: its
+production is never split among its wells, and a well that has also reported on another entity is named with that
+entity, whose production stays its own and is never added in.
+
+SIMILAR WELLS, BY RULE. A comparison is made only for an entity that is one horizontal well's own: the only well
+bore on file for it, on no other entity. Its like are the horizontals within the design read's radius that are each
+the only well bore of their own entity too (so each has a first year that is the well's and nobody else's), that
+landed in the same formation, and that first produced within VINTAGE_MONTHS of it; MIN_SIMILAR of them are needed.
+Texas reports oil by lease, so most horizontals have no first year of their own, and the sentence counts them out loud.
+
+THREE QUESTIONS, BY RULE. Title is always the first. The other two are the first two that apply, in a fixed order
+(`_open`), which differs for an entity that made nothing in its last twelve months.
+
+A MONTH HAS A STATE. Filed with a volume, filed with none, and not filed are three things, and a later dump's
+correction of a closed month is a fourth; each is counted apart (oilproduction.series).
+
+WHAT IT IS NOT. Not a title opinion, an appraisal, a reserve estimate, a forecast or a statement of anyone's revenue.
+RRC's records do not say who owns what. A price beside a volume is context: the price is a statewide average, and the
+interest's size, the price realized, deductions, taxes and costs are unknown here. RRC's names for a lease, an
+operator or a field are not kept (Ethan, 2026-11-10); the numbers find them in RRC's own records.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import os
+import statistics as st
+import sys
+from typing import Any
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import oilcounties                                                         # noqa: E402
+import oildispositions                                                     # noqa: E402
+import oiloperators                                                        # noqa: E402
+import oilprices                                                           # noqa: E402
+import oilproduction                                                       # noqa: E402
+import oilwells                                                            # noqa: E402
+
+BASES = ("reported", "estimate", "calculated", "context")
+STREAMS = ("oil", "gas", "cnd", "csg")
+UNITS = {"oil": "bbl of oil", "gas": "mcf of gas", "cnd": "bbl of condensate", "csg": "mcf of casinghead gas"}
+QUESTIONS = (
+    ("asset", "What exactly is the asset or interest being evaluated?"),
+    ("wells", "Which wells, underground paths and documented units relate to it?"),
+    ("production", "What production is actually reported, for which entity, through which month?"),
+    ("similar", "How does it compare with genuinely similar wells?"),
+    ("geology", "What do geology and completion evidence support, and what is missing?"),
+    ("rights", "Which rights and fractions are documented, and what title questions remain?"),
+    ("water", "What water, disposal, power and transport options have evidence behind them?"),
+    ("permits", "Which permits, operating issues or closure obligations need investigation?"),
+    ("cash", "What cash-flow range follows from the disclosed ownership, price and cost assumptions?"),
+    ("open", "Which three unanswered questions could most change the decision?"),
+)
+P_STORE, W_STORE, C_STORE = "data/oil/production/", "data/oil/wells/", "data/oil/counties/"
+D_STORE, O_STORE, X_STORE = "data/oil/dispositions/", "data/oil/operators.json.gz", "data/oil/benchmark_prices.json"
+# the lens's rows that are about an operating issue or an obligation; its other rows are the water around the wells
+ISSUE_ROWS = ("drilling_permits", "oilfield_violations", "h8_spills", "orphan_wells", "seismic_response_area",
+              "seismicity", "shaking", "oil_gas_wellbores")
+AROUND = ("power", "rail", "highway")                 # site lines beside the lens that speak at a bare point
+WELLS_LISTED = 12
+VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
+MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
+P5_ACTIVE = "A"                                       # the P-5 status the operators store's code table gives as active
+
+
+def _st(says: str, basis: str, stores: dict[str, str | None], detail: Any = None) -> dict[str, Any]:
+    out: dict[str, Any] = {"says": says, "basis": basis, "stores": stores}
+    if detail is not None:
+        out["detail"] = detail
+    return out
+
+
+def _n(x: int | float) -> str:
+    return f"{x:,.0f}"
+
+
+def _api(a: str) -> str:
+    """An eight-digit API number as RRC prints a Texas one: 42, the county code, the well's number."""
+    return f"42-{a[:3]}-{a[3:]}"
+
+
+def _s(n: int, one: str, many: str) -> str:
+    return f"{n:,} {one if n == 1 else many}"
+
+
+def _months_apart(a: str, b: str) -> int:
+    return abs((int(a[:4]) - int(b[:4])) * 12 + int(a[5:7]) - int(b[5:7]))
+
+
+def _dates() -> dict[str, str | None]:
+    """{store path: the date its source was read}, each from the store's own record."""
+    wm = oilwells.meta() or {}
+    return {P_STORE: oilproduction.meta().get("retrieved"), C_STORE: oilcounties.meta().get("retrieved"),
+            D_STORE: oildispositions.meta().get("retrieved"), O_STORE: oiloperators.meta().get("retrieved"),
+            X_STORE: oilprices.meta().get("retrieved"), W_STORE: wm.get("retrieved") or wm.get("built")}
+
+
+def _d(*paths: str) -> dict[str, str | None]:
+    ds = _dates()
+    return {p: ds.get(p) for p in paths}
+
+
+@functools.lru_cache(maxsize=16)
+def _county_wells(cc: str) -> dict[str, dict]:
+    return {w["api"]: w for w in (oilwells.county(cc) or [])}
+
+
+def _well(api: str) -> dict | None:
+    return _county_wells(api[:3]).get(api)
+
+
+def reload() -> None:
+    for f in (_county_wells, _county_features, _county_names, _county_shapes):
+        f.cache_clear()
+
+
+def _sole(api: str) -> bool:
+    """Whether the well bore is the only one on file for the one entity it reports on, by the production store's
+    index, which joins the dump's completion table to the Full Wellbore file's filings."""
+    ents = oilproduction.entities_of([api])
+    return len(ents) == 1 and len(next(iter(ents.values()))) == 1
+
+
+def _place(county: str) -> str:
+    """A county number in words: the county's name from the boundary file where RRC's list gives the number a FIPS
+    code, RRC's own label (an offshore area's) where it gives none."""
+    rec = (oilcounties.meta().get("counties") or {}).get(county) or {}
+    if not rec.get("name"):
+        return f"RRC county number {county}"
+    name = _county_names().get(str(rec.get("fips") or ""))
+    if name:
+        return f"{name} County (RRC county number {county})"
+    return (f"{rec['name']}, as RRC's list prints it (RRC county number {county}"
+            + (", an offshore area" if rec.get("onshore") == "N" else "") + ")")
+
+
+def _asset(key: str, ix: dict, rows: list[dict]) -> dict:
+    oil = key[0] == "O"
+    dd, num = key[2:4], key[5:]
+    pm = oilproduction.meta()
+    district = (pm.get("districts") or {}).get(dd)
+    out = [_st((f"An oil lease, RRC lease number {num}" if oil else f"A gas well, RRC gas identification number {num}")
+               + (f", in RRC's district {district}" if district else "")
+               + f" (the production dump's district number {dd}). Its key in the stores is {key}.",
+               "reported", _d(P_STORE))]
+    ctys = oilcounties.counties_of(key)
+    main = "oil" if oil else "gas"
+    if len(ctys) == 1:
+        out.append(_st(f"RRC's county table puts its wells in {_place(ctys[0])}.", "reported", _d(C_STORE)))
+    elif ctys:
+        sh = oilcounties.shares(key, main)
+        parts = (", ".join(f"{_place(c)} with {100 * f:.0f}%" for c, f in sh["counties"].items()) if sh
+                 else ", ".join(_place(c) for c in ctys))
+        out.append(_st(f"RRC's county table puts its wells in {len(ctys)} counties: {parts}"
+                       + (f" of its {UNITS[main].split(' of ')[1]} since 1993. The lease is reported whole; the split "
+                          "between counties is RRC's estimate from allowables and potentials, not a report." if sh else "."),
+                       "estimate" if sh else "reported", _d(C_STORE), {"shares": sh}))
+    elif ix.get("cc") and ix["cc"] != "000":
+        out.append(_st(f"RRC's county table does not list it; most of its wells' API numbers carry county code {ix['cc']}.",
+                       "reported", _d(P_STORE)))
+    ops = oiloperators.of_entity(key)
+    if ops:
+        cur = ops[-1]
+        o = cur["operator"]
+        p5 = o.get("p5") or {}
+        s = f"Operator number {o['number']} has been the operator on its reports since {cur['from']}"
+        if p5.get("status"):
+            s += (f". RRC's P-5 status for that number is {p5['status']}"
+                  + (f", {p5['status_means']}" if p5.get("status_means") else ", a status no RRC document read here defines")
+                  + (f", its last P-5 filed {p5['last_filed']}" if p5.get("last_filed") else ""))
+        elif "p5" in o:
+            s += ". RRC's operator table in the dump does not hold that number"
+        s += f" (the dump listed {oiloperators.meta().get('published')})."
+        out.append(_st(s, "reported", _d(P_STORE, O_STORE), {"operator": o}))
+        rp = o.get("reported")
+        if rp:
+            out.append(_st(f"In the twelve months {rp['from']} to {rp['to']} that operator number reported on "
+                           f"{_s(rp['oil_leases'], 'oil lease', 'oil leases')} and "
+                           f"{_s(rp['gas_wells'], 'gas well', 'gas wells')} in {_s(rp['counties'], 'county', 'counties')}.",
+                           "calculated", _d(O_STORE)))
+        if len(ops) > 1:
+            out.append(_st(f"{len(ops)} operator numbers have reported it since {rows[0]['month'] if rows else ops[0]['from']}: "
+                           + ", ".join(f"{x['operator']['number']} from {x['from']}" for x in ops)
+                           + ". A change of operator is a change on the same entity; its months are counted once.",
+                           "reported", _d(P_STORE), {"operators": [[x["from"], x["operator"]["number"]] for x in ops]}))
+    unknown = ["the interest being evaluated (working, royalty, overriding royalty or mineral) and its size: whoever asks "
+               "supplies it, and title proves it; RRC's records do not",
+               "the lease's acreage, tracts and legal description: in the county's records and RRC's own lease files, "
+               "none read here",
+               "RRC's names for the lease and its operator: not kept; the numbers above find them in RRC's records"]
+    return {"statements": out, "unknown": unknown}
+
+
+def _wells(key: str, ix: dict) -> dict:
+    apis = list(ix.get("wells") or [])
+    found = [(a, _well(a)) for a in apis]
+    held = [w for _a, w in found if w]
+    out: list[dict] = []
+    unknown = ["the path of each bore between its surface and bottom-hole points: no directional survey is read",
+               "the pooled unit, production sharing agreement or allocation behind a horizontal, and the tracts it "
+               "crosses: RRC's plats and the county's records hold them, none read here"]
+    if not apis:
+        unknown.insert(0, "its wells: no well bore is on file for it in the dump's completion table or RRC's Full "
+                          "Wellbore file")
+        return {"statements": out, "unknown": unknown, "wells": []}
+    nh = sum(1 for w in held if w.get("horizontal"))
+    npl = sum(1 for w in held if w.get("plugged"))
+    nsi = sum(1 for w in held if w.get("shut_in"))
+    s = (f"{len(apis)} well bore{'s are' if len(apis) != 1 else ' is'} on file for it (API "
+         + ", ".join(_api(a) for a in apis[:WELLS_LISTED])
+         + (f" and {len(apis) - WELLS_LISTED} more" if len(apis) > WELLS_LISTED else "") + ")")
+    bits = [f"{nh} horizontal" if nh else "", f"{npl} marked plugged" if npl else "",
+            f"{nsi} with a shut-in date" if nsi else ""]
+    bits = [b for b in bits if b]
+    out.append(_st(s + (": " + ", ".join(bits) if bits else "")
+                   + (f"; {len(apis) - len(held)} of them have no position in the wells store" if len(held) < len(apis) else "")
+                   + ".", "reported", _d(P_STORE, W_STORE)))
+    wells = []
+    for a, w in found:
+        also = sorted(k for k in oilproduction.entities_of([a]) if k != key)
+        rec: dict[str, Any] = {"api": a, "also_on": also}
+        if w:
+            for k in ("horizontal", "lateral_ft", "td", "orig_compl", "compl", "plugged", "shut_in", "allocation", "psa",
+                      "lat", "lon"):
+                if w.get(k) is not None:
+                    rec[k] = w[k]
+        wells.append(rec)
+    shared = [r for r in wells if r["also_on"]]
+    if shared:
+        ex = "; ".join(f"API {_api(r['api'])} also on {', '.join(r['also_on'][:3])}" for r in shared[:3])
+        out.append(_st(f"{len(shared)} of them {'have' if len(shared) != 1 else 'has'} also reported on another entity "
+                       f"({ex}{'; and others' if len(shared) > 3 else ''}). Each entity's production is its own; none "
+                       "of another entity's is in this dossier.", "reported", _d(P_STORE)))
+    flags = [(sum(1 for r in wells if r.get("allocation")), "allocation"),
+             (sum(1 for r in wells if r.get("psa")), "production sharing agreement")]
+    for n, what in flags:
+        if n:
+            out.append(_st(f"{n} of its well bores carr{'y' if n != 1 else 'ies'} RRC's {what} flag on a completion "
+                           "filing in the Full Wellbore file.", "reported", _d(W_STORE)))
+    return {"statements": out, "unknown": unknown, "wells": wells}
+
+
+def _year_table(rows: list[dict]) -> dict[int, dict[str, Any]]:
+    out: dict[int, dict[str, Any]] = {}
+    for r in rows:
+        y = out.setdefault(int(r["month"][:4]), {"filed": 0, "not_filed": 0, **{s: 0 for s in STREAMS}})
+        if r["state"] == "filed":
+            y["filed"] += 1
+            for s in STREAMS:
+                y[s] += r[s] or 0
+        else:
+            y["not_filed"] += 1
+    return out
+
+
+def _production(key: str, rows: list[dict]) -> dict:
+    pm = oilproduction.meta()
+    mine = ("oil", "csg") if key[0] == "O" else ("gas", "cnd")
+    out: list[dict] = []
+    unknown = ["production before January 1993: the dump begins there",
+               "produced water by month: Texas does not report it; a test day's water is in the completion section"]
+    filed = [r for r in rows if r["state"] == "filed"]
+    notf = [r for r in rows if r["state"] != "filed"]
+    empty = [r for r in filed if not any(r[s] for s in STREAMS)]
+    revised = [r for r in rows if r.get("revised")]
+    if not rows:
+        return {"statements": out, "unknown": ["any month: the production store holds none for it"] + unknown, "years": {}}
+    out.append(_st(f"Its reporting cycle in the store runs {rows[0]['month']} to {rows[-1]['month']}: {len(rows)} months, "
+                   f"{len(filed)} filed ({len(empty)} of them filed with nothing produced) and {len(notf)} not filed. A "
+                   f"month not filed is not a zero. The store holds reports through {pm.get('latest_month')}, from the dump "
+                   f"listed {pm.get('published')}.", "reported", _d(P_STORE),
+                   {"months": len(rows), "filed": len(filed), "filed_with_nothing": len(empty), "not_filed": len(notf)}))
+    tot = {s: sum(r[s] or 0 for r in filed) for s in STREAMS}
+    if any(tot.values()):
+        out.append(_st("Summed over its filed months since " + rows[0]["month"] + ": "
+                       + " and ".join(f"{_n(tot[s])} {UNITS[s]}" for s in mine)
+                       + "".join(f", with {_n(tot[s])} {UNITS[s]}" for s in STREAMS if s not in mine and tot[s]) + ".",
+                       "calculated", _d(P_STORE), {"totals": tot}))
+    last = rows[-12:]
+    lf = [r for r in last if r["state"] == "filed"]
+    l12 = {s: sum(r[s] or 0 for r in lf) for s in STREAMS}
+    out.append(_st(f"In its last twelve months of cycle ({last[0]['month']} to {last[-1]['month']}): "
+                   + " and ".join(f"{_n(l12[s])} {UNITS[s]}" for s in mine)
+                   + f" over {len(lf)} filed month{'s' if len(lf) != 1 else ''}"
+                   + (f"; {len(last) - len(lf)} not filed" if len(lf) < len(last) else "") + ".",
+                   "calculated", _d(P_STORE), {"last12": l12, "filed": len(lf), "not_filed": len(last) - len(lf)}))
+    odd = [r for r in notf if any(r[s] for s in STREAMS)]
+    if odd:
+        out.append(_st(f"{len(odd)} month{'s' if len(odd) != 1 else ''} RRC flags not filed carr{'y' if len(odd) != 1 else 'ies'} "
+                       f"a figure all the same ({', '.join(r['month'] for r in odd[:4])}); kept as found and not added "
+                       "to the sums above.", "reported", _d(P_STORE)))
+    if revised:
+        out.append(_st(f"{len(revised)} closed month{'s' if len(revised) != 1 else ''} a later dump changed "
+                       f"({', '.join(r['month'] for r in revised[:4])}{' and others' if len(revised) > 4 else ''}): the "
+                       "figure that is now RRC's is used, and the one before is kept in the store's log.",
+                       "reported", _d(P_STORE)))
+    dy = oildispositions.by_year(key)
+    full = [y for y in sorted(dy) if str(y) < str(pm.get("latest_month") or "")[:4]]
+    if full:
+        y = full[-1]
+        top = sorted(((v, c) for c, v in dy[y].items() if v), reverse=True)[:4]
+        if top:
+            out.append(_st(f"Where it went in {y}, the latest full calendar year with a disposition on file for it, by "
+                           "RRC's disposition codes: "
+                           + "; ".join(f"{_n(v)} {(oildispositions.meta()['codes'].get(c) or {}).get('unit', '')} "
+                                       f"{oildispositions.what(c) or 'under code ' + c}" for v, c in top) + ".",
+                           "reported", _d(D_STORE), {"year": y, "codes": dy[y]}))
+    return {"statements": out, "unknown": unknown, "years": _year_table(rows)}
+
+
+def _similar(key: str, wells: list[dict]) -> dict:
+    """Only where the entity is one horizontal well's own (see SIMILAR WELLS, BY RULE): its first twelve months in BOE
+    per 1,000 ft of lateral beside those of its like, with the count of wells each test left."""
+    import oildesign                                                       # here: it reads the wells store's reader
+    unknown = ["how the comparison would change with each well's completion design and spacing: the design read speaks "
+               "to those at a parcel, and nothing is said of them here"]
+    if len(wells) != 1:
+        return {"statements": [], "unknown": [
+            ("a like-for-like comparison: it is a lease of several wells, reported as one, and Texas does not report "
+             "which well made what" if len(wells) > 1 else "a comparison: no well is on file for it")] + unknown}
+    r = wells[0]
+    w = _well(r["api"])
+    if not w or not w.get("horizontal") or r["also_on"]:
+        return {"statements": [], "unknown": [
+            "a like-for-like comparison: " + ("its well has also reported on another entity" if r["also_on"] else
+                                              "its well is not a horizontal, and only horizontals are compared here")]
+            + unknown}
+    own = oildesign.first_year_boe_per_kft(w)
+    first = str((w.get("production") or {}).get("first") or "")
+    mine = oilwells.landing(w["lat"], w["lon"], w)
+    near = oilwells.within(w["lat"], w["lon"], oildesign.RADIUS_MI * oilwells.MILE_M) or []
+    hz = [(d, x) for d, x in near if x.get("horizontal") and x["api"] != w["api"]]
+    cand = [(d, x, b) for d, x in hz for b in [oildesign.first_year_boe_per_kft(x)] if b and _sole(x["api"])]
+    lands = oildesign.offset_landings(w["lat"], w["lon"], cand) if cand else []
+    in_form = [(x, b) for (_d0, x, b), land in zip(cand, lands) if mine and land == mine]
+    same = [b for x, b in in_form
+            if first and _months_apart(str((x.get("production") or {}).get("first") or first), first) <= VINTAGE_MONTHS]
+    counts = {"other_horizontals_within_the_radius": len(hz), "with_a_first_year_of_their_own": len(cand),
+              "landed_in_the_same_formation": len(in_form), "first_produced_within_the_window": len(same)}
+    where = (mine if mine.startswith(("below ", "above ")) else "in the " + mine) if mine else None
+    funnel = (f"Of the {_s(len(hz), 'other horizontal', 'other horizontals')} within {oildesign.RADIUS_MI:g} mi of it, "
+              f"{len(cand):,} {'is' if len(cand) == 1 else 'are'} the only well bore of "
+              f"{'its' if len(cand) == 1 else 'their'} own entity with a first year and a lateral length on file "
+              "(Texas reports oil by lease, so a well that shares its lease has no first year of its own)"
+              + (f", {len(in_form):,} of those landed {where} as it did, by the formation tops filed for each well "
+                 f"and around it, and {len(same):,} of those first produced within {VINTAGE_MONTHS} months of it."
+                 if where else "."))
+    out: list[dict] = []
+    if own and where and len(same) >= MIN_SIMILAR:
+        q = st.quantiles(same, n=4)
+        out.append(_st(f"Its first twelve months made {_n(own)} BOE per 1,000 ft of lateral (gas at 6 mcf to the barrel). "
+                       f"The {len(same)} wells like it made a median {_n(st.median(same))}, the middle half {_n(q[0])} "
+                       f"to {_n(q[2])}. {funnel}", "calculated", _d(P_STORE, W_STORE),
+                       {"own": own, "median": st.median(same), "q1": q[0], "q3": q[2], "landing": mine, **counts}))
+    else:
+        why = ("its own first twelve months are not on file for the well alone with a lateral length" if not own else
+               "the formation it landed in could not be read from the formation tops filed for it and around it"
+               if not where else
+               f"{_s(len(same), 'well like it is', 'wells like it are')} fewer than the {MIN_SIMILAR} a comparison is "
+               "said from")
+        unknown.insert(0, f"a like-for-like comparison: {why}. {funnel}")
+    return {"statements": out, "unknown": unknown, "counts": counts}
+
+
+def _geology(wells: list[dict]) -> dict:
+    out: list[dict] = []
+    for r in wells[:WELLS_LISTED]:
+        w = _well(r["api"])
+        if not w:
+            continue
+        hz = bool(w.get("horizontal"))
+        bits = [f"total depth {_n(w['td'])} ft" + (" (true vertical)" if hz else "") if w.get("td") else None,
+                f"completed {w.get('compl') or w.get('orig_compl')}" if (w.get("compl") or w.get("orig_compl")) else None]
+        if hz:
+            land = oilwells.landing(w["lat"], w["lon"], w)
+            bits += [f"a horizontal with {_n(w['lateral_ft'])} ft of lateral" if w.get("lateral_ft") else "a horizontal",
+                     ("landed " + (land if land.startswith(("below ", "above ")) else "in the " + land)
+                      + " by the formation tops filed for it and around it") if land else None]
+        bits += [oilwells.casing_phrase(w) and f"casing {oilwells.casing_phrase(w)}", oilwells.frac_phrase(w),
+                 oilwells.pc_phrase(w), oilwells.test_phrase(w)]
+        bits = [b for b in bits if b]
+        if bits:
+            out.append(_st(f"API {_api(r['api'])}: " + "; ".join(bits) + ".", "reported", _d(W_STORE)))
+    unknown = ["open-hole logs, cores, pressure and fluid analyses, and the operator's own interpretation: none is read here",
+               "the formation a vertical well produces from beyond its perforated interval and the tops its filings record"]
+    if len(wells) > WELLS_LISTED:
+        unknown.insert(0, f"the other {len(wells) - WELLS_LISTED} well bores' records, held in the wells store and not "
+                          "listed here")
+    return {"statements": out, "unknown": unknown}
+
+
+def _rights() -> dict:
+    return {"statements": [_st("RRC's records name an operator by number for each month and say nothing of who owns the "
+                               "minerals, the lease or the production. No deed, lease, division order or title opinion is "
+                               "read into this dossier.", "reported", _d(P_STORE))],
+            "unknown": ["the mineral owners of each tract and their fractions",
+                        "the lease's terms: royalty, primary term, depth and acreage limits, and whether it is held by "
+                        "production",
+                        "the working interest and net revenue interest of any party, and any overriding royalty",
+                        "the unit or agreement that joins tracts under a horizontal, and each tract's share in it",
+                        "liens, unreleased leases and gaps in the chain of title"]}
+
+
+@functools.lru_cache(maxsize=1)
+def _county_features() -> list[dict]:
+    p = os.path.join(oilwells.ROOT, "data", "boundaries", "tx_counties.geojson")
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)["features"]
+
+
+@functools.lru_cache(maxsize=1)
+def _county_names() -> dict[str, str]:
+    """{the last three digits of a county's FIPS code: its name}, from the boundary file."""
+    return {str(f["properties"]["fips"])[-3:]: str(f["properties"]["name"]) for f in _county_features()}
+
+
+@functools.lru_cache(maxsize=1)
+def _county_shapes() -> list:
+    from shapely.geometry import shape
+    return [(shape(f["geometry"]), str(f["properties"]["name"])) for f in _county_features()]
+
+
+def _county_at(lat: float, lon: float) -> str | None:
+    """The county whose boundary holds the point (data/boundaries/tx_counties.geojson), by name; None offshore."""
+    from shapely.geometry import Point
+    pt = Point(lon, lat)
+    for g, name in _county_shapes():
+        if g.contains(pt):
+            return name
+    return None
+
+
+def _centroid(wells: list[dict]) -> tuple[float, float] | None:
+    pts = [(r["lat"], r["lon"]) for r in wells if r.get("lat") is not None and r.get("lon") is not None]
+    if not pts:
+        return None
+    return round(sum(p[0] for p in pts) / len(pts), 6), round(sum(p[1] for p in pts) / len(pts), 6)
+
+
+def _around(wells: list[dict]) -> tuple[dict, dict]:
+    """(the water section, the issues the lens's rows raise): the oilfield lens and the power, rail and highway lines at
+    the mean of the wells' surface points, each row with its reach and its stores' dates."""
+    import oilfieldlens                                                    # here: it loads the site lines
+    import sitelines
+    at = _centroid(wells)
+    if at is None:
+        return ({"statements": [], "unknown": ["everything around its wells: none of them has a position in the wells "
+                                               "store"]}, {"statements": [], "unknown": []})
+    rec = {"location.lat": at[0], "location.lon": at[1], "parcel.county": _county_at(at[0], at[1])}
+    lz = oilfieldlens.lens(rec)
+    water: list[dict] = []
+    issues: list[dict] = []
+    w_unknown: list[str] = []
+    for p in lz.get("parts") or []:
+        for f in p["facts"]:
+            target = issues if f["row"] in ISSUE_ROWS else water
+            if f.get("text"):
+                target.append(_st(f"{f['reach']}: {f['text']}", "context", dict(f.get("stores") or {}), {"row": f["row"]}))
+            elif f["row"] not in ISSUE_ROWS:
+                w_unknown.append(f"{f['row'].replace('_', ' ')}: nothing on record — {f.get('silence')}")
+        w_unknown += list(p.get("not_held") or [])
+    silent = []
+    for k in AROUND:
+        line = sitelines.LINES[k](rec) if k in sitelines.LINES else None
+        if line:
+            water.append(_st(line, "context", {}, {"row": k}))
+        else:
+            silent.append(k)
+    if silent:
+        w_unknown.append(f"{', '.join(silent)}: those lines read a parcel's own record, and a dossier has a point; "
+                         "nothing is said of them here")
+    where = f"the mean of its wells' surface points ({at[0]}, {at[1]}" + (f", in {rec['parcel.county']} County" if rec["parcel.county"] else "") + ")"
+    water.insert(0, _st(f"What follows is read at {where}. Each row gives its own reach, and speaks of that point as "
+                        "the centroid or the parcel.", "calculated", _d(W_STORE)))
+    return ({"statements": water, "unknown": w_unknown, "district": lz.get("district")},
+            {"statements": issues, "unknown": []})
+
+
+def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
+    out = list(issues.get("statements") or [])
+    plugged = [r["api"] for r in wells if r.get("plugged")]
+    shut = [(r["api"], r["shut_in"]) for r in wells if r.get("shut_in")]
+    if plugged:
+        out.insert(0, _st(f"{len(plugged)} of its well bores {'are' if len(plugged) != 1 else 'is'} marked plugged in RRC's "
+                          "Full Wellbore file.", "reported", _d(W_STORE), {"apis": plugged}))
+    if shut:
+        out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "
+                          "Full Wellbore file (" + ", ".join(f"API {_api(a)}: {m}" for a, m in shut[:4])
+                          + ("; and others" if len(shut) > 4 else "") + "). RRC's guide to the file gives the field as the "
+                          "date that all wells in the well bore have been inactive.", "reported", _d(W_STORE),
+                          {"apis": [a for a, _m in shut]}))
+    if ops:
+        o = ops[-1]["operator"]
+        p5 = o.get("p5") or {}
+        if p5.get("status") and p5["status"] != P5_ACTIVE:
+            out.insert(0, _st(f"RRC's P-5 status for its operator number {o['number']} is {p5['status']}"
+                              + (f", {p5['status_means']}" if p5.get("status_means")
+                                 else ", a status no RRC document read here defines")
+                              + f", in the dump listed {oiloperators.meta().get('published')}. What follows from that "
+                              "for this lease is not in the records read here.", "reported", _d(O_STORE)))
+        if p5.get("financial_assurance_option"):
+            out.append(_st(f"The operator number's financial assurance option code is {p5['financial_assurance_option']}"
+                           + (f", {p5['financial_assurance_means']}" if p5.get("financial_assurance_means")
+                              else ", a code no RRC document read here defines") + ".", "reported", _d(O_STORE)))
+    unknown = ["the cost to plug its wells and restore the surface, and who would bear it",
+               "open enforcement dockets and complaints beyond the violations store's rows",
+               "permits pending at RRC that the held drilling-permit file does not yet carry"]
+    return {"statements": out, "unknown": unknown}
+
+
+def _cash(key: str, rows: list[dict]) -> dict:
+    last = rows[-12:]
+    table = []
+    for r in last:
+        table.append({"month": r["month"], "state": r["state"], **{s: r[s] for s in STREAMS},
+                      "texas_first_purchase": oilprices.price("texas_first_purchase", r["month"])})
+    out: list[dict] = []
+    ps = [t["texas_first_purchase"] for t in table if t["texas_first_purchase"] is not None]
+    if table:
+        mine = ("oil", "csg") if key[0] == "O" else ("gas", "cnd")
+        vol = {s: sum((t[s] or 0) for t in table if t["state"] == "filed") for s in mine}
+        out.append(_st(f"Its last twelve months of cycle, {table[0]['month']} to {table[-1]['month']}, reported "
+                       + " and ".join(f"{_n(vol[s])} {UNITS[s]}" for s in mine)
+                       + " in all: gross volumes at the lease, before any owner's share.", "calculated", _d(P_STORE),
+                       {"months": table}))
+    if ps:
+        out.append(_st(f"EIA's Texas crude oil first purchase price for {len(ps)} of those months ran from ${min(ps):,.2f} to "
+                       f"${max(ps):,.2f} a barrel: a statewide average over every grade and lease, not what this oil sold "
+                       "for. It is given for scale and is not multiplied by the volume.", "context", _d(X_STORE)))
+    unknown = ["a cash-flow range: it needs the interest's decimal, the price realized after quality and transport, "
+               "severance and ad valorem taxes, and the lease's operating and capital costs, none of which a public "
+               "record read here states",
+               "a Texas gas price at the wellhead: EIA publishes none; its hub price is by the million Btu and RRC "
+               "reports gas by the mcf, and nothing is converted"]
+    return {"statements": out, "unknown": unknown, "months": table}
+
+
+def _open(rows: list[dict], wells: list[dict], ops: list[dict]) -> dict:
+    """Three questions, by rule. Title is always the first. The other two are the first two that apply, in this order.
+    For an entity that made nothing in its last twelve months: its months not filed; its operator's standing, where
+    the P-5 status is not the active one; the cost to plug its wells; what would bring it back. For one that produced:
+    its months not filed; its operator's standing; what a well that also reported elsewhere made on each entity;
+    which of several wells make the production; what it sold for and what the lease costs to run; the cost to plug."""
+    qs = ["Who owns what: the size of the interest in question, and whether the title to it is clear. Nothing here "
+          "answers it, and every figure in the cash section turns on it."]
+    last = rows[-12:]
+    nf = sum(1 for r in last if r["state"] != "filed")
+    made = sum((r[s] or 0) for r in last if r["state"] == "filed" for s in STREAMS)
+    shared = [r for r in wells if r["also_on"]]
+    o = ops[-1]["operator"] if ops else {}
+    p5 = o.get("p5") or {}
+    unplugged = [r for r in wells if not r.get("plugged")]
+    shut = sum(1 for r in unplugged if r.get("shut_in"))
+    q_filed = (f"Why {nf} of its last twelve months are not filed: late paperwork, or a lease that has stopped "
+               "producing. A month not filed is not a zero.") if nf else None
+    q_operator = (f"What its operator's standing means for it: RRC's P-5 status for operator number {o.get('number')} is "
+                  f"{p5.get('status')}" + (f", {p5['status_means']}" if p5.get("status_means")
+                                           else ", a status no RRC document read here defines")
+                  + ". What follows for this lease is not in the records read here."
+                  ) if p5.get("status") and p5["status"] != P5_ACTIVE else None
+    q_plug = ("What it will cost to plug its " + ("well" if len(unplugged) == 1 else f"{len(unplugged)} wells")
+              + " and who bears it" + (f": {shut} of them carr{'y' if shut != 1 else 'ies'} a shut-in date." if shut and
+                                       len(unplugged) > 1 else ": it carries a shut-in date." if shut else ".")
+              ) if unplugged else None
+    q_shared = (f"What its {len(shared)} well bore{'s' if len(shared) != 1 else ''} that also reported on another entity "
+                "made on each: a recompletion or a lease change moves a well's production between entities."
+                ) if shared else None
+    q_which = (f"Which of its {len(wells)} wells make the production. Texas reports the lease, so a well test or the "
+               "operator's own allocation is the only evidence.") if len(wells) > 1 else None
+    q_price = ("What the oil and gas actually sold for, net of deductions, and what the lease costs to run: a "
+               "statewide average price is not this lease's.")
+    q_back = "Whether anything would bring it back into production, and at what cost: nothing here says."
+    order = [q_filed, q_operator, q_shared, q_which, q_price, q_plug] if made else [q_filed, q_operator, q_plug, q_back]
+    qs += [q for q in order if q][:2]
+    return {"statements": [_st(q, "calculated", {}) for q in qs], "unknown": []}
+
+
+def dossier(key: str, around: bool = True) -> dict | None:
+    """The entity's dossier: {"key", "kind", "as_of", "wells", "sections": [{"n", "id", "question", "statements",
+    "unknown"}], "is_not"}; None for a key the production store does not hold. `around=False` leaves out what the
+    oilfield lens reads at the wells (sections 7 and 8 then say so): the entity's own record without the stores around
+    it."""
+    ix = oilproduction.entity(key)
+    if not ix:
+        return None
+    rows = oilproduction.series(key)
+    ops = oiloperators.of_entity(key)
+    secs: dict[str, dict] = {"asset": _asset(key, ix, rows)}
+    secs["wells"] = _wells(key, ix)
+    wells = secs["wells"].pop("wells")
+    secs["production"] = _production(key, rows)
+    secs["similar"] = _similar(key, wells)
+    secs["geology"] = _geology(wells)
+    secs["rights"] = _rights()
+    not_read = "what the stores hold around its wells: not read for this dossier (around=False)"
+    if around:
+        secs["water"], issues = _around(wells)
+    else:
+        secs["water"], issues = {"statements": [], "unknown": [not_read]}, {"statements": [], "unknown": []}
+    secs["permits"] = _permits(key, wells, issues, ops)
+    if not around:
+        secs["permits"]["unknown"].insert(0, not_read)
+    secs["cash"] = _cash(key, rows)
+    secs["open"] = _open(rows, wells, ops)
+    pm = oilproduction.meta()
+    return {"key": key, "kind": "oil lease" if key[0] == "O" else "gas well",
+            "as_of": {"latest_month": pm.get("latest_month"), "dump_listed": pm.get("published"), "stores": _dates()},
+            "wells": wells,
+            "sections": [{"n": n, "id": sid, "question": q, **secs[sid]} for n, (sid, q) in enumerate(QUESTIONS, 1)],
+            "is_not": ("a title opinion, an appraisal, a reserve estimate, a forecast or a statement of anyone's revenue. "
+                       "RRC's records do not say who owns what, and a price beside a volume is context")}
+
+
+def for_wells(apis: list[str], around: bool = True) -> list[dict]:
+    """The dossier of each entity the given well bores (API numbers, eight digits) report on: each entity once, by key,
+    however many of the wells are on it."""
+    return [d for k in sorted(oilproduction.entities_of(apis)) for d in [dossier(k, around)] if d]
+
+
+def text(d: dict) -> list[str]:
+    """The dossier as plain lines: each question, its statements with their basis and the date of their oldest store,
+    and what is not known."""
+    out = [f"Dossier of {d['kind']} {d['key']}: reports through {d['as_of']['latest_month']}, from RRC's dump listed "
+           f"{d['as_of']['dump_listed']}."]
+    for s in d["sections"]:
+        out.append("")
+        out.append(f"{s['n']}. {s['question']}")
+        for x in s["statements"]:
+            ds = sorted(v for v in (x.get("stores") or {}).values() if v)
+            out.append(f"  [{x['basis']}{', read ' + ds[0] if ds else ''}] {x['says']}")
+        for u in s.get("unknown") or []:
+            out.append(f"  [not known] {u}")
+    out.append("")
+    out.append(f"This is not {d['is_not']}.")
+    return out

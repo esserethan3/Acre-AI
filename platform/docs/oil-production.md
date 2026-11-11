@@ -107,4 +107,5 @@ flared among it (`oil-dispositions.md`); what RRC holds about each operator numb
 the last twelve months (`oil-operators.md`); and the county or counties each entity's wells are in, with RRC's
 estimate of how a lease in more than one county divides between them (`oil-counties.md`). EIA's prices by month are a
 store of their own, for context (`oil-prices.md`). With these the statewide layers Ethan set as the bar for the
-Martin County proof of concept are in place.
+Martin County proof of concept are in place. A reporting entity's dossier reads them together, and five Martin County
+entities chosen by rule are held to the dump a second time, row by row (`oil-dossier.md`).

@@ -22,6 +22,38 @@ with that entity, whose production stays its own.
 entity once however many of the wells are on it. That is the path from a tract to its production, and the roadmap's
 first check, "A lease's production is counted once when portfolios or counties are totaled.", is the rule it keeps.
 
+## From a tract to its well bores
+
+`oildossier.wells_on(tract)` takes a tract's polygon and lists the well bores that touch it, in three ways:
+
+| how a bore is listed | basis | what is tested |
+|---|---|---|
+| its surface location lies in the tract | reported | RRC's surface location, from the Full Wellbore file (WGS84), against the polygon as given |
+| its bottom spot lies in the tract | reported | RRC's bottom spot, from its Well Bottom Location table (NAD83), the same way |
+| the straight line between the two crosses the tract | estimate | a horizontal with both points outside the tract; the line is drawn here, not surveyed |
+
+Each bore listed carries the distance from each of its points to the tract's boundary, in feet, whichever side the
+point is on. A bore listed by its line carries the length of that line inside the tract. A point a few feet from a
+boundary could in truth be on either side of it. No accuracy is read here for RRC's positions or for the polygon, so
+the distance is given and nothing is rounded into a yes.
+
+The third way is an estimate and is labelled one. No directional survey is read. A lateral is drilled along a
+planned path, not along the straight line between its ends, so a bore that bends round the tract is listed and one
+that reaches it off the line is not. The roadmap asks for the distinction, "Distinguish surface, surveyed
+trajectory, bottom hole, inferred line and unit polygon.", and sets the check a line cannot pass alone: "Horizontal
+relations survive a manual comparison with actual survey and unit documents."
+
+Only the bores whose surface location is within 5 mi of the tract are looked at. In the wells store as built
+(1,013,858 well bores, 149,998 of them horizontal) 147,109 horizontals have both points, and 21 of those have
+points more than 5 mi apart, the farthest 625 mi, farther than any hole is drilled, so one of its two positions is
+wrong. Ten bores have no surface location on RRC's file; the wells store keeps each at its bottom spot, and each is
+listed by that and said so. 28 horizontals have no bottom spot, and can be listed only by their surface location.
+
+`oildossier.for_tract(tract)` returns those bores, the entities they report on with the tract's bores on each, the
+bores that report on no entity, one dossier for each entity, and what a polygon cannot say. A well bore on a tract
+is not a well on its minerals: the lease or unit that joins a tract to a well is in RRC's plats and the county's
+records, and none is read here.
+
 ## Ten questions, each answered in statements
 
 The sections are the roadmap's ten questions, in its order and its words:
@@ -76,10 +108,14 @@ is never filled in from a neighbour.
 - **7, water, disposal, power, transport.** The oilfield lens at the mean of the wells' surface points: each of its
   rows with its own reach and its stores' dates. The rows were written for a parcel and speak of that point as the
   centroid; the section's first statement says so. The power, rail and highway lines read a parcel's own record and
-  are silent at a point, which is said once.
+  are silent at a point, which is said once. A row that searched its stores and found nothing is a statement too:
+  it says nothing is on record and what was searched, and it opens to the stores searched and their dates. The
+  section then lists what such an absence leaves open, the roadmap's limit being "No matching record is not a clean
+  bill of health." A row whose store is not built yet was not searched, and is listed as not known.
 - **8, permits and obligations.** The shut-in dates and plug flags on its well bores, its operator's standing where
   the P-5 status is not the active one, the operator number's financial assurance option, and the lens's rows on
-  drilling permits, inspection violations, loss reports, orphan wells and seismicity.
+  drilling permits, inspection violations, loss reports, orphan wells and seismicity, a row with nothing on record
+  said as in section 7 and with the same caution.
 - **9, cash flow.** Its last twelve months' gross volumes, and EIA's Texas first purchase price for those months
   as a range. The price is never multiplied by the volume. The roadmap's limit is the reason: "Market benchmark
   price is not realized net price. Reported production is not profit." A cash-flow range needs the interest's
@@ -179,6 +215,8 @@ bores report on it, and a well bore's production is never added from the well.
   source. For everything else the stores' own builds answer.
 - **The rows around the wells were written for a parcel.** They are read at one point, the mean of the wells'
   surface points, which for a long lateral or a scattered lease is not where every well is.
+- **A well bore on a tract is not a well on its minerals,** and a straight line is not a lateral's path. The tract
+  step says which bores touch a polygon and how each is known to.
 - **No name.** RRC's names for a lease, an operator and a field are not kept; the numbers find them in RRC's own
   records.
 
@@ -188,6 +226,8 @@ bores report on it, and a well bore's production is never added from the well.
   dossier shows the Texas price alone until then.
 - Title. Nothing recorded is read into a dossier, and the county records work is a separate track.
 - The design read's floor for a first year of almost nothing is undecided, and the comparison here uses no floor.
+- The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
+  directional survey is read, and the roadmap's check on horizontal relations waits on one.
 
 ## Checked
 
@@ -198,3 +238,12 @@ dated and the production equal to the sum of the entity's filed months; a well b
 dossier for each, their production adding up to the total that counts each entity once; the comparison to a store
 against rows made from it, and to a single barrel changed; the second reading to keeping no name; and the Martin
 County record to the stores, where the rule must pick the same five today.
+
+It holds the rows around the wells to their sorting on a made-up part: a row that speaks, a row with nothing on
+record as a statement with the stores searched, a row whose store is not built as not known, and the caution listed
+wherever such a statement stands. It holds the tract step to made-up bores round a 1,000 ft square, one for each
+way a bore is listed and each way it is not, with the distances to the foot; then to a 200 ft square on a Martin
+County vertical's surface location, where every bore listed is on an entity named or among those on none, and to
+one midway along a horizontal, which is listed by its line as an estimate and whose distances agree with the wells
+store's figure between its points to within half a percent; and to a square in the Chisos Mountains, which has
+none.

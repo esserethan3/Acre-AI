@@ -4011,6 +4011,13 @@ record cites by hash is on `main`.
   08:20 UTC. #117 merged with a merge commit, `f5504f2d`, at 08:20 UTC, and the session's branch restarted from it.
   The push that merged it ran the full job on `main`, run 3378 (id 42986230748), which passed every suite and the type
   check over every module (08:20 to 08:43 UTC), its ETL suite in ten and a half minutes (08:22 to 08:32 UTC).
+- *2026-11-11, #118:* the wells store rebuilt as `oil-wells-5`, a lease's wells counted from both records and a well
+  bore's own records kept, the dossier reading them, with #116's and #117's CI records, `c8b405f6` and `672bd488`.
+  `checks.sh` passed in full on `672bd488`, 28 minutes. Its smoke job, tests run 3379 (id 43011993964), passed every
+  step from 11:26 to 11:32 UTC. #118 merged with a merge commit, `3c6da2cd`, at 11:36 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3380 (id 43013336187), which passed every
+  suite and the type check over every module (11:36 to 11:57 UTC), its ETL suite in just under ten minutes (11:38 to
+  11:48 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

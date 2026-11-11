@@ -34791,6 +34791,151 @@ check(not _bad249 and all(_oop.means("p5_status", c) for c in "AIDS") and _oop.m
 _oop.reload()
 _opr.reload()
 release_stores()
+# ---------------------------------------------------------------- EIA's benchmark prices by month (2026-11-11)
+print("\nbenchmark prices: EIA's Texas first purchase price, WTI and Henry Hub by month; a month not published never filled")
+import hashlib                                                               # noqa: E402
+import build_eia_prices as _bep                                              # noqa: E402
+import oilprices as _opx                                                     # noqa: E402
+
+
+def _page246(title, unit, rows, released="11/4/2026", nxt="11/12/2026", head=None):
+    """A history page as EIA serves one: the titled table, a year a row, and the release dates at its foot."""
+    h = "".join(f"<th class='G'>{c}</th>" for c in (head or ["Year", *_bep.MONTHS]))
+    body = ""
+    for y, cells in rows:
+        cells = list(cells) + [""] * (12 - len(cells))
+        body += f"<tr><td class='B4'>&nbsp;&nbsp;{y}</td>" + "".join(f"<td class='B3'>{c}</td>" for c in cells) + "</tr>\n"
+    return (f"<html><body><table SUMMARY='{title} ({unit})'><tr><td>{title} ({unit})</td></tr></table>\n"
+            f"<table><tr bgcolor='#339999'>{h}</tr>\n{body}</table>\n"
+            f"<table><tr><td>Release Date: {released}</td></tr><tr><td>Next Release Date: {nxt}</td></tr></table></body></html>")
+
+
+def _refused246(page, title="Henry Hub Natural Gas Spot Price", unit="Dollars per Million Btu", first="2025-01"):
+    try:
+        _bep.read_page(page, title, unit, first)
+        return ""
+    except SystemExit as x:
+        return str(x)
+
+
+_T246, _U246 = "Henry Hub Natural Gas Spot Price", "Dollars per Million Btu"
+_y25_246 = ["4.13", "4.19", "4.12", "3.42", "3.12", "3.02", "3.20", "2.91", "2.97", "3.19", "3.79", "4.26"]
+_good246 = _bep.read_page(_page246(_T246, _U246, [("2025", _y25_246), ("2026", ["7.72", "3.62", "3.04"])], released="4/8/2026"),
+                          _T246, _U246, "2025-01")
+check(len(_good246["months"]) == 15 and _good246["first"] == "2025-01" and _good246["latest"] == "2026-03"
+      and _good246["months"]["2025-12"] == 4.26 and _good246["months"]["2026-01"] == 7.72 and "2026-04" not in _good246["months"]
+      and _good246["released"] == "2026-04-08" and _good246["next_release"] == "2026-11-12",
+      f"  a page's years and months read as printed, an empty cell after the latest month no price, the release date from "
+      f"its foot: {_good246['first']} to {_good246['latest']}, released {_good246['released']}")
+check("has no price" in _refused246(_page246(_T246, _U246, [("2025", _y25_246[:5] + [""] + _y25_246[6:])]))
+      and "follows" in _refused246(_page246(_T246, _U246, [("2025", _y25_246), ("2027", ["3.00"])]))
+      and "is 'NA'" in _refused246(_page246(_T246, _U246, [("2025", _y25_246[:3] + ["NA"])]))
+      and "not titled" in _refused246(_page246("Some Other Price", _U246, [("2025", _y25_246)]))
+      and "starts 2025-01" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)]), first="1997-01")
+      and "not over" in _refused246(_page246(_T246, _U246, [("2025", _y25_246), ("2026", ["7.72"])], released="1/20/2026"))
+      and "no table" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)], head=["Year", "Q1", "Q2", "Q3", "Q4"]))
+      and "no release date" in _refused246(_page246(_T246, _U246, [("2025", _y25_246)]).replace("Release Date", "Issued")),
+      "  a month missing inside the run, a year skipped, a cell that is not a number, another table's title, a series "
+      "starting elsewhere, a price for a month not over, a table not by month and a page with no release date each stop it")
+with tempfile.TemporaryDirectory() as _t246:
+    _raw246, _out246 = os.path.join(_t246, "raw"), os.path.join(_t246, "benchmark_prices.json")
+    os.makedirs(_raw246)
+    _old246 = dict(_bep.SERIES)
+    _bep.SERIES = {"wti": dict(_old246["wti"], first="2025-01"), "henry_hub": dict(_old246["henry_hub"], first="2025-01")}
+    try:
+        for _k246, _rows246, _rel246 in (("wti", [("2025", ["70.10"] * 12), ("2026", ["80.46", "83.90"])], "3/4/2026"),
+                                         ("henry_hub", [("2025", _y25_246), ("2026", ["7.72", "3.62", "3.04"])], "4/8/2026")):
+            _s246 = _bep.SERIES[_k246]
+            _b246 = _page246(_s246["title"], _s246["unit"], _rows246, released=_rel246).encode()
+            open(os.path.join(_raw246, _s246["file"]), "wb").write(_b246)
+            json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-09T01:02:03Z",
+                       "last_modified": None}, open(os.path.join(_raw246, _s246["file"] + ".json"), "w"))
+        _st246 = _bep.build(_raw246, _out246, log=lambda *_a: None)
+        _s246 = _bep.SERIES["wti"]                    # a later page: December revised, March added
+        _b246 = _page246(_s246["title"], _s246["unit"], [("2025", ["70.10"] * 11 + ["70.35"]), ("2026", ["80.46", "83.90", "97.31"])],
+                         released="4/15/2026").encode()
+        open(os.path.join(_raw246, "wti.html"), "wb").write(_b246)
+        json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-16T01:02:03Z",
+                   "last_modified": None}, open(os.path.join(_raw246, "wti.html.json"), "w"))
+        _st2_246 = _bep.build(_raw246, _out246, log=lambda *_a: None)
+        _b246 = _page246(_s246["title"], _s246["unit"], [("2025", ["70.10"] * 11 + ["70.35"]), ("2026", ["80.46", "83.90"])],
+                         released="4/22/2026").encode()                               # a page that has lost a month
+        open(os.path.join(_raw246, "wti.html"), "wb").write(_b246)
+        json.dump({"url": _s246["page"], "sha256": hashlib.sha256(_b246).hexdigest(), "fetched": "2026-04-23T01:02:03Z",
+                   "last_modified": None}, open(os.path.join(_raw246, "wti.html.json"), "w"))
+        try:
+            _bep.build(_raw246, _out246, log=lambda *_a: None)
+            _g246 = ""
+        except SystemExit as _x246:
+            _g246 = str(_x246)
+        open(os.path.join(_raw246, "wti.html"), "ab").write(b" ")
+        try:
+            _bep.build(_raw246, _out246, log=lambda *_a: None)
+            _e246 = ""
+        except SystemExit as _x246:
+            _e246 = str(_x246)
+    finally:
+        _bep.SERIES = _old246
+    _oldp246 = _opx.PATH
+    _opx.PATH = _out246
+    _opx.reload()
+    _at246, _at2_246, _opx_apr246 = _opx.at("2026-02"), _opx.at("2026-03"), _opx.at("2026-04")
+    _lt246 = (_opx.latest("wti"), _opx.latest("henry_hub"), _opx.price("wti", "2024-12"), _opx.price("henry_hub", "2025-12"),
+              _opx.latest("texas_first_purchase"))
+    _opx.PATH = _oldp246
+    _opx.reload()
+    check(_st246["meta"]["published"] == "2026-04-08" and _st246["meta"]["retrieved"] == "2026-04-09"
+          and _st246["series"]["wti"]["latest"] == "2026-02" and _st246["series"]["wti"]["released"] == "2026-03-04"
+          and _st246["meta"]["acknowledgement"] == "Source: U.S. Energy Information Administration (Apr 2026)"
+          and _st246["meta"]["revised_from_the_store_before"] is None and "is not the page its note describes" in _e246,
+          "  the store is dated by the later release and the day the pages were fetched, each series by its own release, "
+          "and carries the acknowledgement EIA asks for; a held page that is not the one its note describes stops the build")
+    check(_st2_246["meta"]["revised_from_the_store_before"] == {"its_release": "2026-04-08", "months": {"wti": [["2025-12", 70.1, 70.35]]}}
+          and _st2_246["series"]["wti"]["latest"] == "2026-03" and _st2_246["meta"]["published"] == "2026-04-15"
+          and "no longer has ['2026-03']" in _g246,
+          f"  a later page's change to a month the store holds is recorded, the figure that was and the one that is; a page "
+          f"that has lost a month the store holds stops the build: {_st2_246['meta']['revised_from_the_store_before']}")
+    check(_at246["wti"] == {"price": 83.9, "unit": "Dollars per Barrel", "title": "Cushing, OK WTI Spot Price FOB"}
+          and _at246["henry_hub"]["price"] == 3.62 and _at246["henry_hub"]["unit"] == "Dollars per Million Btu"
+          and _at246["texas_first_purchase"] is None and _at2_246["wti"]["price"] == 97.31 and _opx_apr246["wti"] is None
+          and _opx_apr246["henry_hub"] is None and _at246["released"] == "2026-04-15"
+          and _lt246 == (("2026-03", 97.31), ("2026-03", 3.04), None, 4.26, None),
+          f"  the reader gives each series with its unit and EIA's title; a month a series has not reached, or a series the "
+          f"store lacks, is None and never the month before's: {_opx_apr246['wti']}, {_at246['texas_first_purchase']}")
+
+# The store as built: both series unbroken from their first month, no price for a month not over at the release, and
+# the months the production store holds all priced, so a lease's latest month can be set beside its benchmark.
+_px246 = _opx.meta()
+_runs246 = {}
+for _k246 in _opx.SERIES:
+    _s246 = _opx.series(_k246)
+    _ks246 = sorted(_s246.get("months") or {})
+    _y246, _m246 = int(_ks246[0][:4]), int(_ks246[0][5:])
+    _ok246 = True
+    for _mm246 in _ks246:
+        _ok246 = _ok246 and _mm246 == f"{_y246}-{_m246:02d}" and isinstance(_s246["months"][_mm246], float)
+        _y246, _m246 = _y246 + (_m246 == 12), _m246 % 12 + 1
+    _runs246[_k246] = (_ok246 and _ks246[0] == _s246["first"] == _bep.SERIES[_k246]["first"] and _ks246[-1] == _s246["latest"]
+                       and _s246["latest"] < _s246["released"][:7] and _s246["title"] == _bep.SERIES[_k246]["title"]
+                       and _s246["unit"] == _bep.SERIES[_k246]["unit"] and len(_s246["page_sha256"]) == 64)
+_plm246 = _opr.meta()["latest_month"]
+check(_px246.get("version") == _bep.VERSION and all(_runs246.values()) and len(_runs246) == 3
+      and _px246["published"] == max(_opx.series(k)["released"] for k in _opx.SERIES) and _px246["retrieved"] >= _px246["published"]
+      and "never revenue" in _px246["is_not"] and "mcf" in _px246["is_not"],
+      f"  the Texas first purchase price from {_opx.series('texas_first_purchase')['first']}, WTI from "
+      f"{_opx.series('wti')['first']} and the Henry Hub from {_opx.series('henry_hub')['first']}, each an unbroken run of "
+      f"months, to {_opx.series('texas_first_purchase')['latest']}, {_opx.series('wti')['latest']} and "
+      f"{_opx.series('henry_hub')['latest']}; released {_px246.get('published')}")
+_fp246 = _opx.series("texas_first_purchase")
+check(_opx.price("wti", _plm246) is not None and _opx.price("henry_hub", _plm246) is not None
+      and _opx.price("wti", "1985-12") is None and _opx.at("2999-01")["wti"] is None
+      and "EIA-182" in _fp246["figures_from"] and "at the lease (or wellhead)" in _fp246["what"]
+      and "Refinitiv" in _opx.series("henry_hub")["figures_from"] and "public domain" in _px246["reuse"]
+      and _px246["acknowledgement"].startswith("Source: U.S. Energy Information Administration ("),
+      f"  the production store's latest month, {_plm246}, has both hub prices; a month before a series or not yet published "
+      f"has none; each series says where EIA gets its figures, the first purchase price from EIA's own survey")
+_opx.reload()
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

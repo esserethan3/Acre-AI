@@ -30,6 +30,16 @@ the only well bore of their own entity too (so each has a first year that is the
 landed in the same formation, and that first produced within VINTAGE_MONTHS of it; MIN_SIMILAR of them are needed.
 Texas reports oil by lease, so most horizontals have no first year of their own, and the sentence counts them out loud.
 
+FROM A TRACT. `wells_on(tract)` gives the well bores whose surface location or bottom spot, as RRC holds them, lies
+in a polygon, and the horizontals whose two points straddle it, by the straight line between them: reported for the
+first two, an estimate for the third, each with its distance to the tract's boundary. `for_tract` then gives one
+dossier per entity, and names the bores that report on none. A well bore on a tract's surface is not a well on its
+minerals, and the result says so.
+
+NOTHING ON RECORD. A row around the wells that searched its stores and found nothing is a statement: it says nothing
+is on record, and what was searched. Its section then lists what such a row leaves open (ABSENCE): a store holds what
+its source had published when it was read. A row whose store is not built yet is not known, and is listed as that.
+
 THREE QUESTIONS, BY RULE. Title is always the first. The other two are the first two that apply, in a fixed order
 (`_open`), which differs for an entity that made nothing in its last twelve months.
 
@@ -57,6 +67,7 @@ import oiloperators                                                        # noq
 import oilprices                                                           # noqa: E402
 import oilproduction                                                       # noqa: E402
 import oilwells                                                            # noqa: E402
+import pointgrid                                                           # noqa: E402
 
 BASES = ("reported", "estimate", "calculated", "context")
 STREAMS = ("oil", "gas", "cnd", "csg")
@@ -83,6 +94,10 @@ WELLS_LISTED = 12
 VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
 MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
 P5_ACTIVE = "A"                                       # the P-5 status the operators store's code table gives as active
+TRACT_REACH_MI = 5.0                                  # how far past a tract a bore's surface location is looked for
+FT_PER_M = 1 / 0.3048
+ABSENCE = ("whether there is something the sources behind the rows with nothing on record never recorded: an absence "
+           "in a store is what its source had published by the date it was read, not a finding that nothing is there")
 
 
 def _st(says: str, basis: str, stores: dict[str, str | None], detail: Any = None) -> dict[str, Any]:
@@ -459,6 +474,35 @@ def _centroid(wells: list[dict]) -> tuple[float, float] | None:
     return round(sum(p[0] for p in pts) / len(pts), 6), round(sum(p[1] for p in pts) / len(pts), 6)
 
 
+def _rows(parts: list[dict]) -> tuple[list[dict], list[dict], list[str]]:
+    """(the water section's statements, the issues', what is not known) from the oilfield lens's parts. A row with a
+    sentence is a statement. A row that searched its stores and found nothing is a statement too: it says nothing is on
+    record and what was searched, and carries the stores searched and their dates. A row whose store is not built yet
+    was not searched, and is not known."""
+    water: list[dict] = []
+    issues: list[dict] = []
+    unknown: list[str] = []
+    for p in parts:
+        for f in p["facts"]:
+            target = issues if f["row"] in ISSUE_ROWS else water
+            stores = dict(f.get("stores") or {})
+            silence = str(f.get("silence") or "").rstrip(".")
+            if f.get("text"):
+                target.append(_st(f"{f['reach']}: {f['text']}", "context", stores, {"row": f["row"]}))
+            elif silence.startswith("not yet held"):
+                unknown.append(f"{f['row'].replace('_', ' ')}: {silence}")
+            elif silence:
+                target.append(_st(f"{f['reach']}: nothing on record. {silence[0].upper()}{silence[1:]}.", "context", stores,
+                                  {"row": f["row"], "nothing_on_record": True}))
+        unknown += list(p.get("not_held") or [])
+    return water, issues, unknown
+
+
+def _absent(statements: list[dict]) -> list[str]:
+    """[ABSENCE] where a statement says nothing is on record, else []: what such a row leaves open."""
+    return [ABSENCE] if any((x.get("detail") or {}).get("nothing_on_record") for x in statements) else []
+
+
 def _around(wells: list[dict]) -> tuple[dict, dict]:
     """(the water section, the issues the lens's rows raise): the oilfield lens and the power, rail and highway lines at
     the mean of the wells' surface points, each row with its reach and its stores' dates."""
@@ -470,17 +514,7 @@ def _around(wells: list[dict]) -> tuple[dict, dict]:
                                                "store"]}, {"statements": [], "unknown": []})
     rec = {"location.lat": at[0], "location.lon": at[1], "parcel.county": _county_at(at[0], at[1])}
     lz = oilfieldlens.lens(rec)
-    water: list[dict] = []
-    issues: list[dict] = []
-    w_unknown: list[str] = []
-    for p in lz.get("parts") or []:
-        for f in p["facts"]:
-            target = issues if f["row"] in ISSUE_ROWS else water
-            if f.get("text"):
-                target.append(_st(f"{f['reach']}: {f['text']}", "context", dict(f.get("stores") or {}), {"row": f["row"]}))
-            elif f["row"] not in ISSUE_ROWS:
-                w_unknown.append(f"{f['row'].replace('_', ' ')}: nothing on record — {f.get('silence')}")
-        w_unknown += list(p.get("not_held") or [])
+    water, issues, w_unknown = _rows(lz.get("parts") or [])
     silent = []
     for k in AROUND:
         line = sitelines.LINES[k](rec) if k in sitelines.LINES else None
@@ -494,7 +528,7 @@ def _around(wells: list[dict]) -> tuple[dict, dict]:
     where = f"the mean of its wells' surface points ({at[0]}, {at[1]}" + (f", in {rec['parcel.county']} County" if rec["parcel.county"] else "") + ")"
     water.insert(0, _st(f"What follows is read at {where}. Each row gives its own reach, and speaks of that point as "
                         "the centroid or the parcel.", "calculated", _d(W_STORE)))
-    return ({"statements": water, "unknown": w_unknown, "district": lz.get("district")},
+    return ({"statements": water, "unknown": w_unknown + _absent(water), "district": lz.get("district")},
             {"statements": issues, "unknown": []})
 
 
@@ -527,7 +561,7 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     unknown = ["the cost to plug its wells and restore the surface, and who would bear it",
                "open enforcement dockets and complaints beyond the violations store's rows",
                "permits pending at RRC that the held drilling-permit file does not yet carry"]
-    return {"statements": out, "unknown": unknown}
+    return {"statements": out, "unknown": unknown + _absent(out)}
 
 
 def _cash(key: str, rows: list[dict]) -> dict:
@@ -637,6 +671,102 @@ def for_wells(apis: list[str], around: bool = True) -> list[dict]:
     """The dossier of each entity the given well bores (API numbers, eight digits) report on: each entity once, by key,
     however many of the wells are on it."""
     return [d for k in sorted(oilproduction.entities_of(apis)) for d in [dossier(k, around)] if d]
+
+
+def wells_on(tract: dict) -> list[dict]:
+    """The well bores that touch a tract (a GeoJSON Polygon or MultiPolygon, or a Feature holding one, in WGS84 or
+    NAD83 degrees): those with a point in it first, then those listed by their line, each group by API number. Each is
+    {"api", "horizontal", "surface_in", "bottom_in", "line_crosses", "surface_edge_ft", "bottom_edge_ft",
+    "line_inside_ft", "relation", "basis"}. A ring that crosses itself is repaired first (a zero-width buffer), and an
+    empty shape touches nothing.
+
+    `surface_in` and `bottom_in` say whether the bore's surface location and its bottom spot, as RRC holds them, lie in
+    the tract. bottom_in is None where no bottom spot is held, and surface_in is None for a bore RRC's file gives no
+    surface location (the wells store keeps it at its bottom spot). Those are RRC's positions tested against the
+    polygon as given: `basis` reported. `surface_edge_ft` and `bottom_edge_ft` are each point's distance to the tract's
+    boundary, whichever side it is on, so that a point a few feet from the line can be seen for what it is: no
+    accuracy is read here for a position or for the polygon.
+
+    `line_crosses` is said of a horizontal with both points outside the tract: whether the straight line between them
+    crosses it, and `line_inside_ft` how much of that line lies inside. That is an estimate (`basis` estimate). No
+    directional survey is read, and a lateral is drilled along a planned path, not along that line: a bore that bends
+    round the tract is listed, and one that reaches it off the line is not.
+
+    A bore is listed when any of the three holds. Only the bores whose surface location is within TRACT_REACH_MI of
+    the tract are looked at, so a bore whose two points lie farther apart than that can be missed. Distances are
+    measured in a flat frame at the tract's latitude (pointgrid.local_m_per_deg)."""
+    from shapely.affinity import affine_transform
+    from shapely.geometry import LineString, Point, shape
+    from shapely.prepared import prep
+    g = shape(tract.get("geometry") or tract)
+    if not g.is_valid:
+        g = g.buffer(0)
+    if g.is_empty:
+        return []
+    x0, y0, x1, y1 = g.bounds
+    lon0, lat0 = (x0 + x1) / 2, (y0 + y1) / 2
+    ke, kn = (k * FT_PER_M for k in pointgrid.local_m_per_deg(lat0))        # feet per degree, east and north
+
+    def flat(lon: float, lat: float) -> tuple[float, float]:
+        return (lon - lon0) * ke, (lat - lat0) * kn
+
+    gf = affine_transform(g, [ke, 0, 0, kn, -lon0 * ke, -lat0 * kn])
+    held, edge = prep(gf), gf.boundary
+    fx0, fy0, fx1, fy1 = gf.bounds
+    half_m = ((fx1 - fx0) ** 2 + (fy1 - fy0) ** 2) ** 0.5 / 2 / FT_PER_M
+    out: list[dict] = []
+    for _d0, w in oilwells.within(lat0, lon0, half_m + TRACT_REACH_MI * oilwells.MILE_M) or []:
+        at_bottom = w.get("placed") == "bottom spot"
+        sp = None if at_bottom else Point(flat(w["lon"], w["lat"]))
+        bp = Point(flat(w["blon"], w["blat"])) if w.get("blat") is not None and w.get("blon") is not None else None
+        s_in = bool(held.covers(sp)) if sp is not None else None
+        b_in = bool(held.covers(bp)) if bp is not None else None
+        line = (LineString([sp, bp]) if sp is not None and bp is not None and w.get("horizontal") and not s_in and not b_in
+                and not sp.equals(bp) else None)
+        crosses = bool(held.intersects(line)) if line is not None else None
+        if not (s_in or b_in or crosses):
+            continue
+        relation = ("its surface location and its bottom spot lie in the tract" if s_in and b_in else
+                    "its surface location lies in the tract" if s_in else
+                    "its bottom spot lies in the tract, and RRC's file gives it no surface location" if b_in and at_bottom else
+                    "its bottom spot lies in the tract" if b_in else
+                    "the straight line between its surface location and its bottom spot crosses the tract")
+        out.append({"api": w["api"], "horizontal": bool(w.get("horizontal")), "surface_in": s_in, "bottom_in": b_in,
+                    "line_crosses": crosses,
+                    "surface_edge_ft": round(edge.distance(sp)) if sp is not None else None,
+                    "bottom_edge_ft": round(edge.distance(bp)) if bp is not None else None,
+                    "line_inside_ft": round(line.intersection(gf).length) if line is not None and crosses else None,
+                    "relation": relation, "basis": "reported" if (s_in or b_in) else "estimate"})
+    out.sort(key=lambda r: (r["basis"] != "reported", r["api"]))
+    return out
+
+
+def for_tract(tract: dict, around: bool = True) -> dict:
+    """A tract's well bores (`wells_on`) and the dossier of each entity they report on, each entity once:
+    {"wells", "entities": {key: the tract's bores on it}, "without_an_entity": the tract's bores that report on none,
+    "dossiers", "unknown"}. A bore that reports on none is one neither the dump's completion table nor the Full
+    Wellbore file's filings put on a lease or gas well the production store holds. Nothing read here says why."""
+    wells = wells_on(tract)
+    entities: dict[str, list[str]] = {}
+    without: list[str] = []
+    for w in wells:
+        keys = oilproduction.entities_of([w["api"]])
+        for k in keys:
+            entities.setdefault(k, []).append(w["api"])
+        if not keys:
+            without.append(w["api"])
+    return {"wells": wells, "entities": dict(sorted(entities.items())), "without_an_entity": without,
+            "dossiers": for_wells([w["api"] for w in wells], around),
+            "unknown": ["the path of each lateral between its two points: no directional survey is read, so a "
+                        "horizontal listed by the straight line may not cross the tract, and one that does off the line "
+                        "is not listed",
+                        "whether a well bore here produces this tract's minerals: a surface location is not a lease, "
+                        "and the unit or lease that joins a tract to a well is in RRC's plats and the county's records, "
+                        "none read here",
+                        "which side of the boundary a point a few feet from it is on: RRC's positions and the polygon "
+                        "are taken as given, and no accuracy is read here for either",
+                        "a well bore whose surface location lies more than "
+                        f"{TRACT_REACH_MI:g} mi from the tract, whatever its bottom spot"]}
 
 
 def text(d: dict) -> list[str]:

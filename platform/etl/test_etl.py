@@ -35360,6 +35360,147 @@ check(_ok245 and {n: c["key"] for n, c in _pk245["cases"].items()} == {n: c["key
       f"build_dossier_cases.py again): the rule picks the same five from the pool of {_pk245['pool']:,} today, each "
       "case's totals are the store's, and each has a sound dossier")
 release_stores()
+# ---------------------------------------------------------------- from a tract to its dossiers (2026-11-11)
+print("\noil dossier: a row with nothing on record is a finding; and from a tract's polygon to the well bores that touch it")
+import oildossier as _ods259                                                 # noqa: E402
+import oilproduction as _opr259                                              # noqa: E402
+import oilwells as _owl259                                                   # noqa: E402
+import pointgrid as _pg259                                                   # noqa: E402
+
+# The lens's rows, sorted: a made-up part with a row that speaks, two that searched and found nothing, one whose
+# store is not built, and a thing the part does not hold.
+_pt259 = [{"facts": [
+    {"row": "disposal_wells", "reach": "within 5 mi of the centroid", "text": "3 disposal wells.", "stores": {"data/a.json": "2026-11-01"}},
+    {"row": "brackish_band", "reach": "within 5 mi of the centroid", "text": None, "stores": {"data/b.json": "2026-10-02"},
+     "silence": "TWDB's BRACS database holds nothing within 5 mi"},
+    {"row": "orphan_wells", "reach": "within 1, 2 and 5 mi of the centroid, and the county", "text": None,
+     "stores": {"data/c.json": "2026-10-03"}, "silence": "no well on the Railroad Commission's orphan list within 5 mi"},
+    {"row": "salinity_trend", "reach": "within 3 mi of the centroid", "text": None, "stores": {"data/d.json": None},
+     "silence": "not yet held: d.json is not built"}], "not_held": ["pipeline capacity"]}]
+_wa259, _is259, _un259 = _ods259._rows(_pt259)
+_pm259 = _ods259._permits("O-00-000000", [], {"statements": _is259, "unknown": []}, [])
+_pq259 = _ods259._permits("O-00-000000", [], {"statements": [], "unknown": []}, [])
+check([x["says"] for x in _wa259] == ["within 5 mi of the centroid: 3 disposal wells.",
+                                      "within 5 mi of the centroid: nothing on record. TWDB's BRACS database holds nothing within 5 mi."]
+      and [(x["basis"], x["stores"], x["detail"]) for x in _wa259[1:]]
+      == [("context", {"data/b.json": "2026-10-02"}, {"row": "brackish_band", "nothing_on_record": True})]
+      and "nothing_on_record" not in _wa259[0]["detail"]
+      and [x["detail"] for x in _is259] == [{"row": "orphan_wells", "nothing_on_record": True}]
+      and _is259[0]["says"].endswith("nothing on record. No well on the Railroad Commission's orphan list within 5 mi.")
+      and _un259 == ["salinity trend: not yet held: d.json is not built", "pipeline capacity"]
+      and _ods259._absent(_wa259) == [_ods259.ABSENCE] and _ods259._absent(_wa259[:1]) == []
+      and _pm259["unknown"][-1] == _ods259.ABSENCE and _ods259.ABSENCE not in _pq259["unknown"]
+      and "not a finding that nothing is there" in _ods259.ABSENCE,
+      "  a row around the wells that searched and found nothing is a statement, labelled context, that says nothing is "
+      "on record and what was searched, with the stores searched; a row whose store is not built is not known; and a "
+      "section holding such a statement lists what an absence in a store leaves open")
+
+# A tract of 1,000 ft square and made-up bores for every branch, in feet east and north of its middle.
+_la259, _lo259 = 32.0, -102.0
+_ke259, _kn259 = (k / 0.3048 for k in _pg259.local_m_per_deg(_la259))
+
+
+def _at259(e_ft, n_ft):
+    return _la259 + n_ft / _kn259, _lo259 + e_ft / _ke259
+
+
+def _sq259(lat, lon, half_ft):
+    ke, kn = (k / 0.3048 for k in _pg259.local_m_per_deg(lat))
+    dy, dx = half_ft / kn, half_ft / ke
+    return {"type": "Polygon", "coordinates": [[[lon - dx, lat - dy], [lon + dx, lat - dy], [lon + dx, lat + dy],
+                                                [lon - dx, lat + dy], [lon - dx, lat - dy]]]}
+
+
+def _w259(api, s, b=None, hz=False, placed=None):
+    w = {"api": api, "lat": _at259(*s)[0], "lon": _at259(*s)[1], "horizontal": hz}
+    if b is not None:
+        w["blat"], w["blon"] = _at259(*b)
+    if placed:
+        w["placed"] = placed
+    return w
+
+
+_mk259 = [_w259("99900001", (0, 0)),                                          # a vertical in the tract, no bottom spot
+          _w259("99900002", (-2000, 100), (0, 100), hz=True),                 # a bottom spot in it, the surface outside
+          _w259("99900003", (-3000, 0), (3000, 0), hz=True),                  # a line straight across
+          _w259("99900004", (-3000, 600), (3000, 600), hz=True),              # a line 100 ft north of it
+          _w259("99900005", (-3000, 0), (3000, 0)),                           # the same line, not a horizontal
+          _w259("99900006", (100, 100), (100, 100), placed="bottom spot"),    # no surface location on RRC's file
+          _w259("99900007", (200, 200), (4000, 200), hz=True),                # the surface in it, the bottom spot outside
+          _w259("99900008", (-3000, 0), hz=True),                             # a horizontal with no bottom spot
+          _w259("99900009", (-100, -100), (100, -100), hz=True)]              # both points in it
+_real259 = _owl259.within
+_owl259.within = lambda lat, lon, radius_m=0.0: [(0.0, w) for w in _mk259]
+try:
+    _mo259 = _ods259.wells_on(_sq259(_la259, _lo259, 500))
+    _mt259 = _ods259.for_tract(_sq259(_la259, _lo259, 500), around=False)
+    _mf259 = _ods259.wells_on({"type": "Feature", "properties": {}, "geometry": _sq259(_la259, _lo259, 500)})
+    _me259x = _ods259.wells_on({"type": "Polygon", "coordinates": []})
+finally:
+    _owl259.within = _real259
+_mb259 = {x["api"]: x for x in _mo259}
+check([x["api"] for x in _mo259] == ["99900001", "99900002", "99900006", "99900007", "99900009", "99900003"]
+      and [(_mb259[a]["surface_in"], _mb259[a]["bottom_in"], _mb259[a]["line_crosses"], _mb259[a]["basis"]) for a in
+           ("99900001", "99900002", "99900006", "99900007", "99900009", "99900003")]
+      == [(True, None, None, "reported"), (False, True, None, "reported"), (None, True, None, "reported"),
+          (True, False, None, "reported"), (True, True, None, "reported"), (False, False, True, "estimate")]
+      and (_mb259["99900001"]["surface_edge_ft"], _mb259["99900002"]["surface_edge_ft"], _mb259["99900002"]["bottom_edge_ft"])
+      == (500, 1500, 400)
+      and (_mb259["99900003"]["surface_edge_ft"], _mb259["99900003"]["bottom_edge_ft"], _mb259["99900003"]["line_inside_ft"])
+      == (2500, 2500, 1000)
+      and _mb259["99900006"]["surface_edge_ft"] is None and "no surface location" in _mb259["99900006"]["relation"]
+      and _mb259["99900009"]["relation"] == "its surface location and its bottom spot lie in the tract"
+      and "straight line" in _mb259["99900003"]["relation"] and all(x["line_inside_ft"] is None for x in _mo259[:5])
+      and _mt259["dossiers"] == [] and _mt259["entities"] == {} and _mt259["without_an_entity"] == [x["api"] for x in _mo259]
+      and len(_mt259["unknown"]) == 4 and _mf259 == _mo259 and _me259x == [],
+      "  on made-up bores round a 1,000 ft square: a bore is listed by its surface location, by its bottom spot (one "
+      "with no surface location on RRC's file said so), or, a horizontal with both points outside, by the straight "
+      "line between them, an estimate; a line 100 ft clear, the same line on a bore that is not a horizontal and a "
+      "horizontal with no bottom spot are not; each point's distance to the boundary and the line's length inside are "
+      "to the foot; bores that report on no entity are named, with no dossier made up for them; a Feature is read as "
+      "its geometry, and an empty shape touches nothing")
+
+# The stores as built: a vertical well bore and a horizontal of Martin County, and a square with no bore in reach.
+_ws259 = sorted(_owl259.county("317"), key=lambda w: w["api"])
+_v259 = next((w for w in _ws259 if not w.get("horizontal") and not w.get("placed") and _opr259.entities_of([w["api"]])), None)
+_h259 = next((w for w in _ws259 if w.get("horizontal") and w.get("blat") is not None and (w.get("displacement_ft") or 0) >= 5000
+              and _opr259.entities_of([w["api"]])), None)
+_ft259 = _ods259.for_tract(_sq259(_v259["lat"], _v259["lon"], 100), around=False) if _v259 else {}
+_on259 = _ft259.get("wells") or []
+_me259 = next((x for x in _on259 if _v259 and x["api"] == _v259["api"]), None)
+_ls259 = [x["api"] for x in _on259]
+check(_me259 is not None and _me259["surface_in"] is True and _me259["basis"] == "reported" and _me259["surface_edge_ft"] == 100
+      and all(x["surface_in"] or x["bottom_in"] or x["line_crosses"] for x in _on259)
+      and [d["key"] for d in _ft259["dossiers"]] == sorted(_opr259.entities_of(_ls259)) == list(_ft259["entities"])
+      and set(_opr259.entities_of([_v259["api"]])) <= set(_ft259["entities"])
+      and all(set(v) <= set(_ls259) and set(v) <= set((_opr259.entity(k) or {}).get("wells") or []) for k, v in _ft259["entities"].items())
+      and sorted({a for v in _ft259["entities"].values() for a in v} | set(_ft259["without_an_entity"])) == sorted(_ls259)
+      and not ({a for v in _ft259["entities"].values() for a in v} & set(_ft259["without_an_entity"])),
+      f"  a 200 ft square on a vertical well bore's surface location (API {_v259['api'] if _v259 else None}): the bore is "
+      f"listed by that point, as reported, 100 ft from the boundary; the tract's {len(_on259)} bore"
+      f"{'s give' if len(_on259) != 1 else ' gives'} {len(_ft259.get('dossiers', []))} dossier"
+      f"{'s' if len(_ft259.get('dossiers', [])) != 1 else ''}, one for each entity they report on and none twice; and "
+      "every bore listed is on an entity named or among those on none")
+_mid259 = ((_h259["lat"] + _h259["blat"]) / 2, (_h259["lon"] + _h259["blon"]) / 2) if _h259 else None
+_cr259 = _ods259.wells_on(_sq259(_mid259[0], _mid259[1], 100)) if _mid259 else []
+_hm259 = next((x for x in _cr259 if _h259 and x["api"] == _h259["api"]), None)
+_sb259 = (_hm259["surface_edge_ft"] + _hm259["bottom_edge_ft"]) if _hm259 else 0
+_dd259 = (_h259 or {}).get("displacement_ft", 0)
+_tl259 = 0.005 * _dd259 + 5
+check(_hm259 is not None and (_hm259["surface_in"], _hm259["bottom_in"], _hm259["line_crosses"]) == (False, False, True)
+      and _hm259["basis"] == "estimate" and "straight line" in _hm259["relation"] and 200 <= _hm259["line_inside_ft"] <= 283
+      and _dd259 - 283 - _tl259 <= _sb259 <= _dd259 - 200 + _tl259
+      and all(x["basis"] == ("reported" if (x["surface_in"] or x["bottom_in"]) else "estimate") for x in _cr259),
+      f"  a 200 ft square midway along a horizontal (API {_h259['api'] if _h259 else None}): the bore is listed by the "
+      f"straight line between its points, an estimate and labelled one, {(_hm259 or {}).get('line_inside_ft')} ft of it "
+      f"inside; and its two points' distances to the square come to {_sb259:,} ft, the wells store's {_dd259:,} ft "
+      "between them less the square's own 200 to 283 ft, to within half a percent (the store's figure is on a sphere, "
+      "this one on the ellipsoid)")
+_no259 = _ods259.for_tract(_sq259(29.25, -103.25, 100), around=False)
+check(_ods259.wells_on(_sq259(29.25, -103.25, 100)) == [] and _no259["dossiers"] == [] and _no259["wells"] == []
+      and _no259["entities"] == {} and _no259["without_an_entity"] == [],
+      "  a square in the Chisos Mountains, with no well bore within reach, lists none and has no dossier")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

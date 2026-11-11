@@ -3980,6 +3980,19 @@ record cites by hash is on `main`.
   Ethan set as the bar for the Martin County proof of concept are on `main`. The push that merged it ran the full job
   on `main`, run 3368 (id 42952149205), which passed every suite and the type check over every module (03:20 to 03:40
   UTC), its ETL suite in eight and a quarter minutes (03:22 to 03:30 UTC).
+- *2026-11-11, #113:* Santa Rita's creating act of 1989, read by hand from its bill file, with #112's CI record,
+  `d3e5aac6` to `fd698f6c`. `checks.sh` passed in full on `fd698f6c`, 20 minutes. Its smoke job, tests run 3369 (id
+  42959159210), passed every step from 04:25 to 04:31 UTC. #113 merged with a merge commit, `e676760e`, at 04:33 UTC,
+  and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3370 (id
+  42960042457), which passed every suite and the type check over every module (04:33 to 04:50 UTC), its ETL suite in
+  just under seven minutes (04:35 to 04:42 UTC).
+- *2026-11-11, #114:* a reporting entity's dossier under the roadmap's ten questions, and Martin County's five cases
+  held to RRC's rows a second time, with nothing else in it, `01adb754`. `checks.sh` passed in full on `01adb754`, 24
+  minutes. Its smoke job, tests run 3371 (id 42964515643), passed every step from 05:15 to 05:20 UTC. #114 merged with
+  a merge commit, `b00e0c44`, at 05:21 UTC, and the session's branch restarted from it. With it the first piece of the
+  Martin County proof of concept is on `main`. The push that merged it ran the full job on `main`, run 3372 (id
+  42965185687), which passed every suite and the type check over every module (05:21 to 05:39 UTC), its ETL suite in
+  just over seven and a half minutes (05:22 to 05:30 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

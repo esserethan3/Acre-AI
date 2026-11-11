@@ -3,13 +3,17 @@ render time from data/oil/wells/ (oilwells.py) and data/oil/design_read.json (bu
 
 The offsets are the horizontals within 3 mi of the centroid on their own lease (production basis "well"), with a
 lateral, a FracFocus design whose job ended no more than six months before the well's first producing month (and no
-later than the month after it), and twelve months of production since 2016. The line says how many; their lateral length,
+later than the month after it), and twelve months of production since 2016, all twelve filed and at least nine of
+them with production (the read's first-year rule: the wells it set aside are listed in it by API number, and the line
+drops them and says how many). The line says how many; their lateral length,
 proppant per foot and base water per foot (median and range); their first twelve months' output per 1,000 ft of lateral
 (median and range); where they landed, by the formation tops filed for each and around it (landing_of); how the best
 quarter of them by that output was completed, and where it landed, against the rest; and, where the
 statewide model finds that design explains output beyond place, depth, vintage, parent/child status and the formation a
-well landed in, how the play's output answers proppant and fluid per foot inside the range its own wells used, with the
-model's cross-validated skill: the curves of the play's wells in one formation where more than half of the offsets
+well landed in, how the play's output answers proppant and fluid per foot inside the range its own wells used, each
+change with the band it kept over the read's refits on resampled blocks (no response is said where that band holds
+zero), with the model's cross-validated skill and its range over the folds: the curves of the play's wells in one
+formation where more than half of the offsets
 landed in it and the read holds them (by_landing, 300 wells or more), else the play's; each play's median output for
 each formation its offsets landed in; and the water the offsets made on their latest tests (water_on_test), an oil
 well's barrels a barrel of oil and a gas well's a million cubic feet, beside the play's in a well's first two years
@@ -41,6 +45,7 @@ RADIUS_MI = 3.0
 FIRST_MIN = "2016-01"
 MIN_OFFSETS = 4
 MIN_LANDING_WELLS = 30       # a play's median by landing formation is said from this many of its wells
+FIRST_YEAR_MIN_PRODUCING = 9  # a first year is read where all twelve months are filed and this many made production
 PLATEAU_NOTE = 0.9
 
 
@@ -83,6 +88,32 @@ def first_year_boe_per_kft(w: dict) -> float | None:
     """A well's first twelve months in barrels of oil equivalent (gas at 6 mcf to the barrel) per 1,000 ft of lateral,
     where its first year is reported for the well alone and a lateral length is on file; None otherwise."""
     return _boe_per_kft(w)
+
+
+def first_year_months(series: list, first: str) -> tuple[int, int] | None:
+    """(months filed, months with production) among the twelve months from `first`, for one entity's months as
+    oilproduction.series gives them (oldest first); None where the entity's own first producing month is not `first`.
+    A month not filed is not a zero, so a year holding one is not a year's total: the design read keeps a well only
+    where all twelve are filed and at least FIRST_YEAR_MIN_PRODUCING made production (build_oil_design.py)."""
+    def made(r: dict) -> float:
+        return sum(r.get(s) or 0 for s in ("oil", "gas", "cnd", "csg"))
+    filed_rows = {r["month"]: r for r in series if r.get("state") == "filed"}
+    if next((r["month"] for r in series if r.get("state") == "filed" and made(r) > 0), None) != first:
+        return None
+    filed = producing = 0
+    y, mo = int(first[:4]), int(first[5:7])
+    for _i in range(12):
+        r = filed_rows.get(f"{y:04d}-{mo:02d}")
+        if r is not None:
+            filed += 1
+            producing += made(r) > 0
+        y, mo = y + (mo == 12), mo % 12 + 1
+    return filed, producing
+
+
+def set_aside(dr: dict) -> frozenset:
+    """The wells the read's first-year rule set aside (API numbers): a parcel's offsets leave them out as the model did."""
+    return frozenset(((dr.get("meta") or {}).get("first_year") or {}).get("set_aside_apis") or ())
 
 
 def _bounds(cfg: dict) -> tuple:
@@ -287,19 +318,34 @@ def _rng(vals, fmt) -> str:
     return f"median {fmt(st.median(vals))} ({fmt(vals[0])}–{fmt(vals[-1])})"
 
 
+def _pct(v: float) -> str:
+    """A change in whole percent with its sign, and a plain 0% for one that rounds to nothing."""
+    return "0%" if round(v * 100) == 0 else f"{v:+.0%}"
+
+
 def _curve(var: str, c: dict, unit: str) -> str | None:
-    """How output per foot answers one design variable, said only inside the range the play's own wells used."""
+    """How output per foot answers one design variable, said only inside the range the play's own wells used: the
+    change across that range, with the band the change kept over the read's refits on resampled blocks. Where that
+    band holds zero the fits do not agree that output moves either way, and no response is said."""
     q = c.get("observed_p10_p50_p90") or []
     if len(q) != 3:
         return None
-    inside = [(g, v) for g, v in zip(c.get("grid") or [], c.get("change_vs_lowest") or []) if q[0] <= g <= q[2]]
-    if len(inside) < 2:
-        return None
-    (g0, v0), (g1, v1) = inside[0], inside[-1]
-    pct = (1 + v1) / (1 + v0) - 1
-    step = f"output per foot {pct:+.0%} from {g0:,} to {g1:,} {unit}"
+    ir = c.get("inside_range")
+    if ir:                              # the change across the wells' own range, the range the sentence has just named
+        pct, (lo, hi) = ir["change"], ir["band"]
+        step = (f"output per foot {_pct(pct)} across it, {_pct(lo)} to {_pct(hi)} over {ir['resamples']} refits on "
+                f"resampled blocks")
+        unclear = abs(pct) < 0.03 or round(lo * 100) <= 0 <= round(hi * 100)   # as the band is said, in whole percent
+    else:                               # a read from before the resamples: one fit's curve, and no band to say
+        inside = [(g, v) for g, v in zip(c.get("grid") or [], c.get("change_vs_lowest") or []) if q[0] <= g <= q[2]]
+        if len(inside) < 2:
+            return None
+        (g0, v0), (g1, v1) = inside[0], inside[-1]
+        pct = (1 + v1) / (1 + v0) - 1
+        step = f"output per foot {_pct(pct)} from {g0:,} to {g1:,} {unit}"
+        unclear = abs(pct) < 0.03
     rng = f"the {q[0]:,.0f}–{q[2]:,.0f} {unit} its wells used"
-    if abs(pct) < 0.03:
+    if unclear:
         return f"no clear change in output with {var} across {rng} ({step})"
     if c.get("still_rising_at_p90"):
         return f"output still rises with {var} at the top of {rng} ({step})"
@@ -385,7 +431,12 @@ def clause(lat, lon) -> str | None:
     dr = read()
     first_max = ((dr.get("meta") or {}).get("first_months") or [None, None])[1]
     offs = offsets(lat, lon, first_max, (dr.get("meta") or {}).get("config"))
-    if not offs or len(offs) < MIN_OFFSETS:
+    if not offs:
+        return None
+    aside = set_aside(dr)
+    n_aside = sum(1 for _d, w, _b in offs if w.get("api") in aside)
+    offs = [o for o in offs if o[1].get("api") not in aside]
+    if len(offs) < MIN_OFFSETS:
         return None
     ws = [w for _d, w, _b in offs]
     out = [b for _d, _w, b in offs]
@@ -393,9 +444,12 @@ def clause(lat, lon) -> str | None:
     lands = offset_landings(lat, lon, offs)
     land_of = {id(w): x for w, x in zip(ws, lands)}
     w1 = _window((dr.get("meta") or {}).get("config") or {})[1]
+    fy = (dr.get("meta") or {}).get("first_year") or {}
+    year = ("" if not fy else f", all twelve filed and at least {fy.get('min_producing_months', FIRST_YEAR_MIN_PRODUCING)} "
+            "of them with production" + ("" if not n_aside else f"; {n_aside} more set aside by that test"))
     head = (f"offset completions (the {n} horizontals within {RADIUS_MI:g} mi on their own lease with a FracFocus design "
             f"in the model's ranges, first producing within {w1} months of that job, and twelve months of production "
-            f"since {FIRST_MIN[:4]}): lateral "
+            f"since {FIRST_MIN[:4]}{year}): lateral "
             f"{_rng([w['lateral_ft'] for w in ws], lambda v: f'{v:,.0f} ft')}, proppant "
             f"{_rng([w['proppant_lb_per_ft'] for w in ws], lambda v: f'{v:,.0f} lb/ft')}, base water "
             f"{_rng([w['fluid_bbl_per_ft'] for w in ws], lambda v: f'{v:,.0f} bbl/ft')}; first 12 months "
@@ -422,9 +476,12 @@ def clause(lat, lon) -> str | None:
     src = by or pr                     # the curves of the formation most offsets landed in, where the read has them
     if dr and dr.get("design_adds_skill") and src.get("prop_ft"):
         curves = [c for c in (_curve("proppant", src["prop_ft"], "lb/ft"), _curve("water", src.get("fluid_ft") or {}, "bbl/ft")) if c]
+        fr = [f["r2_context_design"] for f in dr.get("folds") or [] if f.get("r2_context_design") is not None]
         skill = (f"the statewide model explains {cv['r2_context_design'][0]:.0%} of the variation in output per foot "
                  f"with design and {cv['r2_context'][0]:.0%} without it, on wells it was not fit to (25 km blocks, "
-                 f"{dr['meta']['config']['folds']} folds)") if cv.get("r2_context_design") else ""
+                 f"{dr['meta']['config']['folds']} folds"
+                 + (f", {min(fr):.0%} to {max(fr):.0%} with design from fold to fold" if fr else "")
+                 + ")") if cv.get("r2_context_design") else ""
         who = (f"the {play} play's {by['n']:,} {_wells_in(lead)}" if by and lead else f"the {play} play's {pr['n']:,} such wells")
         if curves:
             parts.append(f"across {who}, " + "; ".join(curves) + (f" — {skill}" if skill else ""))

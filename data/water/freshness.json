@@ -4551,12 +4551,12 @@
    "version":"district-fee-requests-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
-   "basis":"not a source \u2014 rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed",
+   "basis":"not a source \u2014 rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_oil_design.py",
-   "bytes":29686,
+   "bytes":38931,
    "derived":true,
    "failures":{},
    "note":"",
@@ -4564,14 +4564,14 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-11-10",
-   "retrieved":"2026-11-10",
-   "source":"derived here from the wells store (data/oil/wells/) \u2014 a gradient-boosted model fit to its horizontals, with its held-out skill; nothing is fetched",
+   "refreshed":"2026-11-11",
+   "retrieved":"2026-11-11",
+   "source":"derived here from the wells store (data/oil/wells/) and the production store (data/oil/production/) \u2014 a gradient-boosted model fit to the horizontals whose first year is on file, with its held-out skill; nothing is fetched",
    "source_cadence":"",
    "status":"DERIVED",
    "store":"oil/design_read.json",
    "superseded_by":"",
-   "version":"design-read-3"
+   "version":"design-read-4"
   },
   {
    "age_days":2,

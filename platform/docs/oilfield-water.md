@@ -4011,6 +4011,13 @@ record cites by hash is on `main`.
   08:20 UTC. #117 merged with a merge commit, `f5504f2d`, at 08:20 UTC, and the session's branch restarted from it.
   The push that merged it ran the full job on `main`, run 3378 (id 42986230748), which passed every suite and the type
   check over every module (08:20 to 08:43 UTC), its ETL suite in ten and a half minutes (08:22 to 08:32 UTC).
+- *2026-11-11, #118:* the wells store rebuilt as `oil-wells-5`, a lease's wells counted from both records and a well
+  bore's own records kept, the dossier reading them, with #116's and #117's CI records, `c8b405f6` and `672bd488`.
+  `checks.sh` passed in full on `672bd488`, 28 minutes. Its smoke job, tests run 3379 (id 43011993964), passed every
+  step from 11:26 to 11:32 UTC. #118 merged with a merge commit, `3c6da2cd`, at 11:36 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3380 (id 43013336187), which passed every
+  suite and the type check over every module (11:36 to 11:57 UTC), its ETL suite in just under ten minutes (11:38 to
+  11:48 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5128,23 +5135,26 @@ casing, frac design and latest test. It says it is what each well's filings and 
 title, lease or royalty record, a reserve estimate or a forecast. It is silent where no well bore lies within 2 mi.
 
 **The design read** (`build_oil_design.py` → `data/oil/design_read.json`). A gradient-boosted model of the log of the
-first 12 months' BOE per 1,000 ft of lateral, fit to the 12,755 horizontals on their own lease that began producing
+first 12 months' BOE per 1,000 ft of lateral, fit to the 12,563 horizontals on their own lease that began producing
 from 2016-01 to 2025-09 with a FracFocus design inside its ranges (lateral 3,000 to 20,000 ft, proppant 100 to 6,000
 lb/ft, base water 3 to 200 bbl/ft) whose job ended no more than six months before the first producing month and no
-later than the month after it. Of the 13,198 wells otherwise in its ranges, 443 fall outside that window, and their
-first year is not that design's output: 17 produced before their job ended (a refrac on a producing well), 184 began
-producing 7 to 24 months after it and 242 more than two years after (a well moved to a new lease, or a recompletion;
-one in Martin County has a job of 2013 and its own lease's first month in 2022). Context: position, true vertical
-depth, vintage, parent/child class, spacing and the formation the well landed in (2026-11-10, below). Design: proppant
-and water per foot, lateral length, ceramic, resin-coated, slickwater, 100 mesh. Validated on 25 km blocks, five
-folds, with every training well within 2 km of a test well dropped: R² 0.401 ± 0.077 on context alone and 0.421 ±
-0.079 with design, a gain of 0.021 ± 0.005, positive in every fold, so the read finds that design explains output
-beyond place, depth, vintage, parent/child status and the formation a well landed in (before that formation was in the
-context: 0.390 ± 0.081, 0.429 ± 0.076 and 0.039 ± 0.006; before a lease named twice was counted once, on 12,738 wells:
-0.394 ± 0.084, 0.431 ± 0.076 and 0.037 ± 0.011, 2026-11-10 below).
-Before the window the gain read 0.065 ± 0.030 on lower skill all round (0.298 and 0.363): an early, lighter design
-set beside a later year's output had passed for design at work. Each play's response to proppant and to water per
-foot is computed with the model and said only inside the 10th to 90th percentile its own wells used.
+later than the month after it, and whose first twelve months are all on file with production in at least nine of them
+(2026-11-11, below). Of the 13,197 wells otherwise in its ranges, 191 are set aside by that last rule and 443 fall
+outside that window, and their first year is not that design's output: 17 produced before their job ended (a refrac on
+a producing well), 184 began producing 7 to 24 months after it and 242 more than two years after (a well moved to a
+new lease, or a recompletion; one in Martin County has a job of 2013 and its own lease's first month in 2022).
+Context: position, true vertical depth, vintage, parent/child class, spacing and the formation the well landed in
+(2026-11-10, below). Design: proppant and water per foot, lateral length, ceramic, resin-coated, slickwater, 100 mesh.
+Validated on 25 km blocks, five folds, with every training well within 2 km of a test well dropped: R² 0.512 ± 0.032
+on context alone and 0.533 ± 0.029 with design, a gain of 0.021 ± 0.006, positive in every fold, so the read finds
+that design explains output beyond place, depth, vintage, parent/child status and the formation a well landed in
+(before the first-year rule and the fit of fixed length of 2026-11-11, on 12,755 wells: 0.401 ± 0.077, 0.421 ± 0.079
+and 0.021 ± 0.005; before that formation was in the context: 0.390 ± 0.081, 0.429 ± 0.076 and 0.039 ± 0.006; before a
+lease named twice was counted once, on 12,738 wells: 0.394 ± 0.084, 0.431 ± 0.076 and 0.037 ± 0.011, 2026-11-10
+below). Before the window the gain read 0.065 ± 0.030 on lower skill all round (0.298 and 0.363): an early, lighter
+design set beside a later year's output had passed for design at work. Each play's response to proppant and to water
+per foot is the mean of 50 fits on resampled blocks, said across the 10th to 90th percentile its own wells used with
+the band it kept over those fits (2026-11-11, below).
 
 A test of 2026-11-09 asked whether the operator matters on top of that. It gave the model, for each of the 12,738
 wells, the operator that reported its lease's first producing month (read from the PDQ dump in memory, coded, and
@@ -5153,14 +5163,16 @@ against 0.429 without, a gain of −0.020 ± 0.028 (on the wells before the wind
 adds no skill on ground the model was not fit to, and no operator is in the model or any store.
 
 **The offset_design line** (`oildesign.py`): the horizontals within 3 mi on their own lease with a design inside the
-model's ranges, first producing within six months of that job, and twelve months of production since 2016 — how many,
-their lateral, proppant and base water per foot and first-year output per 1,000 ft (median and range), how the best
-quarter by that output (the top quarter to the nearest well) was completed against the rest, and the play's response
-to proppant and water with the model's held-out skill; where the offsets landed, the best quarter's landing beside its
-design, and the play's median output for each formation they landed in (2026-11-10, below). It says it is a pattern in
-what offset wells did and what came of it, not an engineering design or a forecast: the landing formation is named
-from filed tops, not the bench within it, and the rock beyond depth and place is not in it, nor is the operator. It
-is silent with fewer than four such wells.
+model's ranges, first producing within six months of that job, and twelve months of production since 2016, all twelve
+filed and at least nine of them with production (the wells the read's first-year rule set aside are left out, and the
+line says how many) — how many, their lateral, proppant and base water per foot and first-year output per 1,000 ft
+(median and range), how the best quarter by that output (the top quarter to the nearest well) was completed against
+the rest, and the play's response to proppant and water, each with the band it kept over the read's resamples, with
+the model's held-out skill and its range from fold to fold; where the offsets landed, the best quarter's landing
+beside its design, and the play's median output for each formation they landed in (2026-11-10, below). It says it is a
+pattern in what offset wells did and what came of it, not an engineering design or a forecast: the landing formation
+is named from filed tops, not the bench within it, and the rock beyond depth and place is not in it, nor is the
+operator. It is silent with fewer than four such wells.
 
 **The H-8 losses** (`build_h8_spills.py` → `data/water/h8_spills.json.gz`): RRC's yearly Form H-8 workbooks, 2009 to
 2026, 14,679 reports. Every sheet of a workbook is read, and a report is kept in its own year's workbook only: RRC's 2015
@@ -6691,13 +6703,14 @@ lease it was already on names that lease again; and the join summed a lease once
   water". The other responses at the golden parcels move by one to three points, their words as they were.
 - **Why 17 wells move it that far.** Two of the 17 made almost nothing in their first year on their lease: 21 and 196
   BOE per 1,000 ft of lateral against a median 22,882 (API 42-389-35359, four months of oil and then none; API
-  42-151-33237, four months and a new completion filed two years on). On the log scale the model fits, they sit 11
-  and 7 standard deviations below the mean, and held-out R² is the measure such a point moves most. They are not new in
+  42-151-33237, four months and a new completion filed two years on). On the log scale the model fits, they sit 11 and
+  7 standard deviations below the mean, and held-out R² is the measure such a point moves most. They are not new in
   kind: 46 of the 12,738 wells already made under 1,000 BOE per 1,000 ft in their first year, five of them under 100.
-  **Open:** whether a first year of almost nothing is a completion's output or something else (a well shut in, a
-  lease that barely reported), and whether the read should hold out such years. The production store now has each
-  lease's months to answer it from; until it is answered, the read is fit to every well its rules admit, and its
-  response wording can turn on a few of them.
+  **Open:** whether a first year of almost nothing is a completion's output or something else (a well shut in, a lease
+  that barely reported), and whether the read should hold out such years. The production store now has each lease's
+  months to answer it from; until it is answered, the read is fit to every well its rules admit, and its response
+  wording can turn on a few of them. Answered on 2026-11-11, below: the read keeps a well where its first twelve
+  months are all on file with production in at least nine of them.
 - **The golden rows.** 23 rows read a changed store: `oil_wells` and `offset_design` at the eight parcels and
   `frac_water_ahead` at seven. 19 are unchanged in words, every `oil_wells` row among them: no figure of a well named
   at a golden parcel was among the doubled. The four `offset_design` rows at Orla, Gardendale, Stanton and Reagan
@@ -6799,7 +6812,7 @@ bores in the same 269 county files and the same order, 149,998 of them horizonta
   draw, which a set one row smaller redraws, and the folds come from a grouping that can reassign its blocks when one
   block's count changes; so the read's figures move with the draw. **Open:** a fit that does not turn on such a split,
   blocks that keep their folds, and the curves' spread said beside them. Until then the `offset_design` line keeps the
-  read it had.
+  read it had. Done on 2026-11-11, below, where the cause is put more exactly.
 - **The golden rows.** 23 rows read the changed store, and 21 are unchanged in words. Two `oil_wells` rows change
   only in their lease's count of wells: Orla's nearest well (API 42-389-00102) is on a lease of 49 where 44, and
   Sandy Land's (API 42-501-33548) on a lease of 120 where 110. A reading apart from the builders, of the completion
@@ -6818,3 +6831,106 @@ bores in the same 269 county files and the same order, 149,998 of them horizonta
   that a plugging record details.
 - **What it does not touch.** The production store; every position, depth, casing string, perforation, formation
   top, frac design and test in the wells store; and the H-8 losses, which take only positions from it.
+
+## The design read, made to hold still (2026-11-11)
+
+When the wells store was rebuilt (above), one well left the design read's set and its figures moved further than one
+well can carry: one fold's held-out R² from 0.267 to 0.116, the Barnett's response to water from 0.379 to 0.254. The
+read was left as it was until the cause was found. It is found, in three parts, and under all three lay the question
+of 2026-11-10 about first years of almost nothing. The read is rebuilt as `design-read-4` over `oil-wells-5` and the
+production store of the same dump, and the `offset_design` line reads it.
+
+- **Why it moved.** Three things, each shown by refitting.
+  - *Early stopping, on in some fits and off in others.* scikit-learn 1.5.2's gradient boosting turns early stopping
+    on by itself above 10,000 rows, and then stops against a tenth of them held out by a seeded draw. Each fold
+    trained on about 10,000 wells (9,903 to 10,049), so two folds could stop early and three ran all 400 rounds, and
+    which did which could turn on one well. The note above said the fit stops early: that held for the fit to every
+    well and for two folds of five.
+  - *Folds dealt by size.* The folds came from a grouping that deals blocks out by their well counts. With the one
+    well back in its block, 172 of the 253 blocks fall in another fold, holding 1,821 of the wells, the two sets of
+    folds matched as well as their labels allow.
+  - *One fit's curve.* With both of those fixed, taking one well out still moved one fit's response by as much as 6.65
+    points (six wells tried, one at a time), because a tree's split can move with one well. The mean of 25 fits on
+    resampled blocks moved by 0.68 points at most (four wells tried).
+- **A first year on file as a year.** The production store has each entity's months, so the rule reads reports and not
+  output: a well is kept where the twelve months from its first producing month are all filed, with production in at
+  least nine of them. Of the 12,754 wells inside the read's window, 191 are set aside and 12,563 are read.
+  - 66 have a month of the twelve not filed, or outside the entity's reporting cycle. A month not filed is not a zero,
+    so the twelve are not a year's total. For 7 the missing month is one of the dump's last three, whose report had
+    not come in: a well that began in 2025-09 had an eleven-month first year under the old rule.
+  - 125 have all twelve filed and production in fewer than nine. At Orla three of the 39 offsets are so: API
+    42-389-35661 made production in December 2017 and January 2018, nothing from February to June, and came on in
+    July. Its first twelve months are seven months of production and not what came of its design.
+  - They are 1.5% of the wells and held 17% of the variance of the log output the model fits. Of the 48 wells that
+    made under 1,000 BOE per 1,000 ft, 35 are among them, all six under 100. The other 13 produced in nine to twelve
+    of the months and made little, and they stay: the rule never looks at output.
+  - Nine is a judgment, a quarter of the year shut in allowed. Held-out R² with design reads 0.532 under it, and
+    0.537, 0.543 and 0.556 if ten, eleven or all twelve months were required. The rule was not tightened to raise it.
+  - The read lists the wells set aside by API number. The line drops them from a parcel's offsets and says how many,
+    so it does not open the production store when it renders.
+- **Folds a block keeps.** A 25 km block's fold is (its column + 2 × its row) mod 5. It depends on where the block is
+  and on nothing else, so a block keeps its fold whichever wells join or leave, and the four blocks beside a block are
+  always in other folds. The folds hold 45 to 53 blocks and 2,333 to 2,856 wells.
+- **A fit of fixed length.** Early stopping is off and the fit runs 150 rounds. With it off the fit draws on no random
+  number: the same wells gave the same predictions under another seed and in another order, and two builds gave the
+  same file byte for byte. The length was read off the held-out R² with design by rounds: 0.445 at 25, 0.508 at 50,
+  0.529 at 100, 0.532 at 150, 0.534 from 200 to 300 and 0.532 at 400. The read keeps that table, and the build stops
+  if the length kept falls more than 0.01 below the best it checked.
+- **The skill, now.** R² 0.512 ± 0.032 on context alone and 0.533 ± 0.029 with design, a gain of 0.021 ± 0.006,
+  positive in every fold (0.010 to 0.026). With design the folds run 0.501 to 0.574, where they ran 0.282 to 0.489.
+  Most of the rise is the first-year rule: on the same folds and length the read with every well gives 0.454. The gain
+  from design is what it was.
+- **Curves with their band.** A curve is the mean of 50 fits, each on the wells reweighted block by block. A block's
+  weight in a resample is a Poisson(1) count read off a hash of its grid position and the resample's number, so
+  nothing is drawn and a block's weight never depends on which other wells are in the set. The change said is across
+  the range the play's wells used, from their 10th percentile to their 90th, each a well's own value. Beside it the
+  read keeps the 5th to 95th percentile of that change over the 50 fits, and the line says both.
+  - Where the band holds zero in the whole percent it is said in, the line says no clear change. That is 4 of the 24
+    curves: the response to proppant of the Barnett, of the Delaware Basin's Wolfcamp wells and of the Midland Basin's
+    Spraberry wells, and to water of the Haynesville or Bossier wells.
+  - What one fit said was sometimes well outside the band. The Eagle Ford's output per foot rises 17% (12% to 23%)
+    across the 1,326 to 3,033 lb/ft its wells used, where the read said 33% from 1,500 to 3,000. The Midland Basin's
+    Wolfcamp wells' rises 7% (2% to 12%) with proppant and 6% (3% to 10%) with water. The Haynesville's rises 58% with
+    proppant with a band of 31% to 97%, which says how little 640 wells settle.
+- **One well out, now.** Six wells were taken out one at a time, one from each of the Barnett, the Haynesville, the
+  Eagle Ford's Austin Chalk and the Midland Basin's Wolfcamp and two by their place in the list, and the 50 fits run
+  again each time: 144 changes said.
+  - In five of the six runs no change said moved by more than 0.8 points.
+  - The sixth took out API 42-067-30806, a Haynesville well of 278 lb/ft of proppant, the fifth lowest of the play's
+    640 in proppant and the ninth lowest in output. It moved the Haynesville's response to proppant by 2.6 points,
+    inside a band of 31% to 97%, and its response to water by 1.8, inside a band of 10% to 49%.
+  - That well is also the lowest in proppant of the 437 Haynesville or Bossier wells, so without it the low end of the
+    range they used is the next well's value, 2,357 lb/ft where 2,184, and the change said across that range moved by
+    5.5 points. A change is of the range it names, and a range's ends are wells' own values. Between the same two grid
+    values the most any response moved in any run was 2.53 points.
+  - 4 of the 144 sentences changed between a response and no clear change, each where the band's low end stood within
+    a point of zero, and each in a run that took out a well of another play: the Barnett's response to water in three
+    of the six runs, whose band starts at 0.6% and is said in whole percent, and the Haynesville or Bossier wells' in
+    one. One model is fit to every play, so any well moves every band a little.
+  - Under the read as it was, one Midland County well's leaving moved the Barnett's response to water by 12.5 points.
+- **The line.** A response reads "output still rises with proppant at the top of the 1,668–2,656 lb/ft its wells used
+  (output per foot +7% across it, +2% to +12% over 50 refits on resampled blocks)", the skill ends "(25 km blocks, 5
+  folds, 50% to 57% with design from fold to fold)", and the offsets are said as "twelve months of production since
+  2016, all twelve filed and at least 9 of them with production; 3 more set aside by that test".
+- **The golden rows.** The `offset_design` row changes in words at Orla, Gardendale, Stanton and the Reagan County
+  parcel, and is silent as before at the other four. Each was recomputed apart from the readers: the wells from the
+  store's county files with distances by pyproj, each well's twelve months decoded from the production store's own
+  files, the medians, ranges and best quarter from those, and the response and skill from the read's own fields. Every
+  phrase so recomputed is in its row. The play tables the rows quote are the earlier builder's rows less the wells set
+  aside, to the well. And 19 of the 191 wells set aside, Orla's three among them, were read month by month in RRC's
+  dump itself: each fails the rule there as it does in the store.
+- **Checked.** The ETL suite gives the rule made-up months (a month not filed, a month filed with nothing, a cycle
+  that ended, an entity that began earlier), holds a block's fold to its place and its four neighbours to other folds,
+  pins a block's weights in eight resamples, holds a curve's change and band to resamples worked by hand, and holds
+  the line's words for a band clear of zero, a band that holds it and a read from before the bands. On the stores as
+  built it reads all 191 wells again from the production store, where each fails the rule by the reason the read
+  counts, and holds the offsets the line counts at Orla and Stanton to the rule.
+- **Open.** The first-year rule is the design read's and the `offset_design` line's alone: the `oil_wells` line and
+  the dossier still say a well's first twelve months as the wells store sums them. The wells store's sums also take a
+  figure RRC holds for a month it flags as not filed (181 such months in the dump). The production store keeps such a
+  figure beside the month's flag, and its reader counts the month as not filed and never adds it: API 42-475-38235's
+  first twelve months read 1,764,720 mcf of gas in the wells store and 1,511,188 over the eleven months filed. Whether
+  nine months should be ten is a judgment, recorded above. A well far from its play in both design and output still
+  moves its play's curve by two or three points, and a loss such wells move less was not tried. A sentence whose band
+  ends within half a point of zero can change its words with any well.
+- **What it does not touch.** The wells store, the production store, and every line but `offset_design`.

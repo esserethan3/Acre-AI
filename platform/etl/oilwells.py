@@ -131,7 +131,15 @@ def production_phrase(w: dict) -> str | None:
         return None
     latest = (meta().get("production") or {}).get("latest_month")
     o, g, c, h = p.get("cum") or [0, 0, 0, 0]
-    basis = "the well's own" if p["basis"] == "well" else f"its lease's ({p['basis']}), not split among them"
+    # A record that sums more than one lease of several wells (production.leases) is those leases' total and is said
+    # as that: N in its "lease of N wells" is the largest lease's count, not the count behind the whole figure.
+    if p["basis"] == "well":
+        basis = "the well's own"
+    elif (p.get("leases") or 1) > 1:
+        basis = (f"the total of the {p['leases']} leases its filings name (the largest a {p['basis']}), not split "
+                 "among their wells")
+    else:
+        basis = f"its lease's ({p['basis']}), not split among them"
     start = (meta().get("production") or {}).get("first_month") or "1993-01"
     since = f"{p['first']} (where RRC's production data begins)" if p["first"] <= start else p["first"]
     parts = [f"{_n(o + c)} bbl of oil and condensate and {_n(g + h)} mcf of gas from {since} to {p['last']}, {basis}"]
@@ -145,9 +153,15 @@ def production_phrase(w: dict) -> str | None:
         parts.append(f"the last 12 months reported {_n(l12[0])} bbl and {_n(l12[1])} mcf")
     ll = p.get("later_lease")
     if ll:
-        s = f"since then it reports on a lease of {ll['wells']} wells, through {ll['last']}, the lease's not split among them"
+        if (ll.get("leases") or 1) > 1:
+            s = (f"since then it reports on {ll['leases']} leases of several wells (the largest of {ll['wells']}), "
+                 f"through {ll['last']}, the leases' not split among their wells")
+            whose = "the leases' last 12 months together"
+        else:
+            s = f"since then it reports on a lease of {ll['wells']} wells, through {ll['last']}, the lease's not split among them"
+            whose = "the lease's last 12 months"
         if sum(ll.get("last12") or [0, 0]):
-            s += f": the lease's last 12 months {_n(ll['last12'][0])} bbl and {_n(ll['last12'][1])} mcf"
+            s += f": {whose} {_n(ll['last12'][0])} bbl and {_n(ll['last12'][1])} mcf"
         parts.append(s)
     return "; ".join(parts)
 

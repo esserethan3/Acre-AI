@@ -94,8 +94,9 @@ is never filled in from a neighbour.
 - **2, the wells.** The well bores on file for it, by API number, from the production store's index, which joins
   the dump's completion table to the Full Wellbore file's filings; how many are horizontal, marked plugged or carry
   a shut-in date; any that also reported on another entity; any that carry RRC's allocation or production sharing
-  agreement flag; and each bore's dates in date order, by the rule below. The path of a bore and the unit behind a
-  horizontal are not known here.
+  agreement flag; for how many of them RRC's Full Wellbore file marks a directional survey as filed; and each bore's
+  dates in date order, by the rule below. The path of a bore and the unit behind a horizontal are not known here:
+  the mark says a survey is on file at RRC, and no survey is read.
 - **3, the production.** The months of its cycle in three states (filed with a volume, filed with nothing, not
   filed), its sums over the filed months, its last twelve months, the twelve months to its last filed month against
   the twelve before (by the rule below), any month flagged not filed that carries a figure, any closed month a later
@@ -113,8 +114,9 @@ is never filled in from a neighbour.
   it says nothing is on record and what was searched, and it opens to the stores searched and their dates. The
   section then lists what such an absence leaves open, the roadmap's limit being "No matching record is not a clean
   bill of health." A row whose store is not built yet was not searched, and is listed as not known.
-- **8, permits and obligations.** The shut-in dates and plug flags on its well bores, its operator's standing where
-  the P-5 status is not the active one, the operator number's financial assurance option, and the lens's rows on
+- **8, permits and obligations.** The shut-in dates on its well bores and, for each bore marked plugged, the dates
+  on its plugging record; its operator's standing where the P-5 status is not the active one; the operator number's
+  financial assurance option; and the lens's rows on
   drilling permits, inspection violations, loss reports, orphan wells and seismicity, a row with nothing on record
   said as in section 7 and with the same caution. Its own well bores' drilling permits stand before the rows around
   it: the permits RRC's Drilling Permit Master holds for each bore by API number, each with its permit number, its
@@ -123,7 +125,8 @@ is never filled in from a neighbour.
   the ten years to its file's date, so a lease drilled before then has none there; the sentence gives the window, and
   the bores with no permit in the store are listed as not known. A permit with no spud date that had not expired on
   the file's date is said apart. The sentence ends by saying that a permit is leave to drill, not a well drilled;
-  the roadmap's limit is "A permit is not a drilling commitment."
+  the roadmap's limit is "A permit is not a drilling commitment." After the permits come the bores' own records
+  from the Full Wellbore file, by the rule below.
 - **9, cash flow.** Its last twelve months' gross volumes, and EIA's Texas first purchase price for those months
   as a range. The price is never multiplied by the volume. The roadmap's limit is the reason: "Market benchmark
   price is not realized net price. Reported production is not profit." A cash-flow range needs the interest's
@@ -143,7 +146,9 @@ counts them out loud at each step, so a reader sees how few wells a like-for-lik
 than five are left, no comparison is made and the counts are given as the reason.
 
 The test of "the only well bore of its own entity" is made on the production store's index for both the well and
-its like, so a lease that another bore's filings also name is not taken for one well's own.
+its like, so a lease that another bore's filings also name is not taken for one well's own. Since 2026-11-11 the
+wells store counts a lease's wells the same way, and every well it gives production of its own is the only well
+bore of an entity in that index (`oilfield-water.md`).
 
 ## Three open questions, by rule
 
@@ -160,7 +165,8 @@ apply, in a fixed order.
 ## A well bore's dates, and one year against the one before
 
 Section 2 says each well bore's dates as its records give them, in date order: a drilling permit's issue and the
-spud date under it, from the permits store; the four dates the wells store keeps from RRC's Full Wellbore file; the
+spud date under it, from the permits store; the dates the wells store keeps from RRC's Full Wellbore file, which
+are its original completion, the three dates of each completion filing and the two of each plugging record; the
 end of its frac job as disclosed to FracFocus; its latest test; and its shut-in date. Each date opens to the store
 it came from. Four bores are said in full and the rest are in the statement's detail, and an entity of more than
 four says first the span of its bores' spud dates and completion dates. The roadmap's first module collects "status
@@ -172,15 +178,19 @@ changes; drilling, completion, recompletion and plugging events", and its limits
 - "Do not label a well “drilled but uncompleted” solely because no completion has yet been found." A bore with a
   spud date and no completion date is said to have none on file, and the sentence adds that this is not a finding
   that it is uncompleted.
-- The dates are each record's own and are not reconciled with one another. The wells store keeps the dates of a
-  bore's current completion filing, the latest with perforations, else the latest; where a bore has more than one
-  filing, the others' dates are not kept. Of the 114,889 well bores statewide with both a frac job's end date and a
-  drilling-completed date, 44,486 have the drilling-completed date the later of the two (35,076 of the 84,425
+- The dates are each record's own and are not reconciled with one another. A bore's current completion filing is
+  the latest with perforations, else the latest. Where a bore has more than one filing, the others' dates are said
+  too, each by its place among them ("completion filing 2 of 7"), and a date another filing shares with the current
+  one is said once. Of the 114,889 well bores statewide with both a frac job's end date and a drilling-completed
+  date on their current filing, 44,486 have the drilling-completed date the later of the two (35,076 of the 84,425
   horizontals among them), and 18,425 of 578,651 have it later than the completion date on the same filing. A bore
   whose dates run so says it in words, and no date is moved or dropped.
+- A plugging is two dates, the day the W-3 reports the bore plugged and the day the W-3 reached RRC's district
+  office, and the first is said with the type of well at the time.
 
-Two things the stores do not hold are listed as not known: when a bore marked plugged was plugged, and the dates of
-a bore's other completion filings, a recompletion among them.
+Two things are listed as not known. What work each completion filing reports, a recompletion among them: the wells
+store keeps a filing's dates and not its kind. And, for a bore marked plugged with no date plugged on file, when it
+was plugged.
 
 Section 3 sets the twelve months to the entity's last filed month against the twelve before. The window ends at the
 last filed month and not at the store's latest, because reports reach RRC after the month they are of, and the
@@ -192,9 +202,39 @@ outage, a workover, a late report and, for an oil lease, a well put on the lease
 glossary gives the reason, a decline curve being "A model of how production changes over time. ACRE must
 distinguish natural decline from outages, reporting gaps and interventions." No model is fitted here.
 
-Of Martin County's 6,461 entities as the stores stood on 2026-11-11, 6,457 have a well bore with a date, 5,115 are
-compared year on year and 1,346 are not: 760 with fewer than twenty-four months to the last filed one, 371 with no
-filed month and 215 with a month not filed among the twenty-four.
+Of Martin County's 6,461 entities as the stores stood on 2026-11-11, every one has a well bore with a date (6,457
+before the wells store kept each filing's and each plugging's dates), 5,115 are compared year on year and 1,346 are
+not: 760 with fewer than twenty-four months to the last filed one, 371 with no filed month and 215 with a month not
+filed among the twenty-four. Another filing's date is said for 6,181 of the 14,751 bores dated, and a plugging date
+for 3,995.
+
+## A well bore's own records
+
+Section 8 says what RRC's Full Wellbore file holds on the entity's own well bores that bears on closing them, each
+as the file gives it and in the words of RRC's guide to the file. Four bores are spelled out in a sentence and the
+rest are in its detail. The roadmap's ninth module collects "inactive/plugged status; relevant casing/cement and
+integrity evidence", and its limit is "An inactive or orphan status does not itself determine a particular buyer's
+legal liability." No sentence here says what a record means for a buyer.
+
+- **Plugging.** A bore marked plugged is said with the date its W-3 reports, the date the W-3 reached RRC's
+  district office and the type of well at the time. A bore with a plugging record and no plugged mark is said
+  apart, with the words "Nothing read here says why."
+- **A Rule 14(b)(2) extension.** The record's status, the dates it was approved, was denied and is scheduled to
+  expire, its flags by the guide's names and its options. The sentence gives the guide's account of what the
+  record, a flag and an option are. Where the approval date is later than the scheduled expiry date the sentence
+  says so and leaves both as filed. Statewide 83,684 of the 106,120 records with both dates run that way, so an
+  expiry date in the past is not read here as a lapse.
+- **H-15.** The most current record, which the file gives first, with its status in the guide's own words in
+  quotation marks; and the latest record with a test date where that is another, with the test's date and kind
+  and the month the next is due.
+- **A permit number with nothing behind it.** For a bore the permits store holds no permit for, the drilling permit
+  numbers the Full Wellbore file lists, with the words that a number is all the file gives of it.
+
+Of Martin County's 6,461 entities, 1,932 have a bore marked plugged, and each of those sentences gives a plugging
+date; 51 have a bore with a plugging record and no plugged mark; 954 have an extension record (on 1,798 bores:
+1,714 approved, 81 denied, 3 expired; 84 with a flag); 865 have H-15 records (on 1,313 bores); and 2,958 have a
+bore whose permit number comes from the file alone (7,308 bores). The file marks a directional survey as filed for
+a bore of 3,339 entities, for every bore of 3,161 of them, and for no bore of 3,122.
 
 ## The codes' meanings
 
@@ -204,13 +244,39 @@ Each comes from RRC's own document, never from memory.
   "THIS DATA ITEM REFLECTS THE DATE THAT ALL WELLS IN A WELLBORE HAVE BEEN INACTIVE."
 - **Plugged.** The same guide, `WB-PLUG-FLAG`: "INDICATES WHETHER OR NOT WELL BORE HAS BEEN PLUGGED." Its plugging
   segment has `WB-DATE-WELL-BORE-PLUGGED`, "THE DATE REPORTED ON W-3 FORM BY OPERATOR.", and `WB-DATE-W3-FILED`,
-  "THE DATE STAMPED ON FORM WHEN IT IS RECEIVED IN THE RRC DISTRICT OFFICE." The wells store reads neither yet.
+  "THE DATE STAMPED ON FORM WHEN IT IS RECEIVED IN THE RRC DISTRICT OFFICE.", and `WB-PLUG-TYPE-WELL`, "THE TYPE
+  OF WELL AT TIME OF PLUGGING.": 'O' = OIL, 'G' = GAS, 'D' = DRY HOLE, 'S' = SERVICE. The wells store keeps all
+  three.
 - **A well bore's four dates.** The same guide. `WB-ORIG-COMPL-DATE`: "DATE REPORTED ON W-2 OR G-1 WHEN WELL WAS
   ORIGINALLY COMPLETED." And of a completion filing, `WB-DRL-COMPL-DATE`: "DATE THAT DRILLING WAS COMPLETED.";
   `WB-COMPL-DATE`: "DATE IN SHICH THE WELL WAS COMPLETED." (the guide's spelling); `WB-W2-G1-DATE`: "DATE FORM WAS
   RECEIVED BY DISTRICT OFFICE."
 - **Allocation and production sharing agreement.** The same guide: "'Y' = WELL IS AN ALLOCATION WELL", and of the
   other flag, "PERTAINS TO HORIZONTAL WELLS (PRODUCTION SHARING AGREEMENT)."
+- **Directional survey.** The same guide, `WB-DIR-SURVEY`: "INDICATES WHETHER OR NOT A DIRECTIONAL SURVEY HAS BEEN
+  FILED."
+- **Drilling permit number.** The same guide, `WB-PERMIT-NUMBER`: "IDENTIFYING NUMBER ASSIGNED TO PERMIT TO DRILL."
+- **Rule 14(b)(2) extension.** The same guide, of its segment: "THIS SEGMENT EXISTS ONLY WHEN A WELL IS SUBJECT TO
+  RULE 14B2 AND HAS AN EXTENSION ON FILE." Its status is "THE CURRENT STATUS OF THE 14B2 EXTENSION APPLIED FOR",
+  which the guide names approved (A), cancelled (C), denied (D) and expired (E). Of the approved date: "ONCE SET
+  IT REMAINS EVEN IF THE STATUS IS LATER CHANGED." Of the expiry date: "THE DATE THE WB14B2 EXTENSION IS SCHEDULED
+  TO EXPIRE." The guide's text for the denied date repeats the approved date's words, and the item's name,
+  `WB14B2-EXT-DENIED-DATE`, is what is relied on. Of the flags: "THESE DATA ITEMS ARE ONE BYTE VIOLATION CODES THAT
+  WOULD CAUSE AN 14B2 EXTENSION TO BE DENIED." The guide names each flag (`OPER-DELQ`, `H15-NOT-FILED` and the
+  rest) and describes none, and its letters for four of them differ between its layout and its text, so a flag is
+  read by its place in the record and said by the guide's name for that place. Of the options: "THIS GROUP OF DATA
+  ITEMS REFLECT THE OPTIONS, OF WHICH THE OPERATOR MUST MEET AT LEAST ONE TO FULFILL THE HB2259 REQUIREMENTS."; of
+  `BONDING`, for one, "A BOND WAS FILED FOR THIS WELL COVERING THE PLUGGING COST CALCULATION." An R in the place of
+  four of the options is named in the guide's layout as that option rejected (`WB14B2-HB2259-MIT-REJECTED`).
+- **H-15.** The same guide, `WB-H15-STATUS`: "This is a flag used to indicate the status of the 25+ year old
+  inactive wellbore relative to H-15 test requirements." Its statuses, as the guide prints them: A "H15 filed was
+  APPROVED", C "Wellbore status has changed and bore is now COMPLIANT", D "H15 is DELINQUENT", N "H15 was filed but
+  not APPROVED", P "H15 APPROVAL is PENDING", W "A W3A plugging extension was filed for the wellbore", U "UIC H5
+  Violation", E "H15 no test proj ext", X "Denied W1X application due to invalid H5 Test." `WB-H15-TEST-DATE`:
+  "Date the test on the wellbore was conducted." `WB-H15-TYPE-TEST-FLAG`: "F - Fluid Level Test", "M - Mechanical
+  Integrity Test". `WB-H15-NEXT-TEST-DUE-DATE`: "The date the next H-15 is due for the wellbore."
+  `WB-H15-STATUS-DATE`: "Date the current status of the H-15 was assigned." The file gives a bore's H-15 records
+  with the "most current segment in the first position encountered".
 - **P-5 status and financial assurance option.** The operators store's code tables (`oil-operators.md`).
 - **Disposition codes.** The dispositions store's table (`oil-dispositions.md`).
 
@@ -280,10 +346,14 @@ bores report on it, and a well bore's production is never added from the well.
 - Title. Nothing recorded is read into a dossier, and the county records work is a separate track.
 - The design read's floor for a first year of almost nothing is undecided, and the comparison here uses no floor.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
-  directional survey is read, and the roadmap's check on horizontal relations waits on one.
-- Whether a permit with no spud date belongs among the three open questions. The rule does not name it yet.
-- When a bore was plugged, and the dates of its other completion filings. Both are in the Full Wellbore file and
-  wait on the wells store's next rebuild.
+  directional survey is read, and the roadmap's check on horizontal relations waits on one. The Full Wellbore file
+  marks a survey as filed for 116,406 of the state's 149,998 horizontals; the survey itself is in no file read
+  here.
+- Whether a permit with no spud date belongs among the three open questions. The rule does not name it yet. Nor
+  does it name a denied extension, a delinquent H-15 or a plugging record with no plugged mark.
+- What a completion filing reports. The wells store keeps each filing's dates and not its kind, so a recompletion
+  is not told from a first completion.
+- The elevation the wells store now keeps is not said in a dossier yet.
 - A first-seen date for a filing. The production store logs a month a later dump changed, and nothing does the same
   for a well bore's filings.
 
@@ -318,3 +388,12 @@ made-up months: a fall as a percent, a year more than doubled as so many times a
 filed one set aside, and twenty-three months or a month not filed as no comparison. And it holds both to Martin
 County's five cases, where each year's sum is the store's own months, every bore dated is the entity's and every
 completion date is the wells store's.
+
+It holds a bore's own records to made-up bores: every completion filing by its place among them and each plugging
+in date order, a date shared with the current filing said once; a bore marked plugged with a date not listed as
+undated, and one with the mark alone listed; a plugging record with no plugged mark; an extension with its status,
+dates, flag and options, and an approval date later than its expiry said and left as filed; an H-15 with its most
+current record and its latest test, in the guide's words and with nothing said of what follows for a buyer; and the
+permit numbers the file lists for a bore the permits store holds none for. And it holds them to Martin County's
+five cases, where every record a dossier gives of a bore is the wells store's own and the survey, extension and
+H-15 sentences name exactly the bores that carry one.

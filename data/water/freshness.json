@@ -2453,7 +2453,7 @@
    "basis":"source states",
    "basis_note":"RRC's Data Sets Available for Download page, read 2026-11-09: Production Data Query Dump, 'Last Saturday each month'; Horizontal Drilling Permits, 'Monthly Available by the 3rd Monday'; Full Wellbore, 'Weekly Available by the Following Monday'. The store is dated by the oldest of its RRC files' downloads and listed dates",
    "builder":"python3 platform/bulk/build_oil_wells.py --fetch",
-   "bytes":26936,
+   "bytes":28852,
    "derived":false,
    "failures":{},
    "note":"Built by hand from a Claude Code session, as the protection depths are: --fetch downloads PDQ_DSV.zip (3.7 GB) and daf318 through the public links on the Data Sets page, and reads the Full Wellbore file that build_protection_depths.py --fetch downloads. The store is one file per API county code under data/oil/wells/, 91 MB in all, and this file is its record. Each file is gzipped with no name or time in its header, so a county whose wells did not change rewrites to the same bytes and git stores nothing new for it. No refresh workflow runs it, since no GitHub runner has been shown to reach that server.",
@@ -2461,14 +2461,14 @@
    "present":true,
    "published":"2026-10-15",
    "recheck_days":40,
-   "refreshed":"2026-11-10",
+   "refreshed":"2026-11-11",
    "retrieved":"2026-11-08",
    "source":"Railroad Commission of Texas, from its download server: the Full Wellbore file (dbf900), the Production Data Query dump (PDQ_DSV.zip) and the horizontal drilling permits (daf318); with FracFocus's disclosures (the FracFocusCSV.zip frac_activity reads) and the W-10/G-10 tests of well_tests.json.gz",
    "source_cadence":"monthly: the PDQ dump on the last Saturday of each month and the horizontal permits by the third Monday; the Full Wellbore file weekly",
    "status":"FRESH",
    "store":"oil/wells.meta.json",
    "superseded_by":"",
-   "version":"oil-wells-4"
+   "version":"oil-wells-5"
   },
   {
    "age_days":9,

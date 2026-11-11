@@ -5077,12 +5077,16 @@ the lens's disposal part.
 - RRC's Full Wellbore file (`dbf900`, of 2026-11-07): 1,214,063 well bores, 1,013,858 of them placed — at the file's own
   WBNEWLOC position, else at the bottom spot RRC's map gives (200,205 have neither and are counted, not kept). Each
   keeps its total depth, original and current completion dates, plug-back depth, perforations, casing strings and
-  liners as filed, and the formation tops its filings record.
+  liners as filed, and the formation tops its filings record. Since 2026-11-11 it also keeps each completion filing's
+  dates, its plugging records, the drilling permit numbers the file lists, its Rule 14(b)(2) extension, its H-15
+  reports, its elevation and whether a directional survey or an inclination report is on file (below).
 - RRC's Production Data Query dump (`PDQ_DSV.zip`, of 2026-10-27; 79,374,069 monthly rows, 1993-01 to 2026-08). A well
-  on a lease that holds it alone gets its own production (241,572 do); a well on a lease of several gets the lease's,
-  said so and never split (419,439). A well whose own lease stopped reporting and that reports since on a lease of
+  on a lease that holds it alone gets its own production (236,309 do); a well on a lease of several gets the lease's,
+  said so and never split (424,702). A well whose own lease stopped reporting and that reports since on a lease of
   several keeps its own record and the lease it reports on now beside it, so it reads as producing where it is. A
-  lease a well's filings name more than once is one lease, its months counted once (2026-11-10, below). Cum, the first
+  lease a well's filings name more than once is one lease, its months counted once (2026-11-10, below). A lease's
+  wells are counted from the dump's completion table and the Full Wellbore file's filings together, and a record that
+  sums more than one lease says so (2026-11-11, below; 241,572 and 419,439 before). Cum, the first
   6, 12 and 24 months, the last 12 months reported and the peak month are kept per lease. Texas reports no produced
   water monthly.
 - RRC's horizontal drilling permits (`daf318`, of 2026-10-15), for 140,601 wells. A well bore is horizontal on such a
@@ -6705,3 +6709,112 @@ lease it was already on names that lease again; and the join summed a lease once
   rows were re-recorded.
 - **What it does not touch.** The production store counted each entity once from its first build. The H-8 losses take
   only positions from the wells store, and the wells' depths, casing, tops, designs and tests are as they were.
+
+## A lease's wells from both records, and a well bore's own records (2026-11-11)
+
+The dossier (`oil-dossier.md`) asks whether a well is the only well bore of its entity, and asks it of the production
+store's index, which joins the dump's completion table to the Full Wellbore file's filings. The wells store counted a
+lease's wells from the completion table alone, and the two disagreed: 5,064 of the 241,572 well bores it gave
+production of their own were not the only bore of any entity in that index, 58 of them horizontals with a first year
+on file. The store is rebuilt as `oil-wells-5` from the same Full Wellbore file and dump: the same 1,214,063 well
+bores in the same 269 county files and the same order, 149,998 of them horizontal, every parent/child class as before.
+
+- **A lease's wells, from both records.** The dump's completion table puts a well on the lease it is on now. The Full
+  Wellbore file's completion filings name every lease a bore has reported on. `add_filed_wells` adds the second to the
+  first by the production store's own join (`build_oil_production.wellbore_links`: 1,033,355 links of a well bore to
+  an entity, on 520,449 entities), and 17,244 of the 324,547 leases and gas wells with production gain a well bore. A
+  lease another bore reported on is no longer one well's own, whatever the completion table says today.
+- **What moved.** The production record of 269,897 well bores changes, and nothing else the store already kept
+  changes on any bore.
+  - 216,806 on a lease of several keep their figures, and the lease's count of wells is larger.
+  - 5,263 that read as producing on their own are on a lease of several. For 4,537 the figures are as they were and
+    are now said to be the lease's: API 42-003-00782 in Andrews County read 39,824 bbl of oil and 58,666 mcf of
+    casinghead gas from 1993-01 to 2018-05 as the well's own, and they are its lease's, a lease of 4 well bores. For
+    726 the record had been one lease's and is now the total of the leases the bore's filings name (below). 303 lose
+    the rough water to date, which is made only for a well on a lease of its own.
+  - 4,466 keep a record of their own. 3,749 change only in the count of wells on the lease they report on now, and 717
+    no longer sum a lease that is not theirs alone; 153 of those carry it now as the lease they report on since.
+  - 43,362 change only in saying how many leases their record sums (below).
+
+  236,309 well bores now read as producing on their own and 424,702 on a lease of several.
+- **What the count is.** "Lease of N wells" counts the well bores either record ties to the lease, bores plugged long
+  ago among them. It is the production store's count of well bores on file and not a count of the wells producing
+  today, which no file read here gives.
+- **Held to the production store.** Every one of the 236,309 is the only well bore of an entity in the production
+  store's index, where 5,064 of the 241,572 were not. The other 199 that moved are each the only bore of an entity
+  that filed nothing but zeros, and their production is a lease's that another bore's filings also name. No volume is
+  missed by it: each of the 35,425 bores that is the only bore of an entity and not on a well basis has an own entity
+  that filed only zeros or nothing, and of the 22,865 bores on an entity with filed months and no production in the
+  store, a sample of 400 all sit on entities that filed only zeros.
+- **A record that sums more than one lease says so.** A bore whose filings name two or more leases of several has had
+  their total since the store's first version, and the `oil_wells` line said it as "its lease's (lease of N wells)", N
+  being the largest lease's count. 36,856 well bores are so (31,888 on two leases, 4,261 on three, 707 on four or
+  more). The record now says how many it sums (`leases`), and the line says of API 42-317-00209 in Martin County "the
+  total of the 2 leases its filings name (the largest a lease of 35 wells), not split among their wells". The figures
+  are as they were. 22,619 bores on a well basis sum two or more entities of their own, and that is still the well's
+  own. The lease a well reports on now is two or more leases for 1,411 bores, and is said so.
+- **A well bore's own records.** Eight more keys, each as the Full Wellbore file gives it, at the positions in RRC's
+  guide to the file (`wba091`, last updated May 20, 2019):
+  - `filings`: for the 290,436 bores with more than one completion filing (185,122 with two, 63,083 with three, 24,087
+    with four, 9,681 with five and 8,463 with six or more), each filing's form-received, completed and
+    drilling-completed dates, oldest first. The bore's own three dates are still its current filing's.
+  - `plugs`: for 463,381 bores, each plugging record's date plugged as its W-3 reports it, the date the W-3 reached
+    RRC's district office and the type of well at the time. Of 472,407 records, 252,464 are oil, 118,497 dry hole,
+    78,702 gas and 22,732 service. Of the 458,668 bores marked plugged, 458,667 have a plugging record and 458,085 a
+    date plugged; 4,714 bores have a plugging record and no plugged mark.
+  - `permits`: for 602,992 bores, the drilling permit numbers the file lists, of any year. The permits store keeps
+    ten years.
+  - `ext`: for 116,935 bores, the Rule 14(b)(2) extension record: its status (approved 90,409, denied 24,500, expired
+    73, none given 1,953), the dates it was approved, was denied and is scheduled to expire, the flags the guide says
+    would cause an extension to be denied (24,667 records carry one: `OPER-DELQ` 17,255, `H15-NOT-FILED` 11,975,
+    `W3X-VIOL` 3,296, `FIELD-OPS-HOLD` 2,957, `W3C-SURF-EQP-VIOL` 2,199, `H15-PROBLEM` 1,331, `MECH-INTEG-VIOL` 1,174,
+    `WELL-OTHER-VIOL` 908, `GOOD-FAITH-VIOL` 307 and five others under 20 each), and the HB 2259 options marked on
+    it (34,581 records: `BONDING` 20,021, `10PCT` 7,202, `AOP` 6,318, `H13-EOR` 1,115, `ESCROW` 157, `MIT` 50). The
+    guide's letters for four of the flags differ between its layout and its text, so a flag is read by its place in
+    the record. 83,684 of the 106,120 records with both dates have an approval date later than the scheduled expiry
+    date; the dates are kept as the file gives them.
+  - `h15`: for 219,352 bores, their H-15 reports: how many, the most current, which the file gives first, and the
+    latest with a test date where that is another (57,874). The most current status is "Wellbore status has changed
+    and bore is now COMPLIANT" on 150,322, "H15 filed was APPROVED" on 38,681, "H15 is DELINQUENT" on 14,137 and
+    blank on 12,911.
+  - `dir_survey` and `w12`: whether a directional survey (145,479 bores) or an inclination report (356,962) is on
+    file with any filing. 116,406 of the 149,998 horizontals carry the survey mark, 68,534 of the 70,988 whose current
+    completion is dated 2015 or later, and so do 29,073 bores that are not horizontal. The survey itself is in no
+    file read here.
+  - `elev`: for 568,805 bores, the elevation above mean sea level in feet from the latest filing that gives one, and
+    the point it was measured from (`GR` 214,794, `GL` 209,742, `KB` 56,839, `DF` 29,447, `RT` 1,079, none given
+    56,904).
+
+  The cementing company on a plugging record, the application, surety and bond numbers on a 14(b)(2) record and the
+  operator, lease and well numbers on an H-15 are never read. The county files are 115.2 MB where 93.1 MB.
+- **The dossier reads them** (`oil-dossier.md`): every completion filing and each plugging among a bore's dates, the
+  survey mark, the permit numbers of a bore older than the permits store, and a bore's plugging, extension and H-15
+  among what needs investigation.
+- **The design read is not refit.** `design_read.json` stays the read fit to `oil-wells-4`, and its meta says so. On
+  the rebuilt store one of its 12,755 wells leaves the set, API 42-329-46705, a Midland County Wolfcamp well of 2024
+  whose lease another bore's filings also name, and no other row of the set differs. A refit with that one well gone
+  moved the held-out R² on context alone from 0.401 ± 0.077 to 0.371 ± 0.134, one fold from 0.267 to 0.116, and moved
+  265 values of the plays' response curves, the Barnett's response to fluid per foot at the top of its range from
+  0.379 to 0.254. One well cannot carry that. The fit stops early against a tenth of its rows held out by a seeded
+  draw, which a set one row smaller redraws, and the folds come from a grouping that can reassign its blocks when one
+  block's count changes; so the read's figures move with the draw. **Open:** a fit that does not turn on such a split,
+  blocks that keep their folds, and the curves' spread said beside them. Until then the `offset_design` line keeps the
+  read it had.
+- **The golden rows.** 23 rows read the changed store, and 21 are unchanged in words. Two `oil_wells` rows change
+  only in their lease's count of wells: Orla's nearest well (API 42-389-00102) is on a lease of 49 where 44, and
+  Sandy Land's (API 42-501-33548) on a lease of 120 where 110. A reading apart from the builders, of the completion
+  table's first six columns and the Full Wellbore file's completion segments, gives 44 and 49 bores for the first
+  lease and 110 and 120 for the second; the five and the ten the filings add were plugged between 1974 and 1990. No
+  well named at a golden parcel sums more than one lease. The rows were re-recorded.
+- **Checked.** The ETL suite gives the reader made-up records of the file's own width, one for each segment read,
+  and holds each key to them, the fields never read among them; gives the builder a lease the completion table gives
+  one well and another bore's filings also name; holds a record of two leases of several to their total, the count
+  of leases and the line's words; and on the store as built holds each of Martin County's 3,430 well bores on a well
+  basis to being the only well bore of an entity in the production store's index.
+- **Open.** 958 of the 5,263 are on a lease whose every other bore is marked plugged, its latest date plugged before
+  the lease's first month on file. By the file's own dates those leases' months are that bore's alone, and neither
+  store says so yet: the rule would have to change in both at once. Among the file's segments not read are its
+  Senate Bill 126, drilling permit status and W-3C segments, its remarks, and the casing, perforations and plugs set
+  that a plugging record details.
+- **What it does not touch.** The production store; every position, depth, casing string, perforation, formation
+  top, frac design and test in the wells store; and the H-8 losses, which take only positions from it.

@@ -57,7 +57,6 @@ platform/bulk/fiber_bulk.py
 platform/bulk/fuels_bulk.py
 platform/bulk/geology_bulk.py
 platform/bulk/gwdb_bulk.py
-platform/bulk/import_district_permit_register.py
 platform/bulk/large_tracts.py
 platform/bulk/oil_counties.py
 platform/bulk/ordinance_probe.py

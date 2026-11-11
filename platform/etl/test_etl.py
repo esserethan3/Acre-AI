@@ -13545,18 +13545,35 @@ check(all(v not in _ijs for v in ("CITY OF FIXTURE", "FARMER", "ACME", "OP-0001"
 check(_ist["totals"]["permits"] == 3 and _ist["meta"]["rows_without_a_readable_volume"] == 1
       and abs(_ist["totals"]["permitted_af_per_year"] - 1360.5) < 1e-6,
       "  three permits with a readable volume are counted, the fourth is counted as unreadable, and the total is the sum")
-check(_ist["by_use"]["municipal"]["permits"] == 1 and _ist["by_use"]["irrigation"]["permitted_af_per_year"] == 80.0
-      and _ist["by_use"]["industrial"]["permits"] == 1 and _ist["uses_as_spelled_by_the_district"]["Mining"] == "industrial",
-      "  uses are folded to classes and the district's own spelling is kept beside the class")
-check(_ist["by_county"]["Comal"]["permits"] == 2 and _ist["by_status"]["Expired"] == 1
+def _inums(d):
+    """Every number in a store, wherever it sits."""
+    if isinstance(d, (dict, list)):
+        return set().union(*[_inums(v) for v in (d.values() if isinstance(d, dict) else d)]) if d else set()
+    return {float(d)} if isinstance(d, (int, float)) and not isinstance(d, bool) else set()
+check(_ist["by_use"]["municipal"] == {"rows": 1, "permits": 1} and _ist["by_use"]["irrigation"] == {"rows": 1, "permits": 1}
+      and _ist["by_use"]["industrial"] == {"rows": 2, "permits": 1} and _ist["uses_as_spelled_by_the_district"]["Mining"] == "industrial"
+      and _ist["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 1360.5},
+      "  uses are folded to classes and the district's own spelling is kept beside the class; a class of one permit states "
+      "no sum, and the three are stated once, together")
+check(_ist["by_county"]["Comal"] == {"rows": 2, "permits": 2} and _ist["by_status"]["Expired"] == {"rows": 1, "permits": 1}
+      and _ist["by_status"]["Pending"] == {"rows": 1, "permits": 0}
       and _ist["size_distribution_af"]["1000-5000"] == 1 and _ist["size_distribution_af"]["50-100"] == 1 and _ist["size_distribution_af"]["10-50"] == 1,
-      "  county, status and size bins are counted")
-check(_ist["totals"]["largest_permit_share"] == round(1250 / 1360.5, 4) and "single volume would name its holder" in _ist["totals"]["largest_permit_share_note"],
-      "  the largest permit is a share, never a volume, and the store says why")
+      "  county, status and size bins are counted, a row without a volume as a row and not as a permit")
+check("largest_permit_share" not in _ijs and "median_permit_af" not in _ijs and _ist["totals"]["median_permit_bin_af"] == "50-100"
+      and "one permit's volume" in _ist["totals"]["no_share_of_the_largest"] and not ({1250.0, 80.0, 30.5} & _inums(_ist)),
+      "  no permit's own volume is among the store's figures: the median is a size bin, and the largest permit has no share")
 check("what was PUMPED" in _ist["meta"]["what_is_not_here"], "  and the store says it holds nothing about actual production")
-_gal = _idp.build("Fixture GCD", _ihdr, [dict(_irows[0], **{"Permitted Amount (AF/yr)": "325,851,000"})], "2026-10-01", None, "r.csv", "0" * 64, "gal")
-check(abs(_gal["totals"]["permitted_af_per_year"] - 1000.0) < 1e-3 and _gal["meta"]["unit_as_received"] == "gal",
-      "  a register stated in gallons is converted to acre-feet and the unit as received is recorded")
+_ghdr = ["Permitted Gallons per Year" if _h == "Permitted Amount (AF/yr)" else _h for _h in _ihdr]
+_gal = _idp.build("Fixture GCD", _ghdr, [dict(zip(_ghdr, list(_r.values())[:6] + ["325,851,000", "Active"])) for _r in _irows[:3]],
+                  "2026-10-01", None, "r.csv", "0" * 64)
+check(abs(_gal["totals"]["permitted_af_per_year"] - 3000.0) < 1e-3 and _gal["meta"]["unit_as_received"] == "gal"
+      and _gal["meta"]["unit_from"] == "the volume column's header",
+      "  a register stated in gallons is converted to acre-feet by the unit its header states, though 'gallons' holds 'lon'")
+try:
+    _idp.build("Fixture GCD", _ihdr, _irows, "2026-10-01", None, "r.csv", "0" * 64, "gal")
+    check(False, "a unit the header contradicts is refused")
+except SystemExit:
+    check(True, "  and a unit the header contradicts is refused rather than applied")
 try:
     _idp.build("Fixture GCD", ["Permittee", "Use"], [{"Permittee": "X", "Use": "Municipal"}], "2026-10-01", None, "r.csv", "0" * 64, "af")
     check(False, "a register with no volume column is refused")
@@ -36850,6 +36867,289 @@ check(_n275 == {"GET": ("ConnectionError", 4), "POST": ("ConnectionError", 4)} a
       f"  the report viewer's session tries a refused connection four times in all, a GET and a POST alike ({_n275}), "
       "and retries nothing else: no status, and no request already sent; its certificate bundle is as it was")
 del _src275, _sh275, _bd275, _br275, _bg275
+release_stores()
+# ---------------------------------------------------------------- the register importer under a floor of three (2026-11-11)
+print("\nimport_district_permit_register: no figure gives one permit back, and the sheet is read as it comes")
+import csv as _csv274                                                        # noqa: E402
+import importlib as _il274                                                   # noqa: E402
+
+_ip274 = _il274.import_module("import_district_permit_register")
+
+
+def _nums274(d):
+    """Every number in a store, wherever it sits."""
+    if isinstance(d, dict):
+        return set().union(*[_nums274(v) for v in d.values()]) if d else set()
+    if isinstance(d, list):
+        return set().union(*[_nums274(v) for v in d]) if d else set()
+    return {float(d)} if isinstance(d, (int, float)) and not isinstance(d, bool) else set()
+
+
+def _sums274(d, path=""):
+    """(where, the group) for every group of a store that states a sum."""
+    out = []
+    if isinstance(d, dict):
+        if d.get("permitted_af_per_year") is not None and "permits" in d:
+            out.append((path, d))
+        for k, v in d.items():
+            out += _sums274(v, f"{path}/{k}")
+    return out
+
+
+def _reg274(rows, header=None, **kw):
+    header = header or ["Permittee", "Permit No.", "Use", "County", "Aquifer", "Permitted Amount (AF/yr)", "Status"]
+    return _ip274.build("Fixture GCD", header, [dict(zip(header, r)) for r in rows], "2026-11-11", "PIR-X", "r.csv", "0" * 64, **kw)
+
+
+def _refused274(fn):
+    try:
+        fn()
+    except SystemExit as e:
+        return str(e)
+    return None
+
+
+# nine permits: four irrigation, three municipal, one mining and one frac supply; one use and one aquifer carry a name
+_r274 = [["A FARM", "P-1", "Irrigation", "Comal", "Trinity", "110", "Active"],
+         ["B FARM", "P-2", "Irrigation", "Comal", "Trinity", "220", "Active"],
+         ["C FARM", "P-3", "Irrigation", "Comal", "Trinity", "330", "Active"],
+         ["J. FARMER", "P-4", "J. FARMER irrigation", "Comal", "Acme Ranch well 2", "440", "Active"],
+         ["CITY ONE", "P-5", "Municipal", "Comal", "Trinity", "1,000", "Active"],
+         ["CITY TWO", "P-6", "Municipal", "Comal", "Trinity", "2,000", "Active"],
+         ["CITY THREE", "P-7", "Municipal", "HAYS COUNTY", "Trinity", "3,000", "Active"],
+         ["ACME QUARRY", "P-8", "Mining", "Hays", "Edwards", "50", "Active"],
+         ["RIG CO", "P-9", "Frac Supply", "Hays", "Edwards", "25", "Active"]]
+_s274 = _reg274(_r274)
+_j274 = json.dumps(_s274)
+_t274 = _s274["totals"]
+check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-2"
+      and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
+      "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
+check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
+      and not ({110.0, 220.0, 330.0, 440.0, 1000.0, 2000.0, 3000.0, 50.0, 25.0} & _nums274(_s274)),
+      "  with no median volume, no largest permit's share, and no permit's own volume among its numbers")
+check(_s274["by_use"] == {"industrial": {"rows": 1, "permits": 1}, "irrigation": {"rows": 4, "permits": 4, "permitted_af_per_year": 1100.0},
+                          "municipal": {"rows": 3, "permits": 3}, "oil_and_gas": {"rows": 1, "permits": 1}}
+      and _s274["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 6075.0},
+      "  a class of one permit states no sum; two such classes hold two permits between them, so the smallest stated "
+      "class, municipal with three, states none either, and the three are stated once, together")
+check(_s274["by_county"] == {"Comal": {"rows": 6, "permits": 6, "permitted_af_per_year": 4100.0},
+                             "Hays": {"rows": 3, "permits": 3, "permitted_af_per_year": 3075.0}}
+      and "by_county" not in _s274["sums_not_stated_apart"],
+      "  two counties of three permits or more each state their sums, and HAYS COUNTY is Hays")
+check(_s274["by_aquifer"] == {"(not spelled here)": {"rows": 1, "permits": 1}, "Edwards": {"rows": 2, "permits": 2},
+                              "Trinity": {"rows": 6, "permits": 6, "permitted_af_per_year": 6660.0}}
+      and _s274["sums_not_stated_apart"]["by_aquifer"] == {"groups": 2, "permits": 3, "permitted_af_per_year": 515.0},
+      "  two small aquifer groups hold three permits between them, so the large one keeps its sum and theirs is stated together")
+check(all(g["permits"] >= 3 for _, g in _sums274(_s274)) and len(_sums274(_s274)) == 8,
+      f"  every sum the store states is over three permits or more ({sorted(p for p, _ in _sums274(_s274))})")
+check(_s274["uses_as_spelled_by_the_district"] == {"Frac Supply": "oil_and_gas", "Irrigation": "irrigation", "Mining": "industrial",
+                                                   "Municipal": "municipal"}
+      and _s274["meta"]["labels_not_spelled"] == {"use": {"labels": 1, "rows": 1}, "aquifer": {"labels": 1, "rows": 1}}
+      and not any(w in _j274 for w in ("FARMER", "Acme", "ACME", "Ranch", "CITY", "RIG CO", "P-4")),
+      "  a use or an aquifer with a name written into it is counted and not kept, the use still folded to its class; "
+      "and a use that names frac supply is its own class, apart from the rest of industry")
+check(_ip274.label("use", "Public Water Supply") == "Public Water Supply" and _ip274.label("use", "City of Fixture") == "(not spelled here)"
+      and _ip274.label("status", "Confidental") == "Confidental" and _ip274.label("status", "see file 12") == "(not spelled here)"
+      and _ip274.label("aquifer", "Edwards-Trinity Plateau") == "Edwards-Trinity Plateau" and _ip274.label("aquifer", "") == "unstated"
+      and _ip274.label("county", "DE WITT") == "DeWitt" and _ip274.label("county", "Atlantis") == "(not spelled here)"
+      and _ip274.label("use", "Zone 2 irrigation") == "(not spelled here)",
+      "  a label is kept as spelled only when every word of it is a class word for its field and it holds no digit; a county, one of the 254")
+
+# two permits: no sum at all
+_two274 = _reg274(_r274[:2])
+check(_two274["totals"]["permits"] == 2 and _two274["totals"]["permitted_af_per_year"] is None
+      and _two274["totals"]["why_no_sum"] == "fewer than three permits carry a volume" and not _sums274(_two274)
+      and not ({110.0, 220.0, 330.0} & _nums274(_two274)) and _two274["size_distribution_af"]["100-500"] == 2,
+      "a register of two permits states no sum anywhere, only its counts and size bins")
+
+# the columns: what is dropped, what is the volume, and in what unit
+_c274, _d274 = _ip274.map_columns(["Permit #", "Holder", "Gallons per Year", "Allocation (AF)", "Pump Capacity", "State",
+                                   "TCEQ Public Water Supply ID", "County Name", "Long", "Additional Information"])
+check(_d274 == ["Permit #", "Holder", "State", "TCEQ Public Water Supply ID", "Long"]
+      and _c274 == {"volume": "Allocation (AF)", "county": "County Name"},
+      f"a permit number written with a sign is dropped by name, as a state, an id and a longitude are; gallons, an allocation "
+      f"and a capacity are not, though they hold 'lon', 'location' and 'city'; and 'information' is no formation ({_c274})")
+check({h: _ip274.unit_of(h) for h in ("Permitted Amount (AF/yr)", "Amount  Approved Ac/Ft", "gallons", "Gal./1000",
+                                      "Million Gallons", "Approved GPM's", "Acres")}
+      == {"Permitted Amount (AF/yr)": "af", "Amount  Approved Ac/Ft": "af", "gallons": "gal", "Gal./1000": "kgal",
+          "Million Gallons": "mg", "Approved GPM's": "rate", "Acres": None},
+      "  a column's header states its unit: acre-feet, gallons, thousands of gallons, million gallons, or a rate")
+check([_ip274._num(v) for v in ("1,250", "30.5 af", "6/24/1993", "OP-0001", True, "", 12, "2-3", None)]
+      == [1250.0, 30.5, None, None, None, None, 12.0, None, None],
+      "  a volume is a number alone, a unit after it allowed: a date, a permit number and a range are not volumes")
+_u274 = _ip274.map_columns(["Holder", "Amount used (Metered)", "Amount  Approved Ac/Ft", "Approved GPM's"])[0]
+check(_u274 == {"used": "Amount used (Metered)", "volume": "Amount  Approved Ac/Ft"}
+      and "no permitted-volume column" in (_refused274(lambda: _reg274([["X", "5"]], ["Holder", "Amount used (Metered)"])) or ""),
+      "  a column of amounts used is never the permitted volume, nor is a rate; a sheet with a used column alone is refused")
+_g274 = ["Permittee", "Use", "Permitted Gallons per Year"]
+_gs274 = _reg274([["A", "Municipal", "325,851,000"], ["B", "Municipal", "325,851,000"], ["C", "Municipal", "325,851,000"]], _g274)
+check(_gs274["totals"]["permitted_af_per_year"] == 3000.0 and _gs274["meta"]["unit_as_received"] == "gal"
+      and _gs274["meta"]["unit_from"] == "the volume column's header" and _gs274["by_county"] is None and _gs274["by_aquifer"] is None,
+      "  a register in gallons is converted by its header's own unit, and a dimension the sheet has no column for is absent")
+check("states af and --unit says gal" in (_refused274(lambda: _reg274(_r274, unit="gal")) or "")
+      and "states no unit" in (_refused274(lambda: _reg274([["A", "1"]], ["Holder", "Volume"])) or "")
+      and _reg274([["A", "1"], ["B", "2"], ["C", "3"]], ["Holder", "Volume"], unit="af")["meta"]["unit_from"] == "--unit",
+      "  a --unit the header contradicts is refused, and a header that states no unit needs one")
+
+# the sheet's own total, by its formula: a title above the header, an empty row, and what the total adds
+_fh274 = ["name", "permit nos.", "gallons", "ac ft", "expires"]
+_fr274 = [["A", "1", 32585100, 100.0, "10/19/2030"], ["B", "2", 65170200, 200.0, "10/19/2030"], ["C", "3", 97755300, 300.0, "1/5/2031"],
+          ["D", "4", 130340400, 400.0, "1/5/2031"], ["E", "5", 162925500, 500.0, "1/5/2031"], [None, None, None, 0, None],
+          [None, None, 488776500, 1500.0, None]]
+_fsheet274 = {"row_numbers": [4, 5, 6, 7, 8, 9, 11], "formulas": {4: "=SUM(Table1[[#This Row],[gallons]]/325851)", 11: "=SUM(D4:D9)"},
+              "volume_letter": "D", "header_row": 3, "rows_above_the_header": 1}
+_f274 = _reg274(_fr274, _fh274, sheet=_fsheet274)
+check(_f274["meta"]["columns_read"] == {"volume": "ac ft", "term_end": "expires"} and _f274["meta"]["columns_dropped_by_name"] == ["name", "permit nos."]
+      and _f274["meta"]["second_volume_column"] == {"column": "gallons", "unit": "gal", "agrees_on": "5 of 5 permits with both"}
+      and _f274["meta"]["header_row"] == 3 and _f274["meta"]["rows_above_the_header"] == 1,
+      "a sheet with gallons and acre-feet side by side is read in acre-feet, and the gallons are held to it row by row")
+check(_f274["totals"]["rows"] == 5 and _f274["totals"]["permits"] == 5 and _f274["totals"]["permitted_af_per_year"] == 1500.0
+      and _f274["meta"]["rows_left_out_as_empty"] == 1 and _f274["meta"]["total_rows_kept_apart"] == 1
+      and _f274["sheet_total"] == {"adds": "5 of 5 permits with a volume", "told_by": "the cell's own formula", "other_total_rows_left": 0,
+                                   "carried": True, "permitted_af_per_year": 1500.0},
+      "  its own total, a cell that adds the rows above it, is kept apart from the permits with how many it adds; a row "
+      "with nothing but a computed zero is not a row; and a cell computed from its own row is a permit's")
+check(_f274["by_year_the_permit_ends"] == {"2030": {"rows": 2, "permits": 2}, "2031": {"rows": 3, "permits": 3}}
+      and _f274["sums_not_stated_apart"]["by_year_the_permit_ends"] == {"groups": 2, "permits": 5, "permitted_af_per_year": 1500.0},
+      "  the permits are counted by the year they end, under the same floor")
+_fp274 = _reg274(_fr274, _fh274, sheet=dict(_fsheet274, formulas={11: "=SUM(D4:D6)"}))
+check(_fp274["sheet_total"]["adds"] == "3 of 5 permits with a volume" and _fp274["sheet_total"]["carried"]
+      and "only_total_carried" in _fp274["sheet_total"] and _fp274["totals"]["permitted_af_per_year"] is None
+      and _fp274["totals"]["why_no_sum"] == "the sheet's own total leaves out one or two permits" and not _sums274(_fp274),
+      "  where its total leaves out two permits, only it is carried and no sum of our own: the difference would be theirs")
+_f8274 = _fr274[:5] + [["F", "6", None, 600.0, "1/5/2032"], ["G", "7", None, 700.0, "1/5/2032"], ["H", "8", None, 800.0, "1/5/2032"],
+                       [None, None, None, 1500.0, None]]
+_f8s274 = _reg274(_f8274, _fh274, sheet={"row_numbers": [4, 5, 6, 7, 8, 9, 10, 11, 13], "formulas": {13: "=SUM(D4:D8)"}, "volume_letter": "D"})
+check(_f8s274["sheet_total"]["adds"] == "5 of 8 permits with a volume" and _f8s274["sheet_total"]["permitted_af_per_year"] == 1500.0
+      and "only_total_carried" not in _f8s274["sheet_total"] and _f8s274["totals"]["permitted_af_per_year"] == 3600.0,
+      "  where it leaves out three, a SUM typed over a range that stops short, both are carried and the store says how many it adds")
+
+# a sheet with no formulas: the last row with a volume and nothing that names a permit
+_n274 = [["A", "1", None, 100.0, None], ["B", "2", None, 200.0, None], ["C", "3", None, 300.0, None], [None, None, None, 600.0, None]]
+_ns274 = _reg274(_n274, _fh274)
+check(_ns274["totals"]["permits"] == 3 and _ns274["totals"]["permitted_af_per_year"] == 600.0
+      and _ns274["sheet_total"]["adds"] == "3 of 3 permits with a volume"
+      and _ns274["sheet_total"]["told_by"] == "the sum of every permit's volume, which it equals",
+      "without formulas, the last row with a volume and nothing that names a permit is the sheet's total, told by what it equals")
+_nd274 = _reg274(_n274[:3] + [[None, None, None, 450.0, None]], _fh274)
+check(_nd274["totals"]["permits"] == 3 and _nd274["sheet_total"]["carried"] is False and _nd274["sheet_total"]["adds"] is None
+      and "permitted_af_per_year" not in _nd274["sheet_total"] and 450.0 not in _nums274(_nd274),
+      "  and where it is not the sum of every permit, what it leaves out cannot be told, so it is not carried")
+_nw274 = _reg274(_n274[:3] + [["TOTAL", None, None, 600.0, None]], _fh274)
+_nn274 = _reg274([["A", "1", "Irrigation", "300"], ["B", "2", "Irrigation", "200"], ["C", "3", "Irrigation", "100"]],
+                 ["Holder", "Permit No.", "Use", "Permitted AF"])
+_nt274 = _reg274([["A", "Total depth 300", "110"], ["B", "", "220"], ["C", "", "330"]], ["Holder", "Notes", "Permitted AF"])
+check(_nw274["totals"]["permits"] == 3 and _nw274["meta"]["total_rows_kept_apart"] == 1
+      and _nn274["totals"]["permits"] == 3 and _nn274["sheet_total"] is None
+      and _nt274["totals"]["permits"] == 3 and _nt274["sheet_total"] is None,
+      "  a row whose holder cell says only TOTAL is the sheet's total; a last permit smaller than one above it is a permit; "
+      "and a note that begins with 'total' beside a holder is a permit's")
+check("running sums" in (_refused274(lambda: _reg274(
+    [[f"H{i}", str(i), None, float(i), None] for i in range(1, 9)], _fh274,
+    sheet={"row_numbers": list(range(2, 10)), "formulas": {r: f"=SUM(D$1:D{r - 1})+C{r}" for r in range(4, 10)}, "volume_letter": "D"})) or ""),
+    "  a volume column of running sums is refused, not read as permits")
+
+# a used column beside the permitted one
+_uh274 = ["Permit #", "Amount  Approved Ac/Ft", "Amount used (Metered)", "Well Status"]
+_ur274 = [["1", 100, 10, None], ["2", 200, 20, None], ["3", 300, 30, "Void"], ["4", 400, None, None], ["5", 500, None, None],
+          ["6", 600, None, None], ["7", 0, 5, "Test Well"]]
+_us274 = _reg274(_ur274, _uh274)
+check(_us274["reported"]["rows_with_an_amount"] == 4 and _us274["reported"]["sum_as_written"] == 65.0
+      and _us274["reported"]["unit"] == "not stated by the column's header" and "reported_af" not in _us274["reported"]
+      and _us274["reported"]["permits_with_both"] == 3 and _us274["reported"]["permitted_af_per_year_over_the_same_permits"] == 600.0
+      and _us274["totals"]["permitted_af_per_year"] == 2100.0 and _us274["meta"]["rows_with_a_zero_volume"] == 1
+      and _us274["by_status"]["Void"] == {"rows": 1, "permits": 1} and _us274["by_status"]["Test Well"] == {"rows": 1, "permits": 0},
+      "a column of metered use is summed apart, as written where its header states no unit, beside the permitted volume of the same permits")
+_us2274 = _reg274(_ur274[:2] + [r[:2] + [None] + r[3:] for r in _ur274[2:]], _uh274)
+check(_us2274["reported"]["rows_with_an_amount"] == 2 and "sum_as_written" not in _us2274["reported"],
+      "  and two amounts used state no sum")
+
+# read_table: a CSV with a title above its header, and a workbook whose formulas hold no value
+with tempfile.TemporaryDirectory() as _td274:
+    _p274 = os.path.join(_td274, "register.csv")
+    with open(_p274, "w", encoding="utf-8", newline="") as _fh274:
+        _w274 = _csv274.writer(_fh274)
+        _w274.writerows([["Operating Permits Issued"], [], ["name", "permit nos.", " Permitted Annual Water Production (AF) ", "Well Use"],
+                         ["A", "1", "100", "Irrigation"], [], ["B", "2", "200", "Irrigation"], ["C", "3", "300", "Irrigation"]])
+    _tb274 = _ip274.read_table(_p274)
+    _ts274 = _ip274.build("Fixture GCD", _tb274["header"], _tb274["rows"], "2026-11-11", None, _p274, "0" * 64, sheet=_tb274)
+    check(_tb274["header_row"] == 3 and _tb274["rows_above_the_header"] == 1 and _tb274["row_numbers"] == [4, 6, 7]
+          and _ts274["meta"]["columns_read"] == {"volume": "Permitted Annual Water Production (AF)", "use": "Well Use"}
+          and _ts274["totals"]["permitted_af_per_year"] == 600.0 and _ts274["by_use"]["irrigation"]["permitted_af_per_year"] == 600.0,
+          "a header below a title is found as the first row with a permitted-volume column, its spaces folded, and blank rows are left out")
+    _hr274 = _refused274(lambda: _ip274.read_table(_p274, header_row=9))
+    _no274 = os.path.join(_td274, "none.csv")
+    with open(_no274, "w", encoding="utf-8", newline="") as _fh274:
+        _csv274.writer(_fh274).writerows([["a list"], ["x", "y"]])
+    check("the sheet has 7 rows" in (_hr274 or "") and "no row among the first 25" in (_refused274(lambda: _ip274.read_table(_no274)) or ""),
+          "  a --header-row past the sheet's end is refused, and so is a sheet with no volume column in its first rows")
+    import openpyxl as _ox274                                                # noqa: E402
+    _wb274 = _ox274.Workbook()
+    _ws274 = _wb274.active
+    for _row274 in (["name", "gallons", "ac ft"], ["A", 325851, "=B2/325851"], ["B", 651702, "=B3/325851"], [None, None, "=SUM(C2:C3)"]):
+        _ws274.append(_row274)
+    _x274 = os.path.join(_td274, "unsaved.xlsx")
+    _wb274.save(_x274)
+    check("formulas with no stored value" in (_refused274(lambda: _ip274.read_table(_x274)) or ""),
+          "  a workbook whose volume cells are formulas with no stored value is refused, not read as empty")
+
+# the three registers as imported (the workbooks stay in the git-ignored replies folder; the stores are what is held)
+_dir274 = os.path.join(_REPO, "data", "water", "district_permit_registers")
+_st274 = {}
+for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_and_trinity_valleys_groundwater_conservation_district",
+               "menard_county_underground_water_district"):
+    with open(os.path.join(_dir274, _n274x + ".json"), encoding="utf-8") as _fh274:
+        _st274[_n274x.split("_")[0]] = json.load(_fh274)
+_keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
+            "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-2"
+          and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
+          and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
+      "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
+for _k274, _s274x in _st274.items():
+    for _dim274 in ("by_use", "by_county", "by_aquifer", "by_status", "by_year_the_permit_ends"):
+        _g274x = _s274x[_dim274]
+        if _g274x is None:
+            continue
+        _apart274 = _s274x["sums_not_stated_apart"].get(_dim274) or {}
+        _stated274 = sum(g.get("permitted_af_per_year", 0.0) for g in _g274x.values()) + (_apart274.get("permitted_af_per_year") or 0.0)
+        _unstated274 = [k for k, g in _g274x.items() if g["permits"] and "permitted_af_per_year" not in g]
+        check(sum(g["permits"] for g in _g274x.values()) == _s274x["totals"]["permits"]
+              and abs(_stated274 - _s274x["totals"]["permitted_af_per_year"]) < 0.01
+              and (len(_unstated274) == _apart274.get("groups", 0)) and _apart274.get("permits", 3) >= 3,
+              f"  {_k274}, {_dim274}: the groups' permits are the register's, and the stated sums with what is not stated apart are its total")
+_me274, _ne274, _sp274 = _st274["menard"], _st274["neches"], _st274["san"]
+check(_me274["totals"]["rows"] == 43 and _me274["totals"]["permits"] == 7 and _me274["totals"]["permitted_af_per_year"] == 1292.0
+      and _me274["by_use"]["irrigation"] == {"rows": 34, "permits": 4, "permitted_af_per_year": 940.0}
+      and _me274["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 352.0}
+      and _me274["sums_not_stated_apart"]["by_aquifer"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 352.0}
+      and _me274["by_county"] == {"Menard": {"rows": 43, "permits": 7, "permitted_af_per_year": 1292.0}} and _me274["sheet_total"] is None,
+      "  Menard County UWD's list: 43 wells, 7 with a permitted volume, 1,292 acre-feet a year; the four sums that were one "
+      "well's own are not stated, and the three wells of each kind are stated once, together")
+check(_ne274["meta"]["header_row"] == 3 and _ne274["totals"]["rows"] == 610 and _ne274["totals"]["permits"] == 604
+      and _ne274["meta"]["rows_with_a_zero_volume"] == 6 and _ne274["meta"]["rows_left_out_as_empty"] == 1
+      and _ne274["totals"]["permitted_af_per_year"] == 73466.001 and _ne274["sheet_total"]["permitted_af_per_year"] == 73466.001
+      and _ne274["sheet_total"]["adds"] == "604 of 604 permits with a volume"
+      and _ne274["meta"]["second_volume_column"]["agrees_on"] == "604 of 604 permits with both"
+      and _ne274["by_year_the_permit_ends"]["2030"] == {"rows": 324, "permits": 323, "permitted_af_per_year": 47145.582}
+      and _ne274["by_use"] is None,
+      "  Neches and Trinity Valleys GCD's register: its header at row 3, 610 permits of which 604 carry a volume, 73,466 "
+      "acre-feet a year, the sheet's own total the same, and its gallons agreeing on every permit")
+check(_sp274["totals"]["rows"] == 70 and _sp274["totals"]["permits"] == 54 and _sp274["totals"]["permitted_af_per_year"] == 58740.55
+      and _sp274["sheet_total"]["permitted_af_per_year"] == 48201.0 and _sp274["sheet_total"]["adds"] == "38 of 54 permits with a volume"
+      and _sp274["reported"]["rows_with_an_amount"] == 17 and _sp274["reported"]["sum_as_written"] == 2855.08
+      and _sp274["reported"]["permitted_af_per_year_over_the_same_permits"] == 11217.25
+      and _sp274["by_status"]["Void"] == {"rows": 6, "permits": 3}
+      and _sp274["sums_not_stated_apart"]["by_status"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 6027.5},
+      "  San Patricio County GCD's register: 70 permits of which 54 carry a volume, 58,741 acre-feet a year where the sheet's "
+      "own total, a sum over its first 44 rows, says 48,201; and the metered use of 17 permits beside what they are allowed")
+for _s274x in _st274.values():
+    for _f274x, _dim274 in (("county", "by_county"), ("aquifer", "by_aquifer"), ("status", "by_status")):
+        check(all(_ip274.label(_f274x, k) == k or k in ("unstated", "(not spelled here)") for k in (_s274x[_dim274] or {})),
+              f"  {_s274x['meta']['district']}: every {_f274x} it names reads as a class")
+del _st274, _me274, _ne274, _sp274, _s274, _j274, _f274, _fp274, _f8s274, _ns274, _nd274, _nw274, _nn274, _nt274, _us274, _us2274, _gs274
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

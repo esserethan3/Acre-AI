@@ -4116,6 +4116,13 @@ record cites by hash is on `main`.
   job again, run 3387 (id 43072648393), which passed every suite and the type check (17:54 to 18:17 UTC), its ETL
   suite in just under eleven minutes (17:56 to 18:06 UTC), on a tree that holds #119's and #120's changes with #121's.
   Ubuntu's Azure mirror answered a request from this session with a 200 at 17:54 UTC, where a 503 at 16:32.
+- *2026-11-11, #122:* the oilfield lens says what a district's enabling law says of oilfield water, a fact of the
+  district in the part it bears on, for 31 of the 82 districts with a chapter, with #121's CI record, `f5e64498` and
+  `f46db1a7`. `checks.sh` passed in full on `f46db1a7`, 28 minutes. Its smoke job, tests run 3388 (id 43088635874),
+  passed every step from 19:35 to 19:43 UTC, its checkout taking over three minutes (19:35:39 to 19:38:52). #122
+  merged with a merge commit, `04074702`, at 19:45 UTC, and the session's branch restarted from it. The push that
+  merged it ran the full job, run 3389 (id 43090188770), which passed every suite and the type check (19:45 to 20:07
+  UTC), its ETL suite in just under eleven minutes (19:47 to 19:58 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

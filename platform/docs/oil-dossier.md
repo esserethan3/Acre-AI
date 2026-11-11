@@ -136,14 +136,33 @@ is never filled in from a neighbour.
 ## Similar wells, by rule
 
 A comparison is made only for an entity that is one horizontal well's own: the only well bore on file for it, on no
-other entity. Its like are the horizontals within the design read's 3 mi that are each the only well bore of their
-own entity, with a first year and a lateral length on file; that landed in the same formation by the formation tops
-filed for each; and that first produced within 24 months of it. Five are needed. The figure compared is the first
-twelve months in barrels of oil equivalent per 1,000 ft of lateral, gas at 6 mcf to the barrel.
+other entity. Its like are the horizontals within the design read's 3 mi that are each the only well bore of their own
+entity, with a first year and a lateral length on file; whose first year is on file as a year; that landed in the same
+formation by the formation tops filed for each; and that first produced within 24 months of it. Five are needed. The
+figure compared is the first twelve months in barrels of oil equivalent per 1,000 ft of lateral, gas at 6 mcf to the
+barrel.
 
 Texas reports oil by lease, so most horizontals share a lease and have no first year of their own. The sentence
 counts them out loud at each step, so a reader sees how few wells a like-for-like comparison rests on. Where fewer
 than five are left, no comparison is made and the counts are given as the reason.
+
+A first year is on file as a year where its twelve months are all filed in the production store, with production in at
+least nine of them: the design read's test (`oilfield-water.md`, 2026-11-11), asked here of the well and of each of
+its like, each from the months of the one entity it is alone on. A month not filed is not a zero, and a year mostly
+shut in is not what a well makes. Until 2026-11-11 the comparison took a first year as the wells store sums it, and
+that sum is of whatever months are on file. Round API 42-317-43150, 7 of the 43 wells with a first year of their own
+had begun within the dump's last eleven months, the newest in its last month with one month on file, and each passed
+for a year. Round API 42-389-35661 at Orla the test sets aside 19 of 158: 12 so begun, and 7 with all twelve filed and
+production in fewer than nine. Where the well's own first year fails the test no comparison is made, and its months
+filed and producing are given as the reason: 11 of twelve filed for the first of those two wells, seven of twelve
+producing for the second.
+
+Of Martin County's 2,095 entities that are one horizontal well's own, a comparison was made for 1,614 and is made for
+1,444. For 167 of the 170 the well itself began within the dump's last eleven months, and the sentence had said a
+first twelve months of what it had made so far. One has a month of its twelve not filed, and two are left with fewer
+than five wells like them. Of the 1,444, 380 are said from another count of wells or with another median: it rose in
+298 and fell in 51, by 1.5% at the middle and by as much as 71%, for `O-10-062027`, where 13 of the 26 wells like it
+are set aside and the median reads 23,431 BOE per 1,000 ft where 13,664.
 
 The test of "the only well bore of its own entity" is made on the production store's index for both the well and
 its like, so a lease that another bore's filings also name is not taken for one well's own. Since 2026-11-11 the
@@ -344,9 +363,11 @@ bores report on it, and a well bore's production is never added from the well.
 - Whether the product shows WTI and Henry Hub beside EIA's Texas first purchase price is Ethan's to decide; the
   dossier shows the Texas price alone until then.
 - Title. Nothing recorded is read into a dossier, and the county records work is a separate track.
-- The design read now sets aside a well whose first twelve months are not all on file with production in at least
-  nine of them (2026-11-11, `oilfield-water.md`). The comparison here does not apply that rule yet: it takes each
-  well's first twelve months as the wells store sums them.
+- The figure compared is still the wells store's sum of a well's first twelve months. Where all twelve are filed, as
+  the comparison requires since 2026-11-11, that sum is the twelve months' own: it was so for each of the 205 wells
+  kept round those two wells and Martin County's horizontal case, read stream by stream from the production store. The
+  store's sums elsewhere take a figure RRC holds for a month it flags as not filed (`oilfield-water.md`, 2026-11-11),
+  and the `oil_wells` line does not ask the test.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
   directional survey is read, and the roadmap's check on horizontal relations waits on one. The Full Wellbore file
   marks a survey as filed for 116,406 of the state's 149,998 horizontals; the survey itself is in no file read
@@ -399,3 +420,11 @@ current record and its latest test, in the guide's words and with nothing said o
 permit numbers the file lists for a bore the permits store holds none for. And it holds them to Martin County's
 five cases, where every record a dossier gives of a bore is the wells store's own and the survey, extension and
 H-15 sentences name exactly the bores that carry one.
+
+It holds the comparison's first-year test to made-up wells round one horizontal: of twelve others, ten alone on an
+entity with a first year and a lateral, eight of those with the year on file as a year, seven in its formation and six
+within 24 months, each count said; and to the well's own year, where eleven months filed, seven producing or no entity
+to read are each no comparison, with the reason. On the stores as built it reads each well's months again from the
+production store apart from the dossier: for Martin County's horizontal case, where the dossier counts the same wells
+and the wells store's sum for each well kept is its twelve months' own, and for an entity whose well the design read's
+rule set aside, where no comparison is made and none of the wells kept began within the dump's last eleven months.

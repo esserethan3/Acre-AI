@@ -73,7 +73,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 import oilproduction                                                                     # noqa: E402
 from oildesign import (FIRST_YEAR_MIN_PRODUCING, LANDING_CLASSES, LANDING_DEPTH_AGREE,   # noqa: E402
                        LANDING_MIN_TOPS, LANDING_OWN_SLACK_FT, LANDING_RADIUS_M, MIN_WATER_WELLS, TARGETS, WATER_AGES,
-                       first_year_months, landing_nearby, landing_of, months_after_job, play_of, target_of, water_band,
+                       landing_nearby, landing_of, months_after_job, own_first_year, play_of, target_of, water_band,
                        water_on_test)                                                    # — the reader's own rules
 
 WELLS = os.path.join(ROOT, "data", "oil", "wells")
@@ -138,20 +138,6 @@ def _pool_well(r: dict) -> dict | None:
     (the others never count), in its filings' order."""
     forms = [[nm, d] for nm, d in r.get("forms") or [] if nm and d and any(target_of(nm, pl) for pl in TARGETS)]
     return {"api": r["api"], "lat": r["lat"], "lon": r["lon"], "forms": forms} if forms else None
-
-
-def own_first_year(api: str, first: str) -> tuple[int, int] | None:
-    """(months filed, months with production) among the twelve from a well's first producing month, read from the one
-    entity the production store holds for that well bore alone whose own first producing month is that month; None
-    where there is no such entity, or more than one."""
-    found = []
-    for key, wells in oilproduction.entities_of([api]).items():
-        if len(wells) != 1:
-            continue
-        got = first_year_months(oilproduction.series(key), first)
-        if got is not None:
-            found.append(got)
-    return found[0] if len(found) == 1 else None
 
 
 def rows(first_max: str) -> tuple[list, dict]:

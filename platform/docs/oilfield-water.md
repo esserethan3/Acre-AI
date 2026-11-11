@@ -6926,11 +6926,12 @@ production store of the same dump, and the `offset_design` line reads it.
   built it reads all 191 wells again from the production store, where each fails the rule by the reason the read
   counts, and holds the offsets the line counts at Orla and Stanton to the rule.
 - **Open.** The first-year rule is the design read's and the `offset_design` line's alone: the `oil_wells` line and
-  the dossier still say a well's first twelve months as the wells store sums them. The wells store's sums also take a
-  figure RRC holds for a month it flags as not filed (181 such months in the dump). The production store keeps such a
-  figure beside the month's flag, and its reader counts the month as not filed and never adds it: API 42-475-38235's
-  first twelve months read 1,764,720 mcf of gas in the wells store and 1,511,188 over the eleven months filed. Whether
-  nine months should be ten is a judgment, recorded above. A well far from its play in both design and output still
-  moves its play's curve by two or three points, and a loss such wells move less was not tried. A sentence whose band
-  ends within half a point of zero can change its words with any well.
+  the dossier still say a well's first twelve months as the wells store sums them. (The dossier's like-for-like
+  comparison has asked the test of the well and of each of its like since later that day: `oil-dossier.md`.) The wells
+  store's sums also take a figure RRC holds for a month it flags as not filed (181 such months in the dump). The
+  production store keeps such a figure beside the month's flag, and its reader counts the month as not filed and never
+  adds it: API 42-475-38235's first twelve months read 1,764,720 mcf of gas in the wells store and 1,511,188 over the
+  eleven months filed. Whether nine months should be ten is a judgment, recorded above. A well far from its play in
+  both design and output still moves its play's curve by two or three points, and a loss such wells move less was not
+  tried. A sentence whose band ends within half a point of zero can change its words with any well.
 - **What it does not touch.** The wells store, the production store, and every line but `offset_design`.

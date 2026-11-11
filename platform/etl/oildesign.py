@@ -111,6 +111,29 @@ def first_year_months(series: list, first: str) -> tuple[int, int] | None:
     return filed, producing
 
 
+def first_year_on_file(got: tuple[int, int] | None) -> bool:
+    """The first-year test, of first_year_months' answer: all twelve months filed, and production in at least
+    FIRST_YEAR_MIN_PRODUCING of them. Reports are read, never output."""
+    return got is not None and got[0] == 12 and got[1] >= FIRST_YEAR_MIN_PRODUCING
+
+
+def own_first_year(api: str, first: str) -> tuple[int, int] | None:
+    """(months filed, months with production) among the twelve from a well's first producing month, read from the one
+    entity the production store holds for that well bore alone whose own first producing month is that month; None
+    where there is no such entity, or more than one. The design read's builder and the dossier's comparison read a
+    first year with it. It opens the production store, which the line's own clause never does: the read lists the
+    wells its rule set aside (set_aside)."""
+    import oilproduction                                           # here: the line renders without the production store
+    found = []
+    for key, wells in oilproduction.entities_of([api]).items():
+        if len(wells) != 1:
+            continue
+        got = first_year_months(oilproduction.series(key), first)
+        if got is not None:
+            found.append(got)
+    return found[0] if len(found) == 1 else None
+
+
 def set_aside(dr: dict) -> frozenset:
     """The wells the read's first-year rule set aside (API numbers): a parcel's offsets leave them out as the model did."""
     return frozenset(((dr.get("meta") or {}).get("first_year") or {}).get("set_aside_apis") or ())

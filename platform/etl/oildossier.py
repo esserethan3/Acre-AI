@@ -26,9 +26,13 @@ entity, whose production stays its own and is never added in.
 
 SIMILAR WELLS, BY RULE. A comparison is made only for an entity that is one horizontal well's own: the only well
 bore on file for it, on no other entity. Its like are the horizontals within the design read's radius that are each
-the only well bore of their own entity too (so each has a first year that is the well's and nobody else's), that
-landed in the same formation, and that first produced within VINTAGE_MONTHS of it; MIN_SIMILAR of them are needed.
-Texas reports oil by lease, so most horizontals have no first year of their own, and the sentence counts them out loud.
+the only well bore of their own entity too (so each has a first year that is the well's and nobody else's), whose
+first year is on file as a year, that landed in the same formation, and that first produced within VINTAGE_MONTHS of
+it; MIN_SIMILAR of them are needed. A first year is on file as a year where its twelve months are all filed with
+production in at least oildesign.FIRST_YEAR_MIN_PRODUCING of them, read month by month from the production store
+(oildesign.own_first_year): the design read's own test, asked of the well and of each of its like, because a month
+not filed is not a zero and a year mostly shut in is not what a well makes. Texas reports oil by lease, so most
+horizontals have no first year of their own, and the sentence counts them out loud at each step.
 
 FROM A TRACT. `wells_on(tract)` gives the well bores whose surface location or bottom spot, as RRC holds them, lies
 in a polygon, and the horizontals whose two points straddle it, by the straight line between them: reported for the
@@ -576,33 +580,48 @@ def _similar(key: str, wells: list[dict]) -> dict:
             + unknown}
     own = oildesign.first_year_boe_per_kft(w)
     first = str((w.get("production") or {}).get("first") or "")
+    year = oildesign.own_first_year(w["api"], first) if own and first else None
+    whole = oildesign.first_year_on_file(year)
+    need = oildesign.FIRST_YEAR_MIN_PRODUCING
     mine = oilwells.landing(w["lat"], w["lon"], w)
     near = oilwells.within(w["lat"], w["lon"], oildesign.RADIUS_MI * oilwells.MILE_M) or []
     hz = [(d, x) for d, x in near if x.get("horizontal") and x["api"] != w["api"]]
-    cand = [(d, x, b) for d, x in hz for b in [oildesign.first_year_boe_per_kft(x)] if b and _sole(x["api"])]
+    alone = [(d, x, b) for d, x in hz for b in [oildesign.first_year_boe_per_kft(x)] if b and _sole(x["api"])]
+    cand = [(d, x, b) for d, x, b in alone if oildesign.first_year_on_file(
+        oildesign.own_first_year(x["api"], str((x.get("production") or {}).get("first") or "")))]
     lands = oildesign.offset_landings(w["lat"], w["lon"], cand) if cand else []
     in_form = [(x, b) for (_d0, x, b), land in zip(cand, lands) if mine and land == mine]
     same = [b for x, b in in_form
             if first and _months_apart(str((x.get("production") or {}).get("first") or first), first) <= VINTAGE_MONTHS]
-    counts = {"other_horizontals_within_the_radius": len(hz), "with_a_first_year_of_their_own": len(cand),
+    counts = {"other_horizontals_within_the_radius": len(hz), "with_a_first_year_of_their_own": len(alone),
+              "with_that_year_on_file_as_a_year": len(cand),
               "landed_in_the_same_formation": len(in_form), "first_produced_within_the_window": len(same)}
     where = (mine if mine.startswith(("below ", "above ")) else "in the " + mine) if mine else None
     funnel = (f"Of the {_s(len(hz), 'other horizontal', 'other horizontals')} within {oildesign.RADIUS_MI:g} mi of it, "
-              f"{len(cand):,} {'is' if len(cand) == 1 else 'are'} the only well bore of "
-              f"{'its' if len(cand) == 1 else 'their'} own entity with a first year and a lateral length on file "
-              "(Texas reports oil by lease, so a well that shares its lease has no first year of its own)"
+              f"{len(alone):,} {'is' if len(alone) == 1 else 'are'} the only well bore of "
+              f"{'its' if len(alone) == 1 else 'their'} own entity with a first year and a lateral length on file "
+              "(Texas reports oil by lease, so a well that shares its lease has no first year of its own), "
+              f"{len(cand):,} of those with all twelve months of that year filed and production in at least {need} of "
+              "them"
               + (f", {len(in_form):,} of those landed {where} as it did, by the formation tops filed for each well "
                  f"and around it, and {len(same):,} of those first produced within {VINTAGE_MONTHS} months of it."
                  if where else "."))
     out: list[dict] = []
-    if own and where and len(same) >= MIN_SIMILAR:
+    if own and whole and year and where and len(same) >= MIN_SIMILAR:
         q = st.quantiles(same, n=4)
-        out.append(_st(f"Its first twelve months made {_n(own)} BOE per 1,000 ft of lateral (gas at 6 mcf to the barrel). "
+        out.append(_st(f"Its first twelve months made {_n(own)} BOE per 1,000 ft of lateral (gas at 6 mcf to the "
+                       f"barrel), all twelve filed and {year[1]} of them with production. "
                        f"The {len(same)} wells like it made a median {_n(st.median(same))}, the middle half {_n(q[0])} "
                        f"to {_n(q[2])}. {funnel}", "calculated", _d(P_STORE, W_STORE),
-                       {"own": own, "median": st.median(same), "q1": q[0], "q3": q[2], "landing": mine, **counts}))
+                       {"own": own, "own_months_filed": year[0], "own_months_with_production": year[1],
+                        "median": st.median(same), "q1": q[0], "q3": q[2], "landing": mine, **counts}))
     else:
         why = ("its own first twelve months are not on file for the well alone with a lateral length" if not own else
+               "its own first twelve months could not be read month by month from the entity it reports on, whose "
+               "first month filed with production is another" if year is None else
+               f"its own first twelve months are not on file as a year: {year[0]} of the twelve filed and {year[1]} "
+               f"with production, where a first year is read only with all twelve filed and at least {need} producing"
+               if not whole else
                "the formation it landed in could not be read from the formation tops filed for it and around it"
                if not where else
                f"{_s(len(same), 'well like it is', 'wells like it are')} fewer than the {MIN_SIMILAR} a comparison is "

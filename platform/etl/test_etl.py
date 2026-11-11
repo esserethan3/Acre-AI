@@ -36151,6 +36151,174 @@ for _nm264, _lat264, _lon264 in (("Orla", 31.82, -103.93), ("Stanton", 32.13, -1
           f"  and each of the {len(_kept264)} it keeps has its twelve months on file with nine or more producing; the "
           f"response is said with its band and the skill with its range over the folds")
 release_stores()
+# ---------------------------------------------------------------- the dossier's comparison reads a first year as a year (2026-11-11)
+print("\noil dossier: the like-for-like comparison reads a first year only where it is on file as a year")
+import oildesign as _od267                                                   # noqa: E402
+import oildossier as _ods267                                                 # noqa: E402
+import oilproduction as _opr267                                              # noqa: E402
+import oilwells as _owl267                                                   # noqa: E402
+import build_oil_design as _bd267                                            # noqa: E402
+
+check([_od267.first_year_on_file(g) for g in ((12, 12), (12, 9), (12, 8), (11, 11), (0, 0), None)]
+      == [True, True, False, False, False, False] and _od267.FIRST_YEAR_MIN_PRODUCING == 9
+      and _bd267.own_first_year is _od267.own_first_year,
+      "  a first year is on file as a year with all twelve months filed and nine or more of them producing, and not "
+      "with eight, with eleven filed or with no entity to read; the design read's builder and the dossier read one "
+      "well's months with the same function")
+
+
+def _w267(api, first="2020-01", boe=10_000, lateral=10_000.0, year=(12, 12), land="Wolfcamp", sole=True):
+    """A made-up horizontal: its first twelve months' oil in the wells store's form, the months the production store
+    would hold for it (filed, producing), the formation it landed in and whether it is alone on its entity."""
+    return {"api": api, "lat": 32.0, "lon": -102.0, "horizontal": True, "lateral_ft": lateral, "_year": year, "_land": land,
+            "_sole": sole, "production": {"basis": "well", "first": first, "m12": [boe, 0, 0, 0]}}
+
+
+_sub267 = _w267("99900100", boe=120_000)
+_near267 = ([_w267(f"9990010{i}", first=f"2020-{i + 1:02d}", boe=100_000 + 10_000 * i) for i in range(1, 7)]   # six like it
+            + [_w267("99900110", year=(12, 6)),                               # a year mostly shut in
+               _w267("99900111", first="2021-06", year=(7, 7)),               # seven months on file
+               _w267("99900112", land="Spraberry"),                           # landed elsewhere
+               _w267("99900113", first="2023-06"),                            # 41 months later
+               _w267("99900114", sole=False),                                 # shares its entity
+               _w267("99900115", lateral=None)])                              # no lateral length on file
+_all267 = {w["api"]: w for w in [_sub267] + _near267}
+_keep267 = (_ods267._well, _ods267._sole, _owl267.within, _owl267.landing, _od267.own_first_year, _od267.offset_landings)
+try:
+    _ods267._well = lambda api: _all267.get(api)
+    _ods267._sole = lambda api: _all267[api]["_sole"]
+    _owl267.within = lambda lat, lon, r: [(1000.0 * i, w) for i, w in enumerate([_sub267] + _near267)]
+    _owl267.landing = lambda lat, lon, w: w["_land"]
+    _od267.own_first_year = lambda api, first: _all267[api]["_year"]
+    _od267.offset_landings = lambda lat, lon, offs: [x["_land"] for _d, x, _b in offs]
+    _s267 = _ods267._similar("O-10-999001", [{"api": "99900100", "also_on": []}])
+    _c267 = _s267["counts"]
+    _say267 = _s267["statements"][0]["says"] if _s267["statements"] else ""
+    check(_c267 == {"other_horizontals_within_the_radius": 12, "with_a_first_year_of_their_own": 10,
+                    "with_that_year_on_file_as_a_year": 8, "landed_in_the_same_formation": 7,
+                    "first_produced_within_the_window": 6}
+          and _say267.startswith("Its first twelve months made 12,000 BOE per 1,000 ft of lateral (gas at 6 mcf to the "
+                                 "barrel), all twelve filed and 12 of them with production. The 6 wells like it made a "
+                                 "median 13,500, the middle half 11,750 to 15,250. Of the 12 other horizontals within 3 mi")
+          and "10 are the only well bore of their own entity with a first year and a lateral length on file" in _say267
+          and ", 8 of those with all twelve months of that year filed and production in at least 9 of them, 7 of those "
+              "landed in the Wolfcamp as it did" in _say267
+          and _say267.endswith("and 6 of those first produced within 24 months of it.")
+          and _s267["statements"][0]["detail"]["own_months_with_production"] == 12,
+          "  made-up wells round one horizontal: of twelve others, ten alone on an entity with a first year and a "
+          "lateral, eight of those with the year on file as a year (a year with six producing months and one of seven "
+          f"months are set aside), seven in its formation, six within 24 months, each count said: {_say267[:120]}")
+    _sub267["_year"] = (11, 11)
+    _s267b = _ods267._similar("O-10-999001", [{"api": "99900100", "also_on": []}])
+    _sub267["_year"] = (12, 7)
+    _s267c = _ods267._similar("O-10-999001", [{"api": "99900100", "also_on": []}])
+    _sub267["_year"] = None
+    _s267d = _ods267._similar("O-10-999001", [{"api": "99900100", "also_on": []}])
+    check(not _s267b["statements"] and not _s267c["statements"] and not _s267d["statements"]
+          and _s267b["unknown"][0].startswith("a like-for-like comparison: its own first twelve months are not on file as a "
+                                              "year: 11 of the twelve filed and 11 with production, where a first year is "
+                                              "read only with all twelve filed and at least 9 producing. Of the 12 other")
+          and "12 of the twelve filed and 7 with production" in _s267c["unknown"][0]
+          and _s267d["unknown"][0].startswith("a like-for-like comparison: its own first twelve months could not be read "
+                                              "month by month from the entity it reports on")
+          and _s267b["counts"] == _c267,
+          "  the well's own first year is asked the same: eleven months filed, or seven producing, and no comparison is "
+          "made, the months given as the reason and the counts still said; no entity to read them from is said as that")
+finally:
+    (_ods267._well, _ods267._sole, _owl267.within, _owl267.landing, _od267.own_first_year, _od267.offset_landings) = _keep267
+check(_ods267._well is _keep267[0] and _owl267.within is _keep267[2] and _od267.own_first_year is _keep267[4],
+      "  the readers are the stores' own again")
+
+
+def _fy267(api, first):
+    """One well's first year read apart from oildesign: (months filed, months with production) among the twelve from
+    `first`, from the one entity it is alone on, or None where that entity's first month filed with production is another."""
+    keys = [k for k, ws in _opr267.entities_of([api]).items() if len(ws) == 1]
+    if len(keys) != 1 or len(first) != 7:
+        return None
+    rows = {r["month"]: sum(r[s] or 0 for s in ("oil", "gas", "cnd", "csg")) for r in _opr267.series(keys[0])
+            if r["state"] == "filed"}
+    if min((m for m, v in rows.items() if v > 0), default=None) != first:
+        return None
+    months = [f"{int(first[:4]) + (int(first[5:]) - 1 + i) // 12:04d}-{(int(first[5:]) - 1 + i) % 12 + 1:02d}" for i in range(12)]
+    return sum(1 for m in months if m in rows), sum(1 for m in months if rows.get(m, 0) > 0)
+
+
+def _sum267(api, first):
+    """The four streams summed over the twelve months from `first`, from the months filed for the one entity the well
+    is alone on: what a first year on file as a year made, read from the production store."""
+    key = next(k for k, ws in _opr267.entities_of([api]).items() if len(ws) == 1)
+    rows = {r["month"]: r for r in _opr267.series(key) if r["state"] == "filed"}
+    months = [f"{int(first[:4]) + (int(first[5:]) - 1 + i) // 12:04d}-{(int(first[5:]) - 1 + i) % 12 + 1:02d}" for i in range(12)]
+    return [sum(rows[m][s] or 0 for m in months if m in rows) for s in ("oil", "gas", "cnd", "csg")]
+
+
+def _alone267(w):
+    """The other horizontals within the radius with a first year and a lateral in the wells store, each the only well
+    bore of its own entity by the production store's index: counted here apart from the dossier."""
+    out = []
+    for _d, x in _owl267.within(w["lat"], w["lon"], _od267.RADIUS_MI * _owl267.MILE_M) or []:
+        p = x.get("production") or {}
+        if (x.get("horizontal") and x["api"] != w["api"] and p.get("basis") == "well" and p.get("m12") and x.get("lateral_ft")
+                and p["m12"][0] + p["m12"][2] + (p["m12"][1] + p["m12"][3]) / 6.0 > 0):
+            ents = _opr267.entities_of([x["api"]])
+            if len(ents) == 1 and len(next(iter(ents.values()))) == 1:
+                out.append(x)
+    return out
+
+
+_cases267 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]
+_latest267 = _opr267.meta()["latest_month"]
+_k267 = _cases267["horizontal"]["key"]
+_d267 = _ods267.dossier(_k267, around=False)
+_sec267 = _d267["sections"][3] if _d267 else {}
+_wl267 = _ods267._well((_opr267.entity(_k267) or {"wells": [None]})["wells"][0]) if _d267 else None
+_al267 = _alone267(_wl267) if _wl267 else []
+_yr267 = [(x, _fy267(x["api"], str((x.get("production") or {}).get("first") or ""))) for x in _al267]
+_ok267 = [x for x, g in _yr267 if g is not None and g[0] == 12 and g[1] >= 9]
+_eq267 = [x for x in _ok267 if list(x["production"]["m12"]) == _sum267(x["api"], str(x["production"]["first"]))]
+_cn267 = _sec267.get("counts") or {}
+_own267 = _fy267(_wl267["api"], str(_wl267["production"]["first"])) if _wl267 and (_wl267.get("production") or {}).get("first") else None
+_made267 = [x for x in _sec267.get("statements", []) if "wells like it" in x["says"]]
+check(_d267 is not None and _sec267.get("id") == "similar" and _cn267.get("with_a_first_year_of_their_own") == len(_al267)
+      and _cn267.get("with_that_year_on_file_as_a_year") == len(_ok267) and len(_eq267) == len(_ok267)
+      and _cn267["first_produced_within_the_window"] <= _cn267["landed_in_the_same_formation"] <= len(_ok267) <= len(_al267)
+      and (not _made267 or (_own267 is not None and _own267[0] == 12 and _own267[1] >= 9
+                            and f"all twelve filed and {_own267[1]} of them with production" in _made267[0]["says"]
+                            and f"{len(_ok267):,} of those with all twelve months of that year filed" in _made267[0]["says"])),
+      f"  on the stores as built, Martin County's horizontal case ({_k267}): of the {len(_al267)} horizontals round it "
+      f"that are alone on an entity with a first year, {len(_ok267)} have the year on file as a year when their months "
+      "are read again from the production store apart from the dossier, and the dossier counts the same; for each "
+      f"of the {len(_eq267)} the wells store's sum of the first twelve months is those twelve months' own, stream by stream; "
+      + (f"its own year reads {_own267[0]} filed and {_own267[1]} producing, as its sentence says" if _made267
+         else "no comparison is said of it today"))
+# a well the design read's own rule set aside, in Martin County where there is one: its dossier makes no comparison
+_aside267 = sorted(a for a in _od267.set_aside(_od267.read()) if a.startswith("317"))
+_ka267 = next((k for a in _aside267 for k, ws in _opr267.entities_of([a]).items()
+               if ws == [a] and len(_opr267.entities_of([a])) == 1), None)
+_da267 = _ods267.dossier(_ka267, around=False) if _ka267 else None
+_sa267 = _da267["sections"][3] if _da267 else {}
+_wa267 = _ods267._well(_opr267.entity(_ka267)["wells"][0]) if _da267 else None
+_ya267 = _fy267(_wa267["api"], str(_wa267["production"]["first"])) if _wa267 else None
+_aa267 = _alone267(_wa267) if _wa267 else []
+_oa267 = [x for x in _aa267 for g in [_fy267(x["api"], str((x.get("production") or {}).get("first") or ""))]
+          if g is not None and g[0] == 12 and g[1] >= 9]
+_young267 = [x for x in _aa267 if _ods267._months_apart(str(x["production"]["first"]), _latest267) < 11]
+check(_ka267 is None or (_ya267 is not None and not (_ya267[0] == 12 and _ya267[1] >= 9) and not _sa267["statements"]
+                         and _sa267["unknown"][0].startswith(
+                             "a like-for-like comparison: its own first twelve months are not on file as a year: "
+                             f"{_ya267[0]} of the twelve filed and {_ya267[1]} with production")
+                         and _sa267["counts"]["with_a_first_year_of_their_own"] == len(_aa267)
+                         and _sa267["counts"]["with_that_year_on_file_as_a_year"] == len(_oa267)
+                         and not any(x in _oa267 for x in _young267)),
+      ("  no well the design read's rule set aside is alone on an entity in Martin County today" if _ka267 is None else
+       f"  and {_ka267}, whose one well the design read's rule set aside: {_ya267[0] if _ya267 else '?'} of its first "
+       f"twelve months filed and {_ya267[1] if _ya267 else '?'} producing, so no comparison is made and the months are "
+       f"given as the reason; of the {len(_aa267)} wells round it alone on an entity with a first year, {len(_oa267)} "
+       f"have the year on file as a year, none of them among the {len(_young267)} that began within the dump's last "
+       "eleven months"))
+del _all267, _near267, _al267, _yr267, _ok267, _eq267, _aa267, _oa267, _young267, _d267, _da267
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -6589,6 +6589,38 @@ CONSERVATION DISTRICT", and two write "and" where the layer writes "&".
   unchanged; `sdr_check.py` re-read them at source with the same figures as #240's re-read, and `goldenparcels.py
   --write` re-recorded their stores, after which every golden row is as checked.
 
+## Santa Rita's act of 1989 (2026-11-11)
+
+Chapter 8883 of the code restates the act that created the Santa Rita district, and cites only the act of 2017 that
+codified it. Ethan supplied the bill file of the creating act itself, S.B. No. 1634 of the 71st Legislature (1989): a
+73-page scan with no text layer. It was read by OCR, each line quoted then checked by eye against its page, and the
+reading is the `creating_act` block on the district's entry in `data/water/district_rules.yaml`, with the file's
+sha256, the page of each line and the date read. The file names people (the temporary directors, the bill's officers,
+witnesses); none is recorded.
+
+- **What the act says that the chapter restates.** The district may appear before the Railroad Commission on an
+  injection well application (Section 11(b), now § 8883.103). It may not contract or act to supply underground water
+  inside or outside the district (Section 11(e), § 8883.104). A landowner's and a lessee's rights in underground and
+  surface water are recognized (Section 11(c), § 8883.005). And land annexed into Glasscock County's district before
+  the act took effect is outside it (Section 14(a), § 8883.004(b), where the code puts a date, June 14, 1989).
+- **What only the act says.** For one year a landowner inside a critical area delineated under the Water Code could
+  petition to have land excluded, the board had to grant a petition in proper form, and a granted petition "shall be
+  filed of record in the office of the county clerk of Reagan County, Texas" (Section 14(b)). So land inside Reagan
+  County can lie outside the district for a second reason besides Glasscock's annexation, and the record of it is the
+  county clerk's. None was read. The chapter allows for it: "unless the district's territory has been modified under:
+  (1) Subchapter J or K, Chapter 36, Water Code; or (2) other law".
+- **The name.** The bill as introduced created the "Reagan County Underground Water Conservation District"; the
+  enrolled act, stamped May 24, 1989, names it Santa Rita.
+- **Dates.** It passed the Senate on May 4, 1989 (31 to 0) and the House with amendment on May 22 (141 to 1, one
+  present not voting), and the Senate concurred on May 24 (31 to 0). The act takes effect "from and after its
+  passage"; the copy in the file is unsigned, so the file gives no effective date, and the code's June 14, 1989 is
+  the only one read.
+- **What it is not.** The bill file, not the session law as published, whose chapter number was not read. It does not
+  say whether or when the voters confirmed the district, which the act required within five years (Section 13).
+- **Checked.** The ETL suite holds the block to its form (the act, the file's hash, a page for every line, no line
+  quoted from the section that names the directors) and each line said to be in the code to a section chapter 8883
+  holds.
+
 ## A lease a well's filings name twice is one lease (2026-11-10)
 
 The production store (`oil-production.md`) holds each lease's months, and its ETL check holds a well that reports only

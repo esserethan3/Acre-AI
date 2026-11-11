@@ -35151,6 +35151,33 @@ del _en250r, _sp250r, _shared250
 _ocy.reload()
 _opr.reload()
 release_stores()
+# ---------------------------------------------------------------- Santa Rita's act of 1989 (2026-11-11)
+print("\ndistrict rules: Santa Rita's creating act, read by hand from its bill file")
+_sr239 = (_ruls.get("Santa Rita Underground Water Conservation District") or {}).get("creating_act") or {}
+_ss239 = _sr239.get("sections") or []
+_ch239 = _dlw.chapter_for("Santa Rita Underground Water Conservation District")
+_secs239 = {s[0] for s in (_ch239[1]["sections"] if _ch239 else [])}
+check(str(_sr239.get("act", "")).startswith("S.B. No. 1634, 71st Legislature")
+      and re.fullmatch(r"[0-9a-f]{64}", str(_sr239.get("source_sha256", "")))
+      and re.fullmatch(r"\d{4}-\d\d-\d\d", str(_sr239.get("read_on", ""))) and _sr239.get("how_read") and _sr239.get("not_read")
+      and len(_ss239) >= 12 and all(s.get("section") and s.get("page") and (s.get("quote") or s.get("note")) for s in _ss239),
+      f"  the block names the act, the file's hash, the date read and how, and gives a page for each of its {len(_ss239)} lines")
+_in239 = [(s["section"], s["in_the_code"]) for s in _ss239 if s.get("in_the_code")]
+check(_ch239 is not None and _ch239[0] == "8883" and len(_in239) >= 4
+      and all(str(c).split("(")[0] in _secs239 for _s, c in _in239),
+      f"  each line said to be in the code is on a section chapter 8883 holds: {_in239}")
+_q8_239 = [s["section"] for s in _ss239 if str(s["section"]).split("(")[0] == "8" and s.get("quote")]
+_pe239 = [s["section"] for s in _ss239 if re.search(r"Precinct \d|At large--", s.get("quote") or "")]
+check(not _q8_239 and not _pe239
+      and "not recorded" in next((s.get("note", "") for s in _ss239 if str(s["section"]) == "8"), ""),
+      "  the section that names the temporary directors is noted and not quoted, so the block holds no person's name")
+_ph239 = "may appear before the Railroad Commission of Texas and present evidence and information relating to"
+_rrc239 = next((s["quote"] for s in _ss239 if s["section"] == "11(b)"), "")
+_code239 = " ".join(ln for p in (_ch239[1]["provisions"] if _ch239 else []) if p["kind"] == "rrc_injection_standing"
+                    for ln in p["lines"])
+check(_ph239 in _rrc239 and _ph239 in _code239,
+      "  the act's line on appearing before the Railroad Commission is the one the code restates")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

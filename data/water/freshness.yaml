@@ -1062,6 +1062,11 @@ stores:
     derived: true
     basis: "not a source — rebuild it after the wells store is rebuilt. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed"
     builder: "python3 platform/bulk/build_oil_design.py"
+  oil/dossier_cases/317.json:
+    source: derived here from the production, disposition and county stores and a second reading of the dump they were built from (PDQ_DSV.zip), for five Martin County entities chosen by rule; nothing is fetched
+    derived: true
+    basis: "not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one"
+    builder: "python3 platform/bulk/build_dossier_cases.py 317"
   oil/university_lands_surface.json:
     source: "University Lands (The University of Texas System), Rate and Damage Schedule: its surface rates (sections I.A, I.B, II, V.A, VI.A and VII.A)"
     source_cadence: "each schedule names the day it takes effect; the one read takes effect on January 1, 2026"

@@ -152,6 +152,15 @@ def entities_of(apis: Iterable[str]) -> dict[str, list[str]]:
     return out
 
 
+def entity(key: str) -> dict | None:
+    """The entity's record in the index, or None for a key the store does not hold: {"wells": the well bores on file
+    for it (API numbers, eight digits), "cc": the county code most of them carry, the lowest on a tie ("000" with no
+    well on file), "first" and "last": the first and last months of its reporting cycle, "filed" and "not_filed": how
+    many of its months are of each state}. A copy: changing it changes nothing here."""
+    v = _index().get(key)
+    return None if v is None else {**v, "wells": list(v.get("wells") or [])}
+
+
 def total(apis: Iterable[str], last: int | None = 12) -> dict:
     """The production of the entities the wells report on, each entity once, over each entity's own last `last`
     months reported (None: its whole cycle). Months not filed are counted, never added. {"entities", "wells_on_them",

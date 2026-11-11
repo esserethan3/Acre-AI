@@ -1,0 +1,297 @@
+{
+ "version": "dossier-cases-1",
+ "built": "2026-11-11",
+ "county": "317",
+ "source": "RRC Production Data Query dump (PDQ_DSV.zip): its lease cycle, lease cycle disposition and county lease cycle tables, read a second time for the entities chosen, beside the stores built from it",
+ "published": "2026-10-27",
+ "retrieved": "2026-11-09",
+ "latest_month": "2026-08",
+ "stores": {
+  "production": "oil-production-1",
+  "dispositions": "oil-dispositions-1",
+  "counties": "oil-counties-1"
+ },
+ "pool": {
+  "what": "the entities RRC's county table puts first in the county, that the production store holds",
+  "entities": 6389
+ },
+ "rule": {
+  "choice": "among the entities that pass a case's test, the one in the middle when they are sorted by their oil and condensate plus gas at 6 mcf to the barrel over their filed months, then by key; an entity already chosen is not chosen again",
+  "tests": {
+   "single-well": "an oil lease with one well bore on file, not horizontal, that has reported on no other entity, with at least ten of its last twelve months filed and production in them",
+   "multi-well": "an oil lease with five or more well bores on file, at least ten of its last twelve months filed and production in them",
+   "inactive": "an entity that has produced, whose cycle reaches the store's latest month, with nothing produced in its last twelve months and at least three of them not filed",
+   "horizontal": "an entity with one well bore on file, a horizontal that has reported on no other entity, first reported in 2016 or later, with twelve months or more and production in its last twelve",
+   "transferred": "an entity three or more operator numbers have reported, the latest taking over in the last five years, with at least ten of its last twelve months filed"
+  }
+ },
+ "cases": {
+  "single-well": {
+   "key": "O-10-045664",
+   "passing": 503,
+   "facts": {
+    "well_bores": 1,
+    "first_month": "2014-02",
+    "last_month": "2026-08",
+    "months": 151,
+    "last12_filed": 12,
+    "last12_not_filed": 0,
+    "last12_volume": 3201,
+    "boe_over_its_filed_months": 57615,
+    "operator_numbers": 2
+   },
+   "held_to_the_dump": {
+    "months": {
+     "in_the_dump": 151,
+     "in_the_store": 151,
+     "equal": 151,
+     "differing": [],
+     "operator_numbers_differing": [],
+     "duplicate_rows": 0,
+     "rows_past_the_latest_month": 3,
+     "filed": 150,
+     "not_filed": 1,
+     "totals_of_filed_months": {
+      "oil": 47002,
+      "gas": 0,
+      "cnd": 0,
+      "csg": 63678
+     }
+    },
+    "dispositions": {
+     "code_years_in_the_dump": 42,
+     "code_years_in_the_store": 42,
+     "years_differing": []
+    },
+    "counties": {
+     "in_the_dump": [
+      "317"
+     ],
+     "in_the_store": [
+      "317"
+     ],
+     "split_years_differing": []
+    },
+    "reconciled": true
+   }
+  },
+  "multi-well": {
+   "key": "O-10-063353",
+   "passing": 373,
+   "facts": {
+    "well_bores": 11,
+    "first_month": "2024-12",
+    "last_month": "2026-08",
+    "months": 21,
+    "last12_filed": 12,
+    "last12_not_filed": 0,
+    "last12_volume": 2995172,
+    "boe_over_its_filed_months": 1721309,
+    "operator_numbers": 1
+   },
+   "held_to_the_dump": {
+    "months": {
+     "in_the_dump": 21,
+     "in_the_store": 21,
+     "equal": 21,
+     "differing": [],
+     "operator_numbers_differing": [],
+     "duplicate_rows": 0,
+     "rows_past_the_latest_month": 3,
+     "filed": 21,
+     "not_filed": 0,
+     "totals_of_filed_months": {
+      "oil": 1342379,
+      "gas": 0,
+      "cnd": 0,
+      "csg": 2273579
+     }
+    },
+    "dispositions": {
+     "code_years_in_the_dump": 11,
+     "code_years_in_the_store": 11,
+     "years_differing": []
+    },
+    "counties": {
+     "in_the_dump": [
+      "317"
+     ],
+     "in_the_store": [
+      "317"
+     ],
+     "split_years_differing": []
+    },
+    "reconciled": true
+   }
+  },
+  "inactive": {
+   "key": "O-10-037347",
+   "passing": 72,
+   "facts": {
+    "well_bores": 2,
+    "first_month": "2004-02",
+    "last_month": "2026-08",
+    "months": 271,
+    "last12_filed": 6,
+    "last12_not_filed": 6,
+    "last12_volume": 0,
+    "boe_over_its_filed_months": 41256,
+    "operator_numbers": 4
+   },
+   "held_to_the_dump": {
+    "months": {
+     "in_the_dump": 271,
+     "in_the_store": 271,
+     "equal": 271,
+     "differing": [],
+     "operator_numbers_differing": [],
+     "duplicate_rows": 0,
+     "rows_past_the_latest_month": 3,
+     "filed": 265,
+     "not_filed": 6,
+     "totals_of_filed_months": {
+      "oil": 38021,
+      "gas": 0,
+      "cnd": 0,
+      "csg": 19409
+     }
+    },
+    "dispositions": {
+     "code_years_in_the_dump": 51,
+     "code_years_in_the_store": 51,
+     "years_differing": []
+    },
+    "counties": {
+     "in_the_dump": [
+      "317"
+     ],
+     "in_the_store": [
+      "317"
+     ],
+     "split_years_differing": []
+    },
+    "reconciled": true
+   }
+  },
+  "horizontal": {
+   "key": "O-10-057362",
+   "passing": 1768,
+   "facts": {
+    "well_bores": 1,
+    "first_month": "2021-09",
+    "last_month": "2026-08",
+    "months": 60,
+    "last12_filed": 12,
+    "last12_not_filed": 0,
+    "last12_volume": 141119,
+    "boe_over_its_filed_months": 400888,
+    "operator_numbers": 1
+   },
+   "held_to_the_dump": {
+    "months": {
+     "in_the_dump": 60,
+     "in_the_store": 60,
+     "equal": 60,
+     "differing": [],
+     "operator_numbers_differing": [],
+     "duplicate_rows": 0,
+     "rows_past_the_latest_month": 3,
+     "filed": 53,
+     "not_filed": 7,
+     "totals_of_filed_months": {
+      "oil": 308626,
+      "gas": 0,
+      "cnd": 0,
+      "csg": 553569
+     }
+    },
+    "dispositions": {
+     "code_years_in_the_dump": 17,
+     "code_years_in_the_store": 17,
+     "years_differing": []
+    },
+    "counties": {
+     "in_the_dump": [
+      "317"
+     ],
+     "in_the_store": [
+      "317"
+     ],
+     "split_years_differing": []
+    },
+    "reconciled": true
+   }
+  },
+  "transferred": {
+   "key": "O-10-045039",
+   "passing": 779,
+   "facts": {
+    "well_bores": 1,
+    "first_month": "2013-12",
+    "last_month": "2026-08",
+    "months": 153,
+    "last12_filed": 10,
+    "last12_not_filed": 2,
+    "last12_volume": 754,
+    "boe_over_its_filed_months": 108971,
+    "operator_numbers": 3
+   },
+   "held_to_the_dump": {
+    "months": {
+     "in_the_dump": 153,
+     "in_the_store": 153,
+     "equal": 153,
+     "differing": [],
+     "operator_numbers_differing": [],
+     "duplicate_rows": 0,
+     "rows_past_the_latest_month": 3,
+     "filed": 151,
+     "not_filed": 2,
+     "totals_of_filed_months": {
+      "oil": 75011,
+      "gas": 0,
+      "cnd": 0,
+      "csg": 203762
+     }
+    },
+    "dispositions": {
+     "code_years_in_the_dump": 35,
+     "code_years_in_the_store": 35,
+     "years_differing": []
+    },
+    "counties": {
+     "in_the_dump": [
+      "317"
+     ],
+     "in_the_store": [
+      "317"
+     ],
+     "split_years_differing": []
+    },
+    "reconciled": true
+   }
+  }
+ },
+ "counted_once": {
+  "well_bores": 16,
+  "on_one_entity": 16,
+  "on_more_than_one": {},
+  "reading": "an entity's months are its own, so a total over entities counts each month once however many well bores report on it; a well bore listed here is on more than one entity, and its production is never added from the well"
+ },
+ "tables_read": {
+  "OG_LEASE_CYCLE_DATA_TABLE.dsv": {
+   "rows_read": 79374069,
+   "rows_kept": 671
+  },
+  "OG_LEASE_CYCLE_DISP_DATA_TABLE.dsv": {
+   "rows_read": 48872690,
+   "rows_kept": 554
+  },
+  "OG_COUNTY_LEASE_CYCLE_DATA_TABLE.dsv": {
+   "rows_read": 77212240,
+   "rows_kept": 670
+  }
+ },
+ "all_reconciled": true,
+ "is_not": "five entities are not the county, and a typical lease is not a sample; no name is read or kept"
+}

@@ -55,7 +55,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_fees.json` | FRESH | derived | derived | — | 2026-09-17 | 55 | 180 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 54 | 180 |
 | `district_oilfield_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-10-29 | 13 | 180 |
-| `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 54 | 60 |
+| `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-11-11 | 0 | 60 |
 | `district_plan_ocr.json` | FRESH | it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read | observed | — | 2026-09-18 | 54 | 180 |
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 9 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 50 | 60 |

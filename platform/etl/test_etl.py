@@ -20423,8 +20423,8 @@ check(_hm.get("exempt_gpd") == 50000 and "whichever is LESS" in _hm.get("exempt_
 
 # ---- Barton Springs: an aggregate ceiling that is already spent
 _bs = _ruls.get("Barton Springs/Edwards Aquifer Conservation District") or {}
-check(_bs.get("production_limit_afy_per_acre") is None and "16.0 cfs" in _bs.get("basis", ""),
-      "Barton Springs is capped in aggregate against the modelled available groundwater, not per acre")
+check("16.0 cfs" in _bs.get("aggregate_not_per_acre", "") and "Freshwater Edwards" in _bs.get("where_the_cap_does_not_reach", ""),
+      "Barton Springs' Freshwater Edwards zones are capped in aggregate against the modelled available groundwater, not per acre")
 # The district states 2.0 cfs as 471,778,000 gallons a year. Recompute rather
 # than repeat it: a cfs figure carried across as acre-feet would be nonsense.
 _gal = 2.0 * 86400 * 365 * 7.4805
@@ -25456,15 +25456,16 @@ if os.path.exists(_dop):
 
 # THE CLAUSE.
 _dc = _do.clause("Barton Springs/Edwards Aquifer Conservation District")
-check("board order 091026-01" in _dc and "DELAYS" in _dc,
-      "the clause names the order and says the acceptance is delayed")
-check("TEMPORARY BOARD ORDER, not a rule" in _dc,
-      "  and marks it a temporary order rather than a rule")
-check("changes none of authorized production, reported pumping or modelled planning volumes" in _dc,
-      "  and keeps the three quantities apart from the question it does answer")
-check("not a live check" in _dc and "2026-09-18" in _dc,
-      "  and states the status is as read on a date, not a live check")
-check("2026-12-11" in _dc, "  and gives the outside date a reader can check against a calendar")
+check("board order 091026-01" in _dc and "ENDED on 2026-10-16" in _dc and "DELAYS" not in _dc and "IN FORCE" not in _dc,
+      "the clause names the order and says it has ended, and on what day")
+check("TEMPORARY BOARD ORDER, not a rule" in _dc and "binds no applicant now" in _dc,
+      "  and marks it a temporary order rather than a rule, one that binds no applicant now")
+check("While it ran the District did not accept or process: " in _dc and "a new Production Permit" in _dc,
+      "  and says in the past tense what it kept the District from accepting")
+check("Its ending was read on 2026-11-11" in _dc and "Resolution-101626" in _dc,
+      "  and dates the ending by the day it was read, from the resolution that ended it")
+check("10,000 gallons per acre a year" in _dc and "2026-12-11" not in _dc,
+      "  and says what is in force in its place, the outside date no longer being what a reader needs")
 check(_do.clause("Hays Trinity Groundwater Conservation District") == ""
       and _do.clause(None) == "" and _do.clause("Barton Springs") == "",
       "  a district with no recorded order renders nothing, and a partial name never matches")
@@ -37150,6 +37151,130 @@ for _s274x in _st274.values():
         check(all(_ip274.label(_f274x, k) == k or k in ("unstated", "(not spelled here)") for k in (_s274x[_dim274] or {})),
               f"  {_s274x['meta']['district']}: every {_f274x} it names reads as a class")
 del _st274, _me274, _ne274, _sp274, _s274, _j274, _f274, _fp274, _f8s274, _ns274, _nd274, _nw274, _nn274, _nt274, _us274, _us2274, _gs274
+release_stores()
+# ---------------------------------------------------------------- a board order that has ended, and the rules that replaced it (2026-11-11)
+print("\ndistrict board orders: an order that has ended says so, and Barton Springs/EACD's rules as amended on 2026-10-16")
+import districtorders as _do276                                              # noqa: E402
+import readiness as _rd276                                                   # noqa: E402
+import yaml as _y276                                                         # noqa: E402
+
+# the reader, on made-up orders: one in force, one that has ended
+_real276 = _do276._load
+_if276 = {"district": "Fixture GCD", "order_no": "F-1", "adopted": "2026-01-05", "effective": "2026-01-05",
+          "notice_published": "2026-01-06", "what_it_does": "The Board DELAYS acceptance of covered applications.",
+          "covered_applications": ["a new Production Permit"], "is_a_new_rule_basis": "the order says it adopts no rule",
+          "terminates_automatically_on_the_earliest_of": ["the effective date of the amendments", "2026-06-30"],
+          "status_read_on": "2026-01-07", "outside_date": "2026-06-30", "source_document_url": "https://example.org/order.pdf"}
+_en276 = dict(_if276, order_no="F-2", ended="2026-03-01", ended_by="its first test, the effective date of the amendments",
+              status_read_on="2026-03-09")
+try:
+    _do276._load = lambda: {"orders": [_if276]}
+    _c1276 = _do276.clause("Fixture GCD")
+    _do276._load = lambda: {"orders": [_en276]}
+    _c2276 = _do276.clause("Fixture GCD")
+    _do276._load = lambda: {"orders": [dict(_en276, what_is_in_force_now="The amended rules are in force.",
+                                            ended_document_url="https://example.org/resolution.pdf"), _if276]}
+    _c3276 = _do276.clause("Fixture GCD")
+finally:
+    _do276._load = _real276
+check("Status IN FORCE as read on 2026-01-07, which is not a live check" in _c1276 and "its outside date is 2026-06-30" in _c1276
+      and "It terminates automatically on the earliest of: the effective date of the amendments; 2026-06-30." in _c1276
+      and "The Board DELAYS acceptance" in _c1276 and "ENDED" not in _c1276,
+      "an order in force is said as in force as read, with its termination tests and its outside date")
+check(_c2276.startswith("**Fixture GCD board order F-2** (adopted 2026-01-05) ENDED on 2026-03-01: its first test, the effective "
+                        "date of the amendments. While it ran the District did not accept or process: a new Production Permit.")
+      and _c2276.endswith("It was a TEMPORARY BOARD ORDER, not a rule, and it binds no applicant now. Its ending was read on "
+                          "2026-03-09 (https://example.org/order.pdf)")
+      and not any(w in _c2276 for w in ("IN FORCE", "DELAYS", "2026-06-30", "terminates automatically")),
+      "an order that has ended is said in the past tense: the day and the test that ended it, what it kept from being "
+      "accepted, and the day the ending was read; its outside date and its tests are no longer said")
+check("The amended rules are in force. It was a TEMPORARY BOARD ORDER" in _c3276 and "(https://example.org/resolution.pdf) · **Fixture GCD board order F-1**" in _c3276
+      and "Status IN FORCE as read on 2026-01-07" in _c3276,
+      "  with what is in force in its place and the document that ended it where the entry gives them; an order still in "
+      "force beside it is said as before")
+
+# the store: Barton Springs/EACD's interim order, as re-read on 2026-11-11
+with open(os.path.join(_REPO, "data", "water", "district_orders.json"), encoding="utf-8") as _fh276:
+    _od276 = json.load(_fh276)
+_o276 = next(o for o in _od276["orders"] if o["order_no"] == "091026-01")
+check(_o276.get("ended") == "2026-10-16" and _o276["status_read_on"] == "2026-11-11" and _o276["status_as_read"].startswith("ENDED on 2026-10-16")
+      and _o276["adopted"] < _o276["ended"] < _o276["outside_date"] and _od276["meta"]["built"] == "2026-11-11"
+      and "ended" in _od276["meta"]["an_order_that_has_ended_says_so"],
+      "Barton Springs/EACD's interim order ended on 2026-10-16, before its outside date, as read on 2026-11-11")
+check(_o276["terminates_automatically_on_the_earliest_of"][0] == "the effective date of the Pending Amendments"
+      and "the effective date of the Pending Amendments" in _o276["ended_by"] and "Resolution No. 101626" in _o276["ended_by"]
+      and "take effect upon their adoption on October 16, 2026" in _o276["ended_by"],
+      "  by its own first test, met when the Board's Resolution No. 101626 put the amendments in force on their adoption")
+check(len(_o276["ended_document_sha256"]) == 64 and _o276["ended_document_sha256"] != _o276["document_sha256"]
+      and _o276["ended_document_is_a_scan"] is True and "tesseract" in _o276["how_the_ending_was_read"]
+      and "the same sha256" in _o276["how_the_ending_was_read"] and _o276["ended_document_url"].endswith("/Resolution-101626-1.pdf")
+      and _o276["ended_notice_published"] == "2026-10-19",
+      "  the resolution that ended it is named with its hash, a scan, and the record says how it was read and that the order was read again")
+check(_o276["what_the_pending_amendments_would_add"].startswith("ADOPTED on 2026-10-16") and "NOT YET ADOPTED" not in json.dumps(_o276),
+      "  and the amendments it waited for are no longer called pending")
+_cl276 = _do276.clause("Barton Springs/Edwards Aquifer CD")
+check("board order 091026-01** (adopted 2026-09-10) ENDED on 2026-10-16" in _cl276 and "IN FORCE" not in _cl276
+      and "is a Conditional Trinity Production Permit" in _cl276 and "(Rule 3-1.24.2(C))" in _cl276
+      and _cl276.endswith("Its ending was read on 2026-11-11 (https://bseacd.org/uploads/Resolution-101626-1.pdf)"),
+      "  its clause, under the parcel's short district name, says it has ended and what a new Trinity permit meets now")
+
+# the rules entry, re-read from the edition effective October 16, 2026
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh276:
+    _br276 = _y276.safe_load(_fh276)["districts"]["Barton Springs/Edwards Aquifer Conservation District"]
+check(_br276["status"] == "VERIFIED" and _br276["as_of"] == "2026-10-16" and _br276["read_on"] == "2026-11-11"
+      and "effective October 16, 2026" in _br276["source_title"] and _br276["source_url"].endswith("Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf")
+      and len(_br276["source_sha256"]) == 64 and "Resolution No. 101626" in _br276["amended_by"],
+      "Barton Springs/EACD's rules are the edition effective October 16, 2026, read on 2026-11-11 and named with its hash")
+check(_br276["production_limit_by_aquifer_afy_per_acre"] == {"Middle Trinity Management Zone": round(10000 / 325851, 5),
+                                                             "Lower Trinity Management Zone": round(10000 / 325851, 5),
+                                                             "Upper Trinity Management Zone": round(5000 / 325851, 5)}
+      and _br276["production_limit_afy_per_acre"] == round(10000 / 325851, 5) == 0.03069
+      and "10,000 gallons per acre a year" in _br276["limit_as_the_rule_states_it"] and "5,000" in _br276["limit_as_the_rule_states_it"]
+      and "is 10,000 gallons per acre per year per zone" in _br276["basis"] and "Rule 3-1.24.2(B)-(C)" in _br276["basis"],
+      "  the production allowable per acre of its Trinity zones, 10,000 and 5,000 gallons, is kept in acre-feet by the "
+      "arithmetic and stated in the rule's own gallons")
+check("no permittee acquires a vested right in the initial amount" in _br276["not_an_entitlement"]
+      and "after October 16, 2026" in _br276["applies_to"] and "Historical Trinity Production Permit" in _br276["applies_to"]
+      and "limited to domestic or livestock use" in _br276["upper_trinity_use"],
+      "  a ceiling on a new Trinity permit that the rule says may fall, not a grant; an earlier permit is outside it; and a "
+      "new Upper Trinity well is for domestic or livestock use")
+check(_br276["exempt_gpd"] == 10000 and "larger than 10 acres" in _br276["exempt_note"] and "25,000" in _br276["exempt_note"]
+      and _br276["min_tract_acres"] == 10 and "not a minimum for a permitted well" in _br276["min_tract_note"],
+      "  a new well is exempt at 10,000 gallons a day on a tract over 10 acres, below the 25,000 the entry had given")
+check(isinstance(_br276["moratorium"], str) and not _br276.get("moratorium_as_of") and "ended" in _br276["moratorium"]
+      and "Transport Permit" in _br276["export"] and "one hundred (100) feet" in _br276["spacing"]
+      and "125,000 gallons per year" in _br276["limited_production_permit"],
+      "  no halt is recorded, the interim order having ended; the transport permit, the Trinity spacing and the limited "
+      "production permit are quoted")
+
+# the water read of a tract in the District, and of one in a district whose entry names neither new field
+_w276 = _rd276.water_readiness({"parcel.gcd": "Barton Springs/Edwards Aquifer CD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
+_f276 = " | ".join(_w276["facts"])
+check("rules cap a new Trinity production permit (a Conditional Trinity Production Permit) at the lesser of the board's own "
+      "determination and 0.03069 acre-ft per contiguous controlled acre a year for a well in the Middle Trinity Management Zone" in _f276
+      and "; the rule states it as 10,000 gallons per acre a year in each of the Middle Trinity and Lower Trinity Management Zones "
+          "and 5,000 in the Upper Trinity Management Zone — a ceiling on a permit, not a grant (" in _f276
+      and "in the Freshwater Edwards Management Zones the rules set no per-acre figure" in _f276
+      and "no per-acre production cap" not in _f276,
+      "the water read of a tract in the District names the permit the cap is on, states it in the rule's gallons, and says "
+      "where the cap does not reach")
+check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penalties"])
+      and any("Transport Permit" in c and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
+      "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
+_wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
+check(len(_wc276["facts"]) == 2 and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _wc276["facts"][1]
+      and "the rule states it as" not in _wc276["facts"][1],
+      "  and a district whose entry names neither reads as it did")
+
+# the directory of authorities and the table made from it
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fh276:
+    _gd276 = [d for d in json.load(_fh276)["districts"] if d.get("rules_key") == "Barton Springs/Edwards Aquifer Conservation District"]
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fh276:
+    _gt276 = [ln for ln in _fh276 if ln.startswith("| Barton Springs/Edwards Aquifer Conservation District |")]
+check(len(_gd276) == 1 and _gd276[0]["rules_status"] == "VERIFIED" and len(_gt276) == 1 and "| VERIFIED |" in _gt276[0]
+      and "Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf" in _gt276[0] and "production limit" in _gt276[0],
+      "the directory of authorities and its table give the District's rules as VERIFIED, with a production limit, from the amended edition")
+del _od276, _gd276, _gt276, _w276, _wc276
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

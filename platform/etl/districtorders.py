@@ -19,6 +19,13 @@ never asserts a present state it cannot verify. Where the order carries an
 outside date the clause says that too, because an outside date is the one part
 of the test a reader can check against a calendar.
 
+AN ORDER THAT HAS ENDED SAYS SO (2026-11-11). The first order recorded ended by its own first test, when the
+rulemaking it waited for took effect, and the clause went on calling it in force as read. An entry now carries
+`ended` and `ended_by` once a later document shows that a termination test was met, and the clause then speaks in the
+past tense: what the order did while it ran, the day and the test that ended it, what is in force in its place, and
+the day that ending was read. An ended order binds no applicant, and it is still said, because a reader who met it
+in September should learn that it is over.
+
 AND IT CHANGES NONE OF THE THREE QUANTITIES. Authorized production, reported
 pumping and modelled planning volumes are different numbers from different
 processes. An order suspending the ISSUING of authorizations moves none of them;
@@ -72,11 +79,30 @@ def orders_for(district) -> list:
     return [o for o in orders if k and o.get("district") == k]
 
 
+def _ended(o: dict) -> str:
+    """An order that has ended, in the past tense: what it did while it ran, the day and the test that ended it, what
+    is in force in its place, and the day the ending was read."""
+    cov = o.get("covered_applications") or []
+    bits = [f"**{o.get('district')} board order {o.get('order_no')}** (adopted {o.get('adopted')}) ENDED on "
+            f"{o.get('ended')}: {o.get('ended_by')}."]
+    if cov:
+        bits.append("While it ran the District did not accept or process: " + "; ".join(cov)
+                    + (f" — {o['covered_where']}" if o.get("covered_where") else "") + ".")
+    if o.get("what_is_in_force_now"):
+        bits.append(o["what_is_in_force_now"])
+    bits.append(f"It was a TEMPORARY BOARD ORDER, not a rule, and it binds no applicant now. Its ending was read on "
+                f"{o.get('status_read_on')} ({o.get('ended_document_url') or o.get('source_document_url')})")
+    return " ".join(b for b in bits if b)
+
+
 def clause(district) -> str:
     """What a district's temporary orders mean for someone who wants a new
-    permit, or '' where none is recorded."""
+    permit, or '' where none is recorded. An order that has ended is said as ended."""
     out = []
     for o in orders_for(district):
+        if o.get("ended"):
+            out.append(_ended(o))
+            continue
         term = o.get("terminates_automatically_on_the_earliest_of") or []
         bits = [f"**{o.get('district')} board order {o.get('order_no')}** "
                 f"(adopted {o.get('adopted')}, effective {o.get('effective')}, "

@@ -3494,6 +3494,64 @@ Conditional Trinity Production Permits, the latter limited per acre of
 contiguous controlled acreage — are recorded as **proposed and not adopted**,
 and nothing from them is encoded as a rule.
 
+**Re-read on 11 November 2026: the order ended on 16 October.** The store's
+sixty days were nearly up. The District's notices since 18 September were read
+from its own site. On 19 October it posted that the Board had "adopted
+Resolution No. 101626, approving amendments to the District’s Rules and
+Bylaws". That resolution is another scan, nine pages, read the same way. Its
+paragraph 4: "The attached amendments to the Rules take effect upon their
+adoption on October 16, 2026." The order's first termination test is the
+effective date of the Pending Amendments, so the order ended that day, by its
+own terms and with no notice saying that it had: the case the rule above was
+written for. The order itself was fetched again, the same file by its hash, and
+its paragraph 7 re-read.
+
+**An ended order says so.** The clause had no way to: it printed "Status IN
+FORCE as read on" for every order in the store. An entry now carries `ended`
+and `ended_by` once a later document shows that a termination test was met,
+with that document's address, its hash and how it was read. The clause then
+speaks in the past tense: the day and the test that ended the order, what it
+kept the District from accepting while it ran, what is in force in its place,
+and the day the ending was read. The order stays in the store, since a reader
+who met it in September should learn that it is over.
+
+**And the rulebook changed under it.** The amendments are now the District's
+rules, so its entry in `district_rules.yaml` was re-read from the Rules &
+Bylaws Volume 1 effective 16 October 2026, which carries a text layer. The
+entry had said the rules set no per-acre figure. They now set one for the
+Trinity zones: a new Trinity production permit, a Conditional Trinity
+Production Permit, is limited to a production allowable per acre of contiguous
+controlled acreage, initially 10,000 gallons per acre a year in each of the
+Middle and Lower Trinity Management Zones and 5,000 in the Upper (Rule
+3-1.24.2(C)), less what other permits and exempt wells tied to the same acreage
+already take. The rule says the figure is expected to fall, and that "no
+permittee acquires a vested right in the initial amount". The store keeps it in
+acre-feet, 0.03069 and 0.01534, and in the rule's own gallons. The Freshwater
+Edwards zones keep their aggregate ceiling of 16.0 cfs and have no per-acre
+figure.
+
+**Three more things the entry had wrong or had not read.** A new well is exempt
+only when it cannot produce more than 10,000 gallons a day and stands on a
+tract over 10 acres, not at the statute's 25,000 (Rule 3-1.3(B)). A Transport
+Permit is needed before water from a well in the District leaves it (Rule
+3-1.3.1). And a well in a Trinity zone stands at least 100 feet from a property
+line and 200 from another well, farther where its drawdown at the line would
+pass five percent (Rule 3-1.12(I)). Every passage the entry quotes was held to
+the document's own text before it went in.
+
+**What the water read says of it.** For a tract in the District it names the
+permit the cap is on, gives the three Trinity figures with the rule's gallons
+beside them, and says the Freshwater Edwards zones are outside the cap. The
+directory of authorities and its table give the District's rules as VERIFIED.
+
+**Not read.** Volume 2 of the Rules, the Well Construction Standards, amended
+by the same resolution. The District's fee schedule for fiscal year 2027,
+effective 1 September 2026, which its governing-documents page links: the fee
+store carries the FY25 schedule, read 2026-09-30. The District's drought stage,
+which the order's second test turned on and its first made moot. And no other
+district's site was searched for an order: this store holds the orders found,
+and a board's order between rulemakings has no feed.
+
 ## Drought exposure — how often it is dry here, not whether it is dry now
 
 **Source.** The same US Drought Monitor county-statistics service that already

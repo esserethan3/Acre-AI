@@ -2723,6 +2723,13 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   fall due, and the 15th's 13:19 slot refreshes them; the districts' board orders (`district_orders.json`, read by
   hand on 09-18) come due on 11-18, a re-read by hand; and `reclaimed_auth.json` waits on TCEQ's answer (due 11-17).
   Open pull requests into `main`: #107 and #8, for Tuesday's merge of 11-17, and #1.
+- *2026-11-11, the board orders re-read:* `district_orders.json` was re-read a week before its sixty days ran out. The
+  one order it holds, Barton Springs/EACD's interim permitting order of 2026-09-10, ended on 2026-10-16 by its own
+  first test: the Board adopted the amendments it waited for by Resolution No. 101626, which "take effect upon their
+  adoption on October 16, 2026". The reader now says an ended order as ended. The District's entry in
+  `district_rules.yaml` is re-read from the Rules & Bylaws Volume 1 effective that day, which set a production
+  allowable per acre for new Trinity permits where the entry had said no per-acre figure (`water-evidence.md`,
+  "District board orders"). The store is FRESH until 2027-01-10.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6262,6 +6269,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
   County UWD's registers are imported. Central Texas GCD's and Plum Creek CD's go in once their files are saved from
   Gmail. No row reads a register store yet; a plan round decides what the groundwater line says of one.
+- **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** its fee schedule for fiscal year
+  2027, effective 2026-09-01, is not read, and the fee store carries FY25's; nor is Volume 2 of its Rules, the Well
+  Construction Standards. No other district's site was searched for a board order.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person

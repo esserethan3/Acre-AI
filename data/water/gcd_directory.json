@@ -191,7 +191,7 @@
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=594580812002008&rn=RN101259570&return=regent&re_id=582580802002008"
    },
    "rules_key":"Barton Springs/Edwards Aquifer Conservation District",
-   "rules_status":"NO_CAP",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"http://www.bseacd.org"
@@ -8697,7 +8697,7 @@
   "overlay_unmatched":[],
   "rules_held":95,
   "rules_matching_no_authority":[],
-  "rules_restamped":"2026-11-06",
+  "rules_restamped":"2026-11-11",
   "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{

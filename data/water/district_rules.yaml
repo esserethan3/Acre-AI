@@ -2450,6 +2450,73 @@ districts:
         note: the district weighs a proposed export on the statute's three factors (Rule 2(d)), and exempt water exported pays the production and export fees (Rule 1B(k))
       term_or_temporary_permit:
         value: SILENT
+    # creating_act: hand-read from the bill file named in read_from (its hash in source_sha256). The code's chapter
+    # 8883 restates this act and is in district_enabling_laws.json; this block is what the act of 1989 itself says.
+    # The bill file names people (the temporary directors, the bill's officers, witnesses): none is recorded.
+    creating_act:
+      act: S.B. No. 1634, 71st Legislature, Regular Session, 1989
+      read_from: the bill file of S.B. 1634 of the 71st Legislature, a 73-page scan with no text layer that Ethan supplied on 2026-11-10 (SB1634_71R.pdf); the enrolled act is pages 52 to 58 of the scan and the certificate of passage page 59
+      source_sha256: 9da66195fd42a427351094f2197f23fa18d0c3082911bd1684c15048f32f521b
+      read_on: '2026-11-11'
+      how_read: each page read by OCR, and every line quoted here then checked by eye against the page's image
+      enrolled: '1989-05-24'
+      passage: 'page 59: passed the Senate on May 4, 1989 (Yeas 31, Nays 0); passed the House, with amendment, on May 22, 1989 (Yeas 141, Nays 1, one present not voting); the Senate concurred in the House amendment on May 24, 1989 (Yeas 31, Nays 0)'
+      effective: 'Section 15 has the act "take effect and be in force from and after its passage". The copy in the file is unsigned and its approval date blank, so the file gives no effective date. Chapter 8883 puts a date, June 14, 1989, where the act says "the effective date of this Act" (compare Section 14(a) with section 8883.004(b))'
+      name: the bill as introduced (page 1 of the scan) created the "Reagan County Underground Water Conservation District"; the enrolled act names it the Santa Rita Underground Water Conservation District
+      title: 'relating to the creation, administration, powers, duties, operation, and financing of the Santa Rita Underground Water Conservation District, including the authority of eminent domain and authority to tax and issue bonds.'
+      sections:
+      - section: 1(a)
+        page: 52
+        quote: An underground water conservation district, to be known as the Santa Rita Underground Water Conservation District, is created in Reagan County, subject to approval at a confirmation election under Section 9 of this Act.
+      - section: '3'
+        page: 52
+        quote: The district includes all of the territory located within Reagan County.
+      - section: 6(a)
+        page: 53
+        quote: The district has all of the rights, powers, privileges, authority, functions, and duties provided by the general law of this state, including Chapters 50 and 52, Water Code, applicable to underground water conservation districts created under Article XVI, Section 59, of the Texas Constitution. This Act prevails over any provision of general law that is in conflict or inconsistent with this Act.
+      - section: 6(b)
+        page: 53
+        quote: The rights, powers, privileges, authority, functions, and duties of the district are subject to the continuing right of supervision of the state to be exercised by and through the Texas Water Commission.
+      - section: 7(a)
+        page: 53
+        quote: The district is governed by a board of five directors.
+      - section: '8'
+        page: 54
+        note: names the five temporary directors, one for each of the four commissioner precincts and one at large; the names are not recorded here
+      - section: 10(a)
+        page: 55
+        quote: One director shall be elected from each county commissioner precinct and one director shall be elected at large.
+      - section: 11(a)
+        page: 55
+        quote: Each director is entitled to receive for his services $25 a month in compensation and may be reimbursed for actual expenses incurred in the performance of official duties.
+      - section: 11(b)
+        page: 55 to 56
+        quote: The district, through the members of its board or its general manager, may appear before the Railroad Commission of Texas and present evidence and information relating to any pending permit application for an injection well to be located within the district.
+        in_the_code: '8883.103'
+      - section: 11(c)
+        page: 56
+        quote: The ownership and rights of the owner of land, the owner's lessees, and assigns in underground and any surface water rights are recognized, and this Act does not deprive or divest the owner, the owner's lessees, and assigns of those ownership rights.
+        in_the_code: '8883.005'
+      - section: 11(e)
+        page: 56
+        quote: The district may not enter into any contract or engage in any action to supply underground water inside or outside the district.
+        in_the_code: '8883.104'
+      - section: '13'
+        page: 57
+        quote: If creation of the district is not confirmed before the fifth anniversary of the effective date of this Act, this Act expires.
+      - section: 14(a)
+        page: 57
+        quote: This Act shall not apply to any lands which have been annexed into the Glasscock County Underground Water Conservation District pursuant to Section 51.714 et seq., Water Code, prior to the effective date of this Act.
+        in_the_code: '8883.004(b)'
+      - section: 14(b)
+        page: 57
+        quote: 'Within one year of the effective date of this Act, a landowner who owns land within a delineated critical area pursuant to Section 52.053, Water Code, may petition for exclusion of lands from the district and such petition shall be granted if the following requirements are met:'
+        note: 'the code''s chapter does not restate this. Land excluded under it is outside the district though inside Reagan County, which section 8883.004(a) allows for: "unless the district''s territory has been modified under: (1) Subchapter J or K, Chapter 36, Water Code; or (2) other law"'
+      - section: 14(b)(3)
+        page: 58
+        quote: A petition that is granted excluding land from the district shall be filed of record in the office of the county clerk of Reagan County, Texas.
+        note: so the record of any land excluded in the act's first year is in the Reagan County clerk's records; none was read here
+      not_read: whether the district was confirmed and when, which the bill file does not say; any petition under Section 14(b); the session law as published, with its chapter number
   "Saratoga Underground Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules published 13 August 2007 and amended most recently 14 November 2024 set no standing production limit — no per-acre figure, no absolute figure, no formula. What they carry instead is a contingent regime: Section 8 lets the Board declare a Critical Groundwater Depletion Area and only then set production limits inside it. Outside a declared CGDA the rules state no ceiling"

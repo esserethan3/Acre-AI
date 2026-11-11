@@ -71,7 +71,7 @@ case "$SOURCE" in
                # and the first run, which saved it as bracs.zip, wrote no release date (the check-in of 2026-11-01).
                build() { mkdir -p data/water/raw/bracs && \
                          u="$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
-                         curl -fsSL -o "data/water/raw/bracs/${u##*/}" "$u" && \
+                         curl -fsSL --retry 3 --retry-connrefused -o "data/water/raw/bracs/${u##*/}" "$u" && \
                          $PY platform/bulk/build_bracs.py --zip "data/water/raw/bracs/${u##*/}" && $PY platform/bulk/build_bracs_gis.py --fetch && \
                          $PY platform/bulk/build_bgpz.py --fetch; } ;;
   sra)         STORES="data/overlays/sra.geojson data/overlays/sra.meta.json data/water/source_checks.json"
@@ -88,7 +88,7 @@ case "$SOURCE" in
                # deleted the committed index. It is rebuilt from the new shards here (the check-in of 2026-11-01).
                STORES="data/wells/wells.meta.json data/water/sdr_tech.json data/water/sdr_tech data/water/oilfield_supply_wells.json.gz"
                build() { $PY platform/bulk/build_wells.py && mkdir -p data/sdr/raw && \
-                         curl -fsSL -o data/sdr/raw/SDRDownload.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_sdr_tech; print(build_sdr_tech.URL)')" && \
+                         curl -fsSL --retry 3 --retry-connrefused -o data/sdr/raw/SDRDownload.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_sdr_tech; print(build_sdr_tech.URL)')" && \
                          $PY platform/bulk/build_sdr_tech.py && \
                          $PY -c 'import sys; sys.path.insert(0, "platform/etl"); import sdrwell; print(f"occupied-cell index: {len(sdrwell._cells()):,} cells")' && \
                          $PY platform/bulk/build_oilfield_supply_wells.py; } ;;

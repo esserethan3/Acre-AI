@@ -29,7 +29,9 @@ import json
 import os
 import re
 import sys
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 VERSION = "reservoirs-1"
 UA = "Mozilla/5.0 (ACRE AI; reservoir conditions)"
@@ -44,15 +46,13 @@ KEEP = ("full_name", "short_name", "timestamp", "flood_control_lake", "volume", 
 def fetch(raw_path: str = RAW_PATH, do_download: bool = True) -> dict:
     if do_download:
         try:
-            req = urllib.request.Request(URL, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                data = resp.read()
+            data = netrule.get(URL, "TWDB's reservoir conditions", headers={"User-Agent": UA}, timeout=120)
             json.loads(data)                                   # a JSON document, not an HTML error page
             os.makedirs(os.path.dirname(raw_path), exist_ok=True)
             with open(raw_path + ".part", "wb") as fh:
                 fh.write(data)
             os.replace(raw_path + ".part", raw_path)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, RuntimeError) as exc:     # RuntimeError: the network rule's refusal, or its last retry
             # Never the copy on disk instead: it would be rebuilt under today's date (round 5, step 42).
             raise SystemExit(f"TWDB's reservoir conditions did not download ({exc}); the store on disk is kept. "
                              "Build from the copy on disk with --no-download.")

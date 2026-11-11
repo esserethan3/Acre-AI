@@ -32,9 +32,9 @@ import json
 import os
 import re
 import sys
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule
 import storeio
 
 VERSION = "pws-restrictions-1"
@@ -48,9 +48,8 @@ DICT_URL = "https://www.tceq.texas.gov/drinkingwater/trot/droughtdic.html"
 
 def fetch(do_download: bool) -> str:
     if do_download:
-        req = urllib.request.Request(URL, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            text = resp.read().decode("utf-8", "replace")
+        text = netrule.get(URL, "TCEQ's list of water-use restrictions", headers={"User-Agent": UA},
+                           timeout=120).decode("utf-8", "replace")
         os.makedirs(os.path.dirname(RAW_PATH), exist_ok=True)
         storeio.write_text(RAW_PATH, text)
         return text

@@ -28,6 +28,11 @@ WHAT IT IS NOT. An application is not a permit, a pending permit is not a discha
 available to anyone. An issued oil and gas discharge permit reaches the oilfield water quality line through the
 O&G-coded outfalls (build_npdes_sics.py), not here.
 
+THE NETWORK RULE. The page and every package are fetched under netrule.retry: a refused or reset connection, a
+timeout, a rate limit or a server error is tried again, three more times at most; a 403 or 407 is a refusal, raised at
+once and never retried; a body short of the length the server states is a cut download and is tried again too. The
+scheduled refresh of 2026-11-10 stopped on one refused connection to the page, which was then fetched only once.
+
 Source: TCEQ, Pending TPDES Applications, https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications
 """
 from __future__ import annotations
@@ -43,7 +48,9 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "produced_water_permits.json")
@@ -62,10 +69,20 @@ NOT_OILFIELD = re.compile(r"(?i)seawater|sea water")
 WINDOW = 300
 
 
+RETRY_PAUSE = 2.0                               # seconds before the first retry, doubled each time (netrule.retry)
+
+
+def _what(url: str) -> str:
+    """What a fetch is called in an error: never the URL of a package, whose file name carries the applicant's and
+    facility's names."""
+    return "TCEQ's pending TPDES applications page" if url == PAGE else f"a TCEQ application package ({package_kind(url)})"
+
+
 def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return r.read()
+    """The body, under the network rule (netrule.get): a refused or reset connection, a timeout, a rate limit or a server
+    error is tried again, three more times at most; a 403 or 407 is raised at once; a body short of its stated length is
+    tried again."""
+    return netrule.get(url, _what(url), headers={"User-Agent": UA}, timeout=300, pause=RETRY_PAUSE)
 
 
 def _cells(row: str) -> list[str]:

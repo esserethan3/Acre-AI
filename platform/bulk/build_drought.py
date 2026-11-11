@@ -30,7 +30,9 @@ import io
 import json
 import os
 import sys
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 VERSION = "drought-1"
 UA = "Mozilla/5.0 (ACRE AI; drought status)"
@@ -45,9 +47,9 @@ NAMES = {"D0": "abnormally dry", "D1": "moderate drought", "D2": "severe drought
 
 
 def _get(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read().decode("utf-8", "replace")
+    """The body under the network rule (netrule.get): a refused connection is tried again, a 403 never."""
+    return netrule.get(url, "the Drought Monitor's county statistics", headers={"User-Agent": UA},
+                       timeout=120).decode("utf-8", "replace")
 
 
 def _us(d: _dt.date) -> str:

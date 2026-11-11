@@ -4018,6 +4018,29 @@ record cites by hash is on `main`.
   restarted from it. The push that merged it ran the full job on `main`, run 3380 (id 43013336187), which passed every
   suite and the type check over every module (11:36 to 11:57 UTC), its ETL suite in just under ten minutes (11:38 to
   11:48 UTC).
+- *2026-11-11, #119:* the design read rebuilt as `design-read-4`, with a first year on file as a year, folds a block
+  keeps, a fit of fixed length and curves with their band, the `offset_design` line reading it, with #118's CI record,
+  `5a45aad3` and `fbf8800e`. `checks.sh` passed in full on `fbf8800e`, 32 minutes. Its smoke job, tests run 3381 (id
+  43037801842), passed every step from 14:22 to 14:27 UTC. #119 merged with a merge commit, `4e20b8d3`, at 14:27 UTC,
+  and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3382 (id
+  43038716295), which failed twice at one step, in no suite: the step that installs tesseract and poppler for the
+  delivered-archive suite could not resolve Ubuntu's package host on the runner (`azure.archive.ubuntu.com`). Every
+  suite before that step passed both times: from 14:27 to 14:54 UTC, its ETL suite in just over nine minutes (14:30 to
+  14:39 UTC), and run again from 14:59 to 15:27 UTC, its ETL suite in just under eleven (15:01 to 15:12 UTC). The
+  delivered-archive suite did not start, and the tenancy suite, the portal browser smoke and the type check after it
+  did not run. `checks.sh` had run the tenancy suite and the browser smoke on `fbf8800e`, and the smoke job the type
+  check.
+- *2026-11-11, #120:* the dossier's like-for-like comparison asking the design read's first-year test of the well and
+  of each of its like, each count said, `774b59e3`. `checks.sh` passed in full on `774b59e3`, 30 minutes. Its smoke
+  job, tests run 3383 (id 43052956676), passed every step from 15:54 to 16:00 UTC. #120 merged with a merge commit,
+  `c3a2f780`, at 16:02 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3384 (id 43054335024), which failed at the step #119's had, the runner still unable to resolve Ubuntu's
+  package host, and passed every suite before it (16:02 to 16:30 UTC, its ETL suite in just over ten minutes, 16:04 to
+  16:14 UTC). GitHub's status page showed no incident at 15:30 UTC, and Ubuntu's Azure mirror answered one request
+  from this session with a 503 at 16:32 UTC. The delivered-archive suite passes here on the tree #120 merged, with
+  tesseract 5.3.4 and poppler 24.02.0, the versions the runner's install names. `checks.sh` had run the tenancy suite
+  and the browser smoke on `774b59e3`, and the smoke job the type check. The full job on `main` is to be run again
+  once the mirror answers.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6931,7 +6954,63 @@ production store of the same dump, and the `offset_design` line reads it.
   store's sums also take a figure RRC holds for a month it flags as not filed (181 such months in the dump). The
   production store keeps such a figure beside the month's flag, and its reader counts the month as not filed and never
   adds it: API 42-475-38235's first twelve months read 1,764,720 mcf of gas in the wells store and 1,511,188 over the
-  eleven months filed. Whether nine months should be ten is a judgment, recorded above. A well far from its play in
-  both design and output still moves its play's curve by two or three points, and a loss such wells move less was not
-  tried. A sentence whose band ends within half a point of zero can change its words with any well.
+  eleven months filed. (Both answered later that day, below: the store sums only months filed, and the `oil_wells`
+  line says a first year's months where they are fewer than twelve.) Whether nine months should be ten is a judgment,
+  recorded above. A well far from its play in both design and output still moves its play's curve by two or three
+  points, and a loss such wells move less was not tried. A sentence whose band ends within half a point of zero can
+  change its words with any well.
 - **What it does not touch.** The wells store, the production store, and every line but `offset_design`.
+
+## The wells store sums only months filed (2026-11-11)
+
+RRC's lease table flags each month's report as filed or not (`PROD_REPORT_FILED_FLAG`), and for 181 months it flags as
+not filed it holds a figure all the same: each in January 2022, one to a gas well id. The production store has kept
+such a figure beside its flag since its first build, and its reader never adds it (`oil-production.md`). The wells
+store's builder read the same table without the flag. It summed any month with a figure, and it gave a first twelve
+months as twelve whatever was on file in them. Both were named as open earlier the same day, above.
+
+- **The sums.** `oil_sources.leases` sums a month only where the table flags it as filed, takes a lease's first and
+  last months from its filed months alone, and counts the figures it leaves out: 181, the number the production store
+  counts in the same dump. No lease's first month moves and none loses its production. 138 well records change, each a
+  well's own: the total to date on all of them; the first six, twelve and twenty-four months on 8; the first
+  twenty-four alone on 3 more; and the last month on file on 2, where the figure left out was the last the table held.
+  Seven rough water estimates, made from gas to date, move with them. API 42-475-38235 reads 3,748,873 mcf of gas to
+  date where 4,002,405, and 1,511,188 in its first twelve months where 1,764,720: the table holds 253,532 mcf for
+  January 2022, a month it flags as not filed.
+- **The months of a first year.** A record with a first twelve months now keeps beside it how many of those months are
+  filed and how many of them produced (`y12`), counted up to the dump's latest month: 601,536 records, 213,690 of them
+  a well's own. A month filed with nothing produced is filed. A month not filed is neither.
+- **What the line says.** The `oil_wells` line gives a well's first twelve months where the record is the well's own
+  and its production began after RRC's data does and at least twelve months before the dump's latest month: 153,620
+  wells. For 130,052 of them all twelve months are filed and produced, and the line reads as it did. For 20,763 all
+  twelve are filed and fewer produced, and the line says how many: API 42-389-35661 at Orla reads "its first 12 months
+  91,008 bbl and 322,158 mcf, production in 7 of them" (it produced in December 2017 and January 2018, made nothing
+  from February to June, and came on again in July). For 2,805 fewer than twelve are filed: API 42-317-43150 in Martin
+  County reads "its first 12 months 235,178 bbl and 288,629 mcf, 11 of them filed" (January 2022 is not filed, and the
+  table holds no figure for it). The line sets no well aside. It says the months, since a month not filed is not a
+  zero and a year with months shut in is not twelve months of output.
+- **The store.** `oil-wells-6`, rebuilt from the same Full Wellbore file and dump: the same 1,214,063 well bores in
+  the same 269 county files, 241 of them changed. The 28 others hold no record with a first twelve months and are the
+  same bytes. Nothing but production and the seven water estimates changes on any well.
+- **Against the production store.** The two stores are written by two readers of one dump. For each of the 184,240
+  well bores statewide whose record is the well's own and that are alone on one reporting entity, the wells store's
+  two counts are the months the production store holds for that entity: 27,079 of them with fewer than twelve filed or
+  producing, and none different. Each of the 138 records changed reads the total to date that the production store's
+  filed months give for the entities that are the well's own.
+- **The design read.** Rebuilt over `oil-wells-6`, it is the read it was but for the store's version in its meta.
+  Every well it keeps has all twelve months filed, and the eight first years that changed each have eleven.
+- **The golden rows.** 23 rows read a changed store: `oil_wells` and `offset_design` at the eight parcels and
+  `frac_water_ahead` at seven. None changes in words: each well whose first twelve months a row gives has all twelve
+  filed and produced. The rows were re-recorded with the stores' new hashes.
+- **Checked.** The ETL suite gives the reader a made-up dump: a lease with a month filed at nothing, a month not filed
+  that holds 5,000 bbl, a month not filed and a thirteenth month; and a gas well with a figure in a month not filed
+  before its first filed month and a coming month of its cycle past the dump's latest. It holds the sums, the two
+  counts, the first month and the count of figures left out; the builder's keeping of the counts on a well's own
+  record and on no record that sums two leases; and the line's words for all twelve months, for months shut in, for
+  months not filed and for a store older than the counts. On the stores as built it holds the wells store's count of
+  figures left out to the production store's, and each of Martin County's 3,178 well bores that are alone on one
+  entity to the months the production store holds.
+- **Open.** The design read and the dossier ask the first-year test of the production store's months, not of these
+  counts. The two agree for every well compared, and one of them could go. A lease of several wells keeps the counts
+  too, and no line says them.
+- **What it does not touch.** The production store, the dossier's sentences, and every line but `oil_wells`.

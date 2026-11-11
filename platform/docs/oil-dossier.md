@@ -365,9 +365,11 @@ bores report on it, and a well bore's production is never added from the well.
 - Title. Nothing recorded is read into a dossier, and the county records work is a separate track.
 - The figure compared is still the wells store's sum of a well's first twelve months. Where all twelve are filed, as
   the comparison requires since 2026-11-11, that sum is the twelve months' own: it was so for each of the 205 wells
-  kept round those two wells and Martin County's horizontal case, read stream by stream from the production store. The
-  store's sums elsewhere take a figure RRC holds for a month it flags as not filed (`oilfield-water.md`, 2026-11-11),
-  and the `oil_wells` line does not ask the test.
+  kept round those two wells and Martin County's horizontal case, read stream by stream from the production store.
+  Since later that day the store sums only months flagged filed, and keeps beside a first twelve months how many of
+  them are filed and how many produced (`oilfield-water.md`). The comparison still reads those months from the
+  production store, and the two agree for each of the 184,240 well bores statewide that are alone on one entity. The
+  `oil_wells` line says the months where they are fewer than twelve, and sets no well aside.
 - The path of a lateral. A horizontal is tied to a tract by its two points and the straight line between them. No
   directional survey is read, and the roadmap's check on horizontal relations waits on one. The Full Wellbore file
   marks a survey as filed for 116,406 of the state's 149,998 horizontals; the survey itself is in no file read

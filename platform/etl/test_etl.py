@@ -35790,7 +35790,7 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
-      and "keys" not in _old262 and _bow262.VERSION == "oil-wells-5",
+      and "keys" not in _old262 and _bow262.VERSION == "oil-wells-6",
       "  the builder's record carries each of them, and never the lease key that joined it")
 # A record that sums more than one lease says how many, and the site line says a total of several leases as one.
 import oilwells as _ow262                                                    # noqa: E402
@@ -35934,10 +35934,10 @@ check(_ok263 and _n263["dir_survey"] >= 1 and _n263["permits"] >= 1 and _n263["f
 _wm263 = _owl263.meta()
 _alone263 = {v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
 _own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
-check(_wm263.get("version") == "oil-wells-5" and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
+check(_wm263.get("version") == "oil-wells-6" and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
       and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
       and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
-      f"  the wells store is oil-wells-5, its meta gives each new key's layout, and every one of the {len(_own263):,} "
+      f"  the wells store is oil-wells-6, its meta gives each new key's layout, and every one of the {len(_own263):,} "
       "Martin County well bores it says produces on its own basis is the only well bore of an entity in the production "
       "store's index: the two stores count a lease's wells alike")
 _pr263 = [w for w in _by263.values() if w.get("production")]
@@ -36318,6 +36318,84 @@ check(_ka267 is None or (_ya267 is not None and not (_ya267[0] == 12 and _ya267[
        f"have the year on file as a year, none of them among the {len(_young267)} that began within the dump's last "
        "eleven months"))
 del _all267, _near267, _al267, _yr267, _ok267, _eq267, _aa267, _oa267, _young267, _d267, _da267
+release_stores()
+# ---------------------------------------------------------------- the wells store sums only months flagged filed (2026-11-11)
+print("\noil wells: only a month RRC flags as filed is summed, and a first year says its months")
+import oil_sources as _os265                                                 # noqa: E402
+import oildesign as _od265                                                   # noqa: E402
+import oilproduction as _opr265                                              # noqa: E402
+import oilwells as _ow265                                                    # noqa: E402
+import build_oil_wells as _bow265                                            # noqa: E402
+
+# A made-up dump. Lease A: a first month, a month filed with nothing, a month not filed that holds a figure, a month
+# not filed, eight months of 100, and a thirteenth month. Gas well B: a figure in a month not filed before its first
+# filed month, two filed months, and a coming month of its cycle filed at nothing past the dump's latest month.
+_rows265 = ([_row244("O", "10", "000001", "202001", "111", "Y", oil=1000), _row244("O", "10", "000001", "202002", "111", "Y"),
+             _row244("O", "10", "000001", "202003", "111", "N", oil=5000), _row244("O", "10", "000001", "202004", "111", "N")]
+            + [_row244("O", "10", "000001", f"2020{m:02d}", "111", "Y", oil=100) for m in range(5, 13)]
+            + [_row244("O", "10", "000001", "202101", "111", "Y", oil=70),
+               _row244("G", "09", "000002", "202501", "222", "N", gas=900), _row244("G", "09", "000002", "202502", "222", "Y", gas=300),
+               _row244("G", "09", "000002", "202503", "222", "Y", gas=200), _row244("G", "09", "000002", "202504", "222", "Y")])
+with tempfile.TemporaryDirectory() as _td265:
+    _p265 = os.path.join(_td265, "PDQ_DSV.zip")
+    with zipfile.ZipFile(_p265, "w") as _z265:
+        _z265.writestr(_os265.LC, _LC244 + "\n" + "\n".join(_rows265) + "\n")
+        _z265.writestr(_os265.WC, "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+                                  "O}10}000001}329}00001\nG}09}000002}383}00002\n")
+        _z265.writestr(_os265.FD, "FIELD_NO}FIELD_NAME\n0}MADE UP FIELD\n")
+    _ls265, _pm265 = _os265.leases(_p265, log=lambda *a: None)
+_a265, _b265 = _ls265.get("O-10-000001") or {}, _ls265.get("G-09-000002") or {}
+check(_a265.get("first") == "2020-01" and _a265.get("last") == "2021-01" and _a265.get("cum") == [1870, 0, 0, 0]
+      and _a265.get("m12") == [1800, 0, 0, 0] and _a265.get("y12") == [10, 9] and _a265.get("months") == 10
+      and _pm265.get("months_not_filed_with_a_figure") == 2 and _pm265.get("latest_month") == "2025-03",
+      f"  a made-up lease: the 5,000 bbl RRC holds for a month it flags as not filed is in no sum (to date {_a265.get('cum')}, "
+      f"first twelve months {_a265.get('m12')}), and of its first twelve months 10 are filed and 9 produced "
+      f"({_a265.get('y12')}): a month filed with nothing is filed, a month not filed is neither, and the thirteenth "
+      "month is outside; the reader counts the two figures it left out")
+check(_b265.get("first") == "2025-02" and _b265.get("cum") == [0, 500, 0, 0] and _b265.get("y12") == [2, 2]
+      and _b265.get("last") == "2025-03",
+      f"  a made-up gas well: a figure in a month not filed is not its first month ({_b265.get('first')}), and a coming "
+      f"month of its cycle filed at nothing, past the dump's latest month, is not one of its first year's months "
+      f"({_b265.get('y12')})")
+_pr265, _f265 = _bow265._production(["O-10-000001"], "32900001", _ls265)
+_two265 = {"O-10-000001": dict(_a265, wells=["32900001", "32900009"]), "O-10-000003": dict(_a265, wells=["32900001", "32900008"])}
+_pl265, _g265 = _bow265._production(["O-10-000001", "O-10-000003"], "32900001", _two265)
+check(_pr265 is not None and _pr265["basis"] == "well" and _pr265.get("y12") == [10, 9] and _pr265.get("m12") == [1800, 0, 0, 0]
+      and _pl265 is not None and "y12" not in _pl265 and "m12" not in _pl265 and _bow265.VERSION == "oil-wells-6",
+      "  the builder keeps the two counts beside a well-basis record's first twelve months, and a record that sums two "
+      "leases has neither the months nor the counts")
+_ph265 = [_ow265.first_year_months_phrase({"y12": y} if y else {}) for y in ([12, 12], [12, 9], [10, 9], [11, 11], [0, 0], None)]
+_rec265 = {"production": {"basis": "well", "first": "2020-01", "last": "2021-01", "cum": [1870, 0, 0, 0], "m12": [1800, 0, 0, 0],
+                          "y12": [10, 9], "last12": [0, 0], "months": 10}}
+_say265 = _ow265.production_phrase(_rec265) or ""
+_whole265 = _ow265.production_phrase({"production": dict(_rec265["production"], y12=[12, 12])}) or ""
+_older265 = _ow265.production_phrase({"production": {k: v for k, v in _rec265["production"].items() if k != "y12"}}) or ""
+check(_ph265 == ["", ", production in 9 of them", ", 10 of them filed and production in 9", ", 11 of them filed",
+                 ", 0 of them filed", ""]
+      and "its first 12 months 1,800 bbl and 0 mcf, 10 of them filed and production in 9" in _say265
+      and _whole265.endswith("its first 12 months 1,800 bbl and 0 mcf") and _older265 == _whole265,
+      f"  the line says a first year with its months where they are not all twelve, and nothing more where they are or "
+      f"where the store is older than the count: {_say265[-90:]}")
+# The stores as built: the two builders read one dump, so they must count the same figures left out, and a well's
+# months in the wells store must be the months the production store holds for the entity it is alone on.
+_wm265 = _ow265.meta()
+_pc265 = (_opr265.meta().get("counts") or {}).get("not_filed_months_with_a_figure")
+_ws265 = [w for w in _ow265.county("317") if (w.get("production") or {}).get("basis") == "well" and w["production"].get("m12")]
+_cmp265 = []
+for _w in _ws265:
+    _ents = _opr265.entities_of([_w["api"]])
+    if len(_ents) == 1 and len(next(iter(_ents.values()))) == 1:
+        _cmp265.append((_w, _od265.own_first_year(_w["api"], str(_w["production"]["first"]))))
+_same265 = [w for w, g in _cmp265 if g is not None and list(g) == list(w["production"].get("y12") or [])]
+_part265 = [w for w, g in _cmp265 if g is not None and not (g[0] == 12 and g[1] == 12)]
+check(_wm265.get("version") == "oil-wells-6" and _pc265 is not None
+      and (_wm265.get("production") or {}).get("months_not_filed_with_a_figure") == _pc265
+      and len(_cmp265) > 1000 and len(_same265) == len(_cmp265),
+      f"  on the stores as built: the wells store is oil-wells-6 and left out {_pc265} figures in months not filed, the "
+      f"number the production store counts in the same dump; for each of the {len(_cmp265):,} Martin County well bores "
+      f"that are alone on one entity with a first twelve months, the two counts are the months the production store "
+      f"holds for that entity ({len(_part265):,} of them with fewer than twelve filed or producing)")
+del _ls265, _two265, _ws265, _cmp265, _same265, _part265
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
@@ -36869,13 +36947,13 @@ check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for 
 _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
-check(_drw["meta"]["version"] == "design-read-4" and _drw["meta"]["wells_store"] == "oil-wells-5"
+check(_drw["meta"]["version"] == "design-read-4" and _drw["meta"]["wells_store"] == "oil-wells-6"
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]
               for kind in part.values() for v in kind.values())
       and 0 < _tested["oil"] + _tested["gas"] <= _drw["n"],
-      f"  the read on disk keeps the water on test (design-read-4 over oil-wells-5): the Midland Basin's oil wells in "
+      f"  the read on disk keeps the water on test (design-read-4 over oil-wells-6): the Midland Basin's oil wells in "
       f"both age bands, each band from {_odw.MIN_WATER_WELLS} wells or more, its quartiles in order; tested {_tested} "
       f"of {_drw['n']:,}")
 

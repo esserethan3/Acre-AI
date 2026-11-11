@@ -4018,6 +4018,29 @@ record cites by hash is on `main`.
   restarted from it. The push that merged it ran the full job on `main`, run 3380 (id 43013336187), which passed every
   suite and the type check over every module (11:36 to 11:57 UTC), its ETL suite in just under ten minutes (11:38 to
   11:48 UTC).
+- *2026-11-11, #119:* the design read rebuilt as `design-read-4`, with a first year on file as a year, folds a block
+  keeps, a fit of fixed length and curves with their band, the `offset_design` line reading it, with #118's CI record,
+  `5a45aad3` and `fbf8800e`. `checks.sh` passed in full on `fbf8800e`, 32 minutes. Its smoke job, tests run 3381 (id
+  43037801842), passed every step from 14:22 to 14:27 UTC. #119 merged with a merge commit, `4e20b8d3`, at 14:27 UTC,
+  and the session's branch restarted from it. The push that merged it ran the full job on `main`, run 3382 (id
+  43038716295), which failed twice at one step, in no suite: the step that installs tesseract and poppler for the
+  delivered-archive suite could not resolve Ubuntu's package host on the runner (`azure.archive.ubuntu.com`). Every
+  suite before that step passed both times: from 14:27 to 14:54 UTC, its ETL suite in just over nine minutes (14:30 to
+  14:39 UTC), and run again from 14:59 to 15:27 UTC, its ETL suite in just under eleven (15:01 to 15:12 UTC). The
+  delivered-archive suite did not start, and the tenancy suite, the portal browser smoke and the type check after it
+  did not run. `checks.sh` had run the tenancy suite and the browser smoke on `fbf8800e`, and the smoke job the type
+  check.
+- *2026-11-11, #120:* the dossier's like-for-like comparison asking the design read's first-year test of the well and
+  of each of its like, each count said, `774b59e3`. `checks.sh` passed in full on `774b59e3`, 30 minutes. Its smoke
+  job, tests run 3383 (id 43052956676), passed every step from 15:54 to 16:00 UTC. #120 merged with a merge commit,
+  `c3a2f780`, at 16:02 UTC, and the session's branch restarted from it. The push that merged it ran the full job on
+  `main`, run 3384 (id 43054335024), which failed at the step #119's had, the runner still unable to resolve Ubuntu's
+  package host, and passed every suite before it (16:02 to 16:30 UTC, its ETL suite in just over ten minutes, 16:04 to
+  16:14 UTC). GitHub's status page showed no incident at 15:30 UTC, and Ubuntu's Azure mirror answered one request
+  from this session with a 503 at 16:32 UTC. The delivered-archive suite passes here on the tree #120 merged, with
+  tesseract 5.3.4 and poppler 24.02.0, the versions the runner's install names. `checks.sh` had run the tenancy suite
+  and the browser smoke on `774b59e3`, and the smoke job the type check. The full job on `main` is to be run again
+  once the mirror answers.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -102,7 +102,8 @@ are an entity key's O and G and a month's Y, N or ?.
 
 ## Next
 
-Where each month's oil and gas went, gas vented or flared among it, is a store of its own from the same dump's
-disposition table (`oil-dispositions.md`). The operator table, and the county table that splits a lease crossing a
-county line, are each a pass of their own over the same dump. With them and EIA's benchmark prices, the statewide
-layers are what Ethan set as the bar for the Martin County proof of concept.
+Two stores are built from the same dump after this one: where each month's oil and gas went, gas vented or flared
+among it (`oil-dispositions.md`), and what RRC holds about each operator number, with what the number reported in the
+last twelve months (`oil-operators.md`). The county table, which splits a lease crossing a county line, is a pass of
+its own still to come. With it and EIA's benchmark prices, the statewide layers are what Ethan set as the bar for the
+Martin County proof of concept.

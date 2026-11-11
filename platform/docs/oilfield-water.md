@@ -4041,6 +4041,19 @@ record cites by hash is on `main`.
   tesseract 5.3.4 and poppler 24.02.0, the versions the runner's install names. `checks.sh` had run the tenancy suite
   and the browser smoke on `774b59e3`, and the smoke job the type check. The full job on `main` is to be run again
   once the mirror answers.
+- *2026-11-11, #121:* the wells store rebuilt as `oil-wells-6`, summing only the months RRC flags as filed and keeping
+  how many of a first twelve months are filed and produced, the `oil_wells` line saying them, with #119's and #120's
+  CI records, `2dd3dd2d` and `99c3a932`. `checks.sh` passed in full on `99c3a932`, 31 minutes. Its smoke job, tests
+  run 3386 (id 43071430385), passed every step from 17:46 to 17:53 UTC. #121 merged with a merge commit, `a6627217`,
+  at 17:54 UTC, and the session's branch restarted from it. The full job had passed by then: the nightly run of 11-11,
+  due at 09:23 UTC, started at 17:16 on #120's merge, `c3a2f780` (run 3385, id 43066461721), and passed every suite
+  and the type check by 17:39, its ETL suite in just over eleven minutes (17:17 to 17:28 UTC). It is the first full
+  job to pass since #119 merged: the step that had failed three times installed its packages and ran the
+  delivered-archive suite in 21 seconds, and the tenancy suite, the browser smoke and the type check ran after it, so
+  the full job has run on the tree #120 merged, as its record said it would. The push that merged #121 ran the full
+  job again, run 3387 (id 43072648393), which passed every suite and the type check (17:54 to 18:17 UTC), its ETL
+  suite in just under eleven minutes (17:56 to 18:06 UTC), on a tree that holds #119's and #120's changes with #121's.
+  Ubuntu's Azure mirror answered a request from this session with a 200 at 17:54 UTC, where a 503 at 16:32.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

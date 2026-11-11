@@ -3960,6 +3960,12 @@ record cites by hash is on `main`.
   session's branch restarted from it. The push that merged it ran the full job on `main`, run 3362 (id 42910398121),
   which passed every suite and the type check over every module (22:00 to 22:21 UTC), its ETL suite in 8 minutes
   (22:02 to 22:10 UTC).
+- *2026-11-11, #110:* production by reporting entity month by month, the wells store counting a lease once and the
+  enabling law settling a district's edge, with #106's CI record, `0f82fb88` to `bb241b5c`. `checks.sh` passed in full
+  on `bb241b5c`, 21 minutes. Its smoke job, tests run 3363 (id 42933000548), passed every step from 00:39 to 00:44
+  UTC. #110 merged with a merge commit, `313b49e7`, at 00:46 UTC, and the session's branch restarted from it. The push
+  that merged it ran the full job on `main`, run 3364 (id 42933987836), which passed every suite and the type check
+  over every module (00:46 to 01:06 UTC), its ETL suite in 8 minutes (00:48 to 00:56 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

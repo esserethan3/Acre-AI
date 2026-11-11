@@ -5050,7 +5050,8 @@ co-developed where they began within six months of each other, and standalone wi
 children, 47,649 co-developed, 31,631 standalone; the rest have no bottom location or start on file).
 
 No operator or lease name or number, well number, gas well id, survey or abstract name, or free text is kept: the
-lease and gas-well keys join a well to its production in memory and are dropped. Nor is RRC's field name: a field takes
+lease and gas-well keys join a well to its production in memory and are dropped. (Since 2026-11-10 the production
+store keeps RRC's lease and operator numbers, at Ethan's word, and still no name: `oil-production.md`.) Nor is RRC's field name: a field takes
 the name of its discovery lease, and so often of a landowner. It is read in memory, to class the parents and children
 and to name each well's play (Permian Delaware or Midland, Eagle Ford, Barnett, Haynesville or other), and the play is
 kept in its place.

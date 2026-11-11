@@ -61,6 +61,7 @@ import sys
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import drillingpermits                                                     # noqa: E402
 import oilcounties                                                         # noqa: E402
 import oildispositions                                                     # noqa: E402
 import oiloperators                                                        # noqa: E402
@@ -86,11 +87,13 @@ QUESTIONS = (
 )
 P_STORE, W_STORE, C_STORE = "data/oil/production/", "data/oil/wells/", "data/oil/counties/"
 D_STORE, O_STORE, X_STORE = "data/oil/dispositions/", "data/oil/operators.json.gz", "data/oil/benchmark_prices.json"
+DP_STORE = "data/water/drilling_permits.json.gz"
 # the lens's rows that are about an operating issue or an obligation; its other rows are the water around the wells
 ISSUE_ROWS = ("drilling_permits", "oilfield_violations", "h8_spills", "orphan_wells", "seismic_response_area",
               "seismicity", "shaking", "oil_gas_wellbores")
 AROUND = ("power", "rail", "highway")                 # site lines beside the lens that speak at a bare point
 WELLS_LISTED = 12
+PERMITS_LISTED = 4                                    # of an entity's own permits, how many the sentence spells out
 VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
 MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
 P5_ACTIVE = "A"                                       # the P-5 status the operators store's code table gives as active
@@ -129,7 +132,8 @@ def _dates() -> dict[str, str | None]:
     wm = oilwells.meta() or {}
     return {P_STORE: oilproduction.meta().get("retrieved"), C_STORE: oilcounties.meta().get("retrieved"),
             D_STORE: oildispositions.meta().get("retrieved"), O_STORE: oiloperators.meta().get("retrieved"),
-            X_STORE: oilprices.meta().get("retrieved"), W_STORE: wm.get("retrieved") or wm.get("built")}
+            X_STORE: oilprices.meta().get("retrieved"), W_STORE: wm.get("retrieved") or wm.get("built"),
+            DP_STORE: drillingpermits.meta().get("retrieved")}
 
 
 def _d(*paths: str) -> dict[str, str | None]:
@@ -532,8 +536,63 @@ def _around(wells: list[dict]) -> tuple[dict, dict]:
             {"statements": issues, "unknown": []})
 
 
+def _permit_phrase(api: str, p: dict, asof: str) -> str:
+    kind = f"type of application {p['type']}" + (f", {p['type_means']}" if p.get("type_means") else "")
+    path = ", horizontal" if p.get("horizontal") else ", directional" if p.get("directional") else ""
+    depth = f", total depth on the permit {_n(p['total_depth_ft'])} ft" if p.get("total_depth_ft") else ""
+    if p.get("spud"):
+        done = f", spud date {p['spud']}"
+    elif p.get("expires"):
+        done = f", no spud date, {'expiring' if p['expires'] > asof else 'expired'} {p['expires']}"
+    else:
+        done = ", no spud date"
+    return f"API {_api(api)}: permit {p['permit']}, issued {p.get('issued') or 'on a date the file does not give'} ({kind}){path}{depth}{done}"
+
+
+def _own_permits(wells: list[dict]) -> tuple[list[dict], list[str]]:
+    """(statements, what is not known) on the drilling permits RRC's Drilling Permit Master holds for the entity's own
+    well bores, by API number. The store keeps the permits issued, or with a well spudded under them, in the ten years
+    to its file's date: a bore drilled before then has none here, and the sentence gives the window so that an absence
+    is read as that. A permit is leave to drill, never a well drilled."""
+    m = drillingpermits.meta()
+    apis = [w["api"] for w in wells]
+    if not m:
+        return [], ["its wells' own drilling permits: the permits store is not built"]
+    if not apis:
+        return [], []
+    own = drillingpermits.of(apis)
+    win = m.get("window") or {}
+    asof = str(m.get("as_of") or win.get("to") or "")
+    span = f"among the permits issued, or with a well spudded under them, from {win.get('from')} to {win.get('to')}"
+    of_its = f"its {_s(len(apis), 'well bore', 'well bores')}"
+    stores = _d(DP_STORE)
+    if not own:
+        return ([_st(f"RRC's Drilling Permit Master of {asof} holds no permit for {of_its} {span}. A permit issued "
+                     "before then, with no well spudded since, is not in the store.", "reported", stores,
+                     {"nothing_on_record": True, "window": win})], [])
+    flat = [(a, p) for a in sorted(own) for p in own[a]]
+    said = "; ".join(_permit_phrase(a, p, asof) for a, p in flat[:PERMITS_LISTED])
+    more = f"; and {len(flat) - PERMITS_LISTED:,} more" if len(flat) > PERMITS_LISTED else ""
+    whose = (of_its if len(apis) == 1 else f"all of {of_its}") if len(own) == len(apis) else f"{len(own):,} of {of_its}"
+    out = [_st(f"RRC's Drilling Permit Master of {asof} holds {_s(len(flat), 'permit', 'permits')} for {whose} {span}: "
+               f"{said}{more}. A permit is leave to drill, not a well drilled.", "reported", stores,
+               {"permits": own, "window": win})]
+    waiting = [(a, p) for a, p in flat if not p.get("spud") and (p.get("expires") or "") > asof]
+    if waiting:
+        out.append(_st(f"{len(waiting):,} of those permits carr{'ies' if len(waiting) == 1 else 'y'} no spud date and had "
+                       f"not expired on the file's date: " + ", ".join(f"permit {p['permit']} (API {_api(a)}, expiring "
+                                                                       f"{p['expires']})" for a, p in waiting[:PERMITS_LISTED])
+                       + (f", and {len(waiting) - PERMITS_LISTED:,} more" if len(waiting) > PERMITS_LISTED else "")
+                       + ". Whether a well will be drilled under one is not in the records read here.", "reported", stores,
+                       {"permits_waiting": [{"api": a, "permit": p["permit"], "expires": p["expires"]} for a, p in waiting]}))
+    unknown = ([f"the drilling permits of the {_s(len(apis) - len(own), 'well bore', 'well bores')} of its {len(apis):,} "
+                "with none in the store, which keeps the ten years to its file's date"] if len(own) < len(apis) else [])
+    return out, unknown
+
+
 def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
-    out = list(issues.get("statements") or [])
+    own, own_unknown = _own_permits(wells)
+    out = own + list(issues.get("statements") or [])
     plugged = [r["api"] for r in wells if r.get("plugged")]
     shut = [(r["api"], r["shut_in"]) for r in wells if r.get("shut_in")]
     if plugged:
@@ -561,7 +620,7 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     unknown = ["the cost to plug its wells and restore the surface, and who would bear it",
                "open enforcement dockets and complaints beyond the violations store's rows",
                "permits pending at RRC that the held drilling-permit file does not yet carry"]
-    return {"statements": out, "unknown": unknown + _absent(out)}
+    return {"statements": out, "unknown": unknown + own_unknown + _absent(out)}
 
 
 def _cash(key: str, rows: list[dict]) -> dict:

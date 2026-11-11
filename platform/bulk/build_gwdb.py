@@ -171,15 +171,14 @@ def _data_lines(z: zipfile.ZipFile, *tables: str) -> int:
 
 def download(dest: str = RAW) -> dict:
     """Fetch the nightly zip with a browser signature; returns what was fetched."""
-    import urllib.request
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import netrule                                                      # noqa: PLC0415
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"})
-    with urllib.request.urlopen(req, timeout=600) as r, open(dest + ".tmp", "wb") as fh:
-        modified = r.headers.get("Last-Modified")
-        while chunk := r.read(1 << 20):
-            fh.write(chunk)
-    os.replace(dest + ".tmp", dest)
-    return {"last_modified": modified}
+    # Under the network rule (netrule.download): tried again on a refused or cut connection, held to its stated length,
+    # and moved into place only when whole.
+    got = netrule.download(URL, dest, "TWDB's GWDB download", timeout=600, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"})
+    return {"last_modified": got["Last-Modified"]}
 
 
 def sha256(path: str) -> str:

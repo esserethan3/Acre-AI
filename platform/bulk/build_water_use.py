@@ -36,7 +36,9 @@ import json
 import os
 import re
 import sys
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 VERSION = "water-use-1"
 UA = "Mozilla/5.0 (ACRE AI; water use)"
@@ -51,16 +53,14 @@ HISTORY_SOURCE = "WUS"
 def fetch(raw_path: str = RAW_PATH, do_download: bool = True) -> str:
     if do_download:
         try:
-            req = urllib.request.Request(URL, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=300) as resp:
-                data = resp.read()
+            data = netrule.get(URL, "TWDB's water-use workbook", headers={"User-Agent": UA}, timeout=300)
             if not data.startswith(b"PK"):
                 raise ValueError("not a workbook")
             os.makedirs(os.path.dirname(raw_path), exist_ok=True)
             with open(raw_path + ".part", "wb") as fh:
                 fh.write(data)
             os.replace(raw_path + ".part", raw_path)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, RuntimeError) as exc:     # RuntimeError: the network rule's refusal, or its last retry
             # Never the copy on disk instead: it would be rebuilt under today's date (round 5, step 42).
             raise SystemExit(f"TWDB's workbook did not download ({exc}); the store on disk is kept. "
                              "Build from the copy on disk with --no-download.")

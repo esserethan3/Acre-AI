@@ -41,7 +41,6 @@ import re
 import statistics
 import sys
 import urllib.parse
-import urllib.request
 import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
@@ -66,9 +65,9 @@ TEXAS = (25.0, 37.0, -107.0, -93.0)                      # lat min, lat max, lon
 
 
 def _get(url: str, timeout: int = 180) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    """The body under the network rule (netrule.get): a refused connection is tried again, a 403 never."""
+    what = "RRC's orphan-well page" if url == PAGE_URL else "RRC's orphan-well list"
+    return netrule.get(url, what, headers={"User-Agent": UA}, timeout=timeout)
 
 
 def find_download(page: str) -> tuple[str, str | None]:

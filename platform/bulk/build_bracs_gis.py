@@ -65,9 +65,10 @@ same rule the Access builder follows. Coordinates keep the decimals TWDB's files
 give, up to eight (round 9, step 80; five, from round 7's step 62, until then).
 """
 from __future__ import annotations
-import argparse, json, os, sys, time, urllib.request, zipfile
+import argparse, json, os, sys, time, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
 from positions import keep as keep_place  # noqa: E402  (round 9, step 80: the source's published precision, to eight decimals)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -153,9 +154,9 @@ def fetch() -> None:
     for name in SETS:
         dest = os.path.join(RAW, name + ".zip")
         url = f"{BASE}/{name}.zip"
-        req = urllib.request.Request(url, headers={"User-Agent": "acre-ai/1.0 (+water research)"})
-        with urllib.request.urlopen(req, timeout=300) as r, open(dest, "wb") as fh:
-            fh.write(r.read())
+        # Under the network rule, and moved into place only when whole: a cut download never replaces the zip held.
+        netrule.download(url, dest, f"TWDB's BRACS layer {name}", headers={"User-Agent": "acre-ai/1.0 (+water research)"},
+                         timeout=300)
         print(f"  {name:<36} {os.path.getsize(dest):>12,} bytes")
 
 

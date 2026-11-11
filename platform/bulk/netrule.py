@@ -11,12 +11,19 @@ a stream the server ends early and cleanly does not, and a CSV cut at a line, or
 fewer rows, nothing said. So the rows read are held to the count the source itself publishes for the same query — the
 portal's count(*), or count(distinct key) for a grouped query, and ComCat's count method — and a small index page with
 neither a length nor a count is fetched twice, the two required to agree on what the builder takes from it.
+
+ONE FETCH FOR A BUILDER THAT HAS NONE OF ITS OWN (2026-11-11). get() is one GET's body under the rule and download() a
+large body streamed to a file under it, each held to the Content-Length the server states. The scheduled tceq refresh of
+2026-11-10 stopped on one refused connection because its builder called urlopen once; ten scheduled builders did. They
+call these now, and the ETL suite holds every builder platform/refresh.sh runs to the rule.
 """
 from __future__ import annotations
 
 import http.client
+import os
 import time
 import urllib.error
+import urllib.request
 
 RETRIES = 3
 
@@ -42,6 +49,56 @@ def retry(fetch, what: str, tries: int = RETRIES + 1, pause: float = 2.0):
         if i + 1 < tries:
             time.sleep(pause * 2 ** i)
     raise RuntimeError(f"{what}: {last}")
+
+
+def _open(url: str, headers: dict | None, timeout: float, context):
+    req = urllib.request.Request(url, headers=headers or {})
+    return urllib.request.urlopen(req, timeout=timeout) if context is None else urllib.request.urlopen(req, timeout=timeout, context=context)
+
+
+def get(url: str, what: str, *, headers: dict | None = None, timeout: float = 120, pause: float = 2.0, context=None) -> bytes:
+    """One GET's body under the rule: a refused or reset connection, a timeout, a rate limit or a server error is tried
+    again, three more times at most; a 403 or 407 is raised at once; any other client error is raised at once; and a body
+    short of the Content-Length the server states is a cut download, tried again. `what` names the fetch in an error."""
+    def once() -> bytes:
+        with _open(url, headers, timeout, context) as r:
+            body = r.read()
+            n = r.headers.get("Content-Length")
+        if n is not None and len(body) != int(n):
+            raise ValueError(f"{len(body):,} bytes of the {int(n):,} stated")
+        return body
+    return retry(once, what, pause=pause)
+
+
+def download(url: str, dest: str, what: str, *, headers: dict | None = None, timeout: float = 600, pause: float = 2.0,
+             context=None, chunk: int = 1 << 20) -> dict:
+    """A large body streamed to dest under the rule: written beside dest and moved into place only when whole, so a cut
+    or failed download never replaces the file that was there. Returns the response's headers the callers read
+    ({"Last-Modified": ..., "Content-Length": ...}, None where the server gave none) and the bytes written."""
+    tmp = dest + ".tmp"
+
+    def once() -> dict:
+        got = 0
+        with _open(url, headers, timeout, context) as r, open(tmp, "wb") as fh:
+            n = r.headers.get("Content-Length")
+            modified = r.headers.get("Last-Modified")
+            while True:
+                b = r.read(chunk)
+                if not b:
+                    break
+                fh.write(b)
+                got += len(b)
+        if n is not None and got != int(n):
+            raise ValueError(f"{got:,} bytes of the {int(n):,} stated")
+        return {"Last-Modified": modified, "Content-Length": n, "bytes": got}
+    try:
+        info = retry(once, what, pause=pause)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+    os.replace(tmp, dest)
+    return info
 
 
 def counted(read: int, published: int, what: str) -> None:

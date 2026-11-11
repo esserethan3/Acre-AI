@@ -48,7 +48,6 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule                                                     # noqa: E402
@@ -80,17 +79,10 @@ def _what(url: str) -> str:
 
 
 def _get(url: str) -> bytes:
-    """The body, under the network rule: a refused or reset connection, a timeout, a rate limit or a server error is tried
-    again, three more times at most; a 403 or 407 is raised at once; a body short of its stated length is tried again."""
-    def once() -> bytes:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=300) as r:
-            body = r.read()
-            n = r.headers.get("Content-Length")
-        if n is not None and len(body) != int(n):
-            raise ValueError(f"{len(body):,} bytes of the {int(n):,} stated")
-        return body
-    return netrule.retry(once, _what(url), pause=RETRY_PAUSE)
+    """The body, under the network rule (netrule.get): a refused or reset connection, a timeout, a rate limit or a server
+    error is tried again, three more times at most; a 403 or 407 is raised at once; a body short of its stated length is
+    tried again."""
+    return netrule.get(url, _what(url), headers={"User-Agent": UA}, timeout=300, pause=RETRY_PAUSE)
 
 
 def _cells(row: str) -> list[str]:

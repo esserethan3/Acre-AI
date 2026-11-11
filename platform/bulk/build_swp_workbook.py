@@ -65,9 +65,11 @@ import json
 import os
 import re
 import sys
-import urllib.request
 import zipfile
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 VERSION = "swp-workbook-2"          # 2: entity-level wugs and projects beside the county roll-up
 UA = "Mozilla/5.0 (ACRE AI; state water plan workbook)"
@@ -90,10 +92,8 @@ def _fetch(cycle: str, do_download: bool) -> str:
         if not do_download:
             raise FileNotFoundError(path)
         os.makedirs(RAW_DIR, exist_ok=True)
-        req = urllib.request.Request(PAGE.rsplit("/", 1)[0] + "/doc/" + name, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=600) as resp, open(path + ".part", "wb") as fh:
-            fh.write(resp.read())
-        os.replace(path + ".part", path)
+        netrule.download(PAGE.rsplit("/", 1)[0] + "/doc/" + name, path, f"TWDB's state water plan workbook {name}",
+                         headers={"User-Agent": UA}, timeout=600)
     return path
 
 

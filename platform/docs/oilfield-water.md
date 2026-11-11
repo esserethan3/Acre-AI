@@ -7172,6 +7172,35 @@ was.
   body; a package's error; and the whole build with the page refused once, whose store carries the page's own hash.
 - **Not changed.** The store, its reader and its line. The builder still stops, the store on disk kept, when a package
   cannot be read.
-- **Still fetching once.** A first pass over the builders `platform/refresh.sh` runs finds others with a network call
-  and no retry of their own; each is read and put under the rule next.
+- **Still fetching once.** A first pass over the builders `platform/refresh.sh` runs found others with a network call
+  and no retry of their own; they are under the rule since the same day ("Every scheduled builder under the network
+  rule", below).
 - **After the merge.** tceq is dispatched on `main` once, and issue #108 closed when it passes.
+
+## Every scheduled builder under the network rule (2026-11-11)
+
+The applications builder was not the only one to fetch once. `platform/refresh.sh` runs 42 modules of `platform/bulk`,
+and they import 12 more. Of those 54, 23 open a URL themselves, and ten did it with one call and no retry: the
+applications builder and nine more, which read the Drought Monitor, TWDB's reservoir conditions, TCEQ's water-use
+restrictions, RRC's seismic response areas, TWDB's water-use workbook, the BRACS map layers, the State Water Plan
+workbook, the GWDB download and RRC's orphan-well list. Any of their jobs would have stopped on one refused
+connection, as tceq's did on 11-10. The two TWDB report-viewer builders, which go through a session, would have too.
+
+- **One fetch, one download.** `netrule.get` is one GET's body under the rule, and `netrule.download` a large body
+  streamed to a file under it. Each is held to the Content-Length the server states. A download is written beside its
+  file and moved into place only when whole, so one that is cut or fails never replaces the file that was there; the
+  BRACS layers used to be written straight over the zips held.
+- **The ten builders** call them, and none opens a URL itself. The two that stop in their own words (the reservoirs
+  and the water-use workbook: "did not download", "the store on disk is kept") still do, after the rule's last retry
+  or its refusal.
+- **The report viewer's session** (`tlsextra.session`, behind the pumpage, water-use-survey and three more TWDB
+  builders) tries a connection again when it does not open, three more times: measured against a port nothing listens
+  on, four attempts for a GET and for a POST. Nothing has been sent by then, so nothing is repeated. It retries
+  nothing else: an answer of any status is taken as it comes, and a request cut after it was sent is not sent again.
+- **`refresh.sh`'s two curl downloads** (the BRACS database and the SDR zip) carry `--retry 3 --retry-connrefused`: a
+  transient failure or a refused connection is tried three more times, and a 403 fails at once as before.
+- **Held by the suite.** The ETL suite reads `refresh.sh`, follows the builders' imports through `platform/bulk`, and
+  holds every module that opens a URL to one of three things: `netrule.retry`; a bounded loop of its own (eleven
+  modules, named, a list that may only shrink); or `build_tx_map`, whose one fetch no scheduled job runs. A scheduled
+  builder that fetches bare fails the suite.
+- **Not changed.** No store, reader or line. The eleven modules with loops of their own keep them.

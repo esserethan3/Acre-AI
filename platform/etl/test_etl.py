@@ -36637,6 +36637,220 @@ check(not isinstance(_g273, BaseException) and _n273 == 2 and _st273["meta"]["ap
       "from it carries the page's own hash")
 del _b273, _s273, _st273, _r273
 release_stores()
+# ---------------------------------------------------------------- every scheduled builder fetches under the network rule (2026-11-11)
+print("\nnetrule: one fetch and one download under the rule, and every scheduled builder held to it")
+import contextlib as _cl275                                                  # noqa: E402
+import importlib.util as _ilu275                                             # noqa: E402
+import io as _io275                                                          # noqa: E402
+import urllib.error as _ue275                                                # noqa: E402
+import urllib.request as _ur275                                              # noqa: E402
+import netrule as _nr275                                                     # noqa: E402
+
+_BULK275 = os.path.join(_REPO, "platform", "bulk")
+
+
+class _Resp275:
+    """What urlopen gives: a body read whole or in pieces, the length the server states for it (None for none at all)
+    and a Last-Modified."""
+
+    def __init__(self, body, stated="as read", modified=None):
+        self._body, self._at = body, 0
+        self.headers = {} if stated is None else {"Content-Length": str(len(body) if stated == "as read" else stated)}
+        if modified:
+            self.headers["Last-Modified"] = modified
+
+    def read(self, n=None):
+        b = self._body[self._at:] if n is None else self._body[self._at:self._at + n]
+        self._at += len(b)
+        return b
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _run275(script, call):
+    """(what call() gave or the error it raised, the requests urlopen saw): each call to urlopen takes the script's next
+    step, an error to raise or a response to give, and the last step repeats. No retry waits."""
+    seen = []
+
+    def _open(req, timeout=None, context=None):
+        seen.append(req)
+        step = script[min(len(seen), len(script)) - 1]
+        if isinstance(step, BaseException):
+            raise step
+        return step
+    real, sleep = _ur275.urlopen, _nr275.time.sleep
+    _ur275.urlopen, _nr275.time.sleep = _open, lambda s: None
+    try:
+        return call(), seen
+    except (RuntimeError, SystemExit) as e:
+        return e, seen
+    finally:
+        _ur275.urlopen, _nr275.time.sleep = real, sleep
+
+
+def _refused275():
+    return _ue275.URLError(ConnectionRefusedError(111, "Connection refused"))
+
+
+def _http275(code, reason):
+    return _ue275.HTTPError("https://x", code, reason, {}, None)               # type: ignore[arg-type]
+
+
+def _mod275(name):
+    spec = _ilu275.spec_from_file_location(name + "_275", os.path.join(_BULK275, name + ".py"))
+    mod = _ilu275.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# netrule.get: one GET's body
+_B275 = b"0123456789" * 30
+_g275, _s275 = _run275([_refused275(), _refused275(), _Resp275(_B275)],
+                       lambda: _nr275.get("https://x/a", "a page", headers={"User-Agent": "u"}, timeout=7))
+check(_g275 == _B275 and len(_s275) == 3 and _s275[0].get_header("User-agent") == "u" and _s275[0].full_url == "https://x/a",
+      f"  get: a refused connection is tried again and the body read at the third call ({len(_s275)} calls), the caller's "
+      "headers on each request")
+_g275, _s275 = _run275([_refused275()], lambda: _nr275.get("https://x/a", "a page"))
+check(isinstance(_g275, RuntimeError) and len(_s275) == 4 and str(_g275).startswith("a page: "),
+      f"  refused every time, it stops after the first call and three retries ({len(_s275)} calls) and names what it read")
+_r275 = [_run275([_http275(c, r)], lambda: _nr275.get("https://x/a", "a page")) for c, r in ((403, "Forbidden"), (407, "Proxy"))]
+_g275, _s275 = _run275([_http275(404, "Not Found")], lambda: _nr275.get("https://x/a", "a page"))
+check(all(isinstance(g, _nr275.Refused) and len(s) == 1 for g, s in _r275)
+      and isinstance(_g275, RuntimeError) and not isinstance(_g275, _nr275.Refused) and len(_s275) == 1,
+      "  a 403 or a 407 is a refusal, raised at the first answer and never retried; any other client error is raised at once")
+_g275, _s275 = _run275([_http275(503, "Unavailable"), _http275(429, "Too Many"), _Resp275(_B275[:40], stated=len(_B275)), _Resp275(_B275)],
+                       lambda: _nr275.get("https://x/a", "a page"))
+_h275, _t275 = _run275([_Resp275(_B275, stated=None)], lambda: _nr275.get("https://x/a", "a page"))
+check(_g275 == _B275 and len(_s275) == 4 and _h275 == _B275 and len(_t275) == 1,
+      "  a server error, a rate limit and a body short of its stated length are each tried again; a body with no stated "
+      "length is taken as it comes")
+# netrule.download: a large body to a file
+with tempfile.TemporaryDirectory() as _td275:
+    _d275 = os.path.join(_td275, "big.zip")
+    with open(_d275, "wb") as _fh:
+        _fh.write(b"the file held before")
+    _g275, _s275 = _run275([_refused275()], lambda: _nr275.download("https://x/big.zip", _d275, "a zip"))
+    with open(_d275, "rb") as _fh:
+        _kept275 = _fh.read()
+    _i275, _s2 = _run275([_Resp275(_B275[:100], stated=len(_B275))], lambda: _nr275.download("https://x/big.zip", _d275, "a zip"))
+    with open(_d275, "rb") as _fh:
+        _kept2 = _fh.read()
+    _left275 = sorted(os.listdir(_td275))
+    _j275, _s3 = _run275([_Resp275(_B275[:100], stated=len(_B275)), _Resp275(_B275, modified="Tue, 10 Nov 2026 06:00:00 GMT")],
+                         lambda: _nr275.download("https://x/big.zip", _d275, "a zip", chunk=64))
+    with open(_d275, "rb") as _fh:
+        _new275 = _fh.read()
+    _left2 = sorted(os.listdir(_td275))
+check(isinstance(_g275, RuntimeError) and len(_s275) == 4 and _kept275 == b"the file held before"
+      and isinstance(_i275, RuntimeError) and len(_s2) == 4 and _kept2 == b"the file held before" and _left275 == ["big.zip"],
+      "  download: a download refused, or cut short every time, leaves the file that was there and nothing beside it")
+check(isinstance(_j275, dict) and len(_s3) == 2 and _new275 == _B275 and _left2 == ["big.zip"]
+      and _j275 == {"Last-Modified": "Tue, 10 Nov 2026 06:00:00 GMT", "Content-Length": str(len(_B275)), "bytes": len(_B275)},
+      "  cut short once and then whole, it is moved into place whole, with the server's Last-Modified and its length")
+
+# The scheduled builders: what platform/refresh.sh runs, and every module of platform/bulk those import
+with open(os.path.join(_REPO, "platform", "refresh.sh"), encoding="utf-8") as _fh:
+    _sh275 = _fh.read()
+_local275 = {f[:-3] for f in os.listdir(_BULK275) if f.endswith(".py")}
+_named275 = (set(_re.findall(r"platform/bulk/([a-z_0-9]+)\.py", _sh275)) | set(_re.findall(r"import (build_[a-z_0-9]+)", _sh275))) & _local275
+_src275, _todo275 = {}, sorted(_named275)
+while _todo275:
+    _m = _todo275.pop()
+    if _m in _src275:
+        continue
+    with open(os.path.join(_BULK275, _m + ".py"), encoding="utf-8") as _fh:
+        _src275[_m] = _fh.read()
+    for _im in _re.finditer(r"^\s*(?:import|from)\s+([a-zA-Z_0-9, ]+?)(?:\s+import|\s+as|\s*$|\s*#)", _src275[_m], _re.M):
+        _todo275 += [n for n in _re.split(r"[,\s]+", _im.group(1)) if n in _local275 and n not in _src275]
+# A module that opens a URL itself does it under netrule.retry, or is one of these, each with a loop of its own that
+# stops after a few tries (round 6's rule in its own words). The list may only shrink.
+_OWN275 = {"build_disposal", "build_facilities", "build_ghcn_precip", "build_plan_reviews", "build_reservoir_history",
+           "build_rrc_api_locations", "build_texnet_injection", "build_twdb_recorder_wells", "restpull", "source_check",
+           "usgs_waterdata"}
+# build_tx_map's one fetch is its basemap's, which no scheduled job runs: the builders import it for its county helpers.
+_NOT_RUN275 = {"build_tx_map"}
+_opens275 = {m for m, s in _src275.items() if _re.search(r"\burlopen\(|\burlretrieve\(", s)}
+_ruled275 = {m for m in _opens275 if _re.search(r"netrule\.retry\(|from netrule import[^\n]*\bretry\b", _src275[m])}
+_bare275 = sorted(_opens275 - _ruled275 - _OWN275 - _NOT_RUN275 - {"netrule"})
+check(len(_named275) >= 40 and not _bare275 and _OWN275 <= _opens275 and not (_OWN275 & _ruled275)
+      and all(_re.search(r"for \w+ in range\(", _src275[m]) and "sleep(" in _src275[m] for m in _OWN275)
+      and _src275["netrule"].count("retry(once, what, pause=pause)") == 2 and _src275["netrule"].count("urlopen(") == 2,
+      f"  of the {len(_named275)} modules refresh.sh runs and the {len(_src275) - len(_named275)} they import, {len(_opens275)} open a URL "
+      f"themselves: netrule in its own get and download, {len(_ruled275)} under netrule.retry, {len(_OWN275)} in a bounded loop of "
+      f"their own, one whose fetch no scheduled job runs, and none bare" + (f" — but {_bare275}" if _bare275 else ""))
+_MOVED275 = ("build_bracs_gis", "build_drought", "build_gwdb", "build_orphan_wells", "build_produced_water_permits",
+             "build_pws_restrictions", "build_reservoirs", "build_sra", "build_swp_workbook", "build_water_use")
+check(all(m in _src275 and m not in _opens275 and _re.search(r"netrule\.(get|download)\(", _src275[m]) for m in _MOVED275),
+      f"  the {len(_MOVED275)} builders that fetched once call netrule.get or netrule.download, and none opens a URL itself")
+_curl275 = _re.findall(r"curl [^\n]*", _sh275)
+check(len(_curl275) == 2 and all(" --retry 3 --retry-connrefused " in c and " -fsSL " in c + " " and "--retry-all-errors" not in c
+                                 for c in _curl275),
+      "  refresh.sh's two curl downloads retry a transient failure and a refused connection three times, and fail at once "
+      "on a 403 as before")
+# Three of the builders, driven: the body comes through, and a builder's own stop keeps its words
+_bd275, _br275, _bg275 = _mod275("build_drought"), _mod275("build_reservoirs"), _mod275("build_gwdb")
+_g275, _s275 = _run275([_refused275(), _Resp275(b"MapDate,D0\n20261110,12.5\n")], lambda: _bd275._get("https://x/drought"))
+check(_g275 == "MapDate,D0\n20261110,12.5\n" and len(_s275) == 2,
+      "  the drought builder reads its statistics at the second call when the first is refused")
+with tempfile.TemporaryDirectory() as _td275:
+    _raw275 = os.path.join(_td275, "recent-conditions.json")
+    _g275, _s275 = _run275([_refused275()], lambda: _br275.fetch(raw_path=_raw275))
+    _gone275 = not os.path.exists(_raw275)
+    _h275, _t275 = _run275([_refused275(), _Resp275(b'{"type": "FeatureCollection", "features": []}')], lambda: _br275.fetch(raw_path=_raw275))
+check(isinstance(_g275, SystemExit) and len(_s275) == 4 and "did not download" in str(_g275) and "the store on disk is kept" in str(_g275)
+      and _gone275 and _h275 == {"type": "FeatureCollection", "features": []} and len(_t275) == 2,
+      "  the reservoir builder, refused four times, stops in its own words with nothing written, and refused once it reads on")
+with tempfile.TemporaryDirectory() as _td275:
+    _z275 = os.path.join(_td275, "raw", "GWDBDownload.zip")
+    _g275, _s275 = _run275([_refused275(), _Resp275(_B275, modified="Wed, 11 Nov 2026 06:10:00 GMT")], lambda: _bg275.download(_z275))
+    with open(_z275, "rb") as _fh:
+        _zb275 = _fh.read()
+check(_g275 == {"last_modified": "Wed, 11 Nov 2026 06:10:00 GMT"} and len(_s275) == 2 and _zb275 == _B275
+      and "Mozilla/5.0" in _s275[0].get_header("User-agent"),
+      "  and the GWDB builder's download comes whole at the second call, with the server's Last-Modified and its own "
+      "browser signature")
+# The report viewer's session (TWDB's pumpage and survey builders, several requests to a year): a connection that does
+# not open is tried again, three more times; a status, or a request already sent, never is.
+import socket as _so275                                                      # noqa: E402
+import tlsextra as _tx275                                                    # noqa: E402
+import urllib3.connection as _uc275                                          # noqa: E402
+_sk275 = _so275.socket()
+_sk275.bind(("127.0.0.1", 0))
+_port275 = _sk275.getsockname()[1]
+_sk275.close()                                                               # a port nothing listens on
+_tries275, _conn275, _n275 = [], _uc275.HTTPConnection.connect, {}
+
+
+def _counting275(self):
+    _tries275.append(1)
+    return _conn275(self)
+
+
+_uc275.HTTPConnection.connect = _counting275
+try:
+    for _meth275 in ("GET", "POST"):
+        _ses275 = _tx275.session(backoff=0)
+        _ses275.trust_env = False                                            # a loopback address, not through a proxy
+        _tries275.clear()
+        try:
+            _ses275.request(_meth275, f"http://127.0.0.1:{_port275}/x", timeout=5)
+            _n275[_meth275] = "answered"
+        except Exception as _e275:                                           # noqa: BLE001
+            _n275[_meth275] = (type(_e275).__name__, len(_tries275))
+finally:
+    _uc275.HTTPConnection.connect = _conn275
+_ad275 = _tx275.session().get_adapter("https://www3.twdb.texas.gov/").max_retries
+check(_n275 == {"GET": ("ConnectionError", 4), "POST": ("ConnectionError", 4)} and _tx275.CONNECT_RETRIES == 3
+      and (_ad275.total, _ad275.connect, _ad275.read, _ad275.status, _ad275.other, _ad275.backoff_factor) == (3, 3, 0, 0, 0, 2.0)
+      and _tx275.session().verify == _tx275.bundle(),
+      f"  the report viewer's session tries a refused connection four times in all, a GET and a POST alike ({_n275}), "
+      "and retries nothing else: no status, and no request already sent; its certificate bundle is as it was")
+del _src275, _sh275, _bd275, _br275, _bg275
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

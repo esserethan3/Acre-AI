@@ -35,8 +35,10 @@ import json
 import os
 import re
 import sys
-import urllib.request
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "overlays", "sra.geojson")
@@ -59,9 +61,7 @@ RING = re.compile(r"(?<!\d)(4_5|9|15|25)_?km", re.I)
 def fetch(url: str, raw_dir: str, do_download: bool) -> bytes:
     path = os.path.join(raw_dir, os.path.basename(url))
     if do_download or not os.path.exists(path):
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            body = r.read()
+        body = netrule.get(url, f"RRC's {os.path.basename(url)}", headers={"User-Agent": UA}, timeout=120)
         if not body.startswith(b"PK"):
             raise SystemExit(f"{url} did not answer with a zip; nothing is written")
         os.makedirs(raw_dir, exist_ok=True)

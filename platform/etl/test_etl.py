@@ -34936,6 +34936,221 @@ check(_opx.price("wti", _plm246) is not None and _opx.price("henry_hub", _plm246
       f"has none; each series says where EIA gets its figures, the first purchase price from EIA's own survey")
 _opx.reload()
 release_stores()
+# ---------------------------------------------------------------- RRC's county view of production (2026-11-11)
+print("\noil counties: the counties a lease's wells are in, its split between them RRC's estimate, a county's months RRC's own")
+import build_oil_counties as _boc                                            # noqa: E402
+import oilcounties as _ocy                                                   # noqa: E402
+
+_CLH250 = ("OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}CYCLE_YEAR}CYCLE_MONTH}COUNTY_NO}OPERATOR_NO}FIELD_NO}CYCLE_YEAR_MONTH}"
+           "FIELD_TYPE}GAS_WELL_NO}PROD_REPORT_FILED_FLAG}CNTY_LSE_OIL_PROD_VOL}CNTY_LSE_OIL_ALLOW}CNTY_LSE_OIL_ENDING_BAL}"
+           "CNTY_LSE_GAS_PROD_VOL}CNTY_LSE_GAS_ALLOW}CNTY_LSE_GAS_LIFT_INJ_VOL}CNTY_LSE_COND_PROD_VOL}CNTY_LSE_COND_LIMIT}"
+           "CNTY_LSE_COND_ENDING_BAL}CNTY_LSE_CSGD_PROD_VOL}CNTY_LSE_CSGD_LIMIT}CNTY_LSE_CSGD_GAS_LIFT}"
+           "CNTY_LSE_OIL_TOT_DISP}CNTY_LSE_GAS_TOT_DISP}CNTY_LSE_COND_TOT_DISP}CNTY_LSE_CSGD_TOT_DISP}DISTRICT_NAME}"
+           "LEASE_NAME}OPERATOR_NAME}FIELD_NAME}COUNTY_NAME")
+_CCH250 = ("COUNTY_NO}DISTRICT_NO}CYCLE_YEAR}CYCLE_MONTH}CYCLE_YEAR_MONTH}CNTY_OIL_PROD_VOL}CNTY_OIL_ALLOW}"
+           "CNTY_OIL_ENDING_BAL}CNTY_GAS_PROD_VOL}CNTY_GAS_ALLOW}CNTY_GAS_LIFT_INJ_VOL}CNTY_COND_PROD_VOL}CNTY_COND_LIMIT}"
+           "CNTY_COND_ENDING_BAL}CNTY_CSGD_PROD_VOL}CNTY_CSGD_LIMIT}CNTY_CSGD_GAS_LIFT}CNTY_OIL_TOT_DISP}CNTY_GAS_TOT_DISP}"
+           "CNTY_COND_TOT_DISP}CNTY_CSGD_TOT_DISP}COUNTY_NAME}DISTRICT_NAME}OIL_GAS_CODE")
+
+
+def _crow250(code, dist, lease, ym, cty, oil=0, gas=0, cnd=0, csg=0):
+    v = ["0"] * 33
+    v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[8], v[11] = code, dist, lease, ym[:4], ym[4:], cty, "111111", ym, "Y"
+    v[12], v[15], v[18], v[21] = str(oil), str(gas), str(cnd), str(csg)
+    v[28], v[29], v[30], v[31], v[32] = "10", "SMITH, JANE 1", "ACME } OPERATING", "SPRABERRY (TREND AREA)", "MIDLAND"
+    return "}".join(v)
+
+
+def _ccrow250(cty, ym, code, oil=0, gas=0, cnd=0, csg=0):
+    v = [""] * 24
+    v[0], v[1], v[2], v[3], v[4] = cty, "10", ym[:4], ym[4:], ym
+    v[5], v[8], v[11], v[14], v[21], v[22], v[23] = str(oil), str(gas), str(cnd), str(csg), "X", "08", code
+    return "}".join(v)
+
+
+def _dump250(path, prows, clrows, ccrows, gc_extra=""):
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(_bop.LC, _LC244 + "\n" + "\n".join(prows) + "\n")
+        z.writestr(_bop.WC, "OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+                            "O}10}012345}329}43977\nO}10}012345}329}44001\nO}10}012345}317}00500\nG}09}654321}383}00099\n")
+        z.writestr(_bop.GD, "DISTRICT_NO}DISTRICT_NAME}OFFICE_PHONE_NO}OFFICE_LOCATION\n10}08}0}X\n09}7C}0}Y\n02}02}0}Z\n")
+        z.writestr(_boc.CL, _CLH250 + "\n" + "\n".join(clrows) + "\n")
+        z.writestr(_boc.CC, _CCH250 + "\n" + "\n".join(ccrows) + "\n")
+        z.writestr(_boc.GC, "COUNTY_NO}COUNTY_FIPS_CODE}COUNTY_NAME}DISTRICT_NO}DISTRICT_NAME}ON_SHORE_FLAG}ONSHORE_ASSC_CNTY_FLAG\n"
+                            "329}329}MIDLAND}10}08}Y}N\n317}317}MARTIN}10}08}Y}N\n383}383}REAGAN}09}7C}Y}N\n255}255}KARNES}02}02}Y}N\n"
+                            + gc_extra)
+    json.dump({"listed_modified": "2026-10-27T06:01:52", "downloaded": "2026-11-09T17:06:29Z"}, open(path + ".json", "w"))
+
+
+with tempfile.TemporaryDirectory() as _t250:
+    _p250, _po250, _co250 = (os.path.join(_t250, n) for n in ("PDQ_DSV.zip", "production", "counties"))
+    _pr250 = [_row244("O", "10", "012345", "202412", "111111", "Y", oil=1000, csg=1600),
+              _row244("O", "10", "012345", "202501", "111111", "Y", oil=900, csg=1500),
+              _row244("G", "09", "654321", "202501", "222222", "Y", gas=5000, cnd=40),
+              _row244("O", "02", "000777", "202601", "444444", "Y", oil=10),
+              _row244("G", "09", "654321", "202603", "222222", "N")]
+    _cl250 = [_crow250("O", "10", "012345", "202412", "329", oil=700, csg=1100), _crow250("O", "10", "012345", "202412", "317", oil=300, csg=500),
+              _crow250("O", "10", "012345", "202501", "329", oil=600, csg=1000), _crow250("O", "10", "012345", "202501", "317", oil=300, csg=500),
+              _crow250("G", "09", "654321", "202501", "383", gas=5000, cnd=40), _crow250("O", "02", "000777", "202601", "255", oil=10),
+              _crow250("G", "09", "654321", "202603", "383")]                 # the cycle's coming month
+    _cc250 = [_ccrow250("329", "202412", "O", oil=700, csg=1100), _ccrow250("317", "202412", "O", oil=300, csg=500),
+              _ccrow250("329", "202501", "O", oil=600, csg=1000), _ccrow250("317", "202501", "O", oil=300, csg=500),
+              _ccrow250("383", "202501", "G", gas=5000, cnd=40), _ccrow250("255", "202601", "O", oil=10)]
+    _dump250(_p250, _pr250, _cl250, _cc250)
+    try:
+        _boc.build(_p250, _co250, _po250, log=_quiet244)
+        _e250 = ""
+    except SystemExit as _x250:
+        _e250 = str(_x250)
+    _bop.build(_p250, _po250, log=_quiet244, wellbore=None)
+    _m250 = _boc.build(_p250, _co250, _po250, log=_quiet244)
+    _en250 = _bop._read(os.path.join(_co250, "entities.json.gz"))["entities"]
+    _sp250 = _bop._read(os.path.join(_co250, "split.json.gz"))["entities"]
+    _c250 = _m250["counts"]
+    check("build_oil_production.py first" in _e250 and _en250 == {"G-09-654321": "383", "O-02-000777": "255", "O-10-012345": ["329", "317"]}
+          and _sp250 == {"O-10-012345": {"329": {"y": 2024, "oil": [700, 600], "csg": [1100, 1000]},
+                                         "317": {"y": 2024, "oil": [300, 300], "csg": [500, 500]}}},
+          f"  it refuses without the production store; a lease in two counties lists both, the larger first, and is split by "
+          f"county and year in the streams it reports; an entity in one county has no split: {_en250}")
+    check(_c250["entities_whose_counties_add_up_to_the_lease"] == 3 and _c250["entities_whose_counties_do_not_add_up"] == 0
+          and _c250["rows_past_the_latest_month"] == 1 and _c250["entities_the_production_store_files_under_no_county"] == 1
+          and _c250["entities_filed_under_one_of_their_counties"] == 2 and _c250["county_months_differing_from_it"] == 0
+          and _m250["counties"]["317"] == {"name": "MARTIN", "fips": "317", "onshore": "Y"} and "estimate only" in _m250["estimate"],
+          "  every split adds up to its lease and every county's month is RRC's own; the cycle's coming month is dropped; an "
+          "entity with no well on file has a county; the record carries the manual's words that the split is an estimate")
+    _blob250 = b"".join(gzip.decompress(open(os.path.join(_co250, f), "rb").read()) for f in os.listdir(_co250) if f.endswith(".gz"))
+    check(b"SMITH" not in _blob250 and b"ACME" not in _blob250 and b"SPRABERRY" not in _blob250 and b"111111" not in _blob250,
+          "  no lease, operator or field name reaches the store, a brace in a name included, and no operator number")
+    _old250 = _ocy.DIR
+    _ocy.DIR = _co250
+    _ocy.reload()
+    _r250 = (_ocy.counties_of("O-10-012345"), _ocy.counties_of("G-09-654321"), _ocy.counties_of("O-99-000001"),
+             _ocy.shares("O-10-012345", "oil"), _ocy.shares("O-10-012345", "oil", since=2025), _ocy.shares("G-09-654321", "gas"),
+             _ocy.shares("O-10-012345", "gas"), _ocy.split("O-10-012345")["317"], _ocy.entities_in("317"),
+             _ocy.county_months("317")[-2:], _ocy.county_name("317"), _ocy.split("G-09-654321"))
+    _ocy.DIR = _old250
+    _ocy.reload()
+    check(_r250[0] == ["329", "317"] and _r250[1] == ["383"] and _r250[2] == []
+          and _r250[3] == {"counties": {"329": 1300 / 1900, "317": 600 / 1900}, "volume": 1900, "estimate": True}
+          and _r250[4]["counties"]["317"] == 300 / 900 and _r250[5] == {"counties": {"383": 1.0}, "volume": None, "estimate": False}
+          and _r250[6] is None and _r250[7] == {2024: {"oil": 300, "csg": 500}, 2025: {"oil": 300, "csg": 500}}
+          and _r250[8] == ["O-10-012345"] and _r250[11] == {}
+          and _r250[9] == [{"month": "2024-12", "oil": 300, "gas": 0, "cnd": 0, "csg": 500}, {"month": "2025-01", "oil": 300, "gas": 0, "cnd": 0, "csg": 500}]
+          and _r250[10] == "MARTIN",
+          f"  the reader gives a lease's counties, each one's part of a stream flagged as RRC's estimate, an entity in one county "
+          f"the whole with no estimate, a county's entities and its months: {_r250[3]}")
+    _cl2_250 = [r for r in _cl250 if not ("}202501}" in r and "}317}" in r)] + [_crow250("O", "10", "012345", "202501", "317", oil=250, csg=500)]
+    _dump250(_p250, _pr250, _cl2_250, _cc250)
+    _m2_250 = _boc.build(_p250, _co250, _po250, log=_quiet244)
+    check(_m2_250["held_to"]["the_production_store"]["not_adding_up"] == {"O-10-012345": [50, 0, 0, 0]}
+          and _m2_250["held_to"]["the_production_store"]["short_by_exactly_their_figures_on_months_not_filed"] == []
+          and _m2_250["counts"]["county_months_differing_from_it"] == 1
+          and _m2_250["held_to"]["rrc_table_by_county"]["counties_with_a_differing_month"] == ["317"],
+          "  a split that does not add up to its lease is named by key with what it is short by, and a county whose month is "
+          "not RRC's own by number")
+    _pr3_250 = [r.replace("}1000}", "}1040}", 1) if "}202412}" in r else r for r in _pr250]
+    _cl3_250 = [_crow250("O", "10", "012345", "202412", "329", oil=740, csg=1100) if ("}202412}" in r and "}329}" in r) else r for r in _cl250]
+    _cc3_250 = [_ccrow250("329", "202412", "O", oil=740, csg=1100) if r.startswith("329}10}2024}12}") else r for r in _cc250]
+    _dump250(_p250, _pr3_250, _cl3_250, _cc3_250)
+    _bop.build(_p250, _po250, log=_quiet244, wellbore=None)
+    _m3_250 = _boc.build(_p250, _co250, _po250, log=_quiet244)
+    check(_boc.revision_deltas(_po250) == {"O-10-012345": [40, 0, 0, 0]}
+          and _m3_250["counts"]["entities_whose_counties_add_up_to_the_lease"] == 3 and _m3_250["counts"]["entities_whose_counties_do_not_add_up"] == 0,
+          "  a closed month the production store logs as revised is read as revised, so the county table's new sum still adds up")
+    # A figure the lease table carries on a month it flags not filed, with no row for the month in the county table; an
+    # entity each table holds alone; an offshore area.
+    _p4_250, _po4_250, _co4_250 = (os.path.join(_t250, n) for n in ("PDQ_4.zip", "production4", "counties4"))
+    _pr4_250 = _pr250 + [_row244("G", "09", "654321", "202502", "222222", "N", gas=700),
+                         _row244("G", "02", "000700", "202501", "333333", "Y", gas=90),
+                         _row244("O", "10", "099999", "202501", "555555", "N")]
+    _cl4_250 = _cl250 + [_crow250("G", "02", "000700", "202501", "700", gas=90), _crow250("G", "09", "777777", "199301", "383")]
+    _dump250(_p4_250, _pr4_250, _cl4_250, _cc250 + [_ccrow250("700", "202501", "G", gas=90)], '700}700}"AN AREA-E,S"}02}02}N}N\n')
+    _bop.build(_p4_250, _po4_250, log=_quiet244, wellbore=None)
+    _m4_250 = _boc.build(_p4_250, _co4_250, _po4_250, log=_quiet244)
+    _c4_250, _h4_250 = _m4_250["counts"], _m4_250["held_to"]["the_production_store"]
+    check(_h4_250["not_adding_up"] == {"G-09-654321": [0, 700, 0, 0]}
+          and _h4_250["short_by_exactly_their_figures_on_months_not_filed"] == ["G-09-654321"]
+          and _c4_250["entities_short_by_exactly_their_figures_on_months_not_filed"] == 1
+          and _boc.revision_deltas(_po4_250, flag="N") == {},
+          "  a gas well short by exactly the figure its lease row carries on a month flagged not filed is listed apart from "
+          f"a split that is merely wrong: {_h4_250['not_adding_up']}")
+    check(_c4_250["entities_not_in_the_production_store"] == 1 and _c4_250["entities_not_in_the_production_store_with_a_volume"] == 0
+          and _c4_250["production_store_entities_not_in_the_county_table"] == 1
+          and _c4_250["production_store_entities_not_in_the_county_table_with_a_volume"] == 0
+          and _h4_250["in_the_county_table_only_with_a_volume"] == [] and _h4_250["in_the_production_store_only_with_a_volume"] == [],
+          "  an entity only the county table holds and one only the lease table holds are counted, and neither has a volume")
+    check(_c4_250["county_numbers_with_an_entity"] == 5 and _c4_250["counties_with_an_entity"] == 4
+          and _c4_250["offshore_areas_with_an_entity"] == 1 and _c4_250["county_numbers_not_in_the_county_list"] == 0
+          and _c4_250["county_numbers_with_production"] == 5
+          and _m4_250["counties"]["700"] == {"name": '"AN AREA-E,S"', "fips": None, "onshore": "N"}
+          and _m4_250["counties"]["317"]["fips"] == "317",
+          "  an offshore area RRC numbers beside the counties is counted as one, its name as the list prints it, and the "
+          "list's repeat of its number is not kept as a FIPS code")
+
+# The store as built. RRC's table by county and its lease table are two tables of one dump. So for a county number every
+# one of whose entities lies wholly in it, the county's months must be the sum of those entities' own months in the
+# production store, month by month; here the first five such by number with 20 to 500 entities.
+_cm250 = _ocy.meta()
+_cn250 = _cm250["counts"]
+_pmr250 = _opr.meta()
+_en250r, _sp250r = _ocy._entities(), _ocy._split()
+_shared250 = {c for v in _en250r.values() if not isinstance(v, str) for c in v}
+_short250 = set(_cm250["held_to"]["the_production_store"]["not_adding_up"])
+_cmp250 = _eq250 = 0
+_cty250: list = []
+for _c250r in sorted(_cm250["counties"]):
+    _ks250 = _ocy.entities_in(_c250r)
+    if _c250r in _shared250 or not 20 <= len(_ks250) <= 500 or _short250 & set(_ks250):
+        continue
+    _mine250: dict = {}
+    for _k in _ks250:
+        for _r in _opr.series(_k):
+            _v = [_r[s] or 0 for s in _ocy.STREAMS]
+            if any(_v):
+                _a = _mine250.setdefault(_r["month"], [0, 0, 0, 0])
+                for _n in range(4):
+                    _a[_n] += _v[_n]
+    _theirs250 = {_r["month"]: [_r[s] for s in _ocy.STREAMS] for _r in _ocy.county_months(_c250r)}
+    for _mo in set(_mine250) | {m for m, v in _theirs250.items() if any(v)}:
+        _cmp250 += 1
+        _eq250 += _mine250.get(_mo, [0, 0, 0, 0]) == _theirs250.get(_mo, [0, 0, 0, 0])
+    _cty250.append(_c250r)
+    if len(_cty250) == 5:
+        break
+check(_cm250["version"] == _boc.VERSION and _cm250["production_store"] == _pmr250["version"]
+      and _cm250["published"] == _pmr250["published"] and _cm250["latest_month"] == _pmr250["latest_month"]
+      and len(_en250r) == _cn250["entities"] > 300000 and len(_sp250r) == _cn250["entities"] - _cn250["entities_in_1_county"]
+      and _cn250["counties_with_an_entity"] + _cn250["offshore_areas_with_an_entity"] == _cn250["county_numbers_with_an_entity"]
+      and 200 < _cn250["counties_with_an_entity"] <= 254 and _cn250["county_numbers_not_in_the_county_list"] == 0,
+      f"  {_cn250['entities']:,} entities in {_cn250['counties_with_an_entity']} counties and "
+      f"{_cn250['offshore_areas_with_an_entity']} offshore areas, {len(_sp250r):,} of them in more than one, from the dump "
+      f"the production store is of ({_cm250['published']})")
+check(len(_cty250) == 5 and _cmp250 >= 1000 and _eq250 >= 0.995 * _cmp250,
+      f"  in five county numbers whose entities all lie wholly in them ({', '.join(_cty250)}), RRC's table by county is the "
+      f"sum of those entities' own months in the production store in {_eq250:,} of {_cmp250:,} county-months")
+_ok250 = _cn250["entities_whose_counties_add_up_to_the_lease"]
+check(_ok250 + _cn250["entities_whose_counties_do_not_add_up"] + _cn250["entities_not_in_the_production_store"] == _cn250["entities"]
+      and _ok250 >= 0.999 * _cn250["entities"]
+      and _cn250["entities_not_in_the_production_store_with_a_volume"] == 0
+      and _cn250["production_store_entities_not_in_the_county_table_with_a_volume"] == 0
+      and _cn250["county_months_equal_to_rrc_table_by_county"] >= 0.999 * (
+          _cn250["county_months_equal_to_rrc_table_by_county"] + _cn250["county_months_differing_from_it"]),
+      f"  {_ok250:,} of them add up to their lease in all four streams, "
+      f"{_cn250['entities_short_by_exactly_their_figures_on_months_not_filed']:,} of the "
+      f"{_cn250['entities_whose_counties_do_not_add_up']:,} that do not short by exactly their figures on months not filed; no "
+      "entity one table holds and the other does not has a volume")
+_odd250 = [k for k, v in _en250r.items() if not (re.fullmatch(r"[OG]-\d\d-\d{6}", k) and all(
+    len(c) == 3 and c.isdigit() for c in ([v] if isinstance(v, str) else v)))][:3]
+_odd250 += [k for k, v in _sp250r.items() if any(set(r) - {"y", "oil", "gas", "cnd", "csg"} or not all(
+    isinstance(x, int) for a in r.values() for x in (a if isinstance(a, list) else [a])) for r in v.values())][:3]
+check(not _odd250 and set(_ocy._months()) == {"from", "to", "streams", "counties"}
+      and all(len(c) == 3 and c.isdigit() for c in _ocy._months()["counties"]),
+      f"  every key is an entity key or a county number and every value a county number or a volume, so no name fits in "
+      f"the store ({_odd250})")
+del _en250r, _sp250r, _shared250
+_ocy.reload()
+_opr.reload()
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

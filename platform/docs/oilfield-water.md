@@ -3966,6 +3966,13 @@ record cites by hash is on `main`.
   UTC. #110 merged with a merge commit, `313b49e7`, at 00:46 UTC, and the session's branch restarted from it. The push
   that merged it ran the full job on `main`, run 3364 (id 42933987836), which passed every suite and the type check
   over every module (00:46 to 01:06 UTC), its ETL suite in 8 minutes (00:48 to 00:56 UTC).
+- *2026-11-11, #111:* where each month's oil and gas went, the operators by P-5 number and EIA's prices for context,
+  with #109's and #110's CI records and two sentences of the operators' account made exact, `e4a4e926` to `8bf04e21`.
+  `checks.sh` passed in full on `8bf04e21`, 21 minutes. Its smoke job, tests run 3365 (id 42942968518), passed every
+  step from 02:00 to 02:05 UTC. #111 merged with a merge commit, `9cae1467`, at 02:08 UTC, and the session's branch
+  restarted from it. The push that merged it ran the full job on `main`, run 3366 (id 42943960336), which passed every
+  suite and the type check over every module (02:08 to 02:26 UTC), its ETL suite in seven and a half minutes (02:10 to
+  02:17 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

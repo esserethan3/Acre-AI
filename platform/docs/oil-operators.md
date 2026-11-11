@@ -39,8 +39,8 @@ Where no document read defines a code it is kept as the code it is, and the read
   the twelve months, every one's last P-5 was filed on or after 2025-03-12, and together they reported 17.1% of the oil
   and condensate.
 - **Tax certificate.** The same manual: Y on file, N not on file, X not required, blank not requested.
-- **SB 639.** The dump manual says only that the flag "indicates the SB639 status of the Operator". Kept as the flag
-  it is; what Y and N mean is not said in any RRC document read.
+- **SB 639.** The dump manual says only: "Indicates the SB639 status of the Operator." The flag is kept as it is;
+  what Y and N mean is not said in any RRC document read.
 - **Financial assurance option.** The dump manual calls the column the option code and describes option 1 as its
   example: the individual performance bond or letter of credit based on the total aggregate depth of the wells an
   organization operates, open only to organizations that are oil or gas operators and nothing else. RRC's summary of
@@ -61,8 +61,9 @@ under the operator it is under:
 A lease that changed hands inside the twelve months gives each operator the months it filed, so nothing is counted
 twice and the operators' totals are the state's: 1,664,649,419 bbl of oil, 8,033,063,435 mcf of gas well gas, 338,290,568 bbl of
 condensate and 5,731,274,428 mcf of casinghead gas. 8,453 numbers are of record on 241,859 leases and gas wells;
-3,499 of them filed a month. The other 4,954 are of record on leases whose reports for the twelve months were
-not filed, and are kept with zero months and no latest month, which is not a report of zero production.
+3,499 of them filed a month. The other 4,954 filed none: every month under their numbers is one RRC marks not
+filed, though a lease one of them took over may have a month the operator before it filed. They are kept with zero
+months and no latest month, which is not a report of zero production.
 
 | P-5 status | Operators | Of record in the twelve months | Filed a month | Oil and condensate, bbl | Gas and casinghead gas, mcf |
 |---|---|---|---|---|---|

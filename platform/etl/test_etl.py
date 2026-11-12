@@ -32772,8 +32772,11 @@ def _get55(url, tries=3, timeout=180):
     return (200, _page55["body"].encode()) if url == _sc55.MAG_PAGE else (200, _files55[url])
 
 
-_sc55_was = (_sc55._get, _sc55.MAG_META, _sc55.time.sleep)
+# 2026-11-12: the check asks a host for its robots.txt before any document of it (robotsrule.py); the made-up hosts
+# publish none.
+_sc55_was = (_sc55._get, _sc55.MAG_META, _sc55.time.sleep, _sc55._robots_txt, _sc55._ROBOTS)
 _sc55._get, _sc55.MAG_META, _sc55.time.sleep = _get55, _meta55, (lambda s: None)
+_sc55._robots_txt, _sc55._ROBOTS = (lambda _o: (404, "")), None
 try:
     _r55a = _sc55.mag({})
     _k55 = "TWDB 2026 joint planning: the MAG documents it links"
@@ -32786,7 +32789,7 @@ try:
     _sc55._get = lambda url, tries=3, timeout=180: ((200, next(_flip55).encode()) if url == _sc55.MAG_PAGE else _get55(url))
     _r55d = _sc55.mag({"mag": _r55b})
 finally:
-    _sc55._get, _sc55.MAG_META, _sc55.time.sleep = _sc55_was
+    _sc55._get, _sc55.MAG_META, _sc55.time.sleep, _sc55._robots_txt, _sc55._ROBOTS = _sc55_was
 check(_first55["status"].startswith("first look") and len(_first55["documents"]) == 2
       and not any("DFC" in d for d in _first55["documents"]) and set(_r55a) == {_k55, "GMA 1: GMA1_MAGsbyCounty_2021.pdf"}
       and _r55a["GMA 1: GMA1_MAGsbyCounty_2021.pdf"]["status"] == "same",
@@ -38170,6 +38173,152 @@ check(sum(1 for h in _hd279.values() if h == " with no effective date printed on
       and "published fee schedule (effective October 1, 2025, the latest of the 2 effective dates it prints) charges" in _ofs279.export_clause("Bluebonnet GCD")
       and "published fee schedule (effective December 28, 2010) charges" in _ofs279.export_clause("Panola County GCD"),
       "  three schedules print no day at all and are told so; and the oilfield supply line's export clause carries the same words")
+release_stores()
+# ---------------------------------------------------------------- one robots.txt rule for every crawler, and the scheduled change check asks first (2026-11-12)
+print("\nrobots.txt: one rule kept by the fee locator and by the scheduled change check, which asks each host before any document of it")
+import inspect as _in280                                                     # noqa: E402
+import hashlib as _hl280                                                     # noqa: E402
+import robotsrule as _rr280                                                  # noqa: E402
+import fetch_district_fee_docs as _ffd280                                    # noqa: E402
+import source_check as _sc280                                                # noqa: E402
+
+_TXT280 = {"https://open.example": (404, ""), "https://barred.example": (200, "User-agent: *\nDisallow: /\n"),
+           "https://refused.example": (403, ""), "https://down.example": (0, ""), "https://busy.example": (503, ""),
+           "https://slow.example": (200, "User-agent: *\nCrawl-delay: 7\n"),
+           "https://byname.example": (200, "User-agent: Python-urllib\nDisallow: /docs/\n"),
+           "https://toolong.example": (200, "User-agent: *\nCrawl-delay: 600\n")}
+_seen280: list = []
+_rb280 = _rr280.Robots(lambda o: (_seen280.append(o) or _TXT280[o]), ("a crawler of its own name", "Python-urllib"))
+_u280 = {h: f"https://{h}.example/docs/rules.pdf" for h in ("open", "barred", "refused", "down", "busy", "slow", "byname", "toolong")}
+check({h: _rb280.allows(u) for h, u in _u280.items()}
+      == {"open": True, "barred": False, "refused": False, "down": False, "busy": False, "slow": True, "byname": False, "toolong": False}
+      and all(_rb280.allows(u) in (True, False) for u in _u280.values()) and sorted(_seen280) == sorted(_TXT280) and len(_seen280) == 8
+      and _rb280.allows("https://byname.example/other/x.pdf") and _rr280.origin("HTTPS://Open.Example/a/b?c") == "https://open.example",
+      "the shared rule: a host is asked for its robots.txt once, however often it is consulted; no file is no rule; a rule for the "
+      "library's name binds as the crawler's own does; and a path the rule leaves open may be read")
+check((_rb280.wait(_u280["slow"], 0.5), _rb280.wait(_u280["open"], 0.5), _rb280.wait(_u280["slow"], 30.0)) == (7.0, 0.5, 30.0)
+      and "wait 600 seconds" in _rb280.why_not(_u280["toolong"]) and _rr280.Robots(lambda o: _TXT280[o], ("x",), max_delay=900).allows(_u280["toolong"])
+      and "disallows this page" in _rb280.why_not(_u280["barred"]) and "refused its robots.txt (HTTP 403)" in _rb280.why_not(_u280["refused"]),
+      "  a Crawl-delay is kept in place of a shorter pause, and one longer than the crawler waits leaves the site unread; each "
+      "refusal says which kind it is")
+check([(_rb280.reached(_u280[h]), _rb280.finding(_u280[h])) for h in ("barred", "refused", "toolong", "down", "busy")]
+      == [(True, "SITE_REFUSED")] * 3 + [(False, "SITE_UNREACHABLE")] * 2
+      and "could not be reached" in _rb280.why_not(_u280["down"]) and "HTTP 503" in _rb280.why_not(_u280["busy"])
+      and _rb280.record()["https://slow.example"] == {"status": 200, "says": "read", "crawl_delay": 7.0},
+      "  a site's own no, by its rule or by refusing the file, is filed apart from a robots.txt that could not be reached or "
+      "that a server error answered, which is the crawler's failure and no news of the site")
+# how a file is read: by the standard's rules (RFC 9309), a group at a time, the longest pattern deciding
+_F280 = _rr280.parse("﻿# a comment\r\nUser-agent: Twitterbot\r\nUser-agent: facebookexternalhit\r\nAllow: /scl/\r\n\r\n"
+                     "User-agent: *\r\nAllow: /static/css/\r\nDisallow: /static/\r\nDisallow: /scl/   # share links\r\nDisallow: /home*\r\n"
+                     "Disallow: *.csv\r\nDisallow: /*?output_format=*\r\nDisallow: /exact$\r\nDisallow: /a/b\r\nAllow: /a/b\r\nCrawl-delay: 5\r\n"
+                     "Sitemap: https://x/sitemap.xml\r\n\r\nUser-agent: python-requests\r\nDisallow:\r\n")
+
+
+def _al280(name, path, groups=None):
+    return _rr280.allowed(_F280 if groups is None else groups, name, "https://h.example" + path)
+
+
+check([(g["agents"], len(g["rules"]), g["crawl_delay"]) for g in _F280]
+      == [(["twitterbot", "facebookexternalhit"], 1, None), (["*"], 9, 5.0), (["python-requests"], 0, None)],
+      "a robots.txt is read as its groups: user-agent lines that follow one another share the rules after them, a comment and a "
+      "record that is not the protocol's end nothing, and a Disallow with nothing after it is no rule")
+check({p: _al280("some crawler", p) for p in ("/scl/fi/x.pdf", "/static/css/a.css", "/static/js/a.js", "/homepage", "/hom", "/data/x.csv",
+                                             "/x?output_format=json&y=1", "/exact", "/exact/more", "/a/b", "/robots.txt", "/free")}
+      == {"/scl/fi/x.pdf": False, "/static/css/a.css": True, "/static/js/a.js": False, "/homepage": False, "/hom": True, "/data/x.csv": False,
+          "/x?output_format=json&y=1": False, "/exact": False, "/exact/more": True, "/a/b": True, "/robots.txt": True, "/free": True},
+      "  a crawler no group names is held to the group for all: the longest pattern that matches decides and an allow decides a "
+      "tie; a star stands for any run of characters, in a path or a query; a dollar ends a pattern; the robots.txt itself may "
+      "always be asked for")
+check(_al280("Mozilla/5.0 (compatible; Twitterbot/1.0)", "/scl/fi/x.pdf") and _al280("Mozilla/5.0 (compatible; Twitterbot/1.0)", "/static/js/a.js")
+      and _al280("python-requests", "/static/js/a.js") and _rr280.delay(_F280, "some crawler") == 5.0 and _rr280.delay(_F280, "python-requests") is None
+      and _al280("x", "/y", _rr280.parse("User-agent: a\nUser-agent: b\nDisallow: /y\n"))
+      and _al280("b", "/y", _rr280.parse("User-agent: a\nDisallow: /y\nUser-agent: b\nDisallow: /z\n"))
+      and not _al280("b crawler", "/y", _rr280.parse("User-agent: a\nUser-agent: B\nDisallow: /y\n"))
+      and _al280("x", "/y", _rr280.parse("Disallow: /\n")),
+      "  a group binds the crawlers it names, by a name found in the crawler's own in any letter case; a crawler a group names "
+      "is not held to the group for all, and one no group names, where there is no group for all, is held to nothing; a rule "
+      "written before any user-agent line binds no one")
+check(not _al280("x", "/anything", _rr280.parse("User-agent: *\nDisallow: /\n"))
+      and not _al280("x", "/data/x", _rr280.parse("User-agent: *\nDisallow: /data*\n")) and _al280("x", "/pub/data/x", _rr280.parse("User-agent: *\nDisallow: /data*\n"))
+      and not _al280("x", "/docs/rules.pdf", _rr280.parse("User-agent: *\nDisallow: /*.pdf$\n"))
+      and _al280("x", "/docs/rules.pdf.html", _rr280.parse("User-agent: *\nDisallow: /*.pdf$\n"))
+      and not _al280("x", "/my docs/a", _rr280.parse("User-agent: *\nDisallow: /my%20docs/\n"))
+      and not _al280("x", "/file-with-a-*.html", _rr280.parse("User-agent: *\nDisallow: /file-with-a-%2A.html\n"))
+      and _al280("x", "/file-with-a-zzz.html", _rr280.parse("User-agent: *\nDisallow: /file-with-a-%2A.html\n")),
+      "  a pattern is matched from the start of the path, so /data* does not reach /pub/data; a pattern ending .pdf$ bars the "
+      "document and not a page whose name goes on; the two ways of writing one character compare equal, and a star written as "
+      "%2A is the character itself")
+_rw280 = _rr280.Robots(lambda o: (200, "User-agent: *\nDisallow: /wp-content/uploads/*.pdf$\nCrawl-delay: 2\n\nUser-agent: python-requests\nCrawl-delay: 9\n"),
+                       ("a crawler of its own name", "python-requests"))
+check(not _rw280.allows("https://w.example/wp-content/uploads/2026/rules.pdf") and _rw280.allows("https://w.example/wp-content/uploads/2026/rules.docx")
+      and _rw280.wait("https://w.example/x", 0.5) == 9.0,
+      "  through the rule a crawler keeps: a wildcard rule bars the document it names, and of the Crawl-delays its names are "
+      "given the longest is kept")
+check(issubclass(_ffd280.Robots, _rr280.Robots) and _ffd280._origin is _rr280.origin and _ffd280.MAX_DELAY_S == _rr280.MAX_DELAY_S == 60.0
+      and "RobotFileParser" not in _in280.getsource(_ffd280) and "RobotFileParser" not in _in280.getsource(_sc280)
+      and "urlopen(" not in _in280.getsource(_rr280) and "requests" not in _in280.getsource(_rr280).split('"""')[2],
+      "the fee locator keeps the shared rule, asked through its own session; the parser is in one module, which opens no "
+      "connection of its own")
+
+# the scheduled change check, on made-up hosts: nothing leaves the suite
+_PDF280 = b"%PDF-1.4 the rulebook"
+_SHA280 = _hl280.sha256(_PDF280).hexdigest()
+_ask280: list = []
+_nap280: list = []
+_real280 = (_sc280._robots_txt, _sc280._get, _sc280.time.sleep, _sc280._ROBOTS)
+try:
+    _sc280._robots_txt = lambda o: (_ask280.append(("ROBOTS", o)) or _TXT280[o])
+    _sc280._get = lambda url, tries=3, timeout=180: (_ask280.append(("GET", url)) or (200, _PDF280))
+    _sc280.time.sleep = _nap280.append
+    _sc280._ROBOTS = None
+    _res280 = {h: _sc280._file(_u280[h], _SHA280, "f" * 64) for h in ("open", "barred", "refused", "down", "slow", "byname", "toolong")}
+    _again280 = _sc280._file("https://open.example/docs/other.pdf", None, None)
+    _pg280 = _sc280._page("https://barred.example/page", ["https://barred.example/a.pdf"])
+    _pg2280 = _sc280._page("https://down.example/page", ["https://down.example/a.pdf"])
+finally:
+    _sc280._robots_txt, _sc280._get, _sc280.time.sleep, _sc280._ROBOTS = _real280
+check({h: r["status"] for h, r in _res280.items()}
+      == {"open": "same", "slow": "same", "barred": _sc280.BARRED, "refused": _sc280.BARRED, "byname": _sc280.BARRED, "toolong": _sc280.BARRED,
+          "down": "unreachable"}
+      and [a for a in _ask280 if a[0] == "GET"] == [("GET", _u280["open"]), ("GET", _u280["slow"]), ("GET", "https://open.example/docs/other.pdf")]
+      and [a[1] for a in _ask280 if a[0] == "ROBOTS"].count("https://open.example") == 1 and _ask280[0] == ("ROBOTS", "https://open.example")
+      and _nap280 == [0.0, 7.0, 0.0] and _again280["status"] == "no hash recorded",
+      "the scheduled change check asks a host for its robots.txt before any document of it, once a run: a document the rule "
+      "disallows, by any of the ways it can, is not fetched; a Crawl-delay is waited out; and a host with no rule is read as before")
+check(all(_res280[h]["sha256_last_seen"] == "f" * 64 and "robots.txt" in _res280[h]["detail"] and "sha256_now" not in _res280[h]
+          for h in ("barred", "refused", "byname", "toolong"))
+      and "sha256_last_seen" not in _res280["down"] and "could not be reached" in _res280["down"]["detail"]
+      and _pg280 == {"url": "https://barred.example/page", "status": _sc280.BARRED, "detail": _pg280["detail"], "documents": ["https://barred.example/a.pdf"]}
+      and _pg2280["status"] == "unreachable" and _pg2280["documents"] == ["https://down.example/a.pdf"]
+      and (_sc280._last({"sha256_now": "a"}), _sc280._last({"status": _sc280.BARRED, "sha256_last_seen": "b"}), _sc280._last(None)) == ("a", "b", None),
+      "  a barred document's result keeps the hash last seen, so a later run that may fetch it has something to hold it to, and a "
+      "barred page keeps its documents; a robots.txt that could not be reached reads as any host that did not answer")
+with tempfile.TemporaryDirectory() as _t280:
+    _sp280 = os.path.join(_t280, "state.json")
+    _prev280 = {"rulebooks": {"A GCD": {"url": "https://down.example/r.pdf", "status": "same", "sha256_now": "a" * 64, "bytes": 5, "read_on": "2026-10-01"},
+                              "B GCD": {"url": "https://barred.example/r.pdf", "status": "same", "sha256_now": "b" * 64, "bytes": 5, "read_on": "2026-10-01"}}}
+    json.dump(_prev280, open(_sp280, "w"))
+    _realm280 = _sc280.rulebooks
+    try:
+        _sc280.rulebooks = lambda state: {
+            "A GCD": {"url": "https://down.example/r.pdf", "status": "unreachable", "detail": "the site's robots.txt could not be reached", "read_on": "2026-10-01"},
+            "B GCD": {"url": "https://barred.example/r.pdf", "status": _sc280.BARRED, "detail": "the site's robots.txt disallows this page to crawlers",
+                      "sha256_last_seen": "b" * 64, "read_on": "2026-10-01"}}
+        with contextlib.redirect_stdout(io.StringIO()) as _out280:
+            _rc280 = _sc280.main(["rulebooks", "--state", _sp280])
+    finally:
+        _sc280.rulebooks = _realm280
+    _st280 = json.load(open(_sp280))
+check(_rc280 == 0 and _st280["rulebooks"]["A GCD"] == _prev280["rulebooks"]["A GCD"] and _st280["rulebooks"]["B GCD"]["status"] == _sc280.BARRED
+      and _st280["rulebooks"]["B GCD"]["sha256_last_seen"] == "b" * 64 and _sc280.changed(_st280["rulebooks"]) == []
+      and "not fetched: robots.txt: B GCD" in _out280.getvalue() and "unreachable this time, its last result kept: A GCD" in _out280.getvalue(),
+      "  in the state file: a host whose robots.txt was not reached keeps its last result; a document its site bars is recorded as "
+      "not fetched and is not a changed document, and the run names it")
+check(all(_in280.getsource(f).index("_barred(") < _in280.getsource(f).index("_get(") for f in (_sc280._file, _sc280._page))
+      and "_get(origin + \"/robots.txt\", tries=2" in _in280.getsource(_sc280._robots_txt) and "Python-urllib" in _sc280.ROBOT_NAMES
+      and _sc280.ROBOT_NAMES[0] == _sc280.UA,
+      "  each of its two fetches is behind the rule, the robots.txt itself is asked for in the check's own bounded loop, and the "
+      "rule is asked for the check's name and for Python-urllib")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

@@ -19,6 +19,13 @@ WHAT IT DOES NOT DO. A document hosted on Google Drive is not fetched (the oilfi
 2026-10-30, round 3) and is listed for a person to check instead. A host that refuses is reported with its status, never
 worked around. Certificate checks stay on.
 
+A SITE'S robots.txt IS ASKED FIRST (2026-11-12). Each host is asked for its robots.txt once a run, before any document
+of it, and the rule is kept (robotsrule.py): a document it disallows is not fetched and is reported "not fetched:
+robots.txt", with the hash last seen kept beside it so that a later run that may fetch it still has something to hold
+it to; a Crawl-delay is kept before each request to that host. A robots.txt that cannot be reached is this run's
+failure, and the document's last result stands, as for any host that does not answer. Until that day this check, which
+a schedule runs, fetched every recorded document without asking.
+
 THE MAG SET (round 6, step 55). data/mag/mag_2021.csv is parsed from TWDB's 2021 joint-planning summaries of modeled
 available groundwater by county, each with its sha256 in data/mag/mag.meta.json. The check hashes each against that, and
 lists the MAG documents TWDB's 2026 joint-planning page links: on 2026-10-31 they were all the 2021 cycle's (the GR21 GAM
@@ -44,11 +51,17 @@ import urllib.request
 
 import yaml
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import robotsrule  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RULES = os.path.join(ROOT, "data", "water", "district_rules.yaml")
 SWD = os.path.join(ROOT, "data", "water", "rrc_swd_rules.yaml")
 STATE = os.path.join(ROOT, "data", "water", "source_checks.json")
 UA = "ACRE AI (checking the documents its oilfield rows were read from)"
+# What a robots.txt group may call this check: the name it gives, and the library it is made of.
+ROBOT_NAMES = (UA, "Python-urllib")
+BARRED = "not fetched: robots.txt"
 DRIVE = re.compile(r"^https?://(?:drive|docs)\.google\.com/", re.I)
 DOC = re.compile(r"""href=["']([^"'#]+\.(?:pdf|xlsx?|zip|docx?))["']""", re.I)
 
@@ -71,6 +84,45 @@ def _get(url: str, tries: int = 3, timeout: int = 180) -> tuple[int, bytes]:
     raise OSError(f"{url[:120]}: {last}")
 
 
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run, in this check's own bounded loop: a refusal (401, 403,
+    407) or an absence (404, 410) is its answer; a server error or no answer, after a second try, is status 0."""
+    try:
+        code, body = _get(origin + "/robots.txt", tries=2, timeout=60)
+    except (OSError, ValueError):
+        return 0, ""
+    return code, body.decode("utf-8", "replace")
+
+
+_ROBOTS: "robotsrule.Robots | None" = None
+
+
+def _robots() -> "robotsrule.Robots":
+    """The run's one record of what each host's robots.txt said."""
+    global _ROBOTS
+    if _ROBOTS is None:
+        _ROBOTS = robotsrule.Robots(lambda o: _robots_txt(o), ROBOT_NAMES)
+    return _ROBOTS
+
+
+def _barred(url: str, last: str | None = None) -> dict | None:
+    """None where the host's robots.txt lets this check fetch the URL, after the wait its Crawl-delay asks for. Else the
+    result to report in the fetch's place: "unreachable" where the rule could not be asked for, which is this run's
+    failure and leaves the last result standing; BARRED where the site's rule says no, with the hash last seen."""
+    rb = _robots()
+    if rb.allows(url):
+        time.sleep(rb.wait(url, 0.0))
+        return None
+    if not rb.reached(url):
+        return {"url": url, "status": "unreachable", "detail": rb.why_not(url)}
+    return {"url": url, "status": BARRED, "detail": rb.why_not(url), **({"sha256_last_seen": last} if last else {})}
+
+
+def _last(rec: dict | None) -> str | None:
+    """The hash the last result holds: the one it read, or, where the site's rule barred the fetch, the one seen before."""
+    return (rec or {}).get("sha256_now") or (rec or {}).get("sha256_last_seen")
+
+
 def _direct(url: str) -> str:
     """A Dropbox share's direct-download form (dl=1): the share page itself (dl=0) is HTML that differs on every load."""
     if re.match(r"^https?://(?:www\.)?dropbox\.com/", url, re.I):
@@ -89,8 +141,8 @@ def _opens_as_kind(url: str, body: bytes) -> bool:
 
 
 def _again(url: str) -> bytes | None:
-    """A second fetch, a few seconds on: None when it fails."""
-    time.sleep(3)
+    """A second fetch, a few seconds on (or the host's Crawl-delay, where that is longer): None when it fails."""
+    time.sleep(_robots().wait(url, 3.0))
     try:
         code, body = _get(url)
     except (OSError, ValueError):
@@ -105,6 +157,9 @@ def _file(url: str, sha: str | None, first: str | None = None) -> dict:
     7 KB body once, with HTTP 200, between two fetches of its 131 KB rulebook."""
     if DRIVE.match(url):
         return {"url": url, "status": "by hand: hosted on Google Drive, not fetched"}
+    no = _barred(_direct(url), first)
+    if no:
+        return dict(no, url=url)
     try:
         code, body = _get(_direct(url))
     except (OSError, ValueError) as e:
@@ -135,6 +190,9 @@ def _page(url: str, seen: list | None, only: "re.Pattern | None" = None) -> dict
     matches."""
     def linked(body):
         return [d for d in _linked(url, body) if only is None or only.search(d)]
+    no = _barred(url)
+    if no:
+        return dict(no, documents=seen or [])
     try:
         code, body = _get(url)
     except (OSError, ValueError) as e:
@@ -170,10 +228,10 @@ def rulebooks(state: dict) -> dict:
         block = (rec or {}).get("oilfield") if isinstance(rec, dict) else None
         if not isinstance(block, dict) or not block.get("source_url"):
             continue
-        out[name] = {**_file(block["source_url"], block.get("source_sha256"), (prev.get(name) or {}).get("sha256_now")),
+        out[name] = {**_file(block["source_url"], block.get("source_sha256"), _last(prev.get(name))),
                      "read_on": str(block.get("read_on") or "")}
     for name, (url, read_on) in WATCH.items():
-        out[name] = {**_file(url, None, (prev.get(name) or {}).get("sha256_now")), "read_on": read_on}
+        out[name] = {**_file(url, None, _last(prev.get(name))), "read_on": read_on}
     return out
 
 
@@ -187,7 +245,7 @@ def rrc(state: dict) -> dict:
         if not url:
             continue
         if url.rstrip("/").lower().endswith((".pdf", ".xlsx", ".xls", ".zip", ".docx", ".doc")):
-            out[key] = _file(url, doc.get("sha256"), (prev.get(key) or {}).get("sha256_now"))
+            out[key] = _file(url, doc.get("sha256"), _last(prev.get(key)))
         else:
             out[key] = _page(url, (prev.get(key) or {}).get("documents"))
     return out
@@ -209,7 +267,7 @@ def mag(state: dict) -> dict:
     for gma, g in sorted((m.get("gmas") or {}).items(), key=lambda kv: int(kv[0])):
         if g.get("mag_file"):
             name = f"GMA {gma}: {g['mag_file']}"
-            out[name] = _file(m["source_base"] + g["mag_file"], g.get("mag_sha256"), (prev.get(name) or {}).get("sha256_now"))
+            out[name] = _file(m["source_base"] + g["mag_file"], g.get("mag_sha256"), _last(prev.get(name)))
     return out
 
 
@@ -250,7 +308,7 @@ def main(argv=None) -> int:
     for k in changed(report):
         print(f"  changed: {k} ({report[k]['url']})")
     for k, v in report.items():
-        if v["status"].startswith(("by hand", "refused", "unreachable", "no hash")):
+        if v["status"].startswith(("by hand", "refused", "unreachable", "no hash", "not fetched")):
             print(f"  {v['status']}: {k}")
     return 0
 

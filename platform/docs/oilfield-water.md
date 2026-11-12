@@ -2743,6 +2743,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   effect, the latest it prints where it prints several, and by its adoption only where it prints no effective day. Six
   districts' clauses change; Northern Trinity GCD's had said "adopted December 17, 2018" of a rate effective January
   1, 2026 (`water-evidence.md`, "Documented charges").
+- *2026-11-12, robots.txt in the scheduled change check:* one rule for every crawler, in `robotsrule.py`;
+  `source_check.py` asks each host before any document of it. A trial run found 7 of the 50 rulebooks on hosts whose
+  robots.txt bars or refuses the fetch; they join Mesa UWCD's as rulebooks a person looks at (the section at the end).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4159,6 +4162,17 @@ record cites by hash is on `main`.
   minutes (23:41 to 23:52 UTC). tceq was dispatched on `main` at the merge: refresh run 62 (id 43121589729) passed,
   its refresh step from 23:42 to 23:48 UTC, and opened #124. Issue #108, which run 60's failure had opened, was
   closed.
+- *2026-11-12, #125:* the register importer under a floor of three, Barton Springs/EACD's order, rules and fees for
+  fiscal year 2027, the dossier at its wells' point, every district's fee site looked at again, a fee schedule dated
+  by the day it takes effect, #123's CI record and the highway builder's line in the run guide: `7a4816f8`,
+  `881aa217`, `909b7b8e`, `a8d8ef7d`, `b34d5787`, `d4c5d150`, `3e2f1fe4` and `cb42e95d`. A first run of `checks.sh`,
+  on `3e2f1fe4`, passed its runner-parity stage, which ran earthquakes, the one source the changes reach, against its
+  live server; the map build suite after it stopped the run, because `build_highways.py` had no line in
+  `platform/RUN.md`, which `cb42e95d` adds. `checks.sh` then passed in full on `cb42e95d`, 25 minutes, its parity
+  stage finding that pass kept. Its smoke job, tests run 3392 (id 43146513180), passed every step from 03:11 to 03:17
+  UTC. #125 merged with a merge commit, `37d606fc`, at 03:18 UTC, and the session's branch went on from it. The push
+  that merged it ran the full job, run 3393 (id 43147292719), which passed every suite and the type check (03:18 to
+  03:40 UTC), its ETL suite in just over eleven minutes (03:20 to 03:31 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6297,10 +6311,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
   year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
   again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
-  Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The crawlers
-  for district rules, management plans and permit registers still ask no site for its robots.txt. The clause on a
-  district's schedule still lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through
-  December 31, 2023".
+  Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The scheduled
+  change check asks each host for its robots.txt since 2026-11-12; the crawlers a person runs for district rules,
+  management plans, permit registers and production reports still ask none. The clause on a district's schedule still
+  lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through December 31, 2023".
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -7317,3 +7331,54 @@ gone through it. It is rewritten before one does, and three held registers then 
 - **Still open.** Central Texas GCD's and Plum Creek CD's files, once saved from Gmail. Neches and Trinity Valleys
   GCD's production workbooks, Colorado County GCD's summary and Jeff Davis County UWCD's billing sheets have no route.
   What the groundwater line says of a district's register is a plan-round matter.
+
+## One robots.txt rule, and the scheduled change check keeps it (2026-11-12)
+
+The fee-document locator began asking each site for its robots.txt on 2026-11-11. The change check, `source_check.py`,
+which a schedule runs for the district rulebooks, the Commission's disposal documents and TWDB's MAG summaries,
+fetched every recorded document without asking.
+
+- **One rule.** `platform/bulk/robotsrule.py` holds it, moved from the locator: a host is asked once, before anything
+  of it; a path its rule disallows is not requested; a Crawl-delay is kept, up to 60 seconds; a refusal of the file
+  itself (401, 403, 407) is the site declining; a robots.txt that cannot be reached is the run's failure, filed apart.
+  The module opens no connection: each crawler hands it the function that fetches a robots.txt, through its own
+  session and under its own name. The locator keeps the rule through it.
+- **How a file is read: the standard's way.** The locator's first version read each file with Python's own parser,
+  which takes the first line that matches an address and reads "*" and "$" as themselves, so a rule such as "Disallow:
+  /*.pdf$" bound no one. The rule now reads a file as RFC 9309 sets out: groups that name the same crawler read as
+  one; a crawler no group names held to the "*" group; of the patterns that match, the longest decides, an allow
+  deciding a tie; "*" any run of characters and "$" the end; the robots.txt itself always readable. A group binds
+  where its name is found in the crawler's own, which binds a little more than the standard's exact token would. Read
+  that way, nothing moves in what was done before: the 79 of the locator's 343 requests of 2026-11-11, and the 37 of
+  the trial's 65 sources below, whose site's file is held here, are judged as they were; the rest are read the new way
+  from the next run.
+- **The change check.** Each of its two fetches is behind the rule, asked for the check's own name and for
+  `Python-urllib`. A document a site's rule bars is reported `not fetched: robots.txt`, with the hash last seen kept
+  beside it, and is not a changed document. A robots.txt that could not be reached leaves the document's last result
+  standing, as for any host that does not answer. The robots.txt itself is asked for in the check's own bounded loop.
+- **Stricter than the standard in the 400 range.** RFC 9309 says of a robots.txt answered in the 400 range, "the
+  crawler MAY access any resources on the server". This rule takes a refusal of the file itself (401, 403 or 407) as
+  the site's no, as Python's own parser takes 401 and 403, and a rate limit (429) as the site not reached; in either
+  case nothing of the site is read. Any other answer in the 400 range is no rule. Of a robots.txt unreachable through
+  a server or network error the standard says "the crawler MUST assume complete disallow", and so does this rule. A
+  refusal and a failure to reach are filed apart.
+- **What a trial run found** (2026-11-12, against the live hosts, its state file outside the repository): 46 hosts
+  asked; 38 answered with a robots.txt, 4 publish none, 3 refused it (HTTP 403) and 1 was not reached. Of the 50
+  rulebook sources 41 read the same as recorded, and 7 would not be fetched. By the host's rule: Brazoria County GCD's
+  own site ("# Block everything else", "User-agent: *", "Disallow: /"); Live Oak UWCD's and North Texas GCD's
+  rulebooks, on a file host whose whole robots.txt is "User-agent: *", "Disallow: /"; and Gonzales County UWCD's, a
+  Dropbox share link, where Dropbox's rule for every crawler it does not name disallows "/scl/". By a refused
+  robots.txt: Middle Pecos GCD's, North Plains GCD's and South Plains UWCD's sites; South Plains UWCD's rulebook was
+  already refused to the check. The Commission's eight sources and TWDB's sixteen read as before. The trial gave a
+  generic client name; the scheduled run gives the check's own, and a host may answer the two differently: Middle
+  Pecos GCD's and North Plains GCD's sites served their robots.txt to the fee locator's name on 2026-11-11 and refused
+  it to the trial's the next day.
+- **What that costs.** Those seven rulebooks leave the automatic check and, with Mesa UWCD's on Google Drive, make
+  eight that a person looks at. The committed record, `source_checks.json`, changes when the schedule next runs the
+  check, on 2026-11-18, and not in this commit.
+- **Tests.** Thirteen checks in a new block of the ETL suite, on made-up hosts and files with no request leaving it:
+  the shared rule in each of its answers, how a file is read (groups, the longest match, "*" and "$", the two ways of
+  writing a character), the locator on it, the change check's two fetches behind it, and the state file after a run.
+- **Not done.** The crawlers a person runs for district rules, management plans, permit registers and production
+  reports still ask no site. The agencies' own hosts that the scheduled builders download from have not been asked for
+  their robots.txt either.

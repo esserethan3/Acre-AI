@@ -60,10 +60,10 @@ Each plug it reports follows it as a segment 16, WBPLREC, "Well Bore Plugging Re
     21-25    WB-PLUG-CALC-TOP              "ESTIMATED DEPTH TO WHICH TOP OF PLUG WAS SET (MAY BE REPORTED IN LIEU OF
                                            MEASURED TOP OF PLUG OR ALONG WITH TOP OF PLUG)"
 
-Kept, per well bore whose latest plugging record (by its date plugged, else the date it reached RRC, else the file's
-order) reports plugs: that date, the usable-water depth and the bore's total depth where the record gives them, and each
-plug's top (the measured top where given, else the calculated one) and bottom as reported, a depth of 0 kept as none,
-placed as the intervals are.
+Kept, per well bore its own records say is gone (below) whose latest plugging record (by its date plugged, else the
+date it reached RRC, else the file's order) reports plugs: that date, the usable-water depth and the bore's total depth
+where the record gives them, and each plug's top (the measured top where given, else the calculated one) and bottom as
+reported, a depth of 0 kept as none, placed as the intervals are.
 Nothing else of either segment is read: not the cementing company, the plugged well's lease or gas well number, the
 mud, the log, a plug's sacks or material, the remarks (segment 15) or any other plugging segment.
 
@@ -91,7 +91,8 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-3"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+VERSION = "protection-depths-4"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+                                        # 4: kept only for a bore gone by its own records (build_oil_production.gone_from)
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
@@ -280,6 +281,25 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None) -> t
     return {a: [list(iv) for iv in sorted(v, key=_key)] for a, v in wells.items()}, counts
 
 
+def gone(path: str, plugged: dict, counts: Counter) -> None:
+    """Keep in `plugged` (read's) only the well bores the file's own records say are gone, by the rule and the function
+    the production index and the wells store use (build_oil_production.gone_from): marked plugged (the root segment's
+    plug flag), a date plugged on file, and no filing of the bore's after that date, which a re-entry would leave. The
+    plugging facts are wellbore_links' own, read in a second pass over the file. The others are counted and dropped."""
+    from build_oil_production import gone_from, wellbore_links               # noqa: PLC0415 — it imports records() from here
+    facts: dict = {}
+    wellbore_links(path, log=lambda *_a: None, plugs=facts)
+    for api in sorted(plugged):
+        f = facts.get(api)
+        if gone_from(f) is None:
+            del plugged[api]
+            counts["latest_plugging_record_of_a_bore_with_no_root_read" if f is None else
+                   "latest_plugging_record_of_a_bore_not_marked_plugged" if not f[0] else
+                   "latest_plugging_record_with_no_date_plugged" if not f[1] else
+                   "latest_plugging_record_before_a_filing_of_its"] += 1
+    counts["well_bores_gone_by_their_own_records_whose_latest_plugging_record_reports_plugs"] = len(plugged)
+
+
 def layer9() -> tuple[dict, dict]:
     """({api8: (lat, lon)}, what was read): the surface hole of every horizontal and directional well, from layer 9 of the
     RRC GIS viewer, every feature read and held to the layer's own count."""
@@ -441,6 +461,7 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
            or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat())
     plugged: dict = {}
     wells, counts = read(path, got, plugged)
+    gone(path, plugged, counts)
     holes, layer = surface_holes if surface_holes is not None else layer9()
     surface, bottom = positions(holes)
     pcols: dict = {"api": [], "lat": [], "lon": [], "surface_point": [], "record": []}
@@ -503,8 +524,10 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                    "intervals ([top ft, bottom ft, letter date or null, field rule 1/0], as the file gives them, a "
                    "repeated record once and a bottom of 0 not kept)"),
         "plugged_layout": ("the second table, plugged: columns api, lat, lon and surface_point as above, one well bore "
-                           "each whose latest W-3 plugging record (segment 14, by its date plugged, else the date it "
-                           "reached RRC) reports plugs; record [that date or null, the W-3's usable-water depth in ft "
+                           "each that its own records say is gone (build_oil_production.gone_from: marked plugged, a date "
+                           "plugged on file and no filing of its after that date) and whose latest W-3 plugging record "
+                           "(segment 14, by its date plugged, else the date it reached RRC) reports plugs; record [that "
+                           "date or null, the W-3's usable-water depth in ft "
                            "(WB-PLUG-FRESH-WATER-DEPTH, 'THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE') or null, the "
                            "bore's total depth in ft (WB-PLUG-TOTAL-DEPTH, 'THE MAXIMUM DEPTH OF THE PLUGGED BORE') or "
                            "null, plugs [[top ft, bottom ft], ...] in the file's order (segment 16: the measured top "

@@ -131,7 +131,8 @@ is never filled in from a neighbour.
   matching record is not a clean bill of health." A row whose store is not built yet was not searched, and is listed
   as not known.
 - **8, permits and obligations.** The shut-in dates on its well bores and, for each bore marked plugged, the dates
-  on its plugging record; its operator's standing where the P-5 status is not the active one; the operator number's
+  on its plugging record; its plugged bores' latest W-3s, their plugs against the depth of usable water each gives;
+  its operator's standing where the P-5 status is not the active one; the operator number's
   financial assurance option; and the lens's rows on
   drilling permits, inspection violations, loss reports, orphan wells and seismicity, a row with nothing on record
   said as in section 7 and with the same caution. Its own well bores' drilling permits stand before the rows around
@@ -259,6 +260,20 @@ legal liability." No sentence here says what a record means for a buyer.
 - **Plugging.** A bore marked plugged is said with the date its W-3 reports, the date the W-3 reached RRC's
   district office and the type of well at the time. A bore with a plugging record and no plugged mark is said
   apart, with the words "Nothing read here says why."
+- **Plugs against the usable-water depth (2026-11-12).** The bores whose latest W-3 the protection-depths store holds
+  with the depth of usable water in the bore (`oilfield-water.md`: each one gone by its own records, by the
+  production index's rule) are said in one sentence after the plugging dates: how many report a plug across that
+  depth, the bores that report none across it with that depth and each plug as reported, how many have a plug with a
+  depth not given, or given out of order, that could lie across it, and apart how many give a usable-water depth
+  below the bore's own total depth on the same W-3. Where none reports a plug across, no count across is said, and
+  where the only depth given lies below the bore, the sentence gives both depths, as for Martin County's oil lease
+  O-10-026705: "API 42-317-32306: usable water to 25,000 ft, a total depth of 8,750 ft". The sentence ends "A W-3 is
+  the operator's report of the plugs set, not a test of them, and its usable-water depth is its own, which can differ
+  from a protection letter's", and its detail holds each bore's class and record. Of the 1,941 Martin County leases
+  and gas wells that a bore in the store reports on, 1,903 carry it: at 1,282 every bore that gives the depth within
+  the bore reports a plug across it, at 118 one or more report none across it, at 499 one or more others could have
+  one across it, and at 4 the only depth given lies below the bore. At 38 no W-3 gives the depth. Martin County's five
+  cases have no such bore and carry none.
 - **A Rule 14(b)(2) extension.** The record's status, the dates it was approved, was denied and is scheduled to
   expire, its flags by the guide's names and its options. The sentence gives the guide's account of what the
   record, a flag and an option are. Where the approval date is later than the scheduled expiry date the sentence
@@ -474,6 +489,13 @@ current record and its latest test, in the guide's words and with nothing said o
 permit numbers the file lists for a bore the permits store holds none for. And it holds them to Martin County's
 five cases, where every record a dossier gives of a bore is the wells store's own and the survey, extension and
 H-15 sentences name exactly the bores that carry one.
+
+It holds the plugs sentence to a made-up protection-depths store of six plugged bores: a plug across, none across
+said with its depth and plugs, one that could lie across, a depth below the bore said with both depths, and a W-3
+with no depth and a bore of another entity, neither counted; one bore said as one, and no count across where none
+reports a plug across. On the stores as built it holds the sentence of every Martin County lease and gas well that a
+bore in the store reports on (1,941) to the store's own records: said exactly where the store holds a W-3 with the
+depth for one of its bores, with its count across.
 
 It holds the comparison's first-year test to made-up wells round one horizontal: of twelve others, ten alone on an
 entity with a first year and a lateral, eight of those with the year on file as a year, seven in its formation and six

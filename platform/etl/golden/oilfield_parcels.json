@@ -94,7 +94,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -663,7 +663,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -1225,7 +1225,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -1758,7 +1758,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -2299,7 +2299,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -2797,7 +2797,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -3055,7 +3055,7 @@
     "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 113 m of the centroid in Yoakum County (API 42-501-01254; 138 wells within 1 mi, 439 within 2 mi); nearest commercial disposal facility point 3.1 mi (RRC public viewer, read 2026-11-10) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 18 disposal wells within 5 mi (9 W-14 into a nonproductive zone, 9 H-1 into a productive zone), 10 with an active permit, 3 marked commercial on at least one H-10 report; 11 reported on Form H-10 for August 2024 to July 2025, 3,889,260 bbl in all; the nearest active is UIC 000057425 (API 42-501-32802) 992 m away, a W-14 disposal well (into a nonproductive zone), permitted 8,000 bbl/day at up to 6,350 psi into 12,794–13,472 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-11-10) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 3 earthquakes located within 25 km of the centroid in Yoakum County, all since 2017; the largest M3.1 on 2026-02-19, 10.4 km away; 1 of M3 or more (USGS ComCat, TexNet among its contributors, read 2026-11-10) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: 101 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 400 within 1 mi (2 mapped with no API number); of the 1-mi ones, 81 with a W-3 plugging record, 360 with casing on file (325 with a top of cement), 23 with neither; the nearest 0.07 mi away, total depth 5,320 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-11-10) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
-    "usable_water_bound": "usable-water protection on file: 666 wells within 2 mi of the centroid carry the Railroad Commission's protection depths (the Full Wellbore file's WBFRESH segment, read 2026-11-08): usable-quality water to be protected to a median 400 ft (275–4,334 ft across the wells), the nearest, API 42-501-33548 at 0.1 mi, to 400 ft (each well's latest letter; letters dated 1981–2026); field rules apply at 120 of them — what each letter found for its well: not today's determination, which a later letter can change, and not the base of fresh water; usable-water bound from surface casing: 410 wells completed 2014–2026 within 2 mi of the centroid set surface casing at a median 542 ft (312–2,430 ft for the middle 80%, 156–2,499 ft in all), the nearest 0.1 mi away at 520 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 342–542 ft for the median well and no deeper than 156 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-11-10) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground; tested well by well, 329 of these wells carry a protection depth on file: within the 200 ft above the shoe at 120, below the shoe at 56 and more than 200 ft above it at 153; plugs on file: 249 plugged well bores within 2 mi of the centroid carry a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read 2026-11-08) giving the depth of usable water within the bore and the plugs set; of them 212 report a plug across that depth; at 14 the plugs lie above and below it and none across it; at 2 every plug lies above it; at 1 every plug lies below it; at 20 a plug with a depth not given, or given out of order, could lie across it; the nearest with none across it is API 42-501-01739 at 0.3 mi, plugged 1992-12-18, giving usable water to 400 ft and plugs at 240–250 and 3–90 ft — each its latest W-3, the operator's report of the plugs set and not a test of them, its usable-water depth its own, which can differ from a letter's",
+    "usable_water_bound": "usable-water protection on file: 666 wells within 2 mi of the centroid carry the Railroad Commission's protection depths (the Full Wellbore file's WBFRESH segment, read 2026-11-08): usable-quality water to be protected to a median 400 ft (275–4,334 ft across the wells), the nearest, API 42-501-33548 at 0.1 mi, to 400 ft (each well's latest letter; letters dated 1981–2026); field rules apply at 120 of them — what each letter found for its well: not today's determination, which a later letter can change, and not the base of fresh water; usable-water bound from surface casing: 410 wells completed 2014–2026 within 2 mi of the centroid set surface casing at a median 542 ft (312–2,430 ft for the middle 80%, 156–2,499 ft in all), the nearest 0.1 mi away at 520 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 342–542 ft for the median well and no deeper than 156 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-11-10) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground; tested well by well, 329 of these wells carry a protection depth on file: within the 200 ft above the shoe at 120, below the shoe at 56 and more than 200 ft above it at 153; plugs on file: 247 plugged well bores within 2 mi of the centroid carry a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read 2026-11-08) giving the depth of usable water within the bore and the plugs set; of them 211 report a plug across that depth; at 13 the plugs lie above and below it and none across it; at 2 every plug lies above it; at 1 every plug lies below it; at 20 a plug with a depth not given, or given out of order, could lie across it; the nearest with none across it is API 42-501-01739 at 0.3 mi, plugged 1992-12-18, giving usable water to 400 ft and plugs at 240–250 and 3–90 ft — each its latest W-3, the operator's report of the plugs set and not a test of them, its usable-water depth its own, which can differ from a letter's",
     "produced_water_chemistry": "produced-water chemistry: 106 USGS-compiled samples of water produced with oil or gas within 10 mi of the centroid, from 9 formations — San Andres 88 (median TDS 191,926 mg/L, chloride 114,535; 154–5,680 ft), unnamed formation 8 (median TDS 78,655 mg/L, chloride 46,124; 4,846–9,747 ft), Devonian 3 (median TDS 32,577 mg/L, chloride 17,304), and 6 more formations; sampled 1939–1974, none since 2010; 6 in the 1,000–9,999 mg/L band; the nearest 0.5 mi away, San Andres, TDS 68,621 mg/L (reported measured), sampled 1974-05-27; 9 more in Yoakum County are placed only at the county's centroid and not measured from (USGS National Produced Waters Geochemical Database v3.0, revised 2023-12-27; values as published, mg/L) — each is one sample from one well and formation on the date taken: not this parcel's produced water, not what a well drilled here would make, and not a treatment or disposal design",
     "produced_water_permits": null,
     "seismic_response_area": null,
@@ -3121,7 +3121,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {
@@ -3332,8 +3332,8 @@
       "source": "the casing store's wells within 2 mi, as checked on 2026-10-30, joined by API number to the WBFRESH depths parsed apart from the builder and each measured against its own shoe: 329 with a depth, 120 within shoe − 200 ft to the shoe, 56 below the shoe, 153 more than 200 ft above it"
      },
      {
-      "text": "of them 212 report a plug across that depth",
-      "source": "RRC's Full Wellbore file of 2026-11-07 (dbf900.txt.gz, downloaded 2026-11-08 through the Data Sets page's public link), its segments 14 and 16 re-read for the plugged bores within 2 mi by a reader written apart from the builder and the line: each bore placed as protection_depths.json.gz places it, distances on the GRS80 ellipsoid (pyproj), its latest W-3 by its date plugged, else the date it reached RRC; a plug across the depth where its top (measured, else calculated) lies at or above it and its bottom at or below it, in that order; 249 bores whose W-3 gives the depth within the bore, by class {'n': 249, 'across': 212, 'around': 14, 'above': 2, 'below': 1, 'maybe': 20, 'deeper': 0}"
+      "text": "of them 211 report a plug across that depth",
+      "source": "RRC's Full Wellbore file of 2026-11-07 (dbf900.txt.gz, downloaded 2026-11-08 through the Data Sets page's public link), its segments 14 and 16 re-read for the plugged bores within 2 mi by a reader written apart from the builder and the line: each bore placed as protection_depths.json.gz places it, distances on the GRS80 ellipsoid (pyproj), its latest W-3 by its date plugged, else the date it reached RRC; a plug across the depth where its top (measured, else calculated) lies at or above it and its bottom at or below it, in that order; 249 bores whose W-3 gives the depth within the bore, by class {'n': 249, 'across': 212, 'around': 14, 'above': 2, 'below': 1, 'maybe': 20, 'deeper': 0}; re-read 2026-11-12 for protection-depths-4 over the bores of the store as committed before it, by the same reader with its own reading of the gone rule — the root's plug flag (position 91), a month plugged (each W-3's date plugged, else the date it was filed) and no completion filing (segment 03) in a later month: of the 249, 2 are not gone by their own records and are left out, giving {'n': 247, 'across': 211, 'around': 13, 'above': 2, 'below': 1, 'maybe': 20, 'deeper': 0}"
      },
      {
       "text": "the nearest with none across it is API 42-501-01739 at 0.3 mi, plugged 1992-12-18, giving usable water to 400 ft and plugs at 240–250 and 3–90 ft",
@@ -3646,7 +3646,7 @@
      "data/water/rrc_wellbores.json.gz": "c0049e6a56bdb794"
     },
     "usable_water_bound": {
-     "data/water/protection_depths.json.gz": "f61f5abbc9826ec2",
+     "data/water/protection_depths.json.gz": "2d3f87abdfc725e5",
      "data/water/surface_casing.json.gz": "99bc7de3a864bd8c"
     },
     "produced_water_chemistry": {

@@ -4195,6 +4195,13 @@ record cites by hash is on `main`.
   passed every step from 05:34 to 05:40 UTC. #127 merged with a merge commit, `80cbffe4`, at 05:40 UTC, and the
   session's branch went on from it. The push that merged it ran the full job, run 3397 (id 43162990577), which passed
   every suite and the type check (05:40 to 06:03 UTC), its ETL suite from 05:42 to 05:54 UTC.
+- *2026-11-12, #128:* one bore's own by its lease's other bores' plugging, in both stores; a dossier's elevations; and
+  #127's CI record: `e83d6873`, `927e61a8` and `cbedf5f8`. `checks.sh` passed in full on `cbedf5f8`, 35 minutes, its
+  runner-parity stage running the one source the changes reach against its live server: earthquakes in 175 seconds,
+  passing. Its smoke job, tests run 3398 (id 43186422914), passed every step from 08:51 to 08:57 UTC. #128 merged with
+  a merge commit, `91646bb7`, at 09:00 UTC, and the session's branch went on from it. The push that merged it ran the
+  full job, run 3399 (id 43187719459), which passed every suite and the type check (09:01 to 09:26 UTC), its ETL suite
+  from 09:02 to 09:15 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

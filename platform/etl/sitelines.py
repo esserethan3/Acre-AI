@@ -4464,8 +4464,11 @@ def usable_water_bound_line(r: dict) -> str | None:
     across it; a depth the W-3 gives below the bore's own total depth is counted
     apart; and of all of them, how many were plugged with state funds (a
     state-funded plugging number on the W-3) and how many report non-drillable
-    material left in the hole (protection-depths-5). Silent where none of the
-    three has a well within 2 mi."""
+    material left in the hole (protection-depths-5); and the same counts and
+    nearest against the protection depth the letters give the plugged bores
+    that carry one (the WBFRESH table's own, each its latest dated letter's),
+    whatever depth their W-3 gives. Silent where none of the three has a well
+    within 2 mi."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
     plugs = protectiondepths.plugs_clause(lat, lon)

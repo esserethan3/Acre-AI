@@ -1036,6 +1036,37 @@ def _plugs_water(wells: list[dict]) -> dict | None:
                _d(W_STORE, PD_STORE), detail)
 
 
+def _plugs_letters(wells: list[dict]) -> dict | None:
+    """Of the entity's plugged bores in the protection-depths store, those its letters give a protection depth (the
+    WBFRESH table's, each bore's latest dated letter's, protectiondepths.letter_records): where their plugs lie against
+    that depth, by the rule the W-3's own depth is read by, whatever depth the W-3 gives or none. None where none of its
+    plugged bores carries a letter."""
+    pd = protectiondepths
+    got = pd.letter_records([r["api"] for r in wells])
+    if not got:
+        return None
+    order = [r["api"] for r in wells if r["api"] in got]
+    across = [a for a in order if got[a][0] == pd.ACROSS]
+    none = [a for a in order if got[a][0] in (pd.AROUND, pd.ABOVE, pd.BELOW)]
+    maybe = [a for a in order if got[a][0] == pd.MAYBE]
+    deeper = [a for a in order if got[a][0] == pd.DEEPER]
+    parts = [f"{_s(len(across), 'reports', 'report')} a plug across it"] if across else []
+    if none:
+        say = lambda a: f"API {_api(a)}: its letters' depth {got[a][1]:,} ft, plugs at {pd._plug_text(got[a][2][3])}"  # noqa: E731
+        parts.append(f"{_s(len(none), 'reports', 'report')} none across it (" + "; ".join(say(a) for a in none[:LISTED])
+                     + (f"; and {len(none) - LISTED:,} more" if len(none) > LISTED else "") + ")")
+    if maybe:
+        parts.append(f"at {len(maybe):,} a plug with a depth not given, or given out of order, could lie across it")
+    if deeper:
+        parts.append(f"{_s(len(deeper), 'has', 'have')} it below the bore's own total depth on its W-3")
+    return _st(f"RRC's protection letters give {_s(len(order), 'of its plugged well bores', 'of its plugged well bores')} a "
+               "depth to which usable-quality water must be protected (the Full Wellbore file's WBFRESH records, each "
+               "bore's latest dated letter), and against that depth, on each bore's latest W-3: " + "; ".join(parts)
+               + ". A letter's depth is what the letter of its date found for that well, not today's determination, and a "
+               "W-3 is the operator's report of the plugs set, not a test of them.", "calculated", _d(W_STORE, PD_STORE),
+               {a: {"class": got[a][0], "letter_depth": got[a][1]} for a in order})
+
+
 def _plugs_flags(wells: list[dict]) -> list[dict]:
     """The two W-3 flags the protection-depths store keeps for the entity's plugged bores (protectiondepths.plug_records,
     any usable-water depth or none): the bores plugged with state funds and the bores whose W-3 reports non-drillable
@@ -1083,9 +1114,12 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     water = _plugs_water(wells)
     if water:
         out.insert(1 if plugged else 0, water)
+    letters = _plugs_letters(wells)
+    if letters:
+        out.insert((1 if plugged else 0) + (1 if water else 0), letters)
     flagged = _plugs_flags(wells)
     if flagged:
-        at = (1 if plugged else 0) + (1 if water else 0)
+        at = (1 if plugged else 0) + (1 if water else 0) + (1 if letters else 0)
         out[at:at] = flagged
     if shut:
         out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "

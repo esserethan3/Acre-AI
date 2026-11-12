@@ -2584,6 +2584,13 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     604 with a volume, 73,466 acre-feet a year, the sheet's own total the same. Menard County UWD's: 43 wells, 7 with
     a permitted volume, 1,292 acre-feet a year, its four sums that were one well's own not stated. No row reads the
     stores yet.
+- *The check-in of 2026-11-12:* no office wrote after the check-in of 11-11, and nothing bounced. Nothing was sent,
+  and nothing is imported; the nine drafts made before it wait for Ethan, among them Colorado County's acceptance of
+  its $50.00 estimate (due 11-23), and Central Texas GCD's and Plum Creek CD's files still wait for him to save.
+  - *How the mail was read:* each of the 75 request threads by its Gmail id, and the three offices' threads of their
+    own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, none holding a message newer
+    than the check-in of 11-11 recorded; 20 searches by sender and by domain from 11-10, four senders at a time, which
+    found no thread outside those; and the delivery notices since 11-10 (none).
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2753,6 +2760,15 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   its clause, which says so; no other district's clause moves (the section at the end).
 - *2026-11-12, the rainfall and DFC tracking builders:* each asks a host's robots.txt first and fetches under the
   network rule, a 403 never tried again (the section at the end).
+- *2026-11-12:* the one slot between 11:47 on 11-11 and 11:47 on 11-12, the 11:17 earthquake slot of 11-12, had no
+  run when the check-in looked (17:58 UTC). The check-in dispatched it on `main` as run 63 (id 43275062507, 17:58 to
+  18:02, on `e2b0a962`), which passed and updated #8. GitHub ran the slot itself later, at 18:57 (run 64, id
+  43285160227, 7 h 40 min late, on `e2b0a962`), which passed and updated #8 again. The tests workflow's nightly run,
+  due at 09:23, started at 17:38 (run 3406) and passed at 18:07. `water_freshness.py --check --as-of 2026-11-19` finds
+  nothing STALE: drought, the reservoirs and the two gauge-conditions stores fall due, and Friday's 13:07 conditions
+  slot (11-13) refreshes them; the PWS restrictions fall due, and the 15th's 13:19 slot refreshes them; and
+  `reclaimed_auth.json` waits on TCEQ's answer (due 11-17). Open pull requests into `main`: #124, #107 and #8, for
+  Tuesday's merge of 11-17, and #1.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4224,6 +4240,18 @@ record cites by hash is on `main`.
   from 16:53 to 17:02 UTC. #131 merged with a merge commit, `e2b0a962`, at 17:03 UTC, and the session's branch went on
   from it. The push that merged it ran the full job, run 3405 (id 43265307309), which passed every suite and the type
   check (17:03 to 17:30 UTC), its ETL suite from 17:05 to 17:20 UTC.
+- *2026-11-12, #132:* two of the W-3's flags, a state-funded plugging number and non-drillable material left in the
+  hole, in the plugs table, the plugs clause and the dossier, and #131's CI record: `77da2583` and `169786b1`.
+  `checks.sh` passed in full on `169786b1`, 37 minutes; its runner-parity stage found that the one source the changes
+  reach, earthquakes, had passed against its live server at 18:46 UTC with the same files, in the run before it (148
+  seconds), and did not run it again. Two runs had stopped short before it: the first at the parity stage, for lack of
+  disk space, after which scratch copies were removed, and the second, after its parity stage had passed, when the
+  session's container restarted. Its smoke job, tests run 3407 (id 43291358951), passed every step from 19:33 to 19:40
+  UTC. #132 merged with a merge commit, `e5f67069`, at 19:49 UTC, and the session's branch went on from it. The push
+  that merged it ran the full job, run 3408 (id 43294155871), from 19:49 to 20:20 UTC: every suite passed, its ETL
+  suite from 19:51 to 20:08 UTC, and the type check, the job's last step, was cancelled at 20:20 when the job reached
+  the workflow's limit of 30 minutes. The same tree's type check had passed in the smoke job and in `checks.sh`.
+  Raising the limit is Ethan's ("Still to do").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6391,6 +6419,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a two-line question is drafted. Central Texas GCD's nine files (11.8 MB) and Plum Creek's (20.8 MB) are his to save
   from Gmail, since the connector cannot carry them. The drafts to Culberson County, Colorado County (two, the $50.00
   acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
+- **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached its
+  limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step, was
+  cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45, one line
+  of `.github/workflows/tests.yml`, is his to make; until then a full run that runs long loses its type check, which
+  the smoke job and `platform/checks.sh` still run on every pull request's head.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
@@ -7814,3 +7847,56 @@ in wba091's words, and the plugs clause and a dossier say them.
   depth, and a number alone 8 mi off. It holds the flags kept, no number kept, the line's counts and words for many and
   for one, the dossier's two sentences, and on the store as built the counts and the dossiers of the first 150 leases
   and gas wells with a state-funded bore, each naming exactly its flagged bores.
+
+## The plugs against the protection letters' depth too (2026-11-12)
+
+The plugs clause reads each plugged bore's plugs against the depth of usable water its own W-3 gives, the operator's
+figure. RRC's protection letters give many of the same bores another: the depth to which usable-quality water must be
+protected, the one the usable-water row reads first for the wells within 2 mi. Of the 144,739 placed plugged bores that
+carry a letter, 131,841 have a W-3 that gives a depth too: the two agree at 78,192, and the W-3's is deeper at 30,874
+and shallower at 22,775. The other 12,898 have a W-3 that gives no depth, and the clause said nothing of their plugs.
+The clause and the dossier now read each such bore's plugs against its letters' depth as well, by the same rule,
+whatever depth its W-3 gives or none.
+
+- **What is read.** Nothing new, and the store does not change. The letters' depth is the one the reader gives each well
+  (`depth_of`: the deepest bottom of its latest dated letter, else its deepest bottom), and the plugs are its latest
+  W-3's, as the plugged table keeps them.
+- **Across, or not.** Against the letters' depth, 119,828 of the 144,739 report a plug across it; at 14,089 the plugs
+  lie above and below it and none across it, at 1,360 all above and at 777 all below; at 7,578 a plug with a depth not
+  given, or given out of order, could lie across it; and 1,107 have it below the bore's own total depth on the W-3. The
+  two readings part at 8,516 bores with a plug across the W-3's depth and none across the letters' (7,892 of them with
+  plugs above and below it), and at 1,858 the other way. Of the 12,898 whose W-3 gives no depth, 10,316 report a plug
+  across the letters' depth and 1,869 none.
+- **The letters' dates.** At 33 bores the latest letter is dated after the W-3's date plugged, and at 1,684 no letter is
+  dated; both are read as the others are.
+- **What the line says.** The letters' part follows the W-3's part and its flags. At Orla: "RRC's protection letters
+  give 31 of the plugged well bores within 2 mi a depth to which usable-quality water must be protected, each bore's
+  from its latest dated letter: against that depth, 24 report a plug across it; at 7 the plugs lie above and below it
+  and none across it; the nearest with none across it is API 42-389-30420 at 1.0 mi, its letters' depth 650 ft and its
+  plugs at 3,700–3,760, 2,725–2,950, 690–740 and 1–100 ft". By the W-3's own depths there, 4 of 62 have none across. One
+  bore is said as one, and where no plugged bore within 2 mi has a W-3 that gives a depth, the clause gives the letters'
+  part alone.
+- **What moved.** Six golden rows gain the part: Orla, Gardendale (5, each with a plug across), Tilden (3, the same),
+  Stanton (49: 39 across, 1 none across, 9 that could), Sandy Land (64: 51, 3 and 10) and the Midland Basin parcel (40:
+  37, 1 and 2). At Fort Stockton and in the Hill Country no plugged bore within 2 mi carries a letter, and the rows
+  stand. The reader written apart from the builder and the line, now also reading each bore's WBFRESH records from the
+  raw file itself (WB-TWDB-DATE, 6-13, and WB-UQWP-TO, 19-22), agrees at all eight parcels in every count and in the
+  nearest bore; its counts and nearest bores are held in the fixture as checked by hand (16 facts).
+- **The dossier.** Section 8 says, after the W-3's sentence, how many of the entity's plugged bores the letters give a
+  depth and where their plugs lie against it, those with none across it by name (`oil-dossier.md`). Of the 1,941 Martin
+  County leases and gas wells that a plugged bore reports on, 1,658 carry it.
+- **What it is not.** A letter's depth is what the letter of its date found for that well, not today's determination,
+  and a plug across it is what the W-3 reports, not cement found sound. Where the two depths part, neither record says
+  which one the plugging was set to.
+- **Checked.** The ETL suite gives the reader a made-up store of seven plugged bores and their letters: none across the
+  W-3's depth and one across the letter's; one across the W-3's with two dated letters, where the later and shallower
+  stands and every plug lies below it; one with no W-3 depth and two undated letters, where the deeper stands, with a
+  plug across it; a letter below the bore; a bore with no letter; one 8 mi off; and one alone 16 mi north with no W-3
+  depth. It holds the counts against each depth, the line's words with and without the W-3's part and for one bore, the
+  dossier's sentence, and on the store as built each bore's letters' depth the WBFRESH table's own and the sentence of
+  every Martin County lease and gas well that a plugged bore reports on. The first plugs block's bore with a letter now
+  gains the part, said as one.
+- **The line linter.** Its rule for a count of one with a plural took "1 reports a plug across it" for a plural noun: at
+  its 120 random points in the oil counties it flagged six rows, the W-3's part among them, which has said "of them 1
+  reports a plug across that depth" since the plugs clause began. "Reports" before a, an, no or none is now read as the
+  verb, "1 reports filed" is still caught, and the 120 points give no hit.

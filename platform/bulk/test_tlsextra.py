@@ -70,6 +70,18 @@ def main() -> int:
     text = open(b, "rb").read()
     check("bundle() holds the default bundle, then the intermediates",
           text.startswith(open(tlsextra.default_bundle(), "rb").read().rstrip(b"\n")) and all(p in text for p in blocks))
+    # bundle()'s file lived on after its process, one a run (2026-11-12): it is there while the process runs, and gone
+    # once it has exited.
+    child = subprocess.run([sys.executable, "-I", "-c",
+                            "import os, sys; sys.path.insert(0, sys.argv[1]); import tlsextra; "
+                            "p = tlsextra.bundle(); print(p, os.path.getsize(p) > 0, flush=True)",
+                            os.path.dirname(os.path.abspath(tlsextra.__file__))],
+                           capture_output=True, text=True, check=False)
+    said = child.stdout.split()
+    check("a process's bundle() file is there while it runs and gone once it has exited",
+          child.returncode == 0 and len(said) == 2 and said[1] == "True"
+          and os.path.basename(said[0]).startswith("acre-ca-") and not os.path.exists(said[0]),
+          f"exit {child.returncode}: {child.stdout!r} {child.stderr[-300:]!r}")
     try:
         ctx = tlsextra.context()
         check("context() verifies certificates and host names", ctx.verify_mode.name == "CERT_REQUIRED" and ctx.check_hostname)

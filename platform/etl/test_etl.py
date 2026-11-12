@@ -39351,6 +39351,7 @@ try:
 finally:
     _pdr.PATH = _p0_287
     _pdr.reload()
+# A's letter (500 ft, 1980) gives the line the letters' part since 2026-11-12: one bore, said as one.
 check(_s287 is not None and {k: _s287[k] for k in ("n", "across", "around", "above", "below", "maybe", "deeper")}
       == {"n": 8, "across": 2, "around": 2, "above": 1, "below": 1, "maybe": 2, "deeper": 1}
       and _s287["nearest"]["api"] == 99900001 and _s287["nearest"]["date"] == "1975-01-31" and _far287 is None
@@ -39361,7 +39362,11 @@ check(_s287 is not None and {k: _s287[k] for k in ("n", "across", "around", "abo
                             "it; at 2 a plug with a depth not given, or given out of order, could lie across it; the nearest "
                             "with none across it is API 42-999-00001 at 0.1 mi, plugged 1975-01-31, giving usable water to "
                             "500 ft and plugs at 1–35 and 600–700 ft; 1 more gives a usable-water depth below the bore's own "
-                            "total depth on the same W-3, not read against the plugs — each its latest W-3")
+                            "total depth on the same W-3, not read against the plugs; RRC's protection letters give 1 of the "
+                            "plugged well bores within 2 mi a depth to which usable-quality water must be protected, from its "
+                            "latest dated letter: its plugs lie above and below that depth and none across it; it is API "
+                            "42-999-00001 at 0.1 mi, its letters' depth 500 ft and its plugs at 1–35 and 600–700 ft — each "
+                            "its latest W-3")
       and _ln287.endswith("; " + _cl287) and _ln287.startswith("usable-water protection on file: ")
       and _deep287.startswith("plugs on file: no plugged well bore within 2 mi of the centroid carries a W-3 plugging "
                               "record in the Full Wellbore file (segments 14 and 16, read 2026-11-02) giving the depth of "
@@ -39660,6 +39665,108 @@ if _pm290 and _mk290.get("plugged_state_funded") is not None:
           f"on the store as built: {_mk290['plugged_state_funded']:,} of the {_mk290['plugged_placed']:,} placed plugged "
           f"bores give a state-funded plugging number and {_mk290['plugged_material_left']:,} mark material left in the "
           f"hole; the dossiers of the first leases and gas wells with one name exactly their flagged bores ({_bad290[:4]})")
+release_stores()
+# ---------------------------------------------------------------- plugs against the letters' depth too (2026-11-12)
+print("\nprotection depths: each plugged bore's plugs against the protection depth its letters give, beside its W-3's own")
+import oildossier as _odo292                                                # noqa: E402
+# A made-up store with both tables. A: the W-3's depth 500 has none across, the letter's 650 has one. B: across the
+# W-3's 700; its letters say 900 in 1990 and 400 in 2005, and the latest dated one stands: every plug lies below 400.
+# C: no W-3 depth; two undated letters, the deeper (850) stands, and a plug lies across it. D: a letter's 5,000 below
+# the bore's 3,000. E: no letter. F: a letter, 8 mi south. G: no W-3 depth and a letter, alone 16 mi north.
+_r292 = {"99900041": ["2001-03-01", 500, 9000, [[1, 35], [600, 700]]], "99900042": ["2002-03-01", 700, 9000, [[600, 700]]],
+         "99900043": ["2003-03-01", None, 9000, [[1, 10], [800, 900]]], "99900044": ["2004-03-01", 500, 3000, [[1, 10]]],
+         "99900045": ["2005-03-01", 500, 9000, [[400, 600]]], "99900046": ["2006-03-01", 500, 9000, [[400, 700]]],
+         "99900047": ["2007-03-01", None, 9000, [[100, 300]]]}
+_l292 = {"99900041": [[0, 650, "2001-01-01", 0]], "99900042": [[0, 900, "1990-01-01", 0], [0, 400, "2005-06-01", 0]],
+         "99900043": [[0, 300, None, 0], [0, 850, None, 0]], "99900044": [[0, 5000, "2004-01-01", 0]],
+         "99900046": [[0, 600, "2006-01-01", 1]], "99900047": [[0, 200, "2007-01-01", 0]]}
+_at292 = {"99900041": 31.8214, "99900042": 31.8224, "99900043": 31.8234, "99900044": 31.8244, "99900045": 31.8254,
+          "99900046": 31.7000, "99900047": 32.0500}
+_d292 = _pdtf.mkdtemp()
+_f292 = os.path.join(_d292, "protection_depths.json.gz")
+_ks292 = sorted(_l292)
+with _pdgz.open(_f292, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"version": "protection-depths-5", "position_scale": 10 ** 8, "retrieved": "2026-11-08"},
+               "api": [int(a) for a in _ks292], "lat": [round(_at292[a] * 10 ** 8) for a in _ks292],
+               "lon": [-10393000000] * len(_ks292), "surface_point": [1] * len(_ks292), "intervals": [_l292[a] for a in _ks292],
+               "plugged": {"api": [int(a) for a in sorted(_r292)], "lat": [round(_at292[a] * 10 ** 8) for a in sorted(_r292)],
+                           "lon": [-10393000000] * len(_r292), "surface_point": [1] * len(_r292),
+                           "record": [_r292[a] for a in sorted(_r292)]}}, fh)
+_p0_292 = _pdr.PATH
+_pdr.PATH = _f292
+_pdr.reload()
+try:
+    _s292 = _pdr.plugs_summary(31.82, -103.93)
+    _cl292 = _pdr.plugs_clause(31.82, -103.93) or ""
+    _only292 = _pdr.plugs_clause(32.05, -103.93) or ""
+    _lr292 = _pdr.letter_records(["99900041", "99900042", "99900045", "99900047", "x"])
+    _st292 = _odo292._plugs_letters([{"api": f"999000{n}"} for n in range(41, 48)])
+    _no292 = _odo292._plugs_letters([{"api": "99900045"}])
+finally:
+    _pdr.PATH = _p0_292
+    _pdr.reload()
+_L292 = (_s292 or {}).get("letters") or {}
+check(_s292 is not None and (_s292["n"], _s292["across"], _s292["around"], _s292["above"]) == (4, 2, 1, 1)
+      and {k: _L292.get(k) for k in ("n", "across", "around", "above", "below", "maybe", "deeper")}
+      == {"n": 3, "across": 2, "around": 0, "above": 0, "below": 1, "maybe": 0, "deeper": 1}
+      and (_L292.get("nearest") or {}).get("api") == 99900042 and (_L292.get("nearest") or {}).get("depth") == 400,
+      "  against its letters' depth (the latest dated letter's, else the deepest undated), a bore is read whatever depth its "
+      "W-3 gives or none, a depth below the bore counted apart; the W-3's own counts are as before")
+check("; RRC's protection letters give 4 of the plugged well bores within 2 mi a depth to which usable-quality water must "
+      "be protected, each bore's from its latest dated letter: against that depth, 2 report a plug across it; at 1 every "
+      "plug lies below it; 1 has it below the bore's own total depth; the nearest with none across it is API 42-999-00042 "
+      "at 0.2 mi, its letters' depth 400 ft and its plugs at 600–700 ft — each its latest W-3" in _cl292
+      and _only292.startswith("plugs on file: no plugged well bore within 2 mi of the centroid carries a W-3 plugging record")
+      and "; RRC's protection letters give 1 of the plugged well bores within 2 mi a depth to which usable-quality water "
+          "must be protected, from its latest dated letter: it reports a plug across that depth — each its latest W-3"
+          in _only292,
+      "  the line says the letters' part after the W-3's, and says it where no W-3 within 2 mi gives a depth of its own, "
+      "one bore said as one")
+check(set(_lr292) == {"99900041", "99900042", "99900047"} and _lr292["99900042"][:2] == (_pdr.BELOW, 400)
+      and _st292 is not None and _st292["basis"] == "calculated" and _no292 is None
+      and _st292["says"] == ("RRC's protection letters give 6 of its plugged well bores a depth to which usable-quality "
+                             "water must be protected (the Full Wellbore file's WBFRESH records, each bore's latest dated "
+                             "letter), and against that depth, on each bore's latest W-3: 4 report a plug across it; 1 "
+                             "reports none across it (API 42-999-00042: its letters' depth 400 ft, plugs at 600–700 ft); 1 "
+                             "has it below the bore's own total depth on its W-3. A letter's depth is what the letter of "
+                             "its date found for that well, not today's determination, and a W-3 is the operator's report "
+                             "of the plugs set, not a test of them.")
+      and set(_st292["detail"]) == {"99900041", "99900042", "99900043", "99900044", "99900046", "99900047"},
+      "  a dossier says its plugged bores' plugs against their letters' depth, those with none across it by name; a bore "
+      "with no letter is not counted")
+# The store as built: the letters' depths are the WBFRESH table's own, and the two readings part where they should.
+_pm292 = _pdr._plugged()[0]
+if _pm292 and len(_pm292.get("api", [])):
+    import numpy as _np292                                                   # noqa: E402
+    _lt292 = _pm292["letter"] > 0
+    _w292 = _pdr._load()[1]
+    _ix292 = _np292.searchsorted(_w292["api"], _pm292["api"][_lt292])
+    _gap292 = int(((_pm292["cls"] == _pdr.ACROSS) & _lt292 & ((_pm292["lcls"] == _pdr.AROUND) | (_pm292["lcls"] == _pdr.ABOVE)
+                                                              | (_pm292["lcls"] == _pdr.BELOW))).sum())
+    check(int(_lt292.sum()) > 100_000 and bool((_w292["api"][_ix292] == _pm292["api"][_lt292]).all())
+          and bool((_w292["depth"][_ix292] == _pm292["letter"][_lt292]).all()) and _gap292 > 1_000,
+          f"on the store as built: {int(_lt292.sum()):,} plugged bores carry a letter, each read at the WBFRESH table's own "
+          f"depth for it; at {_gap292:,} a plug lies across the W-3's own depth and none across the letters'")
+    # Every Martin County lease or gas well that a plugged bore reports on: the letters' sentence said exactly where the
+    # table holds a letter for one of its bores, each bore's class the table's own, with its count across.
+    _ents292 = _opr.entities_of([f"{int(a):08d}" for a in _pm292["api"] if int(a) // 100000 == 317])
+    _bad292, _said292 = [], 0
+    for _k292 in sorted(_ents292):
+        _ws292 = [{"api": a} for a in (_opr.entity(_k292) or {}).get("wells") or []]
+        _sl292 = _odo292._plugs_letters(_ws292)
+        _lr292 = _pdr.letter_records([w["api"] for w in _ws292])
+        _x292 = sum(1 for v in _lr292.values() if v[0] == _pdr.ACROSS)
+        if bool(_sl292) != bool(_lr292) or (_sl292 and (
+                {a: v["class"] for a, v in _sl292["detail"].items()} != {a: v[0] for a, v in _lr292.items()}
+                or any(_sl292["detail"][a]["letter_depth"] != v[1] for a, v in _lr292.items())
+                or (f": {_odo292._s(_x292, 'reports', 'report')} a plug across it" not in _sl292["says"] if _x292
+                    else "a plug across it" in _sl292["says"]))):
+            _bad292.append(_k292)
+        _said292 += 1 if _sl292 else 0
+    check(len(_ents292) > 1000 and _said292 > 100 and not _bad292,
+          f"  on the stores as built: of the {len(_ents292):,} Martin County leases and gas wells that a plugged bore reports "
+          f"on, {_said292:,} say their bores' plugs against the letters' depth, each exactly where the table holds a letter "
+          f"for one of its bores, with its count across (differing: {_bad292[:4]})")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

@@ -274,6 +274,15 @@ legal liability." No sentence here says what a record means for a buyer.
   the bore reports a plug across it, at 118 one or more report none across it, at 499 one or more others could have
   one across it, and at 4 the only depth given lies below the bore. At 38 no W-3 gives the depth. Martin County's five
   cases have no such bore and carry none.
+- **Plugs against the letters' depth (2026-11-12).** The bores among them that RRC's protection letters give a depth to
+  which usable-quality water must be protected (the WBFRESH table, each bore's latest dated letter, as the usable-water
+  line reads it) are said in a sentence after the W-3's, whatever depth their W-3 gives or none: how many report a plug
+  across that depth, the bores that report none across it with that depth and each plug as reported, how many could have
+  one across it, and how many have it below the bore's own total depth. It ends "A letter's depth is what the letter of
+  its date found for that well, not today's determination, and a W-3 is the operator's report of the plugs set, not a
+  test of them." Of the 1,941 Martin County leases and gas wells that a plugged bore reports on, 1,658 carry it: at
+  1,088 every bore it reads reports a plug across the letters' depth, at 83 one or more report none across it, at 512
+  one or more could have one across it, and at 2 every bore it reads has that depth below its own total depth.
 - **Plugged with state funds, and material left in the hole (2026-11-12).** From the same store, the bores whose latest
   W-3 gives a state-funded plugging number, which RRC's guide says "IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE
   FUNDS", are said in one sentence, and the bores whose W-3 marks non-drillable material left in the hole in another,
@@ -508,6 +517,13 @@ It holds the two flags' sentences to made-up W-3s: a state-funded plugging numbe
 zeros and neither, and a bore not in the store, each named or not by its flag; one bore said as one. On the stores as
 built, the dossiers of the first 150 leases and gas wells with a bore plugged with state funds name exactly their
 flagged bores.
+
+It holds the letters' sentence to a made-up store of seven plugged bores beside their letters: a plug across, none
+across said with its letters' depth and plugs, a depth below the bore, two dated letters where the later stands and two
+undated where the deeper stands, and a bore with no letter, not counted. On the stores as built it holds the sentence of
+every Martin County lease and gas well that a plugged bore reports on (1,941) to the table's own records: said exactly
+where the table holds a letter for one of its bores, each bore's class and letters' depth the table's own, with its
+count across.
 
 It holds the comparison's first-year test to made-up wells round one horizontal: of twelve others, ten alone on an
 entity with a first year and a lateral, eight of those with the year on file as a year, seven in its formation and six

@@ -28,10 +28,17 @@ end and each line is split short of them. Field numbers and well numbers are not
 ONE BORE'S OWN, BY ITS NEIGHBOURS' PLUGGING (2026-11-12). An entity with several well bores on file whose others were
 all plugged before its first month on file with production, by their own records (each marked plugged, its latest date
 plugged before that month, and no filing of its after that date, which a re-entry would make), has months on file that
-are the one remaining bore's alone. The index names that bore as the entity's `sole_producer`, beside the month
+are the one remaining bore's alone, where that bore is not itself plugged by the same records before the entity's
+last month on file with production. The index names that bore as the entity's `sole_producer`, beside the month
 (`first_produced`); its `wells` stay every bore on file. The wells store reads the same rule from the same function
 (sole_producer), so both say the same of a bore. `--sole-producers` marks them from the store as held and the Full
 Wellbore file, without the dump, by the months the store holds, which are the dump's while revisions.json holds none.
+
+ONE BORE'S OWN FROM A MONTH (2026-11-12). An entity whose other bores were plugged later, by the same records, has its
+months from the month after the last of those pluggings as the one bore left's alone. The index names it under
+`sole_from`, {"api", "from"}, from the function the wells store reads it by (sole_window). Neither rule names a bore
+that is itself plugged, by the same records, before the entity's last month filed with production: the entity filed
+production after its one bore left was gone, so its file does not hold every bore that produced for it.
 
 CLOSED AND RECENT. RRC revises: a late report fills a month that read not filed, and a correction replaces a figure.
 So the months up to `closed_through` are kept as a closed history, one file a county (closed/<county code>.json.gz,
@@ -179,33 +186,82 @@ def gone_before(fact, month: str) -> bool:
     return bool(plugged and plug and plug < month and not (filed and filed > plug))
 
 
-def sole_producer(wells, first_produced: str | None, plugs: dict) -> str | None:
-    """Of an entity's several well bores on file, the one not gone_before its first month on file with production,
-    where exactly one is: by the bores' own records the entity's months on file are that bore's alone. None otherwise,
-    and for an entity with one bore on file, which is that bore's already."""
-    if not first_produced or len(wells) < 2:
+def gone_from(fact) -> str | None:
+    """The first month a well bore's own records say it could not produce in, by gone_before's rule: the month after its
+    latest date plugged, where it is marked plugged and no filing of its comes after that date. None otherwise.
+    gone_before(fact, month) is gone_from(fact) <= month."""
+    if not fact:
         return None
-    live = [a for a in wells if not gone_before(plugs.get(a), first_produced)]
-    return live[0] if len(live) == 1 else None
+    plugged, plug, filed = fact
+    if not (plugged and plug) or (filed and filed > plug):
+        return None
+    y, m = int(plug[:4]), int(plug[5:7])
+    return f"{y + (m == 12):04d}-{m % 12 + 1:02d}"
+
+
+def sole_window(wells, plugs: dict) -> tuple[str, str, str | None] | None:
+    """Of an entity's several well bores on file, the one left once every other is gone by its own records: (API, the
+    first month it is left alone, its own first month gone, or None where its records do not say it is). None where two
+    or more bores are never gone, or the last two go in one month. A bore that came on after the others' plugging and
+    was itself plugged moves the month on; one that came on and was not plugged leaves none."""
+    if len(wells) < 2:
+        return None
+    g = sorted(((gone_from(plugs.get(a)), a) for a in wells), key=lambda x: (x[0] is None, x[0] or ""))
+    (m2, _a2), (m1, a1) = g[-2], g[-1]
+    if m2 is None or m1 == m2:
+        return None
+    return a1, m2, m1
+
+
+def sole_producer(wells, span: tuple[str | None, str | None], plugs: dict) -> str | None:
+    """Of an entity's several well bores on file, the one not gone_before its first month on file with production
+    (span: its first and last, produced_span), where exactly one is and it is not gone_before the last either: by the
+    bores' own records the entity's months on file are that bore's alone. None otherwise (an entity that filed
+    production after its one bore left was gone has a producer its file does not hold), and for an entity with one
+    bore on file, which is that bore's already."""
+    first, last = span
+    if not first or not last or len(wells) < 2:
+        return None
+    live = [a for a in wells if not gone_before(plugs.get(a), first)]
+    return live[0] if len(live) == 1 and not gone_before(plugs.get(live[0]), last) else None
+
+
+def produced_span(*series) -> tuple[str | None, str | None]:
+    """An entity's first and last months filed with production, from its stored months (closed history and recent
+    window): a month flagged filed with any of the four volumes not zero, as oil_sources.leases takes a lease's first
+    and last months."""
+    ms = [m for rec in series if rec for m, v in _expand(rec).items()
+          if v[0] == "Y" and any(x not in (None, 0) for x in v[1:])]
+    return (month_str(min(ms)), month_str(max(ms))) if ms else (None, None)
 
 
 def first_produced(*series) -> str | None:
-    """An entity's first month filed with production, from its stored months (closed history and recent window): a month
-    flagged filed with any of the four volumes not zero, as oil_sources.leases takes a lease's first month."""
-    best = None
-    for rec in series:
-        if not rec:
-            continue
-        for m, v in _expand(rec).items():
-            if v[0] == "Y" and any(x not in (None, 0) for x in v[1:]) and (best is None or m < best):
-                best = m
-    return None if best is None else month_str(best)
+    """An entity's first month filed with production (produced_span)."""
+    return produced_span(*series)[0]
+
+
+def sole_from(wells, span: tuple[str | None, str | None], plugs: dict) -> dict | None:
+    """The index's sole_from for an entity with no sole producer: the bore left and the month it is left alone from
+    (sole_window), where that month falls after the entity's first month filed with production and not after its last,
+    and the bore left is not gone itself by that last month (sole_producer's reason)."""
+    first, last = span
+    win = sole_window(wells, plugs) if first and last else None
+    if not win or not first or not last or not (first < win[1] <= last) or (win[2] and win[2] <= last):
+        return None
+    return {"api": win[0], "from": win[1]}
 
 
 SOLE_RULE = ("an entity with several well bores on file names a sole_producer where every other bore was plugged "
              "before its first month on file with production (first_produced) by its own records: marked plugged, its "
-             "latest date plugged before that month, and no filing of its after that date. Its months on file are that "
-             "bore's alone; its wells stay every bore on file")
+             "latest date plugged before that month, and no filing of its after that date; and where that bore was not "
+             "itself plugged, by the same records, before the entity's last month on file with production, which "
+             "would leave a producer its file does not hold. Its months on file are that bore's alone; its wells stay "
+             "every bore on file")
+SOLE_FROM_RULE = ("an entity with several well bores on file and no sole_producer names sole_from {api, from} where, "
+                  "by the same records, one bore is left once every other is plugged: from the month after the last "
+                  "of their dates plugged, which falls after the entity's first month filed with production and not "
+                  "after its last, and where that bore was not itself plugged before that last month. Its months from "
+                  "then are that bore's alone")
 
 
 def districts(z: zipfile.ZipFile) -> dict[str, str]:
@@ -423,10 +479,14 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
                             "not_filed": sum(1 for r in rows if r[1] == "N")}
                 if wells.get(k):
                     index[k]["wells"] = sorted(wells[k])
-                    fp = first_produced(closed.get(k), recent.get(k))
-                    one = sole_producer(index[k]["wells"], fp, plugs)
+                    span = produced_span(closed.get(k), recent.get(k))
+                    one = sole_producer(index[k]["wells"], span, plugs)
                     if one:
-                        index[k]["sole_producer"], index[k]["first_produced"] = one, fp
+                        index[k]["sole_producer"], index[k]["first_produced"] = one, span[0]
+                    else:
+                        late = sole_from(index[k]["wells"], span, plugs)
+                        if late:
+                            index[k]["sole_from"] = late
             path = os.path.join(out, "closed", f"{cc}.json.gz")
             if first_build or reclose or not os.path.exists(path):
                 if closed:
@@ -468,6 +528,8 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
             "entities_with_wells": sum(1 for v in index.values() if v.get("wells")),
             "entities_with_a_sole_producer": sum(1 for v in index.values() if v.get("sole_producer")),
             "sole_producer": SOLE_RULE,
+            "entities_with_a_sole_producer_from_a_month": sum(1 for v in index.values() if v.get("sole_from")),
+            "sole_from": SOLE_FROM_RULE,
             "well_links": links,
             "wells_from": ("the dump's completion table, which links a well to the entity it reports on now, and RRC's "
                            "Full Wellbore file, whose completion segments name every entity a well bore's own filings "
@@ -520,22 +582,30 @@ def mark_sole_producers(out: str = OUT, wellbore: str = WELLBORE, log=print) -> 
                 series[k].append(rec)
     for k, rec in _read(os.path.join(out, "recent.json.gz"))["entities"].items():
         series[k].append(rec)
-    n = 0
+    n = n_from = 0
     for k, v in index.items():
         v.pop("sole_producer", None)
         v.pop("first_produced", None)
+        v.pop("sole_from", None)
         if v.get("wells"):
-            fp = first_produced(*series.get(k, []))
-            one = sole_producer(v["wells"], fp, plugs)
+            span = produced_span(*series.get(k, []))
+            one = sole_producer(v["wells"], span, plugs)
             if one:
-                v["sole_producer"], v["first_produced"] = one, fp
+                v["sole_producer"], v["first_produced"] = one, span[0]
                 n += 1
+            else:
+                late = sole_from(v["wells"], span, plugs)
+                if late:
+                    v["sole_from"] = late
+                    n_from += 1
     _write(index_path, {"entities": index})
     meta = json.load(open(meta_path, encoding="utf-8"))
     meta["entities_with_a_sole_producer"] = n
     meta["sole_producer"] = SOLE_RULE
+    meta["entities_with_a_sole_producer_from_a_month"] = n_from
+    meta["sole_from"] = SOLE_FROM_RULE
     storeio.write_json(meta_path, meta, indent=1, sort_keys=True)
-    log(f"  {n:,} entities name a sole producer")
+    log(f"  {n:,} entities name a sole producer, and {n_from:,} one bore's own from a month")
     return meta
 
 

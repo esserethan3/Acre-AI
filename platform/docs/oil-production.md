@@ -65,8 +65,13 @@ gzipped with no name or time in its header, so a county whose history did not ch
 `index.json.gz` lists every entity with its county, first and last month, how many months were filed and not, and its
 wells' API numbers. Where every other bore on file for an entity was plugged before its first month on file with
 production, by the bores' own records in the Full Wellbore file, it names the one left as the entity's
-`sole_producer`, beside that month (`first_produced`): the entity's months on file are that bore's alone. The wells
-store reads the same rule by the same function (`oilfield-water.md`, 2026-11-12).
+`sole_producer`, beside that month (`first_produced`): the entity's months on file are that bore's alone. Where they
+were all plugged by a later month, it names under `sole_from` the bore left and the month after the last of their
+dates plugged (`from`), where that month falls after the entity's first month on file with production and not after
+its last: the entity's months from then are that bore's alone. Neither names a bore that was itself plugged, by the
+same records, before the entity's last month on file with production: the entity filed production after its one bore
+left was gone, so its file does not hold every bore that produced for it. The wells store reads both rules by the same
+functions (`oilfield-water.md`, 2026-11-12).
 
 ## Reading it
 
@@ -100,14 +105,19 @@ entity a majority of wells in another county leaves it in the county its history
 whose two other bores were plugged before its first month on file with production a sole producer, and four leases
 none: one whose other bore's W-2 reached RRC after its plugging, one whose other bore was plugged in the lease's first
 month, one whose other bore has a plugging record its root does not mark, and one every bore of which was plugged
-first; the narrow pass (`--sole-producers`) marks the same from the store as held. On the store as built, 100 wells
-among the first forty with production of their own in Andrews, Ector, Karnes, Midland, Reagan and Upton counties
-report only on entities no other well is on, and each has here, summed over those entities, the wells store's
-cumulative volumes and first month. The two stores are built from the same dump, and the suite holds them to each
-other: a refresh rebuilds both. The check's first run found two of those wells at twice their production in the wells
-store, which summed a lease once for each time a well's filings named it; that store was corrected the same day
-(`oilfield-water.md`, "A lease a well's filings name twice is one lease"). The store holds no name: once its keys and
-nulls are taken out, its only letters are an entity key's O and G and a month's Y, N or ?.
+first; the narrow pass (`--sole-producers`) marks the same from the store as held. A third names, on a lease whose two
+other bores were plugged later, the bore left from the month after the later of their dates plugged, and on five
+leases none: one whose bore left was plugged itself before the lease's last month with production, one whose two bores
+were plugged in one month, one with a bore re-entered after its plugging, one whose other bore was plugged after the
+lease's last month, and one whose other bore was plugged before its first month and whose producer before its last,
+which names no sole producer either. On the store as built, 100 wells among the first forty with production of their
+own in Andrews, Ector, Karnes, Midland, Reagan and Upton counties report only on entities no other well is on, and
+each has here, summed over those entities, the wells store's cumulative volumes and first month. The two stores are
+built from the same dump, and the suite holds them to each other: a refresh rebuilds both. The check's first run found
+two of those wells at twice their production in the wells store, which summed a lease once for each time a well's
+filings named it; that store was corrected the same day (`oilfield-water.md`, "A lease a well's filings name twice is
+one lease"). The store holds no name: once its keys and nulls are taken out, its only letters are an entity key's O
+and G and a month's Y, N or ?.
 
 ## Next
 

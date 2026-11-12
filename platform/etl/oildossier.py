@@ -424,6 +424,12 @@ def _wells(key: str, ix: dict) -> dict:
     out.append(_st(s + (": " + ", ".join(bits) if bits else "")
                    + (f"; {len(apis) - len(held)} of them have no position in the wells store" if len(held) < len(apis) else "")
                    + ".", "reported", _d(P_STORE, W_STORE)))
+    late = ix.get("sole_from")
+    if late:
+        out.append(_st(f"From {late['from']}, its months on file are API {_api(late['api'])}'s alone: every other "
+                       "well bore on file for it was plugged by then, by its own records (marked plugged, its latest "
+                       "date plugged before that month, and no filing of its after that date).",
+                       "calculated", _d(P_STORE, W_STORE), {"sole_from": late}))
     one = ix.get("sole_producer")
     if one:
         first = ix.get("first_produced")

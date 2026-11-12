@@ -7683,7 +7683,7 @@ many report a plug across the depth of usable water their W-3 gives.
   484,723 W-3s on 475,633 bores and 1,728,101 plug records; the latest W-3 of 445,491 bores reports plugs and that of
   30,142 more none. 436,221 are placed as the store places a well (17,808 at a surface hole from layer 9) and 9,270
   have no position. They sit in a second table of `protection_depths.json.gz`, now `protection-depths-3`, beside the
-  WBFRESH intervals, which do not change; the store grows from 6.8 MB to 10.3 MB.
+  WBFRESH intervals, which do not change; the store grows from 6.8 MB to 20.3 MB.
 - **Across, or not.** A plug is across the depth where its top lies at or above it and its bottom at or below it, its
   two depths in that order. Of the 369,206 placed bores whose W-3 gives the depth, 323,961 report a plug across it. At
   22,644 the plugs lie above it and below it and none across it, at 4,501 every plug lies above it and at 1,673 every

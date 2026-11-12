@@ -4209,6 +4209,13 @@ record cites by hash is on `main`.
   commit, `5deeecb9`, at 12:01 UTC, and the session's branch went on from it. The push that merged it ran the full
   job, run 3401 (id 43214203226), which passed every suite and the type check (12:01 to 12:21 UTC), its ETL suite from
   12:03 to 12:13 UTC.
+- *2026-11-12, #130:* the plugs on file against the usable-water depth, in the protection-depths store and the
+  usable-water row, #129's CI record and a correction of the store's size: `d7360850`, `e92dd829` and `7d8412fa`.
+  `checks.sh` passed in full on `7d8412fa`, 40 minutes, its runner-parity stage running the one source the changes
+  reach against its live server: earthquakes in 190 seconds, passing. Its smoke job, tests run 3402 (id 43235285863),
+  passed every step from 14:15 to 14:21 UTC. #130 merged with a merge commit, `0f2901bd`, at 14:24 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3403 (id 43236881340), which passed
+  every suite and the type check (14:24 to 14:52 UTC), its ETL suite from 14:26 to 14:41 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

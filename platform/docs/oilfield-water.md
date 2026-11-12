@@ -4187,6 +4187,14 @@ record cites by hash is on `main`.
   to 04:36 UTC. #126 merged with a merge commit, `286ad82e`, at 04:36 UTC, and the session's branch went on from it.
   The push that merged it ran the full job, run 3395 (id 43155920397), which passed every suite and the type check
   (04:36 to 05:00 UTC), its ETL suite from 04:38 to 04:50 UTC.
+- *2026-11-12, #127:* the district crawlers a person runs on the robots.txt rule, a rate its schedule ends left out of
+  the clause, the rainfall and DFC tracking builders under both rules, the Markdown exporter in the repository, and
+  #126's CI record: `5c09f797`, `5a8e8eca`, `631988a3`, `9ebbf357` and `a79de7d6`. `checks.sh` passed in full on
+  `a79de7d6`, 30 minutes, its runner-parity stage running the two sources the changes reach against their live
+  servers: rulebooks in 250 seconds and sra in 112, both passing. Its smoke job, tests run 3396 (id 43162293635),
+  passed every step from 05:34 to 05:40 UTC. #127 merged with a merge commit, `80cbffe4`, at 05:40 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3397 (id 43162990577), which passed
+  every suite and the type check (05:40 to 06:03 UTC), its ETL suite from 05:42 to 05:54 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -274,6 +274,15 @@ date; 51 have a bore with a plugging record and no plugged mark; 954 have an ext
 bore whose permit number comes from the file alone (7,308 bores). The file marks a directional survey as filed for
 a bore of 3,339 entities, for every bore of 3,161 of them, and for no bore of 3,122.
 
+## A well bore's elevation
+
+Section 2 gives the elevation the wells store keeps for each of the entity's bores, the latest completion filing's
+that gives one: feet above mean sea level (`WB-ELEVATION`, "MEASUREMENT OF FEET ABOVE MEAN SEA LEVEL OF WELL" in
+RRC's guide) and the point it was measured from (`WB-ELEVATION-CODE`), by the guide's names for its values: ground
+level (`GL`), the derrick floor (`DF`), the kelly bushing (`KB`), the rotary table (`RT`) and the ground (`GR`). One
+bore is said with its point, several by their range and how many were measured from each, and a bore whose filing
+gives no point is counted apart. Martin County's five cases each say one (2026-11-12).
+
 ## The codes' meanings
 
 Each comes from RRC's own document, never from memory.
@@ -407,7 +416,6 @@ bores report on it, and a well bore's production is never added from the well.
   does it name a denied extension, a delinquent H-15 or a plugging record with no plugged mark.
 - What a completion filing reports. The wells store keeps each filing's dates and not its kind, so a recompletion
   is not told from a first completion.
-- The elevation the wells store now keeps is not said in a dossier yet.
 - A first-seen date for a filing. The production store logs a month a later dump changed, and nothing does the same
   for a well bore's filings.
 - Power at the wells' point, the rest of it. The distance to a transmission line and to a substation is not measured

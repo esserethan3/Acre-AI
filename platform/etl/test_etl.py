@@ -39003,6 +39003,49 @@ check(_fy263s and all(g is not None and list(g) == list(w["production"].get("y12
       "reading of that year is the two counts the wells store keeps")
 del _sole263s, _317_263s, _by263s, _pb263s, _sp317_263s, _fy263s
 release_stores()
+# ---------------------------------------------------------------- a dossier says its bores' elevations (2026-11-12)
+print("\nthe dossier: each bore's elevation on file, feet above mean sea level and the point it was measured from, in RRC's guide's words")
+import oildossier as _ods285                                                 # noqa: E402
+_e285 = [_ods285._elevations(c) for c in (
+    [{"api": "99900001", "elev": [2870, "GL"]}],
+    [{"api": "99900001", "elev": [2870, None]}],
+    [{"api": "99900001"}],
+    [{"api": "99900001", "elev": [2870, "GL"]}, {"api": "99900002", "elev": [2885, "KB"]},
+     {"api": "99900003", "elev": [2875, "GL"]}, {"api": "99900004"}, {"api": "99900005", "elev": [2900, None]}],
+    [{"api": "99900001", "elev": [2870, "GL"]}, {"api": "99900002", "elev": [2870, "GL"]}])]
+check([e["says"] if e else None for e in _e285] == [
+    "RRC's Full Wellbore file gives its well bore's elevation as 2,870 ft above mean sea level, from the latest filing "
+    "that gives one, measured from ground level.",
+    "RRC's Full Wellbore file gives its well bore's elevation as 2,870 ft above mean sea level, from the latest filing "
+    "that gives one, without the point it was measured from.",
+    None,
+    "RRC's Full Wellbore file gives an elevation for 4 of its 5 well bores, each from the latest filing that gives one: "
+    "from 2,870 to 2,900 ft above mean sea level, 2 measured from ground level, 1 from the kelly bushing and 1 with no "
+    "point given.",
+    "RRC's Full Wellbore file gives an elevation for both of its well bores, each from the latest filing that gives one: "
+    "2,870 ft above mean sea level, each measured from ground level."]
+      and _e285[3]["basis"] == "reported" and _e285[3]["detail"] == {"elevations": {
+          "99900001": [2870, "GL"], "99900002": [2885, "KB"], "99900003": [2875, "GL"], "99900005": [2900, None]}}
+      and set(_ods285.ELEV_FROM) == {"GL", "DF", "KB", "RT", "GR"},
+      "  one bore's elevation with the point it was measured from, or without it; none said where no bore has one; "
+      "several bores' range and how many were measured from each point, by the guide's names, and those with none")
+# On the stores as built: each of Martin County's five cases says its bores' elevations as the wells store keeps them.
+_c285 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]
+_ok285, _said285 = True, 0
+for _case in _c285.values():
+    _d285 = _ods285.dossier(_case["key"], around=False) or {}
+    _sec285 = next((s for s in _d285.get("sections") or [] if s["id"] == "wells"), {})
+    _st285 = [s for s in _sec285.get("statements") or []
+              if s["says"].startswith("RRC's Full Wellbore file gives") and "elevation" in s["says"]]
+    _want285 = {r["api"]: w["elev"] for r in _d285.get("wells") or [] for w in [_ods285._well(r["api"])]
+                if w and w.get("elev")}
+    _ok285 = _ok285 and ((len(_st285) == 1 and _st285[0]["detail"]["elevations"] == _want285) if _want285 else not _st285)
+    _said285 += bool(_st285)
+check(_ok285 and _said285 >= 3,
+      f"  on the stores as built: of Martin County's five cases, {_said285} say their bores' elevations, each exactly "
+      "the wells store's for the bores it holds, and a case whose bores have none says none")
+del _c285, _e285
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

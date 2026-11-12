@@ -133,6 +133,10 @@ H15_STATUS = {"A": "H15 filed was APPROVED", "C": "Wellbore status has changed a
               "W": "A W3A plugging extension was filed for the wellbore", "U": "UIC H5 Violation",
               "E": "H15 no test proj ext", "X": "Denied W1X application due to invalid H5 Test."}
 H15_TEST = {"F": "fluid level test", "M": "mechanical integrity test"}
+# The point a well bore's elevation was measured from (WB-ELEVATION-CODE), by the guide's names for its values
+# (WB-GROUND-LEVEL, WB-DERRICK-FLOOR, WB-KELLY-BUSHING, WB-ROTARY-TABLE, WB-GROUND).
+ELEV_FROM = {"GL": "ground level", "DF": "the derrick floor", "KB": "the kelly bushing", "RT": "the rotary table",
+             "GR": "the ground"}
 LISTED = 4                                            # of an entity's bores with a record of a kind, how many a sentence spells out
 VINTAGE_MONTHS = 24                                   # a similar well first produced within this many months
 MIN_SIMILAR = 5                                       # and a comparison is said from this many of them
@@ -462,8 +466,45 @@ def _wells(key: str, ix: dict) -> dict:
                      + (f", {sum(1 for r in hz if r.get('dir_survey'))} of its {len(hz)} horizontal" if hz else ""))
         out.append(_st(f"RRC's Full Wellbore file {marks}. The mark says whether a survey is on file at RRC; no survey "
                        "is read here.", "reported", _d(W_STORE), {"apis": surveyed}))
+        elev = _elevations(wells)
+        if elev:
+            out.append(elev)
     dated, undated = _history(apis, dict(found), drillingpermits.of(apis))
     return {"statements": out + dated, "unknown": unknown + undated, "wells": wells}
+
+
+def _elevations(wells: list[dict]) -> dict | None:
+    """The elevation the wells store keeps for each of an entity's bores, the latest filing's that gives one: feet above
+    mean sea level (WB-ELEVATION) and the point it was measured from (ELEV_FROM). None where no bore has one."""
+    el = {r["api"]: r["elev"] for r in wells if r.get("elev")}
+    if not el:
+        return None
+    ft = sorted(e[0] for e in el.values())
+    if len(wells) == 1:
+        f0, ref = next(iter(el.values()))
+        point = f"measured from {ELEV_FROM[ref]}" if ref in ELEV_FROM else "without the point it was measured from"
+        says = (f"RRC's Full Wellbore file gives its well bore's elevation as {_n(f0)} ft above mean sea level, "
+                f"from the latest filing that gives one, {point}.")
+    else:
+        by: dict[str, int] = {}
+        for e in el.values():
+            k = ELEV_FROM.get(e[1] or "", "")
+            by[k] = by.get(k, 0) + 1
+        parts = [f"{c} from {k}" for k, c in sorted(by.items(), key=lambda kv: (-kv[1], kv[0])) if k]
+        parts = ([f"{parts[0].split(' ', 1)[0]} measured {parts[0].split(' ', 1)[1]}"] + parts[1:] if parts else [])
+        parts += [f"{by['']} with no point given"] if by.get("") else []
+        n = len(wells)
+        whose = ((("both" if n == 2 else f"all {n}") + " of its well bores") if len(el) == n
+                 else f"{len(el)} of its {n} well bores")
+        span = f"{_n(ft[0])} ft" if ft[0] == ft[-1] else f"from {_n(ft[0])} to {_n(ft[-1])} ft"
+        if len(by) == 1:                  # one point for all, or none for any
+            tail = (f"each measured from {next(iter(by))}" if "" not in by
+                    else "the point each was measured from not given")
+        else:
+            tail = ", ".join(parts[:-1]) + " and " + parts[-1]
+        says = (f"RRC's Full Wellbore file gives an elevation for {whose}, each from the latest filing that gives one: "
+                f"{span} above mean sea level, {tail}.")
+    return _st(says, "reported", _d(W_STORE), {"elevations": el})
 
 
 def _year_table(rows: list[dict]) -> dict[int, dict[str, Any]]:

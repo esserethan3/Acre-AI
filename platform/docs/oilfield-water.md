@@ -4252,6 +4252,16 @@ record cites by hash is on `main`.
   suite from 19:51 to 20:08 UTC, and the type check, the job's last step, was cancelled at 20:20 when the job reached
   the workflow's limit of 30 minutes. The same tree's type check had passed in the smoke job and in `checks.sh`.
   Raising the limit is Ethan's ("Still to do").
+- *2026-11-12, #133:* each plugged bore's plugs against the protection letters' depth too, beside its W-3's own, with
+  the line linter's reading of "1 reports"; the combined CA file removed when its process ends; and #132's CI record
+  with the check-in of 2026-11-12: `94e6cb92`, `b5cd8d08` and `5de0fc92`. `checks.sh` passed in full on `5de0fc92`, 63
+  minutes; its runner-parity stage ran the one source the changes reach, TWDB, whose builders load the changed module,
+  against TWDB's live servers: it passed in 1,225 seconds (638 to 687 at the four earlier runs whose logs are kept),
+  with no required file missing and the same three optional files missing as at each of them. Its smoke job, tests run
+  3409 (id 43312403902), passed every step from 21:39 to 21:45 UTC. #133 merged with a merge commit, `e12adabd`, at
+  21:48 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3410 (id
+  43313796879), from 21:48 to 22:17 UTC: every suite and the type check passed, its ETL suite from 21:49 to 22:06 UTC.
+  The job took 29.2 minutes of the workflow's 30 ("Still to do").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

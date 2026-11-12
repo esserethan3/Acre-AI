@@ -30956,7 +30956,7 @@ if os.path.exists(_pdwpath0):
     _pdwm, _pdwc = _pdr._load()
     _pdwmk = _pdwm.get("counts") or {}
     check(_pdwm.get("version") in ("protection-depths-2", "protection-depths-3", "protection-depths-4",
-                                   "protection-depths-5") and _pdwm.get("position_scale") == 10 ** 8
+                                   "protection-depths-5", "protection-depths-6") and _pdwm.get("position_scale") == 10 ** 8
           and _pdwmk.get("placed", 0) + _pdwmk.get("unplaced", 0) == _pdwmk.get("wells_with_an_interval")
           and _pdwmk.get("placed", 0) > 400_000 and len(_pdwc["api"]) == _pdwmk.get("placed")
           and bool((_pdwc["api"][1:] > _pdwc["api"][:-1]).all()) and int(_pdwc["depth"].min()) > 0
@@ -39311,7 +39311,7 @@ check(_pt287["api"] == [99900001, 99900002, 99900003, 99900004, 99900005, 999000
       and _k287["latest_plugging_record_with_no_plugs"] == 1
       and _k287["well_bores_whose_latest_plugging_record_reports_plugs"] == 12
       and _k287["plugged_placed"] == 12 and _k287["plugged_with_a_usable_water_depth"] == 11 and _k287["plugs"] == 18
-      and _b287["meta"]["version"] == "protection-depths-5" and _b287["api"] == [99900001],
+      and _b287["meta"]["version"] == "protection-depths-6" and _b287["api"] == [99900001],
       "  the builder keeps each plugged bore's latest W-3 that reports plugs, by its date plugged: that date, the "
       "usable-water depth and the bore's total depth it gives, and each plug's top (the measured one where given, else "
       "the calculated) and bottom, "
@@ -39384,7 +39384,7 @@ if _pm287:
     import numpy as _np287                                                   # noqa: E402
     _cls287 = _pm287["cls"]
     _dep287 = int((_pm287["uw"] > 0).sum())
-    check(_mm287.get("version") == "protection-depths-5" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
+    check(_mm287.get("version") == "protection-depths-6" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
           and _mk287.get("plugged_placed", 0) + _mk287.get("plugged_unplaced", 0)
           == _mk287.get("well_bores_gone_by_their_own_records_whose_latest_plugging_record_reports_plugs")
           and bool((_pm287["api"][1:] > _pm287["api"][:-1]).all()) and all(r[3] for r in _pr287)
@@ -39518,7 +39518,7 @@ check(_b289["plugged"]["api"] == [99900021, 99900025, 99900026]
       and _k289["latest_plugging_record_before_a_filing_of_its"] == 1
       and _k289["latest_plugging_record_with_no_date_plugged"] == 1
       and _k289["plugged_placed"] == 3 and _k289["plugged_unplaced"] == 0
-      and _b289["meta"]["version"] == "protection-depths-5" and "gone_from" in _b289["meta"]["plugged_layout"],
+      and _b289["meta"]["version"] == "protection-depths-6" and "gone_from" in _b289["meta"]["plugged_layout"],
       "  the table keeps a bore marked plugged with no filing of its after its latest date plugged, in the month as well; "
       "one with no plugged mark, one with a filing after its W-3 and one whose W-3 gives no date are counted and left out")
 _o289 = os.path.join(_d289, "protection_depths.json.gz")
@@ -39599,7 +39599,7 @@ _js290 = json.dumps(_b290)
 check(_rec290[99900031] == ["2005-03-01", 700, 9000, [[600, 700]], 1] and _rec290[99900032] == ["2006-03-01", 700, 9000, [[1, 10]], 2]
       and _rec290[99900033][4] == 3 and len(_rec290[99900034]) == 4 and len(_rec290[99900035]) == 4
       and _rec290[99900036][4] == 1 and _k290["plugged_state_funded"] == 3 and _k290["plugged_material_left"] == 2
-      and _b290["meta"]["version"] == "protection-depths-5" and "STATE-FUNDED" in _b290["meta"]["plugged_layout"]
+      and _b290["meta"]["version"] == "protection-depths-6" and "STATE-FUNDED" in _b290["meta"]["plugged_layout"]
       and not any(x in _js290 for x in ("0899991", "0899992", "0899993", "O0812345", "WELL01", "ACME")),
       "  the builder keeps, where either holds, a W-3's state-funded plugging number as a flag and its mark of non-drillable "
       "material left in the hole, a number of zeros as none; no number is kept, nor the lease key or the cementing company")
@@ -39767,6 +39767,103 @@ if _pm292 and len(_pm292.get("api", [])):
           f"  on the stores as built: of the {len(_ents292):,} Martin County leases and gas wells that a plugged bore reports "
           f"on, {_said292:,} say their bores' plugs against the letters' depth, each exactly where the table holds a letter "
           f"for one of its bores, with its count across (differing: {_bad292[:4]})")
+release_stores()
+# ---------------------------------------------------------------- each bore at its own position in the file (2026-11-12)
+print("\nprotection depths: a bore with no surface hole at its own position in the file, before its bottom spot")
+
+
+def _loc296(lat, lon):
+    """A WBNEWLOC record (13) as wba091 lays it out: an abstract at 6, a survey name at 12 and a block at 67, made up and
+    never read; the WGS84 latitude at 133 and the longitude at 143, S9(3)V9(7) with the sign over-punched last."""
+    return _p287("13", {3: "389", 6: "A-1234", 12: "MADE-UP SURVEY NAME", 67: "BLK 7", 133: lat, 143: lon})
+
+
+def _fresh296(bottom):
+    """A WBFRESH interval (11) from the surface to `bottom` ft, dated 1980."""
+    return _p287("11", {3: "001", 6: "19800101", 14: "N", 15: "0000", 19: f"{bottom:04d}"})
+
+
+# A: a layer 9 surface hole, its own position and a bottom spot: the hole. B: its own position 1.2 mi from its bottom
+# spot (a horizontal's pad): its own. C: its own position alone, the longitude's sign a plain digit: its own. D: its own
+# position 8 mi from its bottom spot: the bottom spot. E: its own position outside Texas: the bottom spot. F: its own
+# position all zeros, and nothing else: unplaced. G: a plugged bore with its own position alone: its own, in the second
+# table.
+_r296 = [
+    _p287("01", {3: "99900051"}), _fresh296(500), _loc296("031831000{", "103931000}"),
+    _p287("01", {3: "99900052"}), _fresh296(600), _loc296("031832000{", "103932000}"),
+    _p287("01", {3: "99900053"}), _fresh296(700), _loc296("0318330000", "1039300001"),
+    _p287("01", {3: "99900054"}), _fresh296(800), _loc296("031834000{", "103930000}"),
+    _p287("01", {3: "99900055"}), _fresh296(900), _loc296("040000000{", "103930000}"),
+    _p287("01", {3: "99900056"}), _fresh296(950), _loc296("000000000{", "000000000{"),
+    _p287("01", {3: "99900057", 91: "Y"}), _w3_287("19900310", "19900301", 700, 9000), _plug287(600, 700, 0),
+    _loc296("031836000{", "103930000}"),
+]
+_d296 = _pdtf.mkdtemp()
+_f296 = os.path.join(_d296, "dbf900.txt")
+with open(_f296, "w", encoding="latin-1") as fh:
+    fh.write("\n".join(r.rstrip() for r in _r296) + "\n")
+_wb296 = os.path.join(_d296, "wellbores.json.gz")
+with _pdgz.open(_wb296, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [99900051, 99900052, 99900054, 99900055],
+               "lat": [3184000000, 3185000000, 3195000000, 3183500000],
+               "lon": [-10393000000, -10393200000, -10393000000, -10393000000]}, fh)
+_c296 = (_bpd.CASING, _bpd.WELLBORES)
+_bpd.CASING, _bpd.WELLBORES = _cas287, _wb296
+try:
+    _b296 = _bpd.build(_f296, "2026-11-02", surface_holes=({"99900051": (31.8300, -103.9300)},
+                                                           {"url": "layer 9 (a fixture)", "features": 1, "wells": 1}))
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _c296
+_k296 = _b296["meta"]["counts"]
+_js296 = json.dumps(_b296)
+_at296 = {a: (la, lo, sp) for a, la, lo, sp in zip(_b296["api"], _b296["lat"], _b296["lon"], _b296["surface_point"])}
+check(_b296["api"] == [99900051, 99900052, 99900053, 99900054, 99900055]
+      and _at296[99900051] == (3183000000, -10393000000, 1) and _at296[99900052] == (3183200000, -10393200000, 2)
+      and _at296[99900053] == (3183300000, -10393000010, 2) and _at296[99900054] == (3195000000, -10393000000, 0)
+      and _at296[99900055] == (3183500000, -10393000000, 0)
+      and _b296["plugged"]["api"] == [99900057] and _b296["plugged"]["surface_point"] == [2]
+      and (_b296["plugged"]["lat"], _b296["plugged"]["lon"]) == ([3183600000], [-10393000000])
+      and (_k296["placed_at_a_surface_hole"], _k296["placed_at_its_own_position"], _k296["placed_at_a_bottom_spot"]) == (1, 2, 2)
+      and _k296["unplaced"] == 1 and _k296["plugged_placed_at_its_own_position"] == 1
+      and _k296["own_positions"] == 5 and _k296["own_positions_beyond_reach_of_the_bottom_spot"] == 1
+      and _k296["own_position_outside_texas"] == 1 and _k296["own_position_not_given"] == 1
+      and _b296["meta"]["version"] == "protection-depths-6" and "segment 13" in _b296["meta"]["layout"]
+      and not any(x in _js296 for x in ("MADE-UP", "SURVEY", "A-1234", "BLK")),
+      "  the builder places a bore with no surface hole at its own position in the file (segment 13's WGS84 latitude and "
+      "longitude, the sign over-punched or a plain digit), before its bottom spot; a surface hole stands; an own position "
+      "more than 5 mi from the bottom spot, one outside Texas and one of zeros are counted and not used; the abstract, "
+      "the survey name and the block are never kept")
+_o296 = os.path.join(_d296, "protection_depths.json.gz")
+with _pdgz.open(_o296, "wt", encoding="utf-8") as fh:
+    json.dump(_b296, fh)
+_p0_296 = _pdr.PATH
+_pdr.PATH = _o296
+_pdr.reload()
+try:
+    _s296 = _pdr.summary(31.832, -103.932)
+    _ps296 = _pdr.plugs_summary(31.836, -103.93)
+finally:
+    _pdr.PATH = _p0_296
+    _pdr.reload()
+check(_s296 is not None and _s296["n"] == 4 and _s296["nearest"]["api"] == 99900052 and _s296["nearest"]["mi"] < 0.01
+      and _s296["median"] == 650 and _ps296 is not None and _ps296["n"] == 1,
+      "  the reader takes each bore where the store places it: the bore at its own position is the nearest there, 1.2 mi "
+      "from its bottom spot; the one whose own position lies 8 mi from its bottom spot is counted at that spot, outside "
+      "the 2 mi; the plugged bore placed at its own position is in the plugs clause")
+_m296 = _pdr.meta() or {}
+_ks296 = _m296.get("counts") or {}
+_tw296 = sum(_ks296.get(k, 0) for k in ("placed_at_a_surface_hole", "placed_at_its_own_position", "placed_at_a_bottom_spot"))
+_tp296 = sum(_ks296.get(k, 0) for k in ("plugged_placed_at_a_surface_hole", "plugged_placed_at_its_own_position",
+                                         "plugged_placed_at_a_bottom_spot"))
+check(_m296.get("version") == "protection-depths-6" and _tw296 == _ks296.get("placed") and _tp296 == _ks296.get("plugged_placed")
+      and _ks296.get("placed_at_its_own_position", 0) > 300_000 and _ks296.get("plugged_placed_at_its_own_position", 0) > 400_000
+      and 0 < _ks296.get("own_positions_beyond_reach_of_the_bottom_spot", 0)
+      <= _ks296.get("placed_at_a_bottom_spot", 0) + _ks296.get("plugged_placed_at_a_bottom_spot", 0),
+      f"  on the store as built: of {_ks296.get('placed', 0):,} wells placed, {_ks296.get('placed_at_a_surface_hole', 0):,} at "
+      f"a surface hole, {_ks296.get('placed_at_its_own_position', 0):,} at their own position and "
+      f"{_ks296.get('placed_at_a_bottom_spot', 0):,} at a bottom spot; of {_ks296.get('plugged_placed', 0):,} plugged bores, "
+      f"{_ks296.get('plugged_placed_at_its_own_position', 0):,} at their own position; "
+      f"{_ks296.get('own_positions_beyond_reach_of_the_bottom_spot', 0):,} kept at a bottom spot more than 5 mi from it")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

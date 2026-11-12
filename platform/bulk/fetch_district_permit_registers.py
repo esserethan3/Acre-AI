@@ -16,7 +16,10 @@ only what is genuinely unpublished becomes a request.
 
 NOTHING HERE ASKS ANYONE FOR ANYTHING. Public pages are read one at a time with
 a pause, no form is submitted, no login is attempted, and a refusal is recorded
-as a refusal.
+as a refusal. Each site's robots.txt is asked for first and kept (robotsrule.py,
+from 2026-11-12; the looks before that day asked no site): a page or document
+it does not allow is not requested, nor a redirect into one followed, and is on
+the record as disallowed_by_robots.
 
 WHAT A FINDING MEANS, and the limit on each:
 
@@ -60,7 +63,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_district_rule_docs import (  # noqa: E402
-    PAUSE_S, UA, _embeds, _get, _head, _links, _same_site,
+    PAUSE_S, UA, _embeds, _get, _head, _links, _same_site, session_and_rule,
 )
 
 VERSION = "district-permit-registers-1"
@@ -130,21 +133,26 @@ def classify(label: str, url: str) -> dict | None:
             "years_in_name": sorted({m.group(0) for m in YEAR.finditer(t)})}
 
 
-def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES) -> dict:
-    """Permit-record and production-record candidates on one district's site."""
-    import requests
-    s = requests.Session()
-    s.headers["User-Agent"] = UA
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, session=None, robots=None) -> dict:
+    """Permit-record and production-record candidates on one district's site. The site's robots.txt is asked first and
+    kept: a page or document it does not allow is not requested."""
+    s, rb = (session, robots) if session is not None and robots is not None else session_and_rule()
+    if not rb.allows(site):
+        return {"finding": rb.finding(site), "reason": rb.why_not(site), "status": None, "pages": [], "candidates": [],
+                "robots": rb.record()}
     status, final, text = _get(s, site)
+    if final != site and not rb.allows(final):
+        return {"finding": rb.finding(final), "reason": rb.why_not(final), "status": status, "pages": [], "candidates": [],
+                "robots": rb.record()}
     if text.startswith("__error__"):
         why = text[len("__error__"):]
         reached = not re.match(r"(ConnectionError|Timeout|ReadTimeout|ConnectTimeout|SSLError|"
                                r"TooManyRedirects|ChunkedEncodingError)", why)
         return {"finding": "SITE_REFUSED" if reached else "SITE_UNREACHABLE", "reason": why,
-                "status": status, "pages": [], "candidates": []}
+                "status": status, "pages": [], "candidates": [], "robots": rb.record()}
     if status != 200 or not text:
         return {"finding": "SITE_REFUSED", "reason": f"the site answered HTTP {status} without a readable page",
-                "status": status, "pages": [], "candidates": []}
+                "status": status, "pages": [], "candidates": [], "robots": rb.record()}
     pages = [{"url": final, "role": "home", "status": status}]
     seen_pages, cands, seen = {final}, [], set()
 
@@ -171,9 +179,15 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES) -> d
     for url, label in follow:
         if len(pages) >= max_pages or url in seen_pages:
             continue
-        time.sleep(pause)
-        st, fin, body = _get(s, url)
         seen_pages.add(url)
+        if not rb.allows(url):
+            pages.append({"url": url, "role": (label or "")[:60] or "linked", "status": None, "disallowed_by_robots": True})
+            continue
+        time.sleep(rb.wait(url, pause))
+        st, fin, body = _get(s, url)
+        if fin != url and not rb.allows(fin):
+            pages.append({"url": fin, "role": (label or "")[:60] or "linked", "status": None, "disallowed_by_robots": True})
+            continue
         if body.startswith("__error__"):
             pages.append({"url": url, "role": (label or "")[:60] or "linked", "status": st,
                           "refused": body[len("__error__"):]})
@@ -183,11 +197,15 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES) -> d
             harvest(fin, body)
     for c in cands:
         if c["kind"] == "document":
-            time.sleep(pause)
-            c.update({k: v for k, v in _head(s, c["url"]).items() if k in ("status", "bytes", "last_modified")})
+            if not rb.allows(c["url"]):
+                c["disallowed_by_robots"] = True                   # named on a page that may be read; not asked itself
+                continue
+            time.sleep(rb.wait(c["url"], pause))
+            c.update({k: v for k, v in _head(s, c["url"]).items()
+                      if k in ("status", "bytes", "last_modified", "redirects_to", "disallowed_by_robots")})
     return {"finding": _finding(cands), "reason": None, "status": status, "pages": pages, "candidates": cands,
             "applications": sum(1 for c in cands if c["kind"] == "application"),
-            "pages_followed": len(pages), "page_budget": max_pages}
+            "pages_followed": len(pages), "page_budget": max_pages, "robots": rb.record()}
 
 
 def _finding(cands: list) -> str:

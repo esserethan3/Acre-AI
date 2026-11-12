@@ -179,10 +179,12 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
         s = requests.Session()
         s.headers["User-Agent"] = UA
     rb = robots if robots is not None else Robots(s)
+    if session is None:
+        robotsrule.guard(s, rb, time.sleep)                           # a redirect into a disallowed page is not followed
     if not rb.allows(site):
         return {"finding": rb.finding(site), "reason": rb.why_not(site), "status": None, "pages": [], "documents": [], "robots": rb.record()}
     status, final, text = _get(s, site)
-    if not text.startswith("__error__") and _origin(final) != _origin(site) and not rb.allows(final):
+    if not text.startswith("__error__") and final != site and not rb.allows(final):
         return {"finding": rb.finding(final), "reason": rb.why_not(final), "status": status, "pages": [], "documents": [], "robots": rb.record()}
     if text.startswith("__error__"):
         why = text[len("__error__"):]
@@ -248,7 +250,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
         if body.startswith("__error__"):
             pages.append({"url": url, "role": "where a document was found before", "status": st, "refused": body[len("__error__"):]})
             continue
-        if _origin(fin) != _origin(url) and not rb.allows(fin):
+        if fin != url and not rb.allows(fin):
             pages.append({"url": fin, "role": "where a document was found before", "status": None, "disallowed_by_robots": True})
             continue
         pages.append({"url": fin, "role": "where a document was found before", "status": st})
@@ -271,7 +273,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
             pages.append({"url": url, "role": label[:60] or "linked", "status": st,
                           "refused": body[len("__error__"):]})
             continue
-        if _origin(fin) != _origin(url) and not rb.allows(fin):
+        if fin != url and not rb.allows(fin):
             pages.append({"url": fin, "role": label[:60] or "linked", "status": None, "disallowed_by_robots": True})
             continue
         pages.append({"url": fin, "role": label[:60] or "linked", "status": st})
@@ -419,6 +421,7 @@ def look(name: str, site: str, counties: list, was: dict | None, pause: float = 
     s = requests.Session()
     s.headers["User-Agent"] = UA
     rb = Robots(s)
+    robotsrule.guard(s, rb, time.sleep)                               # a redirect into a disallowed page is not followed
     seen = _seen_before(was)
     first = tuple(dict.fromkeys(d["found_on"] for d in (seen or {}).get("documents") or [] if d.get("found_on")))
     rec = discover(site, pause=pause, first=first, session=s, robots=rb)

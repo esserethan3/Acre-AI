@@ -20,7 +20,13 @@ each passage is the nearest numbered heading ABOVE it in the text, which is a
 good lead and not a citation: a passage inside a table or a two-column page
 can sit under the wrong one.
 
-Source: each district's own website, at the URL its own page links.
+Source: each district's own website, at the URL its own page links. Each
+site's robots.txt is asked for first and kept (robotsrule.py, from 2026-11-12;
+the reads before that day asked no site): a document it does not allow is not
+requested, nor a redirect into one followed, and is passed over for the next
+document that names itself rules, with the reason on the record. Where nothing
+can be fetched in a pass, a reading made before is kept, marked with the day
+it was tried and why it was not read again.
 
 Usage:
   python3 platform/bulk/fetch_district_rules.py --build [--limit N] [--pause 1.0]
@@ -39,6 +45,7 @@ import subprocess
 import sys
 import time
 
+import robotsrule
 import storeio
 
 VERSION = "district-rule-passages-4"
@@ -274,16 +281,42 @@ def raw_path(name: str, url: str) -> str:
     return os.path.join(RAW_DIR, f"{slug(name)}--{hashlib.sha1(url.encode()).hexdigest()[:8]}.pdf")
 
 
+# The names a robots.txt group may address this reader by: the one it gives, and the library it is made of
+# (robotsrule.py says why both). A note that starts NOT_FETCHED is the rule's, and the document is passed over.
+ROBOT_NAMES = (UA, "python-requests")
+NOT_FETCHED = "not fetched: "
+_RUN: tuple | None = None
+
+
+def _session_and_rule():
+    """The run's one session under this reader's name, its redirects held to the rule, and the rule it asks: each
+    site's robots.txt is asked once a run, before any document of it."""
+    global _RUN
+    if _RUN is None:
+        import requests
+        s = requests.Session()
+        s.headers["User-Agent"] = UA
+        _RUN = (s, robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep))
+    return _RUN
+
+
 def fetch(url: str, path: str, pause: float) -> tuple[bool, str]:
-    """Download once. Returns (have_it, note). A refusal is recorded, not retried past."""
+    """Download once. Returns (have_it, note). A refusal is recorded, not retried past. A document the site's
+    robots.txt does not allow is not requested, nor a redirect into one followed: the note starts NOT_FETCHED and
+    says why."""
     if os.path.exists(path) and os.path.getsize(path) > 0:
         return True, "already on disk"
-    import requests
+    s, rb = _session_and_rule()
+    if not rb.allows(url):
+        return False, NOT_FETCHED + rb.why_not(url)
     try:
-        time.sleep(pause)
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=180, stream=True)
+        time.sleep(rb.wait(url, pause))
+        r = s.get(url, timeout=180, stream=True)
     except Exception as exc:                                       # noqa: BLE001
         return False, f"{type(exc).__name__}: {exc}"[:160]
+    to = robotsrule.barred_redirect(r)
+    if to:
+        return False, f"{NOT_FETCHED}it redirects to {to}, and {rb.why_not(to)}"
     if r.status_code != 200:
         return False, f"the site answered HTTP {r.status_code}"
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -486,10 +519,16 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         if limit is not None and n >= limit:
             break
         n += 1
-        entry, passed_over = None, []
+        entry, passed_over, fetched_any = None, [], False
         for doc in ranked[:TRIES]:
             path = raw_path(name, doc["url"])
             got, note = fetch(doc["url"], path, pause)
+            fetched_any = fetched_any or bool(got)
+            if not got and note.startswith(NOT_FETCHED):
+                # A document the site's robots.txt does not let this reader fetch is passed over, as an off-topic
+                # one is, and the next one naming itself rules is tried (2026-11-12).
+                passed_over.append({"link_text": doc.get("link_text"), "url": doc["url"], "why": note})
+                continue
             # "download" is the note either way — "already on disk", a byte
             # count, or why it failed — so it cannot be read as a verdict.
             # "downloaded" is the verdict, and the difference matters
@@ -529,6 +568,14 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
                   for d in ranked if d["url"] != entry.get("document_url")]
         if others:
             entry["other_documents_named_rules"] = others[:12]
+        was = held.get(name)
+        if not fetched_any and not entry.get("readable") and was and was.get("readable"):
+            # A LATER PASS DOES NOT UNDO AN EARLIER READING (2026-11-12). Where nothing could be fetched this pass —
+            # a document its host's robots.txt now bars this reader from, or one gone from its address — what was read
+            # before is still what the document said, and it is kept, marked with the day it was tried and why not.
+            entry = dict(was, kept_from_an_earlier_reading={
+                "tried": _dt.date.today().isoformat(),
+                "why_not_read_now": entry.get("download") if entry.get("downloaded") is False else entry.get("reason")})
         held[name] = entry
         p = entry.get("passages") or {}
         print(f"  {name[:50]:52} {'ok ' if entry.get('readable') else 'no '}"

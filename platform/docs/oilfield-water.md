@@ -2746,6 +2746,9 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
 - *2026-11-12, robots.txt in the scheduled change check:* one rule for every crawler, in `robotsrule.py`;
   `source_check.py` asks each host before any document of it. A trial run found 7 of the 50 rulebooks on hosts whose
   robots.txt bars or refuses the fetch; they join Mesa UWCD's as rulebooks a person looks at (the section at the end).
+- *2026-11-12, robots.txt in the district crawlers a person runs:* the two locators and the four readers of district
+  sites keep the rule, through their own sessions, whose redirects are held to it; the rules reader keeps a reading it
+  cannot fetch again (the section at the end).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6312,9 +6315,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
   again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
   Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The scheduled
-  change check asks each host for its robots.txt since 2026-11-12; the crawlers a person runs for district rules,
-  management plans, permit registers and production reports still ask none. The clause on a district's schedule still
-  lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through December 31, 2023".
+  change check, and the crawlers a person runs for district rules, management plans, permit registers, production
+  reports and fee documents, ask each host for its robots.txt since 2026-11-12. The clause on a district's schedule
+  still lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through December 31, 2023".
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -7382,3 +7385,41 @@ fetched every recorded document without asking.
 - **Not done.** The crawlers a person runs for district rules, management plans, permit registers and production
   reports still ask no site. The agencies' own hosts that the scheduled builders download from have not been asked for
   their robots.txt either.
+
+## The district crawlers a person runs keep the rule, and their redirects are held to it (2026-11-12)
+
+The scheduled change check asked each host for its robots.txt from 2026-11-12. The crawlers a person runs did not: the
+locators of the rule documents and the permit registers, the readers of the district rules, the management plans and
+the production reports, and the fee documents' reader, which had only the flag the fee locator left on a document at
+its look. Each now keeps the rule, and no store changes here: a store moves when a person next runs its crawler.
+
+- **One rule, through the crawler's own session.** `robotsrule.for_session` asks each host's robots.txt by the
+  crawler's own session and name, once a run, and `robotsrule.guard` holds the session's redirects to it. Python's
+  requests follows a redirect before the crawler sees the answer, so the rule had been asked only of the address a
+  crawler started from. A redirect into an address the rule does not allow is now not followed: the answer that
+  redirects is the one kept, and the address it names is never requested. A redirect the rule allows waits the target
+  host's Crawl-delay first. A robots.txt's own redirects are followed as they come, as RFC 9309 has a crawler follow
+  them. The fee locator's two sessions are held the same way.
+- **The two locators** (`build_district_rule_docs.py`, `fetch_district_permit_registers.py`). A page or document the
+  rule bars is not requested, and is on the record as `disallowed_by_robots`. A site that refuses its robots.txt, or
+  bars its home page, is not read: the rule-document store marks it `refused_by_robots`, and the permit-register store
+  files it `SITE_REFUSED`. One whose robots.txt cannot be reached is the crawl failing to reach it, as any site that
+  does not answer. A link that names itself rules, on a host whose rule does not let the crawler ask what the address
+  serves, is kept on its label as not asked, so the record still shows a rulebook a person may read: the rulebooks on
+  a website builder's file host, whose robots.txt disallows every crawler, are of that kind.
+- **The four readers** (`fetch_district_rules.py`, `fetch_district_mgmt_plans.py`, `fetch_production_reports.py`,
+  `read_district_fee_docs.py`). A document the rule bars is not requested. The rules reader passes it over for the
+  next document that names itself rules, with the reason, and where nothing can be fetched in a pass it keeps the
+  reading made before, marked `kept_from_an_earlier_reading` with the day it was tried and why not: a document that
+  its host now bars, or that is gone from its address, is still what was read from it. The plan reader records the
+  plan as an attempt not fetched and tries the next one TWDB lists; TWDB's own robots.txt bars only its calendar. The
+  production-report reader files the report `NOT_FETCHED_ROBOTS`, and one on a host whose robots.txt cannot be reached
+  `FETCH_FAILED`. The fee documents' reader asks the rule again before each document, since the locator's flag is from
+  the day of its look.
+- **Tests.** Fifteen checks in a new block of the ETL suite: the redirect guard against a site served on the loopback
+  address, whose robots.txt itself redirects once; and each crawler on made-up sites and sessions, no request leaving
+  the suite. The fee documents' block of 2026-11-11 drives the reader's pass with a stand-in for `read_one`; the
+  stand-in now takes the rule the pass hands it.
+- **Not done.** The builders that read a district's own services and files at fixed addresses, for water levels, well
+  registers, DFC tracking and rainfall, ask no robots.txt; nor do the scheduled builders of the agencies' hosts, whose
+  robots.txt files are a question put to Ethan on 2026-11-12.

@@ -19,6 +19,14 @@ at most, and same-site links only. A site that refuses — a 403, a challenge
 page, a login — is recorded as refused with its status and left alone. Nothing
 here bypasses an access control, solves a challenge, or retries past a refusal.
 
+Each site's robots.txt is asked for first and kept (robotsrule.py, from
+2026-11-12; the crawls before that day asked no site): a page or document it
+does not allow is not requested, nor is a redirect into one followed, and the
+record says which. A site that refuses the file itself, or bars the home page,
+is recorded as not reachable with that reason and refused_by_robots; one whose
+robots.txt could not be reached at all is this crawl's failure, as any site
+that does not answer.
+
 Every candidate keeps the page it was found on and the link text that named
 it, because "this PDF is the district's rules" is a claim that has to be
 checkable, and the link the district wrote is the evidence for it.
@@ -38,6 +46,7 @@ import urllib.parse as _up
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetchguard                                                   # noqa: E402
+import robotsrule                                                   # noqa: E402
 import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
@@ -197,9 +206,14 @@ def _looks_undecoded(body: str) -> bool:
 
 
 def _get(s, url: str) -> tuple[int, str, str]:
-    """(status, final url, text). A refusal is a status, never an exception."""
+    """(status, final url, text). A refusal is a status, never an exception. A redirect a guarded session did not
+    follow, the site's robots.txt not allowing its target (robotsrule.guard), comes back as its status, that target and
+    no text: the caller asks the rule of the address it ended at, as it does of any other."""
     try:
         r = s.get(url, timeout=TIMEOUT, allow_redirects=True)
+        to = robotsrule.barred_redirect(r)
+        if to:
+            return r.status_code, to, ""
         ct = (r.headers.get("content-type") or "").lower()
         if r.status_code == 200 and "html" in ct and _looks_undecoded(r.text):
             enc = (r.headers.get("content-encoding") or "an unknown coding").strip().lower()
@@ -222,6 +236,10 @@ def _get(s, url: str) -> tuple[int, str, str]:
 def _head(s, url: str) -> dict:
     try:
         r = s.head(url, timeout=TIMEOUT, allow_redirects=True)
+        to = robotsrule.barred_redirect(r)
+        if to:
+            return {"status": r.status_code, "bytes": None, "content_type": None, "last_modified": None,
+                    "redirects_to": to, "disallowed_by_robots": True}
         n = r.headers.get("Content-Length")
         return {"status": r.status_code, "bytes": int(n) if n and n.isdigit() else None,
                 "content_type": (r.headers.get("content-type") or "").split(";")[0] or None,
@@ -250,7 +268,7 @@ DOC_TYPES = ("application/pdf", "application/msword", "application/rtf", "text/r
              "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
 
-def _served_document(s, url: str, pause: float) -> str | None:
+def _served_document(s, url: str, pause: float, robots=None) -> str | None:
     """The content type, when the server says this URL is a document.
 
     A THIRD KIND OF INVISIBLE RULEBOOK. Requiring .pdf in the URL dropped Drive
@@ -270,25 +288,72 @@ def _served_document(s, url: str, pause: float) -> str | None:
     stored because it IS the document's address and provenance needs one.
 
     Only called for a link that has already passed the label filters, so a site
-    costs a handful of HEAD requests, each after the same pause as a GET.
+    costs a handful of HEAD requests, each after the same pause as a GET. Where
+    the host's robots.txt does not allow the address, it is not asked (None).
     """
-    time.sleep(pause)
+    if robots is not None and not robots.allows(url):
+        return None
+    time.sleep(robots.wait(url, pause) if robots is not None else pause)
     h = _head(s, url)
     ct = (h.get("content_type") or "").lower()
     return ct if any(ct.startswith(t) for t in DOC_TYPES) else None
 
 
-def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
-    """Candidate rule documents on one district's site, with where each was found."""
+# The names a robots.txt group may address this crawler by: the one it gives, and the library it is made of
+# (robotsrule.py says why both). fetch_district_permit_registers.py looks at the same sites the same way.
+ROBOT_NAMES = (UA, "python-requests")
+
+
+def _robots_txt(s, origin: str) -> tuple[int, str]:
+    """(status, text) of an origin's robots.txt, asked once; status 0 where no answer came."""
+    try:
+        r = s.get(origin + "/robots.txt", timeout=TIMEOUT, allow_redirects=True)
+        return r.status_code, (r.text if r.status_code == 200 else "")
+    except Exception:                                               # noqa: BLE001
+        return 0, ""
+
+
+class Robots(robotsrule.Robots):
+    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names."""
+
+    def __init__(self, s):
+        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES)
+
+
+def session_and_rule():
+    """A session under this crawler's name, its redirects held to the rule, and the rule it asks."""
     import requests
     s = requests.Session()
     s.headers["User-Agent"] = UA
+    rb = Robots(s)
+    robotsrule.guard(s, rb, time.sleep)
+    return s, rb
+
+
+def _declined(rb, url: str, status) -> dict:
+    """The record of a site whose robots.txt does not let its pages be read: not reachable, with the rule's reason, and
+    refused_by_robots where that is the site's word rather than this crawl failing to reach it."""
+    rec = {"reachable": False, "reason": rb.why_not(url), "status": status, "pages": [], "documents": [], "robots": rb.record()}
+    if rb.reached(url):
+        rec["refused_by_robots"] = True
+    return rec
+
+
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None, robots=None) -> dict:
+    """Candidate rule documents on one district's site, with where each was found. The site's robots.txt is asked
+    first and kept: a page or document it does not allow is not requested."""
+    s, rb = (session, robots) if session is not None and robots is not None else session_and_rule()
+    if not rb.allows(site):
+        return _declined(rb, site, None)
     status, final, text = _get(s, site)
+    if final != site and not rb.allows(final):
+        return _declined(rb, final, status)
     if text.startswith("__error__"):
-        return {"reachable": False, "reason": text[len("__error__"):], "status": status, "pages": [], "documents": []}
+        return {"reachable": False, "reason": text[len("__error__"):], "status": status, "pages": [], "documents": [],
+                "robots": rb.record()}
     if status != 200 or not text:
         return {"reachable": False, "reason": f"the site answered HTTP {status} without a readable page",
-                "status": status, "pages": [], "documents": []}
+                "status": status, "pages": [], "documents": [], "robots": rb.record()}
 
     pages = [{"url": final, "status": status, "role": "home"}]
     seen_pages, docs, seen_docs = {final}, [], set()
@@ -312,7 +377,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
             # anchor to drive.google.com/file/d/…/view, and the district read as
             # publishing nothing. The embed branch below already resolved Drive
             # links; a link is the same document reached the same public way.
-            served = None
+            served, barred = None, False
             drive = _drive_download(url)
             if drive:
                 url = drive
@@ -320,19 +385,32 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
                 # No extension and not Drive: ask the server rather than assume.
                 # A navigation link answers text/html and is dropped here, which
                 # is the cost of finding the ones that answer application/pdf.
-                served = _served_document(s, url, pause)
-                if not served:
-                    continue
+                # Where the host's robots.txt does not let this crawler ask, a
+                # link that names itself rules is kept on its label alone, as
+                # not asked, so the record shows a rulebook a person may read;
+                # any other is dropped unasked.
+                if not rb.allows(url):
+                    if not (STRONG.search(label) or STRONG.search(url)):
+                        continue
+                    barred = True
+                else:
+                    served = _served_document(s, url, pause, rb)
+                    if not served:
+                        continue
             if url in seen_docs:
                 continue
             seen_docs.add(url)
             docs.append({"url": url, "link_text": label or None, "found_on": page_url,
                          # How this URL earned its place. An extension is the
                          # page's claim; a content type is the server's.
-                         "admitted_by": ("the file extension in the URL" if not served else
+                         "admitted_by": ("its label alone: the host's robots.txt does not let this crawler ask "
+                                         "what the URL serves" if barred else
+                                         "the file extension in the URL" if not served else
                                          f"the server answering {served} for a URL with no extension"),
                          "served_content_type": served,
                          "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+            if barred:
+                docs[-1]["disallowed_by_robots"] = True
         for url, label in _embeds(page_text, page_url):
             if url in seen_docs or not (DOC_EXT.search(url) or DRIVE_DL.search(url)):
                 continue
@@ -366,17 +444,26 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
         seen_todo.add(url)
         todo.append(url)
     for u in todo[: max_pages - 1]:
-        time.sleep(pause)
+        if not rb.allows(u):
+            pages.append({"url": u, "status": None, "role": "rules-page", "disallowed_by_robots": True})
+            continue
+        time.sleep(rb.wait(u, pause))
         st2, fin2, t2 = _get(s, u)
+        if fin2 != u and not rb.allows(fin2):
+            pages.append({"url": fin2, "status": None, "role": "rules-page", "disallowed_by_robots": True})
+            continue
         pages.append({"url": fin2, "status": st2, "role": "rules-page"})
         if t2 and not t2.startswith("__error__"):
             seen_pages.add(fin2)
             harvest(fin2, t2)
     for d in docs:
-        time.sleep(pause)
+        if d.get("disallowed_by_robots") or not rb.allows(d["url"]):
+            d["disallowed_by_robots"] = True                       # named on a page that may be read; not asked itself
+            continue
+        time.sleep(rb.wait(d["url"], pause))
         d.update(_head(s, d["url"]))
     docs.sort(key=lambda d: (not d["names_itself_rules"], -(d.get("bytes") or 0)))
-    return {"reachable": True, "status": status, "pages": pages, "documents": docs}
+    return {"reachable": True, "status": status, "pages": pages, "documents": docs, "robots": rb.record()}
 
 
 def recrawl_needed(rec: dict | None) -> bool:
@@ -487,7 +574,10 @@ def _write(held: dict, out_path: str) -> dict:
                                     "publishes no rules; a district that posts its rules behind a search form, "
                                     "a viewer or a login is counted here"),
         "access": ("a site that refuses is recorded with its status and left alone. No challenge is solved, no "
-                   "login is attempted, no refusal is retried past."),
+                   "login is attempted, no refusal is retried past. From 2026-11-12 each site's robots.txt is asked "
+                   "for first and kept: a page or document it does not allow is not requested, nor a redirect into "
+                   "one followed; the crawls before that day asked no site."),
+        "refused_by_robots": sorted(k for k, v in held.items() if v.get("refused_by_robots")),
         "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "
                                     "label. That is a lead, not a verified rule source: the file may be an old "
                                     "vintage, a summary, or a management plan rather than the adopted rules. "

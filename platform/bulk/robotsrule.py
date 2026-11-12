@@ -35,9 +35,18 @@ only where every name may read it, and the longest Crawl-delay any of them is gi
 This module opens no connection. The crawler hands it the function that fetches a robots.txt, through its own session
 and under its own name, so the file is asked for the way the pages will be.
 
+REDIRECTS. Python's requests follows a redirect before the crawler sees the answer, so the rule asked of the address a
+crawler starts from would say nothing of the one it ends at. guard(session, rb) holds a session's redirects to the
+rule: a redirect to an address the rule does not allow is not followed, the answer that redirects is the one returned,
+and barred_redirect(answer) names the address, which was never requested. A redirect the rule allows waits the target
+host's Crawl-delay first. A robots.txt's own redirects are followed as they come, as the standard says a crawler should
+follow them, since no rule can be asked while the file that holds it is being fetched.
+
 HISTORY. The fee-document locator was the first to ask (2026-11-11, fetch_district_fee_docs.py); the looks of September
 2026 asked no site. The rule was moved here on 2026-11-12 so that the other crawlers keep the same one, and the file
-is read by the standard's rules from that day.
+is read by the standard's rules from that day: the scheduled change check (source_check.py) the same day, and the
+crawlers a person runs for district rules, management plans, permit registers and production reports after it, each
+with its sessions' redirects held to the rule.
 """
 from __future__ import annotations
 
@@ -144,11 +153,16 @@ class Robots:
 
     def __init__(self, fetch, names, max_delay: float = MAX_DELAY_S):
         self.fetch, self.names, self.max_delay, self.by = fetch, tuple(names), max_delay, {}
+        self.asking = 0                # while a robots.txt is being fetched, its own redirects are not asked of the rule
 
     def rule(self, url: str) -> dict:
         o = origin(url)
         if o not in self.by:
-            status, text = self.fetch(o)
+            self.asking += 1
+            try:
+                status, text = self.fetch(o)
+            finally:
+                self.asking -= 1
             groups, wait = None, None
             if status == 200:
                 groups = parse(text)
@@ -165,6 +179,8 @@ class Robots:
         return self.by[o]
 
     def allows(self, url: str) -> bool:
+        if target(url) == "/robots.txt":
+            return True                # the file itself may always be asked for, and asking the rule of it asks nothing
         r = self.rule(url)
         if r["says"] == "none published":
             return True
@@ -196,3 +212,45 @@ class Robots:
 
     def record(self) -> dict:
         return {o: {k: r[k] for k in ("status", "says", "crawl_delay")} for o, r in self.by.items()}
+
+
+def guard(session, robots: Robots, sleep=None):
+    """Hold a requests session's redirects to the rule (REDIRECTS above), and give the session back. `sleep`, where
+    given, is called with the target host's Crawl-delay before a redirect is followed."""
+    plain = session.get_redirect_target
+
+    def follow(resp):
+        loc = plain(resp)
+        if not loc or robots.asking:
+            return loc
+        to = _urlp.urljoin(resp.url, loc)
+        if not robots.allows(to):
+            resp.barred_redirect = to
+            return None
+        if sleep is not None and target(to) != "/robots.txt":
+            sleep(robots.wait(to, 0.0))
+        return loc
+
+    session.get_redirect_target = follow
+    return session
+
+
+def for_session(session, names, timeout: float = 60.0, sleep=None, max_delay: float = MAX_DELAY_S) -> Robots:
+    """The rule asked through a requests session: each robots.txt by the session's own GET, under the name the session
+    gives, with the session's redirects held to the rule (guard). The session does the asking; this module still opens
+    no connection. A robots.txt that does not answer is status 0."""
+    def fetch(o: str) -> tuple[int, str]:
+        try:
+            r = session.get(o + "/robots.txt", timeout=timeout, allow_redirects=True)
+            return r.status_code, (r.text if r.status_code == 200 else "")
+        except Exception:                                          # noqa: BLE001
+            return 0, ""
+
+    rb = Robots(fetch, names, max_delay)
+    guard(session, rb, sleep)
+    return rb
+
+
+def barred_redirect(resp) -> str | None:
+    """The address an answer redirected to and a guarded session did not follow, the rule not allowing it; else None."""
+    return getattr(resp, "barred_redirect", None)

@@ -4216,6 +4216,14 @@ record cites by hash is on `main`.
   passed every step from 14:15 to 14:21 UTC. #130 merged with a merge commit, `0f2901bd`, at 14:24 UTC, and the
   session's branch went on from it. The push that merged it ran the full job, run 3403 (id 43236881340), which passed
   every suite and the type check (14:24 to 14:52 UTC), its ETL suite from 14:26 to 14:41 UTC.
+- *2026-11-12, #131:* plugged bores by their own records in the protection-depths store, a dossier's plugs against the
+  usable-water depth, and #130's CI record: `1a5d0a0b` and `409bf743`. `checks.sh` passed in full on `409bf743`, 46
+  minutes, its runner-parity stage running the one source the changes reach against its live server: earthquakes in
+  201 seconds, passing. A first run of the land had been stopped by the session's limit on a background command,
+  before it committed, and was run again in full. Its smoke job, tests run 3404 (id 43263533183), passed every step
+  from 16:53 to 17:02 UTC. #131 merged with a merge commit, `e2b0a962`, at 17:03 UTC, and the session's branch went on
+  from it. The push that merged it ran the full job, run 3405 (id 43265307309), which passed every suite and the type
+  check (17:03 to 17:30 UTC), its ETL suite from 17:05 to 17:20 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7771,3 +7779,38 @@ production index's own reader (`wellbore_links`), a second pass over the file of
   line counts only them. On the store as built it holds the counts to the bores read and to those placed, and every
   bore the table keeps in Martin County (4,548) to the wells store, which marks each one plugged. The made-up roots of
   the first plugs block carry the plug flag now, and its W-3 with no date plugged takes the date it reached RRC.
+
+## Plugged with state funds, and material left in the hole (2026-11-12)
+
+The W-3 says two more things a buyer near an old well would ask about: whether the state paid to plug it, and whether
+the operator left something in the hole that a drill bit will not pass. The plugs table now keeps both, from segment 14
+in wba091's words, and the plugs clause and a dossier say them.
+
+- **What is read.** WB-PLUG-MATERIAL-LEFT (177): "OPERATOR INDICATES WHETHER OR NOT ANY NON-DRILLABLE MATERIAL WAS LEFT
+  IN HOLE. FORMAT IS 'Y' = YES 'N' = NO". WB-STATE-FUNDED-PLUG-NUMBER (220-226): "THIS 7 DIGIT NUMBER IS ASSIGNED TO
+  EACH LEASE THAT IS PLUGGED WITH STATE FUNDS." The number is read only for whether one is given, and is never kept.
+- **What is kept.** `protection-depths-5`: where either holds, a fifth element of the bore's record, 1 where its latest
+  W-3 gives a state-funded plugging number and 2 where it marks material left. Of the 430,976 placed plugged bores,
+  30,629 give a number and 31,518 mark material left, 1,664 both. The numbers fall almost all after 1999: 13,284 on
+  W-3s dated in the 2000s, 9,315 in the 2010s and 7,875 in the 2020s, and 155 before 2000. The store was rebuilt from
+  the same file with the surface holes it held, and everything else in it is as it was; it is 20.2 MB.
+- **What the line says.** Of the bores the clause counts, how many were plugged with state funds and how many report
+  material left. At Orla: "4 of these 63 were plugged with state funds (a state-funded plugging number on each W-3); 4
+  of these 63 report non-drillable material left in the hole". Four golden rows gain the part: at Orla, at Stanton (11
+  of 70 with material left), at Sandy Land (28 of 247) and at the Midland Basin parcel (4 of 74). The reader written
+  apart from the builder read positions 177 and 220-226 on each bore's latest W-3 itself and agrees at all eight
+  parcels; its counts are held in the fixture as checked by hand (5 facts).
+- **The dossier.** Section 8 names the entity's bores plugged with state funds and those whose W-3 marks material left,
+  with their dates plugged (`oil-dossier.md`).
+- **What it is not.** A state-funded plugging number says the state paid to plug the lease's wells. It does not say who
+  was liable, what the plugging cost or whether the cost was recovered. Material left is the operator's own mark, and
+  the file does not say what was left.
+- **Open.** The W-3's own usable-water zones (WB-PLUG-UWQP, 137-176: four tops, then four bottoms, "THE DEPTH OF THE TOP
+  OF USABLE WATER ZONE" and "THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE") are given on 30,585 of the latest W-3s kept,
+  17,302 of them with no maximum depth of usable water. Where a W-3 gives both, the deepest zone's bottom is that depth
+  at 4,852 of 13,283, lies above it at 6,469 and below it at 1,962, so a zone is not read in its place. Not read
+  either: whether a cementing report (W-15) was filed with the W-3, and the flag of an exception to "SWR 13A".
+- **Checked.** The ETL suite gives the builder six made-up W-3s: a number, material left, both, a number of zeros, no
+  depth, and a number alone 8 mi off. It holds the flags kept, no number kept, the line's counts and words for many and
+  for one, the dossier's two sentences, and on the store as built the counts and the dossiers of the first 150 leases
+  and gas wells with a state-funded bore, each naming exactly its flagged bores.

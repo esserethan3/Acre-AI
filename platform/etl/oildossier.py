@@ -1036,6 +1036,37 @@ def _plugs_water(wells: list[dict]) -> dict | None:
                _d(W_STORE, PD_STORE), detail)
 
 
+def _plugs_flags(wells: list[dict]) -> list[dict]:
+    """The two W-3 flags the protection-depths store keeps for the entity's plugged bores (protectiondepths.plug_records,
+    any usable-water depth or none): the bores plugged with state funds and the bores whose W-3 reports non-drillable
+    material left in the hole, a statement for each that has one, its bores listed with their dates plugged."""
+    pd = protectiondepths
+    got = pd.plug_records([r["api"] for r in wells])
+    order = [r["api"] for r in wells if r["api"] in got]
+    flag = {a: (got[a][1][4] if len(got[a][1]) > 4 else 0) for a in order}
+
+    def listed(apis: list) -> str:
+        return ("; ".join(f"API {_api(a)}" + (f": plugged {got[a][1][0]}" if got[a][1][0] else "") for a in apis[:LISTED])
+                + (f"; and {len(apis) - LISTED:,} more" if len(apis) > LISTED else ""))
+    out: list[dict] = []
+    sf = [a for a in order if flag[a] & pd.STATE_FUNDED]
+    if sf:
+        one = len(sf) == 1
+        out.append(_st(f"{_s(len(sf), 'of its well bores was', 'of its well bores were')} plugged with state funds: "
+                       f"{'its latest W-3' if one else 'the latest W-3 of each'} in RRC's Full Wellbore file gives a "
+                       "state-funded plugging number, which RRC's guide to the file says \"IS ASSIGNED TO EACH LEASE THAT IS PLUGGED "
+                       f"WITH STATE FUNDS\" ({listed(sf)}). What follows from that for this lease is not in the records "
+                       "read here.", "reported", _d(W_STORE, PD_STORE), {"apis": sf}))
+    ml = [a for a in order if flag[a] & pd.MATERIAL_LEFT]
+    if ml:
+        one = len(ml) == 1
+        out.append(_st(f"The latest W-3{'' if one else 's'} of {_s(len(ml), 'of its well bores', 'of its well bores')} "
+                       f"report{'s' if one else ''} non-drillable material left in the hole ({listed(ml)}). RRC's guide "
+                       "gives the field as \"OPERATOR INDICATES WHETHER OR NOT ANY NON-DRILLABLE MATERIAL WAS LEFT IN "
+                       "HOLE\"; what was left is not in the file.", "reported", _d(W_STORE, PD_STORE), {"apis": ml}))
+    return out
+
+
 def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
     own, own_unknown = _own_permits(wells)
     out = own + list(issues.get("statements") or [])
@@ -1052,6 +1083,10 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     water = _plugs_water(wells)
     if water:
         out.insert(1 if plugged else 0, water)
+    flagged = _plugs_flags(wells)
+    if flagged:
+        at = (1 if plugged else 0) + (1 if water else 0)
+        out[at:at] = flagged
     if shut:
         out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "
                           "Full Wellbore file (" + ", ".join(f"API {_api(a)}: {m}" for a, m in shut[:4])

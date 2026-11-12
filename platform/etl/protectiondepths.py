@@ -18,14 +18,18 @@ carry a protection depth, and where it lies against the shoe. Across Texas, of t
 both, the depth lies within the 200 ft above the shoe at 64,479 (54.0 percent), below the shoe at 13,767 (11.5) and more
 than 200 ft above it at 41,194 (34.5).
 
-plugs_clause() reads the store's second table (protection-depths-4): each plugged well bore's latest W-3 plugging record
-in the Full Wellbore file, a bore its own records say is gone (marked plugged, a date plugged on file and no filing of
-its after that date: build_oil_production.gone_from, the rule the production index and the wells store use), the depth of usable water it gives ("THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE") and the
-plugs it reports, each a top (measured where given, else calculated) and a bottom. Of the bores within 2 mi whose W-3
-gives the depth within the bore's own total depth, the line counts those reporting a plug across it (a top at or above
-it and a bottom at or below it, in that order), those with a plug whose depth is not given, or given out of order, that
-could lie across it, and those whose plugs lie above and below it with none across, all above it or all below it; it
-names the nearest with none across it, and counts apart a depth the W-3 gives below the bore's own total depth.
+plugs_clause() reads the store's second table (protection-depths-4, its flags since protection-depths-5): each plugged
+well bore's latest W-3 plugging record in the Full Wellbore file, a bore its own records say is gone (marked plugged, a
+date plugged on file and no filing of its after that date: build_oil_production.gone_from, the rule the production
+index and the wells store use), the depth of usable water it gives ("THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE")
+and the plugs it reports, each a top (measured where given, else calculated) and a bottom. Of the bores within 2 mi
+whose W-3 gives the depth within the bore's own total depth, the line counts those reporting a plug across it (a top at
+or above it and a bottom at or below it, in that order), those with a plug whose depth is not given, or given out of
+order, that could lie across it, and those whose plugs lie above and below it with none across, all above it or all
+below it; it names the nearest with none across it, and counts apart a depth the W-3 gives below the bore's own total
+depth. Of all those bores it says how many were plugged with state funds, the W-3 giving the number RRC's guide says
+"IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE FUNDS", and how many report non-drillable material left in the
+hole.
 
 WHAT IT IS NOT. A protection depth is what the letter of its date found for that well: not today's determination (a later
 letter can change it, and RRC's Permian Basin Disposal Well Review says a determination can deepen after a well is
@@ -87,6 +91,7 @@ def _load():
 
 # A plugged bore's plugs against the usable-water depth its W-3 gives (classes of _plug_class).
 NO_DEPTH, ACROSS, AROUND, ABOVE, BELOW, MAYBE, DEEPER = 0, 1, 2, 3, 4, 5, 6
+STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags the builder keeps (build_protection_depths._flags)
 
 
 def _plug_class(depth, td, plugs) -> int:
@@ -134,8 +139,9 @@ def _plug_class(depth, td, plugs) -> int:
 @functools.lru_cache(maxsize=1)
 def _plugged():
     """({column: numpy array}, records) of the store's plugged table — api, lat and lon in degrees, the W-3's usable-water
-    depth (0 where it gives none) and the class of the plugs against it, beside each bore's [date, depth, total depth,
-    plugs]; ({}, []) without the table (a store built before protection-depths-3)."""
+    depth (0 where it gives none), the class of the plugs against it and the W-3's flags (0 where it gives none), beside
+    each bore's [date, depth, total depth, plugs, and its flags where either holds]; ({}, []) without the table (a store
+    built before protection-depths-3)."""
     if not os.path.exists(PATH):
         return {}, []
     import numpy as np
@@ -149,7 +155,8 @@ def _plugged():
     cols = {"api": np.asarray(t["api"], dtype=np.int64),
             "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc, "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
             "uw": np.asarray([r[1] or 0 for r in recs], dtype=np.int32),
-            "cls": np.asarray([_plug_class(r[1], r[2], r[3]) for r in recs], dtype=np.int8)}
+            "cls": np.asarray([_plug_class(r[1], r[2], r[3]) for r in recs], dtype=np.int8),
+            "flags": np.asarray([r[4] if len(r) > 4 else 0 for r in recs], dtype=np.int8)}
     return cols, recs
 
 
@@ -274,9 +281,10 @@ def clause(lat, lon) -> str | None:
 
 
 def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
-    """{n, across, around, above, below, maybe, deeper, nearest: {api, mi, date, depth, plugs} or None} over the plugged
-    well bores within the radius whose W-3 gives a usable-water depth, n those whose depth lies within the bore and
-    deeper the others; the nearest is the nearest with no plug across it (around, above or below). None without the
+    """{n, across, around, above, below, maybe, deeper, state_funded, material_left, nearest: {api, mi, date, depth,
+    plugs} or None} over the plugged well bores within the radius whose W-3 gives a usable-water depth, n those whose
+    depth lies within the bore and deeper the others; state_funded and material_left how many of all of them carry each
+    of the W-3's flags; the nearest is the nearest with no plug across it (around, above or below). None without the
     table or a point, or with no such bore."""
     c, recs = _plugged()
     if not c:
@@ -305,6 +313,9 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     out = {"n": int((cls != DEEPER).sum()), "across": int((cls == ACROSS).sum()), "around": int((cls == AROUND).sum()),
            "above": int((cls == ABOVE).sum()), "below": int((cls == BELOW).sum()), "maybe": int((cls == MAYBE).sum()),
            "deeper": int((cls == DEEPER).sum()), "nearest": None}
+    fl = c["flags"][idx]
+    out["state_funded"] = int(((fl & STATE_FUNDED) > 0).sum())
+    out["material_left"] = int(((fl & MATERIAL_LEFT) > 0).sum())
     miss = np.nonzero((cls == AROUND) | (cls == ABOVE) | (cls == BELOW))[0]
     if len(miss):
         i = int(idx[miss[0]])
@@ -383,12 +394,21 @@ def plugs_clause(lat, lon) -> str | None:
         when = f", plugged {nb['date']}," if nb["date"] else ""
         near = (f"; {'it is' if n == 1 else 'the nearest with none across it is'} API {_api(nb['api'])} at "
                 f"{nb['mi']:.1f} mi{when} giving usable water to {_ft(nb['depth'])} and plugs at {_plug_text(nb['plugs'])}")
+    tot = n + d
+    fl = []
+    for k, said_k in (("state_funded", lambda x: f"{'was' if x == 1 else 'were'} plugged with state funds (a state-funded "
+                                                  f"plugging number on {'its' if x == 1 else 'each'} W-3)"),
+                      ("material_left", lambda x: f"report{'s' if x == 1 else ''} non-drillable material left in the hole")):
+        x = s.get(k) or 0
+        if x:
+            fl.append(f"{'it' if tot == 1 else f'{x:,} of these {tot:,}'} {said_k(x)}")
+    flags = ("; " + "; ".join(fl)) if fl else ""
     count = (f"{n:,} plugged well bore{'s' if n != 1 else ''} within {RADIUS_MI:g} mi of the centroid "
              f"carr{'y' if n != 1 else 'ies'}") if n else f"no plugged well bore within {RADIUS_MI:g} mi of the centroid carries"
     return (f"plugs on file: {count} a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read "
             f"{m0.get('retrieved') or 'undated'}) giving the depth of usable water within the bore and the plugs set"
-            f"{said}{near}{deeper} — each its latest W-3, the operator's report of the plugs set and not a test of them, "
-            "its usable-water depth its own, which can differ from a letter's")
+            f"{said}{near}{deeper}{flags} — each its latest W-3, the operator's report of the plugs set and not a test of "
+            "them, its usable-water depth its own, which can differ from a letter's")
 
 
 def casing_clause(t: dict | None) -> str:

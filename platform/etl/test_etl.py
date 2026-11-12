@@ -30955,7 +30955,8 @@ check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": 
 if os.path.exists(_pdwpath0):
     _pdwm, _pdwc = _pdr._load()
     _pdwmk = _pdwm.get("counts") or {}
-    check(_pdwm.get("version") in ("protection-depths-2", "protection-depths-3", "protection-depths-4") and _pdwm.get("position_scale") == 10 ** 8
+    check(_pdwm.get("version") in ("protection-depths-2", "protection-depths-3", "protection-depths-4",
+                                   "protection-depths-5") and _pdwm.get("position_scale") == 10 ** 8
           and _pdwmk.get("placed", 0) + _pdwmk.get("unplaced", 0) == _pdwmk.get("wells_with_an_interval")
           and _pdwmk.get("placed", 0) > 400_000 and len(_pdwc["api"]) == _pdwmk.get("placed")
           and bool((_pdwc["api"][1:] > _pdwc["api"][:-1]).all()) and int(_pdwc["depth"].min()) > 0
@@ -39310,7 +39311,7 @@ check(_pt287["api"] == [99900001, 99900002, 99900003, 99900004, 99900005, 999000
       and _k287["latest_plugging_record_with_no_plugs"] == 1
       and _k287["well_bores_whose_latest_plugging_record_reports_plugs"] == 12
       and _k287["plugged_placed"] == 12 and _k287["plugged_with_a_usable_water_depth"] == 11 and _k287["plugs"] == 18
-      and _b287["meta"]["version"] == "protection-depths-4" and _b287["api"] == [99900001],
+      and _b287["meta"]["version"] == "protection-depths-5" and _b287["api"] == [99900001],
       "  the builder keeps each plugged bore's latest W-3 that reports plugs, by its date plugged: that date, the "
       "usable-water depth and the bore's total depth it gives, and each plug's top (the measured one where given, else "
       "the calculated) and bottom, "
@@ -39378,7 +39379,7 @@ if _pm287:
     import numpy as _np287                                                   # noqa: E402
     _cls287 = _pm287["cls"]
     _dep287 = int((_pm287["uw"] > 0).sum())
-    check(_mm287.get("version") == "protection-depths-4" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
+    check(_mm287.get("version") == "protection-depths-5" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
           and _mk287.get("plugged_placed", 0) + _mk287.get("plugged_unplaced", 0)
           == _mk287.get("well_bores_gone_by_their_own_records_whose_latest_plugging_record_reports_plugs")
           and bool((_pm287["api"][1:] > _pm287["api"][:-1]).all()) and all(r[3] for r in _pr287)
@@ -39512,7 +39513,7 @@ check(_b289["plugged"]["api"] == [99900021, 99900025, 99900026]
       and _k289["latest_plugging_record_before_a_filing_of_its"] == 1
       and _k289["latest_plugging_record_with_no_date_plugged"] == 1
       and _k289["plugged_placed"] == 3 and _k289["plugged_unplaced"] == 0
-      and _b289["meta"]["version"] == "protection-depths-4" and "gone_from" in _b289["meta"]["plugged_layout"],
+      and _b289["meta"]["version"] == "protection-depths-5" and "gone_from" in _b289["meta"]["plugged_layout"],
       "  the table keeps a bore marked plugged with no filing of its after its latest date plugged, in the month as well; "
       "one with no plugged mark, one with a filing after its W-3 and one whose W-3 gives no date are counted and left out")
 _o289 = os.path.join(_d289, "protection_depths.json.gz")
@@ -39553,6 +39554,112 @@ if _pm289 and _mk289.get("well_bores_gone_by_their_own_records_whose_latest_plug
           f"plugged mark and {_mk289.get('latest_plugging_record_before_a_filing_of_its', 0):,} with a filing after it "
           f"left out; of the {len(_m289):,} it keeps in Martin County, the wells store marks every one plugged "
           f"(not: {_un289[:4]})")
+release_stores()
+# ---------------------------------------------------------------- the W-3's state-funded plugging and material left (2026-11-12)
+print("\nprotection depths: two of the W-3's flags, a state-funded plugging number and non-drillable material left")
+import oildossier as _odo290                                                # noqa: E402
+
+
+def _w3f290(filed, plugged, uw, td, left, number):
+    """A W-3 (14) as _w3_287 lays it out, with WB-PLUG-MATERIAL-LEFT at 177 and WB-STATE-FUNDED-PLUG-NUMBER at 220."""
+    return _p287("14", {3: filed, 11: plugged, 19: f"{td:05d}", 24: "ACME CEMENTERS OF TEXAS", 132: f"{uw:05d}",
+                        177: left, 178: "O0812345WELL01", 220: number})
+
+
+# A: a state-funded plugging number. B: non-drillable material left. C: both. D: a number of zeros and 'N': neither.
+# E: no usable-water depth and neither. F: a state-funded number, alone 8 mi south. No number is ever kept.
+_r290 = [
+    _p287("01", {3: "99900031", 91: "Y"}), _w3f290("20050310", "20050301", 700, 9000, "N", "0899991"), _plug287(600, 700, 0),
+    _p287("01", {3: "99900032", 91: "Y"}), _w3f290("20060310", "20060301", 700, 9000, "Y", "       "), _plug287(1, 10, 0),
+    _p287("01", {3: "99900033", 91: "Y"}), _w3f290("20070310", "20070301", 700, 9000, "Y", "0899992"), _plug287(600, 700, 0),
+    _p287("01", {3: "99900034", 91: "Y"}), _w3f290("20080310", "20080301", 700, 9000, "N", "0000000"), _plug287(600, 700, 0),
+    _p287("01", {3: "99900035", 91: "Y"}), _w3f290("20090310", "20090301", 0, 9000, "N", "       "), _plug287(600, 700, 0),
+    _p287("01", {3: "99900036", 91: "Y"}), _w3f290("20100310", "20100301", 700, 9000, "N", "0899993"), _plug287(600, 700, 0),
+]
+_d290 = _pdtf.mkdtemp()
+_f290 = os.path.join(_d290, "dbf900.txt")
+with open(_f290, "w", encoding="latin-1") as fh:
+    fh.write("\n".join(r.rstrip() for r in _r290) + "\n")
+_at290 = {"99900031": (31.8214, -103.9300), "99900032": (31.8224, -103.9300), "99900033": (31.8234, -103.9300),
+          "99900034": (31.8244, -103.9300), "99900035": (31.8254, -103.9300), "99900036": (31.7000, -103.9300)}
+_c290 = (_bpd.CASING, _bpd.WELLBORES)
+_bpd.CASING, _bpd.WELLBORES = _cas287, _wb287
+try:
+    _b290 = _bpd.build(_f290, "2026-11-02", surface_holes=(_at290, {"url": "layer 9 (a fixture)", "features": 6, "wells": 6}))
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _c290
+_rec290 = dict(zip(_b290["plugged"]["api"], _b290["plugged"]["record"]))
+_k290 = _b290["meta"]["counts"]
+_js290 = json.dumps(_b290)
+check(_rec290[99900031] == ["2005-03-01", 700, 9000, [[600, 700]], 1] and _rec290[99900032] == ["2006-03-01", 700, 9000, [[1, 10]], 2]
+      and _rec290[99900033][4] == 3 and len(_rec290[99900034]) == 4 and len(_rec290[99900035]) == 4
+      and _rec290[99900036][4] == 1 and _k290["plugged_state_funded"] == 3 and _k290["plugged_material_left"] == 2
+      and _b290["meta"]["version"] == "protection-depths-5" and "STATE-FUNDED" in _b290["meta"]["plugged_layout"]
+      and not any(x in _js290 for x in ("0899991", "0899992", "0899993", "O0812345", "WELL01", "ACME")),
+      "  the builder keeps, where either holds, a W-3's state-funded plugging number as a flag and its mark of non-drillable "
+      "material left in the hole, a number of zeros as none; no number is kept, nor the lease key or the cementing company")
+_o290 = os.path.join(_d290, "protection_depths.json.gz")
+with _pdgz.open(_o290, "wt", encoding="utf-8") as fh:
+    json.dump(_b290, fh)
+_p0_290 = _pdr.PATH
+_pdr.PATH = _o290
+_pdr.reload()
+try:
+    _s290 = _pdr.plugs_summary(31.82, -103.93)
+    _cl290 = _pdr.plugs_clause(31.82, -103.93) or ""
+    _one290 = _pdr.plugs_clause(31.70, -103.93) or ""
+    _fl290 = _odo290._plugs_flags([{"api": f"999000{n}"} for n in range(31, 37)])
+    _fl1_290 = _odo290._plugs_flags([{"api": "99900036"}, {"api": "99900034"}])
+    _none290 = _odo290._plugs_flags([{"api": "99900034"}, {"api": "99900035"}, {"api": "99900099"}])
+finally:
+    _pdr.PATH = _p0_290
+    _pdr.reload()
+check(_s290 is not None and (_s290["n"], _s290["state_funded"], _s290["material_left"]) == (4, 2, 2)
+      and "plugs set; of them 3 report a plug across that depth; at 1 every plug lies above it; the nearest with none "
+          "across it is API 42-999-00032 at " in _cl290
+      and "; 2 of these 4 were plugged with state funds (a state-funded plugging number on each W-3); 2 of these 4 report "
+          "non-drillable material left in the hole — each its latest W-3" in _cl290
+      and "; it reports a plug across that depth; it was plugged with state funds (a state-funded plugging number on its "
+          "W-3) — each its latest W-3" in _one290,
+      "  the line counts the flags among the bores whose W-3 gives the depth (not the one that gives none), and one bore is "
+      "said as one")
+check(len(_fl290) == 2 and [x["basis"] for x in _fl290] == ["reported", "reported"]
+      and _fl290[0]["says"] == ("3 of its well bores were plugged with state funds: the latest W-3 of each in RRC's Full "
+                                "Wellbore file gives a state-funded plugging number, which RRC's guide to the file says "
+                                "\"IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE FUNDS\" (API 42-999-00031: plugged "
+                                "2005-03-01; API 42-999-00033: plugged 2007-03-01; API 42-999-00036: plugged 2010-03-01). "
+                                "What follows from that for this lease is not in the records read here.")
+      and _fl290[1]["says"] == ("The latest W-3s of 2 of its well bores report non-drillable material left in the hole "
+                                "(API 42-999-00032: plugged 2006-03-01; API 42-999-00033: plugged 2007-03-01). RRC's guide "
+                                "gives the field as \"OPERATOR INDICATES WHETHER OR NOT ANY NON-DRILLABLE MATERIAL WAS LEFT "
+                                "IN HOLE\"; what was left is not in the file.")
+      and _fl290[0]["detail"] == {"apis": ["99900031", "99900033", "99900036"]}
+      and len(_fl1_290) == 1 and _fl1_290[0]["says"].startswith("1 of its well bores was plugged with state funds: its latest "
+                                                                "W-3 in RRC's Full Wellbore file gives")
+      and _none290 == [],
+      "  a dossier names its bores plugged with state funds and those whose W-3 marks material left, with their dates "
+      "plugged, any usable-water depth or none; a bore with neither, or not in the store, is not named")
+# The store as built: its counts are the table's own flags, and every dossier names exactly its flagged bores.
+_pm290, _pr290 = _pdr._plugged()
+_mk290 = _pdr.meta().get("counts") or {}
+if _pm290 and _mk290.get("plugged_state_funded") is not None:
+    _fg290 = _pm290["flags"]
+    _sf290 = [f"{int(a):08d}" for a in _pm290["api"][(_fg290 & _pdr.STATE_FUNDED) > 0][:300]]
+    _bad290 = []
+    for _k290e, _ws290 in sorted(_opr.entities_of(_sf290).items())[:150]:
+        _all290 = [{"api": a} for a in (_opr.entity(_k290e) or {}).get("wells") or []]
+        _got290 = _pdr.plug_records([w["api"] for w in _all290])
+        _want290 = [w["api"] for w in _all290 if w["api"] in _got290 and len(_got290[w["api"]][1]) > 4
+                    and _got290[w["api"]][1][4] & _pdr.STATE_FUNDED]
+        _st290 = [x for x in _odo290._plugs_flags(_all290) if "state funds" in x["says"]]
+        if not _st290 or _st290[0]["detail"]["apis"] != _want290:
+            _bad290.append(_k290e)
+    check(_mk290["plugged_state_funded"] == int(((_fg290 & _pdr.STATE_FUNDED) > 0).sum()) > 20_000
+          and _mk290["plugged_material_left"] == int(((_fg290 & _pdr.MATERIAL_LEFT) > 0).sum()) > 20_000
+          and _mk290["plugged_state_funded"] <= _mk290["plugged_placed"] and not _bad290,
+          f"on the store as built: {_mk290['plugged_state_funded']:,} of the {_mk290['plugged_placed']:,} placed plugged "
+          f"bores give a state-funded plugging number and {_mk290['plugged_material_left']:,} mark material left in the "
+          f"hole; the dossiers of the first leases and gas wells with one name exactly their flagged bores ({_bad290[:4]})")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

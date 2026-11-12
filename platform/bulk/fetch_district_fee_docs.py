@@ -50,9 +50,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import urllib.parse as _urlp  # noqa: E402
-import urllib.robotparser as _robotparser  # noqa: E402
-
+import robotsrule  # noqa: E402
 from build_district_rule_docs import (  # noqa: E402
     PAUSE_S, TIMEOUT, UA, _abs, _embeds, _get, _head, _links, _same_site,
 )
@@ -134,16 +132,13 @@ def _rank(url: str, label: str) -> int:
     return 2
 
 
-# The names a robots.txt group may address this crawler by: the one it gives, and the library it is made of. Python's
-# parser matches a group against the part of a client's name before its first "/", so a name that begins "Mozilla/5.0"
-# would be held to the "*" group alone, and a site that bars python-requests by name would be read anyway.
+# The names a robots.txt group may address this crawler by: the one it gives, and the library it is made of
+# (robotsrule.py says why both). The rule itself is robotsrule.Robots, which the other crawlers keep too: it was written
+# here on 2026-11-11 and moved there on 2026-11-12, where a file is read as RFC 9309 sets out rather than by Python's
+# own parser.
 ROBOT_NAMES = (UA, "python-requests")
-MAX_DELAY_S = 60.0                 # a Crawl-delay is kept up to this; a site asking for longer is left for a person
-
-
-def _origin(url: str) -> str:
-    u = _urlp.urlparse(url)
-    return f"{u.scheme}://{u.netloc}".lower()
+MAX_DELAY_S = robotsrule.MAX_DELAY_S
+_origin = robotsrule.origin
 
 
 def _robots_txt(s, origin: str) -> tuple[int, str]:
@@ -155,70 +150,15 @@ def _robots_txt(s, origin: str) -> tuple[int, str]:
         return 0, ""
 
 
-class Robots:
-    """What each origin's robots.txt lets this crawler read, asked once an origin and before any page of it.
+class Robots(robotsrule.Robots):
+    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names.
 
-    The looks of September 2026 asked no site this. A rule that is published is followed: a page it disallows is not
-    requested, and its Crawl-delay is kept between requests. No file (404 and the like) is no rule. Where the rule
-    cannot be known, nothing of that origin is read at this look, and which kind of unknown it is stays on the record:
-    a refusal of the file itself (401, 403, 407) is the site declining, and is not tried another way; a rate limit, a
-    server error or no answer at all is this look failing to reach the site, which a later look may not."""
+    The looks of September 2026 asked no site this. What the rule is, and why a refusal and a failure to reach a site
+    are filed apart, is in robotsrule.py."""
 
     def __init__(self, s):
-        self.s, self.by = s, {}
-
-    def rule(self, url: str) -> dict:
-        o = _origin(url)
-        if o not in self.by:
-            status, text = _robots_txt(self.s, o)
-            parser, delay = None, None
-            if status == 200:
-                parser = _robotparser.RobotFileParser()
-                parser.parse(text.splitlines())
-                says = "read"
-                for name in ROBOT_NAMES:
-                    try:
-                        d = parser.crawl_delay(name)
-                        delay = max(delay or 0.0, float(d)) if d else delay
-                    except (TypeError, ValueError):
-                        pass
-            elif status in (401, 403, 407):
-                says = "refused"
-            elif status in (0, 429) or status >= 500:
-                says = "not reached"
-            else:
-                says = "none published"
-            self.by[o] = {"status": status, "says": says, "parser": parser, "crawl_delay": delay}
-        return self.by[o]
-
-    def allows(self, url: str) -> bool:
-        r = self.rule(url)
-        if r["says"] == "none published":
-            return True
-        if r["says"] in ("refused", "not reached") or (r["crawl_delay"] or 0) > MAX_DELAY_S:
-            return False
-        return all(r["parser"].can_fetch(name, url) for name in ROBOT_NAMES)
-
-    def wait(self, url: str, pause: float) -> float:
-        return max(pause, self.rule(url)["crawl_delay"] or 0.0)
-
-    def why_not(self, url: str) -> str:
-        r = self.rule(url)
-        if r["says"] == "refused":
-            return f"the site refused its robots.txt (HTTP {r['status']}), so nothing of the site was read at this look"
-        if r["says"] == "not reached":
-            return (f"the site's robots.txt answered HTTP {r['status']}" if r["status"] else "the site's robots.txt could not be reached") \
-                + ", so nothing of the site was read at this look"
-        if (r["crawl_delay"] or 0) > MAX_DELAY_S:
-            return f"the site's robots.txt asks crawlers to wait {r['crawl_delay']:g} seconds between requests, longer than this look waits"
-        return "the site's robots.txt disallows this page to crawlers"
-
-    def finding(self, url: str) -> str:
-        """What a page this does not allow is filed under: unreachable is this look's failure, refused is the site's word."""
-        return "SITE_UNREACHABLE" if self.rule(url)["says"] == "not reached" else "SITE_REFUSED"
-
-    def record(self) -> dict:
-        return {o: {k: r[k] for k in ("status", "says", "crawl_delay")} for o, r in self.by.items()}
+        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES, MAX_DELAY_S)
+        self.s = s
 
 
 FIRST_PAGES = 3                    # of the pages a document was found on before, how many are read ahead of the crawl

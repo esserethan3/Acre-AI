@@ -37,7 +37,7 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("None or nan", re.compile(r"(?<!“)\bNone\b(?!”)|\bnan\b|\binf\b|\bNaN\b")),
     ("empty value", re.compile(r"\(\s*\)|:\s*[;,)]|,\s*,|;\s*;|\s+,|\s+;|\s+\.$")),
     ("unfilled format", re.compile(r"\{[A-Za-z_][^}]*\}|%[sd]\b")),
-    ("one with a plural", re.compile(r"(?<![\d.,])\b1 (?:(?!(?:of|in|per|to|and|or|a|an|the) )[a-z-]+ )?(?:wells|permits|jobs|cases|sites|projects|applications|reports|"
+    ("one with a plural", re.compile(r"(?<![\d.,])\b1 (?:(?!(?:of|in|per|to|and|or|a|an|the) )[a-z-]+ )?(?:wells|permits|jobs|cases|sites|projects|applications|reports(?! (?:a|an|no|none)\b)|"
                                      r"reporters|spills|events|tests|samples|stations|gauges|counties|plants|systems|"
                                      r"districts|letters|claims|structures|facilities|outfalls|dams|releases|losses|"
                                      r"violations|segments|units|records|policies|tracts|parcels|areas|zones|panels|plans|"
@@ -91,6 +91,10 @@ def self_test() -> bool:
             "2008-09-26, 18.1 years at the read; 2,001 wells; (FEMA's revalidation status: “None”); station 10050 Lake "
             "Meredith Meredith Harbor")
     ok = all(any(n == name for n, _x in lint(text)) for name, text in bad.items()) and not lint(good)
+    # "reports" before a, an, no or none is the verb (2026-11-12): "of them 1 reports a plug across that depth" is said
+    # right; "1 reports filed" is still the noun, and caught.
+    ok = ok and not lint("of them 1 reports a plug across that depth; 1 reports none across it; 1 reports no depth") \
+        and [n for n, _x in lint("1 reports filed")] == ["one with a plural"]
     print("line_lint self-test", "passed" if ok else "FAILED")
     return ok
 

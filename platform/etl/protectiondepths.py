@@ -29,7 +29,9 @@ order, that could lie across it, and those whose plugs lie above and below it wi
 below it; it names the nearest with none across it, and counts apart a depth the W-3 gives below the bore's own total
 depth. Of all those bores it says how many were plugged with state funds, the W-3 giving the number RRC's guide says
 "IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE FUNDS", and how many report non-drillable material left in the
-hole.
+hole. Then it reads the same plugs against the protection depth the store's letters give each plugged bore within 2 mi
+that has one (the WBFRESH table's own, depth_of: its latest dated letter's), whatever depth its W-3 gives or none, by
+the same rule, with the same counts and the nearest with none across the letter's depth.
 
 WHAT IT IS NOT. A protection depth is what the letter of its date found for that well: not today's determination (a later
 letter can change it, and RRC's Permian Basin Disposal Well Review says a determination can deepen after a well is
@@ -95,11 +97,12 @@ STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags the builder keeps (b
 
 
 def _plug_class(depth, td, plugs) -> int:
-    """Where a bore's plugs lie against the usable-water depth its W-3 gives. ACROSS where a plug with both depths in
-    order (its top at or above its bottom) lies across it, top at or above it and bottom at or below it; else MAYBE
-    where a plug with a depth not given, or given out of order, could lie across it; else AROUND where the plugs lie
-    above it and below it, ABOVE or BELOW where they all lie on one side. DEEPER where the depth lies below the bore's
-    own total depth on the same W-3, so that no plug in the bore could reach it; NO_DEPTH without a depth."""
+    """Where a bore's plugs lie against a depth: the usable-water depth its W-3 gives, or the protection depth its letters
+    give. ACROSS where a plug with both depths in order (its top at or above its bottom) lies across it, top at or above
+    it and bottom at or below it; else MAYBE where a plug with a depth not given, or given out of order, could lie across
+    it; else AROUND where the plugs lie above it and below it, ABOVE or BELOW where they all lie on one side. DEEPER
+    where the depth lies below the bore's own total depth on the same W-3, so that no plug in the bore could reach it;
+    NO_DEPTH without a depth."""
     if not depth:
         return NO_DEPTH
     if td and depth > td:
@@ -139,9 +142,10 @@ def _plug_class(depth, td, plugs) -> int:
 @functools.lru_cache(maxsize=1)
 def _plugged():
     """({column: numpy array}, records) of the store's plugged table — api, lat and lon in degrees, the W-3's usable-water
-    depth (0 where it gives none), the class of the plugs against it and the W-3's flags (0 where it gives none), beside
-    each bore's [date, depth, total depth, plugs, and its flags where either holds]; ({}, []) without the table (a store
-    built before protection-depths-3)."""
+    depth (0 where it gives none), the class of the plugs against it and the W-3's flags (0 where it gives none), the
+    protection depth the bore's letters give in the store's WBFRESH table (depth_of, 0 where it carries none) and the
+    class of the plugs against that, beside each bore's [date, depth, total depth, plugs, and its flags where either
+    holds]; ({}, []) without the table (a store built before protection-depths-3)."""
     if not os.path.exists(PATH):
         return {}, []
     import numpy as np
@@ -157,6 +161,14 @@ def _plugged():
             "uw": np.asarray([r[1] or 0 for r in recs], dtype=np.int32),
             "cls": np.asarray([_plug_class(r[1], r[2], r[3]) for r in recs], dtype=np.int8),
             "flags": np.asarray([r[4] if len(r) > 4 else 0 for r in recs], dtype=np.int8)}
+    w = _load()[1]
+    letter = np.zeros(len(cols["api"]), dtype=np.int32)
+    if w and len(w["api"]):
+        at = np.clip(np.searchsorted(w["api"], cols["api"]), 0, len(w["api"]) - 1)
+        hit = w["api"][at] == cols["api"]
+        letter[hit] = w["depth"][at[hit]]
+    cols["letter"] = letter
+    cols["lcls"] = np.asarray([_plug_class(int(x), r[2], r[3]) for x, r in zip(letter.tolist(), recs)], dtype=np.int8)
     return cols, recs
 
 
@@ -282,10 +294,12 @@ def clause(lat, lon) -> str | None:
 
 def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     """{n, across, around, above, below, maybe, deeper, state_funded, material_left, nearest: {api, mi, date, depth,
-    plugs} or None} over the plugged well bores within the radius whose W-3 gives a usable-water depth, n those whose
-    depth lies within the bore and deeper the others; state_funded and material_left how many of all of them carry each
-    of the W-3's flags; the nearest is the nearest with no plug across it (around, above or below). None without the
-    table or a point, or with no such bore."""
+    plugs} or None, letters} over the plugged well bores within the radius whose W-3 gives a usable-water depth, n those
+    whose depth lies within the bore and deeper the others; state_funded and material_left how many of all of them carry
+    each of the W-3's flags; the nearest is the nearest with no plug across it (around, above or below). letters is the
+    same counts and nearest, but for the depth, the protection depth the store's letters give, over every plugged bore
+    within the radius that has one, whatever depth its W-3 gives (None where none has). None without the table or a
+    point, or with no bore of either kind."""
     c, recs = _plugged()
     if not c:
         return None
@@ -299,7 +313,8 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     radius_m = radius_mi * MILE_M
     dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
     dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
-    box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon) & (c["uw"] > 0))[0]
+    box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon)
+                     & ((c["uw"] > 0) | (c["letter"] > 0)))[0]
     if not len(box):
         return None
     dist = pointgrid.distances_m(la, lo, c["lat_deg"][box], c["lon_deg"][box])
@@ -309,19 +324,23 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
         return None
     order = np.argsort(dist, kind="stable")
     idx, dist = idx[order], dist[order]
-    cls = c["cls"][idx]
-    out = {"n": int((cls != DEEPER).sum()), "across": int((cls == ACROSS).sum()), "around": int((cls == AROUND).sum()),
-           "above": int((cls == ABOVE).sum()), "below": int((cls == BELOW).sum()), "maybe": int((cls == MAYBE).sum()),
-           "deeper": int((cls == DEEPER).sum()), "nearest": None}
-    fl = c["flags"][idx]
+    def counted(cl, depth_of_bore) -> dict:
+        got = {"n": int(((cl != DEEPER) & (cl != NO_DEPTH)).sum()), "across": int((cl == ACROSS).sum()),
+               "around": int((cl == AROUND).sum()), "above": int((cl == ABOVE).sum()), "below": int((cl == BELOW).sum()),
+               "maybe": int((cl == MAYBE).sum()), "deeper": int((cl == DEEPER).sum()), "nearest": None}
+        miss = np.nonzero((cl == AROUND) | (cl == ABOVE) | (cl == BELOW))[0]
+        if len(miss):
+            i = int(idx[miss[0]])
+            r = recs[i]
+            got["nearest"] = {"api": int(c["api"][i]), "mi": float(dist[miss[0]]) / MILE_M, "date": r[0],
+                              "depth": depth_of_bore(i), "plugs": [list(p) for p in r[3]]}
+        return got
+
+    out = counted(c["cls"][idx], lambda i: recs[i][1])
+    fl = c["flags"][idx][c["uw"][idx] > 0]
     out["state_funded"] = int(((fl & STATE_FUNDED) > 0).sum())
     out["material_left"] = int(((fl & MATERIAL_LEFT) > 0).sum())
-    miss = np.nonzero((cls == AROUND) | (cls == ABOVE) | (cls == BELOW))[0]
-    if len(miss):
-        i = int(idx[miss[0]])
-        r = recs[i]
-        out["nearest"] = {"api": int(c["api"][i]), "mi": float(dist[miss[0]]) / MILE_M, "date": r[0], "depth": r[1],
-                          "plugs": [list(p) for p in r[3]]}
+    out["letters"] = counted(c["lcls"][idx], lambda i: int(c["letter"][i])) if (c["letter"][idx] > 0).any() else None
     return out
 
 
@@ -338,6 +357,23 @@ def plug_records(apis) -> dict:
     a = np.asarray([int(x) for x in want], dtype=np.int64)
     at = np.clip(np.searchsorted(c["api"], a), 0, len(c["api"]) - 1)
     return {f"{int(x):08d}": (int(c["cls"][i]), recs[int(i)]) for x, i in zip(a, at) if int(c["api"][i]) == int(x)}
+
+
+def letter_records(apis) -> dict:
+    """{api8: (class, the protection depth its letters give, [date, depth, total depth, plugs, ...])} for those of the API
+    numbers (eight digits) whose latest W-3 the plugged table holds and that carry a letter in the WBFRESH table, the
+    class being the plugs' against the letters' depth; {} without the table."""
+    c, recs = _plugged()
+    if not c or not len(c["api"]):
+        return {}
+    import numpy as np
+    want = [str(a) for a in apis if str(a).isdigit()]
+    if not want:
+        return {}
+    a = np.asarray([int(x) for x in want], dtype=np.int64)
+    at = np.clip(np.searchsorted(c["api"], a), 0, len(c["api"]) - 1)
+    return {f"{int(x):08d}": (int(c["lcls"][i]), int(c["letter"][i]), recs[int(i)]) for x, i in zip(a, at)
+            if int(c["api"][i]) == int(x) and int(c["letter"][i])}
 
 
 def _and(xs: list) -> str:
@@ -403,11 +439,39 @@ def plugs_clause(lat, lon) -> str | None:
         if x:
             fl.append(f"{'it' if tot == 1 else f'{x:,} of these {tot:,}'} {said_k(x)}")
     flags = ("; " + "; ".join(fl)) if fl else ""
+    lt, L = "", s.get("letters")
+    if L:
+        k, lb = L["n"] + L["deeper"], L["nearest"]
+        at = (f"API {_api(lb['api'])} at {lb['mi']:.1f} mi, its letters' depth {_ft(lb['depth'])} and its plugs at "
+              f"{_plug_text(lb['plugs'])}") if lb else ""
+        head = (f"; RRC's protection letters give {k:,} of the plugged well bores within {RADIUS_MI:g} mi a depth to which "
+                "usable-quality water must be protected, ")
+        if k == 1:                            # one bore, said as one, as the W-3's part says one
+            lt = head + "from its latest dated letter: " + next(say for key, say in (
+                ("across", "it reports a plug across that depth"),
+                ("maybe", "a plug it reports with a depth not given, or given out of order, could lie across that depth"),
+                ("around", "its plugs lie above and below that depth and none across it"),
+                ("above", "every plug it reports lies above that depth"),
+                ("below", "every plug it reports lies below that depth"),
+                ("deeper", "that depth lies below the bore's own total depth on its W-3")) if L[key]) + (
+                f"; it is {at}" if lb else "")
+        else:
+            lp = [f"{L['across']:,} report{'s' if L['across'] == 1 else ''} a plug across it"] if L["across"] else []
+            for key, say in (("around", "the plugs lie above and below it and none across it"),
+                             ("above", "every plug lies above it"), ("below", "every plug lies below it"),
+                             ("maybe", "a plug with a depth not given, or given out of order, could lie across it")):
+                if L[key]:
+                    lp.append(f"at {L[key]:,} {say}")
+            if L["deeper"]:
+                lp.append(f"{L['deeper']:,} {'has' if L['deeper'] == 1 else 'have'} it below the bore's own total depth")
+            if lb:
+                lp.append(f"the nearest with none across it is {at}")
+            lt = head + "each bore's from its latest dated letter: against that depth, " + "; ".join(lp)
     count = (f"{n:,} plugged well bore{'s' if n != 1 else ''} within {RADIUS_MI:g} mi of the centroid "
              f"carr{'y' if n != 1 else 'ies'}") if n else f"no plugged well bore within {RADIUS_MI:g} mi of the centroid carries"
     return (f"plugs on file: {count} a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read "
             f"{m0.get('retrieved') or 'undated'}) giving the depth of usable water within the bore and the plugs set"
-            f"{said}{near}{deeper}{flags} — each its latest W-3, the operator's report of the plugs set and not a test of "
+            f"{said}{near}{deeper}{flags}{lt} — each its latest W-3, the operator's report of the plugs set and not a test of "
             "them, its usable-water depth its own, which can differ from a letter's")
 
 

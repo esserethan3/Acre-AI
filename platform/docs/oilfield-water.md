@@ -7814,3 +7814,56 @@ in wba091's words, and the plugs clause and a dossier say them.
   depth, and a number alone 8 mi off. It holds the flags kept, no number kept, the line's counts and words for many and
   for one, the dossier's two sentences, and on the store as built the counts and the dossiers of the first 150 leases
   and gas wells with a state-funded bore, each naming exactly its flagged bores.
+
+## The plugs against the protection letters' depth too (2026-11-12)
+
+The plugs clause reads each plugged bore's plugs against the depth of usable water its own W-3 gives, the operator's
+figure. RRC's protection letters give many of the same bores another: the depth to which usable-quality water must be
+protected, the one the usable-water row reads first for the wells within 2 mi. Of the 144,739 placed plugged bores that
+carry a letter, 131,841 have a W-3 that gives a depth too: the two agree at 78,192, and the W-3's is deeper at 30,874
+and shallower at 22,775. The other 12,898 have a W-3 that gives no depth, and the clause said nothing of their plugs.
+The clause and the dossier now read each such bore's plugs against its letters' depth as well, by the same rule,
+whatever depth its W-3 gives or none.
+
+- **What is read.** Nothing new, and the store does not change. The letters' depth is the one the reader gives each well
+  (`depth_of`: the deepest bottom of its latest dated letter, else its deepest bottom), and the plugs are its latest
+  W-3's, as the plugged table keeps them.
+- **Across, or not.** Against the letters' depth, 119,828 of the 144,739 report a plug across it; at 14,089 the plugs
+  lie above and below it and none across it, at 1,360 all above and at 777 all below; at 7,578 a plug with a depth not
+  given, or given out of order, could lie across it; and 1,107 have it below the bore's own total depth on the W-3. The
+  two readings part at 8,516 bores with a plug across the W-3's depth and none across the letters' (7,892 of them with
+  plugs above and below it), and at 1,858 the other way. Of the 12,898 whose W-3 gives no depth, 10,316 report a plug
+  across the letters' depth and 1,869 none.
+- **The letters' dates.** At 33 bores the latest letter is dated after the W-3's date plugged, and at 1,684 no letter is
+  dated; both are read as the others are.
+- **What the line says.** The letters' part follows the W-3's part and its flags. At Orla: "RRC's protection letters
+  give 31 of the plugged well bores within 2 mi a depth to which usable-quality water must be protected, each bore's
+  from its latest dated letter: against that depth, 24 report a plug across it; at 7 the plugs lie above and below it
+  and none across it; the nearest with none across it is API 42-389-30420 at 1.0 mi, its letters' depth 650 ft and its
+  plugs at 3,700–3,760, 2,725–2,950, 690–740 and 1–100 ft". By the W-3's own depths there, 4 of 62 have none across. One
+  bore is said as one, and where no plugged bore within 2 mi has a W-3 that gives a depth, the clause gives the letters'
+  part alone.
+- **What moved.** Six golden rows gain the part: Orla, Gardendale (5, each with a plug across), Tilden (3, the same),
+  Stanton (49: 39 across, 1 none across, 9 that could), Sandy Land (64: 51, 3 and 10) and the Midland Basin parcel (40:
+  37, 1 and 2). At Fort Stockton and in the Hill Country no plugged bore within 2 mi carries a letter, and the rows
+  stand. The reader written apart from the builder and the line, now also reading each bore's WBFRESH records from the
+  raw file itself (WB-TWDB-DATE, 6-13, and WB-UQWP-TO, 19-22), agrees at all eight parcels in every count and in the
+  nearest bore; its counts and nearest bores are held in the fixture as checked by hand (16 facts).
+- **The dossier.** Section 8 says, after the W-3's sentence, how many of the entity's plugged bores the letters give a
+  depth and where their plugs lie against it, those with none across it by name (`oil-dossier.md`). Of the 1,941 Martin
+  County leases and gas wells that a plugged bore reports on, 1,658 carry it.
+- **What it is not.** A letter's depth is what the letter of its date found for that well, not today's determination,
+  and a plug across it is what the W-3 reports, not cement found sound. Where the two depths part, neither record says
+  which one the plugging was set to.
+- **Checked.** The ETL suite gives the reader a made-up store of seven plugged bores and their letters: none across the
+  W-3's depth and one across the letter's; one across the W-3's with two dated letters, where the later and shallower
+  stands and every plug lies below it; one with no W-3 depth and two undated letters, where the deeper stands, with a
+  plug across it; a letter below the bore; a bore with no letter; one 8 mi off; and one alone 16 mi north with no W-3
+  depth. It holds the counts against each depth, the line's words with and without the W-3's part and for one bore, the
+  dossier's sentence, and on the store as built each bore's letters' depth the WBFRESH table's own and the sentence of
+  every Martin County lease and gas well that a plugged bore reports on. The first plugs block's bore with a letter now
+  gains the part, said as one.
+- **The line linter.** Its rule for a count of one with a plural took "1 reports a plug across it" for a plural noun: at
+  its 120 random points in the oil counties it flagged six rows, the W-3's part among them, which has said "of them 1
+  reports a plug across that depth" since the plugs clause began. "Reports" before a, an, no or none is now read as the
+  verb, "1 reports filed" is still caught, and the 120 points give no hit.

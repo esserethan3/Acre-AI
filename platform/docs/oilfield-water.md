@@ -4216,6 +4216,14 @@ record cites by hash is on `main`.
   passed every step from 14:15 to 14:21 UTC. #130 merged with a merge commit, `0f2901bd`, at 14:24 UTC, and the
   session's branch went on from it. The push that merged it ran the full job, run 3403 (id 43236881340), which passed
   every suite and the type check (14:24 to 14:52 UTC), its ETL suite from 14:26 to 14:41 UTC.
+- *2026-11-12, #131:* plugged bores by their own records in the protection-depths store, a dossier's plugs against the
+  usable-water depth, and #130's CI record: `1a5d0a0b` and `409bf743`. `checks.sh` passed in full on `409bf743`, 46
+  minutes, its runner-parity stage running the one source the changes reach against its live server: earthquakes in
+  201 seconds, passing. A first run of the land had been stopped by the session's limit on a background command,
+  before it committed, and was run again in full. Its smoke job, tests run 3404 (id 43263533183), passed every step
+  from 16:53 to 17:02 UTC. #131 merged with a merge commit, `e2b0a962`, at 17:03 UTC, and the session's branch went on
+  from it. The push that merged it ran the full job, run 3405 (id 43265307309), which passed every suite and the type
+  check (17:03 to 17:30 UTC), its ETL suite from 17:05 to 17:20 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

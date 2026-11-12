@@ -37276,6 +37276,310 @@ check(len(_gd276) == 1 and _gd276[0]["rules_status"] == "VERIFIED" and len(_gt27
       "the directory of authorities and its table give the District's rules as VERIFIED, with a production limit, from the amended edition")
 del _od276, _gd276, _gt276, _w276, _wc276
 release_stores()
+# ---------------------------------------------------------------- the dossier reads the utility, rail, a counted road, the highway and posted bridges at the wells' point (2026-11-11)
+print("\noil dossier: the utility's territory, rail, the nearest counted road, the nearest state highway and the posted bridges measured at the wells' point from the layers held, and what cannot be measured there said")
+import oildossier as _od268                                                  # noqa: E402
+import pointsite as _ps268                                                   # noqa: E402
+import sitelines as _sl268                                                   # noqa: E402
+import build_highways as _bh268                                              # noqa: E402
+import highway_bulk as _hb268                                                # noqa: E402
+import contextlib as _cl268, io as _io268, math as _m268                     # noqa: E402,E401
+
+
+def _sq268(lon, lat, d, props):
+    return {"type": "Feature", "properties": props,
+            "geometry": {"type": "Polygon", "coordinates": [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]]}}
+
+
+def _pt268(lon, lat, props):
+    return {"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": props}
+
+
+def _layer268(root, rel, feats, retrieved):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump({"type": "FeatureCollection", "features": feats}, fh)
+    with open(os.path.splitext(p)[0] + ".meta.json", "w", encoding="utf-8") as fh:
+        json.dump({"retrieved": retrieved}, fh)
+
+
+# made-up layers: a main line along latitude 32.00, an abandoned line right at the point, a base, two territories, count
+# stations, three highways, a freeway exit and three structures
+_root268 = _ps268.ROOT
+with tempfile.TemporaryDirectory() as _t268:
+    def _line268(lat, net, cls, owner="UP", sub="FIXTURE SUB"):
+        return {"type": "Feature", "properties": {"NET": net, "OWNER": owner, "SUBDIV": sub, "CLASS": cls},
+                "geometry": {"type": "LineString", "coordinates": [[-102.5, lat], [-101.5, lat]]}}
+    _east268 = 39000.0 / (111320.0 * _m268.cos(_m268.radians(34.0)))          # 39 km due east of a point at 34 north: 0.4226 degrees
+    _layer268(_t268, _ps268.RAIL, [_line268(32.00, "M", "main line"), _line268(32.0995, "A", "abandoned", "XX", "GONE"),
+                                   {"type": "Feature", "bbox": [-102.0 + _east268, 33.9, -102.0 + _east268, 34.1],
+                                    "properties": {"NET": "O", "OWNER": "EAST", "SUBDIV": "FAR SUB", "CLASS": "branch line"},
+                                    "geometry": {"type": "LineString", "coordinates": [[-102.0 + _east268, 33.9], [-102.0 + _east268, 34.1]]}}],
+              "2026-09-02")
+    _layer268(_t268, _ps268.MILITARY, [_sq268(-102.0, 33.0, 0.05, {"NAME": "Fixture Army Airfield"})], "2026-09-03")
+    _layer268(_t268, _ps268.ELECTRIC, [_sq268(-102.0, 32.1, 0.5, {"NAME": "Fixture Electric Coop", "TYPE": "cooperative"}),
+                                       _sq268(-102.0, 32.1, 0.3, {"NAME": "Fixture Delivery LLC", "TYPE": "investor owned"})], "2026-09-04")
+    _layer268(_t268, _ps268.TRAFFIC, [
+        _pt268(-102.0, 32.11, {"ROAD": "FM 0000", "YEAR": 2025, "AADT": 500, "AADT5": 400, "AADT10": 90, "AADT19": None}),
+        _pt268(-102.0, 32.20, {"ROAD": "SH 000", "YEAR": 2025, "AADT": 9000, "AADT5": 8000, "AADT10": 7000, "AADT19": 6000}),
+        _pt268(-102.0 + 2900.0 / (111320.0 * _m268.cos(_m268.radians(34.0))), 34.0,
+               {"ROAD": "FM 0001", "YEAR": 2025, "AADT": 700, "AADT5": None, "AADT10": None, "AADT19": None})], "2026-09-05")
+
+    def _hwy268(hsys, hwy, lines):
+        xs = [x for ln in lines for x, _y in ln]
+        ys = [y for ln in lines for _x, y in ln]
+        return {"type": "Feature", "bbox": [min(xs), min(ys), max(xs), max(ys)],
+                "properties": {"HSYS": hsys, "HWY": hwy, "NAME": _hb268.pretty(hwy, hsys), "PIECES": len(lines)},
+                "geometry": {"type": "MultiLineString", "coordinates": lines}}
+    # a state highway 0.05 degrees south of the point and running on for 900 km, an interstate 0.20 south, a US highway
+    # 39 km due east of the point at 34 north
+    _layer268(_t268, _ps268.HIGHWAYS, [
+        _hwy268("SH", "SH0999", [[[-110.0, 32.05], [-106.0, 32.05], [-102.5, 32.05], [-101.5, 32.05]]]),
+        _hwy268("IH", "IH0099", [[[-102.5, 31.90], [-101.5, 31.90]]]),
+        _hwy268("US", "US0998", [[[-102.0 + _east268, 33.9], [-102.0 + _east268, 34.1]]])], "2026-09-06")
+    _layer268(_t268, _ps268.EXITS, [_pt268(-102.0, 31.90, {"OSM_ID": 1, "REF": "99", "NAME": "Fixture Rd"})], "2026-09-07")
+    _layer268(_t268, _ps268.BRIDGES, [
+        _pt268(-102.0, 32.13, {"KIND": "bridge_posted", "NAME": "CR 0 over Fixture Draw", "CARRIES": "CR 0", "STATUS": "posted for load",
+                               "RATING_TONS_US": 12.0, "CLEARANCE_FT": None}),
+        _pt268(-102.0, 32.15, {"KIND": "bridge_posted", "NAME": "CR 1 over Fixture Draw", "CARRIES": "CR 1", "STATUS": "closed",
+                               "RATING_TONS_US": None, "CLEARANCE_FT": None}),
+        _pt268(-102.02, 32.10, {"KIND": "bridge_lowclear", "NAME": "SH 0 over FM 0 O-PASS", "CARRIES": "SH 0", "STATUS": None,
+                                "RATING_TONS_US": 44.0, "CLEARANCE_FT": 14.5})], "2026-09-08")
+    try:
+        _ps268.ROOT = _t268
+        _ps268.reload()
+        _a268, _as268 = _ps268.fields(32.10, -102.0)             # 0.10 degrees of latitude north of the main line
+        _b268, _ = _ps268.fields(33.0, -102.0)                   # inside the base, 110 km from the line
+        _c268, _cs268 = _ps268.fields(32.10, -100.0)             # outside both territories, past every line's end
+        _f268, _ = _ps268.fields(34.0, -102.0)                   # a line, a highway and a station due east: 39 km, 39 km and 2.9 km
+        _near268 = _ps268.highway_segments(_ps268._highways(), 32.10, -102.0, _hb268.FAR_M)
+        os.remove(os.path.join(_t268, _ps268.ELECTRIC))
+        os.remove(os.path.join(_t268, _ps268.HIGHWAYS))
+        _ps268.reload()
+        _d268, _ds268 = _ps268.fields(32.10, -102.0)
+        os.remove(os.path.join(_t268, _ps268.RAIL))
+        os.remove(os.path.join(_t268, _ps268.TRAFFIC))
+        os.remove(os.path.join(_t268, _ps268.BRIDGES))
+        _ps268.reload()
+        _e268, _es268 = _ps268.fields(32.10, -102.0)
+    finally:
+        _ps268.ROOT = _root268
+        _ps268.reload()
+check(abs(_a268["parcel.rail_m"] - 0.10 * 110540.0) < 5.0 and _a268["parcel.rail_class"] == "main line" and _a268["parcel.rail_owner"] == "UP"
+      and _a268["parcel.rail_line"] == "FIXTURE SUB" and _a268["parcel.in_military"] == "NONE",
+      f"at a point the nearest ACTIVE line is measured as the facilities pass measures it: the main line 11 km off, not the "
+      f"abandoned one beside the point ({_a268.get('parcel.rail_m')} m)")
+check(_a268["parcel.electric_utility"] == "Fixture Electric Coop / Fixture Delivery LLC" and _a268["parcel.electric_utility_type"] == "cooperative"
+      and _as268 == {_ps268.RAIL: "2026-09-02", _ps268.MILITARY: "2026-09-03", _ps268.ELECTRIC: "2026-09-04", _ps268.TRAFFIC: "2026-09-05",
+                     _ps268.HIGHWAYS: "2026-09-06", _ps268.EXITS: "2026-09-07", _ps268.BRIDGES: "2026-09-08"},
+      "  both certificated territories are named, the type the first one's, and each of the seven layers comes with the day it was read")
+check("parcel.rail_m" not in _b268 and _b268["parcel.in_military"] == "Fixture Army Airfield" and _b268["parcel.electric_utility"] == "NONE"
+      and (_sl268.LINES["rail"](_b268) or "").startswith("no active rail line within ")
+      and "parcel.rail_m" not in _c268 and _c268["parcel.electric_utility"] == "NONE",
+      "  past the pass's reach no distance is given and the rail line says an absence, not silence; a point inside an "
+      "installation is said to be; and a point under no territory is NONE")
+check("parcel.electric_utility" not in _d268 and _ps268.ELECTRIC not in _ds268 and "parcel.rail_m" in _d268
+      and not any(k.startswith(("parcel.highway", "parcel.interstate", "parcel.interchange")) for k in _d268)
+      and _ps268.HIGHWAYS not in _ds268 and _ps268.EXITS not in _ds268 and _sl268.LINES["highway"](_d268) is None
+      and _e268 == {} and _es268 == {},
+      "  a layer that is not on disk gives no field and is not among the stores: with no highway layer the exits are not "
+      "measured either and the highway line is silent, and with no rail layer nothing is said of an installation")
+check(abs(_a268["parcel.aadt_m"] - 0.01 * 110540.0) < 2.0 and (_a268["parcel.aadt"], _a268["parcel.aadt_year"], _a268["parcel.aadt_road"]) == (500, 2025, "FM 0000")
+      and _a268["parcel.aadt_5yr_pct"] == 25.0 and "parcel.aadt_10yr_pct" not in _a268 and _a268["parcel.aadt_trend_yr"] == 5
+      and _c268["parcel.aadt_checked_m"] == 3000.0 and "parcel.aadt" not in _c268
+      and _sl268.LINES["traffic"](_c268) == "no TxDOT count station within 3 km — traffic unmeasured here"
+      and (_sl268.LINES["traffic"](_a268) or "").startswith("FM 0000 500 vehicles/day (2025) · station 1,105 m away · +25% over 5 yr — TxDOT annual count"),
+      "  the nearest count station within the traffic pass's 3 km gives its road, its count and the changes that pass keeps, "
+      "a base under 100 vehicles a day giving none; past that reach traffic is said to be unmeasured")
+check(abs(_f268.get("parcel.rail_m", 0.0) - 39000.0) < 5.0 and _f268.get("parcel.rail_owner") == "EAST" and _east268 > 0.4
+      and abs(_f268.get("parcel.aadt_m", 0.0) - 2900.0) < 2.0 and _f268.get("parcel.aadt_road") == "FM 0001"
+      and abs(_f268.get("parcel.highway_m", 0.0) - 39000.0) < 5.0 and _f268.get("parcel.highway_name") == "US 998",
+      "  a line and a highway 39 km due east and a station 2.9 km due east are inside their reaches and are found: the box "
+      "around a point is the reach in degrees of longitude there, where reach / 100000 would stop at 36.9 km and 2.8 km")
+check(_sl268.LINES["rail"](_a268) == "UP main line (FIXTURE SUB) 6.9 mi — a spur is a switch agreement, not a distance"
+      and (_sl268.LINES["power"](_a268) or "").startswith("utility: Fixture Electric Coop / Fixture Delivery LLC (cooperative) — a service "
+                                                         "territory, not a rate or a capacity"),
+      "  the rail and power site lines say of those fields what they say of a parcel's")
+
+# the highway, the interstate and the freeway exit
+check(_a268["parcel.highway_checked_m"] == _hb268.FAR_M == 40000.0 and abs(_a268["parcel.highway_m"] - 0.05 * 110540.0) < 2.0
+      and _a268["parcel.highway_name"] == "SH 999" and abs(_a268["parcel.interstate_m"] - 0.20 * 110540.0) < 2.0
+      and abs(_a268["parcel.interchange_m"] - 0.20 * 110540.0) < 2.0 and _a268["parcel.interchange"] == "exit 99 (Fixture Rd)",
+      f"the nearest highway, the interstate and the freeway exit are measured at a point as the highway pass measures a parcel: "
+      f"the state highway 5.5 km off under the pass's own name for it, the interstate and its exit 22.1 km off "
+      f"({_a268.get('parcel.highway_m')} m, {_a268.get('parcel.interstate_m')} m)")
+check(_sl268.LINES["highway"](_a268) == "SH 999 3.4 mi · interstate 13.7 mi · exit 99 (Fixture Rd) 13.7 mi — highway figures are centreline "
+                                        "distances; the exit is the ramp (© OpenStreetMap contributors)",
+      "  and the highway line says of them what it says of a parcel's, the exit with OpenStreetMap's attribution")
+check(len(_near268) == 2 and {s[1] for s in _near268} == {"SH0999", "IH0099"} and all(len(s[2]) == 2 for s in _near268)
+      and min(x for s in _near268 for x, _y in s[2]) == -102.5,
+      "  of a highway that runs on for 900 km the point is measured against the stretch that touches its box, not the whole line")
+check(_c268["parcel.highway_checked_m"] == 40000.0 and not any(k in _c268 for k in ("parcel.highway_m", "parcel.highway_name", "parcel.interstate_m", "parcel.interchange_m"))
+      and _sl268.LINES["highway"](_c268) == "no state highway within 25 mi · no interstate within 25 mi — centreline distance, not an interchange"
+      and _cs268.get(_ps268.HIGHWAYS) == "2026-09-06"
+      and _f268.get("parcel.highway_name") == "US 998" and "parcel.interstate_m" not in _f268
+      and (_sl268.LINES["highway"](_f268) or "").startswith("US 998 24.2 mi · no interstate within 25 mi"),
+      "  a point with no highway within 25 miles carries the reach that was searched, and the line says none within reach "
+      "where it was silent; a highway with no interstate in reach says that of the interstate")
+check(_sl268.LINES["highway"]({}) is None and _sl268.LINES["highway"]({"parcel.interchange_m": 900.0}) is None
+      and _sl268.LINES["bridges"]({}) is None
+      and _sl268.LINES["bridges"]({"parcel.hospital_m": 5000.0}) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory",
+      "  a parcel's record never carries the searched reach: a parcel the highway pass has not reached stays silent, and a "
+      "parcel's own absence of a bridge is said as it was")
+
+# the posted, closed and low structures within five miles
+check(_a268["parcel.bridge_checked_m"] == 5 * 1609.344 and _a268["parcel.bridge_posted"] == "CR 0 over Fixture Draw"
+      and abs(_a268["parcel.bridge_posted_m"] - 0.03 * 110540.0) < 2.0 and _a268["parcel.bridge_posted_tons_us"] == 12.0
+      and _a268["parcel.bridge_posted_status"] == "posted for load" and _a268["parcel.bridge_posted_carries"] == "CR 0"
+      and _a268["parcel.bridges_posted_5mi"] == 2
+      and _a268["parcel.bridge_low_clear"] == "SH 0 over FM 0 O-PASS" and _a268["parcel.bridge_low_clear_ft"] == 14.5
+      and abs(_a268["parcel.bridge_low_clear_m"] - 0.02 * 111320.0 * _m268.cos(_m268.radians(32.10))) < 2.0
+      and "parcel.bridge_on_road" not in _a268,
+      "the nearest posted or closed structure, how many stand within five miles and the nearest coded clearance are measured "
+      "at a point as the services pass measures a parcel; no structure is matched to the point's own road, a point having none")
+_bl268 = _sl268.LINES["bridges"](_a268) or ""
+check(_bl268.startswith("CR 0 over Fixture Draw ") and "POSTED FOR LOAD, rated 12 US tons" in _bl268
+      and "2 posted or closed structures within 5 mi" in _bl268 and "lowest headroom nearby 14.5 ft (SH 0 over FM 0 O-PASS)" in _bl268
+      and "it carries" not in _bl268 and _bl268.endswith("neither a posted bridge nor its absence says what a truck must cross"),
+      "  and the bridges line says of them what it says of a parcel's: a point near, not a proven route")
+check(_c268["parcel.bridge_checked_m"] == 5 * 1609.344 and not any(k.startswith("parcel.bridge_posted") or k.startswith("parcel.bridge_low") for k in _c268)
+      and _sl268.LINES["bridges"](_c268) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
+      and "parcel.hospital_m" not in _c268,
+      "  with none within five miles the point carries the reach that was searched, and the line says none: an absence in "
+      "the inventory, said as one")
+
+# the builder of the highway layer, on made-up answers: no request leaves the suite
+_pg268 = [
+    {"features": [{"attributes": {"OBJECTID": 1, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.0], [-100.0, 30.1]]]}},
+                  {"attributes": {"OBJECTID": 2, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.1], [-100.0, 30.2]], [[-99.0, 30.0], [-99.0, 30.1]]]}}]},
+    {"features": [{"attributes": {"OBJECTID": 5, "HSYS": "IH", "HWY": "IH0002"}, "geometry": {"paths": [[[-98.0, 30.0], [-98.0, 30.1]]]}},
+                  {"attributes": {"OBJECTID": 7, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.2]]]}}]},
+    {"features": [{"attributes": {"OBJECTID": 9, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 29.9], [-100.0, 30.0]]]}}]},
+]
+_asked268: list = []
+_count268 = [5]
+
+
+def _fake268(url, params, what):
+    _asked268.append(dict(params, _url=url))
+    if params.get("returnCountOnly"):
+        return {"count": _count268[0]}
+    if url == _bh268.LAYER:
+        return {"editingInfo": {"dataLastEditDate": 1793318400000}}
+    return _pg268[sum(1 for a in _asked268 if a.get("returnGeometry")) - 1]
+
+
+_real268 = (_bh268._json, _bh268.PAGE, _bh268.DEST)
+with tempfile.TemporaryDirectory() as _t268:
+    try:
+        _bh268._json, _bh268.PAGE, _bh268.DEST = _fake268, 2, os.path.join(_t268, "highways.geojson")
+        _segs268, _read268 = _bh268.pull(pause=0, say=lambda *_a: None)
+        _wheres268 = [a["where"] for a in _asked268 if a.get("returnGeometry")]
+        _asked268.clear()
+        with _cl268.redirect_stdout(_io268.StringIO()) as _said268:
+            _bh268.main()
+        _out268 = json.load(open(_bh268.DEST, encoding="utf-8"))
+        _meta268 = json.load(open(os.path.join(_t268, "highways.meta.json"), encoding="utf-8"))
+        os.remove(_bh268.DEST)
+        _asked268.clear()
+        _count268[0] = 6
+        try:
+            with _cl268.redirect_stdout(_io268.StringIO()):
+                _bh268.main()
+            _cut268 = "wrote"
+        except RuntimeError as _e268x:
+            _cut268 = str(_e268x)
+        _left268 = os.path.exists(_bh268.DEST)
+    finally:
+        _bh268._json, _bh268.PAGE, _bh268.DEST = _real268
+check(_read268 == 5 and len(_segs268) == 5 and _wheres268 == [f"{_bh268.WHERE} AND OBJECTID > {n}" for n in (-1, 2, 7)]
+      and _bh268.WHERE == "HSYS IN ('IH','US','SH','SL','SS','TL','BI','BU','BS','BF')",
+      "the highway layer's builder pages the inventory by OBJECTID past the last one read, as the highway pass pages a county; "
+      "a segment drawn as two paths gives two pieces and counts once, and a path of one vertex gives none")
+_sh268 = next(f for f in _out268["features"] if f["properties"]["HWY"] == "SH0001")
+check(len(_out268["features"]) == 2 and _sh268["properties"] == {"HSYS": "SH", "HWY": "SH0001", "NAME": "SH 1", "PIECES": 4}
+      and sorted(_sh268["geometry"]["coordinates"]) == [[[-100.0, 29.9], [-100.0, 30.0], [-100.0, 30.1], [-100.0, 30.2]], [[-99.0, 30.0], [-99.0, 30.1]]]
+      and _sh268["bbox"] == [-100.0, 29.9, -99.0, 30.2],
+      "  it writes one feature per highway, its pieces joined end to end where one ends on the vertex the next begins at, "
+      "whatever order they were read in, under highway_bulk's name for it and with its box")
+check(_meta268["segments_read"] == _meta268["segments_the_service_counts"] == 5 and _meta268["pieces"] == 5 and _meta268["vertices"] == 8
+      and _meta268["data_last_edited"] == "2026-10-30" and _meta268["features"] == 2 and _meta268["pieces_by_system"]["SH"] == 4
+      and _meta268["where"] == _bh268.WHERE and "@" not in json.dumps(_meta268)
+      and "the service counts 5 segments; its data was last edited 2026-10-30" in _said268.getvalue(),
+      "  with the day the layer says its data was last edited, the count the service gives for the same query and no mailbox")
+check("5 rows read against the 6 the source counts" in _cut268 and not _left268,
+      f"  and a pull that comes up short of the service's own count writes nothing ({_cut268[:60]})")
+_c1268 = _bh268.chain([[[0.0, 0.0], [1.0, 0.0]], [[2.0, 0.0], [3.0, 0.0]], [[1.0, 0.0], [2.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]])
+check(sorted(_c1268) == [[[0.0, 0.0], [1.0, 0.0], [2.0, 0.0], [3.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]]
+      and _bh268._pieces(_c1268) == _bh268._pieces([[[0.0, 0.0], [1.0, 0.0]], [[1.0, 0.0], [2.0, 0.0]], [[2.0, 0.0], [3.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]]),
+      "  joining keeps every piece once and only drops the vertex two segments share; a ring stays a ring")
+with open(_bh268.__file__, encoding="utf-8") as _fh268:
+    _src268 = _fh268.read()
+check("netrule.get(" in _src268 and "netrule.counted(" in _src268 and "urlopen" not in _src268 and "@" not in _src268,
+      "  each of its requests is one GET under the network rule, the segments are held to the service's count, and its "
+      "source names no mailbox")
+
+# the layer as held
+with open(os.path.join(_REPO, _ps268.HIGHWAYS), encoding="utf-8") as _fh268:
+    _hw268 = json.load(_fh268)["features"]
+with open(os.path.join(_REPO, "data", "facilities", "highways.meta.json"), encoding="utf-8") as _fh268:
+    _hm268 = json.load(_fh268)
+_sys268 = {}
+for _f268x in _hw268:
+    _sys268[_f268x["properties"]["HSYS"]] = _sys268.get(_f268x["properties"]["HSYS"], 0) + 1
+check(_hm268["segments_read"] == _hm268["segments_the_service_counts"] > 150000 and _hm268["features"] == len(_hw268) > 500
+      and sum(_hm268["pieces_by_system"].values()) == _hm268["pieces"] >= _hm268["segments_read"]
+      and _hm268["vertices"] == sum(len(ln) for f in _hw268 for ln in f["geometry"]["coordinates"])
+      and _hm268["data_last_edited"] <= _hm268["retrieved"] and _hm268["where"] == _bh268.WHERE and "@" not in json.dumps(_hm268),
+      f"the highway layer held is whole by the service's own count: {_hm268['segments_read']:,} segments of TxDOT's Roadway "
+      f"Inventory as {len(_hw268):,} highways, the data last edited {_hm268['data_last_edited']} and read {_hm268['retrieved']}")
+check(set(_sys268) <= set(_hb268.HIGHWAY) and {"IH", "US", "SH"} <= set(_sys268)
+      and all(f["properties"]["NAME"] == _hb268.pretty(f["properties"]["HWY"], f["properties"]["HSYS"]) for f in _hw268)
+      and all(f["geometry"]["type"] == "MultiLineString" and len(f["bbox"]) == 4 and all(len(ln) >= 2 for ln in f["geometry"]["coordinates"]) for f in _hw268)
+      and all(25.0 < f["bbox"][1] <= f["bbox"][3] < 37.0 and -107.5 < f["bbox"][0] <= f["bbox"][2] < -93.0 for f in _hw268),
+      f"  every highway is of a system the highway pass measures ({', '.join(f'{k} {v}' for k, v in sorted(_sys268.items()))}), "
+      "named as that pass names it, a set of lines inside Texas's box")
+del _hw268
+
+# the layers held, at the horizontal case of Martin County
+_k268 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]["horizontal"]["key"]
+_dd268 = _od268.dossier(_k268)
+_w268 = next(s for s in _dd268["sections"] if s["id"] == "water") if _dd268 else {"statements": [], "unknown": []}
+_rw268 = {(s.get("detail") or {}).get("row"): s for s in _w268["statements"]}
+check(all(_ps268.held().values()) and len(_ps268.held()) == 7 and _dd268 is not None,
+      "the seven layers are held: the rail lines, the installations, the retail electric territories, the count stations, "
+      "the highways, the freeway exits and the restricted bridges")
+if _dd268 is not None and all(_ps268.held().values()):
+    check(_rw268["rail"]["says"].startswith("Rail at that point: ") and _rw268["rail"]["basis"] == "context"
+          and set(_rw268["rail"]["stores"]) == {_ps268.RAIL, _ps268.MILITARY} and all(_rw268["rail"]["stores"].values())
+          and ("a spur is a switch agreement, not a distance" in _rw268["rail"]["says"] or "no active rail line within" in _rw268["rail"]["says"]),
+          f"the case's dossier says rail at its wells' point, as context, opening to the rail layer and its date ({_rw268['rail']['says'][:70]})")
+    check(_rw268["power"]["says"].startswith("Who serves the meter at that point: utility: ") and set(_rw268["power"]["stores"]) == {_ps268.ELECTRIC}
+          and "a service territory, not a rate or a capacity" in _rw268["power"]["says"] and "kV" not in _rw268["power"]["says"].split(" NOT ANSWERED HERE")[0],
+          "  and who serves the meter there, a territory and no distance to a line")
+    check(_rw268["traffic"]["says"].startswith("The counted road nearest that point: ") and set(_rw268["traffic"]["stores"]) == {_ps268.TRAFFIC}
+          and ("TxDOT annual count at the nearest station, not this frontage" in _rw268["traffic"]["says"]
+               or "no TxDOT count station within 3 km" in _rw268["traffic"]["says"]),
+          "  and the counted road nearest it, or that none is within the pass's reach")
+    check(_rw268["highway"]["says"].startswith("Highway at that point, by TxDOT's roadway inventory: ") and _rw268["highway"]["basis"] == "context"
+          and set(_rw268["highway"]["stores"]) == {_ps268.HIGHWAYS, _ps268.EXITS} and _rw268["highway"]["stores"][_ps268.HIGHWAYS] == _hm268["retrieved"]
+          and " mi · " in _rw268["highway"]["says"] and "centreline distance" in _rw268["highway"]["says"],
+          f"  and the nearest state highway, the interstate and the freeway exit, opening to the highway layer and the day it "
+          f"was read ({_rw268['highway']['says'][53:120]})")
+    check(_rw268["bridges"]["says"].startswith("Posted or low bridges near that point: ") and set(_rw268["bridges"]["stores"]) == {_ps268.BRIDGES}
+          and ("FHWA National Bridge Inventory" in _rw268["bridges"]["says"] or "NBI gives structures, not a road network" in _rw268["bridges"]["says"]),
+          f"  and the posted, closed or low structures within five miles, or that the inventory has none there ({_rw268['bridges']['says'][39:100]})")
+    check(_od268.NOT_AT_A_POINT["power"] in _w268["unknown"] and _od268.NOT_AT_A_POINT["highway"] in _w268["unknown"]
+          and "nothing here routes a truck" in _od268.NOT_AT_A_POINT["highway"] and "no statewide layer" in _od268.NOT_AT_A_POINT["power"]
+          and not any("are not held here" in u or "those lines read a parcel's own record" in u for u in _w268["unknown"]),
+          "  the distance to a line or a substation is listed as not known, no statewide layer of them being held, and so are "
+          "the roads between the point and the highway, the drive and any load limit on a road")
+    _txt268 = "\n".join(_od268.text(_dd268))
+    check(all(f"{_od268.AT_THE_POINT[k]}: " in _txt268 for k in _od268.AROUND) and len(_od268.AROUND) == 5,
+          "  and the dossier's text carries the five rows")
+del _dd268, _w268, _rw268
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -95,7 +95,22 @@ DP_STORE = "data/water/drilling_permits.json.gz"
 # the lens's rows that are about an operating issue or an obligation; its other rows are the water around the wells
 ISSUE_ROWS = ("drilling_permits", "oilfield_violations", "h8_spills", "orphan_wells", "seismic_response_area",
               "seismicity", "shaking", "oil_gas_wellbores")
-AROUND = ("power", "rail", "highway")                 # site lines beside the lens that speak at a bare point
+AROUND = ("power", "rail", "traffic", "highway", "bridges")   # site lines beside the lens, read at the wells' point
+# Each of those lines reads fields a bulk pass stamps on a parcel. pointsite.py gives the fields that can be measured at
+# a point from layers held here: the utility's territory, the rail line, the nearest count station, the nearest state
+# highway and freeway exit, and the posted or low bridges within five miles. What no held layer can measure at a point
+# is listed as not known, with the reason, instead of being left out.
+AT_THE_POINT = {"power": "Who serves the meter at that point", "rail": "Rail at that point",
+                "traffic": "The counted road nearest that point",
+                "highway": "Highway at that point, by TxDOT's roadway inventory",
+                "bridges": "Posted or low bridges near that point"}
+NOT_AT_A_POINT = {
+    "power": "the distance to a transmission line or a substation, the nearest power plant and the county's "
+             "interconnection queue: no statewide layer of them is held here to measure a point against",
+    "highway": "the roads a truck would take between that point and the highway, the time the drive takes and any load "
+               "limit posted on a road: the highway layer holds the interstate, US and state systems and no "
+               "farm-to-market, ranch or county road, and nothing here routes a truck",
+}
 WELLS_LISTED = 12
 PERMITS_LISTED = 4                                    # of an entity's own permits, how many the sentence spells out
 HISTORY_LISTED = 4                                    # of an entity's well bores, how many have their dates spelled out
@@ -735,9 +750,12 @@ def _absent(statements: list[dict]) -> list[str]:
 
 
 def _around(wells: list[dict]) -> tuple[dict, dict]:
-    """(the water section, the issues the lens's rows raise): the oilfield lens and the power, rail and highway lines at
-    the mean of the wells' surface points, each row with its reach and its stores' dates."""
+    """(the water section, the issues the lens's rows raise): the oilfield lens and the power, rail, traffic, highway
+    and bridges lines at the mean of the wells' surface points, each row with its reach and its stores' dates. Those
+    lines read what pointsite.py measures at that point from the layers held; what no held layer can measure there is
+    listed as not known, with the reason."""
     import oilfieldlens                                                    # here: it loads the site lines
+    import pointsite
     import sitelines
     at = _centroid(wells)
     if at is None:
@@ -746,16 +764,17 @@ def _around(wells: list[dict]) -> tuple[dict, dict]:
     rec = {"location.lat": at[0], "location.lon": at[1], "parcel.county": _county_at(at[0], at[1])}
     lz = oilfieldlens.lens(rec)
     water, issues, w_unknown = _rows(lz.get("parts") or [])
-    silent = []
+    site, layers = pointsite.fields(at[0], at[1])
+    here = dict(rec, **site)
     for k in AROUND:
-        line = sitelines.LINES[k](rec) if k in sitelines.LINES else None
+        line = sitelines.LINES[k](here) if k in sitelines.LINES else None
         if line:
-            water.append(_st(line, "context", {}, {"row": k}))
-        else:
-            silent.append(k)
-    if silent:
-        w_unknown.append(f"{', '.join(silent)}: those lines read a parcel's own record, and a dossier has a point; "
-                         "nothing is said of them here")
+            mine = {p: d for p, d in layers.items() if p in pointsite.LAYERS_OF.get(k, ())}
+            water.append(_st(f"{AT_THE_POINT[k]}: {line}", "context", mine, {"row": k}))
+        elif pointsite.LAYERS_OF.get(k):
+            w_unknown.append(f"{k}: the layers it is read from at a point are not held here, so nothing is said of it")
+        if k in NOT_AT_A_POINT:
+            w_unknown.append(NOT_AT_A_POINT[k])
     where = f"the mean of its wells' surface points ({at[0]}, {at[1]}" + (f", in {rec['parcel.county']} County" if rec["parcel.county"] else "") + ")"
     water.insert(0, _st(f"What follows is read at {where}. Each row gives its own reach, and speaks of that point as "
                         "the centroid or the parcel.", "calculated", _d(W_STORE)))

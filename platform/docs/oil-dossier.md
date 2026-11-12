@@ -274,6 +274,13 @@ legal liability." No sentence here says what a record means for a buyer.
   the bore reports a plug across it, at 118 one or more report none across it, at 499 one or more others could have
   one across it, and at 4 the only depth given lies below the bore. At 38 no W-3 gives the depth. Martin County's five
   cases have no such bore and carry none.
+- **Plugged with state funds, and material left in the hole (2026-11-12).** From the same store, the bores whose latest
+  W-3 gives a state-funded plugging number, which RRC's guide says "IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE
+  FUNDS", are said in one sentence, and the bores whose W-3 marks non-drillable material left in the hole in another,
+  each with its bores and their dates plugged, whatever depth of usable water the W-3 gives. The first ends "What follows
+  from that for this lease is not in the records read here", and the second gives the guide's words for the field and
+  says that what was left is not in the file. Of Martin County's 1,941 leases and gas wells with a bore in the store, 2
+  carry the first (O-10-023589: "API 42-317-31227: plugged 2004-03-09") and 268 the second.
 - **A Rule 14(b)(2) extension.** The record's status, the dates it was approved, was denied and is scheduled to
   expire, its flags by the guide's names and its options. The sentence gives the guide's account of what the
   record, a flag and an option are. Where the approval date is later than the scheduled expiry date the sentence
@@ -496,6 +503,11 @@ with no depth and a bore of another entity, neither counted; one bore said as on
 reports a plug across. On the stores as built it holds the sentence of every Martin County lease and gas well that a
 bore in the store reports on (1,941) to the store's own records: said exactly where the store holds a W-3 with the
 depth for one of its bores, with its count across.
+
+It holds the two flags' sentences to made-up W-3s: a state-funded plugging number, material left, both, a number of
+zeros and neither, and a bore not in the store, each named or not by its flag; one bore said as one. On the stores as
+built, the dossiers of the first 150 leases and gas wells with a bore plugged with state funds name exactly their
+flagged bores.
 
 It holds the comparison's first-year test to made-up wells round one horizontal: of twelve others, ten alone on an
 entity with a first year and a lateral, eight of those with the year on file as a year, seven in its formation and six

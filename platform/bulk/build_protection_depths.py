@@ -52,6 +52,10 @@ THE PLUGGING RECORDS (2026-11-12). Segment 14, WBPLUG, "Well Bore Plugging Data"
     11-18    WB-DATE-WELL-BORE-PLUGGED     "THE DATE REPORTED ON W-3 FORM BY OPERATOR"
     19-23    WB-PLUG-TOTAL-DEPTH           "THE MAXIMUM DEPTH OF THE PLUGGED BORE"
     132-136  WB-PLUG-FRESH-WATER-DEPTH     "THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE"
+    177      WB-PLUG-MATERIAL-LEFT         "OPERATOR INDICATES WHETHER OR NOT ANY NON-DRILLABLE MATERIAL WAS LEFT IN
+                                           HOLE. FORMAT IS 'Y' = YES 'N' = NO"
+    220-226  WB-STATE-FUNDED-PLUG-NUMBER   "THIS 7 DIGIT NUMBER IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE
+                                           FUNDS" (read for whether one is given; the number is never kept)
 
 Each plug it reports follows it as a segment 16, WBPLREC, "Well Bore Plugging Record":
 
@@ -63,7 +67,9 @@ Each plug it reports follows it as a segment 16, WBPLREC, "Well Bore Plugging Re
 Kept, per well bore its own records say is gone (below) whose latest plugging record (by its date plugged, else the
 date it reached RRC, else the file's order) reports plugs: that date, the usable-water depth and the bore's total depth
 where the record gives them, and each plug's top (the measured top where given, else the calculated one) and bottom as
-reported, a depth of 0 kept as none, placed as the intervals are.
+reported, a depth of 0 kept as none, placed as the intervals are. Since protection-depths-5 (2026-11-12) a fifth
+element, where either holds, keeps two of the W-3's flags: 1 where it gives a state-funded plugging number, 2 where it
+marks non-drillable material left in the hole ('Y').
 Nothing else of either segment is read: not the cementing company, the plugged well's lease or gas well number, the
 mud, the log, a plug's sacks or material, the remarks (segment 15) or any other plugging segment.
 
@@ -91,12 +97,14 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-4"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+VERSION = "protection-depths-5"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
                                         # 4: kept only for a bore gone by its own records (build_oil_production.gone_from)
+                                        # 5: two of the W-3's flags, a record's fifth element where either holds
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
 PLUG_ID, PLUGREC_ID = "14", "16"          # WBPLUG, the W-3 plugging record; WBPLREC, one of its plugs
+STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags kept (a record's fifth element, where either holds)
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
           "sha256": "71891d48dede8a82c9ac73d2c35710de28ec18737598bd7e0cce9fd4fa027e24"}
@@ -205,12 +213,19 @@ def _key(iv):
     return iv[0], iv[1], iv[2] or "", iv[3]
 
 
+def _flags(rec: str) -> int:
+    """A W-3's two flags kept: STATE_FUNDED where WB-STATE-FUNDED-PLUG-NUMBER (220-226) gives a number, which is not
+    kept, and MATERIAL_LEFT where WB-PLUG-MATERIAL-LEFT (177) is 'Y'."""
+    sf = rec[219:226].strip()
+    return (STATE_FUNDED if sf.isdigit() and int(sf) else 0) | (MATERIAL_LEFT if rec[176:177] == "Y" else 0)
+
+
 def read(path: str, latest: str | None = None, plugged: dict | None = None) -> tuple[dict, Counter]:
     """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
     repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read.
     Where `plugged` is given, the same pass fills it with each well bore's latest plugging record that reports plugs:
     {api8: [date plugged (else the date the W-3 reached RRC), usable-water depth or None, the bore's total depth or None,
-    [[top, bottom], ...]]}."""
+    [[top, bottom], ...], and the W-3's flags (_flags) where either holds]}."""
     latest = latest or _dt.date.today().isoformat()
     counts: Counter = Counter()
     wells: dict = {}
@@ -254,7 +269,7 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None) -> t
                 prec = None
                 continue
             when = _pdate(rec[10:18], latest, counts) or _pdate(rec[2:10], latest, counts)
-            prec = [when, _ft(rec[131:136]), _ft(rec[18:23]), [], len(recs.setdefault(cur, []))]
+            prec = [when, _ft(rec[131:136]), _ft(rec[18:23]), [], len(recs.setdefault(cur, [])), _flags(rec)]
             recs[cur].append(prec)
         elif plugged is not None and rid == PLUGREC_ID:
             counts["plug_records"] += 1
@@ -274,7 +289,7 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None) -> t
         for api, rs in recs.items():
             last = max(rs, key=lambda r: (r[0] or "", r[4]))
             if last[3]:
-                plugged[api] = last[:4]
+                plugged[api] = last[:4] + ([last[5]] if last[5] else [])
             else:
                 counts["latest_plugging_record_with_no_plugs"] += 1
         counts["well_bores_whose_latest_plugging_record_reports_plugs"] = len(plugged)
@@ -512,7 +527,9 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                    "plugged_placed": len(pcols["api"]), "plugged_unplaced": p_unplaced,
                    "plugged_placed_at_a_surface_hole": sum(pcols["surface_point"]),
                    "plugged_with_a_usable_water_depth": sum(1 for r in pcols["record"] if r[1]),
-                   "plugs": sum(len(r[3]) for r in pcols["record"])},
+                   "plugs": sum(len(r[3]) for r in pcols["record"]),
+                   "plugged_state_funded": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & STATE_FUNDED),
+                   "plugged_material_left": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & MATERIAL_LEFT)},
         "surface_holes": layer,
         "letter_dates": [dates[0], dates[-1]] if dates else None,
         "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
@@ -531,9 +548,14 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                            "(WB-PLUG-FRESH-WATER-DEPTH, 'THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE') or null, the "
                            "bore's total depth in ft (WB-PLUG-TOTAL-DEPTH, 'THE MAXIMUM DEPTH OF THE PLUGGED BORE') or "
                            "null, plugs [[top ft, bottom ft], ...] in the file's order (segment 16: the measured top "
-                           "where given, else the calculated one; the bottom; a depth of 0 as null)]"),
+                           "where given, else the calculated one; the bottom; a depth of 0 as null), and, where either "
+                           "holds, flags: the sum of 1 where a state-funded plugging number is given "
+                           "(WB-STATE-FUNDED-PLUG-NUMBER, 'THIS 7 DIGIT NUMBER IS ASSIGNED TO EACH LEASE THAT IS PLUGGED "
+                           "WITH STATE FUNDS', the number not kept) and 2 where non-drillable material was left in the "
+                           "hole (WB-PLUG-MATERIAL-LEFT 'Y')]"),
         "not_read": ("every segment but the root, WBFRESH, and segments 14 and 16 for the fields named: no operator, lease "
-                     "or well name, no lease or gas well number, no cementing company, no remarks"),
+                     "or well name, no lease or gas well number, no cementing company, no remarks; the state-funded "
+                     "plugging number only for whether one is given"),
         "is_not": ("where usable-quality water must be protected at that well, as the letter of that date found it: not "
                    "today's determination, which can deepen, not the base of fresh water, not a measurement of the aquifer"),
     }

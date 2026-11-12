@@ -37885,10 +37885,10 @@ with tempfile.TemporaryDirectory() as _t278:
         json.dump(_prior278, open(_rfd278.OUT, "w"))
         _got278: list = []
 
-        def _fake278(session, district, doc, pause, refetch, ocr=False):
+        def _fake278(session, district, doc, pause, refetch, ocr=False, robots=None):   # robots= from 2026-11-12
             _got278.append(doc["url"])
             if doc.get("disallowed_by_robots"):
-                return _real278[4](session, district, doc, pause, refetch, ocr)
+                return _real278[4](session, district, doc, pause, refetch, ocr, robots=robots)
             if doc["url"].endswith("gone.pdf"):
                 return {"url": doc["url"], "finding": "NOT_FETCHED", "why": "the host answered HTTP 404"}
             return dict(_rd278(doc["url"], "September 1, 2026"), why="1 volume-priced figure(s)")
@@ -38319,6 +38319,488 @@ check(all(_in280.getsource(f).index("_barred(") < _in280.getsource(f).index("_ge
       and _sc280.ROBOT_NAMES[0] == _sc280.UA,
       "  each of its two fetches is behind the rule, the robots.txt itself is asked for in the check's own bounded loop, and the "
       "rule is asked for the check's name and for Python-urllib")
+release_stores()
+# ---------------------------------------------------------------- the district crawlers a person runs keep the robots.txt rule, and a redirect is held to it (2026-11-12)
+print("\nrobots.txt: the district crawlers a person runs keep the rule, and a session's redirects are held to it")
+import http.server as _hs282                                                 # noqa: E402
+import threading as _th282                                                   # noqa: E402
+import requests as _rq282                                                    # noqa: E402
+import robotsrule as _rr282                                                  # noqa: E402
+
+# A loopback site: its robots.txt redirects once to the file that holds the rule, which bars /private/ and asks for two
+# seconds between requests; /a redirects into /private/, /b to a page that may be read. Every request it gets is listed.
+_heard282: list = []
+_ROUTES282 = {
+    "/robots.txt": (301, {"Location": "/robots-file.txt"}, b""),
+    "/robots-file.txt": (200, {"Content-Type": "text/plain"}, b"User-agent: *\nDisallow: /private/\nCrawl-delay: 2\n"),
+    "/a": (302, {"Location": "/private/rules.pdf"}, b""),
+    "/b": (302, {"Location": "/ok.html"}, b""),
+    "/ok.html": (200, {"Content-Type": "text/html"}, b"<html><head><title>ok</title></head><body>ok</body></html>"),
+    "/private/rules.pdf": (200, {"Content-Type": "application/pdf"}, b"%PDF-1.4 never asked for"),
+}
+
+
+class _Site282(_hs282.BaseHTTPRequestHandler):
+    def _answer(self):
+        _heard282.append((self.command, self.path))
+        status, head, body = _ROUTES282.get(self.path, (404, {}, b""))
+        self.send_response(status)
+        for k, v in head.items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def do_GET(self):                                                        # noqa: N802
+        self._answer()
+
+    def do_HEAD(self):                                                       # noqa: N802
+        self._answer()
+
+    def log_message(self, *_a):
+        pass
+
+
+_srv282 = _hs282.ThreadingHTTPServer(("127.0.0.1", 0), _Site282)
+_th282.Thread(target=_srv282.serve_forever, daemon=True).start()
+_base282 = f"http://127.0.0.1:{_srv282.server_address[1]}"
+_waited282: list = []
+try:
+    _ses282 = _rq282.Session()
+    _ses282.trust_env = False                                                # a loopback address, not through a proxy
+    _rb282 = _rr282.for_session(_ses282, ("acre-ai test", "python-requests"), timeout=10, sleep=_waited282.append)
+    _pre282 = _rb282.allows(_base282 + "/a") and _rb282.allows(_base282 + "/b")       # as a crawler asks, before its request
+    _ra282 = _ses282.get(_base282 + "/a", timeout=10)
+    _rbb282 = _ses282.get(_base282 + "/b", timeout=10)
+    _rh282 = _ses282.head(_base282 + "/a", timeout=10, allow_redirects=True)
+    _rt282 = _rb282.allows(_base282 + "/robots.txt")
+finally:
+    _srv282.shutdown()
+    _srv282.server_close()
+check(_ra282.status_code == 302 and _rr282.barred_redirect(_ra282) == _base282 + "/private/rules.pdf"
+      and _rh282.status_code == 302 and _rr282.barred_redirect(_rh282) == _base282 + "/private/rules.pdf"
+      and not any(p.startswith("/private/") for _m, p in _heard282),
+      "a redirect into an address the site's robots.txt disallows is not followed: the answer that redirects is the one "
+      "returned, naming that address, which is never requested, by a GET or by a HEAD")
+check(_rbb282.status_code == 200 and _rbb282.url == _base282 + "/ok.html" and _rr282.barred_redirect(_rbb282) is None
+      and _waited282 == [2.0],
+      "  a redirect the rule allows is followed, after the host's Crawl-delay")
+check(_pre282 is True and [p for _m, p in _heard282].count("/robots.txt") == 1 and ("GET", "/robots-file.txt") in _heard282 and _rt282
+      and _rb282.record() == {_base282: {"status": 200, "says": "read", "crawl_delay": 2.0}}
+      and _heard282.index(("GET", "/robots-file.txt")) < _heard282.index(("GET", "/a")),
+      "  the robots.txt is asked for once, before anything else of the site, its own redirect followed as the standard "
+      "has a crawler follow it; and asking the rule of the robots.txt itself asks nothing")
+
+
+# A made-up session for the fetchers that download: its answers by address, and every address asked, in order.
+class _Resp282:
+    def __init__(self, url, status, body=b"", barred=None):
+        self.url, self.status_code, self.content = url, status, body
+        self.text = body.decode("latin-1")
+        self.headers = {"content-type": "application/pdf"}
+        if barred:
+            self.barred_redirect = barred                                    # as a guarded session leaves it
+
+    def iter_content(self, n):
+        for i in range(0, len(self.content), n):
+            yield self.content[i:i + n]
+
+
+class _Ses282:
+    def __init__(self, answers):
+        self.answers, self.asked, self.headers = answers, [], {}
+
+    def get_redirect_target(self, _resp):
+        return None
+
+    def get(self, url, **_kw):
+        self.asked.append(url)
+        a = self.answers.get(url, (404,))
+        if isinstance(a, Exception):
+            raise a
+        return _Resp282(url, *a)
+
+
+_RULE282 = b"User-agent: *\nDisallow: /private/\nCrawl-delay: 2\n"
+_slept282: list = []
+import time as _tm282                                                        # noqa: E402
+import fetch_district_rules as _fdr282                                       # noqa: E402
+import fetch_district_mgmt_plans as _mp282                                   # noqa: E402
+import fetch_production_reports as _pr282                                    # noqa: E402
+import read_district_fee_docs as _rfd282                                     # noqa: E402
+_sleep_was282 = _tm282.sleep
+_tm282.sleep = _slept282.append                                              # no test waits out a Crawl-delay
+_was282 = (_fdr282._RUN, _fdr282.DOCS, _fdr282.RAW_DIR)
+try:
+    _s282 = _Ses282({"https://d.example/robots.txt": (200, _RULE282), "https://d.example/rules.pdf": (200, b"%PDF-1.4 rules"),
+                     "https://d.example/moved.pdf": (302, b"", "https://d.example/private/rules.pdf"),
+                     "https://e.example/robots.txt": (403,)})
+    _fdr282._RUN = (_s282, _rr282.for_session(_s282, _fdr282.ROBOT_NAMES))
+    with tempfile.TemporaryDirectory() as _t282:
+        _f1 = _fdr282.fetch("https://d.example/private/r.pdf", os.path.join(_t282, "1.pdf"), 0.5)
+        _f2 = _fdr282.fetch("https://d.example/rules.pdf", os.path.join(_t282, "2.pdf"), 0.5)
+        _f3 = _fdr282.fetch("https://d.example/moved.pdf", os.path.join(_t282, "3.pdf"), 0.5)
+        _f4 = _fdr282.fetch("https://e.example/rules.pdf", os.path.join(_t282, "4.pdf"), 0.5)
+        _fa282 = list(_s282.asked)
+        # the reader's pass: the first document naming itself rules is barred, so the next is tried
+        _fdr282.DOCS, _fdr282.RAW_DIR = os.path.join(_t282, "docs.json"), os.path.join(_t282, "raw")
+        json.dump({"districts": {"Alpha GCD": {"counties": ["A"], "documents": [
+            {"url": "https://d.example/private/r1.pdf", "link_text": "District Rules", "names_itself_rules": True},
+            {"url": "https://d.example/r2.pdf", "link_text": "District Rules", "names_itself_rules": True}]}}},
+            open(_fdr282.DOCS, "w"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            _fdr282.build(out_path=os.path.join(_t282, "passages.json"))
+        _fb282 = json.load(open(os.path.join(_t282, "passages.json")))["districts"]["Alpha GCD"]
+        # a reading made before, and a pass that can fetch nothing: the reading stays, marked
+        json.dump({"districts": {"Alpha GCD": {"document_url": "https://d.example/private/r1.pdf", "readable": True, "pages": 40,
+                                               "passages": {"production_limit": ["2 acre-feet per acre"]}, "read_on": "2026-09-20"}}},
+                  open(os.path.join(_t282, "held.json"), "w"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            _fdr282.build(out_path=os.path.join(_t282, "held.json"), rescan=True)
+        _fk282 = json.load(open(os.path.join(_t282, "held.json")))["districts"]["Alpha GCD"]
+finally:
+    _fdr282._RUN, _fdr282.DOCS, _fdr282.RAW_DIR = _was282
+check(_f1 == (False, "not fetched: the site's robots.txt disallows this page to crawlers") and _f2 == (True, "14 bytes")
+      and _f3[0] is False and _f3[1].startswith("not fetched: it redirects to https://d.example/private/rules.pdf, and ")
+      and _f4[0] is False and "refused its robots.txt (HTTP 403)" in _f4[1]
+      and _fa282 == ["https://d.example/robots.txt", "https://d.example/rules.pdf", "https://d.example/moved.pdf", "https://e.example/robots.txt"]
+      and _slept282[:2] == [2.0, 2.0],
+      "the rules reader: a document the site's robots.txt disallows is not requested, nor a redirect into one followed, "
+      "nor anything of a site that refuses the file; each host is asked once, and its Crawl-delay is kept")
+check(_fb282["document_url"] == "https://d.example/r2.pdf" and _fb282["downloaded"] is False
+      and _fb282["passed_over"][0]["url"] == "https://d.example/private/r1.pdf"
+      and _fb282["passed_over"][0]["why"].startswith(_fdr282.NOT_FETCHED),
+      "  in a pass, a document the rule bars is passed over with the reason, and the next one naming itself rules is tried")
+check(_fk282["readable"] is True and _fk282["read_on"] == "2026-09-20" and _fk282["passages"] == {"production_limit": ["2 acre-feet per acre"]}
+      and set(_fk282["kept_from_an_earlier_reading"]) == {"tried", "why_not_read_now"}
+      and "HTTP 404" in _fk282["kept_from_an_earlier_reading"]["why_not_read_now"],
+      "  and a pass in which nothing can be fetched keeps the reading made before, marked with the day it was tried and why "
+      "it was not read again")
+
+# the management plans: a plan the rule bars is an attempt not fetched, and the next one listed is tried
+_wasm282 = (_mp282.DIRECTORY, _mp282.OUT, _mp282.RAW_DIR, _mp282._free_mb)
+try:
+    with tempfile.TemporaryDirectory() as _t282:
+        _mp282.DIRECTORY, _mp282.OUT, _mp282.RAW_DIR = (os.path.join(_t282, n) for n in ("dir.json", "plans.json", "raw"))
+        _mp282._free_mb = lambda _p: 1e6
+        json.dump({"districts": [{"name": "Alpha GCD", "management_plans": [
+            {"year": 2023, "url": "https://twdb.example/private/p23.pdf", "state": "approved"},
+            {"year": 2019, "url": "https://alpha.example/p19.pdf", "state": "approved"},
+            {"year": 2014, "url": "https://alpha.example/p14.pdf", "state": "approved"}]}]}, open(_mp282.DIRECTORY, "w"))
+        _sm282 = _Ses282({"https://twdb.example/robots.txt": (200, _RULE282), "https://alpha.example/robots.txt": (404,),
+                          "https://alpha.example/p19.pdf": (302, b"", "https://twdb.example/private/p19.pdf"),
+                          "https://alpha.example/p14.pdf": (404,)})
+        with contextlib.redirect_stdout(io.StringIO()):
+            _mp282.build(0, 0.0, False, "", session=_sm282)
+        _mr282 = json.load(open(_mp282.OUT))["districts"]["Alpha GCD"]
+finally:
+    _mp282.DIRECTORY, _mp282.OUT, _mp282.RAW_DIR, _mp282._free_mb = _wasm282
+_ma282 = _mr282.get("attempts") or []
+check(_mr282.get("fetched") is False and [a["url"][8:] for a in _ma282] == ["twdb.example/private/p23.pdf", "alpha.example/p19.pdf", "alpha.example/p14.pdf"]
+      and _ma282[0].get("disallowed_by_robots") is True and _ma282[0]["why"].startswith("not fetched: ")
+      and _ma282[1].get("disallowed_by_robots") is True and "redirects to https://twdb.example/private/p19.pdf" in _ma282[1]["why"]
+      and "404" in _ma282[2]["why"]
+      and _sm282.asked == ["https://twdb.example/robots.txt", "https://alpha.example/robots.txt", "https://alpha.example/p19.pdf",
+                           "https://alpha.example/p14.pdf"],
+      "the plan reader: a plan the host's robots.txt bars, or that redirects into a barred address, is an attempt not "
+      "fetched, and the next plan listed is tried")
+
+# the production reports: NOT_FETCHED_ROBOTS for the rule's no, FETCH_FAILED where the rule could not be asked
+_wasp282 = (_pr282._RUN, _pr282.RAW)
+try:
+    with tempfile.TemporaryDirectory() as _t282:
+        _pr282.RAW = _t282
+        _sp282 = _Ses282({"https://d.example/robots.txt": (200, _RULE282), "https://down.example/robots.txt": ConnectionError("reset"),
+                          "https://d.example/moved.pdf": (302, b"", "https://d.example/private/p.pdf")})
+        _pr282._RUN = (_sp282, _rr282.for_session(_sp282, _pr282.ROBOT_NAMES))
+        _p1 = _pr282.examine({"district": "Alpha GCD", "label": "Annual production report", "url": "https://d.example/private/p.pdf"}, pause=0.0)
+        _p2 = _pr282.examine({"district": "Alpha GCD", "label": "Annual production report", "url": "https://down.example/p.pdf"}, pause=0.0)
+        _p3 = _pr282.examine({"district": "Alpha GCD", "label": "Annual production report", "url": "https://d.example/moved.pdf"}, pause=0.0)
+finally:
+    _pr282._RUN, _pr282.RAW = _wasp282
+check(_p1["finding"] == "NOT_FETCHED_ROBOTS" and "disallows" in _p1["reason"] and _p2["finding"] == "FETCH_FAILED"
+      and "could not be reached" in _p2["reason"] and _p3["finding"] == "NOT_FETCHED_ROBOTS" and _p3["reason"].startswith("it redirects to ")
+      and _sp282.asked == ["https://d.example/robots.txt", "https://down.example/robots.txt", "https://d.example/moved.pdf"],
+      "the production-report reader: a report the rule bars is NOT_FETCHED_ROBOTS and is not asked for; a host whose "
+      "robots.txt could not be reached is this pass's failure; a redirect into a barred address is not followed")
+
+# the two locators that look at a district's pages: the rule documents and the permit registers
+import build_district_rule_docs as _drd282                                   # noqa: E402
+import fetch_district_permit_registers as _fpr282                            # noqa: E402
+_PAGES282 = {
+    "https://d.example/": ('<a href="/rules/">District Rules</a> <a href="/private/gov/">Governing documents</a> '
+                           '<a href="https://files.example/x?AccessKeyId=1">District Rules</a> '
+                           '<a href="/private/permits.pdf">Permit Holders</a> '
+                           '<a href="/docs/annual-production-report-2025.pdf">Annual Production Report 2025</a> '
+                           '<a href="/private/reports/">Reports</a>'),
+    "https://d.example/rules/": '<a href="/docs/rules-2025.pdf">District Rules 2025</a> <a href="/private/old-rules.pdf">Old District Rules</a>',
+}
+_ROBOTS282 = {"https://d.example": (200, "User-agent: *\nDisallow: /private/\n"), "https://files.example": (200, "User-agent: *\nDisallow: /\n")}
+_asked282: list = []
+
+
+def _look282(fn, robots=None):
+    _asked282.clear()
+    real = (_drd282._get, _drd282._head, _drd282._robots_txt, _fpr282._get, _fpr282._head)
+
+    def _g(_s, url):
+        _asked282.append(("GET", url))
+        return 200, url, _PAGES282.get(url, "")
+
+    def _h(_s, url):
+        _asked282.append(("HEAD", url))
+        return {"status": 200, "bytes": 10, "content_type": "text/html" if url.endswith("/") else "application/pdf", "last_modified": None}
+
+    def _r(_s, origin):
+        _asked282.append(("ROBOTS", origin))
+        return (robots or _ROBOTS282).get(origin, (404, ""))
+
+    _ts = _drd282.time.sleep
+    try:
+        _drd282._get = _fpr282._get = _g
+        _drd282._head = _fpr282._head = _h
+        _drd282._robots_txt = _r
+        _drd282.time.sleep = lambda _x: None
+        return fn("https://d.example/", pause=0.0)
+    finally:
+        _drd282._get, _drd282._head, _drd282._robots_txt, _fpr282._get, _fpr282._head = real
+        _drd282.time.sleep = _ts
+
+
+_ld282 = _look282(_drd282.discover)
+_la282 = list(_asked282)
+_dd282 = {d["url"]: d for d in _ld282["documents"]}
+check(_la282 == [("ROBOTS", "https://d.example"), ("GET", "https://d.example/"), ("HEAD", "https://d.example/rules/"),
+                 ("ROBOTS", "https://files.example"), ("GET", "https://d.example/rules/"), ("HEAD", "https://d.example/docs/rules-2025.pdf")]
+      and _ld282["reachable"] is True and _ld282["robots"]["https://files.example"]["says"] == "read",
+      "the rule-document locator asks each host's robots.txt before anything of it, and asks nothing the rule bars: not a "
+      "page, not a document, not what a barred host serves")
+check(_dd282["https://files.example/x?AccessKeyId=1"].get("disallowed_by_robots") is True
+      and _dd282["https://files.example/x?AccessKeyId=1"]["names_itself_rules"] is True
+      and _dd282["https://files.example/x?AccessKeyId=1"]["admitted_by"].startswith("its label alone")
+      and _dd282["https://d.example/private/old-rules.pdf"].get("disallowed_by_robots") is True
+      and "status" not in _dd282["https://d.example/private/old-rules.pdf"] and _dd282["https://d.example/docs/rules-2025.pdf"]["status"] == 200
+      and {"url": "https://d.example/private/gov/", "status": None, "role": "rules-page", "disallowed_by_robots": True} in _ld282["pages"],
+      "  a link naming itself rules on a host the rule bars is kept on its label, as not asked, so a person may read it; "
+      "a barred document and a barred page are on the record as disallowed")
+_lr282 = _look282(_drd282.discover, robots={"https://d.example": (403, "")})
+_lu282 = _look282(_drd282.discover, robots={"https://d.example": (0, "")})
+check(_lr282["reachable"] is False and _lr282.get("refused_by_robots") is True and "HTTP 403" in _lr282["reason"]
+      and _lu282["reachable"] is False and "refused_by_robots" not in _lu282 and "could not be reached" in _lu282["reason"],
+      "  a site that refuses its robots.txt is not read and is marked refused_by_robots; one whose robots.txt could not be "
+      "reached is not read either, and is not marked: it is this crawl failing to reach it")
+_lp282 = _look282(_fpr282.discover)
+_lpa282 = list(_asked282)
+_pc282 = {c["url"]: c for c in _lp282["candidates"]}
+check(_lpa282 == [("ROBOTS", "https://d.example"), ("GET", "https://d.example/"), ("HEAD", "https://d.example/docs/annual-production-report-2025.pdf")]
+      and _pc282["https://d.example/private/permits.pdf"].get("disallowed_by_robots") is True
+      and _lp282["finding"] == "BOTH_PUBLISHED" and any(p.get("disallowed_by_robots") for p in _lp282["pages"]),
+      "the permit-register locator: a register named on a page that may be read is a candidate, and is not asked for "
+      "where the rule bars it; a barred page is not read")
+_lpr282 = _look282(_fpr282.discover, robots={"https://d.example": (403, "")})
+_lpu282 = _look282(_fpr282.discover, robots={"https://d.example": (503, "")})
+check(_lpr282["finding"] == "SITE_REFUSED" and _lpu282["finding"] == "SITE_UNREACHABLE" and _asked282 == [("ROBOTS", "https://d.example")],
+      "  a refused robots.txt is the site declining, one answered by a server error is this look failing, and neither "
+      "reads a page")
+
+# the fee documents' reader asks the rule again before a document, and the fee locator's sessions are guarded
+_wasr282 = (_rfd282._free_mb, _rfd282.RAW)
+try:
+    with tempfile.TemporaryDirectory() as _t282:
+        _rfd282._free_mb, _rfd282.RAW = (lambda _p: 1e6), _t282
+        _sr282 = _Ses282({"https://d.example/robots.txt": (200, _RULE282)})
+        _rr282b = _rr282.for_session(_sr282, (_rfd282.UA, "python-requests"))
+        _rd1 = _rfd282.read_one(_sr282, "Alpha GCD", {"url": "https://d.example/private/fees.pdf", "label": "Fee schedule"}, 0.0, False, robots=_rr282b)
+        _rd2 = _rfd282.fetch(_Ses282({"https://d.example/m.pdf": (302, b"", "https://d.example/private/fees.pdf")}), "https://d.example/m.pdf")
+finally:
+    _rfd282._free_mb, _rfd282.RAW = _wasr282
+    _tm282.sleep = _sleep_was282
+_ffsrc282 = open(os.path.join(_REPO, "platform", "bulk", "fetch_district_fee_docs.py"), encoding="utf-8").read()
+check(_rd1["finding"] == "NOT_FETCHED" and "disallows" in _rd1["why"] and _sr282.asked == ["https://d.example/robots.txt"]
+      and _rd2["ok"] is False and _rd2["why"].startswith("it redirects to https://d.example/private/fees.pdf")
+      and _ffsrc282.count("robotsrule.guard(s, rb, time.sleep)") == 2,
+      "the fee documents' reader asks the rule again before a document, and a redirect into a barred address is why "
+      "not; the fee locator's two sessions have their redirects held to the rule")
+_SRC282 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
+           for m in ("build_district_rule_docs", "fetch_district_rules", "fetch_district_mgmt_plans", "fetch_district_permit_registers",
+                     "fetch_production_reports", "fetch_district_fee_docs", "read_district_fee_docs")}
+check(all("robotsrule" in s for s in _SRC282.values()) and not any("requests.get(" in s for s in _SRC282.values())
+      and all("robotsrule.for_session(" in _SRC282[m] for m in ("fetch_district_rules", "fetch_district_mgmt_plans", "fetch_production_reports", "read_district_fee_docs"))
+      and "robotsrule.guard(s, rb, time.sleep)" in _SRC282["build_district_rule_docs"],
+      "  every crawler of district sites asks through the rule, none fetches outside a session, and every session it "
+      "makes has its redirects held to the rule")
+release_stores()
+# ---------------------------------------------------------------- a rate the schedule itself ends is left out of the clause (2026-11-12)
+print("\ndistrict fees: a rate a schedule prints as ended before its latest effective day is left out of the clause, which says so")
+import districtfees as _df283                                                # noqa: E402
+_TG283 = "Trinity Glen Rose Groundwater Conservation District"
+_c283 = _df283.clause(_TG283)
+check("$0.00009207" not in _c283 and "$0.00012276 per gallon on production" in _c283
+      and "A rate the schedule prints as charged through December 31, 2023 is left out" in _c283
+      and _c283.startswith("district fee schedule, effective January 1, 2024, the latest of the 2 effective dates it prints: "),
+      "Trinity Glen Rose GCD's schedule prints its non-agricultural rate through December 31, 2023 beside the one effective "
+      "January 1, 2024: the clause gives the later rate, and says the earlier is left out and why")
+# made-up documents: an end after the latest effective day, words that name no day, no effective day to order against
+_doc283 = {"stated_dates": [{"word": "effective", "date": "September 1, 2026"}],
+           "rates": [{"figure": "$1.00/1,000 gallons", "applies_to": "produced through August 31, 2027 Non-Agricultural Use"},
+                     {"figure": "$2.00/1,000 gallons", "applies_to": "produced *through 08/31/2026* Agricultural Use"},
+                     {"figure": "$3.00/1,000 gallons", "applies_to": "exported through the end of the fiscal year"}]}
+check([_df283._ended(r, _doc283) for r in _doc283["rates"]] == [None, "08/31/2026", None]
+      and _df283._ended(_doc283["rates"][1], {"stated_dates": [{"word": "adopted", "date": "September 1, 2026"}]}) is None,
+      "  a rate is ended only by a day its own words print that is before the schedule's latest effective day: an end "
+      "after it, words that name no day, or a schedule with no effective day to order it against leave the rate in")
+_all283 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))["districts"]
+_left283 = sorted(n for n, r in _all283.items() if r.get("finding") == "SCHEDULE_STATES_RATES"
+                  and any(_df283._ended(x, (r.get("documents") or [{}])[0]) for x in ((r.get("documents") or [{}])[0].get("rates") or [])))
+check(_left283 == [_TG283] and _df283.export_rates(_TG283)["figures"] == ["$0.0000030689/gallon", "$0.20/1,000 gallons"],
+      "  of the schedules held, Trinity Glen Rose GCD's is the one with a rate it ends; its export figures are as they were")
+release_stores()
+# ---------------------------------------------------------------- the district rainfall and DFC tracking builders under both rules (2026-11-12)
+print("\nrobots.txt and the network rule: the two builders that read a district's own website by fixed address keep both")
+import urllib.error as _ue284                                                # noqa: E402
+import netrule as _nr284                                                     # noqa: E402
+import build_district_rainfall as _rf284                                     # noqa: E402
+import build_dfc_district_tracking as _dt284                                 # noqa: E402
+
+
+def _http284(url, code):
+    return _ue284.HTTPError(url, code, "made up", None, None)
+
+
+_net284: list = []
+
+
+def _netget284(url, what, **_kw):
+    _net284.append(url)
+    if url == "https://ok.example/robots.txt":
+        return b"User-agent: *\nDisallow: /private/\nCrawl-delay: 2\n"
+    if url == "https://shut.example/robots.txt":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    if url == "https://none.example/robots.txt":
+        raise RuntimeError(f"{what}: 404 made up") from _http284(url, 404)
+    if url == "https://ok.example/refuses.pdf":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    return b"%PDF-1.4 a table"
+
+
+def _netdl284(url, dest, what, **_kw):
+    _net284.append(url)
+    with open(dest, "wb") as fh:
+        fh.write(b"%PDF-1.4 a tracking report")
+    return {"Last-Modified": "Tue, 10 Nov 2026 06:00:00 GMT", "Content-Length": "26", "bytes": 26}
+
+
+_was284 = (_nr284.get, _nr284.download, _rf284._RULE, _dt284._RULE, _rf284.time.sleep)
+_slept284: list = []
+try:
+    _nr284.get, _nr284.download = _netget284, _netdl284
+    _rf284._RULE = _dt284._RULE = None
+    _rf284.time.sleep = _slept284.append
+    _g284 = {}
+    for _u in ("https://ok.example/table.pdf", "https://ok.example/private/table.pdf", "https://shut.example/table.pdf",
+               "https://none.example/table.pdf", "https://ok.example/refuses.pdf"):
+        try:
+            _g284[_u] = _rf284._get(_u)
+        except RuntimeError as _e:
+            _g284[_u] = str(_e)
+    _ra284 = list(_net284)
+    _net284.clear()
+    _d1 = _dt284._get("https://ok.example/tracking.pdf")
+    try:
+        _dt284._get("https://ok.example/private/tracking.pdf")
+        _d2 = "fetched"
+    except SystemExit as _e:
+        _d2 = str(_e)
+    _da284 = list(_net284)
+finally:
+    _nr284.get, _nr284.download, _rf284._RULE, _dt284._RULE, _rf284.time.sleep = _was284
+check(_g284["https://ok.example/table.pdf"] == b"%PDF-1.4 a table" and _g284["https://none.example/table.pdf"] == b"%PDF-1.4 a table"
+      and "not fetched: the site's robots.txt disallows this page" in _g284["https://ok.example/private/table.pdf"]
+      and "not fetched: the site refused its robots.txt (HTTP 403)" in _g284["https://shut.example/table.pdf"]
+      and "(not retried)" in _g284["https://ok.example/refuses.pdf"]
+      and _ra284 == ["https://ok.example/robots.txt", "https://ok.example/table.pdf", "https://shut.example/robots.txt",
+                     "https://none.example/robots.txt", "https://none.example/table.pdf", "https://ok.example/refuses.pdf"]
+      and _slept284[:1] == [2.0],
+      "the rainfall builder asks each host's robots.txt once, before any document of it: a document the rule bars, or any "
+      "of a host that refuses the file, is not requested; no file is no rule; its Crawl-delay is kept; and a 403 on a "
+      "document is asked once, never again")
+check(_d1 == (b"%PDF-1.4 a tracking report", {"last-modified": "Tue, 10 Nov 2026 06:00:00 GMT", "content-length": "26"})
+      and "not fetched: the site's robots.txt disallows this page" in _d2
+      and _da284 == ["https://ok.example/robots.txt", "https://ok.example/tracking.pdf"],
+      "  the DFC tracking builder the same, its report's Last-Modified kept from the network rule's download")
+_src284 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
+           for m in ("build_district_rainfall", "build_dfc_district_tracking")}
+check(all("urlopen(" not in s and "netrule." in s and "robotsrule.Robots(" in s for s in _src284.values()),
+      "  and neither opens a URL outside the two rules")
+release_stores()
+# ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
+print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")
+import importlib.util as _ilu272                                             # noqa: E402
+import subprocess as _sp272                                                  # noqa: E402
+_ms272_spec = _ilu272.spec_from_file_location("markdown_set", os.path.join(_REPO, "platform", "export", "markdown_set.py"))
+_ms272 = _ilu272.module_from_spec(_ms272_spec)                               # type: ignore[arg-type]
+_ms272_spec.loader.exec_module(_ms272)                                       # type: ignore[union-attr]
+_FILES272 = {"README.md": b"# A made-up repository\n\nIts files.\n", "platform/a.py": b'print("x")\n```\nfence = "````"\n',
+             "platform/small.json": b'{"a": 1}\n', "platform/cp.txt": b"caf\xe9 au lait\n", "platform/nonl.txt": b"no line break at the end",
+             "data/store.json": b'{"a store": true}\n', "docs/x.pdf": b"%PDF-1.4 not text", "platform/nul.txt": b"a\x00b"}
+with tempfile.TemporaryDirectory() as _t272:
+    _repo272, _out272, _back272 = (os.path.join(_t272, x) for x in ("repo", "set", "back"))
+    for _p, _b in _FILES272.items():
+        os.makedirs(os.path.dirname(os.path.join(_repo272, _p)) or _repo272, exist_ok=True)
+        with open(os.path.join(_repo272, _p), "wb") as _fh:
+            _fh.write(_b)
+    _g272 = ["git", "-C", _repo272, "-c", "user.email=suite@example.invalid", "-c", "user.name=suite", "-c", "commit.gpgsign=false"]
+    _sp272.run(["git", "-c", "init.defaultBranch=main", "init", "-q", _repo272], check=True)
+    _sp272.run(_g272 + ["symbolic-ref", "HEAD", "refs/heads/main"], check=True)   # main, whatever git calls a new branch
+    _sp272.run(_g272 + ["add", "-A"], check=True)
+    _sp272.run(_g272 + ["commit", "-q", "-m", "the first and only commit"], check=True)
+    with open(os.path.join(_repo272, "README.md"), "wb") as _fh:            # the working tree is not what is read
+        _fh.write(b"# changed after the commit\n")
+    _f272 = _ms272.export(_repo272, "main", _out272)
+    _chk272 = _sp272.run([sys.executable, "-I", "-B", "restore_files.py", "--check"], cwd=_out272, capture_output=True, text=True)
+    _res272 = _sp272.run([sys.executable, "-I", "-B", "restore_files.py", _back272], cwd=_out272, capture_output=True, text=True)
+    _got272 = {}
+    for _d, _x, _fs in os.walk(_back272):
+        for _f in _fs:
+            with open(os.path.join(_d, _f), "rb") as _fh:
+                _got272[os.path.relpath(os.path.join(_d, _f), _back272).replace(os.sep, "/")] = _fh.read()
+    with open(os.path.join(_out272, "00-START-HERE.md"), encoding="utf-8") as _fh:
+        _start272 = _fh.read()
+    with open(os.path.join(_out272, "02-MANIFEST", "data.md"), encoding="utf-8") as _fh:
+        _man272 = _fh.read()
+    # a second run replaces the set; a folder that is not a set, or one inside the repository, is refused and kept
+    _f272b = _ms272.export(_repo272, "main", _out272)
+    _stray272 = os.path.join(_t272, "not-a-set")
+    os.makedirs(_stray272)
+    with open(os.path.join(_stray272, "keep.txt"), "w") as _fh:
+        _fh.write("mine")
+    _refused272 = []
+    for _o in (_stray272, os.path.join(_repo272, "inside")):
+        try:
+            _ms272.export(_repo272, "main", _o)
+            _refused272.append(None)
+        except SystemExit as _e:
+            _refused272.append(str(_e))
+    _kept272 = os.path.exists(os.path.join(_stray272, "keep.txt")) and not os.path.exists(os.path.join(_repo272, "inside"))
+    _left272 = sorted(os.listdir(_t272))
+check(_f272["files"] == 8 and _f272["in_set"] == 5 and _f272["md"] == 1 and _f272["source_files"] == 4 and _f272["data"] == 1
+      and _f272["binary"] == 2 and _f272["other_encoding"] == [["platform/cp.txt", "cp1252"]] and _f272["nul"] == ["platform/nul.txt"],
+      "the set of a made-up commit: its Markdown file as it is, four text files whole in a source file, and a data store, a "
+      "PDF and a file holding a NUL byte listed only")
+check(_chk272.returncode == 0 and "5 files checked against their hashes" in _chk272.stdout and _res272.returncode == 0
+      and _got272 == {p: b for p, b in _FILES272.items() if p in ("README.md", "platform/a.py", "platform/small.json", "platform/cp.txt", "platform/nonl.txt")},
+      "  restore_files.py rebuilds the five from the set byte for byte: the commit's README, not the working tree's; a file "
+      "with backtick fences in it; one in cp1252; one with no line break at its end")
+check(f"commit `{_f272['commit'][:8]}`" in _start272 and "python restore_files.py OUTPUT_FOLDER" in _start272
+      and "| `data/store.json` |" in _man272 and "not in this set (data store)" in _man272,
+      "  the start page names the commit and how to turn the set back into files, and the manifest lists what the set "
+      "does not hold")
+check(_f272b["commit"] == _f272["commit"] and _refused272[0] is not None and "is not an earlier set" in _refused272[0]
+      and _refused272[1] is not None and "inside the repository" in _refused272[1] and _kept272
+      and _left272 == ["back", "not-a-set", "repo", "set", "set.facts.json"],
+      "  a second run replaces the set it made; a folder that is not a set, and one inside the repository, are refused, "
+      "nothing in them deleted; and no half-made set is left beside the set")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

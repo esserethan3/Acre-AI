@@ -47,8 +47,13 @@ import os
 import re
 import statistics
 import subprocess
+import sys
 import time
-import urllib.request
+import urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
+import robotsrule  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "district_rainfall.json")
@@ -115,16 +120,41 @@ TABLES = [
 ]
 
 
-def _get(url: str, tries: int = 4) -> bytes:
-    last: Exception | None = None
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"}), timeout=90) as r:
-                return r.read()
-        except Exception as e:                            # noqa: BLE001
-            last = e
-            time.sleep(3 * (i + 1))
-    raise RuntimeError(f"{url}: {last}")
+UA = "acre-ai water/1.0"
+# BOTH RULES, FROM 2026-11-12. The host's robots.txt is asked first (robotsrule.py) and a document it does not allow is
+# not requested; the fetch itself is the network rule's (netrule.py), a 403 or 407 never tried again. Until that day this
+# builder asked no robots.txt and tried every failure, a refusal among them, again. A redirect is followed as urllib
+# follows it, the rule asked of the address this builder names.
+ROBOT_NAMES = (UA, "Python-urllib")
+_RULE: "robotsrule.Robots | None" = None
+
+
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
+    try:
+        return 200, netrule.get(origin + "/robots.txt", "a robots.txt", headers={"User-Agent": UA}, timeout=60).decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
+
+
+def _rule() -> "robotsrule.Robots":
+    global _RULE
+    if _RULE is None:
+        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+    return _RULE
+
+
+def _get(url: str) -> bytes:
+    """One document under both rules; any failure, the rule's no among them, a RuntimeError naming the address."""
+    rb = _rule()
+    if not rb.allows(url):
+        raise RuntimeError(f"{url}: not fetched: {rb.why_not(url)}")
+    time.sleep(rb.wait(url, 0.0))
+    try:
+        return netrule.get(url, url, headers={"User-Agent": UA}, timeout=90)
+    except Exception as e:                                # noqa: BLE001
+        raise RuntimeError(f"{url}: {e}") from e
 
 
 def _cached(path: str, url: str, download: bool) -> bytes:

@@ -2746,6 +2746,13 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
 - *2026-11-12, robots.txt in the scheduled change check:* one rule for every crawler, in `robotsrule.py`;
   `source_check.py` asks each host before any document of it. A trial run found 7 of the 50 rulebooks on hosts whose
   robots.txt bars or refuses the fetch; they join Mesa UWCD's as rulebooks a person looks at (the section at the end).
+- *2026-11-12, robots.txt in the district crawlers a person runs:* the two locators and the four readers of district
+  sites keep the rule, through their own sessions, whose redirects are held to it; the rules reader keeps a reading it
+  cannot fetch again (the section at the end).
+- *2026-11-12, a rate the schedule itself ends:* Trinity Glen Rose GCD's rate charged through December 31, 2023 leaves
+  its clause, which says so; no other district's clause moves (the section at the end).
+- *2026-11-12, the rainfall and DFC tracking builders:* each asks a host's robots.txt first and fetches under the
+  network rule, a 403 never tried again (the section at the end).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4173,6 +4180,13 @@ record cites by hash is on `main`.
   UTC. #125 merged with a merge commit, `37d606fc`, at 03:18 UTC, and the session's branch went on from it. The push
   that merged it ran the full job, run 3393 (id 43147292719), which passed every suite and the type check (03:18 to
   03:40 UTC), its ETL suite in just over eleven minutes (03:20 to 03:31 UTC).
+- *2026-11-12, #126:* one robots.txt rule for every crawler, read the standard's way, with the scheduled change check
+  asking first, and #125's CI record: `69a6ce5c` and `829d1b5e`. `checks.sh` passed in full on `829d1b5e`, 31 minutes,
+  its runner-parity stage running the two sources the change reaches against their live servers: rulebooks in 207
+  seconds and sra in 126, both passing. Its smoke job, tests run 3394 (id 43155108444), passed every step from 04:29
+  to 04:36 UTC. #126 merged with a merge commit, `286ad82e`, at 04:36 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3395 (id 43155920397), which passed every suite and the type check
+  (04:36 to 05:00 UTC), its ETL suite from 04:38 to 04:50 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6312,9 +6326,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
   again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
   Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The scheduled
-  change check asks each host for its robots.txt since 2026-11-12; the crawlers a person runs for district rules,
-  management plans, permit registers and production reports still ask none. The clause on a district's schedule still
-  lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through December 31, 2023".
+  change check, and the crawlers a person runs for district rules, management plans, permit registers, production
+  reports and fee documents, ask each host for its robots.txt since 2026-11-12.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -7382,3 +7395,84 @@ fetched every recorded document without asking.
 - **Not done.** The crawlers a person runs for district rules, management plans, permit registers and production
   reports still ask no site. The agencies' own hosts that the scheduled builders download from have not been asked for
   their robots.txt either.
+
+## The district crawlers a person runs keep the rule, and their redirects are held to it (2026-11-12)
+
+The scheduled change check asked each host for its robots.txt from 2026-11-12. The crawlers a person runs did not: the
+locators of the rule documents and the permit registers, the readers of the district rules, the management plans and
+the production reports, and the fee documents' reader, which had only the flag the fee locator left on a document at
+its look. Each now keeps the rule, and no store changes here: a store moves when a person next runs its crawler.
+
+- **One rule, through the crawler's own session.** `robotsrule.for_session` asks each host's robots.txt by the
+  crawler's own session and name, once a run, and `robotsrule.guard` holds the session's redirects to it. Python's
+  requests follows a redirect before the crawler sees the answer, so the rule had been asked only of the address a
+  crawler started from. A redirect into an address the rule does not allow is now not followed: the answer that
+  redirects is the one kept, and the address it names is never requested. A redirect the rule allows waits the target
+  host's Crawl-delay first. A robots.txt's own redirects are followed as they come, as RFC 9309 has a crawler follow
+  them. The fee locator's two sessions are held the same way.
+- **The two locators** (`build_district_rule_docs.py`, `fetch_district_permit_registers.py`). A page or document the
+  rule bars is not requested, and is on the record as `disallowed_by_robots`. A site that refuses its robots.txt, or
+  bars its home page, is not read: the rule-document store marks it `refused_by_robots`, and the permit-register store
+  files it `SITE_REFUSED`. One whose robots.txt cannot be reached is the crawl failing to reach it, as any site that
+  does not answer. A link that names itself rules, on a host whose rule does not let the crawler ask what the address
+  serves, is kept on its label as not asked, so the record still shows a rulebook a person may read: the rulebooks on
+  a website builder's file host, whose robots.txt disallows every crawler, are of that kind.
+- **The four readers** (`fetch_district_rules.py`, `fetch_district_mgmt_plans.py`, `fetch_production_reports.py`,
+  `read_district_fee_docs.py`). A document the rule bars is not requested. The rules reader passes it over for the
+  next document that names itself rules, with the reason, and where nothing can be fetched in a pass it keeps the
+  reading made before, marked `kept_from_an_earlier_reading` with the day it was tried and why not: a document that
+  its host now bars, or that is gone from its address, is still what was read from it. The plan reader records the
+  plan as an attempt not fetched and tries the next one TWDB lists; TWDB's own robots.txt bars only its calendar. The
+  production-report reader files the report `NOT_FETCHED_ROBOTS`, and one on a host whose robots.txt cannot be reached
+  `FETCH_FAILED`. The fee documents' reader asks the rule again before each document, since the locator's flag is from
+  the day of its look.
+- **Tests.** Fifteen checks in a new block of the ETL suite: the redirect guard against a site served on the loopback
+  address, whose robots.txt itself redirects once; and each crawler on made-up sites and sessions, no request leaving
+  the suite. The fee documents' block of 2026-11-11 drives the reader's pass with a stand-in for `read_one`; the
+  stand-in now takes the rule the pass hands it.
+- **Not done.** The builders that read a district's own services and files at fixed addresses, for water levels, well
+  registers, DFC tracking and rainfall, ask no robots.txt; nor do the scheduled builders of the agencies' hosts, whose
+  robots.txt files are a question put to Ethan on 2026-11-12.
+
+## A rate the schedule itself ends is left out of the clause (2026-11-12)
+
+Trinity Glen Rose GCD's schedule, adopted November 16, 2023, prints its non-agricultural production rate twice:
+"$0.00009207/gallon produced *through December 31, 2023*" and "$0.00012276/gallon produced *Effective January 1,
+2024*". The clause dated the schedule by the later day from 2026-11-11 and still listed both figures, as if both were
+charged.
+
+- **The rule.** A rate whose own words, straight after the figure, print a day it is charged through, where that day
+  is before the latest day the schedule prints as effective, has ended by the schedule's own words. `districtfees.py`
+  leaves it out of the clause and of the export figures, and the clause says so: "A rate the schedule prints as
+  charged through December 31, 2023 is left out: by the schedule's own words it ended before the latest day the
+  schedule takes effect". An end after that day, words that name no day, or a schedule with no effective day to order
+  it against leave the rate in.
+- **What moves.** Of the 12 districts whose schedule states its rates, Trinity Glen Rose GCD's clause alone: it now
+  gives $0.00012276 a gallon on non-agricultural production, with its other figures as they were. Every other
+  district's clause, and every district's export figures, read as before, word for word. No store and no golden row
+  changes.
+- **Tests.** Three checks in a new block of the ETL suite: Trinity Glen Rose GCD's clause, the rule on made-up
+  schedules, and that no other schedule held has a rate it ends.
+
+## The rainfall and DFC tracking builders under both rules (2026-11-12)
+
+Two builders a person runs read a district's own website at fixed addresses: `build_district_rainfall.py`, the
+rainfall tables of Cow Creek GCD, Hickory UWCD No. 1, South Plains UWCD and Glasscock GCD, and
+`build_dfc_district_tracking.py`, Headwaters GCD's DFC tracking report. Each asked no robots.txt, and each fetched in
+a loop of its own that tried every failure again, a 403 among them, up to four attempts.
+
+- **Both rules.** Each host's robots.txt is asked first, once a run (`robotsrule.Robots`), and a document it does not
+  allow is not requested; a host that refuses the file is not read. The fetch itself is the network rule's:
+  `netrule.get` for a rainfall document, `netrule.download` for the tracking report, whose Last-Modified the store
+  keeps. A 403 or 407 is never tried again. A redirect is followed as urllib follows it, the rule asked of the address
+  the builder names.
+- **What it costs.** South Plains UWCD's site refused its robots.txt to the trial of 2026-11-12, so the next run of
+  the rainfall builder fetches nothing of that site: it reads the Terry County table from the copy held under
+  `data/water/raw/`, and where none is held the run stops at that table, as it stops at any table it cannot fetch. No
+  store changes here.
+- **Tests.** Three checks in a new block of the ETL suite, on made-up hosts through a stand-in for the network rule:
+  the rule's answers, the 403 asked once, and that neither builder opens a URL outside the two rules.
+- **Still not asked.** The water levels and well registers builders read districts' map services (ArcGIS servers of
+  their own or of their consultants, and ArcGIS Online), and the water levels builder reads documents on ten
+  districts' own websites besides. A map service is published for programs to call, the question put to Ethan about
+  the agencies' data hosts, and the two builders wait on its answer.

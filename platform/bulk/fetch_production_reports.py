@@ -24,6 +24,12 @@ WHAT A "HAS_FIGURES" MARK IS NOT. It says lines with acre-feet or gallons
 beside a production word were seen. It does not say the figure is a district
 total, a county total, measured or estimated — that is the parser's job, and
 the parser says which table and which page.
+
+THE SITE'S ROBOTS.TXT IS ASKED FIRST (robotsrule.py, from 2026-11-12; the
+passes before that day asked no site). A document it does not allow is not
+requested, nor a redirect into one followed: NOT_FETCHED_ROBOTS, with the
+reason. A robots.txt that could not be reached is this pass failing to reach
+the site, FETCH_FAILED, which a later pass may not.
 """
 from __future__ import annotations
 
@@ -36,6 +42,9 @@ import re
 import subprocess
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import robotsrule  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 LOCATOR = os.path.join(ROOT, "data", "water", "district_permit_registers.json")
@@ -78,8 +87,24 @@ def _pdf_meta(path: str) -> dict:
     return m
 
 
+# The names a robots.txt group may address this reader by: the one it gives, and the library it is made of
+# (robotsrule.py says why both).
+ROBOT_NAMES = (UA, "python-requests")
+_RUN: tuple | None = None
+
+
+def _session_and_rule():
+    """The pass's one session under this reader's name, its redirects held to the rule, and the rule it asks."""
+    global _RUN
+    if _RUN is None:
+        import requests
+        s = requests.Session()
+        s.headers["User-Agent"] = UA
+        _RUN = (s, robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep))
+    return _RUN
+
+
 def examine(c: dict, refresh: bool = False, pause: float = 1.0) -> dict:
-    import requests
     d = os.path.join(RAW, _slug(c["district"]))
     os.makedirs(d, exist_ok=True)
     doc_id = hashlib.sha1(c["url"].encode()).hexdigest()[:10]
@@ -91,10 +116,20 @@ def examine(c: dict, refresh: bool = False, pause: float = 1.0) -> dict:
             rec.update(json.load(fh))
         rec["from_cache"] = True
     else:
-        time.sleep(pause)
+        s, rb = _session_and_rule()
+        if not rb.allows(c["url"]):
+            rec.update({"finding": "NOT_FETCHED_ROBOTS" if rb.reached(c["url"]) else "FETCH_FAILED",
+                        "reason": rb.why_not(c["url"])})
+            return rec
+        time.sleep(rb.wait(c["url"], pause))
         pdf = os.path.join(d, f"{doc_id}.pdf")
         try:
-            r = requests.get(c["url"], headers={"User-Agent": UA}, timeout=300, stream=True)
+            r = s.get(c["url"], timeout=300, stream=True)
+            to = robotsrule.barred_redirect(r)
+            if to:
+                rec.update({"finding": "NOT_FETCHED_ROBOTS" if rb.reached(to) else "FETCH_FAILED",
+                            "reason": f"it redirects to {to}, and {rb.why_not(to)}"})
+                return rec
             h = hashlib.sha256()
             with open(pdf, "wb") as fh:
                 for chunk in r.iter_content(1 << 16):

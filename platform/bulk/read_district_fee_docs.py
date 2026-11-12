@@ -68,7 +68,10 @@ superseded schedule is evidence of what changed and when.
 Disk and courtesy: one document at a time with a pause, a size ceiling, and the
 bytes kept under data/water/raw/district_fee_docs/ (gitignored, never in git).
 No form is submitted and no access control is worked around; a refusal is
-recorded as a refusal.
+recorded as a refusal. A document the locator found disallowed is not asked
+for, and from 2026-11-12 each host's robots.txt is asked again before its
+documents are (robotsrule.py): one it does not allow today is NOT_FETCHED, and
+a redirect into one is not followed.
 
 Usage:
   python3 platform/bulk/read_district_fee_docs.py --build [--limit N]
@@ -92,6 +95,7 @@ import storeio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_district_fees as _fees
 import ocr_mgmt_plans as _ocr
+import robotsrule                                                          # noqa: E402
 from build_district_rule_docs import PAUSE_S, UA                         # noqa: E402
 
 VERSION = "district-fee-schedules-1"
@@ -168,11 +172,16 @@ def kind_of(body: bytes) -> str:
 
 
 def fetch(session, url: str) -> dict:
-    """One document's bytes, or why not. Nothing is retried and nothing is forced."""
+    """One document's bytes, or why not. Nothing is retried and nothing is forced. A redirect a guarded session did
+    not follow (robotsrule.guard) is why not, and its target was never requested."""
     try:
         r = session.get(url, timeout=TIMEOUT_S, stream=True, allow_redirects=True)
     except Exception as e:                                   # noqa: BLE001 - the reason is the record
         return {"ok": False, "why": f"{type(e).__name__}: {e}"[:200], "status": None}
+    to = robotsrule.barred_redirect(r)
+    if to:
+        return {"ok": False, "status": r.status_code,
+                "why": f"it redirects to {to}, which its host's robots.txt does not let this reader fetch; that address was not requested"}
     if r.status_code != 200:
         return {"ok": False, "why": f"the host answered HTTP {r.status_code}", "status": r.status_code}
     cap, body = int(MAX_MB * 1e6), b""
@@ -407,7 +416,7 @@ def rates_in(flat: str) -> list:
     return out
 
 
-def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr: bool = False) -> dict:
+def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr: bool = False, robots=None) -> dict:
     url = doc["url"]
     rec = {"url": url, "label": doc.get("label", ""), "found_on": doc.get("found_on", ""),
            "name_says_proposed": bool(doc.get("name_says_proposed")),
@@ -425,7 +434,10 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr
                     "why": f"free disk is {_free_mb(RAW):.0f} MB, under the {FREE_FLOOR_MB:.0f} MB floor"})
         return rec
     if refetch or not os.path.exists(path):
-        time.sleep(pause)
+        if robots is not None and not robots.allows(url):
+            rec.update({"finding": "NOT_FETCHED", "why": robots.why_not(url)})
+            return rec
+        time.sleep(robots.wait(url, pause) if robots is not None else pause)
         got = fetch(session, url)
         if not got.get("ok"):
             rec.update({"finding": "NOT_FETCHED", "status": got.get("status"), "why": got["why"]})
@@ -634,6 +646,9 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False,
     os.makedirs(RAW, exist_ok=True)
     session = requests.Session()
     session.headers["User-Agent"] = UA
+    # Each host's robots.txt is asked once, before its documents, under this reader's names, and the session's
+    # redirects are held to it (robotsrule.py).
+    robots = robotsrule.for_session(session, (UA, "python-requests"), sleep=time.sleep)
 
     todo = [(n, r) for n, r in found.items() if r.get("documents")]
     if only:
@@ -666,7 +681,7 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False,
                     and not os.path.exists(os.path.join(ROOT, was.get("file") or "-")) and doc.get("bytes") in (None, was.get("bytes"))):
                 new = dict(was)
             else:
-                new = read_one(session, district, doc, pause, refetch, ocr)
+                new = read_one(session, district, doc, pause, refetch, ocr, robots=robots)
                 if was is not None and was.get("text_chars") and new.get("finding") in ("NOT_FETCHED", "NOT_A_DOCUMENT"):
                     new = dict(was, kept_from_an_earlier_reading={"tried": today, "why_not_read_now": new.get("why")})
             for k in ("not_linked_at_the_look_of", "last_seen_linked"):

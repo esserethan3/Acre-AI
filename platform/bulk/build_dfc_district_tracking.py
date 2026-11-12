@@ -73,7 +73,11 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
+import urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
+import robotsrule  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "dfc_district_tracking.json")
@@ -87,21 +91,50 @@ HW_LINK_TEXT = "Download the DFC monitoring well tracking report here."
 ROW = re.compile(r"^\s*(20\d\d)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+\.\d+)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+\.\d+)\s+(20\d\d)\s+(\d+)\s+(-\d+)\s+(-?\d+)\s*$")
 
 
-def _get(url: str, tries: int = 4) -> tuple[bytes, dict]:
+# BOTH RULES, FROM 2026-11-12. The host's robots.txt is asked first (robotsrule.py) and a document it does not allow is
+# not requested; the fetch itself is the network rule's (netrule.py), a 403 or 407 never tried again. Until that day this
+# builder asked no robots.txt and tried every failure, a refusal among them, again. A redirect is followed as urllib
+# follows it, the rule asked of the address this builder names.
+ROBOT_NAMES = (UA, "Python-urllib")
+_RULE: "robotsrule.Robots | None" = None
+
+
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
+    try:
+        return 200, netrule.get(origin + "/robots.txt", "a robots.txt", headers={"User-Agent": UA}, timeout=60).decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
+
+
+def _rule() -> "robotsrule.Robots":
+    global _RULE
+    if _RULE is None:
+        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+    return _RULE
+
+
+def _get(url: str) -> tuple[bytes, dict]:
+    """A local file as it is; else one document under both rules, with the server's Last-Modified. A failure, the
+    rule's no among them, stops the build with the address."""
     if url.startswith("file://") or os.path.exists(url):
         p = url[7:] if url.startswith("file://") else url
         with open(p, "rb") as fh:
             return fh.read(), {}
-    last = None
-    for i in range(tries):
+    rb = _rule()
+    if not rb.allows(url):
+        raise SystemExit(f"{url[:120]}: not fetched: {rb.why_not(url)}")
+    time.sleep(rb.wait(url, 0.0))
+    with tempfile.TemporaryDirectory() as td:
+        dest = os.path.join(td, "body")
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read(), {k.lower(): v for k, v in r.headers.items()}
+            got = netrule.download(url, dest, url[:120], headers={"User-Agent": UA}, timeout=120)
         except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(2 ** i)
-    raise SystemExit(f"{url[:120]}: {last}")
+            raise SystemExit(f"{url[:120]}: {e}")
+        with open(dest, "rb") as fh:
+            body = fh.read()
+    return body, {k.lower(): v for k, v in got.items() if isinstance(v, str)}
 
 
 def pdf_text(blob: bytes) -> str:

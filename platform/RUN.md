@@ -621,3 +621,18 @@ portal stores lives under `cad_local/` and is gitignored with the roll.
 Owner names, mailing addresses, situs and legal descriptions are not in the
 index and are never served. The company plan, products and pricing:
 **docs/company-plan.md**; the public page: `platform/site/index.html`.
+
+## The repository as Markdown files
+
+To keep the repository on a drive that holds documents rather than a git checkout, write one commit's files out as
+Markdown, to a folder outside the repository:
+
+```bash
+python3 platform/export/markdown_set.py ../Acre-AI-markdown                 # main as it stands
+python3 platform/export/markdown_set.py ../Acre-AI-markdown --commit <sha>  # any other commit
+```
+
+The set opens at `00-START-HERE.md`. The repository's own Markdown files are in it unchanged, every other text file
+whole in a fenced block, and every file in a manifest with its size and git id; `restore_files.py`, inside the set,
+rebuilds the text files and checks each against its hash. Data stores and binary files are listed, not held. The
+folder is replaced only when it is an earlier set or empty, and is built beside itself and moved in only when whole.

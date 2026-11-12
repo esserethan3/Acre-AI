@@ -41,6 +41,11 @@ and the plan itself stays retrievable at the TWDB URL recorded beside it.
 Source: TWDB, Groundwater Management Plans, as listed in
 data/water/gcd_directory.json (built by build_gcd_directory.py).
 
+Each host's robots.txt is asked for first and kept (robotsrule.py, from
+2026-11-12; the passes before that day asked no host): a plan it does not
+allow is not requested, nor a redirect into one followed. It is recorded as an
+attempt that was not fetched, and the next plan listed is tried.
+
 Usage:
   python3 platform/bulk/fetch_district_mgmt_plans.py --build [--limit N]
                                    [--pause 1.0] [--refetch] [--only NAME]
@@ -58,6 +63,7 @@ import subprocess
 import sys
 from urllib.parse import urljoin as _urljoin, urlparse as _urlparse
 
+import robotsrule
 import storeio
 
 VERSION = "district-mgmt-plans-2"
@@ -345,10 +351,23 @@ def keep_this_pdf(mb: float, kept_mb: float, free_mb: float,
     return False, (why + "; the text extract is kept and the plan is still at the url recorded here")
 
 
+# The names a robots.txt group may address this reader by: the one it gives, and the library it is made of
+# (robotsrule.py says why both).
+ROBOT_NAMES = (UA, "python-requests")
+
+
 def build(limit: int, pause: float, refetch: bool, only: str,
-          max_mb: float = MAX_MB) -> dict:
+          max_mb: float = MAX_MB, session=None) -> dict:
     import time
     import requests
+
+    # One session for the pass, under this reader's name, its redirects held to the rule; each host's robots.txt is
+    # asked once, before any plan of it. A caller may hand its own session in.
+    s = session
+    if s is None:
+        s = requests.Session()
+        s.headers["User-Agent"] = UA
+    rb = robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep)
 
     with open(DIRECTORY, encoding="utf-8") as fh:
         directory = json.load(fh)
@@ -407,12 +426,23 @@ def build(limit: int, pause: float, refetch: bool, only: str,
         got = None
         n += 1
         for cand in cands:
+            if not rb.allows(cand["url"]):
+                row["attempts"].append({"url": cand["url"], "year": cand.get("year"), "disallowed_by_robots": True,
+                                        "why": f"not fetched: {rb.why_not(cand['url'])}"})
+                continue
             try:
-                r = requests.get(cand["url"], headers={"User-Agent": UA}, timeout=180)
+                time.sleep(rb.wait(cand["url"], 0.0))
+                r = s.get(cand["url"], timeout=180)
             except requests.RequestException as e:
                 row["attempts"].append({"url": cand["url"], "year": cand.get("year"),
                                         "why": f"the request to {who_answered(cand['url'])} did not "
                                                f"complete: {type(e).__name__}"})
+                time.sleep(pause)
+                continue
+            to = robotsrule.barred_redirect(r)
+            if to:
+                row["attempts"].append({"url": cand["url"], "year": cand.get("year"), "disallowed_by_robots": True,
+                                        "why": f"not fetched: it redirects to {to}, and {rb.why_not(to)}"})
                 time.sleep(pause)
                 continue
             if r.status_code != 200 or not r.content:
@@ -446,10 +476,16 @@ def build(limit: int, pause: float, refetch: bool, only: str,
         if not looks_like_pdf(body):
             row["the_url_returned_html_not_a_pdf"] = plan["url"]
             nxt = plan_pdf_on_page(body, plan["url"])
-            if nxt:
+            if nxt and not rb.allows(nxt):
+                row["following_that_link_not_fetched"] = f"{nxt}: {rb.why_not(nxt)}"
+            elif nxt:
                 try:
-                    r2 = requests.get(nxt, headers={"User-Agent": UA}, timeout=300)
-                    if r2.status_code == 200 and looks_like_pdf(r2.content):
+                    time.sleep(rb.wait(nxt, 0.0))
+                    r2 = s.get(nxt, timeout=300)
+                    to2 = robotsrule.barred_redirect(r2)
+                    if to2:
+                        row["following_that_link_not_fetched"] = f"{nxt} redirects to {to2}, and {rb.why_not(to2)}"
+                    elif r2.status_code == 200 and looks_like_pdf(r2.content):
                         row["followed_one_link_from_that_page_to"] = nxt
                         r, body = r2, r2.content
                     else:

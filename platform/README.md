@@ -80,6 +80,9 @@ platform/
 ├── site/                     # acreai.com: the public marketing page (static)
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run
 │   └── registry_schema.sql   # Source Registry control plane
+├── export/                   # The repository as Markdown files, for a drive
+│   ├── markdown_set.py       #  one commit's files → a folder outside the repo
+│   └── restore_files.py      #  goes inside the set: rebuilds the files, checked
 ├── notebooks/                # Colab notebook for the GLO pull
 └── docs/
     ├── texas-map.md          # The minerals + parcels map: build, tune, gotchas

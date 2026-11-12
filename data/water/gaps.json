@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-10",
+  "built": "2026-11-12",
   "datasets": 183,
   "by_state": {
    "NOT_APPLICABLE": 80,
@@ -2724,11 +2724,11 @@
    "key": "district_fee_schedule_published",
    "label": "districts publishing a fee schedule, which was downloaded and read",
    "store": "district_fee_schedules.json",
-   "counties": 40,
-   "records": 44,
+   "counties": 41,
+   "records": 45,
    "state": "MEASURE",
    "gap": "source_absence",
-   "why": "40 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 41 documents across 25 districts. Counting 40 as a deficiency against 254 would imply the other 214 counties are missing something: 77 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for those 42 districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
+   "why": "41 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 46 documents across 26 districts since the locator's second look on 2026-11-11. Counting 41 as a deficiency against 254 would imply the other 213 counties are missing something: 77 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for 40 of those districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
    "next": null,
    "rendered_by": [
     "districtfees.py",
@@ -2747,11 +2747,11 @@
    "key": "district_fee_rate_in_schedule",
    "label": "of those, whose schedule states a rate priced by VOLUME of water",
    "store": "district_fee_schedules.json",
-   "counties": 19,
-   "records": 21,
+   "counties": 20,
+   "records": 22,
    "state": "PARTIAL",
    "gap": "parsing",
-   "why": "19 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
+   "why": "20 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 12 districts, whose documents state 59 such figures (37 of them in the document a reader is given), each kept with the clause it applies to and the words leading into it. One of the 12 states its figure on exported water alone: Blanco-Pedernales GCD, since its schedule for fiscal year 2027. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
    "next": "THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts \u2014 Calhoun, Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 went through the same page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is published as a rate: they sit in rates_seen_in_the_ocr_text under the finding SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line, because a decimal point tesseract misread would be a wrong price for water under a district''s name. A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana and Victoria each publish a structurally identical resolution \u2014 four different files under four domains with four different hashes, each headed with its own district''s initials \u2014 stating $20, $100 and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water transferred out. Those are surcharges and an export fee, not the price of permitted water, and the words that say so follow the figure rather than leading into it. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
    "rendered_by": [
     "districtfees.py",

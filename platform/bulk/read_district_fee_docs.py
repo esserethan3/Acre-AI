@@ -413,6 +413,11 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr
            "name_says_proposed": bool(doc.get("name_says_proposed")),
            "name_says_form": bool(doc.get("name_says_form")),
            "years_in_name": doc.get("years_in_name") or []}
+    if doc.get("disallowed_by_robots"):
+        rec.update({"finding": "NOT_FETCHED",
+                    "why": "the site's robots.txt disallows this document to crawlers. It is named on a page that may be "
+                           "read, and it is not asked for"})
+        return rec
     name = hashlib.sha1(url.encode()).hexdigest()[:12]
     path = os.path.join(RAW, f"{re.sub(r'[^a-z0-9]+', '-', district.lower())[:50]}--{name}.pdf")
     if _free_mb(RAW) < FREE_FLOOR_MB:
@@ -610,7 +615,9 @@ RANK = {"SCHEDULE_STATES_RATES": 0, "CEILING_ONLY": 1, "ONLY_PENALTY_RATES": 2,
         "NEEDS_OCR": 6, "NOT_CONVERTED": 7, "NOT_A_DOCUMENT": 8, "NOT_FETCHED": 9}
 
 
-def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False) -> int:
+def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False, today: str = "") -> int:
+    """`today` dates what this run notes: the day's own date unless the caller gives one, as a run that reads bytes
+    fetched on an earlier day does, so that its notes carry the day the documents were had."""
     import requests
     with open(DOCS, encoding="utf-8") as fh:
         found = json.load(fh)["districts"]
@@ -634,12 +641,38 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False)
     if limit:
         todo = todo[:limit]
 
-    out, n_docs = {}, 0
+    # A RUN NARROWED BY --only OR --limit READS THE DISTRICTS IT NAMES AND KEEPS THE REST. It wrote a store of those
+    # districts alone, so one district read again would have left a store of one. Within a district it names, a
+    # document already read is not fetched again when its bytes are not held here and the locator's last look saw
+    # the same number of bytes at its address (--refetch asks for it anyway): the run is for what is new. A full run
+    # reads every document, as it always did. And in either, a reading is kept where its document cannot be fetched
+    # today, or where the locator's last look could not read the site at all: a schedule a district has taken down,
+    # or whose site now turns crawlers away, is still what it charged on the day it was read.
+    prior_meta, prior = {}, {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as fh:
+            _was = json.load(fh)
+        prior_meta, prior = _was.get("meta") or {}, _was.get("districts") or {}
+    narrowed = bool(only or limit)
+    today = today or _dt.date.today().isoformat()
+    out = dict(prior) if narrowed else {}
     for district, rec in todo:
+        held = {d.get("url"): d for d in (prior.get(district) or {}).get("documents") or []}
         docs = []
         for doc in rec["documents"]:
-            docs.append(read_one(session, district, doc, pause, refetch, ocr))
-            n_docs += 1
+            was = held.get(doc["url"])
+            new: dict
+            if (was is not None and was.get("text_chars") and narrowed and not refetch
+                    and not os.path.exists(os.path.join(ROOT, was.get("file") or "-")) and doc.get("bytes") in (None, was.get("bytes"))):
+                new = dict(was)
+            else:
+                new = read_one(session, district, doc, pause, refetch, ocr)
+                if was is not None and was.get("text_chars") and new.get("finding") in ("NOT_FETCHED", "NOT_A_DOCUMENT"):
+                    new = dict(was, kept_from_an_earlier_reading={"tried": today, "why_not_read_now": new.get("why")})
+            for k in ("not_linked_at_the_look_of", "last_seen_linked"):
+                if doc.get(k):
+                    new[k] = doc[k]
+            docs.append(new)
         # Newest first by the date each one states, within a finding: the first document is the one a reader is
         # given, and a district that replaces its schedule each fiscal year keeps the old one at its old address.
         # The order had followed the site's own, which put the newest first only where the district listed it so.
@@ -662,12 +695,35 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False)
         }
         print(f"  {district[:52]:54s} {len(docs)} doc(s)  {best.get('finding','')}", flush=True)
 
+    # A district the locator's last look could not read is not in the list above, having no document linked at that
+    # look. What was read from it before is kept, in a narrowed run and a full one alike, and marked with the look
+    # that could not read the site; the mark is dated by that look, and goes once a look reads the site again.
+    read_now = {d for d, _r in todo}
+    for district, was_rec in prior.items():
+        now = found.get(district) or {}
+        if district in read_now:
+            continue
+        if now.get("finding") in ("SITE_REFUSED", "SITE_UNREACHABLE"):
+            out[district] = dict(was_rec, kept_from_an_earlier_reading={
+                "at_the_look_of": now.get("looked_at"),
+                "why_not_read_now": f"the locator's look at the district's site ended {now.get('finding')}: "
+                                    f"{now.get('reason') or 'no reason recorded'}",
+                "what_this_means": "the documents here were read before that look and are kept as read then. None is "
+                                   "fetched again while the site turns this crawler away"})
+        elif district in out and "kept_from_an_earlier_reading" in out[district]:
+            out[district] = {k: v for k, v in out[district].items() if k != "kept_from_an_earlier_reading"}
     by = {}
     for r in out.values():
         by[r["finding"]] = by.get(r["finding"], 0) + 1
     settled = [d for d, r in out.items() if r["finding"] == "SCHEDULE_STATES_RATES"]
+    n_docs = sum(len(r["documents"]) for r in out.values())
+    again = dict(prior_meta.get("read_again_since_the_build") or {}) if narrowed else {}
+    if narrowed:
+        again.update({d: f"{today}: read again by a run narrowed to it; the other districts' documents stand as read on the day the "
+                         "store was built, or on their own day here" for d, _r in todo})
     meta = {
-        "built": _dt.date.today().isoformat(),
+        "built": prior_meta.get("built", today) if narrowed else today,
+        "read_again_since_the_build": again,
         "version": VERSION,
         "source": "the fee schedules and board orders each district publishes on its own site, located by "
                   "fetch_district_fee_docs.py and downloaded and read here",

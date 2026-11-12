@@ -1453,17 +1453,20 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      40 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
+      41 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
       site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by
-      read_district_fee_docs.py — 41 documents across 25 districts. Counting 40 as a deficiency against 254
-      would imply the other 214 counties are missing something: 77 of them have no groundwater district at
-      all and therefore no district fee, and the rest sit under a district that publishes no such document,
-      which is the district's choice and not a gap in this work. Records requests are prepared for those 42
-      districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.
+      read_district_fee_docs.py — 46 documents across 26 districts since the locator's second look on
+      2026-11-11. Counting 41 as a deficiency against 254 would imply the other 213 counties are missing
+      something: 77 of them have no groundwater district at all and therefore no district fee, and the rest
+      sit under a district that publishes no such document, which is the district's choice and not a gap in
+      this work. Records requests are prepared for 40 of those districts in
+      data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.
     note: >
-      A located document is not a read one and this column counts the reading, not the locating. Six of the
-      41 are scans with no text layer, one .pdf address answers an HTML page, and those are counted under
-      their own findings rather than as districts without a fee.
+      A located document is not a read one and this column counts the reading, not the locating. Twelve of
+      the 46 are scans with no text layer, read by OCR and counted in their own column, and four could not be
+      converted; those are counted under their own findings rather than as districts without a fee. One
+      district is counted on September's reading: Brazoria County GCD's site has since barred crawlers by its
+      robots.txt, and what was read from it before is kept, marked, and not fetched again.
   district_fee_schedule_seen_by_ocr:
     state: MEASURE
     gap: parsing
@@ -1486,9 +1489,11 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      19 counties are reached by a district whose published schedule states a rate priced by VOLUME of
-      water — 11 districts and 54 such figures, each kept with the clause it applies to and the words
-      leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a
+      20 counties are reached by a district whose published schedule states a rate priced by VOLUME of
+      water — 12 districts, whose documents state 59 such figures (37 of them in the document a reader is
+      given), each kept with the clause it applies to and the words leading into it. One of the 12 states
+      its figure on exported water alone: Blanco-Pedernales GCD, since its schedule for fiscal year 2027.
+      Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a
       flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and
       excluded, and so is the charge for producing beyond a permit — Medina County's schedule states
       $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as

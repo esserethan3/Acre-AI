@@ -2188,12 +2188,106 @@ and $1200, then $3,000 for requests of 400,000,001 to 500,000,000 gallons a
 year and $5,000 above that, and no row for 40,000,001 to 400,000,000. That gap
 is recorded in the figure's note and is not filled in.
 
-**Not done.** The other districts' sites have not been looked at again under
-the fixed pattern, so a schedule another district names with hyphens may still
-be unseen. `district_fees.json`, the rulebook reading, still cites the
+**Not done.** `district_fees.json`, the rulebook reading, still cites the
 District's rules of August 2025. Both stores rebuilt for one district say which
 and when; the other districts' entries stand as read on the day each store was
-built.
+built. The other districts' sites were looked at again under the fixed pattern
+later that day (next subsection).
+
+### The locator's second look, with each site's robots.txt asked first (added 2026-11-11)
+
+The fee update above mended the locator's name pattern and read one district's
+page again. Every other district's site was still as September's look had left
+it. On 2026-11-11 `fetch_district_fee_docs.py` looked again at all 67 districts
+whose rules do not settle a production rate, and what it found was read the
+same day.
+
+**A site is asked for its robots.txt before anything else.** None of this
+program's district-site crawlers had asked. The locator now asks each site
+once, before any page: a page or a document the rule disallows is not
+requested, a Crawl-delay is kept between requests in place of the shorter pause
+(up to 60 seconds; a site asking for longer is left for a person), and the rule
+is asked for the crawler's own name and for `python-requests`, the library it
+is made of, because Python's parser matches a group against a client's name up
+to its first "/". A site with no robots.txt has no rule. A robots.txt the site
+refuses (401, 403, 407) is the site declining, and nothing of it is read; one
+that cannot be reached, or that a server error answers, is the look failing,
+and is filed apart. The 64 districts reached have 108 origins between them, a
+district's pages often sitting on more than one: 98 answered with a robots.txt,
+9 publish none and 1 refused, and two Crawl-delays, of 5 and 10 seconds, were
+kept. The looks of September asked no site, and a record with no `robots` entry
+is from before.
+
+**Two sites turned the crawler away.** Brazoria County GCD's robots.txt names
+the search engines and accessibility crawlers it admits and ends "# Block
+everything else", "User-agent: *", "Disallow: /". Its three documents were read
+in September, before any site was asked. They are kept as seen and read then:
+the locator's record holds September's sighting under `previously`, the
+schedules store marks the district's readings with the look that was turned
+away and fetches none of them again, and the requests store says the district
+published a fee document at the earlier look. South Plains UWCD answered the
+request for its robots.txt with HTTP 403, so nothing of its site was read. In
+September its site was read and showed no fee document; the request prepared
+from that look is withdrawn until a person has looked at the site.
+
+**What turned up.** Saratoga UWCD's schedule, "suwcd_fee_schedule_08282026.pdf"
+behind a link reading "SUWCD FEES", is the fixed pattern's find: flat fees
+only, and Lampasas County now sits under a district that publishes its
+schedule. Blanco-Pedernales GCD links its "Fee Schedule for FY2026-2027",
+"Adopted on October 15, 2026, with effective date of November 1, 2026": "Export
+Fees", "Assessed monthly on actual exported volume", "$0.206/1,000 gallons".
+That is the district's first figure priced by volume here, and it is a charge
+on exported water: the schedule states no production fee, and a reader is told
+it as a charge on water taken out of the district. The FY26 schedule is no
+longer linked, is still served, and is kept behind the new one. Northern
+Trinity GCD's "District-Fee-Schedule-2026.pdf", effective January 1, 2026,
+states no figure priced by volume, and its rate letter stays the document a
+reader is given. Post Oak Savannah GCD's "Draft 2027 POSGCD Fee Schedule" is
+filed as proposed and gives a reader nothing.
+
+**A notice is not a schedule.** Two finds named a fee and were notices of
+hearings. Brazos Valley GCD's announces a public hearing on Thursday, November
+12, 2026, "on the adoption of export fees for FY 2027, pursuant to §
+36.122(e-3), Texas Water Code". Kimble County GCD's announces one "for proposed
+amendments of the Districts Rules on November 30, 2026, at 6:00 p.m.": "The
+amendments include changes to RULE 6.103 WATER EXPORT FEE." Neither states a
+figure. Filed among the fee documents, each made its district read as
+publishing a schedule, which is the finding that withdraws a records request. A
+document whose own label or file name calls it a notice of a hearing or a
+rulemaking is now set apart, the district stays among those showing no fee
+document, and its prepared request names the notice and says to look again
+before asking. Both were read by eye; nothing of either is in a store but its
+address and its label.
+
+**What a later look keeps.** A document an earlier look found and this one does
+not is kept behind the ones linked now, with the day it was last seen linked
+and what its own address answers; a district stays one that publishes while a
+document it published is still served. The pages a document was found on before
+are read straight after the home page, three at most and outside the budget of
+six, so a find does not depend on the crawl reaching its page again. A site the
+look cannot reach keeps the earlier sighting, dated, with the day it was tried:
+Bee GCD, Goliad County GCD and Southwestern Travis County GCD were not reached
+at two attempts each, and McMullen GCD was at the second. A site that turns the
+crawler away is news, and its record changes.
+
+**The stores now.** The locator: 40 districts' sites show no fee document, 25
+publish one, 2 turned the crawler away; 43 documents and 2 notices. The
+schedules read: 46 documents across 26 districts, 12 of them stating a rate
+priced by volume. `read_district_fee_docs.py --only` and `--limit` now read the
+districts they name and keep the rest, where they had written a store of those
+districts alone. The requests: 40 prepared and not sent, 27 districts needing
+none. The requests file had also kept September's county lists, from before a
+district's counties were counted by one rule on 2026-11-10: it names 104
+counties now, where it said 175. The county coverage: a district publishing a
+schedule in 41 counties, stating a rate in 20, read by OCR in 8.
+
+**Not done.** The two notices are worth a second look after 2026-11-12 and
+2026-11-30. The three sites not reached and the two that turned the crawler
+away have not been looked at by a person. The other district-site crawlers, for
+rules, management plans and permit registers, still ask no site for its
+robots.txt. Where a schedule states both the day it was adopted and the day it
+takes effect, the clause a reader is given prints the first of the two, which
+is the adoption day at five districts.
 
 ## TCEQ water-system plan reviews — designs put to TCEQ, by PWS id
 

@@ -2734,6 +2734,11 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   read into the three stores that held FY25's. A Trinity Production Permit's fee is $0.51 per 1,000 gallons, where it
   was $0.37. The locator had not seen the schedule: its file name is written with hyphens, and the pattern's words
   were separated by whitespace (`water-evidence.md`, "Documented charges").
+- *2026-11-11, the fee-document locator's second look:* all 67 districts' sites looked at again, each asked for its
+  robots.txt first. Four documents not read before are read, among them Blanco-Pedernales GCD's export fee of
+  $0.206/1,000 gallons, effective 2026-11-01; two notices of hearings on export fees are set apart; Brazoria County
+  GCD's site now bars crawlers and South Plains UWCD's refused, and what September read of them is kept. 46 documents
+  across 26 districts; 40 requests prepared, none sent (`water-evidence.md`, "Documented charges").
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6276,11 +6281,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
-- **The fee-document locator under its fixed pattern (2026-11-11):** only Barton Springs/EACD's governing documents
-  page was read again. Every other district's site is still as looked at under the old pattern, which missed a fee
-  schedule named with hyphens or underscores unless "adopt" followed. Looking again, from the pages where a document
-  was found before, comes first; then reading what turns up, and remaking the requests store and the coverage matrix.
-  `read_district_fee_docs.py --only` and `--limit` still write a store of the matched districts alone.
+- **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
+  year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
+  again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
+  Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The crawlers
+  for district rules, management plans and permit registers still ask no site for its robots.txt. The clause on a
+  district's schedule prints its adoption day where the schedule states that before its effective day, at five
+  districts.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person

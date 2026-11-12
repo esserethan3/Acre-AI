@@ -22826,8 +22826,12 @@ check("investment policy" in _fdm["label_matching"] and "civil penalty schedule"
 # wording, but only one of them is a label, and the record must not confuse them.
 check(all(_d.get("matched_in") in ("link text", "file name in the URL") for _d in _alldocs),
       "every document says whether its naming words sit in the link text or only in the URL")
+# 2026-11-11: held to the locator's own words, where it had been held to "fee" or "rate" anywhere in the label. A link
+# reading "District Fees Schedule" or "SUWCD FEES" has the letters and not the pattern's words, which are in the file
+# name behind it, and the record says file name.
+import fetch_district_fee_docs as _ffd_lab                         # noqa: E402
 for _d in _alldocs:
-    _inlab = _re.search(r"fee|rate", _d.get("label") or "", _re.I) is not None
+    _inlab = _ffd_lab.FEE_DOC.search(_d.get("label") or "") is not None
     check((_d["matched_in"] == "link text") == _inlab,
           "  and that claim matches the label actually captured")
 _byurl = [_d for _d in _alldocs if _d["matched_in"] == "file name in the URL"]
@@ -22844,8 +22848,12 @@ check("'Proposed' in a label is flagged and is not an adopted fee" in _flim2,
       "a proposal is told apart from an adopted fee")
 check("'Form' is flagged and is not a schedule of rates" in _flim2,
       "  and a form from a schedule of rates")
-check(_fdm["documents_labelled_form"] >= 1,
-      f"which the data bears out ({_fdm['documents_labelled_form']} form-labelled)")
+# 2026-11-11: the one form-labelled document is Brazoria County GCD's, whose site turned the crawler away at the second
+# look; it is kept under what was seen before, and counted there.
+_forms = sum(1 for _r in _fdd.values() for _d in (_r.get("documents") or []) + ((_r.get("previously") or {}).get("documents") or [])
+             if _d.get("name_says_form"))
+check(_forms >= 1 and _fdm["documents_labelled_form"] == sum(1 for _r in _fdd.values() for _d in (_r.get("documents") or []) if _d.get("name_says_form")),
+      f"which the data bears out ({_forms} form-labelled, {_fdm['documents_labelled_form']} of them among the documents linked now)")
 check("a year in a label is the label's year and not a verified effective date" in _flim2,
       "and a year in a label is not treated as an effective date")
 
@@ -22889,9 +22897,11 @@ for _rt in _fdm["unreachable_retried_once"]:
 check(not any(_r.get("finding") == "SITE_REFUSED" and _r.get("attempts")
               for _r in _fdd.values()),
       "a district that DECLINED to serve this crawler is never retried — only our own failed connections are")
+# 2026-11-11: the pages an earlier look found a document on are read first and outside the budget, three at most.
 check(all((r.get("pages_followed") or 0) <= _fdm["page_budget_per_site"]
+          + min(_ffd_lab.FIRST_PAGES, sum(1 for p in r.get("pages") or [] if p.get("role") == "where a document was found before"))
           for r in _fdd.values() if r.get("pages_followed")),
-      "and no district was crawled past the budget")
+      "and no district was crawled past the budget, the pages a document was found on before apart")
 # A REACHED_NO_FEE_DOCUMENT is evidence, not proof.
 check("not proof that nothing is published" in " ".join(
       [_fdm["finding_meanings"]["REACHED_NO_FEE_DOCUMENT"]] + _fdm["limitations"]),
@@ -26199,12 +26209,15 @@ import districtfees as _dfe                                              # noqa:
 
 _fs = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))
 _fsd = _fs["districts"]
-# 2026-11-11: 42 since Barton Springs/EACD's schedule for fiscal year 2027 was read beside its FY25 schedule.
-check(_fs["meta"]["documents_read"] == 42 and len(_fsd) == 25,
-      f"42 published fee documents across 25 districts were read "
+# 2026-11-11: 42 since Barton Springs/EACD's schedule for fiscal year 2027 was read beside its FY25 schedule, then 46
+# across 26 districts since the locator looked at every district again: four more documents, Saratoga UWCD's the first
+# of its district.
+check(_fs["meta"]["documents_read"] == 46 and len(_fsd) == 26,
+      f"46 published fee documents across 26 districts were read "
       f"({_fs['meta']['documents_read']}, {len(_fsd)})")
 _states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
-check(len(_states) == 11, f"  11 districts' schedules state a rate priced by volume ({len(_states)})")
+# 2026-11-11: 12 since Blanco-Pedernales GCD's schedule for fiscal year 2027 states one, where its FY26 schedule stated none.
+check(len(_states) == 12, f"  12 districts' schedules state a rate priced by volume ({len(_states)})")
 _all = [x for v in _fsd.values() for d in v["documents"] for x in (d.get("rates") or [])]
 check(_all and all("is_a_ceiling" in x and "is_a_penalty" in x for x in _all),
       f"  every figure read carries both marks ({len(_all)} figures)")
@@ -26254,8 +26267,9 @@ _pub = sum(1 for v in _cov.values() if v.get("district_fee_schedule_published"))
 _rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
 # 2026-11-10: 40 and 19 since a district's counties are gcd_counties.json's verdict (0.5% of its area or 5 km2), where
 # the schedule store's copies had carried the directory's tenth-of-a-square-mile floor (85 and 41).
-check(_pub == 40 and _rate == 19,
-      f"  40 counties under a district publishing a schedule, 19 where it states a rate ({_pub}, {_rate})")
+# 2026-11-11: 41 and 20 since the locator's second look: Lampasas under Saratoga UWCD, and Blanco with a rate.
+check(_pub == 41 and _rate == 20,
+      f"  41 counties under a district publishing a schedule, 20 where it states a rate ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
 # What a downloaded file IS, is decided by its own magic bytes.
@@ -37607,13 +37621,14 @@ _page277 = ('<a href="/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf">View Document
             '<a href="/uploads/FY25-fee-schedule_ADOPTED_1.pdf">View Document >></a> '
             '<a href="/docs/a.pdf">Fee Schedule (proposed)</a> '
             '<a href="/fee-schedule/">Fee schedule page</a>')
-_real277 = (_ffd277._get, _ffd277._head)
+_real277 = (_ffd277._get, _ffd277._head, _ffd277._robots_txt)
 try:
     _ffd277._get = lambda _s, url: (200, url, _page277)
     _ffd277._head = lambda _s, _url: {"status": 200, "bytes": 1234, "last_modified": None}
+    _ffd277._robots_txt = lambda _s, _origin: (404, "")              # since 2026-11-11 a look asks this first: no rule here
     _seen277 = _ffd277.discover("https://fixture.example/documents/", pause=0, max_pages=1)
 finally:
-    _ffd277._get, _ffd277._head = _real277
+    _ffd277._get, _ffd277._head, _ffd277._robots_txt = _real277
 _by277 = {d["url"].rsplit("/", 1)[-1]: d for d in _seen277["documents"]}
 check(_seen277["finding"] == "FEE_DOCUMENT_PUBLISHED" and set(_by277) == {"BSEACD-FY27-fee-schedule_FINAL.pdf", "Schedule%20of%20Fees.pdf",
                                                                            "FY25-fee-schedule_ADOPTED_1.pdf", "a.pdf"},
@@ -37637,8 +37652,8 @@ with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), e
     _fs277 = json.load(_fh277)
 _key277 = lambda d: (_rfd277.RANK.get(d.get("finding"), 9), -_rfd277.stated_ordinal(d), -len(d.get("stated_dates") or []))    # noqa: E731
 _moved277 = [n for n, v in _fs277["districts"].items() if sorted(v["documents"], key=_key277) != v["documents"]]
-check(not _moved277 and sum(1 for v in _fs277["districts"].values() if len(v["documents"]) > 1) >= 7,
-      f"  every district's documents are held in that order, the seven with more than one among them ({_moved277})")
+check(not _moved277 and sum(1 for v in _fs277["districts"].values() if len(v["documents"]) > 1) >= 10,
+      f"  every district's documents are held in that order, the ten with more than one among them ({_moved277})")
 
 # the three stores, for the District
 _bs277 = _fs277["districts"][_D277]
@@ -37656,21 +37671,25 @@ check(sorted(_tr277) == [("$0.37 per 1,000 gallons", False), ("$0.51 per 1,000 g
       and any(x["figure"] == "$0.31 per 1,000 gallons" and x["basis"] == "BOTH_APPEAR" for x in _n277["rates"]),
       "  a Trinity Production Permit's fee is $0.51 per 1,000 gallons in the newer, mended from the \"$0. 51\" the schedule "
       "prints, and $0.37 in the older; the transport fee is $0.31 in both")
-check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) == 42
-      and list(_fs277["meta"]["read_again_since_the_build"]) == [_D277] and "2026-11-11" in _fs277["meta"]["read_again_since_the_build"][_D277],
-      "  the store counts its 42 documents and says which district was read again after its build, and when")
+check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) == 46
+      and _D277 in _fs277["meta"]["read_again_since_the_build"] and "2026-11-11" in _fs277["meta"]["read_again_since_the_build"][_D277]
+      and len(_fs277["meta"]["read_again_since_the_build"]) == 5,
+      "  the store counts its 46 documents and says which districts were read again after its build, and when")
 with open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8") as _fh277:
     _fd277 = json.load(_fh277)
 _lr277 = _fd277["districts"][_D277]
 check([d["url"] for d in _lr277["documents"]] == [_NEW277, _OLD277] and _lr277["finding"] == "FEE_DOCUMENT_PUBLISHED"
-      and _lr277["looked_at"] == "2026-11-11" and _lr277["looked_at_before"]["looked_at"] == "2026-09-17" and _lr277["pages_followed"] == 1
+      and _lr277["looked_at"] == "2026-11-11" and _lr277["pages"][1]["role"] == "where a document was found before"
+      and _lr277["pages"][1]["url"] == "https://bseacd.org/governingdocuments/" and _lr277["pages_followed"] == 7
       and _lr277["documents"][0]["matched_on"] == "fee schedule" and _lr277["documents"][0]["matched_in"] == "file name in the URL"
       and (_lr277["documents"][0]["status"], _lr277["documents"][0]["bytes"]) == (200, 201175)
       and _lr277["documents"][1]["not_linked_at_the_look_of"] == "2026-11-11" and _lr277["documents"][1]["last_seen_linked"] == "2026-09-17"
-      and "page budget" in _lr277["how_it_was_looked_at"]
+      and _lr277["documents"][1]["at_its_address"] == {"looked": "2026-11-11", "status": 200, "bytes": 241294}
+      and all(v["says"] == "none published" for v in _lr277["robots"].values())
       and _fd277["meta"]["documents_found"] == sum(len(r.get("documents") or []) for r in _fd277["districts"].values()),
-      "the locator's record of the District: its governing documents page links the FY 27 schedule, found by the file name; "
-      "the FY25 schedule is kept, marked as no longer linked; and how the page was looked at is said")
+      "the locator's record of the District, as the second look of every district left it: the governing documents page, read "
+      "first, links the FY 27 schedule, found by the file name; the FY25 schedule is kept, marked as no longer linked and still "
+      "served at its address; and the site publishes no robots.txt")
 _pb277 = _pcs277.provider("bseacd") or {}
 with open(os.path.join(_REPO, "data", "water", "provider_costs.yaml"), encoding="utf-8") as _fh277:
     _py277 = _y277.safe_load(_fh277)
@@ -37720,6 +37739,382 @@ _gl277 = _sl277.groundwater_line({"parcel.county": "Hays", "parcel.gcd": "Barton
 check("the District's own published FY 27 fee schedule (read 2026-11-11" in _gl277 and "FY25 fee schedule" not in _gl277,
       f"  and the groundwater line of a parcel in the District prints it ({len(_gl277):,} characters)")
 del _fs277, _fd277, _py277
+release_stores()
+# ---------------------------------------------------------------- the fee-document locator asks a site's robots.txt first, and looks again (2026-11-11)
+print("\ndistrict fees: the locator asks a site's robots.txt first and follows it, reads the pages a document was found on before, and keeps what an earlier look found")
+import fetch_district_fee_docs as _ffd278                                    # noqa: E402
+import read_district_fee_docs as _rfd278                                     # noqa: E402
+import contextlib as _cl278, io as _io278                                    # noqa: E402,E401
+
+# made-up pages and rules: no request leaves the suite
+_PAGES278 = {
+    "https://d.example/": '<a href="/a/">Permits and forms</a> <a href="/b/">Board orders</a> <a href="/private/fees/">Fee documents</a>',
+    "https://d.example/a/": '<a href="/up/x-fee-schedule_2027.pdf">View</a>',
+    "https://d.example/b/": "nothing",
+    "https://d.example/gov/": '<a href="/up/Fee%20Schedule%20FY27.pdf">here</a> <a href="/private/fee-schedule-old.pdf">old</a>',
+}
+_asked278: list = []
+_slept278: list = []
+
+
+def _look278(robots, first=("https://d.example/gov/", "https://other.example/x/"), site="https://d.example/"):
+    _asked278.clear()
+    _slept278.clear()
+    real = (_ffd278._get, _ffd278._head, _ffd278._robots_txt, _ffd278.time.sleep)
+    try:
+        _ffd278._get = lambda _s, url: (_asked278.append(("GET", url)) or (200, url, _PAGES278.get(url, "")))
+        _ffd278._head = lambda _s, url: (_asked278.append(("HEAD", url)) or {"status": 200, "bytes": 10, "last_modified": None})
+        _ffd278._robots_txt = lambda _s, origin: (_asked278.append(("ROBOTS", origin)) or robots)
+        _ffd278.time.sleep = _slept278.append
+        return _ffd278.discover(site, pause=0.5, first=first), list(_asked278), sorted(set(_slept278))
+    finally:
+        _ffd278._get, _ffd278._head, _ffd278._robots_txt, _ffd278.time.sleep = real
+
+
+_r1278, _a1278, _w1278 = _look278((200, "User-agent: *\nDisallow: /private/\nCrawl-delay: 3\n"))
+check(_a1278[0] == ("ROBOTS", "https://d.example") and [a for a, _u in _a1278].count("ROBOTS") == 1
+      and ("GET", "https://d.example/private/fees/") not in _a1278 and ("HEAD", "https://d.example/private/fee-schedule-old.pdf") not in _a1278
+      and _w1278 == [3.0] and _r1278["robots"] == {"https://d.example": {"status": 200, "says": "read", "crawl_delay": 3.0}},
+      "a site's robots.txt is asked for once, before any page: a page and a document it disallows are not requested, and its "
+      "Crawl-delay is kept between requests in place of the shorter pause")
+check([(p["url"][17:], p.get("disallowed_by_robots", False)) for p in _r1278["pages"]]
+      == [("/", False), ("/gov/", False), ("/private/fees/", True), ("/b/", False), ("/a/", False)]
+      and _r1278["pages"][1]["role"] == "where a document was found before" and ("GET", "https://other.example/x/") not in _a1278,
+      "  the page a document was found on before is read straight after the home page; a disallowed page is on the record as "
+      "disallowed; and a page of another site is not read at all")
+_d1278 = {d["url"].rsplit("/", 1)[-1]: d for d in _r1278["documents"]}
+check(_r1278["finding"] == "FEE_DOCUMENT_PUBLISHED" and set(_d1278) == {"Fee%20Schedule%20FY27.pdf", "fee-schedule-old.pdf", "x-fee-schedule_2027.pdf"}
+      and _d1278["fee-schedule-old.pdf"].get("disallowed_by_robots") is True and "status" not in _d1278["fee-schedule-old.pdf"]
+      and _d1278["x-fee-schedule_2027.pdf"]["status"] == 200,
+      "  a document named on a page that may be read is recorded, and is not asked for itself where the rule disallows it")
+_r2278, _a2278, _w2278 = _look278((404, ""))
+check(_r2278["robots"]["https://d.example"]["says"] == "none published" and ("GET", "https://d.example/private/fees/") in _a2278 and _w2278 == [0.5],
+      "a site with no robots.txt has no rule: its pages are read at the look's own pause")
+_r3278, _a3278, _ = _look278((403, ""))
+_r4278, _a4278, _ = _look278((0, ""))
+_r5278, _a5278, _ = _look278((200, "User-agent: *\nCrawl-delay: 600\n"))
+_r6278, _a6278, _ = _look278((200, "User-agent: python-requests\nDisallow: /\n"))
+_r7278, _a7278, _ = _look278((503, ""))
+check(_r3278["finding"] == "SITE_REFUSED" and "refused its robots.txt (HTTP 403)" in _r3278["reason"] and _a3278 == [("ROBOTS", "https://d.example")]
+      and _r4278["finding"] == "SITE_UNREACHABLE" and "could not be reached" in _r4278["reason"] and len(_a4278) == 1
+      and _r7278["finding"] == "SITE_UNREACHABLE" and "HTTP 503" in _r7278["reason"],
+      "a robots.txt the site refuses is the site declining, and nothing of it is read; one that could not be reached, or that a "
+      "server error answered, is this look failing, and is filed apart")
+check(_r5278["finding"] == "SITE_REFUSED" and "wait 600 seconds" in _r5278["reason"] and len(_a5278) == 1
+      and _r6278["finding"] == "SITE_REFUSED" and "disallows this page to crawlers" in _r6278["reason"] and len(_a6278) == 1
+      and "python-requests" in _ffd278.ROBOT_NAMES and _ffd278.ROBOT_NAMES[0] == _ffd278.UA,
+      "  a Crawl-delay longer than a look waits leaves the site unread, and so does a rule written for python-requests by "
+      "name: the rule is asked for the crawler's own name and for the library it is made of")
+
+# what an earlier look found, beside what this one finds
+_was278 = {"finding": "FEE_DOCUMENT_PUBLISHED", "looked_at": "2026-09-17", "pages": [{"url": "u"}], "pages_followed": 6,
+           "documents": [{"url": "https://d.example/up/old.pdf", "label": "Fees", "found_on": "https://d.example/gov/"},
+                         {"url": "https://d.example/up/x-fee-schedule_2027.pdf", "label": "View", "found_on": "https://d.example/a/"}]}
+_m1278 = _ffd278.merge_look({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [dict(_was278["documents"][1])], "pages": []}, _was278, "2026-11-12",
+                            served=lambda _u: {"status": 200, "bytes": 5})
+check([d["url"].rsplit("/", 1)[-1] for d in _m1278["documents"]] == ["x-fee-schedule_2027.pdf", "old.pdf"]
+      and "not_linked_at_the_look_of" not in _m1278["documents"][0]
+      and (_m1278["documents"][1]["not_linked_at_the_look_of"], _m1278["documents"][1]["last_seen_linked"]) == ("2026-11-12", "2026-09-17")
+      and _m1278["documents"][1]["at_its_address"] == {"looked": "2026-11-12", "status": 200, "bytes": 5}
+      and _m1278["looked_at_before"]["looked_at"] == "2026-09-17" and _m1278["looked_at_before"]["pages_followed"] == 6,
+      "a document an earlier look found and this one does not is kept behind the ones linked now, with the day it was last "
+      "seen linked, the look that did not find it and what its own address answers; the earlier look's pages are kept")
+_m2278 = _ffd278.merge_look({"finding": "REACHED_NO_FEE_DOCUMENT", "documents": [], "pages": []}, _was278, "2026-11-12", served=lambda _u: {"status": 200, "bytes": 5})
+_m3278 = _ffd278.merge_look({"finding": "REACHED_NO_FEE_DOCUMENT", "documents": [], "pages": []}, _was278, "2026-11-12", served=lambda _u: {"status": 404, "bytes": None})
+_m4278 = _ffd278.merge_look(_m1278, dict(_m1278, looked_at="2026-11-12"), "2027-01-05", served=lambda _u: {"status": 200, "bytes": 5})
+check(_m2278["finding"] == "FEE_DOCUMENT_PUBLISHED" and "still" in _m2278["finding_note"] and len(_m2278["documents"]) == 2
+      and _m3278["finding"] == "REACHED_NO_FEE_DOCUMENT" and len(_m3278["documents"]) == 2 and "finding_note" not in _m3278
+      and _m4278["documents"][1]["last_seen_linked"] == "2026-09-17",
+      "  a look that finds no link leaves the district as publishing while a document it published is still served, and says "
+      "why; with none served it is not; and a document kept through a second look keeps the day it was first missed from")
+_un278 = {"finding": "SITE_UNREACHABLE", "reason": "ConnectionError", "documents": [], "robots": {}}
+_rf278 = {"finding": "SITE_REFUSED", "reason": "the site's robots.txt disallows this page to crawlers", "documents": []}
+_s1278 = _ffd278.settle(_was278, dict(_un278), "2026-11-12")
+_s2278 = _ffd278.settle(_was278, _ffd278._keep_what_was_seen(dict(_rf278), _was278), "2026-11-12")
+_s3278 = _ffd278.settle(None, dict(_un278), "2026-11-12")
+check(_s1278["finding"] == "FEE_DOCUMENT_PUBLISHED" and _s1278["documents"] == _was278["documents"] and _s1278["looked_at"] == "2026-09-17"
+      and _s1278["not_reached_at_a_later_look"] == [{"looked_at": "2026-11-12", "reason": "ConnectionError", "robots": {}}]
+      and _s3278["finding"] == "SITE_UNREACHABLE",
+      "a look that cannot reach a site an earlier look read leaves that sighting standing, with the day it was tried: a "
+      "connection that reset is no news of the district. A site never read is recorded as unreachable")
+check(_s2278["finding"] == "SITE_REFUSED" and _s2278["documents"] == [] and _s2278["previously"]["looked_at"] == "2026-09-17"
+      and len(_s2278["previously"]["documents"]) == 2 and "turned this crawler away" in _s2278["previously"]["what_this_is"]
+      and _ffd278._seen_before(_s2278) is _s2278["previously"] and _ffd278._seen_before(_was278) is _was278,
+      "  a site that turns the crawler away is news: its record changes, what was seen before is kept under it as seen "
+      "before, and a later look starts from that sighting")
+
+# a notice is not a schedule
+_n1278 = _ffd278.split_notices({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [
+    {"url": "https://d.example/up/Export-Fee-Adoption-FY-2027-Public-Hearing-Notice.pdf", "label": "Export fee hearing"},
+    {"url": "https://d.example/up/x-fee-schedule_2027.pdf", "label": "View"}]})
+_n2278 = _ffd278.split_notices({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [
+    {"url": "https://d.example/up/11.04.2026-public-notice-water-export-fee.pdf", "label": "Water Export Fee"}]})
+_n3278 = {"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [{"url": "https://d.example/up/fee-order-12.pdf", "label": "Order adopting fees"}]}
+check([d["url"][-12:] for d in _n1278["documents"]] == ["ule_2027.pdf"] and len(_n1278["notices"]) == 1 and _n1278["finding"] == "FEE_DOCUMENT_PUBLISHED"
+      and _n1278["notices"][0]["name_says_notice"] is True and "not a fee schedule" in _n1278["notices"][0]["what_a_notice_is"]
+      and _n2278["finding"] == "REACHED_NO_FEE_DOCUMENT" and _n2278["documents"] == [] and len(_n2278["notices"]) == 1
+      and _ffd278.split_notices(_n3278) is _n3278 and "notices" not in _n3278,
+      "a notice of a hearing on a fee is set apart from the fee documents by its own name: a district whose only find is a "
+      "notice has shown no fee document, and a record with no notice is left as it is")
+
+# the schedule reader: a run narrowed to a district, on a made-up store, with nothing fetched
+with tempfile.TemporaryDirectory() as _t278:
+    _real278 = (_rfd278.ROOT, _rfd278.RAW, _rfd278.DOCS, _rfd278.OUT, _rfd278.read_one)
+    try:
+        _rfd278.ROOT, _rfd278.RAW = _t278, os.path.join(_t278, "raw")
+        _rfd278.DOCS, _rfd278.OUT = os.path.join(_t278, "docs.json"), os.path.join(_t278, "out.json")
+        _docs278 = {"districts": {
+            "Alpha GCD": {"documents": [{"url": "https://a/new.pdf", "label": "Fees 2027"},
+                                        {"url": "https://a/old.pdf", "label": "Fees 2025", "not_linked_at_the_look_of": "2026-11-11", "last_seen_linked": "2026-09-17"},
+                                        {"url": "https://a/gone.pdf", "label": "Fees 2023"},
+                                        {"url": "https://a/barred.pdf", "label": "Fee order", "disallowed_by_robots": True}]},
+            "Beta GCD": {"documents": [{"url": "https://b/x.pdf", "label": "Fee schedule"}]},
+            "Delta GCD": {"documents": [], "finding": "SITE_REFUSED", "looked_at": "2026-11-11", "reason": "the site's robots.txt disallows this page to crawlers"}}}
+        json.dump(_docs278, open(_rfd278.DOCS, "w"))
+
+        def _rd278(url, date, finding="SCHEDULE_STATES_RATES"):
+            return {"url": url, "finding": finding, "text_chars": 100, "file": "raw/none.pdf", "stated_dates": [{"word": "effective", "date": date}], "rates": []}
+
+        _prior278 = {"meta": {"built": "2026-09-18", "version": "x"}, "districts": {
+            "Alpha GCD": {"counties": ["A"], "documents": [_rd278("https://a/old.pdf", "September 1, 2024"), _rd278("https://a/gone.pdf", "September 1, 2022")], "finding": "SCHEDULE_STATES_RATES"},
+            "Beta GCD": {"counties": ["B"], "documents": [_rd278("https://b/x.pdf", "January 1, 2020")], "finding": "SCHEDULE_STATES_RATES", "why": "kept as it stands"},
+            "Delta GCD": {"counties": ["D"], "documents": [_rd278("https://d/y.pdf", "January 1, 2021")], "finding": "SCHEDULE_STATES_RATES"}}}
+        json.dump(_prior278, open(_rfd278.OUT, "w"))
+        _got278: list = []
+
+        def _fake278(session, district, doc, pause, refetch, ocr=False):
+            _got278.append(doc["url"])
+            if doc.get("disallowed_by_robots"):
+                return _real278[4](session, district, doc, pause, refetch, ocr)
+            if doc["url"].endswith("gone.pdf"):
+                return {"url": doc["url"], "finding": "NOT_FETCHED", "why": "the host answered HTTP 404"}
+            return dict(_rd278(doc["url"], "September 1, 2026"), why="1 volume-priced figure(s)")
+
+        _rfd278.read_one = _fake278
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "alpha", False, today="2026-11-11")
+        _o1278 = json.load(open(_rfd278.OUT))
+        _al278 = {d["url"][10:]: d for d in _o1278["districts"]["Alpha GCD"]["documents"]}
+        check(_got278 == ["https://a/new.pdf", "https://a/barred.pdf"]
+              and [d["url"][10:] for d in _o1278["districts"]["Alpha GCD"]["documents"]] == ["new.pdf", "old.pdf", "gone.pdf", "barred.pdf"]
+              and _al278["old.pdf"]["stated_dates"][0]["date"] == "September 1, 2024" and _al278["old.pdf"]["not_linked_at_the_look_of"] == "2026-11-11"
+              and _al278["old.pdf"]["last_seen_linked"] == "2026-09-17" and "kept_from_an_earlier_reading" not in _al278["gone.pdf"]
+              and _al278["barred.pdf"]["finding"] == "NOT_FETCHED" and "robots.txt" in _al278["barred.pdf"]["why"],
+              "the schedule reader, in a run narrowed to one district: the document not read before is read, and is the first a "
+              "reader is given; a reading already held is not asked for again, and carries the look that no longer found it "
+              "linked; and a document the site's robots.txt disallows is not fetched")
+        check(_o1278["districts"]["Beta GCD"] == _prior278["districts"]["Beta GCD"] and sorted(_o1278["districts"]) == ["Alpha GCD", "Beta GCD", "Delta GCD"]
+              and _o1278["meta"]["built"] == "2026-09-18" and list(_o1278["meta"]["read_again_since_the_build"]) == ["Alpha GCD"]
+              and _o1278["meta"]["read_again_since_the_build"]["Alpha GCD"].startswith("2026-11-11: ")
+              and _o1278["meta"]["documents_read"] == 6,
+              "  the districts it was not narrowed to stand as they were, the store keeps the day it was built, and it names the "
+              "district read again and the day")
+        _dl278 = _o1278["districts"]["Delta GCD"]
+        check(_dl278["kept_from_an_earlier_reading"]["at_the_look_of"] == "2026-11-11" and "SITE_REFUSED" in _dl278["kept_from_an_earlier_reading"]["why_not_read_now"]
+              and _dl278["documents"] == _prior278["districts"]["Delta GCD"]["documents"] and "https://d/y.pdf" not in _got278,
+              "  a district whose site turned the crawler away at the locator's last look keeps what was read from it before, "
+              "marked with that look, and none of its documents is asked for")
+        _got278.clear()
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "alpha", True, today="2026-11-12")
+        _o3278 = {d["url"][10:]: d for d in json.load(open(_rfd278.OUT))["districts"]["Alpha GCD"]["documents"]}
+        check(_got278 == ["https://a/new.pdf", "https://a/old.pdf", "https://a/gone.pdf", "https://a/barred.pdf"]
+              and _o3278["gone.pdf"]["kept_from_an_earlier_reading"] == {"tried": "2026-11-12", "why_not_read_now": "the host answered HTTP 404"}
+              and _o3278["gone.pdf"]["finding"] == "SCHEDULE_STATES_RATES" and _o3278["gone.pdf"]["stated_dates"][0]["date"] == "September 1, 2022"
+              and _o3278["old.pdf"]["stated_dates"][0]["date"] == "September 1, 2026",
+              "  asked to fetch them again, it does: and a reading whose document is gone from its address is kept, with the day "
+              "it was tried and what the host answered")
+        _docs278["districts"]["Delta GCD"] = {"documents": [], "finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-12-01"}
+        json.dump(_docs278, open(_rfd278.DOCS, "w"))
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "beta", False, today="2026-12-01")
+        _o2278 = json.load(open(_rfd278.OUT))
+        check("kept_from_an_earlier_reading" not in _o2278["districts"]["Delta GCD"]
+              and _o2278["districts"]["Delta GCD"]["documents"] == _prior278["districts"]["Delta GCD"]["documents"]
+              and sorted(_o2278["meta"]["read_again_since_the_build"]) == ["Alpha GCD", "Beta GCD"],
+              "  and the mark goes once a look reads the site again, the readings staying")
+    finally:
+        _rfd278.ROOT, _rfd278.RAW, _rfd278.DOCS, _rfd278.OUT, _rfd278.read_one = _real278
+
+# the requests builder: what a later look adds, on a made-up pair of stores
+import district_fee_requests as _dfq278                                      # noqa: E402
+with tempfile.TemporaryDirectory() as _t278:
+    _realq278 = (_dfq278.DOCS, _dfq278.FEES)
+    try:
+        _dfq278.DOCS, _dfq278.FEES = os.path.join(_t278, "docs.json"), os.path.join(_t278, "fees.json")
+        _doc278 = {"url": "https://e/fees.pdf", "label": "Fee schedule", "matched_in": "link text", "name_says_proposed": False, "name_says_form": False}
+        _turned278 = {"finding": "SITE_REFUSED", "looked_at": "2026-11-11", "reason": "the site's robots.txt disallows this page to crawlers", "documents": [], "pages": []}
+        json.dump({"districts": {
+            "Epsilon GCD": dict(_turned278, previously={"finding": "FEE_DOCUMENT_PUBLISHED", "looked_at": "2026-09-17", "documents": [_doc278]}),
+            "Zeta GCD": dict(_turned278, previously={"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-09-17", "documents": []}),
+            "Eta GCD": dict(_turned278),
+            "Theta GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "counties": ["T"], "pages": [{"url": "https://t/"}], "documents": [],
+                          "notices": [{"url": "https://t/up/hearing-notice-export-fee.pdf", "label": "Export fee hearing", "name_says_notice": True}]},
+            "Iota GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-09-17", "counties": ["I"], "pages": [{"url": "https://i/"}], "documents": [],
+                         "not_reached_at_a_later_look": [{"looked_at": "2026-11-11", "reason": "ConnectionError"}]},
+            "Kappa GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "counties": ["K"], "pages": [{"url": "https://k/"}], "documents": []}}},
+            open(_dfq278.DOCS, "w"))
+        json.dump({"districts": {}}, open(_dfq278.FEES, "w"))
+        _qm278 = _dfq278.build(os.path.join(_t278, "requests.json"), today="2026-11-11")
+        _q278 = json.load(open(os.path.join(_t278, "requests.json")))
+    finally:
+        _dfq278.DOCS, _dfq278.FEES = _realq278
+_qn278, _qp278 = _q278["not_needed"], _q278["prepared"]
+check(_qn278["Epsilon GCD"]["reason"] == "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK" and _qn278["Epsilon GCD"]["seen_at_the_look_of"] == "2026-09-17"
+      and _qn278["Epsilon GCD"]["documents"] == [_doc278] and "2026-09-17" in _qn278["Epsilon GCD"]["why"] and "2026-11-11" in _qn278["Epsilon GCD"]["why"]
+      and _qn278["Zeta GCD"]["reason"] == "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED"
+      and _qn278["Zeta GCD"]["an_earlier_look"]["looked_at"] == "2026-09-17" and "withdrawn" in _qn278["Zeta GCD"]["an_earlier_look"]["what_this_is"]
+      and _qn278["Eta GCD"] == {k: v for k, v in _qn278["Zeta GCD"].items() if k != "an_earlier_look"}
+      and sorted(_qp278) == ["Iota GCD", "Kappa GCD", "Theta GCD"] and _qm278["prepared"] == "2026-11-11",
+      "the requests builder: a site that turns the crawler away keeps what an earlier look saw there. A fee document seen then "
+      "is named with its day and no request is prepared; a site read then and showing none leaves the prepared set, and says "
+      "the request is withdrawn; a site never read says only that asking is not yet established")
+_qw278 = {n: r["why_the_rate_is_not_already_known"] for n, r in _qp278.items()}
+check(_qw278["Theta GCD"]["site_notices"] == [{"url": "https://t/up/hearing-notice-export-fee.pdf", "label": "Export fee hearing"}]
+      and "before this request is made" in _qw278["Theta GCD"]["what_a_notice_means_here"]
+      and _qw278["Iota GCD"]["not_reached_at_a_later_look"] == ["2026-11-11"] and _qw278["Iota GCD"]["looked_at"] == "2026-09-17"
+      and not {"site_notices", "what_a_notice_means_here", "not_reached_at_a_later_look", "what_that_means_here"} & set(_qw278["Kappa GCD"])
+      and _qp278["Kappa GCD"]["ask"] == list(_dfq278.ASK),
+      "  a request names the notice its district's site shows, and says to look again before asking; it names a later look "
+      "that did not reach the site; a request with neither reads as it always did; and a district the fee store does not "
+      "carry is asked the standard questions")
+
+# the stores after the look of 2026-11-11
+_W278 = os.path.join(_REPO, "data", "water")
+_fd278 = json.load(open(os.path.join(_W278, "district_fee_docs.json"), encoding="utf-8"))
+_fs278 = json.load(open(os.path.join(_W278, "district_fee_schedules.json"), encoding="utf-8"))
+_fq278 = json.load(open(os.path.join(_W278, "district_fee_requests.json"), encoding="utf-8"))
+_cc278 = json.load(open(os.path.join(_W278, "county_coverage.json"), encoding="utf-8"))
+_lm278, _ld278 = _fd278["meta"], _fd278["districts"]
+_BZ278, _SP278 = "Brazoria County Groundwater Conservation District", "South Plains Underground Water Conservation District"
+_BV278, _KC278 = "Brazos Valley Groundwater Conservation District", "Kimble County Groundwater Conservation District"
+_BP278, _SA278 = "Blanco-Pedernales Groundwater Conservation District", "Saratoga Underground Water Conservation District"
+_NT278, _PO278 = "Northern Trinity Groundwater Conservation District", "Post Oak Savannah Groundwater Conservation District"
+_asked278n = [r for r in _ld278.values() if r.get("robots")]
+_said278 = [v["says"] for r in _asked278n for v in r["robots"].values()]
+check(_lm278["retrieved"] == "2026-11-11" and _lm278["by_finding"] == {"REACHED_NO_FEE_DOCUMENT": 40, "FEE_DOCUMENT_PUBLISHED": 25, "SITE_REFUSED": 2}
+      and _lm278["documents_found"] == 43 and _lm278["notices_found"] == 2
+      and _lm278["robots"]["origins_asked"] == len(_said278) == 108 and _lm278["robots"]["districts_looked_at_since_robots_was_asked"] == len(_asked278n) == 64
+      and _lm278["robots"]["by_what_it_said"] == {k: _said278.count(k) for k in ("read", "none published", "refused", "not reached")}
+      == {"read": 98, "none published": 9, "refused": 1, "not reached": 0},
+      f"the locator's store after its second look: 40 districts' sites show no fee document, 25 publish one and 2 turned the crawler "
+      f"away; 43 documents and 2 notices; 108 sites' robots.txt asked for across the 64 districts looked at ({_lm278['by_finding']})")
+_old278 = sorted(n for n, r in _ld278.items() if not r.get("robots"))
+check(_old278 == ["Bee Groundwater Conservation District", "Goliad County Groundwater Conservation District",
+                  "Southwestern Travis County Groundwater Conservation District"]
+      and all(_ld278[n]["looked_at"] == "2026-09-17" and [m["looked_at"] for m in _ld278[n]["not_reached_at_a_later_look"]] == ["2026-11-11"]
+              and "could not be reached" in _ld278[n]["not_reached_at_a_later_look"][0]["reason"] for n in _old278)
+      and [x["second"] for x in _lm278["unreachable_retried_once"]].count("SITE_UNREACHABLE") == 3 and len(_lm278["unreachable_retried_once"]) == 4
+      and "before 2026-11-11" in _lm278["robots"]["the_looks_of_september_2026_asked_no_site"],
+      "  three sites were not reached, at two attempts each: what September's look read of them stands, dated, with the day they "
+      "were tried; and the store says a record with no robots entry is from before any site was asked")
+check(_ld278[_BZ278]["finding"] == "SITE_REFUSED" and "robots.txt disallows" in _ld278[_BZ278]["reason"] and _ld278[_BZ278]["documents"] == []
+      and _ld278[_BZ278]["pages"] == [] and list(_ld278[_BZ278]["robots"].values())[0]["says"] == "read"
+      and _ld278[_BZ278]["previously"]["finding"] == "FEE_DOCUMENT_PUBLISHED" and _ld278[_BZ278]["previously"]["looked_at"] == "2026-09-17"
+      and len(_ld278[_BZ278]["previously"]["documents"]) == 3
+      and _ld278[_SP278]["finding"] == "SITE_REFUSED" and "HTTP 403" in _ld278[_SP278]["reason"]
+      and list(_ld278[_SP278]["robots"].values())[0] == {"status": 403, "says": "refused", "crawl_delay": None}
+      and _ld278[_SP278]["previously"]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _ld278[_SP278]["previously"]["documents"] == [],
+      "  Brazoria County GCD's robots.txt disallows crawlers and South Plains UWCD refused its robots.txt: no page of either was "
+      "read at this look, and what September's look saw is kept under each as seen before, three documents at Brazoria County's")
+check(not any(d.get("disallowed_by_robots") and "status" in d for r in _ld278.values() for d in (r.get("documents") or []))
+      and not any(p.get("disallowed_by_robots") and p.get("status") for r in _ld278.values() for p in (r.get("pages") or []))
+      and all(v["crawl_delay"] is None or v["crawl_delay"] <= _ffd278.MAX_DELAY_S for r in _asked278n for v in r["robots"].values())
+      and sorted({v["crawl_delay"] for r in _asked278n for v in r["robots"].values() if v["crawl_delay"]}) == [5.0, 10.0],
+      "  no page and no document a robots.txt disallows was asked for, and the two Crawl-delays met, 5 and 10 seconds, were kept")
+_nt278 = {n: r["notices"] for n, r in _ld278.items() if r.get("notices")}
+check(sorted(_nt278) == [_BV278, _KC278] and all(len(v) == 1 and v[0]["name_says_notice"] is True for v in _nt278.values())
+      and _ld278[_BV278]["finding"] == _ld278[_KC278]["finding"] == "REACHED_NO_FEE_DOCUMENT"
+      and _ld278[_BV278]["documents"] == _ld278[_KC278]["documents"] == []
+      and "November-12-2026" in _nt278[_BV278][0]["url"] and "export-fee" in _nt278[_KC278][0]["url"]
+      and "not a fee schedule" in _lm278["a_notice_is_not_a_schedule"],
+      "  the two notices found, Brazos Valley GCD's of a hearing on export fees and Kimble County GCD's of one on its water "
+      "export fee, are kept as notices: neither district reads as publishing a schedule")
+_bl278 = {d["url"].rsplit("/", 1)[-1]: d for d in _ld278[_BP278]["documents"]}
+check(list(_bl278) == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["not_linked_at_the_look_of"] == "2026-11-11"
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["last_seen_linked"] == "2026-09-17"
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["at_its_address"]["status"] == 200
+      and _ld278[_SA278]["finding"] == "FEE_DOCUMENT_PUBLISHED" and _ld278[_SA278]["documents"][0]["matched_in"] == "file name in the URL"
+      and _ld278[_SA278]["documents"][0]["url"].endswith("/suwcd_fee_schedule_08282026.pdf")
+      and len(_ld278[_NT278]["documents"]) == len(_ld278[_PO278]["documents"]) == 2,
+      "  Blanco-Pedernales GCD links its schedule for fiscal year 2027, the one before kept as no longer linked and still served; "
+      "Saratoga UWCD's schedule is found by its file name, under a link that reads otherwise; Northern Trinity GCD and Post Oak "
+      "Savannah GCD each link one document more")
+
+_sm278, _sd278 = _fs278["meta"], _fs278["districts"]
+_bp278 = _sd278[_BP278]["documents"]
+check(len(_sd278) == 26 and _sm278["documents_read"] == 46 and len(_sm278["districts_whose_published_schedule_settles_a_rate"]) == 12
+      and sorted(_sm278["read_again_since_the_build"]) == sorted(["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT278, _PO278, _SA278])
+      and all(v.startswith("2026-11-11: ") for v in _sm278["read_again_since_the_build"].values()) and _sm278["built"] == "2026-09-18",
+      f"the schedules read: 46 documents across 26 districts, 12 of them settling a rate; the five districts read again on "
+      f"2026-11-11 are named, the rest standing as read when the store was built ({_sm278['by_finding']})")
+check([d["url"].rsplit("/", 1)[-1] for d in _bp278] == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
+      and _bp278[0]["finding"] == "SCHEDULE_STATES_RATES" and (_bp278[0]["bytes"], _bp278[0]["pages"]) == (108339, 2)
+      and [(x["word"], x["date"]) for x in _bp278[0]["stated_dates"]] == [("adopted", "October 15, 2026"), ("effective", "November 1, 2026")]
+      and [(x["figure"], x["basis"], x["is_a_ceiling"], x["is_a_penalty"]) for x in _bp278[0]["rates"]]
+      == [("$0.206/1,000 gallons", "EXPORT_OR_TRANSPORT", False, False)]
+      and "Export Fees Assessed monthly on actual exported volume" in _bp278[0]["rates"][0]["lead_in"]
+      and _bp278[1]["finding"] == "NO_VOLUME_PRICED_FIGURE" and _bp278[1]["not_linked_at_the_look_of"] == "2026-11-11"
+      and _sd278[_BP278]["finding"] == "SCHEDULE_STATES_RATES" and _sd278[_BP278]["from"] == _bp278[0]["url"],
+      "  Blanco-Pedernales GCD's schedule for fiscal year 2027, adopted October 15, 2026 and effective November 1, 2026: export "
+      "fees of $0.206/1,000 gallons, assessed monthly on the volume exported. It is the district's first figure priced by "
+      "volume here, on export and not on production; the schedule before it, which had none, is kept behind it")
+import districtfees as _dfe278                                               # noqa: E402
+_dfe278.reload()
+_ex278 = _dfe278.export_rates(_BP278) or {}
+check(_ex278.get("figures") == ["$0.206/1,000 gallons"] and _ex278.get("basis") == "EXPORT_OR_TRANSPORT"
+      and "$0.206 per 1,000 gallons on water taken out of the district" in _dfe278.clause(_BP278)
+      and "on production" not in _dfe278.clause(_BP278),
+      "    and a reader is told it as a charge on water taken out of the district, never as a production fee")
+_ntd278, _pod278, _sad278 = _sd278[_NT278]["documents"], _sd278[_PO278]["documents"], _sd278[_SA278]["documents"]
+check([d["finding"] for d in _ntd278] == ["SCHEDULE_STATES_RATES", "NO_VOLUME_PRICED_FIGURE"] and _ntd278[1]["url"].endswith("/District-Fee-Schedule-2026.pdf")
+      and _sd278[_NT278]["from"].endswith("/2026-Fee-Rate-Letter.pdf")
+      and [(d["finding"], d["name_says_proposed"]) for d in _pod278] == [("NO_VOLUME_PRICED_FIGURE", False), ("PROPOSED_NOT_ADOPTED", True)]
+      and _sd278[_PO278]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _dfe278.clause(_PO278)
+      and len(_sad278) == 1 and _sad278[0]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _sad278[0]["rates"] and _sd278[_SA278]["counties"] == ["Lampasas"],
+      "  Northern Trinity GCD's fee schedule for 2026 states no figure priced by volume, and its rate letter stays the document a "
+      "reader is given; Post Oak Savannah GCD's draft for 2027 is filed as proposed and gives a reader nothing; Saratoga UWCD's "
+      "schedule, the first read of its district, states flat fees only")
+_bzs278 = _sd278[_BZ278]
+check(_bzs278["kept_from_an_earlier_reading"]["at_the_look_of"] == "2026-11-11" and "SITE_REFUSED" in _bzs278["kept_from_an_earlier_reading"]["why_not_read_now"]
+      and "None is fetched again" in _bzs278["kept_from_an_earlier_reading"]["what_this_means"]
+      and [(d["bytes"], d["sha256"][:12]) for d in _bzs278["documents"]] == [(83712, "8922f5e3e00c"), (27582, "52a2a5a59643"), (54784, "c9e2205351df")]
+      and _bzs278["finding"] == "SCHEDULE_STATES_RATES"
+      and [n for n, r in _sd278.items() if r.get("kept_from_an_earlier_reading")] == [_BZ278] and _SP278 not in _sd278,
+      "  Brazoria County GCD's three documents, read in September before any site was asked for its robots.txt, are kept as read "
+      "then and marked with the look that was turned away; no other district carries the mark")
+
+_qp278s, _qn278s, _qm278s = _fq278["prepared"], _fq278["not_needed"], _fq278["meta"]
+_why278 = {}
+for _v in _qn278s.values():
+    _why278[_v["reason"]] = _why278.get(_v["reason"], 0) + 1
+check((_qm278s["districts_prepared"], _qm278s["districts_not_needed"], _qm278s["prepared"]) == (len(_qp278s), len(_qn278s), "2026-11-11") == (40, 27, "2026-11-11")
+      and _why278 == {"PUBLISHES_A_FEE_DOCUMENT_ITSELF": 25, "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK": 1, "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED": 1}
+      and set(_qp278s) | set(_qn278s) == set(_ld278) and not set(_qp278s) & set(_qn278s)
+      and _qn278s[_BZ278]["reason"] == "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK" and len(_qn278s[_BZ278]["documents"]) == 3
+      and _qn278s[_SP278]["an_earlier_look"]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _qn278s[_SA278]["reason"] == "PUBLISHES_A_FEE_DOCUMENT_ITSELF",
+      f"the requests prepared, and not sent: 40, with 27 districts needing none. Saratoga UWCD publishes its schedule; Brazoria "
+      f"County GCD published one at the earlier look; South Plains UWCD's request is withdrawn until a person has looked ({_why278})")
+check(all(r["counties"] == _ld278[n]["counties"] for n, r in _qp278s.items())
+      and _qm278s["counties_covered"] == len({c for r in _qp278s.values() for c in r["counties"]}) == 104,
+      "  each request names the counties the locator's record names, 104 between them: the file had kept September's lists, "
+      "from before a district's counties were counted by one rule, and said 175")
+_qw278s = {n: r["why_the_rate_is_not_already_known"] for n, r in _qp278s.items()}
+check(sorted(n for n, w in _qw278s.items() if w.get("site_notices")) == [_BV278, _KC278]
+      and sorted(n for n, w in _qw278s.items() if w.get("not_reached_at_a_later_look")) == _old278[:2]
+      and all(w["site_finding"] == "REACHED_NO_FEE_DOCUMENT" for w in _qw278s.values()),
+      "  the two requests whose district's site shows a notice name it and say to look again first, and the two whose site a "
+      "later look did not reach say so")
+
+_cp278 = _cc278["meta"]["per_dataset"]
+_cn278 = _cc278["counties"]
+check((_cp278["district_fee_schedule_published"]["counties"], _cp278["district_fee_rate_in_schedule"]["counties"],
+       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (41, 20, 8)
+      and _cn278["Lampasas"]["district_fee_schedule_published"] == 1 and _cn278["Lampasas"]["district_fee_rate_in_schedule"] == 0
+      and _cn278["Blanco"]["district_fee_rate_in_schedule"] == 1 and _cn278["Brazoria"]["district_fee_schedule_published"] == 1,
+      "the county coverage: a district publishing a schedule in 41 counties, Lampasas new among them, and stating a rate priced "
+      "by volume in 20, Blanco new among them; Brazoria County is still counted, on September's reading")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

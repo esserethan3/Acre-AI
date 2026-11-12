@@ -306,10 +306,15 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
                     if by_aq:
                         # the ceiling depends on the aquifer a well is completed in, which the parcel record does not
-                        # settle: each case is stated, and none is multiplied out into a figure for the tract
-                        c["facts"].append(f"{name}'s rules cap an operating permit at the lesser of the board's own determination and "
+                        # settle: each case is stated, and none is multiplied out into a figure for the tract. Where the
+                        # entry names the permit the cap is on, or the unit the rule itself states it in, that is said;
+                        # and where the cap leaves part of the district out, that part is said beside it.
+                        said = f"; the rule states it as {rule['limit_as_the_rule_states_it']}" if rule.get("limit_as_the_rule_states_it") else ""
+                        c["facts"].append(f"{name}'s rules cap {rule.get('capped_permit') or 'an operating permit'} at the lesser of the board's own determination and "
                                           + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the {k}" for k, v in by_aq.items())
-                                          + f" — a ceiling on a permit, not a grant ({cite})")
+                                          + f"{said} — a ceiling on a permit, not a grant ({cite})")
+                        if rule.get("where_the_cap_does_not_reach"):
+                            c["facts"].append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
                     else:
                         c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)} ({cite})")
                     if need > 0:

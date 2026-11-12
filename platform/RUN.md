@@ -114,6 +114,7 @@ python3 platform/bulk/precision_audit.py RAW_DIR [--layers ...] [--counties ...]
 python3 platform/bulk/build_districts.py            # every Texas water and utility district, fourteen kinds, as one overlay
 python3 platform/bulk/build_lake_bands.py <src_dir> # the reservoir bands where a river authority, not the county, permits septic
 python3 platform/bulk/build_facilities.py           # rail, airports, military land
+python3 platform/bulk/build_highways.py             # TxDOT Roadway Inventory: every on-system highway (interstate, US, state, loop, spur, toll, business), one dated layer, all of it or none → data/facilities/highways.geojson; the dossier's highway rows at a point
 python3 platform/bulk/build_tceq.py                 # TCEQ registries, water rights
 python3 platform/bulk/build_zoning.py               # 45 cities' zoning districts
 python3 platform/bulk/build_schools.py              # school districts + TEA ratings

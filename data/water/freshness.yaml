@@ -1763,6 +1763,41 @@ stores:
       how many producer rows the printed pumped total adds; no label and no sum over
       fewer than three producers. The workbooks stay in the git-ignored replies
       folder. No row reads the store yet.
+  water/district_permit_registers/menard_county_underground_water_district.json:
+    source: "Menard County UWD's list of its non-exempt wells (search_results_11_5_2026.csv), sent in answer to the
+      register letter of 2026-11-04 (registers_reply_log.csv n=57)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-11; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Menard County Underground Water District\" --received 2026-11-11 --request-ref \"registers n=57\" --file \"records_requests/water/replies/registers_57/1a1cbc7a678f4a78/search_results_11_5_2026.csv\""
+    note: >-
+      Counts of its 43 wells by use, aquifer and status, and the permitted volume of
+      the 7 that carry one; no sum over fewer than three permits, and no label that
+      does not read as a class. The list stays in the git-ignored replies folder. No
+      row reads the store yet.
+  water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json:
+    source: "Neches and Trinity Valleys GCD's register of operating permits (Operating Permits Issued.xlsx), sent in
+      answer to the records request of 2026-10-31 (frac24_reply_log.csv n=26)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-04; a later register comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Neches and Trinity Valleys Groundwater Conservation District\" --received 2026-11-04 --request-ref \"frac24 n=26\" --file \"records_requests/water/replies/frac24_26/Operating Permits Issued.xlsx\""
+    note: >-
+      Its 610 permits as counts, sums and size bins, by the year each ends, with the
+      sheet's own total kept apart; no sum over fewer than three permits. The
+      workbook stays in the git-ignored replies folder. No row reads the store yet.
+  water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json:
+    source: "San Patricio County GCD's list of permitted wells (Permitted wells.xlsx), sent in answer to the register
+      letter of 2026-11-04 (registers_reply_log.csv n=46)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-04; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"San Patricio County Groundwater Conservation District\" --received 2026-11-04 --request-ref \"registers n=46\" --file \"records_requests/water/replies/registers_46/1a1a8531f0b0a2ff/Permitted wells.xlsx\""
+    note: >-
+      Its 70 permits as counts, sums and size bins by status, the sheet's own total
+      kept apart with how many permits it adds, and the sum of its metered-use
+      column apart; no sum over fewer than three permits. The workbook stays in the
+      git-ignored replies folder. No row reads the store yet.
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

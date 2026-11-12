@@ -496,9 +496,11 @@ def highway_line(r: dict) -> str | None:
     the nearest freeway exit with its drive time where one is mapped
     (highway_bulk: parcel.highway_m, parcel.highway_name, parcel.interstate_m,
     parcel.interchange_m, parcel.interchange). A centreline distance is not
-    access. Silent where the pass has not run."""
+    access. Silent where the pass has not run. At a bare point pointsite.py
+    stamps the reach it searched (parcel.highway_checked_m), and with no
+    highway in that reach the line says so."""
     hwy, ih = _num(r.get("parcel.highway_m")), _num(r.get("parcel.interstate_m"))
-    if hwy is None and ih is None:
+    if hwy is None and ih is None and r.get("parcel.highway_checked_m") is None:
         return None
     bits = []
     if hwy is not None:
@@ -1655,9 +1657,10 @@ def bridges_line(r: dict) -> str | None:
         # services_bulk always writes hospital_m (its radius is 100 miles, and
         # every Texas parcel has a hospital inside it), so hospital_m present
         # with no bridge fields means the pass RAN and found nothing — which is
-        # a finding, and different from the pass never having run.
+        # a finding, and different from the pass never having run. At a bare
+        # point pointsite.py stamps the reach it searched, which says the same.
         return ("no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
-                if r.get("parcel.hospital_m") is not None else None)
+                if r.get("parcel.hospital_m") is not None or r.get("parcel.bridge_checked_m") is not None else None)
     bits = []
     if m is not None:
         name = r.get("parcel.bridge_posted") or "unnamed structure"

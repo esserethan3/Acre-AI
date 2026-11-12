@@ -2577,6 +2577,13 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     producer sheets' route has, before a register this small goes in ("Still to do"). The request queue is regenerated
     from the logs: of the 33 frac-water and oil-set requests 14 are answered and one acknowledged, and of the 36
     register letters 12 are answered and four acknowledged.
+  - *Imported the same day, after the check-in:* the importer was rewritten under a floor of three first ("The
+    register importer under a floor of three", below), and three held registers went in as aggregates. San Patricio
+    County GCD's: 70 permits, 54 with a volume, 58,741 acre-feet a year, where the sheet's own total, 48,201, is a sum
+    over its first 44 rows; and the metered use of 17 rows, kept apart. Neches and Trinity Valleys GCD's: 610 permits,
+    604 with a volume, 73,466 acre-feet a year, the sheet's own total the same. Menard County UWD's: 43 wells, 7 with
+    a permitted volume, 1,292 acre-feet a year, its four sums that were one well's own not stated. No row reads the
+    stores yet.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2716,6 +2723,26 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   fall due, and the 15th's 13:19 slot refreshes them; the districts' board orders (`district_orders.json`, read by
   hand on 09-18) come due on 11-18, a re-read by hand; and `reclaimed_auth.json` waits on TCEQ's answer (due 11-17).
   Open pull requests into `main`: #107 and #8, for Tuesday's merge of 11-17, and #1.
+- *2026-11-11, the board orders re-read:* `district_orders.json` was re-read a week before its sixty days ran out. The
+  one order it holds, Barton Springs/EACD's interim permitting order of 2026-09-10, ended on 2026-10-16 by its own
+  first test: the Board adopted the amendments it waited for by Resolution No. 101626, which "take effect upon their
+  adoption on October 16, 2026". The reader now says an ended order as ended. The District's entry in
+  `district_rules.yaml` is re-read from the Rules & Bylaws Volume 1 effective that day, which set a production
+  allowable per acre for new Trinity permits where the entry had said no per-acre figure (`water-evidence.md`,
+  "District board orders"). The store is FRESH until 2027-01-10.
+- *2026-11-11, Barton Springs/EACD's fees:* the District's fee schedule for fiscal year 2027, effective 2026-09-01, is
+  read into the three stores that held FY25's. A Trinity Production Permit's fee is $0.51 per 1,000 gallons, where it
+  was $0.37. The locator had not seen the schedule: its file name is written with hyphens, and the pattern's words
+  were separated by whitespace (`water-evidence.md`, "Documented charges").
+- *2026-11-11, the fee-document locator's second look:* all 67 districts' sites looked at again, each asked for its
+  robots.txt first. Four documents not read before are read, among them Blanco-Pedernales GCD's export fee of
+  $0.206/1,000 gallons, effective 2026-11-01; two notices of hearings on export fees are set apart; Brazoria County
+  GCD's site now bars crawlers and South Plains UWCD's refused, and what September read of them is kept. 46 documents
+  across 26 districts; 40 requests prepared, none sent (`water-evidence.md`, "Documented charges").
+- *2026-11-11, the day a fee schedule takes effect:* the clause on a district's schedule is dated by the day it takes
+  effect, the latest it prints where it prints several, and by its adoption only where it prints no effective day. Six
+  districts' clauses change; Northern Trinity GCD's had said "adopted December 17, 2018" of a rate effective January
+  1, 2026 (`water-evidence.md`, "Documented charges").
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4123,6 +4150,15 @@ record cites by hash is on `main`.
   merged with a merge commit, `04074702`, at 19:45 UTC, and the session's branch restarted from it. The push that
   merged it ran the full job, run 3389 (id 43090188770), which passed every suite and the type check (19:45 to 20:07
   UTC), its ETL suite in just under eleven minutes (19:47 to 19:58 UTC).
+- *2026-11-11, #123:* the check-in of 2026-11-11 and every scheduled builder under the network rule, with #122's CI
+  record, `2c8b3595`, `0a0aea2c` and `ab57a735`. `checks.sh` passed in full on `ab57a735`, 26 minutes, its parity
+  stage finding all 19 refresh sources passed against their live servers that day. Its smoke job, tests run 3390 (id
+  43120807714), passed every step from 23:34 to 23:39 UTC. #123 merged with a merge commit, `8fa8543b`, at 23:40 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3391 (id 43121573336), which
+  passed every suite and the type check (23:40 UTC to 00:03 UTC on 2026-11-12), its ETL suite in just under eleven
+  minutes (23:41 to 23:52 UTC). tceq was dispatched on `main` at the merge: refresh run 62 (id 43121589729) passed,
+  its refresh step from 23:42 to 23:48 UTC, and opened #124. Issue #108, which run 60's failure had opened, was
+  closed.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6247,17 +6283,24 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
   produced acre-feet still has no import route; that waits for a plan round.
-- **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register needs the
-  importer to take a header below a title and to keep a sheet's own foot total apart from its permits; its production
-  workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well, have no route, like
-  Colorado County's summary. All are held in `replies/`; a plan round decides.
-- **The registers held, and the importer (from the check-in of 2026-11-11):** Menard County UWD's list is the first
-  register small enough to show that `import_district_permit_register.py` would give single permits back: it keeps a
-  sum for every use, county and aquifer however few permits it adds, its median is one permit's volume, and its
-  largest-permit share times its total is the largest permit's volume. No register has gone through that route yet
-  (Lost Pines' went by the producer sheets, which have a floor of three). The importer gets the same floor, and
-  figures that give no one permit back, before San Patricio's, Neches and Trinity Valleys', Menard's, Central Texas's
-  or Plum Creek's goes in.
+- **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register is
+  imported (2026-11-11): the importer takes a header below a title and keeps a sheet's own foot total apart from its
+  permits. Its production workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well,
+  have no route, like Colorado County's summary. Those are held in `replies/`; a plan round decides.
+- **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
+  below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
+  County UWD's registers are imported. Central Texas GCD's and Plum Creek CD's go in once their files are saved from
+  Gmail. No row reads a register store yet; a plan round decides what the groundwater line says of one.
+- **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
+  Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
+  fiscal year 2027 was read later that day.
+- **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
+  year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
+  again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
+  Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The crawlers
+  for district rules, management plans and permit registers still ask no site for its robots.txt. The clause on a
+  district's schedule still lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through
+  December 31, 2023".
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -7211,3 +7254,66 @@ connection, as tceq's did on 11-10. The two TWDB report-viewer builders, which g
   modules, named, a list that may only shrink); or `build_tx_map`, whose one fetch no scheduled job runs. A scheduled
   builder that fetches bare fails the suite.
 - **Not changed.** No store, reader or line. The eleven modules with loops of their own keep them.
+
+## The register importer under a floor of three (2026-11-11)
+
+Menard County UWD's list (the check-in of 2026-11-11, step 55) showed that `import_district_permit_register.py` would
+have given single permits back: a sum for every use, county and aquifer however few permits it added, a median that
+was one permit's volume, and a largest-permit share that, times the total, was the largest permit. No register had
+gone through it. It is rewritten before one does, and three held registers then go in.
+
+- **A sum needs three permits.** For the register, and for each use, county, aquifer, status and end year. Where the
+  groups too small to state hold fewer than three permits between them, the smallest stated group's sum is withheld
+  with theirs, so that the total less the stated sums is never one or two permits'. What is withheld is stated once,
+  together, when it is three permits' or more.
+- **No figure from one permit.** The median is the size bin the middle permit falls in. The largest permit's share is
+  gone, and no sum over permits picked by size takes its place: beside a class's own sum, the three largest permits'
+  sum could leave one permit's.
+- **A label is kept only when it reads as a class.** A use, an aquifer or a status is kept as the district spells it
+  when every word of it is a class word for its field and it holds no digit: two word lists in the importer, and for
+  an aquifer the words of USGS's aquifer names (`usgs_aquifer_codes.json`). A county is kept when it is one of the
+  254. Any other label, a note or a name written into the cell, is counted under "(not spelled here)" and never kept.
+  A use that names frac supply, oil or drilling water is its own class, `oil_and_gas`, apart from the rest of
+  industry.
+- **The sheet as it comes.** The header is the first row with a permitted-volume column, so a title may sit above it.
+  The unit is the one the column's header states, and a `--unit` the header contradicts is refused. A column of
+  amounts used or metered is never taken for the permitted volume; it is summed apart, as written where its header
+  states no unit. Gallons a minute are a rate, never a volume. A row with nothing but a computed zero is not a row. A
+  workbook whose volume cells are formulas with no stored value is refused.
+- **The sheet's own total** is kept apart from the permits, with how many of them it adds: by its formula where the
+  workbook keeps one, else by what it equals. Where it leaves out one or two permits, only it is carried and no sum of
+  our own, since the difference would be theirs. Where what it leaves out cannot be told, it is not carried.
+- **Columns dropped by name.** Now also a permit number written "Permit #", a state, any id, and an operator, company
+  or producer. No longer a column whose header only holds "lon", "lat", "city" or "location" inside another word: that
+  rule had dropped "gallons", "allocation" and "capacity". Of a dropped column only two things are ever looked at:
+  whether its cell is empty, and whether it says "total", to tell the sheet's own total and an empty row from a
+  permit.
+
+**The three registers.**
+
+| District | Received | Rows | With a volume | Permitted, af/yr | The sheet's own total |
+|---|---|---|---|---|---|
+| San Patricio County GCD | 2026-11-04 | 70 | 54 | 58,741 | 48,201: a sum over its first 44 rows, 38 of the 54 |
+| Neches and Trinity Valleys GCD | 2026-11-04 | 610 | 604 | 73,466 | 73,466: all 604 |
+| Menard County UWD | 2026-11-11 | 43 | 7 | 1,292 | none |
+
+- **San Patricio County GCD.** Its sheet names no use, county or aquifer. 17 rows carry a metered use, 2,855 in all as
+  written, the column stating no unit; the 16 of them with a permitted volume allow 11,217 acre-feet a year. By
+  status, 49 of the 54 permits with a volume carry none, and 6 rows are marked void.
+- **Neches and Trinity Valleys GCD.** The header is at row 3, under a title. The sheet states each permit in gallons
+  and in acre-feet, agreeing on all 604, and ends each permit five years after its issue: 323 end in 2030, with 47,146
+  acre-feet a year between them.
+- **Menard County UWD.** Use, aquifer and status are counted for all 43 wells. Its four irrigation permits allow 940
+  acre-feet a year, and its four Hickory permits 940; the other three by use (livestock, public supply and a water
+  station) allow 352 together, as do the other three by aquifer.
+
+- **Tests.** 48 checks in a new block of the ETL suite: the floor and what is withheld with it, on a made-up register
+  of nine permits; labels; columns and units; the sheet's own total by formula, by what it equals, and where it cannot
+  be told; a used column; a header below a title; and the three stores as imported. The importer's older checks are
+  restated for the store as it is now.
+- **Type check.** The importer is clean and comes off `pyright_pending.txt`.
+- **Not changed.** The producer-sheets route and Lost Pines GCD's store. No reader, site line or golden row: no row
+  reads a register store yet.
+- **Still open.** Central Texas GCD's and Plum Creek CD's files, once saved from Gmail. Neches and Trinity Valleys
+  GCD's production workbooks, Colorado County GCD's summary and Jeff Davis County UWCD's billing sheets have no route.
+  What the groundwater line says of a district's register is a plan-round matter.

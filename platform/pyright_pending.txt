@@ -49,7 +49,6 @@ platform/bulk/city_bulk.py
 platform/bulk/county_audit.py
 platform/bulk/delinquency_bulk.py
 platform/bulk/designations_bulk.py
-platform/bulk/district_fee_requests.py
 platform/bulk/energy_bulk.py
 platform/bulk/explain_parcel.py
 platform/bulk/fetch_district_rules.py
@@ -57,7 +56,6 @@ platform/bulk/fiber_bulk.py
 platform/bulk/fuels_bulk.py
 platform/bulk/geology_bulk.py
 platform/bulk/gwdb_bulk.py
-platform/bulk/import_district_permit_register.py
 platform/bulk/large_tracts.py
 platform/bulk/oil_counties.py
 platform/bulk/ordinance_probe.py

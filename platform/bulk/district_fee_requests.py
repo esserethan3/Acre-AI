@@ -34,6 +34,16 @@ both dates — rather than "what is your fee".
 NO CONTACT DETAILS ARE STORED. The district's own website is recorded because
 it is already held; no recipient, no address, no named officer. Identifying who
 receives a request is part of sending it.
+
+A LATER LOOK DOES NOT UNDO AN EARLIER ONE (2026-11-11). A site that turns the
+crawler away at a later look, by its robots.txt or by its answer, keeps on its
+record what an earlier look saw there. Where that was a fee document, the
+district is one that published its schedule on that day and no request is
+needed for it; where that was a site read and showing none, the district still
+leaves the prepared set, because whether it publishes one now is not known. A
+notice of a hearing on a fee is named with the request it bears on: a fee in the
+making is a reason to look again after the day the notice names, before anyone
+is asked.
 """
 from __future__ import annotations
 
@@ -95,11 +105,32 @@ def _ask_for(finding: str, f: dict) -> list[str]:
     return list(ASK)
 
 
+def _later(d: dict) -> dict:
+    """What a look made after the first adds to a request's evidence: a notice the site shows, and a later look
+    that did not reach the site. Empty for a district with neither, so its request reads as it always did."""
+    out: dict = {}
+    notices = [{"url": x["url"], "label": x["label"]} for x in (d.get("notices") or [])]
+    if notices:
+        out["site_notices"] = notices
+        out["what_a_notice_means_here"] = (
+            "the district's site shows a notice whose name speaks of a fee. A notice is not a schedule and nothing "
+            "in it is read as a fee; it says a fee may be in the making. Look at the site again after the day the "
+            "notice names, before this request is made")
+    missed = d.get("not_reached_at_a_later_look") or []
+    if missed:
+        out["not_reached_at_a_later_look"] = [m.get("looked_at") for m in missed]
+        out["what_that_means_here"] = (
+            "a later look did not reach the site, so the pages named here are as they were read on the day above")
+    return out
+
+
 DO_NOT_ASK = ("the district's rules document — it is already held and read here, and asking for it again "
               "would waste the office's time")
 
 
-def build(out_path: str = OUT) -> dict:
+def build(out_path: str = OUT, today: str = "") -> dict:
+    """`today` is the day the file says it was prepared: the day's own date unless the caller gives one, as a build
+    from a look made on an earlier day does."""
     with open(DOCS, encoding="utf-8") as fh:
         docs = json.load(fh)["districts"]
     with open(FEES, encoding="utf-8") as fh:
@@ -120,12 +151,34 @@ def build(out_path: str = OUT) -> dict:
             }
             continue
         if d["finding"] in ("SITE_UNREACHABLE", "SITE_REFUSED"):
+            was = d.get("previously") or {}
+            if was.get("finding") == "FEE_DOCUMENT_PUBLISHED" and was.get("documents"):
+                not_needed[name] = {
+                    "reason": "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK",
+                    "why": ("at the look of " + str(was.get("looked_at")) + " the district's own site linked a "
+                            "document naming a fee schedule, rate order or fee-adopting resolution. At the look of " +
+                            str(d.get("looked_at")) + " this crawler did not read the site — " +
+                            str(d.get("reason") or d["finding"]) + ". What was seen on the earlier day is kept, "
+                            "dated; read that before asking anyone for anything"),
+                    "seen_at_the_look_of": was.get("looked_at"),
+                    "documents": [{"url": x["url"], "label": x["label"], "matched_in": x["matched_in"],
+                                   "name_says_proposed": x["name_says_proposed"],
+                                   "name_says_form": x["name_says_form"]} for x in was["documents"]],
+                }
+                continue
             not_needed[name] = {
                 "reason": "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED",
                 "why": ("this crawler did not read the district's site — " + str(d.get("reason") or d["finding"]) +
                         ". A failed or refused fetch is not evidence that the district publishes nothing, and "
                         "must not become a records request on its own"),
             }
+            if was.get("finding") == "REACHED_NO_FEE_DOCUMENT":
+                not_needed[name]["an_earlier_look"] = {
+                    "looked_at": was.get("looked_at"), "finding": "REACHED_NO_FEE_DOCUMENT",
+                    "what_this_is": ("on that day the site was read and showed no fee document. Whether it shows "
+                                     "one now is not known to this crawler, so the request prepared from that look "
+                                     "is withdrawn until a person has looked at the site"),
+                }
             continue
         prepared[name] = {
             "district": name,
@@ -150,6 +203,7 @@ def build(out_path: str = OUT) -> dict:
                 "site_pages_read": [p.get("url") for p in (d.get("pages") or [])],
                 "site_page_budget": d.get("page_budget"),
                 "looked_at": d.get("looked_at"),
+                **_later(d),
             },
             # A district whose rules DO show a per-volume figure gets a different
             # first question. Asking "what is your rate" when the rulebook
@@ -157,7 +211,8 @@ def build(out_path: str = OUT) -> dict:
             # contradiction; asking it to confirm what is printed does not. What
             # it is asked to confirm depends on what its rules actually settled,
             # so the four shapes are asked four different things.
-            "ask": _ask_for(finding, f),
+            # A district the fee store does not carry has no finding, and gets the standard questions.
+            "ask": _ask_for(finding or "", f),
             "do_not_ask_for": DO_NOT_ASK,
             "what_an_answer_would_settle": (
                 "it would move this district from 'the rules provide for a fee and the amount is set "
@@ -168,7 +223,7 @@ def build(out_path: str = OUT) -> dict:
     ceilings = [n for n, r in prepared.items()
                 if r["why_the_rate_is_not_already_known"]["rules_finding"] == "CEILING_ONLY"]
     meta = {
-        "version": VERSION, "prepared": _dt.date.today().isoformat(),
+        "version": VERSION, "prepared": today or _dt.date.today().isoformat(),
         "districts_prepared": len(prepared),
         "districts_not_needed": len(not_needed),
         "counties_covered": len({c for r in prepared.values() for c in r["counties"]}),
@@ -190,6 +245,11 @@ def build(out_path: str = OUT) -> dict:
             "A district whose site could not be read, or which declined to serve this crawler, is NOT in the "
             "prepared set. A failed fetch is this crawler's limitation and is not evidence about the "
             "district, so it must not turn into a request.",
+            "A SITE THAT TURNS THE CRAWLER AWAY AT A LATER LOOK keeps what an earlier look saw: a fee document "
+            "seen then is named with its day (PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK), and a site read "
+            "then and showing none leaves the prepared set until a person has looked at it.",
+            "A NOTICE IS NOT A SCHEDULE. A request whose district's site shows a notice of a hearing on a fee "
+            "names the notice, because a fee in the making is a reason to look again before asking.",
             "No recipient, address or named officer is stored for any district. Only the district's own "
             "website, which was already held.",
             "A CEILING IS NOT A FEE: where the rules state only a maximum, the prepared question asks for the "

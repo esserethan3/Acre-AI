@@ -2136,6 +2136,195 @@ is not in this record. The notice states no basis for any of the three
 fees, and the earlier "per connection" unit, which it does not state, was
 removed.
 
+### A schedule a district replaced: Barton Springs/EACD, fiscal year 2027 (added 2026-11-11)
+
+The re-read of the District's board order (below, "District board orders") led
+to its governing documents page, which links a fee schedule for fiscal year
+2027, "Effective Date: September 1, 2026". All three stores that carry the
+District's fees still held the FY25 schedule, read on 2026-09-30, and the
+clause a reader was given printed it as the District's published schedule.
+
+**What changed.** A Trinity Production Permit's production fee is $0.51 per
+1,000 gallons, where FY25 charged $0.37, and a new Class A, B or C Conditional
+Permit's is $0.51, where it was $0.48. The Historical Edwards fee ($0.17), the
+agricultural fee ($1 per acre-foot) and the transport fee ($0.31) are as
+before. The production permit application scale is rewritten, with Edwards and
+Trinity volumes apart. There is a Transport Permit application fee of $800. And
+an exempt well's application costs $450: the schedule lists "Oil and Gas
+Drilling and Exploration Wells" among the exempt wells.
+
+**Why the stores had not seen it.** `fetch_district_fee_docs.py` admits a
+document when its label or file name names a fee, and its words were separated
+by whitespace. The FY25 schedule's file name was matched on the "ADOPTED" that
+followed "fee-schedule". The FY 27 schedule is
+"BSEACD-FY27-fee-schedule_FINAL.pdf" behind a link that reads "View Document":
+hyphens where the pattern wanted spaces, so it matched nothing. A file name's
+hyphens, underscores, plus signs and %20 are now read as the spaces they stand
+for; the words still have to be the pattern's. A crawl from the home page the
+same day followed six other pages and never reached the governing documents
+page, which is the page budget's limit and not the site's, so that page alone
+was read, and the record says so.
+
+**What each store holds now.** `provider_costs.yaml` has nine hand-read figures
+from the FY 27 schedule in place of FY25's seven, each with the sentence it was
+read from, and `build_provider_costs.py`'s own check, run for this provider
+alone, found every quote in the document and every amount in its quote.
+`district_fee_docs.json` lists the FY 27 schedule as linked and keeps the FY25
+schedule, marked as no longer linked: the file is still served at its own
+address, the same bytes. `district_fee_schedules.json` holds both as
+`read_district_fee_docs.py` reads them. The FY25 schedule read again from the
+same bytes gave the entry the store already held, to the character.
+
+**Newest first is now a rule.** A district's documents were kept in the order
+its site listed them, which put the newest first only where the district listed
+it so, and the clause reads the first. They are sorted by finding, then by the
+date each states as effective, adopted or approved, newest first. No other
+district's order moved.
+
+**As printed.** The schedule itself prints the Trinity fee as "$0. 51", with a
+space, and the stores keep it so; the schedule reading mends it to $0.51 only
+because "per 1,000 gallons" follows. Its application scale prints $600, $900
+and $1200, then $3,000 for requests of 400,000,001 to 500,000,000 gallons a
+year and $5,000 above that, and no row for 40,000,001 to 400,000,000. That gap
+is recorded in the figure's note and is not filled in.
+
+**Not done.** `district_fees.json`, the rulebook reading, still cites the
+District's rules of August 2025. Both stores rebuilt for one district say which
+and when; the other districts' entries stand as read on the day each store was
+built. The other districts' sites were looked at again under the fixed pattern
+later that day (next subsection).
+
+### The locator's second look, with each site's robots.txt asked first (added 2026-11-11)
+
+The fee update above mended the locator's name pattern and read one district's
+page again. Every other district's site was still as September's look had left
+it. On 2026-11-11 `fetch_district_fee_docs.py` looked again at all 67 districts
+whose rules do not settle a production rate, and what it found was read the
+same day.
+
+**A site is asked for its robots.txt before anything else.** None of this
+program's district-site crawlers had asked. The locator now asks each site
+once, before any page: a page or a document the rule disallows is not
+requested, a Crawl-delay is kept between requests in place of the shorter pause
+(up to 60 seconds; a site asking for longer is left for a person), and the rule
+is asked for the crawler's own name and for `python-requests`, the library it
+is made of, because Python's parser matches a group against a client's name up
+to its first "/". A site with no robots.txt has no rule. A robots.txt the site
+refuses (401, 403, 407) is the site declining, and nothing of it is read; one
+that cannot be reached, or that a server error answers, is the look failing,
+and is filed apart. The 64 districts reached have 108 origins between them, a
+district's pages often sitting on more than one: 98 answered with a robots.txt,
+9 publish none and 1 refused, and two Crawl-delays, of 5 and 10 seconds, were
+kept. The looks of September asked no site, and a record with no `robots` entry
+is from before.
+
+**Two sites turned the crawler away.** Brazoria County GCD's robots.txt names
+the search engines and accessibility crawlers it admits and ends "# Block
+everything else", "User-agent: *", "Disallow: /". Its three documents were read
+in September, before any site was asked. They are kept as seen and read then:
+the locator's record holds September's sighting under `previously`, the
+schedules store marks the district's readings with the look that was turned
+away and fetches none of them again, and the requests store says the district
+published a fee document at the earlier look. South Plains UWCD answered the
+request for its robots.txt with HTTP 403, so nothing of its site was read. In
+September its site was read and showed no fee document; the request prepared
+from that look is withdrawn until a person has looked at the site.
+
+**What turned up.** Saratoga UWCD's schedule, "suwcd_fee_schedule_08282026.pdf"
+behind a link reading "SUWCD FEES", is the fixed pattern's find: flat fees
+only, and Lampasas County now sits under a district that publishes its
+schedule. Blanco-Pedernales GCD links its "Fee Schedule for FY2026-2027",
+"Adopted on October 15, 2026, with effective date of November 1, 2026": "Export
+Fees", "Assessed monthly on actual exported volume", "$0.206/1,000 gallons".
+That is the district's first figure priced by volume here, and it is a charge
+on exported water: the schedule states no production fee, and a reader is told
+it as a charge on water taken out of the district. The FY26 schedule is no
+longer linked, is still served, and is kept behind the new one. Northern
+Trinity GCD's "District-Fee-Schedule-2026.pdf", effective January 1, 2026,
+states no figure priced by volume, and its rate letter stays the document a
+reader is given. Post Oak Savannah GCD's "Draft 2027 POSGCD Fee Schedule" is
+filed as proposed and gives a reader nothing.
+
+**A notice is not a schedule.** Two finds named a fee and were notices of
+hearings. Brazos Valley GCD's announces a public hearing on Thursday, November
+12, 2026, "on the adoption of export fees for FY 2027, pursuant to §
+36.122(e-3), Texas Water Code". Kimble County GCD's announces one "for proposed
+amendments of the Districts Rules on November 30, 2026, at 6:00 p.m.": "The
+amendments include changes to RULE 6.103 WATER EXPORT FEE." Neither states a
+figure. Filed among the fee documents, each made its district read as
+publishing a schedule, which is the finding that withdraws a records request. A
+document whose own label or file name calls it a notice of a hearing or a
+rulemaking is now set apart, the district stays among those showing no fee
+document, and its prepared request names the notice and says to look again
+before asking. Both were read by eye; nothing of either is in a store but its
+address and its label.
+
+**What a later look keeps.** A document an earlier look found and this one does
+not is kept behind the ones linked now, with the day it was last seen linked
+and what its own address answers; a district stays one that publishes while a
+document it published is still served. The pages a document was found on before
+are read straight after the home page, three at most and outside the budget of
+six, so a find does not depend on the crawl reaching its page again. A site the
+look cannot reach keeps the earlier sighting, dated, with the day it was tried:
+Bee GCD, Goliad County GCD and Southwestern Travis County GCD were not reached
+at two attempts each, and McMullen GCD was at the second. A site that turns the
+crawler away is news, and its record changes.
+
+**The stores now.** The locator: 40 districts' sites show no fee document, 25
+publish one, 2 turned the crawler away; 43 documents and 2 notices. The
+schedules read: 46 documents across 26 districts, 12 of them stating a rate
+priced by volume. `read_district_fee_docs.py --only` and `--limit` now read the
+districts they name and keep the rest, where they had written a store of those
+districts alone. The requests: 40 prepared and not sent, 27 districts needing
+none. The requests file had also kept September's county lists, from before a
+district's counties were counted by one rule on 2026-11-10: it names 104
+counties now, where it said 175. The county coverage: a district publishing a
+schedule in 41 counties, stating a rate in 20, read by OCR in 8.
+
+**Not done.** The two notices are worth a second look after 2026-11-12 and
+2026-11-30. The three sites not reached and the two that turned the crawler
+away have not been looked at by a person. The other district-site crawlers, for
+rules, management plans and permit registers, still ask no site for its
+robots.txt. Where a schedule states both the day it was adopted and the day it
+takes effect, the clause a reader was given printed the first of the two, the
+adoption day at five districts: mended the same day (next subsection).
+
+### The day a schedule takes effect (added 2026-11-11)
+
+The clause a reader is given dates a district's schedule from the dates the
+document prints beside a word. It printed the first of "effective", "adopted"
+or "approved" to appear, and at five districts that was an adoption day.
+Northern Trinity GCD's rate letter names the rule its fee is charged under,
+"originally adopted on December 17, 2018, and most recently amended on
+September 21, 2023", ahead of a rate "effective January 1, 2026": a reader was
+told the schedule was adopted in 2018.
+
+**The rule now.** A schedule that prints an effective day is dated by it. One
+that prints several is dated by the latest, and the clause says it is the
+latest of that many. Its adoption or approval day is printed only where it
+prints no effective day, and a schedule that prints neither is said to print
+none, as before.
+
+**Read in the documents.** The five, and one more that prints two effective
+days, were fetched again on 2026-11-11, each allowed by its site's robots.txt
+and each the bytes the store had read. Northern Trinity GCD's is now "effective
+January 1, 2026"; Southwestern Travis County GCD's, "Adopted: September 10,
+2025" with "The Effective Date for these fees is October 1, 2025", is effective
+October 1, 2025; Blanco-Pedernales GCD's is effective November 1, 2026. Comal
+Trinity GCD's document holds two orders, each "Revised October 19, 2020 by
+Board Order; effective October 19, 2020", and is dated by that day, the latest
+of the three it prints. Trinity Glen Rose GCD's schedule is "EFFECTIVE DECEMBER
+14, 2023" and marks one rate "*Effective January 1, 2024*": it is dated by the
+later. Bluebonnet GCD's "Fee Schedule (effective October 1, 2025)" also prints
+the day its excess pumpage fee began, December 1, 2010, and is dated as it was,
+now saying it is the latest of two.
+
+**Not done.** The latest day a document prints is the day the last change in it
+began, and the clause does not say which figure each day belongs to. Trinity
+Glen Rose GCD's schedule prints two rates for non-agricultural use, $0.00009207
+a gallon "*through December 31, 2023*" and $0.00012276 a gallon "*Effective
+January 1, 2024*", and the clause still lists both.
+
 ## TCEQ water-system plan reviews — designs put to TCEQ, by PWS id
 
 `build_plan_reviews.py` reads TCEQ's Water District Database, where every
@@ -3493,6 +3682,64 @@ one can be obtained. The Pending Amendments behind it — Historical and
 Conditional Trinity Production Permits, the latter limited per acre of
 contiguous controlled acreage — are recorded as **proposed and not adopted**,
 and nothing from them is encoded as a rule.
+
+**Re-read on 11 November 2026: the order ended on 16 October.** The store's
+sixty days were nearly up. The District's notices since 18 September were read
+from its own site. On 19 October it posted that the Board had "adopted
+Resolution No. 101626, approving amendments to the District’s Rules and
+Bylaws". That resolution is another scan, nine pages, read the same way. Its
+paragraph 4: "The attached amendments to the Rules take effect upon their
+adoption on October 16, 2026." The order's first termination test is the
+effective date of the Pending Amendments, so the order ended that day, by its
+own terms and with no notice saying that it had: the case the rule above was
+written for. The order itself was fetched again, the same file by its hash, and
+its paragraph 7 re-read.
+
+**An ended order says so.** The clause had no way to: it printed "Status IN
+FORCE as read on" for every order in the store. An entry now carries `ended`
+and `ended_by` once a later document shows that a termination test was met,
+with that document's address, its hash and how it was read. The clause then
+speaks in the past tense: the day and the test that ended the order, what it
+kept the District from accepting while it ran, what is in force in its place,
+and the day the ending was read. The order stays in the store, since a reader
+who met it in September should learn that it is over.
+
+**And the rulebook changed under it.** The amendments are now the District's
+rules, so its entry in `district_rules.yaml` was re-read from the Rules &
+Bylaws Volume 1 effective 16 October 2026, which carries a text layer. The
+entry had said the rules set no per-acre figure. They now set one for the
+Trinity zones: a new Trinity production permit, a Conditional Trinity
+Production Permit, is limited to a production allowable per acre of contiguous
+controlled acreage, initially 10,000 gallons per acre a year in each of the
+Middle and Lower Trinity Management Zones and 5,000 in the Upper (Rule
+3-1.24.2(C)), less what other permits and exempt wells tied to the same acreage
+already take. The rule says the figure is expected to fall, and that "no
+permittee acquires a vested right in the initial amount". The store keeps it in
+acre-feet, 0.03069 and 0.01534, and in the rule's own gallons. The Freshwater
+Edwards zones keep their aggregate ceiling of 16.0 cfs and have no per-acre
+figure.
+
+**Three more things the entry had wrong or had not read.** A new well is exempt
+only when it cannot produce more than 10,000 gallons a day and stands on a
+tract over 10 acres, not at the statute's 25,000 (Rule 3-1.3(B)). A Transport
+Permit is needed before water from a well in the District leaves it (Rule
+3-1.3.1). And a well in a Trinity zone stands at least 100 feet from a property
+line and 200 from another well, farther where its drawdown at the line would
+pass five percent (Rule 3-1.12(I)). Every passage the entry quotes was held to
+the document's own text before it went in.
+
+**What the water read says of it.** For a tract in the District it names the
+permit the cap is on, gives the three Trinity figures with the rule's gallons
+beside them, and says the Freshwater Edwards zones are outside the cap. The
+directory of authorities and its table give the District's rules as VERIFIED.
+
+**Not read.** Volume 2 of the Rules, the Well Construction Standards, amended
+by the same resolution. The District's fee schedule for fiscal year 2027,
+effective 1 September 2026, which its governing-documents page links: the fee
+store carries the FY25 schedule, read 2026-09-30. The District's drought stage,
+which the order's second test turned on and its first made moot. And no other
+district's site was searched for an order: this store holds the orders found,
+and a board's order between rulemakings has no feed.
 
 ## Drought exposure — how often it is dry here, not whether it is dry now
 

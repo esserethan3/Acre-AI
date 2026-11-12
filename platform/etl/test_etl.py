@@ -13545,18 +13545,35 @@ check(all(v not in _ijs for v in ("CITY OF FIXTURE", "FARMER", "ACME", "OP-0001"
 check(_ist["totals"]["permits"] == 3 and _ist["meta"]["rows_without_a_readable_volume"] == 1
       and abs(_ist["totals"]["permitted_af_per_year"] - 1360.5) < 1e-6,
       "  three permits with a readable volume are counted, the fourth is counted as unreadable, and the total is the sum")
-check(_ist["by_use"]["municipal"]["permits"] == 1 and _ist["by_use"]["irrigation"]["permitted_af_per_year"] == 80.0
-      and _ist["by_use"]["industrial"]["permits"] == 1 and _ist["uses_as_spelled_by_the_district"]["Mining"] == "industrial",
-      "  uses are folded to classes and the district's own spelling is kept beside the class")
-check(_ist["by_county"]["Comal"]["permits"] == 2 and _ist["by_status"]["Expired"] == 1
+def _inums(d):
+    """Every number in a store, wherever it sits."""
+    if isinstance(d, (dict, list)):
+        return set().union(*[_inums(v) for v in (d.values() if isinstance(d, dict) else d)]) if d else set()
+    return {float(d)} if isinstance(d, (int, float)) and not isinstance(d, bool) else set()
+check(_ist["by_use"]["municipal"] == {"rows": 1, "permits": 1} and _ist["by_use"]["irrigation"] == {"rows": 1, "permits": 1}
+      and _ist["by_use"]["industrial"] == {"rows": 2, "permits": 1} and _ist["uses_as_spelled_by_the_district"]["Mining"] == "industrial"
+      and _ist["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 1360.5},
+      "  uses are folded to classes and the district's own spelling is kept beside the class; a class of one permit states "
+      "no sum, and the three are stated once, together")
+check(_ist["by_county"]["Comal"] == {"rows": 2, "permits": 2} and _ist["by_status"]["Expired"] == {"rows": 1, "permits": 1}
+      and _ist["by_status"]["Pending"] == {"rows": 1, "permits": 0}
       and _ist["size_distribution_af"]["1000-5000"] == 1 and _ist["size_distribution_af"]["50-100"] == 1 and _ist["size_distribution_af"]["10-50"] == 1,
-      "  county, status and size bins are counted")
-check(_ist["totals"]["largest_permit_share"] == round(1250 / 1360.5, 4) and "single volume would name its holder" in _ist["totals"]["largest_permit_share_note"],
-      "  the largest permit is a share, never a volume, and the store says why")
+      "  county, status and size bins are counted, a row without a volume as a row and not as a permit")
+check("largest_permit_share" not in _ijs and "median_permit_af" not in _ijs and _ist["totals"]["median_permit_bin_af"] == "50-100"
+      and "one permit's volume" in _ist["totals"]["no_share_of_the_largest"] and not ({1250.0, 80.0, 30.5} & _inums(_ist)),
+      "  no permit's own volume is among the store's figures: the median is a size bin, and the largest permit has no share")
 check("what was PUMPED" in _ist["meta"]["what_is_not_here"], "  and the store says it holds nothing about actual production")
-_gal = _idp.build("Fixture GCD", _ihdr, [dict(_irows[0], **{"Permitted Amount (AF/yr)": "325,851,000"})], "2026-10-01", None, "r.csv", "0" * 64, "gal")
-check(abs(_gal["totals"]["permitted_af_per_year"] - 1000.0) < 1e-3 and _gal["meta"]["unit_as_received"] == "gal",
-      "  a register stated in gallons is converted to acre-feet and the unit as received is recorded")
+_ghdr = ["Permitted Gallons per Year" if _h == "Permitted Amount (AF/yr)" else _h for _h in _ihdr]
+_gal = _idp.build("Fixture GCD", _ghdr, [dict(zip(_ghdr, list(_r.values())[:6] + ["325,851,000", "Active"])) for _r in _irows[:3]],
+                  "2026-10-01", None, "r.csv", "0" * 64)
+check(abs(_gal["totals"]["permitted_af_per_year"] - 3000.0) < 1e-3 and _gal["meta"]["unit_as_received"] == "gal"
+      and _gal["meta"]["unit_from"] == "the volume column's header",
+      "  a register stated in gallons is converted to acre-feet by the unit its header states, though 'gallons' holds 'lon'")
+try:
+    _idp.build("Fixture GCD", _ihdr, _irows, "2026-10-01", None, "r.csv", "0" * 64, "gal")
+    check(False, "a unit the header contradicts is refused")
+except SystemExit:
+    check(True, "  and a unit the header contradicts is refused rather than applied")
 try:
     _idp.build("Fixture GCD", ["Permittee", "Use"], [{"Permittee": "X", "Use": "Municipal"}], "2026-10-01", None, "r.csv", "0" * 64, "af")
     check(False, "a register with no volume column is refused")
@@ -20406,8 +20423,8 @@ check(_hm.get("exempt_gpd") == 50000 and "whichever is LESS" in _hm.get("exempt_
 
 # ---- Barton Springs: an aggregate ceiling that is already spent
 _bs = _ruls.get("Barton Springs/Edwards Aquifer Conservation District") or {}
-check(_bs.get("production_limit_afy_per_acre") is None and "16.0 cfs" in _bs.get("basis", ""),
-      "Barton Springs is capped in aggregate against the modelled available groundwater, not per acre")
+check("16.0 cfs" in _bs.get("aggregate_not_per_acre", "") and "Freshwater Edwards" in _bs.get("where_the_cap_does_not_reach", ""),
+      "Barton Springs' Freshwater Edwards zones are capped in aggregate against the modelled available groundwater, not per acre")
 # The district states 2.0 cfs as 471,778,000 gallons a year. Recompute rather
 # than repeat it: a cfs figure carried across as acre-feet would be nonsense.
 _gal = 2.0 * 86400 * 365 * 7.4805
@@ -22809,8 +22826,12 @@ check("investment policy" in _fdm["label_matching"] and "civil penalty schedule"
 # wording, but only one of them is a label, and the record must not confuse them.
 check(all(_d.get("matched_in") in ("link text", "file name in the URL") for _d in _alldocs),
       "every document says whether its naming words sit in the link text or only in the URL")
+# 2026-11-11: held to the locator's own words, where it had been held to "fee" or "rate" anywhere in the label. A link
+# reading "District Fees Schedule" or "SUWCD FEES" has the letters and not the pattern's words, which are in the file
+# name behind it, and the record says file name.
+import fetch_district_fee_docs as _ffd_lab                         # noqa: E402
 for _d in _alldocs:
-    _inlab = _re.search(r"fee|rate", _d.get("label") or "", _re.I) is not None
+    _inlab = _ffd_lab.FEE_DOC.search(_d.get("label") or "") is not None
     check((_d["matched_in"] == "link text") == _inlab,
           "  and that claim matches the label actually captured")
 _byurl = [_d for _d in _alldocs if _d["matched_in"] == "file name in the URL"]
@@ -22827,8 +22848,12 @@ check("'Proposed' in a label is flagged and is not an adopted fee" in _flim2,
       "a proposal is told apart from an adopted fee")
 check("'Form' is flagged and is not a schedule of rates" in _flim2,
       "  and a form from a schedule of rates")
-check(_fdm["documents_labelled_form"] >= 1,
-      f"which the data bears out ({_fdm['documents_labelled_form']} form-labelled)")
+# 2026-11-11: the one form-labelled document is Brazoria County GCD's, whose site turned the crawler away at the second
+# look; it is kept under what was seen before, and counted there.
+_forms = sum(1 for _r in _fdd.values() for _d in (_r.get("documents") or []) + ((_r.get("previously") or {}).get("documents") or [])
+             if _d.get("name_says_form"))
+check(_forms >= 1 and _fdm["documents_labelled_form"] == sum(1 for _r in _fdd.values() for _d in (_r.get("documents") or []) if _d.get("name_says_form")),
+      f"which the data bears out ({_forms} form-labelled, {_fdm['documents_labelled_form']} of them among the documents linked now)")
 check("a year in a label is the label's year and not a verified effective date" in _flim2,
       "and a year in a label is not treated as an effective date")
 
@@ -22872,9 +22897,11 @@ for _rt in _fdm["unreachable_retried_once"]:
 check(not any(_r.get("finding") == "SITE_REFUSED" and _r.get("attempts")
               for _r in _fdd.values()),
       "a district that DECLINED to serve this crawler is never retried — only our own failed connections are")
+# 2026-11-11: the pages an earlier look found a document on are read first and outside the budget, three at most.
 check(all((r.get("pages_followed") or 0) <= _fdm["page_budget_per_site"]
+          + min(_ffd_lab.FIRST_PAGES, sum(1 for p in r.get("pages") or [] if p.get("role") == "where a document was found before"))
           for r in _fdd.values() if r.get("pages_followed")),
-      "and no district was crawled past the budget")
+      "and no district was crawled past the budget, the pages a document was found on before apart")
 # A REACHED_NO_FEE_DOCUMENT is evidence, not proof.
 check("not proof that nothing is published" in " ".join(
       [_fdm["finding_meanings"]["REACHED_NO_FEE_DOCUMENT"]] + _fdm["limitations"]),
@@ -25439,15 +25466,16 @@ if os.path.exists(_dop):
 
 # THE CLAUSE.
 _dc = _do.clause("Barton Springs/Edwards Aquifer Conservation District")
-check("board order 091026-01" in _dc and "DELAYS" in _dc,
-      "the clause names the order and says the acceptance is delayed")
-check("TEMPORARY BOARD ORDER, not a rule" in _dc,
-      "  and marks it a temporary order rather than a rule")
-check("changes none of authorized production, reported pumping or modelled planning volumes" in _dc,
-      "  and keeps the three quantities apart from the question it does answer")
-check("not a live check" in _dc and "2026-09-18" in _dc,
-      "  and states the status is as read on a date, not a live check")
-check("2026-12-11" in _dc, "  and gives the outside date a reader can check against a calendar")
+check("board order 091026-01" in _dc and "ENDED on 2026-10-16" in _dc and "DELAYS" not in _dc and "IN FORCE" not in _dc,
+      "the clause names the order and says it has ended, and on what day")
+check("TEMPORARY BOARD ORDER, not a rule" in _dc and "binds no applicant now" in _dc,
+      "  and marks it a temporary order rather than a rule, one that binds no applicant now")
+check("While it ran the District did not accept or process: " in _dc and "a new Production Permit" in _dc,
+      "  and says in the past tense what it kept the District from accepting")
+check("Its ending was read on 2026-11-11" in _dc and "Resolution-101626" in _dc,
+      "  and dates the ending by the day it was read, from the resolution that ended it")
+check("10,000 gallons per acre a year" in _dc and "2026-12-11" not in _dc,
+      "  and says what is in force in its place, the outside date no longer being what a reader needs")
 check(_do.clause("Hays Trinity Groundwater Conservation District") == ""
       and _do.clause(None) == "" and _do.clause("Barton Springs") == "",
       "  a district with no recorded order renders nothing, and a partial name never matches")
@@ -26181,11 +26209,15 @@ import districtfees as _dfe                                              # noqa:
 
 _fs = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))
 _fsd = _fs["districts"]
-check(_fs["meta"]["documents_read"] == 41 and len(_fsd) == 25,
-      f"41 published fee documents across 25 districts were read "
+# 2026-11-11: 42 since Barton Springs/EACD's schedule for fiscal year 2027 was read beside its FY25 schedule, then 46
+# across 26 districts since the locator looked at every district again: four more documents, Saratoga UWCD's the first
+# of its district.
+check(_fs["meta"]["documents_read"] == 46 and len(_fsd) == 26,
+      f"46 published fee documents across 26 districts were read "
       f"({_fs['meta']['documents_read']}, {len(_fsd)})")
 _states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
-check(len(_states) == 11, f"  11 districts' schedules state a rate priced by volume ({len(_states)})")
+# 2026-11-11: 12 since Blanco-Pedernales GCD's schedule for fiscal year 2027 states one, where its FY26 schedule stated none.
+check(len(_states) == 12, f"  12 districts' schedules state a rate priced by volume ({len(_states)})")
 _all = [x for v in _fsd.values() for d in v["documents"] for x in (d.get("rates") or [])]
 check(_all and all("is_a_ceiling" in x and "is_a_penalty" in x for x in _all),
       f"  every figure read carries both marks ({len(_all)} figures)")
@@ -26212,8 +26244,8 @@ check(_rfd._SPLIT_CENTS.sub(r"\1.\2", "$5. 20 wells were drilled") == "$5. 20 we
 
 # What reaches a reader.
 _bs = _dfe.clause("BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT")
-check("$0.17" in _bs and "September 1, 2024" in _bs,
-      "  the clause names the rates and the effective date the schedule states")
+check("$0.17" in _bs and "September 1, 2026" in _bs and "September 1, 2024" not in _bs,
+      "  the clause names the rates and the effective date the newest schedule states")
 check("not converted between units" in _bs and "is not a bill" in _bs,
       "  and says the figures are as printed and that a rate is not a bill")
 _med = _dfe.clause("Medina County Groundwater Conservation District")
@@ -26235,8 +26267,9 @@ _pub = sum(1 for v in _cov.values() if v.get("district_fee_schedule_published"))
 _rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
 # 2026-11-10: 40 and 19 since a district's counties are gcd_counties.json's verdict (0.5% of its area or 5 km2), where
 # the schedule store's copies had carried the directory's tenth-of-a-square-mile floor (85 and 41).
-check(_pub == 40 and _rate == 19,
-      f"  40 counties under a district publishing a schedule, 19 where it states a rate ({_pub}, {_rate})")
+# 2026-11-11: 41 and 20 since the locator's second look: Lampasas under Saratoga UWCD, and Blanco with a rate.
+check(_pub == 41 and _rate == 20,
+      f"  41 counties under a district publishing a schedule, 20 where it states a rate ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
 # What a downloaded file IS, is decided by its own magic bytes.
@@ -36850,6 +36883,1293 @@ check(_n275 == {"GET": ("ConnectionError", 4), "POST": ("ConnectionError", 4)} a
       f"  the report viewer's session tries a refused connection four times in all, a GET and a POST alike ({_n275}), "
       "and retries nothing else: no status, and no request already sent; its certificate bundle is as it was")
 del _src275, _sh275, _bd275, _br275, _bg275
+release_stores()
+# ---------------------------------------------------------------- the register importer under a floor of three (2026-11-11)
+print("\nimport_district_permit_register: no figure gives one permit back, and the sheet is read as it comes")
+import csv as _csv274                                                        # noqa: E402
+import importlib as _il274                                                   # noqa: E402
+
+_ip274 = _il274.import_module("import_district_permit_register")
+
+
+def _nums274(d):
+    """Every number in a store, wherever it sits."""
+    if isinstance(d, dict):
+        return set().union(*[_nums274(v) for v in d.values()]) if d else set()
+    if isinstance(d, list):
+        return set().union(*[_nums274(v) for v in d]) if d else set()
+    return {float(d)} if isinstance(d, (int, float)) and not isinstance(d, bool) else set()
+
+
+def _sums274(d, path=""):
+    """(where, the group) for every group of a store that states a sum."""
+    out = []
+    if isinstance(d, dict):
+        if d.get("permitted_af_per_year") is not None and "permits" in d:
+            out.append((path, d))
+        for k, v in d.items():
+            out += _sums274(v, f"{path}/{k}")
+    return out
+
+
+def _reg274(rows, header=None, **kw):
+    header = header or ["Permittee", "Permit No.", "Use", "County", "Aquifer", "Permitted Amount (AF/yr)", "Status"]
+    return _ip274.build("Fixture GCD", header, [dict(zip(header, r)) for r in rows], "2026-11-11", "PIR-X", "r.csv", "0" * 64, **kw)
+
+
+def _refused274(fn):
+    try:
+        fn()
+    except SystemExit as e:
+        return str(e)
+    return None
+
+
+# nine permits: four irrigation, three municipal, one mining and one frac supply; one use and one aquifer carry a name
+_r274 = [["A FARM", "P-1", "Irrigation", "Comal", "Trinity", "110", "Active"],
+         ["B FARM", "P-2", "Irrigation", "Comal", "Trinity", "220", "Active"],
+         ["C FARM", "P-3", "Irrigation", "Comal", "Trinity", "330", "Active"],
+         ["J. FARMER", "P-4", "J. FARMER irrigation", "Comal", "Acme Ranch well 2", "440", "Active"],
+         ["CITY ONE", "P-5", "Municipal", "Comal", "Trinity", "1,000", "Active"],
+         ["CITY TWO", "P-6", "Municipal", "Comal", "Trinity", "2,000", "Active"],
+         ["CITY THREE", "P-7", "Municipal", "HAYS COUNTY", "Trinity", "3,000", "Active"],
+         ["ACME QUARRY", "P-8", "Mining", "Hays", "Edwards", "50", "Active"],
+         ["RIG CO", "P-9", "Frac Supply", "Hays", "Edwards", "25", "Active"]]
+_s274 = _reg274(_r274)
+_j274 = json.dumps(_s274)
+_t274 = _s274["totals"]
+check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-2"
+      and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
+      "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
+check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
+      and not ({110.0, 220.0, 330.0, 440.0, 1000.0, 2000.0, 3000.0, 50.0, 25.0} & _nums274(_s274)),
+      "  with no median volume, no largest permit's share, and no permit's own volume among its numbers")
+check(_s274["by_use"] == {"industrial": {"rows": 1, "permits": 1}, "irrigation": {"rows": 4, "permits": 4, "permitted_af_per_year": 1100.0},
+                          "municipal": {"rows": 3, "permits": 3}, "oil_and_gas": {"rows": 1, "permits": 1}}
+      and _s274["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 6075.0},
+      "  a class of one permit states no sum; two such classes hold two permits between them, so the smallest stated "
+      "class, municipal with three, states none either, and the three are stated once, together")
+check(_s274["by_county"] == {"Comal": {"rows": 6, "permits": 6, "permitted_af_per_year": 4100.0},
+                             "Hays": {"rows": 3, "permits": 3, "permitted_af_per_year": 3075.0}}
+      and "by_county" not in _s274["sums_not_stated_apart"],
+      "  two counties of three permits or more each state their sums, and HAYS COUNTY is Hays")
+check(_s274["by_aquifer"] == {"(not spelled here)": {"rows": 1, "permits": 1}, "Edwards": {"rows": 2, "permits": 2},
+                              "Trinity": {"rows": 6, "permits": 6, "permitted_af_per_year": 6660.0}}
+      and _s274["sums_not_stated_apart"]["by_aquifer"] == {"groups": 2, "permits": 3, "permitted_af_per_year": 515.0},
+      "  two small aquifer groups hold three permits between them, so the large one keeps its sum and theirs is stated together")
+check(all(g["permits"] >= 3 for _, g in _sums274(_s274)) and len(_sums274(_s274)) == 8,
+      f"  every sum the store states is over three permits or more ({sorted(p for p, _ in _sums274(_s274))})")
+check(_s274["uses_as_spelled_by_the_district"] == {"Frac Supply": "oil_and_gas", "Irrigation": "irrigation", "Mining": "industrial",
+                                                   "Municipal": "municipal"}
+      and _s274["meta"]["labels_not_spelled"] == {"use": {"labels": 1, "rows": 1}, "aquifer": {"labels": 1, "rows": 1}}
+      and not any(w in _j274 for w in ("FARMER", "Acme", "ACME", "Ranch", "CITY", "RIG CO", "P-4")),
+      "  a use or an aquifer with a name written into it is counted and not kept, the use still folded to its class; "
+      "and a use that names frac supply is its own class, apart from the rest of industry")
+check(_ip274.label("use", "Public Water Supply") == "Public Water Supply" and _ip274.label("use", "City of Fixture") == "(not spelled here)"
+      and _ip274.label("status", "Confidental") == "Confidental" and _ip274.label("status", "see file 12") == "(not spelled here)"
+      and _ip274.label("aquifer", "Edwards-Trinity Plateau") == "Edwards-Trinity Plateau" and _ip274.label("aquifer", "") == "unstated"
+      and _ip274.label("county", "DE WITT") == "DeWitt" and _ip274.label("county", "Atlantis") == "(not spelled here)"
+      and _ip274.label("use", "Zone 2 irrigation") == "(not spelled here)",
+      "  a label is kept as spelled only when every word of it is a class word for its field and it holds no digit; a county, one of the 254")
+
+# two permits: no sum at all
+_two274 = _reg274(_r274[:2])
+check(_two274["totals"]["permits"] == 2 and _two274["totals"]["permitted_af_per_year"] is None
+      and _two274["totals"]["why_no_sum"] == "fewer than three permits carry a volume" and not _sums274(_two274)
+      and not ({110.0, 220.0, 330.0} & _nums274(_two274)) and _two274["size_distribution_af"]["100-500"] == 2,
+      "a register of two permits states no sum anywhere, only its counts and size bins")
+
+# the columns: what is dropped, what is the volume, and in what unit
+_c274, _d274 = _ip274.map_columns(["Permit #", "Holder", "Gallons per Year", "Allocation (AF)", "Pump Capacity", "State",
+                                   "TCEQ Public Water Supply ID", "County Name", "Long", "Additional Information"])
+check(_d274 == ["Permit #", "Holder", "State", "TCEQ Public Water Supply ID", "Long"]
+      and _c274 == {"volume": "Allocation (AF)", "county": "County Name"},
+      f"a permit number written with a sign is dropped by name, as a state, an id and a longitude are; gallons, an allocation "
+      f"and a capacity are not, though they hold 'lon', 'location' and 'city'; and 'information' is no formation ({_c274})")
+check({h: _ip274.unit_of(h) for h in ("Permitted Amount (AF/yr)", "Amount  Approved Ac/Ft", "gallons", "Gal./1000",
+                                      "Million Gallons", "Approved GPM's", "Acres")}
+      == {"Permitted Amount (AF/yr)": "af", "Amount  Approved Ac/Ft": "af", "gallons": "gal", "Gal./1000": "kgal",
+          "Million Gallons": "mg", "Approved GPM's": "rate", "Acres": None},
+      "  a column's header states its unit: acre-feet, gallons, thousands of gallons, million gallons, or a rate")
+check([_ip274._num(v) for v in ("1,250", "30.5 af", "6/24/1993", "OP-0001", True, "", 12, "2-3", None)]
+      == [1250.0, 30.5, None, None, None, None, 12.0, None, None],
+      "  a volume is a number alone, a unit after it allowed: a date, a permit number and a range are not volumes")
+_u274 = _ip274.map_columns(["Holder", "Amount used (Metered)", "Amount  Approved Ac/Ft", "Approved GPM's"])[0]
+check(_u274 == {"used": "Amount used (Metered)", "volume": "Amount  Approved Ac/Ft"}
+      and "no permitted-volume column" in (_refused274(lambda: _reg274([["X", "5"]], ["Holder", "Amount used (Metered)"])) or ""),
+      "  a column of amounts used is never the permitted volume, nor is a rate; a sheet with a used column alone is refused")
+_g274 = ["Permittee", "Use", "Permitted Gallons per Year"]
+_gs274 = _reg274([["A", "Municipal", "325,851,000"], ["B", "Municipal", "325,851,000"], ["C", "Municipal", "325,851,000"]], _g274)
+check(_gs274["totals"]["permitted_af_per_year"] == 3000.0 and _gs274["meta"]["unit_as_received"] == "gal"
+      and _gs274["meta"]["unit_from"] == "the volume column's header" and _gs274["by_county"] is None and _gs274["by_aquifer"] is None,
+      "  a register in gallons is converted by its header's own unit, and a dimension the sheet has no column for is absent")
+check("states af and --unit says gal" in (_refused274(lambda: _reg274(_r274, unit="gal")) or "")
+      and "states no unit" in (_refused274(lambda: _reg274([["A", "1"]], ["Holder", "Volume"])) or "")
+      and _reg274([["A", "1"], ["B", "2"], ["C", "3"]], ["Holder", "Volume"], unit="af")["meta"]["unit_from"] == "--unit",
+      "  a --unit the header contradicts is refused, and a header that states no unit needs one")
+
+# the sheet's own total, by its formula: a title above the header, an empty row, and what the total adds
+_fh274 = ["name", "permit nos.", "gallons", "ac ft", "expires"]
+_fr274 = [["A", "1", 32585100, 100.0, "10/19/2030"], ["B", "2", 65170200, 200.0, "10/19/2030"], ["C", "3", 97755300, 300.0, "1/5/2031"],
+          ["D", "4", 130340400, 400.0, "1/5/2031"], ["E", "5", 162925500, 500.0, "1/5/2031"], [None, None, None, 0, None],
+          [None, None, 488776500, 1500.0, None]]
+_fsheet274 = {"row_numbers": [4, 5, 6, 7, 8, 9, 11], "formulas": {4: "=SUM(Table1[[#This Row],[gallons]]/325851)", 11: "=SUM(D4:D9)"},
+              "volume_letter": "D", "header_row": 3, "rows_above_the_header": 1}
+_f274 = _reg274(_fr274, _fh274, sheet=_fsheet274)
+check(_f274["meta"]["columns_read"] == {"volume": "ac ft", "term_end": "expires"} and _f274["meta"]["columns_dropped_by_name"] == ["name", "permit nos."]
+      and _f274["meta"]["second_volume_column"] == {"column": "gallons", "unit": "gal", "agrees_on": "5 of 5 permits with both"}
+      and _f274["meta"]["header_row"] == 3 and _f274["meta"]["rows_above_the_header"] == 1,
+      "a sheet with gallons and acre-feet side by side is read in acre-feet, and the gallons are held to it row by row")
+check(_f274["totals"]["rows"] == 5 and _f274["totals"]["permits"] == 5 and _f274["totals"]["permitted_af_per_year"] == 1500.0
+      and _f274["meta"]["rows_left_out_as_empty"] == 1 and _f274["meta"]["total_rows_kept_apart"] == 1
+      and _f274["sheet_total"] == {"adds": "5 of 5 permits with a volume", "told_by": "the cell's own formula", "other_total_rows_left": 0,
+                                   "carried": True, "permitted_af_per_year": 1500.0},
+      "  its own total, a cell that adds the rows above it, is kept apart from the permits with how many it adds; a row "
+      "with nothing but a computed zero is not a row; and a cell computed from its own row is a permit's")
+check(_f274["by_year_the_permit_ends"] == {"2030": {"rows": 2, "permits": 2}, "2031": {"rows": 3, "permits": 3}}
+      and _f274["sums_not_stated_apart"]["by_year_the_permit_ends"] == {"groups": 2, "permits": 5, "permitted_af_per_year": 1500.0},
+      "  the permits are counted by the year they end, under the same floor")
+_fp274 = _reg274(_fr274, _fh274, sheet=dict(_fsheet274, formulas={11: "=SUM(D4:D6)"}))
+check(_fp274["sheet_total"]["adds"] == "3 of 5 permits with a volume" and _fp274["sheet_total"]["carried"]
+      and "only_total_carried" in _fp274["sheet_total"] and _fp274["totals"]["permitted_af_per_year"] is None
+      and _fp274["totals"]["why_no_sum"] == "the sheet's own total leaves out one or two permits" and not _sums274(_fp274),
+      "  where its total leaves out two permits, only it is carried and no sum of our own: the difference would be theirs")
+_f8274 = _fr274[:5] + [["F", "6", None, 600.0, "1/5/2032"], ["G", "7", None, 700.0, "1/5/2032"], ["H", "8", None, 800.0, "1/5/2032"],
+                       [None, None, None, 1500.0, None]]
+_f8s274 = _reg274(_f8274, _fh274, sheet={"row_numbers": [4, 5, 6, 7, 8, 9, 10, 11, 13], "formulas": {13: "=SUM(D4:D8)"}, "volume_letter": "D"})
+check(_f8s274["sheet_total"]["adds"] == "5 of 8 permits with a volume" and _f8s274["sheet_total"]["permitted_af_per_year"] == 1500.0
+      and "only_total_carried" not in _f8s274["sheet_total"] and _f8s274["totals"]["permitted_af_per_year"] == 3600.0,
+      "  where it leaves out three, a SUM typed over a range that stops short, both are carried and the store says how many it adds")
+
+# a sheet with no formulas: the last row with a volume and nothing that names a permit
+_n274 = [["A", "1", None, 100.0, None], ["B", "2", None, 200.0, None], ["C", "3", None, 300.0, None], [None, None, None, 600.0, None]]
+_ns274 = _reg274(_n274, _fh274)
+check(_ns274["totals"]["permits"] == 3 and _ns274["totals"]["permitted_af_per_year"] == 600.0
+      and _ns274["sheet_total"]["adds"] == "3 of 3 permits with a volume"
+      and _ns274["sheet_total"]["told_by"] == "the sum of every permit's volume, which it equals",
+      "without formulas, the last row with a volume and nothing that names a permit is the sheet's total, told by what it equals")
+_nd274 = _reg274(_n274[:3] + [[None, None, None, 450.0, None]], _fh274)
+check(_nd274["totals"]["permits"] == 3 and _nd274["sheet_total"]["carried"] is False and _nd274["sheet_total"]["adds"] is None
+      and "permitted_af_per_year" not in _nd274["sheet_total"] and 450.0 not in _nums274(_nd274),
+      "  and where it is not the sum of every permit, what it leaves out cannot be told, so it is not carried")
+_nw274 = _reg274(_n274[:3] + [["TOTAL", None, None, 600.0, None]], _fh274)
+_nn274 = _reg274([["A", "1", "Irrigation", "300"], ["B", "2", "Irrigation", "200"], ["C", "3", "Irrigation", "100"]],
+                 ["Holder", "Permit No.", "Use", "Permitted AF"])
+_nt274 = _reg274([["A", "Total depth 300", "110"], ["B", "", "220"], ["C", "", "330"]], ["Holder", "Notes", "Permitted AF"])
+check(_nw274["totals"]["permits"] == 3 and _nw274["meta"]["total_rows_kept_apart"] == 1
+      and _nn274["totals"]["permits"] == 3 and _nn274["sheet_total"] is None
+      and _nt274["totals"]["permits"] == 3 and _nt274["sheet_total"] is None,
+      "  a row whose holder cell says only TOTAL is the sheet's total; a last permit smaller than one above it is a permit; "
+      "and a note that begins with 'total' beside a holder is a permit's")
+check("running sums" in (_refused274(lambda: _reg274(
+    [[f"H{i}", str(i), None, float(i), None] for i in range(1, 9)], _fh274,
+    sheet={"row_numbers": list(range(2, 10)), "formulas": {r: f"=SUM(D$1:D{r - 1})+C{r}" for r in range(4, 10)}, "volume_letter": "D"})) or ""),
+    "  a volume column of running sums is refused, not read as permits")
+
+# a used column beside the permitted one
+_uh274 = ["Permit #", "Amount  Approved Ac/Ft", "Amount used (Metered)", "Well Status"]
+_ur274 = [["1", 100, 10, None], ["2", 200, 20, None], ["3", 300, 30, "Void"], ["4", 400, None, None], ["5", 500, None, None],
+          ["6", 600, None, None], ["7", 0, 5, "Test Well"]]
+_us274 = _reg274(_ur274, _uh274)
+check(_us274["reported"]["rows_with_an_amount"] == 4 and _us274["reported"]["sum_as_written"] == 65.0
+      and _us274["reported"]["unit"] == "not stated by the column's header" and "reported_af" not in _us274["reported"]
+      and _us274["reported"]["permits_with_both"] == 3 and _us274["reported"]["permitted_af_per_year_over_the_same_permits"] == 600.0
+      and _us274["totals"]["permitted_af_per_year"] == 2100.0 and _us274["meta"]["rows_with_a_zero_volume"] == 1
+      and _us274["by_status"]["Void"] == {"rows": 1, "permits": 1} and _us274["by_status"]["Test Well"] == {"rows": 1, "permits": 0},
+      "a column of metered use is summed apart, as written where its header states no unit, beside the permitted volume of the same permits")
+_us2274 = _reg274(_ur274[:2] + [r[:2] + [None] + r[3:] for r in _ur274[2:]], _uh274)
+check(_us2274["reported"]["rows_with_an_amount"] == 2 and "sum_as_written" not in _us2274["reported"],
+      "  and two amounts used state no sum")
+
+# read_table: a CSV with a title above its header, and a workbook whose formulas hold no value
+with tempfile.TemporaryDirectory() as _td274:
+    _p274 = os.path.join(_td274, "register.csv")
+    with open(_p274, "w", encoding="utf-8", newline="") as _fh274:
+        _w274 = _csv274.writer(_fh274)
+        _w274.writerows([["Operating Permits Issued"], [], ["name", "permit nos.", " Permitted Annual Water Production (AF) ", "Well Use"],
+                         ["A", "1", "100", "Irrigation"], [], ["B", "2", "200", "Irrigation"], ["C", "3", "300", "Irrigation"]])
+    _tb274 = _ip274.read_table(_p274)
+    _ts274 = _ip274.build("Fixture GCD", _tb274["header"], _tb274["rows"], "2026-11-11", None, _p274, "0" * 64, sheet=_tb274)
+    check(_tb274["header_row"] == 3 and _tb274["rows_above_the_header"] == 1 and _tb274["row_numbers"] == [4, 6, 7]
+          and _ts274["meta"]["columns_read"] == {"volume": "Permitted Annual Water Production (AF)", "use": "Well Use"}
+          and _ts274["totals"]["permitted_af_per_year"] == 600.0 and _ts274["by_use"]["irrigation"]["permitted_af_per_year"] == 600.0,
+          "a header below a title is found as the first row with a permitted-volume column, its spaces folded, and blank rows are left out")
+    _hr274 = _refused274(lambda: _ip274.read_table(_p274, header_row=9))
+    _no274 = os.path.join(_td274, "none.csv")
+    with open(_no274, "w", encoding="utf-8", newline="") as _fh274:
+        _csv274.writer(_fh274).writerows([["a list"], ["x", "y"]])
+    check("the sheet has 7 rows" in (_hr274 or "") and "no row among the first 25" in (_refused274(lambda: _ip274.read_table(_no274)) or ""),
+          "  a --header-row past the sheet's end is refused, and so is a sheet with no volume column in its first rows")
+    import openpyxl as _ox274                                                # noqa: E402
+    _wb274 = _ox274.Workbook()
+    _ws274 = _wb274.active
+    for _row274 in (["name", "gallons", "ac ft"], ["A", 325851, "=B2/325851"], ["B", 651702, "=B3/325851"], [None, None, "=SUM(C2:C3)"]):
+        _ws274.append(_row274)
+    _x274 = os.path.join(_td274, "unsaved.xlsx")
+    _wb274.save(_x274)
+    check("formulas with no stored value" in (_refused274(lambda: _ip274.read_table(_x274)) or ""),
+          "  a workbook whose volume cells are formulas with no stored value is refused, not read as empty")
+
+# the three registers as imported (the workbooks stay in the git-ignored replies folder; the stores are what is held)
+_dir274 = os.path.join(_REPO, "data", "water", "district_permit_registers")
+_st274 = {}
+for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_and_trinity_valleys_groundwater_conservation_district",
+               "menard_county_underground_water_district"):
+    with open(os.path.join(_dir274, _n274x + ".json"), encoding="utf-8") as _fh274:
+        _st274[_n274x.split("_")[0]] = json.load(_fh274)
+_keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
+            "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-2"
+          and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
+          and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
+      "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
+for _k274, _s274x in _st274.items():
+    for _dim274 in ("by_use", "by_county", "by_aquifer", "by_status", "by_year_the_permit_ends"):
+        _g274x = _s274x[_dim274]
+        if _g274x is None:
+            continue
+        _apart274 = _s274x["sums_not_stated_apart"].get(_dim274) or {}
+        _stated274 = sum(g.get("permitted_af_per_year", 0.0) for g in _g274x.values()) + (_apart274.get("permitted_af_per_year") or 0.0)
+        _unstated274 = [k for k, g in _g274x.items() if g["permits"] and "permitted_af_per_year" not in g]
+        check(sum(g["permits"] for g in _g274x.values()) == _s274x["totals"]["permits"]
+              and abs(_stated274 - _s274x["totals"]["permitted_af_per_year"]) < 0.01
+              and (len(_unstated274) == _apart274.get("groups", 0)) and _apart274.get("permits", 3) >= 3,
+              f"  {_k274}, {_dim274}: the groups' permits are the register's, and the stated sums with what is not stated apart are its total")
+_me274, _ne274, _sp274 = _st274["menard"], _st274["neches"], _st274["san"]
+check(_me274["totals"]["rows"] == 43 and _me274["totals"]["permits"] == 7 and _me274["totals"]["permitted_af_per_year"] == 1292.0
+      and _me274["by_use"]["irrigation"] == {"rows": 34, "permits": 4, "permitted_af_per_year": 940.0}
+      and _me274["sums_not_stated_apart"]["by_use"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 352.0}
+      and _me274["sums_not_stated_apart"]["by_aquifer"] == {"groups": 3, "permits": 3, "permitted_af_per_year": 352.0}
+      and _me274["by_county"] == {"Menard": {"rows": 43, "permits": 7, "permitted_af_per_year": 1292.0}} and _me274["sheet_total"] is None,
+      "  Menard County UWD's list: 43 wells, 7 with a permitted volume, 1,292 acre-feet a year; the four sums that were one "
+      "well's own are not stated, and the three wells of each kind are stated once, together")
+check(_ne274["meta"]["header_row"] == 3 and _ne274["totals"]["rows"] == 610 and _ne274["totals"]["permits"] == 604
+      and _ne274["meta"]["rows_with_a_zero_volume"] == 6 and _ne274["meta"]["rows_left_out_as_empty"] == 1
+      and _ne274["totals"]["permitted_af_per_year"] == 73466.001 and _ne274["sheet_total"]["permitted_af_per_year"] == 73466.001
+      and _ne274["sheet_total"]["adds"] == "604 of 604 permits with a volume"
+      and _ne274["meta"]["second_volume_column"]["agrees_on"] == "604 of 604 permits with both"
+      and _ne274["by_year_the_permit_ends"]["2030"] == {"rows": 324, "permits": 323, "permitted_af_per_year": 47145.582}
+      and _ne274["by_use"] is None,
+      "  Neches and Trinity Valleys GCD's register: its header at row 3, 610 permits of which 604 carry a volume, 73,466 "
+      "acre-feet a year, the sheet's own total the same, and its gallons agreeing on every permit")
+check(_sp274["totals"]["rows"] == 70 and _sp274["totals"]["permits"] == 54 and _sp274["totals"]["permitted_af_per_year"] == 58740.55
+      and _sp274["sheet_total"]["permitted_af_per_year"] == 48201.0 and _sp274["sheet_total"]["adds"] == "38 of 54 permits with a volume"
+      and _sp274["reported"]["rows_with_an_amount"] == 17 and _sp274["reported"]["sum_as_written"] == 2855.08
+      and _sp274["reported"]["permitted_af_per_year_over_the_same_permits"] == 11217.25
+      and _sp274["by_status"]["Void"] == {"rows": 6, "permits": 3}
+      and _sp274["sums_not_stated_apart"]["by_status"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 6027.5},
+      "  San Patricio County GCD's register: 70 permits of which 54 carry a volume, 58,741 acre-feet a year where the sheet's "
+      "own total, a sum over its first 44 rows, says 48,201; and the metered use of 17 permits beside what they are allowed")
+for _s274x in _st274.values():
+    for _f274x, _dim274 in (("county", "by_county"), ("aquifer", "by_aquifer"), ("status", "by_status")):
+        check(all(_ip274.label(_f274x, k) == k or k in ("unstated", "(not spelled here)") for k in (_s274x[_dim274] or {})),
+              f"  {_s274x['meta']['district']}: every {_f274x} it names reads as a class")
+del _st274, _me274, _ne274, _sp274, _s274, _j274, _f274, _fp274, _f8s274, _ns274, _nd274, _nw274, _nn274, _nt274, _us274, _us2274, _gs274
+release_stores()
+# ---------------------------------------------------------------- a board order that has ended, and the rules that replaced it (2026-11-11)
+print("\ndistrict board orders: an order that has ended says so, and Barton Springs/EACD's rules as amended on 2026-10-16")
+import districtorders as _do276                                              # noqa: E402
+import readiness as _rd276                                                   # noqa: E402
+import yaml as _y276                                                         # noqa: E402
+
+# the reader, on made-up orders: one in force, one that has ended
+_real276 = _do276._load
+_if276 = {"district": "Fixture GCD", "order_no": "F-1", "adopted": "2026-01-05", "effective": "2026-01-05",
+          "notice_published": "2026-01-06", "what_it_does": "The Board DELAYS acceptance of covered applications.",
+          "covered_applications": ["a new Production Permit"], "is_a_new_rule_basis": "the order says it adopts no rule",
+          "terminates_automatically_on_the_earliest_of": ["the effective date of the amendments", "2026-06-30"],
+          "status_read_on": "2026-01-07", "outside_date": "2026-06-30", "source_document_url": "https://example.org/order.pdf"}
+_en276 = dict(_if276, order_no="F-2", ended="2026-03-01", ended_by="its first test, the effective date of the amendments",
+              status_read_on="2026-03-09")
+try:
+    _do276._load = lambda: {"orders": [_if276]}
+    _c1276 = _do276.clause("Fixture GCD")
+    _do276._load = lambda: {"orders": [_en276]}
+    _c2276 = _do276.clause("Fixture GCD")
+    _do276._load = lambda: {"orders": [dict(_en276, what_is_in_force_now="The amended rules are in force.",
+                                            ended_document_url="https://example.org/resolution.pdf"), _if276]}
+    _c3276 = _do276.clause("Fixture GCD")
+finally:
+    _do276._load = _real276
+check("Status IN FORCE as read on 2026-01-07, which is not a live check" in _c1276 and "its outside date is 2026-06-30" in _c1276
+      and "It terminates automatically on the earliest of: the effective date of the amendments; 2026-06-30." in _c1276
+      and "The Board DELAYS acceptance" in _c1276 and "ENDED" not in _c1276,
+      "an order in force is said as in force as read, with its termination tests and its outside date")
+check(_c2276.startswith("**Fixture GCD board order F-2** (adopted 2026-01-05) ENDED on 2026-03-01: its first test, the effective "
+                        "date of the amendments. While it ran the District did not accept or process: a new Production Permit.")
+      and _c2276.endswith("It was a TEMPORARY BOARD ORDER, not a rule, and it binds no applicant now. Its ending was read on "
+                          "2026-03-09 (https://example.org/order.pdf)")
+      and not any(w in _c2276 for w in ("IN FORCE", "DELAYS", "2026-06-30", "terminates automatically")),
+      "an order that has ended is said in the past tense: the day and the test that ended it, what it kept from being "
+      "accepted, and the day the ending was read; its outside date and its tests are no longer said")
+check("The amended rules are in force. It was a TEMPORARY BOARD ORDER" in _c3276 and "(https://example.org/resolution.pdf) · **Fixture GCD board order F-1**" in _c3276
+      and "Status IN FORCE as read on 2026-01-07" in _c3276,
+      "  with what is in force in its place and the document that ended it where the entry gives them; an order still in "
+      "force beside it is said as before")
+
+# the store: Barton Springs/EACD's interim order, as re-read on 2026-11-11
+with open(os.path.join(_REPO, "data", "water", "district_orders.json"), encoding="utf-8") as _fh276:
+    _od276 = json.load(_fh276)
+_o276 = next(o for o in _od276["orders"] if o["order_no"] == "091026-01")
+check(_o276.get("ended") == "2026-10-16" and _o276["status_read_on"] == "2026-11-11" and _o276["status_as_read"].startswith("ENDED on 2026-10-16")
+      and _o276["adopted"] < _o276["ended"] < _o276["outside_date"] and _od276["meta"]["built"] == "2026-11-11"
+      and "ended" in _od276["meta"]["an_order_that_has_ended_says_so"],
+      "Barton Springs/EACD's interim order ended on 2026-10-16, before its outside date, as read on 2026-11-11")
+check(_o276["terminates_automatically_on_the_earliest_of"][0] == "the effective date of the Pending Amendments"
+      and "the effective date of the Pending Amendments" in _o276["ended_by"] and "Resolution No. 101626" in _o276["ended_by"]
+      and "take effect upon their adoption on October 16, 2026" in _o276["ended_by"],
+      "  by its own first test, met when the Board's Resolution No. 101626 put the amendments in force on their adoption")
+check(len(_o276["ended_document_sha256"]) == 64 and _o276["ended_document_sha256"] != _o276["document_sha256"]
+      and _o276["ended_document_is_a_scan"] is True and "tesseract" in _o276["how_the_ending_was_read"]
+      and "the same sha256" in _o276["how_the_ending_was_read"] and _o276["ended_document_url"].endswith("/Resolution-101626-1.pdf")
+      and _o276["ended_notice_published"] == "2026-10-19",
+      "  the resolution that ended it is named with its hash, a scan, and the record says how it was read and that the order was read again")
+check(_o276["what_the_pending_amendments_would_add"].startswith("ADOPTED on 2026-10-16") and "NOT YET ADOPTED" not in json.dumps(_o276),
+      "  and the amendments it waited for are no longer called pending")
+_cl276 = _do276.clause("Barton Springs/Edwards Aquifer CD")
+check("board order 091026-01** (adopted 2026-09-10) ENDED on 2026-10-16" in _cl276 and "IN FORCE" not in _cl276
+      and "is a Conditional Trinity Production Permit" in _cl276 and "(Rule 3-1.24.2(C))" in _cl276
+      and _cl276.endswith("Its ending was read on 2026-11-11 (https://bseacd.org/uploads/Resolution-101626-1.pdf)"),
+      "  its clause, under the parcel's short district name, says it has ended and what a new Trinity permit meets now")
+
+# the rules entry, re-read from the edition effective October 16, 2026
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh276:
+    _br276 = _y276.safe_load(_fh276)["districts"]["Barton Springs/Edwards Aquifer Conservation District"]
+check(_br276["status"] == "VERIFIED" and _br276["as_of"] == "2026-10-16" and _br276["read_on"] == "2026-11-11"
+      and "effective October 16, 2026" in _br276["source_title"] and _br276["source_url"].endswith("Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf")
+      and len(_br276["source_sha256"]) == 64 and "Resolution No. 101626" in _br276["amended_by"],
+      "Barton Springs/EACD's rules are the edition effective October 16, 2026, read on 2026-11-11 and named with its hash")
+check(_br276["production_limit_by_aquifer_afy_per_acre"] == {"Middle Trinity Management Zone": round(10000 / 325851, 5),
+                                                             "Lower Trinity Management Zone": round(10000 / 325851, 5),
+                                                             "Upper Trinity Management Zone": round(5000 / 325851, 5)}
+      and _br276["production_limit_afy_per_acre"] == round(10000 / 325851, 5) == 0.03069
+      and "10,000 gallons per acre a year" in _br276["limit_as_the_rule_states_it"] and "5,000" in _br276["limit_as_the_rule_states_it"]
+      and "is 10,000 gallons per acre per year per zone" in _br276["basis"] and "Rule 3-1.24.2(B)-(C)" in _br276["basis"],
+      "  the production allowable per acre of its Trinity zones, 10,000 and 5,000 gallons, is kept in acre-feet by the "
+      "arithmetic and stated in the rule's own gallons")
+check("no permittee acquires a vested right in the initial amount" in _br276["not_an_entitlement"]
+      and "after October 16, 2026" in _br276["applies_to"] and "Historical Trinity Production Permit" in _br276["applies_to"]
+      and "limited to domestic or livestock use" in _br276["upper_trinity_use"],
+      "  a ceiling on a new Trinity permit that the rule says may fall, not a grant; an earlier permit is outside it; and a "
+      "new Upper Trinity well is for domestic or livestock use")
+check(_br276["exempt_gpd"] == 10000 and "larger than 10 acres" in _br276["exempt_note"] and "25,000" in _br276["exempt_note"]
+      and _br276["min_tract_acres"] == 10 and "not a minimum for a permitted well" in _br276["min_tract_note"],
+      "  a new well is exempt at 10,000 gallons a day on a tract over 10 acres, below the 25,000 the entry had given")
+check(isinstance(_br276["moratorium"], str) and not _br276.get("moratorium_as_of") and "ended" in _br276["moratorium"]
+      and "Transport Permit" in _br276["export"] and "one hundred (100) feet" in _br276["spacing"]
+      and "125,000 gallons per year" in _br276["limited_production_permit"],
+      "  no halt is recorded, the interim order having ended; the transport permit, the Trinity spacing and the limited "
+      "production permit are quoted")
+
+# the water read of a tract in the District, and of one in a district whose entry names neither new field
+_w276 = _rd276.water_readiness({"parcel.gcd": "Barton Springs/Edwards Aquifer CD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
+_f276 = " | ".join(_w276["facts"])
+check("rules cap a new Trinity production permit (a Conditional Trinity Production Permit) at the lesser of the board's own "
+      "determination and 0.03069 acre-ft per contiguous controlled acre a year for a well in the Middle Trinity Management Zone" in _f276
+      and "; the rule states it as 10,000 gallons per acre a year in each of the Middle Trinity and Lower Trinity Management Zones "
+          "and 5,000 in the Upper Trinity Management Zone — a ceiling on a permit, not a grant (" in _f276
+      and "in the Freshwater Edwards Management Zones the rules set no per-acre figure" in _f276
+      and "no per-acre production cap" not in _f276,
+      "the water read of a tract in the District names the permit the cap is on, states it in the rule's gallons, and says "
+      "where the cap does not reach")
+check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penalties"])
+      and any("Transport Permit" in c and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
+      "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
+_wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
+check(len(_wc276["facts"]) == 2 and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _wc276["facts"][1]
+      and "the rule states it as" not in _wc276["facts"][1],
+      "  and a district whose entry names neither reads as it did")
+
+# the directory of authorities and the table made from it
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fh276:
+    _gd276 = [d for d in json.load(_fh276)["districts"] if d.get("rules_key") == "Barton Springs/Edwards Aquifer Conservation District"]
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fh276:
+    _gt276 = [ln for ln in _fh276 if ln.startswith("| Barton Springs/Edwards Aquifer Conservation District |")]
+check(len(_gd276) == 1 and _gd276[0]["rules_status"] == "VERIFIED" and len(_gt276) == 1 and "| VERIFIED |" in _gt276[0]
+      and "Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf" in _gt276[0] and "production limit" in _gt276[0],
+      "the directory of authorities and its table give the District's rules as VERIFIED, with a production limit, from the amended edition")
+del _od276, _gd276, _gt276, _w276, _wc276
+release_stores()
+# ---------------------------------------------------------------- the dossier reads the utility, rail, a counted road, the highway and posted bridges at the wells' point (2026-11-11)
+print("\noil dossier: the utility's territory, rail, the nearest counted road, the nearest state highway and the posted bridges measured at the wells' point from the layers held, and what cannot be measured there said")
+import oildossier as _od268                                                  # noqa: E402
+import pointsite as _ps268                                                   # noqa: E402
+import sitelines as _sl268                                                   # noqa: E402
+import build_highways as _bh268                                              # noqa: E402
+import highway_bulk as _hb268                                                # noqa: E402
+import contextlib as _cl268, io as _io268, math as _m268                     # noqa: E402,E401
+
+
+def _sq268(lon, lat, d, props):
+    return {"type": "Feature", "properties": props,
+            "geometry": {"type": "Polygon", "coordinates": [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]]}}
+
+
+def _pt268(lon, lat, props):
+    return {"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": props}
+
+
+def _layer268(root, rel, feats, retrieved):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump({"type": "FeatureCollection", "features": feats}, fh)
+    with open(os.path.splitext(p)[0] + ".meta.json", "w", encoding="utf-8") as fh:
+        json.dump({"retrieved": retrieved}, fh)
+
+
+# made-up layers: a main line along latitude 32.00, an abandoned line right at the point, a base, two territories, count
+# stations, three highways, a freeway exit and three structures
+_root268 = _ps268.ROOT
+with tempfile.TemporaryDirectory() as _t268:
+    def _line268(lat, net, cls, owner="UP", sub="FIXTURE SUB"):
+        return {"type": "Feature", "properties": {"NET": net, "OWNER": owner, "SUBDIV": sub, "CLASS": cls},
+                "geometry": {"type": "LineString", "coordinates": [[-102.5, lat], [-101.5, lat]]}}
+    _east268 = 39000.0 / (111320.0 * _m268.cos(_m268.radians(34.0)))          # 39 km due east of a point at 34 north: 0.4226 degrees
+    _layer268(_t268, _ps268.RAIL, [_line268(32.00, "M", "main line"), _line268(32.0995, "A", "abandoned", "XX", "GONE"),
+                                   {"type": "Feature", "bbox": [-102.0 + _east268, 33.9, -102.0 + _east268, 34.1],
+                                    "properties": {"NET": "O", "OWNER": "EAST", "SUBDIV": "FAR SUB", "CLASS": "branch line"},
+                                    "geometry": {"type": "LineString", "coordinates": [[-102.0 + _east268, 33.9], [-102.0 + _east268, 34.1]]}}],
+              "2026-09-02")
+    _layer268(_t268, _ps268.MILITARY, [_sq268(-102.0, 33.0, 0.05, {"NAME": "Fixture Army Airfield"})], "2026-09-03")
+    _layer268(_t268, _ps268.ELECTRIC, [_sq268(-102.0, 32.1, 0.5, {"NAME": "Fixture Electric Coop", "TYPE": "cooperative"}),
+                                       _sq268(-102.0, 32.1, 0.3, {"NAME": "Fixture Delivery LLC", "TYPE": "investor owned"})], "2026-09-04")
+    _layer268(_t268, _ps268.TRAFFIC, [
+        _pt268(-102.0, 32.11, {"ROAD": "FM 0000", "YEAR": 2025, "AADT": 500, "AADT5": 400, "AADT10": 90, "AADT19": None}),
+        _pt268(-102.0, 32.20, {"ROAD": "SH 000", "YEAR": 2025, "AADT": 9000, "AADT5": 8000, "AADT10": 7000, "AADT19": 6000}),
+        _pt268(-102.0 + 2900.0 / (111320.0 * _m268.cos(_m268.radians(34.0))), 34.0,
+               {"ROAD": "FM 0001", "YEAR": 2025, "AADT": 700, "AADT5": None, "AADT10": None, "AADT19": None})], "2026-09-05")
+
+    def _hwy268(hsys, hwy, lines):
+        xs = [x for ln in lines for x, _y in ln]
+        ys = [y for ln in lines for _x, y in ln]
+        return {"type": "Feature", "bbox": [min(xs), min(ys), max(xs), max(ys)],
+                "properties": {"HSYS": hsys, "HWY": hwy, "NAME": _hb268.pretty(hwy, hsys), "PIECES": len(lines)},
+                "geometry": {"type": "MultiLineString", "coordinates": lines}}
+    # a state highway 0.05 degrees south of the point and running on for 900 km, an interstate 0.20 south, a US highway
+    # 39 km due east of the point at 34 north
+    _layer268(_t268, _ps268.HIGHWAYS, [
+        _hwy268("SH", "SH0999", [[[-110.0, 32.05], [-106.0, 32.05], [-102.5, 32.05], [-101.5, 32.05]]]),
+        _hwy268("IH", "IH0099", [[[-102.5, 31.90], [-101.5, 31.90]]]),
+        _hwy268("US", "US0998", [[[-102.0 + _east268, 33.9], [-102.0 + _east268, 34.1]]])], "2026-09-06")
+    _layer268(_t268, _ps268.EXITS, [_pt268(-102.0, 31.90, {"OSM_ID": 1, "REF": "99", "NAME": "Fixture Rd"})], "2026-09-07")
+    _layer268(_t268, _ps268.BRIDGES, [
+        _pt268(-102.0, 32.13, {"KIND": "bridge_posted", "NAME": "CR 0 over Fixture Draw", "CARRIES": "CR 0", "STATUS": "posted for load",
+                               "RATING_TONS_US": 12.0, "CLEARANCE_FT": None}),
+        _pt268(-102.0, 32.15, {"KIND": "bridge_posted", "NAME": "CR 1 over Fixture Draw", "CARRIES": "CR 1", "STATUS": "closed",
+                               "RATING_TONS_US": None, "CLEARANCE_FT": None}),
+        _pt268(-102.02, 32.10, {"KIND": "bridge_lowclear", "NAME": "SH 0 over FM 0 O-PASS", "CARRIES": "SH 0", "STATUS": None,
+                                "RATING_TONS_US": 44.0, "CLEARANCE_FT": 14.5})], "2026-09-08")
+    try:
+        _ps268.ROOT = _t268
+        _ps268.reload()
+        _a268, _as268 = _ps268.fields(32.10, -102.0)             # 0.10 degrees of latitude north of the main line
+        _b268, _ = _ps268.fields(33.0, -102.0)                   # inside the base, 110 km from the line
+        _c268, _cs268 = _ps268.fields(32.10, -100.0)             # outside both territories, past every line's end
+        _f268, _ = _ps268.fields(34.0, -102.0)                   # a line, a highway and a station due east: 39 km, 39 km and 2.9 km
+        _near268 = _ps268.highway_segments(_ps268._highways(), 32.10, -102.0, _hb268.FAR_M)
+        os.remove(os.path.join(_t268, _ps268.ELECTRIC))
+        os.remove(os.path.join(_t268, _ps268.HIGHWAYS))
+        _ps268.reload()
+        _d268, _ds268 = _ps268.fields(32.10, -102.0)
+        os.remove(os.path.join(_t268, _ps268.RAIL))
+        os.remove(os.path.join(_t268, _ps268.TRAFFIC))
+        os.remove(os.path.join(_t268, _ps268.BRIDGES))
+        _ps268.reload()
+        _e268, _es268 = _ps268.fields(32.10, -102.0)
+    finally:
+        _ps268.ROOT = _root268
+        _ps268.reload()
+check(abs(_a268["parcel.rail_m"] - 0.10 * 110540.0) < 5.0 and _a268["parcel.rail_class"] == "main line" and _a268["parcel.rail_owner"] == "UP"
+      and _a268["parcel.rail_line"] == "FIXTURE SUB" and _a268["parcel.in_military"] == "NONE",
+      f"at a point the nearest ACTIVE line is measured as the facilities pass measures it: the main line 11 km off, not the "
+      f"abandoned one beside the point ({_a268.get('parcel.rail_m')} m)")
+check(_a268["parcel.electric_utility"] == "Fixture Electric Coop / Fixture Delivery LLC" and _a268["parcel.electric_utility_type"] == "cooperative"
+      and _as268 == {_ps268.RAIL: "2026-09-02", _ps268.MILITARY: "2026-09-03", _ps268.ELECTRIC: "2026-09-04", _ps268.TRAFFIC: "2026-09-05",
+                     _ps268.HIGHWAYS: "2026-09-06", _ps268.EXITS: "2026-09-07", _ps268.BRIDGES: "2026-09-08"},
+      "  both certificated territories are named, the type the first one's, and each of the seven layers comes with the day it was read")
+check("parcel.rail_m" not in _b268 and _b268["parcel.in_military"] == "Fixture Army Airfield" and _b268["parcel.electric_utility"] == "NONE"
+      and (_sl268.LINES["rail"](_b268) or "").startswith("no active rail line within ")
+      and "parcel.rail_m" not in _c268 and _c268["parcel.electric_utility"] == "NONE",
+      "  past the pass's reach no distance is given and the rail line says an absence, not silence; a point inside an "
+      "installation is said to be; and a point under no territory is NONE")
+check("parcel.electric_utility" not in _d268 and _ps268.ELECTRIC not in _ds268 and "parcel.rail_m" in _d268
+      and not any(k.startswith(("parcel.highway", "parcel.interstate", "parcel.interchange")) for k in _d268)
+      and _ps268.HIGHWAYS not in _ds268 and _ps268.EXITS not in _ds268 and _sl268.LINES["highway"](_d268) is None
+      and _e268 == {} and _es268 == {},
+      "  a layer that is not on disk gives no field and is not among the stores: with no highway layer the exits are not "
+      "measured either and the highway line is silent, and with no rail layer nothing is said of an installation")
+check(abs(_a268["parcel.aadt_m"] - 0.01 * 110540.0) < 2.0 and (_a268["parcel.aadt"], _a268["parcel.aadt_year"], _a268["parcel.aadt_road"]) == (500, 2025, "FM 0000")
+      and _a268["parcel.aadt_5yr_pct"] == 25.0 and "parcel.aadt_10yr_pct" not in _a268 and _a268["parcel.aadt_trend_yr"] == 5
+      and _c268["parcel.aadt_checked_m"] == 3000.0 and "parcel.aadt" not in _c268
+      and _sl268.LINES["traffic"](_c268) == "no TxDOT count station within 3 km — traffic unmeasured here"
+      and (_sl268.LINES["traffic"](_a268) or "").startswith("FM 0000 500 vehicles/day (2025) · station 1,105 m away · +25% over 5 yr — TxDOT annual count"),
+      "  the nearest count station within the traffic pass's 3 km gives its road, its count and the changes that pass keeps, "
+      "a base under 100 vehicles a day giving none; past that reach traffic is said to be unmeasured")
+check(abs(_f268.get("parcel.rail_m", 0.0) - 39000.0) < 5.0 and _f268.get("parcel.rail_owner") == "EAST" and _east268 > 0.4
+      and abs(_f268.get("parcel.aadt_m", 0.0) - 2900.0) < 2.0 and _f268.get("parcel.aadt_road") == "FM 0001"
+      and abs(_f268.get("parcel.highway_m", 0.0) - 39000.0) < 5.0 and _f268.get("parcel.highway_name") == "US 998",
+      "  a line and a highway 39 km due east and a station 2.9 km due east are inside their reaches and are found: the box "
+      "around a point is the reach in degrees of longitude there, where reach / 100000 would stop at 36.9 km and 2.8 km")
+check(_sl268.LINES["rail"](_a268) == "UP main line (FIXTURE SUB) 6.9 mi — a spur is a switch agreement, not a distance"
+      and (_sl268.LINES["power"](_a268) or "").startswith("utility: Fixture Electric Coop / Fixture Delivery LLC (cooperative) — a service "
+                                                         "territory, not a rate or a capacity"),
+      "  the rail and power site lines say of those fields what they say of a parcel's")
+
+# the highway, the interstate and the freeway exit
+check(_a268["parcel.highway_checked_m"] == _hb268.FAR_M == 40000.0 and abs(_a268["parcel.highway_m"] - 0.05 * 110540.0) < 2.0
+      and _a268["parcel.highway_name"] == "SH 999" and abs(_a268["parcel.interstate_m"] - 0.20 * 110540.0) < 2.0
+      and abs(_a268["parcel.interchange_m"] - 0.20 * 110540.0) < 2.0 and _a268["parcel.interchange"] == "exit 99 (Fixture Rd)",
+      f"the nearest highway, the interstate and the freeway exit are measured at a point as the highway pass measures a parcel: "
+      f"the state highway 5.5 km off under the pass's own name for it, the interstate and its exit 22.1 km off "
+      f"({_a268.get('parcel.highway_m')} m, {_a268.get('parcel.interstate_m')} m)")
+check(_sl268.LINES["highway"](_a268) == "SH 999 3.4 mi · interstate 13.7 mi · exit 99 (Fixture Rd) 13.7 mi — highway figures are centreline "
+                                        "distances; the exit is the ramp (© OpenStreetMap contributors)",
+      "  and the highway line says of them what it says of a parcel's, the exit with OpenStreetMap's attribution")
+check(len(_near268) == 2 and {s[1] for s in _near268} == {"SH0999", "IH0099"} and all(len(s[2]) == 2 for s in _near268)
+      and min(x for s in _near268 for x, _y in s[2]) == -102.5,
+      "  of a highway that runs on for 900 km the point is measured against the stretch that touches its box, not the whole line")
+check(_c268["parcel.highway_checked_m"] == 40000.0 and not any(k in _c268 for k in ("parcel.highway_m", "parcel.highway_name", "parcel.interstate_m", "parcel.interchange_m"))
+      and _sl268.LINES["highway"](_c268) == "no state highway within 25 mi · no interstate within 25 mi — centreline distance, not an interchange"
+      and _cs268.get(_ps268.HIGHWAYS) == "2026-09-06"
+      and _f268.get("parcel.highway_name") == "US 998" and "parcel.interstate_m" not in _f268
+      and (_sl268.LINES["highway"](_f268) or "").startswith("US 998 24.2 mi · no interstate within 25 mi"),
+      "  a point with no highway within 25 miles carries the reach that was searched, and the line says none within reach "
+      "where it was silent; a highway with no interstate in reach says that of the interstate")
+check(_sl268.LINES["highway"]({}) is None and _sl268.LINES["highway"]({"parcel.interchange_m": 900.0}) is None
+      and _sl268.LINES["bridges"]({}) is None
+      and _sl268.LINES["bridges"]({"parcel.hospital_m": 5000.0}) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory",
+      "  a parcel's record never carries the searched reach: a parcel the highway pass has not reached stays silent, and a "
+      "parcel's own absence of a bridge is said as it was")
+
+# the posted, closed and low structures within five miles
+check(_a268["parcel.bridge_checked_m"] == 5 * 1609.344 and _a268["parcel.bridge_posted"] == "CR 0 over Fixture Draw"
+      and abs(_a268["parcel.bridge_posted_m"] - 0.03 * 110540.0) < 2.0 and _a268["parcel.bridge_posted_tons_us"] == 12.0
+      and _a268["parcel.bridge_posted_status"] == "posted for load" and _a268["parcel.bridge_posted_carries"] == "CR 0"
+      and _a268["parcel.bridges_posted_5mi"] == 2
+      and _a268["parcel.bridge_low_clear"] == "SH 0 over FM 0 O-PASS" and _a268["parcel.bridge_low_clear_ft"] == 14.5
+      and abs(_a268["parcel.bridge_low_clear_m"] - 0.02 * 111320.0 * _m268.cos(_m268.radians(32.10))) < 2.0
+      and "parcel.bridge_on_road" not in _a268,
+      "the nearest posted or closed structure, how many stand within five miles and the nearest coded clearance are measured "
+      "at a point as the services pass measures a parcel; no structure is matched to the point's own road, a point having none")
+_bl268 = _sl268.LINES["bridges"](_a268) or ""
+check(_bl268.startswith("CR 0 over Fixture Draw ") and "POSTED FOR LOAD, rated 12 US tons" in _bl268
+      and "2 posted or closed structures within 5 mi" in _bl268 and "lowest headroom nearby 14.5 ft (SH 0 over FM 0 O-PASS)" in _bl268
+      and "it carries" not in _bl268 and _bl268.endswith("neither a posted bridge nor its absence says what a truck must cross"),
+      "  and the bridges line says of them what it says of a parcel's: a point near, not a proven route")
+check(_c268["parcel.bridge_checked_m"] == 5 * 1609.344 and not any(k.startswith("parcel.bridge_posted") or k.startswith("parcel.bridge_low") for k in _c268)
+      and _sl268.LINES["bridges"](_c268) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
+      and "parcel.hospital_m" not in _c268,
+      "  with none within five miles the point carries the reach that was searched, and the line says none: an absence in "
+      "the inventory, said as one")
+
+# the builder of the highway layer, on made-up answers: no request leaves the suite
+_pg268 = [
+    {"features": [{"attributes": {"OBJECTID": 1, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.0], [-100.0, 30.1]]]}},
+                  {"attributes": {"OBJECTID": 2, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.1], [-100.0, 30.2]], [[-99.0, 30.0], [-99.0, 30.1]]]}}]},
+    {"features": [{"attributes": {"OBJECTID": 5, "HSYS": "IH", "HWY": "IH0002"}, "geometry": {"paths": [[[-98.0, 30.0], [-98.0, 30.1]]]}},
+                  {"attributes": {"OBJECTID": 7, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 30.2]]]}}]},
+    {"features": [{"attributes": {"OBJECTID": 9, "HSYS": "SH", "HWY": "SH0001"}, "geometry": {"paths": [[[-100.0, 29.9], [-100.0, 30.0]]]}}]},
+]
+_asked268: list = []
+_count268 = [5]
+
+
+def _fake268(url, params, what):
+    _asked268.append(dict(params, _url=url))
+    if params.get("returnCountOnly"):
+        return {"count": _count268[0]}
+    if url == _bh268.LAYER:
+        return {"editingInfo": {"dataLastEditDate": 1793318400000}}
+    return _pg268[sum(1 for a in _asked268 if a.get("returnGeometry")) - 1]
+
+
+_real268 = (_bh268._json, _bh268.PAGE, _bh268.DEST)
+with tempfile.TemporaryDirectory() as _t268:
+    try:
+        _bh268._json, _bh268.PAGE, _bh268.DEST = _fake268, 2, os.path.join(_t268, "highways.geojson")
+        _segs268, _read268 = _bh268.pull(pause=0, say=lambda *_a: None)
+        _wheres268 = [a["where"] for a in _asked268 if a.get("returnGeometry")]
+        _asked268.clear()
+        with _cl268.redirect_stdout(_io268.StringIO()) as _said268:
+            _bh268.main()
+        _out268 = json.load(open(_bh268.DEST, encoding="utf-8"))
+        _meta268 = json.load(open(os.path.join(_t268, "highways.meta.json"), encoding="utf-8"))
+        os.remove(_bh268.DEST)
+        _asked268.clear()
+        _count268[0] = 6
+        try:
+            with _cl268.redirect_stdout(_io268.StringIO()):
+                _bh268.main()
+            _cut268 = "wrote"
+        except RuntimeError as _e268x:
+            _cut268 = str(_e268x)
+        _left268 = os.path.exists(_bh268.DEST)
+    finally:
+        _bh268._json, _bh268.PAGE, _bh268.DEST = _real268
+check(_read268 == 5 and len(_segs268) == 5 and _wheres268 == [f"{_bh268.WHERE} AND OBJECTID > {n}" for n in (-1, 2, 7)]
+      and _bh268.WHERE == "HSYS IN ('IH','US','SH','SL','SS','TL','BI','BU','BS','BF')",
+      "the highway layer's builder pages the inventory by OBJECTID past the last one read, as the highway pass pages a county; "
+      "a segment drawn as two paths gives two pieces and counts once, and a path of one vertex gives none")
+_sh268 = next(f for f in _out268["features"] if f["properties"]["HWY"] == "SH0001")
+check(len(_out268["features"]) == 2 and _sh268["properties"] == {"HSYS": "SH", "HWY": "SH0001", "NAME": "SH 1", "PIECES": 4}
+      and sorted(_sh268["geometry"]["coordinates"]) == [[[-100.0, 29.9], [-100.0, 30.0], [-100.0, 30.1], [-100.0, 30.2]], [[-99.0, 30.0], [-99.0, 30.1]]]
+      and _sh268["bbox"] == [-100.0, 29.9, -99.0, 30.2],
+      "  it writes one feature per highway, its pieces joined end to end where one ends on the vertex the next begins at, "
+      "whatever order they were read in, under highway_bulk's name for it and with its box")
+check(_meta268["segments_read"] == _meta268["segments_the_service_counts"] == 5 and _meta268["pieces"] == 5 and _meta268["vertices"] == 8
+      and _meta268["data_last_edited"] == "2026-10-30" and _meta268["features"] == 2 and _meta268["pieces_by_system"]["SH"] == 4
+      and _meta268["where"] == _bh268.WHERE and "@" not in json.dumps(_meta268)
+      and "the service counts 5 segments; its data was last edited 2026-10-30" in _said268.getvalue(),
+      "  with the day the layer says its data was last edited, the count the service gives for the same query and no mailbox")
+check("5 rows read against the 6 the source counts" in _cut268 and not _left268,
+      f"  and a pull that comes up short of the service's own count writes nothing ({_cut268[:60]})")
+_c1268 = _bh268.chain([[[0.0, 0.0], [1.0, 0.0]], [[2.0, 0.0], [3.0, 0.0]], [[1.0, 0.0], [2.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]])
+check(sorted(_c1268) == [[[0.0, 0.0], [1.0, 0.0], [2.0, 0.0], [3.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]]
+      and _bh268._pieces(_c1268) == _bh268._pieces([[[0.0, 0.0], [1.0, 0.0]], [[1.0, 0.0], [2.0, 0.0]], [[2.0, 0.0], [3.0, 0.0]], [[5.0, 5.0], [6.0, 5.0], [5.0, 5.0]]]),
+      "  joining keeps every piece once and only drops the vertex two segments share; a ring stays a ring")
+with open(_bh268.__file__, encoding="utf-8") as _fh268:
+    _src268 = _fh268.read()
+check("netrule.get(" in _src268 and "netrule.counted(" in _src268 and "urlopen" not in _src268 and "@" not in _src268,
+      "  each of its requests is one GET under the network rule, the segments are held to the service's count, and its "
+      "source names no mailbox")
+
+# the layer as held
+with open(os.path.join(_REPO, _ps268.HIGHWAYS), encoding="utf-8") as _fh268:
+    _hw268 = json.load(_fh268)["features"]
+with open(os.path.join(_REPO, "data", "facilities", "highways.meta.json"), encoding="utf-8") as _fh268:
+    _hm268 = json.load(_fh268)
+_sys268 = {}
+for _f268x in _hw268:
+    _sys268[_f268x["properties"]["HSYS"]] = _sys268.get(_f268x["properties"]["HSYS"], 0) + 1
+check(_hm268["segments_read"] == _hm268["segments_the_service_counts"] > 150000 and _hm268["features"] == len(_hw268) > 500
+      and sum(_hm268["pieces_by_system"].values()) == _hm268["pieces"] >= _hm268["segments_read"]
+      and _hm268["vertices"] == sum(len(ln) for f in _hw268 for ln in f["geometry"]["coordinates"])
+      and _hm268["data_last_edited"] <= _hm268["retrieved"] and _hm268["where"] == _bh268.WHERE and "@" not in json.dumps(_hm268),
+      f"the highway layer held is whole by the service's own count: {_hm268['segments_read']:,} segments of TxDOT's Roadway "
+      f"Inventory as {len(_hw268):,} highways, the data last edited {_hm268['data_last_edited']} and read {_hm268['retrieved']}")
+check(set(_sys268) <= set(_hb268.HIGHWAY) and {"IH", "US", "SH"} <= set(_sys268)
+      and all(f["properties"]["NAME"] == _hb268.pretty(f["properties"]["HWY"], f["properties"]["HSYS"]) for f in _hw268)
+      and all(f["geometry"]["type"] == "MultiLineString" and len(f["bbox"]) == 4 and all(len(ln) >= 2 for ln in f["geometry"]["coordinates"]) for f in _hw268)
+      and all(25.0 < f["bbox"][1] <= f["bbox"][3] < 37.0 and -107.5 < f["bbox"][0] <= f["bbox"][2] < -93.0 for f in _hw268),
+      f"  every highway is of a system the highway pass measures ({', '.join(f'{k} {v}' for k, v in sorted(_sys268.items()))}), "
+      "named as that pass names it, a set of lines inside Texas's box")
+del _hw268
+
+# the layers held, at the horizontal case of Martin County
+_k268 = json.load(open(os.path.join(_REPO, "data", "oil", "dossier_cases", "317.json"), encoding="utf-8"))["cases"]["horizontal"]["key"]
+_dd268 = _od268.dossier(_k268)
+_w268 = next(s for s in _dd268["sections"] if s["id"] == "water") if _dd268 else {"statements": [], "unknown": []}
+_rw268 = {(s.get("detail") or {}).get("row"): s for s in _w268["statements"]}
+check(all(_ps268.held().values()) and len(_ps268.held()) == 7 and _dd268 is not None,
+      "the seven layers are held: the rail lines, the installations, the retail electric territories, the count stations, "
+      "the highways, the freeway exits and the restricted bridges")
+if _dd268 is not None and all(_ps268.held().values()):
+    check(_rw268["rail"]["says"].startswith("Rail at that point: ") and _rw268["rail"]["basis"] == "context"
+          and set(_rw268["rail"]["stores"]) == {_ps268.RAIL, _ps268.MILITARY} and all(_rw268["rail"]["stores"].values())
+          and ("a spur is a switch agreement, not a distance" in _rw268["rail"]["says"] or "no active rail line within" in _rw268["rail"]["says"]),
+          f"the case's dossier says rail at its wells' point, as context, opening to the rail layer and its date ({_rw268['rail']['says'][:70]})")
+    check(_rw268["power"]["says"].startswith("Who serves the meter at that point: utility: ") and set(_rw268["power"]["stores"]) == {_ps268.ELECTRIC}
+          and "a service territory, not a rate or a capacity" in _rw268["power"]["says"] and "kV" not in _rw268["power"]["says"].split(" NOT ANSWERED HERE")[0],
+          "  and who serves the meter there, a territory and no distance to a line")
+    check(_rw268["traffic"]["says"].startswith("The counted road nearest that point: ") and set(_rw268["traffic"]["stores"]) == {_ps268.TRAFFIC}
+          and ("TxDOT annual count at the nearest station, not this frontage" in _rw268["traffic"]["says"]
+               or "no TxDOT count station within 3 km" in _rw268["traffic"]["says"]),
+          "  and the counted road nearest it, or that none is within the pass's reach")
+    check(_rw268["highway"]["says"].startswith("Highway at that point, by TxDOT's roadway inventory: ") and _rw268["highway"]["basis"] == "context"
+          and set(_rw268["highway"]["stores"]) == {_ps268.HIGHWAYS, _ps268.EXITS} and _rw268["highway"]["stores"][_ps268.HIGHWAYS] == _hm268["retrieved"]
+          and " mi · " in _rw268["highway"]["says"] and "centreline distance" in _rw268["highway"]["says"],
+          f"  and the nearest state highway, the interstate and the freeway exit, opening to the highway layer and the day it "
+          f"was read ({_rw268['highway']['says'][53:120]})")
+    check(_rw268["bridges"]["says"].startswith("Posted or low bridges near that point: ") and set(_rw268["bridges"]["stores"]) == {_ps268.BRIDGES}
+          and ("FHWA National Bridge Inventory" in _rw268["bridges"]["says"] or "NBI gives structures, not a road network" in _rw268["bridges"]["says"]),
+          f"  and the posted, closed or low structures within five miles, or that the inventory has none there ({_rw268['bridges']['says'][39:100]})")
+    check(_od268.NOT_AT_A_POINT["power"] in _w268["unknown"] and _od268.NOT_AT_A_POINT["highway"] in _w268["unknown"]
+          and "nothing here routes a truck" in _od268.NOT_AT_A_POINT["highway"] and "no statewide layer" in _od268.NOT_AT_A_POINT["power"]
+          and not any("are not held here" in u or "those lines read a parcel's own record" in u for u in _w268["unknown"]),
+          "  the distance to a line or a substation is listed as not known, no statewide layer of them being held, and so are "
+          "the roads between the point and the highway, the drive and any load limit on a road")
+    _txt268 = "\n".join(_od268.text(_dd268))
+    check(all(f"{_od268.AT_THE_POINT[k]}: " in _txt268 for k in _od268.AROUND) and len(_od268.AROUND) == 5,
+          "  and the dossier's text carries the five rows")
+del _dd268, _w268, _rw268
+release_stores()
+# ---------------------------------------------------------------- Barton Springs/EACD's fee schedule for fiscal year 2027 (2026-11-11)
+print("\ndistrict fees: a fee schedule named with hyphens is found, the newest schedule is the one read out, and Barton Springs/EACD's FY 27 figures")
+import fetch_district_fee_docs as _ffd277                                    # noqa: E402
+import read_district_fee_docs as _rfd277                                     # noqa: E402
+import districtfees as _dfe277                                               # noqa: E402
+import providercosts as _pcs277                                              # noqa: E402
+import sitelines as _sl277                                                   # noqa: E402
+import yaml as _y277                                                         # noqa: E402
+
+_D277 = "Barton Springs/Edwards Aquifer Conservation District"
+_NEW277 = "https://bseacd.org/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf"
+_OLD277 = "https://bseacd.org/uploads/BSEACD-FY25-fee-schedule_ADOPTED_20241114-1.pdf"
+
+# the locator, on a made-up page: no request leaves the suite
+check(_ffd277.FEE_DOC.search("View Document >> " + _NEW277) is None and _ffd277.FEE_DOC.search("View Document >> " + _OLD277) is not None,
+      "the locator's words are separated by whitespace: the FY 27 schedule's file name matched none of them, where the FY25 "
+      "name had matched on the ADOPTED that followed")
+check(_ffd277._spaced("BSEACD-FY27-fee-schedule_FINAL.pdf") == "BSEACD FY27 fee schedule FINAL.pdf"
+      and _ffd277._spaced("Schedule%20of%20Fees+2026.pdf") == "Schedule of Fees 2026.pdf",
+      "  a file name's hyphens, underscores, plus signs and %20 are read as the spaces they stand for")
+_page277 = ('<a href="/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf">View Document >></a> '
+            '<a href="/uploads/investment-policy_2026.pdf">View Document >></a> '
+            '<a href="/uploads/Schedule%20of%20Fees.pdf">here</a> '
+            '<a href="/uploads/FY25-fee-schedule_ADOPTED_1.pdf">View Document >></a> '
+            '<a href="/docs/a.pdf">Fee Schedule (proposed)</a> '
+            '<a href="/fee-schedule/">Fee schedule page</a>')
+_real277 = (_ffd277._get, _ffd277._head, _ffd277._robots_txt)
+try:
+    _ffd277._get = lambda _s, url: (200, url, _page277)
+    _ffd277._head = lambda _s, _url: {"status": 200, "bytes": 1234, "last_modified": None}
+    _ffd277._robots_txt = lambda _s, _origin: (404, "")              # since 2026-11-11 a look asks this first: no rule here
+    _seen277 = _ffd277.discover("https://fixture.example/documents/", pause=0, max_pages=1)
+finally:
+    _ffd277._get, _ffd277._head, _ffd277._robots_txt = _real277
+_by277 = {d["url"].rsplit("/", 1)[-1]: d for d in _seen277["documents"]}
+check(_seen277["finding"] == "FEE_DOCUMENT_PUBLISHED" and set(_by277) == {"BSEACD-FY27-fee-schedule_FINAL.pdf", "Schedule%20of%20Fees.pdf",
+                                                                           "FY25-fee-schedule_ADOPTED_1.pdf", "a.pdf"},
+      f"  on a page of links it finds the schedule named with hyphens and the one named with %20, with the two it found before, "
+      f"and not the investment policy or a page that is no document ({sorted(_by277)})")
+check(_by277["BSEACD-FY27-fee-schedule_FINAL.pdf"]["matched_on"] == "fee schedule" and _by277["BSEACD-FY27-fee-schedule_FINAL.pdf"]["matched_in"] == "file name in the URL"
+      and _by277["FY25-fee-schedule_ADOPTED_1.pdf"]["matched_on"] == "fee-schedule_ADOPT"
+      and _by277["a.pdf"]["matched_in"] == "link text" and _by277["a.pdf"]["name_says_proposed"] is True
+      and all(d["status"] == 200 and d["bytes"] == 1234 for d in _by277.values()),
+      "  each with where its naming words sit; a name the pattern already matched is matched on the same words as before")
+
+# newest first by the date each document states
+check(_rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "September 1, 2026"}]})
+      > _rfd277.stated_ordinal({"stated_dates": [{"word": "amended", "date": "January 1, 2030"}, {"word": "adopted", "date": "08/26/2026"}]})
+      > _rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "May 12,2017"}]}) > 0
+      and _rfd277.stated_ordinal({"stated_dates": [{"word": "amended", "date": "May 12, 2017"}]}) == 0
+      and _rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "the first of May"}]}) == 0 and _rfd277.stated_ordinal({}) == 0,
+      "a document's date to sort by is the first it states as effective, adopted or approved, the one the clause prints: an "
+      "amendment's date is not it, and a date that cannot be read is none")
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fh277:
+    _fs277 = json.load(_fh277)
+_key277 = lambda d: (_rfd277.RANK.get(d.get("finding"), 9), -_rfd277.stated_ordinal(d), -len(d.get("stated_dates") or []))    # noqa: E731
+_moved277 = [n for n, v in _fs277["districts"].items() if sorted(v["documents"], key=_key277) != v["documents"]]
+check(not _moved277 and sum(1 for v in _fs277["districts"].values() if len(v["documents"]) > 1) >= 10,
+      f"  every district's documents are held in that order, the ten with more than one among them ({_moved277})")
+
+# the three stores, for the District
+_bs277 = _fs277["districts"][_D277]
+_n277, _o277 = _bs277["documents"][0], _bs277["documents"][-1]
+check(len(_bs277["documents"]) == 2 and _n277["url"] == _NEW277 == _bs277["from"] and _o277["url"] == _OLD277
+      and _n277["sha256"].startswith("c5da5a25524f") and _o277["sha256"].startswith("e573ba575fee")
+      and _n277["stated_dates"] == [{"word": "effective", "date": "September 1, 2026"}] and _n277["fiscal_years_named"] == ["FY 27"]
+      and _o277["stated_dates"] == [{"word": "effective", "date": "September 1, 2024"}] and _bs277["finding"] == "SCHEDULE_STATES_RATES",
+      "the schedule store holds both of the District's schedules, the one effective September 1, 2026 first and the FY25 "
+      "schedule kept behind it")
+_tr277 = [(x["figure"], d["url"] == _NEW277) for d in _bs277["documents"] for x in d["rates"] if x["applies_to"].startswith("for annual permitted")
+          and "by a Trinity Production Permit" in x["applies_to"][:160]]
+check(sorted(_tr277) == [("$0.37 per 1,000 gallons", False), ("$0.51 per 1,000 gallons", True)]
+      and not any(x["figure"].startswith(("$0.37", "$0.48")) for x in _n277["rates"]) and _n277["rates_stated"] == 10
+      and any(x["figure"] == "$0.31 per 1,000 gallons" and x["basis"] == "BOTH_APPEAR" for x in _n277["rates"]),
+      "  a Trinity Production Permit's fee is $0.51 per 1,000 gallons in the newer, mended from the \"$0. 51\" the schedule "
+      "prints, and $0.37 in the older; the transport fee is $0.31 in both")
+check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) == 46
+      and _D277 in _fs277["meta"]["read_again_since_the_build"] and "2026-11-11" in _fs277["meta"]["read_again_since_the_build"][_D277]
+      and len(_fs277["meta"]["read_again_since_the_build"]) == 5,
+      "  the store counts its 46 documents and says which districts were read again after its build, and when")
+with open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8") as _fh277:
+    _fd277 = json.load(_fh277)
+_lr277 = _fd277["districts"][_D277]
+check([d["url"] for d in _lr277["documents"]] == [_NEW277, _OLD277] and _lr277["finding"] == "FEE_DOCUMENT_PUBLISHED"
+      and _lr277["looked_at"] == "2026-11-11" and _lr277["pages"][1]["role"] == "where a document was found before"
+      and _lr277["pages"][1]["url"] == "https://bseacd.org/governingdocuments/" and _lr277["pages_followed"] == 7
+      and _lr277["documents"][0]["matched_on"] == "fee schedule" and _lr277["documents"][0]["matched_in"] == "file name in the URL"
+      and (_lr277["documents"][0]["status"], _lr277["documents"][0]["bytes"]) == (200, 201175)
+      and _lr277["documents"][1]["not_linked_at_the_look_of"] == "2026-11-11" and _lr277["documents"][1]["last_seen_linked"] == "2026-09-17"
+      and _lr277["documents"][1]["at_its_address"] == {"looked": "2026-11-11", "status": 200, "bytes": 241294}
+      and all(v["says"] == "none published" for v in _lr277["robots"].values())
+      and _fd277["meta"]["documents_found"] == sum(len(r.get("documents") or []) for r in _fd277["districts"].values()),
+      "the locator's record of the District, as the second look of every district left it: the governing documents page, read "
+      "first, links the FY 27 schedule, found by the file name; the FY25 schedule is kept, marked as no longer linked and still "
+      "served at its address; and the site publishes no robots.txt")
+_pb277 = _pcs277.provider("bseacd") or {}
+with open(os.path.join(_REPO, "data", "water", "provider_costs.yaml"), encoding="utf-8") as _fh277:
+    _py277 = _y277.safe_load(_fh277)
+_yf277 = [f for f in _py277["figures"] if f["provider"] == "bseacd"]
+check(_pb277.get("sources") == ["bseacd_fy27_fees"] and _pb277.get("doc_label") == "FY 27 fee schedule" and _pb277.get("verified") == _pb277.get("total") == 9
+      and all(f["status"] == "VERIFIED" and f["source"] == "bseacd_fy27_fees" and f["effective"] == "2026-09-01" and f["retrieved"] == "2026-11-11"
+              for f in _pb277["figures"])
+      and [(f["key"], f["amount"]) for f in _pb277["figures"]] == [(f["key"], f["amount"]) for f in _yf277]
+      and all(isinstance(f["amount"], str) and f["amount"] in f["quote"] for f in _yf277),
+      "the hand-read store's nine figures for the District are the FY 27 schedule's, each VERIFIED against it by the builder's "
+      "check and each amount in its own quote")
+_pm277 = _pcs277.meta()
+check({f["key"]: f["amount"] for f in _yf277} == {
+          "production.historical_edwards": "0.17", "production.trinity": "0. 51", "production.new_conditional": "0.51",
+          "production.agricultural": "1", "application.production_permit.scale_1200": "1200", "application.drilling_nonexempt": "725",
+          "application.transport_permit": "800", "application.exempt_well": "450", "transport": "0.31"}
+      and "bseacd_fy25_fees" not in _pm277["sources"] and _pm277["sources"]["bseacd_fy27_fees"]["sha256_read"].startswith("c5da5a25524f")
+      and _pm277["sources"]["bseacd_fy27_fees"]["pages"] == 6 and not _pm277["sources"]["bseacd_fy27_fees"]["changed_since_recorded"]
+      and _pm277["figures"] == sum(_pm277["by_status"].values()) and "bseacd" in _pm277["checked_again_since_the_build"]
+      and "bseacd_fy25_fees" not in _py277["sources"] and _py277["sources"]["bseacd_fy27_fees"]["url"] == _NEW277,
+      "  the amounts as the schedule prints them, the Trinity fee with the space it prints; the store's source is the FY 27 "
+      "file by its hash, and it says the District's figures were checked again after its build")
+
+# what a reader is given
+_hc277 = _pcs277.district_clause(_D277)
+check(_hc277.startswith("the District's own published FY 27 fee schedule (read 2026-11-11, every figure checked against the document): production fee, Historical "
+                        "Edwards Permit / Conditional Permit not by material amendment $0.17 per 1,000 gallons of permitted pumpage; production fee, Trinity "
+                        "Production Permit $0. 51 per 1,000 gallons of permitted pumpage; production fee, new Class A/B/C Conditional Permit $0.51 per 1,000 gallons")
+      and "transport fee $0.31 per 1,000 gallons authorised for transport (effective 2026-09-01) — the price of permitted water" in _hc277
+      and not any(w in _hc277 for w in ("0. 37", "0.48", "FY25", "2024-09-01", "other figures as dated")),
+      "the District's verified clause is the FY 27 schedule's, effective 2026-09-01: $0.51 for a Trinity permit and for a new "
+      "conditional permit, where it had printed FY25's $0.37 and $0.48")
+check("applications: production permit application, an Edwards request of 12,000,001–40,000,000 gal/yr or a Trinity request of 2,000,001–40,000,000 gal/yr $1200; "
+      "drilling/modification application, nonexempt well $725; transport permit application, in addition to a production permit application $800; exempt well "
+      "application (oil and gas drilling and exploration wells are among the exempt wells the schedule lists) $450" in _hc277,
+      "  with four application fees, the exempt well's among them: the schedule lists oil and gas drilling and exploration "
+      "wells among the exempt")
+_rc277 = _dfe277.clause(_D277)
+_ex277 = _dfe277.export_rates("Barton Springs/Edwards Aquifer CD") or {}
+check(_rc277.startswith("district fee schedule, effective September 1, 2026: $0.17, $0.20, $0.51 per 1,000 gallons; $1 per acre-foot on production; "
+                        "$0.31 per 1,000 gallons on production and on export")
+      and "$0.37" not in _rc277 and "$0.48" not in _rc277
+      and _ex277.get("figures") == ["$0.31 per 1,000 gallons"] and _ex277.get("when") == ", effective September 1, 2026",
+      "  the schedule reading's own clause and the export rate read the newer schedule too, under the parcel's short name for the District")
+_gl277 = _sl277.groundwater_line({"parcel.county": "Hays", "parcel.gcd": "Barton Springs/Edwards Aquifer CD", "parcel.major_aquifer": "Edwards (BFZ)",
+                                  "location.lat": 30.08, "location.lon": -97.86}) or ""
+check("the District's own published FY 27 fee schedule (read 2026-11-11" in _gl277 and "FY25 fee schedule" not in _gl277,
+      f"  and the groundwater line of a parcel in the District prints it ({len(_gl277):,} characters)")
+del _fs277, _fd277, _py277
+release_stores()
+# ---------------------------------------------------------------- the fee-document locator asks a site's robots.txt first, and looks again (2026-11-11)
+print("\ndistrict fees: the locator asks a site's robots.txt first and follows it, reads the pages a document was found on before, and keeps what an earlier look found")
+import fetch_district_fee_docs as _ffd278                                    # noqa: E402
+import read_district_fee_docs as _rfd278                                     # noqa: E402
+import contextlib as _cl278, io as _io278                                    # noqa: E402,E401
+
+# made-up pages and rules: no request leaves the suite
+_PAGES278 = {
+    "https://d.example/": '<a href="/a/">Permits and forms</a> <a href="/b/">Board orders</a> <a href="/private/fees/">Fee documents</a>',
+    "https://d.example/a/": '<a href="/up/x-fee-schedule_2027.pdf">View</a>',
+    "https://d.example/b/": "nothing",
+    "https://d.example/gov/": '<a href="/up/Fee%20Schedule%20FY27.pdf">here</a> <a href="/private/fee-schedule-old.pdf">old</a>',
+}
+_asked278: list = []
+_slept278: list = []
+
+
+def _look278(robots, first=("https://d.example/gov/", "https://other.example/x/"), site="https://d.example/"):
+    _asked278.clear()
+    _slept278.clear()
+    real = (_ffd278._get, _ffd278._head, _ffd278._robots_txt, _ffd278.time.sleep)
+    try:
+        _ffd278._get = lambda _s, url: (_asked278.append(("GET", url)) or (200, url, _PAGES278.get(url, "")))
+        _ffd278._head = lambda _s, url: (_asked278.append(("HEAD", url)) or {"status": 200, "bytes": 10, "last_modified": None})
+        _ffd278._robots_txt = lambda _s, origin: (_asked278.append(("ROBOTS", origin)) or robots)
+        _ffd278.time.sleep = _slept278.append
+        return _ffd278.discover(site, pause=0.5, first=first), list(_asked278), sorted(set(_slept278))
+    finally:
+        _ffd278._get, _ffd278._head, _ffd278._robots_txt, _ffd278.time.sleep = real
+
+
+_r1278, _a1278, _w1278 = _look278((200, "User-agent: *\nDisallow: /private/\nCrawl-delay: 3\n"))
+check(_a1278[0] == ("ROBOTS", "https://d.example") and [a for a, _u in _a1278].count("ROBOTS") == 1
+      and ("GET", "https://d.example/private/fees/") not in _a1278 and ("HEAD", "https://d.example/private/fee-schedule-old.pdf") not in _a1278
+      and _w1278 == [3.0] and _r1278["robots"] == {"https://d.example": {"status": 200, "says": "read", "crawl_delay": 3.0}},
+      "a site's robots.txt is asked for once, before any page: a page and a document it disallows are not requested, and its "
+      "Crawl-delay is kept between requests in place of the shorter pause")
+check([(p["url"][17:], p.get("disallowed_by_robots", False)) for p in _r1278["pages"]]
+      == [("/", False), ("/gov/", False), ("/private/fees/", True), ("/b/", False), ("/a/", False)]
+      and _r1278["pages"][1]["role"] == "where a document was found before" and ("GET", "https://other.example/x/") not in _a1278,
+      "  the page a document was found on before is read straight after the home page; a disallowed page is on the record as "
+      "disallowed; and a page of another site is not read at all")
+_d1278 = {d["url"].rsplit("/", 1)[-1]: d for d in _r1278["documents"]}
+check(_r1278["finding"] == "FEE_DOCUMENT_PUBLISHED" and set(_d1278) == {"Fee%20Schedule%20FY27.pdf", "fee-schedule-old.pdf", "x-fee-schedule_2027.pdf"}
+      and _d1278["fee-schedule-old.pdf"].get("disallowed_by_robots") is True and "status" not in _d1278["fee-schedule-old.pdf"]
+      and _d1278["x-fee-schedule_2027.pdf"]["status"] == 200,
+      "  a document named on a page that may be read is recorded, and is not asked for itself where the rule disallows it")
+_r2278, _a2278, _w2278 = _look278((404, ""))
+check(_r2278["robots"]["https://d.example"]["says"] == "none published" and ("GET", "https://d.example/private/fees/") in _a2278 and _w2278 == [0.5],
+      "a site with no robots.txt has no rule: its pages are read at the look's own pause")
+_r3278, _a3278, _ = _look278((403, ""))
+_r4278, _a4278, _ = _look278((0, ""))
+_r5278, _a5278, _ = _look278((200, "User-agent: *\nCrawl-delay: 600\n"))
+_r6278, _a6278, _ = _look278((200, "User-agent: python-requests\nDisallow: /\n"))
+_r7278, _a7278, _ = _look278((503, ""))
+check(_r3278["finding"] == "SITE_REFUSED" and "refused its robots.txt (HTTP 403)" in _r3278["reason"] and _a3278 == [("ROBOTS", "https://d.example")]
+      and _r4278["finding"] == "SITE_UNREACHABLE" and "could not be reached" in _r4278["reason"] and len(_a4278) == 1
+      and _r7278["finding"] == "SITE_UNREACHABLE" and "HTTP 503" in _r7278["reason"],
+      "a robots.txt the site refuses is the site declining, and nothing of it is read; one that could not be reached, or that a "
+      "server error answered, is this look failing, and is filed apart")
+check(_r5278["finding"] == "SITE_REFUSED" and "wait 600 seconds" in _r5278["reason"] and len(_a5278) == 1
+      and _r6278["finding"] == "SITE_REFUSED" and "disallows this page to crawlers" in _r6278["reason"] and len(_a6278) == 1
+      and "python-requests" in _ffd278.ROBOT_NAMES and _ffd278.ROBOT_NAMES[0] == _ffd278.UA,
+      "  a Crawl-delay longer than a look waits leaves the site unread, and so does a rule written for python-requests by "
+      "name: the rule is asked for the crawler's own name and for the library it is made of")
+
+# what an earlier look found, beside what this one finds
+_was278 = {"finding": "FEE_DOCUMENT_PUBLISHED", "looked_at": "2026-09-17", "pages": [{"url": "u"}], "pages_followed": 6,
+           "documents": [{"url": "https://d.example/up/old.pdf", "label": "Fees", "found_on": "https://d.example/gov/"},
+                         {"url": "https://d.example/up/x-fee-schedule_2027.pdf", "label": "View", "found_on": "https://d.example/a/"}]}
+_m1278 = _ffd278.merge_look({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [dict(_was278["documents"][1])], "pages": []}, _was278, "2026-11-12",
+                            served=lambda _u: {"status": 200, "bytes": 5})
+check([d["url"].rsplit("/", 1)[-1] for d in _m1278["documents"]] == ["x-fee-schedule_2027.pdf", "old.pdf"]
+      and "not_linked_at_the_look_of" not in _m1278["documents"][0]
+      and (_m1278["documents"][1]["not_linked_at_the_look_of"], _m1278["documents"][1]["last_seen_linked"]) == ("2026-11-12", "2026-09-17")
+      and _m1278["documents"][1]["at_its_address"] == {"looked": "2026-11-12", "status": 200, "bytes": 5}
+      and _m1278["looked_at_before"]["looked_at"] == "2026-09-17" and _m1278["looked_at_before"]["pages_followed"] == 6,
+      "a document an earlier look found and this one does not is kept behind the ones linked now, with the day it was last "
+      "seen linked, the look that did not find it and what its own address answers; the earlier look's pages are kept")
+_m2278 = _ffd278.merge_look({"finding": "REACHED_NO_FEE_DOCUMENT", "documents": [], "pages": []}, _was278, "2026-11-12", served=lambda _u: {"status": 200, "bytes": 5})
+_m3278 = _ffd278.merge_look({"finding": "REACHED_NO_FEE_DOCUMENT", "documents": [], "pages": []}, _was278, "2026-11-12", served=lambda _u: {"status": 404, "bytes": None})
+_m4278 = _ffd278.merge_look(_m1278, dict(_m1278, looked_at="2026-11-12"), "2027-01-05", served=lambda _u: {"status": 200, "bytes": 5})
+check(_m2278["finding"] == "FEE_DOCUMENT_PUBLISHED" and "still" in _m2278["finding_note"] and len(_m2278["documents"]) == 2
+      and _m3278["finding"] == "REACHED_NO_FEE_DOCUMENT" and len(_m3278["documents"]) == 2 and "finding_note" not in _m3278
+      and _m4278["documents"][1]["last_seen_linked"] == "2026-09-17",
+      "  a look that finds no link leaves the district as publishing while a document it published is still served, and says "
+      "why; with none served it is not; and a document kept through a second look keeps the day it was first missed from")
+_un278 = {"finding": "SITE_UNREACHABLE", "reason": "ConnectionError", "documents": [], "robots": {}}
+_rf278 = {"finding": "SITE_REFUSED", "reason": "the site's robots.txt disallows this page to crawlers", "documents": []}
+_s1278 = _ffd278.settle(_was278, dict(_un278), "2026-11-12")
+_s2278 = _ffd278.settle(_was278, _ffd278._keep_what_was_seen(dict(_rf278), _was278), "2026-11-12")
+_s3278 = _ffd278.settle(None, dict(_un278), "2026-11-12")
+check(_s1278["finding"] == "FEE_DOCUMENT_PUBLISHED" and _s1278["documents"] == _was278["documents"] and _s1278["looked_at"] == "2026-09-17"
+      and _s1278["not_reached_at_a_later_look"] == [{"looked_at": "2026-11-12", "reason": "ConnectionError", "robots": {}}]
+      and _s3278["finding"] == "SITE_UNREACHABLE",
+      "a look that cannot reach a site an earlier look read leaves that sighting standing, with the day it was tried: a "
+      "connection that reset is no news of the district. A site never read is recorded as unreachable")
+check(_s2278["finding"] == "SITE_REFUSED" and _s2278["documents"] == [] and _s2278["previously"]["looked_at"] == "2026-09-17"
+      and len(_s2278["previously"]["documents"]) == 2 and "turned this crawler away" in _s2278["previously"]["what_this_is"]
+      and _ffd278._seen_before(_s2278) is _s2278["previously"] and _ffd278._seen_before(_was278) is _was278,
+      "  a site that turns the crawler away is news: its record changes, what was seen before is kept under it as seen "
+      "before, and a later look starts from that sighting")
+
+# a notice is not a schedule
+_n1278 = _ffd278.split_notices({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [
+    {"url": "https://d.example/up/Export-Fee-Adoption-FY-2027-Public-Hearing-Notice.pdf", "label": "Export fee hearing"},
+    {"url": "https://d.example/up/x-fee-schedule_2027.pdf", "label": "View"}]})
+_n2278 = _ffd278.split_notices({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [
+    {"url": "https://d.example/up/11.04.2026-public-notice-water-export-fee.pdf", "label": "Water Export Fee"}]})
+_n3278 = {"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [{"url": "https://d.example/up/fee-order-12.pdf", "label": "Order adopting fees"}]}
+check([d["url"][-12:] for d in _n1278["documents"]] == ["ule_2027.pdf"] and len(_n1278["notices"]) == 1 and _n1278["finding"] == "FEE_DOCUMENT_PUBLISHED"
+      and _n1278["notices"][0]["name_says_notice"] is True and "not a fee schedule" in _n1278["notices"][0]["what_a_notice_is"]
+      and _n2278["finding"] == "REACHED_NO_FEE_DOCUMENT" and _n2278["documents"] == [] and len(_n2278["notices"]) == 1
+      and _ffd278.split_notices(_n3278) is _n3278 and "notices" not in _n3278,
+      "a notice of a hearing on a fee is set apart from the fee documents by its own name: a district whose only find is a "
+      "notice has shown no fee document, and a record with no notice is left as it is")
+
+# the schedule reader: a run narrowed to a district, on a made-up store, with nothing fetched
+with tempfile.TemporaryDirectory() as _t278:
+    _real278 = (_rfd278.ROOT, _rfd278.RAW, _rfd278.DOCS, _rfd278.OUT, _rfd278.read_one)
+    try:
+        _rfd278.ROOT, _rfd278.RAW = _t278, os.path.join(_t278, "raw")
+        _rfd278.DOCS, _rfd278.OUT = os.path.join(_t278, "docs.json"), os.path.join(_t278, "out.json")
+        _docs278 = {"districts": {
+            "Alpha GCD": {"documents": [{"url": "https://a/new.pdf", "label": "Fees 2027"},
+                                        {"url": "https://a/old.pdf", "label": "Fees 2025", "not_linked_at_the_look_of": "2026-11-11", "last_seen_linked": "2026-09-17"},
+                                        {"url": "https://a/gone.pdf", "label": "Fees 2023"},
+                                        {"url": "https://a/barred.pdf", "label": "Fee order", "disallowed_by_robots": True}]},
+            "Beta GCD": {"documents": [{"url": "https://b/x.pdf", "label": "Fee schedule"}]},
+            "Delta GCD": {"documents": [], "finding": "SITE_REFUSED", "looked_at": "2026-11-11", "reason": "the site's robots.txt disallows this page to crawlers"}}}
+        json.dump(_docs278, open(_rfd278.DOCS, "w"))
+
+        def _rd278(url, date, finding="SCHEDULE_STATES_RATES"):
+            return {"url": url, "finding": finding, "text_chars": 100, "file": "raw/none.pdf", "stated_dates": [{"word": "effective", "date": date}], "rates": []}
+
+        _prior278 = {"meta": {"built": "2026-09-18", "version": "x"}, "districts": {
+            "Alpha GCD": {"counties": ["A"], "documents": [_rd278("https://a/old.pdf", "September 1, 2024"), _rd278("https://a/gone.pdf", "September 1, 2022")], "finding": "SCHEDULE_STATES_RATES"},
+            "Beta GCD": {"counties": ["B"], "documents": [_rd278("https://b/x.pdf", "January 1, 2020")], "finding": "SCHEDULE_STATES_RATES", "why": "kept as it stands"},
+            "Delta GCD": {"counties": ["D"], "documents": [_rd278("https://d/y.pdf", "January 1, 2021")], "finding": "SCHEDULE_STATES_RATES"}}}
+        json.dump(_prior278, open(_rfd278.OUT, "w"))
+        _got278: list = []
+
+        def _fake278(session, district, doc, pause, refetch, ocr=False):
+            _got278.append(doc["url"])
+            if doc.get("disallowed_by_robots"):
+                return _real278[4](session, district, doc, pause, refetch, ocr)
+            if doc["url"].endswith("gone.pdf"):
+                return {"url": doc["url"], "finding": "NOT_FETCHED", "why": "the host answered HTTP 404"}
+            return dict(_rd278(doc["url"], "September 1, 2026"), why="1 volume-priced figure(s)")
+
+        _rfd278.read_one = _fake278
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "alpha", False, today="2026-11-11")
+        _o1278 = json.load(open(_rfd278.OUT))
+        _al278 = {d["url"][10:]: d for d in _o1278["districts"]["Alpha GCD"]["documents"]}
+        check(_got278 == ["https://a/new.pdf", "https://a/barred.pdf"]
+              and [d["url"][10:] for d in _o1278["districts"]["Alpha GCD"]["documents"]] == ["new.pdf", "old.pdf", "gone.pdf", "barred.pdf"]
+              and _al278["old.pdf"]["stated_dates"][0]["date"] == "September 1, 2024" and _al278["old.pdf"]["not_linked_at_the_look_of"] == "2026-11-11"
+              and _al278["old.pdf"]["last_seen_linked"] == "2026-09-17" and "kept_from_an_earlier_reading" not in _al278["gone.pdf"]
+              and _al278["barred.pdf"]["finding"] == "NOT_FETCHED" and "robots.txt" in _al278["barred.pdf"]["why"],
+              "the schedule reader, in a run narrowed to one district: the document not read before is read, and is the first a "
+              "reader is given; a reading already held is not asked for again, and carries the look that no longer found it "
+              "linked; and a document the site's robots.txt disallows is not fetched")
+        check(_o1278["districts"]["Beta GCD"] == _prior278["districts"]["Beta GCD"] and sorted(_o1278["districts"]) == ["Alpha GCD", "Beta GCD", "Delta GCD"]
+              and _o1278["meta"]["built"] == "2026-09-18" and list(_o1278["meta"]["read_again_since_the_build"]) == ["Alpha GCD"]
+              and _o1278["meta"]["read_again_since_the_build"]["Alpha GCD"].startswith("2026-11-11: ")
+              and _o1278["meta"]["documents_read"] == 6,
+              "  the districts it was not narrowed to stand as they were, the store keeps the day it was built, and it names the "
+              "district read again and the day")
+        _dl278 = _o1278["districts"]["Delta GCD"]
+        check(_dl278["kept_from_an_earlier_reading"]["at_the_look_of"] == "2026-11-11" and "SITE_REFUSED" in _dl278["kept_from_an_earlier_reading"]["why_not_read_now"]
+              and _dl278["documents"] == _prior278["districts"]["Delta GCD"]["documents"] and "https://d/y.pdf" not in _got278,
+              "  a district whose site turned the crawler away at the locator's last look keeps what was read from it before, "
+              "marked with that look, and none of its documents is asked for")
+        _got278.clear()
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "alpha", True, today="2026-11-12")
+        _o3278 = {d["url"][10:]: d for d in json.load(open(_rfd278.OUT))["districts"]["Alpha GCD"]["documents"]}
+        check(_got278 == ["https://a/new.pdf", "https://a/old.pdf", "https://a/gone.pdf", "https://a/barred.pdf"]
+              and _o3278["gone.pdf"]["kept_from_an_earlier_reading"] == {"tried": "2026-11-12", "why_not_read_now": "the host answered HTTP 404"}
+              and _o3278["gone.pdf"]["finding"] == "SCHEDULE_STATES_RATES" and _o3278["gone.pdf"]["stated_dates"][0]["date"] == "September 1, 2022"
+              and _o3278["old.pdf"]["stated_dates"][0]["date"] == "September 1, 2026",
+              "  asked to fetch them again, it does: and a reading whose document is gone from its address is kept, with the day "
+              "it was tried and what the host answered")
+        _docs278["districts"]["Delta GCD"] = {"documents": [], "finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-12-01"}
+        json.dump(_docs278, open(_rfd278.DOCS, "w"))
+        with _cl278.redirect_stdout(_io278.StringIO()):
+            _rfd278.build(0, 0.0, "beta", False, today="2026-12-01")
+        _o2278 = json.load(open(_rfd278.OUT))
+        check("kept_from_an_earlier_reading" not in _o2278["districts"]["Delta GCD"]
+              and _o2278["districts"]["Delta GCD"]["documents"] == _prior278["districts"]["Delta GCD"]["documents"]
+              and sorted(_o2278["meta"]["read_again_since_the_build"]) == ["Alpha GCD", "Beta GCD"],
+              "  and the mark goes once a look reads the site again, the readings staying")
+    finally:
+        _rfd278.ROOT, _rfd278.RAW, _rfd278.DOCS, _rfd278.OUT, _rfd278.read_one = _real278
+
+# the requests builder: what a later look adds, on a made-up pair of stores
+import district_fee_requests as _dfq278                                      # noqa: E402
+with tempfile.TemporaryDirectory() as _t278:
+    _realq278 = (_dfq278.DOCS, _dfq278.FEES)
+    try:
+        _dfq278.DOCS, _dfq278.FEES = os.path.join(_t278, "docs.json"), os.path.join(_t278, "fees.json")
+        _doc278 = {"url": "https://e/fees.pdf", "label": "Fee schedule", "matched_in": "link text", "name_says_proposed": False, "name_says_form": False}
+        _turned278 = {"finding": "SITE_REFUSED", "looked_at": "2026-11-11", "reason": "the site's robots.txt disallows this page to crawlers", "documents": [], "pages": []}
+        json.dump({"districts": {
+            "Epsilon GCD": dict(_turned278, previously={"finding": "FEE_DOCUMENT_PUBLISHED", "looked_at": "2026-09-17", "documents": [_doc278]}),
+            "Zeta GCD": dict(_turned278, previously={"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-09-17", "documents": []}),
+            "Eta GCD": dict(_turned278),
+            "Theta GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "counties": ["T"], "pages": [{"url": "https://t/"}], "documents": [],
+                          "notices": [{"url": "https://t/up/hearing-notice-export-fee.pdf", "label": "Export fee hearing", "name_says_notice": True}]},
+            "Iota GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-09-17", "counties": ["I"], "pages": [{"url": "https://i/"}], "documents": [],
+                         "not_reached_at_a_later_look": [{"looked_at": "2026-11-11", "reason": "ConnectionError"}]},
+            "Kappa GCD": {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "counties": ["K"], "pages": [{"url": "https://k/"}], "documents": []}}},
+            open(_dfq278.DOCS, "w"))
+        json.dump({"districts": {}}, open(_dfq278.FEES, "w"))
+        _qm278 = _dfq278.build(os.path.join(_t278, "requests.json"), today="2026-11-11")
+        _q278 = json.load(open(os.path.join(_t278, "requests.json")))
+    finally:
+        _dfq278.DOCS, _dfq278.FEES = _realq278
+_qn278, _qp278 = _q278["not_needed"], _q278["prepared"]
+check(_qn278["Epsilon GCD"]["reason"] == "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK" and _qn278["Epsilon GCD"]["seen_at_the_look_of"] == "2026-09-17"
+      and _qn278["Epsilon GCD"]["documents"] == [_doc278] and "2026-09-17" in _qn278["Epsilon GCD"]["why"] and "2026-11-11" in _qn278["Epsilon GCD"]["why"]
+      and _qn278["Zeta GCD"]["reason"] == "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED"
+      and _qn278["Zeta GCD"]["an_earlier_look"]["looked_at"] == "2026-09-17" and "withdrawn" in _qn278["Zeta GCD"]["an_earlier_look"]["what_this_is"]
+      and _qn278["Eta GCD"] == {k: v for k, v in _qn278["Zeta GCD"].items() if k != "an_earlier_look"}
+      and sorted(_qp278) == ["Iota GCD", "Kappa GCD", "Theta GCD"] and _qm278["prepared"] == "2026-11-11",
+      "the requests builder: a site that turns the crawler away keeps what an earlier look saw there. A fee document seen then "
+      "is named with its day and no request is prepared; a site read then and showing none leaves the prepared set, and says "
+      "the request is withdrawn; a site never read says only that asking is not yet established")
+_qw278 = {n: r["why_the_rate_is_not_already_known"] for n, r in _qp278.items()}
+check(_qw278["Theta GCD"]["site_notices"] == [{"url": "https://t/up/hearing-notice-export-fee.pdf", "label": "Export fee hearing"}]
+      and "before this request is made" in _qw278["Theta GCD"]["what_a_notice_means_here"]
+      and _qw278["Iota GCD"]["not_reached_at_a_later_look"] == ["2026-11-11"] and _qw278["Iota GCD"]["looked_at"] == "2026-09-17"
+      and not {"site_notices", "what_a_notice_means_here", "not_reached_at_a_later_look", "what_that_means_here"} & set(_qw278["Kappa GCD"])
+      and _qp278["Kappa GCD"]["ask"] == list(_dfq278.ASK),
+      "  a request names the notice its district's site shows, and says to look again before asking; it names a later look "
+      "that did not reach the site; a request with neither reads as it always did; and a district the fee store does not "
+      "carry is asked the standard questions")
+
+# the stores after the look of 2026-11-11
+_W278 = os.path.join(_REPO, "data", "water")
+_fd278 = json.load(open(os.path.join(_W278, "district_fee_docs.json"), encoding="utf-8"))
+_fs278 = json.load(open(os.path.join(_W278, "district_fee_schedules.json"), encoding="utf-8"))
+_fq278 = json.load(open(os.path.join(_W278, "district_fee_requests.json"), encoding="utf-8"))
+_cc278 = json.load(open(os.path.join(_W278, "county_coverage.json"), encoding="utf-8"))
+_lm278, _ld278 = _fd278["meta"], _fd278["districts"]
+_BZ278, _SP278 = "Brazoria County Groundwater Conservation District", "South Plains Underground Water Conservation District"
+_BV278, _KC278 = "Brazos Valley Groundwater Conservation District", "Kimble County Groundwater Conservation District"
+_BP278, _SA278 = "Blanco-Pedernales Groundwater Conservation District", "Saratoga Underground Water Conservation District"
+_NT278, _PO278 = "Northern Trinity Groundwater Conservation District", "Post Oak Savannah Groundwater Conservation District"
+_asked278n = [r for r in _ld278.values() if r.get("robots")]
+_said278 = [v["says"] for r in _asked278n for v in r["robots"].values()]
+check(_lm278["retrieved"] == "2026-11-11" and _lm278["by_finding"] == {"REACHED_NO_FEE_DOCUMENT": 40, "FEE_DOCUMENT_PUBLISHED": 25, "SITE_REFUSED": 2}
+      and _lm278["documents_found"] == 43 and _lm278["notices_found"] == 2
+      and _lm278["robots"]["origins_asked"] == len(_said278) == 108 and _lm278["robots"]["districts_looked_at_since_robots_was_asked"] == len(_asked278n) == 64
+      and _lm278["robots"]["by_what_it_said"] == {k: _said278.count(k) for k in ("read", "none published", "refused", "not reached")}
+      == {"read": 98, "none published": 9, "refused": 1, "not reached": 0},
+      f"the locator's store after its second look: 40 districts' sites show no fee document, 25 publish one and 2 turned the crawler "
+      f"away; 43 documents and 2 notices; 108 sites' robots.txt asked for across the 64 districts looked at ({_lm278['by_finding']})")
+_old278 = sorted(n for n, r in _ld278.items() if not r.get("robots"))
+check(_old278 == ["Bee Groundwater Conservation District", "Goliad County Groundwater Conservation District",
+                  "Southwestern Travis County Groundwater Conservation District"]
+      and all(_ld278[n]["looked_at"] == "2026-09-17" and [m["looked_at"] for m in _ld278[n]["not_reached_at_a_later_look"]] == ["2026-11-11"]
+              and "could not be reached" in _ld278[n]["not_reached_at_a_later_look"][0]["reason"] for n in _old278)
+      and [x["second"] for x in _lm278["unreachable_retried_once"]].count("SITE_UNREACHABLE") == 3 and len(_lm278["unreachable_retried_once"]) == 4
+      and "before 2026-11-11" in _lm278["robots"]["the_looks_of_september_2026_asked_no_site"],
+      "  three sites were not reached, at two attempts each: what September's look read of them stands, dated, with the day they "
+      "were tried; and the store says a record with no robots entry is from before any site was asked")
+check(_ld278[_BZ278]["finding"] == "SITE_REFUSED" and "robots.txt disallows" in _ld278[_BZ278]["reason"] and _ld278[_BZ278]["documents"] == []
+      and _ld278[_BZ278]["pages"] == [] and list(_ld278[_BZ278]["robots"].values())[0]["says"] == "read"
+      and _ld278[_BZ278]["previously"]["finding"] == "FEE_DOCUMENT_PUBLISHED" and _ld278[_BZ278]["previously"]["looked_at"] == "2026-09-17"
+      and len(_ld278[_BZ278]["previously"]["documents"]) == 3
+      and _ld278[_SP278]["finding"] == "SITE_REFUSED" and "HTTP 403" in _ld278[_SP278]["reason"]
+      and list(_ld278[_SP278]["robots"].values())[0] == {"status": 403, "says": "refused", "crawl_delay": None}
+      and _ld278[_SP278]["previously"]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _ld278[_SP278]["previously"]["documents"] == [],
+      "  Brazoria County GCD's robots.txt disallows crawlers and South Plains UWCD refused its robots.txt: no page of either was "
+      "read at this look, and what September's look saw is kept under each as seen before, three documents at Brazoria County's")
+check(not any(d.get("disallowed_by_robots") and "status" in d for r in _ld278.values() for d in (r.get("documents") or []))
+      and not any(p.get("disallowed_by_robots") and p.get("status") for r in _ld278.values() for p in (r.get("pages") or []))
+      and all(v["crawl_delay"] is None or v["crawl_delay"] <= _ffd278.MAX_DELAY_S for r in _asked278n for v in r["robots"].values())
+      and sorted({v["crawl_delay"] for r in _asked278n for v in r["robots"].values() if v["crawl_delay"]}) == [5.0, 10.0],
+      "  no page and no document a robots.txt disallows was asked for, and the two Crawl-delays met, 5 and 10 seconds, were kept")
+_nt278 = {n: r["notices"] for n, r in _ld278.items() if r.get("notices")}
+check(sorted(_nt278) == [_BV278, _KC278] and all(len(v) == 1 and v[0]["name_says_notice"] is True for v in _nt278.values())
+      and _ld278[_BV278]["finding"] == _ld278[_KC278]["finding"] == "REACHED_NO_FEE_DOCUMENT"
+      and _ld278[_BV278]["documents"] == _ld278[_KC278]["documents"] == []
+      and "November-12-2026" in _nt278[_BV278][0]["url"] and "export-fee" in _nt278[_KC278][0]["url"]
+      and "not a fee schedule" in _lm278["a_notice_is_not_a_schedule"],
+      "  the two notices found, Brazos Valley GCD's of a hearing on export fees and Kimble County GCD's of one on its water "
+      "export fee, are kept as notices: neither district reads as publishing a schedule")
+_bl278 = {d["url"].rsplit("/", 1)[-1]: d for d in _ld278[_BP278]["documents"]}
+check(list(_bl278) == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["not_linked_at_the_look_of"] == "2026-11-11"
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["last_seen_linked"] == "2026-09-17"
+      and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["at_its_address"]["status"] == 200
+      and _ld278[_SA278]["finding"] == "FEE_DOCUMENT_PUBLISHED" and _ld278[_SA278]["documents"][0]["matched_in"] == "file name in the URL"
+      and _ld278[_SA278]["documents"][0]["url"].endswith("/suwcd_fee_schedule_08282026.pdf")
+      and len(_ld278[_NT278]["documents"]) == len(_ld278[_PO278]["documents"]) == 2,
+      "  Blanco-Pedernales GCD links its schedule for fiscal year 2027, the one before kept as no longer linked and still served; "
+      "Saratoga UWCD's schedule is found by its file name, under a link that reads otherwise; Northern Trinity GCD and Post Oak "
+      "Savannah GCD each link one document more")
+
+_sm278, _sd278 = _fs278["meta"], _fs278["districts"]
+_bp278 = _sd278[_BP278]["documents"]
+check(len(_sd278) == 26 and _sm278["documents_read"] == 46 and len(_sm278["districts_whose_published_schedule_settles_a_rate"]) == 12
+      and sorted(_sm278["read_again_since_the_build"]) == sorted(["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT278, _PO278, _SA278])
+      and all(v.startswith("2026-11-11: ") for v in _sm278["read_again_since_the_build"].values()) and _sm278["built"] == "2026-09-18",
+      f"the schedules read: 46 documents across 26 districts, 12 of them settling a rate; the five districts read again on "
+      f"2026-11-11 are named, the rest standing as read when the store was built ({_sm278['by_finding']})")
+check([d["url"].rsplit("/", 1)[-1] for d in _bp278] == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
+      and _bp278[0]["finding"] == "SCHEDULE_STATES_RATES" and (_bp278[0]["bytes"], _bp278[0]["pages"]) == (108339, 2)
+      and [(x["word"], x["date"]) for x in _bp278[0]["stated_dates"]] == [("adopted", "October 15, 2026"), ("effective", "November 1, 2026")]
+      and [(x["figure"], x["basis"], x["is_a_ceiling"], x["is_a_penalty"]) for x in _bp278[0]["rates"]]
+      == [("$0.206/1,000 gallons", "EXPORT_OR_TRANSPORT", False, False)]
+      and "Export Fees Assessed monthly on actual exported volume" in _bp278[0]["rates"][0]["lead_in"]
+      and _bp278[1]["finding"] == "NO_VOLUME_PRICED_FIGURE" and _bp278[1]["not_linked_at_the_look_of"] == "2026-11-11"
+      and _sd278[_BP278]["finding"] == "SCHEDULE_STATES_RATES" and _sd278[_BP278]["from"] == _bp278[0]["url"],
+      "  Blanco-Pedernales GCD's schedule for fiscal year 2027, adopted October 15, 2026 and effective November 1, 2026: export "
+      "fees of $0.206/1,000 gallons, assessed monthly on the volume exported. It is the district's first figure priced by "
+      "volume here, on export and not on production; the schedule before it, which had none, is kept behind it")
+import districtfees as _dfe278                                               # noqa: E402
+_dfe278.reload()
+_ex278 = _dfe278.export_rates(_BP278) or {}
+check(_ex278.get("figures") == ["$0.206/1,000 gallons"] and _ex278.get("basis") == "EXPORT_OR_TRANSPORT"
+      and "$0.206 per 1,000 gallons on water taken out of the district" in _dfe278.clause(_BP278)
+      and "on production" not in _dfe278.clause(_BP278),
+      "    and a reader is told it as a charge on water taken out of the district, never as a production fee")
+_ntd278, _pod278, _sad278 = _sd278[_NT278]["documents"], _sd278[_PO278]["documents"], _sd278[_SA278]["documents"]
+check([d["finding"] for d in _ntd278] == ["SCHEDULE_STATES_RATES", "NO_VOLUME_PRICED_FIGURE"] and _ntd278[1]["url"].endswith("/District-Fee-Schedule-2026.pdf")
+      and _sd278[_NT278]["from"].endswith("/2026-Fee-Rate-Letter.pdf")
+      and [(d["finding"], d["name_says_proposed"]) for d in _pod278] == [("NO_VOLUME_PRICED_FIGURE", False), ("PROPOSED_NOT_ADOPTED", True)]
+      and _sd278[_PO278]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _dfe278.clause(_PO278)
+      and len(_sad278) == 1 and _sad278[0]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _sad278[0]["rates"] and _sd278[_SA278]["counties"] == ["Lampasas"],
+      "  Northern Trinity GCD's fee schedule for 2026 states no figure priced by volume, and its rate letter stays the document a "
+      "reader is given; Post Oak Savannah GCD's draft for 2027 is filed as proposed and gives a reader nothing; Saratoga UWCD's "
+      "schedule, the first read of its district, states flat fees only")
+_bzs278 = _sd278[_BZ278]
+check(_bzs278["kept_from_an_earlier_reading"]["at_the_look_of"] == "2026-11-11" and "SITE_REFUSED" in _bzs278["kept_from_an_earlier_reading"]["why_not_read_now"]
+      and "None is fetched again" in _bzs278["kept_from_an_earlier_reading"]["what_this_means"]
+      and [(d["bytes"], d["sha256"][:12]) for d in _bzs278["documents"]] == [(83712, "8922f5e3e00c"), (27582, "52a2a5a59643"), (54784, "c9e2205351df")]
+      and _bzs278["finding"] == "SCHEDULE_STATES_RATES"
+      and [n for n, r in _sd278.items() if r.get("kept_from_an_earlier_reading")] == [_BZ278] and _SP278 not in _sd278,
+      "  Brazoria County GCD's three documents, read in September before any site was asked for its robots.txt, are kept as read "
+      "then and marked with the look that was turned away; no other district carries the mark")
+
+_qp278s, _qn278s, _qm278s = _fq278["prepared"], _fq278["not_needed"], _fq278["meta"]
+_why278 = {}
+for _v in _qn278s.values():
+    _why278[_v["reason"]] = _why278.get(_v["reason"], 0) + 1
+check((_qm278s["districts_prepared"], _qm278s["districts_not_needed"], _qm278s["prepared"]) == (len(_qp278s), len(_qn278s), "2026-11-11") == (40, 27, "2026-11-11")
+      and _why278 == {"PUBLISHES_A_FEE_DOCUMENT_ITSELF": 25, "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK": 1, "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED": 1}
+      and set(_qp278s) | set(_qn278s) == set(_ld278) and not set(_qp278s) & set(_qn278s)
+      and _qn278s[_BZ278]["reason"] == "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK" and len(_qn278s[_BZ278]["documents"]) == 3
+      and _qn278s[_SP278]["an_earlier_look"]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _qn278s[_SA278]["reason"] == "PUBLISHES_A_FEE_DOCUMENT_ITSELF",
+      f"the requests prepared, and not sent: 40, with 27 districts needing none. Saratoga UWCD publishes its schedule; Brazoria "
+      f"County GCD published one at the earlier look; South Plains UWCD's request is withdrawn until a person has looked ({_why278})")
+check(all(r["counties"] == _ld278[n]["counties"] for n, r in _qp278s.items())
+      and _qm278s["counties_covered"] == len({c for r in _qp278s.values() for c in r["counties"]}) == 104,
+      "  each request names the counties the locator's record names, 104 between them: the file had kept September's lists, "
+      "from before a district's counties were counted by one rule, and said 175")
+_qw278s = {n: r["why_the_rate_is_not_already_known"] for n, r in _qp278s.items()}
+check(sorted(n for n, w in _qw278s.items() if w.get("site_notices")) == [_BV278, _KC278]
+      and sorted(n for n, w in _qw278s.items() if w.get("not_reached_at_a_later_look")) == _old278[:2]
+      and all(w["site_finding"] == "REACHED_NO_FEE_DOCUMENT" for w in _qw278s.values()),
+      "  the two requests whose district's site shows a notice name it and say to look again first, and the two whose site a "
+      "later look did not reach say so")
+
+_cp278 = _cc278["meta"]["per_dataset"]
+_cn278 = _cc278["counties"]
+check((_cp278["district_fee_schedule_published"]["counties"], _cp278["district_fee_rate_in_schedule"]["counties"],
+       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (41, 20, 8)
+      and _cn278["Lampasas"]["district_fee_schedule_published"] == 1 and _cn278["Lampasas"]["district_fee_rate_in_schedule"] == 0
+      and _cn278["Blanco"]["district_fee_rate_in_schedule"] == 1 and _cn278["Brazoria"]["district_fee_schedule_published"] == 1,
+      "the county coverage: a district publishing a schedule in 41 counties, Lampasas new among them, and stating a rate priced "
+      "by volume in 20, Blanco new among them; Brazoria County is still counted, on September's reading")
+release_stores()
+# ---------------------------------------------------------------- the day a district's fee schedule takes effect (2026-11-11)
+print("\ndistrict fees: a schedule is dated by the day it takes effect, the latest it prints where it prints several, and by its adoption only where it prints none")
+import districtfees as _dfe279                                               # noqa: E402
+import oilfieldsupply as _ofs279                                             # noqa: E402
+
+check([_dfe279._day(x) for x in ("September 1, 2026", "DECEMBER 14, 2023", "May 12,2017", "08/26/2026")]
+      == [(2026, 9, 1), (2023, 12, 14), (2017, 5, 12), (2026, 8, 26)]
+      and [_dfe279._day(x) for x in ("the first of next month", "Sept 31st", "13/01/2026", "", None)] == [None] * 5,
+      "a date is ordered only in a form a schedule prints, month name or numbers; any other form is not ordered against another")
+_w279 = _dfe279._when
+check(_w279({"stated_dates": [{"word": "adopted", "date": "December 17, 2018"}, {"word": "amended", "date": "September 21, 2023"},
+                              {"word": "effective", "date": "January 1, 2026"}]}) == ", effective January 1, 2026"
+      and _w279({"stated_dates": [{"word": "effective", "date": "October 1, 2024", "until": "September 30, 2025"},
+                                  {"word": "adopted", "date": "August 1, 2024"}]}) == ", effective October 1, 2024 until September 30, 2025"
+      and _w279({"stated_dates": [{"word": "effective", "date": "January 1, 2024"}, {"word": "effective", "date": "January 1, 2024"}]})
+      == ", effective January 1, 2024",
+      "a schedule that prints one effective day is dated by it, whatever adoption day it prints first, with the day it runs until where "
+      "it prints one; the same day printed twice is one day")
+check(_w279({"stated_dates": [{"word": "adopted", "date": "March 19, 2018"}, {"word": "effective", "date": "January 1, 2019"},
+                              {"word": "effective", "date": "October 19, 2020"}, {"word": "effective", "date": "January 1, 2016"}]})
+      == ", effective October 19, 2020, the latest of the 3 effective dates it prints"
+      and _w279({"stated_dates": [{"word": "effective", "date": "the first of next month"}, {"word": "effective", "date": "January 1, 2024"}]})
+      == ", effective the first of next month, the first of the 2 effective dates it prints",
+      "  one that prints several is dated by the latest, and says it is the latest of that many; where one of them cannot be "
+      "ordered, by the first printed, and says that")
+check(_w279({"stated_dates": [{"word": "amended", "date": "May 1, 2020"}, {"word": "approved", "date": "June 1, 2020"}]}) == ", approved June 1, 2020"
+      and _w279({"stated_dates": [{"word": "amended", "date": "May 1, 2020"}]}) == " with no effective date printed on it" == _w279({}),
+      "  one that prints no effective day is dated by the day it was adopted or approved, and one that prints neither says so")
+
+_fs279 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))["districts"]
+_st279 = {n: r["documents"][0] for n, r in _fs279.items() if r["finding"] == "SCHEDULE_STATES_RATES"}
+_dfe279.reload()
+_cl279 = {n: _dfe279.clause(n) for n in _st279}
+_hd279 = {n: c[len("district fee schedule"):c.index(":")] for n, c in _cl279.items() if c}
+check(len(_hd279) == len(_st279) >= 12
+      and all(h.startswith(", effective ") for n, h in _hd279.items() if any(x["word"] == "effective" for x in _st279[n].get("stated_dates") or []))
+      and all("adopted" not in h and "approved" not in h for h in _hd279.values()),
+      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses): none is dated by an adoption today")
+_NT279, _CT279 = "Northern Trinity Groundwater Conservation District", "Comal Trinity Groundwater Conservation District"
+_TG279, _BB279 = "Trinity Glen Rose Groundwater Conservation District", "Bluebonnet Groundwater Conservation District"
+_SW279 = "Southwestern Travis County Groundwater Conservation District"
+check(_hd279[_NT279] == ", effective January 1, 2026" and _hd279[_SW279] == ", effective October 1, 2025"
+      and [x["date"] for x in _st279[_NT279]["stated_dates"] if x["word"] == "adopted"] == ["December 17, 2018"],
+      "  Northern Trinity GCD's rate letter, which names its rules' adoption in 2018 ahead of a rate effective January 1, 2026, and "
+      "Southwestern Travis County GCD's schedule, adopted three weeks before it took effect: each is dated by the day it takes effect")
+check(_hd279[_CT279] == ", effective October 19, 2020, the latest of the 3 effective dates it prints"
+      and _hd279[_TG279] == ", effective January 1, 2024, the latest of the 2 effective dates it prints"
+      and _hd279[_BB279] == ", effective October 1, 2025, the latest of the 2 effective dates it prints",
+      "  Comal Trinity GCD's, revised in place; Trinity Glen Rose GCD's, with a rate that starts later than the schedule; and "
+      "Bluebonnet GCD's, with an older day beside its excess pumpage fee: each is dated by the latest day it prints, and says so")
+check(sum(1 for h in _hd279.values() if h == " with no effective date printed on it") == 3
+      and "published fee schedule (effective October 1, 2025, the latest of the 2 effective dates it prints) charges" in _ofs279.export_clause("Bluebonnet GCD")
+      and "published fee schedule (effective December 28, 2010) charges" in _ofs279.export_clause("Panola County GCD"),
+      "  three schedules print no day at all and are told so; and the oilfield supply line's export clause carries the same words")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

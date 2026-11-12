@@ -109,11 +109,25 @@ is never filled in from a neighbour.
   read into a dossier yet, so every item of title is listed as not known.
 - **7, water, disposal, power, transport.** The oilfield lens at the mean of the wells' surface points: each of its
   rows with its own reach and its stores' dates. The rows were written for a parcel and speak of that point as the
-  centroid; the section's first statement says so. The power, rail and highway lines read a parcel's own record and
-  are silent at a point, which is said once. A row that searched its stores and found nothing is a statement too:
-  it says nothing is on record and what was searched, and it opens to the stores searched and their dates. The
-  section then lists what such an absence leaves open, the roadmap's limit being "No matching record is not a clean
-  bill of health." A row whose store is not built yet was not searched, and is listed as not known.
+  centroid; the section's first statement says so. Beside the lens, five site lines are read at that point (since
+  2026-11-11) from fields `pointsite.py` measures there by the bulk passes' own rules, from layers held here: the
+  retail electric territories over the point; the nearest active rail line with its class, its owner's reporting mark
+  and its subdivision; TxDOT's count at the nearest station within 3 km; the nearest state highway, the nearest
+  interstate and the nearest freeway exit within 25 miles; and the nearest posted or closed bridge and the nearest
+  coded clearance within 5 miles, from the National Bridge Inventory. They say there what they say of a parcel: a
+  territory is not a rate or a capacity, a distance to a line is not a spur, a count is the road's at the station, a
+  centreline distance is not access, and a structure is a point near and not a route a truck must take. The highway
+  layer is new: `build_highways.py` pulls the interstate, US, state highway, loop, spur, toll and business systems of
+  TxDOT's Roadway Inventory for the whole state, with the generalisation `highway_bulk.py` pulls a county's at, and
+  writes nothing unless the segments read are the segments the service counts (208,178 on 2026-11-11, 987 highways,
+  TxDOT's data last edited 2026-10-30). A point is boxed by its own reach in every direction, so its figure is the
+  nearest within that reach; a parcel's can stop at its county's box. The distance to a transmission line or a
+  substation is not measured at a point, since no statewide layer of them is held, and the section lists it as not
+  known with that reason, as it does the roads between the point and the highway. A row that searched its stores and
+  found nothing is a statement too: it says nothing is on record and what was searched, and it opens to the stores
+  searched and their dates. The section then lists what such an absence leaves open, the roadmap's limit being "No
+  matching record is not a clean bill of health." A row whose store is not built yet was not searched, and is listed
+  as not known.
 - **8, permits and obligations.** The shut-in dates on its well bores and, for each bore marked plugged, the dates
   on its plugging record; its operator's standing where the P-5 status is not the active one; the operator number's
   financial assurance option; and the lens's rows on
@@ -318,6 +332,16 @@ not chosen again.
 The record is `data/oil/dossier_cases/317.json`, built 2026-11-11 from the dump listed 2026-10-27, with reports through
 2026-08.
 
+At their wells' points (2026-11-11) all five lie where the layer of retail electric territories maps two, a
+cooperative's and a delivery company's. Four are 10 to 22 miles from an active line of the railroad whose reporting
+mark is UP, a branch line for the horizontal case and a main line for three others; the inactive case has no active
+line within the pass's 25 miles. Two have a TxDOT count station within 3 km, the same one, on a farm-to-market road
+counted at 528 vehicles a day in 2025; for the other three traffic is unmeasured. All five are 1 to 5 miles from the
+centreline of a US or state highway (US 87 for two, SH 137, SH 115 and SH 349). Four are 11 to 22 miles from an
+interstate's; the inactive case has none within 25 miles. The nearest freeway exit is 6 to 19 miles off. None has a
+posted, closed or low-clearance structure of the National Bridge Inventory within 5 miles. None of this is service or
+a route: a spur is a switch agreement, a territory is not a rate, and a centreline is not a driveway.
+
 ## Held to RRC's rows, a second time
 
 The stores' own builds hold every entity to RRC's tables statewide. This holds the five to them one row at a time,
@@ -381,6 +405,19 @@ bores report on it, and a well bore's production is never added from the well.
 - The elevation the wells store now keeps is not said in a dossier yet.
 - A first-seen date for a filing. The production store logs a month a later dump changed, and nothing does the same
   for a well bore's filings.
+- Power at the wells' point, the rest of it. The distance to a transmission line and to a substation is not measured
+  there: `grid_bulk.py` reads two live services county by county and keeps no statewide layer. Holding one needs its
+  source chosen first, and that is a choice of terms and of age before it is one of code. The transmission layer the
+  pass reads is titled an archive ("It will no longer be updated or maintained", its data current to 09/30/2024) and
+  its item page puts it under "the Esri Master License Agreement". The substation layer it reads is an item an
+  individual account published on 2022-02-14 and has not edited since (both read 2026-11-11). OpenStreetMap's power
+  lines and substations, under the licence the freeway exits are already held under, are the candidate; they would not
+  be the layer a parcel's own distance is measured against. The nearest power plant and the county's interconnection
+  queue are built layers, not held ones, and are not read at a point either.
+- Transport at the wells' point, the rest of it. The highway layer holds the interstate, US and state systems and no
+  farm-to-market, ranch or county road, so the road a truck would take from the wells to the highway is not known, nor
+  the time the drive takes, nor a load limit posted on a road and not on a bridge. Nothing here routes a truck from a
+  bare point: `drivetime_bulk.py` routes parcels.
 
 ## Checked
 
@@ -430,3 +467,18 @@ to read are each no comparison, with the reason. On the stores as built it reads
 production store apart from the dossier: for Martin County's horizontal case, where the dossier counts the same wells
 and the wells store's sum for each well kept is its twelve months' own, and for an entity whose well the design read's
 rule set aside, where no comparison is made and none of the wells kept began within the dump's last eleven months.
+
+It holds the point's fields to made-up layers: the nearest active line measured as the facilities pass measures it,
+with an abandoned line beside the point left out; both certificated territories named; the nearest count station
+within 3 km with the changes the traffic pass keeps; the nearest highway, interstate and freeway exit as the highway
+pass measures them, against the stretch of a long highway that touches the point's box; the posted, closed and low
+structures within 5 miles as the services pass measures them; a line, a highway and a station due east and just inside
+their reaches found, where a box of reach / 100000 degrees would miss them; an absence said past each pass's reach, by
+the highway and bridges lines only on a record that carries the reach searched, which no parcel's does; and a layer
+that is not on disk giving no field. It holds the highway layer's builder to made-up answers, with no request leaving
+the suite: paging by OBJECTID, one feature per highway with its pieces joined and none lost, the day the layer says
+its data was last edited, and nothing written when the read comes up short of the service's count. It holds the layer
+as held to that count and to the systems the highway pass measures. And on the layers held, to Martin County's
+horizontal case, whose dossier says the utility, rail, the nearest counted road, the highway and the bridges at its
+wells' point, each opening to its layer and the day it was read, and lists the distance to a line or a substation and
+the roads between the point and the highway as not known, with the reason.

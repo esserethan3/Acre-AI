@@ -4,8 +4,8 @@
 
     python3 platform/bulk/import_district_permit_register.py --district "Post Oak Savannah GCD" \\
         --file response.xlsx --received 2026-10-15 \\
-        [--sheet NAME] [--map use=Use,volume="Permitted Amount (AF/yr)",county=County,aquifer=Aquifer,status=Status] \\
-        [--unit af|gal|mg] [--request-ref PIR-...]
+        [--sheet NAME] [--header-row N] [--unit af|gal|kgal|mg] [--request-ref PIR-...] \\
+        [--map use=Use,volume="Permitted Amount (AF/yr)",county=County,aquifer=Aquifer,status=Status,used="Metered Use"]
 
 THE IMPORT PATH, BUILT BEFORE ANY REGISTER ARRIVES. Exactly one register is
 held today (the Edwards Aquifer Authority's, read_eaa_permits.py), and the
@@ -23,15 +23,60 @@ this is how it enters, and the rule it enters under is the EAA's:
   page, which is where the authoritative answer lives.
 
 WHAT IS KEPT PER ROW: use class (as the district spells it, and a folded
-class), county, aquifer, status, and the permitted volume in acre-feet a
-year. WHAT IS NEVER KEPT: any column whose header names a holder, owner,
-permittee, applicant, address, permit or well number, or tract; those
-columns are dropped by name before a value is read, and the dropped headers
-are listed in the store so the drop is auditable.
+class), county, aquifer, status, the year the permit ends, and the permitted
+volume in acre-feet a year. WHAT IS NEVER KEPT: any column whose header names a
+holder, owner, permittee, applicant, address, permit or well number, or tract;
+those columns are dropped by name before a value is read, and the dropped
+headers are listed in the store so the drop is auditable.
 
-PERMITTED IS NOT PUMPED. A register states what may be produced. Where a
-district also publishes production, that is a different file and a different
-importer; this store carries nothing about actual use and says so.
+NO FIGURE GIVES ONE PERMIT BACK (2026-11-11). Menard County UWD's list, the
+first register small enough to show it, would have come out with four sums
+that were each one well's own volume. So:
+  * a sum is carried only over three permits or more (MIN_PERMITS): for the
+    register, and for each use, county, aquifer, status and end year;
+  * where the groups too small to state hold fewer than three permits between
+    them, the smallest stated group's sum is withheld with theirs, since the
+    total less the stated sums would otherwise be theirs alone; what is
+    withheld is stated once, together (sums_not_stated_apart), when it is
+    three permits' or more;
+  * the median is the size bin the middle permit falls in, never its volume;
+    and the largest permit's share is gone, since times the total it was the
+    permit. No sum over permits picked by their size takes its place: beside
+    a class's own sum, the three largest permits' sum could leave one
+    permit's.
+
+A LABEL IS KEPT ONLY WHEN IT READS AS A CLASS. A use, an aquifer or a status is
+kept as the district spells it when every word of it is a class word for its
+field (USE_WORDS, STATUS_WORDS, and for an aquifer the words of USGS's aquifer
+names in data/water/usgs_aquifer_codes.json) and it holds no digit; a county
+when it is one of the 254. Any other label — a note or a name written into
+the cell — is counted under "(not spelled here)" and never kept. A use is
+still folded to its class from what the cell says.
+
+THE SHEET AS IT COMES. A title may sit above the header: the header is the
+first row in which a permitted-volume column is found (--header-row names it
+outright). The unit is the one the volume column's header states (acre-feet,
+gallons, thousands of gallons, million gallons); --unit is needed only when it
+states none, and a --unit the header contradicts is refused. A column of
+gallons a minute is a rate and is never a volume. A row with nothing but a
+computed zero is not a row. THE SHEET'S OWN TOTAL — a row whose volume cell
+adds the rows above it, or that says "total", or the last row with a volume
+and nothing that names a permit — is kept apart from the permits
+(sheet_total) with how many of them it adds. Where it leaves out one or two
+permits, only it is carried and no sum of our own, since the difference would
+be theirs; where what it leaves out cannot be told, it is not carried.
+
+OF A DROPPED COLUMN only two things are ever looked at: whether its cell is
+empty, and whether it says "total" — to tell the sheet's own total and an
+empty row from a permit. No value of it is kept, printed or compared with
+anything else.
+
+PERMITTED IS NOT PUMPED. A register states what may be produced. Where the
+same sheet carries a column of amounts used, metered or reported, that column
+is never taken for the permitted volume: it is summed apart (reported), under
+the same floor, in the unit its own header states or else as written. Where a
+district publishes production in a file of its own, that is a different
+importer.
 
 A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
 the permit totals and the reported production in one workbook a year: a block
@@ -57,26 +102,43 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "data", "water", "district_permit_registers")
+AQUIFER_CODES = os.path.join(ROOT, "data", "water", "usgs_aquifer_codes.json")
+MIN_PERMITS = 3                    # a sum over fewer permits than this is not carried: it could be one permit's own
+HEADER_SEARCH = 25                 # a header is looked for in a sheet's first rows: a title or a blank line may sit above it
+NOT_SPELLED = "(not spelled here)"
 
-# Columns the importer will NOT read, matched on the folded header. A header
-# naming a holder in any of these ways is dropped before its values are seen.
-DROP = re.compile(r"(holder|owner|permittee|applicant|name|address|street|city\b|zip|phone|email|contact|"
-                  r"permit\s*(?:no|num|number|id|#)|well\s*(?:no|num|number|id|#)|tract|legal|abstract|survey\s*(?:no|num)|"
-                  r"parcel|account|lat|lon|coord|location)", re.I)
-# The fields this store keeps, and the header spellings that mean them.
+# Columns the importer will NOT read, matched on the folded header and on the header as written (so "Permit #" is
+# caught, which folds to "permit"). A header naming a holder in any of these ways is dropped before its values are
+# seen. Whole words where a part of a word would catch a volume: "gallons" holds "lon" and "allocation" "location".
+DROP = re.compile(
+    r"(holder|owner|permittee|applicant|name|address|street|\bcity\b|\bstate\b|zip|phone|e\s*mail|contact|entity|company|"
+    r"operator|lessee|customer|producer|\buser\b|organi[sz]ation|business|driller|permit\s*(?:nos?|num|number|id|#)|"
+    r"well\s*(?:nos?|num|number|id|#)|\bid\b|tract|legal|abstract|survey\s*(?:no|num)|parcel|account|\blat(?:itude)?\b|"
+    r"\blon(?:gitude)?\b|\blong\b(?! term)|coord|\blocation\b)", re.I)
+KEEP_NAME = re.compile(r"^(?:county|aquifer|formation|use) name$")      # a label's own name column is not a holder's
+# The fields this store keeps, and the header spellings that mean them (matched folded, as whole words).
 FIELDS = {
-    "use": ("use", "use type", "type of use", "purpose", "use class", "water use", "permitted use", "category"),
+    "use": ("use", "use type", "type of use", "purpose", "use class", "water use", "permitted use", "category", "well use",
+            "purpose of use", "beneficial use"),
     "volume": ("permitted amount", "permitted volume", "authorized amount", "authorized volume", "annual production",
                "permitted af", "af/yr", "acre-feet", "acre feet", "amount", "volume", "gallons per year", "gal/yr",
-               "permitted production", "allocation", "annual withdrawal"),
-    "county": ("county",),
-    "aquifer": ("aquifer", "formation", "source aquifer"),
-    "status": ("status", "permit status", "active"),
+               "permitted production", "allocation", "annual withdrawal", "water production", "gallons", "ac ft", "acft"),
+    "county": ("county", "county name"),
+    "aquifer": ("aquifer", "formation", "source aquifer", "aquifer name"),
+    "status": ("status", "permit status", "active", "well status"),
     "term_end": ("expiration", "expires", "expiration date", "term end", "end date"),
+    "used": ("amount used", "metered", "reported production", "production reported", "reported use", "actual production",
+             "actual use", "pumped", "pumpage", "water used"),
 }
-UNIT_TO_AF = {"af": 1.0, "gal": 1.0 / 325851.0, "mg": 1000000.0 / 325851.0}
-# Use classes, folded the way the water-use survey folds them.
-USE_CLASS = [("municipal", r"munic|public\s*supply|pws|city|utility|water\s*supply\s*corp|wsc|domestic\s*supply"),
+USED = re.compile(r"\b(?:used|metered|reported|actual|pumped|pumpage)\b")       # a column of what was produced
+PERMITTED = re.compile(r"permit|authori[sz]|approv|allocat|allow")              # a column of what may be
+UNIT_TO_AF = {"af": 1.0, "gal": 1.0 / 325851.0, "kgal": 1000.0 / 325851.0, "mg": 1000000.0 / 325851.0}
+_UNIT_RANK = {"af": 0, "kgal": 1, "gal": 2, "mg": 3}
+# Use classes. A use that names oil and gas work is its own class, apart from the rest of industry.
+USE_CLASS = [("oil_and_gas", r"\bfrac|hydraulic\s*frac|\boil\b|\bo\s*&\s*g\b|oil\s*field|"
+                             r"\bgas\s*(?:well|drilling|production)|drilling\s*(?:supply|rig|water)|rig\s*supply"),
+             ("municipal", r"munic|public\s*supply|public\s*water|pws|\bcity\b|utility|water\s*supply\s*corp|wsc|"
+                           r"domestic\s*supply"),
              ("irrigation", r"irrig|agric|farm|crop"),
              ("industrial", r"indust|manufact|commercial|mining|oil|gas|power|steam|electric"),
              ("livestock", r"livestock|stock|cattle|ranch|dairy|poultry"),
@@ -84,59 +146,209 @@ USE_CLASS = [("municipal", r"munic|public\s*supply|pws|city|utility|water\s*supp
              ("recreation", r"recreat|golf|park|amenity"),
              ("other", r".")]
 BINS = [(0, 10), (10, 50), (50, 100), (100, 500), (500, 1000), (1000, 5000), (5000, 10000), (10000, float("inf"))]
+# The words a label may be made of to be kept as spelled. A word that is not here is not a class word: the label is
+# counted and not kept. A new class word is added here on purpose, after the label is read on the terminal.
+USE_WORDS = frozenset("""irrigation irrigated agricultural agriculture ag farm farming crop crops livestock stock cattle
+    dairy poultry ranching feedlot municipal public water supply pws utility domestic household residential industrial
+    industry manufacturing commercial mining mine quarry sand gravel aggregate oil gas frac fracking fracturing hydraulic
+    drilling rig oilfield exploration production power steam electric generation cooling recreation recreational golf
+    course park amenity landscape lawn pond lake fill wildlife aquaculture fish nursery orchard vineyard winery bottling
+    bottled export transport wholesale retail institutional school monitoring monitor test observation dewatering
+    remediation geothermal closed loop fire protection suppression construction dust control station other unknown unstated none
+    multiple mixed use uses well wells and or of for the non exempt historic new operating permit n a na""".split())
+STATUS_WORDS = frozenset("""active inactive expired void voided pending approved denied issued renewed renewal cancelled
+    canceled revoked suspended terminated withdrawn operational operating plugged capped abandoned unused open closed test
+    well production permit backup standby emergency monitor monitoring confidential confidental temporary permanent new
+    existing exempt non unknown unstated none other in use not drilled proposed complete completed current historic yes
+    no true false n a na""".split())
+_AQUIFER_BASE = frozenset("""aquifer aquifers formation group member unknown unstated other none upper middle lower north
+    south east west and of the undifferentiated alluvium alluvial n a na""".split())
+_TOTAL_WORD = re.compile(r"^(?:grand |sub |district )?totals?"
+                         r"(?: (?:permitted|permits|volume|amount|production|af|ac ft|acre feet|gallons))?$")
+_NUM = re.compile(r"^\$?\s*([0-9][0-9,]*(?:\.[0-9]*)?|\.[0-9]+)\s*"
+                  r"(?:afy?|ac[\s./-]*ft\.?|acre[\s-]*f(?:ee|oo)t|gal(?:lon)?s?\.?|mg)?\s*(?:(?:/|per)\s*(?:yr|year)\.?)?$", re.I)
+_aquifer_words: frozenset | None = None
+_county_names: dict | None = None
 
 
 def _fold(h) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(h or "").lower()).strip()
 
 
+_SPELL = {f: tuple(_fold(s) for s in sps) for f, sps in FIELDS.items()}
+
+
 def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
+def _blank(v) -> bool:
+    return v is None or str(v).strip() == ""
+
+
+def _bin(lo, hi) -> str:
+    return f"{lo}-{'' if hi == float('inf') else hi}"
+
+
+def unit_of(header) -> str | None:
+    """The unit a column's header states: af, gal, kgal or mg; "rate" for gallons a minute or a day, which is no
+    annual volume; None when it states none."""
+    f = _fold(header)
+    if re.search(r"\b(?:gpm|gpd|mgd|cfs)\b|\bper (?:minute|min|day|month|hour)\b", f):
+        return "rate"
+    if re.search(r"\b(?:million gallons?|mg|mgy)\b", f):
+        return "mg"
+    gal = re.search(r"\bgal(?:lon)?s?\b", f)
+    if re.search(r"\bkgal\b", f) or (gal and re.search(r"\b(?:1000|1 000|thousands?)\b", f)):
+        return "kgal"
+    if gal:
+        return "gal"
+    if re.search(r"\bac(?:re)?s? ?(?:ft|feet|foot)\b|\bacft\b|\bafy?\b", f):
+        return "af"
+    return None
+
+
+def _matches(folded: str, field: str) -> bool:
+    return any(folded == sp or (len(sp) > 4 and re.search(rf"\b{re.escape(sp)}\b", folded)) for sp in _SPELL[field])
+
+
+def _is_dropped(header) -> bool:
+    f = _fold(header)
+    return bool((DROP.search(f) or DROP.search(str(header).lower())) and not KEEP_NAME.match(f))
+
+
+def volume_columns(header: list, taken=()) -> list:
+    """The columns that could be the permitted volume, the best first: one whose header says permitted, authorized or
+    approved before one that does not; acre-feet before gallons; then the sheet's own order. A column of amounts used
+    is never one, nor a rate, nor a column dropped by name."""
+    cands = []
+    for i, h in enumerate(header):
+        fh = _fold(h)
+        if h in taken or _is_dropped(h) or (USED.search(fh) and not PERMITTED.search(fh)):
+            continue
+        u = unit_of(h)
+        says = bool(PERMITTED.search(fh))
+        if u == "rate" or not (_matches(fh, "volume") or (says and u)):
+            continue
+        cands.append(((0 if says else 1, _UNIT_RANK.get(u or "", 9), i), h))
+    return [h for _, h in sorted(cands)]
+
+
 def map_columns(header: list, explicit: dict | None = None) -> tuple[dict, list]:
-    """(field → column, dropped columns). Explicit --map wins; a column whose
-    header names a holder is dropped even when --map points at it."""
+    """(field → column, dropped columns). Explicit --map wins, matched on the header as written or folded; a column
+    whose header names a holder is dropped even when --map points at it."""
     explicit = explicit or {}
     folded = {h: _fold(h) for h in header}
-    dropped = [h for h, f in folded.items() if DROP.search(f)]
+    dropped = [h for h in header if _is_dropped(h)]
+    free = [h for h in header if h not in dropped]
     cols: dict[str, str] = {}
     for f, col in explicit.items():
-        if col in header and col not in dropped:
-            cols[f] = col
-    for f, spellings in FIELDS.items():
-        if f in cols:
-            continue
-        for h, fh in folded.items():
-            if h in dropped:
-                continue
-            if any(fh == sp or (len(sp) > 4 and sp in fh) for sp in spellings):
-                cols[f] = h
-                break
+        hit = next((h for h in free if h == col or folded[h] == _fold(col)), None)
+        if hit is not None and f in FIELDS:
+            cols[f] = hit
+    if "used" not in cols:
+        hit = next((h for h in free if h not in cols.values() and USED.search(folded[h]) and not PERMITTED.search(folded[h])
+                    and (_matches(folded[h], "used") or unit_of(h) in UNIT_TO_AF)), None)
+        if hit is not None:
+            cols["used"] = hit
+    if "volume" not in cols:
+        cands = volume_columns(header, taken=tuple(cols.values()))
+        if cands:
+            cols["volume"] = cands[0]
+    for f in ("use", "county", "aquifer", "status", "term_end"):
+        if f not in cols:
+            hit = next((h for h in free if h not in cols.values() and _matches(folded[h], f)), None)
+            if hit is not None:
+                cols[f] = hit
     return cols, dropped
 
 
-def read_rows(path: str, sheet: str | None = None) -> tuple[list, list]:
+def _unique(cells: list) -> list:
+    """A header row's cells as column names: white space folded, and a blank, repeated or very long cell named by its
+    place, so no two columns share a name and no sentence becomes one."""
+    out: list[str] = []
+    for i, c in enumerate(cells):
+        h = re.sub(r"\s+", " ", str(c)).strip() if c is not None else ""
+        if not h or h in out or len(h) > 80:
+            h = f"(column {i + 1})"
+        out.append(h)
+    return out
+
+
+def _letter(i: int) -> str:
+    """A sheet's column letter for a 0-based column: 0 → A, 26 → AA."""
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def read_table(path: str, sheet: str | None = None, header_row: int | None = None, explicit: dict | None = None) -> dict:
+    """A register's sheet: {"header", "rows" (one dict a row, by column name), "row_numbers" (each row's place on the
+    sheet), "formulas" (sheet row → the formula in its volume cell, a workbook's only), "volume_letter", "header_row",
+    "rows_above_the_header"}. The header is header_row when given, else the first of the sheet's first rows in which a
+    permitted-volume column is found; rows with no cell filled are left out."""
+    fgrid = None
     if path.lower().endswith((".xlsx", ".xlsm")):
         import openpyxl
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
         ws = wb[sheet] if sheet else wb[wb.sheetnames[0]]
-        it = ws.iter_rows(values_only=True)
-        header = [str(c).strip() if c is not None else "" for c in next(it)]
-        rows = [dict(zip(header, r)) for r in it if any(c is not None and str(c).strip() for c in r)]
-        return header, rows
-    with open(path, encoding="utf-8-sig", newline="") as fh:
-        rd = csv.DictReader(fh)
-        header = list(rd.fieldnames or [])
-        return header, [r for r in rd if any((v or "").strip() for v in r.values())]
+        grid = [list(r) for r in ws.iter_rows(min_row=1, min_col=1, values_only=True)]
+        wf = openpyxl.load_workbook(path, read_only=True, data_only=False)
+        fs = wf[sheet] if sheet else wf[wf.sheetnames[0]]
+        fgrid = [list(r) for r in fs.iter_rows(min_row=1, min_col=1, values_only=True)]
+    else:
+        with open(path, encoding="utf-8-sig", newline="") as fh:
+            grid = [list(r) for r in csv.reader(fh)]
+    if header_row is None:
+        header_row = next((i + 1 for i, r in enumerate(grid[:HEADER_SEARCH])
+                           if "volume" in map_columns(_unique(r), explicit)[0]), None)
+        if header_row is None:
+            raise SystemExit(f"{os.path.basename(path)}: no row among the first {HEADER_SEARCH} has a permitted-volume "
+                             "column; pass --header-row and --map volume=<column>")
+    if not 1 <= header_row <= len(grid):
+        raise SystemExit(f"--header-row {header_row}: the sheet has {len(grid)} rows")
+    hi = header_row - 1
+    header = _unique(grid[hi])
+    vol = map_columns(header, explicit)[0].get("volume")
+    rows, numbers, formulas = [], [], {}
+    for j in range(hi + 1, len(grid)):
+        r = grid[j]
+        if all(_blank(c) for c in r):
+            continue
+        rows.append(dict(zip(header, list(r) + [None] * (len(header) - len(r)))))
+        numbers.append(j + 1)
+        if fgrid is not None and vol is not None and j < len(fgrid):
+            vi = header.index(vol)
+            f = fgrid[j][vi] if vi < len(fgrid[j]) else None
+            if isinstance(f, str) and f.startswith("="):
+                formulas[j + 1] = f
+    unstored = sum(1 for row, number in zip(rows, numbers) if number in formulas and row.get(vol) is None)
+    if unstored:
+        raise SystemExit(f"{os.path.basename(path)}: {unstored} volume cells are formulas with no stored value, so nothing can be "
+                         "read from them; open the workbook in a spreadsheet program and save it, then import that copy")
+    return {"header": header, "rows": rows, "row_numbers": numbers, "formulas": formulas,
+            "volume_letter": _letter(header.index(vol)) if vol is not None else None, "header_row": header_row,
+            "rows_above_the_header": sum(1 for r in grid[:hi] if not all(_blank(c) for c in r))}
+
+
+def read_rows(path: str, sheet: str | None = None) -> tuple[list, list]:
+    """(header, rows) of a register's sheet: read_table's, for a caller that wants no more."""
+    t = read_table(path, sheet)
+    return t["header"], t["rows"]
 
 
 def _num(v) -> float | None:
-    s = re.sub(r"[^0-9.\-]", "", str(v or ""))
-    try:
-        return float(s) if s not in ("", "-", ".") else None
-    except ValueError:
+    """A volume as a number: a numeric cell, or text that is a number alone, thousands separators and a unit after it
+    allowed. A date, a range or an identifier is not a number."""
+    if v is None or isinstance(v, bool):
         return None
+    if isinstance(v, (int, float)):
+        return float(v) if v == v and abs(v) != float("inf") else None
+    m = _NUM.match(str(v).strip())
+    return float(m.group(1).replace(",", "")) if m else None
 
 
 def _use_class(u: str) -> str:
@@ -146,70 +358,318 @@ def _use_class(u: str) -> str:
     return "other"
 
 
+def aquifer_words() -> frozenset:
+    """The words an aquifer's label may be made of: those of USGS's aquifer names, held in
+    data/water/usgs_aquifer_codes.json, with a few plain ones; without the store, the plain ones alone."""
+    global _aquifer_words
+    if _aquifer_words is None:
+        words = set(_AQUIFER_BASE)
+        try:
+            with open(AQUIFER_CODES, encoding="utf-8") as fh:
+                for n in json.load(fh)["names"].values():
+                    words |= set(re.findall(r"[a-z]+", str(n).lower()))
+        except (OSError, ValueError, KeyError):
+            pass
+        _aquifer_words = frozenset(words)
+    return _aquifer_words
+
+
+def _county(value: str) -> str | None:
+    """One of the 254 counties as the platform spells it, or None: "MENARD COUNTY" and "Menard" are Menard."""
+    global _county_names
+    if _county_names is None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from counties import ROSTER
+        _county_names = {re.sub(r"[^a-z]", "", n.lower()): n for n in ROSTER}
+    return _county_names.get(re.sub(r"[^a-z]", "", re.sub(r"\bco(?:unty)?\b\.?", "", value.lower())))
+
+
+def label(field: str, value) -> str:
+    """A cell's label as the store may keep it: "unstated" for an empty cell; the district's own spelling when it
+    reads as a class (every word a class word for its field, and no digit; a county, one of the 254); else
+    NOT_SPELLED."""
+    s = re.sub(r"\s+", " ", str(value if value is not None else "")).strip()
+    if not s:
+        return "unstated"
+    if field == "county":
+        return _county(s) or NOT_SPELLED
+    words = re.findall(r"[a-z]+", s.lower())
+    allowed = {"use": USE_WORDS, "status": STATUS_WORDS}.get(field) or aquifer_words()
+    if not words or len(s) > 60 or re.search(r"\d", s) or any(w not in allowed for w in words):
+        return NOT_SPELLED
+    return s
+
+
+def _year(v) -> str:
+    """The year of a date cell, as text: a date, or text with a four-digit year in it; "unstated" otherwise."""
+    if hasattr(v, "year"):
+        return str(v.year)
+    m = re.search(r"\b((?:19|20)\d{2})\b", str(v or ""))
+    return m.group(1) if m else "unstated"
+
+
+def _whole_column(formula) -> bool:
+    """A formula that adds a table's whole column, SUM(Table1[gallons]), and not its own row's cell."""
+    f = str(formula or "")
+    return bool(re.search(r"\bSUM\(\s*\w+\[[^\[\]#@]+\]\s*\)", f, re.I)) and "#This Row" not in f and "@" not in f
+
+
+def _floor(groups: dict, own_sums: bool) -> tuple[dict, dict | None]:
+    """One dimension's groups under the floor. groups: label → {"rows", "permits", "af"}. Returns (label → {"rows",
+    "permits"} with "permitted_af_per_year" where it may be stated, what is not stated apart or None). A group of one
+    or two permits states no sum; where such groups hold fewer than three permits between them, the stated group with
+    the fewest permits states none either, so that the total less the stated sums is never one or two permits'."""
+    held = {k for k, g in groups.items() if 0 < g["permits"] < MIN_PERMITS}
+    if held and sum(groups[k]["permits"] for k in held) < MIN_PERMITS:
+        rest = sorted((k for k, g in groups.items() if g["permits"] >= MIN_PERMITS), key=lambda k: (groups[k]["permits"], k))
+        if rest:
+            held.add(rest[0])
+    out = {}
+    for k in sorted(groups):
+        g = groups[k]
+        out[k] = {"rows": g["rows"], "permits": g["permits"]}
+        if own_sums and g["permits"] >= MIN_PERMITS and k not in held:
+            out[k]["permitted_af_per_year"] = round(g["af"], 3)
+    if not held:
+        return out, None
+    apart = {"groups": len(held), "permits": sum(groups[k]["permits"] for k in held)}
+    if own_sums and apart["permits"] >= MIN_PERMITS:
+        apart["permitted_af_per_year"] = round(sum(groups[k]["af"] for k in held), 3)
+    return out, apart
+
+
 def build(district: str, header: list, rows: list, received: str, request_ref: str | None, source_file: str,
-          sha: str, unit: str, explicit_map: dict | None = None, source_url: str | None = None) -> dict:
+          sha: str, unit: str | None = None, explicit_map: dict | None = None, source_url: str | None = None, *,
+          sheet: dict | None = None) -> dict:
+    """The store for one register. header and rows as read_table gives them; sheet, read_table's other facts (row
+    numbers, the volume cells' formulas, the header's row), is what lets a workbook's own total say which rows it
+    adds. unit is needed only when the volume column's header states none."""
     cols, dropped = map_columns(header, explicit_map)
     if "volume" not in cols:
         raise SystemExit(f"no permitted-volume column found (columns were {header}); pass --map volume=<column>")
+    vol = cols["volume"]
+    stated = unit_of(vol)
+    if stated == "rate":
+        raise SystemExit(f"the column {vol!r} is a rate, not an annual volume")
+    if unit and stated and unit != stated:
+        raise SystemExit(f"the volume column's header ({vol!r}) states {stated} and --unit says {unit}")
+    unit_from = "the volume column's header" if stated else "--unit"
+    unit = stated or unit
+    if unit is None:
+        raise SystemExit(f"the volume column's header ({vol!r}) states no unit; pass --unit")
+    if unit not in UNIT_TO_AF:
+        raise SystemExit(f"--unit {unit}: not one of {sorted(UNIT_TO_AF)}")
     factor = UNIT_TO_AF[unit]
-    n = 0
-    unread = 0
-    by_use: dict[str, dict] = {}
-    by_county: dict[str, dict] = {}
-    by_aquifer: dict[str, dict] = {}
-    by_status: dict[str, int] = {}
+    sheet = sheet or {}
+    numbers = sheet.get("row_numbers") or list(range(2, len(rows) + 2))
+    formulas = sheet.get("formulas") or {}
+    letter = sheet.get("volume_letter")
+    labels = [cols[f] for f in ("use", "county", "aquifer", "status", "term_end") if f in cols]
+    naming = dropped + labels
+
+    def names_nothing(r: dict) -> bool:
+        return all(_blank(r.get(h)) for h in naming)
+
+    def says_total(r: dict) -> bool:
+        """The word "total" is all that names the row: a note that begins with it, beside a holder, is a permit's."""
+        said = [r.get(h) for h in naming if not _blank(r.get(h))]
+        return bool(said) and all(isinstance(c, str) and _TOTAL_WORD.match(_fold(c)) for c in said)
+
+    def adds(i: int) -> set[int] | None:
+        """The sheet rows the volume cell of row i adds, when it is a formula over other rows of its own column."""
+        f = formulas.get(numbers[i])
+        if not f or not letter:
+            return None
+        refs = _refs(f.replace("$", ""), letter) - {numbers[i]}          # K$2:K$45 is K2:K45
+        return refs if len(refs) >= 2 else None
+
+    some_name = bool(naming) and any(not names_nothing(r) for r in rows)
+    read = [_num(r.get(vol)) for r in rows]
+    last_vol = max((i for i, v in enumerate(read) if v is not None), default=None)
+    above = max((v for v in read[:last_vol] if v is not None), default=None) if last_vol else None
+    permit_rows, totals_at, empty = [], [], 0
+    for i, r in enumerate(rows):
+        v = read[i]
+        f = formulas.get(numbers[i])
+        if v is not None and (adds(i) is not None or (f and _whole_column(f)) or says_total(r)
+                              or (i == last_vol and above is not None and v >= above and some_name and names_nothing(r))):
+            totals_at.append(i)
+        elif (v is None or v == 0) and all(_blank(r.get(h)) for h in header if h != vol):
+            empty += 1                                    # nothing but a computed zero: not a row
+        else:
+            permit_rows.append(i)
+    if len(totals_at) > max(3, len(rows) // 5):
+        raise SystemExit(f"{len(totals_at)} of {len(rows)} rows read as the sheet's own totals: the volume column looks like "
+                         "running sums, not permits; pass --map volume=<column>")
+
+    dims = {"by_use": {}, "by_county": {}, "by_aquifer": {}, "by_status": {}, "by_year_the_permit_ends": {}}
+    field_of = {"by_use": "use", "by_county": "county", "by_aquifer": "aquifer", "by_status": "status",
+                "by_year_the_permit_ends": "term_end"}
     uses_as_spelled: dict[str, str] = {}
-    bins = {f"{lo}-{'' if hi == float('inf') else hi}": 0 for lo, hi in BINS}
+    not_spelled = {f: {"labels": set(), "rows": 0} for f in ("use", "county", "aquifer", "status")}
+    bins = {_bin(lo, hi): 0 for lo, hi in BINS}
     vols: list[float] = []
+    by_row: dict[int, float] = {}
+    unread = zero = 0
+    used_n = used_both = 0
+    used_sum = used_permitted = 0.0
 
-    def add(bucket: dict, key: str, af: float) -> None:
-        b = bucket.setdefault(key, {"permits": 0, "permitted_af_per_year": 0.0})
-        b["permits"] += 1
-        b["permitted_af_per_year"] += af
+    def key_of(dim: str, r: dict) -> str:
+        f = field_of[dim]
+        if f not in cols:
+            return "unstated"
+        raw = r.get(cols[f])
+        if f == "term_end":
+            return _year(raw)
+        if f == "use":
+            if _blank(raw):
+                return "unstated"
+            lab = label("use", raw)
+            cls = _use_class(str(raw))
+            if lab == NOT_SPELLED:
+                not_spelled["use"]["labels"].add(_fold(raw))
+                not_spelled["use"]["rows"] += 1
+            else:
+                uses_as_spelled.setdefault(lab, cls)
+            return cls
+        lab = label(f, raw)
+        if lab == NOT_SPELLED:
+            not_spelled[f]["labels"].add(_fold(raw))
+            not_spelled[f]["rows"] += 1
+        return lab
 
-    for r in rows:
-        g = lambda f: (str(r.get(cols[f]) or "").strip() if f in cols else "")   # noqa: E731
-        v = _num(r.get(cols["volume"]))
-        if v is None:
+    for i in permit_rows:
+        r = rows[i]
+        v = read[i]
+        af = None
+        if v is None or v < 0:
             unread += 1
-            continue
-        af = v * factor
-        n += 1
-        vols.append(af)
-        use_raw = g("use") or "unstated"
-        cls = _use_class(use_raw) if g("use") else "unstated"
-        uses_as_spelled.setdefault(use_raw, cls)
-        add(by_use, cls, af)
-        add(by_county, (g("county") or "unstated").title(), af)
-        add(by_aquifer, g("aquifer") or "unstated", af)
-        st = g("status") or "unstated"
-        by_status[st] = by_status.get(st, 0) + 1
-        for lo, hi in BINS:
-            if lo <= af < hi:
-                bins[f"{lo}-{'' if hi == float('inf') else hi}"] += 1
-                break
-    for b in (by_use, by_county, by_aquifer):
-        for v in b.values():
-            v["permitted_af_per_year"] = round(v["permitted_af_per_year"], 3)
+        elif v == 0:
+            zero += 1
+        else:
+            af = v * factor
+            vols.append(af)
+            by_row[numbers[i]] = af
+            for lo, hi in BINS:
+                if lo <= af < hi:
+                    bins[_bin(lo, hi)] += 1
+                    break
+        for dim, groups in dims.items():
+            g = groups.setdefault(key_of(dim, r), {"rows": 0, "permits": 0, "af": 0.0})
+            g["rows"] += 1
+            if af is not None:
+                g["permits"] += 1
+                g["af"] += af
+        if "used" in cols:
+            u = _num(r.get(cols["used"]))
+            if u is not None and u >= 0:
+                used_n += 1
+                used_sum += u
+                if af is not None:
+                    used_both += 1
+                    used_permitted += af
+
+    n = len(vols)
     vols.sort()
     total = round(sum(vols), 3)
-    return {"meta": {
-        "version": "district-permit-register-1", "district": district, "received": received, "retrieved": received,
+    # the sheet's own total: the last row kept apart, and how many permits it adds
+    sheet_total = None
+    own_sums = n >= MIN_PERMITS
+    if totals_at:
+        i = totals_at[-1]
+        printed = round((read[i] or 0.0) * factor, 3)
+        refs = adds(i)
+        if refs is not None:
+            k = sum(1 for row in by_row if row in refs)
+            how = "the cell's own formula"
+        elif abs(printed - total) <= max(0.51, 0.0005 * total):
+            k, how = n, "the sum of every permit's volume, which it equals"
+        else:
+            k, how = None, "not told: it is not a formula over rows, and it is not the sum of every permit's volume"
+        sheet_total = {"adds": f"{k} of {n} permits with a volume" if k is not None else None, "told_by": how,
+                       "other_total_rows_left": len(totals_at) - 1}
+        if k is None:
+            sheet_total["carried"] = False
+            sheet_total["why"] = ("which permits it leaves out cannot be told, so its difference from the sum of every permit "
+                                  "could be one permit's volume")
+        elif k < MIN_PERMITS:
+            sheet_total["carried"] = False
+            sheet_total["why"] = "it adds fewer than three permits"
+        else:
+            sheet_total["carried"] = True
+            sheet_total["permitted_af_per_year"] = printed
+            if 0 < n - k < MIN_PERMITS:
+                own_sums = False                          # the difference would be one or two permits' own
+                sheet_total["only_total_carried"] = ("it leaves out one or two permits, so no sum over every permit is carried: "
+                                                     "the difference would be theirs")
+    stated, apart = {}, {}
+    for dim, groups in dims.items():
+        if field_of[dim] not in cols:
+            stated[dim] = None                            # the sheet has no column for it
+            continue
+        stated[dim], a = _floor(groups, own_sums)
+        if a:
+            apart[dim] = a
+    mid = vols[n // 2] if vols else None
+    totals = {"rows": len(permit_rows), "permits": n,
+              "permitted_af_per_year": total if own_sums else None,
+              "mean_permit_af": round(total / n, 3) if own_sums else None,
+              "median_permit_bin_af": None if mid is None else next((_bin(lo, hi) for lo, hi in BINS if lo <= mid < hi), None),
+              "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or "
+                                         "beside a class's own sum, each could give one permit's volume"}
+    if not own_sums:
+        totals["why_no_sum"] = ("fewer than three permits carry a volume" if n < MIN_PERMITS
+                                else "the sheet's own total leaves out one or two permits")
+    out = {"meta": {
+        "version": "district-permit-register-2", "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
-        "unit_as_received": unit, "columns_read": cols, "columns_dropped_by_name": dropped,
+        "unit_as_received": unit, "unit_from": unit_from, "columns_read": cols, "columns_dropped_by_name": dropped,
         "columns_ignored": [h for h in header if h not in cols.values() and h not in dropped],
-        "rows": len(rows), "permits_counted": n, "rows_without_a_readable_volume": unread,
+        "header_row": sheet.get("header_row", 1), "rows_above_the_header": sheet.get("rows_above_the_header", 0),
+        "rows": len(permit_rows), "permits_counted": n, "rows_without_a_readable_volume": unread,
+        "rows_with_a_zero_volume": zero, "rows_left_out_as_empty": empty, "total_rows_kept_apart": len(totals_at),
+        "min_permits_for_a_sum": MIN_PERMITS,
+        "labels_not_spelled": {f: {"labels": len(v["labels"]), "rows": v["rows"]} for f, v in not_spelled.items() if v["rows"]},
         "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume — dropped at the row; "
-                            "and nothing about what was PUMPED: a register states what may be produced",
+                            "no sum over fewer than three permits, no median volume and no largest permit's share, since each "
+                            "would be a permit's own figure; no label that does not read as a class; and nothing about what "
+                            "was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
         "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
-    }, "totals": {"permits": n, "permitted_af_per_year": total,
-                  "median_permit_af": vols[len(vols) // 2] if vols else None,
-                  "largest_permit_share": round(vols[-1] / total, 4) if vols and total else None,
-                  "largest_permit_share_note": "the share alone — a single volume would name its holder"},
-        "by_use": dict(sorted(by_use.items())), "uses_as_spelled_by_the_district": uses_as_spelled,
-        "by_county": dict(sorted(by_county.items())), "by_aquifer": dict(sorted(by_aquifer.items())),
-        "by_status": dict(sorted(by_status.items())), "size_distribution_af": bins}
+    }, "totals": totals, "sheet_total": sheet_total,
+        "by_use": stated["by_use"], "uses_as_spelled_by_the_district": dict(sorted(uses_as_spelled.items())),
+        "by_county": stated["by_county"], "by_aquifer": stated["by_aquifer"], "by_status": stated["by_status"],
+        "by_year_the_permit_ends": stated["by_year_the_permit_ends"],
+        "sums_not_stated_apart": apart, "size_distribution_af": bins}
+    # a second column of the same volume in another unit: how many rows agree
+    other, other_unit = None, ""
+    for h in volume_columns(header, taken=tuple(cols.values())):
+        u = unit_of(h)
+        if u is not None and u in UNIT_TO_AF:
+            other, other_unit = h, u
+            break
+    if other is not None:
+        f2 = UNIT_TO_AF[other_unit]
+        pairs = [(by_row[numbers[i]], _num(rows[i].get(other))) for i in permit_rows if numbers[i] in by_row]
+        both = [(a, b * f2) for a, b in pairs if b is not None]
+        out["meta"]["second_volume_column"] = {
+            "column": other, "unit": other_unit,
+            "agrees_on": f"{sum(1 for a, b in both if abs(a - b) <= max(0.01, 0.002 * a))} of {len(both)} permits with both"}
+    if "used" in cols:
+        uu = unit_of(cols["used"])
+        uu = uu if uu in UNIT_TO_AF else None
+        rep = {"column": cols["used"], "rows_with_an_amount": used_n, "unit": uu or "not stated by the column's header",
+               "is": "what the sheet says was used, metered or reported, beside what its permits allow; not every permit "
+                     "carries one"}
+        if used_n >= MIN_PERMITS:
+            rep["sum_as_written"] = round(used_sum, 3)
+            if uu:
+                rep["reported_af"] = round(used_sum * UNIT_TO_AF[uu], 3)
+            if own_sums and used_both >= MIN_PERMITS and (n - used_both == 0 or n - used_both >= MIN_PERMITS):
+                rep["permits_with_both"] = used_both
+                rep["permitted_af_per_year_over_the_same_permits"] = round(used_permitted, 3)
+        out["reported"] = rep
+    return out
 
 
 # ---------------------------------------------------------------- a district's producer sheets, one workbook a year
@@ -260,7 +720,8 @@ def producer_year(rows: list[list], formulas: dict | None = None) -> dict:
     at the foot the sheet's own totals beside their labels."""
     rows = [list(r) + [None] * max(0, 19 - len(r)) for r in rows]
     title = next((str(c) for r in rows[:4] for c in r if isinstance(c, str) and re.search(r"\b(19|20)\d{2}\b", c)), "")
-    year = int(re.search(r"\b((?:19|20)\d{2})\b", title).group(1)) if title else None
+    named = re.search(r"\b((?:19|20)\d{2})\b", title)
+    year = int(named.group(1)) if named else None
     hdr = next((i for i, r in enumerate(rows) if isinstance(r[2], str) and r[2].strip().lower() == "january"), None)
     if hdr is None or year is None:
         raise SystemExit("not a producer sheet: no title naming the year, or no header row with the months")
@@ -362,7 +823,6 @@ def build_producer_sheets(district: str, years: list[dict], received: str, reque
                   "pumped one, and pumping under the permitted total is a fact about permits and reports, not unused water",
     }, "years": {str(y["year"]): y for y in sorted(years, key=lambda y: y["year"])}}
 
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="a district's permit register, imported as aggregates only")
     ap.add_argument("--district", required=True)
@@ -370,11 +830,15 @@ def main(argv=None) -> int:
     ap.add_argument("--producer-sheets", nargs="+", metavar="FILE",
                     help="instead of --file: a district's producer sheets, one workbook a year (.xls or .xlsx)")
     ap.add_argument("--sheet")
+    ap.add_argument("--header-row", type=int,
+                    help="the header's row on the sheet, where it is not the first row with a permitted-volume column")
     ap.add_argument("--received", required=True, help="YYYY-MM-DD the list was received or downloaded")
     ap.add_argument("--request-ref")
     ap.add_argument("--source-url")
-    ap.add_argument("--unit", choices=sorted(UNIT_TO_AF), default="af")
-    ap.add_argument("--map", help="field=Column,field=Column for use, volume, county, aquifer, status, term_end")
+    ap.add_argument("--unit", choices=sorted(UNIT_TO_AF), help="the volume's unit, where the column's header states none")
+    ap.add_argument("--map", help="field=Column,field=Column for use, volume, county, aquifer, status, term_end, used")
+    ap.add_argument("--show-unspelled", action="store_true",
+                    help="print, on the terminal only, the labels the store does not keep as spelled")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.received):
@@ -398,17 +862,32 @@ def main(argv=None) -> int:
     if not a.file:
         raise SystemExit("--file or --producer-sheets is needed")
     explicit = dict(kv.split("=", 1) for kv in a.map.split(",")) if a.map else {}
-    header, rows = read_rows(a.file, a.sheet)
+    t = read_table(a.file, a.sheet, a.header_row, explicit)
     with open(a.file, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
-    d = build(a.district, header, rows, a.received, a.request_ref, a.file, sha, a.unit, explicit, a.source_url)
+    d = build(a.district, t["header"], t["rows"], a.received, a.request_ref, a.file, sha, a.unit, explicit, a.source_url,
+              sheet=t)
     out = a.out or os.path.join(OUT_DIR, _slug(a.district) + ".json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=1)
-    m, t = d["meta"], d["totals"]
-    print(f"{a.district}: {t['permits']:,} permits, {t['permitted_af_per_year']:,.0f} af/yr; dropped by name: "
-          f"{m['columns_dropped_by_name']}; wrote {out}")
+    m, tt, st = d["meta"], d["totals"], d["sheet_total"]
+    total = f"no sum ({tt.get('why_no_sum')})" if tt["permitted_af_per_year"] is None else f"{tt['permitted_af_per_year']:,.0f} af/yr"
+    print(f"{a.district}: {tt['rows']:,} rows, {tt['permits']:,} permits with a volume, {total}; header at row "
+          f"{m['header_row']}, unit {m['unit_as_received']} from {m['unit_from']}; dropped by name: {m['columns_dropped_by_name']}")
+    if st:
+        said = f"{st['permitted_af_per_year']:,.0f} af/yr" if st["carried"] else f"not carried ({st['why']})"
+        print(f"  the sheet's own total: {said}; adds {st['adds']}, told by {st['told_by']}")
+    for f, v in m["labels_not_spelled"].items():
+        print(f"  {f}: {v['labels']} label(s) on {v['rows']} row(s) not kept as spelled")
+    if a.show_unspelled:
+        cols = m["columns_read"]
+        for f in ("use", "county", "aquifer", "status"):
+            if f in cols:
+                seen = sorted({_fold(r.get(cols[f])) for r in t["rows"] if label(f, r.get(cols[f])) == NOT_SPELLED})
+                if seen:
+                    print(f"  {f}, on the terminal only: {seen}")
+    print(f"wrote {out}")
     return 0
 
 

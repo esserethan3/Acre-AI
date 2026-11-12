@@ -118,9 +118,11 @@ is read**, and the dropped headers are listed in the store so the drop is
 auditable. What survives: use class (the district's own spelling kept beside a
 folded class), county, aquifer, status, and the permitted annual volume in
 acre-feet (gallons and million-gallon units converted). The store carries
-counts, sums, a size distribution and the largest permit's *share* — never its
-volume, because a single volume would name its holder. It carries nothing
-about actual production and says so.
+counts, sums and a size distribution. Since 2026-11-11 a sum is carried only
+over three permits or more, the median is a size bin, and no permit's share
+is stated (*Three registers through the importer*, below). It carries nothing
+about actual production beyond the sum of a used or metered column, kept
+apart, where the sheet has one.
 
 **The first register received: Lost Pines GCD's producer sheets (2026-11-02).**
 The District answered its records request with one workbook a year for
@@ -154,6 +156,45 @@ lost_pines_groundwater_conservation_district.json`.
   and are not imported: the District's registered wells list, dated
   2026-04-13 (5,106 wells; the public layer already read holds 5,239), and its
   water-level measurements (6,303 at 1,260 wells).
+
+**Three registers through the importer (2026-11-11).** Menard County UWD's
+list of 43 non-exempt wells, 7 with a permitted volume, was the first register
+small enough to show that the importer would have given single permits back:
+four of its sums were one well's own. Before any register went through it,
+the importer was rewritten:
+
+- A sum is carried only over three permits or more, for the register and for
+  each use, county, aquifer, status and end year. Where the groups too small to
+  state hold fewer than three permits between them, the smallest stated group's
+  sum is withheld with theirs, and what is withheld is stated once, together.
+- The median is the size bin the middle permit falls in. There is no largest
+  permit's share, and no sum over permits picked by size.
+- A use, an aquifer or a status is kept as the district spells it only when
+  every word of it is a class word for its field; a county when it is one of
+  the 254. Any other label is counted and not kept.
+- The header may sit below a title. The unit is the one the volume column's
+  header states. A column of amounts used is never the permitted volume. The
+  sheet's own total is kept apart from the permits, with how many of them it
+  adds.
+
+| District | Received | Rows | With a volume | Permitted, af/yr | The sheet's own total |
+|---|---|---|---|---|---|
+| San Patricio County GCD | 2026-11-04 | 70 | 54 | 58,741 | 48,201: a sum over its first 44 rows, 38 of the 54 |
+| Neches and Trinity Valleys GCD | 2026-11-04 | 610 | 604 | 73,466 | 73,466: all 604 |
+| Menard County UWD | 2026-11-11 | 43 | 7 | 1,292 | none |
+
+- San Patricio's sheet names no use, county or aquifer. 17 rows carry a metered
+  use, 2,855 in all as written, the column stating no unit; the 16 of them with
+  a permitted volume allow 11,217 acre-feet a year. 6 rows are marked void.
+- Neches and Trinity Valleys' sheet states each permit in gallons and in
+  acre-feet, agreeing on all 604, and ends each permit five years after its
+  issue: 323 end in 2030, with 47,146 acre-feet a year between them.
+- Menard's four irrigation permits allow 940 acre-feet a year, and its four
+  Hickory permits 940; the other three by use allow 352 together, as do the
+  other three by aquifer.
+- No row reads these stores yet. The sheets stay in the git-ignored
+  `records_requests/water/replies/`. `oilfield-water.md` has the change in full
+  (*The register importer under a floor of three*).
 
 ## What has to be asked, and how
 

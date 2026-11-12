@@ -115,11 +115,55 @@ def _sort_key(a: str):
         return 0.0
 
 
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+           "december")
+
+
+def _day(text) -> tuple | None:
+    """(year, month, day) of a date as a schedule prints it: "September 1, 2026", "May 12,2017", "08/26/2026". None for
+    any other form, which is then never ordered against another."""
+    t = str(text or "").strip()
+    m = re.fullmatch(r"([A-Za-z]+)\.?\s+(\d{1,2}),\s*(\d{4})", t)
+    if m and m.group(1).lower() in _MONTHS and 1 <= int(m.group(2)) <= 31:
+        return int(m.group(3)), _MONTHS.index(m.group(1).lower()) + 1, int(m.group(2))
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    if m and 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31:
+        return int(m.group(3)), int(m.group(1)), int(m.group(2))
+    return None
+
+
 def _when(doc: dict) -> str:
-    """", effective 2024-09-01 until 2025-08-31" from the dates the document states, or that it states none."""
-    for d in (doc.get("stated_dates") or []):
-        if d.get("word") in ("effective", "adopted", "approved"):
-            return f", {d['word']} {d['date']}" + (f" until {d['until']}" if d.get("until") else "")
+    """When the schedule's figures take effect, from the dates the document prints beside a word.
+
+    ", effective D" where it prints an effective date, with " until D2" where it bounds it. Where it prints more than
+    one, the latest, said to be the latest of that many: a schedule revised in place prints the day of each revision
+    (Comal Trinity's, revised effective October 19, 2020), and one that changes a rate part-way prints the day beside
+    the rate (Trinity Glen Rose's, "*Effective January 1, 2024*" under a schedule effective December 14, 2023). Which
+    figure each day belongs to is the document's to say, so the sentence says only that it is the latest.
+
+    The day a document was adopted or approved is printed only where it prints no effective day. Until 2026-11-11 the
+    first of the three words to appear was printed, and an adoption day is as often the day of the RULE a fee is
+    charged under: Northern Trinity's letter names its rules, "originally adopted on December 17, 2018", ahead of a
+    rate "effective January 1, 2026", and a reader was told the schedule was adopted in 2018."""
+    ds = doc.get("stated_dates") or []
+    eff, seen = [], set()
+    for d in ds:
+        if d.get("word") == "effective" and (d.get("date"), d.get("until")) not in seen:
+            seen.add((d.get("date"), d.get("until")))
+            eff.append(d)
+    if eff:
+        days = [_day(d.get("date")) for d in eff]
+        if len(eff) == 1:
+            d, more = eff[0], ""
+        elif all(days):
+            d = eff[max(range(len(eff)), key=lambda i: days[i] or (0, 0, 0))]
+            more = f", the latest of the {len(eff)} effective dates it prints"
+        else:
+            d, more = eff[0], f", the first of the {len(eff)} effective dates it prints"
+        return f", effective {d['date']}" + (f" until {d['until']}" if d.get("until") else "") + more
+    for d in ds:
+        if d.get("word") in ("adopted", "approved"):
+            return f", {d['word']} {d['date']}"
     return " with no effective date printed on it"
 
 

@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "version": "district-permit-register-2",
+  "district": "Neches and Trinity Valleys Groundwater Conservation District",
+  "received": "2026-11-04",
+  "retrieved": "2026-11-04",
+  "request_ref": "frac24 n=26",
+  "source_file": "Operating Permits Issued.xlsx",
+  "source_sha256": "60651d89c431ba04ee0883b0ed962335ba512bf53b21cfb11ab2287bbf2386bf",
+  "source_url": null,
+  "imported": "2026-11-11",
+  "unit_as_received": "af",
+  "unit_from": "the volume column's header",
+  "columns_read": {
+   "volume": "ac ft",
+   "term_end": "expires"
+  },
+  "columns_dropped_by_name": [
+   "name",
+   "permit nos."
+  ],
+  "columns_ignored": [
+   "date issued",
+   "gallons"
+  ],
+  "header_row": 3,
+  "rows_above_the_header": 1,
+  "rows": 610,
+  "permits_counted": 604,
+  "rows_without_a_readable_volume": 0,
+  "rows_with_a_zero_volume": 6,
+  "rows_left_out_as_empty": 1,
+  "total_rows_kept_apart": 1,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {},
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "second_volume_column": {
+   "column": "gallons",
+   "unit": "gal",
+   "agrees_on": "604 of 604 permits with both"
+  }
+ },
+ "totals": {
+  "rows": 610,
+  "permits": 604,
+  "permitted_af_per_year": 73466.001,
+  "mean_permit_af": 121.632,
+  "median_permit_bin_af": "10-50",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": {
+  "adds": "604 of 604 permits with a volume",
+  "told_by": "the cell's own formula",
+  "other_total_rows_left": 0,
+  "carried": true,
+  "permitted_af_per_year": 73466.001
+ },
+ "by_use": null,
+ "uses_as_spelled_by_the_district": {},
+ "by_county": null,
+ "by_aquifer": null,
+ "by_status": null,
+ "by_year_the_permit_ends": {
+  "2024": {
+   "rows": 1,
+   "permits": 1
+  },
+  "2026": {
+   "rows": 38,
+   "permits": 38
+  },
+  "2027": {
+   "rows": 48,
+   "permits": 45,
+   "permitted_af_per_year": 1776.732
+  },
+  "2028": {
+   "rows": 40,
+   "permits": 39,
+   "permitted_af_per_year": 6848.974
+  },
+  "2029": {
+   "rows": 78,
+   "permits": 78,
+   "permitted_af_per_year": 12252.195
+  },
+  "2030": {
+   "rows": 324,
+   "permits": 323,
+   "permitted_af_per_year": 47145.582
+  },
+  "2031": {
+   "rows": 81,
+   "permits": 80,
+   "permitted_af_per_year": 4961.93
+  }
+ },
+ "sums_not_stated_apart": {
+  "by_year_the_permit_ends": {
+   "groups": 2,
+   "permits": 39,
+   "permitted_af_per_year": 480.588
+  }
+ },
+ "size_distribution_af": {
+  "0-10": 257,
+  "10-50": 113,
+  "50-100": 94,
+  "100-500": 106,
+  "500-1000": 22,
+  "1000-5000": 12,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

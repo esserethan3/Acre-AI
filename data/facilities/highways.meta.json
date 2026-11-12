@@ -1,0 +1,34 @@
+{
+ "source": "TxDOT Roadway Inventory (Transportation Planning and Programming Division), ArcGIS Online feature service",
+ "source_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_Roadway_Inventory/FeatureServer/0",
+ "where": "HSYS IN ('IH','US','SH','SL','SS','TL','BI','BU','BS','BF')",
+ "data_last_edited": "2026-10-30",
+ "segments_read": 208178,
+ "segments_the_service_counts": 208178,
+ "pieces": 208178,
+ "pieces_by_system": {
+  "IH": 54325,
+  "US": 67150,
+  "SH": 58940,
+  "SL": 11861,
+  "SS": 4465,
+  "TL": 2985,
+  "BI": 1872,
+  "BU": 4628,
+  "BS": 1907,
+  "BF": 45
+ },
+ "vertices": 261003,
+ "generalised": "maxAllowableOffset 0.0002 degrees (about 20 m) at six decimal places, as highway_bulk pulls a county's segments",
+ "licence": "TxDOT open data, free use with attribution",
+ "attribution": "TxDOT",
+ "fields": {
+  "HSYS": "the highway system, the name's prefix: interstate, US, state highway, loop, spur, toll or business route (IH US SH SL SS TL BI BU BS BF), the systems highway_bulk measures",
+  "HWY": "the inventory's own highway code, 'IH0020'",
+  "NAME": "that code as highway_bulk prints it, 'IH 20'",
+  "PIECES": "how many pieces of line, as the inventory draws them, the highway's lines were joined from"
+ },
+ "note": "roadbed centrelines, frontage roads among them, joined end to end where they meet; farm-to-market and ranch roads are left out as highway_bulk leaves them out. A centreline distance is not access: not an interchange, a driveway permit or a load limit.",
+ "retrieved": "2026-11-11",
+ "features": 987
+}

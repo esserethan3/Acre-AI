@@ -2730,6 +2730,10 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   `district_rules.yaml` is re-read from the Rules & Bylaws Volume 1 effective that day, which set a production
   allowable per acre for new Trinity permits where the entry had said no per-acre figure (`water-evidence.md`,
   "District board orders"). The store is FRESH until 2027-01-10.
+- *2026-11-11, Barton Springs/EACD's fees:* the District's fee schedule for fiscal year 2027, effective 2026-09-01, is
+  read into the three stores that held FY25's. A Trinity Production Permit's fee is $0.51 per 1,000 gallons, where it
+  was $0.37. The locator had not seen the schedule: its file name is written with hyphens, and the pattern's words
+  were separated by whitespace (`water-evidence.md`, "Documented charges").
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6269,9 +6273,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
   County UWD's registers are imported. Central Texas GCD's and Plum Creek CD's go in once their files are saved from
   Gmail. No row reads a register store yet; a plan round decides what the groundwater line says of one.
-- **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** its fee schedule for fiscal year
-  2027, effective 2026-09-01, is not read, and the fee store carries FY25's; nor is Volume 2 of its Rules, the Well
-  Construction Standards. No other district's site was searched for a board order.
+- **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
+  Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
+  fiscal year 2027 was read later that day.
+- **The fee-document locator under its fixed pattern (2026-11-11):** only Barton Springs/EACD's governing documents
+  page was read again. Every other district's site is still as looked at under the old pattern, which missed a fee
+  schedule named with hyphens or underscores unless "adopt" followed. Looking again, from the pages where a document
+  was found before, comes first; then reading what turns up, and remaking the requests store and the coverage matrix.
+  `read_district_fee_docs.py --only` and `--limit` still write a store of the matched districts alone.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person

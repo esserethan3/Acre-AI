@@ -3,9 +3,9 @@
   "version": "provider-costs-2",
   "built": "2026-09-30",
   "providers": 16,
-  "figures": 339,
+  "figures": 341,
   "by_status": {
-   "VERIFIED": 316,
+   "VERIFIED": 318,
    "VERIFIED_VISUAL": 23
   },
   "counts": {
@@ -127,13 +127,13 @@
     "ocr_pages": 0,
     "pages": 4
    },
-   "bseacd_fy25_fees": {
+   "bseacd_fy27_fees": {
     "read": true,
     "problem": null,
-    "sha256_read": "e573ba575fee78641fb62f0e2cf58a7aa0c7c1b3a27b0bfe707b3b1189a675ce",
-    "sha256_recorded": "e573ba575fee78641fb62f0e2cf58a7aa0c7c1b3a27b0bfe707b3b1189a675ce",
+    "sha256_read": "c5da5a25524f1c50cdbae9d32f4bf1fb65981b675bdef2b7d00d585211d8b683",
+    "sha256_recorded": "c5da5a25524f1c50cdbae9d32f4bf1fb65981b675bdef2b7d00d585211d8b683",
     "changed_since_recorded": false,
-    "chars": 14849,
+    "chars": 15062,
     "ocr_pages": 0,
     "pages": 6
    },
@@ -418,7 +418,10 @@
   ],
   "check": "each figure's quote must be in its source's normalised text and its amount in the quote; a figure found only on an OCR page is not printed; a figure read from a rendered scan (VERIFIED_VISUAL) holds only while the file's sha256 equals the one recorded at the reading; only VERIFIED and VERIFIED_VISUAL figures are rendered",
   "units_note": "amounts are strings exactly as printed by the source; unit names the basis; a monthly availability charge, a per-1,000-gallon volume charge and a one-time impact fee are different kinds of money and are never added here",
-  "note": "Documented charges as the providers publish them, with effective dates and the class, meter, tier and side they apply to. A tariff is not a will-serve, an impact fee is charged on a recorded plat, a service-line figure is an estimate, and no main-extension cost is here: the Utility Service Agreement and pro-rata schedule set that. Read at render time by platform/etl/providercosts.py."
+  "note": "Documented charges as the providers publish them, with effective dates and the class, meter, tier and side they apply to. A tariff is not a will-serve, an impact fee is charged on a recorded plat, a service-line figure is an estimate, and no main-extension cost is here: the Utility Service Agreement and pro-rata schedule set that. Read at render time by platform/etl/providercosts.py.",
+  "checked_again_since_the_build": {
+   "bseacd": "2026-11-11: its figures are the FY 27 fee schedule's, each held to that document by the check above, run for this provider alone. The other providers' figures stand as checked on the day the store was built"
+  }
  },
  "providers": {
   "saws": {
@@ -2984,9 +2987,9 @@
     "Caldwell"
    ],
    "sources": [
-    "bseacd_fy25_fees"
+    "bseacd_fy27_fees"
    ],
-   "doc_label": "FY25 fee schedule",
+   "doc_label": "FY 27 fee schedule",
    "identifiers_checked": "curator's stated basis (no registry row cached)",
    "figures": [
     {
@@ -2995,36 +2998,37 @@
      "amount": "0.17",
      "unit": "USD per 1,000 gallons of permitted pumpage",
      "quote": "$0.17 per 1,000 gallons for annual permitted or authorized pumpage for water to be withdrawn from a well or aggregate of wells by a Historical Edwards Permit",
-     "source": "bseacd_fy25_fees",
+     "source": "bseacd_fy27_fees",
      "component": "production fee, Historical Edwards Permit / Conditional Permit not by material amendment",
-     "effective": "2024-09-01 (FY25 schedule)",
+     "effective": "2026-09-01",
      "note": "assessed on permitted volume, not metered production",
-     "retrieved": "2026-09-30",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     },
     {
      "provider": "bseacd",
      "key": "production.trinity",
-     "amount": "0. 37",
+     "amount": "0. 51",
      "unit": "USD per 1,000 gallons of permitted pumpage",
-     "quote": "$0. 37 per 1,000 gallons for annual permitted or authorized pumpage for water to be withdrawn from a well or aggregate of wells by a Trinity Production Permit",
-     "source": "bseacd_fy25_fees",
+     "quote": "$0. 51 per 1,000 gallons for annual permitted or authorized pumpage for water to be withdrawn from a well or aggregate of wells by a Trinity Production Permit",
+     "source": "bseacd_fy27_fees",
      "component": "production fee, Trinity Production Permit",
-     "effective": "2024-09-01",
-     "note": "the PDF text carries a stray space in \"$0. 37\"; read as $0.37",
-     "retrieved": "2026-09-30",
+     "effective": "2026-09-01",
+     "note": "the schedule prints a space in \"$0. 51\"; read as $0.51. The FY25 schedule charged $0.37",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     },
     {
      "provider": "bseacd",
      "key": "production.new_conditional",
-     "amount": "0.48",
+     "amount": "0.51",
      "unit": "USD per 1,000 gallons of permitted pumpage",
-     "quote": "$0.48 per 1,000 gallons for annual permitted or authorized pumpage for water to be withdrawn from a well or aggregate of wells by a new Class A, B, or C Conditional Permit",
-     "source": "bseacd_fy25_fees",
+     "quote": "$0.51 per 1,000 gallons for annual permitted or authorized pumpage for water to be withdrawn from a well or aggregate of wells by a new Class A, B, or C Conditional Permit",
+     "source": "bseacd_fy27_fees",
      "component": "production fee, new Class A/B/C Conditional Permit",
-     "effective": "2024-09-01",
-     "retrieved": "2026-09-30",
+     "effective": "2026-09-01",
+     "note": "the FY25 schedule charged $0.48",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     },
     {
@@ -3033,34 +3037,23 @@
      "amount": "1",
      "unit": "USD per acre-foot of permitted pumpage",
      "quote": "$1 per acre-foot for Agricultural Wells for annual permitted pumpage",
-     "source": "bseacd_fy25_fees",
+     "source": "bseacd_fy27_fees",
      "component": "production fee, agricultural wells",
-     "effective": "2024-09-01",
-     "retrieved": "2026-09-30",
+     "effective": "2026-09-01",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     },
     {
      "provider": "bseacd",
-     "key": "transport",
-     "amount": "0.31",
-     "unit": "USD per 1,000 gallons authorised for transport",
-     "quote": "$0.31 per 1,000 gallons - assessed annually to all permittees who are transporting water out of the District",
-     "source": "bseacd_fy25_fees",
-     "component": "transport fee",
-     "effective": "2024-09-01",
-     "retrieved": "2026-09-30",
-     "status": "VERIFIED"
-    },
-    {
-     "provider": "bseacd",
-     "key": "application.production_permit.tier2",
+     "key": "application.production_permit.scale_1200",
      "amount": "1200",
      "unit": "USD",
-     "quote": "$ 1200 - Tier 2 production volume requests 12,000,001 to 200,000,000 gallons per year",
-     "source": "bseacd_fy25_fees",
-     "component": "production permit application, Tier 2 (12,000,001–200,000,000 gal/yr)",
-     "effective": "2024-09-01",
-     "retrieved": "2026-09-30",
+     "quote": "$ 1200 - Edwards production volume requests 12,000,001 to 40,000,000 gallons per year or Trinity production volume requests 2,000,001 to 40,000,000 gallons per year",
+     "source": "bseacd_fy27_fees",
+     "component": "production permit application, an Edwards request of 12,000,001–40,000,000 gal/yr or a Trinity request of 2,000,001–40,000,000 gal/yr",
+     "effective": "2026-09-01",
+     "note": "the scale as printed runs $600, $900 and $1200, then $3,000 for requests of 400,000,001 to 500,000,000 gallons a year and $5,000 above that; it prints no row for 40,000,001 to 400,000,000",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     },
     {
@@ -3069,15 +3062,51 @@
      "amount": "725",
      "unit": "USD",
      "quote": "$725 Drilling/ Modification Application Fee– assessed for the drilling (new well or replacement well) or modification of all nonexempt wells",
-     "source": "bseacd_fy25_fees",
+     "source": "bseacd_fy27_fees",
      "component": "drilling/modification application, nonexempt well",
-     "effective": "2024-09-01",
-     "retrieved": "2026-09-30",
+     "effective": "2026-09-01",
+     "retrieved": "2026-11-11",
+     "status": "VERIFIED"
+    },
+    {
+     "provider": "bseacd",
+     "key": "application.transport_permit",
+     "amount": "800",
+     "unit": "USD",
+     "quote": "$800 Transport Permit Application Fee – assessed to all new Transport Permit applications for existing or new nonexempt wells",
+     "source": "bseacd_fy27_fees",
+     "component": "transport permit application, in addition to a production permit application",
+     "effective": "2026-09-01",
+     "retrieved": "2026-11-11",
+     "status": "VERIFIED"
+    },
+    {
+     "provider": "bseacd",
+     "key": "application.exempt_well",
+     "amount": "450",
+     "unit": "USD",
+     "quote": "$ 450 Exempt Application Fee – assessed for the drilling (new well or replacement well) or modification of an exempt well. These wells are exempt from having to obtain an authorization or permit but must comply with the application requirement and District Rule 5. Exempt Wells include: Scientific Monitor Wells, Remediation Wells, Injection Wells, Closed Loop Geothermal Wells, Dewatering Wells, and Oil and Gas Drilling and Exploration Wells",
+     "source": "bseacd_fy27_fees",
+     "component": "exempt well application (oil and gas drilling and exploration wells are among the exempt wells the schedule lists)",
+     "effective": "2026-09-01",
+     "retrieved": "2026-11-11",
+     "status": "VERIFIED"
+    },
+    {
+     "provider": "bseacd",
+     "key": "transport",
+     "amount": "0.31",
+     "unit": "USD per 1,000 gallons authorised for transport",
+     "quote": "$0.31 per 1,000 gallons - assessed annually to all permittees who are transporting water out of the District",
+     "source": "bseacd_fy27_fees",
+     "component": "transport fee",
+     "effective": "2026-09-01",
+     "retrieved": "2026-11-11",
      "status": "VERIFIED"
     }
    ],
-   "verified": 7,
-   "total": 7,
+   "verified": 9,
+   "total": 9,
    "sources_changed": []
   },
   "cow_creek": {

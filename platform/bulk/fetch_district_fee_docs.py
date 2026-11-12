@@ -82,6 +82,15 @@ FORMLIKE = re.compile(r"\b(form|application|worksheet|invoice|billing)\b", re.I)
 YEAR = re.compile(r"\b(19|20)\d{2}\b")
 
 
+def _spaced(name: str) -> str:
+    """A file name with the marks it uses for spaces read as spaces. A file is named "fee-schedule_FINAL.pdf" as
+    readily as "Fee Schedule.pdf", and FEE_DOC's words are separated by whitespace: Barton Springs' schedule for fiscal
+    year 2027, "BSEACD-FY27-fee-schedule_FINAL.pdf" behind a link reading only "View Document", matched nothing, where
+    the year before's had matched on the "ADOPTED" that followed (found 2026-11-11). Only the separators change; the
+    words still have to be FEE_DOC's."""
+    return re.sub(r"(?:[-_+]|%20)+", " ", name)
+
+
 def _rank(url: str, label: str) -> int:
     t = f"{label} {url}"
     if re.search(r"\bfee|\brate", t, re.I):
@@ -120,7 +129,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES) -> d
         for url, label in _links(page_text, page_url) + _embeds(page_text, page_url):
             if url in seen_docs:
                 continue
-            named = FEE_DOC.search(f"{label} {url}")
+            named = FEE_DOC.search(f"{label} {url} {_spaced(url.rsplit('/', 1)[-1])}")
             if not named:
                 continue
             # WHERE the naming words sit decides what this record may claim. Some

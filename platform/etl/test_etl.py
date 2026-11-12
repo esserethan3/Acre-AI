@@ -26199,8 +26199,9 @@ import districtfees as _dfe                                              # noqa:
 
 _fs = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))
 _fsd = _fs["districts"]
-check(_fs["meta"]["documents_read"] == 41 and len(_fsd) == 25,
-      f"41 published fee documents across 25 districts were read "
+# 2026-11-11: 42 since Barton Springs/EACD's schedule for fiscal year 2027 was read beside its FY25 schedule.
+check(_fs["meta"]["documents_read"] == 42 and len(_fsd) == 25,
+      f"42 published fee documents across 25 districts were read "
       f"({_fs['meta']['documents_read']}, {len(_fsd)})")
 _states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
 check(len(_states) == 11, f"  11 districts' schedules state a rate priced by volume ({len(_states)})")
@@ -26230,8 +26231,8 @@ check(_rfd._SPLIT_CENTS.sub(r"\1.\2", "$5. 20 wells were drilled") == "$5. 20 we
 
 # What reaches a reader.
 _bs = _dfe.clause("BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT")
-check("$0.17" in _bs and "September 1, 2024" in _bs,
-      "  the clause names the rates and the effective date the schedule states")
+check("$0.17" in _bs and "September 1, 2026" in _bs and "September 1, 2024" not in _bs,
+      "  the clause names the rates and the effective date the newest schedule states")
 check("not converted between units" in _bs and "is not a bill" in _bs,
       "  and says the figures are as printed and that a rate is not a bill")
 _med = _dfe.clause("Medina County Groundwater Conservation District")
@@ -37579,6 +37580,146 @@ if _dd268 is not None and all(_ps268.held().values()):
     check(all(f"{_od268.AT_THE_POINT[k]}: " in _txt268 for k in _od268.AROUND) and len(_od268.AROUND) == 5,
           "  and the dossier's text carries the five rows")
 del _dd268, _w268, _rw268
+release_stores()
+# ---------------------------------------------------------------- Barton Springs/EACD's fee schedule for fiscal year 2027 (2026-11-11)
+print("\ndistrict fees: a fee schedule named with hyphens is found, the newest schedule is the one read out, and Barton Springs/EACD's FY 27 figures")
+import fetch_district_fee_docs as _ffd277                                    # noqa: E402
+import read_district_fee_docs as _rfd277                                     # noqa: E402
+import districtfees as _dfe277                                               # noqa: E402
+import providercosts as _pcs277                                              # noqa: E402
+import sitelines as _sl277                                                   # noqa: E402
+import yaml as _y277                                                         # noqa: E402
+
+_D277 = "Barton Springs/Edwards Aquifer Conservation District"
+_NEW277 = "https://bseacd.org/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf"
+_OLD277 = "https://bseacd.org/uploads/BSEACD-FY25-fee-schedule_ADOPTED_20241114-1.pdf"
+
+# the locator, on a made-up page: no request leaves the suite
+check(_ffd277.FEE_DOC.search("View Document >> " + _NEW277) is None and _ffd277.FEE_DOC.search("View Document >> " + _OLD277) is not None,
+      "the locator's words are separated by whitespace: the FY 27 schedule's file name matched none of them, where the FY25 "
+      "name had matched on the ADOPTED that followed")
+check(_ffd277._spaced("BSEACD-FY27-fee-schedule_FINAL.pdf") == "BSEACD FY27 fee schedule FINAL.pdf"
+      and _ffd277._spaced("Schedule%20of%20Fees+2026.pdf") == "Schedule of Fees 2026.pdf",
+      "  a file name's hyphens, underscores, plus signs and %20 are read as the spaces they stand for")
+_page277 = ('<a href="/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf">View Document >></a> '
+            '<a href="/uploads/investment-policy_2026.pdf">View Document >></a> '
+            '<a href="/uploads/Schedule%20of%20Fees.pdf">here</a> '
+            '<a href="/uploads/FY25-fee-schedule_ADOPTED_1.pdf">View Document >></a> '
+            '<a href="/docs/a.pdf">Fee Schedule (proposed)</a> '
+            '<a href="/fee-schedule/">Fee schedule page</a>')
+_real277 = (_ffd277._get, _ffd277._head)
+try:
+    _ffd277._get = lambda _s, url: (200, url, _page277)
+    _ffd277._head = lambda _s, _url: {"status": 200, "bytes": 1234, "last_modified": None}
+    _seen277 = _ffd277.discover("https://fixture.example/documents/", pause=0, max_pages=1)
+finally:
+    _ffd277._get, _ffd277._head = _real277
+_by277 = {d["url"].rsplit("/", 1)[-1]: d for d in _seen277["documents"]}
+check(_seen277["finding"] == "FEE_DOCUMENT_PUBLISHED" and set(_by277) == {"BSEACD-FY27-fee-schedule_FINAL.pdf", "Schedule%20of%20Fees.pdf",
+                                                                           "FY25-fee-schedule_ADOPTED_1.pdf", "a.pdf"},
+      f"  on a page of links it finds the schedule named with hyphens and the one named with %20, with the two it found before, "
+      f"and not the investment policy or a page that is no document ({sorted(_by277)})")
+check(_by277["BSEACD-FY27-fee-schedule_FINAL.pdf"]["matched_on"] == "fee schedule" and _by277["BSEACD-FY27-fee-schedule_FINAL.pdf"]["matched_in"] == "file name in the URL"
+      and _by277["FY25-fee-schedule_ADOPTED_1.pdf"]["matched_on"] == "fee-schedule_ADOPT"
+      and _by277["a.pdf"]["matched_in"] == "link text" and _by277["a.pdf"]["name_says_proposed"] is True
+      and all(d["status"] == 200 and d["bytes"] == 1234 for d in _by277.values()),
+      "  each with where its naming words sit; a name the pattern already matched is matched on the same words as before")
+
+# newest first by the date each document states
+check(_rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "September 1, 2026"}]})
+      > _rfd277.stated_ordinal({"stated_dates": [{"word": "amended", "date": "January 1, 2030"}, {"word": "adopted", "date": "08/26/2026"}]})
+      > _rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "May 12,2017"}]}) > 0
+      and _rfd277.stated_ordinal({"stated_dates": [{"word": "amended", "date": "May 12, 2017"}]}) == 0
+      and _rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "the first of May"}]}) == 0 and _rfd277.stated_ordinal({}) == 0,
+      "a document's date to sort by is the first it states as effective, adopted or approved, the one the clause prints: an "
+      "amendment's date is not it, and a date that cannot be read is none")
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fh277:
+    _fs277 = json.load(_fh277)
+_key277 = lambda d: (_rfd277.RANK.get(d.get("finding"), 9), -_rfd277.stated_ordinal(d), -len(d.get("stated_dates") or []))    # noqa: E731
+_moved277 = [n for n, v in _fs277["districts"].items() if sorted(v["documents"], key=_key277) != v["documents"]]
+check(not _moved277 and sum(1 for v in _fs277["districts"].values() if len(v["documents"]) > 1) >= 7,
+      f"  every district's documents are held in that order, the seven with more than one among them ({_moved277})")
+
+# the three stores, for the District
+_bs277 = _fs277["districts"][_D277]
+_n277, _o277 = _bs277["documents"][0], _bs277["documents"][-1]
+check(len(_bs277["documents"]) == 2 and _n277["url"] == _NEW277 == _bs277["from"] and _o277["url"] == _OLD277
+      and _n277["sha256"].startswith("c5da5a25524f") and _o277["sha256"].startswith("e573ba575fee")
+      and _n277["stated_dates"] == [{"word": "effective", "date": "September 1, 2026"}] and _n277["fiscal_years_named"] == ["FY 27"]
+      and _o277["stated_dates"] == [{"word": "effective", "date": "September 1, 2024"}] and _bs277["finding"] == "SCHEDULE_STATES_RATES",
+      "the schedule store holds both of the District's schedules, the one effective September 1, 2026 first and the FY25 "
+      "schedule kept behind it")
+_tr277 = [(x["figure"], d["url"] == _NEW277) for d in _bs277["documents"] for x in d["rates"] if x["applies_to"].startswith("for annual permitted")
+          and "by a Trinity Production Permit" in x["applies_to"][:160]]
+check(sorted(_tr277) == [("$0.37 per 1,000 gallons", False), ("$0.51 per 1,000 gallons", True)]
+      and not any(x["figure"].startswith(("$0.37", "$0.48")) for x in _n277["rates"]) and _n277["rates_stated"] == 10
+      and any(x["figure"] == "$0.31 per 1,000 gallons" and x["basis"] == "BOTH_APPEAR" for x in _n277["rates"]),
+      "  a Trinity Production Permit's fee is $0.51 per 1,000 gallons in the newer, mended from the \"$0. 51\" the schedule "
+      "prints, and $0.37 in the older; the transport fee is $0.31 in both")
+check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) == 42
+      and list(_fs277["meta"]["read_again_since_the_build"]) == [_D277] and "2026-11-11" in _fs277["meta"]["read_again_since_the_build"][_D277],
+      "  the store counts its 42 documents and says which district was read again after its build, and when")
+with open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8") as _fh277:
+    _fd277 = json.load(_fh277)
+_lr277 = _fd277["districts"][_D277]
+check([d["url"] for d in _lr277["documents"]] == [_NEW277, _OLD277] and _lr277["finding"] == "FEE_DOCUMENT_PUBLISHED"
+      and _lr277["looked_at"] == "2026-11-11" and _lr277["looked_at_before"]["looked_at"] == "2026-09-17" and _lr277["pages_followed"] == 1
+      and _lr277["documents"][0]["matched_on"] == "fee schedule" and _lr277["documents"][0]["matched_in"] == "file name in the URL"
+      and (_lr277["documents"][0]["status"], _lr277["documents"][0]["bytes"]) == (200, 201175)
+      and _lr277["documents"][1]["not_linked_at_the_look_of"] == "2026-11-11" and _lr277["documents"][1]["last_seen_linked"] == "2026-09-17"
+      and "page budget" in _lr277["how_it_was_looked_at"]
+      and _fd277["meta"]["documents_found"] == sum(len(r.get("documents") or []) for r in _fd277["districts"].values()),
+      "the locator's record of the District: its governing documents page links the FY 27 schedule, found by the file name; "
+      "the FY25 schedule is kept, marked as no longer linked; and how the page was looked at is said")
+_pb277 = _pcs277.provider("bseacd") or {}
+with open(os.path.join(_REPO, "data", "water", "provider_costs.yaml"), encoding="utf-8") as _fh277:
+    _py277 = _y277.safe_load(_fh277)
+_yf277 = [f for f in _py277["figures"] if f["provider"] == "bseacd"]
+check(_pb277.get("sources") == ["bseacd_fy27_fees"] and _pb277.get("doc_label") == "FY 27 fee schedule" and _pb277.get("verified") == _pb277.get("total") == 9
+      and all(f["status"] == "VERIFIED" and f["source"] == "bseacd_fy27_fees" and f["effective"] == "2026-09-01" and f["retrieved"] == "2026-11-11"
+              for f in _pb277["figures"])
+      and [(f["key"], f["amount"]) for f in _pb277["figures"]] == [(f["key"], f["amount"]) for f in _yf277]
+      and all(isinstance(f["amount"], str) and f["amount"] in f["quote"] for f in _yf277),
+      "the hand-read store's nine figures for the District are the FY 27 schedule's, each VERIFIED against it by the builder's "
+      "check and each amount in its own quote")
+_pm277 = _pcs277.meta()
+check({f["key"]: f["amount"] for f in _yf277} == {
+          "production.historical_edwards": "0.17", "production.trinity": "0. 51", "production.new_conditional": "0.51",
+          "production.agricultural": "1", "application.production_permit.scale_1200": "1200", "application.drilling_nonexempt": "725",
+          "application.transport_permit": "800", "application.exempt_well": "450", "transport": "0.31"}
+      and "bseacd_fy25_fees" not in _pm277["sources"] and _pm277["sources"]["bseacd_fy27_fees"]["sha256_read"].startswith("c5da5a25524f")
+      and _pm277["sources"]["bseacd_fy27_fees"]["pages"] == 6 and not _pm277["sources"]["bseacd_fy27_fees"]["changed_since_recorded"]
+      and _pm277["figures"] == sum(_pm277["by_status"].values()) and "bseacd" in _pm277["checked_again_since_the_build"]
+      and "bseacd_fy25_fees" not in _py277["sources"] and _py277["sources"]["bseacd_fy27_fees"]["url"] == _NEW277,
+      "  the amounts as the schedule prints them, the Trinity fee with the space it prints; the store's source is the FY 27 "
+      "file by its hash, and it says the District's figures were checked again after its build")
+
+# what a reader is given
+_hc277 = _pcs277.district_clause(_D277)
+check(_hc277.startswith("the District's own published FY 27 fee schedule (read 2026-11-11, every figure checked against the document): production fee, Historical "
+                        "Edwards Permit / Conditional Permit not by material amendment $0.17 per 1,000 gallons of permitted pumpage; production fee, Trinity "
+                        "Production Permit $0. 51 per 1,000 gallons of permitted pumpage; production fee, new Class A/B/C Conditional Permit $0.51 per 1,000 gallons")
+      and "transport fee $0.31 per 1,000 gallons authorised for transport (effective 2026-09-01) — the price of permitted water" in _hc277
+      and not any(w in _hc277 for w in ("0. 37", "0.48", "FY25", "2024-09-01", "other figures as dated")),
+      "the District's verified clause is the FY 27 schedule's, effective 2026-09-01: $0.51 for a Trinity permit and for a new "
+      "conditional permit, where it had printed FY25's $0.37 and $0.48")
+check("applications: production permit application, an Edwards request of 12,000,001–40,000,000 gal/yr or a Trinity request of 2,000,001–40,000,000 gal/yr $1200; "
+      "drilling/modification application, nonexempt well $725; transport permit application, in addition to a production permit application $800; exempt well "
+      "application (oil and gas drilling and exploration wells are among the exempt wells the schedule lists) $450" in _hc277,
+      "  with four application fees, the exempt well's among them: the schedule lists oil and gas drilling and exploration "
+      "wells among the exempt")
+_rc277 = _dfe277.clause(_D277)
+_ex277 = _dfe277.export_rates("Barton Springs/Edwards Aquifer CD") or {}
+check(_rc277.startswith("district fee schedule, effective September 1, 2026: $0.17, $0.20, $0.51 per 1,000 gallons; $1 per acre-foot on production; "
+                        "$0.31 per 1,000 gallons on production and on export")
+      and "$0.37" not in _rc277 and "$0.48" not in _rc277
+      and _ex277.get("figures") == ["$0.31 per 1,000 gallons"] and _ex277.get("when") == ", effective September 1, 2026",
+      "  the schedule reading's own clause and the export rate read the newer schedule too, under the parcel's short name for the District")
+_gl277 = _sl277.groundwater_line({"parcel.county": "Hays", "parcel.gcd": "Barton Springs/Edwards Aquifer CD", "parcel.major_aquifer": "Edwards (BFZ)",
+                                  "location.lat": 30.08, "location.lon": -97.86}) or ""
+check("the District's own published FY 27 fee schedule (read 2026-11-11" in _gl277 and "FY25 fee schedule" not in _gl277,
+      f"  and the groundwater line of a parcel in the District prints it ({len(_gl277):,} characters)")
+del _fs277, _fd277, _py277
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

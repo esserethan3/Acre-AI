@@ -582,6 +582,29 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr
 
 # A finding that settles a rate, best first. A proposal and an unread scan never
 # win, whatever else the district publishes.
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+
+
+def stated_ordinal(doc: dict) -> int:
+    """The day a document says it took effect, was adopted or was approved, as a number to sort by: the first such
+    date it states, which is the one districtfees.py prints. 0 where it states none, or states one this cannot read."""
+    for d in doc.get("stated_dates") or []:
+        if d.get("word") not in ("effective", "adopted", "approved"):
+            continue
+        s = str(d.get("date") or "")
+        try:
+            m = re.fullmatch(r"([A-Za-z]+)\s+(\d{1,2})\s*,?\s*(\d{4})", s)
+            if m:
+                return _dt.date(int(m.group(3)), _MONTHS.index(m.group(1).lower()) + 1, int(m.group(2))).toordinal()
+            m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+            if m:
+                return _dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2))).toordinal()
+        except ValueError:
+            pass
+        return 0
+    return 0
+
+
 RANK = {"SCHEDULE_STATES_RATES": 0, "CEILING_ONLY": 1, "ONLY_PENALTY_RATES": 2,
         "SCHEDULE_SCAN_READ_BY_OCR": 3, "NO_VOLUME_PRICED_FIGURE": 4, "PROPOSED_NOT_ADOPTED": 5,
         "NEEDS_OCR": 6, "NOT_CONVERTED": 7, "NOT_A_DOCUMENT": 8, "NOT_FETCHED": 9}
@@ -617,7 +640,10 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False)
         for doc in rec["documents"]:
             docs.append(read_one(session, district, doc, pause, refetch, ocr))
             n_docs += 1
-        docs.sort(key=lambda d: (RANK.get(d.get("finding"), 9),
+        # Newest first by the date each one states, within a finding: the first document is the one a reader is
+        # given, and a district that replaces its schedule each fiscal year keeps the old one at its old address.
+        # The order had followed the site's own, which put the newest first only where the district listed it so.
+        docs.sort(key=lambda d: (RANK.get(d.get("finding"), 9), -stated_ordinal(d),
                                  -len(d.get("stated_dates") or [])))
         best = docs[0] if docs else {}
         out[district] = {

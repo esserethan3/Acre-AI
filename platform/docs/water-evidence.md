@@ -2136,6 +2136,65 @@ is not in this record. The notice states no basis for any of the three
 fees, and the earlier "per connection" unit, which it does not state, was
 removed.
 
+### A schedule a district replaced: Barton Springs/EACD, fiscal year 2027 (added 2026-11-11)
+
+The re-read of the District's board order (below, "District board orders") led
+to its governing documents page, which links a fee schedule for fiscal year
+2027, "Effective Date: September 1, 2026". All three stores that carry the
+District's fees still held the FY25 schedule, read on 2026-09-30, and the
+clause a reader was given printed it as the District's published schedule.
+
+**What changed.** A Trinity Production Permit's production fee is $0.51 per
+1,000 gallons, where FY25 charged $0.37, and a new Class A, B or C Conditional
+Permit's is $0.51, where it was $0.48. The Historical Edwards fee ($0.17), the
+agricultural fee ($1 per acre-foot) and the transport fee ($0.31) are as
+before. The production permit application scale is rewritten, with Edwards and
+Trinity volumes apart. There is a Transport Permit application fee of $800. And
+an exempt well's application costs $450: the schedule lists "Oil and Gas
+Drilling and Exploration Wells" among the exempt wells.
+
+**Why the stores had not seen it.** `fetch_district_fee_docs.py` admits a
+document when its label or file name names a fee, and its words were separated
+by whitespace. The FY25 schedule's file name was matched on the "ADOPTED" that
+followed "fee-schedule". The FY 27 schedule is
+"BSEACD-FY27-fee-schedule_FINAL.pdf" behind a link that reads "View Document":
+hyphens where the pattern wanted spaces, so it matched nothing. A file name's
+hyphens, underscores, plus signs and %20 are now read as the spaces they stand
+for; the words still have to be the pattern's. A crawl from the home page the
+same day followed six other pages and never reached the governing documents
+page, which is the page budget's limit and not the site's, so that page alone
+was read, and the record says so.
+
+**What each store holds now.** `provider_costs.yaml` has nine hand-read figures
+from the FY 27 schedule in place of FY25's seven, each with the sentence it was
+read from, and `build_provider_costs.py`'s own check, run for this provider
+alone, found every quote in the document and every amount in its quote.
+`district_fee_docs.json` lists the FY 27 schedule as linked and keeps the FY25
+schedule, marked as no longer linked: the file is still served at its own
+address, the same bytes. `district_fee_schedules.json` holds both as
+`read_district_fee_docs.py` reads them. The FY25 schedule read again from the
+same bytes gave the entry the store already held, to the character.
+
+**Newest first is now a rule.** A district's documents were kept in the order
+its site listed them, which put the newest first only where the district listed
+it so, and the clause reads the first. They are sorted by finding, then by the
+date each states as effective, adopted or approved, newest first. No other
+district's order moved.
+
+**As printed.** The schedule itself prints the Trinity fee as "$0. 51", with a
+space, and the stores keep it so; the schedule reading mends it to $0.51 only
+because "per 1,000 gallons" follows. Its application scale prints $600, $900
+and $1200, then $3,000 for requests of 400,000,001 to 500,000,000 gallons a
+year and $5,000 above that, and no row for 40,000,001 to 400,000,000. That gap
+is recorded in the figure's note and is not filled in.
+
+**Not done.** The other districts' sites have not been looked at again under
+the fixed pattern, so a schedule another district names with hyphens may still
+be unseen. `district_fees.json`, the rulebook reading, still cites the
+District's rules of August 2025. Both stores rebuilt for one district say which
+and when; the other districts' entries stand as read on the day each store was
+built.
+
 ## TCEQ water-system plan reviews — designs put to TCEQ, by PWS id
 
 `build_plan_reviews.py` reads TCEQ's Water District Database, where every

@@ -4,7 +4,8 @@ said first on the `usable_water_bound` site line, ahead of the bound from surfac
     depths   data/water/protection_depths.json.gz (build_protection_depths.py): each well's WBFRESH intervals from RRC's
              Full Wellbore file — the depth to which usable-quality water must be protected (every interval in the file
              runs from the surface), the date of the letter that set it, and whether field rules apply — placed at the
-             well's surface hole, else its bottom spot
+             well's surface hole, else its own position in the file (segment 13, since protection-depths-6), else its
+             bottom spot
 
 The line reports the wells within 2 mi that carry a depth: how many, the depth to which usable-quality water must be
 protected at them (the median and range across the wells, and the nearest's), the letters' years and how many wells

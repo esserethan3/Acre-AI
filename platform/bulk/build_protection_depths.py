@@ -32,19 +32,43 @@ records, every one 22 bytes and every interval's top 0, so each runs from the su
 of 0, with or without a letter date; they are counted and not kept, and 79,148 wells have nothing else. 88,325 repeat
 another of the same well exactly and are kept once. Of those with a depth, 194 carry a letter date that is no calendar
 date (19010000, 19940300) and 11 one before 1919, the Railroad Commission's first oil and gas conservation rules, or after
-the download (19000201, 20660324): the interval is kept, undated. 457,763 wells carry 489,712 intervals, letters dated
-1922-04-29 to 2026-10-01; 456,974 are placed, 133,165 at a surface hole from layer 9 (172,416 features, 171,663 wells),
-and 789 have no position. Its plugging records (read 2026-11-12): 484,723 W-3s on 475,633 well bores and 1,728,101 plug
-records. The latest W-3 of 445,491 bores reports plugs, and that of 30,142 more reports none; 436,221 of the 445,491 are
-placed (17,808 at a surface hole), 9,270 have no position, and 369,206 of the placed give the depth of usable water.
-503 W-3 dates are no calendar date, and the record's other date stands where it has one.
+the download (19000201, 20660324): the interval is kept, undated. 457,763 wells carry intervals, letters dated
+1922-04-29 to 2026-10-01; 456,987 are placed, with 489,726 intervals: 133,167 at a surface hole from layer 9 (172,416
+features, 171,663 wells), 323,814 at their own position in the file (below) and 6 at a bottom spot; 776 have no
+position. Its plugging records (read 2026-11-12): 484,723 W-3s on 475,633 well bores and 1,728,101 plug records. The
+latest W-3 of 445,491 bores reports plugs, and that of 30,142 more reports none; of the 440,210 of those bores their own
+records say are gone (below), 431,070 are placed (17,331 at a surface hole, 413,730 at their own position and 9 at a
+bottom spot), 9,140 have no position, and 365,084 of the placed give the depth of usable water. 503 W-3 dates are no
+calendar date, and the record's other date stands where it has one.
 
 WHAT IS KEPT, per well with a WBFRESH interval: the 8-digit API number (county code and unique number); each interval's
 top, bottom, letter date and field-rule flag; and a position — the surface hole, where the surface casing and so the
 protection depth is set. A horizontal or directional well's surface hole is read from layer 9 of the RRC GIS viewer
 ("Horiz/Dir Surface Locations", every feature, held to the layer's own count): its bottom spot can lie a mile or more
-from the pad. Any other well sits at its bottom spot in data/water/rrc_wellbores.json.gz, which for a vertical well lies
-under the surface hole. Only the root and WBFRESH records are read for them: no operator, lease or well name is.
+from the pad. Any other well sits at its own position in the file (below), else at its bottom spot in
+data/water/rrc_wellbores.json.gz, which for a vertical well lies under the surface hole. Only the root and WBFRESH
+records and that position are read for them: no operator, lease or well name is.
+
+THE BORE'S OWN POSITION (protection-depths-6, 2026-11-12). Segment 13, WBNEWLOC, "Well Bore New Location"
+(non-recurring), gives the well bore's location in the file itself:
+
+    133-142  WB-WGS84-LATITUDE    S9(3)V9(7): "LOCATION OF WELL ACCORDING TO SYSTEM OF SPHERICAL COORDINATES OF THE
+                                  EARTH WHICH RUN EAST AND WEST"
+    143-152  WB-WGS84-LONGITUDE   S9(3)V9(7): "... WHICH RUN NORTH AND SOUTH"
+
+each read with its sign over-punched in the last character, as the wells store reads them (oil_sources.signed7), the
+longitude taken west. It is the wells store's position for a bore (data/oil/wells), and where layer 9 gives a surface
+hole it is that hole: within 0.01 mi of it at 137,718 of the 138,579 bores layer 9 places, and like it a median 1.05 mi
+from the bore's bottom spot. A bore with no surface hole sits there before its bottom spot. For a vertical well the two
+are one point (601,601 of the 604,620 bores it moves, within 5 ft, the median 0.014 ft: the file gives seven decimals,
+the bottom spots eight); for a horizontal one it is the pad, not the lateral's end (69 of the 160 bores it moves more
+than 0.05 mi are horizontal by the wells store's rule, and all 18 it moves more than a mile, at most 2.88 mi); and 105
+bores with neither are placed for the first time. Where it lies more than OWN_REACH_MI (5 mi) from a bottom spot on file,
+farther than all but 5 of layer 9's 138,577 surface holes lie from theirs, one of the two is wrong and the file does not
+say which: the bore stays at its bottom spot (11 bores, 5.4 to 106 mi apart). 6,889 of the segment's records give no
+position, one bore carries the segment twice (the last stands), and none lies outside Texas's box. Nothing else of the
+segment is read: not the abstract, the survey name, the block, the section, the distances from the survey lines, the
+plane coordinates or the verification flag (position 178, which in this file holds no 'Y', 'N' or 'C').
 
 THE PLUGGING RECORDS (2026-11-12). Segment 14, WBPLUG, "Well Bore Plugging Data" (recurring), is a W-3 plugging report:
 
@@ -86,6 +110,7 @@ import gzip
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -97,13 +122,20 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-5"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+VERSION = "protection-depths-6"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
                                         # 4: kept only for a bore gone by its own records (build_oil_production.gone_from)
                                         # 5: two of the W-3's flags, a record's fifth element where either holds
+                                        # 6: a bore with no surface hole at the file's own position (segment 13) first
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
 PLUG_ID, PLUGREC_ID = "14", "16"          # WBPLUG, the W-3 plugging record; WBPLREC, one of its plugs
+NEWLOC_ID = "13"                          # WBNEWLOC: only its WGS84 latitude and longitude are read
+AT_SURFACE_HOLE, AT_OWN_POSITION, AT_BOTTOM_SPOT = 1, 2, 0     # surface_point: where a bore is placed
+TEXAS = (25.5, 36.8, -106.9, -93.3)       # a position outside this box is a mapping error, counted and not used
+# Of the 138,577 surface holes layer 9 gave with a bottom spot on file (the file of 2026-11-07), all but 5 lie within
+# 5 mi of it: a bore's own position farther than this from its bottom spot is not taken for its surface hole.
+OWN_REACH_MI = 5.0
 STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags kept (a record's fifth element, where either holds)
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
@@ -208,6 +240,14 @@ def _ft(s: str) -> int | None:
     return int(s) or None if s.isdigit() else None
 
 
+def _mi(p: tuple, q: tuple) -> float:
+    """Miles between two (lat, lon) points in degrees, on a sphere of the Earth's mean radius: enough to tell a few miles
+    from a hundred, which is all it is asked."""
+    la1, lo1, la2, lo2 = map(math.radians, (p[0], p[1], q[0], q[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 3958.8 * math.asin(min(1.0, math.sqrt(h)))
+
+
 def _key(iv):
     """Intervals in order of top, bottom, letter date (undated first) and field rule."""
     return iv[0], iv[1], iv[2] or "", iv[3]
@@ -220,12 +260,15 @@ def _flags(rec: str) -> int:
     return (STATE_FUNDED if sf.isdigit() and int(sf) else 0) | (MATERIAL_LEFT if rec[176:177] == "Y" else 0)
 
 
-def read(path: str, latest: str | None = None, plugged: dict | None = None) -> tuple[dict, Counter]:
+def read(path: str, latest: str | None = None, plugged: dict | None = None,
+         own: dict | None = None) -> tuple[dict, Counter]:
     """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
     repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read.
     Where `plugged` is given, the same pass fills it with each well bore's latest plugging record that reports plugs:
     {api8: [date plugged (else the date the W-3 reached RRC), usable-water depth or None, the bore's total depth or None,
-    [[top, bottom], ...], and the W-3's flags (_flags) where either holds]}."""
+    [[top, bottom], ...], and the W-3's flags (_flags) where either holds]}. Where `own` is given, it fills that with
+    each well bore's own position, segment 13's WGS84 latitude and longitude (the sign over-punched, read as the wells
+    store reads it), where both are given and lie in Texas's box: {api8: (lat, lon)}."""
     latest = latest or _dt.date.today().isoformat()
     counts: Counter = Counter()
     wells: dict = {}
@@ -233,6 +276,7 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None) -> t
     cur = None
     prec: list | None = None
     recs: dict = {}
+    from oil_sources import signed7                                         # noqa: PLC0415 — the wells store's decoding
     for rec in records(path, counts):
         counts["records"] += 1
         rid = rec[:2]
@@ -278,6 +322,20 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None) -> t
                 continue
             top, bottom, calc = _ft(rec[10:15]), _ft(rec[15:20]), _ft(rec[20:25])
             prec[3].append([top or calc, bottom])
+        elif own is not None and rid == NEWLOC_ID:
+            if cur is None:
+                continue
+            lat, lon = signed7(rec[132:142]), signed7(rec[142:152])     # 133-142 and 143-152; nothing else of it
+            if not (lat and lon):
+                counts["own_position_not_given"] += 1
+                continue
+            lon = -abs(lon)
+            if not (TEXAS[0] <= lat <= TEXAS[1] and TEXAS[2] <= lon <= TEXAS[3]):
+                counts["own_position_outside_texas"] += 1
+                continue
+            if cur in own:                                                  # the segment does not recur; the last stands
+                counts["own_position_repeated"] += 1
+            own[cur] = (lat, lon)
     if not counts["roots"]:
         raise SystemExit(f"{path}: no well-bore root record with an API number in {counts['records']:,} records; nothing is written")
     if counts["wbfresh_records"] and counts["wbfresh_unreadable"] > UNREADABLE_LIMIT * counts["wbfresh_records"]:
@@ -334,7 +392,7 @@ def layer9() -> tuple[dict, dict]:
         for f in feats:
             a = f.get("attributes") or {}
             api, la, lo = bsc._api(a.get("API")), bsc._num(a.get("GIS_LAT83")), bsc._num(a.get("GIS_LONG83"))
-            if api and la and lo and 25.5 <= la <= 36.8 and -106.9 <= lo <= -93.3:
+            if api and la and lo and TEXAS[0] <= la <= TEXAS[1] and TEXAS[2] <= lo <= TEXAS[3]:
                 pts.setdefault(f"{api:08d}", (la, lo))
         if len(feats) < 1000:
             break
@@ -475,20 +533,36 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
     got = (downloaded or (side.get("downloaded") or "")[:10]
            or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat())
     plugged: dict = {}
-    wells, counts = read(path, got, plugged)
+    own: dict = {}
+    wells, counts = read(path, got, plugged, own)
     gone(path, plugged, counts)
     holes, layer = surface_holes if surface_holes is not None else layer9()
     surface, bottom = positions(holes)
+
+    beyond: set = set()
+
+    def place(api: str):
+        """((lat, lon), surface_point) or None: the surface hole, else the file's own position where no bottom spot on
+        file lies more than OWN_REACH_MI from it, else the bottom spot."""
+        if api in surface:
+            return surface[api], AT_SURFACE_HOLE
+        p, b = own.get(api), bottom.get(api)
+        if p is not None and (b is None or _mi(p, b) <= OWN_REACH_MI):
+            return p, AT_OWN_POSITION
+        if b is None:
+            return None
+        if p is not None:
+            beyond.add(api)
+        return b, AT_BOTTOM_SPOT
+
     pcols: dict = {"api": [], "lat": [], "lon": [], "surface_point": [], "record": []}
     p_unplaced = 0
     for api in sorted(plugged):
-        if api in surface:
-            (la, lo), sp = surface[api], 1
-        elif api in bottom:
-            (la, lo), sp = bottom[api], 0
-        else:
+        got_at = place(api)
+        if got_at is None:
             p_unplaced += 1
             continue
+        (la, lo), sp = got_at
         pcols["api"].append(int(api))
         pcols["lat"].append(round(la * SCALE))
         pcols["lon"].append(round(lo * SCALE))
@@ -497,13 +571,11 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
     cols = {"api": [], "lat": [], "lon": [], "surface_point": [], "intervals": []}
     unplaced = 0
     for api in sorted(wells):
-        if api in surface:
-            (la, lo), sp = surface[api], 1
-        elif api in bottom:
-            (la, lo), sp = bottom[api], 0
-        else:
+        got_at = place(api)
+        if got_at is None:
             unplaced += 1
             continue
+        (la, lo), sp = got_at
         cols["api"].append(int(api))
         cols["lat"].append(round(la * SCALE))
         cols["lon"].append(round(lo * SCALE))
@@ -512,8 +584,9 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
     dates = sorted(d for iv in cols["intervals"] for _t, _b, d, _f in iv if d)
     meta = {
         "version": VERSION,
-        "source": ("Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well; and "
-                   "segments 14 (WBPLUG) and 16 (WBPLREC), each well bore's latest W-3 plugging record and its plugs"),
+        "source": ("Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well; "
+                   "segments 14 (WBPLUG) and 16 (WBPLREC), each well bore's latest W-3 plugging record and its plugs; "
+                   "and segment 13 (WBNEWLOC), the well bore's own WGS84 position"),
         "source_page": SOURCE_PAGE, "manual": MANUAL,
         "file": {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": _sha(path),
                  **({k: side[k] for k in ("link", "listed_modified", "downloaded") if side.get(k)})},
@@ -522,10 +595,15 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
         **({"published": side["listed_modified"][:10]} if _date(str(side.get("listed_modified") or "")[:10].replace("-", ""),
                                                                  got, Counter()) else {}),
         "counts": {**dict(counts), "wells_with_an_interval": len(wells), "placed": len(cols["api"]), "unplaced": unplaced,
-                   "placed_at_a_surface_hole": sum(cols["surface_point"]),
+                   "placed_at_a_surface_hole": cols["surface_point"].count(AT_SURFACE_HOLE),
+                   "placed_at_its_own_position": cols["surface_point"].count(AT_OWN_POSITION),
+                   "placed_at_a_bottom_spot": cols["surface_point"].count(AT_BOTTOM_SPOT),
                    "intervals": sum(len(v) for v in cols["intervals"]),
                    "plugged_placed": len(pcols["api"]), "plugged_unplaced": p_unplaced,
-                   "plugged_placed_at_a_surface_hole": sum(pcols["surface_point"]),
+                   "plugged_placed_at_a_surface_hole": pcols["surface_point"].count(AT_SURFACE_HOLE),
+                   "plugged_placed_at_its_own_position": pcols["surface_point"].count(AT_OWN_POSITION),
+                   "plugged_placed_at_a_bottom_spot": pcols["surface_point"].count(AT_BOTTOM_SPOT),
+                   "own_positions": len(own), "own_positions_beyond_reach_of_the_bottom_spot": len(beyond),
                    "plugged_with_a_usable_water_depth": sum(1 for r in pcols["record"] if r[1]),
                    "plugs": sum(len(r[3]) for r in pcols["record"]),
                    "plugged_state_funded": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & STATE_FUNDED),
@@ -535,9 +613,11 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
         "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
                               "predates the Commission's first oil and gas conservation rules (1919) or its download"},
         "position_scale": SCALE,
-        "layout": ("columns, one position per well: api (8-digit), lat and lon (NAD83 degrees × position_scale: a horizontal or "
-                   "directional well's surface hole from layer 9 of the RRC GIS viewer, else the bottom spot from "
-                   "rrc_wellbores.json.gz), surface_point (1 or 0), "
+        "layout": ("columns, one position per well: api (8-digit), lat and lon (degrees × position_scale: a horizontal or "
+                   "directional well's surface hole from layer 9 of the RRC GIS viewer, else the well bore's own "
+                   "position in the file, segment 13's WGS84 latitude and longitude, else the bottom spot from "
+                   "rrc_wellbores.json.gz, NAD83), surface_point (1 at a surface hole, 2 at the file's own position, "
+                   "0 at a bottom spot), "
                    "intervals ([top ft, bottom ft, letter date or null, field rule 1/0], as the file gives them, a "
                    "repeated record once and a bottom of 0 not kept)"),
         "plugged_layout": ("the second table, plugged: columns api, lat, lon and surface_point as above, one well bore "
@@ -553,9 +633,10 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                            "(WB-STATE-FUNDED-PLUG-NUMBER, 'THIS 7 DIGIT NUMBER IS ASSIGNED TO EACH LEASE THAT IS PLUGGED "
                            "WITH STATE FUNDS', the number not kept) and 2 where non-drillable material was left in the "
                            "hole (WB-PLUG-MATERIAL-LEFT 'Y')]"),
-        "not_read": ("every segment but the root, WBFRESH, and segments 14 and 16 for the fields named: no operator, lease "
-                     "or well name, no lease or gas well number, no cementing company, no remarks; the state-funded "
-                     "plugging number only for whether one is given"),
+        "not_read": ("every segment but the root, WBFRESH, segments 14 and 16 for the fields named and segment 13 for "
+                     "its WGS84 latitude and longitude alone: no operator, lease or well name, no lease or gas well "
+                     "number, no cementing company, no remarks, no abstract, survey name, block or section; the "
+                     "state-funded plugging number only for whether one is given"),
         "is_not": ("where usable-quality water must be protected at that well, as the letter of that date found it: not "
                    "today's determination, which can deepen, not the base of fresh water, not a measurement of the aquifer"),
     }

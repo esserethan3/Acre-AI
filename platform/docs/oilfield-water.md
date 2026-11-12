@@ -4252,6 +4252,16 @@ record cites by hash is on `main`.
   suite from 19:51 to 20:08 UTC, and the type check, the job's last step, was cancelled at 20:20 when the job reached
   the workflow's limit of 30 minutes. The same tree's type check had passed in the smoke job and in `checks.sh`.
   Raising the limit is Ethan's ("Still to do").
+- *2026-11-12, #133:* each plugged bore's plugs against the protection letters' depth too, beside its W-3's own, with
+  the line linter's reading of "1 reports"; the combined CA file removed when its process ends; and #132's CI record
+  with the check-in of 2026-11-12: `94e6cb92`, `b5cd8d08` and `5de0fc92`. `checks.sh` passed in full on `5de0fc92`, 63
+  minutes; its runner-parity stage ran the one source the changes reach, TWDB, whose builders load the changed module,
+  against TWDB's live servers: it passed in 1,225 seconds (638 to 687 at the four earlier runs whose logs are kept),
+  with no required file missing and the same three optional files missing as at each of them. Its smoke job, tests run
+  3409 (id 43312403902), passed every step from 21:39 to 21:45 UTC. #133 merged with a merge commit, `e12adabd`, at
+  21:48 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3410 (id
+  43313796879), from 21:48 to 22:17 UTC: every suite and the type check passed, its ETL suite from 21:49 to 22:06 UTC.
+  The job took 29.2 minutes of the workflow's 30 ("Still to do").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7900,3 +7910,42 @@ whatever depth its W-3 gives or none.
   its 120 random points in the oil counties it flagged six rows, the W-3's part among them, which has said "of them 1
   reports a plug across that depth" since the plugs clause began. "Reports" before a, an, no or none is now read as the
   verb, "1 reports filed" is still caught, and the 120 points give no hit.
+
+## Each bore at its own position in the file (2026-11-12)
+
+The protection-depths store placed a horizontal or directional well at its surface hole from layer 9 of RRC's GIS viewer
+and any other at its bottom spot. 789 of its WBFRESH wells and 9,234 of its plugged bores had neither, and a horizontal
+missing from layer 9 sat at its lateral's end, not at the pad where the surface casing is set. The Full Wellbore file the
+builder reads gives each bore's own position too, and the wells store already places every bore there.
+
+- **What is read.** Segment 13, `WBNEWLOC`, "Well Bore New Location" (non-recurring): `WB-WGS84-LATITUDE` (133-142) and
+  `WB-WGS84-LONGITUDE` (143-152), each S9(3)V9(7) with its sign over-punched in the last character, "LOCATION OF WELL
+  ACCORDING TO SYSTEM OF SPHERICAL COORDINATES OF THE EARTH WHICH RUN EAST AND WEST" (and "NORTH AND SOUTH"), read as
+  the wells store reads them, the longitude taken west. Nothing else of the segment is read: not the abstract, the
+  survey name, the block, the section, the distances from the survey lines, the plane coordinates or the verification
+  flag (position 178, which in this file holds no 'Y', 'N' or 'C'). 1,013,848 bores carry a position; 6,889 of the
+  segment's records give none, and none lies outside Texas's box.
+- **What it is.** Where layer 9 gives a surface hole, the file's own position is that hole: within 0.01 mi of it at
+  137,718 of the 138,579 bores layer 9 places, and like it a median 1.05 mi from the bore's bottom spot. Where the store
+  had a bore at its bottom spot, the file's own position lies within 0.01 mi of that spot at 603,916 of 604,631.
+- **Where a bore sits** (`protection-depths-6`): at its surface hole from layer 9 (else the casing store's), else at its
+  own position in the file, else at its bottom spot (`surface_point` 1, 2 or 0). Where its own position lies more than
+  5 mi from a bottom spot on file, farther than all but 5 of layer 9's 138,577 surface holes lie from theirs, one of the
+  two is wrong and the file does not say which: the bore stays at its bottom spot (11 bores, 5.4 to 106 mi apart).
+- **What moved.** 105 bores are placed for the first time: 13 of the WBFRESH wells (776 still have no position) and 94
+  of the plugged bores (9,140 still have none). 604,620 bores move from a bottom spot to their own position, 601,601 of
+  them within 5 ft (the median 0.014 ft: the file gives seven decimals, the bottom spots eight). 160 move more than
+  0.05 mi, 69 of them horizontal by the wells store's rule, and the 18 that move more than a mile are all horizontal,
+  the farthest 2.88 mi: a horizontal's pad in place of its lateral's end. Every bore at a surface hole stands where it
+  was, every interval and plugging record is as it was, and the store is 19.5 MB.
+- **The golden rows.** None of the eight parcels' `usable_water_bound` rows moves; the hash of the store they read does.
+- **Checked.** A reader written apart from the builder and `oil_sources` decoded segment 13 from the raw file with its
+  own reading of the over-punched sign: each of the 323,814 wells and 413,730 plugged bores at their own position sits
+  exactly there, each at a surface hole is where the committed store had it, and each of the 15 at a bottom spot has no
+  own position or one more than 5 mi off. The ETL suite gives the builder a made-up file of seven bores: a surface hole
+  that stands over an own position, an own position 1.2 mi from its bottom spot, one alone with its longitude's sign a
+  plain digit, one 8 mi from its bottom spot, one outside Texas, one of zeros, and a plugged bore at its own position;
+  the abstract, survey name and block the file carries are never kept. It holds the reader to the placement and, on the
+  store as built, the three placements' counts.
+- **What it is not.** A position on file is RRC's mapping of the well, not a survey of it, and where two of RRC's records
+  place a bore apart, neither says which is right.

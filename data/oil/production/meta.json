@@ -29,6 +29,7 @@
   "20":"20"
  },
  "entities":386812,
+ "entities_with_a_sole_producer":1638,
  "entities_with_wells":386319,
  "gas_wells":222565,
  "is_not":"what operators reported to RRC, as RRC holds it on the dump's date: not a sale, a revenue statement, an allocation to wells, a reserve or a forecast",
@@ -39,6 +40,7 @@
  "published":"2026-10-27",
  "recent_from":"2025-01",
  "retrieved":"2026-11-09",
+ "sole_producer":"an entity with several well bores on file names a sole_producer where every other bore was plugged before its first month on file with production (first_produced) by its own records: marked plugged, its latest date plugged before that month, and no filing of its after that date. Its months on file are that bore's alone; its wells stay every bore on file",
  "source":"RRC Production Data Query dump (PDQ_DSV.zip), its lease cycle and well completion tables",
  "source_bytes":3705468067,
  "source_link":"https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d",

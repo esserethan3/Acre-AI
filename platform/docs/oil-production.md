@@ -63,7 +63,10 @@ rewrite would add that much to the repository each month, where the recent windo
 gzipped with no name or time in its header, so a county whose history did not change writes the same bytes.
 
 `index.json.gz` lists every entity with its county, first and last month, how many months were filed and not, and its
-wells' API numbers.
+wells' API numbers. Where every other bore on file for an entity was plugged before its first month on file with
+production, by the bores' own records in the Full Wellbore file, it names the one left as the entity's
+`sole_producer`, beside that month (`first_produced`): the entity's months on file are that bore's alone. The wells
+store reads the same rule by the same function (`oilfield-water.md`, 2026-11-12).
 
 ## Reading it
 
@@ -77,6 +80,8 @@ wells' API numbers.
 - `total(apis, last=12)`: the entities' own last 12 months reported, each entity once, with how many entities and
   wells were summed and how many months not filed were passed over. Never a well's share of a lease.
 - `operators(key)`: the operator numbers the entity reported under, with the month each took over.
+- `alone_on(api)`: the entities whose months on file are that bore's alone: each it is the only bore on file for,
+  and each whose index names it as the sole producer.
 
 ## What it is not
 
@@ -91,14 +96,18 @@ months are dropped, and no lease, operator or field name reaches the store, a br
 build with a corrected month and a late-filed one logs both, leaves the closed history as it was, and the reader
 applies them; two wells of one lease total the lease once. A synthetic Full Wellbore file puts on a gas well's
 identification number a well its own filings name and the completion table no longer does, and a refresh that gives an
-entity a majority of wells in another county leaves it in the county its history is filed under. On the store as
-built, 100 wells among the first forty with production of their own in Andrews, Ector, Karnes, Midland, Reagan and
-Upton counties report only on entities no other well is on, and each has here, summed over those entities, the wells
-store's cumulative volumes and first month. The two stores are built from the same dump, and the suite holds them to
-each other: a refresh rebuilds both. The check's first run found two of those wells at twice their production in the
-wells store, which summed a lease once for each time a well's filings named it; that store was corrected the same day
-(`oilfield-water.md`, "A lease a well's filings name twice is one lease"). The store holds no name: once its keys and nulls are taken out, its only letters
-are an entity key's O and G and a month's Y, N or ?.
+entity a majority of wells in another county leaves it in the county its history is filed under. Another gives a lease
+whose two other bores were plugged before its first month on file with production a sole producer, and four leases
+none: one whose other bore's W-2 reached RRC after its plugging, one whose other bore was plugged in the lease's first
+month, one whose other bore has a plugging record its root does not mark, and one every bore of which was plugged
+first; the narrow pass (`--sole-producers`) marks the same from the store as held. On the store as built, 100 wells
+among the first forty with production of their own in Andrews, Ector, Karnes, Midland, Reagan and Upton counties
+report only on entities no other well is on, and each has here, summed over those entities, the wells store's
+cumulative volumes and first month. The two stores are built from the same dump, and the suite holds them to each
+other: a refresh rebuilds both. The check's first run found two of those wells at twice their production in the wells
+store, which summed a lease once for each time a well's filings named it; that store was corrected the same day
+(`oilfield-water.md`, "A lease a well's filings name twice is one lease"). The store holds no name: once its keys and
+nulls are taken out, its only letters are an entity key's O and G and a month's Y, N or ?.
 
 ## Next
 

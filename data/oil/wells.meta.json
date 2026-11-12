@@ -1,6 +1,6 @@
 {
- "version": "oil-wells-6",
- "built": "2026-11-11",
+ "version": "oil-wells-7",
+ "built": "2026-11-12",
  "retrieved": "2026-11-08",
  "published": "2026-10-15",
  "dates_note": "retrieved and published are the oldest of the RRC files' download and listed dates; each file's own are under sources",
@@ -58,10 +58,11 @@
   "parent_child_co-developed": 47649,
   "parent_child_parent": 16936,
   "parent_child_standalone": 31631,
-  "production_lease": 424702,
-  "production_lease_of_more_than_one_lease": 36856,
-  "production_well": 236309,
-  "production_well_of_more_than_one_lease": 22619,
+  "production_lease": 423222,
+  "production_lease_of_more_than_one_lease": 36746,
+  "production_well": 237789,
+  "production_well_by_its_lease_s_other_bores_plugged_before_its_first_month": 1623,
+  "production_well_of_more_than_one_lease": 22739,
   "well_bores": 1214063,
   "with_frac": 116873,
   "with_test": 255816
@@ -1952,7 +1953,8 @@
   ]
  },
  "rules": {
-  "production_basis": "a lease with one well on it is that well's production ('well'); a lease with more is the lease's ('lease of N wells'), never split; a lease's wells are the dump's completion table's and the Full Wellbore file's filings' together, so a lease another bore reported on before is not one well's own; a record that sums more than one lease says how many under 'leases', and N is then the largest lease's count",
+  "production_basis": "a lease with one well on it is that well's production ('well'); a lease with more is the lease's ('lease of N wells'), never split; a lease's wells are the dump's completion table's and the Full Wellbore file's filings' together, so a lease another bore reported on before is not one well's own; a lease of several whose other bores were all plugged before its first month on file with production is the one remaining bore's own ('well', see others_plugged_before_first); a record that sums more than one lease says how many under 'leases', and N is then the largest lease's count",
+  "others_plugged_before_first": "on a 'well' basis, how many other well bores are on file for the leases it sums, each plugged before the lease's first month on file with production by its own records: marked plugged, its latest date plugged before that month, and no filing of its after that date; the production index's sole_producer rule (build_oil_production.sole_producer)",
   "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas (gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's water_gas_ratio (bbl/MMcf) on that day, none from a G-10 that reports no condensate and no water; water_estimate_bbl = an oil well's ratio x oil and condensate to date, or a gas well's x gas and casinghead gas to date, on a well-basis well, a rough figure and not a measurement",
   "horizontal": "a horizontal permit, else a bottom spot 1500 ft or more from the surface hole, else perforations 1000 ft or more below total depth",
   "parent_child": {

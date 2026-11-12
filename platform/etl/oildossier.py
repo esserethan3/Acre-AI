@@ -24,15 +24,16 @@ THE ENTITY IS THE UNIT. Texas reports oil by lease and gas by gas well. A dossie
 production is never split among its wells, and a well that has also reported on another entity is named with that
 entity, whose production stays its own and is never added in.
 
-SIMILAR WELLS, BY RULE. A comparison is made only for an entity that is one horizontal well's own: the only well
-bore on file for it, on no other entity. Its like are the horizontals within the design read's radius that are each
-the only well bore of their own entity too (so each has a first year that is the well's and nobody else's), whose
-first year is on file as a year, that landed in the same formation, and that first produced within VINTAGE_MONTHS of
-it; MIN_SIMILAR of them are needed. A first year is on file as a year where its twelve months are all filed with
-production in at least oildesign.FIRST_YEAR_MIN_PRODUCING of them, read month by month from the production store
-(oildesign.own_first_year): the design read's own test, asked of the well and of each of its like, because a month
-not filed is not a zero and a year mostly shut in is not what a well makes. Texas reports oil by lease, so most
-horizontals have no first year of their own, and the sentence counts them out loud at each step.
+SIMILAR WELLS, BY RULE. A comparison is made only for an entity that is one horizontal well's own: the only well bore
+on file for it, or the one left when every other bore on file was plugged before its first month on file with
+production (its index's sole_producer), on no other entity. Its like are the horizontals within the design read's
+radius that are each their own entity's alone in the same way (so each has a first year that is the well's and nobody
+else's), whose first year is on file as a year, that landed in the same formation, and that first produced within
+VINTAGE_MONTHS of it; MIN_SIMILAR of them are needed. A first year is on file as a year where its twelve months are
+all filed with production in at least oildesign.FIRST_YEAR_MIN_PRODUCING of them, read month by month from the
+production store (oildesign.own_first_year): the design read's own test, asked of the well and of each of its like,
+because a month not filed is not a zero and a year mostly shut in is not what a well makes. Texas reports oil by
+lease, so most horizontals have no first year of their own, and the sentence counts them out loud at each step.
 
 FROM A TRACT. `wells_on(tract)` gives the well bores whose surface location or bottom spot, as RRC holds them, lies
 in a polygon, and the horizontals whose two points straddle it, by the straight line between them: reported for the
@@ -195,10 +196,12 @@ def reload() -> None:
 
 
 def _sole(api: str) -> bool:
-    """Whether the well bore is the only one on file for the one entity it reports on, by the production store's
-    index, which joins the dump's completion table to the Full Wellbore file's filings."""
+    """Whether the one entity the well bore reports on is that bore's alone, by the production store's index, which
+    joins the dump's completion table to the Full Wellbore file's filings: the only bore on file for it, or the one the
+    index names as its sole_producer, every other bore on file plugged before its first month on file with
+    production."""
     ents = oilproduction.entities_of([api])
-    return len(ents) == 1 and len(next(iter(ents.values()))) == 1
+    return len(ents) == 1 and oilproduction.alone_on(api) == list(ents)
 
 
 def _place(county: str) -> str:
@@ -417,6 +420,13 @@ def _wells(key: str, ix: dict) -> dict:
     out.append(_st(s + (": " + ", ".join(bits) if bits else "")
                    + (f"; {len(apis) - len(held)} of them have no position in the wells store" if len(held) < len(apis) else "")
                    + ".", "reported", _d(P_STORE, W_STORE)))
+    one = ix.get("sole_producer")
+    if one:
+        first = ix.get("first_produced")
+        out.append(_st(f"Its months on file are API {_api(one)}'s alone: every other well bore on file for it was "
+                       f"plugged before its first month on file with production, {first}, by its own records (marked "
+                       "plugged, its latest date plugged before that month, and no filing of its after that date).",
+                       "calculated", _d(P_STORE, W_STORE), {"sole_producer": one, "first_produced": first}))
     wells = []
     for a, w in found:
         also = sorted(k for k in oilproduction.entities_of([a]) if k != key)
@@ -582,11 +592,13 @@ def _similar(key: str, wells: list[dict]) -> dict:
     import oildesign                                                       # here: it reads the wells store's reader
     unknown = ["how the comparison would change with each well's completion design and spacing: the design read speaks "
                "to those at a parcel, and nothing is said of them here"]
-    if len(wells) != 1:
+    one = (oilproduction.entity(key) or {}).get("sole_producer")
+    mine = [r for r in wells if r["api"] == one] if one else wells
+    if len(mine) != 1:
         return {"statements": [], "unknown": [
             ("a like-for-like comparison: it is a lease of several wells, reported as one, and Texas does not report "
              "which well made what" if len(wells) > 1 else "a comparison: no well is on file for it")] + unknown}
-    r = wells[0]
+    r = mine[0]
     w = _well(r["api"])
     if not w or not w.get("horizontal") or r["also_on"]:
         return {"statements": [], "unknown": [
@@ -602,6 +614,7 @@ def _similar(key: str, wells: list[dict]) -> dict:
     near = oilwells.within(w["lat"], w["lon"], oildesign.RADIUS_MI * oilwells.MILE_M) or []
     hz = [(d, x) for d, x in near if x.get("horizontal") and x["api"] != w["api"]]
     alone = [(d, x, b) for d, x in hz for b in [oildesign.first_year_boe_per_kft(x)] if b and _sole(x["api"])]
+    left = sum(1 for _d, x, _b in alone if any(len(ws) > 1 for ws in oilproduction.entities_of([x["api"]]).values()))
     cand = [(d, x, b) for d, x, b in alone if oildesign.first_year_on_file(
         oildesign.own_first_year(x["api"], str((x.get("production") or {}).get("first") or "")))]
     lands = oildesign.offset_landings(w["lat"], w["lon"], cand) if cand else []
@@ -614,7 +627,10 @@ def _similar(key: str, wells: list[dict]) -> dict:
     where = (mine if mine.startswith(("below ", "above ")) else "in the " + mine) if mine else None
     funnel = (f"Of the {_s(len(hz), 'other horizontal', 'other horizontals')} within {oildesign.RADIUS_MI:g} mi of it, "
               f"{len(alone):,} {'is' if len(alone) == 1 else 'are'} the only well bore of "
-              f"{'its' if len(alone) == 1 else 'their'} own entity with a first year and a lateral length on file "
+              f"{'its' if len(alone) == 1 else 'their'} own entity"
+              + (f" ({left:,} of them the one left on it when every other was plugged before its first month on "
+                 "file with production)" if left else "")
+              + " with a first year and a lateral length on file "
               "(Texas reports oil by lease, so a well that shares its lease has no first year of its own), "
               f"{len(cand):,} of those with all twelve months of that year filed and production in at least {need} of "
               "them"

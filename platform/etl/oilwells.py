@@ -3,7 +3,8 @@ said on the `oil_wells` site line.
 
     wells   data/oil/wells/<county code>.json.gz: every well bore of RRC's Full Wellbore file with a position — its
             depth, completion dates, perforations, casing, formation tops and field; its production since 1993 from
-            the Production Data Query dump (the well's own where its lease holds it alone, else the lease's, said so);
+            the Production Data Query dump (the well's own where its lease holds it alone, or every other bore on
+            its lease was plugged before the lease's first month on file with production; else the lease's, said so);
             whether it is horizontal, its lateral, its FracFocus design (proppant pounds and type, mesh, base water,
             fluid system, per foot of lateral) and its parent or child class; and its latest W-10/G-10 test's water,
             oil (a gas well's condensate) and gas, each a day, and its water to its oil (an oil well) or gas (a gas well)
@@ -145,7 +146,15 @@ def production_phrase(w: dict) -> str | None:
     o, g, c, h = p.get("cum") or [0, 0, 0, 0]
     # A record that sums more than one lease of several wells (production.leases) is those leases' total and is said
     # as that: N in its "lease of N wells" is the largest lease's count, not the count behind the whole figure.
-    if p["basis"] == "well":
+    gone = p.get("others_plugged_before_first") if p["basis"] == "well" else None
+    if gone:                    # its own by the plugging of its lease's other bores (others_plugged_before_first)
+        many = (p.get("leases") or 1) > 1
+        basis = ("the well's own: " + (f"the {gone} other well bores" if gone != 1 else "the other well bore")
+                 + (" on file for its leases were each plugged before their lease's" if many and gone != 1 else
+                    " on file for its leases was plugged before its lease's" if many else
+                    f" on file for its lease {'were' if gone != 1 else 'was'} plugged before the lease's")
+                 + " first month on file with production")
+    elif p["basis"] == "well":
         basis = "the well's own"
     elif (p.get("leases") or 1) > 1:
         basis = (f"the total of the {p['leases']} leases its filings name (the largest a {p['basis']}), not split "

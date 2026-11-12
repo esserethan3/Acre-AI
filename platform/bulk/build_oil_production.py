@@ -25,6 +25,14 @@ well bore's completion segments, every lease or gas identification number it has
 left among them. No lease, operator, field or well name is read: the table's four name columns sit at its
 end and each line is split short of them. Field numbers and well numbers are not kept.
 
+ONE BORE'S OWN, BY ITS NEIGHBOURS' PLUGGING (2026-11-12). An entity with several well bores on file whose others were
+all plugged before its first month on file with production, by their own records (each marked plugged, its latest date
+plugged before that month, and no filing of its after that date, which a re-entry would make), has months on file that
+are the one remaining bore's alone. The index names that bore as the entity's `sole_producer`, beside the month
+(`first_produced`); its `wells` stay every bore on file. The wells store reads the same rule from the same function
+(sole_producer), so both say the same of a bore. `--sole-producers` marks them from the store as held and the Full
+Wellbore file, without the dump, by the months the store holds, which are the dump's while revisions.json holds none.
+
 CLOSED AND RECENT. RRC revises: a late report fills a month that read not filed, and a correction replaces a figure.
 So the months up to `closed_through` are kept as a closed history, one file a county (closed/<county code>.json.gz,
 by the county most of the entity's wells are in; 000 for an entity with no well on file), and the months after it in
@@ -108,21 +116,47 @@ def wells_by_entity(z: zipfile.ZipFile) -> dict[str, set[str]]:
     return out
 
 
-def wellbore_links(path: str, log=print) -> dict[str, set[str]]:
+def _month_of(s: str) -> str | None:
+    """A Full Wellbore date field (YYYYMMDD) as its month, by oil_sources._date's rule for what is a date."""
+    s = s.strip()
+    if len(s) != 8 or not s.isdigit() or s == "00000000" or not (1900 <= int(s[:4]) <= 2035 and 1 <= int(s[4:6]) <= 12):
+        return None
+    return f"{s[:4]}-{s[4:6]}"
+
+
+def wellbore_links(path: str, log=print, plugs: dict | None = None) -> dict[str, set[str]]:
     """{entity key: API numbers} from RRC's Full Wellbore file (build_protection_depths.py holds it): each well bore's
     completion segments (02) name the oil lease or gas well it reports on, as oil_sources.wellbores reads them, so a well
     is linked to every entity its own filings name, a lease it has since left among them. The completion table links a
-    well only to the entity it is on now."""
+    well only to the entity it is on now. Where `plugs` is given, the same pass fills it with each bore's plugging facts
+    for gone_before: {API: [marked plugged (its root segment's plug flag), the month of its latest date plugged (each
+    plugging record's date plugged, else the date its W-3 reached RRC), the month of its latest filing (each completion
+    filing's dates its W-2 or G-1 reached RRC's district office, it was completed and drilling was completed; the date
+    RRC built the record, WB-FILE-DATE, is RRC's and not the bore's)]}."""
     from build_protection_depths import records                             # noqa: PLC0415 — the file's own reader
     out: dict[str, set[str]] = defaultdict(set)
     api = None
+    fact: list | None = None
     counts: Counter = Counter()
     for r in records(path, counts):
         t = r[:2]
         if t == "01":
             a = r[2:10]
             api = a if a.isdigit() and int(a[3:]) else None
-        elif t == "02" and api:
+            fact = None
+            if plugs is not None and api:
+                got: list = plugs.setdefault(api, [False, None, None])
+                got[0] = got[0] or r[90:91] == "Y"
+                fact = got
+        elif fact is not None and t == "14":
+            m = _month_of(r[10:18]) or _month_of(r[2:10])
+            if m and (fact[1] is None or m > fact[1]):
+                fact[1] = m
+        elif fact is not None and t == "03":
+            for m in (_month_of(r[31:39]), _month_of(r[39:47]), _month_of(r[47:55])):
+                if m and (fact[2] is None or m > fact[2]):
+                    fact[2] = m
+        if t == "02" and api:
             code = r[2]
             if code == "O":
                 k = key_of("O", r[3:5], r[5:10])
@@ -134,6 +168,44 @@ def wellbore_links(path: str, log=print) -> dict[str, set[str]]:
                 out[k].add(api)
     log(f"  the Full Wellbore file: {sum(len(v) for v in out.values()):,} well-entity links on {len(out):,} entities")
     return out
+
+
+def gone_before(fact, month: str) -> bool:
+    """Whether a well bore's own records say it could not have produced in `month` or after: marked plugged, its latest
+    date plugged before that month, and no filing of its after that date (a re-entry would file one)."""
+    if not fact:
+        return False
+    plugged, plug, filed = fact
+    return bool(plugged and plug and plug < month and not (filed and filed > plug))
+
+
+def sole_producer(wells, first_produced: str | None, plugs: dict) -> str | None:
+    """Of an entity's several well bores on file, the one not gone_before its first month on file with production,
+    where exactly one is: by the bores' own records the entity's months on file are that bore's alone. None otherwise,
+    and for an entity with one bore on file, which is that bore's already."""
+    if not first_produced or len(wells) < 2:
+        return None
+    live = [a for a in wells if not gone_before(plugs.get(a), first_produced)]
+    return live[0] if len(live) == 1 else None
+
+
+def first_produced(*series) -> str | None:
+    """An entity's first month filed with production, from its stored months (closed history and recent window): a month
+    flagged filed with any of the four volumes not zero, as oil_sources.leases takes a lease's first month."""
+    best = None
+    for rec in series:
+        if not rec:
+            continue
+        for m, v in _expand(rec).items():
+            if v[0] == "Y" and any(x not in (None, 0) for x in v[1:]) and (best is None or m < best):
+                best = m
+    return None if best is None else month_str(best)
+
+
+SOLE_RULE = ("an entity with several well bores on file names a sole_producer where every other bore was plugged "
+             "before its first month on file with production (first_produced) by its own records: marked plugged, its "
+             "latest date plugged before that month, and no filing of its after that date. Its months on file are that "
+             "bore's alone; its wells stay every bore on file")
 
 
 def districts(z: zipfile.ZipFile) -> dict[str, str]:
@@ -297,8 +369,9 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
     log("  completions: the wells on each entity")
     wells = wells_by_entity(z)
     links = {"completion_table": sum(len(v) for v in wells.values()), "added_by_the_wellbore_file": 0}
+    plugs: dict = {}
     if wellbore and os.path.exists(wellbore):
-        for k, apis in wellbore_links(wellbore, log).items():
+        for k, apis in wellbore_links(wellbore, log, plugs=plugs).items():
             new = apis - wells.get(k, set())
             if new:
                 wells[k] |= new
@@ -350,6 +423,10 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
                             "not_filed": sum(1 for r in rows if r[1] == "N")}
                 if wells.get(k):
                     index[k]["wells"] = sorted(wells[k])
+                    fp = first_produced(closed.get(k), recent.get(k))
+                    one = sole_producer(index[k]["wells"], fp, plugs)
+                    if one:
+                        index[k]["sole_producer"], index[k]["first_produced"] = one, fp
             path = os.path.join(out, "closed", f"{cc}.json.gz")
             if first_build or reclose or not os.path.exists(path):
                 if closed:
@@ -389,6 +466,8 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
             "recent_from": month_str(lo_recent), "entities": len(index),
             "oil_leases": sum(1 for k in index if k.startswith("O-")), "gas_wells": sum(1 for k in index if k.startswith("G-")),
             "entities_with_wells": sum(1 for v in index.values() if v.get("wells")),
+            "entities_with_a_sole_producer": sum(1 for v in index.values() if v.get("sole_producer")),
+            "sole_producer": SOLE_RULE,
             "well_links": links,
             "wells_from": ("the dump's completion table, which links a well to the entity it reports on now, and RRC's "
                            "Full Wellbore file, whose completion segments name every entity a well bore's own filings "
@@ -418,6 +497,48 @@ def build(pdq: str = PDQ, out: str = OUT, reclose: bool = False, log=print, well
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def mark_sole_producers(out: str = OUT, wellbore: str = WELLBORE, log=print) -> dict:
+    """The index's sole producers, marked from the store as held and the Full Wellbore file without the dump: each
+    entity's first month on file with production from its held months, and the bores' plugging facts, by build()'s
+    rule and functions. Only the index, and meta's count and rule, change. Refused while revisions.json holds a
+    changed month, as the held months are then not all the dump's."""
+    if not os.path.exists(wellbore):
+        raise SystemExit(f"REFUSING: {wellbore} is not held; build_protection_depths.py --fetch downloads it")
+    rv = os.path.join(out, "revisions.json")
+    held = (json.load(open(rv, encoding="utf-8")).get("refreshes") or []) if os.path.exists(rv) else []
+    if any(r.get("changed_months") for r in held):
+        raise SystemExit("REFUSING: revisions.json holds changed months; build afresh (--reclose) to mark them")
+    index_path, meta_path = os.path.join(out, "index.json.gz"), os.path.join(out, "meta.json")
+    index = _read(index_path)["entities"]
+    plugs: dict = {}
+    wellbore_links(wellbore, log, plugs=plugs)
+    series: dict[str, list] = defaultdict(list)
+    cdir = os.path.join(out, "closed")
+    for f in sorted(os.listdir(cdir)):
+        if f.endswith(".json.gz"):
+            for k, rec in _read(os.path.join(cdir, f))["entities"].items():
+                series[k].append(rec)
+    for k, rec in _read(os.path.join(out, "recent.json.gz"))["entities"].items():
+        series[k].append(rec)
+    n = 0
+    for k, v in index.items():
+        v.pop("sole_producer", None)
+        v.pop("first_produced", None)
+        if v.get("wells"):
+            fp = first_produced(*series.get(k, []))
+            one = sole_producer(v["wells"], fp, plugs)
+            if one:
+                v["sole_producer"], v["first_produced"] = one, fp
+                n += 1
+    _write(index_path, {"entities": index})
+    meta = json.load(open(meta_path, encoding="utf-8"))
+    meta["entities_with_a_sole_producer"] = n
+    meta["sole_producer"] = SOLE_RULE
+    storeio.write_json(meta_path, meta, indent=1, sort_keys=True)
+    log(f"  {n:,} entities name a sole producer")
+    return meta
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="RRC's monthly production by reporting entity, statewide")
     ap.add_argument("--pdq", default=PDQ)
@@ -426,7 +547,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-wellbore", action="store_true", help="link wells by the completion table alone")
     ap.add_argument("--reclose", action="store_true",
                     help="move closed_through to December two years before the latest month and rewrite the closed history")
+    ap.add_argument("--sole-producers", action="store_true",
+                    help="mark each entity's sole producer in the held index, from the held months and the Full "
+                         "Wellbore file")
     a = ap.parse_args(argv)
+    if a.sole_producers:
+        mark_sole_producers(a.out, a.wellbore)
+        return 0
     if not os.path.exists(a.pdq):
         raise SystemExit(f"REFUSING: {a.pdq} is not held; build_oil_wells.py --fetch downloads it under the network rule")
     build(a.pdq, a.out, a.reclose, wellbore=None if a.no_wellbore else a.wellbore)

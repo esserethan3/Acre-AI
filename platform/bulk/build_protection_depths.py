@@ -34,14 +34,38 @@ another of the same well exactly and are kept once. Of those with a depth, 194 c
 date (19010000, 19940300) and 11 one before 1919, the Railroad Commission's first oil and gas conservation rules, or after
 the download (19000201, 20660324): the interval is kept, undated. 457,763 wells carry 489,712 intervals, letters dated
 1922-04-29 to 2026-10-01; 456,974 are placed, 133,165 at a surface hole from layer 9 (172,416 features, 171,663 wells),
-and 789 have no position.
+and 789 have no position. Its plugging records (read 2026-11-12): 484,723 W-3s on 475,633 well bores and 1,728,101 plug
+records. The latest W-3 of 445,491 bores reports plugs, and that of 30,142 more reports none; 436,221 of the 445,491 are
+placed (17,808 at a surface hole), 9,270 have no position, and 369,206 of the placed give the depth of usable water.
+503 W-3 dates are no calendar date, and the record's other date stands where it has one.
 
 WHAT IS KEPT, per well with a WBFRESH interval: the 8-digit API number (county code and unique number); each interval's
 top, bottom, letter date and field-rule flag; and a position — the surface hole, where the surface casing and so the
 protection depth is set. A horizontal or directional well's surface hole is read from layer 9 of the RRC GIS viewer
 ("Horiz/Dir Surface Locations", every feature, held to the layer's own count): its bottom spot can lie a mile or more
 from the pad. Any other well sits at its bottom spot in data/water/rrc_wellbores.json.gz, which for a vertical well lies
-under the surface hole. Only the root and WBFRESH records are read: no operator, lease or well name is.
+under the surface hole. Only the root and WBFRESH records are read for them: no operator, lease or well name is.
+
+THE PLUGGING RECORDS (2026-11-12). Segment 14, WBPLUG, "Well Bore Plugging Data" (recurring), is a W-3 plugging report:
+
+    3-10     WB-DATE-W3-FILED              "THE DATE STAMPED ON FORM WHEN IT IS RECEIVED IN THE RRC DISTRICT OFFICE"
+    11-18    WB-DATE-WELL-BORE-PLUGGED     "THE DATE REPORTED ON W-3 FORM BY OPERATOR"
+    19-23    WB-PLUG-TOTAL-DEPTH           "THE MAXIMUM DEPTH OF THE PLUGGED BORE"
+    132-136  WB-PLUG-FRESH-WATER-DEPTH     "THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE"
+
+Each plug it reports follows it as a segment 16, WBPLREC, "Well Bore Plugging Record":
+
+    11-15    WB-MEAS-TOP-OF-PLUG           "MECHANICALLY-VERIFIED DEPTH TO WHICH TOP OF PLUG WAS SET"
+    16-20    WB-BOTTOM-TUBE-PIPE-DEPTH     "DEPTH TO WHICH BOTTOM OF PLUG WAS SET INSIDE CASING"
+    21-25    WB-PLUG-CALC-TOP              "ESTIMATED DEPTH TO WHICH TOP OF PLUG WAS SET (MAY BE REPORTED IN LIEU OF
+                                           MEASURED TOP OF PLUG OR ALONG WITH TOP OF PLUG)"
+
+Kept, per well bore whose latest plugging record (by its date plugged, else the date it reached RRC, else the file's
+order) reports plugs: that date, the usable-water depth and the bore's total depth where the record gives them, and each
+plug's top (the measured top where given, else the calculated one) and bottom as reported, a depth of 0 kept as none,
+placed as the intervals are.
+Nothing else of either segment is read: not the cementing company, the plugged well's lease or gas well number, the
+mud, the log, a plug's sacks or material, the remarks (segment 15) or any other plugging segment.
 
 WHAT IT IS NOT. An interval is where usable-quality water must be protected at that well, as the letter of that date
 found it: not today's determination (RRC's Permian Basin Disposal Well Review says a determination can deepen after a
@@ -67,10 +91,11 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-2"
+VERSION = "protection-depths-3"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
+PLUG_ID, PLUGREC_ID = "14", "16"          # WBPLUG, the W-3 plugging record; WBPLREC, one of its plugs
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
           "sha256": "71891d48dede8a82c9ac73d2c35710de28ec18737598bd7e0cce9fd4fa027e24"}
@@ -152,25 +177,53 @@ def _date(s: str, latest: str, counts: Counter) -> str | None:
     return d
 
 
+def _pdate(s: str, latest: str, counts: Counter) -> str | None:
+    """A plugging record's CCYYMMDD as an ISO date; None for none (zeros), and None, counted, for one that is not a
+    calendar date or falls after `latest` (the download's date)."""
+    if not s.strip("0 "):
+        return None
+    try:
+        d = _dt.date(int(s[0:4]), int(s[4:6]), int(s[6:8])).isoformat()
+    except ValueError:
+        counts["plugging_date_not_a_date"] += 1
+        return None
+    if d > latest:
+        counts["plugging_date_after_the_download"] += 1
+        return None
+    return d
+
+
+def _ft(s: str) -> int | None:
+    """A plug record's five-digit depth: None for 0 or a field that is not digits."""
+    s = s.strip()
+    return int(s) or None if s.isdigit() else None
+
+
 def _key(iv):
     """Intervals in order of top, bottom, letter date (undated first) and field rule."""
     return iv[0], iv[1], iv[2] or "", iv[3]
 
 
-def read(path: str, latest: str | None = None) -> tuple[dict, Counter]:
+def read(path: str, latest: str | None = None, plugged: dict | None = None) -> tuple[dict, Counter]:
     """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
-    repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read."""
+    repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read.
+    Where `plugged` is given, the same pass fills it with each well bore's latest plugging record that reports plugs:
+    {api8: [date plugged (else the date the W-3 reached RRC), usable-water depth or None, the bore's total depth or None,
+    [[top, bottom], ...]]}."""
     latest = latest or _dt.date.today().isoformat()
     counts: Counter = Counter()
     wells: dict = {}
     seen_fresh: set = set()
     cur = None
+    prec: list | None = None
+    recs: dict = {}
     for rec in records(path, counts):
         counts["records"] += 1
         rid = rec[:2]
         if rid == ROOT_ID:
             api = rec[2:10]
             cur = api if api.isdigit() else None
+            prec = None
             counts["roots" if cur else "roots_without_an_api_number"] += 1
         elif rid == FRESH_ID:
             counts["wbfresh_records"] += 1
@@ -193,12 +246,37 @@ def read(path: str, latest: str | None = None) -> tuple[dict, Counter]:
             if iv in got:
                 counts["wbfresh_repeated"] += 1
             got.add(iv)
+        elif plugged is not None and rid == PLUG_ID:
+            counts["plugging_records"] += 1
+            if cur is None:
+                counts["plugging_record_before_any_root"] += 1
+                prec = None
+                continue
+            when = _pdate(rec[10:18], latest, counts) or _pdate(rec[2:10], latest, counts)
+            prec = [when, _ft(rec[131:136]), _ft(rec[18:23]), [], len(recs.setdefault(cur, []))]
+            recs[cur].append(prec)
+        elif plugged is not None and rid == PLUGREC_ID:
+            counts["plug_records"] += 1
+            if prec is None:
+                counts["plug_record_before_any_plugging_record"] += 1
+                continue
+            top, bottom, calc = _ft(rec[10:15]), _ft(rec[15:20]), _ft(rec[20:25])
+            prec[3].append([top or calc, bottom])
     if not counts["roots"]:
         raise SystemExit(f"{path}: no well-bore root record with an API number in {counts['records']:,} records; nothing is written")
     if counts["wbfresh_records"] and counts["wbfresh_unreadable"] > UNREADABLE_LIMIT * counts["wbfresh_records"]:
         raise SystemExit(f"{path}: {counts['wbfresh_unreadable']:,} of {counts['wbfresh_records']:,} WBFRESH records do not read "
                          "as wba091 lays them out (depths at positions 15-22); nothing is written")
     counts["wells_with_no_depth_kept"] = len(seen_fresh) - len(wells)
+    if plugged is not None:
+        counts["well_bores_with_a_plugging_record"] = len(recs)
+        for api, rs in recs.items():
+            last = max(rs, key=lambda r: (r[0] or "", r[4]))
+            if last[3]:
+                plugged[api] = last[:4]
+            else:
+                counts["latest_plugging_record_with_no_plugs"] += 1
+        counts["well_bores_whose_latest_plugging_record_reports_plugs"] = len(plugged)
     return {a: [list(iv) for iv in sorted(v, key=_key)] for a, v in wells.items()}, counts
 
 
@@ -361,9 +439,25 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
     side = _sidecar(path)
     got = (downloaded or (side.get("downloaded") or "")[:10]
            or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat())
-    wells, counts = read(path, got)
+    plugged: dict = {}
+    wells, counts = read(path, got, plugged)
     holes, layer = surface_holes if surface_holes is not None else layer9()
     surface, bottom = positions(holes)
+    pcols: dict = {"api": [], "lat": [], "lon": [], "surface_point": [], "record": []}
+    p_unplaced = 0
+    for api in sorted(plugged):
+        if api in surface:
+            (la, lo), sp = surface[api], 1
+        elif api in bottom:
+            (la, lo), sp = bottom[api], 0
+        else:
+            p_unplaced += 1
+            continue
+        pcols["api"].append(int(api))
+        pcols["lat"].append(round(la * SCALE))
+        pcols["lon"].append(round(lo * SCALE))
+        pcols["surface_point"].append(sp)
+        pcols["record"].append(plugged[api])
     cols = {"api": [], "lat": [], "lon": [], "surface_point": [], "intervals": []}
     unplaced = 0
     for api in sorted(wells):
@@ -382,7 +476,8 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
     dates = sorted(d for iv in cols["intervals"] for _t, _b, d, _f in iv if d)
     meta = {
         "version": VERSION,
-        "source": "Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well",
+        "source": ("Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well; and "
+                   "segments 14 (WBPLUG) and 16 (WBPLREC), each well bore's latest W-3 plugging record and its plugs"),
         "source_page": SOURCE_PAGE, "manual": MANUAL,
         "file": {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": _sha(path),
                  **({k: side[k] for k in ("link", "listed_modified", "downloaded") if side.get(k)})},
@@ -392,7 +487,11 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                                                                  got, Counter()) else {}),
         "counts": {**dict(counts), "wells_with_an_interval": len(wells), "placed": len(cols["api"]), "unplaced": unplaced,
                    "placed_at_a_surface_hole": sum(cols["surface_point"]),
-                   "intervals": sum(len(v) for v in cols["intervals"])},
+                   "intervals": sum(len(v) for v in cols["intervals"]),
+                   "plugged_placed": len(pcols["api"]), "plugged_unplaced": p_unplaced,
+                   "plugged_placed_at_a_surface_hole": sum(pcols["surface_point"]),
+                   "plugged_with_a_usable_water_depth": sum(1 for r in pcols["record"] if r[1]),
+                   "plugs": sum(len(r[3]) for r in pcols["record"])},
         "surface_holes": layer,
         "letter_dates": [dates[0], dates[-1]] if dates else None,
         "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
@@ -403,11 +502,19 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                    "rrc_wellbores.json.gz), surface_point (1 or 0), "
                    "intervals ([top ft, bottom ft, letter date or null, field rule 1/0], as the file gives them, a "
                    "repeated record once and a bottom of 0 not kept)"),
-        "not_read": "every segment but the root and WBFRESH: no operator, lease or well name",
+        "plugged_layout": ("the second table, plugged: columns api, lat, lon and surface_point as above, one well bore "
+                           "each whose latest W-3 plugging record (segment 14, by its date plugged, else the date it "
+                           "reached RRC) reports plugs; record [that date or null, the W-3's usable-water depth in ft "
+                           "(WB-PLUG-FRESH-WATER-DEPTH, 'THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE') or null, the "
+                           "bore's total depth in ft (WB-PLUG-TOTAL-DEPTH, 'THE MAXIMUM DEPTH OF THE PLUGGED BORE') or "
+                           "null, plugs [[top ft, bottom ft], ...] in the file's order (segment 16: the measured top "
+                           "where given, else the calculated one; the bottom; a depth of 0 as null)]"),
+        "not_read": ("every segment but the root, WBFRESH, and segments 14 and 16 for the fields named: no operator, lease "
+                     "or well name, no lease or gas well number, no cementing company, no remarks"),
         "is_not": ("where usable-quality water must be protected at that well, as the letter of that date found it: not "
                    "today's determination, which can deepen, not the base of fresh water, not a measurement of the aquifer"),
     }
-    return {"meta": meta, **cols}
+    return {"meta": meta, **cols, "plugged": pcols}
 
 
 def main(argv=None) -> int:
@@ -433,7 +540,8 @@ def main(argv=None) -> int:
     c = doc["meta"]["counts"]
     print(f"{c.get('records', 0):,} records, {c.get('roots', 0):,} well bores; {c['wells_with_an_interval']:,} with a WBFRESH "
           f"interval ({c['intervals']:,} intervals, letters {doc['meta']['letter_dates']}), {c['placed']:,} placed, "
-          f"{c['unplaced']:,} not → {os.path.relpath(a.out, ROOT)}")
+          f"{c['unplaced']:,} not; {c['plugged_placed']:,} plugged well bores with plugs placed, {c['plugged_unplaced']:,} "
+          f"not → {os.path.relpath(a.out, ROOT)}")
     return 0
 
 

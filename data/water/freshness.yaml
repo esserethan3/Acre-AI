@@ -868,7 +868,7 @@ stores:
     recheck_days: 30
     builder: "python3 platform/bulk/build_seismicity.py"
   protection_depths.json.gz:
-    source: "Railroad Commission of Texas, the Full Wellbore data set (segment 11, WBFRESH: usable-quality water protection), ASCII or EBCDIC, from RRC's download server"
+    source: "Railroad Commission of Texas, the Full Wellbore data set (segment 11, WBFRESH: usable-quality water protection; segments 14 and 16, each plugged bore's latest W-3 and its plugs), ASCII or EBCDIC, from RRC's download server"
     source_cadence: "weekly"
     basis: source states
     basis_note: "RRC's Data Sets Available for Download page, read 2026-10-30: Full Wellbore, 'Weekly Available by the Following Monday'"

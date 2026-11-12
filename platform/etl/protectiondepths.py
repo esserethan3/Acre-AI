@@ -18,9 +18,19 @@ carry a protection depth, and where it lies against the shoe. Across Texas, of t
 both, the depth lies within the 200 ft above the shoe at 64,479 (54.0 percent), below the shoe at 13,767 (11.5) and more
 than 200 ft above it at 41,194 (34.5).
 
+plugs_clause() reads the store's second table (protection-depths-3): each plugged well bore's latest W-3 plugging record
+in the Full Wellbore file, the depth of usable water it gives ("THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE") and the
+plugs it reports, each a top (measured where given, else calculated) and a bottom. Of the bores within 2 mi whose W-3
+gives the depth within the bore's own total depth, the line counts those reporting a plug across it (a top at or above
+it and a bottom at or below it, in that order), those with a plug whose depth is not given, or given out of order, that
+could lie across it, and those whose plugs lie above and below it with none across, all above it or all below it; it
+names the nearest with none across it, and counts apart a depth the W-3 gives below the bore's own total depth.
+
 WHAT IT IS NOT. A protection depth is what the letter of its date found for that well: not today's determination (a later
 letter can change it, and RRC's Permian Basin Disposal Well Review says a determination can deepen after a well is
-drilled), not the base of fresh water, and not a measurement of the aquifer. No operator or lease is read.
+drilled), not the base of fresh water, and not a measurement of the aquifer. A W-3 is the operator's report of the plugs
+set, not a test of them, and its usable-water depth is its own, which can differ from a letter's. No operator or lease
+is read.
 """
 from __future__ import annotations
 
@@ -74,8 +84,77 @@ def _load():
     return d.get("meta") or {}, cols
 
 
+# A plugged bore's plugs against the usable-water depth its W-3 gives (classes of _plug_class).
+NO_DEPTH, ACROSS, AROUND, ABOVE, BELOW, MAYBE, DEEPER = 0, 1, 2, 3, 4, 5, 6
+
+
+def _plug_class(depth, td, plugs) -> int:
+    """Where a bore's plugs lie against the usable-water depth its W-3 gives. ACROSS where a plug with both depths in
+    order (its top at or above its bottom) lies across it, top at or above it and bottom at or below it; else MAYBE
+    where a plug with a depth not given, or given out of order, could lie across it; else AROUND where the plugs lie
+    above it and below it, ABOVE or BELOW where they all lie on one side. DEEPER where the depth lies below the bore's
+    own total depth on the same W-3, so that no plug in the bore could reach it; NO_DEPTH without a depth."""
+    if not depth:
+        return NO_DEPTH
+    if td and depth > td:
+        return DEEPER
+    across = maybe = above = below = False
+    for top, bottom in plugs:
+        if top is not None and bottom is not None:
+            lo, hi = min(top, bottom), max(top, bottom)
+            if lo <= depth <= hi:
+                if top <= bottom:
+                    across = True
+                else:
+                    maybe = True                      # a top reported below its bottom, the two around the depth
+            elif hi < depth:
+                above = True
+            else:
+                below = True
+        elif bottom is not None:
+            if bottom < depth:
+                above = True
+            else:
+                maybe = True                          # only a bottom, at or below the depth: its top could be above it
+        elif top is not None:
+            if top > depth:
+                below = True
+            else:
+                maybe = True                          # only a top, at or above the depth: its bottom could be below it
+        else:
+            maybe = True                              # neither depth given
+    if across:
+        return ACROSS
+    if maybe:
+        return MAYBE
+    return AROUND if above and below else ABOVE if above else BELOW
+
+
+@functools.lru_cache(maxsize=1)
+def _plugged():
+    """({column: numpy array}, records) of the store's plugged table — api, lat and lon in degrees, the W-3's usable-water
+    depth (0 where it gives none) and the class of the plugs against it, beside each bore's [date, depth, total depth,
+    plugs]; ({}, []) without the table (a store built before protection-depths-3)."""
+    if not os.path.exists(PATH):
+        return {}, []
+    import numpy as np
+    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
+        d = json.load(fh) or {}
+    t = d.get("plugged") or {}
+    if not t.get("api"):
+        return {}, []
+    sc = float((d.get("meta") or {}).get("position_scale") or 1e5)
+    recs = t["record"]
+    cols = {"api": np.asarray(t["api"], dtype=np.int64),
+            "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc, "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
+            "uw": np.asarray([r[1] or 0 for r in recs], dtype=np.int32),
+            "cls": np.asarray([_plug_class(r[1], r[2], r[3]) for r in recs], dtype=np.int8)}
+    return cols, recs
+
+
 def reload() -> None:
     _load.cache_clear()
+    _plugged.cache_clear()
 
 
 def meta() -> dict:
@@ -191,6 +270,109 @@ def clause(lat, lon) -> str | None:
             f"segment, read {m0.get('retrieved') or 'undated'}): usable-quality water to be protected {depth} ({whose}"
             f"{dated}){rules} — what each letter found for its well: not today's determination, which a later letter can "
             "change, and not the base of fresh water")
+
+
+def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
+    """{n, across, around, above, below, maybe, deeper, nearest: {api, mi, date, depth, plugs} or None} over the plugged
+    well bores within the radius whose W-3 gives a usable-water depth, n those whose depth lies within the bore and
+    deeper the others; the nearest is the nearest with no plug across it (around, above or below). None without the
+    table or a point, or with no such bore."""
+    c, recs = _plugged()
+    if not c:
+        return None
+    try:
+        la, lo = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(la) and math.isfinite(lo)):
+        return None
+    import numpy as np
+    radius_m = radius_mi * MILE_M
+    dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
+    dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
+    box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon) & (c["uw"] > 0))[0]
+    if not len(box):
+        return None
+    dist = pointgrid.distances_m(la, lo, c["lat_deg"][box], c["lon_deg"][box])
+    keep = dist < radius_m
+    idx, dist = box[keep], dist[keep]
+    if not len(idx):
+        return None
+    order = np.argsort(dist, kind="stable")
+    idx, dist = idx[order], dist[order]
+    cls = c["cls"][idx]
+    out = {"n": int((cls != DEEPER).sum()), "across": int((cls == ACROSS).sum()), "around": int((cls == AROUND).sum()),
+           "above": int((cls == ABOVE).sum()), "below": int((cls == BELOW).sum()), "maybe": int((cls == MAYBE).sum()),
+           "deeper": int((cls == DEEPER).sum()), "nearest": None}
+    miss = np.nonzero((cls == AROUND) | (cls == ABOVE) | (cls == BELOW))[0]
+    if len(miss):
+        i = int(idx[miss[0]])
+        r = recs[i]
+        out["nearest"] = {"api": int(c["api"][i]), "mi": float(dist[miss[0]]) / MILE_M, "date": r[0], "depth": r[1],
+                          "plugs": [list(p) for p in r[3]]}
+    return out
+
+
+def _and(xs: list) -> str:
+    return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0] if xs else ""
+
+
+def _plug_text(plugs: list) -> str:
+    """The plugs as reported: those with both depths in order first, 'a–b' each in the file's order ('a' where the two
+    are one depth); then each with a depth not given or given out of order, said so."""
+    ok = [f"{top:,}" if top == bottom else f"{top:,}–{bottom:,}" for top, bottom in plugs
+          if top is not None and bottom is not None and top <= bottom]
+    other = []
+    for top, bottom in plugs:
+        if top is not None and bottom is not None and top > bottom:
+            other.append(f"one with its top ({top:,} ft) reported below its bottom ({bottom:,} ft)")
+        elif top is None and bottom is not None:
+            other.append(f"one with only its bottom given ({bottom:,} ft)")
+        elif bottom is None and top is not None:
+            other.append(f"one with only its top given ({top:,} ft)")
+        elif top is None and bottom is None:
+            other.append("one with neither depth given")
+    text = f"{_and(ok)} ft" if ok else ""
+    if other:
+        text = f"{text}, and {_and(other)}" if text else _and(other)
+    return text or "none with a depth"
+
+
+def plugs_clause(lat, lon) -> str | None:
+    s = plugs_summary(lat, lon)
+    if not s:
+        return None
+    n, d, m0, nb = s["n"], s["deeper"], meta(), s["nearest"]
+    deeper = (f"; {d:,}{' more' if n else ''} give{'s' if d == 1 else ''} a usable-water depth below the bore's own "
+              "total depth on the same W-3, not read against the plugs") if d else ""
+    if not n:
+        said = ""
+    elif n == 1:
+        said = "; " + next(say for k, say in (("across", "it reports a plug across that depth"),
+                                              ("maybe", "a plug it reports with a depth not given, or given out of "
+                                               "order, could lie across that depth"),
+                                              ("around", "its plugs lie above and below that depth and none across it"),
+                                              ("above", "every plug it reports lies above that depth"),
+                                              ("below", "every plug it reports lies below that depth")) if s[k])
+    else:
+        parts = [f"{s['across']:,} report{'s' if s['across'] == 1 else ''} a plug across that depth"]
+        for k, say in (("around", "the plugs lie above and below it and none across it"),
+                       ("above", "every plug lies above it"), ("below", "every plug lies below it"),
+                       ("maybe", "a plug with a depth not given, or given out of order, could lie across it")):
+            if s[k]:
+                parts.append(f"at {s[k]:,} {say}")
+        said = "; of them " + "; ".join(parts)
+    near = ""
+    if nb:
+        when = f", plugged {nb['date']}," if nb["date"] else ""
+        near = (f"; {'it is' if n == 1 else 'the nearest with none across it is'} API {_api(nb['api'])} at "
+                f"{nb['mi']:.1f} mi{when} giving usable water to {_ft(nb['depth'])} and plugs at {_plug_text(nb['plugs'])}")
+    count = (f"{n:,} plugged well bore{'s' if n != 1 else ''} within {RADIUS_MI:g} mi of the centroid "
+             f"carr{'y' if n != 1 else 'ies'}") if n else f"no plugged well bore within {RADIUS_MI:g} mi of the centroid carries"
+    return (f"plugs on file: {count} a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read "
+            f"{m0.get('retrieved') or 'undated'}) giving the depth of usable water within the bore and the plugs set"
+            f"{said}{near}{deeper} — each its latest W-3, the operator's report of the plugs set and not a test of them, "
+            "its usable-water depth its own, which can differ from a letter's")
 
 
 def casing_clause(t: dict | None) -> str:

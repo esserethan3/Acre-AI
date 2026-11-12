@@ -4202,6 +4202,13 @@ record cites by hash is on `main`.
   a merge commit, `91646bb7`, at 09:00 UTC, and the session's branch went on from it. The push that merged it ran the
   full job, run 3399 (id 43187719459), which passed every suite and the type check (09:01 to 09:26 UTC), its ETL suite
   from 09:02 to 09:15 UTC.
+- *2026-11-12, #129:* one bore's own from a month in both stores, neither rule past the bore's own plugging, and
+  #128's CI record: `f072b5a0` and `d227f399`. `checks.sh` passed in full on `d227f399`, 35 minutes, its runner-parity
+  stage running the one source the changes reach against its live server: earthquakes in 175 seconds, passing. Its
+  smoke job, tests run 3400 (id 43213236315), passed every step from 11:55 to 12:01 UTC. #129 merged with a merge
+  commit, `5deeecb9`, at 12:01 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3401 (id 43214203226), which passed every suite and the type check (12:01 to 12:21 UTC), its ETL suite from
+  12:03 to 12:13 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7653,3 +7660,68 @@ file does not hold every bore that produced for it.
   and the 16 above did, has a producer its file does not hold, and the file does not say which bore it was.
 - **What it does not touch.** Every volume as RRC holds it; a lease's figures, still never split among its wells; and
   every position, depth, casing string, perforation, formation top, frac design and test in the wells store.
+
+## Plugs on file against the usable-water depth (2026-11-12)
+
+The usable-water row said where usable-quality water must be protected near a parcel (RRC's letters) and what the
+casing of recent wells bounds it by, and nothing of the wells already plugged around it, the old holes a review of
+nearby wellbores looks for. The Full Wellbore file holds each bore's W-3 plugging reports and the plugs each reports,
+and no store read them. The protection-depths store now does, and the row says, of the plugged bores within 2 mi, how
+many report a plug across the depth of usable water their W-3 gives.
+
+- **What is read.** Segment 14, WBPLUG, "Well Bore Plugging Data": WB-DATE-W3-FILED (3-10), WB-DATE-WELL-BORE-PLUGGED
+  (11-18), WB-PLUG-TOTAL-DEPTH (19-23, "THE MAXIMUM DEPTH OF THE PLUGGED BORE") and WB-PLUG-FRESH-WATER-DEPTH
+  (132-136, "THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE"); and each plug after it, segment 16, WBPLREC:
+  WB-MEAS-TOP-OF-PLUG (11-15, "MECHANICALLY-VERIFIED DEPTH TO WHICH TOP OF PLUG WAS SET"), WB-BOTTOM-TUBE-PIPE-DEPTH
+  (16-20, "DEPTH TO WHICH BOTTOM OF PLUG WAS SET INSIDE CASING") and WB-PLUG-CALC-TOP (21-25, "ESTIMATED DEPTH TO
+  WHICH TOP OF PLUG WAS SET (MAY BE REPORTED IN LIEU OF MEASURED TOP OF PLUG OR ALONG WITH TOP OF PLUG)"), all in
+  wba091's words. Nothing else of either is read: not the cementing company, the plugged well's lease or gas well
+  number, the mud, the log, a plug's sacks or material, and no remarks.
+- **What is kept.** For each bore, its latest W-3 (by its date plugged, else the date it reached RRC, else the file's
+  order), where that W-3 reports plugs: the date, the usable-water depth, the bore's total depth and each plug's top
+  (the measured one where given, else the calculated) and bottom, a depth of 0 as none. The file of 2026-11-07 holds
+  484,723 W-3s on 475,633 bores and 1,728,101 plug records; the latest W-3 of 445,491 bores reports plugs and that of
+  30,142 more none. 436,221 are placed as the store places a well (17,808 at a surface hole from layer 9) and 9,270
+  have no position. They sit in a second table of `protection_depths.json.gz`, now `protection-depths-3`, beside the
+  WBFRESH intervals, which do not change; the store grows from 6.8 MB to 20.3 MB.
+- **Across, or not.** A plug is across the depth where its top lies at or above it and its bottom at or below it, its
+  two depths in that order. Of the 369,206 placed bores whose W-3 gives the depth, 323,961 report a plug across it. At
+  22,644 the plugs lie above it and below it and none across it, at 4,501 every plug lies above it and at 1,673 every
+  plug lies below it. At 12,204 a plug with a depth not given, or given out of order, could lie across it, and the
+  bore is left undecided, never "none across": a first reading counted 10,191 bores all below the depth, 8,167 of them
+  with a plug whose only depth given was a bottom at or beneath it. 4,223 W-3s give a depth below the bore's own total
+  depth on the same form, one in Martin County 25,000 ft, and are not read against their plugs.
+- **Which top.** Of the 1,728,101 plug records, 246,300 give a measured top alone and 1,055,851 a calculated top
+  alone; 120,481 give both the same and 240,368 both different, by more than 100 ft at 50,330; 65,101 give neither.
+  The measured top, "mechanically verified", stands where given. 20,269 give a top below their bottom and 40,456 no
+  bottom.
+- **By decade.** The bores with none across are older on the whole: of those plugged in the 1970s, 4,844 report a plug
+  across the depth and 3,189 none; of those plugged in the 2020s, 37,516 and 1,898.
+- **What the line says.** The `usable_water_bound` row ends with the plugs clause after the protection depths and the
+  casing bound. At the Reagan County parcel: "plugs on file: 74 plugged well bores within 2 mi of the centroid carry a
+  W-3 plugging record in the Full Wellbore file (segments 14 and 16, read 2026-11-08) giving the depth of usable water
+  within the bore and the plugs set; of them 70 report a plug across that depth; at 2 the plugs lie above and below it
+  and none across it; at 2 a plug with a depth not given, or given out of order, could lie across it; the nearest with
+  none across it is API 42-383-10714 at 1.5 mi, plugged 1971-10-06, giving usable water to 450 ft and plugs at
+  5,180–5,200, 500–636 and 1–20 ft — each its latest W-3, the operator's report of the plugs set and not a test of
+  them, its usable-water depth its own, which can differ from a letter's". Of the bores whose latest W-3 reports plugs
+  and gives the depth and which carry a letter's interval too, the W-3's depth and the deepest interval their letters
+  give agree at 79,669 of 134,838; the W-3's is deeper at 31,218 and shallower at 23,951.
+- **What moved with it.** The store was rebuilt from the same file of 2026-11-07 with layer 9 read again on 2026-11-12
+  (172,455 features, 39 more than on 2026-11-08): the same 456,974 wells and 489,712 intervals, 5 positions moved. Six
+  golden rows gain the clause (`usable_water_bound` at Orla, Gardendale, Tilden, Stanton, Sandy Land and the Midland
+  Basin parcel) and nothing else in them changes; at Fort Stockton and in the Hill Country no plugged bore within 2 mi
+  gives the depth, and the rows stand as they were. Each clause was read again from the raw file by a reader written
+  apart from the builder and the line, its own distances on the GRS80 ellipsoid, and agrees in every count and in the
+  nearest bore; its count across and its nearest bore are held in the fixture as checked by hand. Its entry on the
+  freshness store moves with it; the page's row, which gives the file's own dates, does not.
+- **Checked.** The ETL suite gives the builder a made-up file of twelve plugged bores: plugs across the depth, above
+  and below it, all above and all below, one with only a bottom, one whose top is reported below its bottom, a W-3
+  with no depth, a later W-3 standing over an earlier one, a latest W-3 with no plugs, an undated one, one 4.6 mi off,
+  and a depth below the bore. It holds the records kept, the fields never read (a cementing company and a lease key
+  are written into the made-up records), each class, the plugs' words and the line's, and on the store as built the
+  count placed, each record's plugs and dates, and where the plugs lie across Texas.
+- **Open.** Only each bore's latest W-3 is read: an earlier plugging the bore was re-entered after is not said. The
+  W-3's own intervals of usable water (WB-PLUG-UWQP, four from and to depths, given on 34,579 W-3s) are not read, nor
+  the casing and perforations a plugging record details (segments 17 and 18). A plug across the depth is what the W-3
+  reports, not cement found sound; and 9,270 plugged bores have no position.

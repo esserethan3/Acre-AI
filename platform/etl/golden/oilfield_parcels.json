@@ -142,17 +142,17 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/301.json.gz": "0ea7f7a0ec7a7be3",
-     "data/oil/wells/389.json.gz": "77c398d2e8937060"
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
+     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/301.json.gz": "0ea7f7a0ec7a7be3",
-     "data/oil/wells/389.json.gz": "77c398d2e8937060"
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
+     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -183,9 +183,9 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/109.json.gz": "4cc7b946791aed2a",
-     "data/oil/wells/301.json.gz": "0ea7f7a0ec7a7be3",
-     "data/oil/wells/389.json.gz": "77c398d2e8937060",
+     "data/oil/wells/109.json.gz": "79519997808f30eb",
+     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
+     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -703,16 +703,16 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/135.json.gz": "9f16f30dfd3c079e"
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/135.json.gz": "9f16f30dfd3c079e",
-     "data/oil/wells/329.json.gz": "41cffeafb1e8a62a"
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d",
+     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -743,9 +743,9 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/135.json.gz": "9f16f30dfd3c079e",
-     "data/oil/wells/329.json.gz": "41cffeafb1e8a62a",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d",
+     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -1261,16 +1261,16 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/371.json.gz": "ecc8d7d73e73d7c0",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
      "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/003.json.gz": "beb0e3dd37a914e2",
-     "data/oil/wells/371.json.gz": "ecc8d7d73e73d7c0",
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
+     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
      "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
     },
     "h8_spills": {
@@ -1302,7 +1302,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/371.json.gz": "ecc8d7d73e73d7c0",
+     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -1789,15 +1789,15 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/311.json.gz": "47946f96a03643a7",
-     "data/oil/wells/355.json.gz": "df47f338d8eb2d1d"
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
+     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/311.json.gz": "47946f96a03643a7",
-     "data/oil/wells/355.json.gz": "df47f338d8eb2d1d"
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
+     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -1828,7 +1828,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/311.json.gz": "47946f96a03643a7",
+     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -2326,19 +2326,19 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/173.json.gz": "05e55f7b87c1a263",
-     "data/oil/wells/227.json.gz": "21fb4870e186ebf6",
-     "data/oil/wells/317.json.gz": "f608677e7543e7e9",
-     "data/oil/wells/329.json.gz": "41cffeafb1e8a62a"
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
+     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
+     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
+     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/173.json.gz": "05e55f7b87c1a263",
-     "data/oil/wells/227.json.gz": "21fb4870e186ebf6",
-     "data/oil/wells/317.json.gz": "f608677e7543e7e9",
-     "data/oil/wells/329.json.gz": "41cffeafb1e8a62a"
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
+     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
+     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
+     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -2369,10 +2369,10 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/173.json.gz": "05e55f7b87c1a263",
-     "data/oil/wells/227.json.gz": "21fb4870e186ebf6",
-     "data/oil/wells/317.json.gz": "f608677e7543e7e9",
-     "data/oil/wells/329.json.gz": "41cffeafb1e8a62a",
+     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
+     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
+     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
+     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -2811,24 +2811,24 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/009.json.gz": "4ba7b7577595dca0",
-     "data/oil/wells/089.json.gz": "0b2c3edf84cc44b2",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/009.json.gz": "dbe64f6bd45aa741",
+     "data/oil/wells/089.json.gz": "acffd0911d58e97a",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
-     "data/oil/wells/149.json.gz": "e0a3d426cfa4ad72",
-     "data/oil/wells/307.json.gz": "1c418eb07038d718",
-     "data/oil/wells/355.json.gz": "df47f338d8eb2d1d"
+     "data/oil/wells/149.json.gz": "4a352381de4ce0fb",
+     "data/oil/wells/307.json.gz": "cb1031fadde40f3b",
+     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/009.json.gz": "4ba7b7577595dca0",
-     "data/oil/wells/089.json.gz": "0b2c3edf84cc44b2",
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/009.json.gz": "dbe64f6bd45aa741",
+     "data/oil/wells/089.json.gz": "acffd0911d58e97a",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
-     "data/oil/wells/149.json.gz": "e0a3d426cfa4ad72",
+     "data/oil/wells/149.json.gz": "4a352381de4ce0fb",
      "data/oil/wells/259.json.gz": "80a5c56c7e06ab47",
-     "data/oil/wells/307.json.gz": "1c418eb07038d718",
-     "data/oil/wells/355.json.gz": "df47f338d8eb2d1d"
+     "data/oil/wells/307.json.gz": "cb1031fadde40f3b",
+     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -3141,13 +3141,13 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/501.json.gz": "69c968795aa20852"
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/501.json.gz": "fb834ad1abf9c297"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/501.json.gz": "69c968795aa20852"
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/501.json.gz": "fb834ad1abf9c297"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "831dd0b98f943ad6"
@@ -3178,8 +3178,8 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/165.json.gz": "83a270207d507990",
-     "data/oil/wells/501.json.gz": "69c968795aa20852",
+     "data/oil/wells/165.json.gz": "dd160d0a68616f51",
+     "data/oil/wells/501.json.gz": "fb834ad1abf9c297",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -3658,20 +3658,20 @@
      "data/water/rrc_violations.json.gz": "957860398685ff85"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/235.json.gz": "2fd08e8a03e735b6",
-     "data/oil/wells/331.json.gz": "2289e853c3f06785",
-     "data/oil/wells/371.json.gz": "ecc8d7d73e73d7c0",
-     "data/oil/wells/383.json.gz": "f263dc90f0bc5011",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/235.json.gz": "42a432ec424a2872",
+     "data/oil/wells/331.json.gz": "29000c391dacf28f",
+     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
+     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
      "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
     },
     "offset_design": {
-     "data/oil/design_read.json": "2b8df8e16b8c1fad",
-     "data/oil/wells.meta.json": "6fa48bd73c4c10eb",
-     "data/oil/wells/235.json.gz": "2fd08e8a03e735b6",
-     "data/oil/wells/331.json.gz": "2289e853c3f06785",
-     "data/oil/wells/371.json.gz": "ecc8d7d73e73d7c0",
-     "data/oil/wells/383.json.gz": "f263dc90f0bc5011",
+     "data/oil/design_read.json": "e22f87f0f2efcacd",
+     "data/oil/wells.meta.json": "bd01ae459d0bf412",
+     "data/oil/wells/235.json.gz": "42a432ec424a2872",
+     "data/oil/wells/331.json.gz": "29000c391dacf28f",
+     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
+     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
      "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
     },
     "h8_spills": {
@@ -3703,7 +3703,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/383.json.gz": "f263dc90f0bc5011",
+     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
      "data/water/drilling_permits.json.gz": "faba99ee8fa180af",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },

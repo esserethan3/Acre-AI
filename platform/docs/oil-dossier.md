@@ -95,9 +95,10 @@ is never filled in from a neighbour.
   dump's completion table to the Full Wellbore file's filings; how many are horizontal, marked plugged or carry a
   shut-in date; any that also reported on another entity; any that carry RRC's allocation or production sharing
   agreement flag; for how many of them RRC's Full Wellbore file marks a directional survey as filed; where every other
-  bore on file was plugged before its first month on file with production, whose its months are; and each bore's dates
-  in date order, by the rule below. The path of a bore and the unit behind a horizontal are not known here: the mark
-  says a survey is on file at RRC, and no survey is read.
+  bore on file was plugged before its first month on file with production, whose its months are; where they were all
+  plugged by a later month, from when its months are one bore's; and each bore's dates in date order, by the rule
+  below. The path of a bore and the unit behind a horizontal are not known here: the mark says a survey is on file at
+  RRC, and no survey is read.
 - **3, the production.** The months of its cycle in three states (filed with a volume, filed with nothing, not
   filed), its sums over the filed months, its last twelve months, the twelve months to its last filed month against
   the twelve before (by the rule below), any month flagged not filed that carries a figure, any closed month a later
@@ -152,11 +153,12 @@ is never filled in from a neighbour.
 
 A comparison is made only for an entity that is one horizontal well's own: the only well bore on file for it, or the
 one left when every other bore on file was plugged before its first month on file with production (the production
-index's `sole_producer`, from 2026-11-12), on no other entity. Its like are the horizontals within the design read's
-3 mi that are each their own entity's alone in the same way, with a first year and a lateral length on file; whose
-first year is on file as a year; that landed in the same formation by the formation tops filed for each; and that
-first produced within 24 months of it. Five are needed. The figure compared is the first twelve months in barrels of
-oil equivalent per 1,000 ft of lateral, gas at 6 mcf to the barrel.
+index's `sole_producer`, from 2026-11-12), on no other entity. A bore left alone only from a later month (`sole_from`)
+is not: its entity's first year was its lease's. Its like are the horizontals within the design read's 3 mi that are
+each their own entity's alone in the same way, with a first year and a lateral length on file; whose first year is on
+file as a year; that landed in the same formation by the formation tops filed for each; and that first produced within
+24 months of it. Five are needed. The figure compared is the first twelve months in barrels of oil equivalent per
+1,000 ft of lateral, gas at 6 mcf to the barrel.
 
 Texas reports oil by lease, so most horizontals share a lease and have no first year of their own. The sentence
 counts them out loud at each step, so a reader sees how few wells a like-for-like comparison rests on. Where fewer

@@ -35826,7 +35826,7 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
-      and "keys" not in _old262 and _bow262.VERSION in ("oil-wells-6", "oil-wells-7"),
+      and "keys" not in _old262 and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8"),
       "  the builder's record carries each of them, and never the lease key that joined it")
 # A record that sums more than one lease says how many, and the site line says a total of several leases as one.
 import oilwells as _ow262                                                    # noqa: E402
@@ -35971,7 +35971,7 @@ _wm263 = _owl263.meta()
 _alone263 = ({v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
              | {v["sole_producer"] for v in _opr263._index().values() if v.get("sole_producer")})
 _own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
-check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7")
+check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8")
       and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
       and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
       and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
@@ -36402,7 +36402,7 @@ _two265 = {"O-10-000001": dict(_a265, wells=["32900001", "32900009"]), "O-10-000
 _pl265, _g265 = _bow265._production(["O-10-000001", "O-10-000003"], "32900001", _two265)
 check(_pr265 is not None and _pr265["basis"] == "well" and _pr265.get("y12") == [10, 9] and _pr265.get("m12") == [1800, 0, 0, 0]
       and _pl265 is not None and "y12" not in _pl265 and "m12" not in _pl265
-      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7"),
+      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8"),
       "  the builder keeps the two counts beside a well-basis record's first twelve months, and a record that sums two "
       "leases has neither the months nor the counts")
 _ph265 = [_ow265.first_year_months_phrase({"y12": y} if y else {}) for y in ([12, 12], [12, 9], [10, 9], [11, 11], [0, 0], None)]
@@ -36429,7 +36429,7 @@ for _w in _ws265:
         _cmp265.append((_w, _od265.own_first_year(_w["api"], str(_w["production"]["first"]))))
 _same265 = [w for w, g in _cmp265 if g is not None and list(g) == list(w["production"].get("y12") or [])]
 _part265 = [w for w, g in _cmp265 if g is not None and not (g[0] == 12 and g[1] == 12)]
-check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7") and _pc265 is not None
+check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8") and _pc265 is not None
       and (_wm265.get("production") or {}).get("months_not_filed_with_a_figure") == _pc265
       and len(_cmp265) > 1000 and len(_same265) == len(_cmp265),
       f"  on the stores as built: the wells store is {_wm265.get('version')} and left out {_pc265} figures in months "
@@ -38989,12 +38989,13 @@ check(len(_sole263s) == _pm263s.get("entities_with_a_sole_producer") and len(_so
       f"  on the stores as built: the production index names {len(_sole263s):,} sole producers, as "
       "its meta counts, each one of the entity's two or more bores on file, its first month on file with production inside the "
       "entity's cycle")
-check(_wm263s.get("version") == "oil-wells-7"
+check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8")
       and (_wm263s.get("counts") or {}).get("production_well_by_its_lease_s_other_bores_plugged_before_its_first_month", 0) > 500
       and "others_plugged_before_first" in (_wm263s.get("rules") or {})
       and len(_pb263s) > 10 and all(w["production"]["basis"] == "well" and w["api"] in _sp317_263s for w in _pb263s)
       and all(((_by263s.get(a) or {}).get("production") or {}).get("basis") in (None, "well") for a in _sp317_263s),
-      f"  the wells store is oil-wells-7; each of the {len(_pb263s)} Martin County bores it gives a 'well' basis by its "
+      f"  the wells store is {_wm263s.get('version')}; each of the {len(_pb263s)} Martin County bores it gives a 'well' "
+      "basis by its "
       f"lease's other bores' plugging is the sole producer the index names, and each of the {len(_sp317_263s)} the index "
       "names there reads as the well's own: the two stores say the same of a bore")
 _fy263s = [(w, _ode263p.own_first_year(w["api"], w["production"]["first"])) for w in _pb263s if w["production"].get("m12")]
@@ -39045,6 +39046,181 @@ check(_ok285 and _said285 >= 3,
       f"  on the stores as built: of Martin County's five cases, {_said285} say their bores' elevations, each exactly "
       "the wells store's for the bores it holds, and a case whose bores have none says none")
 del _c285, _e285
+release_stores()
+# ---------------------------------------------------------------- one bore's own from a month, by its lease's other bores' plugging (2026-11-12)
+print("\noil wells and production: a lease whose other bores were plugged later is the bore left's own from the month after, in both stores alike")
+from collections import Counter as _C286                                     # noqa: E402
+import oil_sources as _os286                                                 # noqa: E402
+import build_oil_wells as _bow286                                            # noqa: E402
+import oildossier as _odo286                                                 # noqa: E402
+import oilwells as _owl286                                                   # noqa: E402
+
+
+def _months286(a, b):
+    """'YYYYMM' months from a to b, both included."""
+    y, m, out = int(a[:4]), int(a[4:]), []
+    while f"{y:04d}{m:02d}" <= b:
+        out.append(f"{y:04d}{m:02d}")
+        y, m = y + (m == 12), m % 12 + 1
+    return out
+
+
+# Lease F (66666): its producer and two bores plugged in 2012-03 and 2014-07, the lease filing 100 bbl a month from
+# 2010-01 to 2016-12: the producer's own from 2014-08. Lease G (77777): two bores plugged in 2012-12 and 2015-05, the
+# lease filing 50 bbl a month to 2017-06, after the second, left alone, was plugged itself: a producer its file does not
+# hold, and none. Lease H (88888): its two bores plugged in one month. Lease I (99999): a bore plugged in 2012 with a
+# W-2 after it, and its producer: two never gone. Lease J (11111): its other bore plugged in 2019, after the lease's last
+# month. Lease K (12121): its other bore plugged before its first month, and its producer plugged in 2014-06, the lease
+# filing to 2015-12: by this morning's rule its sole producer, and by the rule now none.
+_B286 = [
+    ("99900601", " ", "66666", [], []),
+    ("99900602", "Y", "66666", [("20090101", "20090110", "20090105", "20081201")], [("20120320", "20120310")]),
+    ("99900603", "Y", "66666", [], [("20140720", "20140715")]),
+    ("99900701", "Y", "77777", [], [("20150520", "20150512")]),
+    ("99900702", "Y", "77777", [], [("20121220", "20121210")]),
+    ("99900801", "Y", "88888", [], [("20130320", "20130310")]),
+    ("99900802", "Y", "88888", [], [("20130325", "20130318")]),
+    ("99900901", " ", "99999", [], []),
+    ("99900902", "Y", "99999", [("20110101", "20130610", "20101215", "20101120")], [("20120120", "20120110")]),
+    ("99901101", " ", "11111", [], []),
+    ("99901102", "Y", "11111", [], [("20190120", "20190110")]),
+    ("99901201", "Y", "12121", [], [("20140620", "20140610")]),
+    ("99901202", "Y", "12121", [], [("20090320", "20090310")]),
+]
+_rows286 = ([_row244("O", "10", "066666", ym, "111111", "Y", oil=100) for ym in _months286("201001", "201612")]
+            + [_row244("O", "10", "077777", ym, "222222", "Y", oil=50) for ym in _months286("201001", "201706")]
+            + [_row244("O", "10", "088888", ym, "333333", "Y", oil=20) for ym in _months286("201001", "201512")]
+            + [_row244("O", "10", "099999", ym, "444444", "Y", oil=30) for ym in _months286("201001", "201512")]
+            + [_row244("O", "10", "011111", ym, "555555", "Y", oil=40) for ym in _months286("201001", "201512")]
+            + [_row244("O", "10", "012121", ym, "666666", "Y", oil=60) for ym in _months286("201001", "201512")])
+_wc286 = ("OIL_GAS_CODE}DISTRICT_NO}LEASE_NO}API_COUNTY_CODE}API_UNIQUE_NO\n"
+          + "".join(f"O}}10}}0{n}}}999}}{a[3:]}\n" for a, _f, n, _x, _y in _B286 if _f == " " or a.endswith("01")))
+with tempfile.TemporaryDirectory() as _t286:
+    _p286, _wb286, _o286 = (os.path.join(_t286, x) for x in ("PDQ_DSV.zip", "dbf900.txt.gz", "prod"))
+    with zipfile.ZipFile(_p286, "w") as _z286:
+        _z286.writestr(_bop.LC, _LC244 + "\n" + "\n".join(_rows286) + "\n")
+        _z286.writestr(_bop.WC, _wc286)
+        _z286.writestr(_bop.GD, "DISTRICT_NO}DISTRICT_NAME}OFFICE_PHONE_NO}OFFICE_LOCATION\n10}08}0}X\n")
+        _z286.writestr(_os286.FD, "FIELD_NO}FIELD_NAME\n0}MADE UP FIELD\n")
+    json.dump({"listed_modified": "2026-10-27T06:01:52", "downloaded": "2026-11-09T17:06:29Z"}, open(_p286 + ".json", "w"))
+    _fw263p(_wb286, _B286)
+    _pl286: dict = {}
+    _ln286 = _bop.wellbore_links(_wb286, log=_quiet244, plugs=_pl286)
+    _bm286 = _bop.build(_p286, _o286, log=_quiet244, wellbore=_wb286)
+    _ix286 = _bop._read(os.path.join(_o286, "index.json.gz"))["entities"]
+    _bop._write(os.path.join(_o286, "index.json.gz"),
+                {"entities": {k: {f: x for f, x in v.items() if f not in ("sole_producer", "first_produced", "sole_from")}
+                              for k, v in _ix286.items()}})
+    _mm286 = _bop.mark_sole_producers(_o286, _wb286, log=_quiet244)
+    _ix2_286 = _bop._read(os.path.join(_o286, "index.json.gz"))["entities"]
+
+    def _win286(ct):
+        out = {}
+        for k in set(ct) | set(_ln286):
+            ws = set(ct.get(k, ())) | set(_ln286.get(k, ()))
+            w = _bop.sole_window(sorted(ws), _pl286) if len(ws) > 1 else None
+            if w:
+                out[k] = w
+        return out
+
+    _ls286, _pm286 = _os286.leases(_p286, log=_quiet244, windows_of=_win286)
+    _bow286.add_filed_wells(_ls286, _ln286)
+    _old286 = _opr.DIR
+    _opr.DIR = _o286
+    _opr.reload()
+    try:
+        _s286 = {k: (_opr.entity(k) or {}).get("sole_from") for k in ("O-10-066666", "O-10-077777")}
+        _wl286 = {k: [s["says"] for s in _odo286._wells(k, _opr.entity(k) or {})["statements"]]
+                  for k in ("O-10-066666", "O-10-077777", "O-10-088888", "O-10-012121")}
+        _ser286 = [r for r in _opr.series("O-10-066666") if r["month"] >= "2014-08" and r["state"] == "filed"]
+    finally:
+        _opr.DIR = _old286
+        _opr.reload()
+_sf286 = {k: v["sole_from"] for k, v in _ix286.items() if v.get("sole_from")}
+check(_sf286 == {"O-10-066666": {"api": "99900601", "from": "2014-08"}}
+      and not any(v.get("sole_producer") for v in _ix286.values())
+      and _bop.sole_window(["99900701", "99900702"], _pl286) == ("99900701", "2013-01", "2015-06")
+      and _bop.sole_window(["99901201", "99901202"], _pl286) == ("99901201", "2009-04", "2014-07")
+      and _bop.sole_producer(["99901201", "99901202"], ("2010-01", "2014-06"), _pl286) == "99901201"
+      and _bop.sole_producer(["99901201", "99901202"], ("2010-01", "2014-07"), _pl286) is None
+      and _bm286["entities_with_a_sole_producer_from_a_month"] == 1 and _bm286["sole_from"] == _bop.SOLE_FROM_RULE
+      and _bm286["entities_with_a_sole_producer"] == 0 and _bm286["sole_producer"] == _bop.SOLE_RULE
+      and _ix2_286 == _ix286 and _mm286["entities_with_a_sole_producer_from_a_month"] == 1
+      and all(_bop.gone_before(f, m) == ((_bop.gone_from(f) or "9999") <= m) for f in _pl286.values()
+              for m in ("2012-03", "2012-04", "2014-08", "2019-02")),
+      "  the production index names lease F's producer from 2014-08, the month after the later of its two others' "
+      "pluggings; lease G, whose bore left was plugged itself before the lease's last month with production, names "
+      "none, nor lease K, whose producer was, of either rule; the bores plugged in one month, the re-entered bore and the "
+      "plugging after the lease's last month name none; the narrow pass marks the same; and a bore is gone from a month "
+      "exactly where gone_before says it is gone before it")
+_pf286 = _bow286._production(["O-10-66666"], "99900601", _ls286, _pl286)[0] or {}
+_pk286 = _bow286._production(["O-10-12121"], "99901201", _ls286, _pl286)[0] or {}
+_pn286 = [_bow286._production([f"O-10-{n}"], a, _ls286, _pl286)[0] or {}
+          for a, n in (("99900602", "66666"), ("99900701", "77777"), ("99900801", "88888"), ("99900901", "99999"),
+                       ("99901101", "11111"), ("99901201", "12121"))]
+check(_pf286.get("basis") == "lease of 3 wells" and _pf286.get("cum") == [8400, 0, 0, 0]
+      and _pf286.get("own_from") == {"from": "2014-08", "cum": [2900, 0, 0, 0], "months": [29, 29], "last12": [600, 0],
+                                     "others": 2}
+      and not any("own_from" in p for p in _pn286)
+      and _pk286.get("basis") == "lease of 2 wells" and "others_plugged_before_first" not in _pk286
+      and sum(r["oil"] or 0 for r in _ser286) == 2900 and len(_ser286) == 29,
+      "  the wells store sums the bore's own months from then in the same pass over the dump, the lease's figures staying "
+      "the lease's: lease F's producer 2,900 bbl in 29 months, 600 in the dump's last twelve, the production store's own "
+      "months the same; no other bore of the six leases has months of its own, and lease K's producer, plugged before "
+      "its lease's last month, is on the lease's figures")
+_rc286 = _bow286.record({"api": "99900601", "loc": [32.1, -102.1], "td": 9000, "keys": ["O-10-66666"]}, _ls286, {}, {},
+                        {"99900601": (20160115, 0, 50, 1000, 0, None)}, {}, _C286(), _pl286)
+_say286 = _owl286.production_phrase(_rc286) or ""
+_tst286 = _owl286.test_phrase(_rc286) or ""
+_sum286 = _owl286.production_phrase({"production": dict(_rc286["production"], leases=2)}) or ""
+check(_rc286["production"]["own_from"].get("water_estimate_bbl") == round(0.5 * 2900, -2)
+      and "water_estimate_bbl" not in _rc286
+      and "from 2014-08 the lease's months are the well's own, the 2 other well bores on file for it plugged by then: "
+          "2,900 bbl of oil and condensate and 0 mcf of gas, the last 12 months reported 600 bbl and 0 mcf" in _say286
+      and "of water from 2014-08, its own months, at its water/oil ratio (an estimate, not a measurement)" in _tst286
+      and "from 2014-08 the months of one of those leases are the well's own, the 2 other well bores on file for it "
+          "plugged by then" in _sum286,
+      "  its rough water from then at its test's ratio, and the site line says the months that are its own, of one "
+      f"lease of the several a record sums where it sums more: {_say286[-210:]}")
+check(_s286 == {"O-10-066666": {"api": "99900601", "from": "2014-08"}, "O-10-077777": None}
+      and any(x == "From 2014-08, its months on file are API 42-999-00601's alone: every other well bore on file for it "
+                   "was plugged by then, by its own records (marked plugged, its latest date plugged before that month, "
+                   "and no filing of its after that date)." for x in _wl286["O-10-066666"])
+      and not any(x.startswith("From ") or "'s alone:" in x for k in ("O-10-077777", "O-10-088888", "O-10-012121")
+                  for x in _wl286[k]),
+      "  a dossier says from when its months are one bore's, and says nothing of the kind where the bore left was "
+      "plugged before its lease's last month with production")
+del _ls286, _ln286, _pl286, _ix286, _ix2_286
+# The stores as built: the index's count and each mark among its entity's bores; and each of Martin County's bores the
+# wells store gives months of its own from a month, the bore the index names from that month, its months the
+# production store's own months in that span.
+_pm286s = _opr.meta()
+_sf286s = {k: v for k, v in _opr._index().items() if v.get("sole_from")}
+_317_286s = [w for w in _owl286.county("317") if (w.get("production") or {}).get("own_from")]
+_by286s = {v["sole_from"]["api"]: k for k, v in _sf286s.items() if v["sole_from"]["api"][:3] == "317"}
+_bad286s, _two286s = [], 0
+for _w in _317_286s:
+    _of = _w["production"]["own_from"]
+    if _of.get("leases"):                              # two or more such leases summed: held below by their count
+        _two286s += 1
+        continue
+    _k = _by286s.get(_w["api"])
+    if not _k or _sf286s[_k]["sole_from"]["from"] != _of["from"]:
+        _bad286s.append(_w["api"])
+        continue
+    _rs = [r for r in _opr.series(_k) if _of["from"] <= r["month"] and r["state"] == "filed"]
+    if [sum(r[s] or 0 for r in _rs) for s in _opr.STREAMS] != _of["cum"] or len(_rs) != _of["months"][0]:
+        _bad286s.append(_w["api"])
+check(len(_sf286s) == _pm286s.get("entities_with_a_sole_producer_from_a_month") > 4000
+      and _pm286s.get("sole_from") == _bop.SOLE_FROM_RULE
+      and all(v["sole_from"]["api"] in v["wells"] and not v.get("sole_producer") and v["first"] < v["sole_from"]["from"]
+              <= v["last"] and set(v["sole_from"]) == {"api", "from"} for v in _sf286s.values())
+      and len(_317_286s) > 100 and not _bad286s and _two286s < 0.02 * len(_317_286s),
+      f"  on the stores as built: the index names {len(_sf286s):,} entities one bore's from a month, each inside its "
+      f"cycle; each of the {len(_317_286s)} Martin County bores the wells store gives months of its own from a month is "
+      f"the bore the index names from that month, and its months are the production store's own months in that span "
+      f"(differing: {_bad286s[:3]})")
+del _sf286s, _317_286s, _by286s
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
@@ -39596,7 +39772,8 @@ check(not any(_odw.water_on_test(w) for w in _aw) and all(_odw.gas_alone(w) for 
 _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
-check(_drw["meta"]["version"] == "design-read-4" and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7")
+check(_drw["meta"]["version"] == "design-read-4"
+      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8")
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]

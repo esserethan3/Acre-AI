@@ -184,6 +184,24 @@ def production_phrase(w: dict) -> str | None:
         if sum(ll.get("last12") or [0, 0]):
             s += f": {whose} {_n(ll['last12'][0])} bbl and {_n(ll['last12'][1])} mcf"
         parts.append(s)
+    of = p.get("own_from")
+    if of:                      # a lease of several it is the one bore left on from a month (build_oil_wells' own_from)
+        oo, og, oc, oh = of.get("cum") or [0, 0, 0, 0]
+        n, many = of.get("others") or 0, (of.get("leases") or 1) > 1
+        if p["basis"] == "well":
+            whose = ("the months of the " + (f"{of['leases']} leases of several" if many else "lease of several")
+                     + " it also reports on")
+        elif (p.get("leases") or 1) > (of.get("leases") or 1):     # the record sums more leases than these
+            whose = (f"the months of {of['leases']} of those leases" if many else "the months of one of those leases")
+        else:
+            whose = "the leases' months" if many else "the lease's months"
+        s = (f"from {of['from']} {whose} are the "
+             "well's own, " + (f"the {n} other well bores on file for {'them' if many else 'it'}" if n != 1
+                               else f"the other well bore on file for {'them' if many else 'it'}")
+             + f" plugged by then: {_n(oo + oc)} bbl of oil and condensate and {_n(og + oh)} mcf of gas")
+        if sum(of.get("last12") or [0, 0]):
+            s += f", the last 12 months reported {_n(of['last12'][0])} bbl and {_n(of['last12'][1])} mcf"
+        parts.append(s)
     return "; ".join(parts)
 
 
@@ -253,6 +271,10 @@ def test_phrase(w: dict) -> str | None:
     s = f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with " + " and ".join(made) + ratio
     if w.get("water_estimate_bbl"):
         s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at {basis} (an estimate, not a measurement)"
+    of = (w.get("production") or {}).get("own_from") or {}
+    if of.get("water_estimate_bbl"):
+        s += (f"; roughly {_big(of['water_estimate_bbl'], 'bbl')} of water from {of['from']}, its own months, at "
+              f"{basis} (an estimate, not a measurement)")
     return s
 
 

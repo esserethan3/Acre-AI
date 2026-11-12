@@ -275,7 +275,7 @@ def _months(a: str, b: str) -> int:
     return (int(b[:4]) - int(a[:4])) * 12 + int(b[4:]) - int(a[4:])
 
 
-def leases(path: str, log=print) -> tuple[dict, dict]:
+def leases(path: str, log=print, windows_of=None) -> tuple[dict, dict]:
     """({lease key: production}, meta). Two passes over OG_LEASE_CYCLE (the windows count from each lease's first month
     with production), then OG_WELL_COMPLETION for the wells on each lease and OG_FIELD_DW for field names. Volumes are
     [oil bbl, gas mcf, condensate bbl, casinghead gas mcf]; Texas reports no water on these reports.
@@ -284,7 +284,14 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
     not a zero, and a figure the table holds for one is left out and counted (meta "months_not_filed_with_a_figure"),
     as the production store's reader leaves it out of every sum. "y12" is [months filed, months with production]
     among the lease's first twelve, counted up to the dump's latest month: a first year on file as a year is [12, 12]
-    or near it, and a reader says the months where they are fewer."""
+    or near it, and a reader says the months where they are fewer.
+
+    `windows_of`, given {lease key: the wells the completion table puts on it}, returns {lease key: (API, from, gone)}:
+    the bore whose own a lease's months are from a month on, and its own first month gone or None
+    (build_oil_production.sole_window, "YYYY-MM"). A window is kept where it falls after the lease's first month with
+    production and not after its last, and the bore is not gone by that last month; the lease's record then holds
+    "own_from": {"bore", "from", "cum", "months" [filed, with production], "last12" [oil+condensate, gas+casinghead] of
+    those of the last twelve}."""
     z = zipfile.ZipFile(path)
     first, last, field, nrows = {}, {}, {}, 0
     it = _lines(z, LC)
@@ -325,6 +332,21 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
         while m <= 0:
             m, y = m + 12, y - 1
         l12 = f"{y:04d}{m:02d}"
+    wells = defaultdict(set)
+    it = _lines(z, WC)
+    ix = {h: i for i, h in enumerate(next(it))}
+    for line in it:
+        f = line.rstrip("\r\n").split("}")
+        k = lease_key(f[ix["OIL_GAS_CODE"]], f[ix["DISTRICT_NO"]], f[ix["LEASE_NO"]])
+        cc, un = f[ix["API_COUNTY_CODE"]].strip(), f[ix["API_UNIQUE_NO"]].strip()
+        if k and cc.isdigit() and un.isdigit():
+            wells[k].add(f"{int(cc):03d}{int(un):05d}")
+    win: dict = {}
+    for k, (bore, f0, g0) in ((windows_of(wells) if windows_of else {}) or {}).items():
+        f0, g0 = f0.replace("-", ""), (g0 or "").replace("-", "")
+        if k in first and first[k] < f0 <= last[k] and not (g0 and g0 <= last[k]):
+            win[k] = (bore, f0)
+    own: dict = defaultdict(lambda: [0] * 8)
     agg: dict = defaultdict(lambda: [0] * 23)
     it = _lines(z, LC)
     next(it)
@@ -340,6 +362,10 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
         a = agg[k]
         if 0 <= age < 12:
             a[21] += 1                                           # a month of the first twelve that is filed
+        w = win.get(k)
+        mine = w is not None and w[1] <= ym
+        if mine:
+            own[k][4] += 1                                       # a month of the bore's own that is filed
         o, g, c, h = vol(f, io_), vol(f, ig), vol(f, ic), vol(f, ih)
         if not (o or g or c or h):
             continue
@@ -354,15 +380,11 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
         a[18] += 1
         if l12 and ym >= l12:
             a[19] += o + c; a[20] += g + h                                  # noqa: E702
-    wells = defaultdict(set)
-    it = _lines(z, WC)
-    ix = {h: i for i, h in enumerate(next(it))}
-    for line in it:
-        f = line.rstrip("\r\n").split("}")
-        k = lease_key(f[ix["OIL_GAS_CODE"]], f[ix["DISTRICT_NO"]], f[ix["LEASE_NO"]])
-        cc, un = f[ix["API_COUNTY_CODE"]].strip(), f[ix["API_UNIQUE_NO"]].strip()
-        if k and cc.isdigit() and un.isdigit():
-            wells[k].add(f"{int(cc):03d}{int(un):05d}")
+        if mine:
+            b = own[k]
+            b[0] += o; b[1] += g; b[2] += c; b[3] += h; b[5] += 1          # noqa: E702
+            if l12 and ym >= l12:
+                b[6] += o + c; b[7] += g + h                                # noqa: E702
     names = {}
     it = _lines(z, FD)
     ix = {h: i for i, h in enumerate(next(it))}
@@ -380,6 +402,10 @@ def leases(path: str, log=print) -> tuple[dict, dict]:
                        peak=[a[16], f"{str(a[17])[:4]}-{str(a[17])[4:]}" if a[17] else None])
         if k in field:
             rec["field"] = names.get(field[k][1]) or None
+        if k in own:
+            bore, f0 = win[k]
+            rec["own_from"] = {"bore": bore, "from": f"{f0[:4]}-{f0[4:]}", "cum": own[k][0:4], "months": own[k][4:6],
+                               "last12": own[k][6:8]}
         out[k] = rec
     earliest = min(first.values()) if first else None
     meta = {"rows_read": nrows, "first_month": earliest and f"{earliest[:4]}-{earliest[4:]}",

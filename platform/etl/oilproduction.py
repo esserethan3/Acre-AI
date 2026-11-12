@@ -158,8 +158,10 @@ def entity(key: str) -> dict | None:
     for it (API numbers, eight digits), "cc": the county code most of them carry, the lowest on a tie ("000" with no
     well on file), "first" and "last": the first and last months of its reporting cycle, "filed" and "not_filed": how
     many of its months are of each state, and, where every other bore on file was plugged before its first month on
-    file with production, "sole_producer" and "first_produced": the one bore left and that month}. A copy: changing it
-    changes nothing here."""
+    file with production, "sole_producer" and "first_produced": the one bore left and that month; or, where they were
+    plugged by a later month, "sole_from": {"api", "from"}: its months from then are that bore's alone. Neither names a
+    bore itself plugged before the entity's last month on file with production}. A copy: changing it changes nothing
+    here."""
     v = _index().get(key)
     return None if v is None else {**v, "wells": list(v.get("wells") or [])}
 

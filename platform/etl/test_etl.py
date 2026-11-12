@@ -38734,6 +38734,74 @@ _src284 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding=
 check(all("urlopen(" not in s and "netrule." in s and "robotsrule.Robots(" in s for s in _src284.values()),
       "  and neither opens a URL outside the two rules")
 release_stores()
+# ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
+print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")
+import importlib.util as _ilu272                                             # noqa: E402
+import subprocess as _sp272                                                  # noqa: E402
+_ms272_spec = _ilu272.spec_from_file_location("markdown_set", os.path.join(_REPO, "platform", "export", "markdown_set.py"))
+_ms272 = _ilu272.module_from_spec(_ms272_spec)                               # type: ignore[arg-type]
+_ms272_spec.loader.exec_module(_ms272)                                       # type: ignore[union-attr]
+_FILES272 = {"README.md": b"# A made-up repository\n\nIts files.\n", "platform/a.py": b'print("x")\n```\nfence = "````"\n',
+             "platform/small.json": b'{"a": 1}\n', "platform/cp.txt": b"caf\xe9 au lait\n", "platform/nonl.txt": b"no line break at the end",
+             "data/store.json": b'{"a store": true}\n', "docs/x.pdf": b"%PDF-1.4 not text", "platform/nul.txt": b"a\x00b"}
+with tempfile.TemporaryDirectory() as _t272:
+    _repo272, _out272, _back272 = (os.path.join(_t272, x) for x in ("repo", "set", "back"))
+    for _p, _b in _FILES272.items():
+        os.makedirs(os.path.dirname(os.path.join(_repo272, _p)) or _repo272, exist_ok=True)
+        with open(os.path.join(_repo272, _p), "wb") as _fh:
+            _fh.write(_b)
+    _g272 = ["git", "-C", _repo272, "-c", "user.email=suite@example.invalid", "-c", "user.name=suite", "-c", "commit.gpgsign=false"]
+    _sp272.run(["git", "-c", "init.defaultBranch=main", "init", "-q", _repo272], check=True)
+    _sp272.run(_g272 + ["symbolic-ref", "HEAD", "refs/heads/main"], check=True)   # main, whatever git calls a new branch
+    _sp272.run(_g272 + ["add", "-A"], check=True)
+    _sp272.run(_g272 + ["commit", "-q", "-m", "the first and only commit"], check=True)
+    with open(os.path.join(_repo272, "README.md"), "wb") as _fh:            # the working tree is not what is read
+        _fh.write(b"# changed after the commit\n")
+    _f272 = _ms272.export(_repo272, "main", _out272)
+    _chk272 = _sp272.run([sys.executable, "-I", "-B", "restore_files.py", "--check"], cwd=_out272, capture_output=True, text=True)
+    _res272 = _sp272.run([sys.executable, "-I", "-B", "restore_files.py", _back272], cwd=_out272, capture_output=True, text=True)
+    _got272 = {}
+    for _d, _x, _fs in os.walk(_back272):
+        for _f in _fs:
+            with open(os.path.join(_d, _f), "rb") as _fh:
+                _got272[os.path.relpath(os.path.join(_d, _f), _back272).replace(os.sep, "/")] = _fh.read()
+    with open(os.path.join(_out272, "00-START-HERE.md"), encoding="utf-8") as _fh:
+        _start272 = _fh.read()
+    with open(os.path.join(_out272, "02-MANIFEST", "data.md"), encoding="utf-8") as _fh:
+        _man272 = _fh.read()
+    # a second run replaces the set; a folder that is not a set, or one inside the repository, is refused and kept
+    _f272b = _ms272.export(_repo272, "main", _out272)
+    _stray272 = os.path.join(_t272, "not-a-set")
+    os.makedirs(_stray272)
+    with open(os.path.join(_stray272, "keep.txt"), "w") as _fh:
+        _fh.write("mine")
+    _refused272 = []
+    for _o in (_stray272, os.path.join(_repo272, "inside")):
+        try:
+            _ms272.export(_repo272, "main", _o)
+            _refused272.append(None)
+        except SystemExit as _e:
+            _refused272.append(str(_e))
+    _kept272 = os.path.exists(os.path.join(_stray272, "keep.txt")) and not os.path.exists(os.path.join(_repo272, "inside"))
+    _left272 = sorted(os.listdir(_t272))
+check(_f272["files"] == 8 and _f272["in_set"] == 5 and _f272["md"] == 1 and _f272["source_files"] == 4 and _f272["data"] == 1
+      and _f272["binary"] == 2 and _f272["other_encoding"] == [["platform/cp.txt", "cp1252"]] and _f272["nul"] == ["platform/nul.txt"],
+      "the set of a made-up commit: its Markdown file as it is, four text files whole in a source file, and a data store, a "
+      "PDF and a file holding a NUL byte listed only")
+check(_chk272.returncode == 0 and "5 files checked against their hashes" in _chk272.stdout and _res272.returncode == 0
+      and _got272 == {p: b for p, b in _FILES272.items() if p in ("README.md", "platform/a.py", "platform/small.json", "platform/cp.txt", "platform/nonl.txt")},
+      "  restore_files.py rebuilds the five from the set byte for byte: the commit's README, not the working tree's; a file "
+      "with backtick fences in it; one in cp1252; one with no line break at its end")
+check(f"commit `{_f272['commit'][:8]}`" in _start272 and "python restore_files.py OUTPUT_FOLDER" in _start272
+      and "| `data/store.json` |" in _man272 and "not in this set (data store)" in _man272,
+      "  the start page names the commit and how to turn the set back into files, and the manifest lists what the set "
+      "does not hold")
+check(_f272b["commit"] == _f272["commit"] and _refused272[0] is not None and "is not an earlier set" in _refused272[0]
+      and _refused272[1] is not None and "inside the repository" in _refused272[1] and _kept272
+      and _left272 == ["back", "not-a-set", "repo", "set", "set.facts.json"],
+      "  a second run replaces the set it made; a folder that is not a set, and one inside the repository, are refused, "
+      "nothing in them deleted; and no half-made set is left beside the set")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

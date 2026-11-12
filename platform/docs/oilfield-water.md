@@ -4180,6 +4180,13 @@ record cites by hash is on `main`.
   UTC. #125 merged with a merge commit, `37d606fc`, at 03:18 UTC, and the session's branch went on from it. The push
   that merged it ran the full job, run 3393 (id 43147292719), which passed every suite and the type check (03:18 to
   03:40 UTC), its ETL suite in just over eleven minutes (03:20 to 03:31 UTC).
+- *2026-11-12, #126:* one robots.txt rule for every crawler, read the standard's way, with the scheduled change check
+  asking first, and #125's CI record: `69a6ce5c` and `829d1b5e`. `checks.sh` passed in full on `829d1b5e`, 31 minutes,
+  its runner-parity stage running the two sources the change reaches against their live servers: rulebooks in 207
+  seconds and sra in 126, both passing. Its smoke job, tests run 3394 (id 43155108444), passed every step from 04:29
+  to 04:36 UTC. #126 merged with a merge commit, `286ad82e`, at 04:36 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3395 (id 43155920397), which passed every suite and the type check
+  (04:36 to 05:00 UTC), its ETL suite from 04:38 to 04:50 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

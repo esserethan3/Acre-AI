@@ -4162,6 +4162,17 @@ record cites by hash is on `main`.
   minutes (23:41 to 23:52 UTC). tceq was dispatched on `main` at the merge: refresh run 62 (id 43121589729) passed,
   its refresh step from 23:42 to 23:48 UTC, and opened #124. Issue #108, which run 60's failure had opened, was
   closed.
+- *2026-11-12, #125:* the register importer under a floor of three, Barton Springs/EACD's order, rules and fees for
+  fiscal year 2027, the dossier at its wells' point, every district's fee site looked at again, a fee schedule dated
+  by the day it takes effect, #123's CI record and the highway builder's line in the run guide: `7a4816f8`,
+  `881aa217`, `909b7b8e`, `a8d8ef7d`, `b34d5787`, `d4c5d150`, `3e2f1fe4` and `cb42e95d`. A first run of `checks.sh`,
+  on `3e2f1fe4`, passed its runner-parity stage, which ran earthquakes, the one source the changes reach, against its
+  live server; the map build suite after it stopped the run, because `build_highways.py` had no line in
+  `platform/RUN.md`, which `cb42e95d` adds. `checks.sh` then passed in full on `cb42e95d`, 25 minutes, its parity
+  stage finding that pass kept. Its smoke job, tests run 3392 (id 43146513180), passed every step from 03:11 to 03:17
+  UTC. #125 merged with a merge commit, `37d606fc`, at 03:18 UTC, and the session's branch went on from it. The push
+  that merged it ran the full job, run 3393 (id 43147292719), which passed every suite and the type check (03:18 to
+  03:40 UTC), its ETL suite in just over eleven minutes (03:20 to 03:31 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

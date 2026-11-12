@@ -2739,6 +2739,10 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   $0.206/1,000 gallons, effective 2026-11-01; two notices of hearings on export fees are set apart; Brazoria County
   GCD's site now bars crawlers and South Plains UWCD's refused, and what September read of them is kept. 46 documents
   across 26 districts; 40 requests prepared, none sent (`water-evidence.md`, "Documented charges").
+- *2026-11-11, the day a fee schedule takes effect:* the clause on a district's schedule is dated by the day it takes
+  effect, the latest it prints where it prints several, and by its adoption only where it prints no effective day. Six
+  districts' clauses change; Northern Trinity GCD's had said "adopted December 17, 2018" of a rate effective January
+  1, 2026 (`water-evidence.md`, "Documented charges").
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6286,8 +6290,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
   Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The crawlers
   for district rules, management plans and permit registers still ask no site for its robots.txt. The clause on a
-  district's schedule prints its adoption day where the schedule states that before its effective day, at five
-  districts.
+  district's schedule still lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through
+  December 31, 2023".
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person

@@ -2286,8 +2286,44 @@ schedule in 41 counties, stating a rate in 20, read by OCR in 8.
 away have not been looked at by a person. The other district-site crawlers, for
 rules, management plans and permit registers, still ask no site for its
 robots.txt. Where a schedule states both the day it was adopted and the day it
-takes effect, the clause a reader is given prints the first of the two, which
-is the adoption day at five districts.
+takes effect, the clause a reader was given printed the first of the two, the
+adoption day at five districts: mended the same day (next subsection).
+
+### The day a schedule takes effect (added 2026-11-11)
+
+The clause a reader is given dates a district's schedule from the dates the
+document prints beside a word. It printed the first of "effective", "adopted"
+or "approved" to appear, and at five districts that was an adoption day.
+Northern Trinity GCD's rate letter names the rule its fee is charged under,
+"originally adopted on December 17, 2018, and most recently amended on
+September 21, 2023", ahead of a rate "effective January 1, 2026": a reader was
+told the schedule was adopted in 2018.
+
+**The rule now.** A schedule that prints an effective day is dated by it. One
+that prints several is dated by the latest, and the clause says it is the
+latest of that many. Its adoption or approval day is printed only where it
+prints no effective day, and a schedule that prints neither is said to print
+none, as before.
+
+**Read in the documents.** The five, and one more that prints two effective
+days, were fetched again on 2026-11-11, each allowed by its site's robots.txt
+and each the bytes the store had read. Northern Trinity GCD's is now "effective
+January 1, 2026"; Southwestern Travis County GCD's, "Adopted: September 10,
+2025" with "The Effective Date for these fees is October 1, 2025", is effective
+October 1, 2025; Blanco-Pedernales GCD's is effective November 1, 2026. Comal
+Trinity GCD's document holds two orders, each "Revised October 19, 2020 by
+Board Order; effective October 19, 2020", and is dated by that day, the latest
+of the three it prints. Trinity Glen Rose GCD's schedule is "EFFECTIVE DECEMBER
+14, 2023" and marks one rate "*Effective January 1, 2024*": it is dated by the
+later. Bluebonnet GCD's "Fee Schedule (effective October 1, 2025)" also prints
+the day its excess pumpage fee began, December 1, 2010, and is dated as it was,
+now saying it is the latest of two.
+
+**Not done.** The latest day a document prints is the day the last change in it
+began, and the clause does not say which figure each day belongs to. Trinity
+Glen Rose GCD's schedule prints two rates for non-agricultural use, $0.00009207
+a gallon "*through December 31, 2023*" and $0.00012276 a gallon "*Effective
+January 1, 2024*", and the clause still lists both.
 
 ## TCEQ water-system plan reviews — designs put to TCEQ, by PWS id
 

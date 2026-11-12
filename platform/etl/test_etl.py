@@ -38116,6 +38116,61 @@ check((_cp278["district_fee_schedule_published"]["counties"], _cp278["district_f
       "the county coverage: a district publishing a schedule in 41 counties, Lampasas new among them, and stating a rate priced "
       "by volume in 20, Blanco new among them; Brazoria County is still counted, on September's reading")
 release_stores()
+# ---------------------------------------------------------------- the day a district's fee schedule takes effect (2026-11-11)
+print("\ndistrict fees: a schedule is dated by the day it takes effect, the latest it prints where it prints several, and by its adoption only where it prints none")
+import districtfees as _dfe279                                               # noqa: E402
+import oilfieldsupply as _ofs279                                             # noqa: E402
+
+check([_dfe279._day(x) for x in ("September 1, 2026", "DECEMBER 14, 2023", "May 12,2017", "08/26/2026")]
+      == [(2026, 9, 1), (2023, 12, 14), (2017, 5, 12), (2026, 8, 26)]
+      and [_dfe279._day(x) for x in ("the first of next month", "Sept 31st", "13/01/2026", "", None)] == [None] * 5,
+      "a date is ordered only in a form a schedule prints, month name or numbers; any other form is not ordered against another")
+_w279 = _dfe279._when
+check(_w279({"stated_dates": [{"word": "adopted", "date": "December 17, 2018"}, {"word": "amended", "date": "September 21, 2023"},
+                              {"word": "effective", "date": "January 1, 2026"}]}) == ", effective January 1, 2026"
+      and _w279({"stated_dates": [{"word": "effective", "date": "October 1, 2024", "until": "September 30, 2025"},
+                                  {"word": "adopted", "date": "August 1, 2024"}]}) == ", effective October 1, 2024 until September 30, 2025"
+      and _w279({"stated_dates": [{"word": "effective", "date": "January 1, 2024"}, {"word": "effective", "date": "January 1, 2024"}]})
+      == ", effective January 1, 2024",
+      "a schedule that prints one effective day is dated by it, whatever adoption day it prints first, with the day it runs until where "
+      "it prints one; the same day printed twice is one day")
+check(_w279({"stated_dates": [{"word": "adopted", "date": "March 19, 2018"}, {"word": "effective", "date": "January 1, 2019"},
+                              {"word": "effective", "date": "October 19, 2020"}, {"word": "effective", "date": "January 1, 2016"}]})
+      == ", effective October 19, 2020, the latest of the 3 effective dates it prints"
+      and _w279({"stated_dates": [{"word": "effective", "date": "the first of next month"}, {"word": "effective", "date": "January 1, 2024"}]})
+      == ", effective the first of next month, the first of the 2 effective dates it prints",
+      "  one that prints several is dated by the latest, and says it is the latest of that many; where one of them cannot be "
+      "ordered, by the first printed, and says that")
+check(_w279({"stated_dates": [{"word": "amended", "date": "May 1, 2020"}, {"word": "approved", "date": "June 1, 2020"}]}) == ", approved June 1, 2020"
+      and _w279({"stated_dates": [{"word": "amended", "date": "May 1, 2020"}]}) == " with no effective date printed on it" == _w279({}),
+      "  one that prints no effective day is dated by the day it was adopted or approved, and one that prints neither says so")
+
+_fs279 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))["districts"]
+_st279 = {n: r["documents"][0] for n, r in _fs279.items() if r["finding"] == "SCHEDULE_STATES_RATES"}
+_dfe279.reload()
+_cl279 = {n: _dfe279.clause(n) for n in _st279}
+_hd279 = {n: c[len("district fee schedule"):c.index(":")] for n, c in _cl279.items() if c}
+check(len(_hd279) == len(_st279) >= 12
+      and all(h.startswith(", effective ") for n, h in _hd279.items() if any(x["word"] == "effective" for x in _st279[n].get("stated_dates") or []))
+      and all("adopted" not in h and "approved" not in h for h in _hd279.values()),
+      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses): none is dated by an adoption today")
+_NT279, _CT279 = "Northern Trinity Groundwater Conservation District", "Comal Trinity Groundwater Conservation District"
+_TG279, _BB279 = "Trinity Glen Rose Groundwater Conservation District", "Bluebonnet Groundwater Conservation District"
+_SW279 = "Southwestern Travis County Groundwater Conservation District"
+check(_hd279[_NT279] == ", effective January 1, 2026" and _hd279[_SW279] == ", effective October 1, 2025"
+      and [x["date"] for x in _st279[_NT279]["stated_dates"] if x["word"] == "adopted"] == ["December 17, 2018"],
+      "  Northern Trinity GCD's rate letter, which names its rules' adoption in 2018 ahead of a rate effective January 1, 2026, and "
+      "Southwestern Travis County GCD's schedule, adopted three weeks before it took effect: each is dated by the day it takes effect")
+check(_hd279[_CT279] == ", effective October 19, 2020, the latest of the 3 effective dates it prints"
+      and _hd279[_TG279] == ", effective January 1, 2024, the latest of the 2 effective dates it prints"
+      and _hd279[_BB279] == ", effective October 1, 2025, the latest of the 2 effective dates it prints",
+      "  Comal Trinity GCD's, revised in place; Trinity Glen Rose GCD's, with a rate that starts later than the schedule; and "
+      "Bluebonnet GCD's, with an older day beside its excess pumpage fee: each is dated by the latest day it prints, and says so")
+check(sum(1 for h in _hd279.values() if h == " with no effective date printed on it") == 3
+      and "published fee schedule (effective October 1, 2025, the latest of the 2 effective dates it prints) charges" in _ofs279.export_clause("Bluebonnet GCD")
+      and "published fee schedule (effective December 28, 2010) charges" in _ofs279.export_clause("Panola County GCD"),
+      "  three schedules print no day at all and are told so; and the oilfield supply line's export clause carries the same words")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

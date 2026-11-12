@@ -4202,6 +4202,13 @@ record cites by hash is on `main`.
   a merge commit, `91646bb7`, at 09:00 UTC, and the session's branch went on from it. The push that merged it ran the
   full job, run 3399 (id 43187719459), which passed every suite and the type check (09:01 to 09:26 UTC), its ETL suite
   from 09:02 to 09:15 UTC.
+- *2026-11-12, #129:* one bore's own from a month in both stores, neither rule past the bore's own plugging, and
+  #128's CI record: `f072b5a0` and `d227f399`. `checks.sh` passed in full on `d227f399`, 35 minutes, its runner-parity
+  stage running the one source the changes reach against its live server: earthquakes in 175 seconds, passing. Its
+  smoke job, tests run 3400 (id 43213236315), passed every step from 11:55 to 12:01 UTC. #129 merged with a merge
+  commit, `5deeecb9`, at 12:01 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3401 (id 43214203226), which passed every suite and the type check (12:01 to 12:21 UTC), its ETL suite from
+  12:03 to 12:13 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

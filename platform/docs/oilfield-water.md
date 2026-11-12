@@ -4150,6 +4150,15 @@ record cites by hash is on `main`.
   merged with a merge commit, `04074702`, at 19:45 UTC, and the session's branch restarted from it. The push that
   merged it ran the full job, run 3389 (id 43090188770), which passed every suite and the type check (19:45 to 20:07
   UTC), its ETL suite in just under eleven minutes (19:47 to 19:58 UTC).
+- *2026-11-11, #123:* the check-in of 2026-11-11 and every scheduled builder under the network rule, with #122's CI
+  record, `2c8b3595`, `0a0aea2c` and `ab57a735`. `checks.sh` passed in full on `ab57a735`, 26 minutes, its parity
+  stage finding all 19 refresh sources passed against their live servers that day. Its smoke job, tests run 3390 (id
+  43120807714), passed every step from 23:34 to 23:39 UTC. #123 merged with a merge commit, `8fa8543b`, at 23:40 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3391 (id 43121573336), which
+  passed every suite and the type check (23:40 UTC to 00:03 UTC on 2026-11-12), its ETL suite in just under eleven
+  minutes (23:41 to 23:52 UTC). tceq was dispatched on `main` at the merge: refresh run 62 (id 43121589729) passed,
+  its refresh step from 23:42 to 23:48 UTC, and opened #124. Issue #108, which run 60's failure had opened, was
+  closed.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

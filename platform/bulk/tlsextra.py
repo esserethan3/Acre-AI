@@ -18,9 +18,15 @@ to a year, and a refused connection on any of them stopped the job. A connection
 tried again, three more times at most (round 6's network rule): nothing has been sent by then, so nothing is repeated.
 An answer of any status is taken as it comes, a 403 or a 407 with the rest, and a request cut after it was sent is not
 sent again.
+
+THE COMBINED FILE GOES WHEN THE PROCESS DOES (2026-11-12). bundle() writes its file once a process and nothing removed
+it, so every run left one in the temporary directory (92 of them, 190 KB each, on the machine where this was found). It
+is removed when the process exits. Its name stays one mkstemp makes up: a fixed name in a shared temporary directory is
+one another account could create first, with a certificate of its own in it.
 """
 from __future__ import annotations
 
+import atexit
 import functools
 import os
 import ssl
@@ -43,15 +49,24 @@ def default_bundle() -> str:
 
 @functools.lru_cache(maxsize=1)
 def bundle() -> str:
-    """A file holding the default bundle followed by the missing intermediates; written once a process."""
+    """A file holding the default bundle, then the missing intermediates: written once a process, gone at its exit."""
     with open(default_bundle(), "rb") as fh:
         base = fh.read()
     with open(EXTRA, "rb") as fh:
         extra = fh.read()
     fd, path = tempfile.mkstemp(prefix="acre-ca-", suffix=".pem")
+    atexit.register(_remove, path)
     with os.fdopen(fd, "wb") as fh:
         fh.write(base.rstrip(b"\n") + b"\n" + extra)
     return path
+
+
+def _remove(path: str) -> None:
+    """bundle()'s file, at the process's exit; one already gone is no error."""
+    try:
+        os.unlink(path)
+    except FileNotFoundError:
+        pass
 
 
 def context() -> ssl.SSLContext:

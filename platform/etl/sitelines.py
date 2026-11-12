@@ -4453,15 +4453,25 @@ def usable_water_bound_line(r: dict) -> str | None:
     how many, the depth to which usable-quality water must be protected there
     and the letters' dates; and the bound is then tested well by well against
     them — where each cased well's protection depth on file lies against its
-    shoe. Silent where neither has a well within 2 mi."""
+    shoe. Last, from the same file's plugging records (protectiondepths.py's
+    plugged table, protection-depths-3), the plugged well bores within 2 mi
+    whose latest W-3 gives the depth of usable water within the bore: how many
+    report a plug across it, how many have none across it (plugs above and
+    below it, all above or all below), how many a plug with a depth not given,
+    or given out of order, that could lie across it, and the nearest with none
+    across it; a depth the W-3 gives below the bore's own total depth is counted
+    apart. Silent where none of the three has a well within 2 mi."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
+    plugs = protectiondepths.plugs_clause(lat, lon)
     if held and bound:
         hit = surfacecasing.within(lat, lon, surfacecasing.RADIUS_MI * surfacecasing.MILE_M)
         c = surfacecasing._load()[1]
         test = protectiondepths.against_casing(c["api"][hit[0]], c["shoe"][hit[0]]) if hit is not None else None
-        return f"{held}; {bound}{protectiondepths.casing_clause(test)}"
-    return held or bound
+        line = f"{held}; {bound}{protectiondepths.casing_clause(test)}"
+    else:
+        line = held or bound
+    return f"{line}; {plugs}" if line and plugs else line or plugs
 
 
 def produced_water_permits_line(r: dict) -> str | None:

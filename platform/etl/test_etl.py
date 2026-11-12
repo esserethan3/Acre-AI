@@ -30839,7 +30839,8 @@ check(all(_pdwbuilt[n]["intervals"] == _pdwf["intervals"] and _pdwbuilt[n]["api"
       "  the file reads the same as ASCII or EBCDIC, one record a line or fixed-length")
 check(_pdwf["meta"]["manual"]["sha256"].startswith("71891d48") and _pdwf["meta"]["retrieved"] == "2026-11-02"
       and "not today's determination" in _pdwf["meta"]["is_not"] and "SOME COMPLETION" not in json.dumps(_pdwf),
-      "  the manual it follows is named by its hash, and nothing but the root and WBFRESH records is read")
+      "  the manual it follows is named by its hash, and nothing but the root and WBFRESH records (and, for the "
+      "plugged table, the plugging records' fields the builder names) is read")
 with open(os.path.join(_pdwd, "notroot.dat"), "wb") as fh:
     fh.write(_wbrec("02", "X").encode("latin-1"))
 with open(os.path.join(_pdwd, "garbled.dat"), "wb") as fh:
@@ -30954,7 +30955,7 @@ check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": 
 if os.path.exists(_pdwpath0):
     _pdwm, _pdwc = _pdr._load()
     _pdwmk = _pdwm.get("counts") or {}
-    check(_pdwm.get("version") == "protection-depths-2" and _pdwm.get("position_scale") == 10 ** 8
+    check(_pdwm.get("version") in ("protection-depths-2", "protection-depths-3") and _pdwm.get("position_scale") == 10 ** 8
           and _pdwmk.get("placed", 0) + _pdwmk.get("unplaced", 0) == _pdwmk.get("wells_with_an_interval")
           and _pdwmk.get("placed", 0) > 400_000 and len(_pdwc["api"]) == _pdwmk.get("placed")
           and bool((_pdwc["api"][1:] > _pdwc["api"][:-1]).all()) and int(_pdwc["depth"].min()) > 0
@@ -39221,6 +39222,173 @@ check(len(_sf286s) == _pm286s.get("entities_with_a_sole_producer_from_a_month") 
       f"the bore the index names from that month, and its months are the production store's own months in that span "
       f"(differing: {_bad286s[:3]})")
 del _sf286s, _317_286s, _by286s
+release_stores()
+# ---------------------------------------------------------------- plugs set against the W-3's usable water (2026-11-12)
+print("\nprotection depths: each plugged bore's latest W-3, its plugs against the depth of usable water it gives (Full Wellbore 14 and 16)")
+
+
+def _p287(rid, at):
+    """A 247-character record of the Full Wellbore file: its two-character id, then text at 1-based positions."""
+    b = [" "] * 247
+    b[0:2] = rid
+    for pos, txt in at.items():
+        b[pos - 1:pos - 1 + len(txt)] = txt
+    return "".join(b)
+
+
+def _w3_287(filed, plugged, uw, td):
+    """A W-3 plugging record (14): the date it reached RRC at 3, the date plugged at 11, the bore's total depth at 19 and
+    the usable-water depth at 132; and a cementing company at 24 and a plugged well's lease key at 178, never read."""
+    return _p287("14", {3: filed, 11: plugged, 19: f"{td:05d}", 24: "ACME CEMENTERS OF TEXAS", 132: f"{uw:05d}",
+                        178: "O0812345WELL01"})
+
+
+def _plug287(meas, bottom, calc):
+    """A plug record (16): its number at 3, sacks at 6, measured top at 11, bottom at 16, calculated top at 21, material at 26."""
+    return _p287("16", {3: "001", 6: "00025", 11: f"{meas:05d}", 16: f"{bottom:05d}", 21: f"{calc:05d}", 26: "CLASSH"})
+
+
+# A: usable water to 500 ft, plugs at 1-35 ft and 600-700 ft (a calculated top of 450 beside the measured 600, which
+# stands): none across. B: to 700 ft, a plug whose only top is the calculated one, 600-700: across. C: every plug below.
+# D: every plug above, one with only a bottom. E: a plug whose top is reported below its bottom, the two around the
+# depth: it could lie across. F: no usable-water depth. G: an earlier W-3 with a plug across 800 ft, then a later one
+# with none: the later stands. H: a W-3 with plugs, then a later one with none: no record kept. I: an undated W-3 with a
+# plug across. J: none across, 4.6 mi off. K: a plug with only its bottom given, below the depth: it could lie across.
+# L: a usable-water depth below the bore's own total depth. M: the same, alone 8 mi south.
+_r287 = [
+    _p287("01", {3: "99900001"}), _p287("11", {3: "001", 6: "19800101", 14: "N", 15: "0000", 19: "0500"}),
+    _w3_287("19750210", "19750131", 500, 8000), _plug287(1, 35, 0), _plug287(600, 700, 450),
+    _p287("01", {3: "99900002"}), _w3_287("19900310", "19900301", 700, 9000), _plug287(1, 10, 0), _plug287(0, 700, 600),
+    _p287("01", {3: "99900003"}), _w3_287("20010505", "20010501", 400, 6000), _plug287(5000, 5100, 0),
+    _p287("01", {3: "99900004"}), _w3_287("19850101", "19841220", 900, 5000), _plug287(0, 50, 0), _plug287(100, 200, 0),
+    _p287("01", {3: "99900005"}), _w3_287("19760101", "19751215", 4000, 9000), _plug287(4071, 3971, 0),
+    _p287("01", {3: "99900006"}), _w3_287("19950101", "19941201", 0, 3000), _plug287(1, 10, 0),
+    _p287("01", {3: "99900007"}), _w3_287("19600101", "19591201", 800, 7000), _plug287(0, 1000, 700),
+    _w3_287("19900101", "19891201", 800, 7000), _plug287(1, 20, 0), _plug287(3000, 3100, 0),
+    _p287("01", {3: "99900008"}), _w3_287("19700101", "19691201", 600, 5000), _plug287(500, 700, 0),
+    _w3_287("19990101", "19981201", 600, 5000),
+    _p287("01", {3: "99900009"}), _w3_287("00000000", "00000000", 650, 4000), _plug287(600, 700, 0),
+    _p287("01", {3: "99900010"}), _w3_287("19800101", "19791201", 450, 5000), _plug287(1, 10, 0), _plug287(900, 1000, 0),
+    _p287("01", {3: "99900011"}), _w3_287("19920101", "19911201", 525, 6000), _plug287(0, 650, 0), _plug287(777, 900, 0),
+    _p287("01", {3: "99900012"}), _w3_287("20220404", "20220404", 25000, 6000), _plug287(1, 10, 0),
+    _p287("01", {3: "99900013"}), _w3_287("19990404", "19990404", 9000, 3000), _plug287(1, 10, 0),
+]
+_d287 = _pdtf.mkdtemp()
+_f287 = os.path.join(_d287, "dbf900.txt")
+with open(_f287, "w", encoding="latin-1") as fh:
+    fh.write("\n".join(r.rstrip() for r in _r287) + "\n")
+_cas287, _wb287 = os.path.join(_d287, "casing.json.gz"), os.path.join(_d287, "wellbores.json.gz")
+with _pdgz.open(_cas287, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [], "lat": [], "lon": [], "surface_point": []}, fh)
+with _pdgz.open(_wb287, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [], "lat": [], "lon": []}, fh)
+_at287 = {"99900001": (31.8214, -103.9300), "99900002": (31.8290, -103.9300), "99900003": (31.8400, -103.9300),
+          "99900004": (31.8250, -103.9300), "99900005": (31.8230, -103.9300), "99900006": (31.8235, -103.9300),
+          "99900007": (31.8260, -103.9300), "99900008": (31.8270, -103.9300), "99900009": (31.8280, -103.9300),
+          "99900010": (31.8870, -103.9300), "99900011": (31.8245, -103.9300), "99900012": (31.8255, -103.9300),
+          "99900013": (31.7000, -103.9300)}
+_c287 = (_bpd.CASING, _bpd.WELLBORES)
+_bpd.CASING, _bpd.WELLBORES = _cas287, _wb287
+try:
+    _b287 = _bpd.build(_f287, "2026-11-02", surface_holes=(_at287, {"url": "layer 9 (a fixture)", "features": 10, "wells": 10}))
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _c287
+_pt287, _k287 = _b287["plugged"], _b287["meta"]["counts"]
+_rec287 = dict(zip(_pt287["api"], _pt287["record"]))
+check(_pt287["api"] == [99900001, 99900002, 99900003, 99900004, 99900005, 99900006, 99900007, 99900009, 99900010,
+                        99900011, 99900012, 99900013]
+      and _rec287[99900001] == ["1975-01-31", 500, 8000, [[1, 35], [600, 700]]]
+      and _rec287[99900002] == ["1990-03-01", 700, 9000, [[1, 10], [600, 700]]]
+      and _rec287[99900004] == ["1984-12-20", 900, 5000, [[None, 50], [100, 200]]]
+      and _rec287[99900005] == ["1975-12-15", 4000, 9000, [[4071, 3971]]]
+      and _rec287[99900006] == ["1994-12-01", None, 3000, [[1, 10]]]
+      and _rec287[99900007] == ["1989-12-01", 800, 7000, [[1, 20], [3000, 3100]]]
+      and _rec287[99900009] == [None, 650, 4000, [[600, 700]]]
+      and _k287["plugging_records"] == 15 and _k287["plug_records"] == 20 and _k287["well_bores_with_a_plugging_record"] == 13
+      and _k287["latest_plugging_record_with_no_plugs"] == 1
+      and _k287["well_bores_whose_latest_plugging_record_reports_plugs"] == 12
+      and _k287["plugged_placed"] == 12 and _k287["plugged_with_a_usable_water_depth"] == 11 and _k287["plugs"] == 18
+      and _b287["meta"]["version"] == "protection-depths-3" and _b287["api"] == [99900001],
+      "  the builder keeps each plugged bore's latest W-3 that reports plugs, by its date plugged: that date, the "
+      "usable-water depth and the bore's total depth it gives, and each plug's top (the measured one where given, else "
+      "the calculated) and bottom, "
+      "a depth of 0 as none; a bore whose latest W-3 reports no plugs keeps none, and the WBFRESH intervals stand beside")
+check(not any(x in json.dumps(_b287) for x in ("ACME", "O0812345", "WELL01", "CLASSH"))
+      and "no cementing company" in _b287["meta"]["not_read"] and "WB-PLUG-FRESH-WATER-DEPTH" in _b287["meta"]["plugged_layout"],
+      "  nothing else of the plugging record is read: not the cementing company, the plugged well's lease key or a "
+      "plug's material")
+check([_pdr._plug_class(*x) for x in ((500, 8000, [[1, 35], [600, 700]]), (700, 9000, [[1, 10], [600, 700]]),
+                                      (400, 6000, [[5000, 5100]]), (900, 5000, [[None, 50], [100, 200]]),
+                                      (4000, 9000, [[4071, 3971]]), (None, 3000, [[1, 10]]), (500, None, [[None, 600]]),
+                                      (500, None, [[450, None]]), (300, None, [[4071, 3971]]), (500, None, [[None, None]]),
+                                      (25000, 6000, [[1, 10]]), (500, 400, [[1, 600]]))]
+      == [_pdr.AROUND, _pdr.ACROSS, _pdr.BELOW, _pdr.ABOVE, _pdr.MAYBE, _pdr.NO_DEPTH, _pdr.MAYBE, _pdr.MAYBE,
+          _pdr.BELOW, _pdr.MAYBE, _pdr.DEEPER, _pdr.DEEPER]
+      and _pdr._plug_text([[1, 35], [600, 700]]) == "1–35 and 600–700 ft"
+      and _pdr._plug_text([[3050, 3050], [1302, 1476]]) == "3,050 and 1,302–1,476 ft"
+      and _pdr._plug_text([[None, 50], [4071, 3971], [12, None], [None, None], [100, 200]])
+      == ("100–200 ft, and one with only its bottom given (50 ft), one with its top (4,071 ft) reported below its bottom "
+          "(3,971 ft), one with only its top given (12 ft) and one with neither depth given"),
+      "  a plug is across the depth where its top lies at or above it and its bottom at or below it, in that order; one "
+      "with a depth not given, or given out of order, that could lie across it leaves the bore undecided, never 'none "
+      "across'; one with only a bottom above it lies above, one with only a top below it lies below; a depth below the "
+      "bore's own total depth is not read against its plugs; and the plugs are said as reported")
+_o287 = os.path.join(_d287, "protection_depths.json.gz")
+with _pdgz.open(_o287, "wt", encoding="utf-8") as fh:
+    json.dump(_b287, fh)
+_p0_287 = _pdr.PATH
+_pdr.PATH = _o287
+_pdr.reload()
+try:
+    _s287 = _pdr.plugs_summary(31.82, -103.93)
+    _cl287 = _pdr.plugs_clause(31.82, -103.93) or ""
+    _ln287 = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _far287 = _pdr.plugs_clause(29.0, -98.0)
+    _deep287 = _pdr.plugs_clause(31.70, -103.93) or ""
+finally:
+    _pdr.PATH = _p0_287
+    _pdr.reload()
+check(_s287 is not None and {k: _s287[k] for k in ("n", "across", "around", "above", "below", "maybe", "deeper")}
+      == {"n": 8, "across": 2, "around": 2, "above": 1, "below": 1, "maybe": 2, "deeper": 1}
+      and _s287["nearest"]["api"] == 99900001 and _s287["nearest"]["date"] == "1975-01-31" and _far287 is None
+      and _cl287.startswith("plugs on file: 8 plugged well bores within 2 mi of the centroid carry a W-3 plugging record in "
+                            "the Full Wellbore file (segments 14 and 16, read 2026-11-02) giving the depth of usable water "
+                            "within the bore and the plugs set; of them 2 report a plug across that depth; at 2 the plugs lie "
+                            "above and below it and none across it; at 1 every plug lies above it; at 1 every plug lies below "
+                            "it; at 2 a plug with a depth not given, or given out of order, could lie across it; the nearest "
+                            "with none across it is API 42-999-00001 at 0.1 mi, plugged 1975-01-31, giving usable water to "
+                            "500 ft and plugs at 1–35 and 600–700 ft; 1 more gives a usable-water depth below the bore's own "
+                            "total depth on the same W-3, not read against the plugs — each its latest W-3")
+      and _ln287.endswith("; " + _cl287) and _ln287.startswith("usable-water protection on file: ")
+      and _deep287.startswith("plugs on file: no plugged well bore within 2 mi of the centroid carries a W-3 plugging "
+                              "record in the Full Wellbore file (segments 14 and 16, read 2026-11-02) giving the depth of "
+                              "usable water within the bore and the plugs set; 1 gives a usable-water depth below the "
+                              "bore's own total depth on the same W-3, not read against the plugs — each its latest W-3"),
+      f"  the line counts the plugged bores within 2 mi whose W-3 gives the depth (not the one that gives none, nor the "
+      f"one 4.6 mi off) by where their plugs lie against it, names the nearest with none across it, counts apart a "
+      f"depth below the bore, and follows the protection depths and the casing bound: {_cl287[:200]}")
+# The store as built: one placed bore a row, each with plugs, every date no later than the download, and where its plugs
+# lie against its W-3's depth across Texas.
+_pm287, _pr287 = _pdr._plugged()
+_mm287 = _pdr.meta()
+_mk287 = _mm287.get("counts") or {}
+if _pm287:
+    import numpy as _np287                                                   # noqa: E402
+    _cls287 = _pm287["cls"]
+    _dep287 = int((_pm287["uw"] > 0).sum())
+    check(_mm287.get("version") == "protection-depths-3" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
+          and _mk287.get("plugged_placed", 0) + _mk287.get("plugged_unplaced", 0)
+          == _mk287.get("well_bores_whose_latest_plugging_record_reports_plugs")
+          and bool((_pm287["api"][1:] > _pm287["api"][:-1]).all()) and all(r[3] for r in _pr287)
+          and all(r[0] is None or r[0] <= _mm287.get("retrieved", "") for r in _pr287)
+          and _dep287 == _mk287.get("plugged_with_a_usable_water_depth")
+          and int((_cls287 == _pdr.ACROSS).sum()) > 0.8 * _dep287 and int((_cls287 == _pdr.NO_DEPTH).sum()) == len(_cls287) - _dep287,
+          f"on the store as built: {len(_pm287['api']):,} plugged bores placed, each with its latest W-3's plugs; of the "
+          f"{_dep287:,} whose W-3 gives the depth of usable water, {int((_cls287 == _pdr.ACROSS).sum()):,} report a plug "
+          f"across it, {int((_cls287 == _pdr.AROUND).sum()):,} plugs above and below it and none across, "
+          f"{int((_cls287 == _pdr.ABOVE).sum()):,} all above, {int((_cls287 == _pdr.BELOW).sum()):,} all below, "
+          f"{int((_cls287 == _pdr.MAYBE).sum()):,} a plug that could lie across it, and "
+          f"{int((_cls287 == _pdr.DEEPER).sum()):,} give a depth below the bore's own total depth")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

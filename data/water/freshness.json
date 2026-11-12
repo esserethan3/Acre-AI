@@ -2839,7 +2839,7 @@
    "basis":"source states",
    "basis_note":"RRC's Data Sets Available for Download page, read 2026-10-30: Full Wellbore, 'Weekly Available by the Following Monday'",
    "builder":"python3 platform/bulk/build_protection_depths.py --fetch",
-   "bytes":20287630,
+   "bytes":20121236,
    "derived":false,
    "failures":{},
    "note":"Built by hand from a Claude Code session: RRC's download server (mft.rrc.texas.gov) answered the cloud session on 2026-11-08, and --fetch downloads the week's dbf900.txt.gz through the public link on the Data Sets page, then reads layer 9 of the RRC GIS viewer for the surface holes (about five minutes). The file of 2026-11-07 was the first read; the link's page lists each file with its date. No refresh workflow runs it, since no GitHub runner has been shown to reach that server.",
@@ -2854,7 +2854,7 @@
    "status":"FRESH",
    "store":"protection_depths.json.gz",
    "superseded_by":"",
-   "version":"protection-depths-3"
+   "version":"protection-depths-4"
   },
   {
    "age_days":43,

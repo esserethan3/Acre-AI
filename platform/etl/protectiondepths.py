@@ -18,8 +18,9 @@ carry a protection depth, and where it lies against the shoe. Across Texas, of t
 both, the depth lies within the 200 ft above the shoe at 64,479 (54.0 percent), below the shoe at 13,767 (11.5) and more
 than 200 ft above it at 41,194 (34.5).
 
-plugs_clause() reads the store's second table (protection-depths-3): each plugged well bore's latest W-3 plugging record
-in the Full Wellbore file, the depth of usable water it gives ("THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE") and the
+plugs_clause() reads the store's second table (protection-depths-4): each plugged well bore's latest W-3 plugging record
+in the Full Wellbore file, a bore its own records say is gone (marked plugged, a date plugged on file and no filing of
+its after that date: build_oil_production.gone_from, the rule the production index and the wells store use), the depth of usable water it gives ("THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE") and the
 plugs it reports, each a top (measured where given, else calculated) and a bottom. Of the bores within 2 mi whose W-3
 gives the depth within the bore's own total depth, the line counts those reporting a plug across it (a top at or above
 it and a bottom at or below it, in that order), those with a plug whose depth is not given, or given out of order, that
@@ -311,6 +312,21 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
         out["nearest"] = {"api": int(c["api"][i]), "mi": float(dist[miss[0]]) / MILE_M, "date": r[0], "depth": r[1],
                           "plugs": [list(p) for p in r[3]]}
     return out
+
+
+def plug_records(apis) -> dict:
+    """{api8: (class, [date, depth, total depth, plugs])} for those of the API numbers (eight digits) whose latest W-3 the
+    plugged table holds, the class as _plug_class gives it; {} without the table."""
+    c, recs = _plugged()
+    if not c or not len(c["api"]):
+        return {}
+    import numpy as np
+    want = [str(a) for a in apis if str(a).isdigit()]
+    if not want:
+        return {}
+    a = np.asarray([int(x) for x in want], dtype=np.int64)
+    at = np.clip(np.searchsorted(c["api"], a), 0, len(c["api"]) - 1)
+    return {f"{int(x):08d}": (int(c["cls"][i]), recs[int(i)]) for x, i in zip(a, at) if int(c["api"][i]) == int(x)}
 
 
 def _and(xs: list) -> str:

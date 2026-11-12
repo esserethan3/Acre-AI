@@ -74,6 +74,7 @@ import oilprices                                                           # noq
 import oilproduction                                                       # noqa: E402
 import oilwells                                                            # noqa: E402
 import pointgrid                                                           # noqa: E402
+import protectiondepths                                                    # noqa: E402
 
 BASES = ("reported", "estimate", "calculated", "context")
 STREAMS = ("oil", "gas", "cnd", "csg")
@@ -93,6 +94,7 @@ QUESTIONS = (
 P_STORE, W_STORE, C_STORE = "data/oil/production/", "data/oil/wells/", "data/oil/counties/"
 D_STORE, O_STORE, X_STORE = "data/oil/dispositions/", "data/oil/operators.json.gz", "data/oil/benchmark_prices.json"
 DP_STORE = "data/water/drilling_permits.json.gz"
+PD_STORE = "data/water/protection_depths.json.gz"
 # the lens's rows that are about an operating issue or an obligation; its other rows are the water around the wells
 ISSUE_ROWS = ("drilling_permits", "oilfield_violations", "h8_spills", "orphan_wells", "seismic_response_area",
               "seismicity", "shaking", "oil_gas_wellbores")
@@ -177,7 +179,7 @@ def _dates() -> dict[str, str | None]:
     return {P_STORE: oilproduction.meta().get("retrieved"), C_STORE: oilcounties.meta().get("retrieved"),
             D_STORE: oildispositions.meta().get("retrieved"), O_STORE: oiloperators.meta().get("retrieved"),
             X_STORE: oilprices.meta().get("retrieved"), W_STORE: wm.get("retrieved") or wm.get("built"),
-            DP_STORE: drillingpermits.meta().get("retrieved")}
+            DP_STORE: drillingpermits.meta().get("retrieved"), PD_STORE: protectiondepths.meta().get("retrieved")}
 
 
 def _d(*paths: str) -> dict[str, str | None]:
@@ -989,6 +991,51 @@ def _own_records(wells: list[dict]) -> list[dict]:
     return out
 
 
+def _plugs_water(wells: list[dict]) -> dict | None:
+    """Of the entity's well bores, those whose latest W-3 plugging record the protection-depths store holds with the
+    depth of usable water in the bore (protectiondepths.plug_records): how many report a plug across that depth, which
+    report none across it (each with its depth and plugs), how many a plug with a depth not given, or given out of
+    order, that could lie across it, and how many give a depth below the bore's own total depth. None where no bore's
+    W-3 gives the depth."""
+    pd = protectiondepths
+    got = {a: v for a, v in pd.plug_records([r["api"] for r in wells]).items() if v[0] != pd.NO_DEPTH}
+    if not got:
+        return None
+    order = [r["api"] for r in wells if r["api"] in got]
+    across = [a for a in order if got[a][0] == pd.ACROSS]
+    none = [a for a in order if got[a][0] in (pd.AROUND, pd.ABOVE, pd.BELOW)]
+    maybe = [a for a in order if got[a][0] == pd.MAYBE]
+    deeper = [a for a in order if got[a][0] == pd.DEEPER]
+    n = len(order) - len(deeper)
+    tail = (". A W-3 is the operator's report of the plugs set, not a test of them, and its usable-water depth is its own, "
+            "which can differ from a protection letter's.")
+    detail = {a: {"class": got[a][0], "record": got[a][1]} for a in order}
+    if not n:
+        whose = _s(len(deeper), "of its well bores", "of its well bores")
+        depths = ("; ".join(f"API {_api(a)}: usable water to {got[a][1][1]:,} ft, a total depth of {got[a][1][2]:,} ft"
+                            for a in deeper[:LISTED]) + (f"; and {len(deeper) - LISTED:,} more" if len(deeper) > LISTED else ""))
+        one = len(deeper) == 1
+        return _st(f"RRC's Full Wellbore file gives the latest W-3 plugging record of {whose} with a usable-water depth "
+                   f"(segments 14 and 16), and {'it lies' if one else 'each lies'} below the bore's own total depth on the "
+                   f"same W-3 ({depths}), so {'it is not' if one else 'none is'} read against the plugs" + tail, "calculated",
+                   _d(W_STORE, PD_STORE), detail)
+    parts = [f"{_s(len(across), 'reports', 'report')} a plug across that depth"] if across else []
+    if none:
+        say = lambda a: (f"API {_api(a)}: usable water to {got[a][1][1]:,} ft, plugs at "        # noqa: E731
+                         f"{pd._plug_text(got[a][1][3])}")
+        parts.append(f"{_s(len(none), 'reports', 'report')} none across it (" + "; ".join(say(a) for a in none[:LISTED])
+                     + (f"; and {len(none) - LISTED:,} more" if len(none) > LISTED else "") + ")")
+    if maybe:
+        parts.append(f"at {len(maybe):,} a plug with a depth not given, or given out of order, could lie across it")
+    if deeper:
+        parts.append(f"{_s(len(deeper), 'more gives', 'more give')} a usable-water depth below the bore's own total "
+                     "depth on the same W-3, not read against its plugs")
+    whose = _s(n, "of its well bores", "of its well bores")
+    return _st(f"RRC's Full Wellbore file gives the latest W-3 plugging record of {whose} with the depth of usable water "
+               "in the bore and the plugs set (segments 14 and 16): " + "; ".join(parts) + tail, "calculated",
+               _d(W_STORE, PD_STORE), detail)
+
+
 def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
     own, own_unknown = _own_permits(wells)
     out = own + list(issues.get("statements") or [])
@@ -1002,6 +1049,9 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
         out.insert(0, _st(f"{len(plugged)} of its well bores {'are' if len(plugged) != 1 else 'is'} marked plugged in RRC's "
                           f"Full Wellbore file{when}.", "reported", _d(W_STORE),
                           {"apis": plugged, "plugs": {r["api"]: r["plugs"] for r in wells if r.get("plugged") and r.get("plugs")}}))
+    water = _plugs_water(wells)
+    if water:
+        out.insert(1 if plugged else 0, water)
     if shut:
         out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "
                           "Full Wellbore file (" + ", ".join(f"API {_api(a)}: {m}" for a, m in shut[:4])

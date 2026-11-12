@@ -4209,6 +4209,13 @@ record cites by hash is on `main`.
   commit, `5deeecb9`, at 12:01 UTC, and the session's branch went on from it. The push that merged it ran the full
   job, run 3401 (id 43214203226), which passed every suite and the type check (12:01 to 12:21 UTC), its ETL suite from
   12:03 to 12:13 UTC.
+- *2026-11-12, #130:* the plugs on file against the usable-water depth, in the protection-depths store and the
+  usable-water row, #129's CI record and a correction of the store's size: `d7360850`, `e92dd829` and `7d8412fa`.
+  `checks.sh` passed in full on `7d8412fa`, 40 minutes, its runner-parity stage running the one source the changes
+  reach against its live server: earthquakes in 190 seconds, passing. Its smoke job, tests run 3402 (id 43235285863),
+  passed every step from 14:15 to 14:21 UTC. #130 merged with a merge commit, `0f2901bd`, at 14:24 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3403 (id 43236881340), which passed
+  every suite and the type check (14:24 to 14:52 UTC), its ETL suite from 14:26 to 14:41 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7725,3 +7732,42 @@ many report a plug across the depth of usable water their W-3 gives.
   W-3's own intervals of usable water (WB-PLUG-UWQP, four from and to depths, given on 34,579 W-3s) are not read, nor
   the casing and perforations a plugging record details (segments 17 and 18). A plug across the depth is what the W-3
   reports, not cement found sound; and 9,270 plugged bores have no position.
+
+## A plugged bore, by its own records (2026-11-12)
+
+The plugs clause took every bore whose latest W-3 reports plugs for a plugged bore. Some are not plugged by the file's
+own records: the root segment does not mark them plugged, or a completion filing comes after their latest date plugged,
+which a re-entry would leave, and then their latest W-3's plugs say nothing of the bore as it stands. The table now
+keeps a bore only where its own records say it is gone, by the rule and the function the production index and the
+wells store use since 2026-11-12 (`build_oil_production.gone_from`): marked plugged (the root's plug flag), a date
+plugged on file, and no filing of its after that date, read in months. The builder reads those facts with the
+production index's own reader (`wellbore_links`), a second pass over the file of about a minute.
+
+- **Who is left out.** Of the 445,491 bores whose latest W-3 reports plugs in the file of 2026-11-07, 440,210 are gone
+  by their own records. 4,283 have no plugged mark, and 998 are marked plugged with a completion filing in a month
+  after their latest date plugged; none lacks a date. Of the 4,264 placed bores without the mark, the wells store gives
+  3,632 a completion filing, a completion date or a shut-in month later than the W-3's date. A dossier says a bore with
+  a plugging record and no plugged mark apart (`oil-dossier.md`), and the clause now leaves it out. A bore whose W-3s
+  give no date at all would be left out too, its records giving no month it was gone from; the file holds none.
+- **The table.** `protection-depths-4`, rebuilt from the same file with the surface holes the store held, so that no
+  position moves: the WBFRESH table is the same in every column, and the plugged table keeps 430,976 placed bores
+  (17,331 at a surface hole), each as it was, and loses 5,245; 9,234 have no position. The store is 20.1 MB.
+- **Across, or not.** Of the 365,017 placed bores whose W-3 gives the depth, 320,349 report a plug across it; at 22,237
+  the plugs lie above and below it and none across it, at 4,468 all above and at 1,633 all below; at 12,140 a plug with
+  a depth not given, or given out of order, could lie across it; and 4,190 give a depth below the bore's own total
+  depth.
+- **What moved with it.** One golden row: at Sandy Land in Yoakum County the clause counts 247 bores, not 249, 211 with
+  a plug across, not 212, and 13 with the plugs above and below and none across, not 14; the nearest with none across
+  is the same. The reader written apart from the builder for the clause took the bores of the store as committed
+  before, read each one's plug flag (position 91), its months plugged and its completion filings' dates (segment 03)
+  from the raw file by its own parsing, and applied the rule itself. It agrees at all eight parcels, leaving out 2
+  bores at Sandy Land and 1 at Orla, whose W-3 gives no depth, so that Orla's clause stands. The count across at Sandy
+  Land is held in the fixture as re-read; the other seven rows' words do not move.
+- **The dossier.** The plugs sentence a dossier gives its own bores reads the same table (`oil-dossier.md`), so it too
+  speaks only of bores gone by their own records.
+- **Checked.** The ETL suite gives the builder six made-up bores: one marked plugged with nothing after its W-3, one
+  with no plugged mark, one with a completion filing after its W-3, one whose only W-3 gives no date, one with a
+  filing in the month it was plugged and one with a filing years before. The first and the last two are kept, and the
+  line counts only them. On the store as built it holds the counts to the bores read and to those placed, and every
+  bore the table keeps in Martin County (4,548) to the wells store, which marks each one plugged. The made-up roots of
+  the first plugs block carry the plug flag now, and its W-3 with no date plugged takes the date it reached RRC.

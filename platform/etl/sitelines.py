@@ -4454,8 +4454,10 @@ def usable_water_bound_line(r: dict) -> str | None:
     and the letters' dates; and the bound is then tested well by well against
     them — where each cased well's protection depth on file lies against its
     shoe. Last, from the same file's plugging records (protectiondepths.py's
-    plugged table, protection-depths-3), the plugged well bores within 2 mi
-    whose latest W-3 gives the depth of usable water within the bore: how many
+    plugged table, protection-depths-4), the plugged well bores within 2 mi —
+    each one its own records say is gone: marked plugged, a date plugged on
+    file and no filing of its after that date (build_oil_production.gone_from)
+    — whose latest W-3 gives the depth of usable water within the bore: how many
     report a plug across it, how many have none across it (plugs above and
     below it, all above or all below), how many a plug with a depth not given,
     or given out of order, that could lie across it, and the nearest with none

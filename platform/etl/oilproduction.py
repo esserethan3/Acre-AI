@@ -4,6 +4,7 @@
     import oilproduction
     oilproduction.series("O-08-012345")          # the entity's months: state, the four volumes, the operator number
     oilproduction.entities_of(["32943977"])      # {entity key: its wells} for the entities those wells report on
+    oilproduction.alone_on("32943977")           # the entities whose months on file are that well bore's alone
     oilproduction.total(["32943977", ...], 12)   # the last 12 months reported, each entity counted once
 
 WHAT IT GUARDS. An oil lease reports its wells together, so a total over wells counts each entity once, and a well on a
@@ -156,9 +157,20 @@ def entity(key: str) -> dict | None:
     """The entity's record in the index, or None for a key the store does not hold: {"wells": the well bores on file
     for it (API numbers, eight digits), "cc": the county code most of them carry, the lowest on a tie ("000" with no
     well on file), "first" and "last": the first and last months of its reporting cycle, "filed" and "not_filed": how
-    many of its months are of each state}. A copy: changing it changes nothing here."""
+    many of its months are of each state, and, where every other bore on file was plugged before its first month on
+    file with production, "sole_producer" and "first_produced": the one bore left and that month}. A copy: changing it
+    changes nothing here."""
     v = _index().get(key)
     return None if v is None else {**v, "wells": list(v.get("wells") or [])}
+
+
+def alone_on(api: str) -> list[str]:
+    """The entities whose months on file are the well bore's alone (API number, eight digits): each it is the only bore
+    on file for, and each whose index names it as the sole_producer, every other bore on file for it plugged before the
+    entity's first month on file with production by their own records (build_oil_production.sole_producer)."""
+    ix, a = _index(), str(api)[-8:]
+    return [k for k in _by_api().get(a, ()) if (ix.get(k) or {}).get("wells") == [a]
+            or (ix.get(k) or {}).get("sole_producer") == a]
 
 
 def total(apis: Iterable[str], last: int | None = 12) -> dict:

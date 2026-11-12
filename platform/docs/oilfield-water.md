@@ -4187,6 +4187,14 @@ record cites by hash is on `main`.
   to 04:36 UTC. #126 merged with a merge commit, `286ad82e`, at 04:36 UTC, and the session's branch went on from it.
   The push that merged it ran the full job, run 3395 (id 43155920397), which passed every suite and the type check
   (04:36 to 05:00 UTC), its ETL suite from 04:38 to 04:50 UTC.
+- *2026-11-12, #127:* the district crawlers a person runs on the robots.txt rule, a rate its schedule ends left out of
+  the clause, the rainfall and DFC tracking builders under both rules, the Markdown exporter in the repository, and
+  #126's CI record: `5c09f797`, `5a8e8eca`, `631988a3`, `9ebbf357` and `a79de7d6`. `checks.sh` passed in full on
+  `a79de7d6`, 30 minutes, its runner-parity stage running the two sources the changes reach against their live
+  servers: rulebooks in 250 seconds and sra in 112, both passing. Its smoke job, tests run 3396 (id 43162293635),
+  passed every step from 05:34 to 05:40 UTC. #127 merged with a merge commit, `80cbffe4`, at 05:40 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3397 (id 43162990577), which passed
+  every suite and the type check (05:40 to 06:03 UTC), its ETL suite from 05:42 to 05:54 UTC.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7015,9 +7023,9 @@ bores in the same 269 county files and the same order, 149,998 of them horizonta
   basis to being the only well bore of an entity in the production store's index.
 - **Open.** 958 of the 5,263 are on a lease whose every other bore is marked plugged, its latest date plugged before
   the lease's first month on file. By the file's own dates those leases' months are that bore's alone, and neither
-  store says so yet: the rule would have to change in both at once. Among the file's segments not read are its
-  Senate Bill 126, drilling permit status and W-3C segments, its remarks, and the casing, perforations and plugs set
-  that a plugging record details.
+  store says so yet: the rule would have to change in both at once. Done on 2026-11-12, below, in both at once. Among
+  the file's segments not read are its Senate Bill 126, drilling permit status and W-3C segments, its remarks, and the
+  casing, perforations and plugs set that a plugging record details.
 - **What it does not touch.** The production store; every position, depth, casing string, perforation, formation
   top, frac design and test in the wells store; and the H-8 losses, which take only positions from it.
 
@@ -7476,3 +7484,81 @@ a loop of its own that tried every failure again, a 403 among them, up to four a
   their own or of their consultants, and ArcGIS Online), and the water levels builder reads documents on ten
   districts' own websites besides. A map service is published for programs to call, the question put to Ethan about
   the agencies' data hosts, and the two builders wait on its answer.
+
+## One bore's own, by its lease's other bores' plugging (2026-11-12)
+
+Since 2026-11-11 the wells store has counted a lease's wells from the dump's completion table and the Full Wellbore
+file's filings together (above), bores plugged decades ago among them, and a lease of several wells is the lease's,
+never split. The open item of that day named the case this left: a lease whose every other bore was plugged before its
+first month on file, whose months are by the file's own dates the one remaining bore's alone, and which neither store
+said. Both say so now, by one rule and one function, so the two stores still say the same of a bore.
+
+- **The rule** (`build_oil_production.sole_producer`). An entity with two or more well bores on file names a
+  `sole_producer` where every other bore was gone before the entity's first month on file with production
+  (`first_produced`: a month filed with any of the four volumes not zero), by its own records: its root segment marks
+  it plugged, its latest date plugged (each plugging record's date plugged, else the date its W-3 reached RRC's
+  district office) falls in an earlier month, and none of its completion filings has a later date (its W-2 or G-1
+  received, completed, drilling completed), which a re-entry would give it. A bore plugged in the entity's first
+  month, one marked plugged with no date, and one with a plugging record its root does not mark all stay in, and an
+  entity every bore of which was plugged first names none.
+- **A date of RRC's, not a filing.** Each completion segment also carries `WB-FILE-DATE`, "DATE THE COMPLETION IS
+  BUILT" in RRC's guide (`wba091`): the day RRC built the record. A first trial read it as one of the bore's filings
+  and named 1,200 entities; the rule, which does not, names 1,638.
+- **The production index.** 1,638 entities name a sole producer, beside the month, every one an oil lease: 1,300 with
+  two bores on file, 196 with three, 64 with four, 37 with five and 41 with six or more. One bore is the sole producer
+  of two. For 1,437 the first month on file with production is January 1993, where RRC's data begins; 151 began later
+  in the 1990s, 21 in the 2000s and 29 in 2010 or after. Each keeps every bore on file under `wells`, and the meta
+  counts them and gives the rule in words. `build_oil_production.py --sole-producers` marks them on the store as held,
+  from its months and the Full Wellbore file without the dump, and is refused while `revisions.json` holds a changed
+  month. It marked the store of 2026-11-10, whose `revisions.json` holds none, and nothing else in the index moved.
+  The store keeps its version, `oil-production-1`: its months do not change, and the two keys are new beside them, so
+  the stores built with it still hold to it.
+- **The wells store, `oil-wells-7`.** 1,623 well bores now read as the well's own by the rule, each with how many
+  other bores are on file for the leases it sums (`others_plugged_before_first`: one for 1,288, two for 193, three for
+  64, four for 37, five or more for 41). 1,480 read before as on a lease of several, 110 of them as the total of
+  several leases. 143 were the well's own already, on an entity or entities of their own, and now also sum the lease
+  they were alone on; 144 now sum two or more entities of their own. The total to date changes for 253 and the first
+  month for 154; 117 now carry the rough water to date at their test's ratio, made only for a well's own; 96 report
+  since on a lease of several, kept beside them as the lease's and never added in. 236,309 well bores read as
+  producing on their own before, and 237,789 now. The store is rebuilt from the same Full Wellbore file and dump: the
+  same 1,214,063 well bores in the same 269 county files.
+- **What the line says.** The `oil_wells` line says why a well is its own. API 42-317-30326 in Martin County read
+  "68,353 bbl of oil and condensate and 89,750 mcf of gas from 1993-01 (where RRC's production data begins) to
+  2026-08, the total of the 2 leases its filings name (the largest a lease of 3 wells), not split among their wells",
+  and reads "5,357 bbl of oil and condensate and 2,064 mcf of gas from 1993-01 (where RRC's production data begins) to
+  1999-10, the well's own: the 2 other well bores on file for its lease were plugged before the lease's first month on
+  file with production; since then it reports on a lease of 2 wells", the later lease's figures beside it as the
+  lease's. "On file" is meant: for most of these leases that month is where RRC's data begins, and the lease's own
+  first month may be decades earlier.
+- **Parent and child.** 55 of the 1,623 are horizontals. One, API 42-235-36241 in Irion County, now sums the lease it
+  was alone on from 2020-03 with the entity of its own it reports on since 2024-10, so it reads as first producing in
+  2020-03, and four of its offsets, each a child before and after, count it among their earlier offsets. No other
+  well's class or offsets move.
+- **The readers.** `oilproduction.alone_on(api)` gives the entities whose months on file are a bore's alone, by either
+  rule. The design read's first year (`oildesign.own_first_year`), the dossier's test of a well its own entity holds
+  alone, and its like-for-like comparison read it, and a dossier whose entity names a sole producer says whose its
+  months are and compares that bore where it is a horizontal (`oil-dossier.md`).
+- **What moved with it.** The design read, rebuilt over `oil-wells-7`, is the read it was but for the store's version
+  in its meta: the same 12,563 wells, and no figure moves. Martin County's five dossier cases, rebuilt over the new
+  stores, came out the same five, each reconciled to RRC's rows again, nothing in them moving but the date of the
+  build, and are kept as held. 23 golden rows read a changed store (`oil_wells` and `offset_design` at the eight
+  parcels, `frac_water_ahead` at seven) and none changes in words; they are re-recorded with the stores' new hashes.
+  Their entries on the freshness store move with them.
+- **Checked.** The ETL suite gives both builders one made-up dump and Full Wellbore file. A lease whose two other
+  bores were plugged before its first month, one whose W-3 gives no date plugged (the date it reached RRC stands) and
+  one whose record RRC built after its plugging, names its producer; four leases name none: one whose other bore's W-2
+  reached RRC after its plugging, one whose other bore was plugged in the lease's first month, one whose other bore's
+  root does not mark it plugged, and one every bore of which was plugged first. The suite holds the narrow pass to the
+  build and to its two refusals, and the wells store's record and line, the readers and the dossier's statement and
+  comparison to the same case. On the stores as built it holds the index's count and each sole producer's place among
+  its entity's bores, each of Martin County's 61 to the bore the index names, and their first years to the production
+  store's months. Earlier checks that named `oil-wells-6` take `oil-wells-7` too, and those that count a well's own
+  entity take the index's sole producer as one.
+- **Open.** The rule takes an entity's months whole. For 18,837 entities every bore on file but at most one is marked
+  plugged, and at least one of the others was not gone before the entity's first month on file: 69,157 bores were
+  plugged in or after that month, and 57 have a completion filing after their plugging (a re-entry, or a filing late
+  on file: the file does not say which). Their months after the last such plugging may be one bore's alone, but
+  neither store splits an entity's months by date, and they stay the entity's. 32 entities filed production after
+  every bore on file for them was plugged, and name none; the file does not say which bore made it.
+- **What it does not touch.** Every volume as RRC holds it; a lease's figures, still never split among its wells; and
+  every position, depth, casing string, perforation, formation top, frac design and test in the wells store.

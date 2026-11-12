@@ -119,15 +119,14 @@ def first_year_on_file(got: tuple[int, int] | None) -> bool:
 
 def own_first_year(api: str, first: str) -> tuple[int, int] | None:
     """(months filed, months with production) among the twelve from a well's first producing month, read from the one
-    entity the production store holds for that well bore alone whose own first producing month is that month; None
-    where there is no such entity, or more than one. The design read's builder and the dossier's comparison read a
-    first year with it. It opens the production store, which the line's own clause never does: the read lists the
-    wells its rule set aside (set_aside)."""
+    entity the production store holds for that well bore alone (oilproduction.alone_on: the only bore on file for it,
+    or the one left when every other was plugged before its first month on file with production) whose own first
+    producing month is that month; None where there is no such entity, or more than one. The design read's builder and
+    the dossier's comparison read a first year with it. It opens the production store, which the line's own clause
+    never does: the read lists the wells its rule set aside (set_aside)."""
     import oilproduction                                           # here: the line renders without the production store
     found = []
-    for key, wells in oilproduction.entities_of([api]).items():
-        if len(wells) != 1:
-            continue
+    for key in oilproduction.alone_on(api):
         got = first_year_months(oilproduction.series(key), first)
         if got is not None:
             found.append(got)

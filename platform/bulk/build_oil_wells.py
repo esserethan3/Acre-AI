@@ -32,7 +32,12 @@ left out (oil_sources.leases). A record with a first twelve months ("m12") says 
 filed and how many produced ("y12"), so a reader can say a first year as the months it is.
 A lease's wells are counted from two records together: the dump's completion table, which puts a well on the lease it
 is on now, and the Full Wellbore file's filings, which name every lease a well bore has reported on. A lease another
-bore reported on before is not one well's own, whatever the completion table says today.
+bore reported on before is not one well's own, whatever the completion table says today. A lease of several whose
+other bores were all plugged before its first month on file with production, by their own records (each marked
+plugged, its latest date plugged before that month, and no filing of its after that date, which a re-entry would
+make), is the one remaining bore's own: basis "well", with how many others there are under
+"others_plugged_before_first". It is the production index's sole_producer rule, by the same function
+(build_oil_production.sole_producer), so the two stores say the same of a bore.
 
 A well bore whose filings name more than one lease has their total, and its record says how many it sums under
 "leases": on a "well" basis they are entities of its own, and on a lease basis they are leases of several wells, N
@@ -92,6 +97,7 @@ from typing import Any, cast
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl"))
+from build_oil_production import sole_producer, wellbore_links      # noqa: E402 — the production index's own rule
 import oil_sources as src                                           # noqa: E402
 from oildesign import play_of                                       # noqa: E402 — the reader's own play rule
 from positions import keep                                          # noqa: E402
@@ -108,13 +114,15 @@ TESTS = os.path.join(ROOT, "data", "water", "well_tests.json.gz")
 BOTTOMS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
 LINKS = {"pdq": ("https://mft.rrc.texas.gov/link/1f5ddb8d-329a-4459-b7f8-177b4f5ee60d", "PDQ_DSV.zip", os.path.dirname(PDQ)),
          "daf318": ("https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b", "daf318", os.path.dirname(DAF318))}
-VERSION = "oil-wells-6"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
+VERSION = "oil-wells-7"                       # 2: the test day's oil in barrels; 3: its gas, and a gas well's water by it;
                                               # 4: a lease a well's filings name twice counted once, not once a mention;
                                               # 5: a lease's wells from the completion table and the filings together;
                                               #    every filing's dates, plugging records, permit numbers, the 14(b)(2)
                                               #    extension, H-15 reports, elevation, survey and inclination flags
                                               # 6: only months flagged filed are summed; y12, the first twelve months'
                                               #    [filed, with production], beside m12
+                                              # 7: a lease of several whose other bores were all plugged before its
+                                              #    first month on file with production is the one remaining bore's own
 MIN_WELLS = 1_000_000
 HZ_DISPLACEMENT_FT = 1500
 HZ_PERF_PAST_TD_FT = 1000
@@ -194,7 +202,10 @@ def add_filed_wells(leases: dict, links: dict) -> int:
     return more
 
 
-def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | None]:
+def _production(keys: list, api: str, leases: dict, plugs: dict | None = None) -> tuple[dict | None, str | None]:
+    """The bore's production record and field from the leases its filings name. `plugs` ({API: plugging facts},
+    build_oil_production.wellbore_links) lets a lease of several whose other bores were all plugged before its first
+    month with production count as this bore's own; without it a lease of several is the lease's."""
     prod, field = [], None
     for k in dict.fromkeys(src.norm(k) for k in keys):  # a lease its filings name twice is one lease, its months once
         L = leases.get(k)
@@ -202,17 +213,22 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
             continue
         field = field or L.get("field")
         if L.get("cum"):
-            prod.append((L, len(L.get("wells") or [])))
+            n = len(L.get("wells") or [])
+            own = n <= 1 or (plugs is not None and sole_producer(L["wells"], L.get("first"), plugs) == api)
+            prod.append((L, n, own))
     if not prod:
         return None, field
-    single = [p for p in prod if p[1] <= 1]
+    single = [p for p in prod if p[2]]
     use = single or prod
-    out = {"basis": "well" if single else f"lease of {max(n for _L, n in prod)} wells",
-           "first": min(L["first"] for L, _n in use), "last": max(L["last"] for L, _n in use)}
+    out = {"basis": "well" if single else f"lease of {max(n for _L, n, _o in prod)} wells",
+           "first": min(L["first"] for L, _n, _o in use), "last": max(L["last"] for L, _n, _o in use)}
+    gone = {a for L, n, _o in single if n > 1 for a in L["wells"] if a != api}
+    if gone:                              # its own by its lease's other bores' plugging: how many they are
+        out["others_plugged_before_first"] = len(gone)
     for k in ("cum", "m6", "m12", "m24"):
-        out[k] = [sum(v) for v in zip(*[(L.get(k) or [0, 0, 0, 0]) for L, _n in use])]
-    out["last12"] = [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n in use])]
-    out["months"] = max(L.get("months") or 0 for L, _n in use)
+        out[k] = [sum(v) for v in zip(*[(L.get(k) or [0, 0, 0, 0]) for L, _n, _o in use])]
+    out["last12"] = [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n, _o in use])]
+    out["months"] = max(L.get("months") or 0 for L, _n, _o in use)
     pk = max(use, key=lambda p: (p[0].get("peak") or [0])[0])[0].get("peak")
     if pk:
         out["peak"] = pk
@@ -225,8 +241,8 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
     # A well bore whose own lease stopped reporting and that reports since on a lease of several wells (a unitised or
     # consolidated lease, a recompletion): its own record stops where that lease's begins to carry it, and the lease it
     # reports on now is kept beside it, the lease's whole and never split, so the well reads as producing where it is.
-    later = [(L, n) for L, n in prod if (L, n) not in use and L["last"] > out["last"]]
-    if single and later:
+    later = [(L, n) for L, n, o in prod if not o and L["last"] > out["last"]] if single else []
+    if later:
         out["later_lease"] = {"wells": max(n for _L, n in later), "last": max(L["last"] for L, _n in later),
                               "last12": [sum(v) for v in zip(*[(L.get("last12") or [0, 0]) for L, _n in later])]}
         if len(later) > 1:
@@ -234,8 +250,10 @@ def _production(keys: list, api: str, leases: dict) -> tuple[dict | None, str | 
     return out, field
 
 
-def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms: dict, counts: Counter) -> dict | None:
-    """The store's record for one well bore, or None for one with no position on either RRC record."""
+def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms: dict, counts: Counter,
+           plugs: dict | None = None) -> dict | None:
+    """The store's record for one well bore, or None for one with no position on either RRC record. `plugs`: the
+    bores' plugging facts, for a lease whose other bores were plugged before its first month (see _production)."""
     api = w["api"]
     rec: dict = {"api": api}
     loc, bot = w.get("loc"), bottoms.get(api)
@@ -269,10 +287,12 @@ def record(w: dict, leases: dict, hperm: dict, frac: dict, tests: dict, bottoms:
         rec["displacement_ft"] = round(disp)
     if by and w.get("perf_top") and w.get("perf_bottom"):
         rec["lateral_ft"] = w["perf_bottom"] - w["perf_top"]
-    prod, field = _production(w.get("keys") or [], api, leases)
+    prod, field = _production(w.get("keys") or [], api, leases, plugs)
     if prod:
         rec["production"] = prod
         counts["production_" + ("well" if prod["basis"] == "well" else "lease")] += 1
+        if prod.get("others_plugged_before_first"):
+            counts["production_well_by_its_lease_s_other_bores_plugged_before_its_first_month"] += 1
         if prod.get("leases"):
             counts["production_" + ("well" if prod["basis"] == "well" else "lease") + "_of_more_than_one_lease"] += 1
     if field or (hp and hp[2]):
@@ -427,8 +447,10 @@ def build(log=print) -> dict:
         raise SystemExit(f"{FRACFOCUS}: the FracFocus download is not held")
     log("reading the production dump (two passes over its monthly rows)")
     leases, pmeta = src.leases(PDQ, log=log)
-    from build_oil_production import wellbore_links                       # noqa: PLC0415 — the production store's own join
-    counts["leases_with_a_bore_by_its_filings_alone"] = add_filed_wells(leases, wellbore_links(WELLBORE, log=log))
+    plugs: dict = {}                      # {API: plugging facts}, from the same pass as the links
+    filed = wellbore_links(WELLBORE, log=log, plugs=plugs)
+    counts["leases_with_a_bore_by_its_filings_alone"] = add_filed_wells(leases, filed)
+    del filed
     log("reading the horizontal permits, FracFocus, the well tests and the bottom spots")
     hperm = src.horizontal_permits(DAF318)
     frac = src.frac_jobs(FRACFOCUS, counts)
@@ -442,7 +464,7 @@ def build(log=print) -> dict:
     log("joining the Full Wellbore file")
     for w in src.wellbores(WELLBORE, counts):
         counts["well_bores"] += 1
-        r = record(w, leases, hperm, frac, tests, bottoms, counts)
+        r = record(w, leases, hperm, frac, tests, bottoms, counts, plugs)
         if r is None:
             continue
         cc = r["api"][:3]
@@ -455,7 +477,7 @@ def build(log=print) -> dict:
                                              "orig_compl", "field", "production", "frac")})
     for f in writers.values():
         f.close()
-    del leases, frac
+    del leases, frac, plugs
     if counts["well_bores"] < MIN_WELLS:
         raise SystemExit(f"{counts['well_bores']:,} well bores read, fewer than {MIN_WELLS:,}: not the whole file")
     log(f"  {counts['well_bores']:,} well bores, {sum(per.values()):,} placed; classifying {len(hz):,} horizontals")
@@ -486,8 +508,18 @@ def build(log=print) -> dict:
                                           "more is the lease's ('lease of N wells'), never split; a lease's wells are "
                                           "the dump's completion table's and the Full Wellbore file's filings' together, "
                                           "so a lease another bore reported on before is not one well's own; a "
+                                          "lease of several whose other bores were all plugged before its first month "
+                                          "on file with production is the one remaining bore's own ('well', see "
+                                          "others_plugged_before_first); a "
                                           "record that sums more than one lease says how many under 'leases', and N "
                                           "is then the largest lease's count",
+                      "others_plugged_before_first": "on a 'well' basis, how many other well bores are on file for "
+                                                     "the leases it sums, each plugged before the lease's first month "
+                                                     "on file with production by its own records: marked plugged, its "
+                                                     "latest "
+                                                     "date plugged before that month, and no filing of its after that "
+                                                     "date; the production index's sole_producer rule "
+                                                     "(build_oil_production.sole_producer)",
                       "water": "the latest W-10/G-10 test day's water (water_bpd, whole barrels a day), oil or a gas "
                                "well's condensate (oil_bpd, barrels a day, from the tenths the forms give) and gas "
                                "(gas_mcfd, MCF a day); an oil well's water_oil_ratio (bbl/bbl) and a gas well's "

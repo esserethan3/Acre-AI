@@ -91,12 +91,13 @@ is never filled in from a neighbour.
   for that number in RRC's words, and how many leases and gas wells that number reported on in twelve months; every
   operator number that has reported it, with the month each took over. The interest being evaluated, its size, the
   acreage and RRC's names for the lease and its operator are not known here, and the section says so.
-- **2, the wells.** The well bores on file for it, by API number, from the production store's index, which joins
-  the dump's completion table to the Full Wellbore file's filings; how many are horizontal, marked plugged or carry
-  a shut-in date; any that also reported on another entity; any that carry RRC's allocation or production sharing
-  agreement flag; for how many of them RRC's Full Wellbore file marks a directional survey as filed; and each bore's
-  dates in date order, by the rule below. The path of a bore and the unit behind a horizontal are not known here:
-  the mark says a survey is on file at RRC, and no survey is read.
+- **2, the wells.** The well bores on file for it, by API number, from the production store's index, which joins the
+  dump's completion table to the Full Wellbore file's filings; how many are horizontal, marked plugged or carry a
+  shut-in date; any that also reported on another entity; any that carry RRC's allocation or production sharing
+  agreement flag; for how many of them RRC's Full Wellbore file marks a directional survey as filed; where every other
+  bore on file was plugged before its first month on file with production, whose its months are; and each bore's dates
+  in date order, by the rule below. The path of a bore and the unit behind a horizontal are not known here: the mark
+  says a survey is on file at RRC, and no survey is read.
 - **3, the production.** The months of its cycle in three states (filed with a volume, filed with nothing, not
   filed), its sums over the filed months, its last twelve months, the twelve months to its last filed month against
   the twelve before (by the rule below), any month flagged not filed that carries a figure, any closed month a later
@@ -149,12 +150,13 @@ is never filled in from a neighbour.
 
 ## Similar wells, by rule
 
-A comparison is made only for an entity that is one horizontal well's own: the only well bore on file for it, on no
-other entity. Its like are the horizontals within the design read's 3 mi that are each the only well bore of their own
-entity, with a first year and a lateral length on file; whose first year is on file as a year; that landed in the same
-formation by the formation tops filed for each; and that first produced within 24 months of it. Five are needed. The
-figure compared is the first twelve months in barrels of oil equivalent per 1,000 ft of lateral, gas at 6 mcf to the
-barrel.
+A comparison is made only for an entity that is one horizontal well's own: the only well bore on file for it, or the
+one left when every other bore on file was plugged before its first month on file with production (the production
+index's `sole_producer`, from 2026-11-12), on no other entity. Its like are the horizontals within the design read's
+3 mi that are each their own entity's alone in the same way, with a first year and a lateral length on file; whose
+first year is on file as a year; that landed in the same formation by the formation tops filed for each; and that
+first produced within 24 months of it. Five are needed. The figure compared is the first twelve months in barrels of
+oil equivalent per 1,000 ft of lateral, gas at 6 mcf to the barrel.
 
 Texas reports oil by lease, so most horizontals share a lease and have no first year of their own. The sentence
 counts them out loud at each step, so a reader sees how few wells a like-for-like comparison rests on. Where fewer
@@ -178,10 +180,13 @@ than five wells like them. Of the 1,444, 380 are said from another count of well
 298 and fell in 51, by 1.5% at the middle and by as much as 71%, for `O-10-062027`, where 13 of the 26 wells like it
 are set aside and the median reads 23,431 BOE per 1,000 ft where 13,664.
 
-The test of "the only well bore of its own entity" is made on the production store's index for both the well and
-its like, so a lease that another bore's filings also name is not taken for one well's own. Since 2026-11-11 the
-wells store counts a lease's wells the same way, and every well it gives production of its own is the only well
-bore of an entity in that index (`oilfield-water.md`).
+The test of "the only well bore of its own entity" is made on the production store's index for both the well and its
+like, so a lease that another bore's filings also name is not taken for one well's own. Since 2026-11-11 the wells
+store counts a lease's wells the same way, and every well it gives production of its own is the only well bore of an
+entity in that index (`oilfield-water.md`). Since 2026-11-12 both take a lease whose other bores were all plugged
+before its first month on file with production as the one bore left's own, by one function, and a well the wells store
+gives production of its own is the only bore of an entity in the index or the sole producer it names. Where one of a
+well's like is such a bore, the sentence says how many of them are.
 
 ## Three open questions, by rule
 
@@ -268,6 +273,15 @@ date; 51 have a bore with a plugging record and no plugged mark; 954 have an ext
 1,714 approved, 81 denied, 3 expired; 84 with a flag); 865 have H-15 records (on 1,313 bores); and 2,958 have a
 bore whose permit number comes from the file alone (7,308 bores). The file marks a directional survey as filed for
 a bore of 3,339 entities, for every bore of 3,161 of them, and for no bore of 3,122.
+
+## A well bore's elevation
+
+Section 2 gives the elevation the wells store keeps for each of the entity's bores, the latest completion filing's
+that gives one: feet above mean sea level (`WB-ELEVATION`, "MEASUREMENT OF FEET ABOVE MEAN SEA LEVEL OF WELL" in
+RRC's guide) and the point it was measured from (`WB-ELEVATION-CODE`), by the guide's names for its values: ground
+level (`GL`), the derrick floor (`DF`), the kelly bushing (`KB`), the rotary table (`RT`) and the ground (`GR`). One
+bore is said with its point, several by their range and how many were measured from each, and a bore whose filing
+gives no point is counted apart. Martin County's five cases each say one (2026-11-12).
 
 ## The codes' meanings
 
@@ -402,7 +416,6 @@ bores report on it, and a well bore's production is never added from the well.
   does it name a denied extension, a delinquent H-15 or a plugging record with no plugged mark.
 - What a completion filing reports. The wells store keeps each filing's dates and not its kind, so a recompletion
   is not told from a first completion.
-- The elevation the wells store now keeps is not said in a dossier yet.
 - A first-seen date for a filing. The production store logs a month a later dump changed, and nothing does the same
   for a well bore's filings.
 - Power at the wells' point, the rest of it. The distance to a transmission line and to a substation is not measured

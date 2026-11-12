@@ -2749,6 +2749,8 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
 - *2026-11-12, robots.txt in the district crawlers a person runs:* the two locators and the four readers of district
   sites keep the rule, through their own sessions, whose redirects are held to it; the rules reader keeps a reading it
   cannot fetch again (the section at the end).
+- *2026-11-12, a rate the schedule itself ends:* Trinity Glen Rose GCD's rate charged through December 31, 2023 leaves
+  its clause, which says so; no other district's clause moves (the section at the end).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6316,8 +6318,7 @@ line that needs another of the parcel's fields stays silent there, which is not 
   again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
   Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The scheduled
   change check, and the crawlers a person runs for district rules, management plans, permit registers, production
-  reports and fee documents, ask each host for its robots.txt since 2026-11-12. The clause on a district's schedule
-  still lists a figure the schedule itself marks as ended: Trinity Glen Rose GCD's rate "through December 31, 2023".
+  reports and fee documents, ask each host for its robots.txt since 2026-11-12.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -7423,3 +7424,23 @@ its look. Each now keeps the rule, and no store changes here: a store moves when
 - **Not done.** The builders that read a district's own services and files at fixed addresses, for water levels, well
   registers, DFC tracking and rainfall, ask no robots.txt; nor do the scheduled builders of the agencies' hosts, whose
   robots.txt files are a question put to Ethan on 2026-11-12.
+
+## A rate the schedule itself ends is left out of the clause (2026-11-12)
+
+Trinity Glen Rose GCD's schedule, adopted November 16, 2023, prints its non-agricultural production rate twice:
+"$0.00009207/gallon produced *through December 31, 2023*" and "$0.00012276/gallon produced *Effective January 1,
+2024*". The clause dated the schedule by the later day from 2026-11-11 and still listed both figures, as if both were
+charged.
+
+- **The rule.** A rate whose own words, straight after the figure, print a day it is charged through, where that day
+  is before the latest day the schedule prints as effective, has ended by the schedule's own words. `districtfees.py`
+  leaves it out of the clause and of the export figures, and the clause says so: "A rate the schedule prints as
+  charged through December 31, 2023 is left out: by the schedule's own words it ended before the latest day the
+  schedule takes effect". An end after that day, words that name no day, or a schedule with no effective day to order
+  it against leave the rate in.
+- **What moves.** Of the 12 districts whose schedule states its rates, Trinity Glen Rose GCD's clause alone: it now
+  gives $0.00012276 a gallon on non-agricultural production, with its other figures as they were. Every other
+  district's clause, and every district's export figures, read as before, word for word. No store and no golden row
+  changes.
+- **Tests.** Three checks in a new block of the ETL suite: Trinity Glen Rose GCD's clause, the rule on made-up
+  schedules, and that no other schedule held has a rate it ends.

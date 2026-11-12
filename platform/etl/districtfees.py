@@ -30,6 +30,11 @@ WHAT THE CLAUSE SAYS, AND WHAT IT REFUSES TO SAY:
 
   A CEILING IS NOT A RATE. Figures behind "shall not exceed" are marked in the
   store and never counted here.
+
+  NOR IS A RATE THE SCHEDULE ITSELF ENDS (2026-11-12). A schedule that changes a
+  rate part-way prints the old one with the day it stops, beside the new one with
+  the day it starts. A rate whose own words end it before the latest day the
+  schedule takes effect is left out, and the clause says so.
 """
 from __future__ import annotations
 
@@ -167,6 +172,24 @@ def _when(doc: dict) -> str:
     return " with no effective date printed on it"
 
 
+# The words a schedule prints straight after a figure, where they end it: Trinity Glen Rose's "$0.00009207/gallon
+# produced *through December 31, 2023*", beside "$0.00012276/gallon produced *Effective January 1, 2024*".
+_THROUGH = re.compile(r"^\W*(?:produced|pumped|withdrawn|exported|transported|used)?\W*through\s+"
+                      r"([A-Za-z]+\.?\s+\d{1,2},\s*\d{4}|\d{1,2}/\d{1,2}/\d{4})", re.I)
+
+
+def _ended(r: dict, doc: dict) -> str | None:
+    """The day a schedule prints a rate as charged through, where that day is before the latest day the schedule
+    prints as effective: the rate has ended by the schedule's own words. None where it does not say so, or where the
+    days cannot be ordered."""
+    m = _THROUGH.match(r.get("applies_to") or "")
+    end = _day(m.group(1)) if m else None
+    if not m or end is None:
+        return None
+    eff = [d for d in (_day(x.get("date")) for x in doc.get("stated_dates") or [] if x.get("word") == "effective") if d]
+    return m.group(1) if eff and max(eff) > end else None
+
+
 def export_rates(district) -> dict | None:
     """What the published schedule charges on water taken OUT of the district — or, where none is stated on export
     alone, on production and export together, which the passage does not separate — as the schedule prints the
@@ -178,7 +201,8 @@ def export_rates(district) -> dict | None:
     if not rec or rec.get("finding") != "SCHEDULE_STATES_RATES":
         return None
     doc = (rec.get("documents") or [{}])[0]
-    rates = [r for r in (doc.get("rates") or []) if not r.get("is_a_ceiling") and not r.get("is_a_penalty")]
+    rates = [r for r in (doc.get("rates") or [])
+             if not r.get("is_a_ceiling") and not r.get("is_a_penalty") and not _ended(r, doc)]
     for basis in ("EXPORT_OR_TRANSPORT", "BOTH_APPEAR"):
         figs = sorted({r["figure"] for r in rates if r.get("basis") == basis}, key=lambda f: _sort_key(_amount(f)))
         if figs:
@@ -194,6 +218,8 @@ def clause(district) -> str:
     doc = (rec.get("documents") or [{}])[0]
     rates = [r for r in (doc.get("rates") or [])
              if not r.get("is_a_ceiling") and not r.get("is_a_penalty")]
+    ended = sorted({e for e in (_ended(r, doc) for r in rates) if e}, key=lambda e: _day(e) or (0, 0, 0))
+    rates = [r for r in rates if not _ended(r, doc)]
     if not rates:
         return ""
 
@@ -233,12 +259,16 @@ def clause(district) -> str:
 
     when = _when(doc)
     pens = [r for r in (doc.get("rates") or []) if r.get("is_a_penalty") and not r.get("is_a_ceiling")]
+    gone = ""
+    if ended:
+        gone = (f". A rate the schedule prints as charged through {' and '.join(ended)} is left out: by the schedule's "
+                "own words it ended before the latest day the schedule takes effect")
     extra = ""
     if pens:
         pf = sorted({r["figure"] for r in pens})[:3]
         extra = (f". Separately, {', '.join(pf)} is charged on water produced beyond what the permit "
                  "authorises or on a late filing — a penalty, not the price of permitted water")
-    return (f"district fee schedule{when}: " + "; ".join(parts) + extra +
+    return (f"district fee schedule{when}: " + "; ".join(parts) + gone + extra +
             " — the figures as the schedule prints them, not converted between units. "
             "A rate is not a bill: what a well owes depends on its permit, its exemption and "
             "the volume actually produced")

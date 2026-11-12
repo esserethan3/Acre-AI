@@ -38631,6 +38631,31 @@ check(all("robotsrule" in s for s in _SRC282.values()) and not any("requests.get
       "  every crawler of district sites asks through the rule, none fetches outside a session, and every session it "
       "makes has its redirects held to the rule")
 release_stores()
+# ---------------------------------------------------------------- a rate the schedule itself ends is left out of the clause (2026-11-12)
+print("\ndistrict fees: a rate a schedule prints as ended before its latest effective day is left out of the clause, which says so")
+import districtfees as _df283                                                # noqa: E402
+_TG283 = "Trinity Glen Rose Groundwater Conservation District"
+_c283 = _df283.clause(_TG283)
+check("$0.00009207" not in _c283 and "$0.00012276 per gallon on production" in _c283
+      and "A rate the schedule prints as charged through December 31, 2023 is left out" in _c283
+      and _c283.startswith("district fee schedule, effective January 1, 2024, the latest of the 2 effective dates it prints: "),
+      "Trinity Glen Rose GCD's schedule prints its non-agricultural rate through December 31, 2023 beside the one effective "
+      "January 1, 2024: the clause gives the later rate, and says the earlier is left out and why")
+# made-up documents: an end after the latest effective day, words that name no day, no effective day to order against
+_doc283 = {"stated_dates": [{"word": "effective", "date": "September 1, 2026"}],
+           "rates": [{"figure": "$1.00/1,000 gallons", "applies_to": "produced through August 31, 2027 Non-Agricultural Use"},
+                     {"figure": "$2.00/1,000 gallons", "applies_to": "produced *through 08/31/2026* Agricultural Use"},
+                     {"figure": "$3.00/1,000 gallons", "applies_to": "exported through the end of the fiscal year"}]}
+check([_df283._ended(r, _doc283) for r in _doc283["rates"]] == [None, "08/31/2026", None]
+      and _df283._ended(_doc283["rates"][1], {"stated_dates": [{"word": "adopted", "date": "September 1, 2026"}]}) is None,
+      "  a rate is ended only by a day its own words print that is before the schedule's latest effective day: an end "
+      "after it, words that name no day, or a schedule with no effective day to order it against leave the rate in")
+_all283 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))["districts"]
+_left283 = sorted(n for n, r in _all283.items() if r.get("finding") == "SCHEDULE_STATES_RATES"
+                  and any(_df283._ended(x, (r.get("documents") or [{}])[0]) for x in ((r.get("documents") or [{}])[0].get("rates") or [])))
+check(_left283 == [_TG283] and _df283.export_rates(_TG283)["figures"] == ["$0.0000030689/gallon", "$0.20/1,000 gallons"],
+      "  of the schedules held, Trinity Glen Rose GCD's is the one with a rate it ends; its export figures are as they were")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

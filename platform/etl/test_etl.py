@@ -38656,6 +38656,84 @@ _left283 = sorted(n for n, r in _all283.items() if r.get("finding") == "SCHEDULE
 check(_left283 == [_TG283] and _df283.export_rates(_TG283)["figures"] == ["$0.0000030689/gallon", "$0.20/1,000 gallons"],
       "  of the schedules held, Trinity Glen Rose GCD's is the one with a rate it ends; its export figures are as they were")
 release_stores()
+# ---------------------------------------------------------------- the district rainfall and DFC tracking builders under both rules (2026-11-12)
+print("\nrobots.txt and the network rule: the two builders that read a district's own website by fixed address keep both")
+import urllib.error as _ue284                                                # noqa: E402
+import netrule as _nr284                                                     # noqa: E402
+import build_district_rainfall as _rf284                                     # noqa: E402
+import build_dfc_district_tracking as _dt284                                 # noqa: E402
+
+
+def _http284(url, code):
+    return _ue284.HTTPError(url, code, "made up", None, None)
+
+
+_net284: list = []
+
+
+def _netget284(url, what, **_kw):
+    _net284.append(url)
+    if url == "https://ok.example/robots.txt":
+        return b"User-agent: *\nDisallow: /private/\nCrawl-delay: 2\n"
+    if url == "https://shut.example/robots.txt":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    if url == "https://none.example/robots.txt":
+        raise RuntimeError(f"{what}: 404 made up") from _http284(url, 404)
+    if url == "https://ok.example/refuses.pdf":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    return b"%PDF-1.4 a table"
+
+
+def _netdl284(url, dest, what, **_kw):
+    _net284.append(url)
+    with open(dest, "wb") as fh:
+        fh.write(b"%PDF-1.4 a tracking report")
+    return {"Last-Modified": "Tue, 10 Nov 2026 06:00:00 GMT", "Content-Length": "26", "bytes": 26}
+
+
+_was284 = (_nr284.get, _nr284.download, _rf284._RULE, _dt284._RULE, _rf284.time.sleep)
+_slept284: list = []
+try:
+    _nr284.get, _nr284.download = _netget284, _netdl284
+    _rf284._RULE = _dt284._RULE = None
+    _rf284.time.sleep = _slept284.append
+    _g284 = {}
+    for _u in ("https://ok.example/table.pdf", "https://ok.example/private/table.pdf", "https://shut.example/table.pdf",
+               "https://none.example/table.pdf", "https://ok.example/refuses.pdf"):
+        try:
+            _g284[_u] = _rf284._get(_u)
+        except RuntimeError as _e:
+            _g284[_u] = str(_e)
+    _ra284 = list(_net284)
+    _net284.clear()
+    _d1 = _dt284._get("https://ok.example/tracking.pdf")
+    try:
+        _dt284._get("https://ok.example/private/tracking.pdf")
+        _d2 = "fetched"
+    except SystemExit as _e:
+        _d2 = str(_e)
+    _da284 = list(_net284)
+finally:
+    _nr284.get, _nr284.download, _rf284._RULE, _dt284._RULE, _rf284.time.sleep = _was284
+check(_g284["https://ok.example/table.pdf"] == b"%PDF-1.4 a table" and _g284["https://none.example/table.pdf"] == b"%PDF-1.4 a table"
+      and "not fetched: the site's robots.txt disallows this page" in _g284["https://ok.example/private/table.pdf"]
+      and "not fetched: the site refused its robots.txt (HTTP 403)" in _g284["https://shut.example/table.pdf"]
+      and "(not retried)" in _g284["https://ok.example/refuses.pdf"]
+      and _ra284 == ["https://ok.example/robots.txt", "https://ok.example/table.pdf", "https://shut.example/robots.txt",
+                     "https://none.example/robots.txt", "https://none.example/table.pdf", "https://ok.example/refuses.pdf"]
+      and _slept284[:1] == [2.0],
+      "the rainfall builder asks each host's robots.txt once, before any document of it: a document the rule bars, or any "
+      "of a host that refuses the file, is not requested; no file is no rule; its Crawl-delay is kept; and a 403 on a "
+      "document is asked once, never again")
+check(_d1 == (b"%PDF-1.4 a tracking report", {"last-modified": "Tue, 10 Nov 2026 06:00:00 GMT", "content-length": "26"})
+      and "not fetched: the site's robots.txt disallows this page" in _d2
+      and _da284 == ["https://ok.example/robots.txt", "https://ok.example/tracking.pdf"],
+      "  the DFC tracking builder the same, its report's Last-Modified kept from the network rule's download")
+_src284 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
+           for m in ("build_district_rainfall", "build_dfc_district_tracking")}
+check(all("urlopen(" not in s and "netrule." in s and "robotsrule.Robots(" in s for s in _src284.values()),
+      "  and neither opens a URL outside the two rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

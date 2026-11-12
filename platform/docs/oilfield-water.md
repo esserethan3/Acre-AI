@@ -2751,6 +2751,8 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   cannot fetch again (the section at the end).
 - *2026-11-12, a rate the schedule itself ends:* Trinity Glen Rose GCD's rate charged through December 31, 2023 leaves
   its clause, which says so; no other district's clause moves (the section at the end).
+- *2026-11-12, the rainfall and DFC tracking builders:* each asks a host's robots.txt first and fetches under the
+  network rule, a 403 never tried again (the section at the end).
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -7444,3 +7446,26 @@ charged.
   changes.
 - **Tests.** Three checks in a new block of the ETL suite: Trinity Glen Rose GCD's clause, the rule on made-up
   schedules, and that no other schedule held has a rate it ends.
+
+## The rainfall and DFC tracking builders under both rules (2026-11-12)
+
+Two builders a person runs read a district's own website at fixed addresses: `build_district_rainfall.py`, the
+rainfall tables of Cow Creek GCD, Hickory UWCD No. 1, South Plains UWCD and Glasscock GCD, and
+`build_dfc_district_tracking.py`, Headwaters GCD's DFC tracking report. Each asked no robots.txt, and each fetched in
+a loop of its own that tried every failure again, a 403 among them, up to four attempts.
+
+- **Both rules.** Each host's robots.txt is asked first, once a run (`robotsrule.Robots`), and a document it does not
+  allow is not requested; a host that refuses the file is not read. The fetch itself is the network rule's:
+  `netrule.get` for a rainfall document, `netrule.download` for the tracking report, whose Last-Modified the store
+  keeps. A 403 or 407 is never tried again. A redirect is followed as urllib follows it, the rule asked of the address
+  the builder names.
+- **What it costs.** South Plains UWCD's site refused its robots.txt to the trial of 2026-11-12, so the next run of
+  the rainfall builder fetches nothing of that site: it reads the Terry County table from the copy held under
+  `data/water/raw/`, and where none is held the run stops at that table, as it stops at any table it cannot fetch. No
+  store changes here.
+- **Tests.** Three checks in a new block of the ETL suite, on made-up hosts through a stand-in for the network rule:
+  the rule's answers, the 403 asked once, and that neither builder opens a URL outside the two rules.
+- **Still not asked.** The water levels and well registers builders read districts' map services (ArcGIS servers of
+  their own or of their consultants, and ArcGIS Online), and the water levels builder reads documents on ten
+  districts' own websites besides. A map service is published for programs to call, the question put to Ethan about
+  the agencies' data hosts, and the two builders wait on its answer.

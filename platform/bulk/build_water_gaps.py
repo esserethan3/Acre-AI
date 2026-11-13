@@ -269,7 +269,11 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
         prior_paths = {e["path"] for e in prior.get("water_data_outside_data_water") or []}
         carried_paths = [k for k in estate_absent if "data/" + k in prior_paths]
         estate_absent = [k for k in estate_absent if k not in carried_paths]
-        carried_from_built = (prior.get("meta") or {}).get("built")
+        # A prior that was itself carried wrote its absent rows as a full build would, so it may be carried again;
+        # the date that goes forward is the full build it carried from, not its own, which was no full build
+        # (2026-11-13: the inventory of 11-12, carried from 11-10's, would otherwise have named itself).
+        pm = prior.get("meta") or {}
+        carried_from_built = (pm.get("carried_from_a_full_build") or {}).get("inventory_built") or pm.get("built")
     for k, d in estate.items():
         if d.get("state") not in STATES:
             raise SystemExit(f"{k}: state {d.get('state')!r} is not one of {STATES}")

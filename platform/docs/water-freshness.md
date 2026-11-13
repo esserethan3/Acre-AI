@@ -60,7 +60,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 11 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 52 | 60 |
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 44 | 90 |
-| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-11 | 2 | 180 |
+| `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-13 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 57 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 57 | 180 |
 | `district_water_quality.json` | FRESH | a two-year sampling round (Panhandle; the 2025–2026 round was in progress at the first pull, 35 wells not yet sampled); a table in each annual report (Evergreen; the 2025 report prints its study as figures) | observed | — | 2026-09-22 | 52 | 180 |
@@ -92,7 +92,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 57 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 58 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 57 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-11-12 | 1 | 180 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-11-13 | 0 | 180 |
 | `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-06 | 7 | 7 |
 | `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-06 | 7 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 13 | 180 |
@@ -222,7 +222,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_water_proppant.json` | ONE_OFF | — | source states | 2026-01-09 | 2026-11-09 | 4 | — |
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 58 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-12 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-13 | 0 | — |
 | `district_fee_requests.json` | DERIVED | — | not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing | — | — | — | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-12 | 1 | — |
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 4 | — |

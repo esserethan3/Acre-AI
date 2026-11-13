@@ -40297,6 +40297,124 @@ check(_m306.get("version") == "protection-depths-8" and len(_hc306.get("api", []
       f"{_k306s.get('h15_bases_deeper_than_any_letter', 0):,} deeper left out")
 del _hc306, _hrec306, _b306, _h306t, _js306
 release_stores()
+# ---------------------------------------------------------------- inactive bores near a parcel, by their H-15 status (2026-11-13)
+print("\noil wells: the bores within 2 mi not plugged that carry H-15 reports, by the status of each one's most current")
+import oilwells as _owl308                                                   # noqa: E402
+import oildossier as _odo308                                                 # noqa: E402
+
+
+def _w308(n, status=None, since=None, reports=1, plugged=False):
+    """A well bore as the wells store keeps it, with its H-15 reports: how many and the most current's status and date."""
+    cur = {k: v for k, v in (("status", status), ("status_date", since)) if v}
+    w = {"api": f"999{n:05d}", "lat": 31.8, "lon": -103.9}
+    if reports:
+        w["h15"] = {"reports": reports, **({"current": cur} if cur else {})}
+    if plugged:
+        w["plugged"] = True
+    return w
+
+
+# A plugged bore whose most current H-15 is compliant (left out); approved; delinquent since 2019-06-04 (the nearest
+# delinquent); delinquent since 2020-01-01; reports with no status on the most current; no H-15 at all; a UIC
+# violation; approved again.
+_n308 = [(200.0, _w308(301, "C", "2021-08-16", 2, plugged=True)), (400.0, _w308(302, "A", "2018-03-01")),
+         (600.0, _w308(303, "D", "2019-06-04", 3)), (800.0, _w308(304, "D", "2020-01-01")),
+         (900.0, _w308(305, None, None, 2)), (1000.0, _w308(306, reports=0)), (1200.0, _w308(307, "U", "2017-05-05")),
+         (1500.0, _w308(308, "A", "2022-02-02"))]
+_p308 = _owl308.h15_phrase(_n308) or ""
+check(_p308 == ("6 of the well bores not plugged carry H-15 reports, whose status RRC's guide gives as that of \"the 25+ "
+                "year old inactive wellbore relative to H-15 test requirements\"; by each one's most current report: 2 "
+                "\"H15 filed was APPROVED\", 2 \"H15 is DELINQUENT\", 1 \"UIC H5 Violation\", 1 with no status on it; the "
+                "nearest delinquent is API 42-999-00303 at 0.4 mi, the status assigned 2019-06-04"),
+      "  the bores not plugged that carry H-15 reports, by the status each one's most current gives in the guide's words, "
+      "most often first and a tie in the guide's order, a report with no status apart, and the nearest delinquent")
+_s308 = _owl308.h15_phrase([(300.0, _w308(309, "P", "2025-01-01"))]) or ""
+check(_s308.startswith("1 of the well bores not plugged carries H-15 reports")
+      and _s308.endswith("by each one's most current report: 1 \"H15 APPROVAL is PENDING\"") and "delinquent is" not in _s308
+      and _owl308.h15_phrase([_n308[0], _n308[5]]) is None and _owl308.h15_phrase([]) is None,
+      "  one bore is said as one with no delinquent named where none is; silent where every bore is plugged or carries "
+      "no H-15")
+check(_odo308.H15_STATUS is _owl308.H15_STATUS and _odo308.H15_TEST is _owl308.H15_TEST
+      and set(_owl308.H15_STATUS) == set("ACDNPWUEX") and _owl308.H15_STATUS["D"] == "H15 is DELINQUENT",
+      "  the dossier says the statuses in the same words, kept in one place")
+# On the store as built: Orla's line gives the part after its counts, from the bores the ring holds.
+_near308 = _owl308.within(31.82, -103.93)
+_cl308 = _owl308.clause(31.82, -103.93) or ""
+_h308 = _owl308.h15_phrase(_near308) or ""
+_open308 = [w for _d, w in _near308 if not w.get("plugged") and (w.get("h15") or {}).get("reports")]
+check(bool(_h308) and _cl308.split(" — ")[1] == _h308 and _h308.startswith(f"{len(_open308):,} of the well bores not plugged")
+      and len(_open308) < len(_near308),
+      f"  at Orla the line says it after the counts: {len(_open308)} of the {len(_near308)} bores within 2 mi are not "
+      f"plugged and carry H-15 reports")
+del _near308, _open308
+release_stores()
+# ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
+print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
+import tempfile as _tf311                                                     # noqa: E402
+import build_water_gaps as _bwg311                                            # noqa: E402
+_gj311 = json.load(open(os.path.join(_REPO, "data", "water", "gaps.json"), encoding="utf-8"))
+_d311 = _tf311.mkdtemp()
+_m0_311 = {k: v for k, v in _gj311["meta"].items() if k != "carried_from_a_full_build"}
+# A full build of 2026-11-10, and an inventory of 2026-11-12 carried from it, each as the committed file holds its rows.
+_full311, _carried311 = os.path.join(_d311, "full.json"), os.path.join(_d311, "carried.json")
+with open(_full311, "w", encoding="utf-8") as _fh:
+    json.dump(dict(_gj311, meta=dict(_m0_311, built="2026-11-10")), _fh)
+with open(_carried311, "w", encoding="utf-8") as _fh:
+    json.dump(dict(_gj311, meta=dict(_m0_311, built="2026-11-12", carried_from_a_full_build={
+        "inventory_built": "2026-11-10", "stores": [], "overlays": ["districts", "protected_areas", "zoning"],
+        "how": "a made-up carry"})), _fh)
+_a311 = _bwg311.build(os.path.join(_d311, "a.md"), os.path.join(_d311, "a.json"), carry_from=_carried311)
+_b311 = _bwg311.build(os.path.join(_d311, "b.md"), os.path.join(_d311, "b.json"), carry_from=_full311)
+_amd311 = open(os.path.join(_d311, "a.md"), encoding="utf-8").read()
+check(_a311["carried_from_a_full_build"]["inventory_built"] == "2026-11-10"
+      and _b311["carried_from_a_full_build"]["inventory_built"] == "2026-11-10"
+      and json.load(open(os.path.join(_d311, "a.json"), encoding="utf-8"))["meta"]["carried_from_a_full_build"][
+          "inventory_built"] == "2026-11-10"
+      and ("(the last full build: 2026-11-10)" in _amd311 if _a311["carried_from_a_full_build"]["stores"]
+           + _a311["carried_from_a_full_build"]["overlays"] else True),
+      "  carried from an inventory itself carried from the full build of 2026-11-10, the inventory names that build, as "
+      "it does carried from the full build itself, and never the carried inventory's own date")
+del _gj311
+release_stores()
+# ---------------------------------------------------------------- Permian Basin UWCD's rules on oilfield water (2026-11-13)
+print("\nPermian Basin UWCD's own rules on oilfield water, read by hand once Martin County work resumed")
+import districtoilfield as _dof310                                            # noqa: E402
+import sitelines as _slg310                                                   # noqa: E402
+_b310 = _dof310.blocks().get("Permian Basin Underground Water Conservation District") or {}
+_v310 = {q: str((_b310.get(q) or {}).get("value")) for q in _dof310.VALUES}
+check(_v310 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "SILENT", "export_permit_required": "NO",
+                "term_or_temporary_permit": "none, beyond an exemption of up to 180 days for a well supplying a rig that "
+                                            "drills a groundwater production well the District permitted"}
+      and _b310["rig_supply_exempt"]["rule"].startswith("Rule 3B(a)(2)") and _b310["export_permit_required"]["rule"] == "Rule 3B(g)"
+      and _b310.get("source_sha256") == "8ee0d57517f8876dae8501dc263f3950120b0d5ec2214a081d529648d83581a1"
+      and _b310.get("source_url") == "https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf"
+      and str(_b310.get("read_on")) == "2026-11-13" and "amended November 19, 2024" in _b310.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's conditions, registration required, export by no permit of the "
+      "district's own, frac water, production water and metering silent, read from the 2025 rules by their hash")
+_raw310 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "permian-basin-underground-water-conservation-district--183182b5.txt")
+_q310 = [a["quote"] for a in _b310.values() if isinstance(a, dict) and a.get("quote")]
+_t310 = " ".join(open(_raw310, encoding="utf-8").read().split()) if os.path.exists(_raw310) else None
+check(len(_q310) == 4 and (_t310 is None or all(" ".join(q.split()) in _t310 for q in _q310)),
+      f"  each of its four quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t310 else 'the text is not on this machine'})")
+_c310 = _dof310.clause("Permian Basin UWCD")
+check(_c310.startswith("Permian Basin Underground Water Conservation District's own rules on oilfield water (Rules of "
+                       "The Permian Basin Underground Water Conservation District")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 3B(a)(2); Rule 3B(c)(2); Rule 3B(h))" in _c310
+      and "moving the water out of the district needs no permit (Rule 3B(g))" in _c310
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, metering or reporting "
+          "for such a well" in _c310 and _c310.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule and calls the "
+      "silences silent")
+_st310 = _slg310.LINES["oilfield_supply_wells"]({"location.lat": 32.13, "location.lon": -101.79, "parcel.county": "Martin",
+                                                "parcel.gcd": "Permian Basin UWCD"}) or ""
+check("; Permian Basin Underground Water Conservation District's own rules on oilfield water (" in _st310
+      and _st310.index("own rules on oilfield water") < _st310.index("(TWDB Submitted Drillers' Reports"),
+      "  at Stanton the oilfield supply wells line now closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

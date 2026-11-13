@@ -130,11 +130,8 @@ FILING_DATES = ("form received by RRC's district office ({})", "completed ({})",
 # Wellbore file (oil-dossier.md quotes each as the guide prints it; an H-15 status is kept here as printed).
 PLUG_TYPE = {"O": "oil", "G": "gas", "D": "dry hole", "S": "service"}
 EXT_STATUS = {"A": "approved", "C": "cancelled", "D": "denied", "E": "expired"}
-H15_STATUS = {"A": "H15 filed was APPROVED", "C": "Wellbore status has changed and bore is now COMPLIANT",
-              "D": "H15 is DELINQUENT", "N": "H15 was filed but not APPROVED", "P": "H15 APPROVAL is PENDING",
-              "W": "A W3A plugging extension was filed for the wellbore", "U": "UIC H5 Violation",
-              "E": "H15 no test proj ext", "X": "Denied W1X application due to invalid H5 Test."}
-H15_TEST = {"F": "fluid level test", "M": "mechanical integrity test"}
+H15_STATUS = oilwells.H15_STATUS            # WB-H15-STATUS in the guide's words, kept in oilwells since 2026-11-13
+H15_TEST = oilwells.H15_TEST
 # The point a well bore's elevation was measured from (WB-ELEVATION-CODE), by the guide's names for its values
 # (WB-GROUND-LEVEL, WB-DERRICK-FLOOR, WB-KELLY-BUSHING, WB-ROTARY-TABLE, WB-GROUND).
 ELEV_FROM = {"GL": "ground level", "DF": "the derrick floor", "KB": "the kelly bushing", "RT": "the rotary table",

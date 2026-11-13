@@ -4201,8 +4201,11 @@ def oil_wells_line(r: dict) -> str | None:
     """The oil and gas well bores within 2 mi of the centroid, well by well
     (oilwells.py over data/oil/wells/, read at render time from location.lat,
     location.lon): how many, how many horizontal, on a lease or gas well
-    reporting production in the last twelve months reported, and plugged; the
-    formations their filings top most often, at the median depth; the parent
+    reporting production in the last twelve months reported, and plugged; of
+    those not plugged, how many carry RRC's H-15 reports (its test filing for
+    an inactive well bore 25 years old or more) and the status each one's most
+    current report gives, in the guide's words, with the nearest delinquent;
+    the formations their filings top most often, at the median depth; the parent
     and child classes of the horizontals; and the nearest well bore with a
     completion on file and the nearest horizontal, each with its API number,
     distance, total depth, play, completion, production (the well's own where

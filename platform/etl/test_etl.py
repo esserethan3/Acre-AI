@@ -40376,6 +40376,45 @@ check(_a311["carried_from_a_full_build"]["inventory_built"] == "2026-11-10"
       "it does carried from the full build itself, and never the carried inventory's own date")
 del _gj311
 release_stores()
+# ---------------------------------------------------------------- Permian Basin UWCD's rules on oilfield water (2026-11-13)
+print("\nPermian Basin UWCD's own rules on oilfield water, read by hand once Martin County work resumed")
+import districtoilfield as _dof310                                            # noqa: E402
+import sitelines as _slg310                                                   # noqa: E402
+_b310 = _dof310.blocks().get("Permian Basin Underground Water Conservation District") or {}
+_v310 = {q: str((_b310.get(q) or {}).get("value")) for q in _dof310.VALUES}
+check(_v310 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "SILENT", "export_permit_required": "NO",
+                "term_or_temporary_permit": "none, beyond an exemption of up to 180 days for a well supplying a rig that "
+                                            "drills a groundwater production well the District permitted"}
+      and _b310["rig_supply_exempt"]["rule"].startswith("Rule 3B(a)(2)") and _b310["export_permit_required"]["rule"] == "Rule 3B(g)"
+      and _b310.get("source_sha256") == "8ee0d57517f8876dae8501dc263f3950120b0d5ec2214a081d529648d83581a1"
+      and _b310.get("source_url") == "https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf"
+      and str(_b310.get("read_on")) == "2026-11-13" and "amended November 19, 2024" in _b310.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's conditions, registration required, export by no permit of the "
+      "district's own, frac water, production water and metering silent, read from the 2025 rules by their hash")
+_raw310 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "permian-basin-underground-water-conservation-district--183182b5.txt")
+_q310 = [a["quote"] for a in _b310.values() if isinstance(a, dict) and a.get("quote")]
+_t310 = " ".join(open(_raw310, encoding="utf-8").read().split()) if os.path.exists(_raw310) else None
+check(len(_q310) == 4 and (_t310 is None or all(" ".join(q.split()) in _t310 for q in _q310)),
+      f"  each of its four quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t310 else 'the text is not on this machine'})")
+_c310 = _dof310.clause("Permian Basin UWCD")
+check(_c310.startswith("Permian Basin Underground Water Conservation District's own rules on oilfield water (Rules of "
+                       "The Permian Basin Underground Water Conservation District")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 3B(a)(2); Rule 3B(c)(2); Rule 3B(h))" in _c310
+      and "moving the water out of the district needs no permit (Rule 3B(g))" in _c310
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, metering or reporting "
+          "for such a well" in _c310 and _c310.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule and calls the "
+      "silences silent")
+_st310 = _slg310.LINES["oilfield_supply_wells"]({"location.lat": 32.13, "location.lon": -101.79, "parcel.county": "Martin",
+                                                "parcel.gcd": "Permian Basin UWCD"}) or ""
+check("; Permian Basin Underground Water Conservation District's own rules on oilfield water (" in _st310
+      and _st310.index("own rules on oilfield water") < _st310.index("(TWDB Submitted Drillers' Reports"),
+      "  at Stanton the oilfield supply wells line now closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

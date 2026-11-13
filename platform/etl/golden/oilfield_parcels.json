@@ -58,7 +58,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Loving.json.gz": "804a2a6bbd2af65c",
@@ -698,7 +698,7 @@
     "oilfield_supply_wells": {
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Ector.json.gz": "12bdc42bde6cb98c",
@@ -1302,7 +1302,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Pecos.json.gz": "9a3cef596c19ca58"
@@ -1835,7 +1835,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/McMullen.json.gz": "0737aacba790cf1b"
@@ -2359,7 +2359,7 @@
    },
    "stands_for": "Martin County at Stanton, between the Gardendale and Stanton Seismic Response Areas, under Permian Basin UWCD (its rules not yet read: Martin County work stays paused beyond this test)",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 233 driller's reports filed for oilfield water within 5 mi of the centroid in Martin County (rig supply 216, fracking supply 17; 10 within 1 mi, 65 within 2 mi; nearest 0.6 mi, rig supply, completed 2011-03-10), completed 2007–2026, most in 2017 (47), 169 in the ten years to 2026; median borehole 175 ft; 26 carry a plugging report; the SDR technical tables (read 2026-11-01) hold 233 of them: a depth to water recorded while drilling on 128 (median 120 ft — taken as each well was made, not today's level); 72 yield figures (51 estimated, 11 pumping tests, 7 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over the figures stated as one number, 6 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Martin County holds 2,901 such reports in all (rig supply 2,360, fracking supply 541) (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-11-02) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 233 driller's reports filed for oilfield water within 5 mi of the centroid in Martin County (rig supply 216, fracking supply 17; 10 within 1 mi, 65 within 2 mi; nearest 0.6 mi, rig supply, completed 2011-03-10), completed 2007–2026, most in 2017 (47), 169 in the ten years to 2026; median borehole 175 ft; 26 carry a plugging report; the SDR technical tables (read 2026-11-01) hold 233 of them: a depth to water recorded while drilling on 128 (median 120 ft — taken as each well was made, not today's level); 72 yield figures (51 estimated, 11 pumping tests, 7 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over the figures stated as one number, 6 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Martin County holds 2,901 such reports in all (rig supply 2,360, fracking supply 541); Permian Basin Underground Water Conservation District's own rules on oilfield water (Rules of The Permian Basin Underground Water Conservation District, enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025, read by hand 2026-11-13): a well supplying a drilling rig is exempt on conditions (Rule 3B(a)(2); Rule 3B(c)(2); Rule 3B(h)) — on the statute's terms, the exemption cancelled once the well no longer supplies the rig alone (3B(c)(2)), and the well registered and cased to the district's rules (3B(h)); an exempt or oilfield well must be registered (Rule 3A(a); Rule 3B(h)(1); Rule 5(B)) — an exempt well is registered, and no well produces water until it is registered or permitted, its registration approved before it is drilled (5(B)); moving the water out of the district needs no permit (Rule 3B(g)) — no permit of its own: exempt water moved out of the district pays any applicable production and export fees under the Water Code, and the rules set no export permit or fee schedule of their own; short-term permits: none, beyond an exemption of up to 180 days for a well supplying a rig that drills a groundwater production well the District permitted (Rule 3B(a)(4)); silent on water for hydraulic fracturing, water used in producing an oil or gas well, metering or reporting for such a well — the rules say nothing either way, which is not an exemption; the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-11-02) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, Martin County (2,901 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 14,381 acre-ft of groundwater in 2024 (Ogallala 14,380 acre-ft, Edwards-Trinity-Plateau 1 acre-ft), against 3,317 acre-ft in 2014; the peak was 19,988 acre-ft in 2019; the water use survey puts mining's 2024 use at 61,303 acre-ft, 71% of the county's water use that year: 22% groundwater, 0% surface water, 78% reuse (48,088 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Martin) projects demand of 16,590 acre-ft/yr in 2030 and 5,530 acre-ft/yr in 2080, with an identified need of 144 acre-ft and 259 acre-ft; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Ogallala and Edwards-Trinity (High Plains) 48,293 acre-ft/yr from 2030, changing by decade (TWDB historical groundwater pumpage, built 2026-11-09; water use survey county report with reuse, built 2026-11-09; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Martin County (the county holds 9); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-11-02; EPA ICIS-NPDES SIC table read 2026-11-01, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
     "brackish_band": null,
@@ -2399,7 +2399,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Glasscock.json.gz": "b82b33bb2aebb9cb",
@@ -2551,6 +2551,26 @@
      {
       "text": "the SDR technical tables (read 2026-11-01) hold 233 of them: a depth to water recorded while drilling on 128 (median 120 ft — taken as each well was made, not today's level); 72 yield figures (51 estimated, 11 pumping tests, 7 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over the figures stated as one number, 6 given as a band",
       "source": "TWDB's SDRDownload.zip, read again 2026-10-30 after the tables were rebuilt from it (152,195,241 bytes, sha256 ce363b1735e03095…, its tables exported 2026-10-29): WellLevels.txt and WellTest.txt streamed by the reader written apart from build_sdr_tech.py (WellData, which carries names, never opened), joined by tracking number to the Rig Supply and Fracking Supply reports within 5 mi on TWDB's Public/WellReports (queried 2026-10-30, distances measured here); the latest depth to water per report, and the tests that state a yield: 127 reports with a depth to water, median 120 ft; 73 yield figures (51 estimated, 11 pumping, 8 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over those stated as one number, 7 given as a band. The rebuilt tables hold all 233 reports, 731158 (completed 2026-05-14, a depth to water of 60 ft and no test) among them, and every figure in the row; the row's 72 figures and 6 bands leave out one, report 268609's bailed yield written \"80-40\" (completed 2011-10-11), which build_sdr_tech.py refuses because a band must run low to high, where this reader took it as a band. Round 3 named that test newer than the tables of 2026-09-16; it is not, the builder refused it then too Re-read 2026-11-01 (round 7, step 62), every distance along the GRS80 ellipsoid, by platform/qa/sdr_check.py on the same zip, the reports within 5 mi queried 2026-11-01: 233 reports, 128 with a depth to water (median 120 ft); 73 yield figures and 7 bands with report 268609's \"80-40\", so 72 and 6 without it, as the row counts them Re-read 2026-11-01 (the first refresh batch), by platform/qa/sdr_check.py on TWDB's SDRDownload.zip as it served that day (152,226,938 bytes, sha256 7ffc9cd5e2dfaeeb…, Last-Modified 2026-10-31, the zip the sdr refresh rebuilt the tables from), its reports read live on Public/WellReports: the same figures; the reader's 73 yield figures (8 bailed) and 7 bands against the row's 72 (7 bailed) and 6 are still round 4's 80-40 test (platform/qa/stanton_tests.py)"
+     },
+     {
+      "text": "a well supplying a drilling rig is exempt on conditions (Rule 3B(a)(2)",
+      "source": "Rules of The Permian Basin Underground Water Conservation District (enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf, 454,399 bytes, sha256 8ee0d57517f8876d…, the copy fetch_district_rules.py keeps under data/water/raw/district_rules/), read by hand 2026-11-13 from its text (35 pages, 100,944 characters): Rule 3B(a)(2) (PDF page 6) exempts from the permit \"drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig\"; Rule 3B(c)(2) (page 7) lets the District cancel it once the withdrawals \"are no longer used solely to supply water for a rig\"; Rule 3B(h) has an exempt well registered and cased to the District's rules"
+     },
+     {
+      "text": "an exempt or oilfield well must be registered (Rule 3A(a)",
+      "source": "Rules of The Permian Basin Underground Water Conservation District (enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf, 454,399 bytes, sha256 8ee0d57517f8876d…, the copy fetch_district_rules.py keeps under data/water/raw/district_rules/), read by hand 2026-11-13 from its text (35 pages, 100,944 characters): Rule 3A(a) (page 5): \"No person shall hereafter drill, operate, equip, complete, or alter the size of a well or well pump without having first applied to the Board, and had issued a permit (non-exempt wells) or approved registration (exempt wells) to do so.\"; Rule 3B(h)(1): an exempt well shall \"be registered in accordance with rules promulgated by the District\"; Rule 5(B) (page 10): no water is produced from any well, exempt or nonexempt, \"unless or until the well has been registered or permitted\""
+     },
+     {
+      "text": "moving the water out of the district needs no permit (Rule 3B(g))",
+      "source": "Rules of The Permian Basin Underground Water Conservation District (enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf, 454,399 bytes, sha256 8ee0d57517f8876d…, the copy fetch_district_rules.py keeps under data/water/raw/district_rules/), read by hand 2026-11-13 from its text (35 pages, 100,944 characters): Rule 3B(g) (page 7): \"Groundwater withdrawn under an exemption provided in accordance with this section and subsequently transported outside the boundaries of the district is subject to any applicable production and export fees under Sections 36.122 and 36.205.\" A search of the whole text finds 'transport' there alone, and 'export' there and once more on an ASR project's recovered water: no export permit and no fee schedule of the District's own"
+     },
+     {
+      "text": "short-term permits: none, beyond an exemption of up to 180 days",
+      "source": "Rules of The Permian Basin Underground Water Conservation District (enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf, 454,399 bytes, sha256 8ee0d57517f8876d…, the copy fetch_district_rules.py keeps under data/water/raw/district_rules/), read by hand 2026-11-13 from its text (35 pages, 100,944 characters): Rule 3B(a)(4) (page 6) exempts \"drilling a water well for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District\", for no more than 180 days unless extended until that well is complete; the text's only other temporary measure is the Board President's temporary order in an enforcement emergency, which is no permit"
+     },
+     {
+      "text": "silent on water for hydraulic fracturing, water used in producing an oil or gas well, metering or reporting for such a well",
+      "source": "Rules of The Permian Basin Underground Water Conservation District (enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf, 454,399 bytes, sha256 8ee0d57517f8876d…, the copy fetch_district_rules.py keeps under data/water/raw/district_rules/), read by hand 2026-11-13 from its text (35 pages, 100,944 characters): a search of the whole text finds no 'frac', 'hydraulic' or 'meter'; 'oil or gas well' appears only in Rule 3B(a)(2) and 3B(c)(2), on the rig-supply well; the reporting rules are Rule 5(A)'s driller's records within 60 days of a well's completion and Rule 3B(d)'s monthly reports by the holder of a Chapter 134 permit, which is surface coal mining's"
      }
     ],
     "disposal_wells": [
@@ -2914,6 +2934,9 @@
     ],
     "swd_screen": [
      "Martin County, RRC District 8"
+    ],
+    "oilfield_supply_wells": [
+     "Permian Basin Underground Water Conservation District's own rules on oilfield water"
     ]
    },
    "silent": [
@@ -3286,7 +3309,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech/Yoakum.json.gz": "9b344885af464ff6"
     },
@@ -3886,7 +3909,7 @@
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "dea44fe38bde472f",
      "data/water/district_fees.json": "357df88ccf0ee036",
-     "data/water/district_rules.yaml": "201ba0884e59dc15",
+     "data/water/district_rules.yaml": "169419e762c7b0e3",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
      "data/water/sdr_tech/Reagan.json.gz": "2e867be350698b11",

@@ -2123,6 +2123,37 @@ districts:
     source_url: "https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf"
     as_of: "2025-01-01"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of The Permian Basin Underground Water Conservation District, enacted February 8, 1993, amended November 19, 2024, effective January 1, 2025
+      source_url: https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf
+      source_sha256: 8ee0d57517f8876dae8501dc263f3950120b0d5ec2214a081d529648d83581a1
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3B(a)(2); Rule 3B(c)(2); Rule 3B(h)
+        quote: drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, the exemption cancelled once the well no longer supplies the rig alone (3B(c)(2)), and the well registered and cased to the district's rules (3B(h))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3A(a); Rule 3B(h)(1); Rule 5(B)
+        quote: No person shall hereafter drill, operate, equip, complete, or alter the size of a well or well pump without having first applied to the Board, and had issued a permit (non-exempt wells) or approved registration (exempt wells) to do so.
+        note: an exempt well is registered, and no well produces water until it is registered or permitted, its registration approved before it is drilled (5(B))
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: 'NO'
+        rule: Rule 3B(g)
+        quote: Groundwater withdrawn under an exemption provided in accordance with this section and subsequently transported outside the boundaries of the district is subject to any applicable production and export fees under Sections 36.122 and 36.205.
+        note: 'no permit of its own: exempt water moved out of the district pays any applicable production and export fees under the Water Code, and the rules set no export permit or fee schedule of their own'
+      term_or_temporary_permit:
+        value: none, beyond an exemption of up to 180 days for a well supplying a rig that drills a groundwater production well the District permitted
+        rule: Rule 3B(a)(4)
+        quote: drilling a water well for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District except that this exemption may not exceed 180 (one hundred eighty) calendar days but may be extended until the groundwater production well is complete.
   "Lower Trinity Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules adopted 23 January 2026 were read end to end and set no production limit — no per-acre figure, no absolute figure, no formula, no management zones and no aquifer allocation. Rule 5 is the issuance rule and is procedural: an application states 'the nature and purpose of the proposed use and the amount of water to be used for each purpose each calendar year', and the Board or General Manager acts on it. The permitted volume is whatever the permit says"

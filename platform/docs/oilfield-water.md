@@ -4418,6 +4418,16 @@ record cites by hash is on `main`.
   1.6 minutes against 1.1, and the rest ran faster or level on this runner: the ETL suite, which gained one block, 11.9
   against 12.3, the portal suite 2.0 against 2.4, the presentation suite 0.9 as before, the tenancy suite 38 seconds
   against 42 and the type check 1.4 minutes against 1.6.
+- *2026-11-13, #145:* Victoria County GCD's rules on oilfield water, production water read again across the blocks,
+  Northern Trinity GCD's rules on oilfield water, and #144's CI record: `6ea2b424`, `96a1f9fa`, `cf1163c7` and
+  `5f649e49`. `checks.sh` passed in full on `5f649e49`, 20 minutes (21:46 to 22:07 UTC); its runner-parity stage found
+  no refresh builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run
+  3432 (id 43516710276), passed every step from 22:08 to 22:13 UTC. #145 merged with a merge commit, `e1b22560`, at
+  22:13 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3433 (id
+  43517497897), from 22:13 to 22:33 UTC: every suite and the type check passed, in 19.4 minutes against 21.7 in run
+  3431. Every step ran faster on this runner: the checkout 1.1 minutes against 1.6, the ETL suite, which gained three
+  blocks, 10.7 against 11.9, the portal suite 1.6 against 2.0, the presentation suite 0.7 against 0.9, the tenancy
+  suite 35 seconds against 38 and the type check 1.1 minutes against 1.4.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

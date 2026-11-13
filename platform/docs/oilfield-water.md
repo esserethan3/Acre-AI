@@ -4408,6 +4408,16 @@ record cites by hash is on `main`.
   3424's did at 24.9: the ETL suite, which gained six blocks, 12.3 against 10.8, the portal suite 2.4 against 2.0, the
   presentation suite 0.9 against 0.8, the tenancy suite 42 seconds against 38 and the type check 1.6 minutes against
   1.3.
+- *2026-11-13, #144:* the reclaimed-water record as sent, Texana GCD's rules on oilfield water, Brazos Valley GCD's site
+  the day after its export-fee hearing, and #142's CI record: `92ec3ec0`, `175311e6`, `23b66caf` and `a297ee95`.
+  `checks.sh` passed in full on `a297ee95`, 27 minutes (20:25 to 20:53 UTC); its runner-parity stage ran the one refresh
+  source the changes reach, earthquakes, as the runner would, and it passed. Its smoke job, tests run 3430 (id
+  43505746421), passed every step from 20:53 to 21:00 UTC. #144 merged with a merge commit, `10c1d31a`, at 21:00 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3431 (id 43506756678), from
+  21:00 to 21:22 UTC: every suite and the type check passed, in 21.7 minutes against 24.8 in run 3429. The checkout took
+  1.6 minutes against 1.1, and the rest ran faster or level on this runner: the ETL suite, which gained one block, 11.9
+  against 12.3, the portal suite 2.0 against 2.4, the presentation suite 0.9 as before, the tenancy suite 38 seconds
+  against 42 and the type check 1.4 minutes against 1.6.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

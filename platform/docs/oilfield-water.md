@@ -4315,6 +4315,14 @@ record cites by hash is on `main`.
   04:06 to 04:26 UTC: every suite and the type check passed, in 19.5 minutes, 2.9 fewer than run 3416's though #137
   changed no code. On this runner its ETL suite took 9.6 minutes against 11.0, its portal suite 2.0 against 2.4, its
   presentation suite 0.9 against 1.0 and its tenancy suite 39 seconds; the checkout took 1.7 minutes.
+- *2026-11-13, #138:* Central Texas GCD's and Plum Creek CD's registers, a zero adding nothing to a used sum, and
+  #137's CI record: `17d01c3d` and `b9d601ba`. `checks.sh` passed in full on `b9d601ba`, 22 minutes; its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and had nothing to run. Its smoke
+  job, tests run 3419 (id 43370724226), passed every step from 05:14 to 05:19 UTC. #138 merged with a merge commit,
+  `6fd961b5`, at 05:22 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3420 (id 43371632939), from 05:22 to 05:38 UTC: every suite and the type check passed, in 15.9 minutes against 19.5
+  in run 3418; its ETL suite took 8.0 minutes against 9.6, its portal suite 1.6 against 2.0, its presentation suite
+  0.7 against 0.9 and its tenancy suite 31 seconds against 39; the checkout took 1.1 minutes.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

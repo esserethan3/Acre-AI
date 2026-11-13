@@ -2148,11 +2148,45 @@ districts:
     where_the_figure_would_live: "in the Operating Permit itself, which is where the authorized withdrawal is stated; no permit was read here"
     exempt_gpd: 25000
     exempt_note: "the District writes the exemption as a RATE — a well or well system with a capacity, as equipped, above 17.36 gallons per minute is non-exempt. 17.36 gpm is 25,000 gallons a day to three figures (25,000 / 1,440 = 17.361), so this is the statutory floor restated per minute rather than a different threshold. Capacity as EQUIPPED decides it, so a large well throttled by its pump is still measured by what the pump could do, and the capacities of a system's wells are summed"
-    export: "not read in this pass"
+    export: "Rule 13.1(a): water moved out of the District comes from a registered well under an Operating Permit or Grandfathered Use Permit, or an amendment, that authorizes it, considered after notice and hearing (13.1(d)), and pays the Groundwater Transportation Fee, none within one retail utility's certificated area that straddles the boundary (13.1(b)). Read on 2026-11-13 for the oilfield: block below"
     source_title: "Northern Trinity GCD Rules, effective December 17 2018, last amended November 19 2025"
     source_url: "https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf"
     as_of: "2025-11-19"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Northern Trinity Groundwater Conservation District Rules, effective December 17, 2018, last amended November 19, 2025
+      source_url: https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf
+      source_sha256: f1e76c0c216f5c8178a24247f20d4020916e82e5a8eebadae9d22ad0c6cdb8ec
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 2.3
+        quote: The requirements of these Rules relating to production limitations under Section 5 and to the payment of water use fees under Section 6 do not apply to a well exempt from permitting under Section 36.117(b)(2) or (b)(3), Water Code, which relate to water wells used in certain oil and gas drilling or exploration operations and surface coal mining.
+        note: exempt from the permit by the statute, and from production limits and water use fees by the rule, but registered, its drilling recorded, metered and its production reported, with the new-well registration fee and deposit, unless its capacity qualifies it for Rule 2.1's exemption
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 2.3; Rule 3.3(a); Rule 2.1(f)
+        quote: However, such a well shall be subject to the other requirements of these rules, including without limitation the well registration, drilling records, metering, water production reporting, and new well registration fee and deposit provisions of these rules
+        note: a registration approved, with its fee and well report deposit paid, before any new well is drilled (3.3(a)), exempt wells included (2.1(f))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 2.3; Rule 7.1(a); Rule 3.8
+        quote: the owner of a new or existing well not exempt under Rule 2.1 that is located in the District shall install a meter on the well prior to producing groundwater from the well.
+        note: the rig-supply well among them by Rule 2.3, its meter read near each June 30 and December 31 and its production reported by month and purpose each January 31 and July 31 (3.8)
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 13.1(a), (d); Rule 13.2(b)
+        quote: A person who produces or wishes to produce water from a well located or to be located within the District and transport such water for use outside of the District must take the following action
+        note: register the well, hold an Operating Permit or Grandfathered Use Permit or an amendment authorizing the transport, considered after notice and hearing (13.1(d)), and pay the Groundwater Transportation Fee, none within one retail utility's certificated area that straddles the boundary (13.1(b)), and no condition stricter than in-district users bear (13.2(b))
+      term_or_temporary_permit:
+        value: none for short-term use, beyond an Emergency Permit of up to 60 days to prevent loss of life or a severe, imminent threat to public health or safety, and an exemption of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a District-permitted groundwater well
+        rule: Rule 5.8(b), (d); Rule 2.1(a)(5), (e)
+        quote: Emergency Permits may be issued for a term determined by the General Manager or Board based upon the nature and extent of the emergency, such term not to exceed sixty (60) days.
   "Middle Pecos Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "Section 10 is titled PRODUCTION LIMITATIONS and sets no number. Rule 10.1 caps a Historic and Existing Use Permit at 'the Maximum Historic and Existing Use demonstrated by the applicant, and determined by the Board'; Rule 10.2 caps a Production Permit at 'an amount demonstrated by the applicant and determined by the Board to be necessary for beneficial use throughout the permit term'. Rule 10.3, AQUIFER-BASED PRODUCTION LIMITS, is a power and not a limit: 'The District MAY limit the total amount of authorized annual production and maximum annual rate of groundwater withdrawal for any aquifer within the District as the District determines to be necessary'. Rule 10.3(d) states the target instead: the District issues permits 'up to the point that the total volume of exempt and permitted groundwater production will achieve an applicable Desired Future Condition'"

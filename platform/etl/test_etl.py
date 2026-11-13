@@ -40913,6 +40913,53 @@ _stand323 = ["Gateway GCD", "North Texas GCD", "North Plains GCD", "Coastal Plai
 _moved323 = [k for k in _stand323 if str(((_bl323.get(k) or {}).get("production_water_requires_permit") or {}).get("value")) != "SILENT"]
 check(not _moved323, f"  the twelve blocks whose rules name oil and gas, mining or frac without reaching production water stay SILENT {_moved323 or ''}")
 release_stores()
+# ---------------------------------------------------------------- Northern Trinity GCD's rules on oilfield water (2026-11-13)
+print("\nNorthern Trinity GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof326                                            # noqa: E402
+import sitelines as _slg326                                                   # noqa: E402
+_b326 = _dof326.blocks().get("Northern Trinity Groundwater Conservation District") or {}
+_v326 = {q: str((_b326.get(q) or {}).get("value")) for q in _dof326.VALUES}
+check(_v326 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT",
+                "term_or_temporary_permit": "none for short-term use, beyond an Emergency Permit of up to 60 days to prevent loss of "
+                                            "life or a severe, imminent threat to public health or safety, and an exemption of up "
+                                            "to 180 days, which the District may extend until the well is complete, for a well "
+                                            "supplying a rig that drills a District-permitted groundwater well"}
+      and _b326["rig_supply_exempt"]["rule"] == "Rule 2.3"
+      and _b326["meter_or_report"]["rule"] == "Rule 2.3; Rule 7.1(a); Rule 3.8"
+      and _b326["export_permit_required"]["rule"] == "Rule 13.1(a), (d); Rule 13.2(b)"
+      and _b326.get("source_sha256") == "f1e76c0c216f5c8178a24247f20d4020916e82e5a8eebadae9d22ad0c6cdb8ec"
+      and str(_b326.get("source_url", "")).startswith("https://ntgcd.com/wp-content/uploads/2025/11/")
+      and str(_b326.get("read_on")) == "2026-11-13" and "last amended November 19, 2025" in _b326.get("read_from", ""),
+      "  the rig-supply well free of production limits and fees but registered, metered and reporting (Rule 2.3), every "
+      "non-exempt well metered and reporting, export inside the ordinary permit with a transportation fee, frac and "
+      "production water silent, read from the 2025 rules by their hash")
+_raw326 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "northern-trinity-groundwater-conservation-district--38d8ae7f.txt")
+_q326 = [a["quote"] for a in _b326.values() if isinstance(a, dict) and a.get("quote")]
+_t326 = " ".join(open(_raw326, encoding="utf-8").read().split()) if os.path.exists(_raw326) else None
+check(len(_q326) == 5 and (_t326 is None or all(" ".join(q.split()) in _t326 for q in _q326))
+      and all(";" not in str(a.get("note") or "") for a in _b326.values() if isinstance(a, dict)),
+      f"  each of its five quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t326 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c326 = _dof326.clause("Northern Trinity GCD")
+check(_c326.startswith("Northern Trinity Groundwater Conservation District's own rules on oilfield water (Northern Trinity "
+                       "Groundwater Conservation District Rules, effective December 17, 2018, last amended November 19, 2025, "
+                       "read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 2.3)" in _c326
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(Rule 13.1(a), (d); Rule 13.2(b))" in _c326
+      and "short-term permits: none for short-term use, beyond an Emergency Permit of up to 60 days" in _c326
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c326 and _c326.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule, export inside the "
+      "ordinary permit, and calls the silences silent")
+_qn326 = _slg326.LINES["oilfield_supply_wells"]({"location.lat": 32.7555, "location.lon": -97.3308, "parcel.county": "Tarrant",
+                                                "parcel.gcd": "Northern Trinity GCD"}) or ""
+check("; Northern Trinity Groundwater Conservation District's own rules on oilfield water (" in _qn326
+      and _qn326.index("own rules on oilfield water") < _qn326.index("(TWDB Submitted Drillers' Reports"),
+      "  at Fort Worth the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

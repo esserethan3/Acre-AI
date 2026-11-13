@@ -4379,6 +4379,18 @@ record cites by hash is on `main`.
   ran slower on this runner: the checkout took 2.4 minutes against 1.2, the ETL suite, which gained #140's block, 12.5
   against 10.0, the portal suite 2.5 against 2.0, the presentation suite 1.0 against 0.8, the tenancy suite 47 seconds
   against 37 and the type check 1.8 minutes against 1.4.
+- *2026-11-13, #141:* the inactive bores near a parcel by their H-15 status, the gap inventory's last full build,
+  Permian Basin UWCD's rules on oilfield water, and #140's CI record: `7be268b6`, `85544d30`, `17d23f4e` and
+  `03e2ea04`. `checks.sh` passed in full on `03e2ea04` at its second run, 20 minutes (16:57 to 17:17 UTC). The first
+  (16:29 to 16:55) failed four OCR checks in the land-records suite on the reader's per-page time limit while heavy
+  scratch work ran beside it; its runner-parity stage had run the one refresh source the changes reach, earthquakes,
+  as the runner would, and it passed at 16:46, so the second run took that pass, its files the same. Its smoke job,
+  tests run 3426 (id 43471401960), passed every step from 17:18 to 17:25 UTC. #141 merged with a merge commit,
+  `e9517197`, at 17:26 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3427 (id 43472760674), from 17:26 to 17:46 UTC: every suite and the type check passed, in 19.9 minutes against 24.9
+  in run 3424. Every step ran faster on this runner: the checkout took 1.2 minutes against 2.4, the ETL suite, which
+  gained #141's blocks, 10.8 against 12.5, the portal suite 2.0 against 2.5, the presentation suite 0.8 against 1.0,
+  the tenancy suite 38 seconds against 47 and the type check 1.3 minutes against 1.8.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

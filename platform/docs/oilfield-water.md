@@ -4396,6 +4396,18 @@ record cites by hash is on `main`.
   in run 3424. Every step ran faster on this runner: the checkout took 1.2 minutes against 2.4, the ETL suite, which
   gained #141's blocks, 10.8 against 12.5, the portal suite 2.0 against 2.5, the presentation suite 0.8 against 1.0,
   the tenancy suite 38 seconds against 47 and the type check 1.3 minutes against 1.8.
+- *2026-11-13, #142:* the catalogue probe with no user name, the crawlers' page labels, the request queue's guard on a
+  sent letter, Gateway GCD's rules on oilfield water, the check-in of 2026-11-13, the register importer's fourth version
+  with Hemphill County UWCD's register, and #141's CI record: `65eace06`, `10dfdff2`, `1e129061`, `c9879356`,
+  `2c4351a7`, `07634783` and `f2f00285`. `checks.sh` passed in full on `f2f00285`, 23 minutes (19:05 to 19:29 UTC); its
+  runner-parity stage found no refresh builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3428 (id 43492894044), passed every step from 19:30 to 19:36 UTC. #142 merged with a merge
+  commit, `4819a0be`, at 19:37 UTC, and the session's branch went on from it. The push that merged it ran the full job,
+  run 3429 (id 43494016248), from 19:37 to 20:02 UTC: every suite and the type check passed, in 24.8 minutes against
+  19.9 in run 3427. The checkout took 1.1 minutes against 1.2, and every other step ran slower on this runner, as run
+  3424's did at 24.9: the ETL suite, which gained six blocks, 12.3 against 10.8, the portal suite 2.4 against 2.0, the
+  presentation suite 0.9 against 0.8, the tenancy suite 42 seconds against 38 and the type check 1.6 minutes against
+  1.3.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

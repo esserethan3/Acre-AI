@@ -7949,3 +7949,35 @@ builder reads gives each bore's own position too, and the wells store already pl
   store as built, the three placements' counts.
 - **What it is not.** A position on file is RRC's mapping of the well, not a survey of it, and where two of RRC's records
   place a bore apart, neither says which is right.
+
+## The ETL suite in less time (2026-11-13)
+
+Main's full test job ran 27.6 to 30 minutes against the workflow's 30-minute limit, and on two of the last three merges
+(runs 3408 and 3412) the type check, its last step, was cancelled. The ETL suite is 17 of those minutes. A profile of
+the suite (cProfile, 2026-11-13) put about half of its time in parsing JSON, and most of that in the collector rather
+than the parser.
+
+- **The collector.** At its default thresholds Python's collector sets off full collections again and again while a big
+  store is parsed: json builds millions of lists and dicts, none of them in a reference cycle, and each full collection
+  walks every object the suite holds. In a fresh process the protection-depths store parses in 2.86 s with the
+  collector at its defaults and in 0.89 s with it off; inside the suite, whose heap is large, the difference is far
+  greater. The suite now raises the thresholds to (100,000, 50, 100) at its head. With that alone it ran in 14.6 minutes
+  in place of 19.5 here, each of its 8,646 checks the same, and its peak fell from 5.45 GB to 5.25 GB. `release_stores()`
+  still collects in full where it drops the stores, and nothing outside the suite's own process changes.
+- **The protection-depths store, a table at a time.** The reader parsed the whole 71 MB of the store's text for each of
+  its two tables, and the plugged table asks for the other as well, so each use parsed it twice; and `meta()`, which the
+  dossier asks 4,553 times in the suite for the store's date, built the whole well table the first time after each
+  release. The builder writes the store with its metadata first and its plugged table last, so `_load()` now parses the
+  text before the plugged table's key, `_plugged()` that table's own value, and `meta()` the head of the file; a store
+  laid out any other way is parsed whole. On the committed store every column, record and the metadata are as before.
+- **The funnel's place lists.** `criteria.parse()` read the 16 MB city layer and the county list on every sentence. Each
+  is now read once a process and shared read-only, so a sentence after the first is parsed in a millisecond in place of
+  about a second, in the portal as in the suite.
+- **Checked.** The ETL suite reads #296's made-up store laid out as the builder writes it and as json.dump spaces it, and
+  holds the two to the same tables, records and metadata, the metadata read from the head with no table built; it holds
+  each part of the committed store, read a table at a time, to the whole file parsed; and it holds the funnel's place
+  lists to one read a process, a sentence's place still read. In the land the full ETL suite gave 8,649 passing lines
+  in 14.9 minutes, against 24.5 at #296's land, and the presentation, engine and dsl-2 suites, which read `criteria.py`
+  too, passed.
+- **For Ethan.** The proposal in "Still to do" stands: with the suite this much faster the full job should fit under 30
+  minutes, with less room than 45 would give it.

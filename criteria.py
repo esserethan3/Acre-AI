@@ -28,7 +28,7 @@ readiness, so a line like "this property ranks in the top 0.08% of Texas
 parcels meeting Acme's criteria" is arithmetic, not marketing.
 """
 from __future__ import annotations
-import argparse, json, math, os, re, sys
+import argparse, functools, json, math, os, re, sys, types
 from typing import NamedTuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -61,7 +61,10 @@ def _n(s) -> float:
     return float(str(s).replace(",", ""))
 
 
-def _cities() -> dict:
+@functools.lru_cache(maxsize=1)
+def _cities() -> types.MappingProxyType:
+    """{name: (lon, lat, population)} of the places of 5,000 or more, read once a process (parse() asks on every sentence,
+    and the file is 16 MB), and read-only, since every caller shares it."""
     out = {}
     try:
         with open(CITIES, encoding="utf-8") as fh:
@@ -80,15 +83,17 @@ def _cities() -> dict:
                     out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop)
     except OSError:
         pass
-    return out
+    return types.MappingProxyType(out)
 
 
-def _county_names() -> list:
+@functools.lru_cache(maxsize=1)
+def _county_names() -> tuple:
+    """The counties' names, read once a process, as a tuple, since every caller shares it."""
     try:
         with open(COUNTIES, encoding="utf-8") as fh:
-            return [f["properties"]["name"] for f in json.load(fh)["features"]]
+            return tuple(f["properties"]["name"] for f in json.load(fh)["features"])
     except OSError:
-        return []
+        return ()
 
 
 def parse(text: str) -> dict:

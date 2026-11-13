@@ -47,6 +47,7 @@ import gzip
 import json
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +69,62 @@ def depth_of(intervals: list) -> int:
     return max(iv[1] for iv in intervals)
 
 
+# The builder writes the store as json.dump({"meta": ..., its columns ..., "plugged": ...}) with no spaces: its metadata
+# first and its plugged table last. Each table is read from its own part of the text, so a reader of one does not parse
+# the other (the plugged table is three fifths of it, and the store is parsed again after each cache is cleared); a store
+# laid out any other way is parsed whole (2026-11-13).
+_HEAD = re.compile(r'\{\s*"meta"\s*:\s*')
+_TAIL = ',"plugged":'
+
+
+def _text() -> str:
+    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
+        return fh.read()
+
+
+def _meta_at_head(t: str) -> dict | None:
+    """The metadata block where the text opens with it, else None."""
+    m = _HEAD.match(t)
+    if m:
+        try:
+            v, _end = json.JSONDecoder().raw_decode(t, m.end())
+        except ValueError:
+            return None
+        if isinstance(v, dict):
+            return v
+    return None
+
+
+def _without_plugged(t: str) -> dict:
+    """The store, its plugged table left unread where it stands last: the text before its key, closed, is the rest."""
+    i = t.rfind(_TAIL)
+    if i > 0 and t.endswith("}") and _HEAD.match(t):
+        try:
+            d = json.loads(t[:i] + "}")
+        except ValueError:
+            d = None
+        if isinstance(d, dict) and "plugged" not in d:
+            return d
+    d = json.loads(t) or {}
+    d.pop("plugged", None)
+    return d
+
+
+def _plugged_part(t: str) -> tuple[dict, dict]:
+    """(the store's metadata, its plugged table), the table read alone where it stands last: its value ends where the
+    store's closing brace begins."""
+    i, meta = t.rfind(_TAIL), _meta_at_head(t)
+    if i > 0 and meta is not None:
+        try:
+            v, end = json.JSONDecoder().raw_decode(t, i + len(_TAIL))
+        except ValueError:
+            v, end = None, 0
+        if isinstance(v, dict) and t[end:] == "}":
+            return meta, v
+    d = json.loads(t) or {}
+    return d.get("meta") or {}, d.get("plugged") or {}
+
+
 @functools.lru_cache(maxsize=1)
 def _load():
     """(meta, {column: numpy array}) — api (sorted), lat and lon in degrees, depth, the letters' first and last years (0
@@ -75,8 +132,7 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
+    d = _without_plugged(_text()) or {}
     s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # the store's own unit: 10^5 unless it says
     rows = [(a, la, lo, iv) for a, la, lo, iv in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [],
                                                      d.get("intervals") or []) if iv]
@@ -150,12 +206,10 @@ def _plugged():
     if not os.path.exists(PATH):
         return {}, []
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    t = d.get("plugged") or {}
+    m, t = _plugged_part(_text())
     if not t.get("api"):
         return {}, []
-    sc = float((d.get("meta") or {}).get("position_scale") or 1e5)
+    sc = float(m.get("position_scale") or 1e5)
     recs = t["record"]
     cols = {"api": np.asarray(t["api"], dtype=np.int64),
             "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc, "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
@@ -176,10 +230,24 @@ def _plugged():
 def reload() -> None:
     _load.cache_clear()
     _plugged.cache_clear()
+    _meta.cache_clear()
+
+
+@functools.lru_cache(maxsize=1)
+def _meta() -> dict:
+    """The store's metadata from the head of its file, where the builder puts it, without building a table; else from
+    the table _load builds."""
+    if not os.path.exists(PATH):
+        return {}
+    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
+        head = fh.read(1 << 20)
+    got = _meta_at_head(head)
+    return got if got is not None else _load()[0]
 
 
 def meta() -> dict:
-    return _load()[0]
+    """The store's metadata: the built table's own where it is built, so the two are of one read, else the file's head."""
+    return _load()[0] if _load.cache_info().currsize else _meta()
 
 
 def within(lat, lon, radius_m: float):

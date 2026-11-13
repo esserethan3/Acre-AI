@@ -67,7 +67,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_well_registers.json.gz` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 52 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 58 | 90 |
 | `drilling_permits.json.gz` | FRESH | monthly: 'Available By the 7th working day' | source states | 2026-11-07 | 2026-11-08 | 5 | 40 |
-| `drought.json` | FRESH | weekly | source states | — | 2026-11-06 | 7 | 7 |
+| `drought.json` | FRESH | weekly | source states | — | 2026-11-13 | 0 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 56 | 90 |
 | `eaa_permits.json` | FRESH | continuous: the register changes as permits are amended, transferred and severed | observed | — | 2026-11-07 | 6 | 90 |
 | `eaa_program.json` | FRESH | the Authority republishes its rules when its Board amends them, on no schedule | observed | — | 2026-09-18 | 56 | 180 |
@@ -93,8 +93,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 58 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 57 | 365 |
 | `gaps.json` | FRESH | derived | derived | — | 2026-11-13 | 0 | 180 |
-| `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-06 | 7 | 7 |
-| `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-06 | 7 | 7 |
+| `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-13 | 0 | 7 |
+| `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-13 | 0 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 13 | 180 |
 | `gcd_counties.json` | FRESH | derived | derived | — | 2026-11-10 | 3 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-11-06 | 7 | 180 |
@@ -158,7 +158,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 56 | 120 |
 | `remediation_sites.json` | FRESH | TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date | observed | — | 2026-11-07 | 6 | 90 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-04 | 9 | 30 |
-| `reservoirs.json` | FRESH | daily | source states | — | 2026-11-06 | 7 | 7 |
+| `reservoirs.json` | FRESH | daily | source states | — | 2026-11-13 | 0 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-10 | 3 | 45 |
 | `rrc_violations.json.gz` | FRESH | weekly: 'Weekly on Mondays' | source states | 2026-11-07 | 2026-11-08 | 5 | 35 |
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-10 | 3 | 45 |

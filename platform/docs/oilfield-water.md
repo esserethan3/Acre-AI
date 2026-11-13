@@ -4323,6 +4323,15 @@ record cites by hash is on `main`.
   3420 (id 43371632939), from 05:22 to 05:38 UTC: every suite and the type check passed, in 15.9 minutes against 19.5
   in run 3418; its ETL suite took 8.0 minutes against 9.6, its portal suite 1.6 against 2.0, its presentation suite
   0.7 against 0.9 and its tenancy suite 31 seconds against 39; the checkout took 1.1 minutes.
+- *2026-11-13, #139:* the W-3's usable-water zones, read against the plugs at each zone's base, and #138's CI record:
+  `494149a4` and `db8397d2`. `checks.sh` passed in full on `db8397d2`, 29 minutes; its runner-parity stage found one
+  refresh source the changes reach, earthquakes, whose refresh runs the protection-depths builder, and ran it as the
+  runner would: it passed in 199 seconds. Its smoke job, tests run 3421 (id 43381697130), passed every step from 06:52
+  to 06:57 UTC. #139 merged with a merge commit, `b7a56a7c`, at 07:00 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3422 (id 43382600051), from 07:00 to 07:19 UTC: every suite and the
+  type check passed, in 19.2 minutes against 15.9 in run 3420; its ETL suite, which gained #139's block, took 10.0
+  minutes against 8.0, its portal suite 2.0 against 1.6, its presentation suite 0.8 against 0.7 and its tenancy suite
+  37 seconds against 31; the checkout took 1.2 minutes.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

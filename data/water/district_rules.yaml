@@ -1158,7 +1158,10 @@ districts:
       frac_supply_requires_permit:
         value: SILENT
       production_water_requires_permit:
-        value: SILENT
+        value: 'YES'
+        rule: Appendix A, Mining Use; Rule 3.3.1; Rule 3.3.2(c); Rule 3.3.3(c)
+        quote: Mining Use – use of water for mining processes, including hydraulic use, drilling, washing sand and gravel, and oil field re-pressuring.
+        note: re-pressuring an oil field is mining use, which is exempt only from a Railroad Commission Chapter 134 well (3.3.2(c), 3.3.3(c)), so a new well for it needs an operating permit before it is drilled (3.3.1), unless it is under its management zone's low-capacity floor (50,000 gallons a day in MZ 1, and in MZ 2 on five acres or more, 25,000 below five)
       oilfield_well_registration:
         value: REQUIRED
         rule: Rule 2.1.1(a)-(b)
@@ -3089,7 +3092,10 @@ districts:
       frac_supply_requires_permit:
         value: SILENT
       production_water_requires_permit:
-        value: SILENT
+        value: 'YES'
+        rule: Rule 1.101(48), (49); Rule 3.201(a)
+        quote: for any purpose including oil and gas production
+        note: a notice of intent to drill comes before any water well, for any purpose including oil and gas production (1.101(49)), and any well the rules or Section 36.117 do not exempt needs a permit before it is drilled, operated or produces (1.101(48), 3.201(a)), so water for producing a well comes from a permitted well
       oilfield_well_registration:
         value: REQUIRED
         rule: Rule 3.101; Rule 3.102

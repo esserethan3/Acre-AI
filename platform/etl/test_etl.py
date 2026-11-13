@@ -40871,6 +40871,48 @@ check("; Victoria County Groundwater Conservation District's own rules on oilfie
       and _qn325.index("own rules on oilfield water") < _qn325.index("(TWDB Submitted Drillers' Reports"),
       "  at Victoria the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- production water read again in two blocks (2026-11-13)
+print("\nProduction water read again where the rules' own words reach it: Irion County WCD and Colorado County GCD")
+import districtoilfield as _dof323                                            # noqa: E402
+_bl323 = _dof323.blocks()
+_ir323 = _bl323.get("Irion County Water Conservation District") or {}
+_co323 = _bl323.get("Colorado County Groundwater Conservation District") or {}
+_irp323 = _ir323.get("production_water_requires_permit") or {}
+_cop323 = _co323.get("production_water_requires_permit") or {}
+check(str(_irp323.get("value")) == "YES" and _irp323.get("rule") == "Rule 1.101(48), (49); Rule 3.201(a)"
+      and _irp323.get("quote") == "for any purpose including oil and gas production"
+      and str((_ir323.get("frac_supply_requires_permit") or {}).get("value")) == "SILENT" and str(_ir323.get("read_on")) == "2026-10-29",
+      "  Irion County WCD: water for producing a well needs a permit, by its notice-of-intent and non-exempt-well rules, "
+      "and frac water stays SILENT")
+check(str(_cop323.get("value")) == "YES" and _cop323.get("rule") == "Appendix A, Mining Use; Rule 3.3.1; Rule 3.3.2(c); Rule 3.3.3(c)"
+      and str(_cop323.get("quote", "")).endswith("and oil field re-pressuring.") and "50,000 gallons a day in MZ 1" in str(_cop323.get("note"))
+      and str((_co323.get("frac_supply_requires_permit") or {}).get("value")) == "SILENT",
+      "  Colorado County GCD: re-pressuring an oil field is mining use, under an operating permit above each zone's floor, "
+      "and frac water stays SILENT")
+_raw323 = os.path.join(_REPO, "data", "water", "raw", "district_rules")
+_held323 = {"irion-county-water-conservation-district--b7ef46f4.txt": _irp323,
+            "colorado-county-groundwater-conservation-district--d4643fff.txt": _cop323}
+_found323 = [" ".join(str(a.get("quote")).split()) in " ".join(open(os.path.join(_raw323, f), encoding="utf-8").read().split())
+             for f, a in _held323.items() if os.path.exists(os.path.join(_raw323, f))]
+check(all(_found323) and all(";" not in str(a.get("note")) for a in _held323.values()),
+      f"  both quotes are the rules' own words, found in the held texts ({len(_found323)} of 2 on this machine), and "
+      "neither note carries a semicolon")
+_cir323, _cco323 = _dof323.clause("Irion County WCD"), _dof323.clause("Colorado County GCD")
+check("water used in producing an oil or gas well needs a permit (Rule 1.101(48), (49); Rule 3.201(a))" in _cir323
+      and "water used in producing an oil or gas well needs a permit (Appendix A, Mining Use; Rule 3.3.1; Rule 3.3.2(c); "
+          "Rule 3.3.3(c)) — re-pressuring an oil field is mining use" in _cco323
+      and all("silent on water for hydraulic fracturing" in c and "water used in producing an oil or gas well —" not in c
+              and ", water used in producing an oil or gas well" not in c for c in (_cir323, _cco323)),
+      "  each clause through the GCD layer's short name says production water needs a permit, and keeps frac water silent")
+# The audit's verdict: these blocks' production answers stand SILENT, each read again on 2026-11-13. A change to any of
+# them is a new reading, and comes with its own reasons in the doc.
+_stand323 = ["Gateway GCD", "North Texas GCD", "North Plains GCD", "Coastal Plains Groundwater Conservation District",
+             "Coastal Bend Groundwater Conservation District", "Pecan Valley Groundwater Conservation District",
+             "Lipan-Kickapoo Water Conservation District", "Terrell County Groundwater Conservation District", "Sandy Land UWCD",
+             "Jeff Davis County UWCD", "Crockett County GCD", "Neches and Trinity Valleys Groundwater Conservation District"]
+_moved323 = [k for k in _stand323 if str(((_bl323.get(k) or {}).get("production_water_requires_permit") or {}).get("value")) != "SILENT"]
+check(not _moved323, f"  the twelve blocks whose rules name oil and gas, mining or frac without reaching production water stay SILENT {_moved323 or ''}")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

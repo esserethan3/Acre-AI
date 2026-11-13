@@ -8611,3 +8611,41 @@ this block rests on were compared word for word, and are the same.
 - **Checked.** The ETL suite holds the block's answers, rules, hash and date, the 2019 rules its exception names, and
   each quote against the held text where the text is on the machine. It holds the clause through the GCD layer's short
   name, and a point at Victoria whose oilfield supply wells line closes on it before its source note.
+
+## Production water, read again across the blocks (2026-11-13)
+
+Texana GCD's first draft called water used in producing an oil or gas well SILENT, though its rules name "oil, gas, and
+minerals use" among the purposes a production permit is granted for and require that permit for every purpose not exempt
+(Rule 4.1(18)). It was corrected before it landed. Every block whose production answer was SILENT was then read again
+for the same miss, in the held copy each was read from, by its hash.
+
+- **The test the blocks already apply.** Production water is YES where the rules' own words reach it: either an oil and
+  gas use, or a mining use defined to take it in, that the rules permit while requiring a permit for every well they do
+  not exempt (Texana, Glasscock, Upper Trinity), or a rig-supply exemption the rules end at a point in the oil or gas
+  well's life, when the rig stops or the well is completed, with a permit for any use after it (Brazoria, Evergreen). It
+  is CONDITIONAL where the rules' own term for what they permit leaves out a well the Railroad Commission regulates as
+  an injection water source (Rolling Plains, Middle Pecos). Three things are not enough on their own: a list of
+  beneficial uses that repeats the statute's "oil, gas, sulfur, or other minerals", a general sentence that an exempt
+  well used otherwise needs a permit, and the statute's own words that a district may cancel the rig-supply exemption
+  once the well no longer supplies the rig alone, which the blocks keep in the rig-supply answer's note (Permian Basin
+  UWCD, Gateway).
+- **Two answers change.** Irion County WCD's rules require a notice of intent before any water well "for any purpose
+  including oil and gas production" and a permit for every well the rules or Section 36.117 do not exempt (Rule
+  1.101(48), (49) and 3.201(a)). Colorado County GCD's Appendix A defines mining use to take in "oil field
+  re-pressuring", and its exemptions free only a Railroad Commission Chapter 134 well from a permit for mining (Rule
+  3.3.2(c), 3.3.3(c)), so a new well for re-pressuring needs an operating permit (3.3.1) above its management zone's
+  low-capacity floor. Both now read YES. Frac water stays SILENT in both, as their rules never name it. Irion's office
+  answered on 11-03 that its industrial-use production permits include off-lease oil and gas use for hydraulic
+  fracturing: that stays the office's answer, quoted after the rules, and moves no rule value.
+- **Twelve stand.** Their rules mention oil and gas, mining or fracturing without reaching production water. Gateway's
+  Rule 14.4(B) points to a rule it does not hold. North Texas exempts only the statute's rig-supply well and names a
+  hydrocarbon well converted to a water well. In North Plains "fractures" are rock's, and in Lipan-Kickapoo "frac" is a
+  fraction of a well. Coastal Plains' and Coastal Bend's oil and gas words are a beneficial-use list and the generic
+  loss of an exemption. Pecan Valley lists mining use undefined. Terrell closes the rig-supply well after the rig
+  leaves, or hands it to the landowner under a registration. Sandy Land's words reach frac water, already YES, but not
+  production. Jeff Davis's are its management plan's prose on registration. Crockett's leave an injection water source
+  well out of "water well", but its permit rules speak of a "well". Neches and Trinity Valleys' are all the conversion
+  of an oil and gas well to a water well. The suite holds the twelve SILENT, so a change to one comes with its own
+  reading.
+- **What moved.** No golden parcel lies in either district, so the golden rows move only in the rules file's hash. No
+  count of frac-water answers moves, and the request queue is as it was.

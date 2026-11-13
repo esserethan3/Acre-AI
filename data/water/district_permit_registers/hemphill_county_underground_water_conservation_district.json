@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "version": "district-permit-register-4",
+  "district": "Hemphill County Underground Water Conservation District",
+  "received": "2026-11-12",
+  "retrieved": "2026-11-12",
+  "request_ref": "registers n=39",
+  "source_file": "Permits.xlsx",
+  "source_sha256": "b8793fcb9530deaa16a9952318dc4059db0e3d5a6c7a0272bd3cbe59d3aba393",
+  "source_url": null,
+  "imported": "2026-11-13",
+  "unit_as_received": "af",
+  "unit_from": "--unit",
+  "columns_read": {
+   "use": "Permitted Uses",
+   "volume": "Amount By Acres",
+   "status": "Status",
+   "term_end": "Expiration",
+   "kind": "Type"
+  },
+  "columns_dropped_by_name": [
+   "Permit Number"
+  ],
+  "columns_ignored": [
+   "(column 1)",
+   "Original",
+   "Renewal",
+   "Amount By Gallons",
+   "Term",
+   "Pump Rate",
+   "Comment",
+   "Export"
+  ],
+  "header_row": 1,
+  "rows_above_the_header": 0,
+  "rows": 273,
+  "permits_counted": 139,
+  "rows_without_a_readable_volume": 0,
+  "rows_with_a_zero_volume": 134,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {
+   "use": {
+    "labels": 1,
+    "rows": 1
+   },
+   "status": {
+    "labels": 1,
+    "rows": 3
+   }
+  },
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "end_dates_far_off": {
+   "after_year": 2126,
+   "rows": 115,
+   "years_as_written": "3003 to 3025",
+   "read_as": "no end in view: a date more than 100 years after the list was received is no schedule of renewals"
+  },
+  "county_for_the_whole_list": {
+   "county": "Hemphill",
+   "from": "--county-for-all: the office's own word that every row is in it, the list having no county column"
+  },
+  "aquifer_for_the_whole_list": {
+   "aquifer": "Ogallala",
+   "from": "--aquifer-for-all: the office's own word that every row is in it, the list having no aquifer column"
+  },
+  "second_volume_column": {
+   "column": "Amount By Gallons",
+   "unit": "gal",
+   "agrees_on": "139 of 139 permits with both"
+  },
+  "sums_withheld_across_splits": 4
+ },
+ "totals": {
+  "rows": 273,
+  "permits": 139,
+  "permitted_af_per_year": 7384.52,
+  "mean_permit_af": 53.126,
+  "median_permit_bin_af": "0-10",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": {
+  "domestic": {
+   "rows": 1,
+   "permits": 1
+  },
+  "industrial": {
+   "rows": 2,
+   "permits": 1
+  },
+  "irrigation": {
+   "rows": 7,
+   "permits": 7,
+   "permitted_af_per_year": 1741.7
+  },
+  "livestock": {
+   "rows": 4,
+   "permits": 4,
+   "permitted_af_per_year": 194.9
+  },
+  "other": {
+   "rows": 1,
+   "permits": 1
+  },
+  "unstated": {
+   "rows": 258,
+   "permits": 125
+  }
+ },
+ "uses_as_spelled_by_the_district": {
+  "Agriculture, Commercial": "irrigation",
+  "Agriculture, Domestic": "irrigation",
+  "Agriculture, Irrigation": "irrigation",
+  "Commercial": "industrial",
+  "Commercial, Domestic, Irrigation, Stock": "irrigation",
+  "Commercial, Irrigation, Stock": "irrigation",
+  "Domestic": "domestic",
+  "Domestic, Stock": "livestock"
+ },
+ "by_county": {
+  "Hemphill": {
+   "rows": 273,
+   "permits": 139,
+   "permitted_af_per_year": 7384.52
+  }
+ },
+ "by_aquifer": {
+  "Ogallala": {
+   "rows": 273,
+   "permits": 139,
+   "permitted_af_per_year": 7384.52
+  }
+ },
+ "by_status": {
+  "(not spelled here)": {
+   "rows": 3,
+   "permits": 3
+  },
+  "Active": {
+   "rows": 128,
+   "permits": 124,
+   "permitted_af_per_year": 5448.66
+  },
+  "Expired": {
+   "rows": 132,
+   "permits": 3
+  },
+  "Permit Cancelled": {
+   "rows": 10,
+   "permits": 9,
+   "permitted_af_per_year": 227.86
+  }
+ },
+ "by_kind": {
+  "Construction/Drilling": {
+   "rows": 134,
+   "permits": 0
+  },
+  "Export": {
+   "rows": 1,
+   "permits": 1
+  },
+  "Large Production": {
+   "rows": 13,
+   "permits": 13
+  },
+  "Small Production": {
+   "rows": 125,
+   "permits": 125
+  }
+ },
+ "by_year_the_permit_ends": {
+  "2003": {
+   "rows": 3,
+   "permits": 0
+  },
+  "2004": {
+   "rows": 7,
+   "permits": 0
+  },
+  "2005": {
+   "rows": 8,
+   "permits": 0
+  },
+  "2006": {
+   "rows": 5,
+   "permits": 0
+  },
+  "2007": {
+   "rows": 3,
+   "permits": 0
+  },
+  "2008": {
+   "rows": 14,
+   "permits": 4,
+   "permitted_af_per_year": 790.5
+  },
+  "2009": {
+   "rows": 4,
+   "permits": 1
+  },
+  "2010": {
+   "rows": 8,
+   "permits": 1
+  },
+  "2011": {
+   "rows": 11,
+   "permits": 0
+  },
+  "2012": {
+   "rows": 16,
+   "permits": 1
+  },
+  "2013": {
+   "rows": 16,
+   "permits": 1
+  },
+  "2014": {
+   "rows": 12,
+   "permits": 1
+  },
+  "2015": {
+   "rows": 15,
+   "permits": 2
+  },
+  "2016": {
+   "rows": 4,
+   "permits": 0
+  },
+  "2017": {
+   "rows": 4,
+   "permits": 1
+  },
+  "2018": {
+   "rows": 1,
+   "permits": 0
+  },
+  "2019": {
+   "rows": 2,
+   "permits": 0
+  },
+  "2021": {
+   "rows": 1,
+   "permits": 0
+  },
+  "2022": {
+   "rows": 7,
+   "permits": 2
+  },
+  "2024": {
+   "rows": 2,
+   "permits": 1
+  },
+  "2025": {
+   "rows": 3,
+   "permits": 0
+  },
+  "2027": {
+   "rows": 7,
+   "permits": 4,
+   "permitted_af_per_year": 1307.9
+  },
+  "2028": {
+   "rows": 1,
+   "permits": 1
+  },
+  "2029": {
+   "rows": 1,
+   "permits": 1
+  },
+  "2030": {
+   "rows": 2,
+   "permits": 2
+  },
+  "2044": {
+   "rows": 1,
+   "permits": 1
+  },
+  "no end in view": {
+   "rows": 115,
+   "permits": 115,
+   "permitted_af_per_year": 2138.1
+  }
+ },
+ "sums_not_stated_apart": {
+  "by_use": {
+   "groups": 4,
+   "permits": 128,
+   "permitted_af_per_year": 5447.92
+  },
+  "by_kind": {
+   "groups": 3,
+   "permits": 139,
+   "permitted_af_per_year": 7384.52
+  },
+  "by_year_the_permit_ends": {
+   "groups": 13,
+   "permits": 16,
+   "permitted_af_per_year": 3148.02
+  },
+  "by_status": {
+   "groups": 2,
+   "permits": 6,
+   "permitted_af_per_year": 1708.0
+  }
+ },
+ "size_distribution_af": {
+  "0-10": 94,
+  "10-50": 17,
+  "50-100": 7,
+  "100-500": 20,
+  "500-1000": 0,
+  "1000-5000": 1,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

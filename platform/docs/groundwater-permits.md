@@ -123,7 +123,9 @@ over three permits or more, the median is a size bin, and no permit's share
 is stated (*Three registers through the importer*, below). It carries nothing
 about actual production beyond the sum of a used or metered column, kept
 apart, where the sheet has one; since 2026-11-13 that sum is over the amounts
-above zero, and three of them are needed (*Two more registers*, below).
+above zero, and three of them are needed (*Two more registers*, below). Also
+since 2026-11-13, no sum is stated that, with the store's others, gives one
+permit's volume back (*No permit given back across splits*, below).
 
 **The first register received: Lost Pines GCD's producer sheets (2026-11-02).**
 The District answered its records request with one workbook a year for
@@ -221,6 +223,46 @@ above were imported again under it).
   Its annual reports for 2011 to 2025 have no route yet.
 - `oilfield-water.md` has both in full (*Two more registers, and a zero adds
   nothing*).
+
+**No permit given back across splits, and Hemphill County UWCD's register
+(2026-11-13).** Read through the importer as it stood, Hemphill County UWCD's
+answer of 11-12 would have given one permit's volume back, though every sum it
+stated was over three permits: its small production permits' sum, less those
+written to end in 3003 to 3025, less the cancelled ones, was the one expired
+small production permit's own. The importer's fourth version
+(`district-permit-register-4`):
+
+- treats every sum a store states as an equation over the permits' volumes,
+  and after the floor of three withholds the smallest group sum that holds a
+  permit given back, until none is. The held registers were audited the same
+  way from their lists: none of the five already held gave a permit back;
+- reads a permit's kind where `--map kind=<column>` names it, and never
+  guesses it;
+- ends a date more than a century after the list was received with no end in
+  view, and reads a year up to 3999 from a date written as text;
+- takes one county and one aquifer for a whole list without those columns,
+  on the office's own word (`--county-for-all`, `--aquifer-for-all`).
+
+| District | Received | Rows | With a volume | Permitted, af/yr | What is withheld |
+|---|---|---|---|---|---|
+| Hemphill County UWCD | 2026-11-12 | 273 permits | 139 | 7,385 | every kind's sum; four groups across splits |
+
+- The office wrote that the District "all falls in Hemphill County and only
+  Hemphill County and all our wells are in the Ogallala Aquifer". Its 124
+  active permits allow 5,449 acre-feet a year; its 7 irrigation permits 1,742
+  and its 4 livestock permits 195.
+- Its "Type" column counts 134 drilling permits, with no amount, 125 small
+  production permits, 13 large and one export permit. The 115 written to end
+  in 3003 to 3025, a term of 999 years, are the active small production
+  permits, which its Rule 5.119(b) says do not expire unless an order for a
+  strategic conservation depletion area is issued: 2,138 acre-feet a year
+  with no end in view.
+- Central Texas GCD's six rows written to end in 3000, which read as unstated
+  before, now have no end in view: 5 permits, 146 acre-feet a year.
+- The District sent its metered production readings by well too, reported
+  from December 2021 to October 2026, which have no route yet.
+- `oilfield-water.md` has it in full (*Hemphill County UWCD's register, and no
+  permit given back across splits*).
 
 ## What has to be asked, and how
 

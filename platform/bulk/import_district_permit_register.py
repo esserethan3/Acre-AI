@@ -6,6 +6,7 @@
         --file response.xlsx --received 2026-10-15 \\
         [--sheet NAME] [--header-row N] [--unit af|gal|kgal|mg] [--request-ref PIR-...] \\
         [--map use=Use,volume="Permitted Amount (AF/yr)",county=County,aquifer=Aquifer,status=Status,used="Metered Use"]
+        [--map ...,kind="Permit Type"] [--county-for-all NAME] [--aquifer-for-all NAME]
 
 THE IMPORT PATH, BUILT BEFORE ANY REGISTER ARRIVES. Exactly one register is
 held today (the Edwards Aquifer Authority's, read_eaa_permits.py), and the
@@ -86,6 +87,33 @@ two permits' own. The rows whose amount is zero are counted apart, and the
 permits a used sum is set beside are those with both a volume and an amount
 above zero.
 
+A PERMIT'S KIND, AN END DATE CENTURIES ON, AND ONE COUNTY FOR A WHOLE LIST
+(district-permit-register-4, 2026-11-13). Hemphill County UWCD's list showed
+all three:
+  * a list may say what kind of permit each row is (drilling, small or large
+    production, export). --map kind=<column> reads it, and only so: a column
+    called "Type" can as well say whether a well is new or metered, so it is
+    never guessed. by_kind is under the same floor as every split, and a kind
+    is kept as spelled only when every word of it is a kind word (KIND_WORDS);
+  * an end date more than a century after the list was received is no
+    schedule of renewals: Hemphill writes a 999-year term for the permits its
+    Rule 5.119(b) says do not expire. Such a row ends under "no end in view",
+    and the meta says how many rows and which years were written;
+  * where a list has no county or aquifer column and the office's own words
+    put every row in one county or one aquifer, --county-for-all and
+    --aquifer-for-all state it; the county must be one of the 254 and the
+    aquifer must read as a class, and a list with the column is refused.
+And NO PERMIT IS GIVEN BACK ACROSS SPLITS. The floor holds each split apart,
+but sums from two or three splits can be differenced: in Hemphill's list the
+small production permits' sum, less those that end with no end in view, less
+the cancelled ones, was the one expired small production permit's own
+volume. Every sum the store states (the total, each split's groups and what
+each holds back together, the sheet's own total, the permits beside a used
+sum) is an equation over the permits' volumes; a permit's volume is given back
+exactly when its unit vector lies in their row space. After the floor, the
+smallest group sum that holds a permit given back is withheld, and again,
+until none is (sums_withheld_across_splits counts them).
+
 A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
 the permit totals and the reported production in one workbook a year: a block
 per producer, the producer's permit total beside its months, and the sheet's
@@ -114,6 +142,8 @@ AQUIFER_CODES = os.path.join(ROOT, "data", "water", "usgs_aquifer_codes.json")
 MIN_PERMITS = 3                    # a sum over fewer permits than this is not carried: it could be one permit's own
 HEADER_SEARCH = 25                 # a header is looked for in a sheet's first rows: a title or a blank line may sit above it
 NOT_SPELLED = "(not spelled here)"
+FAR_YEARS = 100                    # an end date more than this many years after the list was received is no end in view
+NO_END = "no end in view"
 
 # Columns the importer will NOT read, matched on the folded header and on the header as written (so "Permit #" is
 # caught, which folds to "permit"). A header naming a holder in any of these ways is dropped before its values are
@@ -135,6 +165,7 @@ FIELDS = {
     "aquifer": ("aquifer", "formation", "source aquifer", "aquifer name"),
     "status": ("status", "permit status", "active", "well status"),
     "term_end": ("expiration", "expires", "expiration date", "term end", "end date"),
+    "kind": (),                    # read only where --map names it: a "Type" column may say something else
     "used": ("amount used", "metered", "reported production", "production reported", "reported use", "actual production",
              "actual use", "pumped", "pumpage", "water used"),
 }
@@ -169,6 +200,9 @@ STATUS_WORDS = frozenset("""active inactive expired void voided pending approved
     well production permit backup standby emergency monitor monitoring confidential confidental temporary permanent new
     existing exempt non unknown unstated none other in use not drilled proposed complete completed current historic yes
     no true false n a na""".split())
+KIND_WORDS = frozenset("""production producing operating operation historic historical existing validation regular
+    small large drilling construction export exportation transport transfer temporary emergency permit permits well wells
+    general special conditional limited individual standard new renewal amendment use class""".split())
 _AQUIFER_BASE = frozenset("""aquifer aquifers formation group member unknown unstated other none upper middle lower north
     south east west and of the undifferentiated alluvium alluvial n a na""".split())
 _TOTAL_WORD = re.compile(r"^(?:grand |sub |district )?totals?"
@@ -402,7 +436,7 @@ def label(field: str, value) -> str:
     if field == "county":
         return _county(s) or NOT_SPELLED
     words = re.findall(r"[a-z]+", s.lower())
-    allowed = {"use": USE_WORDS, "status": STATUS_WORDS}.get(field) or aquifer_words()
+    allowed = {"use": USE_WORDS, "status": STATUS_WORDS, "kind": KIND_WORDS}.get(field) or aquifer_words()
     if not words or len(s) > 60 or re.search(r"\d", s) or any(w not in allowed for w in words):
         return NOT_SPELLED
     return s
@@ -412,7 +446,7 @@ def _year(v) -> str:
     """The year of a date cell, as text: a date, or text with a four-digit year in it; "unstated" otherwise."""
     if hasattr(v, "year"):
         return str(v.year)
-    m = re.search(r"\b((?:19|20)\d{2})\b", str(v or ""))
+    m = re.search(r"\b(19\d{2}|[23]\d{3})\b", str(v or ""))          # 3005, as a list may write a term of 999 years
     return m.group(1) if m else "unstated"
 
 
@@ -420,6 +454,104 @@ def _whole_column(formula) -> bool:
     """A formula that adds a table's whole column, SUM(Table1[gallons]), and not its own row's cell."""
     f = str(formula or "")
     return bool(re.search(r"\bSUM\(\s*\w+\[[^\[\]#@]+\]\s*\)", f, re.I)) and "#This Row" not in f and "@" not in f
+
+
+def _given_back(rows: list[list[int]]) -> set[int]:
+    """The permits whose own volume the stated sums give back. rows: each sum's membership, 1 for a permit it adds.
+    A permit's volume follows from the sums exactly when its unit vector lies in their row space, which in the exact
+    reduced row echelon form is a row with one entry, at that permit's column."""
+    from fractions import Fraction
+    m = [[Fraction(x) for x in row] for row in rows if any(row)]
+    pivots: list[int] = []
+    r, width = 0, len(m[0]) if m else 0
+    for c in range(width):
+        piv = next((i for i in range(r, len(m)) if m[i][c] != 0), None)
+        if piv is None:
+            continue
+        m[r], m[piv] = m[piv], m[r]
+        inv = 1 / m[r][c]
+        m[r] = [x * inv for x in m[r]]
+        for i in range(len(m)):
+            if i != r and m[i][c] != 0:
+                f = m[i][c]
+                m[i] = [x - f * y for x, y in zip(m[i], m[r])]
+        pivots.append(c)
+        r += 1
+        if r == len(m):
+            break
+    return {c for c, row in zip(pivots, m[:r]) if sum(1 for x in row if x != 0) == 1}
+
+
+def _across_splits(out: dict, dims: dict, keys: list[dict], rownos: list[int], used: list[bool],
+                   sheet_rows: set | None) -> int:
+    """Withhold group sums, the smallest first, until no permit's volume follows from the store's sums taken together:
+    the total, each split's stated groups and what each holds back together, the sheet's own total and the permits
+    beside a used sum. keys: each permit's group in every split; rownos: each permit's row on the sheet; used: whether
+    it carries a used amount above zero; sheet_rows: the rows the sheet's own total adds (None: every permit). Returns
+    how many group sums were withheld; where no group sum is left to withhold, the totals go, the used permits' sum
+    first."""
+    n = len(keys)
+
+    def sums() -> list[list[int]]:
+        e = []
+        if out["totals"]["permitted_af_per_year"] is not None:
+            e.append([1] * n)
+        for dim in dims:
+            st = out.get(dim)
+            if not st:
+                continue
+            for k, g in st.items():
+                if "permitted_af_per_year" in g:
+                    e.append([1 if p[dim] == k else 0 for p in keys])
+            ap = out["sums_not_stated_apart"].get(dim)
+            if ap and ap.get("permitted_af_per_year") is not None:
+                held = {k for k, g in st.items() if g["permits"] and "permitted_af_per_year" not in g}
+                e.append([1 if p[dim] in held else 0 for p in keys])
+        stt = out.get("sheet_total")
+        if stt and stt.get("permitted_af_per_year") is not None:
+            e.append([1 if (sheet_rows is None or r in sheet_rows) else 0 for r in rownos])
+        rep = out.get("reported") or {}
+        if rep.get("permitted_af_per_year_over_the_same_permits") is not None:
+            e.append([1 if u else 0 for u in used])
+        return e
+
+    why = "withheld: with the store's other sums it would give one permit's volume back"
+    withheld = 0
+    while n:
+        back = _given_back(sums())
+        if not back:
+            break
+        cands = sorted((g["permits"], i, dim, k) for i, dim in enumerate(dims) for k, g in (out.get(dim) or {}).items()
+                       if "permitted_af_per_year" in g and any(keys[j][dim] == k for j in back))
+        if not cands:
+            rep, stt = out.get("reported") or {}, out.get("sheet_total") or {}
+            if rep.get("permitted_af_per_year_over_the_same_permits") is not None:
+                rep.pop("permitted_af_per_year_over_the_same_permits")
+                rep.pop("permits_with_both", None)
+                rep["why_no_permitted_sum"] = why
+            elif stt.get("permitted_af_per_year") is not None:
+                stt.pop("permitted_af_per_year")
+                stt["carried"], stt["why"] = False, why
+            else:
+                out["totals"]["permitted_af_per_year"] = out["totals"]["mean_permit_af"] = None
+                out["totals"]["why_no_sum"] = why
+            continue
+        _, _, dim, k = cands[0]
+        st = out[dim]
+        st[k].pop("permitted_af_per_year")
+        withheld += 1
+        held = [kk for kk, g in st.items() if g["permits"] and "permitted_af_per_year" not in g]
+        if len(held) == 1:                      # a group held back alone would be stated by what is held back together
+            rest = sorted((g["permits"], kk) for kk, g in st.items() if "permitted_af_per_year" in g)
+            if rest:
+                st[rest[0][1]].pop("permitted_af_per_year")
+                withheld += 1
+                held.append(rest[0][1])
+        ap = {"groups": len(held), "permits": sum(st[kk]["permits"] for kk in held)}
+        if ap["permits"] >= MIN_PERMITS:
+            ap["permitted_af_per_year"] = round(sum(dims[dim][kk]["af"] for kk in held), 3)
+        out["sums_not_stated_apart"][dim] = ap
+    return withheld
 
 
 def _floor(groups: dict, own_sums: bool) -> tuple[dict, dict | None]:
@@ -448,11 +580,27 @@ def _floor(groups: dict, own_sums: bool) -> tuple[dict, dict | None]:
 
 def build(district: str, header: list, rows: list, received: str, request_ref: str | None, source_file: str,
           sha: str, unit: str | None = None, explicit_map: dict | None = None, source_url: str | None = None, *,
-          sheet: dict | None = None) -> dict:
+          sheet: dict | None = None, county_for_all: str | None = None, aquifer_for_all: str | None = None) -> dict:
     """The store for one register. header and rows as read_table gives them; sheet, read_table's other facts (row
     numbers, the volume cells' formulas, the header's row), is what lets a workbook's own total say which rows it
-    adds. unit is needed only when the volume column's header states none."""
+    adds. unit is needed only when the volume column's header states none. county_for_all and aquifer_for_all are the
+    county and aquifer the office's own words put the whole list in, where the list has no such column."""
     cols, dropped = map_columns(header, explicit_map)
+    if county_for_all is not None:
+        if "county" in cols:
+            raise SystemExit(f"the list has a county column ({cols['county']!r}); --county-for-all is for a list without one")
+        if _county(county_for_all) is None:
+            raise SystemExit(f"--county-for-all {county_for_all!r} is not one of Texas's 254 counties")
+        county_for_all = _county(county_for_all)
+    if aquifer_for_all is not None:
+        if "aquifer" in cols:
+            raise SystemExit(f"the list has an aquifer column ({cols['aquifer']!r}); --aquifer-for-all is for a list without one")
+        if label("aquifer", aquifer_for_all) != re.sub(r"\s+", " ", aquifer_for_all).strip():
+            raise SystemExit(f"--aquifer-for-all {aquifer_for_all!r} does not read as an aquifer")
+        aquifer_for_all = re.sub(r"\s+", " ", aquifer_for_all).strip()
+    for_all = {"county": county_for_all, "aquifer": aquifer_for_all}
+    far_after = int(received[:4]) + FAR_YEARS
+    far_years: list[int] = []
     if "volume" not in cols:
         raise SystemExit(f"no permitted-volume column found (columns were {header}); pass --map volume=<column>")
     vol = cols["volume"]
@@ -472,7 +620,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     numbers = sheet.get("row_numbers") or list(range(2, len(rows) + 2))
     formulas = sheet.get("formulas") or {}
     letter = sheet.get("volume_letter")
-    labels = [cols[f] for f in ("use", "county", "aquifer", "status", "term_end") if f in cols]
+    labels = [cols[f] for f in ("use", "county", "aquifer", "status", "term_end", "kind") if f in cols]
     naming = dropped + labels
 
     def names_nothing(r: dict) -> bool:
@@ -510,14 +658,18 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         raise SystemExit(f"{len(totals_at)} of {len(rows)} rows read as the sheet's own totals: the volume column looks like "
                          "running sums, not permits; pass --map volume=<column>")
 
-    dims = {"by_use": {}, "by_county": {}, "by_aquifer": {}, "by_status": {}, "by_year_the_permit_ends": {}}
-    field_of = {"by_use": "use", "by_county": "county", "by_aquifer": "aquifer", "by_status": "status",
+    dims = {"by_use": {}, "by_county": {}, "by_aquifer": {}, "by_status": {}, "by_kind": {}, "by_year_the_permit_ends": {}}
+    field_of = {"by_use": "use", "by_county": "county", "by_aquifer": "aquifer", "by_status": "status", "by_kind": "kind",
                 "by_year_the_permit_ends": "term_end"}
     uses_as_spelled: dict[str, str] = {}
-    not_spelled = {f: {"labels": set(), "rows": 0} for f in ("use", "county", "aquifer", "status")}
+    not_spelled = {f: {"labels": set(), "rows": 0} for f in ("use", "county", "aquifer", "status", "kind")}
     bins = {_bin(lo, hi): 0 for lo, hi in BINS}
     vols: list[float] = []
     by_row: dict[int, float] = {}
+    permit_keys: list[dict] = []                          # each permit's group in every split, for the check across them
+    permit_rowno: list[int] = []
+    permit_used: list[bool] = []
+    sheet_rows: set | None = None
     unread = zero = 0
     used_n = used_above = used_both = 0
     used_sum = used_permitted = 0.0
@@ -525,10 +677,14 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     def key_of(dim: str, r: dict) -> str:
         f = field_of[dim]
         if f not in cols:
-            return "unstated"
+            return for_all.get(f) or "unstated"
         raw = r.get(cols[f])
         if f == "term_end":
-            return _year(raw)
+            y = _year(raw)
+            if y.isdigit() and int(y) > far_after:
+                far_years.append(int(y))
+                return NO_END
+            return y
         if f == "use":
             if _blank(raw):
                 return "unstated"
@@ -562,12 +718,14 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
                 if lo <= af < hi:
                     bins[_bin(lo, hi)] += 1
                     break
+        keys = {dim: key_of(dim, r) for dim in dims}
         for dim, groups in dims.items():
-            g = groups.setdefault(key_of(dim, r), {"rows": 0, "permits": 0, "af": 0.0})
+            g = groups.setdefault(keys[dim], {"rows": 0, "permits": 0, "af": 0.0})
             g["rows"] += 1
             if af is not None:
                 g["permits"] += 1
                 g["af"] += af
+        with_used = False
         if "used" in cols:
             u = _num(r.get(cols["used"]))
             if u is not None and u >= 0:
@@ -578,6 +736,11 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
                     if af is not None:
                         used_both += 1
                         used_permitted += af
+                        with_used = True
+        if af is not None:
+            permit_keys.append(keys)
+            permit_rowno.append(numbers[i])
+            permit_used.append(with_used)
 
     n = len(vols)
     vols.sort()
@@ -592,6 +755,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         if refs is not None:
             k = sum(1 for row in by_row if row in refs)
             how = "the cell's own formula"
+            sheet_rows = set(refs)
         elif abs(printed - total) <= max(0.51, 0.0005 * total):
             k, how = n, "the sum of every permit's volume, which it equals"
         else:
@@ -614,7 +778,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
                                                      "the difference would be theirs")
     stated, apart = {}, {}
     for dim, groups in dims.items():
-        if field_of[dim] not in cols:
+        if field_of[dim] not in cols and not for_all.get(field_of[dim]):
             stated[dim] = None                            # the sheet has no column for it
             continue
         stated[dim], a = _floor(groups, own_sums)
@@ -631,7 +795,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         totals["why_no_sum"] = ("fewer than three permits carry a volume" if n < MIN_PERMITS
                                 else "the sheet's own total leaves out one or two permits")
     out = {"meta": {
-        "version": "district-permit-register-3", "district": district, "received": received, "retrieved": received,
+        "version": "district-permit-register-4", "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
         "unit_as_received": unit, "unit_from": unit_from, "columns_read": cols, "columns_dropped_by_name": dropped,
@@ -643,14 +807,24 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         "labels_not_spelled": {f: {"labels": len(v["labels"]), "rows": v["rows"]} for f, v in not_spelled.items() if v["rows"]},
         "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume — dropped at the row; "
                             "no sum over fewer than three permits, no median volume and no largest permit's share, since each "
-                            "would be a permit's own figure; no label that does not read as a class; and nothing about what "
-                            "was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+                            "would be a permit's own figure; no sum that, with the store's others, gives one permit's volume "
+                            "back; no label that does not read as a class; and nothing about what was PUMPED beyond a used "
+                            "column's own sum, kept apart: a register states what may be produced",
         "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
     }, "totals": totals, "sheet_total": sheet_total,
         "by_use": stated["by_use"], "uses_as_spelled_by_the_district": dict(sorted(uses_as_spelled.items())),
         "by_county": stated["by_county"], "by_aquifer": stated["by_aquifer"], "by_status": stated["by_status"],
-        "by_year_the_permit_ends": stated["by_year_the_permit_ends"],
+        "by_kind": stated["by_kind"], "by_year_the_permit_ends": stated["by_year_the_permit_ends"],
         "sums_not_stated_apart": apart, "size_distribution_af": bins}
+    if far_years:
+        out["meta"]["end_dates_far_off"] = {
+            "after_year": far_after, "rows": len(far_years),
+            "years_as_written": f"{min(far_years)} to {max(far_years)}" if min(far_years) != max(far_years) else str(far_years[0]),
+            "read_as": f"{NO_END}: a date more than {FAR_YEARS} years after the list was received is no schedule of renewals"}
+    for f, v in for_all.items():
+        if v:
+            out["meta"][f"{f}_for_the_whole_list"] = {
+                f: v, "from": f"--{f}-for-all: the office's own word that every row is in it, the list having no {f} column"}
     # a second column of the same volume in another unit: how many rows agree
     other, other_unit = None, ""
     for h in volume_columns(header, taken=tuple(cols.values())):
@@ -684,6 +858,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
                 rep["permits_with_both"] = used_both
                 rep["permitted_af_per_year_over_the_same_permits"] = round(used_permitted, 3)
         out["reported"] = rep
+    out["meta"]["sums_withheld_across_splits"] = _across_splits(out, dims, permit_keys, permit_rowno, permit_used, sheet_rows)
     return out
 
 
@@ -851,7 +1026,11 @@ def main(argv=None) -> int:
     ap.add_argument("--request-ref")
     ap.add_argument("--source-url")
     ap.add_argument("--unit", choices=sorted(UNIT_TO_AF), help="the volume's unit, where the column's header states none")
-    ap.add_argument("--map", help="field=Column,field=Column for use, volume, county, aquifer, status, term_end, used")
+    ap.add_argument("--map", help="field=Column,field=Column for use, volume, county, aquifer, status, term_end, used, kind")
+    ap.add_argument("--county-for-all", help="the one county the office's own words put every row in, where the list has no "
+                                             "county column")
+    ap.add_argument("--aquifer-for-all", help="the one aquifer the office's own words put every row in, where the list has "
+                                              "no aquifer column")
     ap.add_argument("--show-unspelled", action="store_true",
                     help="print, on the terminal only, the labels the store does not keep as spelled")
     ap.add_argument("--out")
@@ -881,7 +1060,7 @@ def main(argv=None) -> int:
     with open(a.file, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     d = build(a.district, t["header"], t["rows"], a.received, a.request_ref, a.file, sha, a.unit, explicit, a.source_url,
-              sheet=t)
+              sheet=t, county_for_all=a.county_for_all, aquifer_for_all=a.aquifer_for_all)
     out = a.out or os.path.join(OUT_DIR, _slug(a.district) + ".json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
@@ -895,6 +1074,9 @@ def main(argv=None) -> int:
         print(f"  the sheet's own total: {said}; adds {st['adds']}, told by {st['told_by']}")
     for f, v in m["labels_not_spelled"].items():
         print(f"  {f}: {v['labels']} label(s) on {v['rows']} row(s) not kept as spelled")
+    if m.get("end_dates_far_off"):
+        fo = m["end_dates_far_off"]
+        print(f"  end dates after {fo['after_year']}: {fo['rows']} row(s), {fo['years_as_written']} as written, read as {NO_END!r}")
     rp = d.get("reported")
     if rp:
         said = f"sum {rp['sum_as_written']:,.3f} as written" if "sum_as_written" in rp else f"no sum ({rp['why_no_sum']})"
@@ -902,7 +1084,7 @@ def main(argv=None) -> int:
               f"{rp['rows_with_an_amount_above_zero']:,} above zero; {said}")
     if a.show_unspelled:
         cols = m["columns_read"]
-        for f in ("use", "county", "aquifer", "status"):
+        for f in ("use", "county", "aquifer", "status", "kind"):
             if f in cols:
                 seen = sorted({_fold(r.get(cols[f])) for r in t["rows"] if label(f, r.get(cols[f])) == NOT_SPELLED})
                 if seen:

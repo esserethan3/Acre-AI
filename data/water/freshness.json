@@ -3,16 +3,16 @@
   "built":"2026-11-13",
   "by_status":{
    "DERIVED":8,
-   "FRESH":169,
+   "FRESH":170,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":229,
+  "files_the_declarations_name":230,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":206,
+  "stores":207,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -3833,7 +3833,7 @@
    "basis":"a district's answer to a records request, received 2026-11-10; a later list comes only by asking again",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_district_permit_register.py --district \"Central Texas Groundwater Conservation District\" --received 2026-11-10 --request-ref \"registers n=35\" --file \"records_requests/water/replies/registers_35/1a1c70355124283e/permits_11_10_2026.csv\"",
-   "bytes":5288,
+   "bytes":5714,
    "derived":false,
    "failures":{},
    "note":"Its 199 permits as counts, sums and size bins by aquifer, status and the year each ends; its reported column, 197 of its 199 amounts zero, states no sum; no sum over fewer than three permits. The list stays in the git-ignored replies folder. No row reads the store yet.",
@@ -3848,7 +3848,30 @@
    "status":"FRESH",
    "store":"water/district_permit_registers/central_texas_groundwater_conservation_district.json",
    "superseded_by":"",
-   "version":"district-permit-register-3"
+   "version":"district-permit-register-4"
+  },
+  {
+   "age_days":1,
+   "also_files":[],
+   "basis":"a district's answer to a records request, received 2026-11-12; a later list comes only by asking again",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/import_district_permit_register.py --district \"Hemphill County Underground Water Conservation District\" --received 2026-11-12 --request-ref \"registers n=39\" --unit af --map \"use=Permitted Uses,volume=Amount By Acres,status=Status,term_end=Expiration,kind=Type\" --county-for-all Hemphill --aquifer-for-all Ogallala --file \"records_requests/water/replies/registers_39/1a1d0fbfd33defda/Permits.xlsx\"",
+   "bytes":6444,
+   "derived":false,
+   "failures":{},
+   "note":"Its 273 rows, 134 of them drilling permits with no volume, as counts, sums and size bins by use, status, kind and the year each ends, read in acre-feet a year from its acre-feet column, which its gallons agree with on all 139 permits with a volume; Hemphill County and the Ogallala for the whole list, on the office's word. The 115 written to end in 3003 to 3025 have no end in view. No sum over fewer than three permits, and none that with the others gives a permit back. The workbook stays in the git-ignored replies folder. No row reads the store yet.",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-11-12",
+   "retrieved":"2026-11-12",
+   "source":"Hemphill County UWCD's permit list (Permits.xlsx), sent in answer to the register letter of 2026-11-04 (registers_reply_log.csv n=39)",
+   "source_cadence":"on request",
+   "status":"FRESH",
+   "store":"water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
+   "superseded_by":"",
+   "version":"district-permit-register-4"
   },
   {
    "age_days":11,
@@ -3879,7 +3902,7 @@
    "basis":"a district's answer to a records request, received 2026-11-11; a later list comes only by asking again",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_district_permit_register.py --district \"Menard County Underground Water District\" --received 2026-11-11 --request-ref \"registers n=57\" --file \"records_requests/water/replies/registers_57/1a1cbc7a678f4a78/search_results_11_5_2026.csv\"",
-   "bytes":3831,
+   "bytes":3955,
    "derived":false,
    "failures":{},
    "note":"Counts of its 43 wells by use, aquifer and status, and the permitted volume of the 7 that carry one; no sum over fewer than three permits, and no label that does not read as a class. The list stays in the git-ignored replies folder. No row reads the store yet.",
@@ -3894,7 +3917,7 @@
    "status":"FRESH",
    "store":"water/district_permit_registers/menard_county_underground_water_district.json",
    "superseded_by":"",
-   "version":"district-permit-register-3"
+   "version":"district-permit-register-4"
   },
   {
    "age_days":9,
@@ -3902,7 +3925,7 @@
    "basis":"a district's answer to a records request, received 2026-11-04; a later register comes only by asking again",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_district_permit_register.py --district \"Neches and Trinity Valleys Groundwater Conservation District\" --received 2026-11-04 --request-ref \"frac24 n=26\" --file \"records_requests/water/replies/frac24_26/Operating Permits Issued.xlsx\"",
-   "bytes":3125,
+   "bytes":3249,
    "derived":false,
    "failures":{},
    "note":"Its 610 permits as counts, sums and size bins, by the year each ends, with the sheet's own total kept apart; no sum over fewer than three permits. The workbook stays in the git-ignored replies folder. No row reads the store yet.",
@@ -3917,7 +3940,7 @@
    "status":"FRESH",
    "store":"water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
    "superseded_by":"",
-   "version":"district-permit-register-3"
+   "version":"district-permit-register-4"
   },
   {
    "age_days":3,
@@ -3925,7 +3948,7 @@
    "basis":"a district's answer to a records request, received 2026-11-10; a later list comes only by asking again",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_district_permit_register.py --district \"Plum Creek Conservation District\" --received 2026-11-10 --request-ref \"registers n=65\" --unit af --file \"records_requests/water/replies/registers_65/1a1c589892e50bc2/PCCD Permitted Wells 2026.xlsx\"",
-   "bytes":3129,
+   "bytes":3253,
    "derived":false,
    "failures":{},
    "note":"Its 57 wells (a list of wells, not of permits) as counts, sums and size bins by use, the aquifer split withheld whole; read in acre-feet a year, the unit of the District's own report, and each sum it states holds three of the District's permits or more. The workbook stays in the git-ignored replies folder. No row reads the store yet.",
@@ -3940,7 +3963,7 @@
    "status":"FRESH",
    "store":"water/district_permit_registers/plum_creek_conservation_district.json",
    "superseded_by":"",
-   "version":"district-permit-register-3"
+   "version":"district-permit-register-4"
   },
   {
    "age_days":9,
@@ -3948,7 +3971,7 @@
    "basis":"a district's answer to a records request, received 2026-11-04; a later list comes only by asking again",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_district_permit_register.py --district \"San Patricio County Groundwater Conservation District\" --received 2026-11-04 --request-ref \"registers n=46\" --file \"records_requests/water/replies/registers_46/1a1a8531f0b0a2ff/Permitted wells.xlsx\"",
-   "bytes":3570,
+   "bytes":3694,
    "derived":false,
    "failures":{},
    "note":"Its 70 permits as counts, sums and size bins by status, the sheet's own total kept apart with how many permits it adds, and the sum of its metered-use column apart; no sum over fewer than three permits. The workbook stays in the git-ignored replies folder. No row reads the store yet.",
@@ -3963,7 +3986,7 @@
    "status":"FRESH",
    "store":"water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
    "superseded_by":"",
-   "version":"district-permit-register-3"
+   "version":"district-permit-register-4"
   },
   {
    "age_days":6,

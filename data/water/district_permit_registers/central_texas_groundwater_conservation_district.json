@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-3",
+  "version": "district-permit-register-4",
   "district": "Central Texas Groundwater Conservation District",
   "received": "2026-11-10",
   "retrieved": "2026-11-10",
@@ -49,8 +49,15 @@
     "rows": 9
    }
   },
-  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
-  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production"
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "end_dates_far_off": {
+   "after_year": 2126,
+   "rows": 6,
+   "years_as_written": "3000",
+   "read_as": "no end in view: a date more than 100 years after the list was received is no schedule of renewals"
+  },
+  "sums_withheld_across_splits": 0
  },
  "totals": {
   "rows": 199,
@@ -141,6 +148,7 @@
    "permitted_af_per_year": 11.0
   }
  },
+ "by_kind": null,
  "by_year_the_permit_ends": {
   "2016": {
    "rows": 1,
@@ -191,9 +199,14 @@
    "permits": 11,
    "permitted_af_per_year": 369.91
   },
+  "no end in view": {
+   "rows": 6,
+   "permits": 5,
+   "permitted_af_per_year": 146.0
+  },
   "unstated": {
-   "rows": 12,
-   "permits": 9
+   "rows": 6,
+   "permits": 4
   }
  },
  "sums_not_stated_apart": {
@@ -204,8 +217,8 @@
   },
   "by_year_the_permit_ends": {
    "groups": 2,
-   "permits": 11,
-   "permitted_af_per_year": 704.08
+   "permits": 6,
+   "permitted_af_per_year": 558.08
   }
  },
  "size_distribution_af": {

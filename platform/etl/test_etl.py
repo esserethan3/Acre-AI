@@ -36959,7 +36959,7 @@ _s274 = _reg274(_r274)
 _j274 = json.dumps(_s274)
 _t274 = _s274["totals"]
 check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
-      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-3"
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-4"
       and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
       "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
 check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
@@ -37139,8 +37139,8 @@ for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_
     with open(os.path.join(_dir274, _n274x + ".json"), encoding="utf-8") as _fh274:
         _st274[_n274x.split("_")[0]] = json.load(_fh274)
 _keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
-            "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
-check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-3"
+            "by_kind", "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-4"
           and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
           and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
       "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
@@ -39948,7 +39948,7 @@ def _reg303(used):
 
 _s303 = _reg303([0, 0, 0, 40, 60])
 _a303, _b303, _c303 = _s303["reported"], _reg303([0, 10, 20, 30, 0])["reported"], _reg303([5, 10, 20, 30, 35])["reported"]
-check(_s303["meta"]["version"] == "district-permit-register-3" and _a303["rows_with_an_amount"] == 5
+check(_s303["meta"]["version"] == "district-permit-register-4" and _a303["rows_with_an_amount"] == 5
       and _a303["rows_with_an_amount_above_zero"] == 2 and "sum_as_written" not in _a303 and "reported_af" not in _a303
       and "permits_with_both" not in _a303 and "one or two permits" in _a303["why_no_sum"] and _a303["unit"] == "af"
       and 100.0 not in [v for v in _a303.values() if isinstance(v, float)],
@@ -39961,20 +39961,21 @@ check(_c303["sum_as_written"] == 100.0 and _c303["permits_with_both"] == 5
       and _c303["permitted_af_per_year_over_the_same_permits"] == 1500.0 and "why_no_sum" not in _c303,
       "  five amounts above zero state their sum beside the permitted volume of the same five permits")
 
-# the stores held: every register through the importer is of its third version, the producer sheets apart
+# the stores held: every register through the importer is of its fourth version, the producer sheets apart
 _dir303 = os.path.join(_REPO, "data", "water", "district_permit_registers")
 _all303 = {}
 for _f303 in sorted(os.listdir(_dir303)):
     with open(os.path.join(_dir303, _f303), encoding="utf-8") as _fh303:
         _all303[_f303[:-5]] = json.load(_fh303)
 check({k: v["meta"]["version"] for k, v in _all303.items()} == {
-    "central_texas_groundwater_conservation_district": "district-permit-register-3",
+    "central_texas_groundwater_conservation_district": "district-permit-register-4",
+    "hemphill_county_underground_water_conservation_district": "district-permit-register-4",
     "lost_pines_groundwater_conservation_district": "district-producer-sheets-1",
-    "menard_county_underground_water_district": "district-permit-register-3",
-    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-3",
-    "plum_creek_conservation_district": "district-permit-register-3",
-    "san_patricio_county_groundwater_conservation_district": "district-permit-register-3"},
-      "  six district stores: five registers of the importer's third version and Lost Pines GCD's producer sheets")
+    "menard_county_underground_water_district": "district-permit-register-4",
+    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-4",
+    "plum_creek_conservation_district": "district-permit-register-4",
+    "san_patricio_county_groundwater_conservation_district": "district-permit-register-4"},
+      "  seven district stores: six registers of the importer's fourth version and Lost Pines GCD's producer sheets")
 
 
 def _sums303(d):
@@ -40631,6 +40632,139 @@ with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), e
 check(_q317["reply_received"] == "2026-11-12" and _q317["response"] == "records" and _q317["fee_quoted"] == "15.00",
       "  and the request queue carries Hemphill's reply from the log")
 del _r317, _t317, _a317, _q317
+release_stores()
+# ---------------------------------------------------------------- the register importer's fourth version, and Hemphill's register (2026-11-13)
+print("\nimport_district_permit_register: a permit's kind, an end date centuries on, one county for a whole list, and no "
+      "permit given back across splits")
+# the solver: a permit's volume follows from the sums exactly when its unit vector lies in their row space
+check(_ip274._given_back([[1, 1, 1], [0, 1, 1]]) == {0} and _ip274._given_back([[1, 1, 1]]) == set()
+      and _ip274._given_back([[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0]]) == set()
+      and _ip274._given_back([[1, 1, 0], [0, 1, 1], [1, 1, 1]]) == {0, 1, 2},
+      "  the sums give a permit back exactly when its own volume follows from them: the total less a group of the rest "
+      "does, two crossing pairs do not")
+
+# a kind column is read where --map names it, and never guessed
+_h319 = ["Permittee", "Permit No.", "Type", "Use", "Permitted Amount (AF/yr)", "Status", "Expiration"]
+_r319 = [["A", "1", "Large Production", "Irrigation", "500", "Active", "2030-06-30"],
+         ["B", "2", "Large Production", "Irrigation", "400", "Active", "2030-06-30"],
+         ["C", "3", "Large Production", "Irrigation", "300", "Active", "2031-06-30"],
+         ["D", "4", "Large Production", "Irrigation", "200", "Active", "2031-06-30"],
+         ["E", "5", "Small Production", "Irrigation", "50", "Active", "3005-01-01"],
+         ["F", "6", "Small Production", "Irrigation", "40", "Active", "3006-01-01"],
+         ["G", "7", "Small Production", "Irrigation", "30", "Active", "3007-01-01"],
+         ["H", "8", "Export", "Irrigation", "900", "Active", "2050-01-01"],
+         ["I", "9", "Smith Ranch Well", "Irrigation", "10", "Active", "2030-06-30"],
+         ["J", "10", "Construction/Drilling", "Irrigation", "0", "Expired", "2020-01-01"]]
+_k319 = _reg274(_r319, header=_h319, explicit_map={"kind": "Type"})
+_n319 = _reg274(_r319, header=_h319)
+_bk319 = _k319["by_kind"]
+check(_k319["meta"]["version"] == "district-permit-register-4" and _k319["meta"]["columns_read"]["kind"] == "Type"
+      and _bk319["Large Production"] == {"rows": 4, "permits": 4, "permitted_af_per_year": 1400.0}
+      and _bk319["Construction/Drilling"] == {"rows": 1, "permits": 0}
+      and _bk319["Export"] == {"rows": 1, "permits": 1} and "permitted_af_per_year" not in _bk319["Small Production"]
+      and _k319["sums_not_stated_apart"]["by_kind"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 1030.0}
+      and _k319["meta"]["labels_not_spelled"]["kind"] == {"labels": 1, "rows": 1} and "Smith" not in json.dumps(_k319)
+      and _n319["by_kind"] is None and "kind" not in _n319["meta"]["columns_read"],
+      "  a kind column is read only where it is named: each kind under the floor, the export permit's sum held back with "
+      "the smallest group's, a kind that names a ranch counted and not kept, and a column called Type never guessed")
+# an end date more than a century after the list was received is no end in view
+_y319 = _k319["by_year_the_permit_ends"]
+check(_y319["no end in view"] == {"rows": 3, "permits": 3, "permitted_af_per_year": 120.0}
+      and not any(k.startswith("300") for k in _y319)
+      and _k319["meta"]["end_dates_far_off"]["after_year"] == 2126 and _k319["meta"]["end_dates_far_off"]["rows"] == 3
+      and _k319["meta"]["end_dates_far_off"]["years_as_written"] == "3005 to 3007"
+      and "2050" in _y319 and "end_dates_far_off" not in _reg274(_r319[:4], header=_h319)["meta"],
+      "  the three permits written to end in 3005 to 3007 end with no end in view, the years written said once in the "
+      "meta; 2050 is a year")
+# one county and one aquifer for the whole list, where the office's own words give them and the list has no column
+_c319 = _reg274([r[:2] + r[3:5] for r in _r319[:7]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+                county_for_all="hemphill county", aquifer_for_all="Ogallala")
+check(_c319["by_county"] == {"Hemphill": {"rows": 7, "permits": 7, "permitted_af_per_year": 1520.0}}
+      and _c319["by_aquifer"] == {"Ogallala": {"rows": 7, "permits": 7, "permitted_af_per_year": 1520.0}}
+      and _c319["meta"]["county_for_the_whole_list"]["county"] == "Hemphill"
+      and _c319["meta"]["aquifer_for_the_whole_list"]["aquifer"] == "Ogallala"
+      and "county column" in (_refused274(lambda: _reg274(
+          [["A", "1", "Irrigation", "Comal", "Trinity", "110", "Active"]] * 3, county_for_all="Comal")) or "")
+      and "254 counties" in (_refused274(lambda: _reg274(
+          [r[:2] + r[3:5] for r in _r319[:3]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+          county_for_all="Gotham")) or "")
+      and "does not read as an aquifer" in (_refused274(lambda: _reg274(
+          [r[:2] + r[3:5] for r in _r319[:3]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+          aquifer_for_all="Smith Ranch")) or ""),
+      "  the office's county and aquifer stand for a whole list without those columns; a list with a county column, a "
+      "county not among the 254 and an aquifer that reads as a name are refused")
+
+# across splits: the small permits less those with no end in view, less the cancelled, would be one permit's own
+_hx319 = ["Permittee", "Permit No.", "Type", "Use", "Permitted Amount (AF/yr)", "Status", "Expiration"]
+_rx319 = ([["P0", "0", "Small Production", "Irrigation", "70", "Expired", "2030-01-01"]]
+          + [[f"N{i}", f"1{i}", "Small Production", "Irrigation", str(10 + i), "Active", "3010-01-01"] for i in range(3)]
+          + [[f"C{i}", f"2{i}", "Small Production", "Irrigation", str(20 + i), "Permit Cancelled", "2030-01-01"]
+             for i in range(3)]
+          + [[f"L{i}", f"3{i}", "Large Production", "Irrigation", str(300 + i), "Active", "2030-01-01"] for i in range(3)]
+          + [[f"E{i}", f"4{i}", "Large Production", "Irrigation", str(400 + i), "Expired", "2030-01-01"] for i in range(2)])
+_x319 = _reg274(_rx319, header=_hx319, explicit_map={"kind": "Type"})
+_fl319 = {"by_kind": [r[2] for r in _rx319], "by_status": [r[5] for r in _rx319],
+          "by_year_the_permit_ends": ["no end in view" if r[6].startswith("3") else r[6][:4] for r in _rx319]}
+_v319 = [float(r[4]) for r in _rx319]
+_eq319 = [([1] * len(_rx319), _x319["totals"]["permitted_af_per_year"])] if _x319["totals"]["permitted_af_per_year"] else []
+for _d319, _of319 in _fl319.items():
+    _held319 = {k for k, g in (_x319[_d319] or {}).items() if g["permits"] and "permitted_af_per_year" not in g}
+    _eq319 += [([1 if o == k else 0 for o in _of319], g["permitted_af_per_year"])
+               for k, g in (_x319[_d319] or {}).items() if "permitted_af_per_year" in g]
+    _ap319 = (_x319["sums_not_stated_apart"].get(_d319) or {}).get("permitted_af_per_year")
+    if _ap319 is not None:
+        _eq319.append(([1 if o in _held319 else 0 for o in _of319], _ap319))
+_raw319 = _ip274._across_splits                     # the same list under the floor alone states all three sums
+check(_x319["meta"]["sums_withheld_across_splits"] >= 1 and _ip274._given_back([e for e, _ in _eq319]) == set()
+      and all(abs(sum(v for v, m in zip(_v319, e) if m) - s) < 0.01 for e, s in _eq319)
+      and all(g["permits"] >= 3 for _, g in _sums274(_x319))
+      and all(abs(g["permitted_af_per_year"] - 70.0) > 0.001 for _, g in _sums274(_x319)),
+      "  a list whose small permits, less those with no end in view and less the cancelled, would be one expired permit's "
+      "own: group sums are withheld until no permit's volume follows from the sums stated, each of which is the list's")
+try:
+    _ip274._across_splits = lambda *a, **k: 0
+    _f319 = _reg274(_rx319, header=_hx319, explicit_map={"kind": "Type"})
+finally:
+    _ip274._across_splits = _raw319
+check(all("permitted_af_per_year" in _f319[d][k] for d, k in (("by_kind", "Small Production"), ("by_status", "Permit Cancelled"),
+                                                             ("by_year_the_permit_ends", "no end in view"))),
+      "  and under the floor alone the list states all three of those sums, each over three permits or more")
+
+# Hemphill County UWCD's register, imported under the fourth version
+with open(os.path.join(_REPO, "data", "water", "district_permit_registers",
+                       "hemphill_county_underground_water_conservation_district.json"), encoding="utf-8") as _fh319:
+    _hm319 = json.load(_fh319)
+_mm319 = _hm319["meta"]
+check(_mm319["version"] == "district-permit-register-4" and _mm319["received"] == "2026-11-12"
+      and _mm319["request_ref"] == "registers n=39" and _mm319["source_file"] == "Permits.xlsx"
+      and _mm319["unit_as_received"] == "af" and _mm319["unit_from"] == "--unit"
+      and _mm319["columns_read"] == {"use": "Permitted Uses", "volume": "Amount By Acres", "status": "Status",
+                                     "term_end": "Expiration", "kind": "Type"}
+      and _mm319["columns_dropped_by_name"] == ["Permit Number"] and {"Comment", "Term", "Export"} <= set(_mm319["columns_ignored"])
+      and _mm319["second_volume_column"] == {"column": "Amount By Gallons", "unit": "gal",
+                                             "agrees_on": "139 of 139 permits with both"}
+      and _mm319["county_for_the_whole_list"]["county"] == "Hemphill"
+      and _mm319["aquifer_for_the_whole_list"]["aquifer"] == "Ogallala",
+      "  Hemphill County UWCD's list: read in acre-feet a year from its acre-feet column, which its gallons agree with on "
+      "all 139 permits; its kind column named; the county and aquifer the office's words give the whole list")
+check(_hm319["totals"]["rows"] == 273 and _hm319["totals"]["permits"] == 139
+      and _hm319["totals"]["permitted_af_per_year"] == 7384.52 and _mm319["rows_with_a_zero_volume"] == 134
+      and _hm319["by_status"]["Active"] == {"rows": 128, "permits": 124, "permitted_af_per_year": 5448.66}
+      and _hm319["by_status"]["Permit Cancelled"] == {"rows": 10, "permits": 9, "permitted_af_per_year": 227.86}
+      and _hm319["by_use"]["irrigation"] == {"rows": 7, "permits": 7, "permitted_af_per_year": 1741.7}
+      and {k: (g["rows"], g["permits"]) for k, g in _hm319["by_kind"].items()} == {
+          "Construction/Drilling": (134, 0), "Export": (1, 1), "Large Production": (13, 13), "Small Production": (125, 125)}
+      and not any("permitted_af_per_year" in g for g in _hm319["by_kind"].values())
+      and _hm319["by_year_the_permit_ends"]["no end in view"] == {"rows": 115, "permits": 115, "permitted_af_per_year": 2138.1}
+      and _mm319["end_dates_far_off"]["years_as_written"] == "3003 to 3025" and _mm319["end_dates_far_off"]["rows"] == 115
+      and _mm319["sums_withheld_across_splits"] == 4,
+      "  its 273 rows: 139 permits with a volume, 7,385 acre-feet a year, the 124 active 5,449; 134 drilling permits with "
+      "none; its kinds counted with no sum, the 115 written to end in 3003 to 3025 with no end in view, and four sums "
+      "withheld so that none, with the others, is one permit's own")
+check(all(g["permits"] >= 3 for _, g in _sums274(_hm319)) and sum(_hm319["size_distribution_af"].values()) == 139
+      and not any(k in json.dumps(_hm319) for k in ("median_permit_af", "largest_permit_share")),
+      "  every sum it states is over three permits or more, and no figure is a permit's own")
+del _k319, _n319, _bk319, _y319, _c319, _x319, _eq319, _fl319, _v319, _f319, _raw319, _hm319, _mm319
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

@@ -6510,9 +6510,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
   County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved from
-  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below). No row reads a register store
-  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production
-  and Plum Creek CD's annual reports become a store.
+  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day Hemphill
+  County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit back
+  ("Hemphill County UWCD's register, and no permit given back across splits", below). No row reads a register store
+  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production,
+  Plum Creek CD's annual reports and Hemphill County UWCD's metered readings become a store.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -8441,3 +8443,63 @@ wells among the districts whose rules had not been read for oilfield water, afte
 - **Checked.** The ETL suite holds the block's answers, rules, hash and date, and each quote against the held text where
   the text is on the machine. It holds the clause through the GCD layer's short name, and a point at Quanah whose
   oilfield supply wells line closes on it before its source note.
+
+## Hemphill County UWCD's register, and no permit given back across splits (2026-11-13)
+
+Hemphill County UWCD answered its register letter of 11-04 at 18:18 UTC on 11-12, after that day's check-in had read
+the mail (step 55's section). Gmail's attachment tool brought its three files, saved under `replies/registers_39/`, each
+with its row in `reply_attachments.csv`; the statement of charges is saved as `request_charges_2026-11-10.doc`, since its
+name as sent carries the requester's. Read through the importer as it stood, the register would have given one permit's
+volume back, though every sum it stated was over three permits or more: the small production permits' sum, less those
+written to end in 3003 to 3025, less the cancelled ones, was the one expired small production permit's own. So the
+importer was made to look across its splits before the register went in (`district-permit-register-4`).
+
+- **No permit given back across splits.** Every sum a store states is an equation over its permits' volumes: the total,
+  each split's groups and what each holds back together, the sheet's own total, and the permits beside a used sum. A
+  permit's volume is given back exactly when its unit vector lies in their row space. After the floor of three, the
+  importer withholds the smallest group sum that holds a permit given back, and again, until none is, and counts what it
+  withheld (`sums_withheld_across_splits`). The six registers were audited the same way from their lists, outside the
+  importer: none of the five already on `main` gave a permit back, and Hemphill's withholds four sums.
+- **A permit's kind**, read only where `--map kind=<column>` names it, since a column called "Type" can say something
+  else (Central Texas GCD's says whether a well is existing or new). A kind is kept as spelled only when every word of it
+  is a kind word, under the same floor as every split.
+- **An end date centuries on**, more than a hundred years after the list was received, ends under "no end in view", the
+  years as written said once in the meta. A year is now read from a date written as text up to 3999, as from a date cell.
+- **One county and one aquifer for a whole list**, where the list has no such column and the office's own words give
+  them (`--county-for-all`, `--aquifer-for-all`). A list with the column, a county not among the 254 and an aquifer that
+  reads as a name are refused.
+- **The register** (`registers` n=39). `Permits.xlsx` holds a permit a row, 273 rows, each permit's amount in acre-feet a
+  year and in gallons, the two agreeing on all 139 permits with an amount above zero. It is read in acre-feet (`--unit
+  af`, the column's header saying only "Amount By Acres"), its "Type" column as the kind, and Hemphill County and the
+  Ogallala for the whole list on the office's word: "Our district all falls in Hemphill County and only Hemphill County
+  and all our wells are in the Ogallala Aquifer." 139 permits allow 7,385 acre-feet a year. The 124 active allow 5,449
+  and the 9 cancelled 228; the 3 expired and the 3 whose status does not read as a class are held back together, 1,708
+  between the 6. By use, the 7 irrigation permits allow 1,742 and the 4 livestock permits 195; the 125 that name no use
+  and the three uses of a permit each are held back together. By kind it counts 134 drilling permits
+  ("Construction/Drilling"), with no amount, 125 small production permits, 13 large production permits and one export
+  permit, and states no kind's sum. The median permit is under 10 acre-feet a year; 20 allow 100 to 500, and one 1,000
+  to 5,000.
+- **An end date 999 years on.** 115 permits are written to end in 3003 to 3025, each 999 years after its first date.
+  They are the active small production permits, and Rule 5.119(b) reads: "Production permits for small production wells
+  do not expire unless a SCDA order is issued" (a strategic conservation depletion area, where the aquifer's decline
+  exceeds the acceptable rate). Under Rule 2.003 a small production well is one equipped to produce 288,000 gallons a day
+  (200 gpm) or less, and a large one more; the large production permits carry the five-year terms Rule 5.119(a) sets.
+  The 115 allow 2,138 acre-feet a year with no end in view; 4 permits end in 2008 (790) and 4 in 2027 (1,308), and the
+  other years' 16 are held back together.
+- **Its production** (`Production.xlsx`): 333 metered readings at 21 wells, each in gallons and acre-feet, agreeing on
+  all 333, dated as reported from 2021-12-14 to 2026-10-13. By the year reported: 2022, 48 readings at 18 wells, 4,275
+  acre-feet; 2023, 66 at 17, 3,469; 2024, 69 at 18, 4,282; 2025, 62 at 17, 3,518; and 2026 to 10-13, 65 at 17, 4,091
+  (2021, 23 readings in December alone, 868). A reading is dated when it was reported, and the sheet does not say what
+  period each covers, so these are sums of what was reported in each year, not each year's production. 49 readings are
+  zero and one is negative. Who reported each reading is a column not read. Like the other districts' production by
+  well, it has no route yet; a plan round decides.
+- **The five other registers**, imported again under the fourth version, are as they were but for the version, an
+  empty kind split and no sum withheld, except Central Texas GCD's. Six of its rows are written to end in 3000; they read
+  as unstated before, a year the importer did not take from text, and now have no end in view: 5 permits, 146 acre-feet
+  a year.
+- **Checked.** The ETL suite holds the solver on small sums, and the importer on made-up lists: a kind column named and
+  one never guessed, three permits written to end in 3005 to 3007, a county and an aquifer for a whole list and the three
+  refusals, and a list whose small permits less those with no end in view and less the cancelled are one permit's own,
+  which under the floor alone states all three sums and under the fourth version gives no permit back. It holds
+  Hemphill's store to its counts and sums, #274's and #303's checks to the fourth version, and the seven district stores.
+- **Not changed.** No row reads a register store yet, and no golden row moves.

@@ -1823,6 +1823,21 @@ stores:
       District's own report, and each sum it states holds three of the District's
       permits or more. The workbook stays in the git-ignored replies folder. No row
       reads the store yet.
+  water/district_permit_registers/hemphill_county_underground_water_conservation_district.json:
+    source: "Hemphill County UWCD's permit list (Permits.xlsx), sent in answer to the register letter of 2026-11-04
+      (registers_reply_log.csv n=39)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-12; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Hemphill County Underground Water Conservation District\" --received 2026-11-12 --request-ref \"registers n=39\" --unit af --map \"use=Permitted Uses,volume=Amount By Acres,status=Status,term_end=Expiration,kind=Type\" --county-for-all Hemphill --aquifer-for-all Ogallala --file \"records_requests/water/replies/registers_39/1a1d0fbfd33defda/Permits.xlsx\""
+    note: >-
+      Its 273 rows, 134 of them drilling permits with no volume, as counts, sums and
+      size bins by use, status, kind and the year each ends, read in acre-feet a year
+      from its acre-feet column, which its gallons agree with on all 139 permits with
+      a volume; Hemphill County and the Ogallala for the whole list, on the office's
+      word. The 115 written to end in 3003 to 3025 have no end in view. No sum over
+      fewer than three permits, and none that with the others gives a permit back.
+      The workbook stays in the git-ignored replies folder. No row reads the store yet.
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

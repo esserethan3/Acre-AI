@@ -41052,6 +41052,53 @@ check("; San Patricio County GCD's own rules on oilfield water (" in _qn329
       and _qn329.index("own rules on oilfield water") < _qn329.index("(TWDB Submitted Drillers' Reports"),
       "  at Sinton the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Refugio GCD's rules on oilfield water (2026-11-13)
+print("\nRefugio GCD's own rules on oilfield water, next by wellbores and disposal wells, Texana's text word for word")
+import districtoilfield as _dof330                                            # noqa: E402
+import sitelines as _slg330                                                   # noqa: E402
+_b330 = _dof330.blocks().get("Refugio Groundwater Conservation District") or {}
+_bt330 = _dof330.blocks().get("Texana Groundwater Conservation District") or {}
+_v330 = {q: str((_b330.get(q) or {}).get("value")) for q in _dof330.VALUES}
+check(_v330 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
+                "term_or_temporary_permit": "a temporary permit of up to four months while a contested permit hearing is "
+                                            "completed"}
+      and all(_b330[q] == _bt330.get(q) for q in _dof330.VALUES)
+      and _b330.get("source_sha256") == "8f83e2d43a4ffb7621d8ba796aeba109f07636d8d5593e7acd18fe2cc661310f"
+      and str(_b330.get("source_url", "")).startswith("https://www.rgcd.org/files/665f25f8c/")
+      and str(_b330.get("read_on")) == "2026-11-13" and "adopted October 21, 2024" in _b330.get("read_from", ""),
+      "  every answer, rule, quote and note Texana's, the same text: the rig-supply well exempt through the statute by "
+      "reference, water for oil, gas and minerals use under a production permit, every new well registered, a transfer "
+      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash")
+_raw330 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "refugio-groundwater-conservation-district--d6461958.txt")
+_q330 = [a["quote"] for a in _b330.values() if isinstance(a, dict) and a.get("quote")]
+_t330 = " ".join(open(_raw330, encoding="utf-8").read().split()) if os.path.exists(_raw330) else None
+check(len(_q330) == 6 and (_t330 is None or all(" ".join(q.split()) in _t330 for q in _q330))
+      and (_t330 is None or "adopted on December 14, 2015, were superseded" in _t330)
+      and all(";" not in str(a.get("note") or "") for a in _b330.values() if isinstance(a, dict)),
+      f"  each of its six quotes is the rules' own words, found in the held text with the 2015 rules its exception names "
+      f"({'checked' if _t330 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c330 = _dof330.clause("Refugio GCD")
+check(_c330.startswith("Refugio Groundwater Conservation District's own rules on oilfield water (Refugio Groundwater "
+                       "Conservation District, Rules of the District, adopted October 21, 2024, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c330
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
+          "7.1(1))" in _c330
+      and "water used in producing an oil or gas well needs a permit (Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule "
+          "4.1(18)) — a purpose of use the rules name and not an exempt-use purpose" in _c330
+      and "short-term permits: a temporary permit of up to four months while a contested permit hearing is completed "
+          "(Rule 12.5(2))" in _c330
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c330
+      and _c330.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule, production water "
+      "under a permit, and calls frac water silent")
+_qn330 = _slg330.LINES["oilfield_supply_wells"]({"location.lat": 28.3053, "location.lon": -97.2750, "parcel.county": "Refugio",
+                                                "parcel.gcd": "Refugio GCD"}) or ""
+check("; Refugio Groundwater Conservation District's own rules on oilfield water (" in _qn330
+      and _qn330.index("own rules on oilfield water") < _qn330.index("(TWDB Submitted Drillers' Reports"),
+      "  at Refugio the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

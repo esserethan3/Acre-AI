@@ -40533,7 +40533,8 @@ if _gw313:
           and f"This request is separate from the one sent to the District on {_sent313} for its permit register" in _ml313
           and f"sent {_sent313} without this question" in _ml313
           and _pdr313.FRAC_MARK not in " ".join(_pl313.split()) and f"SENT {_sent313}." in _pl313
-          and _b313["meta"]["oilfield_questions_after_a_sent_letter"] == 1,
+          and _b313["meta"]["oilfield_questions_after_a_sent_letter"]
+          == _qd313["meta"]["oilfield_questions_after_a_sent_letter"] + 1,
           f"  a made-up SILENT block for a district whose letter went on {_sent313} without the question: the question is a "
           "second letter, NOT SENT, that says so, and the sent letter's draft is not given it")
     _bn313 = lambda rows: [dict(r, letter=os.path.basename(r.get("letter") or "")) for r in rows]   # noqa: E731
@@ -40544,7 +40545,7 @@ if _gw313:
             continue
         _p = os.path.join(_REPO, _dir313, _f)
         with open(os.path.join(_d313, _f), encoding="utf-8") as _fh:
-            _t = _fh.read()
+            _t = _fh.read().replace(os.path.relpath(_d313, _pdr313.ROOT) + os.sep, _dir313)   # a second letter names its first
         if not os.path.exists(_p) or open(_p, encoding="utf-8").read() != _t:
             _diff313.append(_f)
     check(_bn313(_b313["requests"]) == _bn313(_qd313["requests"])
@@ -40554,6 +40555,51 @@ if _gw313:
           f"  and every other request, question and letter, the sent letter's draft among them, comes out as the queue "
           f"holds it ({len(_diff313)} letter(s) differ)")
     _sh313.rmtree(_d313, ignore_errors=True)
+release_stores()
+# ---------------------------------------------------------------- Gateway GCD's rules on oilfield water (2026-11-13)
+print("\nGateway GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof312                                            # noqa: E402
+import sitelines as _slg312                                                   # noqa: E402
+_b312 = _dof312.blocks().get("Gateway GCD") or {}
+_v312 = {q: str((_b312.get(q) or {}).get("value")) for q in _dof312.VALUES}
+check(_v312 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "YES",
+                "term_or_temporary_permit": "none for short-term use, beyond a temporary permit of up to four months "
+                                            "while a contested permit case is completed, and an exemption of up to 180 "
+                                            "days, which the District may extend until the well is complete, for a well "
+                                            "supplying a rig that drills a groundwater production well the District "
+                                            "permitted"}
+      and _b312["rig_supply_exempt"]["rule"].startswith("Rule 8.1(1)(B)") and _b312["export_permit_required"]["rule"].startswith("Rule 9.1")
+      and _b312["meter_or_report"]["rule"] == "Rule 8.8(2); Rule 6.2(2)"
+      and _b312.get("source_sha256") == "cf8dc2c7de41428aefb48c48dba56960eb26609540fb436100e209c04f2239eb"
+      and str(_b312.get("source_url", "")).startswith("https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f")
+      and str(_b312.get("read_on")) == "2026-11-13" and "last amended September 4, 2025" in _b312.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's conditions and registered, a transport permit to move water out, "
+      "metering for a transport permit or a density exception, frac and production water silent, read from the 2025 "
+      "rules by their hash")
+_raw312 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "gateway-groundwater-conservation-district--cbf01202.txt")
+_q312 = [a["quote"] for a in _b312.values() if isinstance(a, dict) and a.get("quote")]
+_t312 = " ".join(open(_raw312, encoding="utf-8").read().split()) if os.path.exists(_raw312) else None
+check(len(_q312) == 5 and (_t312 is None or all(" ".join(q.split()) in _t312 for q in _q312))
+      and all(";" not in str(a.get("note") or "") for a in _b312.values() if isinstance(a, dict)),
+      f"  each of its five quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t312 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c312 = _dof312.clause("Gateway GCD")
+check(_c312.startswith("Gateway GCD's own rules on oilfield water (Gateway Groundwater Conservation District, District "
+                       "Rules, adopted July 1, 2003, last amended September 4, 2025, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 8.1(1)(B)" in _c312
+      and "moving the water out of the district needs a permit (Rule 9.1" in _c312
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 8.8(2); Rule 6.2(2))" in _c312
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c312 and _c312.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule and calls the "
+      "silences silent")
+_qn312 = _slg312.LINES["oilfield_supply_wells"]({"location.lat": 34.2979, "location.lon": -99.7404, "parcel.county": "Hardeman",
+                                                "parcel.gcd": "Gateway GCD"}) or ""
+check("; Gateway GCD's own rules on oilfield water (" in _qn312
+      and _qn312.index("own rules on oilfield water") < _qn312.index("(TWDB Submitted Drillers' Reports"),
+      "  at Quanah the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

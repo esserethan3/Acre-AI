@@ -123,7 +123,9 @@ over three permits or more, the median is a size bin, and no permit's share
 is stated (*Three registers through the importer*, below). It carries nothing
 about actual production beyond the sum of a used or metered column, kept
 apart, where the sheet has one; since 2026-11-13 that sum is over the amounts
-above zero, and three of them are needed (*Two more registers*, below).
+above zero, and three of them are needed (*Two more registers*, below). Also
+since 2026-11-13, no sum is stated that, with the store's others, gives one
+permit's volume back (*No permit given back across splits*, below).
 
 **The first register received: Lost Pines GCD's producer sheets (2026-11-02).**
 The District answered its records request with one workbook a year for
@@ -221,6 +223,46 @@ above were imported again under it).
   Its annual reports for 2011 to 2025 have no route yet.
 - `oilfield-water.md` has both in full (*Two more registers, and a zero adds
   nothing*).
+
+**No permit given back across splits, and Hemphill County UWCD's register
+(2026-11-13).** Read through the importer as it stood, Hemphill County UWCD's
+answer of 11-12 would have given one permit's volume back, though every sum it
+stated was over three permits: its small production permits' sum, less those
+written to end in 3003 to 3025, less the cancelled ones, was the one expired
+small production permit's own. The importer's fourth version
+(`district-permit-register-4`):
+
+- treats every sum a store states as an equation over the permits' volumes,
+  and after the floor of three withholds the smallest group sum that holds a
+  permit given back, until none is. The held registers were audited the same
+  way from their lists: none of the five already held gave a permit back;
+- reads a permit's kind where `--map kind=<column>` names it, and never
+  guesses it;
+- ends a date more than a century after the list was received with no end in
+  view, and reads a year up to 3999 from a date written as text;
+- takes one county and one aquifer for a whole list without those columns,
+  on the office's own word (`--county-for-all`, `--aquifer-for-all`).
+
+| District | Received | Rows | With a volume | Permitted, af/yr | What is withheld |
+|---|---|---|---|---|---|
+| Hemphill County UWCD | 2026-11-12 | 273 permits | 139 | 7,385 | every kind's sum; four groups across splits |
+
+- The office wrote that the District "all falls in Hemphill County and only
+  Hemphill County and all our wells are in the Ogallala Aquifer". Its 124
+  active permits allow 5,449 acre-feet a year; its 7 irrigation permits 1,742
+  and its 4 livestock permits 195.
+- Its "Type" column counts 134 drilling permits, with no amount, 125 small
+  production permits, 13 large and one export permit. The 115 written to end
+  in 3003 to 3025, a term of 999 years, are the active small production
+  permits, which its Rule 5.119(b) says do not expire unless an order for a
+  strategic conservation depletion area is issued: 2,138 acre-feet a year
+  with no end in view.
+- Central Texas GCD's six rows written to end in 3000, which read as unstated
+  before, now have no end in view: 5 permits, 146 acre-feet a year.
+- The District sent its metered production readings by well too, reported
+  from December 2021 to October 2026, which have no route yet.
+- `oilfield-water.md` has it in full (*Hemphill County UWCD's register, and no
+  permit given back across splits*).
 
 ## What has to be asked, and how
 
@@ -456,17 +498,30 @@ items naming each of the 101 authorities (its distinctive words, or its
 whole short name where it has none), keeps the public feature services and
 CSV items whose own extent touches Texas, reads every layer's fields, and
 classifies each layer BY ITS FIELD NAMES — WATER_LEVELS, PRODUCTION,
-PERMITS, WELLS_ONLY, OTHER — with the item's owner beside it, so a third
-party's republication or a consultant's unrelated project is visible as such.
-A class is a reading of names: it says a layer may carry the record.
-→ `data/water/district_agol_probe.json`.
+PERMITS, WELLS_ONLY, OTHER — with whose account the item sits in beside it,
+so a third party's republication or a consultant's unrelated project is
+visible as such. A class is a reading of names: it says a layer may carry the
+record. → `data/water/district_agol_probe.json`.
+
+**No user names (2026-11-13).** The store kept each item's ArcGIS user name
+until 2026-11-13. Several were individuals' e-mail addresses (a student's at
+a college, two consultants', a town employee's), and others look built from
+people's names. A user name is no longer kept. Each item now says whether the
+name carried the district's own words (`owner_names_the_district`), the
+organisation of a user name that was an e-mail address (`owner_organisation`,
+its domain) and, in words, whose account it is (`owner_kind`): one whose name
+carries the district's, an account at a named organisation, or another. The
+held store was rewritten in place by the probe's own `owner_fields()`, with no
+new search, so its items, layers, classes and probe date are those of
+2026-09-22. The ETL suite holds that no item keeps a user name and that no
+e-mail address is left anywhere in the store.
 
 | result | count |
 |---|---:|
 | authorities searched | 101 |
 | authorities with a kept item | 15 |
 | layers classified | 309, in 15 districts |
-| districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its owner as the noise it is) |
+| districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its account's organisation as the noise it is) |
 | districts with a layer read as production or permits | Edwards Aquifer Authority (a one-feature "WeelsDB" with entity names, not read), Kinney County GCD (111 static wells and rain gauges with a "Permitted" flag and owner names — imported as a monitoring inventory, owners dropped; below), Prairielands GCD (105 well points from a consultant, a register with names — imported as a consultant's subset, names dropped; below) |
 
 **What it yielded.** Panhandle GCD's observation-well network (above) — the
@@ -1205,6 +1260,28 @@ the readings behind the dashboard's charts are not served — and are not
 read; its 'Permitted Wells' layer (85 rows: ids and a permit id) carries
 no volume. Brazos Valley, Hemphill and Presidio still link no public page
 and stay listed as not read.
+
+## A crawled page's label names no one (2026-11-13)
+
+The fee-document and permit-register crawlers record each page they follow
+with the label of the link they followed it by, as its `role`. On
+2026-11-13 a narrowed look at Brazos Valley GCD's site followed a board
+member's page linked by the member's name alone. That look went to scratch,
+not to the store, and no person's name is to be stored. The held roles also
+carried permit holders' and firms' names in labels such as "Permit
+Reporting - …", which a register's holder rule keeps out of the stores.
+
+Both crawlers now store `page_role(label)` (in `build_district_rule_docs.py`,
+beside their shared helpers). It keeps a label only where the label carries
+a word for a section of a site (fees, rules, permits, meetings, forms and
+the like). It also needs no two adjacent capitalised words without such a
+word, and no title such as Director or President before a capitalised word
+without one. Any other label is stored as `linked`. A section's own name can
+be lost that way ("San Angelo Wellfield", "Learn More"), and that is the
+cost chosen. The 585 held roles in `district_fee_docs.json` and the 322 in
+`district_permit_registers.json` were passed through the same function: 28
+and 25 are now `linked`, and nothing else in either store moved. The ETL
+suite holds the function on made-up names and every held role to it.
 
 ## Not done
 

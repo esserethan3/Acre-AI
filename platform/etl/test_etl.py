@@ -16458,10 +16458,12 @@ if os.path.exists(_drq):
           f"{len(_oq)} frac-water questions, one per district whose rules are SILENT on frac water, {_drm['oilfield_questions_sent']} sent "
           f"as the logs record")
     _oq_req = {r["district"]: r["letter"] for r in _drr}
-    check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"] else (q["district"] not in _oq_req) for q in _oq)
+    check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"]
+              else (q["district"] not in _oq_req or bool(q.get("after_permit_register_letter_sent"))) for q in _oq)
           and len({q["letter"] for q in _oq}) == len(_oq)
           and _drm["oilfield_questions_joined"] + _drm["oilfield_questions_separate"] == len(_oq),
-          f"  {_drm['oilfield_questions_joined']} asked inside the district's permit-register letter, {_drm['oilfield_questions_separate']} by a letter of their own, so none is written to twice")
+          f"  {_drm['oilfield_questions_joined']} asked inside the district's permit-register letter, {_drm['oilfield_questions_separate']} by a letter of their own, so none is written to twice "
+          f"but after a permit-register letter that went without the question ({_drm.get('oilfield_questions_after_a_sent_letter', 0)})")
     _oq_bad = []
     for q in _oq:
         with open(os.path.join(_REPO, q["letter"]), encoding="utf-8") as _fh:
@@ -16498,15 +16500,15 @@ if os.path.exists(_agp):
           f"all {_agm['districts']} authorities in the directory were searched, each with its read date")
     _agl = [(r["district"], it, L) for r in _agr for it in r["items"] for L in it["layers"]]
     check(all(L["class"] in ("WATER_LEVELS", "PRODUCTION", "PERMITS", "WELLS_ONLY", "OTHER", "CSV_ITEM", "UNREADABLE") for _, _, L in _agl)
-          and all(it.get("owner") and it.get("id") and it.get("type") for _, it, _ in _agl)
+          and all(it.get("owner_kind") and "owner" not in it and it.get("id") and it.get("type") for _, it, _ in _agl)
           and set(_agm["layer_classes"]) == {L["class"] for _, _, L in _agl} and all(v <= _agm["districts"] for v in _agm["layer_classes"].values())
           and "reading of field names" in _agm["what_a_class_is"],
-          f"{len(_agl)} layers classified from their field names, each with the item's owner and type; the class tally counts districts; the store says a class is a reading of names, not a finding")
-    check(all(any(w in (it["title"] + " " + " ".join(it.get("tags") or []) + " " + (it.get("owner") or "")).lower()
+          f"{len(_agl)} layers classified from their field names, each with whose account the item sits in (never its user name) and its type; the class tally counts districts; the store says a class is a reading of names, not a finding")
+    check(all(it.get("owner_names_the_district") or any(w in (it["title"] + " " + " ".join(it.get("tags") or [])).lower()
                   for w in [w.lower() for w in _re.sub(r"[^A-Za-z ]", " ", d).split() if len(w) > 3 and w.lower() not in ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river")] or [""])
               for d, it, _ in _agl),
-          "  every kept item names its district in its title, tags or owner (a search for a short name also finds strangers, and they are dropped)")
-    _agw = [(d, it["title"], it["owner"]) for d, it, L in _agl if L["class"] == "WATER_LEVELS"]
+          "  every kept item names its district in its title or tags, or sits in an account whose name carries it (a search for a short name also finds strangers, and they are dropped)")
+    _agw = [(d, it["title"], it["owner_kind"]) for d, it, L in _agl if L["class"] == "WATER_LEVELS"]
     check(_agm["districts_with_a_kept_item"] >= 8 and len(_agw) >= 1 and "without login" in _agm["access"],
           f"  {_agm['districts_with_a_kept_item']} districts publish something under their own name; {len(_agw)} layer(s) read as water levels — leads, read without login, no rows pulled")
 
@@ -36957,7 +36959,7 @@ _s274 = _reg274(_r274)
 _j274 = json.dumps(_s274)
 _t274 = _s274["totals"]
 check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
-      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-3"
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-4"
       and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
       "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
 check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
@@ -37137,8 +37139,8 @@ for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_
     with open(os.path.join(_dir274, _n274x + ".json"), encoding="utf-8") as _fh274:
         _st274[_n274x.split("_")[0]] = json.load(_fh274)
 _keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
-            "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
-check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-3"
+            "by_kind", "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-4"
           and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
           and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
       "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
@@ -39946,7 +39948,7 @@ def _reg303(used):
 
 _s303 = _reg303([0, 0, 0, 40, 60])
 _a303, _b303, _c303 = _s303["reported"], _reg303([0, 10, 20, 30, 0])["reported"], _reg303([5, 10, 20, 30, 35])["reported"]
-check(_s303["meta"]["version"] == "district-permit-register-3" and _a303["rows_with_an_amount"] == 5
+check(_s303["meta"]["version"] == "district-permit-register-4" and _a303["rows_with_an_amount"] == 5
       and _a303["rows_with_an_amount_above_zero"] == 2 and "sum_as_written" not in _a303 and "reported_af" not in _a303
       and "permits_with_both" not in _a303 and "one or two permits" in _a303["why_no_sum"] and _a303["unit"] == "af"
       and 100.0 not in [v for v in _a303.values() if isinstance(v, float)],
@@ -39959,20 +39961,21 @@ check(_c303["sum_as_written"] == 100.0 and _c303["permits_with_both"] == 5
       and _c303["permitted_af_per_year_over_the_same_permits"] == 1500.0 and "why_no_sum" not in _c303,
       "  five amounts above zero state their sum beside the permitted volume of the same five permits")
 
-# the stores held: every register through the importer is of its third version, the producer sheets apart
+# the stores held: every register through the importer is of its fourth version, the producer sheets apart
 _dir303 = os.path.join(_REPO, "data", "water", "district_permit_registers")
 _all303 = {}
 for _f303 in sorted(os.listdir(_dir303)):
     with open(os.path.join(_dir303, _f303), encoding="utf-8") as _fh303:
         _all303[_f303[:-5]] = json.load(_fh303)
 check({k: v["meta"]["version"] for k, v in _all303.items()} == {
-    "central_texas_groundwater_conservation_district": "district-permit-register-3",
+    "central_texas_groundwater_conservation_district": "district-permit-register-4",
+    "hemphill_county_underground_water_conservation_district": "district-permit-register-4",
     "lost_pines_groundwater_conservation_district": "district-producer-sheets-1",
-    "menard_county_underground_water_district": "district-permit-register-3",
-    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-3",
-    "plum_creek_conservation_district": "district-permit-register-3",
-    "san_patricio_county_groundwater_conservation_district": "district-permit-register-3"},
-      "  six district stores: five registers of the importer's third version and Lost Pines GCD's producer sheets")
+    "menard_county_underground_water_district": "district-permit-register-4",
+    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-4",
+    "plum_creek_conservation_district": "district-permit-register-4",
+    "san_patricio_county_groundwater_conservation_district": "district-permit-register-4"},
+      "  seven district stores: six registers of the importer's fourth version and Lost Pines GCD's producer sheets")
 
 
 def _sums303(d):
@@ -40414,6 +40417,354 @@ _st310 = _slg310.LINES["oilfield_supply_wells"]({"location.lat": 32.13, "locatio
 check("; Permian Basin Underground Water Conservation District's own rules on oilfield water (" in _st310
       and _st310.index("own rules on oilfield water") < _st310.index("(TWDB Submitted Drillers' Reports"),
       "  at Stanton the oilfield supply wells line now closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- the catalogue probe keeps no user name (2026-11-13)
+print("\nthe ArcGIS Online probe: whose account an item sits in, never the account's user name")
+import probe_district_agol as _pda315                                         # noqa: E402
+_of315 = _pda315.owner_fields
+check(_of315("someone.else@firm.com_FIRM", ["panhandle"], "panhandle")
+      == {"owner_names_the_district": False, "owner_organisation": "firm.com", "owner_kind": "an account at firm.com"}
+      and _of315("PanhandleGCD_maps", ["panhandle"], "panhandle")
+      == {"owner_names_the_district": True, "owner_organisation": None,
+          "owner_kind": "an account whose name carries the district's"}
+      and _of315("jdoe42", ["panhandle"], "panhandle")["owner_kind"] == "another account"
+      and _of315(None, [], "")["owner_kind"] == "another account",
+      "  a user name that is an e-mail address leaves only its domain, one that carries the district's words says so, "
+      "and any other says another account, the name itself never kept")
+_agp315 = os.path.join(_REPO, "data", "water", "district_agol_probe.json")
+if os.path.exists(_agp315):
+    with open(_agp315, encoding="utf-8") as _fh:
+        _txt315 = _fh.read()
+    _d315 = json.loads(_txt315)
+    _it315 = [it for r in _d315["districts"] for it in r["items"]]
+    check(_it315 and all("owner" not in it and it.get("owner_kind") for it in _it315)
+          and not _re.search(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", _txt315)
+          and "user name is not stored" in _d315["meta"].get("no_user_names", ""),
+          f"  none of the store's {len(_it315)} items keeps a user name, each says whose account it sits in, and no e-mail "
+          "address is left anywhere in the store")
+    del _txt315, _d315, _it315
+release_stores()
+# ---------------------------------------------------------------- a crawled page's label names no one (2026-11-13)
+print("\nthe district crawlers: a followed page's label is kept only where it names a section of the site, never a person")
+import build_district_rule_docs as _bdr314                                    # noqa: E402
+_pr314 = _bdr314.page_role
+_keep314 = ["Approved FY 2026 District Operating & Capital Budgets", "Permits & Affidavits", "Meeting Minutes",
+            "Rules (Adopted Sep 4, 2025)", "Board of Directors", "Fee Schedule FY 2027", "General Manager"]
+_drop314 = ["Gary Example", "Jane Q. Example, Board President", "Board President John Example", "Director Jane Example",
+            "Director Example, Precinct 2", "Permit Reporting - Example Fish Farm", "Learn More", "", None]
+check(all(_pr314(x) == x for x in _keep314) and all(_pr314(x) == "linked" for x in _drop314),
+      "  a section's label is kept as it reads; a name, a title before a name, a name beside a section's word, and a "
+      "label naming no section are stored as linked")
+_sp314 = {"home", "where a document was found before", "linked", "rules-page"}
+_bad314, _n314 = [], 0
+for _f314 in ("district_fee_docs.json", "district_permit_registers.json"):
+    _p314 = os.path.join(_REPO, "data", "water", _f314)
+    if not os.path.exists(_p314):
+        continue
+    with open(_p314, encoding="utf-8") as _fh:
+        _d314 = json.load(_fh)
+    _st314 = [_d314]
+    while _st314:
+        _x = _st314.pop()
+        if isinstance(_x, dict):
+            for _k, _v in _x.items():
+                if _k == "pages" and isinstance(_v, list):
+                    for _pg in _v:
+                        if isinstance(_pg, dict) and isinstance(_pg.get("role"), str):
+                            _n314 += 1
+                            if _pg["role"] not in _sp314 and _pr314(_pg["role"]) != _pg["role"]:
+                                _bad314.append(_f314)
+                _st314.append(_v)
+        elif isinstance(_x, list):
+            _st314.extend(_x)
+check(_n314 > 0 and not _bad314,
+      f"  every one of the {_n314} page roles the two stores hold is a section's label or the crawler's own word "
+      f"({len(_bad314)} not)")
+release_stores()
+# ---------------------------------------------------------------- a frac-water question and a letter that went without it (2026-11-13)
+print("\nthe request queue: a frac-water question goes inside a permit-register letter only if the letter has not gone, or went with it")
+import shutil as _sh313                                                       # noqa: E402
+import tempfile as _tf313                                                     # noqa: E402
+import prepare_district_requests as _pdr313                                   # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh:
+    _qd313 = json.load(_fh)
+_sn313 = _pdr313.sends()
+_in313 = [q for q in _qd313["oilfield_questions"] if q["joined_to_permit_register_letter"] and q["sent"]]
+_rq313 = [q for q in _qd313.get("rules_questions") or [] if q["sent"]]
+check(_in313 and all(_sn313.get(q["letter"]) and not _pdr313.went_without(_sn313[q["letter"]]) for q in _in313)
+      and all(_sn313.get(q["letter"]) and not _pdr313.went_without(_sn313[q["letter"]], " ".join(q["ask"].split())[:60])
+              for q in _rq313)
+      and _qd313["meta"].get("oilfield_questions_after_a_sent_letter") == sum(
+          1 for q in _qd313["oilfield_questions"] if q.get("after_permit_register_letter_sent")),
+      f"  each of the {len(_in313)} frac-water questions and {len(_rq313)} rules question(s) that a sent permit-register "
+      "letter is said to ask is in that letter's text as sent")
+# A made-up SILENT block for a district whose permit-register letter went without the question: the queue is built
+# again with its letters written to a scratch directory, and the send logs read as for that directory.
+_asked313 = {q["district"] for q in _qd313["oilfield_questions"]}
+_gw313 = sorted(r["district"] for r in _qd313["requests"]
+                if r["sent"] and r["district"] not in _asked313 and _pdr313.went_without(_sn313.get(r["letter"])))
+check(bool(_gw313), f"  {len(_gw313)} district(s) whose permit-register letter went without the question and who are "
+      "not asked it, to try the rule on")
+if _gw313:
+    _d313 = _tf313.mkdtemp()
+    _keep313 = (_pdr313.OUT_DIR, _pdr313.frac_silent, _pdr313.sends)
+    _fs313 = _pdr313.frac_silent()
+    _mk313 = {"read_from": "rules made up for this check", "read_on": "2026-11-13",
+              "source_url": "https://example.invalid/rules.pdf", "frac_supply_requires_permit": {"value": "SILENT"}}
+    _dir313 = os.path.join("records_requests", "water", "districts") + os.sep
+    try:
+        _pdr313.OUT_DIR = _d313
+        _pdr313.frac_silent = lambda: dict(_fs313, **{_gw313[0]: ("Made-up rules key", _mk313)})
+        _pdr313.sends = lambda: {(os.path.relpath(os.path.join(_d313, os.path.basename(k)), _pdr313.ROOT)
+                                  if k.startswith(_dir313) else k): v for k, v in _sn313.items()}
+        _b313 = _pdr313.build()
+    finally:
+        _pdr313.OUT_DIR, _pdr313.frac_silent, _pdr313.sends = _keep313
+    _mq313 = next(q for q in _b313["oilfield_questions"] if q["district"] == _gw313[0])
+    _rr313 = next(r for r in _b313["requests"] if r["district"] == _gw313[0])
+    _sent313 = next(r["sent"] for r in _qd313["requests"] if r["district"] == _gw313[0])
+    with open(os.path.join(_pdr313.ROOT, _mq313["letter"]), encoding="utf-8") as _fh:
+        _ml313 = " ".join(_fh.read().split())
+    with open(os.path.join(_pdr313.ROOT, _rr313["letter"]), encoding="utf-8") as _fh:
+        _pl313 = _fh.read()
+    check(not _mq313["joined_to_permit_register_letter"] and _mq313.get("after_permit_register_letter_sent") == _sent313
+          and _mq313["sent"] is False and _mq313["letter"].endswith("_oilfield_water_question.txt") and "NOT SENT" in _ml313
+          and f"letter went on {_sent313}, before its rules were read, and did not carry this question: this is a second "
+              "letter to the District" in _ml313
+          and f"This request is separate from the one sent to the District on {_sent313} for its permit register" in _ml313
+          and f"sent {_sent313} without this question" in _ml313
+          and _pdr313.FRAC_MARK not in " ".join(_pl313.split()) and f"SENT {_sent313}." in _pl313
+          and _b313["meta"]["oilfield_questions_after_a_sent_letter"]
+          == _qd313["meta"]["oilfield_questions_after_a_sent_letter"] + 1,
+          f"  a made-up SILENT block for a district whose letter went on {_sent313} without the question: the question is a "
+          "second letter, NOT SENT, that says so, and the sent letter's draft is not given it")
+    _bn313 = lambda rows: [dict(r, letter=os.path.basename(r.get("letter") or "")) for r in rows]   # noqa: E731
+    _new313 = os.path.basename(_mq313["letter"])
+    _diff313 = []
+    for _f in sorted(os.listdir(_d313)):
+        if _f == _new313:
+            continue
+        _p = os.path.join(_REPO, _dir313, _f)
+        with open(os.path.join(_d313, _f), encoding="utf-8") as _fh:
+            _t = _fh.read().replace(os.path.relpath(_d313, _pdr313.ROOT) + os.sep, _dir313)   # a second letter names its first
+        if not os.path.exists(_p) or open(_p, encoding="utf-8").read() != _t:
+            _diff313.append(_f)
+    check(_bn313(_b313["requests"]) == _bn313(_qd313["requests"])
+          and _bn313([q for q in _b313["oilfield_questions"] if q["district"] != _gw313[0]])
+          == _bn313(_qd313["oilfield_questions"])
+          and _bn313(_b313["rules_questions"]) == _bn313(_qd313.get("rules_questions") or []) and not _diff313,
+          f"  and every other request, question and letter, the sent letter's draft among them, comes out as the queue "
+          f"holds it ({len(_diff313)} letter(s) differ)")
+    _sh313.rmtree(_d313, ignore_errors=True)
+release_stores()
+# ---------------------------------------------------------------- Gateway GCD's rules on oilfield water (2026-11-13)
+print("\nGateway GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof312                                            # noqa: E402
+import sitelines as _slg312                                                   # noqa: E402
+_b312 = _dof312.blocks().get("Gateway GCD") or {}
+_v312 = {q: str((_b312.get(q) or {}).get("value")) for q in _dof312.VALUES}
+check(_v312 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "YES",
+                "term_or_temporary_permit": "none for short-term use, beyond a temporary permit of up to four months "
+                                            "while a contested permit case is completed, and an exemption of up to 180 "
+                                            "days, which the District may extend until the well is complete, for a well "
+                                            "supplying a rig that drills a groundwater production well the District "
+                                            "permitted"}
+      and _b312["rig_supply_exempt"]["rule"].startswith("Rule 8.1(1)(B)") and _b312["export_permit_required"]["rule"].startswith("Rule 9.1")
+      and _b312["meter_or_report"]["rule"] == "Rule 8.8(2); Rule 6.2(2)"
+      and _b312.get("source_sha256") == "cf8dc2c7de41428aefb48c48dba56960eb26609540fb436100e209c04f2239eb"
+      and str(_b312.get("source_url", "")).startswith("https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f")
+      and str(_b312.get("read_on")) == "2026-11-13" and "last amended September 4, 2025" in _b312.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's conditions and registered, a transport permit to move water out, "
+      "metering for a transport permit or a density exception, frac and production water silent, read from the 2025 "
+      "rules by their hash")
+_raw312 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "gateway-groundwater-conservation-district--cbf01202.txt")
+_q312 = [a["quote"] for a in _b312.values() if isinstance(a, dict) and a.get("quote")]
+_t312 = " ".join(open(_raw312, encoding="utf-8").read().split()) if os.path.exists(_raw312) else None
+check(len(_q312) == 5 and (_t312 is None or all(" ".join(q.split()) in _t312 for q in _q312))
+      and all(";" not in str(a.get("note") or "") for a in _b312.values() if isinstance(a, dict)),
+      f"  each of its five quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t312 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c312 = _dof312.clause("Gateway GCD")
+check(_c312.startswith("Gateway GCD's own rules on oilfield water (Gateway Groundwater Conservation District, District "
+                       "Rules, adopted July 1, 2003, last amended September 4, 2025, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 8.1(1)(B)" in _c312
+      and "moving the water out of the district needs a permit (Rule 9.1" in _c312
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 8.8(2); Rule 6.2(2))" in _c312
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c312 and _c312.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule and calls the "
+      "silences silent")
+_qn312 = _slg312.LINES["oilfield_supply_wells"]({"location.lat": 34.2979, "location.lon": -99.7404, "parcel.county": "Hardeman",
+                                                "parcel.gcd": "Gateway GCD"}) or ""
+check("; Gateway GCD's own rules on oilfield water (" in _qn312
+      and _qn312.index("own rules on oilfield water") < _qn312.index("(TWDB Submitted Drillers' Reports"),
+      "  at Quanah the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- the check-in's two replies, logged (2026-11-13)
+print("\nthe water replies of 2026-11-12 and 11-13: Hemphill County UWCD's records and TCEQ's estimate, in their logs and the queue")
+_rq317 = os.path.join(_REPO, "records_requests", "water")
+with open(os.path.join(_rq317, "registers_reply_log.csv"), encoding="utf-8", newline="") as _fh317:
+    _r317 = next(r for r in csv.DictReader(_fh317) if r["n"] == "39")
+with open(os.path.join(_rq317, "tceq_reclaimed_request_log.csv"), encoding="utf-8", newline="") as _fh317:
+    _t317 = next(r for r in csv.DictReader(_fh317) if r["n"] == "1")
+with open(os.path.join(_rq317, "reply_attachments.csv"), encoding="utf-8", newline="") as _fh317:
+    _a317 = list(csv.DictReader(_fh317))
+check(_r317["reply_received"] == "2026-11-12" and _r317["reply_kind"] == "records" and _r317["fee_quoted"] == "15.00"
+      and _t317["reply_received"] == "2026-11-13" and _t317["reply_kind"] == "acknowledged; estimate"
+      and _t317["fee_quoted"] == "72.00"
+      and "reply 2026-11-12 (records): " in _r317["notes"] and "reply 2026-11-13 (estimate): " in _t317["notes"]
+      and "@" not in _r317["notes"].split("reply 2026-11-12 (records): ")[-1]
+      and "@" not in _t317["notes"].split("reply 2026-11-13 (estimate): ")[-1],
+      "  Hemphill County UWCD's reply is logged as records with its $15.00 charge, and TCEQ's estimate of $72.00 after "
+      "its acknowledgement, the first answer it gave; neither note added today holds an address")
+check(sorted(a["attachment"] for a in _a317 if a["log"] == "registers" and a["n"] == "39") ==
+      ["Permits.xlsx", "Production.xlsx", "request_charges_2026-11-10.doc"]
+      and sorted(a["attachment"] for a in _a317 if a["log"] == "tceq" and a["n"] == "1" and a["received"] == "2026-11-13") ==
+      ["Official Response Letter PIR 122177.pdf", "PIR 122177- Itemized Estimate of Charges.pdf"]
+      and all(a["saved_under"] in ("replies/registers_39/1a1d0fbfd33defda", "replies/tceq_1/1a1d5a82ea92a773")
+              for a in _a317 if a["received"] in ("2026-11-12", "2026-11-13")
+              and (a["log"], a["n"]) in (("registers", "39"), ("tceq", "1"))),
+      "  their five files are in the attachments table, each under its message's folder in the git-ignored replies")
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh317:
+    _q317 = next(r for r in json.load(_fh317)["requests"] if r["district"] == "Hemphill County Underground Water Conservation District")
+check(_q317["reply_received"] == "2026-11-12" and _q317["response"] == "records" and _q317["fee_quoted"] == "15.00",
+      "  and the request queue carries Hemphill's reply from the log")
+del _r317, _t317, _a317, _q317
+release_stores()
+# ---------------------------------------------------------------- the register importer's fourth version, and Hemphill's register (2026-11-13)
+print("\nimport_district_permit_register: a permit's kind, an end date centuries on, one county for a whole list, and no "
+      "permit given back across splits")
+# the solver: a permit's volume follows from the sums exactly when its unit vector lies in their row space
+check(_ip274._given_back([[1, 1, 1], [0, 1, 1]]) == {0} and _ip274._given_back([[1, 1, 1]]) == set()
+      and _ip274._given_back([[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0]]) == set()
+      and _ip274._given_back([[1, 1, 0], [0, 1, 1], [1, 1, 1]]) == {0, 1, 2},
+      "  the sums give a permit back exactly when its own volume follows from them: the total less a group of the rest "
+      "does, two crossing pairs do not")
+
+# a kind column is read where --map names it, and never guessed
+_h319 = ["Permittee", "Permit No.", "Type", "Use", "Permitted Amount (AF/yr)", "Status", "Expiration"]
+_r319 = [["A", "1", "Large Production", "Irrigation", "500", "Active", "2030-06-30"],
+         ["B", "2", "Large Production", "Irrigation", "400", "Active", "2030-06-30"],
+         ["C", "3", "Large Production", "Irrigation", "300", "Active", "2031-06-30"],
+         ["D", "4", "Large Production", "Irrigation", "200", "Active", "2031-06-30"],
+         ["E", "5", "Small Production", "Irrigation", "50", "Active", "3005-01-01"],
+         ["F", "6", "Small Production", "Irrigation", "40", "Active", "3006-01-01"],
+         ["G", "7", "Small Production", "Irrigation", "30", "Active", "3007-01-01"],
+         ["H", "8", "Export", "Irrigation", "900", "Active", "2050-01-01"],
+         ["I", "9", "Smith Ranch Well", "Irrigation", "10", "Active", "2030-06-30"],
+         ["J", "10", "Construction/Drilling", "Irrigation", "0", "Expired", "2020-01-01"]]
+_k319 = _reg274(_r319, header=_h319, explicit_map={"kind": "Type"})
+_n319 = _reg274(_r319, header=_h319)
+_bk319 = _k319["by_kind"]
+check(_k319["meta"]["version"] == "district-permit-register-4" and _k319["meta"]["columns_read"]["kind"] == "Type"
+      and _bk319["Large Production"] == {"rows": 4, "permits": 4, "permitted_af_per_year": 1400.0}
+      and _bk319["Construction/Drilling"] == {"rows": 1, "permits": 0}
+      and _bk319["Export"] == {"rows": 1, "permits": 1} and "permitted_af_per_year" not in _bk319["Small Production"]
+      and _k319["sums_not_stated_apart"]["by_kind"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 1030.0}
+      and _k319["meta"]["labels_not_spelled"]["kind"] == {"labels": 1, "rows": 1} and "Smith" not in json.dumps(_k319)
+      and _n319["by_kind"] is None and "kind" not in _n319["meta"]["columns_read"],
+      "  a kind column is read only where it is named: each kind under the floor, the export permit's sum held back with "
+      "the smallest group's, a kind that names a ranch counted and not kept, and a column called Type never guessed")
+# an end date more than a century after the list was received is no end in view
+_y319 = _k319["by_year_the_permit_ends"]
+check(_y319["no end in view"] == {"rows": 3, "permits": 3, "permitted_af_per_year": 120.0}
+      and not any(k.startswith("300") for k in _y319)
+      and _k319["meta"]["end_dates_far_off"]["after_year"] == 2126 and _k319["meta"]["end_dates_far_off"]["rows"] == 3
+      and _k319["meta"]["end_dates_far_off"]["years_as_written"] == "3005 to 3007"
+      and "2050" in _y319 and "end_dates_far_off" not in _reg274(_r319[:4], header=_h319)["meta"],
+      "  the three permits written to end in 3005 to 3007 end with no end in view, the years written said once in the "
+      "meta; 2050 is a year")
+# one county and one aquifer for the whole list, where the office's own words give them and the list has no column
+_c319 = _reg274([r[:2] + r[3:5] for r in _r319[:7]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+                county_for_all="hemphill county", aquifer_for_all="Ogallala")
+check(_c319["by_county"] == {"Hemphill": {"rows": 7, "permits": 7, "permitted_af_per_year": 1520.0}}
+      and _c319["by_aquifer"] == {"Ogallala": {"rows": 7, "permits": 7, "permitted_af_per_year": 1520.0}}
+      and _c319["meta"]["county_for_the_whole_list"]["county"] == "Hemphill"
+      and _c319["meta"]["aquifer_for_the_whole_list"]["aquifer"] == "Ogallala"
+      and "county column" in (_refused274(lambda: _reg274(
+          [["A", "1", "Irrigation", "Comal", "Trinity", "110", "Active"]] * 3, county_for_all="Comal")) or "")
+      and "254 counties" in (_refused274(lambda: _reg274(
+          [r[:2] + r[3:5] for r in _r319[:3]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+          county_for_all="Gotham")) or "")
+      and "does not read as an aquifer" in (_refused274(lambda: _reg274(
+          [r[:2] + r[3:5] for r in _r319[:3]], header=["Permittee", "Permit No.", "Use", "Permitted Amount (AF/yr)"],
+          aquifer_for_all="Smith Ranch")) or ""),
+      "  the office's county and aquifer stand for a whole list without those columns; a list with a county column, a "
+      "county not among the 254 and an aquifer that reads as a name are refused")
+
+# across splits: the small permits less those with no end in view, less the cancelled, would be one permit's own
+_hx319 = ["Permittee", "Permit No.", "Type", "Use", "Permitted Amount (AF/yr)", "Status", "Expiration"]
+_rx319 = ([["P0", "0", "Small Production", "Irrigation", "70", "Expired", "2030-01-01"]]
+          + [[f"N{i}", f"1{i}", "Small Production", "Irrigation", str(10 + i), "Active", "3010-01-01"] for i in range(3)]
+          + [[f"C{i}", f"2{i}", "Small Production", "Irrigation", str(20 + i), "Permit Cancelled", "2030-01-01"]
+             for i in range(3)]
+          + [[f"L{i}", f"3{i}", "Large Production", "Irrigation", str(300 + i), "Active", "2030-01-01"] for i in range(3)]
+          + [[f"E{i}", f"4{i}", "Large Production", "Irrigation", str(400 + i), "Expired", "2030-01-01"] for i in range(2)])
+_x319 = _reg274(_rx319, header=_hx319, explicit_map={"kind": "Type"})
+_fl319 = {"by_kind": [r[2] for r in _rx319], "by_status": [r[5] for r in _rx319],
+          "by_year_the_permit_ends": ["no end in view" if r[6].startswith("3") else r[6][:4] for r in _rx319]}
+_v319 = [float(r[4]) for r in _rx319]
+_eq319 = [([1] * len(_rx319), _x319["totals"]["permitted_af_per_year"])] if _x319["totals"]["permitted_af_per_year"] else []
+for _d319, _of319 in _fl319.items():
+    _held319 = {k for k, g in (_x319[_d319] or {}).items() if g["permits"] and "permitted_af_per_year" not in g}
+    _eq319 += [([1 if o == k else 0 for o in _of319], g["permitted_af_per_year"])
+               for k, g in (_x319[_d319] or {}).items() if "permitted_af_per_year" in g]
+    _ap319 = (_x319["sums_not_stated_apart"].get(_d319) or {}).get("permitted_af_per_year")
+    if _ap319 is not None:
+        _eq319.append(([1 if o in _held319 else 0 for o in _of319], _ap319))
+_raw319 = _ip274._across_splits                     # the same list under the floor alone states all three sums
+check(_x319["meta"]["sums_withheld_across_splits"] >= 1 and _ip274._given_back([e for e, _ in _eq319]) == set()
+      and all(abs(sum(v for v, m in zip(_v319, e) if m) - s) < 0.01 for e, s in _eq319)
+      and all(g["permits"] >= 3 for _, g in _sums274(_x319))
+      and all(abs(g["permitted_af_per_year"] - 70.0) > 0.001 for _, g in _sums274(_x319)),
+      "  a list whose small permits, less those with no end in view and less the cancelled, would be one expired permit's "
+      "own: group sums are withheld until no permit's volume follows from the sums stated, each of which is the list's")
+try:
+    _ip274._across_splits = lambda *a, **k: 0
+    _f319 = _reg274(_rx319, header=_hx319, explicit_map={"kind": "Type"})
+finally:
+    _ip274._across_splits = _raw319
+check(all("permitted_af_per_year" in _f319[d][k] for d, k in (("by_kind", "Small Production"), ("by_status", "Permit Cancelled"),
+                                                             ("by_year_the_permit_ends", "no end in view"))),
+      "  and under the floor alone the list states all three of those sums, each over three permits or more")
+
+# Hemphill County UWCD's register, imported under the fourth version
+with open(os.path.join(_REPO, "data", "water", "district_permit_registers",
+                       "hemphill_county_underground_water_conservation_district.json"), encoding="utf-8") as _fh319:
+    _hm319 = json.load(_fh319)
+_mm319 = _hm319["meta"]
+check(_mm319["version"] == "district-permit-register-4" and _mm319["received"] == "2026-11-12"
+      and _mm319["request_ref"] == "registers n=39" and _mm319["source_file"] == "Permits.xlsx"
+      and _mm319["unit_as_received"] == "af" and _mm319["unit_from"] == "--unit"
+      and _mm319["columns_read"] == {"use": "Permitted Uses", "volume": "Amount By Acres", "status": "Status",
+                                     "term_end": "Expiration", "kind": "Type"}
+      and _mm319["columns_dropped_by_name"] == ["Permit Number"] and {"Comment", "Term", "Export"} <= set(_mm319["columns_ignored"])
+      and _mm319["second_volume_column"] == {"column": "Amount By Gallons", "unit": "gal",
+                                             "agrees_on": "139 of 139 permits with both"}
+      and _mm319["county_for_the_whole_list"]["county"] == "Hemphill"
+      and _mm319["aquifer_for_the_whole_list"]["aquifer"] == "Ogallala",
+      "  Hemphill County UWCD's list: read in acre-feet a year from its acre-feet column, which its gallons agree with on "
+      "all 139 permits; its kind column named; the county and aquifer the office's words give the whole list")
+check(_hm319["totals"]["rows"] == 273 and _hm319["totals"]["permits"] == 139
+      and _hm319["totals"]["permitted_af_per_year"] == 7384.52 and _mm319["rows_with_a_zero_volume"] == 134
+      and _hm319["by_status"]["Active"] == {"rows": 128, "permits": 124, "permitted_af_per_year": 5448.66}
+      and _hm319["by_status"]["Permit Cancelled"] == {"rows": 10, "permits": 9, "permitted_af_per_year": 227.86}
+      and _hm319["by_use"]["irrigation"] == {"rows": 7, "permits": 7, "permitted_af_per_year": 1741.7}
+      and {k: (g["rows"], g["permits"]) for k, g in _hm319["by_kind"].items()} == {
+          "Construction/Drilling": (134, 0), "Export": (1, 1), "Large Production": (13, 13), "Small Production": (125, 125)}
+      and not any("permitted_af_per_year" in g for g in _hm319["by_kind"].values())
+      and _hm319["by_year_the_permit_ends"]["no end in view"] == {"rows": 115, "permits": 115, "permitted_af_per_year": 2138.1}
+      and _mm319["end_dates_far_off"]["years_as_written"] == "3003 to 3025" and _mm319["end_dates_far_off"]["rows"] == 115
+      and _mm319["sums_withheld_across_splits"] == 4,
+      "  its 273 rows: 139 permits with a volume, 7,385 acre-feet a year, the 124 active 5,449; 134 drilling permits with "
+      "none; its kinds counted with no sum, the 115 written to end in 3003 to 3025 with no end in view, and four sums "
+      "withheld so that none, with the others, is one permit's own")
+check(all(g["permits"] >= 3 for _, g in _sums274(_hm319)) and sum(_hm319["size_distribution_af"].values()) == 139
+      and not any(k in json.dumps(_hm319) for k in ("median_permit_af", "largest_permit_share")),
+      "  every sum it states is over three permits or more, and no figure is a permit's own")
+del _k319, _n319, _bk319, _y319, _c319, _x319, _eq319, _fl319, _v319, _f319, _raw319, _hm319, _mm319
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

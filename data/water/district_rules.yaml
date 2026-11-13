@@ -194,13 +194,47 @@ districts:
     exempt_gpd: 25000
     exempt_requires_both: "Rule 8.1(1)(A): a domestic or livestock/poultry well is exempt from permitting only if it is BOTH on a tract larger than 10 acres AND drilled, completed or equipped so as to be incapable of producing more than 25,000 gallons a day. Either limb alone does not exempt"
     min_tract_acres: 10
-    export: "not read in this pass"
+    export: "Rule 9.1: groundwater produced in the District may not be moved outside it without a transport permit from the Board, held besides the permit to drill and produce (Rule 9.2(1)), and the export fee is negotiated or up to 20 cents per thousand gallons over the production fee (Rule 9.6(b)). Read on 2026-11-13 for the oilfield: block below"
     counties_the_rules_name: "Childress, Cottle, Foard, Hardeman, King and Motley — the six on the rulebook's own cover page. The TWDB directory records thirteen counties for this district; the two lists are not reconciled here and the cover page is what the rules themselves say"
     source_title: "Gateway Groundwater Conservation District, District Rules, adopted July 1, 2003, amended September 4, 2025"
     source_url: "http://gatewaygroundwater.com/rules.html"
     adopted: "2003-07-01"
     as_of: "2025-09-04"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Gateway Groundwater Conservation District, District Rules, adopted July 1, 2003, last amended September 4, 2025
+      source_url: https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1
+      source_sha256: cf8dc2c7de41428aefb48c48dba56960eb26609540fb436100e209c04f2239eb
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 8.1(1)(B); Rule 8.1(2)(B); Rule 8.1(4); Rule 8.2
+        quote: drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well, and the water well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, the well registered before it is drilled (8.2) and cased to the district's rules (8.1(4)), and the District may cancel the exemption, require a permit, restrict production and assess fees once the well no longer supplies the rig alone (8.1(2)(B))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 8.1(1); Rule 8.2(1)
+        quote: For a new well that is exempt under Rule 8.1, a well registration form must be submitted to the District prior to the well being drilled.
+        note: the rig-supply well is among the wells that need a District registration though exempt from a permit (8.1(1)), its form filed before it is drilled, and a new one meets the spacing rule (8.2(2))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 8.8(2); Rule 6.2(2)
+        quote: The permittee or registered well user shall submit complete, accurate, and timely metered pumpage and transport reports as required by the District, for wells with a transport permit or wells granted a density exception under Rule 6.2 (B).
+        note: metered pumpage and transport reports for a well with a transport permit or a density exception, the meter installed at the owner's expense when the well is drilled (8.8(2)), and a density exception's flow meters and annual report by March 1 (6.2(2))
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 9.1; Rule 9.2; Rule 8.1(6); Rule 9.6(b)
+        quote: Groundwater produced from a well within the District may not be transported outside the District's boundaries unless the Board has issued the well owner or operator a transport permit, except as provided within these rules.
+        note: a transport permit besides the permit to drill and produce, for a transfer begun or enlarged on or after March 2, 1997 (9.2(1)), and none for water in a manufactured product or used on land or in a utility's service area that straddles the boundary (9.2(3)), and exempt water moved out pays any applicable production and export fees (8.1(6)), the District's export fee negotiated or up to 20 cents per thousand gallons over its production fee, set after a hearing (9.6(b))
+      term_or_temporary_permit:
+        value: none for short-term use, beyond a temporary permit of up to four months while a contested permit case is completed, and an exemption of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a groundwater production well the District permitted
+        rule: Rule 13.4(5); Rule 8.1(1)(D)
+        quote: The Board or Hearing Examiner may also recommend issuance of a temporary permit for a period not to exceed four months, with any special provisions the Board or Hearing Examiner deems necessary, for the purpose of completing the contested case process.
   "Live Oak UWCD":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 11(a): 'In no event may a new well or well system be operated such that the total annual production exceeds two (2) acre foot of water per contiguous surface acre owned or operated.' Read against the rendered page image (PDF page 15, printed page 13)"

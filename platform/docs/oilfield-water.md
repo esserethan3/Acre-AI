@@ -101,7 +101,7 @@ on the water desk and in the fact memo.
 | 1 | Oilfield supply wells | **built** — `data/water/oilfield_supply_wells.json.gz` (`build_oilfield_supply_wells.py`): 40,978 reports in 206 counties (35,147 rig, 5,831 frac; 3,844 with a plugging report). `SUPPLY_USES` left as it is. Middle Pecos's and every other published register's oilfield rows are counted by the district's own word (9,095 wells in 51 counties); the registers spell DeWitt two ways and the roll-up folds them |
 | 2 | Frac-grade brackish band | **built** as its own row rather than a clause on `aquifer_geology` or `brackish_evidence`, which already run long; neutral wording so the presentation keeps it |
 | 3 | Oilfield demand | **built**; shown for every county holding an oilfield supply report rather than first for RRC Districts 7C, 8 and 8A, because the report count is TWDB's own evidence of oilfield water and needs no district list |
-| 4 | District rules: oilfield provisions | **built for 50 districts, reaching 112 counties** since Permian Basin UWCD's Howard and Martin were added on 2026-11-13 (the first 49 reached 110: 173 by the GCD directory's old floor of a tenth of a square mile; counted by `gcd_counties.json`'s rule since 2026-11-10, and 112 until an edge the district's enabling law and TCEQ's count both leave out was set aside the same day, in the sections at the end). `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (read on 2026-11-13, once Martin County work resumed) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Seventeen answer frac water in their own words: Reeves County counts fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rule 15.A.2.b); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)) and Upper Trinity (3.2(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other thirty-three are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (20) and in a short letter of its own otherwise (13) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties), held while Martin County work was paused, was read on 2026-11-13 ("Permian Basin UWCD's rules on oilfield water", below) |
+| 4 | District rules: oilfield provisions | **built for 51 districts, reaching 118 counties** since Gateway GCD's six were added on 2026-11-13, after Permian Basin UWCD's Howard and Martin the same day (the first 49 reached 110: 173 by the GCD directory's old floor of a tenth of a square mile; counted by `gcd_counties.json`'s rule since 2026-11-10, and 112 until an edge the district's enabling law and TCEQ's count both leave out was set aside the same day, in the sections at the end). `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (read on 2026-11-13, once Martin County work resumed) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Seventeen answer frac water in their own words: Reeves County counts fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rule 15.A.2.b); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)) and Upper Trinity (3.2(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other thirty-four are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (20) and in a short letter of its own otherwise (14, Gateway's a second letter after its permit-register letter went without the question) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties), held while Martin County work was paused, was read on 2026-11-13 ("Permian Basin UWCD's rules on oilfield water", below), and Gateway GCD after it ("Gateway GCD's rules on oilfield water", below) |
 | 5 | Export charges | **built** on the supply row: a published schedule's export rate first (`districtfees.export_rates`), else the rules' own finding from `district_fees.json` — its first render-time reader — with ADOPTED / DISCRETIONARY (the rules' own MAY) / CEILING kept apart and an unclassified figure never printed. Bee and McMullen read $0.025 per thousand gallons on transported water; Panola's schedule $0.20 per 1,000 gallons |
 | 6 | Oilfield contamination cases | **built** on the water-quality row, not as a clause on `gw_contamination`: a Railroad Commission clause there would make the presentation drop the TCEQ cases with it |
 | 7 | Oil and gas discharge permits | **built** — the extract held no SIC code, so `build_npdes_sics.py` reads ECHO's `NPDES_SICS.csv` by HTTP range from the same zip: 774 Texas permits carry an oil and gas code; 38 TCEQ-mapped outfalls under 14 of them, in 9 counties. Feeds the permit watch list (new sources §10) once that exists |
@@ -2608,6 +2608,35 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   Creek CD's annual water use reports, 2011 to 2025, are described there; they have no import route yet, and a plan
   round decides. Ethan no longer needs to save either message's files. Nothing was sent, and the requests' rows in
   their log are as they were, the replies having been logged on 11-11.
+- *The check-in of 2026-11-13:* two offices wrote after the check-in of 11-12, one with records and one with an
+  estimate, and nothing bounced. Nothing was sent; two replies are drafted for Ethan.
+  - *How the mail was read:* each of the 73 request threads by its Gmail id, and the three offices' threads of their
+    own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, Hemphill County UWCD's the
+    only one holding a message newer than the check-in of 11-12 recorded. The list's two other ids, which return no
+    thread, are messages inside two of those threads: Menard County UWD's and Comal Trinity GCD's replies of 11-11.
+    Then 15 searches by sender and by domain from 11-12, four senders at a time, which found one thread outside those,
+    TCEQ's; and the delivery notices since 11-12 (none).
+  - *Hemphill County UWCD* (`registers` n=39, `records`): at 18:18 UTC on 11-12, in the request's own thread and after
+    the check-in of 11-12 had read the mail, the District's office sent "the requested information": its list of
+    permits (`Permits.xlsx`), its metered production readings by well (`Production.xlsx`) and its statement of actual
+    charges for the request, dated 11-10: $15.00 of staff time, at $15.00 an hour, and nothing for copies. It wrote
+    that the District "all falls in Hemphill County and only Hemphill County and all our wells are in the Ogallala
+    Aquifer". The statement gives no way to pay and no date, so a draft in the thread asks how the District would like
+    it paid. The three files are saved under `replies/registers_39/`, and the register is imported under the importer's
+    fourth version, which withholds any sum that would give one permit's volume back with the others ("Hemphill County
+    UWCD's register, and no permit given back across splits", at the end).
+  - *TCEQ* (`tceq` n=1, `estimate`): at 16:05 UTC on 11-13, in a thread of its own, TCEQ's public information office
+    wrote that information responsive to the request of 10-31 (PIR 122177, received 11-02) was located, and sent its
+    Itemized Estimate of Charges (no. 252896): $72.00, for 240 minutes of non-programming labor at $0.25 a minute and
+    20% overhead, delivered electronically. No deposit is asked, the estimate being under $100.00, and the invoiced
+    charges may exceed it by up to 20% (§ 552.2615(c)), so $86.40 at most. A written acceptance is due by the tenth
+    business day after the letter of 11-13, or the request is withdrawn: 2026-12-01 with Thanksgiving and the day
+    after not counted, 11-27 if they were, so the draft is best sent by 11-25. An acceptance is drafted in that thread:
+    it accepts the charges, agrees to pay the amount in the itemized statement and asks for the records by e-mail.
+    Both files are saved under `replies/tceq_1/`. The records come within ten business days of the acceptance; what
+    TCEQ located is not said.
+  - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 14 are answered and one
+    acknowledged, as before, and of the 36 register letters 13 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2786,6 +2815,14 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   slot (11-13) refreshes them; the PWS restrictions fall due, and the 15th's 13:19 slot refreshes them; and
   `reclaimed_auth.json` waits on TCEQ's answer (due 11-17). Open pull requests into `main`: #124, #107 and #8, for
   Tuesday's merge of 11-17, and #1.
+- *2026-11-13:* the one slot between 11:47 on 11-12 and 11:47 on 11-13, the 11:17 earthquake slot of 11-13, ran on
+  time: GitHub started it at 11:21 (run 65, id 43416356355, 11:21 to 11:25, on `96fc8d24`), which passed and updated
+  #8. So nothing was dispatched. Friday's 13:07 conditions slot had no run by 18:19 UTC; it is the next check-in's to
+  look at. The tests workflow's nightly run, due at 09:23, started at 09:26 (run 3425, id 43401382171) and passed at
+  09:44. `water_freshness.py --check --as-of 2026-11-20` finds nothing STALE: drought, the reservoirs and the two
+  gauge-conditions stores fall due, and Friday's conditions slot refreshes them; the PWS restrictions fall due, and the
+  15th's 13:19 slot refreshes them; and `reclaimed_auth.json` waits on TCEQ's records, which its estimate of 11-13
+  prices at $72.00 (step 55). Open pull requests into `main`: #124, #107 and #8, for Tuesday's merge of 11-17, and #1.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -4342,6 +4379,18 @@ record cites by hash is on `main`.
   ran slower on this runner: the checkout took 2.4 minutes against 1.2, the ETL suite, which gained #140's block, 12.5
   against 10.0, the portal suite 2.5 against 2.0, the presentation suite 1.0 against 0.8, the tenancy suite 47 seconds
   against 37 and the type check 1.8 minutes against 1.4.
+- *2026-11-13, #141:* the inactive bores near a parcel by their H-15 status, the gap inventory's last full build,
+  Permian Basin UWCD's rules on oilfield water, and #140's CI record: `7be268b6`, `85544d30`, `17d23f4e` and
+  `03e2ea04`. `checks.sh` passed in full on `03e2ea04` at its second run, 20 minutes (16:57 to 17:17 UTC). The first
+  (16:29 to 16:55) failed four OCR checks in the land-records suite on the reader's per-page time limit while heavy
+  scratch work ran beside it; its runner-parity stage had run the one refresh source the changes reach, earthquakes,
+  as the runner would, and it passed at 16:46, so the second run took that pass, its files the same. Its smoke job,
+  tests run 3426 (id 43471401960), passed every step from 17:18 to 17:25 UTC. #141 merged with a merge commit,
+  `e9517197`, at 17:26 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3427 (id 43472760674), from 17:26 to 17:46 UTC: every suite and the type check passed, in 19.9 minutes against 24.9
+  in run 3424. Every step ran faster on this runner: the checkout took 1.2 minutes against 2.4, the ETL suite, which
+  gained #141's blocks, 10.8 against 12.5, the portal suite 2.0 against 2.5, the presentation suite 0.8 against 1.0,
+  the tenancy suite 38 seconds against 47 and the type check 1.3 minutes against 1.8.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6433,8 +6482,7 @@ line that needs another of the parcel's fields stays silent there, which is not 
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
-  Permian Basin UWCD, read on 2026-11-13 once Martin County work resumed (below); then, by wellbores and disposal
-  wells, Gateway, Texana, Victoria
+  Permian Basin UWCD and Gateway, read on 2026-11-13 (below); then, by wellbores and disposal wells, Texana, Victoria
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
   held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's were reworded on
   2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was
@@ -6474,9 +6522,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
   County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved from
-  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below). No row reads a register store
-  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production
-  and Plum Creek CD's annual reports become a store.
+  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day Hemphill
+  County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit back
+  ("Hemphill County UWCD's register, and no permit given back across splits", below). No row reads a register store
+  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production,
+  Plum Creek CD's annual reports and Hemphill County UWCD's metered readings become a store.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -6520,6 +6570,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL suite in 10 in place of 17
   ("The ETL suite in less time", below), so the change is no longer pressing; it would still leave room for a slow
   checkout.
+- **For Ethan from the check-in of 2026-11-13:** TCEQ's estimate for the reclaimed-water request, $72.00 ($86.40 at
+  most as invoiced), no deposit: an acceptance is drafted in its thread, due by 2026-12-01 (11-27 if Thanksgiving and
+  the day after were counted), best sent by 11-25. Hemphill County UWCD's charge for its records, $15.00, which its
+  statement gives no way to pay: a question is drafted in its thread. The drafts to Culberson County, Colorado County
+  (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity, North Texas GCD, Duval County, Comal Trinity
+  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
@@ -6537,8 +6593,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
   measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.
   Readers take each store's own scale.
-- **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
-  with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
+- **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31. On 2026-11-13 TCEQ wrote that it had
+  located responsive information and estimated $72.00 (PIR 122177); the acceptance is drafted for Ethan, and the
+  records come within ten business days of it. A list goes in with `import_reclaimed_auth.py`; the volume reports and
+  production facilities, if sent, are read by hand first.
 - **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class
   from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
   gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.
@@ -8336,3 +8394,124 @@ district's rules are now read.
 - **Checked.** The ETL suite holds the block's answers, rules, hash and date, each quote against the held text where the
   text is on the machine, the clause through the GCD layer's short name, and Stanton's line closing on it before its
   source note.
+
+## A frac-water question after a letter that went without it (2026-11-13)
+
+Each district whose rules are SILENT on a well supplying frac water is asked for its records on such a well. A district
+that has a permit-register letter is asked inside it, as item 3, and the rest by a short letter of their own
+(`prepare_district_requests.py`). The builder folded the question into the permit-register letter whether or not that
+letter had gone. 31 permit-register letters went, on 2026-10-31 and 2026-11-04, to districts whose rules have no
+oilfield: block yet. Gateway, Guadalupe County, Kenedy County and San Patricio County are among them, and their rules
+are held and next in line. Had any of the 31 been read as SILENT, the queue would have counted the question as asked on
+the day its letter went, in a letter that never carried it, and the draft of the sent letter would have gained it.
+
+- **The rule.** A question is folded into a permit-register letter only while that letter has not gone, or where its
+  text as sent carries it. A sent letter with no copy as sent on record counts as having gone without it. Otherwise the
+  question gets a short letter of its own, NOT SENT, which says that the District's permit-register letter went on that
+  date without it and that this is a second letter. The letter also tells the District that it is separate from the
+  earlier request and asks for different records. The sent letter's draft is not given the question. The queue marks
+  such a question with `after_permit_register_letter_sent`, and whether a second letter goes is a person's decision.
+- **What the queue held.** Nothing moves today. Each of the 20 frac-water questions counted as asked inside a sent
+  permit-register letter is in that letter's text as sent, as is Duval County's question on its rules.
+- **Checked.** The ETL suite holds every question that a sent letter is said to ask to that letter's text as sent. It
+  then builds the queue again, its letters written to a scratch directory, with a made-up SILENT block for a district
+  whose letter went without the question. The question becomes a second letter, NOT SENT, that says so, and every other
+  request, question and letter, the sent letter's draft among them, comes out as the queue holds it.
+
+## Gateway GCD's rules on oilfield water (2026-11-13)
+
+Gateway GCD (Childress, Cottle, Foard, Hardeman, King and Motley counties) was next by RRC wellbores and active disposal
+wells among the districts whose rules had not been read for oilfield water, after Permian Basin UWCD.
+
+- **What was read.** The District Rules of the Gateway Groundwater Conservation District, adopted July 1, 2003 and last
+  amended September 4, 2025, at the address the District's rules page links (716,938 bytes, sha256 `cf8dc2c7…`), in the
+  copy `fetch_district_rules.py` keeps. The text was read whole, and every quote was found verbatim in it before it was
+  written.
+- **What it says.** A well supplying a drilling rig needs a District registration but no permit, on the statute's
+  conditions (Rule 8.1(1)(B)). Its registration form is filed before it is drilled (8.2(1)), and a new one meets the
+  spacing rule (8.2(2)). The District may cancel the exemption, require a permit, restrict production and assess fees
+  once the well no longer supplies the rig alone (8.1(2)(B)). Groundwater may not leave the District without a transport
+  permit from the Board, held besides the permit to drill and produce (Rules 9.1, 9.2), and exempt water that leaves
+  pays any applicable production and export fees (8.1(6)). The export fee is negotiated or up to 20 cents per thousand
+  gallons over the production fee, set after a hearing (9.6(b)). Metered pumpage and transport reports are required for
+  a well with a transport permit or a density exception, its meter installed at the owner's expense when it is drilled
+  (8.8(2), 6.2(2)). No permit class serves short-term use: there is a temporary permit of up to four months while a
+  contested permit case is completed (13.4(5)), and an exemption of up to 180 days, which the District may extend, for a
+  well supplying a rig that drills a District-permitted groundwater well (8.1(1)(D)). The rules are silent on frac water
+  and on water used in producing an oil or gas well. The text has no "frac" or "hydraulic".
+- **A rule the text does not hold.** Rule 14.4(B), on abandoned wells, says "Water wells used for oil and gas operations
+  are required to comply with District Rule 9.2.5." These rules have no Rule 9.2.5: Rule 9 is the transfer of
+  groundwater out of the District, and 9.2 stops at (3). The same paragraph's "9.1.(a)(2-3)" points into the same older
+  numbering. Nothing is read from either reference. The frac-water letter asks for the records that govern such a well,
+  which reach whatever that rule now is.
+- **The letter.** Gateway's permit-register letter went on 2026-11-04, before its rules were read, and did not carry the
+  frac-water question. Under the rule of the section above, the question is a second, short letter of its own, prepared
+  and not sent, which says so. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 51
+  districts are read, reaching 118 counties (Childress, Cottle, Foard, Hardeman, King and Motley added). The county
+  coverage, the request queue, the gap inventory and the freshness page are regenerated. Seventeen still answer frac
+  water in their own words, and thirty-four are SILENT. The entry's export field, which said "not read in this pass",
+  now says what Rule 9 holds.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, and each quote against the held text where
+  the text is on the machine. It holds the clause through the GCD layer's short name, and a point at Quanah whose
+  oilfield supply wells line closes on it before its source note.
+
+## Hemphill County UWCD's register, and no permit given back across splits (2026-11-13)
+
+Hemphill County UWCD answered its register letter of 11-04 at 18:18 UTC on 11-12, after that day's check-in had read
+the mail (step 55's section). Gmail's attachment tool brought its three files, saved under `replies/registers_39/`, each
+with its row in `reply_attachments.csv`; the statement of charges is saved as `request_charges_2026-11-10.doc`, since its
+name as sent carries the requester's. Read through the importer as it stood, the register would have given one permit's
+volume back, though every sum it stated was over three permits or more: the small production permits' sum, less those
+written to end in 3003 to 3025, less the cancelled ones, was the one expired small production permit's own. So the
+importer was made to look across its splits before the register went in (`district-permit-register-4`).
+
+- **No permit given back across splits.** Every sum a store states is an equation over its permits' volumes: the total,
+  each split's groups and what each holds back together, the sheet's own total, and the permits beside a used sum. A
+  permit's volume is given back exactly when its unit vector lies in their row space. After the floor of three, the
+  importer withholds the smallest group sum that holds a permit given back, and again, until none is, and counts what it
+  withheld (`sums_withheld_across_splits`). The six registers were audited the same way from their lists, outside the
+  importer: none of the five already on `main` gave a permit back, and Hemphill's withholds four sums.
+- **A permit's kind**, read only where `--map kind=<column>` names it, since a column called "Type" can say something
+  else (Central Texas GCD's says whether a well is existing or new). A kind is kept as spelled only when every word of it
+  is a kind word, under the same floor as every split.
+- **An end date centuries on**, more than a hundred years after the list was received, ends under "no end in view", the
+  years as written said once in the meta. A year is now read from a date written as text up to 3999, as from a date cell.
+- **One county and one aquifer for a whole list**, where the list has no such column and the office's own words give
+  them (`--county-for-all`, `--aquifer-for-all`). A list with the column, a county not among the 254 and an aquifer that
+  reads as a name are refused.
+- **The register** (`registers` n=39). `Permits.xlsx` holds a permit a row, 273 rows, each permit's amount in acre-feet a
+  year and in gallons, the two agreeing on all 139 permits with an amount above zero. It is read in acre-feet (`--unit
+  af`, the column's header saying only "Amount By Acres"), its "Type" column as the kind, and Hemphill County and the
+  Ogallala for the whole list on the office's word: "Our district all falls in Hemphill County and only Hemphill County
+  and all our wells are in the Ogallala Aquifer." 139 permits allow 7,385 acre-feet a year. The 124 active allow 5,449
+  and the 9 cancelled 228; the 3 expired and the 3 whose status does not read as a class are held back together, 1,708
+  between the 6. By use, the 7 irrigation permits allow 1,742 and the 4 livestock permits 195; the 125 that name no use
+  and the three uses of a permit each are held back together. By kind it counts 134 drilling permits
+  ("Construction/Drilling"), with no amount, 125 small production permits, 13 large production permits and one export
+  permit, and states no kind's sum. The median permit is under 10 acre-feet a year; 20 allow 100 to 500, and one 1,000
+  to 5,000.
+- **An end date 999 years on.** 115 permits are written to end in 3003 to 3025, each 999 years after its first date.
+  They are the active small production permits, and Rule 5.119(b) reads: "Production permits for small production wells
+  do not expire unless a SCDA order is issued" (a strategic conservation depletion area, where the aquifer's decline
+  exceeds the acceptable rate). Under Rule 2.003 a small production well is one equipped to produce 288,000 gallons a day
+  (200 gpm) or less, and a large one more; the large production permits carry the five-year terms Rule 5.119(a) sets.
+  The 115 allow 2,138 acre-feet a year with no end in view; 4 permits end in 2008 (790) and 4 in 2027 (1,308), and the
+  other years' 16 are held back together.
+- **Its production** (`Production.xlsx`): 333 metered readings at 21 wells, each in gallons and acre-feet, agreeing on
+  all 333, dated as reported from 2021-12-14 to 2026-10-13. By the year reported: 2022, 48 readings at 18 wells, 4,275
+  acre-feet; 2023, 66 at 17, 3,469; 2024, 69 at 18, 4,282; 2025, 62 at 17, 3,518; and 2026 to 10-13, 65 at 17, 4,091
+  (2021, 23 readings in December alone, 868). A reading is dated when it was reported, and the sheet does not say what
+  period each covers, so these are sums of what was reported in each year, not each year's production. 49 readings are
+  zero and one is negative. Who reported each reading is a column not read. Like the other districts' production by
+  well, it has no route yet; a plan round decides.
+- **The five other registers**, imported again under the fourth version, are as they were but for the version, an
+  empty kind split and no sum withheld, except Central Texas GCD's. Six of its rows are written to end in 3000; they read
+  as unstated before, a year the importer did not take from text, and now have no end in view: 5 permits, 146 acre-feet
+  a year.
+- **Checked.** The ETL suite holds the solver on small sums, and the importer on made-up lists: a kind column named and
+  one never guessed, three permits written to end in 3005 to 3007, a county and an aquifer for a whole list and the three
+  refusals, and a list whose small permits less those with no end in view and less the cancelled are one permit's own,
+  which under the floor alone states all three sums and under the fourth version gives no permit back. It holds
+  Hemphill's store to its counts and sums, #274's and #303's checks to the fourth version, and the seven district stores.
+- **Not changed.** No row reads a register store yet, and no golden row moves.

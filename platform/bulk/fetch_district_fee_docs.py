@@ -52,7 +52,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robotsrule  # noqa: E402
 from build_district_rule_docs import (  # noqa: E402
-    PAUSE_S, TIMEOUT, UA, _abs, _embeds, _get, _head, _links, _same_site,
+    PAUSE_S, TIMEOUT, UA, _abs, _embeds, _get, _head, _links, _same_site, page_role,
 )
 
 VERSION = "district-fee-docs-1"
@@ -265,18 +265,18 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
             continue
         seen_pages.add(url)
         if not rb.allows(url):
-            pages.append({"url": url, "role": label[:60] or "linked", "status": None, "disallowed_by_robots": True})
+            pages.append({"url": url, "role": page_role(label), "status": None, "disallowed_by_robots": True})
             continue
         time.sleep(rb.wait(url, pause))
         st, fin, body = _get(s, url)
         if body.startswith("__error__"):
-            pages.append({"url": url, "role": label[:60] or "linked", "status": st,
+            pages.append({"url": url, "role": page_role(label), "status": st,
                           "refused": body[len("__error__"):]})
             continue
         if fin != url and not rb.allows(fin):
-            pages.append({"url": fin, "role": label[:60] or "linked", "status": None, "disallowed_by_robots": True})
+            pages.append({"url": fin, "role": page_role(label), "status": None, "disallowed_by_robots": True})
             continue
-        pages.append({"url": fin, "role": label[:60] or "linked", "status": st})
+        pages.append({"url": fin, "role": page_role(label), "status": st})
         if st == 200 and body:
             harvest(fin, body)
     for d in docs:

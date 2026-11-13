@@ -121,6 +121,39 @@ def _abs(base: str, href: str) -> str:
     return _up.urljoin(base, html.unescape((href or "").strip()))
 
 
+# A followed page's link label is kept as its role in a store only where it names a section of a site. A board
+# member's page is often linked by the member's name alone, and no person's name is stored (2026-11-13).
+_ROLE_WORDS = re.compile(
+    r"\b(fees?|rates?|rules?|permits?|permitting|budgets?|audits?|financ\w*|forms?|documents?|docs|reports?|reporting|"
+    r"production|orders?|resolutions?|meetings?|minutes|agendas?|notices?|hearings?|polic(?:y|ies)|plans?|data|wells?|"
+    r"water|groundwater|board|directors?|district|about|contact|resources|registration|applications?|tax|transparency|"
+    r"records|management|maps?|news|programs?|meters?|export|transport|owners?|information|adopted|approved|amended|"
+    r"proposed|current|annual|fiscal|governing|rainwater|harvesting|conservation|education|aquifers?|monitoring|levels?|"
+    r"quality|drought|rainfall|general|manager|public|home|schedules?|surcharges?|list|holders?|historical|use|calendar|"
+    r"events?|deadlines?|moratorium|temporary|available|downloads?|view|elections?|history|privacy|accessibility|faqs?|"
+    r"questions?|media|publications?|organizations?|mission|welcome|statements?|worksheets?|calculation|taxpayer|impact|"
+    r"instructions|usage|reporting|abandoned|plugging|capping|assistance|educational|office|online|system|count(?:y|ies)|"
+    r"jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec|january|february|march|april|june|july|august|september|"
+    r"october|november|december)\b", re.I)
+# every pair of adjacent capitalised words, overlapping, so a word of a section cannot shelter the name beside it
+_NAME_PAIR = re.compile(r"(?=\b([A-Z][a-z'\-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'\-]+)\b)")
+# a title before a capitalised word outside the sections' words is a person's title and name ("Director Smith")
+_TITLED = re.compile(r"\b(?:Director|President|Vice|Secretary|Treasurer|Chair\w*|Member|Manager|Mr|Mrs|Ms|Dr|Hon)\.?\s+"
+                     r"([A-Z][a-z'\-]+)")
+
+
+def page_role(label: str | None) -> str:
+    """A followed page's link label as its role in a store, or "linked": kept only where it carries a word for a section
+    of a site (fees, rules, permits, meetings, ...) and no run of capitalised words without one, which can be a person's
+    name."""
+    s = " ".join((label or "").split())[:60]
+    if not s or not _ROLE_WORDS.search(s):
+        return "linked"
+    if any(not _ROLE_WORDS.search(m.group(1)) for m in (*_NAME_PAIR.finditer(s), *_TITLED.finditer(s))):
+        return "linked"
+    return s
+
+
 def _same_site(a: str, b: str) -> bool:
     ha, hb = _up.urlparse(a).netloc.lower(), _up.urlparse(b).netloc.lower()
     ha, hb = ha[4:] if ha.startswith("www.") else ha, hb[4:] if hb.startswith("www.") else hb

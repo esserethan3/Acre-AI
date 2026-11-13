@@ -60,7 +60,7 @@
     },
     {
      "url": "https://bseacd.org/2026/09/notice-of-resolution-and-order-no-091026-01-interim-permitting-procedures-during-stage-3-drought-and-rulemaking/",
-     "role": "Read more",
+     "role": "linked",
      "status": 200
     },
     {
@@ -70,7 +70,7 @@
     },
     {
      "url": "https://bseacd.org/types-of-well-permits/",
-     "role": "Deciding What Permits & Forms You Need",
+     "role": "linked",
      "status": 200
     },
     {
@@ -345,7 +345,7 @@
     },
     {
      "url": "https://www.bcgroundwater.org/bcg/Exemptions-From-Permitting.asp",
-     "role": "Learn More",
+     "role": "linked",
      "status": 200
     },
     {
@@ -419,7 +419,7 @@
     },
     {
      "url": "https://brazosvalleygcd.org/files/?catid=221",
-     "role": "TWDB Explanatory Report (2021) Administratively Complete | J",
+     "role": "linked",
      "status": 200
     },
     {
@@ -519,7 +519,7 @@
     },
     {
      "url": "https://www.calhouncountygcd.org/permit-reporting-port-o-connor-improvement-district",
-     "role": "Permit Reporting - Port O'Connor Improvement District",
+     "role": "linked",
      "status": 200
     },
     {
@@ -544,7 +544,7 @@
     },
     {
      "url": "https://www.calhouncountygcd.org/district-staff-and-administrative-offices",
-     "role": "Announcement regarding Office Consolidation WE'VE MOVED OUR ",
+     "role": "Announcement regarding Office Consolidation WE'VE MOVED OUR",
      "status": 200
     }
    ],
@@ -646,7 +646,7 @@
     },
     {
      "url": "https://centraltexasgcd.org/asphalt-inc-permit-application/",
-     "role": "Click Here for information on the Asphalt Inc., LLC Permit A",
+     "role": "linked",
      "status": 200
     },
     {
@@ -1589,12 +1589,12 @@
     },
     {
      "url": "https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/beach-parking-permits/",
-     "role": "More Details on Parking Permits",
+     "role": "linked",
      "status": 200
     },
     {
      "url": "https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
-     "role": "Building and Renovating",
+     "role": "linked",
      "status": 200
     },
     {
@@ -1862,7 +1862,7 @@
     },
     {
      "url": "http://www.duvalgcd.com/images/newspaper.jpg",
-     "role": "Duval joins Jim Hogg, Jim Wells, in collecting weather data",
+     "role": "linked",
      "status": 200
     }
    ],
@@ -1889,7 +1889,7 @@
     },
     {
      "url": "https://www.edwardsaquifer.org/groundwater-users/manage-my-permit/",
-     "role": "Manage My Groundwater Permit",
+     "role": "linked",
      "status": 200
     },
     {
@@ -1909,7 +1909,7 @@
     },
     {
      "url": "https://portal.edwardsaquifer.org/edwsoftware/other_user/login",
-     "role": "Critical Period Online Usage Reporting System",
+     "role": "linked",
      "status": 200
     },
     {
@@ -1919,7 +1919,7 @@
     },
     {
      "url": "https://www.edwardsaquifer.org/groundwater-users/groundwater-use-reporting/how-to-read-your-meter/",
-     "role": "How to Read Your Meter",
+     "role": "linked",
      "status": 200
     }
    ],
@@ -2077,7 +2077,7 @@
     },
     {
      "url": "https://evergreenuwcd.org/resources/",
-     "role": "Learn More",
+     "role": "linked",
      "status": 200
     }
    ],
@@ -2258,7 +2258,7 @@
     },
     {
      "url": "https://www.fayettecountygroundwater.com/about-1",
-     "role": "FCGCD Pump Installation Report",
+     "role": "linked",
      "status": 200
     },
     {
@@ -2601,7 +2601,7 @@
     },
     {
      "url": "https://www.hemphilluwcd.org/documents/application-forms/",
-     "role": "Click here to get started",
+     "role": "linked",
      "status": 200
     },
     {
@@ -2658,7 +2658,7 @@
     },
     {
      "url": "https://www.hickoryuwcd.org/san-angelo-wellfield-history",
-     "role": "San Angelo Wellfield",
+     "role": "linked",
      "status": 200
     },
     {
@@ -3278,7 +3278,7 @@
     },
     {
      "url": "https://www.waterwells.info/",
-     "role": "Lower Trinity Groundwater Conservation District",
+     "role": "linked",
      "status": 200
     },
     {
@@ -3763,7 +3763,7 @@
     },
     {
      "url": "https://websoilsurvey.nrcs.usda.gov/app/WebSoilSurvey.aspx",
-     "role": "Web Soil Survey Map",
+     "role": "linked",
      "status": 200
     },
     {
@@ -3846,7 +3846,7 @@
     },
     {
      "url": "http://www.northtexasgcd.org/mailing-list-signup.html",
-     "role": "If you are interested in receiving notification on upcoming ",
+     "role": "linked",
      "status": 200
     },
     {
@@ -3861,7 +3861,7 @@
     },
     {
      "url": "http://www.northtexasgcd.org/report-usage.html",
-     "role": "Read More...",
+     "role": "linked",
      "status": 200
     }
    ],
@@ -3890,7 +3890,7 @@
     },
     {
      "url": "https://ntgcd.com/non-exempt-well-basics/",
-     "role": "Learn More",
+     "role": "linked",
      "status": 200
     },
     {
@@ -4444,7 +4444,7 @@
     },
     {
      "url": "https://www.pcgcd.org/programs/aquifer-research-reports/",
-     "role": "Learn More",
+     "role": "linked",
      "status": 200
     },
     {
@@ -6458,7 +6458,7 @@
     },
     {
      "url": "https://www.texanagcd.org/permit-reporting-bower-and-saha-fish-farm",
-     "role": "Permit Reporting - Bower Saha Fish Farm",
+     "role": "linked",
      "status": 200
     },
     {
@@ -6667,7 +6667,7 @@
     },
     {
      "url": "https://www.uvaldecountyuwcd.org/district-mission",
-     "role": "District Mission The Uvalde County Underground Conservation ",
+     "role": "linked",
      "status": 200
     },
     {

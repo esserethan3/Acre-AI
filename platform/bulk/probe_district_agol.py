@@ -23,8 +23,11 @@ classifies what the fields say the layer carries:
 A classification is a reading of field NAMES: it says a layer may carry the
 record, not that the record is complete, current or the district's own.
 Nothing is downloaded beyond the layer description and one count. Items owned
-by third parties (a county, a consultant, a student) are listed with their
-owner and marked as not the district's own publication.
+by third parties (a county, a consultant, a student) are listed by the kind of
+account they sit in, so they read as not the district's own publication. An
+account's user name is never stored: it can be a person's name or e-mail
+address. What is kept is whether the name carries the district's own words, and
+the organisation (the domain) of a user name that is an e-mail address.
 """
 from __future__ import annotations
 
@@ -50,6 +53,8 @@ PROD = re.compile(r"(pump|produc|metered|withdraw|gallons|acre.?f|af_|usage|use_
 PERMIT = re.compile(r"(permit|allocat|authoriz|permittee|holder)", re.I)
 WELL = re.compile(r"(well|depth|screen|casing|drill|aquifer|owner)", re.I)
 SKIP_OWNERS = re.compile(r"(esri|twdb|tceq|usgs|txdot|tnris|txgio)", re.I)
+EMAIL = re.compile(r"^[^@\s]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?:_\S*)?$")
+STOP = ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river", "gcd", "uwcd")
 
 
 def _get(url: str, params: dict | None = None, tries: int = 3) -> dict:
@@ -69,6 +74,27 @@ def _get(url: str, params: dict | None = None, tries: int = 3) -> dict:
 def _short(d: dict) -> str:
     s = (d.get("overlay") or {}).get("short_name") or d["name"]
     return s
+
+
+def district_words(d: dict) -> tuple[list[str], str]:
+    """The district's distinctive words, and its short name without the GCD or UWCD, which an item's title, tags or
+    owner must carry to be kept (a search for "Bee GCD" also finds bees, and "Mesa" finds Colorado)."""
+    words = [w.lower() for w in re.sub(r"[^A-Za-z ]", " ", _short(d)).split() if len(w) > 3 and w.lower() not in STOP]
+    phrase = re.sub(r"\s+", " ", re.sub(r"\b(GCD|UWCD|Groundwater Conservation District|Underground Water Conservation District)\b",
+                                        "", _short(d), flags=re.I)).strip().lower()
+    return words, phrase
+
+
+def owner_fields(owner: str | None, words: list[str], phrase: str) -> dict:
+    """Whose account an item sits in, without the account's user name, which can be a person's name or e-mail address:
+    whether the name carries the district's own words, and the organisation (the domain) of a name that is an e-mail
+    address."""
+    o = (owner or "").lower()
+    names = bool(o) and (any(w in o for w in words) if words else bool(phrase) and phrase in o)
+    m = EMAIL.match(owner or "")
+    org = m.group(1).lower() if m else None
+    kind = ("an account whose name carries the district's" if names else f"an account at {org}" if org else "another account")
+    return {"owner_names_the_district": names, "owner_organisation": org, "owner_kind": kind}
 
 
 def _queries(d: dict) -> list[str]:
@@ -148,9 +174,7 @@ def probe(d: dict, pause: float, known: dict | None = None) -> dict:
     # Keep the items whose title or tags name the district (a search for "Bee GCD" also finds bees, and "Mesa" finds
     # Colorado): the district's distinctive words, or its whole short name where it has none; and the item's own extent
     # must touch Texas where the catalogue states one.
-    stop = ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river", "gcd", "uwcd")
-    words = [w.lower() for w in re.sub(r"[^A-Za-z ]", " ", _short(d)).split() if len(w) > 3 and w.lower() not in stop]
-    phrase = re.sub(r"\s+", " ", re.sub(r"\b(GCD|UWCD|Groundwater Conservation District|Underground Water Conservation District)\b", "", _short(d), flags=re.I)).strip().lower()
+    words, phrase = district_words(d)
     kept = []
     for it in items:
         hay = (it["title"] + " " + " ".join(it["tags"]) + " " + (it["owner"] or "")).lower()
@@ -166,6 +190,7 @@ def probe(d: dict, pause: float, known: dict | None = None) -> dict:
                 if L.get("fields"):
                     L["class"] = classify(L["fields"])
         it["layers"] = held_layers or describe(it)
+        it.update(owner_fields(it.pop("owner"), words, phrase))       # the user name is matched on, never kept
         kept.append(it)
     classes = sorted({L["class"] for it in kept for L in it["layers"]})
     return {"district": d["name"], "queries": _queries(d), "items_seen": len(items), "items_kept": len(kept),
@@ -213,7 +238,11 @@ def _write(held: dict) -> None:
                     "districts_with_a_kept_item": sum(1 for r in rows if r["items_kept"]),
                     "layer_classes": dict(sorted(by.items())),
                     "what_a_class_is": "a reading of field names on a public layer: it says the layer MAY carry that record, not that it is complete, "
-                                       "current or the district's own; the owner is listed so a third party's republication is visible as such",
+                                       "current or the district's own; whose account an item sits in is listed, never its user name, so a "
+                                       "third party's republication is visible as such",
+                    "no_user_names": "an account's user name is not stored: it can be a person's name or e-mail address; each "
+                                     "item keeps whether the name carries the district's own words and the domain of a user "
+                                     "name that is an e-mail address",
                     "access": "the public search API and public service descriptions, read without login; one count per layer, no rows"},
            "districts": rows}
     tmp = OUT + ".tmp"

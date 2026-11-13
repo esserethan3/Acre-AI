@@ -5,6 +5,11 @@ in this process and in the app.
     python3 platform/portal/test_present.py
 """
 import json, os, subprocess, sys
+import gc
+# The collector's thresholds raised, as in the ETL suite (platform/etl/test_etl.py says why): at its defaults it sets off
+# full collections again and again while the stores are parsed, each walking the whole heap. This suite ran in 90 s in
+# place of 107 on 2026-11-13, every check the same.
+gc.set_threshold(100_000, 50, 100)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)

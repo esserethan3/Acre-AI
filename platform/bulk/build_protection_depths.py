@@ -110,6 +110,27 @@ and a bottom above its top (3,759) as given. Where a W-3 gives both, its deepest
 depth at 4,852 of 13,284 bores, below it at 1,962 and above it at 6,470: the zones are kept beside the depth, not in
 its place.
 
+THE H-15'S BASE OF USABLE WATER (protection-depths-8, 2026-11-13). Segment 23, WBH15, "Well Bore H-15 Report"
+(recurring), gives a bore's H-15 reports, the most current first: the guide's date key is "Derived by subtracting the
+mailing date for the H-15 Listing from 999999999.", and its line for the record ID reads "most current segment in the
+first position encountered when reading the data base."; of 704,528 consecutive pairs of dated reports within a bore in
+the file of 2026-11-07, 703,195 run newest first by test date. Five fields are read: WB-H15-TEST-DATE (62-69, "Date the
+test on the wellbore was conducted."), WB-H15-BASE-USABLE-WATER (70-75, PIC 9(06), "The bottom of the deepest usable
+water in the bore area. This is determined by the Texas Water Commission."), WB-H15-TYPE-TEST-FLAG (76: F "Fluid Level
+Test", M "Mechanical Integrity Test"), WB-H15-TOP-OF-FLUID (77-82, "Top of fluid in the wellbore if fluid level test
+conducted.") and WB-H15-FLUID-TEST-FLAG (83: W "Wire Line Test", S "Sonic Survey", V "Visual Test", O "Other"); never
+the operator (12-17), lease (45-49), well (50-55) or gas well (56-61) number on it, or its remarks (segment 24). Of the
+file's 1,052,087 H-15s, 875,224 give a base and 176,863 none. A third table, h15, keeps for each bore the first in the
+file's order that gives a base no deeper than the deepest bottom any WBFRESH interval in the file gives
+(h15_base_cap_ft, 9,951 ft; 246 deeper are counted and not kept, and 4 bores have only such): at 110,241 bores that is
+the most current H-15, at 57,036 an earlier one, the most current giving none. 165,485 bores are placed as the other
+tables place theirs (5,526 at a surface hole, 159,956 at their own position, 3 at a bottom spot) and 1,792 are not.
+Their bases run from 1 to 9,760 ft, a median 490. 123,251 of the reports kept give the top of fluid, all of them fluid
+level tests, and at 18,018 it lies above the base. 99,579 of the bores carry no WBFRESH letter; of the 65,906 that do,
+the base is their protection depth (protectiondepths.depth_of: the deepest bottom of the latest dated letter) at 28,799,
+shallower at 14,074 and deeper at 23,033. A test date that is no calendar date (124 among the reports with a base) or
+falls after the download (462) is kept as none.
+
 WHAT IT IS NOT. An interval is where usable-quality water must be protected at that well, as the letter of that date
 found it: not today's determination (RRC's Permian Basin Disposal Well Review says a determination can deepen after a
 well is drilled), not the base of fresh water, and not a measurement of the aquifer.
@@ -135,11 +156,12 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-7"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+VERSION = "protection-depths-8"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
                                         # 4: kept only for a bore gone by its own records (build_oil_production.gone_from)
                                         # 5: two of the W-3's flags, a record's fifth element where either holds
                                         # 6: a bore with no surface hole at the file's own position (segment 13) first
                                         # 7: the W-3's usable-water zones, a record's sixth element where it lists any
+                                        # 8: a third table, h15, of each bore's H-15 base of usable water
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
@@ -152,6 +174,8 @@ TEXAS = (25.5, 36.8, -106.9, -93.3)       # a position outside this box is a map
 OWN_REACH_MI = 5.0
 STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags kept (a record's fifth element, where either holds)
 ZONE_SLOTS = 4                            # WB-PLUG-FROM-UWQP OCCURS 4 TIMES (137-156), then WB-PLUG-TO-UWQP (157-176)
+H15_ID = "23"                             # WBH15, the H-15 report: only its test date, base of usable water,
+H15_TYPES, H15_FLUID = "FM", "WSVO"       # test type, top of fluid and fluid test kind are read
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
           "sha256": "71891d48dede8a82c9ac73d2c35710de28ec18737598bd7e0cce9fd4fa027e24"}
@@ -249,6 +273,22 @@ def _pdate(s: str, latest: str, counts: Counter) -> str | None:
     return d
 
 
+def _hdate(s: str, latest: str, counts: Counter) -> str | None:
+    """An H-15's test date, CCYYMMDD, as an ISO date; None for none (zeros), and None, counted, for one that is not a
+    calendar date or falls after `latest` (the download's date)."""
+    if not s.strip("0 "):
+        return None
+    try:
+        d = _dt.date(int(s[0:4]), int(s[4:6]), int(s[6:8])).isoformat()
+    except ValueError:
+        counts["h15_test_date_not_a_date"] += 1
+        return None
+    if d > latest:
+        counts["h15_test_date_after_the_download"] += 1
+        return None
+    return d
+
+
 def _ft(s: str) -> int | None:
     """A plug record's five-digit depth: None for 0 or a field that is not digits."""
     s = s.strip()
@@ -302,7 +342,7 @@ def _zones(rec: str, counts: Counter) -> list:
 
 
 def read(path: str, latest: str | None = None, plugged: dict | None = None,
-         own: dict | None = None) -> tuple[dict, Counter]:
+         own: dict | None = None, h15: dict | None = None) -> tuple[dict, Counter]:
     """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
     repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read.
     Where `plugged` is given, the same pass fills it with each well bore's latest plugging record that reports plugs:
@@ -310,7 +350,10 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None,
     [[top, bottom], ...], the W-3's flags (_flags) where either holds or it lists a zone, and its usable-water zones
     (_zones) where it lists any]}. Where `own` is given, it fills that with
     each well bore's own position, segment 13's WGS84 latitude and longitude (the sign over-punched, read as the wells
-    store reads it), where both are given and lie in Texas's box: {api8: (lat, lon)}."""
+    store reads it), where both are given and lie in Texas's box: {api8: (lat, lon)}. Where `h15` is given, it fills
+    that with each well bore's H-15 reports (segment 23) that give a base of usable water, in the file's order, the most
+    current first: {api8: [[test date or None, base ft, test type 'F' or 'M' or None, top of fluid ft or None, fluid
+    test kind 'W', 'S', 'V' or 'O' or None], ...]}."""
     latest = latest or _dt.date.today().isoformat()
     counts: Counter = Counter()
     wells: dict = {}
@@ -365,6 +408,21 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None,
                 continue
             top, bottom, calc = _ft(rec[10:15]), _ft(rec[15:20]), _ft(rec[20:25])
             prec[3].append([top or calc, bottom])
+        elif h15 is not None and rid == H15_ID:
+            if cur is None:
+                continue
+            counts["h15_records"] += 1
+            base = rec[69:75].strip()                                       # WB-H15-BASE-USABLE-WATER, 70-75
+            if not base.isdigit() or not int(base):
+                counts["h15_base_not_digits" if base and not base.isdigit() else "h15_without_a_base"] += 1
+                continue
+            fluid = rec[76:82].strip()                                      # WB-H15-TOP-OF-FLUID, 77-82
+            kind, how = rec[75:76], rec[82:83]                              # WB-H15-TYPE-TEST-FLAG, -FLUID-TEST-FLAG
+            h15.setdefault(cur, []).append([_hdate(rec[61:69], latest, counts), int(base),
+                                            kind if kind and kind in H15_TYPES else None,
+                                            int(fluid) if fluid.isdigit() and int(fluid) else None,
+                                            how if how and how in H15_FLUID else None])
+            counts["h15_records_with_a_base"] += 1
         elif own is not None and rid == NEWLOC_ID:
             if cur is None:
                 continue
@@ -577,14 +635,15 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
            or _dt.datetime.fromtimestamp(os.path.getmtime(path), _dt.timezone.utc).date().isoformat())
     plugged: dict = {}
     own: dict = {}
-    wells, counts = read(path, got, plugged, own)
+    h15raw: dict = {}
+    wells, counts = read(path, got, plugged, own, h15raw)
     gone(path, plugged, counts)
     holes, layer = surface_holes if surface_holes is not None else layer9()
     surface, bottom = positions(holes)
 
     beyond: set = set()
 
-    def place(api: str):
+    def place(api: str, far: set | None = None):
         """((lat, lon), surface_point) or None: the surface hole, else the file's own position where no bottom spot on
         file lies more than OWN_REACH_MI from it, else the bottom spot."""
         if api in surface:
@@ -595,7 +654,7 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
         if b is None:
             return None
         if p is not None:
-            beyond.add(api)
+            (beyond if far is None else far).add(api)
         return b, AT_BOTTOM_SPOT
 
     pcols: dict = {"api": [], "lat": [], "lon": [], "surface_point": [], "record": []}
@@ -625,11 +684,33 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
         cols["surface_point"].append(sp)
         cols["intervals"].append(wells[api])
     dates = sorted(d for iv in cols["intervals"] for _t, _b, d, _f in iv if d)
+    # the H-15s: each bore's most current report that gives a base no deeper than any letter in the file goes
+    cap = max((iv[1] for v in wells.values() for iv in v), default=0)
+    hcols: dict = {"api": [], "lat": [], "lon": [], "surface_point": [], "record": []}
+    h_unplaced = h_deeper = h_only_deeper = 0
+    h_far: set = set()
+    for api in sorted(h15raw):
+        rs = [r for r in h15raw[api] if r[1] <= cap]
+        h_deeper += len(h15raw[api]) - len(rs)
+        if not rs:
+            h_only_deeper += 1
+            continue
+        got_at = place(api, h_far)
+        if got_at is None:
+            h_unplaced += 1
+            continue
+        (la, lo), sp = got_at
+        hcols["api"].append(int(api))
+        hcols["lat"].append(round(la * SCALE))
+        hcols["lon"].append(round(lo * SCALE))
+        hcols["surface_point"].append(sp)
+        hcols["record"].append(rs[0])
     meta = {
         "version": VERSION,
         "source": ("Railroad Commission of Texas: the Full Wellbore data set, segment 11 (WBFRESH), well by well; "
                    "segments 14 (WBPLUG) and 16 (WBPLREC), each well bore's latest W-3 plugging record and its plugs; "
-                   "and segment 13 (WBNEWLOC), the well bore's own WGS84 position"),
+                   "segment 13 (WBNEWLOC), the well bore's own WGS84 position; and segment 23 (WBH15), each well "
+                   "bore's most current H-15 report that gives a base of usable water"),
         "source_page": SOURCE_PAGE, "manual": MANUAL,
         "file": {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": _sha(path),
                  **({k: side[k] for k in ("link", "listed_modified", "downloaded") if side.get(k)})},
@@ -654,7 +735,16 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                    "plugged_with_usable_water_zones": sum(1 for r in pcols["record"] if len(r) > 5),
                    "plugged_usable_water_zones": sum(len(r[5]) for r in pcols["record"] if len(r) > 5),
                    "plugged_with_zones_and_no_usable_water_depth": sum(1 for r in pcols["record"]
-                                                                       if len(r) > 5 and not r[1])},
+                                                                       if len(r) > 5 and not r[1]),
+                   "h15_placed": len(hcols["api"]), "h15_unplaced": h_unplaced,
+                   "h15_placed_at_a_surface_hole": hcols["surface_point"].count(AT_SURFACE_HOLE),
+                   "h15_placed_at_its_own_position": hcols["surface_point"].count(AT_OWN_POSITION),
+                   "h15_placed_at_a_bottom_spot": hcols["surface_point"].count(AT_BOTTOM_SPOT),
+                   "h15_base_cap_ft": cap, "h15_bases_deeper_than_any_letter": h_deeper,
+                   "h15_bores_with_only_bases_deeper_than_any_letter": h_only_deeper,
+                   "h15_without_a_letter": sum(1 for a in hcols["api"] if f"{a:08d}" not in wells),
+                   "h15_with_a_top_of_fluid": sum(1 for r in hcols["record"] if r[3]),
+                   "h15_top_of_fluid_above_the_base": sum(1 for r in hcols["record"] if r[3] and r[3] < r[1])},
         "surface_holes": layer,
         "letter_dates": [dates[0], dates[-1]] if dates else None,
         "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
@@ -684,14 +774,27 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                            "order (WB-PLUG-FROM-UWQP and WB-PLUG-TO-UWQP, four slots, 'THE DEPTH OF THE TOP OF USABLE "
                            "WATER ZONE' and 'THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE'; a top of 0 kept as 0, the "
                            "surface)]"),
-        "not_read": ("every segment but the root, WBFRESH, segments 14 and 16 for the fields named and segment 13 for "
-                     "its WGS84 latitude and longitude alone: no operator, lease or well name, no lease or gas well "
+        "not_read": ("every segment but the root, WBFRESH, segments 14 and 16 for the fields named, segment 13 for "
+                     "its WGS84 latitude and longitude alone and segment 23 for its test date, base of usable water, "
+                     "test type, top of fluid and fluid test kind alone: no operator, lease or well name, no lease or "
+                     "gas well "
                      "number, no cementing company, no remarks, no abstract, survey name, block or section; the "
                      "state-funded plugging number only for whether one is given"),
         "is_not": ("where usable-quality water must be protected at that well, as the letter of that date found it: not "
                    "today's determination, which can deepen, not the base of fresh water, not a measurement of the aquifer"),
+        "h15_layout": ("the third table, h15 (protection-depths-8): columns api, lat, lon and surface_point as "
+                       "above, one well bore each whose H-15 reports (segment 23, WBH15) give a base of usable "
+                       "water no deeper than the deepest bottom any WBFRESH interval in the file gives "
+                       "(h15_base_cap_ft); record [the test date (WB-H15-TEST-DATE) or null, the base in ft "
+                       "(WB-H15-BASE-USABLE-WATER, 'The bottom of the deepest usable water in the bore area. This "
+                       "is determined by the Texas Water Commission.'), the test type (WB-H15-TYPE-TEST-FLAG: F "
+                       "'Fluid Level Test', M 'Mechanical Integrity Test') or null, the top of fluid in ft "
+                       "(WB-H15-TOP-OF-FLUID, 'Top of fluid in the wellbore if fluid level test conducted.') or "
+                       "null, and the fluid test's kind (WB-H15-FLUID-TEST-FLAG: W 'Wire Line Test', S 'Sonic "
+                       "Survey', V 'Visual Test', O 'Other') or null], from the bore's most current such report, "
+                       "the file giving the most current first"),
     }
-    return {"meta": meta, **cols, "plugged": pcols}
+    return {"meta": meta, **cols, "plugged": pcols, "h15": hcols}
 
 
 def main(argv=None) -> int:

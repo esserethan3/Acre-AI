@@ -8273,3 +8273,21 @@ now says them for the bores near a parcel.
   one with no status, one with no H-15 and one UIC violation) and holds the line's words, its order and the nearest
   delinquent; one bore said as one; silence where every bore is plugged or carries none; the dossier's words the same
   object; and at Orla, on the store as built, the part after the counts from the bores the ring holds.
+
+## The gap inventory's last full build (2026-11-13)
+
+The gap inventory is rebuilt on checkouts that lack three gitignored overlays (districts, protected areas and zoning).
+Their rows are carried from the last inventory built with the whole estate on disk (`build_water_gaps.py
+--carry-absent-from`), and `water-gaps.md` names that build's date. The builder took the date from the inventory it was
+handed. After the first carried inventory, each rebuild was handed the one committed before it, so each named its
+predecessor as the last full build: the page of 2026-11-12 said 2026-11-10.
+
+- **What git shows.** The first carried inventory (`b59a6cde`, 2026-10-29) was carried from the full build of 2026-09-22
+  (`2ab92475`, nothing missing from disk). Every later one names the inventory before it, and none since 2026-09-22 was
+  built with the whole estate on disk.
+- **The fix.** An inventory carried from one that was itself carried now names the full build that one came from, not
+  that one's own date. Rebuilt once from the inventory of 2026-09-22, the page says "the last full build: 2026-09-22",
+  and later rebuilds from the committed inventory keep that date. The rows do not move: the carried rows are written
+  from the overlays' declarations, never from the inventory carried.
+- **Checked.** The ETL suite builds the inventory carried from a made-up full build of 2026-11-10, and from an inventory
+  dated 2026-11-12 that was carried from it, and holds both to name 2026-11-10.

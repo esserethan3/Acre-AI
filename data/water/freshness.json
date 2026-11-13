@@ -1581,7 +1581,7 @@
    "version":"gam-properties-5"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -1594,8 +1594,8 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-11-12",
-   "retrieved":"2026-11-12",
+   "refreshed":"2026-11-13",
+   "retrieved":"2026-11-13",
    "source":"derived from the county coverage matrix and data/water/gaps.yaml",
    "source_cadence":"derived",
    "status":"FRESH",

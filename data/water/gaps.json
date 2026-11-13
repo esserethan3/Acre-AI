@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-12",
+  "built": "2026-11-13",
   "datasets": 183,
   "by_state": {
    "NOT_APPLICABLE": 80,
@@ -36,7 +36,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-11-10",
+   "inventory_built": "2026-09-22",
    "stores": [],
    "overlays": [
     "districts",

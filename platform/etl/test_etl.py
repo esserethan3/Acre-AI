@@ -40348,6 +40348,34 @@ check(bool(_h308) and _cl308.split(" — ")[1] == _h308 and _h308.startswith(f"{
       f"plugged and carry H-15 reports")
 del _near308, _open308
 release_stores()
+# ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
+print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
+import tempfile as _tf311                                                     # noqa: E402
+import build_water_gaps as _bwg311                                            # noqa: E402
+_gj311 = json.load(open(os.path.join(_REPO, "data", "water", "gaps.json"), encoding="utf-8"))
+_d311 = _tf311.mkdtemp()
+_m0_311 = {k: v for k, v in _gj311["meta"].items() if k != "carried_from_a_full_build"}
+# A full build of 2026-11-10, and an inventory of 2026-11-12 carried from it, each as the committed file holds its rows.
+_full311, _carried311 = os.path.join(_d311, "full.json"), os.path.join(_d311, "carried.json")
+with open(_full311, "w", encoding="utf-8") as _fh:
+    json.dump(dict(_gj311, meta=dict(_m0_311, built="2026-11-10")), _fh)
+with open(_carried311, "w", encoding="utf-8") as _fh:
+    json.dump(dict(_gj311, meta=dict(_m0_311, built="2026-11-12", carried_from_a_full_build={
+        "inventory_built": "2026-11-10", "stores": [], "overlays": ["districts", "protected_areas", "zoning"],
+        "how": "a made-up carry"})), _fh)
+_a311 = _bwg311.build(os.path.join(_d311, "a.md"), os.path.join(_d311, "a.json"), carry_from=_carried311)
+_b311 = _bwg311.build(os.path.join(_d311, "b.md"), os.path.join(_d311, "b.json"), carry_from=_full311)
+_amd311 = open(os.path.join(_d311, "a.md"), encoding="utf-8").read()
+check(_a311["carried_from_a_full_build"]["inventory_built"] == "2026-11-10"
+      and _b311["carried_from_a_full_build"]["inventory_built"] == "2026-11-10"
+      and json.load(open(os.path.join(_d311, "a.json"), encoding="utf-8"))["meta"]["carried_from_a_full_build"][
+          "inventory_built"] == "2026-11-10"
+      and ("(the last full build: 2026-11-10)" in _amd311 if _a311["carried_from_a_full_build"]["stores"]
+           + _a311["carried_from_a_full_build"]["overlays"] else True),
+      "  carried from an inventory itself carried from the full build of 2026-11-10, the inventory names that build, as "
+      "it does carried from the full build itself, and never the carried inventory's own date")
+del _gj311
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

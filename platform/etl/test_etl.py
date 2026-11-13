@@ -41007,6 +41007,51 @@ check("; Guadalupe County Groundwater Conservation District's own rules on oilfi
       and _qn328.index("own rules on oilfield water") < _qn328.index("(TWDB Submitted Drillers' Reports"),
       "  at Seguin the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- San Patricio County GCD's rules on oilfield water (2026-11-13)
+print("\nSan Patricio County GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof329                                            # noqa: E402
+import sitelines as _slg329                                                   # noqa: E402
+_b329 = _dof329.blocks().get("San Patricio County GCD") or {}
+_v329 = {q: str((_b329.get(q) or {}).get("value")) for q in _dof329.VALUES}
+check(_v329 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "YES", "term_or_temporary_permit": "SILENT"}
+      and _b329["rig_supply_exempt"]["rule"] == "Rule 1, Exempt Well"
+      and _b329["oilfield_well_registration"]["rule"] == "Rule 3; Rule 7; Rule 10"
+      and _b329["meter_or_report"]["rule"] == "Rule 10(1)-(3); Rule 21"
+      and _b329["export_permit_required"]["rule"] == "Rule 21; Rule 6(3); Rule 10"
+      and _b329.get("source_sha256") == "fee3e6d753010c13fd17ed9094e8328784c0bce98ccc7d86b84ba0d61c657d9a"
+      and str(_b329.get("source_url", "")).startswith("https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?")
+      and str(_b329.get("read_on")) == "2026-11-13" and "December 2016, amended 2026" in _b329.get("read_from", ""),
+      "  the rig-supply well exempt through the statute by reference, every well registered, a permitted well metered "
+      "where its owner chooses a meter or pre-pays, a Transportation Permit of its own to move water out, frac water, "
+      "production water and short-term permits silent, read from the rules amended 2026 by their hash")
+_raw329 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "san-patricio-county-groundwater-conservation-district--0abc52c9.txt")
+_q329 = [a["quote"] for a in _b329.values() if isinstance(a, dict) and a.get("quote")]
+_t329 = " ".join(open(_raw329, encoding="utf-8").read().split()) if os.path.exists(_raw329) else None
+check(len(_q329) == 4 and (_t329 is None or all(" ".join(q.split()) in _t329 for q in _q329))
+      and all(";" not in str(a.get("note") or "") for a in _b329.values() if isinstance(a, dict)),
+      f"  each of its four quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t329 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c329 = _dof329.clause("San Patricio County GCD")
+check(_c329.startswith("San Patricio County GCD's own rules on oilfield water (San Patricio County Groundwater "
+                       "Conservation District, Rules of the District, December 2016, amended 2026, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 1, Exempt Well)" in _c329
+      and "moving the water out of the district needs a permit (Rule 21; Rule 6(3); Rule 10) — a permit of its own" in _c329
+      and "the approved regional water plan and the current State Water Plan" in _c329
+      and "Rule 21 names no exception, though the rules free an exempt well from any other requirement" in _c329
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, a short-term permit class "
+          "— the rules say nothing either way, which is not an exemption" in _c329
+      and _c329.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule, the Transportation "
+      "Permit with its first finding, and calls the three silences silent")
+_qn329 = _slg329.LINES["oilfield_supply_wells"]({"location.lat": 28.0367, "location.lon": -97.5092, "parcel.county": "San Patricio",
+                                                "parcel.gcd": "San Patricio County GCD"}) or ""
+check("; San Patricio County GCD's own rules on oilfield water (" in _qn329
+      and _qn329.index("own rules on oilfield water") < _qn329.index("(TWDB Submitted Drillers' Reports"),
+      "  at Sinton the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

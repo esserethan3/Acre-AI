@@ -78,6 +78,14 @@ the same floor, in the unit its own header states or else as written. Where a
 district publishes production in a file of its own, that is a different
 importer.
 
+A ZERO ADDS NOTHING (district-permit-register-3, 2026-11-13). A used column is
+summed over its amounts above zero, and the floor of three counts those rows
+alone. Central Texas GCD's permit list carries a reported amount on each of its
+199 permits, 197 of them zero: over all 199 the sum would have been the other
+two permits' own. The rows whose amount is zero are counted apart, and the
+permits a used sum is set beside are those with both a volume and an amount
+above zero.
+
 A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
 the permit totals and the reported production in one workbook a year: a block
 per producer, the producer's permit total beside its months, and the sheet's
@@ -511,7 +519,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     vols: list[float] = []
     by_row: dict[int, float] = {}
     unread = zero = 0
-    used_n = used_both = 0
+    used_n = used_above = used_both = 0
     used_sum = used_permitted = 0.0
 
     def key_of(dim: str, r: dict) -> str:
@@ -564,10 +572,12 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
             u = _num(r.get(cols["used"]))
             if u is not None and u >= 0:
                 used_n += 1
-                used_sum += u
-                if af is not None:
-                    used_both += 1
-                    used_permitted += af
+                if u > 0:                                 # a zero adds nothing: the floor counts the amounts above it
+                    used_above += 1
+                    used_sum += u
+                    if af is not None:
+                        used_both += 1
+                        used_permitted += af
 
     n = len(vols)
     vols.sort()
@@ -621,7 +631,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         totals["why_no_sum"] = ("fewer than three permits carry a volume" if n < MIN_PERMITS
                                 else "the sheet's own total leaves out one or two permits")
     out = {"meta": {
-        "version": "district-permit-register-2", "district": district, "received": received, "retrieved": received,
+        "version": "district-permit-register-3", "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
         "unit_as_received": unit, "unit_from": unit_from, "columns_read": cols, "columns_dropped_by_name": dropped,
@@ -658,10 +668,15 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     if "used" in cols:
         uu = unit_of(cols["used"])
         uu = uu if uu in UNIT_TO_AF else None
-        rep = {"column": cols["used"], "rows_with_an_amount": used_n, "unit": uu or "not stated by the column's header",
+        rep = {"column": cols["used"], "rows_with_an_amount": used_n, "rows_with_an_amount_above_zero": used_above,
+               "unit": uu or "not stated by the column's header",
                "is": "what the sheet says was used, metered or reported, beside what its permits allow; not every permit "
-                     "carries one"}
-        if used_n >= MIN_PERMITS:
+                     "carries one. Summed over the amounts above zero, and set beside the permitted volume of the permits "
+                     "with both: a zero adds nothing to a sum, so the floor counts the rows above it"}
+        if used_above < MIN_PERMITS:
+            rep["why_no_sum"] = ("fewer than three rows carry an amount above zero: the sum would be one or two permits' "
+                                 "own")
+        else:
             rep["sum_as_written"] = round(used_sum, 3)
             if uu:
                 rep["reported_af"] = round(used_sum * UNIT_TO_AF[uu], 3)
@@ -880,6 +895,11 @@ def main(argv=None) -> int:
         print(f"  the sheet's own total: {said}; adds {st['adds']}, told by {st['told_by']}")
     for f, v in m["labels_not_spelled"].items():
         print(f"  {f}: {v['labels']} label(s) on {v['rows']} row(s) not kept as spelled")
+    rp = d.get("reported")
+    if rp:
+        said = f"sum {rp['sum_as_written']:,.3f} as written" if "sum_as_written" in rp else f"no sum ({rp['why_no_sum']})"
+        print(f"  used column {rp['column']!r}: {rp['rows_with_an_amount']:,} rows with an amount, "
+              f"{rp['rows_with_an_amount_above_zero']:,} above zero; {said}")
     if a.show_unspelled:
         cols = m["columns_read"]
         for f in ("use", "county", "aquifer", "status"):

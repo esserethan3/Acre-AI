@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "version": "district-permit-register-3",
+  "district": "Plum Creek Conservation District",
+  "received": "2026-11-10",
+  "retrieved": "2026-11-10",
+  "request_ref": "registers n=65",
+  "source_file": "PCCD Permitted Wells 2026.xlsx",
+  "source_sha256": "48e757b53f749eee73d9d45aab8e88864ede50049a9d018e90d17088e9e7651a",
+  "source_url": null,
+  "imported": "2026-11-13",
+  "unit_as_received": "af",
+  "unit_from": "--unit",
+  "columns_read": {
+   "volume": "Amount_Permit",
+   "use": "Water_Use",
+   "aquifer": "Aquifer"
+  },
+  "columns_dropped_by_name": [
+   "Owner_Last",
+   "Owner_First",
+   "Site_Address",
+   "Well_Name",
+   "State_Well",
+   "Latitude",
+   "Longitude"
+  ],
+  "columns_ignored": [
+   "PCCD_Number",
+   "Date Permitted",
+   "Production",
+   "(column 14)",
+   "(column 15)"
+  ],
+  "header_row": 1,
+  "rows_above_the_header": 0,
+  "rows": 57,
+  "permits_counted": 44,
+  "rows_without_a_readable_volume": 1,
+  "rows_with_a_zero_volume": 12,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {},
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production"
+ },
+ "totals": {
+  "rows": 57,
+  "permits": 44,
+  "permitted_af_per_year": 17504.93,
+  "mean_permit_af": 397.839,
+  "median_permit_bin_af": "100-500",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": {
+  "industrial": {
+   "rows": 2,
+   "permits": 1
+  },
+  "irrigation": {
+   "rows": 20,
+   "permits": 17,
+   "permitted_af_per_year": 1910.0
+  },
+  "livestock": {
+   "rows": 12,
+   "permits": 4
+  },
+  "municipal": {
+   "rows": 23,
+   "permits": 22,
+   "permitted_af_per_year": 14969.0
+  }
+ },
+ "uses_as_spelled_by_the_district": {
+  "Agriculture": "irrigation",
+  "Commercial": "industrial",
+  "Irrigation": "irrigation",
+  "Irrigation & Livestock": "irrigation",
+  "Poultry": "livestock",
+  "Public Supply": "municipal"
+ },
+ "by_county": null,
+ "by_aquifer": {
+  "Carrizo": {
+   "rows": 2,
+   "permits": 1
+  },
+  "Wilcox": {
+   "rows": 53,
+   "permits": 42
+  },
+  "unstated": {
+   "rows": 2,
+   "permits": 1
+  }
+ },
+ "by_status": null,
+ "by_year_the_permit_ends": null,
+ "sums_not_stated_apart": {
+  "by_use": {
+   "groups": 2,
+   "permits": 5,
+   "permitted_af_per_year": 625.93
+  },
+  "by_aquifer": {
+   "groups": 3,
+   "permits": 44,
+   "permitted_af_per_year": 17504.93
+  }
+ },
+ "size_distribution_af": {
+  "0-10": 6,
+  "10-50": 6,
+  "50-100": 1,
+  "100-500": 23,
+  "500-1000": 5,
+  "1000-5000": 3,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

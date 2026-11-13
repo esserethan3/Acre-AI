@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-2",
+  "version": "district-permit-register-3",
   "district": "San Patricio County Groundwater Conservation District",
   "received": "2026-11-04",
   "retrieved": "2026-11-04",
@@ -8,7 +8,7 @@
   "source_file": "Permitted wells.xlsx",
   "source_sha256": "7a961eda0b62e6c647c3de39e512a089f9c4ae697526110150cff7d28aa727aa",
   "source_url": null,
-  "imported": "2026-11-11",
+  "imported": "2026-11-13",
   "unit_as_received": "af",
   "unit_from": "the volume column's header",
   "columns_read": {
@@ -114,10 +114,11 @@
  "reported": {
   "column": "Amount used (Metered)",
   "rows_with_an_amount": 17,
+  "rows_with_an_amount_above_zero": 12,
   "unit": "not stated by the column's header",
-  "is": "what the sheet says was used, metered or reported, beside what its permits allow; not every permit carries one",
+  "is": "what the sheet says was used, metered or reported, beside what its permits allow; not every permit carries one. Summed over the amounts above zero, and set beside the permitted volume of the permits with both: a zero adds nothing to a sum, so the floor counts the rows above it",
   "sum_as_written": 2855.08,
-  "permits_with_both": 16,
-  "permitted_af_per_year_over_the_same_permits": 11217.25
+  "permits_with_both": 12,
+  "permitted_af_per_year_over_the_same_permits": 10346.25
  }
 }

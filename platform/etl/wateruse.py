@@ -164,8 +164,9 @@ RECLAIMED_RULES = {
         "address mentions reuse, reclaimed water, Chapter 210 or effluent, and the second is the index "
         "that DOES list the Water Rights Database, Groundwater Conservation Districts and the Surface "
         "Water Quality Monitoring system — fourteen water-related datasets, none of them a reuse "
-        "register. A records request is drafted in platform/docs/reclaimed-water-request.md and HAS NOT "
-        "BEEN SENT"),
+        "register. A records request (platform/docs/reclaimed-water-request.md) went to TCEQ on 2026-10-31, PIR "
+        "122177; where it stands is kept in records_requests/water/tceq_reclaimed_request_log.csv, and what TCEQ "
+        "sends goes into reclaimed_auth.json"),
 }
 
 

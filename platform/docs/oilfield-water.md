@@ -2823,6 +2823,11 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   gauge-conditions stores fall due, and Friday's conditions slot refreshes them; the PWS restrictions fall due, and the
   15th's 13:19 slot refreshes them; and `reclaimed_auth.json` waits on TCEQ's records, which its estimate of 11-13
   prices at $72.00 (step 55). Open pull requests into `main`: #124, #107 and #8, for Tuesday's merge of 11-17, and #1.
+- *2026-11-13, the reclaimed-water record:* the record of how TCEQ was searched for a register of Chapter 210
+  authorisations (`wateruse.py`) said its records request "HAS NOT BEEN SENT", and the request page's title said "not
+  sent". The request went on 2026-10-31 and TCEQ estimated its charges on 11-13 (step 55). The record now says it went,
+  and points to the request's log for where it stands rather than saying it; the page's title says it was sent. No
+  parcel's line moves: that part of the record is kept out of the rendered clause.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;

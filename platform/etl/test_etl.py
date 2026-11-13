@@ -26395,16 +26395,21 @@ check("publishes no register" in _rr["no_register_located"],
       "the reclaimed-water record states that TCEQ publishes no Chapter 210 register")
 for _src in ("lookup-data", "download-data.html", "Requirements for Reclaimed"):
     check(_src in _rr["how_that_was_searched"], f"  and names where it looked: {_src}")
-check("HAS NOT BEEN SENT" in _rr["how_that_was_searched"],
-      "  and that the records request it points to has not been sent")
+with open(os.path.join(_REPO, "records_requests", "water", "tceq_reclaimed_request_log.csv"), encoding="utf-8", newline="") as _fh:
+    _tq = next(r for r in csv.DictReader(_fh) if r["n"] == "1")
+check("NOT BEEN SENT" not in _rr["how_that_was_searched"] and _tq["sent"] == "2026-10-31"
+      and "went to TCEQ on 2026-10-31" in _rr["how_that_was_searched"]
+      and "tceq_reclaimed_request_log.csv" in _rr["how_that_was_searched"],
+      "  and that the records request it points to went on 2026-10-31, as its log says, where it stands kept in the log")
 _rc = _wu.reclaimed_clause("Travis")
 check("how_that_was_searched" not in _rc and "lookup-data" not in _rc,
       "  the rendered clause carries the finding, not the method")
 check(os.path.exists(os.path.join(_REPO, "platform", "docs", "reclaimed-water-request.md")),
       "  and the drafted request is on disk to be read before anyone decides to ask")
 _rq = open(os.path.join(_REPO, "platform", "docs", "reclaimed-water-request.md"), encoding="utf-8").read()
-check("Nothing here has been sent" in _rq and "no mailer" in _rq,
-      "  which says on its face that nothing was sent and there is no transport behind it")
+check("Nothing on this page sends anything" in _rq and "no mailer" in _rq and "sent 2026-10-31" in _rq.splitlines()[0]
+      and "went from Ethan's Gmail on 2026-10-31" in _rq,
+      "  which says on its face that the request went on 2026-10-31, from Ethan's own mail, and no transport is behind it")
 check("must NOT be asked for" in _rq and "reuse contracts" in _rq,
       "  and names what must not be asked for: the reuse contracts themselves")
 

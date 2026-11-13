@@ -1,4 +1,4 @@
-# Reclaimed water under 30 TAC Chapter 210 — one records request, not sent
+# Reclaimed water under 30 TAC Chapter 210 — one records request, sent 2026-10-31
 
 **Round 6, step 55 (2026-10-31): the send packet is built**, for the channels TCEQ designates for public information
 requests, read that day: `records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`, logged in
@@ -13,7 +13,7 @@ and overhead, with no deposit. A written acceptance is due by the tenth business
 is withdrawn; the acceptance is a draft for Ethan, and the records follow within ten business days of it
 (`oilfield-water.md`, round 6, step 55). The rest of this page is the request as prepared.
 
-Prepared 2026-09-18. **Nothing here has been sent.** There is no mailer, no
+Prepared 2026-09-18. **Nothing on this page sends anything.** There is no mailer, no
 address book and no transport behind this page; it exists so that a person can
 decide whether to ask, and so that the search which made the request necessary
 is on the record rather than assumed.
@@ -55,7 +55,7 @@ Three TCEQ sources, read 2026-09-18, each answering HTTP 200:
 So the conclusion is not "we could not find it" but "the agency's own two data
 indexes do not publish one." That is what a request is for.
 
-## The request, if it is to be made
+## The request, as it was made
 
 **To:** TCEQ, through the agency's public information process
 (`https://www.tceq.texas.gov/agency/data/records-services/reqinfo.html`). The

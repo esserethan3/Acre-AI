@@ -1219,6 +1219,28 @@ read; its 'Permitted Wells' layer (85 rows: ids and a permit id) carries
 no volume. Brazos Valley, Hemphill and Presidio still link no public page
 and stay listed as not read.
 
+## A crawled page's label names no one (2026-11-13)
+
+The fee-document and permit-register crawlers record each page they follow
+with the label of the link they followed it by, as its `role`. On
+2026-11-13 a narrowed look at Brazos Valley GCD's site followed a board
+member's page linked by the member's name alone. That look went to scratch,
+not to the store, and no person's name is to be stored. The held roles also
+carried permit holders' and firms' names in labels such as "Permit
+Reporting - …", which a register's holder rule keeps out of the stores.
+
+Both crawlers now store `page_role(label)` (in `build_district_rule_docs.py`,
+beside their shared helpers). It keeps a label only where the label carries
+a word for a section of a site (fees, rules, permits, meetings, forms and
+the like). It also needs no two adjacent capitalised words without such a
+word, and no title such as Director or President before a capitalised word
+without one. Any other label is stored as `linked`. A section's own name can
+be lost that way ("San Angelo Wellfield", "Learn More"), and that is the
+cost chosen. The 585 held roles in `district_fee_docs.json` and the 322 in
+`district_permit_registers.json` were passed through the same function: 28
+and 25 are now `linked`, and nothing else in either store moved. The ETL
+suite holds the function on made-up names and every held role to it.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

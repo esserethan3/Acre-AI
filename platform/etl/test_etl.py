@@ -40441,6 +40441,43 @@ if os.path.exists(_agp315):
           "address is left anywhere in the store")
     del _txt315, _d315, _it315
 release_stores()
+# ---------------------------------------------------------------- a crawled page's label names no one (2026-11-13)
+print("\nthe district crawlers: a followed page's label is kept only where it names a section of the site, never a person")
+import build_district_rule_docs as _bdr314                                    # noqa: E402
+_pr314 = _bdr314.page_role
+_keep314 = ["Approved FY 2026 District Operating & Capital Budgets", "Permits & Affidavits", "Meeting Minutes",
+            "Rules (Adopted Sep 4, 2025)", "Board of Directors", "Fee Schedule FY 2027", "General Manager"]
+_drop314 = ["Gary Example", "Jane Q. Example, Board President", "Board President John Example", "Director Jane Example",
+            "Director Example, Precinct 2", "Permit Reporting - Example Fish Farm", "Learn More", "", None]
+check(all(_pr314(x) == x for x in _keep314) and all(_pr314(x) == "linked" for x in _drop314),
+      "  a section's label is kept as it reads; a name, a title before a name, a name beside a section's word, and a "
+      "label naming no section are stored as linked")
+_sp314 = {"home", "where a document was found before", "linked", "rules-page"}
+_bad314, _n314 = [], 0
+for _f314 in ("district_fee_docs.json", "district_permit_registers.json"):
+    _p314 = os.path.join(_REPO, "data", "water", _f314)
+    if not os.path.exists(_p314):
+        continue
+    with open(_p314, encoding="utf-8") as _fh:
+        _d314 = json.load(_fh)
+    _st314 = [_d314]
+    while _st314:
+        _x = _st314.pop()
+        if isinstance(_x, dict):
+            for _k, _v in _x.items():
+                if _k == "pages" and isinstance(_v, list):
+                    for _pg in _v:
+                        if isinstance(_pg, dict) and isinstance(_pg.get("role"), str):
+                            _n314 += 1
+                            if _pg["role"] not in _sp314 and _pr314(_pg["role"]) != _pg["role"]:
+                                _bad314.append(_f314)
+                _st314.append(_v)
+        elif isinstance(_x, list):
+            _st314.extend(_x)
+check(_n314 > 0 and not _bad314,
+      f"  every one of the {_n314} page roles the two stores hold is a section's label or the crawler's own word "
+      f"({len(_bad314)} not)")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

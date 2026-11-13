@@ -34,6 +34,14 @@ hole. Then it reads the same plugs against the protection depth the store's lett
 that has one (the WBFRESH table's own, depth_of: its latest dated letter's), whatever depth its W-3 gives or none, by
 the same rule, with the same counts and the nearest with none across the letter's depth.
 
+Since protection-depths-7 (2026-11-13) the W-3's usable-water zones are read too: up to four, each "THE DEPTH OF THE
+TOP OF USABLE WATER ZONE" and "THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE" (WB-PLUG-UWQP). Each zone whose bottom is
+given, at or below its top, is read against the bore's plugs by the same rule, at its bottom, the base of the zone: a
+plug across it, one that could be, plugs around it, above it or below it, or a bottom below the bore's own total
+depth. The line counts the zones of the plugged bores within 2 mi, those a plug lies across the base of and those none
+does, with the nearest bore with such a zone; a W-3 that lists zones and gives no usable-water depth is read for its
+zones alone.
+
 WHAT IT IS NOT. A protection depth is what the letter of its date found for that well: not today's determination (a later
 letter can change it, and RRC's Permian Basin Disposal Well Review says a determination can deepen after a well is
 drilled), not the base of fresh water, and not a measurement of the aquifer. A W-3 is the operator's report of the plugs
@@ -151,6 +159,7 @@ def _load():
 # A plugged bore's plugs against the usable-water depth its W-3 gives (classes of _plug_class).
 NO_DEPTH, ACROSS, AROUND, ABOVE, BELOW, MAYBE, DEEPER = 0, 1, 2, 3, 4, 5, 6
 STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags the builder keeps (build_protection_depths._flags)
+MISSED = (AROUND, ABOVE, BELOW)           # a depth no plug lies across, and none could
 
 
 def _plug_class(depth, td, plugs) -> int:
@@ -196,13 +205,25 @@ def _plug_class(depth, td, plugs) -> int:
     return AROUND if above and below else ABOVE if above else BELOW
 
 
+def zone_classes(record) -> tuple[list, int]:
+    """([(zone, class), ...], how many zones are not read) for a plugged bore's record: each usable-water zone its W-3
+    lists (the record's sixth element, protection-depths-7) whose bottom is given, at or below its top, with the class
+    of the record's plugs against that bottom, the base of the zone (_plug_class, DEEPER where it lies below the bore's
+    own total depth); a zone with no bottom, or a bottom above its top, is counted and not read."""
+    zones = record[5] if len(record) > 5 else []
+    got = [(z, _plug_class(z[1], record[2], record[3])) for z in zones if z[1] and (z[0] or 0) <= z[1]]
+    return got, len(zones) - len(got)
+
+
 @functools.lru_cache(maxsize=1)
 def _plugged():
     """({column: numpy array}, records) of the store's plugged table — api, lat and lon in degrees, the W-3's usable-water
     depth (0 where it gives none), the class of the plugs against it and the W-3's flags (0 where it gives none), the
     protection depth the bore's letters give in the store's WBFRESH table (depth_of, 0 where it carries none) and the
-    class of the plugs against that, beside each bore's [date, depth, total depth, plugs, and its flags where either
-    holds]; ({}, []) without the table (a store built before protection-depths-3)."""
+    class of the plugs against that, and its usable-water zones as zone_classes reads them (zn those read, za, zm, zd
+    and zx those a plug lies across the base of, could, lie below the bore, and that none does, zu those not read),
+    beside each bore's [date, depth, total depth, plugs, and its flags where either holds or zones follow, and its
+    zones]; ({}, []) without the table (a store built before protection-depths-3)."""
     if not os.path.exists(PATH):
         return {}, []
     import numpy as np
@@ -224,6 +245,11 @@ def _plugged():
         letter[hit] = w["depth"][at[hit]]
     cols["letter"] = letter
     cols["lcls"] = np.asarray([_plug_class(int(x), r[2], r[3]) for x, r in zip(letter.tolist(), recs)], dtype=np.int8)
+    z = [zone_classes(r) if len(r) > 5 else ([], 0) for r in recs]
+    for key, test in (("zn", lambda k: True), ("za", lambda k: k == ACROSS), ("zm", lambda k: k == MAYBE),
+                      ("zd", lambda k: k == DEEPER), ("zx", lambda k: k in MISSED)):
+        cols[key] = np.asarray([sum(1 for _z, k in got if test(k)) for got, _u in z], dtype=np.int8)
+    cols["zu"] = np.asarray([u for _got, u in z], dtype=np.int8)
     return cols, recs
 
 
@@ -367,8 +393,13 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     whose depth lies within the bore and deeper the others; state_funded and material_left how many of all of them carry
     each of the W-3's flags; the nearest is the nearest with no plug across it (around, above or below). letters is the
     same counts and nearest, but for the depth, the protection depth the store's letters give, over every plugged bore
-    within the radius that has one, whatever depth its W-3 gives (None where none has). None without the table or a
-    point, or with no bore of either kind."""
+    within the radius that has one, whatever depth its W-3 gives (None where none has). zones is {bores, zones, across,
+    maybe, deeper, missed, not_read, without_a_depth, nearest: {api, mi, date, zones, plugs} or None} over the plugged
+    bores within the radius whose W-3 lists a usable-water zone, whatever depth it gives or none: how many zones are
+    read and of them how many a plug lies across the base of, could, lie below the bore's own total depth or that none
+    does, how many are not read, how many of the bores give no usable-water depth beside them, and the nearest bore with
+    a zone whose base no plug lies across (None where no bore within the radius lists a zone). None without the table
+    or a point, or with no bore of any of these kinds."""
     c, recs = _plugged()
     if not c:
         return None
@@ -383,7 +414,7 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
     dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
     box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon)
-                     & ((c["uw"] > 0) | (c["letter"] > 0)))[0]
+                     & ((c["uw"] > 0) | (c["letter"] > 0) | (c["zn"] > 0) | (c["zu"] > 0)))[0]
     if not len(box):
         return None
     dist = pointgrid.distances_m(la, lo, c["lat_deg"][box], c["lon_deg"][box])
@@ -410,12 +441,27 @@ def plugs_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     out["state_funded"] = int(((fl & STATE_FUNDED) > 0).sum())
     out["material_left"] = int(((fl & MATERIAL_LEFT) > 0).sum())
     out["letters"] = counted(c["lcls"][idx], lambda i: int(c["letter"][i])) if (c["letter"][idx] > 0).any() else None
+    zi = (c["zn"][idx] > 0) | (c["zu"][idx] > 0)
+    out["zones"] = None
+    if zi.any():
+        miss = np.nonzero(c["zx"][idx] > 0)[0]
+        znear = None
+        if len(miss):
+            i = int(idx[miss[0]])
+            r = recs[i]
+            znear = {"api": int(c["api"][i]), "mi": float(dist[miss[0]]) / MILE_M, "date": r[0],
+                     "zones": [list(z) for z in r[5]], "plugs": [list(p) for p in r[3]]}
+        out["zones"] = {"bores": int(zi.sum()), "zones": int(c["zn"][idx].sum()), "across": int(c["za"][idx].sum()),
+                        "maybe": int(c["zm"][idx].sum()), "deeper": int(c["zd"][idx].sum()),
+                        "missed": int(c["zx"][idx].sum()), "not_read": int(c["zu"][idx].sum()),
+                        "without_a_depth": int((zi & (c["uw"][idx] == 0)).sum()), "nearest": znear}
     return out
 
 
 def plug_records(apis) -> dict:
-    """{api8: (class, [date, depth, total depth, plugs])} for those of the API numbers (eight digits) whose latest W-3 the
-    plugged table holds, the class as _plug_class gives it; {} without the table."""
+    """{api8: (class, [date, depth, total depth, plugs, flags, zones])} for those of the API numbers (eight
+    digits) whose latest W-3 the plugged table holds, the class as _plug_class gives it (the record's flags where
+    either holds or zones follow, its zones where the W-3 lists any); {} without the table."""
     c, recs = _plugged()
     if not c or not len(c["api"]):
         return {}
@@ -468,6 +514,53 @@ def _plug_text(plugs: list) -> str:
     if other:
         text = f"{text}, and {_and(other)}" if text else _and(other)
     return text or "none with a depth"
+
+
+def _zone_text(zones: list) -> str:
+    """A W-3's usable-water zones as listed: 'a–b ft' each in the file's order; one with no bottom given, or its bottom
+    above its top, said so."""
+    ok = [f"{t or 0:,}–{b:,}" for t, b in zones if b and (t or 0) <= b]
+    other = [f"one from {t:,} ft with no bottom given" if not b else f"one with its bottom ({b:,} ft) above its top "
+             f"({t:,} ft)" for t, b in zones if not (b and (t or 0) <= b)]
+    text = f"{_and(ok)} ft" if ok else ""
+    if other:
+        text = f"{text}, and {_and(other)}" if text else _and(other)
+    return text
+
+
+def _zones_part(Z: dict | None) -> str:
+    """The plugs clause's part on the usable-water zones the plugged bores' W-3s list (plugs_summary's zones)."""
+    if not Z:
+        return ""
+    b, z = Z["bores"], Z["zones"]
+    head = (f"; the latest W-3{'' if b == 1 else 's'} of {b:,} plugged well bore{'' if b == 1 else 's'} within "
+            f"{RADIUS_MI:g} mi list{'s' if b == 1 else ''} {z:,} usable-water zone{'' if z == 1 else 's'} "
+            + ("(the depth of its top and its bottom)" if z == 1 else "(the depth of the top and the bottom of each)"))
+    parts = []
+    if Z["across"]:
+        parts.append(f"a plug lies across the base of {Z['across']:,}")
+    if Z["missed"]:
+        parts.append(f"none across the base of {Z['missed']:,}")
+    if Z["maybe"]:
+        parts.append(f"at {Z['maybe']:,} a plug with a depth not given, or given out of order, could lie across it")
+    if Z["deeper"]:
+        parts.append(f"{Z['deeper']:,} lie{'s' if Z['deeper'] == 1 else ''} below the bore's own total depth")
+    if Z["not_read"]:
+        parts.append(f"{Z['not_read']:,} more {'is' if Z['not_read'] == 1 else 'are'} not read, a bottom not given or "
+                     "given above its top")
+    nb = Z["nearest"]
+    if nb:
+        when = f", plugged {nb['date']}," if nb["date"] else ""
+        parts.append(f"the nearest bore with a zone whose base no plug lies across is API {_api(nb['api'])} at "
+                     f"{nb['mi']:.1f} mi{when} listing usable water at {_zone_text(nb['zones'])} and plugs at "
+                     f"{_plug_text(nb['plugs'])}")
+    w = Z["without_a_depth"]
+    if w:
+        them = "it" if z + Z["not_read"] == 1 else "them"
+        many = f"{w:,} of these W-3{'' if w == 1 else 's'} give{'s' if w == 1 else ''}"
+        parts.append(f"its W-3 gives no usable-water depth beside {them}" if b == 1 else
+                     f"{many} no usable-water depth beside the zones")
+    return head + (": " + "; ".join(parts) if parts else "")
 
 
 def plugs_clause(lat, lon) -> str | None:
@@ -540,7 +633,8 @@ def plugs_clause(lat, lon) -> str | None:
              f"carr{'y' if n != 1 else 'ies'}") if n else f"no plugged well bore within {RADIUS_MI:g} mi of the centroid carries"
     return (f"plugs on file: {count} a W-3 plugging record in the Full Wellbore file (segments 14 and 16, read "
             f"{m0.get('retrieved') or 'undated'}) giving the depth of usable water within the bore and the plugs set"
-            f"{said}{near}{deeper}{flags}{lt} — each its latest W-3, the operator's report of the plugs set and not a test of "
+            f"{said}{near}{deeper}{flags}{_zones_part(s.get('zones'))}{lt} — each its latest W-3, the "
+            "operator's report of the plugs set and not a test of "
             "them, its usable-water depth its own, which can differ from a letter's")
 
 

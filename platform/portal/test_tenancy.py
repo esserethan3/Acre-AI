@@ -27,6 +27,11 @@ portal suite, so the pinned CI run is not held to it.
 """
 from __future__ import annotations
 import json, os, re, sys, tempfile
+import gc
+# The collector's thresholds raised, as in the ETL suite (platform/etl/test_etl.py says why): at its defaults it sets off
+# full collections again and again while the stores are parsed, each walking the whole heap. This suite ran in 56 s in
+# place of 81 on 2026-11-13, every check the same.
+gc.set_threshold(100_000, 50, 100)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))

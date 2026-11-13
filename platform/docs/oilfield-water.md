@@ -2591,6 +2591,14 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, none holding a message newer
     than the check-in of 11-11 recorded; 20 searches by sender and by domain from 11-10, four senders at a time, which
     found no thread outside those; and the delivery notices since 11-10 (none).
+- *2026-11-13, San Patricio County GCD's first sheet* (`registers` n=46): the attachment of its first reply of 11-04,
+  which the Gmail tools had returned inline, came as a file through the attachment tool and is saved and hashed
+  (`Water_Used.xlsx`, 9,617 bytes, sha256 `6674feaf…`, under `replies/registers_46/`, its row in
+  `reply_attachments.csv`). It is the District's approximate use in acre-feet by use and year, 2019 to 2025:
+  Agriculture, Municipal, Industrial and their Total, which is 2,623.0 in 2019, 2,335.3 in 2020, 2,883.7 in 2021,
+  4,048.2 in 2022, 2,891.1 in 2023, 3,173.0 in 2024 and 3,186.3 in 2025, each the sum of its uses within 0.1. Like
+  Colorado County's summary, it has no import route; a plan round decides. Nothing was sent, and the request's row in
+  its log is as it was, the reply having been logged on 11-04.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -6459,8 +6467,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
-  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. **Still to read:**
-  San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
+  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. San Patricio County
+  GCD's first sheet (Water_Used.xlsx) was saved and hashed on 2026-11-13 (step 55).
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;

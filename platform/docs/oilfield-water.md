@@ -4289,6 +4289,15 @@ record cites by hash is on `main`.
   it ran the full job, run 3414 (id 43350357422), from 02:11 to 02:32 UTC: every suite and the type check passed, in
   21.4 minutes of the workflow's 30, against 27.6 to 30 on the runs of 2026-11-12. Its ETL suite took 10.1 minutes,
   against 16.7 to 17.0, and its portal suite 2.5 against about 4, the funnel's place lists now read once.
+- *2026-11-13, #136:* the collector's thresholds raised in the portal, presentation and tenancy suites, and #135's CI
+  record: `3671df37` and `bd1ffc65`. `checks.sh` passed in full on `bd1ffc65`, 24 minutes; its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and had nothing to run. Its smoke job,
+  tests run 3415 (id 43356210374), passed every step from 03:02 to 03:08 UTC. #136 merged with a merge commit,
+  `fc843a4f`, at 03:09 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3416 (id 43357092821), from 03:09 to 03:32 UTC: every suite and the type check passed, in 22.4 minutes; its ETL
+  suite took 11.0 minutes, its portal suite 2.4 against 2.5 in run 3414, its tenancy suite 0.7 against 0.9 and its
+  presentation suite 1.0 against 1.1. The job ran a minute longer than run 3414's all the same: on this runner the ETL
+  suite, which #136 does not touch, took 0.9 minutes more and the app smoke 41 seconds more.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -1,0 +1,62 @@
+PUBLIC INFORMATION ACT REQUEST — DISTRICT RECORDS ON WATER FOR HYDRAULIC FRACTURING
+Authority: San Patricio County Groundwater Conservation District (a groundwater conservation district under Chapter 36, Water Code)
+Office: the District's Public Information Officer / General Manager
+Contact: the District's website (http://www.spcgcd.org/), its TWDB directory entry (https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp) and TCEQ's GCD contact list
+          (https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12) — a person confirms the officer and address from those before sending;
+          this project stores no officer's name or address
+Prepared: 2026-10-29; revised 2026-10-30 to ask only for existing records
+Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
+per district whose rules, as read by hand into the oilfield: block of
+data/water/district_rules.yaml, say nothing either way about a well that
+supplies water for hydraulic fracturing. This District's
+permit-register letter went on 2026-11-04, before its rules were read, and
+did not carry this question: this is a second letter to the District.
+
+
+--- PREPARED FOR THIS DISTRICT (not part of the letter) ---
+Status: DRAFT — NOT SENT; a person reviews it and decides whether to send
+Why this district: its rules (San Patricio County Groundwater Conservation District, Rules of the District, December 2016, amended 2026, read by hand 2026-11-13) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'San Patricio County GCD' in data/water/district_rules.yaml)
+Rules read from: https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1
+Website on record: http://www.spcgcd.org/
+Permit-register letter: records_requests/water/districts/san_patricio_county_groundwater_conservation_district_permit_register_request.txt, sent 2026-11-04 without this question (the text as sent: records_requests/water/sent/2026-11-04/46_san_patricio_county_groundwater_conservation_district.txt), before the District's rules were read for oilfield water; this is a second letter to the District, and whether it goes is a person's decision
+Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent
+On receipt: the answer is read by hand into the District's oilfield: block with the record it rests on; no officer's name or address is stored
+-----------------------------------------------------------
+
+---
+
+To the Public Information Officer:
+
+This request is separate from the one sent to the District on 2026-11-04 for
+its permit register and reported production, and it asks for different records.
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting copies of the District's existing records that govern a water
+well supplying water for the hydraulic fracturing of an oil or gas well: any
+rule, board order or resolution, written policy or guidance, notice, or permit
+or registration form that applies to such a well, including any such record
+that applies, or declines to apply, the exemption in Water Code § 36.117(b)(2)
+for a well supplying a rig drilling an oil or gas well.
+
+The District's rules (San Patricio County Groundwater Conservation District,
+Rules of the District, December 2016, amended 2026, read by hand 2026-11-13)
+were read and no provision on such a well was found in them. I am requesting
+EXISTING RECORDS. I am not asking the District to answer a question, create a
+new document, give an opinion, or decide any application. If the District has
+no such record, saying so is a complete response. If the District already
+publishes such a record on its website, a link is a complete response and no
+copy is needed.
+
+The purpose is to state correctly, for land in the District, what the
+District's own records say about water for oil and gas operations. No well,
+operator or landowner is the object of the request.
+
+Before any work is done, please provide an ITEMISED ESTIMATE OF CHARGES under
+§ 552.2615 if the charge will exceed $40. I would prefer to receive the
+records by e-mail or a download link. If any portion is withheld, please
+identify the portion and the exception relied on, as § 552.301 requires.
+
+Thank you for your time.
+
+{REQUESTER NAME}
+{REQUESTER E-MAIL OR ADDRESS}

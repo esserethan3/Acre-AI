@@ -415,12 +415,44 @@ districts:
     spacing: "no well within 100 feet of a property line and one foot per gallon-per-minute of capacity from any existing well, plus half a foot per gallon-per-minute above 1,000 gpm, with the district's own examples; all wells in use before the Board approved these rules are exempt from the spacing requirements"
     permits_are_subject_to_the_mag: "Rule 12(c): all production permits are issued subject to future changes mandated by a TWDB determination of the modeled available groundwater in the District"
     exempt_gpd: "not read in this pass"
-    export: "not read in this pass"
+    export: "Rule 21: 'A Transportation Permit is required to transport water outside the boundaries of the District.' A permit of its own (Rule 6(3)), heard within 90 days of a complete application and approved on five findings, the first a legitimate need shown by the project's place in the approved regional water plan and the current State Water Plan. It is valid three years, or thirty where construction of the conveyance system has begun (Rule 8(c)), and the permittee reports the water transported each quarter, with the fee, its facilities carrying flow monitoring devices the District approves. Rule 10 sets the export fee at 21.21 cents per thousand gallons, which may rise three percent each January 1 after notice and a hearing, and what is collected above 20 cents may be spent only on assessing and addressing the impacts of groundwater development. Rule 21 names no exception, though the definition of an exempt well frees one from any other requirement to obtain a permit"
     source_title: "San Patricio County Groundwater Conservation District Rules, December 2016, amended 2026"
     source_url: "http://www.spcgcd.org/rules.html"
     as_of: "2026-01-01"
     as_of_is_the_year_only: "the rulebook's cover says 'DECEMBER 2016 AMENDED 2026' and gives no month or day for the amendment, so this date is the year with a placeholder month and day, not a stated effective date"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: San Patricio County Groundwater Conservation District, Rules of the District, December 2016, amended 2026
+      source_url: https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1
+      source_sha256: fee3e6d753010c13fd17ed9094e8328784c0bce98ccc7d86b84ba0d61c657d9a
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 1, Exempt Well
+        quote: any artificial excavation constructed, fitted, or equipped to produce less than 25,000 gallons of water per day and any well exempted under Sec. 36.117, Water Code.
+        note: the rules take the statute's exemptions by reference, the rig-supply well's among them (§36.117(b)(2)), and restate none of its terms. An exempt well is registered and otherwise needs no permit, meter or report
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3; Rule 7; Rule 10
+        quote: Registration is required for all exploratory holes, exempt wells and wells in the District
+        note: a nonexempt well registers by its application to drill or operate (Rule 3), a new exempt well pays a one-time $100 registration fee and delivers its well log and an estimate of its production (Rule 10), and every well's drilling records are filed within 90 days of its completion (Rule 7)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 10(1)-(3); Rule 21
+        quote: The permittee must meter each well, if any, and report the actual annual production amount, if any, no later than February 1 of each following year
+        note: a permitted well pays a production fee on its capacity, 50 cents per gallon per minute a year (10(1)), unless its owner chooses a meter and pays on the water used (10(2)), and the holder of a permit for nonagricultural use who pre-pays meters each well and reports its production by February 1 (10(3)). An exempt well, the rig-supply well among them, installs no meter and reports nothing (Rule 1), and water moved out of the District is reported each quarter, its facilities flow-monitored (Rule 21)
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 21; Rule 6(3); Rule 10
+        quote: A Transportation Permit is required to transport water outside the boundaries of the District.
+        note: a permit of its own, after a public hearing within 90 days of a complete application, approved on five findings, the first a legitimate need shown by the project's place in the approved regional water plan and the current State Water Plan. It runs three years, or thirty once the conveyance is begun (Rule 8(c)), with quarterly reports and an export fee of 21.21 cents per thousand gallons, which may rise three percent each January 1 after notice and a hearing (Rule 10). Rule 21 names no exception, though the rules free an exempt well from any other requirement to obtain a permit (Rule 1)
+      term_or_temporary_permit:
+        value: SILENT
   "Lone Wolf GCD":
     production_limit_afy_per_acre: null
     basis: "there is NO production-limit rule in this rulebook. Its sixteen sections run definitions, general rules, board, district, permit exemptions and registration, application fee, well spacing, permitting procedures, drilling records, completion/plugging, reworking, waste and beneficial use, driller registration, hearings, investigations and enforcement, and transfer out of district. None of them limits how much a permitted well may produce"
@@ -3016,7 +3048,7 @@ districts:
     spacing: "Carrizo wells: an ellipse oriented to the beds (dip 140 degrees true, strike 050 degrees true) with a major radius of 3 lateral feet and a minor radius of 2 lateral feet times the well's average projected g.p.m. capacity; Wilcox wells: a circle of radius 4 lateral feet times that capacity. Adjacent 'areas of influence' may touch but not overlap unless both wells already existed when the rules were approved. Setback from any adjacent property line: 1/4 foot per g.p.m., never less than 100 ft — the rules' own example is a 1,000 g.p.m. well set back 250 ft (Rule 5.4(a)-(c), pages 25-26)"
     water_rights_radius_miles: 4
     production_fee: "Rule 10.1 assesses, on the annual authorized withdrawal under a permit, $1.00 per acre-foot for water permitted for agricultural use and $0.10 per 1,000 gallons for all other beneficial use. The rules give the district's own conversion: one acre-foot equals 325,851 gallons. THE UNIT DIFFERS WITH THE USE CLASS and the two rates are not the same quantity expressed twice"
-    export: "a transportation permit is required to move groundwater outside the District. Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons ... or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing"
+    export: "moving groundwater outside the District needs the ordinary permit's amendment, the location of use being one of its terms (Rule 5.7(a)). The rules speak of District transportation permitting requirements and fees (Rule 1.1) but set out no transportation permit of their own (read on 2026-11-13 for the oilfield: block below). Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons ... or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing"
     drought_plan_threshold_afy: 200
     source_title: "Rules of the Guadalupe County Groundwater Conservation District, adopted June 12, 2025, effective August 1, 2025"
     source_url: "https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
@@ -3024,6 +3056,40 @@ districts:
     adopted: "2025-06-12"
     next_step: "ask the District for the Wilcox per-acre coefficient and the current Carrizo annual production cap — neither is a figure the rules state"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Guadalupe County Groundwater Conservation District, adopted June 12, 2025, effective August 1, 2025
+      source_url: https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc
+      source_sha256: eb2526da0630dc1b4f412d9835cddfa27a98f66d293a521bf4cce172f425995a
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.2(a)(2), (b)(1), (d)
+        quote: the drilling of a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, and the District may require a permit once the well no longer supplies the rig alone (5.2(b)(1)), the well registered and cased to the District's rules and its driller filing the log (5.2(d))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 6.2(a); Rule 5.2(d)
+        quote: Prior to drilling any new well, exempt or nonexempt, the well owner, well operator, or well driller must file a completed Notice of Intent to Drill form with the District.
+        note: the District says whether the well is exempt, a nonexempt well needing a Drilling Permit before it is drilled (6.2(d)), and an exempt well is registered and its drilling log filed (5.2(d))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 5.1; Rule 5.3(h); Rule 5.10
+        quote: withdrawals from all permitted wells shall be accurately measured either by a District-approved metering device accessible to District employees at any time during normal business hours, or a District-approved alternative measuring method.
+        note: a permitted well is metered within five percent (5.10) and reports its production each month, or each year for agricultural use (5.3(h)), and the exempt rig-supply well is not among them
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 5.7(a); Rule 10.3
+        quote: A permit amendment is required prior to any deviation from the permit terms regarding the maximum amount of groundwater to be produced from a well, ownership of a well or permit, the location of a proposed well, the purpose of use of the water, the location of use of the groundwater, or the drilling and operation of additional wells, even if aggregate withdrawals under an existing permit remain the same.
+        note: the location of use is a term of the ordinary permit, so moving water out of the District needs that permit's amendment, and exported water pays the export fee, negotiated or up to 20 cents per thousand gallons or a 50 percent surcharge on the production fee (10.3). The rules speak of District transportation permitting requirements and fees (1.1) but set out none beyond these
+      term_or_temporary_permit:
+        value: a Temporary or Emergency Permit, granted by the General Manager with the Board President's approval only while an application for a permit is pending and until the Board decides it, and an exemption of up to 180 days, which may be extended until the well is complete, for a well supplying a rig that drills a District-permitted groundwater well
+        rule: Rule 5.8(a), (c); Rule 5.2(a)(4)
+        quote: The term of any Temporary or Emergency Permit granted by the General Manager under this Rule extends only until the Board makes a final decision on the application for the permit under Rule 5.3.
   "Goliad County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     formula: "allocation is a step function of well depth, not a single per-acre number: 3/8 acre-foot per acre per year for a well at 400 feet, 1/2 from 400 to 600 feet, 3/4 from 600 to 800 feet, and 1 acre-foot per acre per year at 800 feet or below"

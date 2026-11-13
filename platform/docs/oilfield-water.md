@@ -6536,11 +6536,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
 - **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
-  year 2027 is on 2026-11-12 and Kimble County GCD's, on its water export fee rule, on 2026-11-30: look at each site
-  again after its day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were not reached.
-  Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either. The scheduled
-  change check, and the crawlers a person runs for district rules, management plans, permit registers, production
-  reports and fee documents, ask each host for its robots.txt since 2026-11-12.
+  year 2027 was on 2026-11-12. The locator's own look at its site on 11-13, narrowed to that district and written to
+  scratch, not to the store, found no fee document on the six pages it followed, and the hearing's notice is no longer
+  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30:
+  look at its site again after that day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
+  not reached. Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either.
+  The scheduled change check, and the crawlers a person runs for district rules, management plans, permit registers,
+  production reports and fee documents, ask each host for its robots.txt since 2026-11-12.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person

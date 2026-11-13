@@ -42,6 +42,14 @@ depth. The line counts the zones of the plugged bores within 2 mi, those a plug 
 does, with the nearest bore with such a zone; a W-3 that lists zones and gives no usable-water depth is read for its
 zones alone.
 
+h15_clause() reads the store's third table (protection-depths-8, 2026-11-13): each well bore's most current H-15
+report that gives a base of usable water (segment 23: WB-H15-BASE-USABLE-WATER, "The bottom of the deepest usable water
+in the bore area. This is determined by the Texas Water Commission."), with its test date and type and, for a fluid
+level test, the top of fluid it found. Of the bores within 2 mi it gives how many, the median base and its range, how
+many carry no protection letter in the WBFRESH table, the nearest, and of those whose report gives the top of fluid how
+many found it above the base. A base deeper than the deepest bottom any letter in the file gives is not kept (the
+builder's h15_base_cap_ft).
+
 WHAT IT IS NOT. A protection depth is what the letter of its date found for that well: not today's determination (a later
 letter can change it, and RRC's Permian Basin Disposal Well Review says a determination can deepen after a well is
 drilled), not the base of fresh water, and not a measurement of the aquifer. A W-3 is the operator's report of the plugs
@@ -77,12 +85,17 @@ def depth_of(intervals: list) -> int:
     return max(iv[1] for iv in intervals)
 
 
-# The builder writes the store as json.dump({"meta": ..., its columns ..., "plugged": ...}) with no spaces: its metadata
-# first and its plugged table last. Each table is read from its own part of the text, so a reader of one does not parse
-# the other (the plugged table is three fifths of it, and the store is parsed again after each cache is cleared); a store
-# laid out any other way is parsed whole (2026-11-13).
+# The builder writes the store as json.dump({"meta": ..., its columns ..., "plugged": ..., "h15": ...}) with no spaces:
+# its metadata first, then the WBFRESH columns, the plugged table and last the h15 table. Each table is read from its
+# own part of the text, so a reader of one does not parse the others (the plugged table is half of it and the h15 table
+# an eighth, and the store is parsed again after each cache is cleared); a store laid out any other way is parsed whole
+# (2026-11-13).
 _HEAD = re.compile(r'\{\s*"meta"\s*:\s*')
 _TAIL = ',"plugged":'
+_H15 = ',"h15":'                  # the third table, after the plugged one (protection-depths-8)
+H15_KIND = {"F": "a fluid level test", "M": "a mechanical integrity test"}      # WB-H15-TYPE-TEST-FLAG, as the guide
+H15_HOW = {"W": "wire line test", "S": "sonic survey", "V": "visual test",       # WB-H15-FLUID-TEST-FLAG: W, S
+           "O": "another kind of test"}                                         # and V as the guide, O its "Other"
 
 
 def _text() -> str:
@@ -127,10 +140,28 @@ def _plugged_part(t: str) -> tuple[dict, dict]:
             v, end = json.JSONDecoder().raw_decode(t, i + len(_TAIL))
         except ValueError:
             v, end = None, 0
-        if isinstance(v, dict) and t[end:] == "}":
+        if isinstance(v, dict) and (t[end:] == "}" or t.startswith(_H15, end)):
             return meta, v
     d = json.loads(t) or {}
     return d.get("meta") or {}, d.get("plugged") or {}
+
+
+def _h15_part(t: str) -> tuple[dict, dict]:
+    """(the store's metadata, its h15 table), the table read alone where it stands last; no table for a store laid out
+    as the builder writes it with none after its plugged table (one built before protection-depths-8), and a store laid
+    out any other way parsed whole."""
+    i, meta = t.rfind(_H15), _meta_at_head(t)
+    if i > 0 and meta is not None:
+        try:
+            v, end = json.JSONDecoder().raw_decode(t, i + len(_H15))
+        except ValueError:
+            v, end = None, 0
+        if isinstance(v, dict) and t[end:] == "}":
+            return meta, v
+    if i < 0 and meta is not None and t.rfind(_TAIL) > 0:
+        return meta, {}
+    d = json.loads(t) or {}
+    return d.get("meta") or {}, d.get("h15") or {}
 
 
 @functools.lru_cache(maxsize=1)
@@ -253,9 +284,39 @@ def _plugged():
     return cols, recs
 
 
+@functools.lru_cache(maxsize=1)
+def _h15():
+    """({column: numpy array}, records) of the store's h15 table — api, lat and lon in degrees, the base of usable
+    water, the top of fluid (0 where none is given) and the protection depth the bore's letters give in the WBFRESH
+    table (0 where it carries none), beside each bore's [test date, base, test type, top of fluid, fluid test kind];
+    ({}, []) for a store built before protection-depths-8."""
+    if not os.path.exists(PATH):
+        return {}, []
+    import numpy as np
+    m, t = _h15_part(_text())
+    if not t.get("api"):
+        return {}, []
+    sc = float(m.get("position_scale") or 1e5)
+    recs = t["record"]
+    cols = {"api": np.asarray(t["api"], dtype=np.int64),
+            "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc,
+            "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
+            "base": np.asarray([r[1] for r in recs], dtype=np.int32),
+            "fluid": np.asarray([r[3] or 0 for r in recs], dtype=np.int32)}
+    w = _load()[1]
+    letter = np.zeros(len(cols["api"]), dtype=np.int32)
+    if w and len(w["api"]):
+        at = np.clip(np.searchsorted(w["api"], cols["api"]), 0, len(w["api"]) - 1)
+        hit = w["api"][at] == cols["api"]
+        letter[hit] = w["depth"][at[hit]]
+    cols["letter"] = letter
+    return cols, recs
+
+
 def reload() -> None:
     _load.cache_clear()
     _plugged.cache_clear()
+    _h15.cache_clear()
     _meta.cache_clear()
 
 
@@ -472,6 +533,109 @@ def plug_records(apis) -> dict:
     a = np.asarray([int(x) for x in want], dtype=np.int64)
     at = np.clip(np.searchsorted(c["api"], a), 0, len(c["api"]) - 1)
     return {f"{int(x):08d}": (int(c["cls"][i]), recs[int(i)]) for x, i in zip(a, at) if int(c["api"][i]) == int(x)}
+
+
+def h15_summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
+    """{n, median, low, high, without_a_letter, with_fluid, fluid_above, nearest: {api, mi, date, base, kind, fluid,
+    how}} over the well bores within the radius whose most current H-15 that gives one gives a base of usable water
+    (the store's h15 table): the median base and its range, how many carry no protection letter in the WBFRESH table,
+    how many give the top of fluid and of them how many found it above the base, and the nearest. None without the
+    table or a point, or with no such bore within the radius."""
+    c, recs = _h15()
+    if not c:
+        return None
+    try:
+        la, lo = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(la) and math.isfinite(lo)):
+        return None
+    import numpy as np
+    radius_m = radius_mi * MILE_M
+    dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
+    dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
+    box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon))[0]
+    if not len(box):
+        return None
+    dist = pointgrid.distances_m(la, lo, c["lat_deg"][box], c["lon_deg"][box])
+    keep = dist < radius_m
+    idx, dist = box[keep], dist[keep]
+    if not len(idx):
+        return None
+    order = np.argsort(dist, kind="stable")
+    idx, dist = idx[order], dist[order]
+    base = c["base"][idx]
+    med = float(np.median(base))                  # as the letters' summary takes it: the middle two's mean where even
+    fl = c["fluid"][idx]
+    i = int(idx[0])
+    r = recs[i]
+    return {"n": int(len(idx)), "median": int(med) if med == int(med) else med, "low": int(base.min()),
+            "high": int(base.max()),
+            "without_a_letter": int((c["letter"][idx] == 0).sum()), "with_fluid": int((fl > 0).sum()),
+            "fluid_above": int(((fl > 0) & (fl < c["base"][idx])).sum()),
+            "nearest": {"api": int(c["api"][i]), "mi": float(dist[0]) / MILE_M, "date": r[0], "base": r[1],
+                        "kind": r[2], "fluid": r[3], "how": r[4]}}
+
+
+def h15_records(apis) -> dict:
+    """{api8: [test date, base, test type, top of fluid, fluid test kind]} for those of the API numbers (eight digits)
+    that the h15 table holds; {} without the table."""
+    c, recs = _h15()
+    if not c or not len(c["api"]):
+        return {}
+    import numpy as np
+    want = [str(a) for a in apis if str(a).isdigit()]
+    if not want:
+        return {}
+    a = np.asarray([int(x) for x in want], dtype=np.int64)
+    at = np.clip(np.searchsorted(c["api"], a), 0, len(c["api"]) - 1)
+    return {f"{int(x):08d}": recs[int(i)] for x, i in zip(a, at) if int(c["api"][i]) == int(x)}
+
+
+def h15_test_text(r) -> str:
+    """An H-15 record's test as said: its date and type, and for a fluid level test the top of fluid and how it was
+    found, in the guide's words for the flags."""
+    bits = [f"tested {r[0]}" if r[0] else "its test undated"]
+    if r[2] in H15_KIND:
+        bits.append(H15_KIND[r[2]])
+    if r[3]:
+        bits.append(f"the top of fluid at {r[3]:,} ft" + (f" by {H15_HOW[r[4]]}" if r[4] in H15_HOW else ""))
+    return ", ".join(bits)
+
+
+def h15_clause(lat, lon) -> str | None:
+    s = h15_summary(lat, lon)
+    if not s:
+        return None
+    n, nb, m0 = s["n"], s["nearest"], meta()
+    many = n != 1
+    test = h15_test_text([nb["date"], nb["base"], nb["kind"], nb["fluid"], nb["how"]])
+    spread = (f"a median {s['median']:,} ft ({s['low']:,}–{s['high']:,} ft across them)" if many
+              else f"{s['median']:,} ft")
+    parts = []
+    w = s["without_a_letter"]
+    if w:
+        parts.append("it carries no protection letter in the file" if not many else
+                     f"{w:,} of them carry no protection letter in the file")
+    if many:
+        parts.append(f"the nearest is API {_api(nb['api'])} at {nb['mi']:.1f} mi, {nb['base']:,} ft, {test}")
+    else:
+        parts.append(f"it is API {_api(nb['api'])} at {nb['mi']:.1f} mi, {test}")
+    k, j = s["with_fluid"], s["fluid_above"]
+    where = "above the base" if j else "at or below the base"
+    if k and not many:
+        parts.append(f"its report found the top of fluid {where}")
+    elif k == 1:
+        parts.append(f"the one whose report gives the top of fluid found it {where}")
+    elif k:
+        parts.append(f"of the {k:,} whose report gives the top of fluid, {f'{j:,}' if j else 'none'} found it above "
+                     "the base")
+    count = (f"{n:,} well bore{'s' if many else ''} within {RADIUS_MI:g} mi of the centroid "
+             f"carr{'y' if many else 'ies'}")
+    return (f"H-15 reports on file: {count} an H-15 in the Full Wellbore file (segment 23, read "
+            f"{m0.get('retrieved') or 'undated'}) giving the base of usable water, \"The bottom of the deepest usable "
+            f"water in the bore area. This is determined by the Texas Water Commission.\" in RRC's guide: {spread}; "
+            + "; ".join(parts) + " — each its most current H-15 that gives a base")
 
 
 def letter_records(apis) -> dict:

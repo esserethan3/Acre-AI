@@ -306,6 +306,13 @@ legal liability." No sentence here says what a record means for a buyer.
 - **H-15.** The most current record, which the file gives first, with its status in the guide's own words in
   quotation marks; and the latest record with a test date where that is another, with the test's date and kind
   and the month the next is due.
+- **The H-15's base of usable water (2026-11-13).** From the protection-depths store, for each of the entity's bores
+  whose H-15s give one, the base of usable water on the most current that gives it (segment 23's
+  `WB-H15-BASE-USABLE-WATER`, "The bottom of the deepest usable water in the bore area. This is determined by the Texas
+  Water Commission."), with that report's test date and type and, for a fluid level test, the top of fluid and how it
+  was found; then how many of those tests found the top of fluid above the base. 754 Martin County leases and gas wells
+  carry it, 198 of them with such a test, as at G-10-109808: "API 42-317-32842: 300 ft, tested 2017-03-16, a fluid level
+  test, the top of fluid at 27 ft by sonic survey".
 - **A permit number with nothing behind it.** For a bore the permits store holds no permit for, the drilling permit
   numbers the Full Wellbore file lists, with the words that a number is all the file gives of it.
 

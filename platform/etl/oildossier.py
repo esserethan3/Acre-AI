@@ -988,7 +988,33 @@ def _own_records(wells: list[dict]) -> list[dict]:
                        f"({listed(h15, _h15_phrase)}). RRC's guide gives an H-15 status as that of \"the 25+ year old "
                        "inactive wellbore relative to H-15 test requirements\", and a status in quotation marks is the "
                        "guide's own wording.", "reported", _d(W_STORE), {"h15": dict(h15)}))
+    base = _h15_bases(wells)
+    if base:
+        out.append(base)
     return out
+
+
+def _h15_bases(wells: list[dict]) -> dict | None:
+    """The base of usable water the entity's well bores' H-15s give (protectiondepths.h15_records: each bore's most
+    current H-15 that gives one), each bore with its base and its test, and how many fluid level tests found the top of
+    fluid above that base. None where none gives one."""
+    pd = protectiondepths
+    got = pd.h15_records([r["api"] for r in wells])
+    if not got:
+        return None
+    order = [r["api"] for r in wells if r["api"] in got]
+    above = [a for a in order if got[a][3] and got[a][3] < got[a][1]]
+    say = lambda a: f"API {_api(a)}: {got[a][1]:,} ft, {pd.h15_test_text(got[a])}"          # noqa: E731
+    one = len(order) == 1
+    tail = ("" if not above else " Its fluid level test found the top of fluid above that base." if one else
+            f" At {_s(len(above), 'of them', 'of them')} the fluid level test found the top of fluid above that base.")
+    return _st(f"RRC's Full Wellbore file gives the base of usable water on the H-15s of "
+               f"{_s(len(order), 'of its well bores', 'of its well bores')} (segment 23's WB-H15-BASE-USABLE-WATER, "
+               "\"The bottom of the deepest usable water in the bore area. This is determined by the Texas Water "
+               "Commission.\"), each from its most current H-15 that gives one: "
+               + "; ".join(say(a) for a in order[:LISTED])
+               + (f"; and {len(order) - LISTED:,} more" if len(order) > LISTED else "") + "." + tail,
+               "reported", _d(W_STORE, PD_STORE), {"h15_base": {a: got[a] for a in order}})
 
 
 def _plugs_water(wells: list[dict]) -> dict | None:

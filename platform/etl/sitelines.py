@@ -4471,11 +4471,17 @@ def usable_water_bound_line(r: dict) -> str | None:
     bores' latest W-3s list (protection-depths-7: up to four, a top and a
     bottom each), whatever depth they give or none: how many zones a plug lies
     across the base of, how many none does, the nearest bore with such a zone,
-    and how many of those W-3s give no usable-water depth beside them. Silent
-    where none of the three has a well within 2 mi."""
+    and how many of those W-3s give no usable-water depth beside them. And
+    from the store's H-15 table (protection-depths-8), the well bores within
+    2 mi whose most current H-15 that gives one gives the base of usable water:
+    how many, the median base and its range, how many carry no protection
+    letter, the nearest with its test, and of those whose report gives the top
+    of fluid how many found it above the base. Silent where none of the four
+    has a well within 2 mi."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
     plugs = protectiondepths.plugs_clause(lat, lon)
+    h15 = protectiondepths.h15_clause(lat, lon)
     if held and bound:
         hit = surfacecasing.within(lat, lon, surfacecasing.RADIUS_MI * surfacecasing.MILE_M)
         c = surfacecasing._load()[1]
@@ -4483,7 +4489,8 @@ def usable_water_bound_line(r: dict) -> str | None:
         line = f"{held}; {bound}{protectiondepths.casing_clause(test)}"
     else:
         line = held or bound
-    return f"{line}; {plugs}" if line and plugs else line or plugs
+    rest = "; ".join(x for x in (h15, plugs) if x)
+    return f"{line}; {rest}" if line and rest else line or rest or None
 
 
 def produced_water_permits_line(r: dict) -> str | None:

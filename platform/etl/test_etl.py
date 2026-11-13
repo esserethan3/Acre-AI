@@ -30962,7 +30962,8 @@ if os.path.exists(_pdwpath0):
     _pdwm, _pdwc = _pdr._load()
     _pdwmk = _pdwm.get("counts") or {}
     check(_pdwm.get("version") in ("protection-depths-2", "protection-depths-3", "protection-depths-4",
-                                   "protection-depths-5", "protection-depths-6", "protection-depths-7") and _pdwm.get("position_scale") == 10 ** 8
+                                   "protection-depths-5", "protection-depths-6", "protection-depths-7",
+                                   "protection-depths-8") and _pdwm.get("position_scale") == 10 ** 8
           and _pdwmk.get("placed", 0) + _pdwmk.get("unplaced", 0) == _pdwmk.get("wells_with_an_interval")
           and _pdwmk.get("placed", 0) > 400_000 and len(_pdwc["api"]) == _pdwmk.get("placed")
           and bool((_pdwc["api"][1:] > _pdwc["api"][:-1]).all()) and int(_pdwc["depth"].min()) > 0
@@ -39319,7 +39320,7 @@ check(_pt287["api"] == [99900001, 99900002, 99900003, 99900004, 99900005, 999000
       and _k287["latest_plugging_record_with_no_plugs"] == 1
       and _k287["well_bores_whose_latest_plugging_record_reports_plugs"] == 12
       and _k287["plugged_placed"] == 12 and _k287["plugged_with_a_usable_water_depth"] == 11 and _k287["plugs"] == 18
-      and _b287["meta"]["version"] == "protection-depths-7" and _b287["api"] == [99900001],
+      and _b287["meta"]["version"] == "protection-depths-8" and _b287["api"] == [99900001],
       "  the builder keeps each plugged bore's latest W-3 that reports plugs, by its date plugged: that date, the "
       "usable-water depth and the bore's total depth it gives, and each plug's top (the measured one where given, else "
       "the calculated) and bottom, "
@@ -39392,7 +39393,7 @@ if _pm287:
     import numpy as _np287                                                   # noqa: E402
     _cls287 = _pm287["cls"]
     _dep287 = int((_pm287["uw"] > 0).sum())
-    check(_mm287.get("version") == "protection-depths-7" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
+    check(_mm287.get("version") == "protection-depths-8" and len(_pm287["api"]) == _mk287.get("plugged_placed") > 400_000
           and _mk287.get("plugged_placed", 0) + _mk287.get("plugged_unplaced", 0)
           == _mk287.get("well_bores_gone_by_their_own_records_whose_latest_plugging_record_reports_plugs")
           and bool((_pm287["api"][1:] > _pm287["api"][:-1]).all()) and all(r[3] for r in _pr287)
@@ -39526,7 +39527,7 @@ check(_b289["plugged"]["api"] == [99900021, 99900025, 99900026]
       and _k289["latest_plugging_record_before_a_filing_of_its"] == 1
       and _k289["latest_plugging_record_with_no_date_plugged"] == 1
       and _k289["plugged_placed"] == 3 and _k289["plugged_unplaced"] == 0
-      and _b289["meta"]["version"] == "protection-depths-7" and "gone_from" in _b289["meta"]["plugged_layout"],
+      and _b289["meta"]["version"] == "protection-depths-8" and "gone_from" in _b289["meta"]["plugged_layout"],
       "  the table keeps a bore marked plugged with no filing of its after its latest date plugged, in the month as well; "
       "one with no plugged mark, one with a filing after its W-3 and one whose W-3 gives no date are counted and left out")
 _o289 = os.path.join(_d289, "protection_depths.json.gz")
@@ -39607,7 +39608,7 @@ _js290 = json.dumps(_b290)
 check(_rec290[99900031] == ["2005-03-01", 700, 9000, [[600, 700]], 1] and _rec290[99900032] == ["2006-03-01", 700, 9000, [[1, 10]], 2]
       and _rec290[99900033][4] == 3 and len(_rec290[99900034]) == 4 and len(_rec290[99900035]) == 4
       and _rec290[99900036][4] == 1 and _k290["plugged_state_funded"] == 3 and _k290["plugged_material_left"] == 2
-      and _b290["meta"]["version"] == "protection-depths-7" and "STATE-FUNDED" in _b290["meta"]["plugged_layout"]
+      and _b290["meta"]["version"] == "protection-depths-8" and "STATE-FUNDED" in _b290["meta"]["plugged_layout"]
       and not any(x in _js290 for x in ("0899991", "0899992", "0899993", "O0812345", "WELL01", "ACME")),
       "  the builder keeps, where either holds, a W-3's state-funded plugging number as a flag and its mark of non-drillable "
       "material left in the hole, a number of zeros as none; no number is kept, nor the lease key or the cementing company")
@@ -39835,7 +39836,7 @@ check(_b296["api"] == [99900051, 99900052, 99900053, 99900054, 99900055]
       and _k296["unplaced"] == 1 and _k296["plugged_placed_at_its_own_position"] == 1
       and _k296["own_positions"] == 5 and _k296["own_positions_beyond_reach_of_the_bottom_spot"] == 1
       and _k296["own_position_outside_texas"] == 1 and _k296["own_position_not_given"] == 1
-      and _b296["meta"]["version"] == "protection-depths-7" and "segment 13" in _b296["meta"]["layout"]
+      and _b296["meta"]["version"] == "protection-depths-8" and "segment 13" in _b296["meta"]["layout"]
       and not any(x in _js296 for x in ("MADE-UP", "SURVEY", "A-1234", "BLK")),
       "  the builder places a bore with no surface hole at its own position in the file (segment 13's WGS84 latitude and "
       "longitude, the sign over-punched or a plain digit), before its bottom spot; a surface hole stands; an own position "
@@ -39863,7 +39864,7 @@ _ks296 = _m296.get("counts") or {}
 _tw296 = sum(_ks296.get(k, 0) for k in ("placed_at_a_surface_hole", "placed_at_its_own_position", "placed_at_a_bottom_spot"))
 _tp296 = sum(_ks296.get(k, 0) for k in ("plugged_placed_at_a_surface_hole", "plugged_placed_at_its_own_position",
                                          "plugged_placed_at_a_bottom_spot"))
-check(_m296.get("version") == "protection-depths-7" and _tw296 == _ks296.get("placed") and _tp296 == _ks296.get("plugged_placed")
+check(_m296.get("version") == "protection-depths-8" and _tw296 == _ks296.get("placed") and _tp296 == _ks296.get("plugged_placed")
       and _ks296.get("placed_at_its_own_position", 0) > 300_000 and _ks296.get("plugged_placed_at_its_own_position", 0) > 400_000
       and 0 < _ks296.get("own_positions_beyond_reach_of_the_bottom_spot", 0)
       <= _ks296.get("placed_at_a_bottom_spot", 0) + _ks296.get("plugged_placed_at_a_bottom_spot", 0),
@@ -39912,14 +39913,16 @@ check(_a298 == _c298 and _c298[3]["api"] == [99900057] and _c298[0] == _c298[1] 
 with _gz298.open(_pdr.PATH, "rt", encoding="utf-8") as fh:
     _t298 = fh.read()
 _whole298 = json.loads(_t298)
-_wp298 = _whole298.pop("plugged")
-_ok298 = _t298.count(_pdr._TAIL) == 1 and _pdr._without_plugged(_t298) == _whole298
+_wp298, _wh298 = _whole298.pop("plugged"), _whole298.pop("h15")
+_ok298 = (_t298.count(_pdr._TAIL) == 1 and _t298.count(_pdr._H15) == 1
+          and _pdr._without_plugged(_t298) == _whole298)
 _m298, _p298 = _pdr._plugged_part(_t298)
-_ok298 = _ok298 and _p298 == _wp298 and _m298 == _whole298["meta"] == _pdr.meta()
-del _t298, _whole298, _wp298, _m298, _p298
+_mh298, _h298 = _pdr._h15_part(_t298)
+_ok298 = _ok298 and _p298 == _wp298 and _h298 == _wh298 and _m298 == _mh298 == _whole298["meta"] == _pdr.meta()
+del _t298, _whole298, _wp298, _wh298, _m298, _p298, _mh298, _h298
 check(_ok298, "  the committed store read a table at a time gives each part as the whole file parsed does: the WBFRESH table "
-      "and the metadata from the text before the plugged table's key, the plugged table from its own value, and the "
-      "metadata from the head")
+      "and the metadata from the text before the plugged table's key, the plugged and H-15 tables each from its own "
+      "value, and the metadata from the head")
 _ci298 = _cr298._cities()
 check(_ci298 is _cr298._cities() and _cr298._county_names() is _cr298._county_names()
       and isinstance(_cr298._county_names(), tuple) and len(_cr298._county_names()) == 254 and "austin" in _ci298
@@ -40084,7 +40087,7 @@ check(sorted(_at304) == [99900061, 99900062, 99900063, 99900064, 99900065]
       and (_k304["w3_zones_without_a_bottom"], _k304["w3_zones_with_the_top_below_the_bottom"]) == (1, 1)
       and (_k304["plugged_with_usable_water_zones"], _k304["plugged_usable_water_zones"],
            _k304["plugged_with_zones_and_no_usable_water_depth"]) == (4, 8, 2)
-      and _b304["meta"]["version"] == "protection-depths-7" and "WB-PLUG-FROM-UWQP" in _b304["meta"]["plugged_layout"]
+      and _b304["meta"]["version"] == "protection-depths-8" and "WB-PLUG-FROM-UWQP" in _b304["meta"]["plugged_layout"]
       and "ACME" not in json.dumps(_b304) and "ABCDE" not in json.dumps(_b304),
       "  the builder keeps each W-3's usable-water zones (WB-PLUG-UWQP, 137-176: four tops, then four bottoms) on the "
       "latest record, the flags then 0 where neither holds: a top of 0 as the surface, a bottom of 0 as none, a slot of "
@@ -40136,7 +40139,7 @@ check(_dz304 is not None and _dn304 is None
 _m304 = _pdr.meta() or {}
 _k304s = _m304.get("counts") or {}
 _pc304, _pr304 = _pdr._plugged()
-check(_m304.get("version") == "protection-depths-7" and len(_pc304.get("api", [])) == _k304s.get("plugged_placed")
+check(_m304.get("version") == "protection-depths-8" and len(_pc304.get("api", [])) == _k304s.get("plugged_placed")
       and int(_pc304["zn"].sum()) + int(_pc304["zu"].sum()) == _k304s.get("plugged_usable_water_zones")
       and int(((_pc304["zn"] + _pc304["zu"]) > 0).sum()) == _k304s.get("plugged_with_usable_water_zones")
       and 20_000 < _k304s.get("plugged_with_usable_water_zones", 0) < _k304s.get("w3s_listing_a_zone", 0)
@@ -40146,6 +40149,153 @@ check(_m304.get("version") == "protection-depths-7" and len(_pc304.get("api", []
       f"{_k304s.get('plugged_with_zones_and_no_usable_water_depth', 0):,} of those W-3s giving no usable-water depth beside "
       f"them; {_k304s.get('w3s_listing_a_zone', 0):,} W-3s in the file list one")
 del _pc304, _pr304, _b304, _at304
+release_stores()
+# ---------------------------------------------------------------- the H-15's base of usable water (2026-11-13)
+print("\nprotection depths: each bore's most current H-15 base of usable water, in a third table, the row and the dossier")
+import oildossier as _ods306                                                 # noqa: E402
+
+
+def _h306(test, base, kind, fluid, how):
+    """An H-15 (23) as wba091 lays it out: an operator number at 12, a lease number at 45, a well number at 50 and a gas
+    id at 56, made up and never read; the test date at 62, WB-H15-BASE-USABLE-WATER at 70, the test type at 76, the top
+    of fluid at 77 and the fluid test's kind at 83."""
+    return _p287("23", {3: "001", 11: "A", 12: "987654", 45: "54321", 50: "WELL01", 56: "246813", 62: test, 70: base,
+                        76: kind, 77: fluid, 83: how})
+
+
+def _loc306(lat):
+    """A WBNEWLOC record (13) placing a bore at `lat` (seven decimals, the sign over-punched) and 103.93 W."""
+    return _p287("13", {3: "389", 133: f"0{round(lat * 1e7):09d}"[:-1] + "{", 143: "103930000}"})
+
+
+# 71: its most current H-15 gives no base, the one before gives 500 ft (a fluid level test by sonic survey, the top of
+# fluid at 600): that one stands. 72: a letter to 400 ft and an H-15 of 400 ft, a mechanical integrity test. 73: a base
+# of 950950 ft, deeper than any letter, then one of 300 ft whose fluid test by wire line found the top of fluid at 250:
+# the second stands. 74: only a base deeper than any letter. 75: a base of letters. 76: a letter to 1,000 ft, the
+# deepest in the file, and no H-15.
+_r306 = [
+    _p287("01", {3: "99900071"}), _loc306(31.831), _h306("20200101", "000000", "F", "000000", " "),
+    _h306("20100501", "000500", "F", "000600", "S"),
+    _p287("01", {3: "99900072"}), _loc306(31.832), _p287("11", {3: "001", 6: "19800101", 14: "N", 15: "0000", 19: "0400"}),
+    _h306("20150301", "000400", "M", "000000", " "),
+    _p287("01", {3: "99900073"}), _loc306(31.833), _h306("20210101", "950950", "F", "000000", " "),
+    _h306("20050101", "000300", "F", "000250", "W"),
+    _p287("01", {3: "99900074"}), _loc306(31.834), _h306("20190101", "005000", "M", "000000", " "),
+    _p287("01", {3: "99900075"}), _loc306(31.835), _h306("20190101", "ABCDEF", "M", "000000", " "),
+    _p287("01", {3: "99900076"}), _loc306(31.836), _p287("11", {3: "001", 6: "19900101", 14: "N", 15: "0000", 19: "1000"}),
+]
+_d306 = _pdtf.mkdtemp()
+_f306 = os.path.join(_d306, "dbf900.txt")
+with open(_f306, "w", encoding="latin-1") as fh:
+    fh.write("\n".join(r.rstrip() for r in _r306) + "\n")
+_wb306 = os.path.join(_d306, "wellbores.json.gz")
+with _pdgz.open(_wb306, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"position_scale": 10 ** 8}, "api": [], "lat": [], "lon": []}, fh)
+_c306 = (_bpd.CASING, _bpd.WELLBORES)
+_bpd.CASING, _bpd.WELLBORES = _cas287, _wb306
+try:
+    _b306 = _bpd.build(_f306, "2026-11-02", surface_holes=({}, {"url": "layer 9 (a fixture)", "features": 0, "wells": 0}))
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _c306
+_k306 = _b306["meta"]["counts"]
+_h306t = _b306["h15"]
+_js306 = json.dumps(_b306)
+check(_h306t["api"] == [99900071, 99900072, 99900073]
+      and _h306t["record"] == [["2010-05-01", 500, "F", 600, "S"], ["2015-03-01", 400, "M", None, None],
+                               ["2005-01-01", 300, "F", 250, "W"]]
+      and (_k306["h15_records"], _k306["h15_records_with_a_base"], _k306["h15_without_a_base"],
+           _k306["h15_base_not_digits"]) == (7, 5, 1, 1)
+      and (_k306["h15_base_cap_ft"], _k306["h15_bases_deeper_than_any_letter"],
+           _k306["h15_bores_with_only_bases_deeper_than_any_letter"]) == (1000, 2, 1)
+      and (_k306["h15_placed"], _k306["h15_without_a_letter"], _k306["h15_with_a_top_of_fluid"],
+           _k306["h15_top_of_fluid_above_the_base"]) == (3, 2, 2, 1)
+      and list(_b306)[-2:] == ["plugged", "h15"] and _b306["meta"]["version"] == "protection-depths-8"
+      and "WB-H15-BASE-USABLE-WATER" in _b306["meta"]["h15_layout"]
+      and not any(x in _js306 for x in ("987654", "54321", "WELL01", "246813", "ABCDEF")),
+      "  the builder keeps each bore's most current H-15 that gives a base of usable water no deeper than any letter in "
+      "the file, with its test date and type and the top of fluid; a base deeper than that, or not digits, is counted and "
+      "not kept, and the operator, lease, well and gas well numbers on it are never read")
+_o306 = os.path.join(_d306, "protection_depths.json.gz")
+with _pdgz.open(_o306, "wt", encoding="utf-8") as fh:
+    json.dump(_b306, fh, separators=(",", ":"))
+_p0_306 = _pdr.PATH
+_pdr.PATH = _o306
+_pdr.reload()
+try:
+    _s306 = _pdr.h15_summary(31.833, -103.93)
+    _cl306 = _pdr.h15_clause(31.833, -103.93) or ""
+    _hr306 = _pdr.h15_records(["99900071", "99900074", "99900076"])
+    _row306 = _slg.usable_water_bound_line({"location.lat": 31.833, "location.lon": -103.93}) or ""
+    _dz306 = _ods306._h15_bases([{"api": f"999000{n}"} for n in range(71, 77)])
+    _dn306 = _ods306._h15_bases([{"api": "99900076"}])
+finally:
+    _pdr.PATH = _p0_306
+    _pdr.reload()
+check(_s306 is not None and {k: _s306[k] for k in ("n", "median", "low", "high", "without_a_letter", "with_fluid",
+                                                   "fluid_above")}
+      == {"n": 3, "median": 400, "low": 300, "high": 500, "without_a_letter": 2, "with_fluid": 2, "fluid_above": 1}
+      and _s306["nearest"]["api"] == 99900073 and _hr306 == {"99900071": ["2010-05-01", 500, "F", 600, "S"]},
+      "  the summary over the bores within 2 mi: the median base and its range, the bores with no letter, the fluid "
+      "tests that found the top of fluid above the base, and the nearest; the records by API number")
+check(_cl306.startswith("H-15 reports on file: 3 well bores within 2 mi of the centroid carry an H-15")
+      and "\"The bottom of the deepest usable water in the bore area. This is determined by the Texas Water Commission.\""
+      in _cl306 and "a median 400 ft (300–500 ft across them); 2 of them carry no protection letter in the file; the "
+      "nearest is API 42-999-00073 at 0.0 mi, 300 ft, tested 2005-01-01, a fluid level test, the top of fluid at 250 ft "
+      "by wire line test; of the 2 whose report gives the top of fluid, 1 found it above the base" in _cl306
+      and "H-15 reports on file: 3 well bores" in _row306,
+      "  the line says them in the guide's words, after the casing bound and before the plugs, on the usable-water row")
+_dzs306 = (_dz306 or {}).get("says", "")
+check(_dz306 is not None and _dn306 is None and "on the H-15s of 3 of its well bores" in _dzs306
+      and "API 42-999-00071: 500 ft, tested 2010-05-01, a fluid level test, the top of fluid at 600 ft by sonic survey"
+      in _dzs306 and "API 42-999-00072: 400 ft, tested 2015-03-01, a mechanical integrity test" in _dzs306
+      and "At 1 of them the fluid level test found the top of fluid above that base." in _dzs306,
+      "  the dossier says each bore's base and its test, and how many fluid tests found the top of fluid above it; a bore "
+      "with no H-15 base gives no statement")
+# The same store written with json.dump's own spacing, and laid out as the builder writes it but with no H-15 table.
+_os306 = os.path.join(_d306, "protection_depths_spaced.json.gz")
+_oo306 = os.path.join(_d306, "protection_depths_7.json.gz")
+with _pdgz.open(_os306, "wt", encoding="utf-8") as fh:
+    json.dump(_b306, fh)
+with _pdgz.open(_oo306, "wt", encoding="utf-8") as fh:
+    json.dump({k: v for k, v in _b306.items() if k != "h15"}, fh, separators=(",", ":"))
+
+
+def _t306(path):
+    """The reader's h15 columns, as lists, and records for the store at path."""
+    p0 = _pdr.PATH
+    _pdr.PATH = path
+    _pdr.reload()
+    try:
+        c, recs = _pdr._h15()
+        return {k: v.tolist() for k, v in c.items()}, recs
+    finally:
+        _pdr.PATH = p0
+        _pdr.reload()
+
+
+_tc306, _ts306, _to306 = _t306(_o306), _t306(_os306), _t306(_oo306)
+check(_tc306 == _ts306 and _tc306[0]["letter"] == [0, 400, 0] and _tc306[0]["base"] == [500, 400, 300]
+      and _tc306[0]["fluid"] == [600, 0, 250] and _tc306[1] == _h306t["record"] and _to306 == ({}, []),
+      "  a store written with spaces is parsed whole and gives the same H-15 table, each bore's protection depth from the "
+      "WBFRESH table beside it; one laid out as the builder writes it with no H-15 table, as before the eighth version, "
+      "gives none")
+# on the store as built
+_m306 = _pdr.meta() or {}
+_k306s = _m306.get("counts") or {}
+_hc306, _hrec306 = _pdr._h15()
+_mx306 = int(_hc306["base"].max()) if len(_hc306.get("base", [])) else 0
+check(_m306.get("version") == "protection-depths-8" and len(_hc306.get("api", [])) == _k306s.get("h15_placed")
+      and _k306s.get("h15_placed", 0) > 150_000 and 0 < _mx306 <= _k306s.get("h15_base_cap_ft", 0)
+      and _k306s.get("h15_base_cap_ft", 0) >= 9_000 and int(_hc306["base"].min()) > 0
+      and 0 < _k306s.get("h15_without_a_letter", 0) == int((_hc306["letter"] == 0).sum()) < _k306s.get("h15_placed", 0)
+      and int(((_hc306["fluid"] > 0) & (_hc306["fluid"] < _hc306["base"])).sum())
+      == _k306s.get("h15_top_of_fluid_above_the_base", -1) < _k306s.get("h15_with_a_top_of_fluid", 0)
+      == int((_hc306["fluid"] > 0).sum()) and bool((_hc306["api"][1:] > _hc306["api"][:-1]).all()),
+      f"  on the store as built: {_k306s.get('h15_placed', 0):,} well bores with an H-15 base of usable water, "
+      f"{_k306s.get('h15_without_a_letter', 0):,} of them with no protection letter; a base kept to "
+      f"{_k306s.get('h15_base_cap_ft', 0):,} ft, the deepest any letter gives (the deepest kept {_mx306:,} ft), "
+      f"{_k306s.get('h15_bases_deeper_than_any_letter', 0):,} deeper left out")
+del _hc306, _hrec306, _b306, _h306t, _js306
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

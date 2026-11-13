@@ -8161,3 +8161,67 @@ clause and the dossier read each zone's base against the plugs.
   top; and a W-3 with no zone. It holds the records kept and the counts, each zone's class, the summary, the line's
   words, the dossier's sentence, and on the store as built the plugged table's zones against the store's own counts. The
   four older plugs blocks hold the store to its seventh version.
+
+## The H-15's base of usable water (2026-11-13)
+
+The usable-water row gives the depths RRC's protection letters set, the casing bound and the plugs. An H-15, the report
+of a test on an inactive well bore (RRC's guide gives its status as that of "the 25+ year old inactive wellbore relative
+to H-15 test requirements"), also gives a base of usable water, and of the 165,485 placed bores whose H-15 gives one,
+99,579 carry no protection letter in the file. The store now keeps each bore's base from its most current H-15 that
+gives one, with that report's test, and the row and the dossier say them.
+
+- **What is read.** Segment 23, WBH15, "Well Bore H-15 Report": `WB-H15-TEST-DATE` (62-69, "Date the test on the
+  wellbore was conducted."), `WB-H15-BASE-USABLE-WATER` (70-75, PIC 9(06), "The bottom of the deepest usable water in
+  the bore area. This is determined by the Texas Water Commission."), `WB-H15-TYPE-TEST-FLAG` (76: F "Fluid Level Test",
+  M "Mechanical Integrity Test"), `WB-H15-TOP-OF-FLUID` (77-82, "Top of fluid in the wellbore if fluid level test
+  conducted.") and `WB-H15-FLUID-TEST-FLAG` (83: W "Wire Line Test", S "Sonic Survey", V "Visual Test", O "Other", said
+  on the line as another kind of test). Nothing else: not the operator, lease, well or gas well number on the report,
+  nor its remarks (segment 24). Of the file's 1,052,087 H-15s, 875,224 give a base and 176,863 none.
+- **Which report.** The guide's date key puts the most current first. Its definition, "Derived by subtracting the
+  mailing date for the H-15 Listing from 999999999. This provides us with a date key placing the", breaks off on its
+  page (2-70), where the line for the record ID reads "most current segment in the first position encountered when
+  reading the data base." The file bears it out: of 704,528 consecutive pairs of dated H-15s within a bore, 703,195 run
+  newest first by test date. The store keeps each bore's first H-15 that gives a base no deeper than the deepest bottom
+  any protection letter in the file gives, 9,951 ft (246 deeper are counted and left out, and 4 bores have only such):
+  at 110,241 bores the most current H-15, at 57,036 an earlier one where the most current gives none.
+- **What is kept** (`protection-depths-8`). A third table, `h15`, placed as the others are: 165,485 bores (5,526 at a
+  surface hole, 159,956 at their own position in the file, 3 at a bottom spot; 1,792 not placed), each with the test
+  date, the base, the test type, the top of fluid and the fluid test's kind. The bases run 1–9,760 ft, a median 490
+  (quartiles 250 and 1,025). By test: 109,125 fluid level tests by sonic survey, 7,773 by another kind, 5,198 by wire
+  line, 1,158 visual and 199 not said; 38,937 mechanical integrity tests; 3,095 with no type. The median test year is
+  2019: 77,187 tested since 2020, 16,468 before 2000 and 3,413 undated. The other two tables are as they were, and the
+  store is 22.4 MB (19.7 before).
+- **Against the letters.** 99,579 of the bores carry no protection letter in the file, so for them the H-15 is the only
+  depth of usable water the store holds. Of the 65,906 that carry one, the base is their protection depth (the deepest
+  bottom of the latest dated letter) at 28,799, shallower at 14,074 and deeper at 23,033; 46,960 are within 50 ft of it.
+- **The top of fluid.** 123,251 of the reports kept give one, all of them fluid level tests: it lies above the base at
+  18,018, at it at 178 and below it at 105,055.
+- **What the line says.** The H-15 part follows the letters and the casing bound, before the plugs. At Orla:
+
+  > H-15 reports on file: 32 well bores within 2 mi of the centroid carry an H-15 in the Full Wellbore file (segment 23,
+  > read 2026-11-08) giving the base of usable water, "The bottom of the deepest usable water in the bore area. This is
+  > determined by the Texas Water Commission." in RRC's guide: a median 800 ft (400–1,200 ft across them); 17 of them
+  > carry no protection letter in the file; the nearest is API 42-389-00103 at 0.2 mi, 750 ft, tested 2026-07-23, a
+  > fluid level test, the top of fluid at 2,998 ft by sonic survey; of the 24 whose report gives the top of fluid, 2
+  > found it above the base — each its most current H-15 that gives a base
+
+  One bore is said as one, with its own test. The nearest bore is named with its base and its test.
+- **What moved.** Five golden rows gain the part: Orla (32 bores, a median 800 ft), Gardendale (2, 1,550 ft), Stanton
+  (18, 300 ft), Sandy Land (87, 400 ft, 48 with no letter) and the Midland Basin parcel (7, 450 ft). At Fort Stockton,
+  Tilden and in the Hill Country no bore within 2 mi has an H-15 that gives a base, and the rows stand. A reader written
+  apart from the builder and the line, re-reading each bore's H-15s from the raw file itself (62-83 and no other place
+  in the record) and the deepest letter over the whole file, agrees at all eight parcels in every count, the median and
+  range and the nearest bore's record, and each bore's record equals the one stored; its figures are held in the fixture
+  as checked by hand (24 facts).
+- **The dossier.** Section 8 says, after the H-15 records, the base each of the entity's bores' H-15s give, with its
+  test, and how many fluid level tests found the top of fluid above it (`oil-dossier.md`). 754 Martin County leases and
+  gas wells carry it, 198 of them with a fluid level test that found the top of fluid above the base.
+- **What it is not.** The base is the report's entry, which the guide says the Texas Water Commission determines: not
+  RRC's letter for the bore, which can differ, and not today's determination. A top of fluid is what that test found on
+  its date.
+- **Checked.** The ETL suite gives the builder a made-up file of six bores: a most current H-15 with no base and an
+  earlier one with a base and a fluid test; a letter and an H-15 at the same depth; a base deeper than any letter and
+  then one within; only a base deeper than any letter; a base of letters; and a letter with no H-15. It holds the
+  records kept and the counts, the summary, the line's words, the dossier's sentence, the same store written with spaces
+  and one with no H-15 table, and on the store as built the table against the store's own counts. The older blocks hold
+  the store to its eighth version, and the block that reads the store a table at a time reads the third table too.

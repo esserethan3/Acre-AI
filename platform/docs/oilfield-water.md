@@ -4272,6 +4272,15 @@ record cites by hash is on `main`.
   to 00:14 UTC after a checkout of 2 minutes 13 seconds, and the type check, the job's last step, was cancelled at
   00:25 when the job reached the workflow's limit of 30 minutes, as on #132's merge. The same tree's type check had
   passed in the smoke job and in `checks.sh` ("Still to do").
+- *2026-11-13, #135:* the ETL suite in less time (the collector's thresholds raised at its head, the protection-depths
+  store read a table at a time, the funnel's place lists read once a process) and #134's CI record: `f538bb64` and
+  `3959fe4d`. `checks.sh` passed in full on `3959fe4d`, 27 minutes against 41 on #134's head; its runner-parity stage
+  found that the changes reach only the refresh's derived step and ran earthquakes against its live server: it passed
+  in 191 seconds. Its smoke job, tests run 3413 (id 43348830443), passed every step from 01:59 to 02:08 UTC. #135
+  merged with a merge commit, `962aca0a`, at 02:11 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3414 (id 43350357422), from 02:11 to 02:32 UTC: every suite and the type check passed, in
+  21.4 minutes of the workflow's 30, against 27.6 to 30 on the runs of 2026-11-12. Its ETL suite took 10.1 minutes,
+  against 16.7 to 17.0, and its portal suite 2.5 against about 4, the funnel's place lists now read once.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6443,7 +6452,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step, was
   cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45, one line
   of `.github/workflows/tests.yml`, is his to make; until then a full run that runs long loses its type check, which
-  the smoke job and `platform/checks.sh` still run on every pull request's head.
+  the smoke job and `platform/checks.sh` still run on every pull request's head. It was reached again on #134's merge
+  (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL suite in 10 in place of 17
+  ("The ETL suite in less time", below), so the change is no longer pressing; it would still leave room for a slow
+  checkout.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the

@@ -2591,6 +2591,14 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, none holding a message newer
     than the check-in of 11-11 recorded; 20 searches by sender and by domain from 11-10, four senders at a time, which
     found no thread outside those; and the delivery notices since 11-10 (none).
+- *2026-11-13, San Patricio County GCD's first sheet* (`registers` n=46): the attachment of its first reply of 11-04,
+  which the Gmail tools had returned inline, came as a file through the attachment tool and is saved and hashed
+  (`Water_Used.xlsx`, 9,617 bytes, sha256 `6674feaf…`, under `replies/registers_46/`, its row in
+  `reply_attachments.csv`). It is the District's approximate use in acre-feet by use and year, 2019 to 2025:
+  Agriculture, Municipal, Industrial and their Total, which is 2,623.0 in 2019, 2,335.3 in 2020, 2,883.7 in 2021,
+  4,048.2 in 2022, 2,891.1 in 2023, 3,173.0 in 2024 and 3,186.3 in 2025, each the sum of its uses within 0.1. Like
+  Colorado County's summary, it has no import route; a plan round decides. Nothing was sent, and the request's row in
+  its log is as it was, the reply having been logged on 11-04.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -4281,6 +4289,15 @@ record cites by hash is on `main`.
   it ran the full job, run 3414 (id 43350357422), from 02:11 to 02:32 UTC: every suite and the type check passed, in
   21.4 minutes of the workflow's 30, against 27.6 to 30 on the runs of 2026-11-12. Its ETL suite took 10.1 minutes,
   against 16.7 to 17.0, and its portal suite 2.5 against about 4, the funnel's place lists now read once.
+- *2026-11-13, #136:* the collector's thresholds raised in the portal, presentation and tenancy suites, and #135's CI
+  record: `3671df37` and `bd1ffc65`. `checks.sh` passed in full on `bd1ffc65`, 24 minutes; its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and had nothing to run. Its smoke job,
+  tests run 3415 (id 43356210374), passed every step from 03:02 to 03:08 UTC. #136 merged with a merge commit,
+  `fc843a4f`, at 03:09 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3416 (id 43357092821), from 03:09 to 03:32 UTC: every suite and the type check passed, in 22.4 minutes; its ETL
+  suite took 11.0 minutes, its portal suite 2.4 against 2.5 in run 3414, its tenancy suite 0.7 against 0.9 and its
+  presentation suite 1.0 against 1.1. The job ran a minute longer than run 3414's all the same: on this runner the ETL
+  suite, which #136 does not touch, took 0.9 minutes more and the app smoke 41 seconds more.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6459,8 +6476,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
-  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. **Still to read:**
-  San Patricio County GCD's first sheet (Water_Used.xlsx), to save and hash.
+  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. San Patricio County
+  GCD's first sheet (Water_Used.xlsx) was saved and hashed on 2026-11-13 (step 55).
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;

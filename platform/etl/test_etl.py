@@ -40820,6 +40820,57 @@ check("; Texana Groundwater Conservation District's own rules on oilfield water 
       and _qn322.index("own rules on oilfield water") < _qn322.index("(TWDB Submitted Drillers' Reports"),
       "  at Edna the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Victoria County GCD's rules on oilfield water (2026-11-13)
+print("\nVictoria County GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof325                                            # noqa: E402
+import sitelines as _slg325                                                   # noqa: E402
+_b325 = _dof325.blocks().get("Victoria County Groundwater Conservation District") or {}
+_v325 = {q: str((_b325.get(q) or {}).get("value")) for q in _dof325.VALUES}
+check(_v325 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
+                "term_or_temporary_permit": "a temporary permit of up to four months while a contested permit hearing is "
+                                            "completed"}
+      and _b325["rig_supply_exempt"]["rule"] == "Rule 1.1, EXEMPT-USE PURPOSES (5)"
+      and _b325["production_water_requires_permit"]["rule"] == "Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule 4.1(18)"
+      and _b325["export_permit_required"]["rule"] == "Rule 4.1(27); Rule 7.1(1)"
+      and _b325["meter_or_report"]["rule"] == "Rule 4.2(2)-(5)"
+      and _b325.get("source_sha256") == "bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b"
+      and str(_b325.get("source_url", "")).startswith("https://www.vcgcd.org/files/877fb8ed0/")
+      and str(_b325.get("read_on")) == "2026-11-13" and "adopted October 18, 2024" in _b325.get("read_from", "")
+      and "rules adopted April 26, 2019" in _b325["production_water_requires_permit"]["note"],
+      "  the rig-supply well exempt through the statute by reference, water for oil, gas and minerals use under a "
+      "production permit, every new well registered, a non-exempt well's production measured and reported, a transfer "
+      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash, its exception tied to the rules of 2019")
+_raw325 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "victoria-county-groundwater-conservation-district--bbd1ef29.txt")
+_q325 = [a["quote"] for a in _b325.values() if isinstance(a, dict) and a.get("quote")]
+_t325 = " ".join(open(_raw325, encoding="utf-8").read().split()) if os.path.exists(_raw325) else None
+check(len(_q325) == 6 and (_t325 is None or all(" ".join(q.split()) in _t325 for q in _q325))
+      and all(";" not in str(a.get("note") or "") for a in _b325.values() if isinstance(a, dict)),
+      f"  each of its six quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t325 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c325 = _dof325.clause("Victoria County GCD")
+check(_c325.startswith("Victoria County Groundwater Conservation District's own rules on oilfield water (Victoria County "
+                       "Groundwater Conservation District, Rules of the District, adopted October 18, 2024, read by hand "
+                       "2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c325
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
+          "7.1(1))" in _c325
+      and "water used to hydrotest a pipeline at least half in the District" in _c325
+      and "water used in producing an oil or gas well needs a permit (Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule "
+          "4.1(18)) — a purpose of use the rules name and not an exempt-use purpose" in _c325
+      and "short-term permits: a temporary permit of up to four months while a contested permit hearing is completed "
+          "(Rule 12.5(2))" in _c325
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c325
+      and _c325.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule, production water "
+      "under a permit, the pipeline hydrotest among the transfers excepted, and calls frac water silent")
+_qn325 = _slg325.LINES["oilfield_supply_wells"]({"location.lat": 28.8053, "location.lon": -97.0036, "parcel.county": "Victoria",
+                                                "parcel.gcd": "Victoria County GCD"}) or ""
+check("; Victoria County Groundwater Conservation District's own rules on oilfield water (" in _qn325
+      and _qn325.index("own rules on oilfield water") < _qn325.index("(TWDB Submitted Drillers' Reports"),
+      "  at Victoria the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

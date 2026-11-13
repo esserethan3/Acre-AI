@@ -36956,7 +36956,7 @@ _s274 = _reg274(_r274)
 _j274 = json.dumps(_s274)
 _t274 = _s274["totals"]
 check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
-      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-2"
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-3"
       and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
       "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
 check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
@@ -37137,7 +37137,7 @@ for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_
         _st274[_n274x.split("_")[0]] = json.load(_fh274)
 _keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
             "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
-check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-2"
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-3"
           and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
           and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
       "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
@@ -37172,12 +37172,14 @@ check(_ne274["meta"]["header_row"] == 3 and _ne274["totals"]["rows"] == 610 and 
       "acre-feet a year, the sheet's own total the same, and its gallons agreeing on every permit")
 check(_sp274["totals"]["rows"] == 70 and _sp274["totals"]["permits"] == 54 and _sp274["totals"]["permitted_af_per_year"] == 58740.55
       and _sp274["sheet_total"]["permitted_af_per_year"] == 48201.0 and _sp274["sheet_total"]["adds"] == "38 of 54 permits with a volume"
-      and _sp274["reported"]["rows_with_an_amount"] == 17 and _sp274["reported"]["sum_as_written"] == 2855.08
-      and _sp274["reported"]["permitted_af_per_year_over_the_same_permits"] == 11217.25
+      and _sp274["reported"]["rows_with_an_amount"] == 17 and _sp274["reported"]["rows_with_an_amount_above_zero"] == 12
+      and _sp274["reported"]["sum_as_written"] == 2855.08 and _sp274["reported"]["permits_with_both"] == 12
+      and _sp274["reported"]["permitted_af_per_year_over_the_same_permits"] == 10346.25
       and _sp274["by_status"]["Void"] == {"rows": 6, "permits": 3}
       and _sp274["sums_not_stated_apart"]["by_status"] == {"groups": 3, "permits": 5, "permitted_af_per_year": 6027.5},
       "  San Patricio County GCD's register: 70 permits of which 54 carry a volume, 58,741 acre-feet a year where the sheet's "
-      "own total, a sum over its first 44 rows, says 48,201; and the metered use of 17 permits beside what they are allowed")
+      "own total, a sum over its first 44 rows, says 48,201; and the metered use of the 12 permits whose amount is above "
+      "zero beside what they are allowed")
 for _s274x in _st274.values():
     for _f274x, _dim274 in (("county", "by_county"), ("aquifer", "by_aquifer"), ("status", "by_status")):
         check(all(_ip274.label(_f274x, k) == k or k in ("unstated", "(not spelled here)") for k in (_s274x[_dim274] or {})),
@@ -39924,6 +39926,100 @@ check(_ci298 is _cr298._cities() and _cr298._county_names() is _cr298._county_na
       and _cr298.parse("40 acres within 30 miles of Austin").get("circle") is not None,
       f"  the funnel's sentence parser reads its {len(_ci298):,} places and the 254 counties once a process, not once a "
       f"sentence, and still reads a place in a sentence")
+release_stores()
+# ---------------------------------------------------------------- a zero adds nothing, and two more registers (2026-11-13)
+print("\nimport_district_permit_register: a zero adds nothing to a used sum; Central Texas GCD's and Plum Creek CD's registers")
+import importlib as _il303                                                   # noqa: E402
+
+_ip303 = _il303.import_module("import_district_permit_register")
+_h303 = ["Permit #", "Permitted (Acre-ft)", "Reported (Acre-ft)", "Status"]
+
+
+def _reg303(used):
+    """Five permits allowed 100 to 500 acre-feet a year, each with the reported amount given."""
+    rows = [[f"P-{i}", 100 * i, u, "Approved"] for i, u in enumerate(used, 1)]
+    return _ip303.build("Fixture GCD", _h303, [dict(zip(_h303, r)) for r in rows], "2026-11-13", "PIR-X", "r.csv", "0" * 64)
+
+
+_s303 = _reg303([0, 0, 0, 40, 60])
+_a303, _b303, _c303 = _s303["reported"], _reg303([0, 10, 20, 30, 0])["reported"], _reg303([5, 10, 20, 30, 35])["reported"]
+check(_s303["meta"]["version"] == "district-permit-register-3" and _a303["rows_with_an_amount"] == 5
+      and _a303["rows_with_an_amount_above_zero"] == 2 and "sum_as_written" not in _a303 and "reported_af" not in _a303
+      and "permits_with_both" not in _a303 and "one or two permits" in _a303["why_no_sum"] and _a303["unit"] == "af"
+      and 100.0 not in [v for v in _a303.values() if isinstance(v, float)],
+      "  a used column of three zeros and two amounts states no sum: over its five rows the sum would be the two permits' own")
+check(_b303["rows_with_an_amount_above_zero"] == 3 and _b303["sum_as_written"] == 60.0 and _b303["reported_af"] == 60.0
+      and "permits_with_both" not in _b303 and "permitted_af_per_year_over_the_same_permits" not in _b303,
+      "  three amounts above zero state their sum, beside no permitted sum, since the two permits left out would be its "
+      "difference from the total")
+check(_c303["sum_as_written"] == 100.0 and _c303["permits_with_both"] == 5
+      and _c303["permitted_af_per_year_over_the_same_permits"] == 1500.0 and "why_no_sum" not in _c303,
+      "  five amounts above zero state their sum beside the permitted volume of the same five permits")
+
+# the stores held: every register through the importer is of its third version, the producer sheets apart
+_dir303 = os.path.join(_REPO, "data", "water", "district_permit_registers")
+_all303 = {}
+for _f303 in sorted(os.listdir(_dir303)):
+    with open(os.path.join(_dir303, _f303), encoding="utf-8") as _fh303:
+        _all303[_f303[:-5]] = json.load(_fh303)
+check({k: v["meta"]["version"] for k, v in _all303.items()} == {
+    "central_texas_groundwater_conservation_district": "district-permit-register-3",
+    "lost_pines_groundwater_conservation_district": "district-producer-sheets-1",
+    "menard_county_underground_water_district": "district-permit-register-3",
+    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-3",
+    "plum_creek_conservation_district": "district-permit-register-3",
+    "san_patricio_county_groundwater_conservation_district": "district-permit-register-3"},
+      "  six district stores: five registers of the importer's third version and Lost Pines GCD's producer sheets")
+
+
+def _sums303(d):
+    """Every group of a store that states a permitted sum, wherever it sits."""
+    out = []
+    if isinstance(d, dict):
+        if d.get("permitted_af_per_year") is not None and "permits" in d:
+            out.append(d)
+        for v in d.values():
+            out += _sums303(v)
+    return out
+
+
+_ct303 = _all303["central_texas_groundwater_conservation_district"]
+_pc303 = _all303["plum_creek_conservation_district"]
+for _s303x in (_ct303, _pc303):
+    _r303 = _s303x.get("reported") or {}
+    check(all(g["permits"] >= 3 for g in _sums303(_s303x)) and sum(_s303x["size_distribution_af"].values()) == _s303x["totals"]["permits"]
+          and ("sum_as_written" not in _r303 or _r303["rows_with_an_amount_above_zero"] >= 3)
+          and all(_ip303.label(f, k) == k or k in ("unstated", "(not spelled here)")
+                  for f, dim in (("aquifer", "by_aquifer"), ("status", "by_status")) for k in (_s303x[dim] or {})),
+          f"  {_s303x['meta']['district']}: every sum it states is over three rows or more, and every aquifer and status it "
+          "names reads as a class")
+_ctr303 = _ct303["reported"]
+check(_ct303["totals"]["rows"] == 199 and _ct303["totals"]["permits"] == 132 and _ct303["totals"]["permitted_af_per_year"] == 8481.73
+      and _ct303["meta"]["rows_with_a_zero_volume"] == 67 and _ct303["meta"]["unit_as_received"] == "af"
+      and _ct303["meta"]["columns_dropped_by_name"] == ["Permit ID", "Contact Company", "Contact First", "Contact Last"]
+      and "Type" in _ct303["meta"]["columns_ignored"] and _ct303["by_use"] is None and _ct303["by_county"] is None
+      and _ct303["by_status"]["Approved"] == {"rows": 166, "permits": 118, "permitted_af_per_year": 7959.78}
+      and _ct303["by_status"]["Denied"] == {"rows": 1, "permits": 1}
+      and _ct303["sums_not_stated_apart"]["by_status"] == {"groups": 2, "permits": 4, "permitted_af_per_year": 478.07}
+      and _ct303["by_aquifer"]["Ellenburger-San Saba"] == {"rows": 33, "permits": 33, "permitted_af_per_year": 5764.56}
+      and _ctr303["rows_with_an_amount"] == 199 and _ctr303["rows_with_an_amount_above_zero"] == 2
+      and "sum_as_written" not in _ctr303 and "permits_with_both" not in _ctr303,
+      "  Central Texas GCD's register: 199 permits, 132 with a volume, 8,482 acre-feet a year, the 118 approved 7,960; its "
+      "reported column, 197 of 199 amounts zero, states no sum")
+check(_pc303["totals"]["rows"] == 57 and _pc303["totals"]["permits"] == 44 and _pc303["totals"]["permitted_af_per_year"] == 17504.93
+      and _pc303["meta"]["unit_from"] == "--unit" and _pc303["meta"]["unit_as_received"] == "af"
+      and {"Owner_Last", "Owner_First", "Site_Address", "Well_Name", "State_Well", "Latitude", "Longitude"}
+      <= set(_pc303["meta"]["columns_dropped_by_name"]) and "Production" in _pc303["meta"]["columns_ignored"]
+      and _pc303["by_use"]["municipal"] == {"rows": 23, "permits": 22, "permitted_af_per_year": 14969.0}
+      and _pc303["by_use"]["irrigation"] == {"rows": 20, "permits": 17, "permitted_af_per_year": 1910.0}
+      and _pc303["sums_not_stated_apart"]["by_use"] == {"groups": 2, "permits": 5, "permitted_af_per_year": 625.93}
+      and not any("permitted_af_per_year" in g for g in _pc303["by_aquifer"].values())
+      and _pc303["sums_not_stated_apart"]["by_aquifer"] == {"groups": 3, "permits": 44, "permitted_af_per_year": 17504.93}
+      and "reported" not in _pc303,
+      "  Plum Creek CD's list of wells: 57, 44 with a volume, 17,505 acre-feet a year read as the District's own report "
+      "states its permits; public supply and irrigation stated, the rest together, and no aquifer split, since the "
+      "Carrizo has one well")
+del _all303, _ct303, _pc303, _ctr303, _s303, _a303, _b303, _c303
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

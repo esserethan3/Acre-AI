@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-2",
+  "version": "district-permit-register-3",
   "district": "Neches and Trinity Valleys Groundwater Conservation District",
   "received": "2026-11-04",
   "retrieved": "2026-11-04",
@@ -8,7 +8,7 @@
   "source_file": "Operating Permits Issued.xlsx",
   "source_sha256": "60651d89c431ba04ee0883b0ed962335ba512bf53b21cfb11ab2287bbf2386bf",
   "source_url": null,
-  "imported": "2026-11-11",
+  "imported": "2026-11-13",
   "unit_as_received": "af",
   "unit_from": "the volume column's header",
   "columns_read": {

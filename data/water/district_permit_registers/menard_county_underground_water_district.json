@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-2",
+  "version": "district-permit-register-3",
   "district": "Menard County Underground Water District",
   "received": "2026-11-11",
   "retrieved": "2026-11-11",
@@ -8,7 +8,7 @@
   "source_file": "search_results_11_5_2026.csv",
   "source_sha256": "42af5ad3783a9d97606f79135057d9256cd13dbf4afccd29ebb967bf9d0c69dd",
   "source_url": null,
-  "imported": "2026-11-11",
+  "imported": "2026-11-13",
   "unit_as_received": "af",
   "unit_from": "the volume column's header",
   "columns_read": {

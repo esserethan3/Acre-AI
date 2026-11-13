@@ -1798,6 +1798,31 @@ stores:
       kept apart with how many permits it adds, and the sum of its metered-use
       column apart; no sum over fewer than three permits. The workbook stays in the
       git-ignored replies folder. No row reads the store yet.
+  water/district_permit_registers/central_texas_groundwater_conservation_district.json:
+    source: "Central Texas GCD's permit list (permits_11_10_2026.csv), sent in answer to the register letter of
+      2026-11-04 (registers_reply_log.csv n=35)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-10; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Central Texas Groundwater Conservation District\" --received 2026-11-10 --request-ref \"registers n=35\" --file \"records_requests/water/replies/registers_35/1a1c70355124283e/permits_11_10_2026.csv\""
+    note: >-
+      Its 199 permits as counts, sums and size bins by aquifer, status and the year
+      each ends; its reported column, 197 of its 199 amounts zero, states no sum; no
+      sum over fewer than three permits. The list stays in the git-ignored replies
+      folder. No row reads the store yet.
+  water/district_permit_registers/plum_creek_conservation_district.json:
+    source: "Plum Creek CD's list of permitted wells (PCCD Permitted Wells 2026.xlsx), sent in answer to the register
+      letter of 2026-11-04 (registers_reply_log.csv n=65)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-10; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Plum Creek Conservation District\" --received 2026-11-10 --request-ref \"registers n=65\" --unit af --file \"records_requests/water/replies/registers_65/1a1c589892e50bc2/PCCD Permitted Wells 2026.xlsx\""
+    note: >-
+      Its 57 wells (a list of wells, not of permits) as counts, sums and size bins by
+      use, the aquifer split withheld whole; read in acre-feet a year, the unit of the
+      District's own report, and each sum it states holds three of the District's
+      permits or more. The workbook stays in the git-ignored replies folder. No row
+      reads the store yet.
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

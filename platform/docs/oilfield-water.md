@@ -2599,6 +2599,15 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   4,048.2 in 2022, 2,891.1 in 2023, 3,173.0 in 2024 and 3,186.3 in 2025, each the sum of its uses within 0.1. Like
   Colorado County's summary, it has no import route; a plan round decides. Nothing was sent, and the request's row in
   its log is as it was, the reply having been logged on 11-04.
+- *2026-11-13, Central Texas GCD's and Plum Creek CD's files* (`registers` n=35 and n=65): the attachment tool, which
+  takes a file of up to 12 MB, brought each attachment of their replies of 11-10, which the connector's raw fetch could
+  not carry: Central Texas GCD's nine files and Plum Creek CD's three (the logo in its signature is not a record and is
+  not kept), saved and hashed under `replies/registers_35/` and `replies/registers_65/`, each with its row in
+  `reply_attachments.csv`. Their permit registers are imported, after the importer was made to add nothing for a zero
+  ("Two more registers, and a zero adds nothing", below). Central Texas GCD's monthly production by well and Plum
+  Creek CD's annual water use reports, 2011 to 2025, are described there; they have no import route yet, and a plan
+  round decides. Ethan no longer needs to save either message's files. Nothing was sent, and the requests' rows in
+  their log are as they were, the replies having been logged on 11-11.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -6428,8 +6437,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   have no route, like Colorado County's summary. Those are held in `replies/`; a plan round decides.
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
-  County UWD's registers are imported. Central Texas GCD's and Plum Creek CD's go in once their files are saved from
-  Gmail. No row reads a register store yet; a plan round decides what the groundwater line says of one.
+  County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved from
+  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below). No row reads a register store
+  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production
+  and Plum Creek CD's annual reports become a store.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -6462,9 +6473,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   drafted in its thread with the organization he gave North Texas GCD, his to confirm. Comal Trinity GCD wants its own
   request form: the completed form was sent to him in the session, to attach to the draft in its thread, with the
   form's two redaction answers his to settle. Menard County UWD sent its well list and nothing on reported production:
-  a two-line question is drafted. Central Texas GCD's nine files (11.8 MB) and Plum Creek's (20.8 MB) are his to save
-  from Gmail, since the connector cannot carry them. The drafts to Culberson County, Colorado County (two, the $50.00
-  acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
+  a two-line question is drafted. Central Texas GCD's nine files and Plum Creek's three were saved from Gmail on 11-13
+  with the attachment tool, so they are no longer his to save. The drafts to Culberson County, Colorado County (two,
+  the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
 - **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached its
   limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step, was
   cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45, one line
@@ -7460,7 +7471,8 @@ gone through it. It is rewritten before one does, and three held registers then 
 - **Type check.** The importer is clean and comes off `pyright_pending.txt`.
 - **Not changed.** The producer-sheets route and Lost Pines GCD's store. No reader, site line or golden row: no row
   reads a register store yet.
-- **Still open.** Central Texas GCD's and Plum Creek CD's files, once saved from Gmail. Neches and Trinity Valleys
+- **Still open.** Central Texas GCD's and Plum Creek CD's files were saved and their registers imported on 2026-11-13
+  ("Two more registers, and a zero adds nothing", below). Neches and Trinity Valleys
   GCD's production workbooks, Colorado County GCD's summary and Jeff Davis County UWCD's billing sheets have no route.
   What the groundwater line says of a district's register is a plan-round matter.
 
@@ -8020,3 +8032,64 @@ than the parser.
   too, passed.
 - **For Ethan.** The proposal in "Still to do" stands: with the suite this much faster the full job should fit under 30
   minutes, with less room than 45 would give it.
+
+## Two more registers, and a zero adds nothing (2026-11-13)
+
+Central Texas GCD's and Plum Creek CD's answers to the register letters of 11-04 came on 11-10 in messages the Gmail
+connector's raw fetch could not carry (11.8 MB and 20.8 MB). Gmail's attachment tool, which takes a file of up to 12 MB,
+brought each of their attachments on 11-13. They are saved under `replies/registers_35/` and `replies/registers_65/`,
+each with its row in `reply_attachments.csv`.
+
+- **A zero adds nothing** (`district-permit-register-3`). Central Texas GCD's permit list carries a reported amount in
+  acre-feet on each of its 199 permits, 197 of them zero. The importer counted every row with an amount toward the
+  floor of three, so it would have stated a sum over 199 rows that was the other two permits' own. A used column is
+  now summed over its amounts above zero, the floor counts those rows alone, and the permits a used sum is set beside
+  are those with both a volume and an amount above zero. Central Texas GCD's store states no reported sum.
+- **The three held registers, imported again.** Neches and Trinity Valleys GCD's and Menard County UWD's stores are as
+  they were but for the version and the day. San Patricio County GCD's metered-use column has 17 rows with an amount,
+  5 of them zero: its sum is still 2,855.08 as written, and it is now set beside the 12 permits above zero, allowed
+  10,346 acre-feet a year (on 11-11, beside 16 permits and 11,217).
+- **Central Texas GCD** (`registers` n=35). `permits_11_10_2026.csv` is its register, a permit a row: 199 permits, 132
+  with a volume above zero, 8,482 acre-feet a year. The 118 approved allow 7,960; 20 are terminated, and the 3 pending
+  and 1 denied are stated together, 478 between the 4. The median permit is 10 to 50 acre-feet; 3 allow 500 or more,
+  none 1,000. By aquifer as the District spells them, the Ellenburger-San Saba's 33 permits allow 5,765 acre-feet a
+  year and the Trinity's 17 allow 687, and 43 with a volume name none. 52 permits end in 2027 (3,386 acre-feet a year
+  between them), 30 in 2028 (1,177), 13 in 2029 (1,856), 15 in 2030 (989) and 11 in 2031 (370). The list has no use or
+  county column; its "Type" column says whether the well is existing or new and metered, and is not read.
+- **Its production** (`production_volumes_11_10_2026.csv`): each well's volume by month, January 2010 to December 2026
+  (2026's months mostly empty), for 180 wells, the well's number dropped. The header states no unit. Each year's
+  volumes above zero add to, as gallons, 314 acre-feet in 2010 (24 wells), 1,651 in 2011, 1,428 in 2012, 1,607 in
+  2013, 1,710 in 2014, 1,888 in 2015, 1,244 in 2016, 1,719 in 2017, 1,991 in 2018, 2,115 in 2019, 2,664 in 2020, 2,528
+  in 2021 (100 wells), 3,474 in 2022, 3,031 in 2023, 2,905 in 2024 and 3,098 in 2025 (126 wells). The District's chart
+  of 2025's reported production by aquifer adds to 3,312.3 acre-feet, and its updated chart to 3,324.9, so the file's
+  2025 sum, as gallons, is 7% below the District's own. Two more PDFs chart each permit's permitted and reported
+  production in 2025: a permit's own figures, not read.
+- **Its well registry** (`search_results_11_10_2026.csv`), which the letter did not ask for: 9,954 registered wells in
+  138 columns, the owners', drillers' and pump installers' names and addresses and each well's position, parcel and
+  legal description beside its use, aquifer, depth, casing, pump and status. It is kept in `replies/` and not read.
+- **Plum Creek CD** (`registers` n=65). `PCCD Permitted Wells 2026.xlsx` lists wells, not permits: 57 wells, 44 with a
+  permitted amount above zero, 17,505 in all. The sheet states no unit; it is read in acre-feet a year (`--unit af`),
+  the unit of the permit table in the District's draft 2025 report, whose total of 17,466.67 acre-feet permitted as of
+  August 2025 is within a quarter of one percent of it. Its 22 public supply wells hold 14,969 acre-feet a year and its
+  17 irrigation and agriculture wells 1,910; its poultry and commercial wells are stated together, 625.93 between 5;
+  and the aquifer split is withheld whole, the Carrizo having one well with a volume. Since a well is not a permit,
+  each sum the store states was checked against the report's own permit table: the public supply wells are four
+  permits' and the irrigation and agriculture wells thirteen's, and the five held together are two poultry production
+  permits' wells and a commercial well of a permit that table, which lists no commercial permit, does not hold. A
+  Production column, its header with no unit or year and its sum like no year's use, is not read.
+- **Its reports**: the draft 2025 water use report and, in `Water Use.zip`, fourteen annual reports for 2011 to 2024.
+  As each prints it, the permit holders used 2,011.87 of 13,965.17 acre-feet permitted in 2012, 1,560.1 in 2013,
+  1,668.45 of 12,764.5 in 2014, 1,675.49 of 12,804 in 2015, 1,562.538 of 17,504 in 2017, 1,704.474 in 2018, the same
+  1,704.474 of 17,466.67 in 2019, 1,503.69 in 2020, 1,593.45 in 2021, 2,010.797 in 2022, the same 2,010.797 in 2023 and
+  1,758.4419 in 2024; and in the draft for 2025, 1,902.686 of 17,466.67, or 10.90%, with exempt use of 402.55
+  acre-feet. The report of 2011 and the two pages for 2016 state no such total. Each report also lists each permit
+  holder's own use, which is not read. The District wrote that all its permits are for 30 years, each reviewed every
+  five.
+- **No route yet** for Central Texas GCD's production file, its registry or Plum Creek CD's reports:
+  `district_production.json` holds what districts publish, and these were sent. A plan round decides.
+- **Checked.** The ETL suite gives the importer a list whose used column is three zeros and two amounts, which states
+  no sum; three amounts above zero, which state theirs beside no permitted sum, since the two permits left out would
+  be its difference from the total; and five, which state theirs beside the same five permits' volume. It holds both
+  new stores to their counts, with every sum over three rows or more and no reported sum in Central Texas GCD's, and
+  every register through the importer to its third version.
+- **Not changed.** No row reads a register store yet, and no golden row moves.

@@ -122,7 +122,8 @@ counts, sums and a size distribution. Since 2026-11-11 a sum is carried only
 over three permits or more, the median is a size bin, and no permit's share
 is stated (*Three registers through the importer*, below). It carries nothing
 about actual production beyond the sum of a used or metered column, kept
-apart, where the sheet has one.
+apart, where the sheet has one; since 2026-11-13 that sum is over the amounts
+above zero, and three of them are needed (*Two more registers*, below).
 
 **The first register received: Lost Pines GCD's producer sheets (2026-11-02).**
 The District answered its records request with one workbook a year for
@@ -184,8 +185,9 @@ the importer was rewritten:
 | Menard County UWD | 2026-11-11 | 43 | 7 | 1,292 | none |
 
 - San Patricio's sheet names no use, county or aquifer. 17 rows carry a metered
-  use, 2,855 in all as written, the column stating no unit; the 16 of them with
-  a permitted volume allow 11,217 acre-feet a year. 6 rows are marked void.
+  use, 5 of them zero; the 12 above zero add to 2,855 as written, the column
+  stating no unit, and their permits allow 10,346 acre-feet a year (as imported
+  again on 2026-11-13). 6 rows are marked void.
 - Neches and Trinity Valleys' sheet states each permit in gallons and in
   acre-feet, agreeing on all 604, and ends each permit five years after its
   issue: 323 end in 2030, with 47,146 acre-feet a year between them.
@@ -195,6 +197,30 @@ the importer was rewritten:
 - No row reads these stores yet. The sheets stay in the git-ignored
   `records_requests/water/replies/`. `oilfield-water.md` has the change in full
   (*The register importer under a floor of three*).
+
+**Two more registers (2026-11-13).** Central Texas GCD's and Plum Creek CD's
+answers of 11-10 were saved from Gmail with the attachment tool. Central Texas
+GCD's list carries a reported amount on each of its 199 permits, 197 of them
+zero, and the importer would have stated their sum, the other two permits'
+own: a used column is now summed over its amounts above zero, and the floor
+counts those rows alone (`district-permit-register-3`; the three registers
+above were imported again under it).
+
+| District | Received | Rows | With a volume | Permitted, af/yr | What is withheld |
+|---|---|---|---|---|---|
+| Central Texas GCD | 2026-11-10 | 199 permits | 132 | 8,482 | the reported sum; the pending and denied, together |
+| Plum Creek CD | 2026-11-10 | 57 wells | 44 | 17,505 | the aquifer split; the poultry and commercial wells, together |
+
+- Central Texas GCD's 118 approved permits allow 7,960 acre-feet a year; its
+  Ellenburger-San Saba permits, 33, allow 5,765. The District sent its monthly
+  production by well too, 2010 to date, which has no route yet.
+- Plum Creek CD's list is of wells, and its header states no unit: it is read
+  in acre-feet a year, the unit of the District's draft 2025 report, and each
+  sum stated was checked against that report's permit table to hold three
+  permits or more. Its 22 public supply wells hold 14,969 acre-feet a year.
+  Its annual reports for 2011 to 2025 have no route yet.
+- `oilfield-water.md` has both in full (*Two more registers, and a zero adds
+  nothing*).
 
 ## What has to be asked, and how
 

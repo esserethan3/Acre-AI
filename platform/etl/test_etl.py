@@ -16458,10 +16458,12 @@ if os.path.exists(_drq):
           f"{len(_oq)} frac-water questions, one per district whose rules are SILENT on frac water, {_drm['oilfield_questions_sent']} sent "
           f"as the logs record")
     _oq_req = {r["district"]: r["letter"] for r in _drr}
-    check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"] else (q["district"] not in _oq_req) for q in _oq)
+    check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"]
+              else (q["district"] not in _oq_req or bool(q.get("after_permit_register_letter_sent"))) for q in _oq)
           and len({q["letter"] for q in _oq}) == len(_oq)
           and _drm["oilfield_questions_joined"] + _drm["oilfield_questions_separate"] == len(_oq),
-          f"  {_drm['oilfield_questions_joined']} asked inside the district's permit-register letter, {_drm['oilfield_questions_separate']} by a letter of their own, so none is written to twice")
+          f"  {_drm['oilfield_questions_joined']} asked inside the district's permit-register letter, {_drm['oilfield_questions_separate']} by a letter of their own, so none is written to twice "
+          f"but after a permit-register letter that went without the question ({_drm.get('oilfield_questions_after_a_sent_letter', 0)})")
     _oq_bad = []
     for q in _oq:
         with open(os.path.join(_REPO, q["letter"]), encoding="utf-8") as _fh:
@@ -40477,6 +40479,81 @@ for _f314 in ("district_fee_docs.json", "district_permit_registers.json"):
 check(_n314 > 0 and not _bad314,
       f"  every one of the {_n314} page roles the two stores hold is a section's label or the crawler's own word "
       f"({len(_bad314)} not)")
+release_stores()
+# ---------------------------------------------------------------- a frac-water question and a letter that went without it (2026-11-13)
+print("\nthe request queue: a frac-water question goes inside a permit-register letter only if the letter has not gone, or went with it")
+import shutil as _sh313                                                       # noqa: E402
+import tempfile as _tf313                                                     # noqa: E402
+import prepare_district_requests as _pdr313                                   # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh:
+    _qd313 = json.load(_fh)
+_sn313 = _pdr313.sends()
+_in313 = [q for q in _qd313["oilfield_questions"] if q["joined_to_permit_register_letter"] and q["sent"]]
+_rq313 = [q for q in _qd313.get("rules_questions") or [] if q["sent"]]
+check(_in313 and all(_sn313.get(q["letter"]) and not _pdr313.went_without(_sn313[q["letter"]]) for q in _in313)
+      and all(_sn313.get(q["letter"]) and not _pdr313.went_without(_sn313[q["letter"]], " ".join(q["ask"].split())[:60])
+              for q in _rq313)
+      and _qd313["meta"].get("oilfield_questions_after_a_sent_letter") == sum(
+          1 for q in _qd313["oilfield_questions"] if q.get("after_permit_register_letter_sent")),
+      f"  each of the {len(_in313)} frac-water questions and {len(_rq313)} rules question(s) that a sent permit-register "
+      "letter is said to ask is in that letter's text as sent")
+# A made-up SILENT block for a district whose permit-register letter went without the question: the queue is built
+# again with its letters written to a scratch directory, and the send logs read as for that directory.
+_asked313 = {q["district"] for q in _qd313["oilfield_questions"]}
+_gw313 = sorted(r["district"] for r in _qd313["requests"]
+                if r["sent"] and r["district"] not in _asked313 and _pdr313.went_without(_sn313.get(r["letter"])))
+check(bool(_gw313), f"  {len(_gw313)} district(s) whose permit-register letter went without the question and who are "
+      "not asked it, to try the rule on")
+if _gw313:
+    _d313 = _tf313.mkdtemp()
+    _keep313 = (_pdr313.OUT_DIR, _pdr313.frac_silent, _pdr313.sends)
+    _fs313 = _pdr313.frac_silent()
+    _mk313 = {"read_from": "rules made up for this check", "read_on": "2026-11-13",
+              "source_url": "https://example.invalid/rules.pdf", "frac_supply_requires_permit": {"value": "SILENT"}}
+    _dir313 = os.path.join("records_requests", "water", "districts") + os.sep
+    try:
+        _pdr313.OUT_DIR = _d313
+        _pdr313.frac_silent = lambda: dict(_fs313, **{_gw313[0]: ("Made-up rules key", _mk313)})
+        _pdr313.sends = lambda: {(os.path.relpath(os.path.join(_d313, os.path.basename(k)), _pdr313.ROOT)
+                                  if k.startswith(_dir313) else k): v for k, v in _sn313.items()}
+        _b313 = _pdr313.build()
+    finally:
+        _pdr313.OUT_DIR, _pdr313.frac_silent, _pdr313.sends = _keep313
+    _mq313 = next(q for q in _b313["oilfield_questions"] if q["district"] == _gw313[0])
+    _rr313 = next(r for r in _b313["requests"] if r["district"] == _gw313[0])
+    _sent313 = next(r["sent"] for r in _qd313["requests"] if r["district"] == _gw313[0])
+    with open(os.path.join(_pdr313.ROOT, _mq313["letter"]), encoding="utf-8") as _fh:
+        _ml313 = " ".join(_fh.read().split())
+    with open(os.path.join(_pdr313.ROOT, _rr313["letter"]), encoding="utf-8") as _fh:
+        _pl313 = _fh.read()
+    check(not _mq313["joined_to_permit_register_letter"] and _mq313.get("after_permit_register_letter_sent") == _sent313
+          and _mq313["sent"] is False and _mq313["letter"].endswith("_oilfield_water_question.txt") and "NOT SENT" in _ml313
+          and f"letter went on {_sent313}, before its rules were read, and did not carry this question: this is a second "
+              "letter to the District" in _ml313
+          and f"This request is separate from the one sent to the District on {_sent313} for its permit register" in _ml313
+          and f"sent {_sent313} without this question" in _ml313
+          and _pdr313.FRAC_MARK not in " ".join(_pl313.split()) and f"SENT {_sent313}." in _pl313
+          and _b313["meta"]["oilfield_questions_after_a_sent_letter"] == 1,
+          f"  a made-up SILENT block for a district whose letter went on {_sent313} without the question: the question is a "
+          "second letter, NOT SENT, that says so, and the sent letter's draft is not given it")
+    _bn313 = lambda rows: [dict(r, letter=os.path.basename(r.get("letter") or "")) for r in rows]   # noqa: E731
+    _new313 = os.path.basename(_mq313["letter"])
+    _diff313 = []
+    for _f in sorted(os.listdir(_d313)):
+        if _f == _new313:
+            continue
+        _p = os.path.join(_REPO, _dir313, _f)
+        with open(os.path.join(_d313, _f), encoding="utf-8") as _fh:
+            _t = _fh.read()
+        if not os.path.exists(_p) or open(_p, encoding="utf-8").read() != _t:
+            _diff313.append(_f)
+    check(_bn313(_b313["requests"]) == _bn313(_qd313["requests"])
+          and _bn313([q for q in _b313["oilfield_questions"] if q["district"] != _gw313[0]])
+          == _bn313(_qd313["oilfield_questions"])
+          and _bn313(_b313["rules_questions"]) == _bn313(_qd313.get("rules_questions") or []) and not _diff313,
+          f"  and every other request, question and letter, the sent letter's draft among them, comes out as the queue "
+          f"holds it ({len(_diff313)} letter(s) differ)")
+    _sh313.rmtree(_d313, ignore_errors=True)
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

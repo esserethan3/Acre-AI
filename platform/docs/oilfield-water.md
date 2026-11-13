@@ -8336,3 +8336,26 @@ district's rules are now read.
 - **Checked.** The ETL suite holds the block's answers, rules, hash and date, each quote against the held text where the
   text is on the machine, the clause through the GCD layer's short name, and Stanton's line closing on it before its
   source note.
+
+## A frac-water question after a letter that went without it (2026-11-13)
+
+Each district whose rules are SILENT on a well supplying frac water is asked for its records on such a well. A district
+that has a permit-register letter is asked inside it, as item 3, and the rest by a short letter of their own
+(`prepare_district_requests.py`). The builder folded the question into the permit-register letter whether or not that
+letter had gone. 31 permit-register letters went, on 2026-10-31 and 2026-11-04, to districts whose rules have no
+oilfield: block yet. Gateway, Guadalupe County, Kenedy County and San Patricio County are among them, and their rules
+are held and next in line. Had any of the 31 been read as SILENT, the queue would have counted the question as asked on
+the day its letter went, in a letter that never carried it, and the draft of the sent letter would have gained it.
+
+- **The rule.** A question is folded into a permit-register letter only while that letter has not gone, or where its
+  text as sent carries it. A sent letter with no copy as sent on record counts as having gone without it. Otherwise the
+  question gets a short letter of its own, NOT SENT, which says that the District's permit-register letter went on that
+  date without it and that this is a second letter. The letter also tells the District that it is separate from the
+  earlier request and asks for different records. The sent letter's draft is not given the question. The queue marks
+  such a question with `after_permit_register_letter_sent`, and whether a second letter goes is a person's decision.
+- **What the queue held.** Nothing moves today. Each of the 20 frac-water questions counted as asked inside a sent
+  permit-register letter is in that letter's text as sent, as is Duval County's question on its rules.
+- **Checked.** The ETL suite holds every question that a sent letter is said to ask to that letter's text as sent. It
+  then builds the queue again, its letters written to a scratch directory, with a made-up SILENT block for a district
+  whose letter went without the question. The question becomes a second letter, NOT SENT, that says so, and every other
+  request, question and letter, the sent letter's draft among them, comes out as the queue holds it.

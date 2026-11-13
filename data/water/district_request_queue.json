@@ -24,7 +24,8 @@
   "oilfield_questions_sent": 32,
   "oilfield_questions_joined": 20,
   "oilfield_questions_separate": 13,
-  "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, so no district is written to twice; SILENT is not NO, which is why the question is asked",
+  "oilfield_questions_after_a_sent_letter": 0,
+  "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, so no district is written to twice, unless its permit-register letter went before its rules were read and without the question, when the question is a second letter, prepared and not sent; SILENT is not NO, which is why the question is asked",
   "rules_questions": 2,
   "rules_questions_sent": 1,
   "rules_who": "a district whose posted rulebook could not be read as adopted law (no effective date, or not the whole document), or that publishes no rules under its own name (the successor HB 5320 made in Starr County), is asked for them inside its permit-register letter"

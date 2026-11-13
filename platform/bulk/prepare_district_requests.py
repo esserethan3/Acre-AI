@@ -36,6 +36,11 @@ hydraulic fracturing is asked for its existing records on such a well
 (oilfield_questions in the queue). A district that already gets a permit-register
 letter is asked inside that letter, as item 3, so no district is written to twice;
 the rest get a short letter of their own from district_oilfield_question_TEMPLATE.txt.
+A permit-register letter that went before the district's rules were read, and
+whose text as sent does not carry the question, is not given it: the draft of a
+sent letter never gains a question the letter did not ask. The question gets a
+short letter of its own, NOT SENT, which says that the earlier letter went
+without it; whether a second letter goes to the district is a person's decision.
 
 Nothing here sends, accepts a fee or enters an agreement. Requester name and
 address are placeholders in the drafts. No officer's name or address is stored.
@@ -213,6 +218,21 @@ def _frac_ask(o: dict) -> str:
             "provision on such a well was found; if no such record exists, saying so is a complete answer.")
 
 
+FRAC_MARK = "WATER FOR HYDRAULIC FRACTURING"
+
+
+def went_without(s: dict | None, mark: str = FRAC_MARK) -> bool:
+    """True where the send logs record a letter as sent and its text as sent does not carry `mark`. A sent letter whose
+    copy as sent is not on record counts as having gone without it: nothing shows that it asked."""
+    if not s:
+        return False
+    p = os.path.join(ROOT, s["sent_copy"]) if s.get("sent_copy") else None
+    if not p or not os.path.exists(p):
+        return True
+    with open(p, encoding="utf-8") as fh:
+        return mark not in " ".join(fh.read().split())
+
+
 def _item(n: int, text: str) -> str:
     return textwrap.fill(f"{n}. {text}", width=79, initial_indent="  ", subsequent_indent="     ")
 
@@ -297,8 +317,9 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
     return body
 
 
-def oilfield_letter(name: str, key: str, o: dict, rec: dict, d: dict, template: str) -> str:
-    """The short letter for a district whose rules are silent on frac water and who gets no permit-register letter."""
+def oilfield_letter(name: str, key: str, o: dict, rec: dict, d: dict, template: str, after: dict | None = None) -> str:
+    """The short letter for a district whose rules are silent on frac water and who gets no permit-register letter,
+    or whose permit-register letter went without the question (`after`: that letter, its sent date, its copy as sent)."""
     site = rec.get("website") or d.get("website") or "(none on record)"
     contact = (f"the District's website ({site}), its TWDB directory entry ({d.get('twdb_page')}) and TCEQ's GCD contact list\n"
                f"          ({d.get('contact_list') or TCEQ_CONTACTS}) — a person confirms the officer and address from those before sending;\n"
@@ -312,12 +333,27 @@ def oilfield_letter(name: str, key: str, o: dict, rec: dict, d: dict, template: 
             para = para.replace("{FRAC ASK}", FRAC_ASK).replace("{RULES READ}", _rules_read(o))
             paras[i] = textwrap.fill(" ".join(para.split()), width=79)
     body = "\n\n".join(paras)
+    if after:
+        old = ("A district that already has a\npermit-register letter is asked this inside that letter instead, so no\n"
+               "district is written to twice.")
+        assert body.count(old) == 1, "the template's header has moved"
+        new = (f"This District's\npermit-register letter went on {after['sent']}, before its rules were read, and\n"
+               "did not carry this question: this is a second letter to the District.")
+        body = body.replace(old, new, 1)
+        opening = "To the Public Information Officer:\n\n"
+        assert body.count(opening) == 1, "the template's opening has moved"
+        body = body.replace(opening, opening + textwrap.fill(
+            f"This request is separate from the one sent to the District on {after['sent']} for its permit register "
+            "and reported production, and it asks for different records.", width=79) + "\n\n", 1)
     lines = ["", "--- PREPARED FOR THIS DISTRICT (not part of the letter) ---",
              "Status: DRAFT — NOT SENT; a person reviews it and decides whether to send",
              f"Why this district: its rules ({_rules_read(o)}) are SILENT on a well supplying water for hydraulic fracturing "
              f"(the oilfield: block under '{key}' in data/water/district_rules.yaml)",
              f"Rules read from: {o.get('source_url') or '(no address recorded)'}",
              f"Website on record: {site}",
+             (f"Permit-register letter: {after['letter']}, sent {after['sent']} without this question (the text as "
+              f"sent: {after['sent_copy'] or '(no copy recorded)'}), before the District's rules were read for oilfield "
+              "water; this is a second letter to the District, and whether it goes is a person's decision") if after else
              f"Locator finding: {rec.get('finding') or 'none'} — not one the permit-register letter is prepared for, so this is the only letter prepared for the District",
              "Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent",
              "On receipt: the answer is read by hand into the District's oilfield: block with the record it rests on; no officer's name or address is stored",
@@ -378,6 +414,7 @@ def build() -> dict:
     sent = sends()
     os.makedirs(OUT_DIR, exist_ok=True)
     rows = []
+    gone_without: dict = {}     # {district: the send record of a permit-register letter that went without it}
     for name in sorted(loc):
         rec = loc[name]
         if rec["finding"] not in ASK_FINDINGS:
@@ -401,10 +438,15 @@ def build() -> dict:
             held["held"] = (held["held"] + "; " if held["held"] else "") + "the District's own annual reports' production figures (read from the published PDFs)"
         ready = readiness(name, rec)
         d = dirm.get(name) or {}
-        text = letter(name, rec, d, held, ready, template, frac.get(name, (None, None))[1], RULES_ASKS.get(name))
         slug = _slug(name)
         path = os.path.join(OUT_DIR, f"{slug}_permit_register_request.txt")
         s = sent.get(os.path.relpath(path, ROOT))
+        fq = frac.get(name, (None, None))[1]
+        if fq and went_without(s):
+            # The letter went before the district's rules were read: its draft is not given a question it never asked.
+            gone_without[name] = s
+            fq = None
+        text = letter(name, rec, d, held, ready, template, fq, RULES_ASKS.get(name))
         if s:
             text = mark_sent(text, s)
         with open(path, "w", encoding="utf-8") as fh:
@@ -422,12 +464,15 @@ def build() -> dict:
     questions = []
     for name in sorted(frac):
         key, o = frac[name]
-        joined = name in asked
+        joined = name in asked and name not in gone_without
+        gone = gone_without.get(name)
         if joined:
             path = os.path.join(ROOT, asked[name]["letter"])
         else:
             path = os.path.join(OUT_DIR, f"{_slug(name)}_oilfield_water_question.txt")
-            text = oilfield_letter(name, key, o, loc.get(name) or {}, dirm.get(name) or {}, oil_template)
+            after = ({"letter": asked[name]["letter"], "sent": gone["sent"], "sent_copy": gone["sent_copy"]}
+                     if gone else None)
+            text = oilfield_letter(name, key, o, loc.get(name) or {}, dirm.get(name) or {}, oil_template, after)
             if sent.get(os.path.relpath(path, ROOT)):
                 text = mark_sent(text, sent[os.path.relpath(path, ROOT)])
             with open(path, "w", encoding="utf-8") as fh:
@@ -437,6 +482,7 @@ def build() -> dict:
                           "why": "the District's rules, read by hand, are SILENT on a well supplying water for hydraulic fracturing",
                           "rules_read_from": o.get("read_from"), "rules_read_on": o.get("read_on"), "rules_source_url": o.get("source_url"),
                           "letter": os.path.relpath(path, ROOT), "joined_to_permit_register_letter": joined,
+                          **({"after_permit_register_letter_sent": gone["sent"]} if gone else {}),
                           **_sent_fields(s)})
     from collections import Counter
     by = Counter(r["readiness"] for r in rows)
@@ -454,9 +500,13 @@ def build() -> dict:
             "oilfield_questions": len(questions), "oilfield_questions_sent": sum(1 for q in questions if q["sent"]),
             "oilfield_questions_joined": sum(1 for q in questions if q["joined_to_permit_register_letter"]),
             "oilfield_questions_separate": sum(1 for q in questions if not q["joined_to_permit_register_letter"]),
+            "oilfield_questions_after_a_sent_letter":
+                sum(1 for q in questions if q.get("after_permit_register_letter_sent")),
             "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a "
                             "district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, "
-                            "so no district is written to twice; SILENT is not NO, which is why the question is asked"}
+                            "so no district is written to twice, unless its permit-register letter went before its rules "
+                            "were read and without the question, when the question is a second letter, prepared and not "
+                            "sent; SILENT is not NO, which is why the question is asked"}
     meta["rules_questions"] = len(rules_questions)
     meta["rules_questions_sent"] = sum(1 for q in rules_questions if q["sent"])
     meta["rules_who"] = ("a district whose posted rulebook could not be read as adopted law (no effective date, or not the whole "
@@ -471,7 +521,9 @@ def main() -> int:
         json.dump(d, fh, indent=1, ensure_ascii=False)
     m = d["meta"]
     print(f"{m['requests']} requests prepared, {m['sent']} sent by the logs: {m['by_readiness']}; {m['oilfield_questions']} frac-water questions "
-          f"({m['oilfield_questions_joined']} inside a permit-register letter, {m['oilfield_questions_separate']} on their own; "
+          f"({m['oilfield_questions_joined']} inside a permit-register letter, "
+          f"{m['oilfield_questions_separate']} on their own, "
+          f"{m['oilfield_questions_after_a_sent_letter']} of them after a permit-register letter sent without it; "
           f"{m['oilfield_questions_sent']} sent); "
           f"letters under {m['letters']}; wrote {OUT}")
     return 0

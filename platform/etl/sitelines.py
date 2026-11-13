@@ -4467,8 +4467,12 @@ def usable_water_bound_line(r: dict) -> str | None:
     material left in the hole (protection-depths-5); and the same counts and
     nearest against the protection depth the letters give the plugged bores
     that carry one (the WBFRESH table's own, each its latest dated letter's),
-    whatever depth their W-3 gives. Silent where none of the three has a well
-    within 2 mi."""
+    whatever depth their W-3 gives; and the usable-water zones the plugged
+    bores' latest W-3s list (protection-depths-7: up to four, a top and a
+    bottom each), whatever depth they give or none: how many zones a plug lies
+    across the base of, how many none does, the nearest bore with such a zone,
+    and how many of those W-3s give no usable-water depth beside them. Silent
+    where none of the three has a well within 2 mi."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
     plugs = protectiondepths.plugs_clause(lat, lon)

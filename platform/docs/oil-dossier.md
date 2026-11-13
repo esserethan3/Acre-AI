@@ -290,6 +290,14 @@ legal liability." No sentence here says what a record means for a buyer.
   from that for this lease is not in the records read here", and the second gives the guide's words for the field and
   says that what was left is not in the file. Of Martin County's 1,941 leases and gas wells with a bore in the store, 2
   carry the first (O-10-023589: "API 42-317-31227: plugged 2004-03-09") and 268 the second.
+- **Plugs against the usable-water zones (2026-11-13).** From the same store, the zones of usable water each bore's
+  latest W-3 lists, up to four, a top and a bottom each (segment 14's `WB-PLUG-UWQP`), whatever depth of usable water
+  the W-3 gives or none: of the zones that can be read, how many have a plug across their base, the bores with a zone
+  none lies across with their zones and plugs, how many could have one across and how many lie below the bore's own
+  total depth, and apart how many cannot be read. It ends "A W-3 is the operator's report of the plugs set, not a test
+  of them." Of the 1,941 Martin County leases and gas wells that a plugged bore reports on, 54 carry it: at 11 a plug
+  lies across every zone's base read and at 29 a zone has none across, as at O-10-016463: "API 42-317-00039: usable
+  water at 100–5,600 ft, plugs at 5,197, 3,730–3,790, 317–417 and 1 ft".
 - **A Rule 14(b)(2) extension.** The record's status, the dates it was approved, was denied and is scheduled to
   expire, its flags by the guide's names and its options. The sentence gives the guide's account of what the
   record, a flag and an option are. Where the approval date is later than the scheduled expiry date the sentence

@@ -1098,6 +1098,54 @@ def _plugs_flags(wells: list[dict]) -> list[dict]:
     return out
 
 
+def _plugs_zones(wells: list[dict]) -> dict | None:
+    """Of the entity's plugged bores in the protection-depths store, those whose latest W-3 lists usable-water zones (a
+    record's sixth element, protectiondepths.zone_classes): of the zones read, how many a plug lies across the base of,
+    which bores have one that none does (each with its zones and plugs), how many a plug with a depth not given, or
+    given out of order, could lie across, and how many lie below the bore's own total depth; a zone with no bottom, or
+    a bottom above its top, is counted apart. None where no bore's W-3 lists a zone."""
+    pd = protectiondepths
+    got = {a: v for a, v in pd.plug_records([r["api"] for r in wells]).items() if len(v[1]) > 5 and v[1][5]}
+    if not got:
+        return None
+    order = [r["api"] for r in wells if r["api"] in got]
+    cls = {a: pd.zone_classes(got[a][1]) for a in order}
+    n_z = sum(len(z) for z, _u in cls.values())
+    kinds = (("across", (pd.ACROSS,)), ("missed", pd.MISSED), ("maybe", (pd.MAYBE,)), ("deeper", (pd.DEEPER,)))
+    count = {k: sum(1 for a in order for _zone, c in cls[a][0] if c in ks) for k, ks in kinds}
+    unread = sum(u for _z, u in cls.values())
+    missed = [a for a in order if any(c in pd.MISSED for _zone, c in cls[a][0])]
+    n = len(order)
+    parts = [f"a plug lies across the base of {count['across']:,}"] if count["across"] else []
+    if missed:
+        say = lambda a: (f"API {_api(a)}: usable water at {pd._zone_text(got[a][1][5])}, plugs at "      # noqa: E731
+                         f"{pd._plug_text(got[a][1][3])}")
+        parts.append(f"none across the base of {count['missed']:,}, at {_s(len(missed), 'bore', 'bores')} ("
+                     + "; ".join(say(a) for a in missed[:LISTED])
+                     + (f"; and {len(missed) - LISTED:,} more" if len(missed) > LISTED else "") + ")")
+    if count["maybe"]:
+        parts.append(f"at {count['maybe']:,} a plug with a depth not given, or given out of order, could lie across it")
+    if count["deeper"]:
+        parts.append(f"{count['deeper']:,} lie{'s' if count['deeper'] == 1 else ''} below the bore's own total depth")
+    if unread:
+        parts.append(f"{unread:,} more {'is' if unread == 1 else 'are'} not read, a bottom not given or given above "
+                     "its top")
+    no_depth = sum(1 for a in order if not got[a][1][1])
+    one = n == 1
+    them = "it" if n_z + unread == 1 else "them"
+    many = _s(no_depth, "of these W-3s gives", "of these W-3s give")
+    tail = ("" if not no_depth else f" Its W-3 gives no usable-water depth beside {them}." if one
+            else f" {many} no usable-water depth beside the zones.")
+    return _st(f"The latest W-3{'' if one else 's'} of {_s(n, 'of its well bores', 'of its well bores')} in RRC's Full "
+               f"Wellbore file list{'s' if one else ''} {n_z:,} usable-water zone{'' if n_z == 1 else 's'} that can be "
+               "read against the plugs set (segment 14's WB-PLUG-UWQP, a top and a bottom given and the bottom at or "
+               "below the top; RRC's guide gives the bottom as \"THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE\")"
+               + (": " + "; ".join(parts) if parts else "") + "." + tail
+               + " A W-3 is the operator's report of the plugs set, not a test of them.", "calculated",
+               _d(W_STORE, PD_STORE),
+               {a: {"zones": got[a][1][5], "classes": [c for _zone, c in cls[a][0]]} for a in order})
+
+
 def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict:
     own, own_unknown = _own_permits(wells)
     out = own + list(issues.get("statements") or [])
@@ -1121,6 +1169,10 @@ def _permits(key: str, wells: list[dict], issues: dict, ops: list[dict]) -> dict
     if flagged:
         at = (1 if plugged else 0) + (1 if water else 0) + (1 if letters else 0)
         out[at:at] = flagged
+    zoned = _plugs_zones(wells)
+    if zoned:
+        at = (1 if plugged else 0) + (1 if water else 0) + (1 if letters else 0) + len(flagged)
+        out.insert(at, zoned)
     if shut:
         out.insert(0, _st(f"{len(shut)} of its well bores carr{'y' if len(shut) != 1 else 'ies'} a shut-in date in RRC's "
                           "Full Wellbore file (" + ", ".join(f"API {_api(a)}: {m}" for a, m in shut[:4])

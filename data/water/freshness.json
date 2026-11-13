@@ -2839,7 +2839,7 @@
    "basis":"source states",
    "basis_note":"RRC's Data Sets Available for Download page, read 2026-10-30: Full Wellbore, 'Weekly Available by the Following Monday'",
    "builder":"python3 platform/bulk/build_protection_depths.py --fetch",
-   "bytes":19522641,
+   "bytes":19663940,
    "derived":false,
    "failures":{},
    "note":"Built by hand from a Claude Code session: RRC's download server (mft.rrc.texas.gov) answered the cloud session on 2026-11-08, and --fetch downloads the week's dbf900.txt.gz through the public link on the Data Sets page, then reads layer 9 of the RRC GIS viewer for the surface holes (about five minutes). The file of 2026-11-07 was the first read; the link's page lists each file with its date. No refresh workflow runs it, since no GitHub runner has been shown to reach that server.",
@@ -2847,14 +2847,14 @@
    "present":true,
    "published":"2026-11-07",
    "recheck_days":35,
-   "refreshed":"2026-11-12",
+   "refreshed":"2026-11-13",
    "retrieved":"2026-11-08",
    "source":"Railroad Commission of Texas, the Full Wellbore data set (segment 11, WBFRESH: usable-quality water protection; segments 14 and 16, each plugged bore's latest W-3 and its plugs), ASCII or EBCDIC, from RRC's download server",
    "source_cadence":"weekly",
    "status":"FRESH",
    "store":"protection_depths.json.gz",
    "superseded_by":"",
-   "version":"protection-depths-6"
+   "version":"protection-depths-7"
   },
   {
    "age_days":44,

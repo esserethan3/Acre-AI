@@ -8101,3 +8101,55 @@ each with its row in `reply_attachments.csv`.
   new stores to their counts, with every sum over three rows or more and no reported sum in Central Texas GCD's, and
   every register through the importer to its third version.
 - **Not changed.** No row reads a register store yet, and no golden row moves.
+
+## The W-3's usable-water zones (2026-11-13)
+
+The plugs clause reads each plugged bore's plugs against the depth of usable water its W-3 gives and against its
+letters' depth. A W-3 can also list the zones of usable water in the bore, up to four, each with a top and a bottom;
+they were left for later when the W-3's flags went in. 17,627 of the plugged bores whose latest W-3 lists zones give no
+usable-water depth beside them, so the clause said nothing of those bores' plugs. The store now keeps the zones, and the
+clause and the dossier read each zone's base against the plugs.
+
+- **What is read.** Segment 14's `WB-PLUG-UWQP` (137-176): `WB-PLUG-FROM-UWQP` OCCURS 4 TIMES, "THE DEPTH OF THE TOP OF
+  USABLE WATER ZONE", then `WB-PLUG-TO-UWQP` OCCURS 4 TIMES, "THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE", each PIC
+  9(05). 36,042 of the file's 484,723 W-3s list a zone, 41,306 zones in all; 589 slots are not digits and are not read.
+- **What is kept** (`protection-depths-7`). On the latest W-3 the store keeps, where it lists any, its zones as given, a
+  sixth element after the flags (0 where neither holds). 31,930 of the 431,070 placed plugged bores have them, 36,899
+  zones: 27,885 bores list one, 3,188 two, 790 three and 67 four. A top of 0 is kept as 0, the surface, which the file
+  cannot tell from a top not given. Where a W-3 gives both, its deepest zone's bottom is its usable-water depth at 4,852
+  of 13,284 bores, below it at 1,962 and above it at 6,470, so the zones are kept beside the depth, not in its place.
+  Every other column of both tables is as it was, the surface holes those of layer 9's read of 2026-11-12, and the store
+  is 19.7 MB.
+- **How a zone is read.** At its bottom, the base of the zone, by the rule the W-3's depth is read by: a plug across it,
+  one that could be, plugs above and below it, above it or below it, or a bottom below the bore's own total depth. A
+  zone with no bottom (2,120 in the file) or a bottom above its top (3,759) is counted and not read.
+- **Across, or not.** Of the 31,807 zones that can be read, a plug lies across the base of 16,479; none does at 10,974
+  (8,602 with plugs above and below it, 1,901 with all above and 471 with all below); at 673 a plug with a depth not
+  given, or given out of order, could; and 3,681 lie below the bore's own total depth. 5,092 cannot be read. By bore, a
+  plug lies across every zone's base read at 12,462, and 10,756 have a zone none lies across, 8,855 of them among the
+  W-3s that give no usable-water depth.
+- **What the line says.** The zones' part follows the W-3's part and its flags, before the letters' part. At Sandy Land:
+  "the latest W-3s of 14 plugged well bores within 2 mi list 14 usable-water zones (the depth of the top and the bottom
+  of each): a plug lies across the base of 1; none across the base of 12; at 1 a plug with a depth not given, or given
+  out of order, could lie across it; the nearest bore with a zone whose base no plug lies across is API 42-501-00808 at
+  0.2 mi, plugged 1981-03-12, listing usable water at 350–1,950 ft and plugs at 1–214 ft; 13 of these W-3s give no
+  usable-water depth beside the zones". One bore, or one zone, is said as one.
+- **What moved.** Six golden rows gain the part: Orla (2 zones: none across the base of 1, and 1 below the bore),
+  Gardendale (3, each with a plug across), Tilden (7: 4 across, 3 none), Stanton (2, none across either), Sandy Land
+  (14: 1, 12, and 1 that could) and the Midland Basin parcel (1, with a plug across). At Fort Stockton and in the Hill
+  Country no plugged bore within 2 mi lists a zone, and the rows stand. The reader written apart from the builder and
+  the line, now reading each bore's zones from the raw file itself (137-176), agrees at all eight parcels in every count
+  and in the nearest bore; its counts and nearest bores are held in the fixture as checked by hand.
+- **The dossier.** Section 8 says, after the flags, how many zones the entity's plugged bores' W-3s list and where the
+  plugs lie against each base, the bores with a zone none lies across by name (`oil-dossier.md`). Of the 1,941 Martin
+  County leases and gas wells that a plugged bore reports on, 54 carry it: at 11 a plug lies across every zone's base
+  read, at 29 a zone has none across, and at 14 the zones read could have one across, lie below the bore or cannot be
+  read.
+- **What it is not.** A zone is the operator's entry on the W-3 of where usable water lies in the bore, not RRC's
+  determination and not a measurement, and a plug across its base is what the W-3 reports, not cement found sound.
+- **Checked.** The ETL suite gives the builder a made-up file of five plugged bores: two zones, each with a plug across
+  its base; no usable-water depth and a zone none lies across, the plugs above and below its base; a zone whose plugs
+  all lie below it, a zone below the bore and a slot of letters; a zone with no bottom and one with its bottom above its
+  top; and a W-3 with no zone. It holds the records kept and the counts, each zone's class, the summary, the line's
+  words, the dossier's sentence, and on the store as built the plugged table's zones against the store's own counts. The
+  four older plugs blocks hold the store to its seventh version.

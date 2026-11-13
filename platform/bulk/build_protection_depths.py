@@ -76,6 +76,8 @@ THE PLUGGING RECORDS (2026-11-12). Segment 14, WBPLUG, "Well Bore Plugging Data"
     11-18    WB-DATE-WELL-BORE-PLUGGED     "THE DATE REPORTED ON W-3 FORM BY OPERATOR"
     19-23    WB-PLUG-TOTAL-DEPTH           "THE MAXIMUM DEPTH OF THE PLUGGED BORE"
     132-136  WB-PLUG-FRESH-WATER-DEPTH     "THE MAXIMUM DEPTH OF USABLE WATER IN THE BORE"
+    137-156  WB-PLUG-FROM-UWQP OCCURS 4 TIMES   "THE DEPTH OF THE TOP OF USABLE WATER ZONE"
+    157-176  WB-PLUG-TO-UWQP OCCURS 4 TIMES     "THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE"
     177      WB-PLUG-MATERIAL-LEFT         "OPERATOR INDICATES WHETHER OR NOT ANY NON-DRILLABLE MATERIAL WAS LEFT IN
                                            HOLE. FORMAT IS 'Y' = YES 'N' = NO"
     220-226  WB-STATE-FUNDED-PLUG-NUMBER   "THIS 7 DIGIT NUMBER IS ASSIGNED TO EACH LEASE THAT IS PLUGGED WITH STATE
@@ -93,9 +95,20 @@ date it reached RRC, else the file's order) reports plugs: that date, the usable
 where the record gives them, and each plug's top (the measured top where given, else the calculated one) and bottom as
 reported, a depth of 0 kept as none, placed as the intervals are. Since protection-depths-5 (2026-11-12) a fifth
 element, where either holds, keeps two of the W-3's flags: 1 where it gives a state-funded plugging number, 2 where it
-marks non-drillable material left in the hole ('Y').
+marks non-drillable material left in the hole ('Y'). Since protection-depths-7 (2026-11-13) a sixth, where the W-3
+lists any, keeps its usable-water zones (THE USABLE-WATER ZONES, below), the flags then 0 where neither holds.
 Nothing else of either segment is read: not the cementing company, the plugged well's lease or gas well number, the
 mud, the log, a plug's sacks or material, the remarks (segment 15) or any other plugging segment.
+
+THE USABLE-WATER ZONES (protection-depths-7, 2026-11-13). A W-3 can list up to four zones of usable water in the bore,
+each a top and a bottom, at 137-176 above. In the file of 2026-11-07, 36,042 of its 484,723 W-3s list one or more,
+41,306 zones in all, and 589 slots are not digits and are not read. Of the plugged bores the store keeps, 31,930 have a
+latest W-3 that lists zones (36,899: 27,885 bores list one, 3,188 two, 790 three, 67 four), and 17,627 of those W-3s
+give no usable-water depth beside them: there the zones are all the W-3 says of usable water. A top of 0 is kept as 0,
+the surface, which the file cannot tell from a top not given; a bottom of 0 is kept as none (2,120 zones in the file),
+and a bottom above its top (3,759) as given. Where a W-3 gives both, its deepest zone's bottom is its usable-water
+depth at 4,852 of 13,284 bores, below it at 1,962 and above it at 6,470: the zones are kept beside the depth, not in
+its place.
 
 WHAT IT IS NOT. An interval is where usable-quality water must be protected at that well, as the letter of that date
 found it: not today's determination (RRC's Permian Basin Disposal Well Review says a determination can deepen after a
@@ -122,10 +135,11 @@ OUT = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_wellbore")
 CASING = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 WELLBORES = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-VERSION = "protection-depths-6"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
+VERSION = "protection-depths-7"         # 3: the latest W-3 plugging record's plugs and usable-water depth (plugged)
                                         # 4: kept only for a bore gone by its own records (build_oil_production.gone_from)
                                         # 5: two of the W-3's flags, a record's fifth element where either holds
                                         # 6: a bore with no surface hole at the file's own position (segment 13) first
+                                        # 7: the W-3's usable-water zones, a record's sixth element where it lists any
 SCALE = 10 ** 8          # degrees × 10^8: the casing and wellbore stores' own precision (round 9, step 80)
 REC = 247
 ROOT_ID, FRESH_ID = "01", "11"
@@ -137,6 +151,7 @@ TEXAS = (25.5, 36.8, -106.9, -93.3)       # a position outside this box is a map
 # 5 mi of it: a bore's own position farther than this from its bottom spot is not taken for its surface hole.
 OWN_REACH_MI = 5.0
 STATE_FUNDED, MATERIAL_LEFT = 1, 2        # the W-3's flags kept (a record's fifth element, where either holds)
+ZONE_SLOTS = 4                            # WB-PLUG-FROM-UWQP OCCURS 4 TIMES (137-156), then WB-PLUG-TO-UWQP (157-176)
 MANUAL = {"name": "Oil and Gas Well Bore System Magnetic Tape User's Guide (wba091)", "updated": "2019-05-20",
           "url": "https://www.rrc.texas.gov/media/cx2i4xrm/wba091_well-bore-database.pdf",
           "sha256": "71891d48dede8a82c9ac73d2c35710de28ec18737598bd7e0cce9fd4fa027e24"}
@@ -260,13 +275,40 @@ def _flags(rec: str) -> int:
     return (STATE_FUNDED if sf.isdigit() and int(sf) else 0) | (MATERIAL_LEFT if rec[176:177] == "Y" else 0)
 
 
+def _zones(rec: str, counts: Counter) -> list:
+    """A W-3's usable-water zones, WB-PLUG-UWQP (137-176), as [[top ft, bottom ft or None], ...] in the file's order:
+    WB-PLUG-FROM-UWQP OCCURS 4 TIMES PIC 9(05), "THE DEPTH OF THE TOP OF USABLE WATER ZONE", at 137-156, then
+    WB-PLUG-TO-UWQP OCCURS 4 TIMES PIC 9(05), "THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE", at 157-176. A slot
+    whose two depths are both 0 or blank lists no zone. A top of 0 is kept as 0, the surface, which the file cannot
+    tell from a top not given; a bottom of 0 is kept as None. A slot that is not digits is counted and not read."""
+    out = []
+    for i in range(ZONE_SLOTS):
+        a, z = rec[136 + 5 * i:141 + 5 * i].strip(), rec[156 + 5 * i:161 + 5 * i].strip()
+        if (a and not a.isdigit()) or (z and not z.isdigit()):
+            counts["w3_zone_slots_not_digits"] += 1
+            continue
+        top, bottom = int(a or 0), int(z or 0)
+        if not (top or bottom):
+            continue
+        if not bottom:
+            counts["w3_zones_without_a_bottom"] += 1
+        elif top > bottom:
+            counts["w3_zones_with_the_top_below_the_bottom"] += 1
+        out.append([top, bottom or None])
+    if out:
+        counts["w3s_listing_a_zone"] += 1
+        counts["w3_zones"] += len(out)
+    return out
+
+
 def read(path: str, latest: str | None = None, plugged: dict | None = None,
          own: dict | None = None) -> tuple[dict, Counter]:
     """({api8: [[top, bottom, letter date or None, field rule 0/1], ...]}, counts) from the Full Wellbore file; a record
     repeating another of the same well is kept once, and letter dates after `latest` (default today) are not read.
     Where `plugged` is given, the same pass fills it with each well bore's latest plugging record that reports plugs:
     {api8: [date plugged (else the date the W-3 reached RRC), usable-water depth or None, the bore's total depth or None,
-    [[top, bottom], ...], and the W-3's flags (_flags) where either holds]}. Where `own` is given, it fills that with
+    [[top, bottom], ...], the W-3's flags (_flags) where either holds or it lists a zone, and its usable-water zones
+    (_zones) where it lists any]}. Where `own` is given, it fills that with
     each well bore's own position, segment 13's WGS84 latitude and longitude (the sign over-punched, read as the wells
     store reads it), where both are given and lie in Texas's box: {api8: (lat, lon)}."""
     latest = latest or _dt.date.today().isoformat()
@@ -313,7 +355,8 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None,
                 prec = None
                 continue
             when = _pdate(rec[10:18], latest, counts) or _pdate(rec[2:10], latest, counts)
-            prec = [when, _ft(rec[131:136]), _ft(rec[18:23]), [], len(recs.setdefault(cur, [])), _flags(rec)]
+            prec = [when, _ft(rec[131:136]), _ft(rec[18:23]), [], len(recs.setdefault(cur, [])), _flags(rec),
+                    _zones(rec, counts)]
             recs[cur].append(prec)
         elif plugged is not None and rid == PLUGREC_ID:
             counts["plug_records"] += 1
@@ -347,7 +390,7 @@ def read(path: str, latest: str | None = None, plugged: dict | None = None,
         for api, rs in recs.items():
             last = max(rs, key=lambda r: (r[0] or "", r[4]))
             if last[3]:
-                plugged[api] = last[:4] + ([last[5]] if last[5] else [])
+                plugged[api] = last[:4] + ([last[5], last[6]] if last[6] else [last[5]] if last[5] else [])
             else:
                 counts["latest_plugging_record_with_no_plugs"] += 1
         counts["well_bores_whose_latest_plugging_record_reports_plugs"] = len(plugged)
@@ -607,7 +650,11 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                    "plugged_with_a_usable_water_depth": sum(1 for r in pcols["record"] if r[1]),
                    "plugs": sum(len(r[3]) for r in pcols["record"]),
                    "plugged_state_funded": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & STATE_FUNDED),
-                   "plugged_material_left": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & MATERIAL_LEFT)},
+                   "plugged_material_left": sum(1 for r in pcols["record"] if len(r) > 4 and r[4] & MATERIAL_LEFT),
+                   "plugged_with_usable_water_zones": sum(1 for r in pcols["record"] if len(r) > 5),
+                   "plugged_usable_water_zones": sum(len(r[5]) for r in pcols["record"] if len(r) > 5),
+                   "plugged_with_zones_and_no_usable_water_depth": sum(1 for r in pcols["record"]
+                                                                       if len(r) > 5 and not r[1])},
         "surface_holes": layer,
         "letter_dates": [dates[0], dates[-1]] if dates else None,
         "letter_dates_read": {"from": EARLIEST_LETTER, "to": got, "why": "no letter for a Railroad Commission well file "
@@ -632,7 +679,11 @@ def build(path: str, downloaded: str | None = None, surface_holes: tuple[dict, d
                            "holds, flags: the sum of 1 where a state-funded plugging number is given "
                            "(WB-STATE-FUNDED-PLUG-NUMBER, 'THIS 7 DIGIT NUMBER IS ASSIGNED TO EACH LEASE THAT IS PLUGGED "
                            "WITH STATE FUNDS', the number not kept) and 2 where non-drillable material was left in the "
-                           "hole (WB-PLUG-MATERIAL-LEFT 'Y')]"),
+                           "hole (WB-PLUG-MATERIAL-LEFT 'Y'), 0 where neither holds but zones follow; and, where "
+                           "the W-3 lists any, its usable-water zones [[top ft, bottom ft or null], ...] in the file's "
+                           "order (WB-PLUG-FROM-UWQP and WB-PLUG-TO-UWQP, four slots, 'THE DEPTH OF THE TOP OF USABLE "
+                           "WATER ZONE' and 'THE DEPTH OF THE BOTTOM OF USABLE WATER ZONE'; a top of 0 kept as 0, the "
+                           "surface)]"),
         "not_read": ("every segment but the root, WBFRESH, segments 14 and 16 for the fields named and segment 13 for "
                      "its WGS84 latitude and longitude alone: no operator, lease or well name, no lease or gas well "
                      "number, no cementing company, no remarks, no abstract, survey name, block or section; the "

@@ -80,6 +80,12 @@ def _owner_text(s: str) -> str:
 # before the sections that read the most, dropping the names whose last use is behind it and the readers' caches; a
 # later check reads its store again, and what any check sees is unchanged.
 import gc as _gc_rel                                                   # noqa: E402
+# The collector, at its default thresholds, sets off a full collection again and again while a big store is parsed:
+# json builds millions of lists and dicts, none of them in a reference cycle, and each full collection walks every object
+# the suite holds. Profiled on 2026-11-13, parsing took about half the suite's time. With these thresholds the suite ran
+# in 14.6 minutes in place of 19.5, every check the same and its peak 5.25 GB in place of 5.45; release_stores() still
+# collects in full where it drops the stores.
+_gc_rel.set_threshold(100_000, 50, 100)
 _REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")) + os.sep
 
 
@@ -39864,6 +39870,60 @@ check(_m296.get("version") == "protection-depths-6" and _tw296 == _ks296.get("pl
       f"{_ks296.get('placed_at_a_bottom_spot', 0):,} at a bottom spot; of {_ks296.get('plugged_placed', 0):,} plugged bores, "
       f"{_ks296.get('plugged_placed_at_its_own_position', 0):,} at their own position; "
       f"{_ks296.get('own_positions_beyond_reach_of_the_bottom_spot', 0):,} kept at a bottom spot more than 5 mi from it")
+release_stores()
+# ---------------------------------------------------------------- stores read in less time (2026-11-13)
+print("\nreading in less time: the protection-depths store a table at a time, and the funnel's place lists once")
+import gzip as _gz298                                                      # noqa: E402
+import criteria as _cr298                                                  # noqa: E402
+
+
+def _tables298(path):
+    """The reader's metadata (read first, from the file's head), tables and records for the store at path."""
+    p0 = _pdr.PATH
+    _pdr.PATH = path
+    _pdr.reload()
+    try:
+        mt = _pdr.meta()
+        head_only = _pdr._meta.cache_info().currsize == 1 and _pdr._load.cache_info().currsize == 0
+        m, w = _pdr._load()
+        pc, recs = _pdr._plugged()
+        return (mt, m, {k: v.tolist() for k, v in w.items()}, {k: v.tolist() for k, v in pc.items()}, recs), head_only
+    finally:
+        _pdr.PATH = p0
+        _pdr.reload()
+
+
+# #296's made-up store, written once with json.dump's own spacing and once as the builder writes (no spaces).
+_o2_298 = os.path.join(_d296, "protection_depths_compact.json.gz")
+with _pdgz.open(_o2_298, "wt", encoding="utf-8") as fh:
+    json.dump(_b296, fh, separators=(",", ":"))
+(_a298, _ha298), (_c298, _hc298) = _tables298(_o296), _tables298(_o2_298)
+with _gz298.open(_o296, "rt", encoding="utf-8") as fh:
+    _ta298 = fh.read()
+with _gz298.open(_o2_298, "rt", encoding="utf-8") as fh:
+    _tc298 = fh.read()
+check(_a298 == _c298 and _c298[3]["api"] == [99900057] and _c298[0] == _c298[1] == _b296["meta"] and _ha298 and _hc298
+      and _tc298.count(_pdr._TAIL) == 1 and _pdr._TAIL not in _ta298,
+      "a store laid out as the builder writes it is read a table at a time and one written with spaces is parsed whole, "
+      "and the two give the same tables, records and metadata; the metadata is read from the file's head with no table built")
+# The committed store: each part as the whole file parsed gives it.
+with _gz298.open(_pdr.PATH, "rt", encoding="utf-8") as fh:
+    _t298 = fh.read()
+_whole298 = json.loads(_t298)
+_wp298 = _whole298.pop("plugged")
+_ok298 = _t298.count(_pdr._TAIL) == 1 and _pdr._without_plugged(_t298) == _whole298
+_m298, _p298 = _pdr._plugged_part(_t298)
+_ok298 = _ok298 and _p298 == _wp298 and _m298 == _whole298["meta"] == _pdr.meta()
+del _t298, _whole298, _wp298, _m298, _p298
+check(_ok298, "  the committed store read a table at a time gives each part as the whole file parsed does: the WBFRESH table "
+      "and the metadata from the text before the plugged table's key, the plugged table from its own value, and the "
+      "metadata from the head")
+_ci298 = _cr298._cities()
+check(_ci298 is _cr298._cities() and _cr298._county_names() is _cr298._county_names()
+      and isinstance(_cr298._county_names(), tuple) and len(_cr298._county_names()) == 254 and "austin" in _ci298
+      and _cr298.parse("40 acres within 30 miles of Austin").get("circle") is not None,
+      f"  the funnel's sentence parser reads its {len(_ci298):,} places and the 254 counties once a process, not once a "
+      f"sentence, and still reads a place in a sentence")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

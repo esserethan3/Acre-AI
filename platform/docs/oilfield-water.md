@@ -4262,6 +4262,16 @@ record cites by hash is on `main`.
   21:48 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3410 (id
   43313796879), from 21:48 to 22:17 UTC: every suite and the type check passed, its ETL suite from 21:49 to 22:06 UTC.
   The job took 29.2 minutes of the workflow's 30 ("Still to do").
+- *2026-11-12, #134:* each bore with no surface hole placed at its own position in the Full Wellbore file, before its
+  bottom spot, and #133's CI record: `1bbafc8f` and `1b3f2ff4`. `checks.sh` passed in full on `1b3f2ff4`, 41 minutes;
+  its runner-parity stage found that the changes reach only the refresh's derived step, which every source runs alike,
+  and ran earthquakes, the source it runs to exercise that step, against its live server: it passed in 177 seconds.
+  Its smoke job, tests run 3411 (id 43331942006), passed every step from 23:48 to 23:54 UTC. #134 merged with a merge
+  commit, `8bf03426`, at 23:54 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3412 (id 43332782584), from 23:54 to 00:25 UTC on 2026-11-13: every suite passed, its ETL suite from 23:57
+  to 00:14 UTC after a checkout of 2 minutes 13 seconds, and the type check, the job's last step, was cancelled at
+  00:25 when the job reached the workflow's limit of 30 minutes, as on #132's merge. The same tree's type check had
+  passed in the smoke job and in `checks.sh` ("Still to do").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7932,12 +7942,12 @@ builder reads gives each bore's own position too, and the wells store already pl
   own position in the file, else at its bottom spot (`surface_point` 1, 2 or 0). Where its own position lies more than
   5 mi from a bottom spot on file, farther than all but 5 of layer 9's 138,577 surface holes lie from theirs, one of the
   two is wrong and the file does not say which: the bore stays at its bottom spot (11 bores, 5.4 to 106 mi apart).
-- **What moved.** 105 bores are placed for the first time: 13 of the WBFRESH wells (776 still have no position) and 94
-  of the plugged bores (9,140 still have none). 604,620 bores move from a bottom spot to their own position, 601,601 of
-  them within 5 ft (the median 0.014 ft: the file gives seven decimals, the bottom spots eight). 160 move more than
-  0.05 mi, 69 of them horizontal by the wells store's rule, and the 18 that move more than a mile are all horizontal,
-  the farthest 2.88 mi: a horizontal's pad in place of its lateral's end. Every bore at a surface hole stands where it
-  was, every interval and plugging record is as it was, and the store is 19.5 MB.
+- **What moved.** 105 bores are placed for the first time, 2 of them in both tables: 13 of the WBFRESH wells (776 still
+  have no position) and 94 of the plugged bores (9,140 still have none). 604,620 bores move from a bottom spot to their
+  own position, 601,601 of them within 5 ft (the median 0.014 ft: the file gives seven decimals, the bottom spots
+  eight). 160 move more than 0.05 mi, 69 of them horizontal by the wells store's rule, and the 18 that move more than a
+  mile are all horizontal, the farthest 2.88 mi: a horizontal's pad in place of its lateral's end. Every bore at a
+  surface hole stands where it was, every interval and plugging record is as it was, and the store is 19.5 MB.
 - **The golden rows.** None of the eight parcels' `usable_water_bound` rows moves; the hash of the store they read does.
 - **Checked.** A reader written apart from the builder and `oil_sources` decoded segment 13 from the raw file with its
   own reading of the over-punched sign: each of the 323,814 wells and 413,730 plugged bores at their own position sits
@@ -7949,3 +7959,35 @@ builder reads gives each bore's own position too, and the wells store already pl
   store as built, the three placements' counts.
 - **What it is not.** A position on file is RRC's mapping of the well, not a survey of it, and where two of RRC's records
   place a bore apart, neither says which is right.
+
+## The ETL suite in less time (2026-11-13)
+
+Main's full test job ran 27.6 to 30 minutes against the workflow's 30-minute limit, and on two of the last three merges
+(runs 3408 and 3412) the type check, its last step, was cancelled. The ETL suite is 17 of those minutes. A profile of
+the suite (cProfile, 2026-11-13) put about half of its time in parsing JSON, and most of that in the collector rather
+than the parser.
+
+- **The collector.** At its default thresholds Python's collector sets off full collections again and again while a big
+  store is parsed: json builds millions of lists and dicts, none of them in a reference cycle, and each full collection
+  walks every object the suite holds. In a fresh process the protection-depths store parses in 2.86 s with the
+  collector at its defaults and in 0.89 s with it off; inside the suite, whose heap is large, the difference is far
+  greater. The suite now raises the thresholds to (100,000, 50, 100) at its head. With that alone it ran in 14.6 minutes
+  in place of 19.5 here, each of its 8,646 checks the same, and its peak fell from 5.45 GB to 5.25 GB. `release_stores()`
+  still collects in full where it drops the stores, and nothing outside the suite's own process changes.
+- **The protection-depths store, a table at a time.** The reader parsed the whole 71 MB of the store's text for each of
+  its two tables, and the plugged table asks for the other as well, so each use parsed it twice; and `meta()`, which the
+  dossier asks 4,553 times in the suite for the store's date, built the whole well table the first time after each
+  release. The builder writes the store with its metadata first and its plugged table last, so `_load()` now parses the
+  text before the plugged table's key, `_plugged()` that table's own value, and `meta()` the head of the file; a store
+  laid out any other way is parsed whole. On the committed store every column, record and the metadata are as before.
+- **The funnel's place lists.** `criteria.parse()` read the 16 MB city layer and the county list on every sentence. Each
+  is now read once a process and shared read-only, so a sentence after the first is parsed in a millisecond in place of
+  about a second, in the portal as in the suite.
+- **Checked.** The ETL suite reads #296's made-up store laid out as the builder writes it and as json.dump spaces it, and
+  holds the two to the same tables, records and metadata, the metadata read from the head with no table built; it holds
+  each part of the committed store, read a table at a time, to the whole file parsed; and it holds the funnel's place
+  lists to one read a process, a sentence's place still read. In the land the full ETL suite gave 8,649 passing lines
+  in 14.9 minutes, against 24.5 at #296's land, and the presentation, engine and dsl-2 suites, which read `criteria.py`
+  too, passed.
+- **For Ethan.** The proposal in "Still to do" stands: with the suite this much faster the full job should fit under 30
+  minutes, with less room than 45 would give it.

@@ -16498,15 +16498,15 @@ if os.path.exists(_agp):
           f"all {_agm['districts']} authorities in the directory were searched, each with its read date")
     _agl = [(r["district"], it, L) for r in _agr for it in r["items"] for L in it["layers"]]
     check(all(L["class"] in ("WATER_LEVELS", "PRODUCTION", "PERMITS", "WELLS_ONLY", "OTHER", "CSV_ITEM", "UNREADABLE") for _, _, L in _agl)
-          and all(it.get("owner") and it.get("id") and it.get("type") for _, it, _ in _agl)
+          and all(it.get("owner_kind") and "owner" not in it and it.get("id") and it.get("type") for _, it, _ in _agl)
           and set(_agm["layer_classes"]) == {L["class"] for _, _, L in _agl} and all(v <= _agm["districts"] for v in _agm["layer_classes"].values())
           and "reading of field names" in _agm["what_a_class_is"],
-          f"{len(_agl)} layers classified from their field names, each with the item's owner and type; the class tally counts districts; the store says a class is a reading of names, not a finding")
-    check(all(any(w in (it["title"] + " " + " ".join(it.get("tags") or []) + " " + (it.get("owner") or "")).lower()
+          f"{len(_agl)} layers classified from their field names, each with whose account the item sits in (never its user name) and its type; the class tally counts districts; the store says a class is a reading of names, not a finding")
+    check(all(it.get("owner_names_the_district") or any(w in (it["title"] + " " + " ".join(it.get("tags") or [])).lower()
                   for w in [w.lower() for w in _re.sub(r"[^A-Za-z ]", " ", d).split() if len(w) > 3 and w.lower() not in ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river")] or [""])
               for d, it, _ in _agl),
-          "  every kept item names its district in its title, tags or owner (a search for a short name also finds strangers, and they are dropped)")
-    _agw = [(d, it["title"], it["owner"]) for d, it, L in _agl if L["class"] == "WATER_LEVELS"]
+          "  every kept item names its district in its title or tags, or sits in an account whose name carries it (a search for a short name also finds strangers, and they are dropped)")
+    _agw = [(d, it["title"], it["owner_kind"]) for d, it, L in _agl if L["class"] == "WATER_LEVELS"]
     check(_agm["districts_with_a_kept_item"] >= 8 and len(_agw) >= 1 and "without login" in _agm["access"],
           f"  {_agm['districts_with_a_kept_item']} districts publish something under their own name; {len(_agw)} layer(s) read as water levels — leads, read without login, no rows pulled")
 
@@ -40414,6 +40414,32 @@ _st310 = _slg310.LINES["oilfield_supply_wells"]({"location.lat": 32.13, "locatio
 check("; Permian Basin Underground Water Conservation District's own rules on oilfield water (" in _st310
       and _st310.index("own rules on oilfield water") < _st310.index("(TWDB Submitted Drillers' Reports"),
       "  at Stanton the oilfield supply wells line now closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- the catalogue probe keeps no user name (2026-11-13)
+print("\nthe ArcGIS Online probe: whose account an item sits in, never the account's user name")
+import probe_district_agol as _pda315                                         # noqa: E402
+_of315 = _pda315.owner_fields
+check(_of315("someone.else@firm.com_FIRM", ["panhandle"], "panhandle")
+      == {"owner_names_the_district": False, "owner_organisation": "firm.com", "owner_kind": "an account at firm.com"}
+      and _of315("PanhandleGCD_maps", ["panhandle"], "panhandle")
+      == {"owner_names_the_district": True, "owner_organisation": None,
+          "owner_kind": "an account whose name carries the district's"}
+      and _of315("jdoe42", ["panhandle"], "panhandle")["owner_kind"] == "another account"
+      and _of315(None, [], "")["owner_kind"] == "another account",
+      "  a user name that is an e-mail address leaves only its domain, one that carries the district's words says so, "
+      "and any other says another account, the name itself never kept")
+_agp315 = os.path.join(_REPO, "data", "water", "district_agol_probe.json")
+if os.path.exists(_agp315):
+    with open(_agp315, encoding="utf-8") as _fh:
+        _txt315 = _fh.read()
+    _d315 = json.loads(_txt315)
+    _it315 = [it for r in _d315["districts"] for it in r["items"]]
+    check(_it315 and all("owner" not in it and it.get("owner_kind") for it in _it315)
+          and not _re.search(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", _txt315)
+          and "user name is not stored" in _d315["meta"].get("no_user_names", ""),
+          f"  none of the store's {len(_it315)} items keeps a user name, each says whose account it sits in, and no e-mail "
+          "address is left anywhere in the store")
+    del _txt315, _d315, _it315
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

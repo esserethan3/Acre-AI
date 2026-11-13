@@ -456,17 +456,30 @@ items naming each of the 101 authorities (its distinctive words, or its
 whole short name where it has none), keeps the public feature services and
 CSV items whose own extent touches Texas, reads every layer's fields, and
 classifies each layer BY ITS FIELD NAMES — WATER_LEVELS, PRODUCTION,
-PERMITS, WELLS_ONLY, OTHER — with the item's owner beside it, so a third
-party's republication or a consultant's unrelated project is visible as such.
-A class is a reading of names: it says a layer may carry the record.
-→ `data/water/district_agol_probe.json`.
+PERMITS, WELLS_ONLY, OTHER — with whose account the item sits in beside it,
+so a third party's republication or a consultant's unrelated project is
+visible as such. A class is a reading of names: it says a layer may carry the
+record. → `data/water/district_agol_probe.json`.
+
+**No user names (2026-11-13).** The store kept each item's ArcGIS user name
+until 2026-11-13. Several were individuals' e-mail addresses (a student's at
+a college, two consultants', a town employee's), and others look built from
+people's names. A user name is no longer kept. Each item now says whether the
+name carried the district's own words (`owner_names_the_district`), the
+organisation of a user name that was an e-mail address (`owner_organisation`,
+its domain) and, in words, whose account it is (`owner_kind`): one whose name
+carries the district's, an account at a named organisation, or another. The
+held store was rewritten in place by the probe's own `owner_fields()`, with no
+new search, so its items, layers, classes and probe date are those of
+2026-09-22. The ETL suite holds that no item keeps a user name and that no
+e-mail address is left anywhere in the store.
 
 | result | count |
 |---|---:|
 | authorities searched | 101 |
 | authorities with a kept item | 15 |
 | layers classified | 309, in 15 districts |
-| districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its owner as the noise it is) |
+| districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its account's organisation as the noise it is) |
 | districts with a layer read as production or permits | Edwards Aquifer Authority (a one-feature "WeelsDB" with entity names, not read), Kinney County GCD (111 static wells and rain gauges with a "Permitted" flag and owner names — imported as a monitoring inventory, owners dropped; below), Prairielands GCD (105 well points from a consultant, a register with names — imported as a consultant's subset, names dropped; below) |
 
 **What it yielded.** Panhandle GCD's observation-well network (above) — the

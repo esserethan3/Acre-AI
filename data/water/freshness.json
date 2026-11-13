@@ -91,7 +91,7 @@
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/probe_district_agol.py",
-   "bytes":261156,
+   "bytes":265635,
    "derived":false,
    "failures":{},
    "note":"A probe, not a dataset: a class is a reading of field names on a public layer and says a layer MAY carry a record. Re-run when a district is asked or answers, or before the next acquisition batch.",

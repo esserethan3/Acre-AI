@@ -8234,3 +8234,42 @@ gives one, with that report's test, and the row and the dossier say them.
   records kept and the counts, the summary, the line's words, the dossier's sentence, the same store written with spaces
   and one with no H-15 table, and on the store as built the table against the store's own counts. The older blocks hold
   the store to its eighth version, and the block that reads the store a table at a time reads the third table too.
+
+## Inactive well bores near a parcel, by their H-15 status (2026-11-13)
+
+The oil wells row counts the well bores within 2 mi: how many, how many horizontal, producing and plugged. The wells
+store also keeps each bore's H-15 reports (segment 23: how many, and of the most current its status, the date that
+status was assigned, its test and the month the next is due), which the dossier reads for an entity's own bores. The row
+now says them for the bores near a parcel.
+
+- **What it says.** After the counts: of the bores within 2 mi not marked plugged, how many carry H-15 reports, whose
+  status RRC's guide gives as that of "the 25+ year old inactive wellbore relative to H-15 test requirements"; the
+  status each one's most current report gives, most often first, in the guide's words (`WB-H15-STATUS`: A "H15 filed was
+  APPROVED", C "Wellbore status has changed and bore is now COMPLIANT", D "H15 is DELINQUENT", N "H15 was filed but not
+  APPROVED", P "H15 APPROVAL is PENDING", W "A W3A plugging extension was filed for the wellbore", U "UIC H5 Violation",
+  E "H15 no test proj ext", X "Denied W1X application due to invalid H5 Test."), a report with no status counted apart;
+  and the nearest whose most current report is delinquent, with the date that status was assigned (`WB-H15-STATUS-DATE`,
+  "Date the current status of the H-15 was assigned."). A plugged bore is left out by the same mark the row's plugged
+  count reads.
+- **Across Texas.** Of the 1,013,858 placed bores in the wells store, 103,054 not plugged carry H-15 reports. The most
+  current says "Wellbore status has changed and bore is now COMPLIANT" at 39,744, "H15 filed was APPROVED" at 34,982,
+  "H15 is DELINQUENT" at 13,002, "H15 was filed but not APPROVED" at 1,323, "UIC H5 Violation" at 1,111, "H15 APPROVAL
+  is PENDING" at 76, "H15 no test proj ext" at 35 and "A W3A plugging extension was filed for the wellbore" at 26;
+  12,755 give no status. Another 116,298 plugged bores carry them, 110,578 of those compliant. In Martin County 298
+  bores not plugged carry them, 10 of them delinquent.
+- **What moved.** Five golden rows gain the part: Orla (16 bores: 10 compliant, 5 approved, 1 with no status),
+  Gardendale (2, both compliant), Stanton (7: 4 approved, 3 compliant), Sandy Land (140: 97 compliant, 28 approved, 1
+  not approved, 1 UIC violation, 13 with no status) and the Midland Basin parcel (2: 1 approved, 1 with no status). None
+  of the eight has a delinquent bore within 2 mi. At Fort Stockton, Tilden and in the Hill Country no bore within 2 mi
+  that is not plugged carries an H-15. A reader written apart from the line and the wells store's parser, re-reading
+  each bore's plug mark and H-15 status from the raw file itself, agrees at all eight parcels; its counts are held in
+  the fixture as checked by hand (18 facts).
+- **One place for the words.** The guide's words for the statuses moved from the oil dossier to the oil wells reader,
+  which the dossier imports; the dossier says them as before.
+- **What it is not.** A status is RRC's record of where a bore stands against the H-15 test requirement, as the file
+  gives it: not a test of the bore, a finding that it leaks, or a plugging order. Nearness is not a finding about the
+  parcel's groundwater.
+- **Checked.** The ETL suite gives the reader eight made-up bores (a plugged one left out, two approved, two delinquent,
+  one with no status, one with no H-15 and one UIC violation) and holds the line's words, its order and the nearest
+  delinquent; one bore said as one; silence where every bore is plugged or carries none; the dossier's words the same
+  object; and at Orla, on the store as built, the part after the counts from the bores the ring holds.

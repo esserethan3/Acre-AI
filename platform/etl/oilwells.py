@@ -12,9 +12,10 @@ said on the `oil_wells` site line.
             ring can reach are read
 
 The line reports the well bores within 2 mi of the centroid: how many, how many horizontal, producing in the last
-twelve months reported, and plugged; the formations their filings top most often, at the median depth; the parent and
-child classes of the horizontals; then the nearest well bore and the nearest horizontal (with the formation it landed
-in, oildesign.landing_of), each with its API number,
+twelve months reported, and plugged; of those not plugged, how many carry RRC's H-15 reports and the status each one's
+most current report gives, in the guide's words, with the nearest delinquent (h15_phrase, 2026-11-13); the formations
+their filings top most often, at the median depth; the parent and child classes of the horizontals; then the nearest
+well bore and the nearest horizontal (with the formation it landed in, oildesign.landing_of), each with its API number,
 distance, total depth, play, completion, production, casing, frac design and latest test.
 
 WHAT IT IS NOT. A title, lease or royalty record, a reserve estimate or a forecast: what each well's filings and
@@ -42,6 +43,15 @@ META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
 MILE_M = 1609.344
 RADIUS_MI = 2.0
 TOP_FORMATIONS = 3
+# WB-H15-STATUS: "This is a flag used to indicate the status of the 25+ year old inactive wellbore relative to H-15 test
+# requirements." in RRC's guide to the Full Wellbore file (wba091), each value in the guide's own words and order; the
+# oil dossier says them too, and kept them itself until 2026-11-13.
+H15_STATUS = {"A": "H15 filed was APPROVED", "C": "Wellbore status has changed and bore is now COMPLIANT",
+              "D": "H15 is DELINQUENT", "N": "H15 was filed but not APPROVED", "P": "H15 APPROVAL is PENDING",
+              "W": "A W3A plugging extension was filed for the wellbore", "U": "UIC H5 Violation",
+              "E": "H15 no test proj ext", "X": "Denied W1X application due to invalid H5 Test."}
+H15_TEST = {"F": "fluid level test", "M": "mechanical integrity test"}
+DELINQUENT = "D"
 
 
 @functools.lru_cache(maxsize=1)
@@ -319,6 +329,33 @@ def _filed(w: dict) -> bool:
     return bool(w.get("td") or w.get("compl") or w.get("w2g1") or w.get("production"))
 
 
+def h15_phrase(near: list) -> str | None:
+    """Of the well bores in `near` ((distance m, well), nearest first) not marked plugged, those that carry H-15
+    reports: how many, the status each one's most current report gives, most often first, in the guide's words (a
+    report with no status counted apart), and the nearest whose most current report is delinquent, with the date that
+    status was assigned. None where none carries one."""
+    held = [(d, w) for d, w in near if not w.get("plugged") and (w.get("h15") or {}).get("reports")]
+    if not held:
+        return None
+    cur = [(d, w, (w["h15"].get("current") or {})) for d, w in held]
+    c = Counter(str(h["status"]) for _d, _w, h in cur if h.get("status") in H15_STATUS)
+    order = list(H15_STATUS)
+    said = [f"{c[k]:,} \"{H15_STATUS[k]}\"" for k in sorted(c, key=lambda k: (-c[k], order.index(k)))]
+    blank = len(cur) - sum(c.values())
+    if blank:
+        said.append(f"{blank:,} with no status on it")
+    n = len(held)
+    out = (f"{n:,} of the well bores not plugged carr{'ies' if n == 1 else 'y'} H-15 reports, whose status RRC's guide "
+           "gives as that of \"the 25+ year old inactive wellbore relative to H-15 test requirements\"; by each one's "
+           "most current report: " + ", ".join(said))
+    dl = next(((d, w, h) for d, w, h in cur if h.get("status") == DELINQUENT), None)
+    if dl:
+        d, w, h = dl
+        out += (f"; the nearest delinquent is API {_api(w['api'])} at {_mi(d)}"
+                + (f", the status assigned {h['status_date']}" if h.get("status_date") else ""))
+    return out
+
+
 def clause(lat, lon) -> str | None:
     """The oil_wells line, or None without the store, a point or a well bore within 2 mi."""
     near = within(lat, lon)
@@ -344,6 +381,9 @@ def clause(lat, lon) -> str | None:
             f"{len(hz):,} horizontal, {prod:,} on a lease or gas well reporting production in the last 12 months, "
             f"{plugged:,} plugged")
     parts = [head]
+    h15 = h15_phrase(near)
+    if h15:
+        parts.append(h15)
     if common:
         parts.append("formations their filings top most often: " + ", ".join(
             f"{nm} (median {_n(st.median(v.values()))} ft, {len(v)} well{'' if len(v) == 1 else 's'})"

@@ -4262,6 +4262,16 @@ record cites by hash is on `main`.
   21:48 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3410 (id
   43313796879), from 21:48 to 22:17 UTC: every suite and the type check passed, its ETL suite from 21:49 to 22:06 UTC.
   The job took 29.2 minutes of the workflow's 30 ("Still to do").
+- *2026-11-12, #134:* each bore with no surface hole placed at its own position in the Full Wellbore file, before its
+  bottom spot, and #133's CI record: `1bbafc8f` and `1b3f2ff4`. `checks.sh` passed in full on `1b3f2ff4`, 41 minutes;
+  its runner-parity stage found that the changes reach only the refresh's derived step, which every source runs alike,
+  and ran earthquakes, the source it runs to exercise that step, against its live server: it passed in 177 seconds.
+  Its smoke job, tests run 3411 (id 43331942006), passed every step from 23:48 to 23:54 UTC. #134 merged with a merge
+  commit, `8bf03426`, at 23:54 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3412 (id 43332782584), from 23:54 to 00:25 UTC on 2026-11-13: every suite passed, its ETL suite from 23:57
+  to 00:14 UTC after a checkout of 2 minutes 13 seconds, and the type check, the job's last step, was cancelled at
+  00:25 when the job reached the workflow's limit of 30 minutes, as on #132's merge. The same tree's type check had
+  passed in the smoke job and in `checks.sh` ("Still to do").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7932,12 +7942,12 @@ builder reads gives each bore's own position too, and the wells store already pl
   own position in the file, else at its bottom spot (`surface_point` 1, 2 or 0). Where its own position lies more than
   5 mi from a bottom spot on file, farther than all but 5 of layer 9's 138,577 surface holes lie from theirs, one of the
   two is wrong and the file does not say which: the bore stays at its bottom spot (11 bores, 5.4 to 106 mi apart).
-- **What moved.** 105 bores are placed for the first time: 13 of the WBFRESH wells (776 still have no position) and 94
-  of the plugged bores (9,140 still have none). 604,620 bores move from a bottom spot to their own position, 601,601 of
-  them within 5 ft (the median 0.014 ft: the file gives seven decimals, the bottom spots eight). 160 move more than
-  0.05 mi, 69 of them horizontal by the wells store's rule, and the 18 that move more than a mile are all horizontal,
-  the farthest 2.88 mi: a horizontal's pad in place of its lateral's end. Every bore at a surface hole stands where it
-  was, every interval and plugging record is as it was, and the store is 19.5 MB.
+- **What moved.** 105 bores are placed for the first time, 2 of them in both tables: 13 of the WBFRESH wells (776 still
+  have no position) and 94 of the plugged bores (9,140 still have none). 604,620 bores move from a bottom spot to their
+  own position, 601,601 of them within 5 ft (the median 0.014 ft: the file gives seven decimals, the bottom spots
+  eight). 160 move more than 0.05 mi, 69 of them horizontal by the wells store's rule, and the 18 that move more than a
+  mile are all horizontal, the farthest 2.88 mi: a horizontal's pad in place of its lateral's end. Every bore at a
+  surface hole stands where it was, every interval and plugging record is as it was, and the store is 19.5 MB.
 - **The golden rows.** None of the eight parcels' `usable_water_bound` rows moves; the hash of the store they read does.
 - **Checked.** A reader written apart from the builder and `oil_sources` decoded segment 13 from the raw file with its
   own reading of the over-punched sign: each of the 323,814 wells and 413,730 plugged bores at their own position sits

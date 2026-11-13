@@ -40771,6 +40771,55 @@ check(all(g["permits"] >= 3 for _, g in _sums274(_hm319)) and sum(_hm319["size_d
       "  every sum it states is over three permits or more, and no figure is a permit's own")
 del _k319, _n319, _bk319, _y319, _c319, _x319, _eq319, _fl319, _v319, _f319, _raw319, _hm319, _mm319
 release_stores()
+# ---------------------------------------------------------------- Texana GCD's rules on oilfield water (2026-11-13)
+print("\nTexana GCD's own rules on oilfield water, next by wellbores and disposal wells")
+import districtoilfield as _dof322                                            # noqa: E402
+import sitelines as _slg322                                                   # noqa: E402
+_b322 = _dof322.blocks().get("Texana Groundwater Conservation District") or {}
+_v322 = {q: str((_b322.get(q) or {}).get("value")) for q in _dof322.VALUES}
+check(_v322 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
+                "term_or_temporary_permit": "a temporary permit of up to four months while a contested permit hearing is "
+                                            "completed"}
+      and _b322["rig_supply_exempt"]["rule"] == "Rule 1.1, EXEMPT-USE PURPOSES (5)"
+      and _b322["production_water_requires_permit"]["rule"] == "Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule 4.1(18)"
+      and _b322["export_permit_required"]["rule"] == "Rule 4.1(27); Rule 7.1(1)"
+      and _b322["meter_or_report"]["rule"] == "Rule 4.2(2)-(5)"
+      and _b322.get("source_sha256") == "6db2ef84d942c5d865374fbb933d4aa5216dfe1c341230fa2c80f119eae3644d"
+      and str(_b322.get("source_url", "")).startswith("https://www.texanagcd.org/files/a291276f5/")
+      and str(_b322.get("read_on")) == "2026-11-13" and "adopted October 17, 2024" in _b322.get("read_from", ""),
+      "  the rig-supply well exempt through the statute by reference, water for oil, gas and minerals use under a "
+      "production permit, every new well registered, a non-exempt well's production measured and reported, a transfer "
+      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash")
+_raw322 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "texana-groundwater-conservation-district--f3cf5349.txt")
+_q322 = [a["quote"] for a in _b322.values() if isinstance(a, dict) and a.get("quote")]
+_t322 = " ".join(open(_raw322, encoding="utf-8").read().split()) if os.path.exists(_raw322) else None
+check(len(_q322) == 6 and (_t322 is None or all(" ".join(q.split()) in _t322 for q in _q322))
+      and all(";" not in str(a.get("note") or "") for a in _b322.values() if isinstance(a, dict)),
+      f"  each of its six quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t322 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c322 = _dof322.clause("Texana GCD")
+check(_c322.startswith("Texana Groundwater Conservation District's own rules on oilfield water (Texana Groundwater "
+                       "Conservation District, Rules of the District, adopted October 17, 2024, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c322
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
+          "7.1(1))" in _c322
+      and "water used to hydrotest a pipeline at least half in the District" in _c322
+      and "water used in producing an oil or gas well needs a permit (Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule "
+          "4.1(18)) — a purpose of use the rules name and not an exempt-use purpose" in _c322
+      and "short-term permits: a temporary permit of up to four months while a contested permit hearing is completed "
+          "(Rule 12.5(2))" in _c322
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c322
+      and _c322.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule, production water "
+      "under a permit, the pipeline hydrotest among the transfers excepted, and calls frac water silent")
+_qn322 = _slg322.LINES["oilfield_supply_wells"]({"location.lat": 28.9786, "location.lon": -96.6461, "parcel.county": "Jackson",
+                                                "parcel.gcd": "Texana GCD"}) or ""
+check("; Texana Groundwater Conservation District's own rules on oilfield water (" in _qn322
+      and _qn322.index("own rules on oilfield water") < _qn322.index("(TWDB Submitted Drillers' Reports"),
+      "  at Edna the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

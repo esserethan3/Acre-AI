@@ -2608,6 +2608,35 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   Creek CD's annual water use reports, 2011 to 2025, are described there; they have no import route yet, and a plan
   round decides. Ethan no longer needs to save either message's files. Nothing was sent, and the requests' rows in
   their log are as they were, the replies having been logged on 11-11.
+- *The check-in of 2026-11-13:* two offices wrote after the check-in of 11-12, one with records and one with an
+  estimate, and nothing bounced. Nothing was sent; two replies are drafted for Ethan.
+  - *How the mail was read:* each of the 73 request threads by its Gmail id, and the three offices' threads of their
+    own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, Hemphill County UWCD's the
+    only one holding a message newer than the check-in of 11-12 recorded. The list's two other ids, which return no
+    thread, are messages inside two of those threads: Menard County UWD's and Comal Trinity GCD's replies of 11-11.
+    Then 15 searches by sender and by domain from 11-12, four senders at a time, which found one thread outside those,
+    TCEQ's; and the delivery notices since 11-12 (none).
+  - *Hemphill County UWCD* (`registers` n=39, `records`): at 18:18 UTC on 11-12, in the request's own thread and after
+    the check-in of 11-12 had read the mail, the District's office sent "the requested information": its list of
+    permits (`Permits.xlsx`), its metered production readings by well (`Production.xlsx`) and its statement of actual
+    charges for the request, dated 11-10: $15.00 of staff time, at $15.00 an hour, and nothing for copies. It wrote
+    that the District "all falls in Hemphill County and only Hemphill County and all our wells are in the Ogallala
+    Aquifer". The statement gives no way to pay and no date, so a draft in the thread asks how the District would like
+    it paid. The three files are saved under `replies/registers_39/`, and the register is imported under the importer's
+    fourth version, which withholds any sum that would give one permit's volume back with the others ("Hemphill County
+    UWCD's register, and no permit given back across splits", at the end).
+  - *TCEQ* (`tceq` n=1, `estimate`): at 16:05 UTC on 11-13, in a thread of its own, TCEQ's public information office
+    wrote that information responsive to the request of 10-31 (PIR 122177, received 11-02) was located, and sent its
+    Itemized Estimate of Charges (no. 252896): $72.00, for 240 minutes of non-programming labor at $0.25 a minute and
+    20% overhead, delivered electronically. No deposit is asked, the estimate being under $100.00, and the invoiced
+    charges may exceed it by up to 20% (§ 552.2615(c)), so $86.40 at most. A written acceptance is due by the tenth
+    business day after the letter of 11-13, or the request is withdrawn: 2026-12-01 with Thanksgiving and the day
+    after not counted, 11-27 if they were, so the draft is best sent by 11-25. An acceptance is drafted in that thread:
+    it accepts the charges, agrees to pay the amount in the itemized statement and asks for the records by e-mail.
+    Both files are saved under `replies/tceq_1/`. The records come within ten business days of the acceptance; what
+    TCEQ located is not said.
+  - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 14 are answered and one
+    acknowledged, as before, and of the 36 register letters 13 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2786,6 +2815,14 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   slot (11-13) refreshes them; the PWS restrictions fall due, and the 15th's 13:19 slot refreshes them; and
   `reclaimed_auth.json` waits on TCEQ's answer (due 11-17). Open pull requests into `main`: #124, #107 and #8, for
   Tuesday's merge of 11-17, and #1.
+- *2026-11-13:* the one slot between 11:47 on 11-12 and 11:47 on 11-13, the 11:17 earthquake slot of 11-13, ran on
+  time: GitHub started it at 11:21 (run 65, id 43416356355, 11:21 to 11:25, on `96fc8d24`), which passed and updated
+  #8. So nothing was dispatched. Friday's 13:07 conditions slot had no run by 18:19 UTC; it is the next check-in's to
+  look at. The tests workflow's nightly run, due at 09:23, started at 09:26 (run 3425, id 43401382171) and passed at
+  09:44. `water_freshness.py --check --as-of 2026-11-20` finds nothing STALE: drought, the reservoirs and the two
+  gauge-conditions stores fall due, and Friday's conditions slot refreshes them; the PWS restrictions fall due, and the
+  15th's 13:19 slot refreshes them; and `reclaimed_auth.json` waits on TCEQ's records, which its estimate of 11-13
+  prices at $72.00 (step 55). Open pull requests into `main`: #124, #107 and #8, for Tuesday's merge of 11-17, and #1.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6519,6 +6556,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL suite in 10 in place of 17
   ("The ETL suite in less time", below), so the change is no longer pressing; it would still leave room for a slow
   checkout.
+- **For Ethan from the check-in of 2026-11-13:** TCEQ's estimate for the reclaimed-water request, $72.00 ($86.40 at
+  most as invoiced), no deposit: an acceptance is drafted in its thread, due by 2026-12-01 (11-27 if Thanksgiving and
+  the day after were counted), best sent by 11-25. Hemphill County UWCD's charge for its records, $15.00, which its
+  statement gives no way to pay: a question is drafted in its thread. The drafts to Culberson County, Colorado County
+  (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity, North Texas GCD, Duval County, Comal Trinity
+  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
@@ -6536,8 +6579,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   and RRC wellbore stores since round 8, step 73, and in every water point store a ring or a nearest distance is
   measured on since round 9, step 80 (above), which lists the stores still on fewer decimals with the reason for each.
   Readers take each store's own scale.
-- **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
-  with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
+- **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31. On 2026-11-13 TCEQ wrote that it had
+  located responsive information and estimated $72.00 (PIR 122177); the acceptance is drafted for Ethan, and the
+  records come within ten business days of it. A list goes in with `import_reclaimed_auth.py`; the volume reports and
+  production facilities, if sent, are read by hand first.
 - **USGS's statistics service**: done in round 7, step 63 (above). The gauge conditions assign WaterWatch's top class
   from the computed 90th since round 8, step 74 (above), with WaterServices' own 90th, as read on 2026-11-02, at the two
   gauges where they differ. Nothing on the schedule calls WaterServices; the comparison is run by hand while it answers.

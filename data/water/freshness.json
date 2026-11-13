@@ -19,7 +19,7 @@
   {
    "age_days":null,
    "also_files":[],
-   "basis":"the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in",
+   "basis":"the store does not exist until TCEQ's records come: the request sent 2026-10-31 (PIR 122177) was estimated at $72.00 on 2026-11-13, and the records follow within ten business days of a written acceptance; MISSING here is the honest state, and the import path is built so the answer drops in",
    "basis_note":"",
    "builder":"python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>",
    "bytes":0,
@@ -850,7 +850,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/prepare_district_requests.py",
-   "bytes":115609,
+   "bytes":115625,
    "derived":false,
    "failures":{},
    "note":"One quote-first letter per authority under records_requests/water/districts/, with its readiness; nothing is sent by this project. Rebuilt whenever the locator or an acquisition changes what is already held.",

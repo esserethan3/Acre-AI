@@ -1827,8 +1827,9 @@ stores:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md
     source_cadence: on request
-    basis: "the store does not exist until TCEQ answers the records request sent 2026-10-31 (due
-      2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in"
+    basis: "the store does not exist until TCEQ's records come: the request sent 2026-10-31 (PIR 122177) was
+      estimated at $72.00 on 2026-11-13, and the records follow within ten business days of a written acceptance;
+      MISSING here is the honest state, and the import path is built so the answer drops in"
     recheck_days: 365
     builder: "python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>"
   evaporation.json:

@@ -613,10 +613,10 @@
    ],
    "sent": "2026-11-04",
    "reply_due": "2026-11-19",
-   "reply_received": null,
+   "reply_received": "2026-11-12",
    "sent_copy": "records_requests/water/sent/2026-11-04/39_hemphill_county_underground_water_conservation_district.txt",
-   "fee_quoted": null,
-   "response": null
+   "fee_quoted": "15.00",
+   "response": "records"
   },
   {
    "district": "Hickory Underground Water Conservation District No. 1",

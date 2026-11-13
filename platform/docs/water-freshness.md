@@ -24,7 +24,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
-| `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers the records request sent 2026-10-31 (due 2026-11-17); MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
+| `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ's records come: the request sent 2026-10-31 (PIR 122177) was estimated at $72.00 on 2026-11-13, and the records follow within ten business days of a written acceptance; MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ccn_release.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 59 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 52 | 400 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 52 | 180 |

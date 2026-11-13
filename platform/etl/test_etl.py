@@ -40601,6 +40601,37 @@ check("; Gateway GCD's own rules on oilfield water (" in _qn312
       and _qn312.index("own rules on oilfield water") < _qn312.index("(TWDB Submitted Drillers' Reports"),
       "  at Quanah the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- the check-in's two replies, logged (2026-11-13)
+print("\nthe water replies of 2026-11-12 and 11-13: Hemphill County UWCD's records and TCEQ's estimate, in their logs and the queue")
+_rq317 = os.path.join(_REPO, "records_requests", "water")
+with open(os.path.join(_rq317, "registers_reply_log.csv"), encoding="utf-8", newline="") as _fh317:
+    _r317 = next(r for r in csv.DictReader(_fh317) if r["n"] == "39")
+with open(os.path.join(_rq317, "tceq_reclaimed_request_log.csv"), encoding="utf-8", newline="") as _fh317:
+    _t317 = next(r for r in csv.DictReader(_fh317) if r["n"] == "1")
+with open(os.path.join(_rq317, "reply_attachments.csv"), encoding="utf-8", newline="") as _fh317:
+    _a317 = list(csv.DictReader(_fh317))
+check(_r317["reply_received"] == "2026-11-12" and _r317["reply_kind"] == "records" and _r317["fee_quoted"] == "15.00"
+      and _t317["reply_received"] == "2026-11-13" and _t317["reply_kind"] == "acknowledged; estimate"
+      and _t317["fee_quoted"] == "72.00"
+      and "reply 2026-11-12 (records): " in _r317["notes"] and "reply 2026-11-13 (estimate): " in _t317["notes"]
+      and "@" not in _r317["notes"].split("reply 2026-11-12 (records): ")[-1]
+      and "@" not in _t317["notes"].split("reply 2026-11-13 (estimate): ")[-1],
+      "  Hemphill County UWCD's reply is logged as records with its $15.00 charge, and TCEQ's estimate of $72.00 after "
+      "its acknowledgement, the first answer it gave; neither note added today holds an address")
+check(sorted(a["attachment"] for a in _a317 if a["log"] == "registers" and a["n"] == "39") ==
+      ["Permits.xlsx", "Production.xlsx", "request_charges_2026-11-10.doc"]
+      and sorted(a["attachment"] for a in _a317 if a["log"] == "tceq" and a["n"] == "1" and a["received"] == "2026-11-13") ==
+      ["Official Response Letter PIR 122177.pdf", "PIR 122177- Itemized Estimate of Charges.pdf"]
+      and all(a["saved_under"] in ("replies/registers_39/1a1d0fbfd33defda", "replies/tceq_1/1a1d5a82ea92a773")
+              for a in _a317 if a["received"] in ("2026-11-12", "2026-11-13")
+              and (a["log"], a["n"]) in (("registers", "39"), ("tceq", "1"))),
+      "  their five files are in the attachments table, each under its message's folder in the git-ignored replies")
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh317:
+    _q317 = next(r for r in json.load(_fh317)["requests"] if r["district"] == "Hemphill County Underground Water Conservation District")
+check(_q317["reply_received"] == "2026-11-12" and _q317["response"] == "records" and _q317["fee_quoted"] == "15.00",
+      "  and the request queue carries Hemphill's reply from the log")
+del _r317, _t317, _a317, _q317
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

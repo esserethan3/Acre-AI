@@ -4332,6 +4332,16 @@ record cites by hash is on `main`.
   type check passed, in 19.2 minutes against 15.9 in run 3420; its ETL suite, which gained #139's block, took 10.0
   minutes against 8.0, its portal suite 2.0 against 1.6, its presentation suite 0.8 against 0.7 and its tenancy suite
   37 seconds against 31; the checkout took 1.2 minutes.
+- *2026-11-13, #140:* each bore's H-15 base of usable water, on the usable-water row and in the dossier, and #139's CI
+  record: `36d63b81` and `da49f233`. `checks.sh` passed in full on `da49f233`, 23 minutes; its runner-parity stage
+  found one refresh source the changes reach, earthquakes, whose refresh runs the protection-depths builder, and ran
+  it as the runner would: it passed in 158 seconds. Its smoke job, tests run 3423 (id 43396268862), passed every step
+  from 08:49 to 08:55 UTC. #140 merged with a merge commit, `96fc8d24`, at 08:59 UTC, and the session's branch went on
+  from it. The push that merged it ran the full job, run 3424 (id 43397571457), from 08:59 to 09:24 UTC: every suite
+  and the type check passed, in 24.9 minutes against 19.2 in run 3422, 5.1 of the workflow's 30 to spare. Every step
+  ran slower on this runner: the checkout took 2.4 minutes against 1.2, the ETL suite, which gained #140's block, 12.5
+  against 10.0, the portal suite 2.5 against 2.0, the presentation suite 1.0 against 0.8, the tenancy suite 47 seconds
+  against 37 and the type check 1.8 minutes against 1.4.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

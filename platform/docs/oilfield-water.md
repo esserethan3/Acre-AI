@@ -4473,6 +4473,17 @@ record cites by hash is on `main`.
   minutes, against run 3439's 23.9. The checkout took 1.0 minutes against 1.5, the ETL suite, eighteen blocks larger,
   14.4 against 13.2, the presentation suite 58 seconds against 56, the portal suite 145 against 143, the tenancy suite
   43 against 43 and the type check 100 against 97. The job ended 4.6 minutes inside its 30-minute limit.
+- *2026-11-14, #150:* Central Texas GCD's, Cow Creek GCD's, Hill Country UWCD's, Blanco-Pedernales GCD's, Trinity Glen
+  Rose GCD's, Southwestern Travis County GCD's and Comal Trinity GCD's rules on oilfield water, four districts' county
+  lines from their own law, and #149's CI record: `bc5203f8`, `8832fa4f`, `38d51b95`, `0fe01324`, `9138b7fa`,
+  `86574522`, `da793d82`, `e2d68ba7` and `23d48f67`. `checks.sh` passed in full on `23d48f67`, 22 minutes (15:11 to
+  15:33 UTC); its runner-parity stage found no refresh builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3443 (id 43610983996), passed every step from 15:35 to 15:40 UTC. #150
+  merged with a merge commit, `eb6a298d`, at 15:41 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3444 (id 43611514655), from 15:41 to 16:02 UTC: every suite and the type check passed, in
+  20.7 minutes, against run 3442's 25.4. The checkout took 1.4 minutes against 1.0, the ETL suite, seven blocks
+  larger, 12.0 against 14.4, the presentation suite 45 seconds against 58, the portal suite 100 against 145, the
+  tenancy suite 34 against 43 and the type check 67 against 100. The job ended 9.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

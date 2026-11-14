@@ -21295,11 +21295,14 @@ check("total annual production from all wells, both exempt and nonexempt" in _bp
       "the CGDA is recorded as the instrument that binds exempt and permitted wells alike, with its status unread")
 check("tract larger than ten acres AND incapable" in _bp.get("drought_rules_exclude_the_statutory_domestic_well", ""),
       "and the drought carve-out is recorded as requiring both conditions, not either")
-# An absence found is different from a section not reached.
-check("no transport, export or out-of-district transfer provision" in _bp.get("export", "")
-      and "recorded as an absence found rather than a section not reached" in _bp["export"]
-      and "not a statement that groundwater may be moved out of the district freely" in _bp["export"],
-      "the missing export rule is recorded as an absence found, and not turned into permission")
+# The rules adopted on 2026-10-15 ask an export permit. The 2024 rules' absence of one stays as history, an absence
+# found rather than a section not reached.
+check("Rule 3.6.A of the rules adopted October 15, 2026" in _bp.get("export", "")
+      and "'an export permit must be obtained before exporting any groundwater'" in _bp["export"]
+      and "had no transport, export or out-of-district transfer provision" in _bp["export"]
+      and "an absence found then rather than a section not reached" in _bp["export"],
+      "the export line follows the rules adopted on 2026-10-15, which ask an export permit before any groundwater "
+      "leaves the District, and keeps the 2024 rules' absence of one as history")
 check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
 
 # ---------------------------------------------------------------- Neches and Trinity Valleys: its rules of 15 October 2026 (the 2024 rules' 36,000 gal/day line is gone)
@@ -30327,7 +30330,7 @@ check("water for hydraulic fracturing needs a permit (Rule 3.2(E)(4))" in _dst a
 _dsil = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"]
 check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dsil) - _dgone),
       f"  a district SILENT on frac water ({len(_dsil)} of them) is never rendered as answering it")
-check(_dof.clause("Blanco-Pedernales GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
+check(_dof.clause("Hays Trinity GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
       "  a district with no block, or no district, adds nothing")
 # check-in 2026-11-02: the first district office's answer on such wells, in the block's responses: (REPLIES.md section 3)
 _dlp = _dof.clause("Lost Pines GCD")
@@ -42407,6 +42410,396 @@ check("; Hudspeth County UWCD No. 1's own rules on oilfield water (" in _qn360
       and _qn360.index("own rules on oilfield water") < _qn360.index("(TWDB Submitted Drillers' Reports"),
       "  at Dell City, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
       "still speaks and closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- Central Texas GCD's rules on oilfield water (2026-11-14)
+print("\nCentral Texas GCD's own rules on oilfield water, from its rules as revised August 25, 2026")
+import districtoilfield as _dof361                                            # noqa: E402
+import oilfieldlens as _ol361                                                 # noqa: E402
+import sitelines as _sl361                                                    # noqa: E402
+import yaml as _yml361                                                        # noqa: E402
+_e361 = ((_yml361.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Central Texas Groundwater Conservation District") or {}
+_b361 = _dof361.blocks().get("Central Texas Groundwater Conservation District") or {}
+_v361 = {q: str((_b361.get(q) or {}).get("value")) for q in _dof361.VALUES}
+check({k: v for k, v in _v361.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "SILENT", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "WITHIN_PERMIT"}
+      and _v361["term_or_temporary_permit"].startswith("only an Emergency Permit of no more than 60 days")
+      and _b361["export_permit_required"]["rule"] == "§ 10.01(a), (c), (d); § 10.02(a)"
+      and _b361["meter_or_report"]["rule"] == "§ 11.01(b)(3)-(5), (c); § 11.05"
+      and _b361.get("source_sha256") == "ce0e7a04a26fb7ee383d205f26318e55c6243d3a89e58301388d76aa042c6d87"
+      and _b361.get("source_url") == ("https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/"
+                                      "CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf")
+      and str(_b361.get("read_on")) == "2026-11-14" and "as revised August 25, 2026" in _b361.get("read_from", "")
+      and _e361.get("export", "").startswith("§ 10.01(a): water carried out of the District is produced under an "
+                                             "Operating Permit")
+      and _e361["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e361.get("as_of") == "2026-08-25",
+      "  every well registered before it is drilled, a permitted or exporting well metered, export inside the "
+      "ordinary permit, a 60-day Emergency Permit, the rig-supply well, frac and production water silent, read by the "
+      "rules' hash, and the entry's export line says what Chapters 10 and 12 hold")
+_raw361 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "central-texas-groundwater-conservation-district--ba504276.txt")
+_q361 = [a["quote"] for a in _b361.values() if isinstance(a, dict) and a.get("quote")]
+_t361 = " ".join(open(_raw361, encoding="utf-8").read().split()) if os.path.exists(_raw361) else None
+check(len(_q361) == 4 and (_t361 is None or all(" ".join(q.split()) in _t361 for q in _q361))
+      and (_t361 is None or ("hydraulic fractur" not in _t361.lower() and "drilling rig" not in _t361.lower()
+                             and "As Revised August 25, 2026" in _t361))
+      and all(";" not in str(a.get("note") or "") for a in _b361.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, found in the held text, which names neither hydraulic fracturing "
+      f"nor a drilling rig ({'checked' if _t361 else 'the text is not on this machine'}), and no note carries a "
+      f"semicolon")
+_c361 = _dof361.clause("Central Texas GCD")
+check(_c361.startswith("Central Texas Groundwater Conservation District's own rules on oilfield water (Central Texas "
+                       "Groundwater Conservation District Rules, as revised August 25, 2026, read by hand 2026-11-14)")
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(§ 10.01(a), (c), (d); § 10.02(a))" in _c361
+      and "short-term permits: only an Emergency Permit of no more than 60 days" in _c361
+      and "silent on a well supplying a drilling rig, water for hydraulic fracturing, water used in producing an oil or gas "
+          "well — the rules say nothing either way, which is not an exemption (for the rig-supply well the statute "
+          "supplies one" in _c361
+      and _c361.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names export inside the permit, the "
+      "Emergency Permit and the three silent questions, with the statute's own exemption for the rig-supply well")
+_rec361 = {"location.lat": 30.7582, "location.lon": -98.2284, "parcel.county": "Burnet", "parcel.gcd": "Central Texas GCD"}
+_qn361 = _sl361.LINES["oilfield_supply_wells"](_rec361) or ""
+_lz361 = _ol361.lens(_rec361, lines={})
+_gd361 = [f["text"] for p in _lz361["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn361 == "" and any(t.startswith("Central Texas Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd361),
+      "  at Burnet, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
+      "silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Cow Creek GCD's rules on oilfield water (2026-11-14)
+print("\nCow Creek GCD's own rules on oilfield water, from its rules as amended, effective July 13, 2026")
+import districtoilfield as _dof362                                            # noqa: E402
+import oilfieldlens as _ol362                                                 # noqa: E402
+import sitelines as _sl362                                                    # noqa: E402
+import yaml as _yml362                                                        # noqa: E402
+_e362 = ((_yml362.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Cow Creek Groundwater Conservation District") or {}
+_b362 = _dof362.blocks().get("Cow Creek Groundwater Conservation District") or {}
+_v362 = {q: str((_b362.get(q) or {}).get("value")) for q in _dof362.VALUES}
+check({k: v for k, v in _v362.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v362["term_or_temporary_permit"].startswith("a One-Time Authorization, which the definitions also call a "
+                                                     "Temporary Permit")
+      and _b362["production_water_requires_permit"]["rule"] == "Rule 2 (Industrial Use or Purpose, Water Well); Rule 3.3(1), (2)"
+      and _b362["export_permit_required"]["rule"] == "Rule 3.6.A, B"
+      and _b362.get("source_sha256") == "2af02e66d987649968e5da660c144795036816e79cbdaf53f426915bd09a396c"
+      and _b362.get("source_url") == "https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf"
+      and str(_b362.get("read_on")) == "2026-11-14" and "effective July 13, 2026" in _b362.get("read_from", "")
+      and _e362.get("export", "").startswith("Rule 3.6.A: groundwater may not leave the District 'unless the Board has "
+                                             "issued the well owner or operator a transport permit")
+      and _e362["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e362.get("as_of") == "2026-07-13",
+      "  the rig-supply well exempt on the statute's terms, oil and gas water an industrial use but for secondary "
+      "recovery supply, every exempt well registered before it is drilled, a permitted well metered, a transport "
+      "permit outside the 1997 exceptions, frac water silent, read by the rules' hash, and the entry's export line says "
+      "what Rules 3.6 and 4.6 hold")
+_raw362 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "cow-creek-groundwater-conservation-district--6d9ab4bc.txt")
+_q362 = [a["quote"] for a in _b362.values() if isinstance(a, dict) and a.get("quote")]
+_t362 = " ".join(open(_raw362, encoding="utf-8").read().split()) if os.path.exists(_raw362) else None
+check(len(_q362) == 6 and (_t362 is None or all(" ".join(q.split()) in _t362 for q in _q362))
+      and (_t362 is None or ("hydraulic fractur" not in _t362.lower() and "As Amended, Effective July 13, 2026" in _t362))
+      and all(";" not in str(a.get("note") or "") for a in _b362.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, whose fractures are the rock's and which "
+      f"never says hydraulic fracturing ({'checked' if _t362 else 'the text is not on this machine'}), and no note "
+      f"carries a semicolon")
+_c362 = _dof362.clause("Cow Creek GCD")
+check(_c362.startswith("Cow Creek Groundwater Conservation District's own rules on oilfield water (Rules of the Cow Creek "
+                       "Groundwater Conservation District, as amended, effective July 13, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 2 (Industrial Use or "
+          "Purpose, Water Well); Rule 3.3(1), (2))" in _c362
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 3.6.A, B)" in _c362
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c362
+      and _c362.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's conditions, "
+      "the transport permit's exceptions and the one silent question")
+_rec362 = {"location.lat": 29.7947, "location.lon": -98.7320, "parcel.county": "Kendall", "parcel.gcd": "Cow Creek GCD"}
+_qn362 = _sl362.LINES["oilfield_supply_wells"](_rec362) or ""
+_lz362 = _ol362.lens(_rec362, lines={})
+_gd362 = [f["text"] for p in _lz362["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn362 == "" and any(t.startswith("Cow Creek Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd362),
+      "  at Boerne, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
+      "silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Hill Country UWCD's rules on oilfield water (2026-11-14)
+print("\nHill Country UWCD's own rules on oilfield water, from its rules bound into its 2024 management plan")
+import districtoilfield as _dof363                                            # noqa: E402
+import oilfieldlens as _ol363                                                 # noqa: E402
+import sitelines as _sl363                                                    # noqa: E402
+import yaml as _yml363                                                        # noqa: E402
+_e363 = ((_yml363.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Hill Country UWCD") or {}
+_b363 = _dof363.blocks().get("Hill Country UWCD") or {}
+_v363 = {q: str((_b363.get(q) or {}).get("value")) for q in _dof363.VALUES}
+check({k: v for k, v in _v363.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "YES",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v363["term_or_temporary_permit"].startswith("a Temporary Production Permit for a set time and production amount")
+      and _b363["frac_supply_requires_permit"]["rule"] == "Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well)"
+      and _b363["export_permit_required"]["rule"] == "Rule 10.2; Rule 10.8"
+      and _b363.get("source_sha256") == "bf642d8e39c02edc57938a70c28e55fcf712921321e1c86bff58e54c21613754"
+      and _b363.get("source_url") == _e363.get("source_url")
+      == "https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf"
+      and str(_b363.get("read_on")) == "2026-11-14" and "amendments adopted November 14, 2023" in _b363.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, frac water and secondary-recovery water outside that "
+      "exemption and so under permit, every exempt well registered, a permitted well reporting each year, an Export "
+      "Permit for pipeline or canal, a Temporary Production Permit, read from the plan the entry was read from")
+_raw363 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "hill-country-underground-water-conservation-district--781f0772.txt")
+_q363 = [a["quote"] for a in _b363.values() if isinstance(a, dict) and a.get("quote")]
+_t363 = " ".join(open(_raw363, encoding="utf-8").read().split()) if os.path.exists(_raw363) else None
+check(len(_q363) == 7 and (_t363 is None or all(" ".join(q.split()) in _t363 for q in _q363))
+      and (_t363 is None or _t363.lower().count("hydraulic fracturing") == 1)
+      and all(";" not in str(a.get("note") or "") for a in _b363.values() if isinstance(a, dict)),
+      f"  its seven quotes are the rules' own words, found in the held text of the plan, which names hydraulic "
+      f"fracturing once, in the rig-supply rule ({'checked' if _t363 else 'the text is not on this machine'}), and no "
+      f"note carries a semicolon")
+_c363 = _dof363.clause("Hill Country UWCD")
+check(_c363.startswith("Hill Country UWCD's own rules on oilfield water (District Rules of the Hill Country Underground "
+                       "Water Conservation District, amendments adopted November 14, 2023, bound into its 2024 "
+                       "management plan at TWDB, read by hand 2026-11-14)")
+      and "water for hydraulic fracturing needs a permit (Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well))"
+          in _c363
+      and "water used in producing an oil or gas well needs a permit (Rule 5.2.C(1);" in _c363
+      and "silent on" not in _c363 and _c363.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts frac water and production water "
+      "under permit, with no question left silent")
+_rec363 = {"location.lat": 30.2752, "location.lon": -98.8720, "parcel.county": "Gillespie", "parcel.gcd": "Hill Country UWCD"}
+_qn363 = _sl363.LINES["oilfield_supply_wells"](_rec363) or ""
+_lz363 = _ol363.lens(_rec363, lines={})
+_gd363 = [f["text"] for p in _lz363["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn363 == "" and any(t.startswith("Hill Country UWCD's own rules on oilfield water (") for t in _gd363),
+      "  at Fredericksburg, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
+      "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Blanco-Pedernales GCD's rules on oilfield water (2026-11-14)
+print("\nBlanco-Pedernales GCD's own rules on oilfield water, from its rules adopted October 15, 2026")
+import districtoilfield as _dof365                                            # noqa: E402
+import oilfieldlens as _ol365                                                 # noqa: E402
+import sitelines as _sl365                                                    # noqa: E402
+import yaml as _yml365                                                        # noqa: E402
+_e365 = ((_yml365.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Blanco-Pedernales Groundwater Conservation District") or {}
+_b365 = _dof365.blocks().get("Blanco-Pedernales Groundwater Conservation District") or {}
+_v365 = {q: str((_b365.get(q) or {}).get("value")) for q in _dof365.VALUES}
+check({k: v for k, v in _v365.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "YES"}
+      and _v365["term_or_temporary_permit"].startswith("none for short-term use, beyond an application approved on a "
+                                                     "temporary basis")
+      and _b365["production_water_requires_permit"]["rule"] == "Rule 3.1.B(2); Rule 3.1.A"
+      and _b365["export_permit_required"]["rule"] == "Rule 3.6.A, F, I; Rule 2 (Export Permit, Transportation Facility)"
+      and _b365.get("source_sha256") == "019078e72677b8d5bfd3ac206f3f7a4f60f6999cad806d72eca7e638bd0f7b13"
+      and _b365.get("source_url") == "https://www.blancogroundwatertx.gov/files/1343e7c61/ADOPTED+Rules+v20261019.pdf"
+      and str(_b365.get("read_on")) == "2026-11-14" and "adopted October 15, 2026" in _b365.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, production water under a permit the District may not deny, "
+      "every well registered, a nonexempt well measured and reported each year, an export permit before any water "
+      "leaves, frac water silent, read from the rules adopted on 2026-10-15 by their hash")
+check(_e365.get("source_url", "").endswith("/BPGCD-Rules-Adopted-01.18.2024.pdf") and _e365.get("as_of") == "2024-01-18"
+      and "replace the January 18, 2024 publication this entry was read from" in _e365.get(
+          "the_rules_were_replaced_after_this_entry_was_read", "")
+      and "wait to be read again" in _e365["the_rules_were_replaced_after_this_entry_was_read"]
+      and _e365.get("notice_threshold_gal_per_year") == 10000000
+      and "The January 2024 rules drew the line at 20,000,000 gallons" in _e365.get("notice_threshold_note", "")
+      and _e365.get("permits_do_not_expire_but_are_not_settled", "").startswith("Rule 3.4.D(3): ")
+      and _e365.get("aggregate_withdrawal_permit", "").startswith("Rule 3.4.D(2) ")
+      and _e365.get("export", "").endswith("Read on 2026-11-14 for the oilfield: block below"),
+      "  the entry, read from the 2024 rules, says the 2026 rules replace them and which of its lines follow them: the "
+      "export line, the notice line at 10,000,000 gallons and the Rule 3.4.D citations, the rest waiting to be read")
+_raw365 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "blanco-pedernales-groundwater-conservation-district--bfaaaeda.txt")
+_q365 = [a["quote"] for a in _b365.values() if isinstance(a, dict) and a.get("quote")]
+_t365 = " ".join(open(_raw365, encoding="utf-8").read().split()) if os.path.exists(_raw365) else None
+check(len(_q365) == 6 and (_t365 is None or all(" ".join(q.split()) in _t365 for q in _q365))
+      and (_t365 is None or ("fractur" not in _t365.lower() and "Adopted: October 15, 2026 Effective: November 1, 2026"
+                             in _t365))
+      and all(";" not in str(a.get("note") or "") for a in _b365.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t365 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c365 = _dof365.clause("Blanco-Pedernales GCD")
+check(_c365.startswith("Blanco-Pedernales Groundwater Conservation District's own rules on oilfield water (Rules of the "
+                       "Blanco-Pedernales Groundwater Conservation District, adopted October 15, 2026, effective "
+                       "November 1, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 3.1.B(2); Rule 3.1.A)" in _c365
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c365
+      and _c365.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts production water under permit and "
+      "names the one silent question")
+_rec365 = {"location.lat": 30.2769, "location.lon": -98.4119, "parcel.county": "Blanco",
+           "parcel.gcd": "Blanco-Pedernales GCD"}
+_qn365 = _sl365.LINES["oilfield_supply_wells"](_rec365) or ""
+_lz365 = _ol365.lens(_rec365, lines={})
+_gd365 = [f["text"] for p in _lz365["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn365 == "" and any(t.startswith("Blanco-Pedernales Groundwater Conservation District's own rules on oilfield "
+                                        "water (") for t in _gd365),
+      "  at Johnson City, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
+      "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Trinity Glen Rose GCD's rules on oilfield water (2026-11-14)
+print("\nTrinity Glen Rose GCD's own rules on oilfield water, from its rules as adopted October 16, 2025")
+import districtoilfield as _dof366                                            # noqa: E402
+import sitelines as _sl366                                                    # noqa: E402
+import yaml as _yml366                                                        # noqa: E402
+_e366 = ((_yml366.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Trinity Glen Rose Groundwater Conservation District") or {}
+_b366 = _dof366.blocks().get("Trinity Glen Rose Groundwater Conservation District") or {}
+_v366 = {q: str((_b366.get(q) or {}).get("value")) for q in _dof366.VALUES}
+check({k: v for k, v in _v366.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v366["term_or_temporary_permit"].startswith("none for short-term use, beyond a 180-day exemption")
+      and _b366["production_water_requires_permit"]["rule"] == "Chapter 2(72) (Water well or well); Rule 5.2(a)(1), (2)"
+      and _b366["export_permit_required"]["rule"] == "Rule 12.1; Rule 12.2(a), (b); Rule 5.1(g)"
+      and _b366.get("source_sha256") == "890ebaa83f4cb6613cf166e7038c62e51b6ca0623b0d02661349e1c1d77b0c3d"
+      and _b366.get("source_url") == _e366.get("source_url")
+      == "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
+      and str(_b366.get("read_on")) == "2026-11-14" and "as adopted October 16, 2025" in _b366.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, an injection water source well the Railroad Commission "
+      "regulates outside the rules' wells, every well registered, a registered well able to pump 25,000 gallons a day "
+      "metered, a transport permit outside the 1997 exceptions, frac water silent, read by the rules' hash, and the "
+      "entry's source now the document read")
+check(_e366.get("exempt_gpd") == 10000 and "Put right on 2026-11-14 from 25,000" in _e366.get("exempt_note", "")
+      and "'incapable of producing more than 10,000 gallons of groundwater per day (7 gallons per minute)'"
+      in _e366["exempt_note"]
+      and _e366.get("export", "").startswith("Rule 12.1: groundwater may not leave the District 'unless the Board has "
+                                             "issued the well owner or operator a transport permit")
+      and _e366["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e366.get("as_of") == "2025-10-16",
+      "  the entry's threshold is the 10,000 gallons a day Rule 5.1(a) sets for an exempt well, not the statute's "
+      "25,000, and its export line gives Chapter 12's terms")
+_raw366 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "trinity-glen-rose-groundwater-conservation-district--7146a5bc.txt")
+_q366 = [a["quote"] for a in _b366.values() if isinstance(a, dict) and a.get("quote")]
+_t366 = " ".join(open(_raw366, encoding="utf-8").read().split()) if os.path.exists(_raw366) else None
+check(len(_q366) == 6 and (_t366 is None or all(" ".join(q.split()) in _t366 for q in _q366))
+      and (_t366 is None or ("fractur" not in _t366.lower() and "DISTRICT RULES AS ADOPTED OCTOBER 16, 2025" in _t366))
+      and all(";" not in str(a.get("note") or "") for a in _b366.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t366 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c366 = _dof366.clause("Trinity Glen Rose GCD")
+check(_c366.startswith("Trinity Glen Rose Groundwater Conservation District's own rules on oilfield water (Trinity Glen "
+                       "Rose Groundwater Conservation District, District Rules, as adopted October 16, 2025, read by hand "
+                       "2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Chapter 2(72) (Water well or "
+          "well); Rule 5.2(a)(1), (2))" in _c366
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c366
+      and _c366.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's conditions "
+      "and the one silent question")
+_qn366 = _sl366.LINES["oilfield_supply_wells"]({"location.lat": 29.5783, "location.lon": -98.6897, "parcel.county": "Bexar",
+                                               "parcel.gcd": "Trinity Glen Rose GCD"}) or ""
+check("; Trinity Glen Rose Groundwater Conservation District's own rules on oilfield water (" in _qn366
+      and _qn366.index("own rules on oilfield water") < _qn366.index("(TWDB Submitted Drillers' Reports"),
+      "  at Helotes, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
+      "still speaks and closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- Southwestern Travis County GCD's rules on oilfield water (2026-11-14)
+print("\nSouthwestern Travis County GCD's own rules on oilfield water, from its rules amended through September 10, 2025")
+import districtoilfield as _dof367                                            # noqa: E402
+import oilfieldlens as _ol367                                                 # noqa: E402
+import sitelines as _sl367                                                    # noqa: E402
+import yaml as _yml367                                                        # noqa: E402
+_e367 = ((_yml367.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Southwestern Travis County Groundwater Conservation District") or {}
+_b367 = _dof367.blocks().get("Southwestern Travis County Groundwater Conservation District") or {}
+_v367 = {q: str((_b367.get(q) or {}).get("value")) for q in _dof367.VALUES}
+check({k: v for k, v in _v367.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v367["term_or_temporary_permit"].startswith("a temporary Operating Permit for an existing well")
+      and _b367["production_water_requires_permit"]["rule"] == "Rule 3.1(B)(4); Rule 3.1(A)"
+      and _b367["export_permit_required"]["rule"] == "Rule 3.5(B)(8), (D)(8); Rule 3.1(B)(9)(e); Rule 2 (Operating Permit)"
+      and _b367.get("source_sha256") == "2371892e62ca0eb79cebe47078ae5a5cd317d4d60e246e281860898e2a6b9c4d"
+      and _b367.get("source_url", "") == _e367.get("source_url", "") + "?ver=1789144102000"
+      and str(_b367.get("read_on")) == "2026-11-14" and "amended through September 10, 2025" in _b367.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms once registered, production water under an Operating "
+      "Permit the District may not deny, a permitted well metered, export only under an Operating Permit, frac water "
+      "silent, read by the hash of the copy held from the address the entry names")
+_raw367 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "southwestern-travis-county-groundwater-conservation-district--3bab7837.txt")
+_q367 = [a["quote"] for a in _b367.values() if isinstance(a, dict) and a.get("quote")]
+_t367 = " ".join(open(_raw367, encoding="utf-8").read().split()) if os.path.exists(_raw367) else None
+check(len(_q367) == 6 and (_t367 is None or all(" ".join(q.split()) in _t367 for q in _q367))
+      and (_t367 is None or ("fractur" not in _t367.lower()
+                             and "Amended: September 10, 2025 (Effective October 1, 2025)" in _t367))
+      and all(";" not in str(a.get("note") or "") for a in _b367.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t367 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c367 = _dof367.clause("Southwestern Travis County GCD")
+check(_c367.startswith("Southwestern Travis County Groundwater Conservation District's own rules on oilfield water "
+                       "(Adopted Rules of the Southwestern Travis County Groundwater Conservation District, amended "
+                       "through September 10, 2025, effective October 1, 2025, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 3.1(B)(4); Rule 3.1(A))" in _c367
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c367
+      and _c367.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts production water under permit and "
+      "names the one silent question")
+_rec367 = {"location.lat": 30.3085, "location.lon": -97.9450, "parcel.county": "Travis",
+           "parcel.gcd": "Southwestern Travis County GCD"}
+_qn367 = _sl367.LINES["oilfield_supply_wells"](_rec367) or ""
+_lz367 = _ol367.lens(_rec367, lines={})
+_gd367 = [f["text"] for p in _lz367["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn367 == "" and any(t.startswith("Southwestern Travis County Groundwater Conservation District's own rules on "
+                                        "oilfield water (") for t in _gd367),
+      "  at Bee Cave, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Comal Trinity GCD's rules on oilfield water (2026-11-14)
+print("\nComal Trinity GCD's own rules on oilfield water, from its Chapters 11 and 5, revised October 19, 2020")
+import districtoilfield as _dof368                                            # noqa: E402
+import oilfieldlens as _ol368                                                 # noqa: E402
+import sitelines as _sl368                                                    # noqa: E402
+_b368 = _dof368.blocks().get("Comal Trinity Groundwater Conservation District") or {}
+_v368 = {q: str((_b368.get(q) or {}).get("value")) for q in _dof368.VALUES}
+check(_v368 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b368["rig_supply_exempt"]["rule"] == "Rule 11.3(1)(c)(i); Rule 5.2(1), (3)"
+      and _b368["meter_or_report"]["rule"] == "Rule 11.4(1); Rule 11.5(1)"
+      and _b368.get("source_sha256") == "3bbf4cd916a8d5ee19351a404ad7451463ce25ffa6bc9a0363f9759390cd8f23"
+      and _b368.get("source_url") == "https://www.comaltrinitygcd.com/_files/ugd/e62693_733c317dce614f349064baa832693def.pdf"
+      and str(_b368.get("read_on")) == "2026-11-14"
+      and "Chapter 11, Fee Schedule, and Chapter 5, Well Registration and Drilling Authorization" in _b368.get("read_from", ""),
+      "  the rig-supply well outside the production permit and fee on the statute's terms, every well authorized before "
+      "it is drilled, a non-exempt well metered and reported each quarter, and frac water, production water, export "
+      "and short-term permits silent, read from Chapter 11 by its hash with Chapter 5")
+_rd368 = os.path.join(_REPO, "data", "water", "raw", "district_rules")
+_p368 = [os.path.join(_rd368, f"comal-trinity-groundwater-conservation-district--{h}.txt") for h in ("ef4f4900", "a964f2e4")]
+_q368 = [a["quote"] for a in _b368.values() if isinstance(a, dict) and a.get("quote")]
+_t368 = (" ".join(" ".join(open(p, encoding="utf-8").read().split()) for p in _p368)
+         if all(os.path.exists(p) for p in _p368) else None)
+check(len(_q368) == 3 and (_t368 is None or all(" ".join(q.split()) in _t368 for q in _q368))
+      and (_t368 is None or ("fractur" not in _t368.lower() and "export" not in _t368.lower()
+                             and _t368.count("Revised October 19, 2020 by Board Order; effective October 19, 2020.") >= 2))
+      and all(";" not in str(a.get("note") or "") for a in _b368.values() if isinstance(a, dict)),
+      f"  its three quotes are the rules' own words, found in the held text of the two chapters, both revised October "
+      f"19, 2020, which never name fracturing or export ({'checked' if _t368 else 'the text is not on this machine'}), "
+      f"and no note carries a semicolon")
+_c368 = _dof368.clause("Comal Trinity GCD")
+check(_c368.startswith("Comal Trinity Groundwater Conservation District's own rules on oilfield water (Comal Trinity "
+                       "Groundwater Conservation District Rules, Chapter 11, Fee Schedule, and Chapter 5")
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, moving the water out of "
+          "the district, a short-term permit class — the rules say nothing either way, which is not an exemption" in _c368
+      and _c368.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names its four silent questions, frac "
+      "water first")
+_rec368 = {"location.lat": 29.7438, "location.lon": -98.4531, "parcel.county": "Comal", "parcel.gcd": "Comal Trinity GCD"}
+_qn368 = _sl368.LINES["oilfield_supply_wells"](_rec368) or ""
+_lz368 = _ol368.lens(_rec368, lines={})
+_gd368 = [f["text"] for p in _lz368["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn368 == "" and any(t.startswith("Comal Trinity Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd368),
+      "  at Bulverde, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

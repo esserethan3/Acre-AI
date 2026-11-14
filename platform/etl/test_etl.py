@@ -41956,6 +41956,51 @@ check("; Mesquite GCD's own rules on oilfield water (" in _qn351
       "  in Collingsworth County, by the District's rig-supply reports, the oilfield supply wells line closes on the "
       "district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Presidio County UWCD's rules on oilfield water (2026-11-14)
+print("\nPresidio County UWCD's own rules on oilfield water, from its rules as amended through October 23, 2025")
+import districtoilfield as _dof352                                            # noqa: E402
+import sitelines as _sl352                                                    # noqa: E402
+_b352 = _dof352.blocks().get("Presidio County Underground Water Conservation District") or {}
+_v352 = {q: str((_b352.get(q) or {}).get("value")) for q in _dof352.VALUES}
+check({k: v for k, v in _v352.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT"}
+      and _v352["term_or_temporary_permit"].startswith("a Temporary Emergency Permit for an existing well in an emergency")
+      and _b352["meter_or_report"]["rule"] == "Rule 5.6(d); Rule 5.6(a); Rule 8.1"
+      and _b352["export_permit_required"]["rule"] == "Rule 10.1; Rule 10.4; Rule 12.1(a)(4)"
+      and _b352.get("source_sha256") == "c1626796cd47ecfad18e8350e511d429b2e226e6742295694d05d4254a77c1e7"
+      and _b352.get("source_url") == "https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf"
+      and str(_b352.get("read_on")) == "2026-11-14" and "as amended through October 23, 2025" in _b352.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, registered and reporting monthly, export inside the Operating "
+      "Permit, a Temporary Emergency Permit and a 180-day rig exemption, frac and production water silent, read by the "
+      "rules' hash")
+_raw352 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "presidio-county-underground-water-conservation-district--6211e917.txt")
+_q352 = [a["quote"] for a in _b352.values() if isinstance(a, dict) and a.get("quote")]
+_t352 = " ".join(open(_raw352, encoding="utf-8").read().split()) if os.path.exists(_raw352) else None
+check(len(_q352) == 5 and (_t352 is None or all(" ".join(q.split()) in _t352 for q in _q352))
+      and (_t352 is None or ("frac" not in _t352.lower() and "hydraulic" not in _t352.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b352.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac or hydraulic "
+      f"({'checked' if _t352 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c352 = _dof352.clause("Presidio County UWCD")
+check(_c352.startswith("Presidio County Underground Water Conservation District's own rules on oilfield water (Presidio "
+                       "County Underground Water Conservation District Rules, originally adopted July 21, 2008, as amended "
+                       "through October 23, 2025, read by hand 2026-11-14)")
+      and "metering or reporting for such a well is required (Rule 5.6(d); Rule 5.6(a); Rule 8.1)" in _c352
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own" in _c352
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well" in _c352
+      and _c352.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the monthly report, export inside "
+      "the permit and the two silent questions")
+_qn352 = _sl352.LINES["oilfield_supply_wells"]({"location.lat": 30.3900, "location.lon": -104.0600, "parcel.county": "Presidio",
+                                               "parcel.gcd": "Presidio County UWCD"}) or ""
+check("; Presidio County Underground Water Conservation District's own rules on oilfield water (" in _qn352
+      and _qn352.index("own rules on oilfield water") < _qn352.index("(TWDB Submitted Drillers' Reports"),
+      "  in Presidio County, by one of its two rig-supply reports, the oilfield supply wells line closes on the "
+      "district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

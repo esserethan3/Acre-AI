@@ -3184,6 +3184,40 @@ districts:
     source_url: "https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf"
     as_of: "2025-10-23"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Presidio County Underground Water Conservation District Rules, originally adopted July 21, 2008, as amended through October 23, 2025
+      source_url: https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf
+      source_sha256: c1626796cd47ecfad18e8350e511d429b2e226e6742295694d05d4254a77c1e7
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.6(a)(2), (c)(1), (d)
+        quote: Drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the RRC provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms, free of the permit and meter requirements but registered (5.1) and reporting monthly (5.6(d)), and permitted once its water no longer supplies the rig alone (5.6(c)(1))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.1(a)
+        quote: All wells must be registered with the District.
+        note: every well, a new one before it is drilled, the District then telling the registrant whether it is exempt
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 5.6(d); Rule 5.6(a); Rule 8.1
+        quote: A person or entity that is exempt from permitting under Subsections (a)(2) and (a)(3) shall report monthly to the District
+        note: the rig-supply well needs no meter but reports each month the water withdrawn, the water the rig needed and any withdrawn for other purposes (5.6(a), (d)), and a nonexempt well is metered (8.1)
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 10.1; Rule 10.4; Rule 12.1(a)(4)
+        quote: Any person who seeks to export groundwater produced from a well within the District's boundaries to a place of use outside the District's boundaries must first obtain authorization from the District.
+        note: the Operating Permit carries the export terms (10.1), transport is metered and reported (10.4), and the transport fee is negotiated, a rate of up to 20 cents a thousand gallons rising each year from 2024, or a surcharge of half the production fee (12.1)
+      term_or_temporary_permit:
+        value: a Temporary Emergency Permit for an existing well in an emergency, until the Board decides its permit application, and an exemption of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 5.5; Rule 5.6(a)(4)
+        quote: Upon application, the General Manager may grant a Temporary Emergency Permit that authorizes the withdrawal of water from an existing well not currently permitted by the District.
   "Plateau Underground Water Conservation and Supply District":
     production_limit_afy_per_acre: 1
     absolute_cap_afy_per_permit: 250

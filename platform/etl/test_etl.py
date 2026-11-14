@@ -41914,6 +41914,48 @@ check("; Hickory Underground Water Conservation District No. 1's own rules on oi
       "  in San Saba County, by the District's one rig-supply report, the oilfield supply wells line closes on the "
       "district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Mesquite GCD's rules on oilfield water (2026-11-14)
+print("\nMesquite GCD's own rules on oilfield water, from its rules effective April 24, 2026")
+import districtoilfield as _dof351                                            # noqa: E402
+import sitelines as _sl351                                                    # noqa: E402
+_b351 = _dof351.blocks().get("Mesquite GCD") or {}
+_v351 = {q: str((_b351.get(q) or {}).get("value")) for q in _dof351.VALUES}
+check(_v351 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "YES", "term_or_temporary_permit": "SILENT"}
+      and _b351["production_water_requires_permit"]["rule"] == "Rule 16.39; Rule 7.4"
+      and _b351["export_permit_required"]["rule"] == "Rule 12.1; Rule 12.2; Rule 12.5; Rule 12.7"
+      and _b351.get("source_sha256") == "8a8fb98668fb821ac7f2c9f13c8b5eb57b58864404379eb791b9aa0e741b31db"
+      and _b351.get("source_url") == "https://mesquitegcd.gov/wp-content/uploads/2026/04/Adopted-Rules-04232026.pdf"
+      and str(_b351.get("read_on")) == "2026-11-14" and "effective April 24, 2026" in _b351.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms and registered, a Railroad Commission injection water source "
+      "well outside the rules, an Export Permit, frac water and short-term permits silent, read by the rules' hash")
+_raw351 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "mesquite-groundwater-conservation-district--d6bc80dc.txt")
+_q351 = [a["quote"] for a in _b351.values() if isinstance(a, dict) and a.get("quote")]
+_t351 = " ".join(open(_raw351, encoding="utf-8").read().split()) if os.path.exists(_raw351) else None
+check(len(_q351) == 5 and (_t351 is None or all(" ".join(q.split()) in _t351 for q in _q351))
+      and (_t351 is None or ("frac" not in _t351.lower() and _t351.lower().count("hydraulic") == 1
+                             and "Hydraulic backpressure from the system does not satisfy this requirement." in _t351
+                             and _t351.startswith("Rules of Mesquite Groundwater Conservation District Effective April 24, 2026")))
+      and all(";" not in str(a.get("note") or "") for a in _b351.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac and whose one "
+      f"hydraulic is a check valve's backpressure "
+      f"({'checked' if _t351 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c351 = _dof351.clause("Mesquite GCD")
+check(_c351.startswith("Mesquite GCD's own rules on oilfield water (Rules of Mesquite Groundwater Conservation District, "
+                       "effective April 24, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 16.39; Rule 7.4)" in _c351
+      and "moving the water out of the district needs a permit (Rule 12.1; Rule 12.2; Rule 12.5; Rule 12.7)" in _c351
+      and "silent on water for hydraulic fracturing" in _c351 and _c351.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the injection water source "
+      "exclusion, the Export Permit and the silent questions")
+_qn351 = _sl351.LINES["oilfield_supply_wells"]({"location.lat": 34.9500, "location.lon": -100.3400, "parcel.county": "Collingsworth",
+                                               "parcel.gcd": "Mesquite GCD"}) or ""
+check("; Mesquite GCD's own rules on oilfield water (" in _qn351
+      and _qn351.index("own rules on oilfield water") < _qn351.index("(TWDB Submitted Drillers' Reports"),
+      "  in Collingsworth County, by the District's rig-supply reports, the oilfield supply wells line closes on the "
+      "district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

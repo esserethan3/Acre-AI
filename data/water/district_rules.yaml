@@ -4467,6 +4467,41 @@ districts:
     as_of: "2026-04-24"
     read_on: "2026-09-17"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of Mesquite Groundwater Conservation District, effective April 24, 2026
+      source_url: https://mesquitegcd.gov/wp-content/uploads/2026/04/Adopted-Rules-04232026.pdf
+      source_sha256: 8a8fb98668fb821ac7f2c9f13c8b5eb57b58864404379eb791b9aa0e741b31db
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 7.5; Rule 7.15(2)
+        quote: A Well used solely to supply Water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas (RRC) is exempt by law from permitting under TWC § 36.117, provided the Person holding the RRC permit is responsible for drilling and operating the Water Well, and provided that the Well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms, still registered, and a permit is needed once the well no longer supplies the rig alone and can produce more than 25,000 gallons a day (7.5(1))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 16.39; Rule 7.4
+        quote: The term shall not include any injection Water source Well regulated by the Railroad Commission of Texas
+        note: an injection water source well the Railroad Commission regulates is not a well under these rules and needs no District permit, and any other well producing water for an oil or gas well is permitted like any other (7.4)
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 7.5; Rule 7.2; Rule 7.6
+        quote: Even though exempt by law from permitting under TWC § 36.117, such Wells must be registered with the District.
+        note: the rig-supply well, and every domestic well drilled since the rules took effect (7.2), on the District's form (7.6)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 4.1; Rule 12.5; Rule 12.6
+        quote: All Groundwater produced from non-exempt Wells within the District after January 1, 2017 shall be metered by a District approved flow meter.
+        note: every non-exempt well since January 1, 2017, and an export facility's wells and the point where its water leaves the District, with monthly and annual export reports (12.5, 12.6)
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 12.1; Rule 12.2; Rule 12.5; Rule 12.7
+        quote: An Export Permit, as provided herein shall not be required if the exportation of Water began prior to March 2, 1997.
+        note: an Export Permit for water moved out of the District, none for an export begun before March 2, 1997, which registers its facility and needs a permit to grow (12.1), for three years, or thirty once a conveyance system is begun (12.7)
+      term_or_temporary_permit:
+        value: SILENT
 
   # Pineywoods was reachable and publishing all along. Its own management plan
   # says only that "District rules are available upon request from the District",

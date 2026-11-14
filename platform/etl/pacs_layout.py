@@ -220,13 +220,15 @@ def convert(xlsx: str | None = None, version: str = "", posted_by: str = "", pdf
         rows = _pdf_rows(pdf)
         blank_ends = False
     else:
+        if not xlsx:
+            raise SystemExit("pacs_layout: give the layout as a spreadsheet or as a PDF")
         import openpyxl
         wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
         ws = wb.worksheets[0]
         rows = [[("" if v is None else str(v).strip()) for v in r[:6]] for r in ws.iter_rows(values_only=True)]
         wb.close()
         blank_ends = True
-    src = os.path.basename(pdf or xlsx)
+    src = os.path.basename(pdf or xlsx or "")
     vdate = next((c.split("Version Date:", 1)[1].strip() for r in rows[:40] for c in r if "Version Date:" in c), None)
 
     def section(title_re: str) -> list:

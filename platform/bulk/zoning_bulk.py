@@ -36,7 +36,7 @@ FIELDS = ("parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "par
 
 def cities_on_file(ov: Overlays) -> list[str]:
     feats = ov._layer("zoning").get("features", []) if "zoning" in ov.layer_names() else []
-    return sorted({(f.get("properties") or {}).get("CITY") for f in feats} - {None})
+    return sorted({c for c in ((f.get("properties") or {}).get("CITY") for f in feats) if c is not None})
 
 
 def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict:

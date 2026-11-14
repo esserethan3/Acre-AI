@@ -108,10 +108,14 @@ def tiles(x0: float, y0: float, x1: float, y1: float, res: float, tile_px: int =
     return cores
 
 
-def fetch(bb: tuple, dest: str, retries: int = 8, res: float = PX_M, albers: tuple | None = None) -> str:
+def fetch(bb: tuple | None, dest: str, retries: int = 8, res: float = PX_M, albers: tuple | None = None) -> str:
     """A box of the DEM as a float32 GeoTIFF on disk (EPSG:5070, `res` metres):
     the county box in degrees, or a tile already in Albers metres."""
-    x0, y0, x1, y1 = albers if albers else albers_box(bb)
+    if not albers:
+        if bb is None:
+            raise SystemExit("fetch: give a county box in degrees or a tile in Albers metres")
+        albers = albers_box(bb)
+    x0, y0, x1, y1 = albers
     w, h = int((x1 - x0) / res) + 1, int((y1 - y0) / res) + 1
     if w > MAX_PX or h > MAX_PX:
         raise SystemExit(f"box is {w}x{h} px at {res:g} m, past the service's {MAX_PX} — tile it")

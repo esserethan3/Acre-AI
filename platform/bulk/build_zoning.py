@@ -207,6 +207,7 @@ def pull_city(city: str) -> list:
 def dissolve(city: str, rows: list, tol_m: float = 10.0) -> list:
     """One feature per (code, desc), unioned and simplified."""
     from shapely.ops import unary_union
+    from shapely.geometry import MultiPolygon
     from shapely.geometry import mapping
     groups: dict = {}
     for code, desc, geom in rows:
@@ -226,7 +227,7 @@ def dissolve(city: str, rows: list, tol_m: float = 10.0) -> list:
         # as one multipolygon its bbox covers every grid cell in town and
         # every parcel tests every district's thousands of vertices — Travis
         # ran past ten minutes. As parts, the bbox test does its job.
-        parts = list(u.geoms) if u.geom_type == "MultiPolygon" else [u]
+        parts = list(u.geoms) if isinstance(u, MultiPolygon) else [u]
         for part in parts:
             if part.area * 111320.0 * 110540.0 < 400.0:      # a dissolve sliver, not a district
                 continue

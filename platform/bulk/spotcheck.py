@@ -171,7 +171,7 @@ def marker_families() -> dict:
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     sys.path.insert(0, ROOT)
     import sitelines
-    readers = [(f"row:{name}", fn) for name, fn in sitelines.LINES.items()]
+    readers: list = [(f"row:{name}", fn) for name, fn in sitelines.LINES.items()]
     for mod_name in ("energyscore", "industrialscore", "solarscore", "readiness"):
         try:
             mod = __import__(mod_name)
@@ -290,7 +290,7 @@ _WORD = re.compile(r"[A-Za-z]{6,}")
 _ANYWORD = re.compile(r"[A-Za-z0-9']+")
 
 
-def _phrases(value: str) -> list:
+def _phrases(value: object) -> list:
     """Consecutive word pairs and triples from a sensitive value, each holding at
     least one distinctive word — so "OF THE" cannot fire and "SHALLOW WATER" can."""
     ws = _ANYWORD.findall(str(value or ""))

@@ -132,7 +132,7 @@ def _envirofacts_rows(force: bool) -> list[dict]:
         out.append({"pwsid": str(r["pwsid"]).upper(), "sample_id": str(r["sample_id"]),
                     "code": r.get("contaminant_code"), "mg_l": _num(r.get("sample_measure")),
                     "sign": (r.get("result_sign_code") or None), "unit": r.get("unit_of_measure"),
-                    "start": _arc.mdy(s.get("sampling_start_date")), "end": _arc.mdy(s.get("sampling_end_date"))})
+                    "start": _arc.mdy(s.get("sampling_start_date") or ""), "end": _arc.mdy(s.get("sampling_end_date") or "")})
     return out
 
 

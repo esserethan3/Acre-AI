@@ -47,7 +47,7 @@ SWN_RE = re.compile(r"^[A-Z]{2}-(\d\d)-(\d\d)-(\d)(\d\d)(?![\d-])")
 
 def _get(url: str, params: dict | None = None, tries: int = 4):
     import requests
-    last = None
+    last: Exception = RuntimeError(f"no attempt made at {url}")
     for i in range(tries):
         try:
             r = requests.get(url, params=params, timeout=180, headers={"User-Agent": "acre-ai water research (python-requests)"})
@@ -98,7 +98,7 @@ def summarise(sites: list, meas: list) -> list[dict]:
         if not sid or not str(sid).startswith("USGS-"):
             continue
         try:
-            v = float(p.get("value"))
+            v = float(p.get("value", ""))
         except (TypeError, ValueError):
             continue
         if (p.get("unit_of_measure") or "ft") != "ft":

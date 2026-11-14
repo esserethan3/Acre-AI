@@ -227,7 +227,7 @@ def summarize(gwdb: str = GWDB, dest: str = SUMMARY) -> dict:
         if well in out:
             out[well]["level"] = {"date": date, "ft": depth, "method": method}
     # annual medians for the trend, last thirty years of the store's record
-    maxy = con.execute("SELECT max(CAST(substr(date, 1, 4) AS INTEGER)) FROM levels WHERE date IS NOT NULL").fetchone()[0] or 0
+    maxy = (con.execute("SELECT max(CAST(substr(date, 1, 4) AS INTEGER)) FROM levels WHERE date IS NOT NULL").fetchone() or (None,))[0] or 0
     rows = con.execute(
         "SELECT well, CAST(substr(date, 1, 4) AS INTEGER) AS y, median(depth_ft) FROM levels "
         "WHERE publishable AND NOT questionable AND depth_ft IS NOT NULL AND date IS NOT NULL "
@@ -310,7 +310,7 @@ def load_summary(path: str = SUMMARY) -> dict:
 class WellIndex:
     def __init__(self, wells: dict, lat0: float):
         import numpy as np
-        from scipy.spatial import cKDTree
+        from scipy.spatial import cKDTree  # type: ignore[attr-defined]
         self.kx = 111320.0 * math.cos(math.radians(lat0)); self.ky = 110540.0
         self.ids = list(wells)
         self.recs = [wells[w] for w in self.ids]

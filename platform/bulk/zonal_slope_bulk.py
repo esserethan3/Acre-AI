@@ -73,7 +73,7 @@ def zonal(slope, transform, polys_albers: list, area_m2: float, res: float) -> d
     if r1 <= r0 or c1 <= c0:
         return None
     sub = slope[r0:r1, c0:c1]
-    wtr = windows.transform(windows.Window(c0, r0, c1 - c0, r1 - r0), transform)
+    wtr = windows.transform(windows.Window(c0, r0, c1 - c0, r1 - r0), transform)  # pyright: ignore[reportCallIssue]
     inside = features.geometry_mask([mapping(geom)], out_shape=sub.shape, transform=wtr, invert=True, all_touched=False)
     vals = sub[inside]
     vals = vals[np.isfinite(vals)]

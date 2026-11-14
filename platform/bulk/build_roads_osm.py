@@ -65,7 +65,7 @@ def speed_mps(tags: dict) -> float:
         except ValueError:
             mph = None
     if mph is None or mph <= 0 or mph > 85:
-        mph = MPH.get(tags.get("highway"), 30)
+        mph = MPH.get(tags.get("highway") or "", 30)
     return mph * 0.44704
 
 

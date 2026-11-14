@@ -171,7 +171,7 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
             spelling["unmatched"][raw_county] = spelling["unmatched"].get(raw_county, 0) + 1
 
         cause = (r.get("cause") or "").strip().upper() or None
-        cls = CAUSE_CLASS.get(cause, "OTHER_OR_UNSTATED")
+        cls = CAUSE_CLASS.get(cause or "", "OTHER_OR_UNSTATED")
         cause_counts[cause or "(none given)"] = cause_counts.get(cause or "(none given)", 0) + 1
         val, unit = _amount(r)
         unit_counts[unit or "(none given)"] = unit_counts.get(unit or "(none given)", 0) + 1

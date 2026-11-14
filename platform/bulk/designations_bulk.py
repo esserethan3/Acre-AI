@@ -134,7 +134,7 @@ class NearTree:
 
     def nearest_many(self, lons, lats, far_m: float) -> list:
         np, sh = self.np, self.sh
-        out = [None] * len(lons)
+        out: list = [None] * len(lons)
         if self.tree is None or not len(lons):
             return out
         pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
@@ -156,7 +156,7 @@ def is_amenity(props: dict) -> bool:
             and acres >= AMENITY_MIN_ACRES)
 
 
-def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list, lcra_hits: list = ()) -> dict:
+def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list, lcra_hits: list | tuple = ()) -> dict:
     """The stamps for the water under the parcel: the district that permits
     wells ("NONE" once checked — rule of capture, no district), the major
     aquifer(s), the TCEQ Edwards zone and the PGMA where the parcel sits."""

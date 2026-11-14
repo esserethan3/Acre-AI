@@ -16,7 +16,7 @@ The four decisions the next-steps plan asked for (its section 4), as answered:
 | FracFocus's "may not be altered" terms | **Option A: accept the terms.** The download is kept byte for byte with its sha256 as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus; no filtered row is presented as FracFocus's own | `data-rights.md`; `build_fracfocus.py`; new sources §6 below |
 | CI minutes | **Trim the workflows now, a self-hosted runner on the `acre-work` VM later.** The trimmed workflows were committed after their diff was shown. The runner was dropped in round 3 (2026-10-30): CI runs on GitHub's runners within Ethan's Actions budget | next-steps step 2 |
 | The oilfield lens | **Build it after steps 5–8**, kept out of the Readiness Water score | the lens section below |
-| Martin County | **Resumed for the step 8 golden-parcel test at Stanton only.** All other Martin County work, Permian Basin UWCD's rules and the title tracer stay paused | the golden parcels and §12 below |
+| Martin County | **Resumed for the step 8 golden-parcel test at Stanton only.** All other Martin County work, Permian Basin UWCD's rules and the title tracer stay paused. *Later:* the rest resumed for the proof of concept on 2026-11-11, once the statewide layers were on `main` (#112); the title tracer stays paused | the golden parcels and §12 below |
 
 ## Decisions, round 2 (Ethan, 2026-10-30)
 
@@ -28,7 +28,7 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 | The 32 frac letters and Duval's | **Reword every letter to ask only for existing records, and ready the oil set**: a send checklist for the eight districts with the most frac-supply reports (Santa Rita, Glasscock, Mesa, Wintergarden, Middle Pecos, Evergreen, Irion County, Pecan Valley) and Duval. The other 24 are held. Nothing is sent until Ethan says so | `records_requests/water/DISPATCH_MANIFEST.md`, the oil set |
 | CI | **Add a payment method and a small Actions budget** (Ethan, in GitHub's billing settings), so jobs run again now. Until a run is green, the full local run (`platform/checks.sh`) is the gate | `.github/workflows/tests.yml` |
 | Stanton's daily-injection row | **Hand-check it** under the Stanton golden-parcel exception | the golden parcels below |
-| Martin County otherwise | **Stays paused**: Permian Basin UWCD's rules and the title tracer | §12 below |
+| Martin County otherwise | **Stays paused**: Permian Basin UWCD's rules and the title tracer. *Later:* Martin County's work resumed for the proof of concept on 2026-11-11 (#112), and Permian Basin UWCD's rules were read on 2026-11-13; the title tracer stays paused | §12 below |
 
 ## Round 3: no Google Cloud, no Google Drive (2026-10-30)
 
@@ -144,7 +144,7 @@ Three more, found while working the next steps:
 | 9 | Groundwater protection depths | **built** (2026-11-08): RRC's own protection depth for 456,974 wells from the Full Wellbore file, `build_protection_depths.py` → `data/water/protection_depths.json.gz`, read by `protectiondepths.py` first on the `usable_water_bound` row ("The protection depths from RRC's Full Wellbore file", below); and the bound from casing after it — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination is read** since 2026-11-08: segment 11 of the Full Wellbore file, WBFRESH, "Well Bore Usable Quality Water Protection" (WBA091, last updated May 20, 2019), gives each well's protection depth and the date of the letter that set it, and the line now leads with it. The bound stays after it, tested well by well against those depths: it holds at 54 percent of the 119,440 wells with both. The plugging and H-15 segments' base of usable water are not read. The Surface Casing Estimator is interactive only |
 | 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, one in Culberson County the plan did not (WQ0005474000), a desalination plant in Midland County (WQ0005505000), and one in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). A desalination plant on Harbor Island was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept, here or in the store. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
 | 11 | Regional context | **written** as a memo, never a parcel row — `produced-water-context.md`, read 2026-10-29 at the sources themselves where they answered: the consortium's 2024 report to the Legislature (12 million bbl a day from horizontal wells in the Texas Permian, split roughly 50/50 between the basins; 15 million in 2042 in its base case), GWPC's 2021 volumes (8,107,645,550 bbl for Texas, approximated from injection reports because RRC requires no produced-water reporting), and the BEG paper's abstract as the publisher deposited it with Crossref (about 5 billion bbl from unconventional wells in 2022, 70% Delaware; Delaware water 3.6 times its frac demand, the Midland's about equal to it). One correction to the plan: the 8.1 million bbl a day it calls current oil and gas water use, taken from Texas Tech's newsletter, matches to the digit the report's forecast peak for fracturing (381,000 acre-feet a year), and the report's text gives no current figure of that size; the two 8.1s in §11 (a day there, a year from GWPC) are unrelated. Frac water is reported job by job under Statewide Rule 29 (16 TAC §3.29(c)(2)(A)(viii)), which is what FracFocus holds |
-| 12 | Produced-water ownership: join to the title tracer | **paused, not built**: the title tracer and Martin County work are paused until Ethan says otherwise, and the plan names Martin and Midland County records first. The flags stay as the plan lists them; *Cactus Water Services v. COG Operating* is cited in the memo's closing section only as why a basin's produced water is not a supply on offer |
+| 12 | Produced-water ownership: join to the title tracer | **paused, not built**: the title tracer is paused until Ethan says otherwise (Martin County's other work resumed for the proof of concept on 2026-11-11), and the plan names Martin and Midland County records first. The flags stay as the plan lists them; *Cactus Water Services v. COG Operating* is cited in the memo's closing section only as why a basin's produced water is not a supply on offer |
 
 ## Reconciliations (checked 2026-10-29)
 
@@ -210,7 +210,7 @@ districts' own rules and the export fee are held whatever a refresh brings.
 | Ector County, Gardendale (32.02, −102.37) | inside the Gardendale area's 9 km ring, under no groundwater district | UIC 000126970 (six H-10 months, 460,459 bbl); API 42-135-42608; TWDB report 222978; WQ0005505000 (29.5 mi, administratively complete 2026-01-26); ComCat; USGS sample 196 |
 | Pecos County, Fort Stockton (30.89, −102.88) | under Middle Pecos GCD, beyond every area's reach | UIC 000108268 (119,745 bbl in twelve months); TWDB report 365847; ComCat's two events; USGS sample 101041 |
 | McMullen County, Tilden (28.46, −98.55) | the export fee McMullen GCD's rules state | Rule 20(l): $0.025 per thousand gallons transported; UIC 000104698; APIs 42-311-35240 and 42-311-35782; TWDB report 286703; USGS sample 93801 |
-| Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD (this test only: Martin County work stays paused) | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
+| Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD, whose rules were read on 2026-11-13 once Martin County's work resumed | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
 | Kendall County, Hill Country (29.95, −98.85) | the control where no oilfield works: under Cow Creek GCD, outside the Permian review | BRACS well 24056's four slightly saline picks; the one unnumbered bottom spot within 1 mi; ComCat's nearest M3, 1982-03-28; the one outfall within 5 mi, a sewerage plant (SIC 4952) |
 | Yoakum County, Wasson field (33.05, −102.75) | under Sandy Land UWCD, whose Rule 3.1(b) with Rule 5.0(a) requires a permit for a frac-supply well; District 8A | UIC 000057425 and its twelve zero months; TexNet's UIC 000054994 against its 25,000 bbl/day permit; APIs 42-501-01254 and 42-501-33548; TWDB report 358948; the District's register, counted live; GMA 2's MAG report; USGS sample 95822 |
 | Reagan County, Midland Basin (31.30, −101.55) | outside Martin County, under Santa Rita UWCD; District 7C; 40.9 mi from WQ0005505000 | UIC 000104695 (400,283 bbl) and 000111637's 2015 pressure test; TexNet's UIC 000125910; APIs 42-383-37781 and 42-383-35931; TWDB report 281298; GMA 7's MAG report; USGS sample 95290; Santa Rita's Rule 1B |
@@ -281,7 +281,7 @@ same fact-only screens, and the scoring model leaves every response as before. T
 - **The fact memo opens on the lens.** It no longer says oil and gas subjects are left out.
 - **The records desk** serves its wells and pay-zone pages.
 - **The default region** is the Permian Basin's Texas counties: Reeves, Loving, Ward, Winkler, Culberson, Pecos, Crane,
-  Ector, Andrews, Midland, Upton, Reagan, Glasscock and Howard. Martin County stays out while its work is paused. The
+  Ector, Andrews, Midland, Upton, Reagan, Glasscock and Howard. Martin County stays out until Ethan says it joins. The
   smallest tract defaults to a section, 640 acres. `ACRE_PRESENT_REGION`, `ACRE_PRESENT_LABEL` and
   `ACRE_PRESENT_MIN_ACRES` set them as before.
 
@@ -4484,6 +4484,16 @@ record cites by hash is on `main`.
   20.7 minutes, against run 3442's 25.4. The checkout took 1.4 minutes against 1.0, the ETL suite, seven blocks
   larger, 12.0 against 14.4, the presentation suite 45 seconds against 58, the portal suite 100 against 145, the
   tenancy suite 34 against 43 and the type check 67 against 100. The job ended 9.3 minutes inside its 30-minute limit.
+- *2026-11-14, #151:* the fee documents no one had read, read by a person (twelve scans and two Word documents),
+  Kinney County GCD's ceiling put on its water use fee, and #150's CI record: `bf2fde51`, `3702edd2` and `0fd74759`.
+  `checks.sh` passed in full on `0fd74759`, 38 minutes (16:58 to 17:37 UTC); its runner-parity stage ran one source,
+  climate, because the first commit changes `build_water_county_coverage.py`, which climate's builders import, and it
+  passed in 801 seconds. Its smoke job, tests run 3445 (id 43622167626), passed every step from 17:38 to 17:43 UTC.
+  #151 merged with a merge commit, `70b59dc8`, at 17:44 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3446 (id 43622735109), from 17:44 to 18:05 UTC: every suite and the type check
+  passed, in 20.8 minutes, against run 3444's 20.7. The checkout took 1.3 minutes against 1.4, the ETL suite, two
+  blocks larger, 12.2 against 12.0, and the type check 69 seconds against 67. The presentation, portal and tenancy
+  suites took 45, 100 and 34 seconds, as in run 3444. The job ended 9.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10303,3 +10313,90 @@ an acre-foot a year and says its export fee is "To be negotiated". The hand read
 the basis to production and says why, the store's Kinney record and its counts by basis follow for that district
 alone, and the oilfield supply line says nothing of an export charge for Kinney County. Mid-East Texas GCD's ceiling,
 whose passage carries both kinds of words, is the suite's example of a cap in its place.
+
+## Martin County's work resumed: the guides and this page say so (2026-11-14)
+
+Ethan unpaused Martin County for the proof of concept once the statewide layers he set as the bar were on `main` (#112,
+2026-11-11), and Permian Basin UWCD's rules were read on 2026-11-13. Several places still said the work was paused.
+
+- **The knowledge pack's guides.** `01-start-here.md` said "Martin County work is paused", and the guardrails guide
+  "Martin County is paused: no further Martin processing until Ethan says otherwise". Both now say the work resumed for
+  the proof of concept on 2026-11-11 and the title tracer stays paused. The land-records guide's paragraph on the
+  delivered Martin archive, and the status guide's "paused 2026-10-25" against it, are about the archive and stay.
+- **This page.** The two decision rows of rounds 1 and 2 keep what was decided then, each with what came later. Step
+  12's line says the title tracer is what stays paused. The golden table's Stanton row, and the golden fixture's own
+  description of the parcel, no longer say its district's rules are unread.
+- **The presentation.** Its default oilfield region still leaves Martin County out. It was left out while the work was
+  paused, and whether a presentation carries it now is Ethan's to say: the region's comments, its test's label and this
+  page's line on the default region now say so, and nothing the presentation does has changed. `ACRE_PRESENT_REGION`
+  sets the counties either way.
+
+## Thirty modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 125 files on `platform/pyright_pending.txt`, 30 are clean now and off it, which
+  holds 95 files with 948 errors. Twenty-two had one error each: sixteen in `platform/bulk` (`build_buildings`,
+  `build_county_bounds`, `build_designstorm`, `build_district_registry`, `build_spc_severe`, `build_water_districts`,
+  `build_wug_areas`, `build_zoning`, `fetch_district_rules`, `geology_bulk`, `ordinance_probe`, `polytree`,
+  `traffic_bulk`, `twdb_wells_bulk`, `wellstatus_bulk`, `zoning_bulk`) and six in `platform/etl` (`lead_clusters`,
+  `market_import`, `order_reader`, `pricecard`, `regrid_pull`, `stratmap_convert`). Eight water builders had two each
+  (`build_dfc_reports`, `build_district_well_registers`, `build_entity_pumpage`, `build_evaporation`,
+  `build_gwdb_chemistry`, `build_pws_lcr`, `build_sso`, `gwdb_bulk`). No refresh job runs any of the thirty (runner
+  parity reaches no source from them), and no store moves.
+- **Two were faults.** `twdb_wells_bulk`'s closing reconcile line subtracted from the service's own count when the
+  service had given none (its count query answers None when it fails), a TypeError in place of the line: the line now
+  says what was pulled and no comparison. `build_water_districts` read a viewer sublayer's statistics when they were
+  neither cached nor fetched (downloads off), an AttributeError: it stops now in its own words, nothing written, as it
+  does for a sublayer it cannot name.
+- **The rest say what the code rests on.** COUNT(*)'s and max()'s one row, read once; a segment's four coordinates
+  spelled out in the call that takes seven; the first grid's header held present once a grid is read; the retrieval
+  stamp declared as possibly absent; a tornado track's end kept only with both its coordinates, as the line before it
+  already made sure; the polygon tree present whenever it is available; a MultiPolygon tested by its class; a held
+  record present once its document has been picked; the overlays present when the collapse layer is; `urllib.error`
+  imported, not reached through `urllib.request`; shapely's two imports tested together; the nearest-station list
+  declared a list; SciPy's `cKDTree`, which its stubs leave out of `scipy.spatial`, imported under a type comment in
+  two modules; a city list without None before the sort; numpy named for the checker alone; a price read once; an
+  order's count of thin pages absent only when its pages are; a card with no tier given no provenance line, as before;
+  a parcel's pieces computed once; a Mercator source's gross acres declared the number they are; the joint-planning
+  page held read once its block has run; a register's report number read only where one is printed; the pumpage
+  viewer's year key taking the county report's county, under a type comment, and a set difference that takes the row's
+  own names; an evaporation year's series, every one present; a GWDB county no longer sharing its name with a dict; a
+  missing and an empty sample date read alike; and a sewer overflow's missing cause falling to the unstated class, as
+  before.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite and the map build suite, which run `stratmap_convert`, `regrid_pull` and the others.
+
+## Twenty-two modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 95 files #374 left on `platform/pyright_pending.txt`, 22 are clean now and off
+  it, which holds 73 files with 891 errors. Eighteen are in `platform/bulk` (`build_fhfa_hpi`,
+  `build_gw_levels_county`, `build_roads_osm`, `build_usgs_gwlevels`, `buildings_bulk`, `city_bulk`,
+  `designations_bulk`, `fuels_bulk`, `oil_counties`, `read_dfc_county_tables`, `schools_bulk`, `sdwa_archive`,
+  `slope_bulk`, `spotcheck`, `streams_bulk`, `terrain_bulk`, `wetlands_bulk`, `zonal_slope_bulk`), three in
+  `platform/etl` (`industrial_sensitivity`, `pacs_layout`, `purge_licensed`), and the last is the tenancy suite
+  (`test_tenancy`). They held 57 errors, two to four each. No refresh job runs any of them (runner parity reaches no
+  source from them), and no store moves.
+- **Seven paths that raised a TypeError, none of them taken by a caller today.** `fuels_bulk`'s and `slope_bulk`'s
+  `fetch()`, given neither a county box nor an Albers tile, says so (every call gives it a tile). `terrain_bulk` gives
+  a parcel with a longitude and no latitude no slope points, as it gives one with neither. `sdwa_archive` stops on an
+  archive member with no rows at all, as it stops on one without its key column. `build_gw_levels_county` stops on a
+  levels store with no dated measurement, as it stops on a missing one. `pacs_layout` stops when the layout is given
+  neither as a spreadsheet nor as a PDF, where openpyxl raised. And `build_usgs_gwlevels`'s retry loop has a failure
+  to raise even when it made no attempt.
+- **The rest say what the code rests on.** The FHFA sheet's Year cell, a number in every Texas row, read under a type
+  comment; a way with no highway tag looked up by the empty name, which takes the default speed as None did; a
+  school's score and a USGS well measurement's value, when missing, read as the empty string, which the same except
+  clause catches; the marker audit's readers, row functions and score functions alike, held in one list, and its
+  phrase reader taking any value, as it always read None as empty; rasterio's `Window`, whose constructor attrs makes
+  at run time, called under a type comment as `cropland.py`'s two calls are; max()'s and COUNT(*)'s one row read once,
+  in two modules and the tenancy suite; SciPy's `cKDTree` imported under a type comment, as in #374; a parcel's
+  building record holding a source name beside its counts; the city tree's absence taken as its geometries' too, as
+  both are made together; a city's name read once where the set already kept only named cities; the nearest lists in
+  four modules declared lists; the LCRA hits' empty-tuple default named in its signature; a county's well tally
+  declared a dict of a count and two Counters; the DFC table reader's county names declared the dict `county_names()`
+  gives, which its readers already looked up with `get()`; a waterbody page's reply read as present once its features
+  are; `pyogrio.raw` imported by name; a sensitivity run's kept baseline taken by value, and its perturbed composite
+  declared a number, since every record it keeps has its freight score; and a synthetic record allowed the missing
+  sub-score it is given.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports seventeen of the 22; the tenancy suite; and an import of each of the other four
+  (`build_fhfa_hpi`, `build_gw_levels_county`, `oil_counties`, `zonal_slope_bulk`).

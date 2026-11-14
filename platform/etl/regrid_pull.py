@@ -287,9 +287,10 @@ def from_geojson(path: str, keep_geometry: bool = True):
         geom = f.get("geometry")
         rec = convert_record(props, rings_of(geom) if keep_geometry else None)
         if rec:
-            if keep_geometry and parts_of(geom):
-                rec["parcel.part_rings"] = parts_of(geom)
-                rec["parcel.pieces"] = 1 + len(rec["parcel.part_rings"])
+            parts = parts_of(geom) if keep_geometry else None
+            if parts:
+                rec["parcel.part_rings"] = parts
+                rec["parcel.pieces"] = 1 + len(parts)
             yield apn, rec
 
 

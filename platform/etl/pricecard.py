@@ -136,7 +136,7 @@ def price_card(target: dict, market: dict | None = None, dev_score: float | None
         "ASKING": "an asking price and roll comparisons; closed comps would settle the spread",
         "ASSESSED": "the appraisal roll only — Texas is a non-disclosure state, no sale price is public; a licensed "
                     "comps feed is what turns this into a bid figure",
-    }.get(tier)
+    }.get(tier or "")
     return {"tier": tier, "acres": acres,
             "estimated_acquisition": ({"value": round(acq), "basis": acq_basis, "source": acq_src} if acq else None),
             "comparable_implied_value": ({"value": round(implied), "basis": imp_basis} if implied else None),

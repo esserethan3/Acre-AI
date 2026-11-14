@@ -232,7 +232,8 @@ def classify(points: list, plays: list, basin_list: list) -> dict:
     import shapely
     xs = np.array([p[1] for p in points]); ys = np.array([p[2] for p in points])
     codes = [p[0] for p in points]
-    res = collections.defaultdict(lambda: {"n": 0, "plays": collections.Counter(), "basins": collections.Counter()})
+    res: collections.defaultdict = collections.defaultdict(
+        lambda: {"n": 0, "plays": collections.Counter(), "basins": collections.Counter()})
     for c in codes:
         res[c]["n"] += 1
     for kind, items, key in (("plays", plays, "name"), ("basins", basin_list, "name")):

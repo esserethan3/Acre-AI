@@ -25,6 +25,9 @@ Pure numpy: no scipy or pysal on the box.
 """
 from __future__ import annotations
 import argparse, json, math, os
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K, K_ALT, PERMS, Q = 8, 12, 999, 0.05
 

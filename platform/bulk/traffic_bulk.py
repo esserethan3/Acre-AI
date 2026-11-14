@@ -100,7 +100,7 @@ def run(path: str, stations: list, dry: bool = False) -> dict:
     near = [f for f in stations
             if bb[0] - pad <= f["geometry"]["coordinates"][0] <= bb[2] + pad
             and bb[1] - pad <= f["geometry"]["coordinates"][1] <= bb[3] + pad]
-    hits = Points(near, sum(lats) / len(lats)).nearest_many(lons, lats) if near else [None] * len(recs)
+    hits: list = Points(near, sum(lats) / len(lats)).nearest_many(lons, lats) if near else [None] * len(recs)
     n = hit = 0
     vals = []
     for rec, h in zip(recs, hits):

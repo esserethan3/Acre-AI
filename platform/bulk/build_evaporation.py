@@ -86,7 +86,7 @@ def summarize(yearly: list[dict]) -> dict:
         if not yr.isdigit() or any(v is None for v in vals.values()):
             continue
         try:
-            rows.append((int(yr), {k: float(v) for k, v in vals.items()}))
+            rows.append((int(yr), {k: float(v) for k, v in vals.items() if v is not None}))
         except (TypeError, ValueError):
             continue
     rows.sort()

@@ -51,6 +51,7 @@ def load_county(bb: tuple):
     if not os.path.isdir(GDB):
         raise SystemExit(f"{GDB} missing — run build_wetlands.py first")
     import numpy as np, pyogrio, pyproj, shapely, warnings
+    import pyogrio.raw
     # GDAL warns that a wetland with 100+ rings takes a while to organise; it
     # takes a second, and the warning would read as a failure in the chain log.
     warnings.filterwarnings("ignore", message="organizePolygons")
@@ -93,7 +94,8 @@ class WetlandIndex:
         """([(metres, (code, type, acres)) or None], [count within COUNT_M]) per point."""
         np, sh = self.np, self.sh
         n = len(lons)
-        near, counts = [None] * n, [0] * n
+        near: list = [None] * n
+        counts = [0] * n
         if self.tree is None or not n:
             return near, counts
         pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)

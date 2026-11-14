@@ -69,6 +69,7 @@ IDENTITY FIELDS, written by the (source key, published geometry) rule below:
 from __future__ import annotations
 import hashlib, io, json, math, os, re, sys, zipfile
 from datetime import date
+from typing import cast
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -495,7 +496,7 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                     row["location.lat"] = round(_lat, 6)
                     if mercator_src and not from_geometry and row.get("parcel.gross_acres"):
                         row["parcel.gross_acres"] = round(
-                            row["parcel.gross_acres"]
+                            cast(float, row["parcel.gross_acres"])
                             * math.cos(math.radians(_lat)) ** 2, 3)
                     # Acreage last, so the bounding-box slack is computed from
                     # the acreage this record will actually carry.

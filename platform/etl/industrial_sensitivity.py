@@ -29,6 +29,7 @@ score "acceptable" by compensation.
 """
 from __future__ import annotations
 import argparse, json, os, random, sys
+from typing import cast
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 import industrialscore as isc                                              # noqa: E402
@@ -100,12 +101,12 @@ def analyse(records: list, weights: dict | None = None) -> dict:
     weights = weights or isc.WEIGHTS
     base = [composite(r, weights) for r in records]
     keep = [i for i, v in enumerate(base) if v is not None]
-    base = [base[i] for i in keep]
+    base = [v for v in base if v is not None]
     recs = [records[i] for i in keep]
     base_cls = [klass(v) for v in base]
     rows, ever_changed = [], [False] * len(recs)
     for label, w in perturbations(weights):
-        vals = [composite(r, w) for r in recs]
+        vals = [cast(float, composite(r, w)) for r in recs]
         cls = [klass(v) for v in vals]
         changed = [a != b for a, b in zip(cls, base_cls)]
         for i, c in enumerate(changed):
@@ -134,7 +135,7 @@ def synthetic(n: int, seed: int = 7) -> list:
     out = []
     for _ in range(n):
         base = rnd.uniform(20, 90)
-        r = {k: max(0.0, min(100.0, rnd.gauss(base, 15))) for k in isc.WEIGHTS}
+        r: dict[str, float | None] = {k: max(0.0, min(100.0, rnd.gauss(base, 15))) for k in isc.WEIGHTS}
         if rnd.random() < 0.15:
             r["power"] = None
         out.append(r)

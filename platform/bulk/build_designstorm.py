@@ -150,6 +150,7 @@ def build(out_path: str = OUT_PATH, meta_path: str = META_PATH, raw_dir: str = R
     if not grids:
         raise SystemExit("no grid could be read; nothing written")
     extra = {"cells_with_values": {str(a): int((g != NODATA).sum()) for a, g in grids.items()}}
+    assert header is not None                                   # set by the first grid read
     return write_store(grids, header, out_path, meta_path, extra)
 
 

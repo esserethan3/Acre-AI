@@ -86,7 +86,8 @@ def main():
 
     code = license_code(args.vendor)
     cur.execute("SELECT COUNT(*) FROM parcels WHERE license = %s", (code,))
-    n = cur.fetchone()[0]
+    row = cur.fetchone()
+    n = row[0] if row else 0
     print(f"license '{code}': {n:,} parcel(s)")
     if n == 0:
         print("Nothing to purge.")
@@ -104,7 +105,8 @@ def main():
     conn.commit()
     print(f"\npurged {cur.rowcount:,} parcel(s); rows retained and marked 'purged:{args.vendor}'")
     cur.execute("SELECT COUNT(*) FROM parcels WHERE license = %s", (code,))
-    print(f"remaining under '{code}': {cur.fetchone()[0]:,}  (must be 0)")
+    left = cur.fetchone()
+    print(f"remaining under '{code}': {(left[0] if left else 0):,}  (must be 0)")
     cur.close(); conn.close()
 
 

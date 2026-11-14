@@ -41,7 +41,7 @@ class PolyTree:
             if bbox and fb and (fb[2] < bbox[0] or fb[0] > bbox[2] or fb[3] < bbox[1] or fb[1] > bbox[3]):
                 continue
             p = f.get("properties") or {}
-            if shape is None:
+            if shape is None or make_valid is None:
                 self._fallback.append((p, g, fb))
                 continue
             try:

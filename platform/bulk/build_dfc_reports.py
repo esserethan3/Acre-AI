@@ -68,6 +68,7 @@ def documents(page_html: str | None = None) -> list[dict]:
     if page_html is None:
         with _get(PAGE_URL, 120) as resp:
             page_html = resp.read().decode("utf-8", "replace")
+    assert page_html is not None                                # given, or read just above
     out, seen = [], set()
     for href, label in DOC_RE.findall(page_html):
         if href in seen:

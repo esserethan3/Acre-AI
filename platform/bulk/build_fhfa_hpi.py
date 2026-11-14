@@ -89,7 +89,8 @@ def build(raw: str | None) -> dict:
         if str(row[0] or "").strip() != "TX":
             continue
         g = str(row[2]).strip().zfill(5)
-        counties.setdefault(g, {"name": str(row[1]).strip(), "rows": []})["rows"].append([int(row[3]), _f(row[5]), _f(row[4])])
+        counties.setdefault(g, {"name": str(row[1]).strip(), "rows": []})["rows"].append(
+            [int(row[3]), _f(row[5]), _f(row[4])])  # pyright: ignore[reportArgumentType]  (a cell is any value)
     for rows in list(tracts.values()) + [c["rows"] for c in counties.values()]:
         rows.sort()
     meta = {"source": "FHFA House Price Index — annual all-transactions indexes (developmental, not seasonally adjusted)",

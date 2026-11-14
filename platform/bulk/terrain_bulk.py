@@ -438,7 +438,7 @@ def slope_points(rec: dict) -> list:
         pts = _points_in_parcel(rings, want=4)[:SLOPE_PTS_PER_PARCEL]
         if pts:
             return [[x, y] for x, y in pts]
-    if lon is None:
+    if lon is None or lat is None:
         return []
     acres = rec.get("parcel.gross_acres") or 40.0
     side = math.sqrt(max(acres, 1.0) * 4046.86)

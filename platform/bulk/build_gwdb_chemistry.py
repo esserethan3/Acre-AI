@@ -238,9 +238,9 @@ def build(gwdb: str = GWDB, out: str = OUT) -> dict:
     wp = os.path.join(gwdb, "wells.parquet")
     county_of: dict = {}
     if os.path.exists(wp):
-        for w, c in con.execute(
+        for w, cty in con.execute(
                 f"SELECT well, county FROM read_parquet('{wp}') WHERE county IS NOT NULL AND county <> ''").fetchall():
-            county_of[str(w).strip()] = c.strip()
+            county_of[str(w).strip()] = cty.strip()
 
     published = check_against_the_dictionary(con, gwdb)
 
@@ -427,9 +427,9 @@ def build(gwdb: str = GWDB, out: str = OUT) -> dict:
             rec["d"] = common_d
         if common_aq:
             rec["aq"] = common_aq
-        c = county_of.get(well)
-        if c:
-            rec["c"] = c
+        cty = county_of.get(well)
+        if cty:
+            rec["c"] = cty
         o = other.get(well)
         if o:
             rec["o"] = list(o)           # [constituents, results] outside both tiers

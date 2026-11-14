@@ -252,7 +252,7 @@ def load_document(path: str) -> dict:
                 doc["ocr_text"] = fh.read()
         thin = (sum(1 for p in pages if len(p.strip()) < SCAN_CHARS_PER_PAGE)
                 if pages is not None else None)
-        if pages is None or not pages or thin >= max(1, len(pages) // 5):
+        if pages is None or not pages or thin is None or thin >= max(1, len(pages) // 5):
             doc["mode"] = "pdf"
         if doc["mode"] == "pdf" and (len(raw) > PDF_MAX_BYTES or (doc["pages"] or 0) > PDF_MAX_PAGES):
             doc["skip"] = (f"PDF too large for one request ({len(raw):,} bytes, "

@@ -28,7 +28,7 @@ the fact memo open on the oilfield lens (platform/etl/oilfieldlens.py) — suppl
 dated facts with their reach — and the water section lists the oilfield rows first. An oilfield row's own sentence is
 kept whole: its words are its source's (the disposal-site screen's "the review scores a new well's daily volume" is the
 Commission's review, not this platform's model). The region defaults to the Permian Basin's Texas counties, without
-Martin County while its work is paused, and the smallest tract to a section, 640 acres. No tier, label or line of it
+Martin County until Ethan says it joins, and the smallest tract to a section, 640 acres. No tier, label or line of it
 promises water, a permit or a buyer.
 
 A presentation is not a finding: every figure that stays keeps its source, its date and its tier.
@@ -427,7 +427,7 @@ def checklist(site: dict) -> list[dict]:
 # ------------------------------------------------------------------ the region --
 # The counties a presentation is about, in the order the overview lists them (ACRE_PRESENT_REGION, comma list).
 # Each presentation's defaults (counties, label, smallest tract). The oilfield one is the Permian Basin's Texas counties,
-# without Martin County while its work is paused, and a section of 640 acres. ACRE_PRESENT_BASIN=eagle-ford gives the
+# without Martin County until Ethan says it joins, and a section of 640 acres. ACRE_PRESENT_BASIN=eagle-ford gives the
 # oilfield presentation the Eagle Ford instead: the 27 counties the Railroad Commission's Eagle Ford Shale page lists as
 # affected (read 2026-10-30; its "De Witt" and "Dimmitt" are the Census boundaries' DeWitt and Dimmit), so a South Texas
 # tract such as Tilden's has an overview of its own.

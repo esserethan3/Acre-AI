@@ -129,13 +129,13 @@ class Viewer(_pump.Viewer):
 
     def export_csv(self, county: str) -> bytes:                     # noqa: D102 — the parent's contract, keyed by county
         self.years = {county: self.counties[county]}
-        return super().export_csv(county)
+        return super().export_csv(county)  # type: ignore[arg-type]  (the parent's key is this report's county)
 
 
 def parse_csv(b: bytes) -> list[dict]:
     rows = list(csv.DictReader(io.StringIO(b.decode("utf-8-sig"))))
     if rows and not set(COLS) <= set(rows[0]):
-        raise RuntimeError(f"unexpected columns {sorted(set(COLS) - set(rows[0]))}")
+        raise RuntimeError(f"unexpected columns {sorted(set(COLS).difference(rows[0]))}")
     return rows
 
 

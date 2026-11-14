@@ -42753,6 +42753,54 @@ check(_qn367 == "" and any(t.startswith("Southwestern Travis County Groundwater 
       "  at Bee Cave, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
       "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Comal Trinity GCD's rules on oilfield water (2026-11-14)
+print("\nComal Trinity GCD's own rules on oilfield water, from its Chapters 11 and 5, revised October 19, 2020")
+import districtoilfield as _dof368                                            # noqa: E402
+import oilfieldlens as _ol368                                                 # noqa: E402
+import sitelines as _sl368                                                    # noqa: E402
+_b368 = _dof368.blocks().get("Comal Trinity Groundwater Conservation District") or {}
+_v368 = {q: str((_b368.get(q) or {}).get("value")) for q in _dof368.VALUES}
+check(_v368 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b368["rig_supply_exempt"]["rule"] == "Rule 11.3(1)(c)(i); Rule 5.2(1), (3)"
+      and _b368["meter_or_report"]["rule"] == "Rule 11.4(1); Rule 11.5(1)"
+      and _b368.get("source_sha256") == "3bbf4cd916a8d5ee19351a404ad7451463ce25ffa6bc9a0363f9759390cd8f23"
+      and _b368.get("source_url") == "https://www.comaltrinitygcd.com/_files/ugd/e62693_733c317dce614f349064baa832693def.pdf"
+      and str(_b368.get("read_on")) == "2026-11-14"
+      and "Chapter 11, Fee Schedule, and Chapter 5, Well Registration and Drilling Authorization" in _b368.get("read_from", ""),
+      "  the rig-supply well outside the production permit and fee on the statute's terms, every well authorized before "
+      "it is drilled, a non-exempt well metered and reported each quarter, and frac water, production water, export "
+      "and short-term permits silent, read from Chapter 11 by its hash with Chapter 5")
+_rd368 = os.path.join(_REPO, "data", "water", "raw", "district_rules")
+_p368 = [os.path.join(_rd368, f"comal-trinity-groundwater-conservation-district--{h}.txt") for h in ("ef4f4900", "a964f2e4")]
+_q368 = [a["quote"] for a in _b368.values() if isinstance(a, dict) and a.get("quote")]
+_t368 = (" ".join(" ".join(open(p, encoding="utf-8").read().split()) for p in _p368)
+         if all(os.path.exists(p) for p in _p368) else None)
+check(len(_q368) == 3 and (_t368 is None or all(" ".join(q.split()) in _t368 for q in _q368))
+      and (_t368 is None or ("fractur" not in _t368.lower() and "export" not in _t368.lower()
+                             and _t368.count("Revised October 19, 2020 by Board Order; effective October 19, 2020.") >= 2))
+      and all(";" not in str(a.get("note") or "") for a in _b368.values() if isinstance(a, dict)),
+      f"  its three quotes are the rules' own words, found in the held text of the two chapters, both revised October "
+      f"19, 2020, which never name fracturing or export ({'checked' if _t368 else 'the text is not on this machine'}), "
+      f"and no note carries a semicolon")
+_c368 = _dof368.clause("Comal Trinity GCD")
+check(_c368.startswith("Comal Trinity Groundwater Conservation District's own rules on oilfield water (Comal Trinity "
+                       "Groundwater Conservation District Rules, Chapter 11, Fee Schedule, and Chapter 5")
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, moving the water out of "
+          "the district, a short-term permit class — the rules say nothing either way, which is not an exemption" in _c368
+      and _c368.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names its four silent questions, frac "
+      "water first")
+_rec368 = {"location.lat": 29.7438, "location.lon": -98.4531, "parcel.county": "Comal", "parcel.gcd": "Comal Trinity GCD"}
+_qn368 = _sl368.LINES["oilfield_supply_wells"](_rec368) or ""
+_lz368 = _ol368.lens(_rec368, lines={})
+_gd368 = [f["text"] for p in _lz368["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn368 == "" and any(t.startswith("Comal Trinity Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd368),
+      "  at Bulverde, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

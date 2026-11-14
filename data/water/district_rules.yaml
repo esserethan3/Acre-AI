@@ -2758,6 +2758,35 @@ districts:
     as_of: "2020-10-19"
     the_adoption_date_comes_from_the_rules_page: "the rules page labels the chapter set 'Adopted Revisions October 19, 2020'. Individual chapter PDFs carry their own headers; the as_of follows the date the district states for the set it publishes"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Comal Trinity Groundwater Conservation District Rules, Chapter 11, Fee Schedule, and Chapter 5, Well Registration and Drilling Authorization, each revised October 19, 2020, read with the other chapters its rules page posts
+      source_url: https://www.comaltrinitygcd.com/_files/ugd/e62693_733c317dce614f349064baa832693def.pdf
+      source_sha256: 3bbf4cd916a8d5ee19351a404ad7451463ce25ffa6bc9a0363f9759390cd8f23
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 11.3(1)(c)(i); Rule 5.2(1), (3)
+        quote: A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: outside the District's production permit and fee on the statute's terms, though written authorization comes before any well is drilled and serves as its registration (5.2(1), (3))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.2(1), (3)
+        quote: written authorization must be obtained from the District before any well is drilled, or an existing well is altered
+        note: the drilling authorization a new well needs before it is drilled serves as its registration (5.2(3))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 11.4(1); Rule 11.5(1)
+        quote: The owner of a non-exempt well shall install and maintain a water well meter
+        note: a non-exempt well is metered and its use reported each quarter with its production fee (11.5), while the rig-supply well is exempt from the production fee (11.3(1)(c))
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "Northern Trinity Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no per-acre and no absolute production figure. An Operating Permit's amount is a District determination weighing, among other things, 'the modeled available groundwater', the estimate of exempt production, 'the amount of groundwater authorized under permits previously issued by the District', 'a reasonable estimate of the amount of groundwater that is actually produced under permits issued by the District', and yearly precipitation — the Chapter 36.1132 balancing, not a quantity fixed in the rules"

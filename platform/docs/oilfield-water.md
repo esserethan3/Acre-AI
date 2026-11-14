@@ -10685,3 +10685,37 @@ sheets reached the line, through the register importer.
   the attachments logged for registers n=42, the clause, and its place on the groundwater line after the register. No
   golden row moves: no golden parcel sits in Medina County GCD, and the golden rows do not record the groundwater
   line.
+
+## A district's own meter readings, summed by year, on the groundwater line (2026-11-14)
+
+Hemphill County UWCD's answer of 2026-11-12 (registers n=39) carried its meter readings beside its permit list: 333
+metered readings from 2021-12-14 to 2026-10-13, a row for each well and the date the reading was reported, with its
+acre-feet and gallons. They are the first readings to reach the line.
+
+- **The importer.** `import_district_production_readings.py` reads the three columns it is named (the well, the date,
+  the volume) and passes every other column over by name alone: Hemphill's gallons, method, notes, who reported each
+  and its record numbers. It sums each year by the year of the reading's date and says what that date is (here, when
+  the reading was reported). A year is stated only where three wells or more read above zero, since a zero adds
+  nothing to a sum, and a year the file covers in part is marked. No well, permit or holder identifier and no reading
+  is kept.
+- **What Hemphill's readings show.** The readings rise and fall over time for every well read three times or more, so
+  each is a period's volume and not a running meter total; gallons agree with acre-feet on 324 of the 333 rows, and
+  the acre-feet are read. Every full year has 16 or 17 wells above zero: 4,275 acre-feet reported in 2022, 3,469 in
+  2023, 4,282 in 2024 and 3,518 in 2025. 2021 holds the December round alone, 868, and 2026's readings through
+  October, 4,671, already pass every full year's, so a reading's year is when it was reported, not always when it was
+  pumped. 56 well-days carry two readings, 9 of them the same volume twice; the sums count every reading the file
+  holds.
+- **On the line.** After the District's register, for a parcel in Hemphill County UWCD: 3,518 acre-feet reported in
+  2025 from 17 wells read above zero, the full years' run from 3,469 (2023) to 4,282 (2024), each summed by the year
+  it was reported, which is not always the year it was pumped, and that these are the wells in the District's file,
+  not every permit, and not this parcel's water. A part year is not said. A printed report, where one is held, still
+  speaks for its district.
+- **Not yet.** Central Texas GCD's monthly volumes by well, 2010 to 2026, state no unit: read as gallons, its 2025
+  rows come to 93 percent of the 3,324.9 acre-feet its own 2025 chart prints, so they wait until the difference is
+  understood. Neches and Trinity Valleys GCD's yearly workbooks are a row for each customer, Plum Creek CD's water-use
+  reports are PDFs for a person to read, Colorado County GCD's and San Patricio County GCD's sheets are not read yet,
+  and Rolling Plains GCD's meters came as an Access database.
+- **Checked.** The ETL suite holds the store's columns, its six years and part years, the floor in every stated year,
+  that it keeps no number but counts and sums, the importer itself on a file made in the suite (two wells above zero
+  give no sum, gallons are read as acre-feet, a column not named is passed over), the clause, and its place after the
+  register on Hemphill County's groundwater line.

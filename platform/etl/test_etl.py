@@ -43201,6 +43201,81 @@ check(bool(_rg381) and _c381 in _gl381 and _gl381.index(_rg381) < _gl381.index(_
       "  on the groundwater line the office's report follows the District's register, and comes before the boundaries' source note")
 del _st381, _md381, _ys381, _pr381, _reg381, _nums381, _kept381, _wordnums381, _att381, _f381, _c381, _gl381, _rg381
 release_stores()
+# ---------------------------------------------------------------- a district's own readings as yearly sums, on the groundwater line (2026-11-14)
+print("\nthe groundwater line: a District's own meter readings, summed by year under a floor of three wells")
+import importlib as _il384                                                    # noqa: E402
+import tempfile as _tf384                                                     # noqa: E402
+
+_rp384 = _il384.import_module("replyproduction")
+_sl384 = _il384.import_module("sitelines")
+_rp384.reload()
+_hp384 = os.path.join(_REPO, "data", "water", "district_reply_production", "hemphill_county_underground_water_conservation_district_readings.json")
+_hs384 = json.load(open(_hp384, encoding="utf-8"))
+_hm384, _hy384 = _hs384["meta"], _hs384["years"]
+check(_hm384["version"] == "district-production-readings-1" and _hm384["received"] == "2026-11-12"
+      and _hm384["columns_read"] == {"well": "WellId", "date": "Reported On", "volume": "Acre-Feet"}
+      and {"Notes", "Reported By"} <= set(_hm384["columns_passed_over_unread"]) and _hm384["rows_read"] == 333
+      and _hm384["date_is"] == "the date the reading was reported to the District",
+      "Hemphill County UWCD's readings: 333, read by well, the date each was reported and its acre-feet alone; its notes "
+      "and who reported each are passed over unread")
+check(sorted(_hy384) == ["2021", "2022", "2023", "2024", "2025", "2026"]
+      and sorted(y for y, v in _hy384.items() if v.get("partial")) == ["2021", "2026"]
+      and all(v["wells_above_zero"] >= 3 for v in _hy384.values() if "af" in v)
+      and all(set(v) <= {"readings", "wells", "wells_above_zero", "partial", "af", "why_no_sum"} for v in _hy384.values()),
+      "  six years, 2021 and 2026 part years, and a sum only where three wells or more read above zero")
+
+
+def _leaves384(o, path=()):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _leaves384(v, path + (k,))
+    elif isinstance(o, list):
+        for v in o:
+            yield from _leaves384(v, path)
+    else:
+        yield path, o
+
+
+_numkeys384 = {p[-1] for p, v in _leaves384(_hs384) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+check(_numkeys384 <= {"readings", "wells", "wells_above_zero", "af", "header_row", "rows_read", "rows_without_a_volume",
+                      "rows_without_a_date", "well_dates_with_more_than_one_reading", "min_wells_for_a_sum"},
+      f"  every number the store keeps is a count or a year's sum: no well's identifier or reading ({sorted(_numkeys384)})")
+# the importer's floor, part years and unit, on a file made here
+_ib384 = _il384.import_module("import_district_production_readings")
+with _tf384.TemporaryDirectory() as _td384:
+    _f384 = os.path.join(_td384, "readings.csv")
+    with open(_f384, "w", encoding="utf-8") as _fh384:
+        _fh384.write("Well,Month,Gallons,Owner\n" + "".join(
+            f"{w},{m:02d}/{y},{g},someone\n" for y, w, m, g in [
+                (2023, "a", 3, 325851.429), (2023, "b", 4, 651702.858), (2023, "c", 5, 0),
+                (2024, "a", 1, 325851.429), (2024, "b", 6, 325851.429), (2024, "c", 12, 325851.429), (2024, "d", 7, 0),
+                (2025, "a", 2, 325851.429), (2025, "b", 3, 325851.429), (2025, "c", 4, 325851.429)]))
+    _ns384 = _ib384.argparse.Namespace(district="Test District", received="2026-01-01", request_ref="test n=1", file=_f384,
+                                       sheet=None, entity_col="Well", date_col="Month", date_is="measured",
+                                       volume_col="Gallons", unit="gal", unit_from="the column's label")
+    _bt384 = _ib384.build(_ns384)
+check(_bt384["years"]["2023"] == {"readings": 3, "wells": 3, "wells_above_zero": 2, "partial": "the file's readings begin in March 2023",
+                                  "why_no_sum": "fewer than 3 wells read above zero: the sum would be one or two wells' own"}
+      and _bt384["years"]["2024"] == {"readings": 4, "wells": 4, "wells_above_zero": 3, "af": 3.0}
+      and _bt384["years"]["2025"]["partial"] == "the file's readings end in April 2025" and _bt384["years"]["2025"]["af"] == 3.0
+      and _bt384["meta"]["columns_passed_over_unread"] == ["Owner"] and "someone" not in json.dumps(_bt384),
+      "  the importer: two wells above zero give no sum, gallons are read as acre-feet, part years are marked, and a "
+      "column it was not told to read is passed over by name alone")
+_c384 = _rp384.clause("Hemphill County UWCD")
+check(_c384 == ("the District's own meter readings, sent in answer to a records request on 2026-11-12, add to 3,518 acre-feet "
+                "reported in 2025 from 17 wells read above zero; over 2022–2025 a year's readings ran from 3,469 (2023) to "
+                "4,282 (2024) acre-feet, each summed by the year it was reported, which is not always the year it was pumped "
+                "— the wells in the District's file, not every permit, and not this parcel's water"),
+      "  on the line: the latest full year, the run of full years, and that a reading counts in the year it was reported")
+check(_rp384.clause("Medina County GCD").startswith("the District's office sent, in answer to a records request on 2026-11-13")
+      and _rp384.readings("Medina County GCD") is None and _rp384.clause("Uvalde County UWCD") == "",
+      "  a printed report still speaks for its district, and a district with neither adds nothing")
+_gl384 = _sl384.groundwater_line({"parcel.gcd": "Hemphill County UWCD", "parcel.county": "Hemphill", "parcel.major_aquifer": "OGALLALA"}) or ""
+_rg384 = _il384.import_module("permitregisters").clause("Hemphill County UWCD")
+check(bool(_rg384) and _c384 in _gl384 and _gl384.index(_rg384) < _gl384.index(_c384),
+      "  on Hemphill County's groundwater line the readings follow the District's register")
+del _hs384, _hm384, _hy384, _numkeys384, _bt384, _c384, _gl384, _rg384
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -366,7 +366,7 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      19 of the 85 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
+      19 of the 86 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
       County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
@@ -379,32 +379,32 @@ datasets:
       name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority asks a withdrawal
       permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); and Panola County permits
       it only where the water leaves the district or the well is not the Railroad Commission permit holder's (Rule
-      3.5(b)). The other 66 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a
-      frac-supply well fits it is for the board to decide. Each of the 66 is asked for its records on such a well in a
+      3.5(b)). The other 67 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a
+      frac-supply well fits it is for the board to decide. Each of the 67 is asked for its records on such a well in a
       letter prepared by prepare_district_requests.py (oilfield_questions): 32 were sent at Ethan's word, and Permian
       Basin UWCD's, Gateway's, Texana's, Victoria County's, Northern Trinity's, Guadalupe County's, San Patricio
       County's, Refugio's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Sterling County's, Clear
       Fork's, Plateau's, Coke County's, Middle Trinity's, Real-Edwards', Red River's, Corpus Christi ASRCD's, Calhoun
       County's, Menard County's, Hickory's, Mesquite's, Presidio County's, Southern Trinity's, Saratoga's, Uvalde
-      County's, Clearwater's, Kinney County's, Barton Springs/Edwards Aquifer's, Headwaters', Hudspeth County's and
-      Central Texas', prepared since 2026-11-13, are not. Gateway's, Guadalupe County's, San Patricio County's, Garza
-      County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's, Plateau's, Coke County's, Real-Edwards',
-      Red River's, Menard County's, Mesquite's, Presidio County's, Southern Trinity's, Saratoga's, Uvalde County's,
-      Hudspeth County's and Central Texas' are second letters: their permit-register letters went on 2026-11-04,
-      before their rules were read, and did not carry the question, San Patricio County's office answered its letter
-      with records the same day, Hemphill County's with its register and production on 2026-11-12, Red River's on
-      2026-11-04 by asking for its own request form, Menard County's with its list of non-exempt wells on 2026-11-11,
-      Mesquite's on 2026-11-06 by asking what the records are for, Southern Trinity's on 2026-11-05 with the
-      non-historic use production permits it issued this year, Central Texas' with its permit list on 2026-11-10, and
-      Presidio County's office acknowledged its letter. Middle Trinity's and Hickory's are inside their
+      County's, Clearwater's, Kinney County's, Barton Springs/Edwards Aquifer's, Headwaters', Hudspeth County's,
+      Central Texas' and Cow Creek's, prepared since 2026-11-13, are not. Gateway's, Guadalupe County's, San Patricio
+      County's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's, Plateau's, Coke County's,
+      Real-Edwards', Red River's, Menard County's, Mesquite's, Presidio County's, Southern Trinity's, Saratoga's,
+      Uvalde County's, Hudspeth County's and Central Texas' are second letters: their permit-register letters went on
+      2026-11-04, before their rules were read, and did not carry the question, San Patricio County's office answered
+      its letter with records the same day, Hemphill County's with its register and production on 2026-11-12, Red
+      River's on 2026-11-04 by asking for its own request form, Menard County's with its list of non-exempt wells on
+      2026-11-11, Mesquite's on 2026-11-06 by asking what the records are for, Southern Trinity's on 2026-11-05 with
+      the non-historic use production permits it issued this year, Central Texas' with its permit list on 2026-11-10,
+      and Presidio County's office acknowledged its letter. Middle Trinity's and Hickory's are inside their
       permit-register letters, which have not been sent. The count is the finding, not a gap to close
   # ---- partial: real work remains ----------------------------------------
   district_oilfield_rules_read:
     state: PARTIAL
     gap: parsing
     why: >
-      85 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 166 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      86 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 167 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -431,7 +431,7 @@ datasets:
       (Presidio), Southern Trinity (McLennan), Saratoga (Lampasas), Uvalde County (Uvalde, with an edge of
       Zavala in TCEQ's layer, both reached already), Clearwater (Bell), Kinney County (Kinney, reached already),
       Barton Springs/Edwards Aquifer (Travis, with Hays and Caldwell reached already), Headwaters (Kerr), Hudspeth
-      County (Hudspeth, reached already) and Central Texas (Burnet), read on 2026-11-14.
+      County (Hudspeth, reached already), Central Texas (Burnet) and Cow Creek (Kendall), read on 2026-11-14.
       Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was
@@ -467,7 +467,7 @@ datasets:
       whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County,
       to be read after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River
       Authority and Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules
-      are not held, and Cow Creek, whose rules are held
+      are not held, and Hill Country, whose rules are bound into its 2024 management plan at TWDB
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

@@ -42467,6 +42467,63 @@ check(_qn361 == "" and any(t.startswith("Central Texas Groundwater Conservation 
       "  at Burnet, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
       "silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Cow Creek GCD's rules on oilfield water (2026-11-14)
+print("\nCow Creek GCD's own rules on oilfield water, from its rules as amended, effective July 13, 2026")
+import districtoilfield as _dof362                                            # noqa: E402
+import oilfieldlens as _ol362                                                 # noqa: E402
+import sitelines as _sl362                                                    # noqa: E402
+import yaml as _yml362                                                        # noqa: E402
+_e362 = ((_yml362.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Cow Creek Groundwater Conservation District") or {}
+_b362 = _dof362.blocks().get("Cow Creek Groundwater Conservation District") or {}
+_v362 = {q: str((_b362.get(q) or {}).get("value")) for q in _dof362.VALUES}
+check({k: v for k, v in _v362.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v362["term_or_temporary_permit"].startswith("a One-Time Authorization, which the definitions also call a "
+                                                     "Temporary Permit")
+      and _b362["production_water_requires_permit"]["rule"] == "Rule 2 (Industrial Use or Purpose, Water Well); Rule 3.3(1), (2)"
+      and _b362["export_permit_required"]["rule"] == "Rule 3.6.A, B"
+      and _b362.get("source_sha256") == "2af02e66d987649968e5da660c144795036816e79cbdaf53f426915bd09a396c"
+      and _b362.get("source_url") == "https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf"
+      and str(_b362.get("read_on")) == "2026-11-14" and "effective July 13, 2026" in _b362.get("read_from", "")
+      and _e362.get("export", "").startswith("Rule 3.6.A: groundwater may not leave the District 'unless the Board has "
+                                             "issued the well owner or operator a transport permit")
+      and _e362["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e362.get("as_of") == "2026-07-13",
+      "  the rig-supply well exempt on the statute's terms, oil and gas water an industrial use but for secondary "
+      "recovery supply, every exempt well registered before it is drilled, a permitted well metered, a transport "
+      "permit outside the 1997 exceptions, frac water silent, read by the rules' hash, and the entry's export line says "
+      "what Rules 3.6 and 4.6 hold")
+_raw362 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "cow-creek-groundwater-conservation-district--6d9ab4bc.txt")
+_q362 = [a["quote"] for a in _b362.values() if isinstance(a, dict) and a.get("quote")]
+_t362 = " ".join(open(_raw362, encoding="utf-8").read().split()) if os.path.exists(_raw362) else None
+check(len(_q362) == 6 and (_t362 is None or all(" ".join(q.split()) in _t362 for q in _q362))
+      and (_t362 is None or ("hydraulic fractur" not in _t362.lower() and "As Amended, Effective July 13, 2026" in _t362))
+      and all(";" not in str(a.get("note") or "") for a in _b362.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, whose fractures are the rock's and which "
+      f"never says hydraulic fracturing ({'checked' if _t362 else 'the text is not on this machine'}), and no note "
+      f"carries a semicolon")
+_c362 = _dof362.clause("Cow Creek GCD")
+check(_c362.startswith("Cow Creek Groundwater Conservation District's own rules on oilfield water (Rules of the Cow Creek "
+                       "Groundwater Conservation District, as amended, effective July 13, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 2 (Industrial Use or "
+          "Purpose, Water Well); Rule 3.3(1), (2))" in _c362
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 3.6.A, B)" in _c362
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c362
+      and _c362.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's conditions, "
+      "the transport permit's exceptions and the one silent question")
+_rec362 = {"location.lat": 29.7947, "location.lon": -98.7320, "parcel.county": "Kendall", "parcel.gcd": "Cow Creek GCD"}
+_qn362 = _sl362.LINES["oilfield_supply_wells"](_rec362) or ""
+_lz362 = _ol362.lens(_rec362, lines={})
+_gd362 = [f["text"] for p in _lz362["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn362 == "" and any(t.startswith("Cow Creek Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd362),
+      "  at Boerne, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
+      "silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

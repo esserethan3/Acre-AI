@@ -1306,11 +1306,48 @@ districts:
     applies_to: "operating permits, on contiguous groundwater rights owned or controlled; the binding figure for a tract is the lower of the 0.7 combined total and the aquifer the well is completed in"
     not_an_entitlement: "each per-aquifer limit 'may be less than that amount based on the considerations of 10.2.A. and 10.2.B'"
     exempt_gpd: 25000
-    export: "the rules carry export provisions; the permit and fee terms were not read here"
+    export: "Rule 3.6.A: groundwater may not leave the District 'unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules', a permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997 (3.6.B(1)), and the District may not prohibit an export under a purchase in effect on or before June 1, 1997 (3.6.B(2)). Rule 4.6: an export fee negotiated with the transporter or up to 20 cents per thousand gallons beside the production fee, the cap rising three percent a year. Read on 2026-11-14 for the oilfield: block below"
     source_title: "Rules of the Cow Creek Groundwater Conservation District, as amended, effective July 13, 2026"
     source_url: "https://ccgcd.org/"
     as_of: "2026-07-13"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Cow Creek Groundwater Conservation District, as amended, effective July 13, 2026
+      source_url: https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf
+      source_sha256: 2af02e66d987649968e5da660c144795036816e79cbdaf53f426915bd09a396c
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.2.A(1)(c), (2)(c); Rule 3.2.B
+        quote: the drilling of a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: exempt on the statute's terms, one of the statutory exemptions the District has allowed alone since September 8, 2025, registered with a Certificate of Registration before it is drilled (Rule 3.2.B), held to the spacing rules, and permitted once it no longer supplies the rig alone (Rule 3.2.A(2)(c))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 2 (Industrial Use or Purpose, Water Well); Rule 3.3(1), (2)
+        quote: Water used in the oil and gas industry, other than for temporary rig supply or secondary recovery supply as defined in this District Rule 2, is considered industrial use or purpose.
+        note: water for the oil and gas industry is an industrial use that needs an operating permit like any non-exempt well, but not secondary recovery supply, and an injection water source well the Railroad Commission regulates is not a water well under the rules at all
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.2.B(1), (2)
+        quote: New exempt wells shall obtain a Certificate of Registration from the District prior to the well being drilled.
+        note: every exempt well, new or existing, is registered on the General Manager's form, and the District decides whether it is exempt
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 3.3.D; Rule 5.6.C; Rule 5.11
+        quote: An operating permit shall require installation of a meter, and specify and authorize the annual maximum groundwater production from the well as provided by Rule 10.
+        note: a permitted well's meter is registered with the District and its monthly production reported by the 10th of the next month, and the rules ask no meter of an exempt well
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 3.6.A, B
+        quote: Groundwater produced from a well within the District may not be transported outside the District's boundaries unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules.
+        note: a transport permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997, and the District may not prohibit an export under a purchase in effect on or before June 1, 1997
+      term_or_temporary_permit:
+        value: a One-Time Authorization, which the definitions also call a Temporary Permit, for a well used for a limited purpose, production volume and duration, though no rule says how one is granted, and a 180-day exemption, extendable, for a rig drilling a District-permitted well
+        rule: Rule 2 (One-Time Authorization, Temporary Permit); Rule 3.2.A(1)(e)
+        quote: One-Time Authorization – a well used for a limited purpose, production volume, and duration specified in that authorization.
   "Duval County Groundwater Conservation District":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 11.2.C: 'The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be 2 acre-feet/acre/year, effective October 25, 2016'"

@@ -183,8 +183,14 @@ HAND_READ = {
     "Brewster County Groundwater Conservation District": {
         "note": "read; states a ceiling and sends the rate to resolution and order on the budget"},
     "Kinney County Groundwater Conservation District": {
-        "note": ("read; states a ceiling 'Pursuant to the District Act'. The ceiling is on EXPORT, and the "
-                 "district's production fee is not settled by these rules")},
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read; Rule 7.01(E) of the rules adopted December 16, 2025, 'Limit on Water Use Fees', caps the WATER "
+                 "USE fee 'Pursuant to the District Act' at $1.00 per acre-foot for agricultural use and $10.00 for any "
+                 "other purpose, and Rule 7.01(C) charges the use fee on 'the total annual production authorized in the "
+                 "permit whether pumped or not pumped'. The words 'F) Export Fees' after the figures begin the next "
+                 "rule, which sends the export fee to Board resolution, and the District's fee schedule says it is 'To "
+                 "be negotiated'. Until 2026-11-14 this note read the ceiling as one on export, and the store carried "
+                 "the language's basis")},
     "Mid-East Texas Groundwater Conservation District": {
         "finding": "CEILING_ONLY",
         "charged_on": "BOTH_APPEAR",

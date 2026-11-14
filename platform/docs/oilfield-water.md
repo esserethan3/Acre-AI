@@ -4473,6 +4473,17 @@ record cites by hash is on `main`.
   minutes, against run 3439's 23.9. The checkout took 1.0 minutes against 1.5, the ETL suite, eighteen blocks larger,
   14.4 against 13.2, the presentation suite 58 seconds against 56, the portal suite 145 against 143, the tenancy suite
   43 against 43 and the type check 100 against 97. The job ended 4.6 minutes inside its 30-minute limit.
+- *2026-11-14, #150:* Central Texas GCD's, Cow Creek GCD's, Hill Country UWCD's, Blanco-Pedernales GCD's, Trinity Glen
+  Rose GCD's, Southwestern Travis County GCD's and Comal Trinity GCD's rules on oilfield water, four districts' county
+  lines from their own law, and #149's CI record: `bc5203f8`, `8832fa4f`, `38d51b95`, `0fe01324`, `9138b7fa`,
+  `86574522`, `da793d82`, `e2d68ba7` and `23d48f67`. `checks.sh` passed in full on `23d48f67`, 22 minutes (15:11 to
+  15:33 UTC); its runner-parity stage found no refresh builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3443 (id 43610983996), passed every step from 15:35 to 15:40 UTC. #150
+  merged with a merge commit, `eb6a298d`, at 15:41 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3444 (id 43611514655), from 15:41 to 16:02 UTC: every suite and the type check passed, in
+  20.7 minutes, against run 3442's 25.4. The checkout took 1.4 minutes against 1.0, the ETL suite, seven blocks
+  larger, 12.0 against 14.4, the presentation suite 45 seconds against 58, the portal suite 100 against 145, the
+  tenancy suite 34 against 43 and the type check 67 against 100. The job ended 9.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10253,3 +10264,42 @@ questions.
   District. Comal County holds no drillers' report for rig or frac supply, so the oilfield supply wells line is silent
   at Bulverde, and the suite holds the block where it does reach the parcel: the oilfield lens's groundwater-district
   row.
+
+## District fee schedules read by a person (2026-11-14)
+
+The oilfield supply line names what a district charges on water taken out of it, from the fee schedule the district
+publishes, so water sold off a tract for a frac job elsewhere is priced where a schedule states it. Twelve schedules
+were scans, read by OCR and never published as a rate, and two were Word documents that could not be converted where
+the store was built. Each was fetched once after its site's robots.txt, found byte for byte the file the store had
+read, and read by a person, every figure kept with its page and the words it was read from
+(data/water/district_fee_hand_read.yaml).
+
+- **What moved for oilfield water.** Calhoun County, Refugio, Texana and Victoria County GCDs each charge "$67.12 per
+  acre-foot transferred out of the District" under their resolutions of October 2024, and the oilfield supply line now
+  says so. Water produced within a permit is charged $0.00, and production beyond it a surcharge of $20, $100 or $500
+  an acre-foot, marked as a penalty and never as the price of water.
+- **Production fees.** Kinney County's schedule charges $1.00 an acre-foot a year for agriculture, $0.25 at the CRP
+  rate and $10.00 for all other uses, on what a permit authorizes whether pumped or not (Rule 7.01(C)); its export fee
+  is "To be negotiated". Fayette County's 2014 schedule charges $0.20 an acre-foot for agriculture and $1.00 to $10.00
+  for other uses, and a minimum of $0.025 per 1,000 gallons on water transported out of the county, kept apart as a
+  floor and not a rate. Colorado County's charges $0 for production.
+- **No figure.** Hemphill County's order for fiscal year 2025-2026 leaves its export rate a blank line, and its three
+  earlier orders (2.605 cents, "$0.20 cents" and 20.6 cents per thousand gallons) are kept as what was charged before
+  and never stand in front of it. Clearwater's scan is a rule-change resolution with no figure.
+- **What moved in the store and the matrix.** 18 districts' schedules state a rate priced by volume, where 12 did,
+  reaching 26 counties where 20 did, and no county is left whose schedule only OCR has read. The golden rows move in
+  the schedule store's hash alone.
+
+## Kinney County GCD's ceiling is on its water use fee (2026-11-14)
+
+The oilfield supply line said Kinney County GCD's rules "cap a fee at $1.00 per acre-foot, $10.00 per acre foot on
+water transported out of the district". The rules fee store read the ceiling's basis from the words around it, and the
+words "F) Export Fees" follow the figures, so the language gave export, and the hand reading kept beside it said the
+same. It is not: Rule 7.01(E) of the rules adopted December 16, 2025 is headed "Limit on Water Use Fees" and caps the
+water use fee "Pursuant to the District Act", Rule 7.01(C) charges that fee on "the total annual production authorized
+in the permit whether pumped or not pumped", and 7.01(F), which begins after the figures, sends the export fee to
+Board resolution. The District's fee schedule, read by a person the same day, charges its use fees at $1.00 and $10.00
+an acre-foot a year and says its export fee is "To be negotiated". The hand reading in build_district_fees.py now sets
+the basis to production and says why, the store's Kinney record and its counts by basis follow for that district
+alone, and the oilfield supply line says nothing of an export charge for Kinney County. Mid-East Texas GCD's ceiling,
+whose passage carries both kinds of words, is the suite's example of a cap in its place.

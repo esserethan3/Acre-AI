@@ -306,7 +306,7 @@ DATASETS = (   # key, label, store file, how the county is found
      "district_fee_schedules.json", "the counties the district directory records for the district"),
     ("district_fee_rate_in_schedule", "of those, whose schedule states a rate priced by VOLUME of water",
      "district_fee_schedules.json", "the counties the district directory records for the district"),
-    ("district_fee_schedule_seen_by_ocr", "of those, whose schedule is a SCAN whose figures were read by OCR",
+    ("district_fee_schedule_seen_by_ocr", "of those, whose schedule is a SCAN read only by OCR, not yet by a person",
      "district_fee_schedules.json", "the counties the district directory records for the district"),
     ("gam_grid_cells", "counties a TWDB groundwater availability model's GRID computes over",
      "gam_grids.json", "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
@@ -1202,7 +1202,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
             # OCR and the figures found in them are published as SEEN IN OCR
             # TEXT: a figure a machine read off a picture points a person at a
             # page, and a decimal point it misread would be a wrong price for
-            # water under a district's name.
+            # water under a district's name. Since 2026-11-14 a person has read
+            # every scan held (district_fee_hand_read.yaml), and a district
+            # counts by what the person read, so this column holds only a scan
+            # still waiting for a person.
             elif r.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR":
                 add("district_fee_schedule_seen_by_ocr", n)
     if not fs:

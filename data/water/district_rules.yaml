@@ -1364,12 +1364,50 @@ districts:
     basis: "Rule 6.5(a): for an application administratively complete after December 14, 2023, 'the maximum groundwater production limit from the Trinity Aquifer shall not exceed 1.0 acre-feet/acre/year for contiguous groundwater rights owned or controlled'"
     applies_to: "new non-exempt wells and amendments increasing use of an existing non-exempt well, Trinity Aquifer"
     not_an_entitlement: "Rule 6.5(a)(1): the permit states an authorised rate of production, a maximum gpm not to exceed the permitted annual volume"
-    exempt_gpd: 25000
-    export: "the rules carry export and transport-of-groundwater provisions; the permit and fee terms were not read here"
+    exempt_gpd: 10000
+    exempt_note: "Rule 5.1(a): a well used solely for domestic use or for livestock or poultry is outside the permit requirements only on a tract larger than 10 acres and if 'incapable of producing more than 10,000 gallons of groundwater per day (7 gallons per minute)', one such well for each 10 acres, and every other new well needs an operating permit (5.2(a)(1)). Put right on 2026-11-14 from 25,000, the statute's figure, which these rules use only to say which wells are metered (8.1(b))"
+    export: "Rule 12.1: groundwater may not leave the District 'unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules', a transport permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997 (12.2(a)), the District not prohibiting an export under a purchase in effect on or before June 1, 1997 (12.2(b)), and water an exempt well sends out of the District owing any production and export fees (5.1(g)). Read on 2026-11-14 for the oilfield: block below"
     source_title: "Trinity Glen Rose GCD District Rules, as adopted October 16, 2025"
-    source_url: "https://trinityglenrose.com/"
+    source_url: "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
     as_of: "2025-10-16"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Trinity Glen Rose Groundwater Conservation District, District Rules, as adopted October 16, 2025
+      source_url: https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf
+      source_sha256: 890ebaa83f4cb6613cf166e7038c62e51b6ca0623b0d02661349e1c1d77b0c3d
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.1(b), (f), (h); Rule 4.2(a)
+        quote: drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: outside the Chapter 5 permit requirements on the statute's terms, authorized to be drilled (4.2(a)) and registered (5.1(h)), and the District may cancel the exemption and require an operating permit once the well no longer serves the rig alone (5.1(f))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Chapter 2(72) (Water well or well); Rule 5.2(a)(1), (2)
+        quote: The term shall not include any injection water source well regulated by the Railroad Commission of Texas.
+        note: a new well the exemptions do not reach needs an operating permit, but an injection water source well the Railroad Commission regulates is not a water well under the rules at all, as in Rolling Plains' and Clear Fork's rules
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 4.1(a), (d); Rule 5.1(h)
+        quote: All wells within the District shall be registered with the District by the well owner or operator on a form(s) prescribed by the District, including all wells exempt from permitting under Rule 5.1.
+        note: the rig-supply well among them, an authorization to drill under Rule 4.2 counting as its registration (4.1(d))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 8.1(b), (c); Rule 8.2
+        quote: All registered or permitted wells capable of producing more than 25,000 gallons per day shall be required to install a meter
+        note: a registered or permitted well able to produce more than 25,000 gallons a day, an exempt rig-supply well among them, is metered and its readings and pumpage reported each month within ten days, its meter registered with the District (8.2)
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 12.1; Rule 12.2(a), (b); Rule 5.1(g)
+        quote: Groundwater produced from a well within the District may not be transported outside the District's boundaries unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules.
+        note: a transport permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997, the District may not prohibit an export under a purchase in effect on or before June 1, 1997, and water an exempt well sends out of the District owes any production and export fees (5.1(g))
+      term_or_temporary_permit:
+        value: none for short-term use, beyond a 180-day exemption, which the District may extend until the well is complete, for a well supplying a rig that drills a District-permitted well, operating permits running three years at first and five once renewed
+        rule: Rule 5.1(e); Rule 5.5(b)
+        quote: This exemption may not exceed 180 days.
   "Sterling County Underground Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no per-acre production cap. Rule 3.204(c) uses a per-acre figure only to decide when an application needs more evidence: 'Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous acreage owned or served will require additional information. This 3 acre-feet per contiguous acre owned or served metric is solely used for triggering the provision of additional scientific data and is not intended to be considered an indicator of the amount of water to be authorized or permitted. The District does not approve permits solely based on contiguous acreage owned or served.'"

@@ -42643,6 +42643,64 @@ check(_qn365 == "" and any(t.startswith("Blanco-Pedernales Groundwater Conservat
       "  at Johnson City, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
       "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Trinity Glen Rose GCD's rules on oilfield water (2026-11-14)
+print("\nTrinity Glen Rose GCD's own rules on oilfield water, from its rules as adopted October 16, 2025")
+import districtoilfield as _dof366                                            # noqa: E402
+import sitelines as _sl366                                                    # noqa: E402
+import yaml as _yml366                                                        # noqa: E402
+_e366 = ((_yml366.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Trinity Glen Rose Groundwater Conservation District") or {}
+_b366 = _dof366.blocks().get("Trinity Glen Rose Groundwater Conservation District") or {}
+_v366 = {q: str((_b366.get(q) or {}).get("value")) for q in _dof366.VALUES}
+check({k: v for k, v in _v366.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v366["term_or_temporary_permit"].startswith("none for short-term use, beyond a 180-day exemption")
+      and _b366["production_water_requires_permit"]["rule"] == "Chapter 2(72) (Water well or well); Rule 5.2(a)(1), (2)"
+      and _b366["export_permit_required"]["rule"] == "Rule 12.1; Rule 12.2(a), (b); Rule 5.1(g)"
+      and _b366.get("source_sha256") == "890ebaa83f4cb6613cf166e7038c62e51b6ca0623b0d02661349e1c1d77b0c3d"
+      and _b366.get("source_url") == _e366.get("source_url")
+      == "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
+      and str(_b366.get("read_on")) == "2026-11-14" and "as adopted October 16, 2025" in _b366.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, an injection water source well the Railroad Commission "
+      "regulates outside the rules' wells, every well registered, a registered well able to pump 25,000 gallons a day "
+      "metered, a transport permit outside the 1997 exceptions, frac water silent, read by the rules' hash, and the "
+      "entry's source now the document read")
+check(_e366.get("exempt_gpd") == 10000 and "Put right on 2026-11-14 from 25,000" in _e366.get("exempt_note", "")
+      and "'incapable of producing more than 10,000 gallons of groundwater per day (7 gallons per minute)'"
+      in _e366["exempt_note"]
+      and _e366.get("export", "").startswith("Rule 12.1: groundwater may not leave the District 'unless the Board has "
+                                             "issued the well owner or operator a transport permit")
+      and _e366["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e366.get("as_of") == "2025-10-16",
+      "  the entry's threshold is the 10,000 gallons a day Rule 5.1(a) sets for an exempt well, not the statute's "
+      "25,000, and its export line gives Chapter 12's terms")
+_raw366 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "trinity-glen-rose-groundwater-conservation-district--7146a5bc.txt")
+_q366 = [a["quote"] for a in _b366.values() if isinstance(a, dict) and a.get("quote")]
+_t366 = " ".join(open(_raw366, encoding="utf-8").read().split()) if os.path.exists(_raw366) else None
+check(len(_q366) == 6 and (_t366 is None or all(" ".join(q.split()) in _t366 for q in _q366))
+      and (_t366 is None or ("fractur" not in _t366.lower() and "DISTRICT RULES AS ADOPTED OCTOBER 16, 2025" in _t366))
+      and all(";" not in str(a.get("note") or "") for a in _b366.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t366 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c366 = _dof366.clause("Trinity Glen Rose GCD")
+check(_c366.startswith("Trinity Glen Rose Groundwater Conservation District's own rules on oilfield water (Trinity Glen "
+                       "Rose Groundwater Conservation District, District Rules, as adopted October 16, 2025, read by hand "
+                       "2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Chapter 2(72) (Water well or "
+          "well); Rule 5.2(a)(1), (2))" in _c366
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c366
+      and _c366.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's conditions "
+      "and the one silent question")
+_qn366 = _sl366.LINES["oilfield_supply_wells"]({"location.lat": 29.5783, "location.lon": -98.6897, "parcel.county": "Bexar",
+                                               "parcel.gcd": "Trinity Glen Rose GCD"}) or ""
+check("; Trinity Glen Rose Groundwater Conservation District's own rules on oilfield water (" in _qn366
+      and _qn366.index("own rules on oilfield water") < _qn366.index("(TWDB Submitted Drillers' Reports"),
+      "  at Helotes, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
+      "still speaks and closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

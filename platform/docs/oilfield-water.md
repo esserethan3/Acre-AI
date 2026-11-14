@@ -4543,6 +4543,17 @@ record cites by hash is on `main`.
   1.2, the ETL suite, with no block added, 12.8 against 12.3, the presentation suite 48 seconds against 41, the portal
   suite 110 against 92, the tenancy suite 37 against 33 and the type check 73 against 55. The job ended 7.7 minutes
   inside its 30-minute limit.
+- *2026-11-14, #154:* the check-in of 2026-11-14 (Brewster County GCD's and Medina County GCD's replies and registers,
+  and the register importer's fifth version), four builders and the DSL-2 suite off the type check's pending list, and
+  #153's CI record: `40cc5637`, `940e2079` and `bab2a5ac`. `checks.sh` passed in full on `bab2a5ac`, 23 minutes (21:32
+  to 21:55 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change since
+  the branch's last push, and ran nothing. Its smoke job, tests run 3451 (id 43645371519), passed every step from
+  21:55 to 22:01 UTC. #154 merged with a merge commit, `b44a682c`, at 22:01 UTC, and the session's branch went on from
+  it. The push that merged it ran the full job, run 3452 (id 43645913681), from 22:02 to 22:27 UTC: every suite and
+  the type check passed, in 25.4 minutes, against run 3450's 22.3. The checkout took 1.3 minutes against 1.4, the ETL
+  suite, a block larger, 14.7 against 12.8, the presentation suite 57 seconds against 48, the portal suite 144 against
+  110, the tenancy suite 43 against 37 and the type check 105 against 73. The job ended 4.6 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10609,3 +10620,68 @@ version, Brewster County GCD's came out wrong in two ways, and the store it gave
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite, which imports three of the builders; the DSL-2 suite itself; and an import of `build_generators`, which no
   suite imports.
+
+## The groundwater line reads the districts' own permit registers (2026-11-14)
+
+Nine districts' permit registers are held, each the District's answer to a records request, and no row read them,
+though the requests' stated purpose was to say how much groundwater is already permitted from the aquifer under the
+land.
+
+- **What the line says.** `permitregisters.py` finds the store for the parcel's district (the GCD layer's short name,
+  joined to the store's district by `gcdnames.match`) and the groundwater line adds, after the District's own
+  production: the date the register was received, the permits with a volume and what they allow in acre-feet a year
+  (or the sheet's own total and what it adds, or that no total is stated and why), then by aquifer and by use the
+  groups the store states a sum for, largest first and at most four, with how many permits the store holds back
+  together. It closes: what the permits allow, not what was pumped and not this parcel's water; aggregates only, no
+  holder named.
+- **Only what the store states.** Every figure in the clause is one the store states, and the store states no sum over
+  fewer than three permits and none that with the others gives a permit back, so the clause gives none back either. A
+  group whose label the store did not keep as spelled (`(not spelled here)`, `unstated`) is not named.
+- **Two stores of their own kind.** Lost Pines GCD's producer sheets give the latest year's printed permit and pumped
+  totals, and how many producer rows the printed pumped total adds. Plum Creek CD's list is of permitted wells, a row
+  a well, and the clause says wells.
+- **Checked.** The ETL suite holds the clause for Medina County GCD, Brewster County GCD, Plum Creek CD and Lost Pines
+  GCD, and every number each of the nine clauses states to one its store states; a district with no register, and a
+  parcel with no district, add nothing; and on the groundwater line the clause follows the District's own production.
+  No golden row moves: no golden parcel sits in one of the nine districts, and the golden rows do not record the
+  groundwater line.
+
+## What the districts' offices report was used, on the groundwater line (2026-11-14)
+
+The register letter asked each district for its reported production as well as its permits. Several answers carry what
+was pumped: Medina County GCD's usage report, Central Texas GCD's production by well, Plum Creek CD's annual reports,
+and Hemphill County UWCD's and Brewster County GCD's production sheets among them. Only Lost Pines GCD's producer
+sheets reached the line, through the register importer.
+
+- **The route.** A sheet goes through `import_district_permit_register.py` as before. A printed report (a PDF or a
+  scan) is read by a person into `data/water/district_reply_production.yaml`: every page rendered and read by eye
+  beside its text layer, the figures it prints for the District and each aquifer kept as printed with their pages,
+  each a sum over three permits or more in the District's register, and no column that beside the register could give
+  one permit's volume back. `REPLIES.md` names the route.
+- **Medina County GCD's usage report.** Received on 2026-11-13 with the District's register (registers n=42): five
+  pages, 2024 back to 2020, each the District's "Reporting_Form_Data_All_Query" for a year, with the "Total Used" of
+  the Carrizo-Wilcox, the Leona Gravel and the Trinity and the "Total Non-Exempt pumped". Every page was read by eye
+  at 200 and 250 dpi beside its text layer, and the two agree on every figure. The aquifers add to the printed total
+  exactly in three years and within one acre-foot in 2023 and 2024, and the total is said as printed. The report
+  prints no unit: its Permitted column's Trinity figure for 2024 is the acre-feet a year the District's register sums
+  for the Trinity, so the table is read in acre-feet.
+- **What is not kept.** The report's Acres Owned and Permitted columns. The register received the same day sums the
+  District's permits by aquifer, and a difference between the two could be one permit's volume. The report prints no
+  permit's row, so each figure kept is a sum over the register's 22, 112 and 17 permits in the three aquifers.
+- **On the line.** `replyproduction.py` finds the parcel's district by the GCD layer's short name, as
+  `permitregisters.py` does, and the groundwater line adds after the District's register: the latest year's non-exempt
+  total and its aquifers as printed, the run of totals over the years the report covers, and that this is what the
+  District's permittees reported, district-wide, not this parcel's water, not water available to a buyer, with exempt
+  wells outside it. For Medina County GCD: 7,242 acre-feet pumped from non-exempt wells in 2024, 632 from the
+  Carrizo-Wilcox, 3,725 from the Leona Gravel and 2,884 from the Trinity, and from 7,242 (2024) to 10,516 (2022)
+  acre-feet a year over 2020 to 2024.
+- **Not yet.** Brewster County GCD's workbook holds a production list, which its own pivot table sums, and yearly
+  production columns on its register sheet, and the two name different permits in most years (in 2020, 6 permits
+  produced in the list and 11 on the register sheet). None of its figures is read until which sheet the office's
+  totals rest on is settled. Central Texas GCD's production by well, Plum Creek CD's annual reports and Hemphill
+  County UWCD's production sheet are sheets, for the importer.
+- **Checked.** The ETL suite holds the five years and their pages, the aquifers against each printed total, the floor
+  against the register's own counts, that no other figure is kept in a number or in words, the report's sha256 among
+  the attachments logged for registers n=42, the clause, and its place on the groundwater line after the register. No
+  golden row moves: no golden parcel sits in Medina County GCD, and the golden rows do not record the groundwater
+  line.

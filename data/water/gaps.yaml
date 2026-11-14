@@ -164,7 +164,8 @@ datasets:
       2026-11-02: Lost Pines GCD sent its producer sheets for 2021-2025, each producer's permit total beside its
       monthly production, imported as each year's totals (district_permit_registers/lost_pines_groundwater_conservation_district.json):
       156,790 acre-feet a year permitted in 2025 and 34,445 acre-feet pumped by the sheet's own total, which adds
-      21 of its 25 producer rows. No row reads the store yet.
+      21 of its 25 producer rows. Nine districts' answers are held so far, and the groundwater line states each one's
+      totals by aquifer and by use where the store states them (permitregisters.py).
     next: >
       Keep the request queue moving for the districts with no public register; read any district's
       permit layer the moment a public page loads it, dropping number, applicant and driller at the row.
@@ -480,7 +481,9 @@ datasets:
       to be read after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River
       Authority and Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules
       are not held, and Hays Trinity, whose entry was read from its drought management page and whose rules are not
-      held. Every other district with an entry has been read
+      held. The management plans TWDB holds for Brush Country (2022), Plum Creek (2023) and Bandera County (2023),
+      fetched once on 2026-11-14, bind no rules: each points to the District's own site for them. Every other
+      district with an entry has been read
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

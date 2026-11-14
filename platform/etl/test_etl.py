@@ -41297,6 +41297,57 @@ check("; Hemphill County Underground Water Conservation District's own rules on 
       and _qn335.index("own rules on oilfield water") < _qn335.index("(TWDB Submitted Drillers' Reports"),
       "  at Canadian the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Medina County GCD's rules on oilfield water (2026-11-14)
+print("\nMedina County GCD's own rules on oilfield water, from its rules adopted through July 16, 2025")
+import districtoilfield as _dof336                                            # noqa: E402
+import sitelines as _sl336                                                    # noqa: E402
+import yaml as _yml336                                                        # noqa: E402
+_e336 = ((_yml336.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Medina County Groundwater Conservation District") or {}
+_b336 = _dof336.blocks().get("Medina County Groundwater Conservation District") or {}
+_v336 = {q: str((_b336.get(q) or {}).get("value")) for q in _dof336.VALUES}
+check({k: v for k, v in _v336.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v336["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption of up to 180 days")
+      and _b336["rig_supply_exempt"]["rule"] == "§ 5.55(a)(2), (c)(2), (e), (g)"
+      and _b336.get("source_sha256") == "ebba1883409f8c4b11dd0e8c071971f596306e55370b3285a78978047d6798db"
+      and _b336.get("source_url") == "http://www.mcgcd.org/documents_storage/MedinaCountyGCDDistrictRules20250716.pdf"
+      and str(_b336.get("read_on")) == "2026-11-14" and "adopted through July 16, 2025" in _b336.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms but registered and spaced, a meter on every non-exempt well, an "
+      "export permit outside three exceptions, the 180-day rig exemption, and frac and production water silent, read from "
+      "the rules by their hash")
+_raw336 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "medina-county-groundwater-conservation-district--f43a9b38.txt")
+_q336 = [a["quote"] for a in _b336.values() if isinstance(a, dict) and a.get("quote")]
+_t336 = " ".join(open(_raw336, encoding="utf-8").read().split()) if os.path.exists(_raw336) else None
+check(len(_q336) == 5 and (_t336 is None or all(" ".join(q.split()) in _t336 for q in _q336))
+      and (_t336 is None or "frac" not in _t336.lower())
+      and all(";" not in str(a.get("note") or "") for a in _b336.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac "
+      f"({'checked' if _t336 else 'the text is not on this machine'}), and no note carries a semicolon")
+check(str(_e336.get("export", "")).startswith("§ 5.35: groundwater from a well in the District, from any source but the "
+                                               "Edwards Aquifer")
+      and "21.22 cents in 2026" in _e336["export"] and _e336["export"].endswith("Read on 2026-11-14 for the oilfield: block below")
+      and _e336.get("source_url") == _b336.get("source_url"),
+      "  the entry's export field is read, and its source is the document its rules were read from")
+_c336 = _dof336.clause("Medina County GCD")
+check(_c336.startswith("Medina County Groundwater Conservation District's own rules on oilfield water (Medina County "
+                       "Groundwater Conservation District Rules, including rules and amendments adopted through July 16, "
+                       "2025, read by hand 2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (§ 5.55(a)(2), (c)(2), (e), (g))" in _c336
+      and "moving the water out of the district needs a permit, outside the cases the rules except (§ 5.33;" in _c336
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c336
+      and _c336.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption, the export permit "
+      "and the two silent questions")
+_qn336 = _sl336.LINES["oilfield_supply_wells"]({"location.lat": 29.1397, "location.lon": -98.9031, "parcel.county": "Medina",
+                                               "parcel.gcd": "Medina County GCD"}) or ""
+check("; Medina County Groundwater Conservation District's own rules on oilfield water (" in _qn336
+      and _qn336.index("own rules on oilfield water") < _qn336.index("(TWDB Submitted Drillers' Reports"),
+      "  at Devine the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

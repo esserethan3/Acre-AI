@@ -101,7 +101,7 @@ on the water desk and in the fact memo.
 | 1 | Oilfield supply wells | **built** — `data/water/oilfield_supply_wells.json.gz` (`build_oilfield_supply_wells.py`): 40,978 reports in 206 counties (35,147 rig, 5,831 frac; 3,844 with a plugging report). `SUPPLY_USES` left as it is. Middle Pecos's and every other published register's oilfield rows are counted by the district's own word (9,095 wells in 51 counties); the registers spell DeWitt two ways and the roll-up folds them |
 | 2 | Frac-grade brackish band | **built** as its own row rather than a clause on `aquifer_geology` or `brackish_evidence`, which already run long; neutral wording so the presentation keeps it |
 | 3 | Oilfield demand | **built**; shown for every county holding an oilfield supply report rather than first for RRC Districts 7C, 8 and 8A, because the report count is TWDB's own evidence of oilfield water and needs no district list |
-| 4 | District rules: oilfield provisions | **built for 66 districts, reaching 140 counties** since Plateau UWC&SD's Schleicher County was added, read on 2026-11-14, after Clear Fork GCD's Fisher County, Sterling County UWCD's Sterling County, Wes-Tex GCD's Nolan County, Medina County GCD's block, its Frio and Medina counties already reached, and Hemphill County UWCD's Hemphill County the same day, and Garza County UWCD's Garza County, read on 2026-11-13, Prairielands GCD's four, Kenedy County GCD's seven, Refugio GCD's Refugio County and San Patricio County GCD's San Patricio County the same day, Guadalupe County GCD's, its county already reached under the Edwards Aquifer Authority's block, Northern Trinity GCD's Tarrant, Victoria County GCD's Victoria County, Texana GCD's Jackson, Gateway GCD's six and Permian Basin UWCD's Howard and Martin the same day (the first 49 reached 110: 173 by the GCD directory's old floor of a tenth of a square mile; counted by `gcd_counties.json`'s rule since 2026-11-10, and 112 until an edge the district's enabling law and TCEQ's count both leave out was set aside the same day, in the sections at the end). `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (read on 2026-11-13, once Martin County work resumed) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Kenedy County's rules effective July 25, 2012, which its site posts as Adopted Rule Amendments (the store holds its rules of 2009, and the site's Revised District Rules link serves its bylaws), Garza County's 1998 rules from the county's scan by local OCR of all eighteen pages (the store passed the scan over for want of a text layer), Clear Fork's 2017 rules from the scan of its 2022 management plan at TWDB by local OCR of all 149 pages, Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Nineteen answer frac water in their own words: Reeves County and Kenedy County count fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rules 15.A.2.b and 13.3.A(2)); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)), Upper Trinity (3.2(b)) and Prairielands (2.3(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other forty-seven are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (20) and in a short letter of its own otherwise (27, Gateway's, Guadalupe County's, San Patricio County's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's and Plateau's second letters after their permit-register letters went without the question) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties), held while Martin County work was paused, was read on 2026-11-13 ("Permian Basin UWCD's rules on oilfield water", below), Gateway GCD after it ("Gateway GCD's rules on oilfield water", below), Texana GCD after that ("Texana GCD's rules on oilfield water", below), Victoria County GCD after Texana ("Victoria County GCD's rules on oilfield water", below), Northern Trinity GCD after Victoria County ("Northern Trinity GCD's rules on oilfield water", below), Guadalupe County GCD after Northern Trinity ("Guadalupe County GCD's rules on oilfield water", below), San Patricio County GCD after Guadalupe County ("San Patricio County GCD's rules on oilfield water", below), Refugio GCD after San Patricio County ("Refugio GCD's rules on oilfield water", below), Kenedy County GCD after Refugio ("Kenedy County GCD's rules on oilfield water", below), Prairielands GCD after Kenedy County ("Prairielands GCD's rules on oilfield water", below), Garza County UWCD after Prairielands ("Garza County UWCD's rules on oilfield water", below), Hemphill County UWCD after Garza County ("Hemphill County UWCD's rules on oilfield water", below), Medina County GCD after Hemphill County ("Medina County GCD's rules on oilfield water", below), Wes-Tex GCD after Medina County ("Wes-Tex GCD's rules on oilfield water", below), Sterling County UWCD after Wes-Tex ("Sterling County UWCD's rules on oilfield water", below), Clear Fork GCD after Sterling County ("Clear Fork GCD's rules on oilfield water", below), and Plateau UWC&SD after Clear Fork ("Plateau UWC&SD's rules on oilfield water", below) |
+| 4 | District rules: oilfield provisions | **built for 84 districts, reaching 165 counties** since Hudspeth County UWCD No. 1 was read on 2026-11-14, its county reached already, after Headwaters GCD's Kerr County, Barton Springs/Edwards Aquifer CD's Travis County, Kinney County GCD, whose county was reached already, Clearwater UWCD's Bell County, Uvalde County UWCD, whose Uvalde and Zavala counties were reached already, Saratoga UWCD's Lampasas County, Southern Trinity GCD's McLennan County, Presidio County UWCD's Presidio County, Mesquite GCD's Collingsworth and Hall counties, Hickory UWCD No. 1's Kimble, Mason, McCulloch and San Saba counties, Menard County UWD's Menard County, Calhoun County GCD's Calhoun County, Corpus Christi ASRCD's Aransas County, Red River GCD's Fannin and Grayson counties, Real-Edwards C and R District's Edwards and Real counties, with an edge of Kinney in TCEQ's layer, Middle Trinity GCD's Bosque, Comanche, Coryell and Erath counties, Coke County UWCD's Coke County, Plateau UWC&SD's Schleicher County, Clear Fork GCD's Fisher County, Sterling County UWCD's Sterling County, Wes-Tex GCD's Nolan County, Medina County GCD's block, its Frio and Medina counties already reached, and Hemphill County UWCD's Hemphill County the same day, and Garza County UWCD's Garza County, read on 2026-11-13, Prairielands GCD's four, Kenedy County GCD's seven, Refugio GCD's Refugio County and San Patricio County GCD's San Patricio County the same day, Guadalupe County GCD's, its county already reached under the Edwards Aquifer Authority's block, Northern Trinity GCD's Tarrant, Victoria County GCD's Victoria County, Texana GCD's Jackson, Gateway GCD's six and Permian Basin UWCD's Howard and Martin the same day (the first 49 reached 110: 173 by the GCD directory's old floor of a tenth of a square mile; counted by `gcd_counties.json`'s rule since 2026-11-10, and 112 until an edge the district's enabling law and TCEQ's count both leave out was set aside the same day, in the sections at the end). `read_oilfield_rules.py` reads the document `fetch_district_rules.py` chose, with that script's own fetch and text extraction (a pass of its own, so the production pass is unchanged), for seven questions into `data/water/district_oilfield_passages.json` (75 districts, 72 readable), each passage with its page and the numbered heading above it. The `oilfield:` blocks in `district_rules.yaml` were then read by hand: each answer carries its rule number and the rule's own words, every quote was found verbatim in the document's text before it was written, and each block names the document's URL, sha256 and the date it was read. `districtoilfield.py` closes the supply row with them. The plan's priority list is read in full: Sandy Land at the address its resources page links since the District moved its files (the old address redirects to a 404), Gonzales County from its Dropbox share by the share's direct-download form; Jeff Davis was read from the rules bound into its 2024 plan, which name no rig-supply exemption, so the row names the statute's. Read beyond the list, by rig and frac supply reports since 2016: Santa Rita, Irion County, Mesa, Panola County, Post Oak Savannah, Pineywoods, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Terrell County, Brazoria County, Coastal Bend, Brewster County, Colorado County and Coastal Plains. Then, by RRC wellbores and active disposal wells inside each boundary (next-steps step 7), the next readable districts after Permian Basin UWCD (read on 2026-11-13, once Martin County work resumed) and Duval County (asked, below): Upper Trinity, Panhandle, the Edwards Aquifer Authority, North Plains, High Plains, North Texas, Rolling Plains, Lipan-Kickapoo, Llano Estacado and Sutton County, with Lone Wolf read by local OCR from its scanned rules. Some came from somewhere other than the passages store, and each block says where: Brazos Valley's adopted rules of July 15, 2026 (the store holds its 8-8-24 hearing draft; they name no oil and gas rig-supply exemption, so the row names the statute's), Kenedy County's rules effective July 25, 2012, which its site posts as Adopted Rule Amendments (the store holds its rules of 2009, and the site's Revised District Rules link serves its bylaws), Garza County's 1998 rules from the county's scan by local OCR of all eighteen pages (the store passed the scan over for want of a text layer), Clear Fork's 2017 rules from the scan of its 2022 management plan at TWDB by local OCR of all 149 pages, Bluebonnet's of September 11, 2025 (the store holds its 2018 rules), Fayette County's full rules (the store holds a four-page summary for drillers), Lost Pines' (the store holds none) and Rolling Plains' rules as revised June 25, 2024, which its 2025 management plan names now that the District's site answers (the store holds the older copy inside TWDB's 2020 plan). Rolling Plains' production entry was re-read from the same rules: the 3 acre-feet an acre now attaches to a Groundwater Production Parcel of at most 1,280 acres (Rules 4.5, 6.4), and the 2020 copy's section-line rule, septic setbacks and fee ceilings are gone. Nineteen answer frac water in their own words: Reeves County and Kenedy County count fracturing as part of an active rig's work, so a frac-supply well sits inside the exemption (Rules 15.A.2.b and 13.3.A(2)); Starr (3.2(E)(4)), Goliad County (12.8(E)), Post Oak Savannah (7.18), Live Oak (5(a)), Brazos Valley (8.3(a)) and Bluebonnet (8.3(B)(3), with a one-year general permit by rule for a frac well, 8.19(B)) put it under permit by name; Sandy Land (3.1(b)), Upper Trinity (3.2(b)) and Prairielands (2.3(b)) keep a frac-supply well out of the rig-supply exemption, and Rolling Plains' 2024 definitions say a well used for petroleum formation stimulation is not exempt (3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); Gonzales County exempts one only on the lease or field it serves, and in the Yegua-Jackson only below 350 ft (5.C, 5.D); McMullen (5(a), 15(b)(2)), Rusk County (9.3, 9.10(c)(2)) and Fayette County (9.1(a), 9.9(c)(2)) by permitting every well their exemptions do not name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority by asking a withdrawal permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); Panola only where the water leaves the district or the well is not the Railroad Commission permit holder's (3.5(b)). The Authority also forbids export outright (§ 711.220(a)), a new answer, PROHIBITED, and its closed list answers the rig-supply question, so the row pins no statutory exemption on it. The other sixty-five are SILENT, which is not NO; each is asked for its records on a frac-supply well in a letter prepared and not sent, inside its permit-register letter as item 3 where it has one (22) and in a short letter of its own otherwise (43, Gateway's, Guadalupe County's, San Patricio County's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's, Plateau's, Coke County's, Real-Edwards', Red River's, Menard County's, Mesquite's, Presidio County's, Southern Trinity's, Saratoga's, Uvalde County's and Hudspeth County's second letters after their permit-register letters went without the question) (`prepare_district_requests.py`, `oilfield_questions` in the queue). Brewster County's rules exempt the rig-supply well from the drilling permit only (§ 6.201(a)(2)): their list of wells exempt from a production permit does not name it. Duval County is not encoded: its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, partway through Rule 11 and before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments; its permit-register letter now asks for the rules as adopted (item 3, `rules_questions` in the queue). The second reading also corrected six first-pass short-term-permit answers that had been called SILENT where the rules provide one: the four-month temporary permit while a contested case is completed (Pineywoods, McMullen, Mesa), Jeff Davis County's temporary and emergency permits, Crockett County's one-time authorization and Southeast Texas' emergency authorizations. Two county-coverage columns count them (`district_oilfield_rules_read`, `district_frac_water_answered`). Permian Basin UWCD (Howard and Martin counties), held while Martin County work was paused, was read on 2026-11-13 ("Permian Basin UWCD's rules on oilfield water", below), Gateway GCD after it ("Gateway GCD's rules on oilfield water", below), Texana GCD after that ("Texana GCD's rules on oilfield water", below), Victoria County GCD after Texana ("Victoria County GCD's rules on oilfield water", below), Northern Trinity GCD after Victoria County ("Northern Trinity GCD's rules on oilfield water", below), Guadalupe County GCD after Northern Trinity ("Guadalupe County GCD's rules on oilfield water", below), San Patricio County GCD after Guadalupe County ("San Patricio County GCD's rules on oilfield water", below), Refugio GCD after San Patricio County ("Refugio GCD's rules on oilfield water", below), Kenedy County GCD after Refugio ("Kenedy County GCD's rules on oilfield water", below), Prairielands GCD after Kenedy County ("Prairielands GCD's rules on oilfield water", below), Garza County UWCD after Prairielands ("Garza County UWCD's rules on oilfield water", below), Hemphill County UWCD after Garza County ("Hemphill County UWCD's rules on oilfield water", below), Medina County GCD after Hemphill County ("Medina County GCD's rules on oilfield water", below), Wes-Tex GCD after Medina County ("Wes-Tex GCD's rules on oilfield water", below), Sterling County UWCD after Wes-Tex ("Sterling County UWCD's rules on oilfield water", below), Clear Fork GCD after Sterling County ("Clear Fork GCD's rules on oilfield water", below), Plateau UWC&SD after Clear Fork ("Plateau UWC&SD's rules on oilfield water", below), Coke County UWCD after Plateau ("Coke County UWCD's rules on oilfield water", below), Middle Trinity GCD after Coke County ("Middle Trinity GCD's rules on oilfield water", below), Real-Edwards C and R District after Red River ("Real-Edwards C and R District's rules on oilfield water", below), Red River GCD once its scan was read whole ("Red River GCD's rules on oilfield water", below), Corpus Christi ASRCD after Red River ("Corpus Christi ASRCD's rules on oilfield water", below), Calhoun County GCD after Corpus Christi ASRCD ("Calhoun County GCD's rules on oilfield water", below), Menard County UWD after Calhoun County ("Menard County UWD's rules on oilfield water", below), Hickory UWCD No. 1 after Menard County ("Hickory UWCD No. 1's rules on oilfield water", below), Mesquite GCD after Hickory ("Mesquite GCD's rules on oilfield water", below), Presidio County UWCD after Mesquite ("Presidio County UWCD's rules on oilfield water", below), Southern Trinity GCD after Presidio County ("Southern Trinity GCD's rules on oilfield water", below), Saratoga UWCD after Southern Trinity ("Saratoga UWCD's rules on oilfield water", below), Uvalde County UWCD after Saratoga ("Uvalde County UWCD's rules on oilfield water", below), Clearwater UWCD after Uvalde County ("Clearwater UWCD's rules on oilfield water", below), Kinney County GCD after Clearwater ("Kinney County GCD's rules on oilfield water", below), Barton Springs/Edwards Aquifer CD after Kinney County ("Barton Springs/Edwards Aquifer CD's rules on oilfield water", below), Headwaters GCD after Barton Springs/Edwards Aquifer ("Headwaters GCD's rules on oilfield water", below), and Hudspeth County UWCD No. 1 after Headwaters ("Hudspeth County UWCD No. 1's rules on oilfield water", below) |
 | 5 | Export charges | **built** on the supply row: a published schedule's export rate first (`districtfees.export_rates`), else the rules' own finding from `district_fees.json` — its first render-time reader — with ADOPTED / DISCRETIONARY (the rules' own MAY) / CEILING kept apart and an unclassified figure never printed. Bee and McMullen read $0.025 per thousand gallons on transported water; Panola's schedule $0.20 per 1,000 gallons |
 | 6 | Oilfield contamination cases | **built** on the water-quality row, not as a clause on `gw_contamination`: a Railroad Commission clause there would make the presentation drop the TCEQ cases with it |
 | 7 | Oil and gas discharge permits | **built** — the extract held no SIC code, so `build_npdes_sics.py` reads ECHO's `NPDES_SICS.csv` by HTTP range from the same zip: 774 Texas permits carry an oil and gas code; 38 TCEQ-mapped outfalls under 14 of them, in 9 counties. Feeds the permit watch list (new sources §10) once that exists |
@@ -4448,6 +4448,17 @@ record cites by hash is on `main`.
   slower on this runner: the ETL suite, which gained five blocks, 13.3 against 10.2, the presentation suite 57 seconds
   against 44, the portal suite 138 against 99, the tenancy suite 44 against 34 and the type check 90 against 69. The
   job ended 6.1 minutes inside its 30-minute limit.
+- *2026-11-14, #148:* Medina County GCD's, Wes-Tex GCD's, Sterling County UWCD's, Clear Fork GCD's and Plateau
+  UWC&SD's rules on oilfield water, Duval County's rules question as sent and answered, and #147's CI record:
+  `2844d5e5`, `eec41cfe`, `ff781386`, `cbe38371`, `05261a36`, `458772a9` and `f434b55b`. `checks.sh` passed in full on
+  `f434b55b`, 18 minutes (03:50 to 04:09 UTC); its runner-parity stage found no refresh builder, builder module,
+  refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3438 (id 43555343163), passed every
+  step from 04:10 to 04:16 UTC. #148 merged with a merge commit, `bb849736`, at 04:17 UTC, and the session's branch
+  went on from it. The push that merged it ran the full job, run 3439 (id 43555936877), from 04:17 to 04:41 UTC: every
+  suite and the type check passed, in 23.9 minutes, as run 3437 did. The checkout took 1.5 minutes against 1.3, the
+  ETL suite, five blocks larger, 13.2 against 13.3, the presentation suite 56 seconds against 57, the portal suite 143
+  against 138, the tenancy suite 43 against 44 and the type check 97 against 90. The job ended 6.1 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6541,13 +6552,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Held-data item 4, the next districts**: Duval County once it sends its rules as adopted, which its office's reply
   of 2026-11-10 to the letter of 2026-10-31 did not mention; Permian Basin UWCD, Gateway, Texana, Victoria County,
   Northern Trinity, Guadalupe County, San Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read
-  on 2026-11-13, and Hemphill County, Medina County, Wes-Tex, Sterling County, Clear Fork and Plateau, read on
-  2026-11-14 (below); then, by wellbores and disposal wells, Brush Country, whose site refused the rules crawler (HTTP
-  406) on 2026-09-17, Coke County, whose rules are bound into its management plan at TWDB, and Middle Trinity, whose
-  rules as amended November 13, 2025 are held. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to
-  ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was sent on
-  2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due 2026-11-17
-  (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
+  on 2026-11-13, and Hemphill County, Medina County, Wes-Tex, Sterling County, Clear Fork, Plateau, Coke County,
+  Middle Trinity, Real-Edwards, Red River, Corpus Christi ASRCD, Calhoun County, Menard County, Hickory UWCD No. 1,
+  Mesquite, Presidio County, Southern Trinity, Saratoga, Uvalde County, Clearwater, Kinney County, Barton
+  Springs/Edwards Aquifer, Headwaters and Hudspeth County, read on 2026-11-14 (below); then, by wellbores and disposal
+  wells, Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose rules are
+  not held, Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands, whose
+  site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, to be read
+  after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River Authority and Groundwater
+  District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Central Texas,
+  whose rules are held. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the records
+  that govern a frac-supply well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's
+  instruction, and the other 24 that evening at his word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`,
+  `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
   which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
   the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and
@@ -8587,21 +8604,21 @@ been read for oilfield water, after Gateway GCD.
   the copy `fetch_district_rules.py` keeps (sha256 `6db2ef84…`). Every page's running footer still reads "Management
   Proposed Revision - 20240919", which the District's entry already notes. The text was read whole, and every quote was
   found verbatim in it before it was written.
-- **What it says.** The rules take the statute's exemptions by reference, "otherwise exempt under Section 36.117, Water
-  Code" (Rule 1.1), the rig-supply well's among them, and restate none of its terms. Oil, gas and minerals use, "the use
-  of groundwater for exploring for, producing, handling, or treating oil, gas, sulphur, or other minerals", is one of
-  the purposes of use the rules name (Rule 1.1), and it is not an exempt-use purpose: a well producing water for it
-  needs a production permit before it operates (4.1(18)). The one exception is a well that met the definition of an
-  exempt-use well in the rules adopted December 14, 2015 and was registered before they were superseded. No permit is
-  needed to drill a well (4.1(11)), but every well drilled since the rules were first adopted, exempt or not, is
-  registered within 90 days of its construction, with its drilling log (3.1(6)). A non-exempt-use well's production is
-  measured to within ten percent and reported each January (4.2(2)-(5)), and an exempt-use well reports nothing.
-  Groundwater produced under a production permit leaves the District only under a transfer permit where the rules
-  require one (4.1(27)). None is required for less than ten acre-feet a year, for water in a product made in the
-  District, for land or a certificated service area that has straddled the boundary since the rules were first adopted,
-  or for water used to hydrotest a pipeline at least half in the District that has straddled it as long (7.1(1)). The
-  transfer fee is set by the Board's resolution and paid each January (10.3). The only short-term permit is the
-  temporary permit of up to four months while a contested permit hearing is completed (12.5(2)).
+- **What it says.** The rules take the statute's exemptions by reference, "otherwise exempt under Section 36.117,
+  Water Code" (Rule 1.1), the rig-supply well's among them, and restate none of its terms. Oil, gas and minerals use,
+  "the use of groundwater for exploring for, producing, handling, or treating oil, gas, sulphur, or other minerals",
+  is one of the purposes of use the rules name (Rule 1.1), and it is not an exempt-use purpose: a well producing water
+  for it needs a production permit before it operates (4.1(18)). The one exception is a well that met the definition
+  of an exempt-use well in the rules adopted December 14, 2015 and was registered before they were superseded. No
+  permit is needed to drill a well (4.1(11)), but every well drilled since the rules were first adopted, exempt or
+  not, is registered within 90 days of its construction, with its drilling log (3.1(6)). A non-exempt-use well's
+  production is measured to within ten percent and reported each January (4.2(2)-(5)), and an exempt-use well reports
+  nothing. Produced groundwater leaves the District only under a transfer permit where the rules require one
+  (4.1(27)). None is required for less than ten acre-feet a year, for water in a product made in the District, for
+  land or a certificated service area that has straddled the boundary since the rules were first adopted, or for water
+  used to hydrotest a pipeline at least half in the District that has straddled it as long (7.1(1)). The transfer fee
+  is set by the Board's resolution and paid each January (10.3). The only short-term permit is the temporary permit of
+  up to four months while a contested permit hearing is completed (12.5(2)).
 - **Silent on frac water.** The rules never name hydraulic fracturing: the text has no "frac" and no "fractur". Whether
   a well supplying frac water is the statute's rig-supply well, or a well for oil, gas and minerals use under a
   production permit, is the board's to decide. Its one "Railroad Commission" is a well under a permit issued under
@@ -9239,3 +9256,714 @@ districts whose rules are held, after Sterling County UWCD and Clear Fork GCD.
 - **Checked.** The ETL suite holds the block's answers, rules, hash and date, its four quotes against the scan's own
   text layer where it is on the machine, the clause through the GCD layer's own name for the District, and a point at
   Eldorado whose oilfield supply wells line closes on it before its source note.
+
+## Coke County UWCD's rules on oilfield water (2026-11-14)
+
+Coke County UWCD (Coke County) was next by RRC wellbores after Plateau UWC&SD. The District has no website in TWDB's
+directory, and its rules are bound into its management plan, a scan at TWDB with no text layer.
+
+- **What was read.** The Rules of the Coke County Underground Water Conservation District, published March 27, 1989,
+  with the amendments effective June 6, 1994 and May 12, 2003, bound as Appendix D into the District's management plan
+  at TWDB (sha256 `ca23a9de…`, the copy the plans store recorded). TWDB's robots.txt disallows only its calendar, and
+  the plan was fetched once. All 133 pages were rendered at 300 dpi and read by tesseract, the rulebook running from
+  page 96, and the scan and its OCR text are kept by the name `fetch_district_rules.py` gives the plan's address. The
+  scan's type is worn, so the OCR misreads some words the page prints plainly. The block's two quotes and the
+  amendment page's words were taken where the OCR text matches the page image and were found verbatim in that text,
+  and the longer quotes below are the page's own words, read from its image.
+- **What it says.** "No permit shall be required for the drilling of temporary wells exempt by Subsection 118 of
+  Chapter 52, Texas Water Code (being generally wells used for the production of oil, gas, or other minerals and water
+  wells used in conjunction therewith)" (Rule 3(b)). The rule takes the exemption of the Water Code's former Chapter
+  52 by reference, in broader words than today's rig-supply exemption, and frees such a well of the drilling permit
+  Rule 3(a) asks of a well able to produce more than 25,000 gallons a day. A well under that rate is an exempt well,
+  "exempt from any and all rules and regulations created hereunder" (1(o)), but since May 12, 2003 it is preregistered
+  with the District before it is drilled, its Well Registration form following within 30 days of completion (3(c)).
+  Any other well is registered, with its driller's log, before it produces beyond its drilling and testing (6(b)). The
+  rules set no meter or production report and provide no temporary or emergency permit.
+- **Export: none in force.** Rule 21 required a permit to transport water produced in the District for use outside it.
+  The amendment page of June 6, 1994, bound into the appendix three times, reads "RULE XXI --TRANSPORTATION OF WATER
+  FROM THE DISTRICT - OMIT", with Rule XXIV, Disposal of Hazardous Wastes, omitted beside it. Its effective date is
+  handwritten, and the OCR text does not carry it, so it was read from the page images at 300 dpi, the same in all
+  three copies. As amended the rules set no export permit, so export is SILENT. The entry's export field, which
+  described Rule 21 as in force under the number 22, and its note that the amendment date was illegible were read
+  again with it.
+- **Silent on frac water and production water.** The OCR text of the rules' 38 pages has no "frac", though the plan
+  they are bound into says that "Groundwater of varying quality is used in drilling and fracturing of oil and gas
+  wells in the District". Rule 3(b)'s description of the exemption is not a rule of its own: the exemption it grants
+  is the statute's, so water used in producing a well is SILENT under the test the blocks apply ("Production water,
+  read again across the blocks", above).
+- **The letter.** Coke County's permit-register letter went on 2026-11-04, before its rules were read for oilfield
+  water, and did not carry the frac-water question, so the question is a second letter, prepared and NOT SENT. Whether
+  it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 67
+  districts are read, reaching 141 counties (Coke added). The county coverage, the request queue, the gap inventory
+  and the freshness page are regenerated. Nineteen answer frac water in their own words, and forty-eight are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its two quotes and the amendment page's
+  words against the held OCR text where it is on the machine, the entry's export field, the clause through the GCD
+  layer's own name for the District, and a point at Robert Lee whose oilfield supply wells line closes on it before
+  its source note.
+
+## Middle Trinity GCD's rules on oilfield water (2026-11-14)
+
+Middle Trinity GCD (Bosque, Comanche, Coryell and Erath counties) was next by RRC wellbores after Coke County UWCD.
+
+- **What was read.** The Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025 (54 pages),
+  in the copy the District's site links, held by the rules fetcher under the District's full name (sha256
+  `2484ea5e…`). Its text layer is clean, and every quote was found verbatim in it.
+- **What it says.** The rig-supply well is exempt from the District's permits on the statute's terms and two of the
+  District's own: the holder of the Railroad Commission permit must drill and operate the water well, and the well
+  must lie on the same lease or field as the rig (Rule 5.4(a)(3)). Like any exempt well it is registered, cased and
+  spaced (5.4(e)) and its drilling log is filed (5.4(f)), it reports its production by the 5th of each month (5.3),
+  and it needs a permit under all the District's rules once its water goes to anything else (5.4(c)(1)). Every well,
+  exempt or not, is registered before it is drilled, operated or altered, and the District's staff decide from the
+  registration whether it is exempt (5.1, 5.2). Water used outside the District needs no permit beyond the well's
+  Grandfather or Operating Permit (12.1), amended for any change in where or how the water is used (12.2). The Board
+  may set an export fee or surcharge after a public hearing, of up to 20 cents per thousand gallons with the ceiling
+  rising three percent a year from January 1, 2024, and the water exported is metered and reported each January 15
+  (12.1). A rig drilling a groundwater well the District permits may draw on an exempt well for up to 180 days, which
+  the District may extend until the well is complete (5.4(a)(5), (h)).
+- **Silent on frac water and production water.** The text has no "frac". The rules' definition of beneficial use names
+  "exploring for, producing, handling, or treating oil, gas, sulphur, or other minerals" in the statute's own words,
+  so water used in producing a well is SILENT under the test the blocks apply ("Production water, read again across
+  the blocks", above).
+- **The letter.** Middle Trinity's permit-register letter has not been sent, so the frac-water question joins it as
+  item 3, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 68
+  districts are read, reaching 145 counties (Bosque, Comanche, Coryell and Erath added). The county coverage, the
+  request queue with the District's permit-register letter, the gap inventory and the freshness page are regenerated.
+  Nineteen answer frac water in their own words, and forty-nine are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its four quotes against the held text
+  where it is on the machine, the clause through the GCD layer's own name for the District, and a point at
+  Stephenville whose oilfield supply wells line closes on it before its source note.
+
+## Real-Edwards C and R District's rules on oilfield water (2026-11-14)
+
+Real-Edwards Conservation and Reclamation District (Edwards and Real counties) was next by RRC wellbores after Red
+River GCD, whose rules are a scan not held as text. TCEQ's district layer also takes in 5.4 square kilometres of
+Kinney County at its edge.
+
+- **What was read.** The Real-Edwards Conservation and Reclamation District Rules, adopted December 12, 2001 and
+  revised through October 18, 2023, in the copy the District's site links (sha256 `5d444544…`, 642,917 bytes, the size
+  the entry recorded when its limits were read on 2026-09-17). The rules were not held, so the copy was fetched once
+  on 2026-11-14 after the site's robots.txt allowed it, and is kept by the name `fetch_district_rules.py` gives its
+  address. Its text layer is clean, and every quote was found verbatim in it.
+- **What it says.** No Operating Permit is needed for a well supplying a rig drilling or exploring for an oil or gas
+  well the Railroad Commission permits, where the permit holder drills and operates the water well on the same lease
+  or field as the rig (Rule 7.3(a)(2)). The well is registered like any other and built to Rule 13.4 (6.1, 7.3(e)),
+  reports each year by January 31 its monthly withdrawals and the water its exempt use needed (7.3(b), 7.2.1(j)), and
+  needs an Operating Permit once it no longer meets the exemption (7.3(d)). Every well is registered, the District's
+  staff deciding from the registration whether it is exempt (6.1). Export needs the Board's authorization, written
+  into the Operating Permit that authorizes the production (7.4) and decided on the water available, the effect on the
+  aquifer and its users, and the regional and District plans (7.4.1). The export fee is negotiated with the exporter
+  or capped at the District's tax rate per hundred dollars of valuation for each thousand gallons, or 2.5 cents where
+  that rate is lower, the cap rising each year from January 1, 2024 (7.4.2). The General Manager may grant a Temporary
+  Permit of 120 days, where no suitable alternative supply is immediately available, or an Emergency Permit lasting
+  until the Board decides an Operating Permit application (7.8), and a rig drilling a District-permitted groundwater
+  well may draw on an exempt well for up to 180 days (7.3(a)(4)).
+- **Silent on frac water and production water.** The text has no "frac". The rules' definition of beneficial use names
+  "exploring for, producing, handling, or treating oil, gas, sulfur, or other minerals" in the statute's words, so
+  water used in producing a well is SILENT under the test the blocks apply ("Production water, read again across the
+  blocks", above).
+- **The letter.** Real-Edwards' permit-register letter went on 2026-11-04, before its rules were read for oilfield
+  water, and did not carry the frac-water question, so the question is a second letter, prepared and NOT SENT. Whether
+  it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 69
+  districts are read, reaching 148 counties (Edwards, Kinney and Real added). The county coverage, the request queue,
+  the gap inventory and the freshness page are regenerated. Nineteen answer frac water in their own words, and fifty
+  are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its four quotes against the held text
+  where it is on the machine, the clause through the GCD layer's own name for the District, and a point at Rocksprings
+  whose oilfield supply wells line closes on it before its source note.
+
+## Red River GCD's rules on oilfield water (2026-11-14)
+
+Red River GCD (Fannin and Grayson counties) ranks ahead of Real-Edwards by RRC wellbores, 2,174 of them and 131
+disposal wells, but its rules are a scan with no text layer that was not held, so it was read after Real-Edwards.
+
+- **What was read.** The Rules for Water Wells in Fannin and Grayson Counties, Texas, as amended on October 20, 2022,
+  the scan the District's site links (sha256 `af708960…`, 28,149,215 bytes, the size the rules locator recorded). The
+  host's robots.txt sets rules for Google's crawlers alone, and the scan was fetched once on 2026-11-14. All 65 pages
+  were rendered at 300 dpi and read by tesseract, and the scan and its OCR text are kept by the name
+  `fetch_district_rules.py` gives its address. Its type is clean, every quote was found verbatim in the OCR text, and
+  the quoted passages were checked against the page images. The entry called the scan 66 pages, and now says 65.
+- **What it says.** Wells for "certain limited oil and gas operations" are exempt from the District's permits "only
+  under Section 36.117(b) of the Texas Water Code" (Rule 3.7(a)(4)), and such a well "shall meter, report and pay
+  production fees based on groundwater produced from the well" (3.7(b)). Every water well is registered, a new exempt
+  well with a Notice to Proceed before it is drilled (3.1(a)), and a non-exempt well reports each quarter with its
+  meter log (9.1). Water used outside the District needs no permit of its own: the Production Permit's application
+  describes the water available, the effect on the aquifer and its users, and the regional and District plans
+  (3.10(a)(16)), the water transported is reported each quarter (8.2), and the District may impose a Groundwater
+  Transport Fee under Water Code § 36.122(e), but not on a water supplier's own certificated area or where the well
+  and the place of use are contiguous land of one owner (9.3). The only short-term permit is an Emergency Permit of no
+  more than 60 days, to prevent the loss of life or severe, imminent threats to public health or safety (3.17).
+- **Silent on frac water and production water.** The OCR text has no "frac". The rules' definition of beneficial use
+  names "exploring for, producing, handling, or treating oil, gas, sulfur, lignite, or other minerals", the statute's
+  words with lignite added, so water used in producing a well is SILENT under the test the blocks apply ("Production
+  water, read again across the blocks", above).
+- **The letter.** Red River's permit-register letter went on 2026-11-04, before its rules were read for oilfield
+  water, and did not carry the frac-water question. Its office answered the same day by asking for its own open
+  records request form, which is Ethan's to fill in. The frac-water question is a second letter, prepared and NOT
+  SENT, and whether it goes, on that form or beside it, is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 70
+  districts are read, reaching 150 counties (Fannin and Grayson added). The county coverage, the request queue, the
+  gap inventory and the freshness page are regenerated. Nineteen answer frac water in their own words, and fifty-one
+  are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its four quotes against the held OCR
+  text where it is on the machine, the entry's page count, the clause through the GCD layer's own name for the
+  District, and a point at Sherman whose oilfield supply wells line closes on it before its source note.
+
+## Corpus Christi ASRCD's rules on oilfield water (2026-11-14)
+
+The Corpus Christi Aquifer Storage and Recovery Conservation District (Aransas, Kleberg, Nueces and San Patricio
+counties in TCEQ's layer) was next by RRC wellbores after Red River and Real-Edwards. Kleberg and Nueces were reached
+already under Kenedy County GCD's block, and San Patricio under San Patricio County GCD's.
+
+- **What was read.** The District's Rules and Regulations, adopted April 18, 2013 and revised December 1, 2016, bound
+  as Appendix C into its 2019 management plan at TWDB (sha256 `7ae0ba7e…`, the copy the plans store recorded). TWDB's
+  robots.txt disallows only its calendar, and the plan was fetched once on 2026-11-14. Its text layer is clean, the
+  plan is kept by the name `fetch_district_rules.py` gives its address, and every quote was found verbatim in the
+  rules' own pages.
+- **What it says.** Rule 8.7, "Registration or Operating Permit Not Required", excludes from the rules a well drilled
+  under a Railroad Commission permit, for oil, gas or other minerals or for injection, but for its additional
+  production, the water beyond what the Railroad Commission permits. "The District may not require a drilling permit
+  for a well to supply water for drilling any wells permitted by the Railroad Commission of Texas, except as allowed
+  by the Texas Water Code." "Water wells drilled to supply water for hydrocarbon production activities, including
+  lignite, must meet the spacing requirements of the District", and water a Railroad Commission well produces beyond
+  its permitted activity comes under the rules and fees. Every other new water well needs a drilling registration or a
+  drilling permit before it is drilled (8.1(a)), and a well neither exempt nor excluded needs an operating permit
+  (8.5(b)), its water metered or measured within 10 percent and reported monthly (8.4). An exempt or excluded well
+  that exports its water reports it each month and pays the pumping fee and surcharge (7.2(b)). Water leaves the
+  District only under a transfer permit, by any means, a watercourse included (9.1), with three exceptions (9.2), for
+  at least three years, or thirty where its conveyance was begun first (9.6), and a surcharge of up to half the
+  production fee (7.2(e)). The hearing body may recommend a temporary permit of up to four months while a contested
+  case is completed (13.4(d)).
+- **Production water turns on a condition.** A water well supplying hydrocarbon production is named, held to spacing
+  and, like any well neither exempt nor excluded, permitted, but one drilled under a Railroad Commission permit is an
+  excluded well: CONDITIONAL under the test the blocks apply ("Production water, read again across the blocks",
+  above), as for Rolling Plains and Clear Fork.
+- **Silent on frac water.** The rules' pages have no "frac". Whether a frac-supply well fits the rig-supply exemption,
+  or Rule 8.7's hydrocarbon production, is for the Board to decide.
+- **The letter.** The District, whose listed website is the City of Corpus Christi's, had no permit-register letter,
+  so its frac-water question is the only letter prepared for it, NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 71
+  districts are read, reaching 151 counties (Aransas added, Kleberg, Nueces and San Patricio counting one district
+  more). The county coverage, the request queue, the gap inventory and the freshness page are regenerated. Nineteen
+  answer frac water in their own words, and fifty-two are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the rules' own
+  pages of the held text where it is on the machine, the clause through the GCD layer's own name for the District, and
+  a point in Corpus Christi whose oilfield supply wells line closes on it before its source note.
+
+## Calhoun County GCD's rules on oilfield water (2026-11-14)
+
+Calhoun County GCD (Calhoun County, with an edge of Refugio County in TCEQ's layer) was next by RRC wellbores and
+disposal wells among the districts whose rules are held, after Corpus Christi ASRCD. Its rules and Texana's share one
+text, as Victoria County's and Refugio's do: the two were compared word for word, whole, with the districts' names set
+aside.
+
+- **What was read.** The Calhoun County Groundwater Conservation District's Rules of the District, adopted October 28,
+  2024, in the copy `fetch_district_rules.py` keeps (sha256 `ba3be66f…`). Every page's running footer still reads
+  "Management Proposed Revision - 20240917", which the District's entry already notes. The text was read whole, and
+  every quote was found verbatim in it before it was written.
+- **The comparison.** Of about 41,000 words, the two texts differ in 78 short stretches. Twenty-four are Rule 6.2.1's
+  item numbers, which Calhoun's text starts at 2. Most of the rest are the district's own: its name, the history of
+  its adoptions, the enabling act's chapter (8860) and the date the definitions give the first rules. The others are
+  the notice of intent to drill (2.1), the spacing offset (2.2), the county and an annular seal in the well
+  construction rule (2.4), the plugging notices (2.5, 2.7), the registration application's list (3.2), the surface
+  water named in the high-capacity permit conditions (6.3, 6.3.1), an entry Calhoun's table of contents leaves out
+  (4.4.1), and small differences of spacing, punctuation or spelling.
+- **One difference the block carries.** An original exempt-use well keeps its standing if it met the definition of an
+  exempt-use well in "the version of the rules of the district adopted on October 1, 2017" and was registered before
+  that version was superseded, where Texana's definitions name December 14, 2015. Calhoun's prologue says its first
+  rules were adopted on May 31, 2017 and in effect as of October 1, 2017, so the production-water note names the first
+  rules, in effect October 1, 2017, the date the definitions give them. Every other answer, rule, quote and note is
+  Texana's, and the suite holds them equal.
+- **What it says, as Texana's does.** The rules take the statute's exemptions by reference, the rig-supply well's
+  among them (Rule 1.1). Oil, gas and minerals use is a purpose of use the rules name, and not an exempt-use purpose,
+  so a well producing water for it needs a production permit before it operates (4.1(18)). Every well is registered
+  within 90 days of its construction (3.1(6)), a non-exempt-use well's production is measured and reported each
+  January (4.2(2)-(5)), a transfer permit is needed outside the same cases, the pipeline hydrotest among them
+  (4.1(27), 7.1(1)), and the only short-term permit is the four-month temporary permit while a contested hearing is
+  completed (12.5(2)).
+- **Silent on frac water.** The rules never name hydraulic fracturing: the text has no "frac". Its one "Railroad
+  Commission" is the monthly report of a well under a Chapter 134 surface coal mining permit (4.2(14)).
+- **Rule 4.1(27)'s own words.** Texana's, Victoria County's and Refugio's entries said the rule reaches "groundwater
+  produced under a production permit", as Texana's section above did. The rule says "produced groundwater", whatever
+  well it came from, and the three entries, the section and Calhoun's new entry now say so. No block changes: each
+  quotes the rule itself.
+- **The letter.** Calhoun County is not among the districts sent a permit-register letter, so its frac-water question
+  is a short letter of its own, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **The ranking.** Plum Creek CD, with 4,218 RRC wellbores and 63 wells under an injection or disposal permit inside
+  its boundary in TCEQ's layer, ranks after Brush Country among the districts not read. It has no entry in the rules
+  file, so the list of districts to read next had passed it over. It now names it: its rules are not held.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 72
+  districts are read, reaching 152 counties (Calhoun added, and Refugio counting one district more). The county
+  coverage, the request queue, the gap inventory and the freshness page are regenerated. Nineteen answer frac water in
+  their own words, and fifty-three are SILENT. The entry's export field, which said "not read in this pass", now says
+  what Rules 4.1(27), 7.1 and 10.3 hold.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, every answer equal to Texana's but the
+  production-water note, which names the 2017 rules the definitions give, and each quote against the held text where
+  the text is on the machine. It holds the clause through the GCD layer's short name, and a point at Port Lavaca whose
+  oilfield supply wells line closes on it before its source note.
+
+## Menard County UWD's rules on oilfield water (2026-11-14)
+
+The Menard County Underground Water District (Menard County) was next by RRC wellbores and disposal wells after
+Calhoun County GCD, among the districts whose rules can be read: its rules, published as of April 14, 2015, are
+Appendix D of its groundwater management plan at TWDB, approved July 22, 2022.
+
+- **What was read.** The plan, fetched once on 2026-11-14 from TWDB, whose robots.txt disallows only its calendar,
+  matched the hash the plans store recorded (sha256 `c54a61e9…`). Its text layer is clean: `pdftotext -layout` gives
+  the same 119 pages and 238,618 characters the entry's September reading recorded, each line numbered in the margin.
+  The plan is kept by the name `fetch_district_rules.py` gives its address, and every quote was found verbatim in the
+  rules' own pages, the margin's line numbers set aside.
+- **The plan's address, corrected.** The entry named `mcuwd_mgmt_plan2021.pdf`, an address TWDB answers with an empty
+  page. It now names `mcuwd_mgmt_plan2022.pdf`, the plan its rules were read from, and the district table's row moves
+  with it.
+- **What it says.** The rules exempt from the drilling permit the wells Section 36.117 exempts, "being generally wells
+  used for the production of oil, gas, or other minerals and water wells used in conjunction therewith" (Rule
+  10.01(b)), and count "certain wells for hydrocarbon production" among them (2(t)). A water well drilled after
+  September 1, 1997 to supply hydrocarbon production is spaced, unless no space is available within 300 feet of the
+  production well or central injection station, and registered before it is drilled (10.01(b)). Every well, exempt or
+  not, is registered, a new one only after its Notice of Intent to Drill is filed and approved (9.01, 9.02, 9.05). A
+  well permitted after April 15, 2015 is metered and reports its use each January 31 (10.01(e), (f)). Water leaves the
+  District only under a transport permit, but for a landowner's property that straddles the boundary (12.01, 12.02),
+  for at most five years (12.07), the facility metered and reporting monthly (12.11), with a fee the District may
+  assess of 17 cents per thousand gallons, or a dollar an acre-foot for agriculture (12.08).
+- **Production water turns on the statute.** The rules name no oil and gas use they permit: they leave such wells to
+  the statute's exemptions without saying which, as Southeast Texas' and Pineywoods' rules do, so production water is
+  CONDITIONAL under the test the blocks apply ("Production water, read again across the blocks", above).
+- **Silent on frac water and on short-term permits.** The rules' pages never name hydraulic fracturing: their one
+  "frac" is a fraction of a well in the spacing rule (Section 11), and their "hydraulic" an engineer's report on a
+  transport application (12.03). A permit is permanent until its terms change (10.07), and the rules provide no
+  temporary or emergency permit.
+- **The letter.** Menard County's permit-register letter went on 2026-11-04 without the frac-water question, and its
+  office answered on 2026-11-11 with its list of non-exempt wells. So the question is a second letter, prepared and
+  NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 73
+  districts are read, reaching 153 counties (Menard added). The county coverage, the request queue, the gap inventory,
+  the freshness page and the district table are regenerated. Nineteen answer frac water in their own words, and
+  fifty-four are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the rules' own
+  pages of the held text with the margin's line numbers set aside, where the text is on the machine, the entry's
+  corrected address, the clause through the GCD layer's own name for the District, and a point in Menard whose
+  oilfield supply wells line closes on it before its source note.
+
+## Hickory UWCD No. 1's rules on oilfield water (2026-11-14)
+
+Hickory Underground Water Conservation District No. 1 (Concho, Kimble, Mason, McCulloch, Menard and San Saba counties)
+was next by RRC wellbores and disposal wells after Menard County UWD, among the districts whose rules can be read. Its
+Amended District Rules, approved and effective March 26, 2026, are held.
+
+- **What was read.** The rules in the copy `fetch_district_rules.py` keeps (sha256 `cd7e69aa…`), whose text layer is
+  clean. The text was read whole, and every quote was found verbatim in it before it was written.
+- **What it says.** The rig-supply well needs no drilling permit on the statute's own terms: the Railroad Commission
+  permit holder drills and operates it on the rig's own lease or field (Rule 8.2(B)). It is still registered, as every
+  well the rules exempt is (7.0, 8.2(G)), and it is no longer exempt once its water goes to another use or place
+  (8.2(I)). A well supplying a rig that drills a groundwater well the District permits is exempt for up to 180 days,
+  which the District may extend (8.2(D)). A permitted well reports its pumping each year by March 15, with no flow
+  meter required unless the rules or its permit ask one (8.7). Water leaves the District only under a transport
+  permit, from wells that are themselves permitted (13.1), except trucked water for emergencies and occasional
+  truckloads for county or state construction or paving (13.2), with a fee negotiated or set in the District's fee
+  schedule (13.6), for at least three years, or thirty once a conveyance system is begun (13.7).
+- **Silent on frac and production water.** The text has no "frac" and no "hydraulic". Its oil and gas words are the
+  statute's beneficial-use list and the generic loss of an exemption (8.2(I)), which the test the blocks apply does
+  not count ("Production water, read again across the blocks", above).
+- **The letter.** Hickory's permit-register letter has not been sent, so the frac-water question joins it as item 3,
+  prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 74
+  districts are read, reaching 157 counties (Kimble, Mason, McCulloch and San Saba added, and Concho and Menard
+  counting one district more). The county coverage, the request queue, the gap inventory and the freshness page are
+  regenerated. Nineteen answer frac water in their own words, and fifty-five are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, the clause through the GCD layer's own name for the District, and a point in San
+  Saba County, by the District's one drillers' report for rig supply, whose oilfield supply wells line closes on it
+  before its source note.
+
+## Mesquite GCD's rules on oilfield water (2026-11-14)
+
+Mesquite Groundwater Conservation District (Childress, Collingsworth and Hall counties) was next by RRC wellbores and
+disposal wells after Hickory UWCD No. 1. Its rules, effective April 24, 2026, were not held, so the copy its entry
+names was fetched once, after the site's robots.txt, which disallows only its administration pages.
+
+- **What was read.** The rules (sha256 `8a8fb986…`), whose text layer is clean, kept by the name
+  `fetch_district_rules.py` gives their address. The pages carry the running footer "MGCD/Rule Revisions 10.16.2023",
+  which the entry already notes. The text was read whole, and every quote was found verbatim in it before it was
+  written.
+- **What it says.** The rig-supply well is exempt by law on the statute's own terms, the Railroad Commission permit
+  holder drilling it on the rig's own lease or field, and must still be registered (Rule 7.5, 7.15(2)). Once it no
+  longer supplies the rig alone and can produce more than 25,000 gallons a day, it needs a permit (7.5(1)). Every
+  other well but a small domestic or livestock well is permitted, whatever its capacity (7.4), and every non-exempt
+  well's water has been metered since January 1, 2017 (4.1). An Export Permit is needed to move water out of the
+  District, but not for an export begun before March 2, 1997, which registers its facility and needs a permit to grow
+  (12.1). An export facility meters each well and the point where its water leaves (12.5), reports monthly and each
+  January 30 (12.6), and holds its permit for three years, or thirty once a conveyance system is begun (12.7).
+- **Production water turns on a condition.** The rules' definition of a well leaves out "any injection Water source
+  Well regulated by the Railroad Commission of Texas" (16.39), while any other well producing water for an oil or gas
+  well is permitted like any other: CONDITIONAL under the test the blocks apply ("Production water, read again across
+  the blocks", above), as for Rolling Plains and Middle Pecos.
+- **Silent on frac water and on short-term permits.** The text has no "frac", and its one "Hydraulic" is the
+  backpressure a check valve may not rely on (13.2). It provides no temporary or emergency permit.
+- **The letter.** Mesquite's permit-register letter went on 2026-11-04 without the frac-water question, and its office
+  answered on 2026-11-06 by asking what the records are for. So the question is a second letter, prepared and NOT
+  SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 75
+  districts are read, reaching 159 counties (Collingsworth and Hall added, and Childress counting one district more).
+  The county coverage, the request queue, the gap inventory and the freshness page are regenerated. Nineteen answer
+  frac water in their own words, and fifty-six are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, the clause through the GCD layer's own name for the District, and a point in
+  Collingsworth County, by one of the District's three drillers' reports for rig supply, whose oilfield supply wells
+  line closes on it before its source note.
+
+## Presidio County UWCD's rules on oilfield water (2026-11-14)
+
+Presidio County Underground Water Conservation District (Presidio County) was next by RRC wellbores after Mesquite GCD
+among the districts whose rules can be read: Red Sands GCD ranks between them, and its site showed a suspended-website
+page on 2026-11-14. Presidio's rules, originally adopted July 21, 2008 and amended through October 23, 2025, are held.
+
+- **What was read.** The rules in the copy `fetch_district_rules.py` keeps (sha256 `c1626796…`), whose text layer is
+  clean. The text was read whole, and every quote was found verbatim in it before it was written.
+- **What it says.** The permit and meter requirements do not apply to the rig-supply well, on the statute's own terms
+  (Rule 5.6(a)(2)), but every well is registered, a new one before it is drilled (5.1(a)), and the rig-supply well
+  reports each month the water withdrawn, the water the rig needed and any withdrawn for other purposes (5.6(d)). Once
+  its water no longer supplies the rig alone, it must be permitted (5.6(c)(1)). A nonexempt well is metered (8.1).
+  Export is authorized in the Operating Permit (10.1), the transport metered and reported (10.4), with a transport fee
+  negotiated, a rate of up to 20 cents a thousand gallons rising each year from 2024, or a surcharge of half the
+  production fee (12.1). Short-term water comes under a Temporary Emergency Permit for an existing well, until the
+  Board decides its permit application (5.5), and an exemption of up to 180 days, extendable until the well is
+  complete, for a rig drilling a District-permitted water well (5.6(a)(4)).
+- **Silent on frac and production water.** The text has no "frac" and no "hydraulic", and its only mining words are
+  the statute's exemption for a well under a Chapter 134 surface mining permit (5.6(a)(3)).
+- **The letter.** Presidio County's permit-register letter went on 2026-11-04 without the frac-water question, and its
+  office acknowledged it. So the question is a second letter, prepared and NOT SENT. Whether it goes is Ethan's
+  decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 76
+  districts are read, reaching 160 counties (Presidio added). The county coverage, the request queue, the gap
+  inventory and the freshness page are regenerated. Nineteen answer frac water in their own words, and fifty-seven are
+  SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, the clause through the GCD layer's own name for the District, and a point in
+  Presidio County, by one of its two drillers' reports for rig supply, whose oilfield supply wells line closes on it
+  before its source note.
+
+## Southern Trinity GCD's rules on oilfield water (2026-11-14)
+
+Southern Trinity Groundwater Conservation District (McLennan County) was next by RRC wellbores after Presidio County
+UWCD among the districts whose rules can be read. Its rules, amended and effective August 29, 2019, are a scan bound
+as Appendix 10.12 of its 2021 management plan at TWDB, pages 200 to 316 of 324. The District's entry was read from
+them in September by OCR of pages 200 to 276, and said the rest, fees, meters and reporting among them, was unread.
+
+- **What was read.** The plan, fetched once from TWDB on 2026-11-14 (sha256 `45ebe8e6…`), the file the entry names.
+  Its text layer has nothing on pages 200 to 320, so the rulebook's 117 pages were rendered at 300 dpi and read by
+  local OCR at the lowest priority, and the held text is the plan's text layer with those pages' OCR in their places.
+  The rulebook was read whole, and every quote was found verbatim in the held text before it was written.
+- **What it says.** A well supplying water solely for a drilling rig in operations the Railroad Commission permits is
+  free of the drilling and withdrawal permits if the Commission permit holder is responsible for it and it lies on the
+  rig's lease, within its field or "in close proximity to the drilling rig", a reach wider than the statute's same
+  lease or field (§ 5.501(a)(3)). It is registered before it is drilled, as every exempt well is (§ 5.601(a),
+  5.501(e)), and it loses its exemption once it is used for a purpose that is not exempt, its owner giving the
+  District notice within 30 days (§ 5.501(j), 5.503). Every non-exempt well is metered before it withdraws and its
+  readings are recorded each month (§ 8.1(a), 8.7), and a Chapter 134 well reports monthly (§ 5.501(d)). Export needs
+  a groundwater exportation permit of its own, outside four exceptions (§ 5.401(b), 5.403), for three years, or thirty
+  once a conveyance system is begun (§ 5.411), with an export fee of half the production fee on the metered volume (§
+  7.15).
+- **Silent on frac water, production water and short-term permits.** The rulebook's pages have no "frac" and no
+  "hydraulic". Their oil and gas words are the rig-supply exemption, the Chapter 134 well, the solid-waste
+  definition's carve-out for oil and gas waste and the generic loss of an exemption, which under the test the blocks
+  apply leave production water SILENT ("Production water, read again across the blocks", above). No temporary or
+  emergency permit class is set.
+- **The entry.** It gains a line saying pages 277 to 316 are read now, so the metering, reporting and fee provisions
+  are no longer unread, and that the rulebook ends at page 316, the pages after it being the plan's adoption
+  resolution and the notice of its hearing. The entry's own figures still come from its first reading.
+- **The letter.** Southern Trinity's permit-register letter went on 2026-11-04 without the frac-water question, and
+  its office answered on 2026-11-05 with the non-historic use production permits it issued this year. So the question
+  is a second letter, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 77
+  districts are read, reaching 161 counties (McLennan added). The county coverage, the request queue, the gap
+  inventory and the freshness page are regenerated. Nineteen answer frac water in their own words, and fifty-eight are
+  SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its four quotes against the held text
+  where the text is on the machine, with no "frac" or "hydraulic" in the rulebook's pages, the clause through the GCD
+  layer's own name for the District, and a point 11 miles east of Waco, by the one rig-supply report the drillers'
+  file places inside the District, whose oilfield supply wells line closes on it before its source note. That report
+  names Freestone County, though its position lies in McLennan.
+
+## Saratoga UWCD's rules on oilfield water (2026-11-14)
+
+Saratoga Underground Water Conservation District (Lampasas County) was next by RRC wellbores after Southern Trinity
+GCD among the districts whose rules can be read: Kimble County GCD ranks between them, and it is left until after its
+board's hearing of 2026-11-30 on its water export fee rule. Saratoga's rules, published August 13, 2007 and amended
+through November 14, 2024, are held.
+
+- **What was read.** The rules in the copy `fetch_district_rules.py` keeps (sha256 `27ac470d…`), whose text layer is
+  clean. The text was read whole, and every quote was found verbatim in it before it was written.
+- **What it says.** The rules exempt the statute's rig-supply and Chapter 134 wells by reference, "as long as Texas
+  Water Code § 36.117 (d) does not apply to such wells" (Rule 3.2(2)). Every new well is registered before it is
+  drilled, and a new exempt well waits for the District's Notice to Proceed, issued within 10 business days of a
+  complete registration (2.2(a)). A non-exempt well's flow monitoring device is read monthly by the District (3.7(a)),
+  and a well producing water for transport measures its daily production and reports it each month (5.6). Water
+  leaving Lampasas County, however it leaves, needs a transport permit unless the well is exempt (5.1), with
+  exceptions for water trucked for emergencies such as fire fighting and for an exempt well's water used on a tract
+  straddling the boundary (5.2), and an export fee at the greater of the fee schedule's and the statute's (5.4). The
+  General Manager or the Board may grant an Emergency Permit of no more than 60 days, where no other water is at hand
+  and the need threatens life or public health or safety (3.13).
+- **Silent on frac and production water.** The text has no "frac" and no "hydraulic". Its oil and gas words are the
+  statute's exemptions by reference and the statute's cancellation words in § 36.117(d), which under the test the
+  blocks apply leave production water SILENT ("Production water, read again across the blocks", above).
+- **The letter.** Saratoga's permit-register letter went on 2026-11-04 without the frac-water question, and its office
+  has not answered. So the question is a second letter, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 78
+  districts are read, reaching 162 counties (Lampasas added). The county coverage, the request queue, the gap
+  inventory and the freshness page are regenerated. Nineteen answer frac water in their own words, and fifty-nine are
+  SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, the clause through the GCD layer's own name for the District, and a point in
+  Lampasas County, under two miles from a rig-supply report just over the line in Coryell County, whose oilfield
+  supply wells line closes on it before its source note.
+
+## Uvalde County UWCD's rules on oilfield water (2026-11-14)
+
+Uvalde County Underground Water Conservation District (Uvalde County, with an edge of Zavala in TCEQ's layer) was next
+by RRC wellbores after Saratoga UWCD among the districts whose rules can be read. Its rules, adopted November 28, 1994
+and amended through November 28, 2023, are held.
+
+- **What was read.** The rules in the copy `fetch_district_rules.py` keeps (sha256 `fd54163e…`), whose text layer is
+  clean. The text was read whole, and every quote was found verbatim in it before it was written.
+- **What it says.** A well supplying a rig drilling an oil or gas well the Railroad Commission permits is free of a
+  permit on the statute's terms (Rule 5.1(b)(2)). It is registered before it is drilled, as every exempt well is, on
+  the District's form with a $100 deposit, the registration void if the well is not drilled within four months (5.2),
+  and it must be permitted once its purpose is no longer solely to supply the rig (5.1(c)(2)). Every well permitted
+  under the production limits is metered (12.2(e)), and a Chapter 134 well reports monthly (5.4). Water leaves the
+  District under a transportation permit, outside three exceptions: a project begun by June 1, 1997, water in a
+  manufactured product, which bottled water is not, and irrigation on one owner's tract straddling the county line
+  (9.1, 9.3). Water from an exempt well taken out is subject to the permits and the export fees (5.6), and the export
+  fee is negotiated but never less than 2.5 cents a thousand gallons (4.3).
+- **Production water, in the rules' own words.** Rule 5.1(e) says the exemption rule "applies to test wells and to
+  wells used to produce groundwater, including wells used to supply groundwater for activities related to the
+  exploration or production of hydrocarbons or minerals". The rule exempts no oilfield well but the rig-supply well,
+  and every new well it does not exempt needs a construction permit and an operating permit (6.1(a)), so a well
+  supplying water for producing oil or gas needs a permit, and the answer is YES. The sentence sets the rule's reach
+  rather than naming a use the rules permit, so it is a fourth way the rules' own words can reach production water,
+  beside an oil and gas use under a permit, a rig-supply exemption that ends with the rig and the operator's
+  production counted against the land's limit ("Production water, read again across the blocks", above).
+- **Silent on frac water and short-term permits.** The text has no "frac" and no "hydraulic", so frac water stays
+  SILENT, though the reach of Rule 5.1(e) may take it in. No temporary or emergency permit class is set.
+- **The entry put right.** The entry said the document's adoption history ended at September 13, 2016, and that the
+  date in the file's name, November 28, 2023, was not the document's. The held copy's title page lists "Amended
+  November 28, 2023" after 2016, though the paragraph opening the rules still stops at 2016. The entry's as_of is now
+  2023-11-28, its source title says so, its source is the document itself rather than the District's downloads page,
+  and the suite's older check on the date now asks for the title page's year. The district table's row moves in its
+  link.
+- **The letter.** Uvalde County's permit-register letter went on 2026-11-04 without the frac-water question, and its
+  office has not answered. So the question is a second letter, prepared and NOT SENT. Whether it goes is Ethan's
+  decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 79
+  districts are read, still reaching 162 counties, as the Edwards Aquifer Authority's block reaches Uvalde and Zavala
+  already, and Wintergarden's Zavala. The county coverage, the request queue, the gap inventory, the freshness page
+  and the district table are regenerated. Nineteen answer frac water in their own words, and sixty are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, the entry's corrected date and source, the clause through the GCD layer's own name
+  for the District, and a point in Uvalde County's northeast corner, about three miles from a rig-supply report over
+  the Bandera line, whose oilfield supply wells line closes on it before its source note.
+
+## Clearwater UWCD's rules on oilfield water (2026-11-14)
+
+Clearwater Underground Water Conservation District (Bell County) was next by RRC wellbores after Uvalde County UWCD
+among the districts whose rules can be read, level with Kinney County GCD. Its entry names the rules approved August
+26, 2026, while the copy held was its October 11, 2023 rules, so the 2026 rules were fetched once from the District's
+site after its robots.txt, which allows them and asks ten seconds between requests: 1,312,354 bytes, the size the
+documents store recorded.
+
+- **What was read.** The rules fetched (sha256 `89c0dd72…`), whose text layer is clean. The text was read whole, and
+  every quote was found verbatim in it before it was written.
+- **What it says.** The rig-supply well is exempt on the statute's terms (Rule 6.3(g)), registered and built to the
+  District's casing rules (6.3(m)), and permitted once its water no longer supplies the rig alone (6.3(k)(1)). Every
+  well, existing and new, is registered, and none is drilled before it is (4.1, 4.2.1). A permitted well is metered
+  and reports its pumpage each month, a Chapter 134 well reports monthly, and meters are not required on exempt wells
+  (5.5.1, 5.5.2). Export is approved inside the permit, the Board weighing supply in both areas, the aquifer and the
+  plans, and able to review and limit the amount (6.10.27), with an export fee negotiated or at the Board's rate
+  within the statute's cap, which rises each year from 2024 (13.2). Short-term water comes under an emergency order of
+  up to 75 days while an Operating Permit Application is made (6.11), and an exemption of up to 180 days, which the
+  District may extend, for a rig drilling a District-permitted well (6.3(t)).
+- **Production water, on conditions.** "An injection water source well permitted by the Railroad Commission of Texas
+  for secondary or enhanced oil or gas recovery" is exempt (6.3(i)), and must be permitted once its water no longer
+  serves that recovery alone (6.3(k)(3)). Other water for producing a well comes from wells that need the District's
+  permits (6.1.1). So the answer is CONDITIONAL, as in the rules of Kenedy County, Rolling Plains and Middle Pecos,
+  which also leave the Railroad Commission's injection water source well out.
+- **Silent on frac water.** The text has no "frac" and no "hydraulic". Its hydrocarbon words are well construction's:
+  bentonite grout may not be used where hydrocarbons are present (9.3.2).
+- **The letter.** Clearwater publishes its production reports, so no permit-register letter was prepared for it. Its
+  frac-water question is a short letter of its own, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 80
+  districts are read, reaching 163 counties (Bell added). The county coverage, the request queue, the gap inventory
+  and the freshness page are regenerated. Nineteen answer frac water in their own words, and sixty-one are SILENT. The
+  entry is left as it was: it already names the 2026 rules and their date.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its six quotes against the held text
+  where the text is on the machine, the clause through the GCD layer's own name for the District, and a point in Bell
+  County under a mile from the one rig-supply report the drillers' file places inside the District, whose oilfield
+  supply wells line closes on it before its source note. That report names Brazos County, though its position lies in
+  Bell.
+
+## Kinney County GCD's rules on oilfield water (2026-11-14)
+
+Kinney County Groundwater Conservation District (Kinney County) was next by RRC wellbores after Clearwater UWCD, level
+with it, among the districts whose rules can be read. Its rules, adopted December 16, 2025, are held.
+
+- **What was read.** The rules in the copy `fetch_district_rules.py` keeps (sha256 `f27168a5…`), whose text layer is
+  clean. The text was read whole, and every quote was found verbatim in it before it was written.
+- **What it says.** "Exempt use wells" are the uses Section 36.117 exempts (Rule 2.01(A)), so the rig-supply well is
+  exempt on the statute's terms. It is registered, as every exempt use well is, and may be built once the registration
+  is approved (2.01(B), 2.03(C)(1)), and it forfeits the exemption, after a Board hearing, once it is used for a
+  purpose that is not exempt (2.01(E)). Every operable non-exempt well is metered (4.02(B)), and a permit holder
+  reports each January its production month by month (4.04). Water leaves the District under an Export Permit, backed
+  by a Regular Permit for the water, outside two exceptions: a manufactured product made in Kinney County, bottled
+  water among them, and a tract straddling the boundary owned by the well's owner (6.01). An exempt use well's water
+  taken out needs the permit and pays the export fees (6.05(A)). The short-term class is the Testing Permit, under
+  which a new or existing well produces on a temporary basis for up to a year, or until an acceptable pumping test,
+  before the Board grants a Regular Permit (3.01(C), 3.04).
+- **Silent on frac and production water.** The text has no "frac" and no "hydraulic". Its one oil and gas word is the
+  definition of groundwater, which leaves out water produced with oil and gas, and its one Railroad Commission word
+  says a discharge under a Commission permit is not an export (6.05(B)). Neither reaches water used in producing a
+  well.
+- **The letter.** Kinney County publishes its permitted production, so no permit-register letter was prepared for it.
+  Its frac-water question is a short letter of its own, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 81
+  districts are read, still reaching 163 counties, as Real-Edwards' block reaches Kinney already by the edge of it in
+  TCEQ's layer. The county coverage, the request queue, the gap inventory and the freshness page are regenerated.
+  Nineteen answer frac water in their own words, and sixty-two are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its five quotes against the held text
+  where the text is on the machine, and the clause through the GCD layer's own name for the District. No drillers'
+  report for rig or frac supply lies within 5 miles of the District, so the oilfield supply wells line is silent at
+  Brackettville, and the suite holds the block where it does reach the parcel: the oilfield lens's
+  groundwater-district row.
+
+## Barton Springs/Edwards Aquifer CD's rules on oilfield water (2026-11-14)
+
+Barton Springs/Edwards Aquifer Conservation District (Hays, Travis and Caldwell counties) was next by RRC wellbores
+after Kinney County GCD among the districts whose rules can be read. Its entry was read again on 2026-11-11 from
+Volume 1 of its Rules and Bylaws, effective October 16, 2026, and said then that its oil and gas words were not
+encoded as an oilfield block. They are now.
+
+- **What was read.** Volume 1, Rules 1 to 4, in the copy fetched once on 2026-11-11 for the entry's re-read (sha256
+  `6d93ca72…`), whose text layer is clean. The store held the rules of August 14, 2025, so the October 2026 copy is
+  held beside them now. The text was read whole, and every quote was found verbatim in it before it was written.
+  Volume 2, the Well Construction Standards, was not read.
+- **What it says.** The rig-supply well is exempt where the Railroad Commission permit holder drills and operates it
+  on the rig's lease or field "and within the boundaries of the field in which the drilling rig is located", a test
+  narrower than the statute's (Rule 3-1.3(B)(11)), registered and built to the District's standards (3-1.3(G)), its
+  well report filed (3-1.3(H)). Every well in the District is registered, exempt wells among them (3-1.1). Every
+  nonexempt well is metered at the point each permitted amount applies, meters are not required on exempt wells
+  (3-2.1), and a Chapter 134 well reports monthly (3-1.3(D)). Water leaves the District under a Transport Permit,
+  outside three exceptions: an arrangement in effect by March 2, 1997 within 5 million gallons a year of its earlier
+  volume, incidental or sporadic transport, and property a boundary change divided after June 19, 2015 (3-1.3.1). The
+  permit runs at least three years, or thirty once a conveyance system is begun (3-1.7(C)), and water from an exempt
+  well taken out pays the production and export fees (3-1.3(J)). Short-term water comes under a temporary order of the
+  General Manager against an emergency from acts of God or nature, drought not among them (3-1.18(B)), and an
+  exemption of up to 180 days for a rig drilling a District-permitted well (3-1.3(B)(13)).
+- **Production water, in the rules' own words.** "The District may not deny an application for a permit to drill and
+  produce water for hydrocarbon production activities if the application meets all applicable rules" (3-1.3(F)), and
+  the exemption rule reaches wells supplying water for hydrocarbon production (3-1.3(K)), exempting only the
+  rig-supply well. So the answer is YES, as in the rules of Bluebonnet, Reeves County and Santa Rita, which carry the
+  same words.
+- **Silent on frac water.** The text's "frac" is the geology's: a fault is "a fracture or fracture zone". It never
+  says hydraulic fracturing.
+- **The entry.** Its line on oil and gas said they were not encoded as an oilfield block, and now says they were read
+  for the block below on 2026-11-14. Nothing else in it moves.
+- **The letter.** Barton Springs/Edwards Aquifer publishes its permits, so no permit-register letter was prepared for
+  it. Its frac-water question is a short letter of its own, prepared and NOT SENT. Whether it goes is Ethan's
+  decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 82
+  districts are read, reaching 164 counties (Travis added, with Hays and Caldwell reached already). The county
+  coverage, the request queue, the gap inventory and the freshness page are regenerated. Nineteen answer frac water in
+  their own words, and sixty-three are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its six quotes against the held text
+  where the text is on the machine, the entry's line on oil and gas, the clause through the GCD layer's own name for
+  the District, and a point in the District's Caldwell County part, about four miles from a rig-supply report south of
+  it, whose oilfield supply wells line closes on it before its source note.
+
+## Headwaters GCD's rules on oilfield water (2026-11-14)
+
+Headwaters Groundwater Conservation District (Kerr County) was next by RRC wellbores after Barton Springs/Edwards
+Aquifer CD among the districts whose rules can be read. Its entry was read from its rules adopted May 14, 2025, and
+said of export only that the rules carry transport provisions whose permit and fee terms were not read. Its oil and
+gas words are now encoded as an oilfield block, and its transport words are read.
+
+- **What was read.** The District Rules, revised May 14, 2025, in the copy `fetch_district_rules.py` keeps from the
+  District's rules page (795,130 bytes, sha256 `4a6b8ca8…`), whose text layer is clean. The text was read whole, and
+  every quote was found verbatim in it before it was written.
+- **What it says.** The rules exempt "Drilling and operating a Groundwater Well in accordance with Section
+  36.117(b)(2), (b)(3) or (b)(4)" (Rule 4, Section 1.A(2)), the statute's rig-supply exemption by reference. Like
+  every exempt well, the rig-supply well is registered at least ten days before drilling, on a form with a fee, a
+  survey and proof of ownership, and the District decides whether it is exempt (Section 2.A, Section 1.B(1)). It is
+  spaced like other exempt wells (Section 6.A), and a rig-supply well used with oil and gas activities the Railroad
+  Commission regulates is drilled and completed in the Lower or Middle Trinity Aquifer (Rule 13.C(7)). A well under a
+  Production/Operating Permit carries a Monitoring Device, records a meter reading each month and reports the year's
+  production each January (Rule 5, Section 7.H). An exempt well needs no meter except to report the production Water
+  Code Section 36.117(e) asks for (Rule 4, Section 6.C).
+- **Export, read and left SILENT.** Rule 11 says only that "The District will regulate and impose transport fees as
+  authorized by Water Code Chapter 36.122", and the definitions name an "Application to transport Groundwater" (Rule
+  1(J)(6)). No rule says what moving water out of the District needs, sets a transport permit's terms or names a fee
+  figure, so the block reads neither a permit nor its absence into a definition, and export is SILENT. The entry's
+  export line, which said the permit and fee terms were not read, now says what Rule 11 and the definition hold.
+- **Silent on frac water, production water and short-term permits.** The text has no "frac". The rules' definition of
+  Beneficial Purpose names "Exploring for, producing, handling, or treating oil, gas, Sulphur, or other minerals" in
+  the statute's own words (Rule 1(L), citing Water Code Section 36.001(9)), so water used in producing a well is
+  SILENT under the test the blocks apply ("Production water, read again across the blocks", above). The rules provide
+  no temporary, testing or emergency permit; their emergency is the Board's emergency rule (Rule 20.2).
+- **The letter.** Headwaters publishes its annual groundwater report, so no permit-register letter was prepared for
+  it. Its frac-water question is a short letter of its own, prepared and NOT SENT. Whether it goes is Ethan's
+  decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 83
+  districts are read, reaching 165 counties (Kerr added). The county coverage, the request queue, the gap inventory
+  and the freshness page are regenerated. Nineteen answer frac water in their own words, and sixty-four are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its three quotes against the held text
+  where the text is on the machine, the entry's export line, and the clause through the GCD layer's own name for the
+  District, Headwaters UWCD. Kerr County holds no drillers' report for rig or frac supply, so the oilfield supply
+  wells line is silent at Kerrville, and the suite holds the block where it does reach the parcel: the oilfield lens's
+  groundwater-district row.
+
+## Hudspeth County UWCD No. 1's rules on oilfield water (2026-11-14)
+
+Hudspeth County Underground Water Conservation District No. 1 (Hudspeth County) was next by RRC wellbores after
+Headwaters GCD among the districts whose rules can be read. Its entry was read on 2026-09-17 from its rules as amended
+September 16, 2024, but that copy was not kept, so the rules were fetched once on 2026-11-14 from the address the
+entry names, after the site's robots.txt allowed it and at the crawl delay it asks. The copy's hash is the one the
+entry records.
+
+- **What was read.** The rules as amended September 16, 2024 (717,807 bytes, sha256 `eae5b610…`), held now by the
+  fetcher's name for their address, whose text layer is clean. Chapter 7 on exemptions was read whole, with Chapter
+  5's metering and reporting rules and Chapter 6's sections on registration, the Transfer Permit and wells drilled or
+  operated without a permit, and every quote was found verbatim in the text before it was written.
+- **What it says.** A well supplying a drilling rig is exempt where the Railroad Commission permit holder is
+  responsible for the well and it sits on the rig's lease, within the boundaries of its field or in close proximity to
+  the rig (Sec. 7.1(b)), and the District may require a permit once it no longer supplies the rig (7.2(a)). Every
+  exempt well is registered before it is drilled (6.17(a), 6.6), and its driller files the drilling log with the
+  District (7.4). A non-exempt well is metered (5.1(a)), and its permit holder reads the meter and reports each
+  quarter (5.5(a)). No groundwater use report is asked of an exempt well (5.5(c)), and a Chapter 134 mining permit
+  holder reports its withdrawals each quarter (7.3). "Groundwater produced from within the District may not be
+  transferred outside the District's boundaries unless the Board has issued the Well Owner a Transfer Permit"
+  (6.16(j)), which runs three years, or thirty once a conveyance system is begun (6.16(g), (h)), and issues on an
+  underlying Operating Permit or a 3.11 Production Permit (6.16(k), (m)). An exempt well's water taken out pays any
+  applicable production and transfer fees (7.7). There is no short-term permit, only an exemption of up to 180 days,
+  or until the well is completed under a District-granted extension, for a well supplying a rig that drills a
+  groundwater production well the District permitted (7.1(d)).
+- **Production water, in the rules' own words.** Section 7.8 says "This Chapter 7 applies to water wells, including
+  water wells used to supply water for activities related to the exploration or production of hydrocarbons or
+  minerals." The chapter exempts no oilfield well but the rig-supply well, and no one drills a non-exempt well without
+  a Drilling Permit or draws from it without a Validation, Operating or 3.11 Production Permit (6.17(b), (d)), so a
+  well supplying water for producing oil or gas needs a permit, and the answer is YES, by the fourth way Uvalde
+  County's rules opened ("Uvalde County UWCD's rules on oilfield water", above).
+- **Silent on frac water.** The text's only "frac" is the leaching fraction of irrigation water, and it never says
+  hydraulic, so frac water stays SILENT, though the reach of Section 7.8 may take it in.
+- **The entry.** Its line on what was read said Chapters 5 and 6 were not read in full, and now adds that Sections
+  5.1, 5.5, 6.6, 6.16 and 6.17 were read for the block below on 2026-11-14. Nothing else in it moves.
+- **The letter.** Hudspeth County's permit-register letter went on 2026-11-04, before its rules were read for oilfield
+  water, and did not carry the frac-water question. Its reply is due 2026-11-19. The frac-water question is a second
+  letter, prepared and NOT SENT. Whether it goes is Ethan's decision.
+- **What moved.** No golden parcel lies in the District, so the golden rows move only in the rules file's hash. 84
+  districts are read, still reaching 165 counties, as Culberson County GCD's block reaches Hudspeth already. The
+  county coverage, the request queue, the gap inventory and the freshness page are regenerated. Nineteen answer frac
+  water in their own words, and sixty-five are SILENT.
+- **Checked.** The ETL suite holds the block's answers, rules, hash and date, its six quotes against the held text
+  where the text is on the machine, the entry's line on what was read, the clause through the GCD layer's own name for
+  the District, and a point at Dell City, where the county's rig-supply reports lie more than 5 miles off, whose
+  oilfield supply wells line still speaks and closes on the district's own rules before its source note.

@@ -75,8 +75,9 @@ standing instructions from Ethan recorded in the project's working sessions.
 ## 5. Records and files
 
 - **Preserve original files unchanged.** Do not delete user data to make room.
-- **Martin County is paused**: no further Martin processing until Ethan says otherwise; its outputs serve as a read-only
-  example of the method, and Martin documents never support Hill Country tracts.
+- **Martin County's work resumed for the proof of concept** on 2026-11-11, once the statewide layers Ethan set as the
+  bar were on `main`; the title tracer stays paused. The delivered Martin archive's outputs serve as a read-only
+  example of the method (see 13-land-records-and-deeds.md), and Martin documents never support Hill Country tracts.
 - The vendor's drive link for the Martin delivery lives only in the `ACRE_LGS_LINK` environment variable — never stored
   in a file, a commit or a document.
 - `cad_local/` (county files, index, portal database, raw downloads, skip-trace output, cover lists) is gitignored and

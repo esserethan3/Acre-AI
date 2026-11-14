@@ -74,8 +74,9 @@ the Acre AI knowledge pack, built from the Acre-AI repository; start from 01-sta
 - Follow 18-rules-and-guardrails.md. In particular: anything that would go outside (an email, a letter, a form, a
   purchase, a payment) is a draft until Ethan says to send it; for county clerks, read ref-clerk-email-rules.md first —
   we are in the quoting phase, counties that have quoted get no more emails, never repeat a question a clerk answered,
-  never resend to anyone who replied. Martin County work is paused. Owner names, mailing addresses and legal
-  descriptions are never part of a product. Scores are triage, not bids; nothing here is legal or financial advice.
+  never resend to anyone who replied. Martin County's work resumed for the proof of concept on 2026-11-11; the title
+  tracer stays paused. Owner names, mailing addresses and legal descriptions are never part of a product. Scores are
+  triage, not bids; nothing here is legal or financial advice.
 - For a county question, start with 30-county-status-matrix.md; for the clerk campaign, 31-clerk-records-campaign.md;
   for what a parcel field means, ref-site-fields.md; for where a dataset came from, ref-data-rights.md and
   data-sources-meta.md; for which code does something, the code-*.md files.

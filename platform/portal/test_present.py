@@ -335,7 +335,7 @@ try:
           "  the water section lists the oilfield rows first, in the lens's order, and the rest after them as they were")
     check("Martin" not in present._REGIONS["oilfield"][0] and present._REGIONS["oilfield"][2] == 640
           and present._REGIONS["developer"][1] == "Central Texas" and present._REGIONS["developer"][2] == 2500,
-          "  its default region is the Permian Basin's Texas counties without Martin (paused), its smallest tract a section")
+          "  its default region is the Permian Basin's Texas counties without Martin (until Ethan says it joins), its smallest tract a section")
     # Round 4, step 34.3: the Eagle Ford as a region of its own, so Tilden's tract has an overview.
     _ef = present._REGIONS["eagle-ford"]
     _efn = [c for c in _ef[0].split(",")]

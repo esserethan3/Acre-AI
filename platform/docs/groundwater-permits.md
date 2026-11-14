@@ -298,6 +298,19 @@ sums the store states are said, so the line gives no permit back, and a label
 the store did not keep is not named. Plum Creek CD's list is of permitted
 wells and is said to be.
 
+**What the offices report was used (2026-11-14).** Medina County GCD's answer
+of 11-13 carried its usage report too, five pages for 2024 back to 2020: by
+aquifer the water its permitted wells used, and its non-exempt total. A person
+read every page into `data/water/district_reply_production.yaml`, and the
+groundwater line now says it after the District's register: 7,242 acre-feet
+pumped from non-exempt wells in 2024, and from 7,242 (2024) to 10,516 (2022)
+acre-feet a year over the five. The report's Permitted and Acres Owned columns
+are not kept: beside the register's own sums, a difference could be one
+permit's volume. Central Texas GCD's production by well, Plum Creek CD's
+annual reports and the other sheets of production still have no route, and
+Brewster County GCD's sheets disagree on which permits produced, so none of
+its figures is read yet.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

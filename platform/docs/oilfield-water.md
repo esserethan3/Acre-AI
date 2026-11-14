@@ -10634,3 +10634,43 @@ land.
   parcel with no district, add nothing; and on the groundwater line the clause follows the District's own production.
   No golden row moves: no golden parcel sits in one of the nine districts, and the golden rows do not record the
   groundwater line.
+
+## What the districts' offices report was used, on the groundwater line (2026-11-14)
+
+The register letter asked each district for its reported production as well as its permits. Several answers carry what
+was pumped: Medina County GCD's usage report, Central Texas GCD's production by well, Plum Creek CD's annual reports,
+and Hemphill County UWCD's and Brewster County GCD's production sheets among them. Only Lost Pines GCD's producer
+sheets reached the line, through the register importer.
+
+- **The route.** A sheet goes through `import_district_permit_register.py` as before. A printed report (a PDF or a
+  scan) is read by a person into `data/water/district_reply_production.yaml`: every page rendered and read by eye
+  beside its text layer, the figures it prints for the District and each aquifer kept as printed with their pages,
+  each a sum over three permits or more in the District's register, and no column that beside the register could give
+  one permit's volume back. `REPLIES.md` names the route.
+- **Medina County GCD's usage report.** Received on 2026-11-13 with the District's register (registers n=42): five
+  pages, 2024 back to 2020, each the District's "Reporting_Form_Data_All_Query" for a year, with the "Total Used" of
+  the Carrizo-Wilcox, the Leona Gravel and the Trinity and the "Total Non-Exempt pumped". Every page was read by eye
+  at 200 and 250 dpi beside its text layer, and the two agree on every figure. The aquifers add to the printed total
+  exactly in three years and within one acre-foot in 2023 and 2024, and the total is said as printed. The report
+  prints no unit: its Permitted column's Trinity figure for 2024 is the acre-feet a year the District's register sums
+  for the Trinity, so the table is read in acre-feet.
+- **What is not kept.** The report's Acres Owned and Permitted columns. The register received the same day sums the
+  District's permits by aquifer, and a difference between the two could be one permit's volume. The report prints no
+  permit's row, so each figure kept is a sum over the register's 22, 112 and 17 permits in the three aquifers.
+- **On the line.** `replyproduction.py` finds the parcel's district by the GCD layer's short name, as
+  `permitregisters.py` does, and the groundwater line adds after the District's register: the latest year's non-exempt
+  total and its aquifers as printed, the run of totals over the years the report covers, and that this is what the
+  District's permittees reported, district-wide, not this parcel's water, not water available to a buyer, with exempt
+  wells outside it. For Medina County GCD: 7,242 acre-feet pumped from non-exempt wells in 2024, 632 from the
+  Carrizo-Wilcox, 3,725 from the Leona Gravel and 2,884 from the Trinity, and from 7,242 (2024) to 10,516 (2022)
+  acre-feet a year over 2020 to 2024.
+- **Not yet.** Brewster County GCD's workbook holds a production list, which its own pivot table sums, and yearly
+  production columns on its register sheet, and the two name different permits in most years (in 2020, 6 permits
+  produced in the list and 11 on the register sheet). None of its figures is read until which sheet the office's
+  totals rest on is settled. Central Texas GCD's production by well, Plum Creek CD's annual reports and Hemphill
+  County UWCD's production sheet are sheets, for the importer.
+- **Checked.** The ETL suite holds the five years and their pages, the aquifers against each printed total, the floor
+  against the register's own counts, that no other figure is kept in a number or in words, the report's sha256 among
+  the attachments logged for registers n=42, the clause, and its place on the groundwater line after the register. No
+  golden row moves: no golden parcel sits in Medina County GCD, and the golden rows do not record the groundwater
+  line.

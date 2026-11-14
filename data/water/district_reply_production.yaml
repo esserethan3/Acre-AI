@@ -1,0 +1,79 @@
+# What a groundwater district's own office says was pumped in its district, where it answered a records request with a
+# printed report (a PDF or a scan): read by a person page by page, each figure with its page and the words it was
+# printed under. Read at render time by platform/etl/replyproduction.py on the groundwater line.
+#
+# The rules say what a tract MAY produce, the District's register (district_permit_registers/) what it has permitted,
+# its published report (district_production.json) what it states was pumped, and this what its office sent when asked.
+# A sheet a district sends goes through import_district_permit_register.py instead (records_requests/water/REPLIES.md).
+#
+# KEPT: the figures the report prints for the whole District and for each aquifer, as printed. A total the report prints
+# is kept as printed beside its parts, which may not add to it by a rounding, and nothing is summed into a whole the
+# report does not print.
+# NOT KEPT: any holder, permit, well or operator, and any column that, beside the District's register, could give one
+# permit's volume back by a difference (a report's Permitted and Acres Owned columns, where the register is held too).
+# Every figure here is a sum over at least three permits in the District's own register.
+meta:
+  version: district-reply-production-1
+  what: >-
+    the water a district's office reports its permitted wells used, district-wide and by aquifer, year by year, from a
+    printed report it sent in answer to a records request, read by a person
+  is_not: >-
+    not this parcel's water, not water available to a buyer, not a sustainable yield and not a permit. A non-exempt
+    total leaves out exempt wells, which the District does not meter.
+  min_permits_for_a_sum: 3
+districts:
+  Medina County Groundwater Conservation District:
+    received: '2026-11-13'
+    request: registers n=42, records_requests/water/registers_reply_log.csv
+    record: 7433e955558d22c54bdcb87bca40047f5a7d0693df04fbc6018dede1fe39bbd8
+    file: records_requests/water/replies/registers_42/1a1d690e501b2c22/Open Records Request 20261104.pdf
+    the_file: >-
+      a five-page scan with the copier's own text layer, made 2026-11-12, one page a year from 2024 back to 2020, each
+      page titled "Reporting_Form_Data_All_Query" and its year and footed "Thursday, November 12, 2026"
+    read: '2026-11-14'
+    read_how: >-
+      every page rendered at 200 and 250 dpi and read by eye, and its text layer read beside it, the two agreeing on
+      every figure
+    unit: >-
+      acre-feet. The report prints no unit. Its Permitted column's Trinity figure for 2024 is the acre-feet a year the
+      District's register sums for the Trinity, so the table is read in acre-feet.
+    words:
+      by_aquifer: Total Used
+      total: Total Non-Exempt pumped in 202
+      total_note: >-
+        the label is cut short by its box on every page, and the page's own title gives the year
+    aquifers_as_printed:
+      Carrizo-Wilcox: Carrizo-Wilcox on the 2024 and 2023 pages, Carrizo-Wilc on the 2022, 2021 and 2020 pages
+      Leona Gravel: Leona Gravel
+      Trinity: Trinity
+    permits_in_register:
+      note: >-
+        the report prints no permit's row (its OP Name, OP_Number and Type columns are blank on every page), so the
+        permits under each sum are counted in the District's register of 2026-11-13, received with it
+      Carrizo-Wilcox: 22
+      Leona Gravel: 112
+      Trinity: 17
+    not_kept: >-
+      the report's Acres Owned and Permitted columns. Beside the register's sums by aquifer, a difference could be one
+      permit's volume.
+    years:
+      2024:
+        page: 1
+        used_af: {Carrizo-Wilcox: 632, Leona Gravel: 3725, Trinity: 2884}
+        total_non_exempt_pumped_af: 7242
+      2023:
+        page: 2
+        used_af: {Carrizo-Wilcox: 786, Leona Gravel: 4522, Trinity: 3050}
+        total_non_exempt_pumped_af: 8357
+      2022:
+        page: 3
+        used_af: {Carrizo-Wilcox: 934, Leona Gravel: 6731, Trinity: 2851}
+        total_non_exempt_pumped_af: 10516
+      2021:
+        page: 4
+        used_af: {Carrizo-Wilcox: 674, Leona Gravel: 6406, Trinity: 2613}
+        total_non_exempt_pumped_af: 9693
+      2020:
+        page: 5
+        used_af: {Carrizo-Wilcox: 852, Leona Gravel: 7452, Trinity: 2154}
+        total_non_exempt_pumped_af: 10458

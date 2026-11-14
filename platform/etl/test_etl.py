@@ -43127,6 +43127,80 @@ check(_md383 in _gl383 and _gl383.index("Medina County GCD permits wells") < _gl
       "  on the groundwater line the register follows what the District permits and comes before the boundaries' source note")
 del _md383, _bw383, _pc383, _lp383, _bad383, _gl383
 release_stores()
+# ---------------------------------------------------------------- the groundwater line reads what the districts' offices report was used (2026-11-14)
+print("\nthe groundwater line: what the District's own office reports its permitted wells used, from a printed report it sent")
+import csv as _csv381                                                         # noqa: E402
+import hashlib as _hl381                                                      # noqa: E402
+import importlib as _il381                                                    # noqa: E402
+import re as _re381                                                           # noqa: E402
+
+_rp381 = _il381.import_module("replyproduction")
+_sl381 = _il381.import_module("sitelines")
+_rp381.reload()
+_st381 = _rp381._load()
+_md381 = _st381["districts"]["Medina County Groundwater Conservation District"]
+_ys381 = _md381["years"]
+check(_st381["meta"]["version"] == "district-reply-production-1" and list(_st381["districts"]) == ["Medina County Groundwater Conservation District"]
+      and sorted(_ys381) == [2020, 2021, 2022, 2023, 2024] and [_ys381[y]["page"] for y in (2024, 2023, 2022, 2021, 2020)] == [1, 2, 3, 4, 5],
+      "Medina County GCD's usage report, read by a person: five years, 2024 back to 2020, a page each in the report's order")
+_pr381 = {k: v for k, v in _md381["permits_in_register"].items() if k != "note"}
+check(all(list(v["used_af"]) == list(_pr381) for v in _ys381.values())
+      and all(abs(sum(v["used_af"].values()) - v["total_non_exempt_pumped_af"]) <= 1 for v in _ys381.values())
+      and sorted(y for y, v in _ys381.items() if sum(v["used_af"].values()) != v["total_non_exempt_pumped_af"]) == [2023, 2024],
+      "  each year prints the same three aquifers, and they add to its printed total within a rounding: 2023's and 2024's "
+      "by one acre-foot, as printed, the rest exactly")
+_reg381 = json.load(open(os.path.join(_REPO, "data", "water", "district_permit_registers",
+                                      "medina_county_groundwater_conservation_district.json"), encoding="utf-8"))
+check(_pr381 == {k: v["permits"] for k, v in _reg381["by_aquifer"].items()}
+      and min(_pr381.values()) >= _st381["meta"]["min_permits_for_a_sum"] == 3
+      and _reg381["meta"]["received"] == _md381["received"] == "2026-11-13",
+      f"  every figure is a sum over at least three permits, counted in the register received with the report ({_pr381})")
+
+
+def _leaves381(o, path=()):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _leaves381(v, path + (k,))
+    elif isinstance(o, list):
+        for v in o:
+            yield from _leaves381(v, path)
+    else:
+        yield path, o
+
+
+_nums381 = {v for p, v in _leaves381(_st381) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+_kept381 = ({v for y in _ys381.values() for v in y["used_af"].values()} | {y["total_non_exempt_pumped_af"] for y in _ys381.values()}
+            | {y["page"] for y in _ys381.values()} | set(_pr381.values()) | {3})
+_wordnums381 = {n for p, v in _leaves381(_st381) if isinstance(v, str) and p[-1:] not in (("record",), ("file",))
+                for n in _re381.findall(r"\d+(?:,\d{3})*", v) if len(n.replace(",", "")) >= 3}
+check({k for y in _ys381.values() for k in y} == {"page", "used_af", "total_non_exempt_pumped_af"} and _nums381 == _kept381
+      and _wordnums381 <= {"2020", "2021", "2022", "2023", "2024", "2026", "202", "200", "250"},
+      "  the store keeps the used and pumped figures, their pages and the register's counts, and no other figure: the "
+      "report's Permitted and Acres Owned columns are not carried, in a number or in words")
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8") as _fh381:
+    _att381 = [r for r in _csv381.DictReader(_fh381) if r["log"] == "registers" and r["n"] == "42"]
+_f381 = os.path.join(_REPO, _md381["file"])
+check(any(r["sha256"] == _md381["record"] and r["attachment"] == os.path.basename(_f381) for r in _att381)
+      and (not os.path.exists(_f381) or _hl381.sha256(open(_f381, "rb").read()).hexdigest() == _md381["record"]),
+      "  the report read is the attachment registers n=42 logged under its sha256, and the file kept in the replies folder "
+      "where it is held")
+_c381 = _rp381.clause("Medina County GCD")
+check(_c381 == ("the District's office sent, in answer to a records request on 2026-11-13, its own report of the water its "
+                "permitted wells used: 7,242 acre-feet pumped from non-exempt wells in 2024, by aquifer 632 from the "
+                "Carrizo-Wilcox, 3,725 from the Leona Gravel and 2,884 from the Trinity, as the report prints them; over "
+                "2020–2024 the total ran from 7,242 (2024) to 10,516 (2022) acre-feet a year — what the District's permittees "
+                "reported, district-wide, not this parcel's water and not water available to a buyer, and exempt wells are "
+                "outside it"),
+      "  on the line: 2024's printed total and its aquifers, the run of totals over five years, and what they are not")
+check(_rp381.clause("Uvalde County UWCD") == "" and _rp381.clause(None) == "" and _rp381.clause("NONE") == ""
+      and _rp381.entry("Medina County GCD") is not None,
+      "  a district with no report held, and a parcel with no district, add nothing")
+_gl381 = _sl381.groundwater_line({"parcel.gcd": "Medina County GCD", "parcel.county": "Medina", "parcel.major_aquifer": "EDWARDS (BFZ)"}) or ""
+_rg381 = _il381.import_module("permitregisters").clause("Medina County GCD")
+check(bool(_rg381) and _c381 in _gl381 and _gl381.index(_rg381) < _gl381.index(_c381) < _gl381.index(" — TWDB and TCEQ boundaries"),
+      "  on the groundwater line the office's report follows the District's register, and comes before the boundaries' source note")
+del _st381, _md381, _ys381, _pr381, _reg381, _nums381, _kept381, _wordnums381, _att381, _f381, _c381, _gl381, _rg381
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

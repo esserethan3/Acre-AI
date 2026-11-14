@@ -3883,6 +3883,42 @@ districts:
     as_of: "2016-12-01"
     read_on: "2026-09-17"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules and Regulations of the Corpus Christi Aquifer Storage and Recovery Conservation District, adopted April 18, 2013 and revised December 1, 2016, Appendix C to the District's 2019 management plan at TWDB
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf
+      source_sha256: 7ae0ba7ec4fbc6ff3f549c29a4f93d3e6ab8a1459ab13576c4e89ba386f63f88
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 8.7
+        quote: The District may not require a drilling permit for a well to supply water for drilling any wells permitted by the Railroad Commission of Texas, except as allowed by the Texas Water Code.
+        note: no drilling permit, except as the Water Code allows, for a well supplying water to drill a well the Railroad Commission permits, while a water well supplying hydrocarbon production meets the District's spacing and water produced beyond the Railroad Commission's permitted activity comes under the District's rules and fees
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 8.7; Rule 8.5(b); Rule 1.1 (excluded well)
+        quote: Water wells drilled to supply water for hydrocarbon production activities, including lignite, must meet the spacing requirements of the District
+        note: a water well supplying hydrocarbon production meets the spacing rules and, like any well neither exempt nor excluded, needs an operating permit (8.5(b)), but a well drilled under a Railroad Commission permit is an excluded well, outside the rules but for its additional production (8.7)
+      oilfield_well_registration:
+        value: NOT_REQUIRED
+        rule: Rule 8.7; Rule 8.1(a)
+        quote: Registration or Operating Permit Not Required
+        note: a well drilled under a Railroad Commission permit, for oil, gas or other minerals or for injection, is excluded from registration and the operating permit but for its additional production (8.7), while every other new water well needs a drilling registration or a drilling permit before it is drilled (8.1(a))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 7.2(a), (b), (c); Rule 8.4; Rule 8.7
+        quote: An exempt or excluded well is not excused from regulatory pumping fees if the groundwater is exported from the District.
+        note: an exempt or excluded well reports each month the water it exports and pays the pumping fee and surcharge on it (7.2(b)), and a non-exempt well's water is metered or measured within 10 percent and reported monthly (8.4), as is any production beyond the Railroad Commission's permitted activity (8.7)
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 9.1; Rule 9.2; Rule 9.6; Rule 7.2(e)
+        quote: unless the Board has issued the well owner/operator a transfer permit
+        note: a transfer permit from the Board for water leaving the District by any means, a watercourse included (9.1), except water in a manufactured product, on contiguous land of one owner straddling the line, or within the City of Corpus Christi (9.2), its term at least three years, or thirty where the conveyance was begun before it issued (9.6), with a surcharge of up to half the production fee (7.2(e))
+      term_or_temporary_permit:
+        value: a temporary permit of up to four months, which the hearing body may recommend while a contested case is completed
+        rule: Rule 13.4(d)
   # Hill Country UWCD and Jeff Davis County UWCD were both unread for the same
   # kind of reason and neither reason was that the rules do not exist. Hill
   # Country's own server answers the crawler's honest identity with HTTP 406 and

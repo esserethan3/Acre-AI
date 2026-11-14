@@ -41716,6 +41716,49 @@ check("; Red River Groundwater Conservation District's own rules on oilfield wat
       and _qn345.index("own rules on oilfield water") < _qn345.index("(TWDB Submitted Drillers' Reports"),
       "  at Sherman the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Corpus Christi ASRCD's rules on oilfield water (2026-11-14)
+print("\nCorpus Christi ASRCD's own rules on oilfield water, from its rules revised December 1, 2016, bound into its 2019 plan")
+import districtoilfield as _dof346                                            # noqa: E402
+import sitelines as _sl346                                                    # noqa: E402
+_b346 = _dof346.blocks().get("Corpus Christi ASRCD") or {}
+_v346 = {q: str((_b346.get(q) or {}).get("value")) for q in _dof346.VALUES}
+check({k: v for k, v in _v346.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "NOT_REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "YES"}
+      and _v346["term_or_temporary_permit"].startswith("a temporary permit of up to four months")
+      and _b346["production_water_requires_permit"]["rule"] == "Rule 8.7; Rule 8.5(b); Rule 1.1 (excluded well)"
+      and _b346["export_permit_required"]["rule"] == "Rule 9.1; Rule 9.2; Rule 9.6; Rule 7.2(e)"
+      and _b346.get("source_sha256") == "7ae0ba7ec4fbc6ff3f549c29a4f93d3e6ab8a1459ab13576c4e89ba386f63f88"
+      and _b346.get("source_url") == "https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf"
+      and str(_b346.get("read_on")) == "2026-11-14" and "revised December 1, 2016" in _b346.get("read_from", ""),
+      "  Railroad Commission wells excluded, the rig-supply well free of a drilling permit, a hydrocarbon-production water "
+      "well spaced and permitted unless drilled under a Railroad Commission permit, a transfer permit for export, and frac "
+      "water silent, read by the plan's hash")
+_raw346 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "corpus-christi-aquifer-storage-and-recovery-conservation-district--dfb4fd49.txt")
+_q346 = [a["quote"] for a in _b346.values() if isinstance(a, dict) and a.get("quote")]
+_w346 = open(_raw346, encoding="utf-8").read() if os.path.exists(_raw346) else None
+_r346 = " ".join("\f".join(_w346.split("\f")[52:101]).split()) if _w346 is not None else None  # the rules' pages
+check(len(_q346) == 5 and (_r346 is None or all(" ".join(q.split()) in _r346 for q in _q346))
+      and (_r346 is None or ("frac" not in _r346.lower() and "Rules and Regulations of the CCASRCD" in _r346))
+      and all(";" not in str(a.get("note") or "") for a in _b346.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the plan's rules pages, which never say frac "
+      f"({'checked' if _r346 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c346 = _dof346.clause("Corpus Christi ASRCD")
+check(_c346.startswith("Corpus Christi ASRCD's own rules on oilfield water (Rules and Regulations of the Corpus Christi "
+                       "Aquifer Storage and Recovery Conservation District, adopted April 18, 2013 and revised December 1, 2016")
+      and "an exempt or oilfield well need not be registered (Rule 8.7; Rule 8.1(a))" in _c346
+      and "moving the water out of the district needs a permit (Rule 9.1; Rule 9.2; Rule 9.6; Rule 7.2(e))" in _c346
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c346
+      and _c346.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exclusion, the transfer "
+      "permit and the silent frac question")
+_qn346 = _sl346.LINES["oilfield_supply_wells"]({"location.lat": 27.8006, "location.lon": -97.3964, "parcel.county": "Nueces",
+                                               "parcel.gcd": "Corpus Christi ASRCD"}) or ""
+check("; Corpus Christi ASRCD's own rules on oilfield water (" in _qn346
+      and _qn346.index("own rules on oilfield water") < _qn346.index("(TWDB Submitted Drillers' Reports"),
+      "  in Corpus Christi the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -95,11 +95,14 @@ def build(zip_path: str | None = None) -> dict:
     z = zipfile.ZipFile(zip_path)
     plant_file = next(n for n in z.namelist() if n.startswith("2___Plant"))
     gen_file = next(n for n in z.namelist() if n.startswith("3_1_Generator"))
-    year = re.search(r"Y(\d{4})", plant_file).group(1)
+    ym = re.search(r"Y(\d{4})", plant_file)
+    if ym is None:
+        raise RuntimeError(f"{plant_file}: EIA's plant file names no year; nothing is written")
+    year = ym.group(1)
     wbp = openpyxl.load_workbook(io.BytesIO(z.read(plant_file)), read_only=True)
     plants = {r["Plant Code"]: r for r in _sheet_rows(wbp, wbp.sheetnames[0]) if r.get("State") == "TX"}
     wbg = openpyxl.load_workbook(io.BytesIO(z.read(gen_file)), read_only=True)
-    agg: dict = collections.defaultdict(lambda: {"mw": 0.0, "tech_mw": collections.defaultdict(float), "op_years": [], "retire": [],
+    agg: collections.defaultdict = collections.defaultdict(lambda: {"mw": 0.0, "tech_mw": collections.defaultdict(float), "op_years": [], "retire": [],
                                                  "proposed_mw": 0.0, "proposed_tech": collections.defaultdict(float), "n": 0})
     for r in _sheet_rows(wbg, "Operable"):
         if r.get("State") != "TX":

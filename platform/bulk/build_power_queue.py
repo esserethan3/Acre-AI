@@ -121,7 +121,7 @@ def _date(v) -> str | None:
 
 
 def summarise(large: list, small: list) -> tuple[dict, dict]:
-    by: dict = collections.defaultdict(lambda: {"mw": 0.0, "n": 0, "ia_mw": 0.0, "ia_n": 0, "fuel_mw": collections.defaultdict(float),
+    by: collections.defaultdict = collections.defaultdict(lambda: {"mw": 0.0, "n": 0, "ia_mw": 0.0, "ia_n": 0, "fuel_mw": collections.defaultdict(float),
                                                  "phase_mw": collections.defaultdict(float), "cod": [], "top": None})
     dropped: dict = {}
     for size, rows in (("large", large), ("small", small)):

@@ -10580,3 +10580,22 @@ version, Brewster County GCD's came out wrong in two ways, and the store it gave
   table and the queue, and Brewster's answer quoted in its clause. #274's, #303's and #319's checks are restated for
   the fifth version and the nine stores.
 - **Not changed.** No row reads a register store yet, and no golden row moves.
+
+## Four builders and the DSL-2 suite more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 42 files #378 left on `platform/pyright_pending.txt`, 5 are clean now and off it,
+  which holds 37 files with 413 errors. Four are builders in `platform/bulk` (`build_generators`, `build_power_queue`,
+  `build_municipal_intake`, `build_pws_facilities`) and one is the develop-score DSL-2 suite
+  (`platform/etl/test_dsl2.py`). They held 191 errors, 30 to 50 each, nearly all on a tally or a set of fields whose
+  values the checker read as one type. No refresh job runs any of them (runner parity reaches no source from them),
+  and no store moves.
+- **One stop that is new.** `build_generators` now stops on an EIA-860 plant file whose name carries no year, and
+  names the file. Before, reading the year from a name without one raised an AttributeError.
+- **The rest say what the code rests on.** Five tallies are declared the defaultdicts they are: a plant's megawatts,
+  counts, years and technology tables; a county's queued megawatts, counts, fuels and largest project; a survey
+  number's years of intake months, sums and sets; a water system's facility counters, sellers and flag; and a county's
+  system counts beside a counter. The DSL-2 suite's parcel fields are declared a dict, and a Denton location score the
+  scorer may not give reads as a failed check rather than a crash.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports three of the builders; the DSL-2 suite itself; and an import of `build_generators`, which no
+  suite imports.

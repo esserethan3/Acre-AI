@@ -4428,6 +4428,15 @@ record cites by hash is on `main`.
   3431. Every step ran faster on this runner: the checkout 1.1 minutes against 1.6, the ETL suite, which gained three
   blocks, 10.7 against 11.9, the portal suite 1.6 against 2.0, the presentation suite 0.7 against 0.9, the tenancy
   suite 35 seconds against 38 and the type check 1.1 minutes against 1.4.
+- *2026-11-13, #146:* Guadalupe County GCD's rules on oilfield water, San Patricio County GCD's rules on oilfield
+  water, and #145's CI record: `c496a8df`, `e9d7dcb8` and `f1839873`. `checks.sh` passed in full on `f1839873`, 19
+  minutes (23:05 to 23:25 UTC); its runner-parity stage found no refresh builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3434 (id 43527131259), passed every step from 23:26
+  to 23:33 UTC. #146 merged with a merge commit, `72f7cb4f`, at 23:36 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3435 (id 43528326798), from 23:36 to 23:55 UTC: every suite and the
+  type check passed, in 19.3 minutes against 19.4 in run 3433. The checkout took 1.4 minutes against 1.1, and the ETL
+  suite, which gained two blocks, 10.2 against 10.7. The presentation suite held at 44 seconds, the portal suite at 99
+  against 98, the tenancy suite at 34 against 35 and the type check at 69 against 68.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

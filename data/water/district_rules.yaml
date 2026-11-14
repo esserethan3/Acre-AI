@@ -700,11 +700,51 @@ districts:
     exempt_gpd: 25000
     min_tract_acres: 2
     spacing: "50 ft from the property line, 100 ft from the nearest well in the same aquifer"
-    export: "not read in this pass"
+    export: "Rule 6.1(a) of the rules effective April 21, 2025: a person who produces water from a well not exempt under Rule 2.1 and transports it for use outside the District registers the well, obtains a permit for it where one is required, and pays the groundwater transport fee, and the District may require meters for the water moved out. Rule 7.2 sets that fee as a 50 percent surcharge on the in-District water use fee rate, and Rule 6.1(b) spares a retail public utility whose service area straddles the boundary while most of its water is used inside the District. There is no transport permit of its own. Read on 2026-11-13 for the oilfield: block below. The fields above cite the 2023 rules, and their figures, 50,000 gallons an acre and a two-acre tract, are unchanged in the 2025 text"
     source_title: "Prairielands GCD Rules as amended and effective 1 January 2023"
     source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf"
     as_of: "2023-01-01"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and effective April 21, 2025
+      source_url: https://www.prairielandsgcd.org/wp-content/uploads/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf
+      source_sha256: 3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 2.3(a)(1), (c), (d)
+        quote: A well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: exempt from the permit alone, on the statute's terms. The well is still registered, metered and spaced, reports its production each month and pays water use fees on it (2.3(d), 7.1(c)), and needs a permit before it is put to any other use (2.3(c))
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 2.3(b); Rule 1.1(41)
+        quote: A well exempt under Subsection (a)(1) from permitting requirements does not include a well used to supply water for hydraulic fracturing purposes.
+        note: the rules keep a frac-supply well out of the rig-supply exemption, so it needs an Operating Permit as every nonexempt well does (1.1(41)), unless an older well is small enough to be exempt by its capacity under Rule 2.1(a)(2) or (3)
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 5.6(b), (c); Rule 1.1(41)
+        quote: the sum total of annual production of groundwater by the landowner and annual production of groundwater by the person authorized to explore for, develop, or produce such minerals shall not exceed the
+        note: the rules count the groundwater an oil or gas operator produces, with the landowner's, against the land's production limit, the two jointly and severally liable for any excess (5.6(c)), and every nonexempt well needs an Operating Permit (1.1(41))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.2(a)(1); Rule 2.3(d)
+        quote: all wells drilled on or after April 1, 2011, regardless of capacity or type of use, including wells exempt under Section 2
+        note: the rig-supply well among them, which also meets the District's completion, spacing, tract size and location rules (2.3(d))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 8.1(a); Rule 3.15; Rule 7.1(c)
+        quote: Wells exempt from permitting requirements only under Rule 2.3 shall submit the monthly Water Production Report required under Rule 3.15 along with payment of water use fees based on monthly pumpage amounts.
+        note: every well not exempt under Rule 2.1, the rig-supply well among them, is metered (8.1(a)) and reports its production each month by the 15th, sworn, with its meter log, its purpose and, where the water is used or sold off the well's land, where and to whom (3.15)
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 6.1(a); Rule 7.2
+        quote: must register the well and, if applicable, obtain a permit for the well, and submit timely payment of the groundwater transport fee to the District under Rule 7.2 for any water transported out of the District.
+        note: the transport fee is a 50 percent surcharge on the in-District water use fee rate (7.2), the water moved out is reported in the monthly production report (6.2), and the District may require meters for it (6.1(a))
+      term_or_temporary_permit:
+        value: a temporary permit of up to four months while a contested case hearing is completed, and an exemption of up to 180 days, which the District may extend by 180 more, for a well supplying a rig that drills a District-permitted water well
+        rule: Rule 10.7(m); Rule 2.3(a)(3), (e)
+        quote: The Presiding Officer may recommend issuance of a temporary permit for a period not to exceed four (4) months, with any special provisions the Presiding Officer deems necessary, for the purpose of completing the contested case hearing process.
   "Middle Trinity GCD":
     corrected_on_a_second_reading: "this entry cited 'Rule 5.9 (operating permits)' as the basis. The production limits are in RULE 3.2; Rule 5.9 is the issuing procedure that 3.2 points at. The figures themselves were right and are unchanged — 3.00 for an applicant other than a retail public utility, 6.00 for a retail public utility meeting both spacing standards — so this is a citation correction, not a figure change. The export ceiling was also carried as a flat 20 cents; it escalates"
     production_limit_afy_per_acre: 3.00

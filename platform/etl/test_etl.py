@@ -41155,6 +41155,53 @@ check("; Kenedy County Groundwater Conservation District's own rules on oilfield
       and _qn331.index("own rules on oilfield water") < _qn331.index("(TWDB Submitted Drillers' Reports"),
       "  at Sarita the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Prairielands GCD's rules on oilfield water (2026-11-13)
+print("\nPrairielands GCD's own rules on oilfield water: frac water outside the rig-supply exemption")
+import districtoilfield as _dof332                                            # noqa: E402
+import sitelines as _slg332                                                   # noqa: E402
+_b332 = _dof332.blocks().get("Prairielands GCD") or {}
+_v332 = {q: str((_b332.get(q) or {}).get("value")) for q in _dof332.VALUES}
+check(_v332 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "YES",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT",
+                "term_or_temporary_permit": "a temporary permit of up to four months while a contested case hearing is "
+                                            "completed, and an exemption of up to 180 days, which the District may extend "
+                                            "by 180 more, for a well supplying a rig that drills a District-permitted "
+                                            "water well"}
+      and _b332["frac_supply_requires_permit"]["rule"] == "Rule 2.3(b); Rule 1.1(41)"
+      and _b332["production_water_requires_permit"]["rule"] == "Rule 5.6(b), (c); Rule 1.1(41)"
+      and _b332["meter_or_report"]["rule"] == "Rule 8.1(a); Rule 3.15; Rule 7.1(c)"
+      and _b332["export_permit_required"]["rule"] == "Rule 6.1(a); Rule 7.2"
+      and _b332.get("source_sha256") == "3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060"
+      and str(_b332.get("source_url", "")).endswith("/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf")
+      and str(_b332.get("read_on")) == "2026-11-13" and "as amended and effective April 21, 2025" in _b332.get("read_from", ""),
+      "  a frac-supply well kept out of the rig-supply exemption, an operator's groundwater counted against the land's limit, "
+      "the rig-supply well metered, reporting monthly and paying fees, export inside the permit, read from the 2025 rules "
+      "by their hash")
+_raw332 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "prairielands-groundwater-conservation-district--aaeab9ae.txt")
+_q332 = [a["quote"] for a in _b332.values() if isinstance(a, dict) and a.get("quote")]
+_t332 = " ".join(open(_raw332, encoding="utf-8").read().split()) if os.path.exists(_raw332) else None
+check(len(_q332) == 7 and (_t332 is None or all(" ".join(q.split()) in _t332 for q in _q332))
+      and all(";" not in str(a.get("note") or "") for a in _b332.values() if isinstance(a, dict)),
+      f"  each of its seven quotes is the rules' own words, found in the held text "
+      f"({'checked' if _t332 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c332 = _dof332.clause("Prairielands GCD")
+check(_c332.startswith("Prairielands GCD's own rules on oilfield water (Prairielands Groundwater Conservation District, "
+                       "District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and "
+                       "effective April 21, 2025, read by hand 2026-11-13)")
+      and "water for hydraulic fracturing needs a permit (Rule 2.3(b); Rule 1.1(41))" in _c332
+      and "water used in producing an oil or gas well needs a permit (Rule 5.6(b), (c); Rule 1.1(41))" in _c332
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(Rule 6.1(a); Rule 7.2)" in _c332
+      and "metering or reporting for such a well is required (Rule 8.1(a); Rule 3.15; Rule 7.1(c))" in _c332
+      and "silent on" not in _c332 and _c332.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause answers all seven questions, none of them silent")
+_qn332 = _slg332.LINES["oilfield_supply_wells"]({"location.lat": 32.3476, "location.lon": -97.3867, "parcel.county": "Johnson",
+                                                "parcel.gcd": "Prairielands GCD"}) or ""
+check("; Prairielands GCD's own rules on oilfield water (" in _qn332
+      and _qn332.index("own rules on oilfield water") < _qn332.index("(TWDB Submitted Drillers' Reports"),
+      "  at Cleburne the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

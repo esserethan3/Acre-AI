@@ -366,11 +366,11 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      18 of the 58 districts read for oilfield water answer frac water in their own words, reaching 42 counties: Reeves
+      19 of the 59 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
       County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
-      Sandy Land (Rule 3.1(b)) and Upper Trinity (Rule 3.2(b)) say their rig-supply exemption does not take in a well
+      Sandy Land (Rule 3.1(b)), Upper Trinity (Rule 3.2(b)) and Prairielands (Rule 2.3(b)) say their rig-supply exemption does not take in a well
       supplying hydraulic fracturing, and Rolling Plains' 2024 rules say a well used for petroleum formation stimulation
       is not exempt (Rule 3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to
       fracturing (§3.4(b)); Gonzales County exempts a frac-supply well only on the lease or field it serves, and in the
@@ -392,8 +392,8 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      58 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 130 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      59 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 134 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -405,9 +405,9 @@ datasets:
       counties), first by oil and gas activity among the districts then unread, held until Martin County work resumed
       and read on 2026-11-13; and Gateway (Childress, Cottle, Foard, Hardeman, King and Motley), Texana (Jackson),
       Victoria County (Victoria), Northern Trinity (Tarrant), Guadalupe County (Guadalupe, also under the Edwards
-      Aquifer Authority's block), San Patricio County (San Patricio), Refugio (Refugio) and Kenedy County (Kenedy,
-      Brooks, Hidalgo, Jim Wells, Kleberg, Nueces and Willacy), next by wellbores and disposal wells, read on
-      2026-11-13. Seven questions each: rig supply, frac water,
+      Aquifer Authority's block), San Patricio County (San Patricio), Refugio (Refugio), Kenedy County (Kenedy,
+      Brooks, Hidalgo, Jim Wells, Kleberg, Nueces and Willacy) and Prairielands (Ellis, Hill, Johnson and Somervell),
+      next by wellbores and disposal wells, read on 2026-11-13. Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was
       read. Some were read from somewhere other than the passages store, and each block says where: Brazos Valley's
@@ -424,8 +424,7 @@ datasets:
       permit-register letter (prepared, not sent): its posted 2026 file leaves the effective date blank and stops at
       printed page 75, before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018
       text predates its 2025 and 2026 amendments. Then, by wellbores and disposal wells,
-      Prairielands, whose rules are held,
-      and Brush Country and Garza County, whose rules are not
+      Brush Country and Garza County, whose rules are not held
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

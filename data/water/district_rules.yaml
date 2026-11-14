@@ -2020,12 +2020,49 @@ districts:
     interim_limit_means: "Rule 11.3.B set an interim 0.75 acre-inch/acre/year (0.0625 acre-feet) for New Non-Exempt Well permits until the District established limits under 11.3.D. Rule 11.3.C makes a permit issued on the interim figure subject to Involuntary Amendment to comply with the established one, so the interim number is superseded, not an alternative"
     recalculated_from_the_mag: "Rule 11.3.D derives the limit arithmetically: the most current Managed or Modeled Available Groundwater from TWDB, minus the District's set-asides for exempt wells and for existing non-exempt wells, divided by the number of acres in the District, rounded to the nearest tenth of an acre-inch. The District must re-establish it within 180 days of a new TWDB amount and within 60 days of annexing territory, so this value moves when the MAG moves and should be re-checked against the district before it is relied on"
     not_an_entitlement: "Rule 11.3.A fixes the limit as of the date an application is deemed administratively complete, and Rule 11.4 lets the District reduce production limits on declaring emergency drought conditions"
-    exempt_gpd: 25000
-    export: "not read in this pass"
+    exempt_gpd: null
+    the_exemptions_are_use_based_with_no_volume_threshold: "Rule 3.1.A exempts by what the water is for, not by how much: a well used solely for domestic or livestock use, unless it supplies a subdivision that needs plat approval under Chapter 232, Local Government Code, a rig-supply or secondary recovery supply well, a Chapter 134 mining well, a uranium well under Rule 9, and a test or monitoring well. The rules state no gallons-a-day threshold. Until 2026-11-13 this entry carried the statute's 25,000 gallons a day, which these rules do not use"
+    export: "the rules effective July 25, 2012 say nothing of moving groundwater out of the District: the text has no 'transport' and no 'export'. Read on 2026-11-13 for the oilfield: block below"
     source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
-    source_url: "http://www.kenedygcd.com/forms/RULES_011409.pdf"
+    source_url: "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
+    the_site_posts_the_rules_as_amendments: "the District's site links the full rules effective July 25, 2012, where Rule 11.3.G is found, as 'Adopted Rule Amendments'. Until 2026-11-13 this entry named RULES_011409.pdf, the rules effective January 14, 2009, which the passages store holds and which have no Rule 11.3.G. The site's 'Revised District Rules' link serves a 13-page scan of the District's bylaws as amended June 18, 2025, not its rules"
     as_of: "2012-07-25"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Kenedy County Groundwater Conservation District, effective July 25, 2012, posted on the District's site as Adopted Rule Amendments
+      source_url: http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf
+      source_sha256: 28107c90c6de965ce5468ed8a3b96378699b0497bd48d630462b7671ae321b5e
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.1.A(2); Rule 13.3.A(1), (4)-(11)
+        quote: No permit is required for the drilling of a Water Well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an Oil or Gas Well permitted by the Railroad Commission if the Water Well is located on the same lease or field associated with the drilling rig or is in close proximity to the drilling rig.
+        note: on the statute's terms, the well registered by its operator, the Railroad Commission permit holder, built and spaced to the District's rules, its logs filed, its water metered and reported, and plugged to Rule 6.1 (13.3.A(5)-(11)). A well is one while its water goes to a rig solely or in part (13.3.A(4)), and one that no longer is comes under all the District's rules, which may include an Operating Permit (13.3.C(1))
+      frac_supply_requires_permit:
+        value: 'NO'
+        rule: Rule 13.3.A(2); Rule 2, Temporary Rig Supply Well
+        quote: Exploration operations include Well Completion and workover, including hydraulic fracturing operations.
+        note: the rules count hydraulic fracturing among a rig's exploration operations, so a frac-supply well sits inside the rig-supply exemption, registered, metered and reported as the rig-supply well is (Rule 5.4)
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 3.1.A(3); Rule 13.3.A(3), B, C(2); Rule 2, Industrial Use or Purpose
+        quote: No permit is required for the drilling of a Water Well used solely to supply water for Secondary Recovery of Oil or Gas.
+        note: a well supplying secondary recovery is exempt as the rig-supply well is, and an injection water source well that penetrates the base of usable quality water needs no District permit because the Railroad Commission permits it (13.3.B). Every other water well for oil and gas, an injection water source well that does not penetrate that base among them, comes under all the District's rules, which may include an Operating Permit (13.3.C(2)), and the rules count oil and gas water outside rig and secondary recovery supply as industrial use (Rule 2)
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.2.A, C; Rule 13.3.A(6)
+        quote: The Well Operator must register an Exempt Oil and Gas Water Supply Well with the District as provided in Rule 3.2.
+        note: every water well is registered before it is drilled or operated (3.2.A, C), with its use written on the Registration Application and the Well Registration Certificate (13.3.A(6)). Turning a registered well to oilfield supply, or from it, needs written notice to the District 14 days before, not its authorization (3.8.A(1)(d))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 5.4.A-C; Rule 3.1.A(8)
+        quote: The production from all Wells Exempted under Rules 3.1.A(2) and (3) from obtaining an Operating Permit (Exempt Oil and Gas Water Supply Wells) shall be recorded using a meter or other reliable water measuring device.
+        note: at the operator's expense, with a report each January 31 for the year before, filed while the District's records show the well in oilfield supply even in a year it produced nothing (5.4.B), the operator being the Railroad Commission permit holder (5.4.C). An otherwise exempt well whose water is used or sold for oilfield supply stays exempt but meters and reports it (3.1.A(8))
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "Kinney County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read end to end and state no per-acre and no absolute annual production figure. Rule 4.03(B) 'Aquifer-Based Production Limits' is an enabling clause, not a limit: 'Using the best available hydrogeologic and geographic data, the District will continue to study and accumulate data on the various aquifers located within the boundaries of the District and their subdivisions, and may amend from time to time the limit on total annual production either throughout the District or for a particular aquifer or its subdivision, as set forth under these Rules.'"

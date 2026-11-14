@@ -41099,6 +41099,62 @@ check("; Refugio Groundwater Conservation District's own rules on oilfield water
       and _qn330.index("own rules on oilfield water") < _qn330.index("(TWDB Submitted Drillers' Reports"),
       "  at Refugio the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Kenedy County GCD's rules on oilfield water (2026-11-13)
+print("\nKenedy County GCD's own rules on oilfield water, from its rules in force, effective July 25, 2012")
+import districtoilfield as _dof331                                            # noqa: E402
+import sitelines as _slg331                                                   # noqa: E402
+import yaml as _yml331                                                        # noqa: E402
+_e331 = ((_yml331.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Kenedy County Groundwater Conservation District") or {}
+_b331 = _dof331.blocks().get("Kenedy County Groundwater Conservation District") or {}
+_v331 = {q: str((_b331.get(q) or {}).get("value")) for q in _dof331.VALUES}
+check(_v331 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "NO",
+                "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "REQUIRED", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b331["rig_supply_exempt"]["rule"] == "Rule 3.1.A(2); Rule 13.3.A(1), (4)-(11)"
+      and _b331["frac_supply_requires_permit"]["rule"] == "Rule 13.3.A(2); Rule 2, Temporary Rig Supply Well"
+      and _b331["production_water_requires_permit"]["rule"] == "Rule 3.1.A(3); Rule 13.3.A(3), B, C(2); Rule 2, Industrial Use or Purpose"
+      and _b331["meter_or_report"]["rule"] == "Rule 5.4.A-C; Rule 3.1.A(8)"
+      and _b331.get("source_sha256") == "28107c90c6de965ce5468ed8a3b96378699b0497bd48d630462b7671ae321b5e"
+      and _b331.get("source_url") == "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
+      and str(_b331.get("read_on")) == "2026-11-13" and "effective July 25, 2012" in _b331.get("read_from", ""),
+      "  fracturing inside the rig-supply exemption, a secondary recovery supply well exempt and other production water under "
+      "the District's rules, every oilfield supply well registered, metered and reported, export and short-term permits "
+      "silent, read from the rules of July 25, 2012 by their hash")
+check(_e331.get("source_url") == "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
+      and "RULES_011409.pdf" in _e331.get("the_site_posts_the_rules_as_amendments", "")
+      and "bylaws as amended June 18, 2025" in _e331.get("the_site_posts_the_rules_as_amendments", "")
+      and _e331.get("exempt_gpd") is None and "no gallons-a-day threshold" in _e331.get("the_exemptions_are_use_based_with_no_volume_threshold", "")
+      and _e331.get("production_limit_afy_per_acre") == 0.05 and "Rule 11.3.G" in _e331.get("basis", ""),
+      "  the entry names the 2012 rules its Rule 11.3.G is quoted from, says what the 2009 copy and the bylaws link are, "
+      "and states no gallons-a-day exemption the rules do not")
+_raw331 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "kenedy-county-groundwater-conservation-district--f7812aab.txt")
+_q331 = [a["quote"] for a in _b331.values() if isinstance(a, dict) and a.get("quote")]
+_t331 = " ".join(open(_raw331, encoding="utf-8").read().split()) if os.path.exists(_raw331) else None
+check(len(_q331) == 5 and (_t331 is None or all(" ".join(q.split()) in _t331 for q in _q331))
+      and (_t331 is None or "shall be 0.6 acre-inch/acre/year for applications submitted to the District after July 25, 2012" in _t331)
+      and all(";" not in str(a.get("note") or "") for a in _b331.values() if isinstance(a, dict)),
+      f"  each of its five quotes, and the entry's Rule 11.3.G, are the 2012 rules' own words, found in the held text "
+      f"({'checked' if _t331 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c331 = _dof331.clause("Kenedy County GCD")
+check(_c331.startswith("Kenedy County Groundwater Conservation District's own rules on oilfield water (Rules of the Kenedy "
+                       "County Groundwater Conservation District, effective July 25, 2012, posted on the District's site as "
+                       "Adopted Rule Amendments, read by hand 2026-11-13)")
+      and "water for hydraulic fracturing needs no permit (Rule 13.3.A(2); Rule 2, Temporary Rig Supply Well)" in _c331
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 3.1.A(3); Rule 13.3.A(3), B, "
+          "C(2); Rule 2, Industrial Use or Purpose)" in _c331
+      and "metering or reporting for such a well is required (Rule 5.4.A-C; Rule 3.1.A(8))" in _c331
+      and "silent on moving the water out of the district, a short-term permit class — the rules say nothing either way, "
+          "which is not an exemption" in _c331
+      and _c331.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause puts frac water inside the rig-supply exemption, "
+      "production water on conditions, metering required, and calls export and short-term permits silent")
+_qn331 = _slg331.LINES["oilfield_supply_wells"]({"location.lat": 27.2214, "location.lon": -97.7894, "parcel.county": "Kenedy",
+                                                "parcel.gcd": "Kenedy County GCD"}) or ""
+check("; Kenedy County Groundwater Conservation District's own rules on oilfield water (" in _qn331
+      and _qn331.index("own rules on oilfield water") < _qn331.index("(TWDB Submitted Drillers' Reports"),
+      "  at Sarita the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

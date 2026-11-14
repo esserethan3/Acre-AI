@@ -366,8 +366,8 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      17 of the 57 districts read for oilfield water answer frac water in their own words, reaching 35 counties: Reeves
-      County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County
+      18 of the 58 districts read for oilfield water answer frac water in their own words, reaching 42 counties: Reeves
+      County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
       Sandy Land (Rule 3.1(b)) and Upper Trinity (Rule 3.2(b)) say their rig-supply exemption does not take in a well
@@ -392,8 +392,8 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      57 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 123 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      58 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 130 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -405,12 +405,14 @@ datasets:
       counties), first by oil and gas activity among the districts then unread, held until Martin County work resumed
       and read on 2026-11-13; and Gateway (Childress, Cottle, Foard, Hardeman, King and Motley), Texana (Jackson),
       Victoria County (Victoria), Northern Trinity (Tarrant), Guadalupe County (Guadalupe, also under the Edwards
-      Aquifer Authority's block), San Patricio County (San Patricio) and Refugio (Refugio), next by wellbores and
-      disposal wells, read on 2026-11-13. Seven questions each: rig supply, frac water,
+      Aquifer Authority's block), San Patricio County (San Patricio), Refugio (Refugio) and Kenedy County (Kenedy,
+      Brooks, Hidalgo, Jim Wells, Kleberg, Nueces and Willacy), next by wellbores and disposal wells, read on
+      2026-11-13. Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was
       read. Some were read from somewhere other than the passages store, and each block says where: Brazos Valley's
-      adopted rules (the store holds a hearing draft), Bluebonnet's 2025 rules, Fayette County's full rules, Lost Pines',
+      adopted rules (the store holds a hearing draft), Kenedy County's rules of July 25, 2012 (the store holds its
+      rules of 2009), Bluebonnet's 2025 rules, Fayette County's full rules, Lost Pines',
       Sandy Land's at the address its resources page now links, Gonzales County's Dropbox share by its direct-download
       form, Lone Wolf's scan by local OCR, and Rolling Plains' rules as revised June 25, 2024, which its 2025 plan names
       (the store holds the older copy inside TWDB's 2020 plan). The Edwards Aquifer Authority is answered from its own
@@ -422,7 +424,7 @@ datasets:
       permit-register letter (prepared, not sent): its posted 2026 file leaves the effective date blank and stops at
       printed page 75, before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018
       text predates its 2025 and 2026 amendments. Then, by wellbores and disposal wells,
-      Kenedy County and Prairielands, whose rules are held,
+      Prairielands, whose rules are held,
       and Brush Country and Garza County, whose rules are not
   oilfield_register_wells:
     state: PARTIAL

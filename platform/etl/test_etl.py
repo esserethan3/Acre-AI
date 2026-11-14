@@ -41522,6 +41522,62 @@ check("; Plateau Underground Water Conservation and Supply District's own rules 
       and _qn340.index("own rules on oilfield water") < _qn340.index("(TWDB Submitted Drillers' Reports"),
       "  at Eldorado the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Coke County UWCD's rules on oilfield water (2026-11-14)
+print("\nCoke County UWCD's own rules on oilfield water, from its 1989 rules as amended, bound into its plan, through local OCR")
+import districtoilfield as _dof342                                            # noqa: E402
+import sitelines as _sl342                                                    # noqa: E402
+_b342 = _dof342.blocks().get("Coke County UWCD") or {}
+_v342 = {q: str((_b342.get(q) or {}).get("value")) for q in _dof342.VALUES}
+check(_v342 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "SILENT", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b342["rig_supply_exempt"]["rule"] == "Rule 3(b); Rule 3(c); Rule 6(b)"
+      and _b342["oilfield_well_registration"]["rule"] == "Rule 3(c); Rule 6(b)"
+      and _b342.get("source_sha256") == "ca23a9decbe7c82a39efd4d12b21baf70f5dab7edb20762d676a4ad8d41594b8"
+      and _b342.get("source_url") == "https://www.twdb.texas.gov/groundwater/docs/GCD/ccuwcd/ccuwcd_mgmt_plan2019.pdf"
+      and str(_b342.get("read_on")) == "2026-11-14" and "published March 27, 1989" in _b342.get("read_from", "")
+      and "June 6, 1994" in _b342.get("read_from", "") and "through local OCR" in _b342.get("read_from", ""),
+      "  the oilfield's temporary wells free of a drilling permit but registered, every well registered, and frac water, "
+      "production water, metering, export and a short-term permit silent, read from the plan's scan by its hash")
+_raw342 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "coke-county-underground-water-conservation-district--c4947dc6.txt")
+_q342 = [a["quote"] for a in _b342.values() if isinstance(a, dict) and a.get("quote")]
+_w342 = open(_raw342, encoding="utf-8").read() if os.path.exists(_raw342) else None
+_t342 = " ".join(_w342.split()) if _w342 is not None else None
+_r342 = " ".join("\f".join(_w342.split("\f")[95:133]).split()) if _w342 is not None else None  # the rules, PDF pages 96-133
+check(len(_q342) == 2 and (_r342 is None or all(" ".join(q.split()) in _r342 for q in _q342))
+      and (_r342 is None or ("RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT" in _r342
+                             and "frac" not in _r342.lower() and _r342.startswith("APPENDIXD")))
+      and (_t342 is None or "Groundwater of varying quality is used in drilling and fracturing of oil and gas wells in the "
+                            "District" in _t342)
+      and all(";" not in str(a.get("note") or "") for a in _b342.values() if isinstance(a, dict)),
+      f"  its two quotes and the 1994 page's omission of the transport rule are the rules' own words, found in the OCR text "
+      f"of their 38 pages, which never says frac though the plan's narrative does "
+      f"({'checked' if _t342 else 'the text is not on this machine'}), and no note carries a semicolon")
+import yaml as _yml342                                                        # noqa: E402
+_e342 = ((_yml342.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Coke County UWCD") or {}
+check(str(_e342.get("export", "")).startswith("none in force. Rule 21, Transportation of Water from the District")
+      and "'RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT'" in _e342["export"]
+      and "the_amendment_date_did_not_survive_the_scan" not in _e342 and "'6-6-94'" in _e342.get("the_amendment_page", ""),
+      "  the entry's export field says the 1994 amendments omit the transport rule, and its amendment page carries the "
+      "date read from the page images")
+_c342 = _dof342.clause("Coke County UWCD")
+check(_c342.startswith("Coke County UWCD's own rules on oilfield water (Rules of the Coke County Underground Water "
+                       "Conservation District, published March 27, 1989")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 3(b); Rule 3(c); Rule 6(b))" in _c342
+      and "an exempt or oilfield well must be registered (Rule 3(c); Rule 6(b))" in _c342
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, metering or reporting for "
+          "such a well, moving the water out of the district, a short-term permit class — the rules say nothing either "
+          "way, which is not an exemption" in _c342
+      and _c342.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption, the registration and "
+      "the five silent questions")
+_qn342 = _sl342.LINES["oilfield_supply_wells"]({"location.lat": 31.8929, "location.lon": -100.4848, "parcel.county": "Coke",
+                                               "parcel.gcd": "Coke County UWCD"}) or ""
+check("; Coke County UWCD's own rules on oilfield water (" in _qn342
+      and _qn342.index("own rules on oilfield water") < _qn342.index("(TWDB Submitted Drillers' Reports"),
+      "  at Robert Lee the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

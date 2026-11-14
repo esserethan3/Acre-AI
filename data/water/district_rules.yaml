@@ -4052,13 +4052,13 @@ districts:
     the_one_per_acre_figure_in_the_rules_is_a_well_density_threshold_not_a_production_cap: "Rule 7(b) caps WELL DENSITY at 'no more than a cumulative total of 16 wells ... per section', pro-rated for a tract smaller than a section by sixteen times the applicant's acres divided by the acres in the section. It then carves itself out: 'this density rule shall not apply to acreage drilled to density pursuant to these rules where the cumulative average of water production allowed per acre per minute is less than 2 gallons per acre per minute. In this event the landowner shall be permitted to drill additional water wells on said lands until the 2 gallons per acre per minute basis is attained.' 2 gpm per acre is therefore the point at which the right to drill MORE wells stops — it is not a permitted production volume, and it must not be converted to acre-feet and reported as one"
     what_the_2_gpm_per_acre_is_measured_from: "Rule 7(b): 'Said cumulative average gallonage per acre per minute basis shall be computed by District personnel according to maximum pumping capability of the water well established at the time the well is drilled.' The figure is built from installed CAPABILITY at drilling, not from metered production, and the rules require no meter and no production report"
     spacing: "Rule 7(a)(1) as originally published: no well drilled after the rule may be nearer than three hundred thirty (330) feet from the nearest property line, the Board able to grant exceptions to prevent waste or confiscation. A later amendment page replaces Rule VII Section A-1 with a table keyed to the rate produced — up to 50 gpm exempt; 50 gpm to 100 gpm, 50 feet from the property line; over 100 gpm, 100 feet — and states that 'the balance of Rule VII is not affected by this amendment', which leaves the Rule 7(b) density provision standing"
-    the_amendment_date_did_not_survive_the_scan: "the spacing-amendment page appears three times in the appendix and its handwritten effective date is illegible in all three renderings ('became effective on ...'). The date is NOT guessed here. What is legible is that the amendment postdates the 1989 publication and that a separate amendment adding Rule 3(c) is typed as 'effective as of May 12, 2003'"
+    the_amendment_page: "the amendment page appears three times in the appendix (PDF pages 103, 111 and 119). Its effective date is handwritten and the OCR text does not carry it, but the page images, read at 300 dpi on 2026-11-14, show '6-6-94' in all three copies. The page amends Rule VII Section A-1 (spacing) and omits Rule XXI (transportation of water from the district) and Rule XXIV (disposal of hazardous wastes). A separate amendment adding Rule 3(c) is typed as 'effective as of May 12, 2003'"
     preregistration_of_exempt_wells: "Rule 3(c), added effective 12 May 2003: a completed application (preregistration) must be filed with the District before an exempt well is drilled, giving the owner's name and address, the location including county, section, block, survey, abstract, acreage or lot size and feet to the nearest non-parallel property lines, the distance to the nearest well, the proposed use, and a signed statement that the well is for domestic use on two acres or less or is otherwise exempt and that a Well Registration form will follow within 30 days of completion"
     the_rate_represented_is_enforceable_even_though_no_volume_is: "Rule 6(a) requires records of each well's 'maximum production potential', called 'maximum rate of production', and its actual equipment and permitted rate of discharge, filed within 30 days of completion. Rule 6(c) says no person is required to equip and produce a well to its maximum rate, but for reworking, redrilling or replacing under Rule 10 that maximum is treated as the actual production rate. Rule 10(a) then forbids reworking, redrilling or re-equipping a well so as to increase its maximum rate of production beyond the previous actual rate without applying first"
     exempt_gpd: 25000
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 1's definition of an exempt well writes the threshold as 'less than 25,000 gallons per day or 17.36 gallons per minute', and says such a well 'shall be exempt from any and all rules and regulations created hereunder'"
-    export: "Rule 22: a permit is required to transport water produced from wells inside the district to use outside it. Wells already operating before that rule took effect are excused from the permit only while annual transported volume stays at or below the greatest of the amounts transported in calendar 1986, 1987 or 1988. The application must state the amount of water to be used for each purpose and show the effect of the proposed transportation on the quantity and quality of water available within the district. This grandfathered volume is specific to one well's export history and is NOT a per-acre allocation"
+    export: "none in force. Rule 21, Transportation of Water from the District (read as Rule 22 on 2026-09-17, where the OCR misread its number), required a permit to transport water produced from wells inside the district for use outside it, excusing a well already operating before the rule while its annual transport stayed at or below the greatest of its 1986, 1987 or 1988 amounts. The amendments that became effective on 6-6-94 omit it: their page reads 'RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT', with Rule XXIV, Disposal of Hazardous Wastes, omitted beside it. As amended the rules set no transport or export permit, and the oilfield: block below answers export SILENT. Read again from the page images on 2026-11-14"
     well_validation: "Rule 20: a certification of validation for an existing well issues only after District personnel or designated agents determine the well's location and wellhead equipment by field survey, and only for wells not drilled, equipped or operated in violation of the other rules"
     moratorium: "none stated in these rules"
     counties: "Coke, per the district's TWDB boundary; the plan states the district 'covers all of Coke County' and has an extent of 911 square miles"
@@ -4074,6 +4074,32 @@ districts:
     plan_readopted: "2019-01-29"
     read_on: "2026-09-17"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Coke County Underground Water Conservation District, published March 27, 1989, with the amendments effective June 6, 1994 and May 12, 2003, bound as Appendix D into the District's management plan at TWDB, through local OCR of the scan
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/ccuwcd/ccuwcd_mgmt_plan2019.pdf
+      source_sha256: ca23a9decbe7c82a39efd4d12b21baf70f5dab7edb20762d676a4ad8d41594b8
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3(b); Rule 3(c); Rule 6(b)
+        quote: required for the drilling of temporary wells exempt by Subsection 118 of Chapter 52, Texas Water Code (being generally wells used for the production of oil, gas, or other minerals
+        note: no drilling permit for the temporary wells the Water Code's former Chapter 52 exempted, which the rule describes as oil, gas and mineral wells and the water wells used with them, the well still preregistered before it is drilled if it makes less than 25,000 gallons a day (3(c)) and otherwise registered with its driller's log before it produces beyond its drilling and testing (6(b))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3(c); Rule 6(b)
+        quote: Preregistration is required for all wells defined as exempt under Rule
+        note: a well making less than 25,000 gallons a day is preregistered before it is drilled and its Well Registration form follows within 30 days of completion (3(c)), and any other well is registered with its driller's log before it produces beyond its drilling and testing (6(b))
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
 
   # Menard and Crockett were both unread for the same reason, and it was a
   # DETECTOR gap rather than a missing document. The management-plan reader

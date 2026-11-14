@@ -5078,7 +5078,7 @@ districts:
     as_of: "2024-09-16"
     the_rulebook_is_NEWER_than_the_plan_that_points_at_it: "the rules were adopted 16 September 2024 and the page footer repeats 'Adopted on September 16, 2024' throughout; the management plan that names the website was adopted in February 2024. So the plan pointed at a document that has since been readopted, and the copy read here is the later one — which is the argument for following the pointer rather than recording the plan's chapter list"
     how_this_document_was_read: "the plan's own sentence 'A copy of the District's rules can be downloaded from www.hcuwcd1.org' was the lead; hcuwcd1.org answers HTTP 200 and its Documents page links 'Current District Rules'. The rulebook is a 95-page PDF produced by Word with a full text layer (247,590 characters), so no OCR was needed and every figure above is quoted from extracted text rather than from a rendered image. The Average Water Elevation Report and the Rule 6.14(e) suspended-lands notice were read from the same page; the notice is a one-page scan and was read by OCR at 300 dpi"
-    what_was_read_and_what_was_not: "read: Chapter 3 in full (production limitations, water allocation determinations for validation and operating permits, suspended lands), Chapter 7 (exemptions), and the tables of contents for Chapters 1 to 13. Not read in full: Chapters 4, 5, 6 and 8 to 13 — management plan, flow measurement, permits and records, waste and beneficial use, procedures, investigations and enforcement, and minimum well-completion standards. Spacing is therefore UNREAD rather than absent: Chapter 3's title in the plan's incorporation list is 'Regulation Of Spacing And Production', so a spacing rule exists and this entry does not state it"
+    what_was_read_and_what_was_not: "read: Chapter 3 in full (production limitations, water allocation determinations for validation and operating permits, suspended lands), Chapter 7 (exemptions), and the tables of contents for Chapters 1 to 13. Not read in full: Chapters 4, 5, 6 and 8 to 13 — management plan, flow measurement, permits and records, waste and beneficial use, procedures, investigations and enforcement, and minimum well-completion standards, though Sections 5.1, 5.5, 6.6, 6.16 and 6.17 were read for the oilfield: block below on 2026-11-14. Spacing is therefore UNREAD rather than absent: Chapter 3's title in the plan's incorporation list is 'Regulation Of Spacing And Production', so a spacing rule exists and this entry does not state it"
     a_caution_on_the_two_documents: "the elevation and the suspended-lands figures come from District notices current at the time of reading (2023/2024 elevation, January 2025 acreage), not from the rules. The rules are the stable part; the tier they put a tract in changes every two years on a Board determination. Any use of the 3.0 or the zero must carry the date of the notice it came from"
     source_title: "District Rules, Hudspeth County Underground Water Conservation District No. 1, adopted September 16 2024"
     source_url: "https://hcuwcd1.org/wp-content/uploads/2024/09/HCUWCD1_Rules_2024-09-16.pdf"
@@ -5087,6 +5087,43 @@ districts:
     counties: ["Hudspeth"]
     read_on: "2026-09-17"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Hudspeth County Underground Water Conservation District No. 1, as amended September 16, 2024
+      source_url: https://hcuwcd1.org/wp-content/uploads/2024/09/HCUWCD1_Rules_2024-09-16.pdf
+      source_sha256: eae5b610df65b40b7ea18bbf90b235db6dae8d13da07672965f63367e91f787e
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Sec. 7.1(b); Sec. 7.2(a); Sec. 7.4
+        quote: the drilling of a well to supply water solely for a drilling rig that is actively engaged in drilling or exploration operations permitted by the Texas Railroad Commission
+        note: exempt where the Railroad Commission permit holder is responsible for the water well and it sits on the rig's lease, within the boundaries of its field or in close proximity to the rig, registered like every exempt well (Sec. 7.4), and the District may require a permit once it no longer supplies the rig (Sec. 7.2(a))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Sec. 7.8; Sec. 6.17(b), (d)
+        quote: This Chapter 7 applies to water wells, including water wells used to supply water for activities related to the exploration or production of hydrocarbons or minerals.
+        note: the exemptions reach water wells supplying hydrocarbon exploration or production and exempt none of them but the rig-supply well, and no one drills a non-exempt well without a Drilling Permit or draws from it without a Validation, Operating or 3.11 Production Permit (Sec. 6.17(b), (d))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Sec. 6.17(a); Sec. 6.6(a), (b)(1); Sec. 7.4
+        quote: No person may drill a new Exempt Well without first registering such well within the District.
+        note: every exempt well is registered before it is drilled, with its location, purpose and estimated rate (Sec. 6.6(a)), and its driller files the drilling log with the District (Sec. 7.4)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Sec. 5.1(a); Sec. 5.5(a), (c); Sec. 7.3
+        quote: All owners of Non-exempt Wells or Well Systems located within the District shall equip such wells with flow metering device(s) meeting the specifications of these rules and shall operate the meters on such wells to measure the instantaneous flow rate and cumulative amount of groundwater withdrawn from the well.
+        note: a non-exempt well is metered and its permit holder reads the meter and reports each quarter (Sec. 5.5(a)), no groundwater use report is required of an exempt well (Sec. 5.5(c)), and a Chapter 134 mining permit holder reports its withdrawals each quarter (Sec. 7.3)
+      export_permit_required:
+        value: 'YES'
+        rule: Sec. 6.16(a), (j); Sec. 7.7
+        quote: Groundwater produced from within the District may not be transferred outside the District's boundaries unless the Board has issued the Well Owner a Transfer Permit.
+        note: a Transfer Permit, for three years or thirty once a conveyance system is begun (Sec. 6.16(g), (h)), issued on an underlying Operating Permit or a 3.11 Production Permit (Sec. 6.16(k), (m)), and an exempt well's water taken out pays any applicable production and transfer fees (Sec. 7.7)
+      term_or_temporary_permit:
+        value: none, beyond an exemption of up to 180 days, or until the well is completed under a District-granted extension, for a well supplying a rig that drills a groundwater production well the District permitted
+        rule: Sec. 7.1(d)
+        quote: this exemption may not exceed the later of 180 days or until the well is completed pursuant to a District-granted extension
   # Culberson was unread because the URL TWDB's directory lists
   # (co.culberson.tx.us/...) is the county's, not the district's. The district's
   # own address is in its management plan — "District's current rules can be

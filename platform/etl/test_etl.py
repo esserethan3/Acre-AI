@@ -42353,6 +42353,61 @@ check(_qn359 == "" and any(t.startswith("Headwaters Groundwater Conservation Dis
       "  at Kerrville, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
       "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Hudspeth County UWCD No. 1's rules on oilfield water (2026-11-14)
+print("\nHudspeth County UWCD No. 1's own rules on oilfield water, from its rules as amended September 16, 2024")
+import re as _re360                                                           # noqa: E402
+import districtoilfield as _dof360                                            # noqa: E402
+import sitelines as _sl360                                                    # noqa: E402
+import yaml as _yml360                                                        # noqa: E402
+_e360 = ((_yml360.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Hudspeth County UWCD No. 1") or {}
+_b360 = _dof360.blocks().get("Hudspeth County UWCD No. 1") or {}
+_v360 = {q: str((_b360.get(q) or {}).get("value")) for q in _dof360.VALUES}
+check({k: v for k, v in _v360.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "YES"}
+      and _v360["term_or_temporary_permit"].startswith("none, beyond an exemption of up to 180 days")
+      and _b360["production_water_requires_permit"]["rule"] == "Sec. 7.8; Sec. 6.17(b), (d)"
+      and _b360["export_permit_required"]["rule"] == "Sec. 6.16(a), (j); Sec. 7.7"
+      and _b360.get("source_sha256") == _e360.get("source_sha256")
+      == "eae5b610df65b40b7ea18bbf90b235db6dae8d13da07672965f63367e91f787e"
+      and _b360.get("source_url") == _e360.get("source_url")
+      == "https://hcuwcd1.org/wp-content/uploads/2024/09/HCUWCD1_Rules_2024-09-16.pdf"
+      and str(_b360.get("read_on")) == "2026-11-14" and "as amended September 16, 2024" in _b360.get("read_from", "")
+      and "Sections 5.1, 5.5, 6.6, 6.16 and 6.17 were read for the oilfield: block below on 2026-11-14"
+          in _e360.get("what_was_read_and_what_was_not", ""),
+      "  the rig-supply well exempt on the lease, in the field or close to the rig, production water under a permit "
+      "through the exemptions' own reach, every exempt well registered, a non-exempt well metered, a Transfer Permit to "
+      "move water out, frac water silent, read from the document the entry was read from, whose line on what was read "
+      "names the sections read for the block")
+_raw360 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "hudspeth-county-underground-water-conservation-district-no-1--8558801d.txt")
+_q360 = [a["quote"] for a in _b360.values() if isinstance(a, dict) and a.get("quote")]
+_t360 = " ".join(open(_raw360, encoding="utf-8").read().split()) if os.path.exists(_raw360) else None
+check(len(_q360) == 6 and (_t360 is None or all(" ".join(q.split()) in _t360 for q in _q360))
+      and (_t360 is None or (not _re360.findall(r"frac(?!tion)", _t360.lower()) and "hydraulic" not in _t360.lower()
+                             and "and on September 16, 2024." in _t360))
+      and all(";" not in str(a.get("note") or "") for a in _b360.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, whose only \"frac\" is a leaching fraction "
+      f"({'checked' if _t360 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c360 = _dof360.clause("Hudspeth County UWCD No. 1")
+check(_c360.startswith("Hudspeth County UWCD No. 1's own rules on oilfield water (Rules of the Hudspeth County "
+                       "Underground Water Conservation District No. 1, as amended September 16, 2024, read by hand "
+                       "2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Sec. 7.8; Sec. 6.17(b), (d))" in _c360
+      and "moving the water out of the district needs a permit (Sec. 6.16(a), (j); Sec. 7.7)" in _c360
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c360
+      and _c360.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's permit, the "
+      "Transfer Permit and the one silent question")
+_qn360 = _sl360.LINES["oilfield_supply_wells"]({"location.lat": 31.9351, "location.lon": -105.2002, "parcel.county": "Hudspeth",
+                                               "parcel.gcd": "Hudspeth County UWCD No. 1"}) or ""
+check("; Hudspeth County UWCD No. 1's own rules on oilfield water (" in _qn360
+      and _qn360.index("own rules on oilfield water") < _qn360.index("(TWDB Submitted Drillers' Reports"),
+      "  at Dell City, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
+      "still speaks and closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

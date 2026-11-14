@@ -4484,6 +4484,16 @@ record cites by hash is on `main`.
   20.7 minutes, against run 3442's 25.4. The checkout took 1.4 minutes against 1.0, the ETL suite, seven blocks
   larger, 12.0 against 14.4, the presentation suite 45 seconds against 58, the portal suite 100 against 145, the
   tenancy suite 34 against 43 and the type check 67 against 100. The job ended 9.3 minutes inside its 30-minute limit.
+- *2026-11-14, #151:* the fee documents no one had read, read by a person (twelve scans and two Word documents),
+  Kinney County GCD's ceiling put on its water use fee, and #150's CI record: `bf2fde51`, `3702edd2` and `0fd74759`.
+  `checks.sh` passed in full on `0fd74759`, 38 minutes (16:58 to 17:37 UTC); its runner-parity stage ran one source,
+  climate, because the first commit changes `build_water_county_coverage.py`, which climate's builders import, and it
+  passed in 801 seconds. Its smoke job, tests run 3445 (id 43622167626), passed every step from 17:38 to 17:43 UTC.
+  #151 merged with a merge commit, `70b59dc8`, at 17:44 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3446 (id 43622735109), from 17:44 to 18:05 UTC: every suite and the type check
+  passed, in 20.8 minutes, against run 3444's 20.7. The checkout took 1.3 minutes against 1.4, the ETL suite, two
+  blocks larger, 12.2 against 12.0, and the type check 69 seconds against 67. The presentation, portal and tenancy
+  suites took 45, 100 and 34 seconds, as in run 3444. The job ended 9.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

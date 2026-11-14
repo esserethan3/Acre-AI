@@ -42701,6 +42701,58 @@ check("; Trinity Glen Rose Groundwater Conservation District's own rules on oilf
       "  at Helotes, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
       "still speaks and closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Southwestern Travis County GCD's rules on oilfield water (2026-11-14)
+print("\nSouthwestern Travis County GCD's own rules on oilfield water, from its rules amended through September 10, 2025")
+import districtoilfield as _dof367                                            # noqa: E402
+import oilfieldlens as _ol367                                                 # noqa: E402
+import sitelines as _sl367                                                    # noqa: E402
+import yaml as _yml367                                                        # noqa: E402
+_e367 = ((_yml367.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Southwestern Travis County Groundwater Conservation District") or {}
+_b367 = _dof367.blocks().get("Southwestern Travis County Groundwater Conservation District") or {}
+_v367 = {q: str((_b367.get(q) or {}).get("value")) for q in _dof367.VALUES}
+check({k: v for k, v in _v367.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v367["term_or_temporary_permit"].startswith("a temporary Operating Permit for an existing well")
+      and _b367["production_water_requires_permit"]["rule"] == "Rule 3.1(B)(4); Rule 3.1(A)"
+      and _b367["export_permit_required"]["rule"] == "Rule 3.5(B)(8), (D)(8); Rule 3.1(B)(9)(e); Rule 2 (Operating Permit)"
+      and _b367.get("source_sha256") == "2371892e62ca0eb79cebe47078ae5a5cd317d4d60e246e281860898e2a6b9c4d"
+      and _b367.get("source_url", "") == _e367.get("source_url", "") + "?ver=1789144102000"
+      and str(_b367.get("read_on")) == "2026-11-14" and "amended through September 10, 2025" in _b367.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms once registered, production water under an Operating "
+      "Permit the District may not deny, a permitted well metered, export only under an Operating Permit, frac water "
+      "silent, read by the hash of the copy held from the address the entry names")
+_raw367 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "southwestern-travis-county-groundwater-conservation-district--3bab7837.txt")
+_q367 = [a["quote"] for a in _b367.values() if isinstance(a, dict) and a.get("quote")]
+_t367 = " ".join(open(_raw367, encoding="utf-8").read().split()) if os.path.exists(_raw367) else None
+check(len(_q367) == 6 and (_t367 is None or all(" ".join(q.split()) in _t367 for q in _q367))
+      and (_t367 is None or ("fractur" not in _t367.lower()
+                             and "Amended: September 10, 2025 (Effective October 1, 2025)" in _t367))
+      and all(";" not in str(a.get("note") or "") for a in _b367.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t367 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c367 = _dof367.clause("Southwestern Travis County GCD")
+check(_c367.startswith("Southwestern Travis County Groundwater Conservation District's own rules on oilfield water "
+                       "(Adopted Rules of the Southwestern Travis County Groundwater Conservation District, amended "
+                       "through September 10, 2025, effective October 1, 2025, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 3.1(B)(4); Rule 3.1(A))" in _c367
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c367
+      and _c367.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts production water under permit and "
+      "names the one silent question")
+_rec367 = {"location.lat": 30.3085, "location.lon": -97.9450, "parcel.county": "Travis",
+           "parcel.gcd": "Southwestern Travis County GCD"}
+_qn367 = _sl367.LINES["oilfield_supply_wells"](_rec367) or ""
+_lz367 = _ol367.lens(_rec367, lines={})
+_gd367 = [f["text"] for p in _lz367["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn367 == "" and any(t.startswith("Southwestern Travis County Groundwater Conservation District's own rules on "
+                                        "oilfield water (") for t in _gd367),
+      "  at Bee Cave, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

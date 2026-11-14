@@ -4054,6 +4054,43 @@ districts:
     source_url: "https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf"
     as_of: "2025-09-10"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Adopted Rules of the Southwestern Travis County Groundwater Conservation District, amended through September 10, 2025, effective October 1, 2025
+      source_url: https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144102000
+      source_sha256: 2371892e62ca0eb79cebe47078ae5a5cd317d4d60e246e281860898e2a6b9c4d
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.1(B)(4); Rule 3.1(B) (opening paragraph)
+        quote: provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field on which the drilling rig is located or is in close proximity to the drilling rig
+        note: no Production Authorization for a well supplying a rig drilling or exploring under a Railroad Commission permit, where the Railroad Commission permit holder drills and operates it on the rig's lease or field or close to the rig, an Exempt Well only once registered, and permitted once it no longer supplies the rig alone
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 3.1(B)(4); Rule 3.1(A)
+        quote: The District shall not deny an application for an Operating Permit for any well used to supply water for hydrocarbon production activities if the application is in compliance with the spacing, density, and production Rules applicable to all permitted water wells of the District.
+        note: the district may not deny one that meets its spacing, density and production rules, and every well the exemptions do not reach needs a Production Authorization (3.1(A))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1(B) (opening paragraph)
+        quote: Wells described in this section of the Rules are Exempt Wells, provided that they are registered with the District.
+        note: an exempt well, the rig-supply well among them, is exempt only once registered
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 3.4(D)(6)
+        quote: A well or Aggregated Wells used to withdraw groundwater under an Operating Permit is required to be equipped with individual water meters that are purchased, installed and maintained at the permittee’s expense.
+        note: a well under an Operating Permit is metered, its meter registered with the District and its readings reported each month within ten days, exported water metered apart, while the exempt rig-supply well is not under an Operating Permit
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 3.5(B)(8), (D)(8); Rule 3.1(B)(9)(e); Rule 2 (Operating Permit)
+        quote: If any part of the permitted production is intended to be exported, the well must be permitted under an Operating Permit.
+        note: water leaves the District under an Operating Permit, whose place of use may reach outside it, never under a General Permit by Rule, and water an exempt well sends out of the District owes any production and export fees (3.1(B)(9)(e))
+      term_or_temporary_permit:
+        value: a temporary Operating Permit for an existing well while its application is completed and acted on, an application approved on a temporary basis for a production quantity the Board accepts, and an exemption of up to 180 days, which the District may extend until the well is complete, for a rig drilling a District-authorized well, Operating Permits running one year and renewed
+        rule: Rule 3.4(B); Rule 3.4(D)(5), (3); Rule 3.1(B)(7)
+        quote: the District in an administrative action shall provide the applicant with a temporary Operating Permit
   "Bee Groundwater Conservation District":
     production_limit_afy_per_acre: 1
     absolute_cap_afy_per_new_well: 640

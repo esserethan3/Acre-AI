@@ -4070,6 +4070,39 @@ districts:
     as_of: "2023-10-18"
     read_on: "2026-09-17"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Real-Edwards Conservation and Reclamation District Rules, adopted December 12, 2001 and revised through October 18, 2023, in the copy the District's site links
+      source_url: https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf
+      source_sha256: 5d4445447336bfa4627ea57d858d6f928a7f250af8717ad29cf65ad83092258d
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 7.3(a)(2), (b), (d), (e); Rule 6.1
+        quote: provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: no Operating Permit for a well supplying a rig drilling or exploring for an oil or gas well the Railroad Commission permits, drilled and operated by the permit holder on the same lease or field as the rig, the well registered (6.1) and built to Rule 13.4 (7.3(e)), reporting each year its monthly withdrawals and the water its exempt use needed (7.3(b)), and needing an Operating Permit once it no longer meets the exemption (7.3(d))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 6.1(a), (c); Rule 7.3(a)
+        quote: All new wells and wells existing in the District on or before the effective date of these rules must be registered with the District on a form prescribed by the District
+        note: every well, new or existing, exempt or not, is registered, the District's staff deciding from the registration whether it is exempt before it is drilled or operated (6.1(c)), and the exemptions of Rule 7.3 hold only for a registered well (7.3(a))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 7.3(b); Rule 7.2.1(j), (k)
+        quote: the total amount of water withdrawn each month over the course of the year
+        note: a well exempt as a rig-supply well (7.3(a)(2)) or under a Railroad Commission permit under Chapter 134 of the Natural Resources Code reports each year, by January 31, its monthly withdrawals, the water its exempt use needed and any withdrawn for other purposes (7.3(b), 7.2.1(j)), and a permitted well carries a production monitoring device (7.2.1(k))
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 7.4; Rule 7.4.1; Rule 7.4.2; Rule 7.1(c)
+        quote: The Operating Permit authorizing the production of groundwater shall also contain provisions relating to the means and methods of export outside the District
+        note: export needs the Board's authorization, written into the Operating Permit that authorizes the production and decided on the water available in the District and the receiving area, the effect on the aquifer and existing users, and the regional water plan and the District's management plan (7.4.1), with an export fee negotiated with the exporter or capped at the District's tax rate per hundred dollars of valuation for each thousand gallons, or 2.5 cents where that rate is lower, the cap rising each year from January 1, 2024 (7.4.2)
+      term_or_temporary_permit:
+        value: a Temporary Permit of 120 days for a need no longer than that where no suitable alternative supply is immediately available, which the Board may extend until it decides an Operating Permit application, an Emergency Permit lasting until that decision where the water is needed to protect human health, safety or welfare, and an exemption of up to 180 days, which may be extended until the well is complete, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 7.8(a), (c); Rule 7.3(a)(4)
 
   # Coke County's rules were reached the only way left: the district has no
   # website in TWDB's directory, and its management plan is a scan with no text

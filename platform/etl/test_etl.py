@@ -41623,6 +41623,49 @@ check("; Middle Trinity GCD's own rules on oilfield water (" in _qn343
       and _qn343.index("own rules on oilfield water") < _qn343.index("(TWDB Submitted Drillers' Reports"),
       "  at Stephenville the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Real-Edwards C and R District's rules on oilfield water (2026-11-14)
+print("\nReal-Edwards C and R District's own rules on oilfield water, from its rules revised through October 18, 2023")
+import districtoilfield as _dof344                                            # noqa: E402
+import sitelines as _sl344                                                    # noqa: E402
+_b344 = _dof344.blocks().get("Real-Edwards C and R District") or {}
+_v344 = {q: str((_b344.get(q) or {}).get("value")) for q in _dof344.VALUES}
+check({k: v for k, v in _v344.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT"}
+      and _v344["term_or_temporary_permit"].startswith("a Temporary Permit of 120 days")
+      and _b344["rig_supply_exempt"]["rule"] == "Rule 7.3(a)(2), (b), (d), (e); Rule 6.1"
+      and _b344["export_permit_required"]["rule"] == "Rule 7.4; Rule 7.4.1; Rule 7.4.2; Rule 7.1(c)"
+      and _b344.get("source_sha256") == "5d4445447336bfa4627ea57d858d6f928a7f250af8717ad29cf65ad83092258d"
+      and _b344.get("source_url") == "https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf"
+      and str(_b344.get("read_on")) == "2026-11-14" and "revised through October 18, 2023" in _b344.get("read_from", ""),
+      "  the rig-supply well exempt only when the permit holder drills it on the rig's own lease or field, every well "
+      "registered, an annual report of the exempt well's monthly withdrawals, export inside the Operating Permit, a "
+      "120-day Temporary Permit, and frac and production water silent, read by the rules' hash")
+_raw344 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "real-edwards-conservation-and-reclamation-district--fea2b4a7.txt")
+_q344 = [a["quote"] for a in _b344.values() if isinstance(a, dict) and a.get("quote")]
+_t344 = " ".join(open(_raw344, encoding="utf-8").read().split()) if os.path.exists(_raw344) else None
+check(len(_q344) == 4 and (_t344 is None or all(" ".join(q.split()) in _t344 for q in _q344))
+      and (_t344 is None or ("frac" not in _t344.lower()
+                             and "exploring for, producing, handling, or treating oil, gas, sulfur, or other minerals" in _t344))
+      and all(";" not in str(a.get("note") or "") for a in _b344.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, which never say frac and define beneficial use in the statute's words "
+      f"({'checked' if _t344 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c344 = _dof344.clause("Real-Edwards C and R District")
+check(_c344.startswith("Real-Edwards C and R District's own rules on oilfield water (Real-Edwards Conservation and "
+                       "Reclamation District Rules, adopted December 12, 2001 and revised through October 18, 2023")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 7.3(a)(2), (b), (d), (e); Rule 6.1)" in _c344
+      and "short-term permits: a Temporary Permit of 120 days" in _c344
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c344
+      and _c344.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption's conditions, the "
+      "Temporary Permit and the two silent questions")
+_qn344 = _sl344.LINES["oilfield_supply_wells"]({"location.lat": 30.0158, "location.lon": -100.2054, "parcel.county": "Edwards",
+                                               "parcel.gcd": "Real-Edwards C and R District"}) or ""
+check("; Real-Edwards C and R District's own rules on oilfield water (" in _qn344
+      and _qn344.index("own rules on oilfield water") < _qn344.index("(TWDB Submitted Drillers' Reports"),
+      "  at Rocksprings the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -2559,7 +2559,7 @@ districts:
     export: "Rule 3-1.3.1(A): 'Before any person transports any water out of the District from a well that is located within the District, the person must obtain a Transport Permit from the District.' Subsection (B) excepts a continuing arrangement in effect on or before March 2, 1997, incidental or sporadic use, and a property the boundary of the District divides. Rule 3-1.3.1(E): 'the District may continue to collect export fees pursuant to Section 36.122(p), Texas Water Code'"
     moratorium: "none in the rules. The interim order the Board adopted on September 10, 2026, which delayed the acceptance of new applications while these amendments were pending, ended when they took effect on October 16, 2026 (district_orders.json). Drought is met by curtailment, not a halt. Rule 3-7.6(C)(1): in Stage 1 Alarm Drought a Conditional Trinity Production Permit takes a 'mandatory monthly permitted pumpage curtailment of 20 percent', and in Stage 2 Critical, Stage 3 Exceptional and Stage 4 a Historical or Conditional Trinity Production Permit takes a 'mandatory monthly permitted pumpage curtailment of 30 percent'"
     management_zones: "the Western and Eastern Freshwater Edwards, the Saline Edwards, the Upper, Middle and Lower Trinity, and the Austin Chalk and Alluvial Management Zones (Rules 3-1.12 and 3-1.23). The per-acre figure belongs to the three Trinity zones, and the aggregate ceiling to the two Freshwater Edwards zones"
-    oil_and_gas_in_the_rules: "not encoded as an oilfield block. Rule 3-1.3(B)(11) exempts a well 'used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas', on the terms of the statute, and Rule 3-1.3(F) says 'The District may not deny an application for a permit to drill and produce water for hydrocarbon production activities if the application meets all applicable rules as promulgated by the District.'"
+    oil_and_gas_in_the_rules: "read for the oilfield block below on 2026-11-14. Rule 3-1.3(B)(11) exempts a well 'used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas', on the terms of the statute, and Rule 3-1.3(F) says 'The District may not deny an application for a permit to drill and produce water for hydrocarbon production activities if the application meets all applicable rules as promulgated by the District.'"
     amended_by: "Resolution No. 101626, passed and adopted by the Board on October 16, 2026: 'The attached amendments to the Rules take effect upon their adoption on October 16, 2026.' The resolution is a nine-page scan read by OCR (https://bseacd.org/uploads/Resolution-101626-1.pdf); the Rules it adopted carry a text layer and are what is quoted here"
     read_only_volume_one: "the document read is 'Volume 1: Rules 1-4', effective October 16, 2026. Volume 2, the Well Construction Standards (Rule 5), was amended by the same resolution and was not read, so this record covers Rules 1-4 only and should not be treated as the complete rule set of the district"
     source_title: "Barton Springs/Edwards Aquifer Conservation District Rules & Bylaws Volume 1: Rules 1-4, effective October 16, 2026"
@@ -2568,6 +2568,43 @@ districts:
     read_on: "2026-11-11"
     as_of: "2026-10-16"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Barton Springs/Edwards Aquifer Conservation District Rules and Bylaws, Volume 1, Rules 1-4, effective October 16, 2026
+      source_url: https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf
+      source_sha256: 6d93ca72df643e1b2a3d84b2a84a2b08f3bf9500c208244c95b3210277b5efe6
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3-1.3(B)(11), (G), (H)
+        quote: A well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well, and the well is located on the same lease or field associated with the drilling rig and within the boundaries of the field in which the drilling rig is located
+        note: exempt where the Railroad Commission permit holder drills and operates it on the rig's lease or field and within the field's boundaries, a test narrower than the statute's, registered and built to the District's standards (3-1.3(G)), and its well report filed (3-1.3(H))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 3-1.3(F), (K)
+        quote: The District may not deny an application for a permit to drill and produce water for hydrocarbon production activities if the application meets all applicable rules as promulgated by the District.
+        note: the district may not deny one that meets its rules, and the exemption rule reaches wells supplying water for hydrocarbon production (3-1.3(K)), exempting only the rig-supply well
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3-1.1; Rule 3-1.3(G)(1)
+        quote: All wells within the District are required to be registered with the District on forms approved by the General Manager.
+        note: exempt wells among them, the rig-supply well's registration required again by the exemption rule (3-1.3(G)(1))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 3-2.1; Rule 3-1.3(D)
+        quote: Meters are not required to be installed on exempt wells but exempt well owners are strongly encouraged to install meters for their own use and benefit.
+        note: every nonexempt well is metered at the point each permitted amount applies (3-2.1), a Railroad Commission Chapter 134 well reports monthly (3-1.3(D)), and the exempt rig-supply well needs no meter
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 3-1.3.1(A), (B); Rule 3-1.7(C); Rule 3-1.3(J)
+        quote: Before any person transports any water out of the District from a well that is located within the District, the person must obtain a Transport Permit from the District.
+        note: a Transport Permit outside three exceptions, an arrangement in effect by March 2, 1997 within 5 million gallons a year of its earlier volume, incidental or sporadic transport, and property a boundary change divided after June 19, 2015 (3-1.3.1(B)), for at least three years, or thirty once a conveyance system is begun (3-1.7(C)), and water from an exempt well taken out of the District pays the production and export fees (3-1.3(J))
+      term_or_temporary_permit:
+        value: a temporary order of the General Manager allowing withdrawals no permit covers against an emergency from acts of God or nature or other disaster, drought not among them, and an exemption of up to 180 days, which the District may extend, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 3-1.18(B); Rule 3-1.3(B)(13)
+        quote: The General Manager may issue a temporary order authorizing the withdrawal of water without notice and hearing, or with such notice and hearing as the General Manager, in his/her judgment, deems practical under the circumstances.
   "Comal Trinity Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the complete rule set was located and read — all eleven chapters — and none of them sets a production limit. There is no production-limits chapter and no per-acre, per-well or absolute volume cap anywhere in the rules. The chapters are: 1 Authority of District and Purpose of Rules, 2 Board, 3 District Management, 4 Definition of Terms, 5 Well Registration and Drilling Authorization, 6 Well Construction Completion and Equipment Standards, 7 Well Spacing Requirements, 8 Procedural Rules, 9 Enforcement, 10 Variance for Alternative Procedures, 11 Fee Schedule. The numbering runs 1 to 11 with no gap, so this is the set and not a part of it"

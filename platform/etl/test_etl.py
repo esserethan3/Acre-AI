@@ -42247,6 +42247,61 @@ check(_qn357 == "" and any(t.startswith("Kinney County Groundwater Conservation 
       "  at Brackettville, with no drillers' report for rig or frac supply within 5 miles, the oilfield supply wells line "
       "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Barton Springs/Edwards Aquifer CD's rules on oilfield water (2026-11-14)
+print("\nBarton Springs/Edwards Aquifer CD's own rules on oilfield water, from Volume 1 of its rules, effective October 16, 2026")
+import districtoilfield as _dof358                                            # noqa: E402
+import sitelines as _sl358                                                    # noqa: E402
+import yaml as _yml358                                                        # noqa: E402
+_e358 = ((_yml358.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Barton Springs/Edwards Aquifer Conservation District") or {}
+_b358 = _dof358.blocks().get("Barton Springs/Edwards Aquifer Conservation District") or {}
+_v358 = {q: str((_b358.get(q) or {}).get("value")) for q in _dof358.VALUES}
+check({k: v for k, v in _v358.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v358["term_or_temporary_permit"].startswith("a temporary order of the General Manager allowing withdrawals")
+      and _b358["production_water_requires_permit"]["rule"] == "Rule 3-1.3(F), (K)"
+      and _b358["export_permit_required"]["rule"] == "Rule 3-1.3.1(A), (B); Rule 3-1.7(C); Rule 3-1.3(J)"
+      and _b358.get("source_sha256") == _e358.get("source_sha256")
+      == "6d93ca72df643e1b2a3d84b2a84a2b08f3bf9500c208244c95b3210277b5efe6"
+      and _b358.get("source_url") == _e358.get("source_url")
+      == "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf"
+      and str(_b358.get("read_on")) == "2026-11-14" and "effective October 16, 2026" in _b358.get("read_from", "")
+      and _e358.get("oil_and_gas_in_the_rules", "").startswith("read for the oilfield block below on 2026-11-14."),
+      "  the rig-supply well exempt on a narrower test than the statute's, production water under a permit the "
+      "District may not deny, every well registered, nonexempt wells metered, a Transport Permit outside three "
+      "exceptions, frac water silent, read from the document the entry was read from, whose oil and gas line now "
+      "points to the block")
+_raw358 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "barton-springs-edwards-aquifer-conservation-district--7102268a.txt")
+_q358 = [a["quote"] for a in _b358.values() if isinstance(a, dict) and a.get("quote")]
+_t358 = " ".join(open(_raw358, encoding="utf-8").read().split()) if os.path.exists(_raw358) else None
+check(len(_q358) == 6 and (_t358 is None or all(" ".join(q.split()) in _t358 for q in _q358))
+      and (_t358 is None or ("hydraulic fractur" not in _t358.lower() and "frack" not in _t358.lower()
+                             and "Effective Date: October 16, 2026" in _t358))
+      and all(";" not in str(a.get("note") or "") for a in _b358.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text of the October 2026 volume, which never says "
+      f"hydraulic fracturing ({'checked' if _t358 else 'the text is not on this machine'}), and no note carries a "
+      f"semicolon")
+_c358 = _dof358.clause("Barton Springs/Edwards Aquifer CD")
+check(_c358.startswith("Barton Springs/Edwards Aquifer Conservation District's own rules on oilfield water (Barton "
+                       "Springs/Edwards Aquifer Conservation District Rules and Bylaws, Volume 1, Rules 1-4, effective "
+                       "October 16, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 3-1.3(F), (K))" in _c358
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 3-1.3.1(A), (B);"
+          in _c358
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c358
+      and _c358.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's permit, the "
+      "Transport Permit's exceptions and the one silent question")
+_qn358 = _sl358.LINES["oilfield_supply_wells"]({"location.lat": 29.9417, "location.lon": -97.7166, "parcel.county": "Caldwell",
+                                               "parcel.gcd": "Barton Springs/Edwards Aquifer CD"}) or ""
+check("; Barton Springs/Edwards Aquifer Conservation District's own rules on oilfield water (" in _qn358
+      and _qn358.index("own rules on oilfield water") < _qn358.index("(TWDB Submitted Drillers' Reports"),
+      "  in the District's Caldwell County part, about four miles from a rig-supply report south of it, the oilfield "
+      "supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

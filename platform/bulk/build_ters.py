@@ -116,6 +116,7 @@ def pages(path: str) -> list[str]:
 def _title(lines: list[str], i: int) -> tuple[str, int]:
     """The table title starting at lines[i], joined over its continuation lines; returns (text, index after)."""
     m = TITLE_RE.match(lines[i])
+    assert m is not None
     parts = [m.group(2).strip()]
     j = i + 1
     while j < len(lines) and lines[j].strip() and len(NUM_RE.findall(lines[j])) < 3 and not (HEADER_RE.search(lines[j]) and len(lines[j].strip()) < 45):
@@ -209,7 +210,7 @@ def read_rows(lines: list[str], start: int) -> tuple[list[dict], int]:
             continue
         in_prose = False
         held_nums = [x for x in (NUM_RE.findall(held) if held else []) if "," in x]      # "Total 25,560,000" continued below; never a header's "25"
-        if held_nums and nums and len(held_nums) + len(nums) >= 3 and not HEADER_RE.search(ln):
+        if held and held_nums and nums and len(held_nums) + len(nums) >= 3 and not HEADER_RE.search(ln):
             allnums = held_nums + nums                          # "Total 25,560,000" / "6 6,390,000 19,170,000"
             if len(allnums) > 3 and len(allnums[-3]) == 1 and len(allnums) - 3 <= 1:
                 allnums = allnums[:len(held_nums)] + nums[1:]
@@ -278,8 +279,8 @@ def read_report(rep: tuple, path: str) -> tuple[list[dict], list[dict], list[str
             page_of.append(pno)
     i = 0
     while i < len(lines):
-        if TITLE_RE.match(lines[i]):
-            tno = TITLE_RE.match(lines[i]).group(1)
+        if tm := TITLE_RE.match(lines[i]):
+            tno = tm.group(1)
             pno = page_of[i]
             title, j = _title(lines, i)
             if "RECOVERABLE STORAGE" not in title.upper():

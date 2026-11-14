@@ -10400,3 +10400,35 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite, which imports seventeen of the 22; the tenancy suite; and an import of each of the other four
   (`build_fhfa_hpi`, `build_gw_levels_county`, `oil_counties`, `zonal_slope_bulk`).
+
+## Fifteen modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 73 files #375 left on `platform/pyright_pending.txt`, 15 are clean now and off
+  it, which holds 58 files with 827 errors. Twelve are in `platform/bulk` (`build_ccn`, `build_impaired`,
+  `build_overlays`, `build_pws_compliance`, `build_pws_enforcement`, `build_pws_source_wells`, `build_ters`,
+  `build_unique_sites`, `county_audit`, `energy_bulk`, `fiber_bulk`, `roll_diff`), two in `platform/etl`
+  (`calibration_packet`, `export_energy_leads`), and the last is the portal's browser smoke (`smoke_portal`). They
+  held 64 errors, three to five each. No refresh job runs any of them (runner parity reaches no source from them), and
+  no store moves.
+- **Two needed no edit of their own.** `build_pws_compliance` and `build_pws_enforcement` held only calls of the SDWA
+  archive's date reader with a value that may be None. `sdwa_archive.mdy()` always read None as no date, and its
+  signature now says so.
+- **One crash is a failed check now.** The portal smoke's calendar-feed check opened whatever the page answered, so a
+  page that answered with an error crashed the smoke. The check now fails in its own words instead.
+- **The rest say what the code rests on.** pyshp's records asserted to hold their shape and their attributes, as every
+  record it reads does, and a shape's GeoJSON read as a plain dict; a simplified stream's parts read through
+  `getattr`, as `hasattr` tested them, and a polygon asserted a Polygon once a MultiPolygon has given its largest
+  part; a TERS table's title asserted matched, as its caller has matched it, a held line's numbers read only where a
+  line is held, and a title's match read once; a reservoir site row with no name stopping the build, which the name
+  check before the loop already rules out; the nearest lists in two modules declared lists; the fiber layer declared
+  the pair of features and FIPS code it returns; an older roll's match tested itself where `is_new` stood for it, and
+  a parcel's counts given room for the share beside them; a water system's record declared a dict; a county's distance
+  read where the county has a shape, a parcel on the twin grid needing both coordinates, as on the first pass, and a
+  share's wanted value allowed any value; a queue entry and an energy lead with no phase or angle looked up by the
+  empty name; STRtree given its points as an array, as `highway_bulk` gives its segments; cadio's module spec asserted
+  present, as the file is the package's own; and the smoke's missing Node or Chromium named by the empty string, which
+  skips as None did.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports eight of the fifteen and the SDWA reader; the portal smoke; and an import of each of the other
+  six (`build_ccn`, `build_overlays`, `build_pws_compliance`, `build_pws_enforcement`, `calibration_packet`,
+  `county_audit`).

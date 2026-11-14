@@ -138,7 +138,7 @@ def build() -> dict:
     with open(CONSTRUCTION, encoding="utf-8") as fh:
         con = json.load(fh).get("wells") or {}
 
-    systems: dict = defaultdict(lambda: {"system": None, "wells": []})
+    systems: defaultdict[str, dict] = defaultdict(lambda: {"system": None, "wells": []})
     named = malformed = resolved = 0
     unresolved: list = []
     depth_pairs: list = []

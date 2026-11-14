@@ -73,11 +73,12 @@ def build(src: str, tol_m: float = 0.0) -> None:
             r = shapefile.Reader(base)
             fields = [f[0] for f in r.fields[1:]]
             for sr in r.iterShapeRecords():
+                assert sr.record is not None and sr.shape is not None
                 props = {k: (v.strip() if isinstance(v, str) else v)
                          for k, v in zip(fields, sr.record) if k in KEEP}
                 props["ZONE"] = z
                 types[props.get("CCN_TYPE")] += 1
-                g = simplify_geometry(_reproject(sr.shape.__geo_interface__, tr), tol_m, nd=5)
+                g = simplify_geometry(_reproject(dict(sr.shape.__geo_interface__), tr), tol_m, nd=5)
                 if g is None:
                     dropped += 1
                     continue

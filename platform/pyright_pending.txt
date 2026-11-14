@@ -4,35 +4,23 @@
 # is checked from its first commit. Made on 2026-11-10 against CI's packages (requirements.txt and the portal stack):
 # 188 of the 751 files checked, with 1,285 errors among them.
 platform/bulk/acreage_audit.py
-platform/bulk/build_ccn.py
 platform/bulk/build_fiber.py
 platform/bulk/build_gam_county_properties.py
 platform/bulk/build_gam_grids.py
 platform/bulk/build_gam_properties.py
 platform/bulk/build_generators.py
 platform/bulk/build_grid_upgrades.py
-platform/bulk/build_impaired.py
 platform/bulk/build_lake_bands.py
 platform/bulk/build_municipal_intake.py
-platform/bulk/build_overlays.py
 platform/bulk/build_power_queue.py
-platform/bulk/build_pws_compliance.py
-platform/bulk/build_pws_enforcement.py
 platform/bulk/build_pws_facilities.py
-platform/bulk/build_pws_source_wells.py
 platform/bulk/build_storm_surge.py
 platform/bulk/build_subsidence.py
-platform/bulk/build_ters.py
-platform/bulk/build_unique_sites.py
 platform/bulk/call_sheet.py
-platform/bulk/county_audit.py
 platform/bulk/delinquency_bulk.py
-platform/bulk/energy_bulk.py
 platform/bulk/explain_parcel.py
-platform/bulk/fiber_bulk.py
 platform/bulk/large_tracts.py
 platform/bulk/precision_audit.py
-platform/bulk/roll_diff.py
 platform/bulk/rrc_infra_bulk.py
 platform/bulk/taxroll_bulk.py
 platform/bulk/test_tx_map.py
@@ -53,13 +41,11 @@ platform/delinquency/relabel.py
 platform/delinquency/salelist.py
 platform/delinquency/test_delinquency.py
 platform/delinquency/validate.py
-platform/etl/calibration_packet.py
 platform/etl/clerk_contacts.py
 platform/etl/contact_sheet.py
 platform/etl/deeds_clerk.py
 platform/etl/deeds_refs.py
 platform/etl/enrich_legal.py
-platform/etl/export_energy_leads.py
 platform/etl/export_scored.py
 platform/etl/lgs_htr_compare.py
 platform/etl/lgs_manifest.py
@@ -71,7 +57,6 @@ platform/etl/taxroll_import.py
 platform/etl/taxroll_requests.py
 platform/etl/test_archive.py
 platform/etl/test_dsl2.py
-platform/portal/smoke_portal.py
 platform/portal/test_portal.py
 platform/portal/test_present.py
 platform/portal/test_records.py

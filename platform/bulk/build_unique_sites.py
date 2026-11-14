@@ -321,6 +321,8 @@ def build(fetched: dict | None = None, out_path: str = OUT) -> dict:
                      LAYERS[key])
         for i, g in enumerate(geoms):
             name = _clean(col["ResSite_UR"][i])
+            if name is None:
+                raise RuntimeError(f"{LAYERS[key]}: a row names no site; nothing is written")
             lat, lon = float(col["LAT"][i]), float(col["LONG"][i])
             x, y = to_geo.transform(g.x, g.y)
             if geod.inv(x, y, lon, lat)[2] > 1.0:

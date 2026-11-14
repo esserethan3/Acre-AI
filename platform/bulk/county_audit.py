@@ -126,7 +126,7 @@ def scan(path: str) -> tuple[str, int, int, list[dict]]:
         strays.append({
             "apn": apn, "county": county, "lon": lon, "lat": lat,
             "acres": acres, "beyond_m": over,
-            "dist_m": round(cshapes.distance_m(county, lon, lat), 1),
+            "dist_m": round(cshapes.distance_m(county, lon, lat) or 0.0, 1),
             "actual": cshapes.county_of(lon, lat),
             "key": key_shape(apn),
             "has_owner": _filled(r.get("_owner")),
@@ -169,7 +169,7 @@ def twins(strays: list[dict]) -> None:
         grid: dict[tuple[int, int], list[tuple[float, float, float | None]]] = defaultdict(list)
         for apn, r in recs.items():
             lon, lat = _num(r.get("location.lon")), _num(r.get("location.lat"))
-            if lon is None:
+            if lon is None or lat is None:
                 continue
             grid[(int(lon / cell), int(lat / cell))].append(
                 (lon, lat, _num(r.get("parcel.gross_acres"))))
@@ -290,7 +290,7 @@ def main() -> None:
           f"no owner, legal or situs value is in it, only whether each was present")
 
 
-def _pct(g: list[dict], field: str, want=True) -> str:
+def _pct(g: list[dict], field: str, want: object = True) -> str:
     n = sum(1 for s in g if s[field] == want)
     return f"{100.0 * n / max(len(g), 1):.0f}%"
 

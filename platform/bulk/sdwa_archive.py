@@ -146,7 +146,7 @@ def fetch_texas_rows(member: str, dest: str, dropped: tuple[str, ...] = (), forc
     return meta
 
 
-def mdy(s: str) -> str | None:
+def mdy(s: str | None) -> str | None:
     """The archive writes dates MM/DD/YYYY; Envirofacts writes them ISO. One shape out."""
     s = (s or "").strip()
     for fmt in ("%m/%d/%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):

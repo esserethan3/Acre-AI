@@ -3,22 +3,14 @@
 # one: a file comes off this list once it is clean (sh platform/pyright.sh --prune), and none goes on, so a new module
 # is checked from its first commit. Made on 2026-11-10 against CI's packages (requirements.txt and the portal stack):
 # 188 of the 751 files checked, with 1,285 errors among them.
-platform/bulk/build_gam_county_properties.py
-platform/bulk/build_gam_properties.py
 platform/bulk/build_generators.py
-platform/bulk/build_grid_upgrades.py
 platform/bulk/build_municipal_intake.py
 platform/bulk/build_power_queue.py
 platform/bulk/build_pws_facilities.py
-platform/bulk/build_storm_surge.py
 platform/bulk/build_subsidence.py
 platform/bulk/call_sheet.py
 platform/bulk/delinquency_bulk.py
-platform/bulk/explain_parcel.py
-platform/bulk/large_tracts.py
 platform/bulk/taxroll_bulk.py
-platform/bulk/test_tx_map.py
-platform/bulk/vet_leads.py
 platform/deeds/index_format.py
 platform/deeds/test_index_format.py
 platform/delinquency/adapters.py

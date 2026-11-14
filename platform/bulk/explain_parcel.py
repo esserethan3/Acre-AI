@@ -50,6 +50,7 @@ def explain(county: str, apn: str) -> list[str]:
     if rec is None:
         return out + ["", "NOT IN THE COUNTY FILE. Either the APN is wrong, or this",
                       "county has not been pulled/converted yet."]
+    assert isinstance(rec, dict), f"{cp}: the record under {apn} is not an object"
 
     screen = _load(county, ".value_screen.json")
     rows = screen.get("parcels", {})

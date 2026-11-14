@@ -108,7 +108,12 @@ def build(refresh: bool = False) -> dict:
         ws = wb[sheet]
         rows = ws.iter_rows(min_row=2, values_only=True)
         hdr = [str(h or "") for h in next(rows)]
-        col = lambda start: next((j for j, h in enumerate(hdr) if h.startswith(start)), None)
+
+        def col(start: str) -> int:
+            j = next((j for j, h in enumerate(hdr) if h.startswith(start)), None)
+            if j is None:
+                raise RuntimeError(f"{sheet}: no column headed {start!r}; nothing is written")
+            return j
         c_id, c_title, c_desc, c_from, c_to = col("ERCOT Project"), col("Project Title"), col("Project Description"), col('Terminal "from'), col('Terminal "to')
         c_status, c_owner, c_date, c_kv, c_new, c_rebuilt = col("Transmission Status"), col("Transmission Owner (text"), col("Projected In-Service"), col("Service Level"), col("Trans Circuit Miles New"), col("Trans Circuit Miles Rebuilt")
         for r in rows:
@@ -117,7 +122,8 @@ def build(refresh: bool = False) -> dict:
             n_proj += 1
             kv = r[c_kv]
             try:
-                kv = float(kv)
+                # A cell that is no number raises, and the voltage is left unknown.
+                kv = float(kv)  # pyright: ignore[reportArgumentType]
             except (TypeError, ValueError):
                 kv = None
             date = r[c_date]

@@ -10453,3 +10453,30 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite, which imports six of the eight; the map build suite, which imports `acreage_audit`; and an import of
   `build_lake_bands`.
+
+## Eight modules more under the type check, the map suite among them (2026-11-14)
+
+- **What came off the list.** Of the 50 files #377 left on `platform/pyright_pending.txt`, 8 are clean now and off it,
+  which holds 42 files with 604 errors. All eight are in `platform/bulk`: `build_gam_properties`,
+  `build_gam_county_properties`, `build_grid_upgrades`, `build_storm_surge`, `explain_parcel`, `large_tracts`,
+  `vet_leads` and the map build suite, `test_tx_map`. They held 166 errors, five to 47 each. No refresh job runs any
+  of them (runner parity reaches no source from them), and no store moves.
+- **One stop that is new.** `build_grid_upgrades` now stops on a TPIT sheet that lacks one of the eleven columns it
+  reads, and names the column's heading. Before, a row that read the missing column raised a TypeError, and a sheet
+  whose rows never reached that column was read without it.
+- **The rest say what the code rests on.** In the GAM builders, the number reader takes a missing value as no number,
+  as `float()` of it always answered; a long file reads its base roles and a wide one its plans (`column_plan` gives
+  no third layout); and an archive's row and the county join's tally are declared dicts. In `large_tracts`, pyshp's
+  records are read as present (it gives a deleted one back as None only when asked to, with `deleted_as_None`), and so
+  is a shape (none is withheld without a bounding box); `Writer.field` is called under a type comment
+  (`functools.wraps` hides that it binds self); and a value that is no number is passed over, as it was, under a type
+  comment, there and in the TPIT voltage. `explain_parcel` and `vet_leads` assert that a county file's record is an
+  object of fields, as every reader of it takes it. `build_storm_surge` calls rasterio's `Window` under the type
+  comment the repository uses elsewhere, asserts the array `rasterize` gives back and the leveed cells the first
+  category sets, and reads the dilated mask as the booleans it is. The map suite asserts a geometry present where each
+  check after it reads it, takes a value a function may not give as a failed check rather than a crash, and imports
+  math as `_math` in its projection helper, the name `_m` holding acres there.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports five of the eight and reads the GAM properties of a long and a wide file; the map build suite,
+  the eighth; and an import of `large_tracts` and `vet_leads`, which no suite imports. The GAM reader's output on a
+  long LPF file, a long BCF file and a wide file is the same as before the change.

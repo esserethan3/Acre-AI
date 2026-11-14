@@ -41480,6 +41480,48 @@ check("; Clear Fork GCD's own rules on oilfield water (" in _qn339
       and _qn339.index("own rules on oilfield water") < _qn339.index("(TWDB Submitted Drillers' Reports"),
       "  at Roby the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Plateau UWC&SD's rules on oilfield water (2026-11-14)
+print("\nPlateau UWC&SD's own rules on oilfield water, from its rules last amended June 23, 2016")
+import districtoilfield as _dof340                                            # noqa: E402
+import sitelines as _sl340                                                    # noqa: E402
+_b340 = _dof340.blocks().get("Plateau Underground Water Conservation and Supply District") or {}
+_v340 = {q: str((_b340.get(q) or {}).get("value")) for q in _dof340.VALUES}
+check(_v340 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "REQUIRED", "export_permit_required": "CONDITIONAL", "term_or_temporary_permit": "SILENT"}
+      and _b340["rig_supply_exempt"]["rule"] == "Rule 4.B; Rule 3; Rule 3A"
+      and _b340["meter_or_report"]["rule"] == "Rule 3; Rule 6; Rule 7.D"
+      and _b340.get("source_sha256") == "388fb590abc245f0f60424c8823aa13f4dd2b7871e1b9a4901b76af1e9e3b3fd"
+      and _b340.get("source_url") == "https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf"
+      and str(_b340.get("read_on")) == "2026-11-14" and "last amended June 23, 2016" in _b340.get("read_from", ""),
+      "  the rig-supply well exempt by the statute's reference, a well related to hydrocarbon activity reporting its "
+      "production, a transport permit outside its grandfathered wells, and frac water, production water and a short-term "
+      "permit silent, read from the scan by its hash")
+_raw340 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "plateau-underground-water-conservation-and-supply-district--417f5674.txt")
+_q340 = [a["quote"] for a in _b340.values() if isinstance(a, dict) and a.get("quote")]
+_t340 = " ".join(open(_raw340, encoding="utf-8").read().split()) if os.path.exists(_raw340) else None
+check(len(_q340) == 4 and (_t340 is None or all(" ".join(q.split()) in _t340 for q in _q340))
+      and (_t340 is None or "frac" not in _t340.lower())
+      and all(";" not in str(a.get("note") or "") for a in _b340.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words in the scan's own text layer, which never says frac "
+      f"({'checked' if _t340 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c340 = _dof340.clause("Plateau UWC and Supply District")
+check(_c340.startswith("Plateau Underground Water Conservation and Supply District's own rules on oilfield water (Rules of "
+                       "the Plateau Underground Water Conservation & Supply District, adopted January 25, 1993 and last "
+                       "amended June 23, 2016")
+      and "metering or reporting for such a well is required (Rule 3; Rule 6; Rule 7.D)" in _c340
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, a short-term permit class "
+          "— the rules say nothing either way, which is not an exemption" in _c340
+      and _c340.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the reporting duty and the three "
+      "silent questions")
+_qn340 = _sl340.LINES["oilfield_supply_wells"]({"location.lat": 30.8602, "location.lon": -100.6009, "parcel.county": "Schleicher",
+                                               "parcel.gcd": "Plateau UWC and Supply District"}) or ""
+check("; Plateau Underground Water Conservation and Supply District's own rules on oilfield water (" in _qn340
+      and _qn340.index("own rules on oilfield water") < _qn340.index("(TWDB Submitted Drillers' Reports"),
+      "  at Eldorado the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

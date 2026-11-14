@@ -3113,6 +3113,38 @@ districts:
     source_url: "https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf"
     as_of: "2016-06-23"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Plateau Underground Water Conservation & Supply District, adopted January 25, 1993 and last amended June 23, 2016, in the scan the District's site links, quoted from the scan's own text layer
+      source_url: https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf
+      source_sha256: 388fb590abc245f0f60424c8823aa13f4dd2b7871e1b9a4901b76af1e9e3b3fd
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 4.B; Rule 3; Rule 3A
+        quote: No permit shall be required for the drilling of temporary wells exempt by Subsection 117 of Chapter 36, Texas Water Code (being generally wells used for the production of oil, gas or other minerals and water wells used in conjunction therewith).
+        note: the statute's exemption taken by reference and described in the District's own broader words, the well preceded by a Notice of Intent to Drill the District approves (3A), registered (3), reporting its production as a well related to hydrocarbon activity (3), and its exempt status withdrawn if it pumps more than an annualized average of 9,125,000 gallons a year (3)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3; Rule 3A
+        quote: A well is considered registered when a completed well registration form provided by the District is returned to the District Office.
+        note: every exempt well is registered, and no well is drilled without a Notice of Intent to Drill the District approves, deciding within three business days whether the well is exempt (3A)
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3; Rule 6; Rule 7.D
+        quote: Any well related to hydrocarbon activity
+        note: among the exempt wells that report their production, with any other exempt well above 25,000 gallons a day (3), permit holders report each well's pumping by March 1 (6), and the District may require a permitted well to be metered (7.D)
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 27
+        quote: such permit must be obtained from the District prior to the proposed transporting of water
+        note: a District permit to transport water produced in the District for use outside it, applied for with a $500 fee and decided after a hearing within 30 days on findings that the District's water will not be substantially affected and no other source or liquid could serve, except a well in operation before the rule took effect while it transports no more than its greatest annual amount of the three years before, the permittee reporting the water transported each quarter (27(m))
+      term_or_temporary_permit:
+        value: SILENT
   "Southeast Texas Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules amended 9 November 2023 set no per-acre production limit, no absolute volume ceiling and no formula. What governs the amount is Rule 5.5(a): 'To the extent possible, the District shall issue permits to achieve applicable desired future conditions. In issuing permits, the District shall manage total groundwater production on a long-term basis to achieve an applicable desired future condition', considering the modeled available groundwater, the executive administrator's estimate of exempt production, the amount already authorised under permits, and the other Chapter 36 factors. The ceiling is therefore an aquifer-wide budget worked out permit by permit, not a number a landowner can compute from acreage"

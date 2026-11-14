@@ -4543,6 +4543,17 @@ record cites by hash is on `main`.
   1.2, the ETL suite, with no block added, 12.8 against 12.3, the presentation suite 48 seconds against 41, the portal
   suite 110 against 92, the tenancy suite 37 against 33 and the type check 73 against 55. The job ended 7.7 minutes
   inside its 30-minute limit.
+- *2026-11-14, #154:* the check-in of 2026-11-14 (Brewster County GCD's and Medina County GCD's replies and registers,
+  and the register importer's fifth version), four builders and the DSL-2 suite off the type check's pending list, and
+  #153's CI record: `40cc5637`, `940e2079` and `bab2a5ac`. `checks.sh` passed in full on `bab2a5ac`, 23 minutes (21:32
+  to 21:55 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change since
+  the branch's last push, and ran nothing. Its smoke job, tests run 3451 (id 43645371519), passed every step from
+  21:55 to 22:01 UTC. #154 merged with a merge commit, `b44a682c`, at 22:01 UTC, and the session's branch went on from
+  it. The push that merged it ran the full job, run 3452 (id 43645913681), from 22:02 to 22:27 UTC: every suite and
+  the type check passed, in 25.4 minutes, against run 3450's 22.3. The checkout took 1.3 minutes against 1.4, the ETL
+  suite, a block larger, 14.7 against 12.8, the presentation suite 57 seconds against 48, the portal suite 144 against
+  110, the tenancy suite 43 against 37 and the type check 105 against 73. The job ended 4.6 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -264,6 +264,30 @@ small production permit's own. The importer's fourth version
 - `oilfield-water.md` has it in full (*Hemphill County UWCD's register, and no
   permit given back across splits*).
 
+**Brewster County GCD's and Medina County GCD's registers, and what follows a
+list's total (2026-11-14).** Brewster County GCD's workbook, its answer of
+11-14, heads its holder column "Permitee", which the importer now drops by
+name with one t as with two, and keeps a conversion from gallons below its own
+total, which the fourth version read as a permit. In the fifth
+(`district-permit-register-5`), a total whose formula adds the rows above it
+closes the list: a row below it with no label is counted and not read. The six
+registers held come out as they were but for the version.
+
+| District | Received | Rows | With a volume | Permitted, af/yr | What is withheld |
+|---|---|---|---|---|---|
+| Brewster County GCD | 2026-11-14 | 19 | 14 | 1,754 | the industrial and irrigation permits, together; the Marathon's and the five with no aquifer named, together |
+| Medina County GCD | 2026-11-13 | 151 permits | 151 | 66,064 | nothing |
+
+- Brewster's 9 municipal permits allow 1,077 acre-feet a year and its 8 in the
+  Igneous aquifer 658; the sheet's own total, a formula over the 14, gives the
+  same 1,754. Its production by permit, 2006 to 2025, has no route yet.
+- Medina's 133 irrigation permits allow 51,467 acre-feet a year. By aquifer,
+  the Leona Gravel's 112 permits allow 36,335, the Trinity's 17 allow 15,206
+  and the Carrizo-Wilcox's 22 allow 14,523. Its usage data, 2020 to 2024,
+  comes summed by aquifer and year, and has no route yet.
+- `oilfield-water.md` has both in full (*Brewster County GCD's and Medina
+  County GCD's registers, and what follows a list's total*).
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

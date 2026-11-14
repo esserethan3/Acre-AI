@@ -1591,6 +1591,12 @@ districts:
         value: a production permit for a temporary term the applicant names, permits outside the perpetual classes running up to ten years
         rule: § 5.204(b)(9); § 5.207
         quote: Indicate whether a perpetual or temporary permit term is sought, indicating the length of time, if temporary.
+      responses:
+        - received: '2026-11-14'
+          kind: no_records
+          request: frac24 n=12, records_requests/water/frac24_reply_log.csv
+          record: Gmail message 1a1daa4c37d0d053, the reply's own text
+          says: "there is currently no oil and gas drilling or production in Brewster County, so we have no records responsive to this request"
   "Brazoria County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no production cap at all, and say so: § 6.11 'Pending collection of additional hydrogeologic and other scientific data, aggregate production within the district is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.'"

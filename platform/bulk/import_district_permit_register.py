@@ -114,6 +114,20 @@ exactly when its unit vector lies in their row space. After the floor, the
 smallest group sum that holds a permit given back is withheld, and again,
 until none is (sums_withheld_across_splits counts them).
 
+A HOLDER COLUMN SPELLED "PERMITEE", AND WHAT FOLLOWS A LIST'S TOTAL
+(district-permit-register-5, 2026-11-14). Brewster County GCD's workbook showed
+both:
+  * its holder column is headed "Permitee". DROP takes the word with one t as
+    with two, so the column is dropped by name before a value is read, as
+    "Permittee" always was. Before, it was only ignored;
+  * below its own total, a formula that adds the permit rows above it, the
+    sheet keeps its working: a figure in gallons and the same in acre-feet.
+    A total whose formula adds the rows above it closes the list, and a row
+    below it that carries no label is not a permit. Such rows are counted
+    (rows_below_the_sheet_total) and read no further. A row below that
+    carries a use, a county, an aquifer, a status, an end date or a kind is
+    still read as a permit.
+
 A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
 the permit totals and the reported production in one workbook a year: a block
 per producer, the producer's permit total beside its months, and the sheet's
@@ -148,8 +162,9 @@ NO_END = "no end in view"
 # Columns the importer will NOT read, matched on the folded header and on the header as written (so "Permit #" is
 # caught, which folds to "permit"). A header naming a holder in any of these ways is dropped before its values are
 # seen. Whole words where a part of a word would catch a volume: "gallons" holds "lon" and "allocation" "location".
+# "Permittee" is caught spelled with one t as well (Brewster County GCD's "Permitee", 2026-11-14).
 DROP = re.compile(
-    r"(holder|owner|permittee|applicant|name|address|street|\bcity\b|\bstate\b|zip|phone|e\s*mail|contact|entity|company|"
+    r"(holder|owner|permit+ee|applicant|name|address|street|\bcity\b|\bstate\b|zip|phone|e\s*mail|contact|entity|company|"
     r"operator|lessee|customer|producer|\buser\b|organi[sz]ation|business|driller|permit\s*(?:nos?|num|number|id|#)|"
     r"well\s*(?:nos?|num|number|id|#)|\bid\b|tract|legal|abstract|survey\s*(?:no|num)|parcel|account|\blat(?:itude)?\b|"
     r"\blon(?:gitude)?\b|\blong\b(?! term)|coord|\blocation\b)", re.I)
@@ -657,6 +672,15 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
     if len(totals_at) > max(3, len(rows) // 5):
         raise SystemExit(f"{len(totals_at)} of {len(rows)} rows read as the sheet's own totals: the volume column looks like "
                          "running sums, not permits; pass --map volume=<column>")
+    # A total whose formula adds the rows above it closes the list. A row below it that carries no label (no use, county,
+    # aquifer, status, end date or kind) is the sheet's notes or working, not a permit: Brewster County GCD's workbook
+    # converts a figure in gallons to acre-feet there (2026-11-14). It is counted, and read no further.
+    closing = [i for i in totals_at if (refs := adds(i)) and max(refs) < numbers[i]]
+    below: list[int] = []
+    if closing:
+        below = [i for i in permit_rows if i > closing[-1] and all(_blank(rows[i].get(h)) for h in labels)]
+        gone = set(below)
+        permit_rows = [i for i in permit_rows if i not in gone]
 
     dims = {"by_use": {}, "by_county": {}, "by_aquifer": {}, "by_status": {}, "by_kind": {}, "by_year_the_permit_ends": {}}
     field_of = {"by_use": "use", "by_county": "county", "by_aquifer": "aquifer", "by_status": "status", "by_kind": "kind",
@@ -795,7 +819,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         totals["why_no_sum"] = ("fewer than three permits carry a volume" if n < MIN_PERMITS
                                 else "the sheet's own total leaves out one or two permits")
     out = {"meta": {
-        "version": "district-permit-register-4", "district": district, "received": received, "retrieved": received,
+        "version": "district-permit-register-5", "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
         "unit_as_received": unit, "unit_from": unit_from, "columns_read": cols, "columns_dropped_by_name": dropped,
@@ -803,6 +827,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         "header_row": sheet.get("header_row", 1), "rows_above_the_header": sheet.get("rows_above_the_header", 0),
         "rows": len(permit_rows), "permits_counted": n, "rows_without_a_readable_volume": unread,
         "rows_with_a_zero_volume": zero, "rows_left_out_as_empty": empty, "total_rows_kept_apart": len(totals_at),
+        "rows_below_the_sheet_total": len(below),
         "min_permits_for_a_sum": MIN_PERMITS,
         "labels_not_spelled": {f: {"labels": len(v["labels"]), "rows": v["rows"]} for f, v in not_spelled.items() if v["rows"]},
         "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume — dropped at the row; "

@@ -36980,7 +36980,7 @@ _s274 = _reg274(_r274)
 _j274 = json.dumps(_s274)
 _t274 = _s274["totals"]
 check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
-      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-4"
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-5"
       and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
       "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
 check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
@@ -37161,7 +37161,7 @@ for _n274x in ("san_patricio_county_groundwater_conservation_district", "neches_
         _st274[_n274x.split("_")[0]] = json.load(_fh274)
 _keys274 = {"meta", "totals", "sheet_total", "by_use", "uses_as_spelled_by_the_district", "by_county", "by_aquifer", "by_status",
             "by_kind", "by_year_the_permit_ends", "sums_not_stated_apart", "size_distribution_af"}
-check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-4"
+check(all(set(s) - {"reported"} == _keys274 and s["meta"]["version"] == "district-permit-register-5"
           and all(g["permits"] >= 3 for _, g in _sums274(s)) and sum(s["size_distribution_af"].values()) == s["totals"]["permits"]
           and not any(k in json.dumps(s) for k in ("median_permit_af", "largest_permit_share")) for s in _st274.values()),
       "the three registers held are stores of the new kind, and every sum any of them states is over three permits or more")
@@ -39977,7 +39977,7 @@ def _reg303(used):
 
 _s303 = _reg303([0, 0, 0, 40, 60])
 _a303, _b303, _c303 = _s303["reported"], _reg303([0, 10, 20, 30, 0])["reported"], _reg303([5, 10, 20, 30, 35])["reported"]
-check(_s303["meta"]["version"] == "district-permit-register-4" and _a303["rows_with_an_amount"] == 5
+check(_s303["meta"]["version"] == "district-permit-register-5" and _a303["rows_with_an_amount"] == 5
       and _a303["rows_with_an_amount_above_zero"] == 2 and "sum_as_written" not in _a303 and "reported_af" not in _a303
       and "permits_with_both" not in _a303 and "one or two permits" in _a303["why_no_sum"] and _a303["unit"] == "af"
       and 100.0 not in [v for v in _a303.values() if isinstance(v, float)],
@@ -39990,21 +39990,23 @@ check(_c303["sum_as_written"] == 100.0 and _c303["permits_with_both"] == 5
       and _c303["permitted_af_per_year_over_the_same_permits"] == 1500.0 and "why_no_sum" not in _c303,
       "  five amounts above zero state their sum beside the permitted volume of the same five permits")
 
-# the stores held: every register through the importer is of its fourth version, the producer sheets apart
+# the stores held: every register through the importer is of its fifth version (2026-11-14), the producer sheets apart
 _dir303 = os.path.join(_REPO, "data", "water", "district_permit_registers")
 _all303 = {}
 for _f303 in sorted(os.listdir(_dir303)):
     with open(os.path.join(_dir303, _f303), encoding="utf-8") as _fh303:
         _all303[_f303[:-5]] = json.load(_fh303)
 check({k: v["meta"]["version"] for k, v in _all303.items()} == {
-    "central_texas_groundwater_conservation_district": "district-permit-register-4",
-    "hemphill_county_underground_water_conservation_district": "district-permit-register-4",
+    "brewster_county_groundwater_conservation_district": "district-permit-register-5",
+    "central_texas_groundwater_conservation_district": "district-permit-register-5",
+    "hemphill_county_underground_water_conservation_district": "district-permit-register-5",
     "lost_pines_groundwater_conservation_district": "district-producer-sheets-1",
-    "menard_county_underground_water_district": "district-permit-register-4",
-    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-4",
-    "plum_creek_conservation_district": "district-permit-register-4",
-    "san_patricio_county_groundwater_conservation_district": "district-permit-register-4"},
-      "  seven district stores: six registers of the importer's fourth version and Lost Pines GCD's producer sheets")
+    "medina_county_groundwater_conservation_district": "district-permit-register-5",
+    "menard_county_underground_water_district": "district-permit-register-5",
+    "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-5",
+    "plum_creek_conservation_district": "district-permit-register-5",
+    "san_patricio_county_groundwater_conservation_district": "district-permit-register-5"},
+      "  nine district stores: eight registers of the importer's fifth version and Lost Pines GCD's producer sheets")
 
 
 def _sums303(d):
@@ -40687,7 +40689,7 @@ _r319 = [["A", "1", "Large Production", "Irrigation", "500", "Active", "2030-06-
 _k319 = _reg274(_r319, header=_h319, explicit_map={"kind": "Type"})
 _n319 = _reg274(_r319, header=_h319)
 _bk319 = _k319["by_kind"]
-check(_k319["meta"]["version"] == "district-permit-register-4" and _k319["meta"]["columns_read"]["kind"] == "Type"
+check(_k319["meta"]["version"] == "district-permit-register-5" and _k319["meta"]["columns_read"]["kind"] == "Type"
       and _bk319["Large Production"] == {"rows": 4, "permits": 4, "permitted_af_per_year": 1400.0}
       and _bk319["Construction/Drilling"] == {"rows": 1, "permits": 0}
       and _bk319["Export"] == {"rows": 1, "permits": 1} and "permitted_af_per_year" not in _bk319["Small Production"]
@@ -40759,12 +40761,12 @@ check(all("permitted_af_per_year" in _f319[d][k] for d, k in (("by_kind", "Small
                                                              ("by_year_the_permit_ends", "no end in view"))),
       "  and under the floor alone the list states all three of those sums, each over three permits or more")
 
-# Hemphill County UWCD's register, imported under the fourth version
+# Hemphill County UWCD's register, imported under the fourth version and again under the fifth (2026-11-14)
 with open(os.path.join(_REPO, "data", "water", "district_permit_registers",
                        "hemphill_county_underground_water_conservation_district.json"), encoding="utf-8") as _fh319:
     _hm319 = json.load(_fh319)
 _mm319 = _hm319["meta"]
-check(_mm319["version"] == "district-permit-register-4" and _mm319["received"] == "2026-11-12"
+check(_mm319["version"] == "district-permit-register-5" and _mm319["received"] == "2026-11-12"
       and _mm319["request_ref"] == "registers n=39" and _mm319["source_file"] == "Permits.xlsx"
       and _mm319["unit_as_received"] == "af" and _mm319["unit_from"] == "--unit"
       and _mm319["columns_read"] == {"use": "Permitted Uses", "volume": "Amount By Acres", "status": "Status",
@@ -42930,6 +42932,144 @@ check(any("E) Limit on Water Use Fees" in _p["quote"] and _p["quote"].index("E) 
       "them; the store's counts by basis follow, and it names the district read again")
 check(_ofs370.export_clause("Kinney County GCD") == "" and _ofs370.rules_export("Kinney County GCD") is None,
       "  and the oilfield supply line no longer says its rules cap a fee on water transported out of the district")
+release_stores()
+# ---------------------------------------------------------------- the importer's fifth version, and Brewster's and Medina's registers (2026-11-14)
+print("\nimport_district_permit_register: a holder column spelled 'Permitee', what follows a list's total; Brewster County "
+      "GCD's and Medina County GCD's registers and replies")
+import csv as _csv380                                                        # noqa: E402
+import importlib as _il380                                                   # noqa: E402
+
+_ip380 = _il380.import_module("import_district_permit_register")
+_h380 = ["Permit Number", "Permitee", "Permitted Amount (in acre-feet)", "Aquifer", "Use"]
+
+
+def _reg380(rows, sheet):
+    return _ip380.build("Fixture GCD", _h380, [dict(zip(_h380, r)) for r in rows], "2026-11-14", "PIR-X", "r.xlsx", "0" * 64,
+                        sheet=sheet)
+
+
+def _sums380(d):
+    """Every group of a store that states a sum, wherever it sits."""
+    out = []
+    if isinstance(d, dict):
+        if d.get("permitted_af_per_year") is not None and "permits" in d:
+            out.append(d)
+        for v in d.values():
+            out += _sums380(v)
+    return out
+
+
+# five permits, the sheet's own total over them, then its working: a heading row, and a figure in gallons beside the
+# same in acre-feet, a formula over that one cell
+_p380 = [["P-1", "A RANCH", 100.0, "Igneous", "Irrigation"], ["P-2", "B RANCH", 200.0, "Igneous", "Irrigation"],
+         ["P-3", "C TOWN", 300.0, "Igneous", "Municipal"], ["P-4", "D TOWN", 400.0, "Igneous", "Municipal"],
+         ["P-5", "E TOWN", 500.0, "Igneous", "Municipal"]]
+_w380 = [["Total", "All permits", 1500.0, None, None], [None, "Gallons", "Acre Feet", None, None], [None, 651702, 2.0, None, None]]
+_sh380 = {"row_numbers": [5, 6, 7, 8, 9, 10, 12, 13], "formulas": {10: "=SUM(C5:C9)", 13: "=B13/325851"}, "volume_letter": "C"}
+_s380 = _reg380(_p380 + _w380, _sh380)
+check(_s380["meta"]["columns_dropped_by_name"] == ["Permit Number", "Permitee"] and _ip380._is_dropped("Permitee")
+      and _ip380._is_dropped("PERMITTEE") and not _ip380._is_dropped("Permitted Amount (in acre-feet)")
+      and not any(w in json.dumps(_s380) for w in ("RANCH", "TOWN")),
+      "a holder column headed 'Permitee' is dropped by name, as 'Permittee' is, and a permitted-amount column is not")
+check(_s380["totals"]["permits"] == 5 and _s380["totals"]["rows"] == 5 and _s380["totals"]["permitted_af_per_year"] == 1500.0
+      and _s380["meta"]["rows_below_the_sheet_total"] == 2 and _s380["meta"]["rows_without_a_readable_volume"] == 0
+      and _s380["sheet_total"]["adds"] == "5 of 5 permits with a volume" and _s380["sheet_total"]["permitted_af_per_year"] == 1500.0
+      and _s380["meta"]["version"] == "district-permit-register-5",
+      "  a total whose formula adds the rows above it closes the list: the two rows of working below it, which carry no "
+      "label, are counted apart and are not permits, and the five permits state their sum")
+_s6380 = _reg380(_p380 + _w380 + [["P-6", "F RANCH", 600.0, "Igneous", "Irrigation"]],
+                 dict(_sh380, row_numbers=_sh380["row_numbers"] + [14]))
+check(_s6380["totals"]["permits"] == 6 and _s6380["meta"]["rows_below_the_sheet_total"] == 2
+      and _s6380["sheet_total"]["adds"] == "5 of 6 permits with a volume" and _s6380["totals"]["permitted_af_per_year"] is None
+      and "only_total_carried" in _s6380["sheet_total"],
+      "  a permit written below the total with its use and aquifer is still a permit, and the total that leaves it out is "
+      "carried alone, its difference from ours being that permit's")
+_t380 = _reg380([["Total", "All permits", 1500.0, None, None]] + _p380,
+                {"row_numbers": [4, 5, 6, 7, 8, 9], "formulas": {4: "=SUM(C5:C9)"}, "volume_letter": "C"})
+check(_t380["totals"]["permits"] == 5 and _t380["meta"]["rows_below_the_sheet_total"] == 0
+      and _t380["totals"]["permitted_af_per_year"] == 1500.0,
+      "  a total at the head of a sheet, over the rows below it, closes nothing")
+
+# the two stores as imported (the workbooks stay in the git-ignored replies folder)
+_d380 = os.path.join(_REPO, "data", "water", "district_permit_registers")
+with open(os.path.join(_d380, "brewster_county_groundwater_conservation_district.json"), encoding="utf-8") as _fh380:
+    _bw380 = json.load(_fh380)
+with open(os.path.join(_d380, "medina_county_groundwater_conservation_district.json"), encoding="utf-8") as _fh380:
+    _md380 = json.load(_fh380)
+_bm380, _mm380 = _bw380["meta"], _md380["meta"]
+check(_bm380["version"] == "district-permit-register-5" and _bm380["received"] == "2026-11-14"
+      and _bm380["request_ref"] == "frac24 n=12"
+      and _bm380["source_file"] == "Permits and Groundwater Production in Brewster County 26.xlsx"
+      and _bm380["columns_dropped_by_name"] == ["Permit Number", "Permitee"]
+      and _bm380["columns_read"] == {"volume": "Permitted Amount (in acre-feet)", "use": "Use", "aquifer": "Aquifer"}
+      and _bm380["header_row"] == 3 and _bm380["rows_below_the_sheet_total"] == 10 and _bm380["unit_from"] == "the volume column's header"
+      and _bm380["county_for_the_whole_list"]["county"] == "Brewster",
+      "Brewster County GCD's workbook: its permit sheet read from the header in its third row, its holder column dropped by "
+      "name as the District spells it, Brewster County for the whole list, and the ten rows of working below its total "
+      "left out")
+check(_bw380["totals"]["permits"] == 14 and _bw380["totals"]["permitted_af_per_year"] == 1754.148
+      and _bw380["sheet_total"]["adds"] == "14 of 14 permits with a volume" and _bw380["sheet_total"]["permitted_af_per_year"] == 1754.148
+      and _bw380["by_use"]["municipal"] == {"rows": 10, "permits": 9, "permitted_af_per_year": 1076.768}
+      and _bw380["by_aquifer"]["Igneous"] == {"rows": 9, "permits": 8, "permitted_af_per_year": 657.98}
+      and _bw380["sums_not_stated_apart"] == {"by_use": {"groups": 2, "permits": 5, "permitted_af_per_year": 677.38},
+                                              "by_aquifer": {"groups": 2, "permits": 6, "permitted_af_per_year": 1096.168}}
+      and _bm380["sums_withheld_across_splits"] == 0 and all(g["permits"] >= 3 for g in _sums380(_bw380)),
+      "  14 permits allow 1,754 acre-feet a year, as the sheet's own total says: the 9 municipal 1,077 and the 8 in the "
+      "Igneous 658, the rest held back together, and every sum over three permits or more")
+check(_mm380["version"] == "district-permit-register-5" and _mm380["received"] == "2026-11-13"
+      and _mm380["request_ref"] == "registers n=42" and _mm380["unit_from"] == "--unit"
+      and _mm380["source_file"] == "Open Records Request 20261104 - Part 1 Permit Register.xlsx"
+      and _md380["totals"]["permits"] == 151 and _md380["totals"]["permitted_af_per_year"] == 66063.92
+      and _md380["by_use"] == {"industrial": {"rows": 10, "permits": 10, "permitted_af_per_year": 10763.0},
+                               "irrigation": {"rows": 133, "permits": 133, "permitted_af_per_year": 51466.92},
+                               "municipal": {"rows": 8, "permits": 8, "permitted_af_per_year": 3834.0}}
+      and _md380["by_aquifer"] == {"Carrizo-Wilcox": {"rows": 22, "permits": 22, "permitted_af_per_year": 14523.06},
+                                   "Leona Gravel": {"rows": 112, "permits": 112, "permitted_af_per_year": 36334.86},
+                                   "Trinity": {"rows": 17, "permits": 17, "permitted_af_per_year": 15206.0}}
+      and _md380["by_county"] == {"Medina": {"rows": 151, "permits": 151, "permitted_af_per_year": 66063.92}}
+      and _md380["sums_not_stated_apart"] == {} and all(g["permits"] >= 3 for g in _sums380(_md380)),
+      "Medina County GCD's register: 151 permits allow 66,064 acre-feet a year, 51,467 of it irrigation, in the Leona Gravel "
+      "36,335, the Trinity 15,206 and the Carrizo-Wilcox 14,523")
+
+# the replies, in their logs, the attachments table and the queue; Brewster's answer on frac-supply wells, in its clause
+_rq380 = os.path.join(_REPO, "records_requests", "water")
+with open(os.path.join(_rq380, "frac24_reply_log.csv"), encoding="utf-8", newline="") as _fh380:
+    _bl380 = next(r for r in _csv380.DictReader(_fh380) if r["n"] == "12")
+with open(os.path.join(_rq380, "registers_reply_log.csv"), encoding="utf-8", newline="") as _fh380:
+    _ml380 = next(r for r in _csv380.DictReader(_fh380) if r["n"] == "42")
+with open(os.path.join(_rq380, "reply_attachments.csv"), encoding="utf-8", newline="") as _fh380:
+    _at380 = [a for a in _csv380.DictReader(_fh380) if (a["log"], a["n"]) in (("frac24", "12"), ("registers", "42"))]
+check(_bl380["reply_received"] == "2026-11-14" and _bl380["reply_kind"] == "acknowledged; records" and not _bl380["fee_quoted"]
+      and _ml380["reply_received"] == "2026-11-13" and _ml380["reply_kind"] == "records" and not _ml380["fee_quoted"]
+      and "reply 2026-11-14 (records): " in _bl380["notes"] and "reply 2026-11-13 (records): " in _ml380["notes"]
+      and "@" not in _bl380["notes"].split("reply 2026-11-14 (records): ")[-1]
+      and "@" not in _ml380["notes"].split("reply 2026-11-13 (records): ")[-1],
+      "  Brewster County GCD's reply is logged as records after its acknowledgement, and Medina County GCD's as records, "
+      "neither with a charge; neither note added today holds an address")
+check(sorted((a["attachment"], a["saved_under"], a["sha256"][:12]) for a in _at380) == [
+          ("Open Records Request 20261104 - Part 1 Permit Register.xlsx", "replies/registers_42/1a1d690e501b2c22", "9178a074500d"),
+          ("Open Records Request 20261104.pdf", "replies/registers_42/1a1d690e501b2c22", "7433e955558d"),
+          ("Permits and Groundwater Production in Brewster County 26.xlsx", "replies/frac24_12/1a1daa4c37d0d053", "2042a3b0960d")]
+      and _bm380["source_sha256"].startswith("2042a3b0960d") and _mm380["source_sha256"].startswith("9178a074500d"),
+      "  their three files are in the attachments table, each under its message's folder, and each store names the "
+      "hash of the workbook it was read from")
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh380:
+    _qq380 = {r["district"]: r for r in json.load(_fh380)["requests"]}
+_qb380 = _qq380["Brewster County Groundwater Conservation District"]
+_qm380 = _qq380["Medina County Groundwater Conservation District"]
+check(_qb380["reply_received"] == "2026-11-14" and _qb380["response"] == "acknowledged; records"
+      and _qm380["reply_received"] == "2026-11-13" and _qm380["response"] == "records",
+      "  and the request queue carries both replies from the logs")
+import districtoilfield as _dof380                                         # noqa: E402
+_bc380 = _dof380.clause("Brewster County GCD")
+check(len(_dof380.responses(_dof380.blocks()["Brewster County Groundwater Conservation District"])) == 1
+      and ("asked for its records on such wells, the District's office answered on 2026-11-14: “there is currently no oil "
+           "and gas drilling or production in Brewster County, so we have no records responsive to this request”") in _bc380
+      and "silent on water for hydraulic fracturing" in _bc380 and _bc380.index("silent on") < _bc380.index("answered on 2026-11-14")
+      and _bc380.endswith("the board decides each application"),
+      "Brewster County GCD's office answered that there is no oil and gas drilling or production in the county: the clause "
+      "quotes it, dated, after the rules, which stay SILENT on frac water")
+del _s380, _s6380, _t380, _bw380, _md380, _bl380, _ml380, _at380, _qq380, _qb380, _qm380, _bc380
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

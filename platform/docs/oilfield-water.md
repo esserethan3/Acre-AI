@@ -2637,6 +2637,33 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     TCEQ located is not said.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 14 are answered and one
     acknowledged, as before, and of the 36 register letters 13 are answered and four acknowledged.
+- *The check-in of 2026-11-14:* two offices wrote after the check-in of 11-13, both with records, and nothing bounced.
+  Nothing was sent and nothing is drafted: neither reply states a charge or asks anything back.
+  - *How the mail was read:* the 78 ids of 11-13's list, each by its Gmail id, then 19 searches by sender and by
+    domain from 11-13, four senders at a time, TCEQ's and the delivery notices among them. Brewster County GCD's
+    thread held a message newer than the check-in of 11-13, and Medina County GCD's one sent after that check-in read
+    the mail. That message refers to an earlier one sent "from the Gmail account the district uses for fallback", and
+    a search by the District's name found it in a thread of its own, sent at 04:39 UTC on 11-13: before the check-in
+    of 11-13 read the mail, which searched the District's own domain and its other address, not that account. TCEQ's
+    thread holds nothing new since its estimate of 11-13.
+  - *Brewster County GCD* (`frac24` n=12, `records`): at 15:19 UTC on 11-14, in the request's own thread, the
+    District's office sent "the information responsive to your request numbers 1 and 2", a workbook of its permits and
+    groundwater production, and wrote: "because we share aquifers with neighboring counties and Groundwater
+    Conservation Districts (GCDs), total figures specific to our local area do not exist". On item 3, "there is
+    currently no oil and gas drilling or production in Brewster County, so we have no records responsive to this
+    request", which the District's oilfield block now quotes, dated, under `responses:`. Its rules stay SILENT on frac
+    water. No charge is stated. The workbook is saved under `replies/frac24_12/`, and its permit sheet is imported
+    under the importer's fifth version ("Brewster County GCD's and Medina County GCD's registers, and what follows a
+    list's total", at the end).
+  - *Medina County GCD* (`registers` n=42, `records`): the District's office sent its permit register and its usage
+    data, writing "2024 is the most recent record that is not in draft form, and the data is provided for that year
+    and the preceding four years in the usage data" and "If the data provided suffices for your request, no additional
+    charge will be incurred". It sent them twice on 11-13, the same two files byte for byte: at 04:39 UTC from the
+    Gmail account it uses while its own mail is down, and at 19:22 UTC from its own address, in the request's thread.
+    Both files are saved under `replies/registers_42/` from the second, the register is imported, and the usage data
+    is described with it at the end. The records answer the request, so nothing is asked back.
+  - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 15 are answered and
+    none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -10492,3 +10519,64 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
   suite, which imports five of the eight and reads the GAM properties of a long and a wide file; the map build suite,
   the eighth; and an import of `large_tracts` and `vet_leads`, which no suite imports. The GAM reader's output on a
   long LPF file, a long BCF file and a wide file is the same as before the change.
+
+## Brewster County GCD's and Medina County GCD's registers, and what follows a list's total (2026-11-14)
+
+The check-in of 2026-11-14 brought two permit lists (step 55's record). Read through the register importer's fourth
+version, Brewster County GCD's came out wrong in two ways, and the store it gave was not kept.
+
+- **The importer's fifth version** (`district-permit-register-5`).
+  - Brewster County GCD's holder column is headed "Permitee". The drop list took the word with two t's only, so the
+    column was ignored rather than dropped by name: no value of it reached a store, but the store did not list it
+    among the columns dropped. It is dropped by name now, spelled either way.
+  - Below its own total, a formula that adds the permit rows above it, the sheet keeps its working: a figure in
+    gallons and, beside it, the same in acre-feet. The fourth version read that acre-feet cell as a fifteenth permit
+    with no use or aquifer, so it found the sheet's total leaving one permit out and stated no sum of its own. A total
+    whose formula adds the rows above it now closes the list: a row below it that carries no label is counted
+    (`rows_below_the_sheet_total`) and read no further, and one that carries a use, county, aquifer, status, end date
+    or kind is still a permit.
+  - The six registers held were imported again under it and are as they were but for the version and the new count,
+    which is none in each. Lost Pines GCD's producer sheets have a reader of their own and do not move.
+- **Brewster County GCD** (`frac24` n=12, received 2026-11-14). The workbook, "Permits and Groundwater Production in
+  Brewster County 26", has four sheets. "Production and Fees", under the title "Groundwater Production in Brewster
+  County", lists the permits a row each: the permit number and permittee (dropped), the permitted amount in acre-feet,
+  the aquifer, the surface acreage, the current production fee per acre-foot, the use and the permit term, then each
+  year's production in acre-feet and payment from 2011, in columns to 2029. "Yearly Production" holds production by
+  permit from 2006 to 2025, "Production list" a permit's year a row, and "production by aquifer" the District's own
+  sums by aquifer and year.
+  - The register is read from "Production and Fees", its header in the sheet's third row: 14 permits with a volume
+    allow 1,754 acre-feet a year, the sum the sheet's own total gives, adding all 14. Brewster County is taken for the
+    whole list (`--county-for-all`) on the sheet's own title.
+  - By use, the 9 municipal permits ("Municipal" and "Commercial/Municipal", as the District writes them) allow 1,077
+    acre-feet a year, and the 3 industrial and 2 irrigation permits are held back together, 677 between the 5. By
+    aquifer, the 8 in the Igneous allow 658, and the 5 whose aquifer is written "Unconfirmed Minor" or "Non- Specified
+    Aquifer", which do not read as aquifer names, are held back with the one in the Marathon, 1,096 between the 6. The
+    median permit is 50 to 100 acre-feet a year, and 6 allow 100 to 500. 13 of the 14 are written as perpetual.
+  - Of the 19 rows read, 4 carry no volume (the sheet's second header row, a permit with no amount and two rows that
+    total the production columns) and one a zero.
+  - Its production by permit has no route yet, like the other districts' production by well, and the fee column, each
+    permit's, is not read: a plan round decides both. Its answer on item 3 is quoted, dated, in the District's
+    oilfield block.
+- **Medina County GCD** (`registers` n=42, received 2026-11-13). Two files, sent twice that day (step 55's record).
+  - "Open Records Request 20261104 - Part 1 Permit Register.xlsx" holds a permit a row, 151 rows, with its use class,
+    county, aquifer, permitted annual volume, unit, permit status and term, after a first column that numbers the rows
+    1 to 151. The volume column's header states no unit and the Unit column says "Acre-feet per year" on every row, so
+    it is read in acre-feet a year (`--unit af`). Every row is in Medina County, every status reads "Active - End of
+    2024", which does not read as a status class, and every term "Ongoing".
+  - 151 permits allow 66,064 acre-feet a year. By use, the 133 irrigation permits allow 51,467, the 10 industrial
+    10,763 and the 8 municipal 3,834. By aquifer, the 112 in the Leona Gravel allow 36,335, the 17 in the Trinity
+    15,206 and the 22 in the Carrizo-Wilcox 14,523. The median permit is 100 to 500 acre-feet a year, and 13 allow
+    1,000 to 5,000. No permit names the Edwards.
+  - "Open Records Request 20261104.pdf" is a five-page scan from the District's copier, with a text layer: a page a
+    year from 2024 back to 2020, each with a line for each of the three aquifers and the year's total pumped. It is
+    the first production record to come summed by aquifer, at the District's own level, rather than by well. Like the
+    others it has no route yet, and its figures are not read here. The office wrote that the District "generally
+    provides such data upon request" and is "working on making the data available for pull online".
+- **Checked.** The two new stores were audited from their lists as the held ones were: no sum either states gives a
+  permit's volume back with the others. The ETL suite holds the importer on made-up lists: a holder column spelled
+  "Permitee" dropped by name; a total whose formula adds the five permits above it, with two rows of working below it
+  left out and a sixth permit written below it with its labels still read; and a total at the top of a sheet, which
+  closes nothing. It holds the two stores to their counts and sums, the two replies in their logs, the attachments
+  table and the queue, and Brewster's answer quoted in its clause. #274's, #303's and #319's checks are restated for
+  the fifth version and the nine stores.
+- **Not changed.** No row reads a register store yet, and no golden row moves.

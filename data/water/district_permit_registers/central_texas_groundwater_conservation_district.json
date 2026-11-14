@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-4",
+  "version": "district-permit-register-5",
   "district": "Central Texas Groundwater Conservation District",
   "received": "2026-11-10",
   "retrieved": "2026-11-10",
@@ -8,7 +8,7 @@
   "source_file": "permits_11_10_2026.csv",
   "source_sha256": "945b8ddc3299efb77a78055a82e29a5aa2061747d9c7383bcb0472d9fa5958ed",
   "source_url": null,
-  "imported": "2026-11-13",
+  "imported": "2026-11-14",
   "unit_as_received": "af",
   "unit_from": "the volume column's header",
   "columns_read": {
@@ -42,6 +42,7 @@
   "rows_with_a_zero_volume": 67,
   "rows_left_out_as_empty": 0,
   "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
   "min_permits_for_a_sum": 3,
   "labels_not_spelled": {
    "status": {

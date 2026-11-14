@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-4",
+  "version": "district-permit-register-5",
   "district": "Menard County Underground Water District",
   "received": "2026-11-11",
   "retrieved": "2026-11-11",
@@ -8,7 +8,7 @@
   "source_file": "search_results_11_5_2026.csv",
   "source_sha256": "42af5ad3783a9d97606f79135057d9256cd13dbf4afccd29ebb967bf9d0c69dd",
   "source_url": null,
-  "imported": "2026-11-13",
+  "imported": "2026-11-14",
   "unit_as_received": "af",
   "unit_from": "the volume column's header",
   "columns_read": {
@@ -44,6 +44,7 @@
   "rows_with_a_zero_volume": 0,
   "rows_left_out_as_empty": 0,
   "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
   "min_permits_for_a_sum": 3,
   "labels_not_spelled": {},
   "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",

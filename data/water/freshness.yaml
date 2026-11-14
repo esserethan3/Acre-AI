@@ -1838,6 +1838,34 @@ stores:
       word. The 115 written to end in 3003 to 3025 have no end in view. No sum over
       fewer than three permits, and none that with the others gives a permit back.
       The workbook stays in the git-ignored replies folder. No row reads the store yet.
+  water/district_permit_registers/brewster_county_groundwater_conservation_district.json:
+    source: "Brewster County GCD's workbook of its permits and groundwater production (its Production and Fees sheet),
+      sent in answer to the records request of 2026-10-31 (frac24_reply_log.csv n=12)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-14; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Brewster County Groundwater Conservation District\" --received 2026-11-14 --request-ref \"frac24 n=12\" --sheet \"Production and Fees\" --county-for-all Brewster --file \"records_requests/water/replies/frac24_12/1a1daa4c37d0d053/Permits and Groundwater Production in Brewster County 26.xlsx\""
+    note: >-
+      Its 14 permits with a volume as counts, sums and size bins by use and aquifer,
+      read in acre-feet a year from the header in the sheet's third row, its holder
+      column dropped by name; Brewster County for the whole list, on the sheet's own
+      title. The sheet's own total adds all 14, and the ten rows of working below it
+      are not read. No sum over fewer than three permits, and none that with the
+      others gives a permit back. The workbook stays in the git-ignored replies
+      folder. No row reads the store yet.
+  water/district_permit_registers/medina_county_groundwater_conservation_district.json:
+    source: "Medina County GCD's permit register (Open Records Request 20261104 - Part 1 Permit Register.xlsx), sent in answer to the
+      register letter of 2026-11-04 (registers_reply_log.csv n=42)"
+    source_cadence: on request
+    basis: "a district's answer to a records request, received 2026-11-13; a later list comes only by asking again"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_district_permit_register.py --district \"Medina County Groundwater Conservation District\" --received 2026-11-13 --request-ref \"registers n=42\" --unit af --file \"records_requests/water/replies/registers_42/1a1d690e501b2c22/Open Records Request 20261104 - Part 1 Permit Register.xlsx\""
+    note: >-
+      Its 151 permits as counts, sums and size bins by use, county, aquifer, status
+      and term, read in acre-feet a year: the volume column's header states no unit,
+      and the list's Unit column says acre-feet per year on every row. No sum over
+      fewer than three permits, and none that with the others gives a permit back.
+      The workbook stays in the git-ignored replies folder. No row reads the store yet.
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

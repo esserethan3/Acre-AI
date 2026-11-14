@@ -173,7 +173,7 @@ def summarise(byregion: dict) -> tuple[dict, dict]:
     ratio is taken. Taking a ratio per row would describe one source's season,
     not the system's.
     """
-    per = collections.defaultdict(lambda: collections.defaultdict(
+    per: collections.defaultdict = collections.defaultdict(lambda: collections.defaultdict(
         lambda: {"months": [0] * 12, "total": 0, "rows": 0, "sources": set(),
                  "purchase": set(), "sellers": set(), "county": None,
                  "population": None, "wells": 0}))

@@ -226,7 +226,7 @@ def counties(force: bool = False) -> dict:
 def summarise(facilities, areas, treatments=()) -> dict:
     """One record per system: what it operates, what it draws, who it buys from,
     and what it treats for."""
-    by = collections.defaultdict(lambda: {
+    by: collections.defaultdict = collections.defaultdict(lambda: {
         "active": collections.Counter(), "inactive": collections.Counter(),
         "source_water": collections.Counter(), "source_availability": collections.Counter(),
         "sellers": set(), "treats_a_source": False})
@@ -334,7 +334,7 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
                   if str(v.get("activity") or "").strip().upper() == "A"}
     if not active_sys:
         raise SourceNotAsDeclared("no active system in the inventory — the activity field moved")
-    by_county = collections.defaultdict(lambda: {
+    by_county: collections.defaultdict = collections.defaultdict(lambda: {
         "systems": 0, "systems_producing_their_own_water": 0, "systems_that_only_buy": 0,
         "wells_active": 0, "intakes_active": 0, "treatment_plants_active": 0,
         "systems_with_a_treatment_record": 0, "systems_treating_a_raw_water_constituent": 0,

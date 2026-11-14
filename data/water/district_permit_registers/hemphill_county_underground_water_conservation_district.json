@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "district-permit-register-4",
+  "version": "district-permit-register-5",
   "district": "Hemphill County Underground Water Conservation District",
   "received": "2026-11-12",
   "retrieved": "2026-11-12",
@@ -8,7 +8,7 @@
   "source_file": "Permits.xlsx",
   "source_sha256": "b8793fcb9530deaa16a9952318dc4059db0e3d5a6c7a0272bd3cbe59d3aba393",
   "source_url": null,
-  "imported": "2026-11-13",
+  "imported": "2026-11-14",
   "unit_as_received": "af",
   "unit_from": "--unit",
   "columns_read": {
@@ -39,6 +39,7 @@
   "rows_with_a_zero_volume": 134,
   "rows_left_out_as_empty": 0,
   "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
   "min_permits_for_a_sum": 3,
   "labels_not_spelled": {
    "use": {

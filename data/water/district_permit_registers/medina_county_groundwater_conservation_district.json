@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "version": "district-permit-register-5",
+  "district": "Medina County Groundwater Conservation District",
+  "received": "2026-11-13",
+  "retrieved": "2026-11-13",
+  "request_ref": "registers n=42",
+  "source_file": "Open Records Request 20261104 - Part 1 Permit Register.xlsx",
+  "source_sha256": "9178a074500ddaa4a7e5d5f3fa64c70e64174e67acded44b9e23d83c9598182c",
+  "source_url": null,
+  "imported": "2026-11-14",
+  "unit_as_received": "af",
+  "unit_from": "--unit",
+  "columns_read": {
+   "volume": "Permitted Annual Volume",
+   "use": "Use Class",
+   "county": "County",
+   "aquifer": "Aquifer",
+   "status": "Permit Status",
+   "term_end": "Term / Expiration Date"
+  },
+  "columns_dropped_by_name": [],
+  "columns_ignored": [
+   "No.",
+   "Unit"
+  ],
+  "header_row": 1,
+  "rows_above_the_header": 0,
+  "rows": 151,
+  "permits_counted": 151,
+  "rows_without_a_readable_volume": 0,
+  "rows_with_a_zero_volume": 0,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {
+   "status": {
+    "labels": 1,
+    "rows": 151
+   }
+  },
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "sums_withheld_across_splits": 0
+ },
+ "totals": {
+  "rows": 151,
+  "permits": 151,
+  "permitted_af_per_year": 66063.92,
+  "mean_permit_af": 437.509,
+  "median_permit_bin_af": "100-500",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": {
+  "industrial": {
+   "rows": 10,
+   "permits": 10,
+   "permitted_af_per_year": 10763.0
+  },
+  "irrigation": {
+   "rows": 133,
+   "permits": 133,
+   "permitted_af_per_year": 51466.92
+  },
+  "municipal": {
+   "rows": 8,
+   "permits": 8,
+   "permitted_af_per_year": 3834.0
+  }
+ },
+ "uses_as_spelled_by_the_district": {
+  "Industrial": "industrial",
+  "Irrigation": "irrigation",
+  "Municipal": "municipal"
+ },
+ "by_county": {
+  "Medina": {
+   "rows": 151,
+   "permits": 151,
+   "permitted_af_per_year": 66063.92
+  }
+ },
+ "by_aquifer": {
+  "Carrizo-Wilcox": {
+   "rows": 22,
+   "permits": 22,
+   "permitted_af_per_year": 14523.06
+  },
+  "Leona Gravel": {
+   "rows": 112,
+   "permits": 112,
+   "permitted_af_per_year": 36334.86
+  },
+  "Trinity": {
+   "rows": 17,
+   "permits": 17,
+   "permitted_af_per_year": 15206.0
+  }
+ },
+ "by_status": {
+  "(not spelled here)": {
+   "rows": 151,
+   "permits": 151,
+   "permitted_af_per_year": 66063.92
+  }
+ },
+ "by_kind": null,
+ "by_year_the_permit_ends": {
+  "unstated": {
+   "rows": 151,
+   "permits": 151,
+   "permitted_af_per_year": 66063.92
+  }
+ },
+ "sums_not_stated_apart": {},
+ "size_distribution_af": {
+  "0-10": 1,
+  "10-50": 17,
+  "50-100": 9,
+  "100-500": 86,
+  "500-1000": 25,
+  "1000-5000": 13,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

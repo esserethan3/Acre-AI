@@ -55,7 +55,7 @@ LAT, LON = 30.70, -98.25
 
 
 def burnet(**kw) -> Parcel:
-    base = dict(county="Burnet", gross_acres=2000.0, land_value=4_000_000.0, avg_slope_pct=5.0, slope_over15_share=0.02,
+    base: dict = dict(county="Burnet", gross_acres=2000.0, land_value=4_000_000.0, avg_slope_pct=5.0, slope_over15_share=0.02,
                 sfha_fraction=0.0, flood_measured=True, water_strategy="individual_well",
                 ownership=Ownership(owner_name="EXAMPLE RANCH LLC", owner_is_entity=True, owner_occupied=False, tenure_years=30.0),
                 location=LocationInputs(lat=LAT, lon=LON))
@@ -238,7 +238,7 @@ check(LL.job_centers_for("Burnet") is LL.JOB_CENTERS and LL.job_centers_for("Tra
 den = LL.job_centers_for("Denton")
 check(any(n.startswith("Dallas") for n in den) and any(n.startswith("Fort Worth") for n in den) and set(LL.JOB_CENTERS) <= set(den),
       "a county outside the 13 adds the places within 100 miles of its own centre (Denton sees Dallas and Fort Worth)")
-v_den = LL.score_location_full({"name": "Denton"}, LocationInputs(lat=33.2, lon=-97.3))[0]
+v_den = LL.score_location_full({"name": "Denton"}, LocationInputs(lat=33.2, lon=-97.3))[0] or 0.0
 check(v_den > 50, f"a Denton tract 30 miles from Dallas is no longer scored as remote (location {v_den:.0f})")
 from landspec import PUBLIC_OWNER                                   # noqa: E402
 pub = ["U S A", "U S ARMY CORP OF ENGINEERS", "U S GOVERNMENT", "TRAVIS COUNTY", "TRAVIS COUNTY TRUSTEE", "PORT OF HOUSTON AUTHORITY",

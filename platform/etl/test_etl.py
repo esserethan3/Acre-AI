@@ -30064,9 +30064,12 @@ check("McMullen Groundwater Conservation District's rules charge $0.025 per thou
       "the export charge: a rate the rules adopt on transported water is named as the rules' and as not a bill")
 check("published fee schedule (effective" in _ofx("Panola County GCD") and "$0.20 per 1000 gallons on water taken out of the district" in _ofx("Panola County GCD"),
       "  a published schedule's export rate comes first, with its effective date")
-check(_ofx("Kinney County GCD").startswith("Kinney County Groundwater Conservation District's rules cap a fee at") and "a rule, not a bill" not in _ofx("Kinney County GCD")
+# 2026-11-14: Mid-East Texas GCD's cap where Kinney County's stood: Kinney's ceiling is on its water use fee, read by hand
+# from Rule 7.01(E), and its export clause is silent.
+check(_ofx("Mid-East Texas GCD").startswith("Mid-East Texas Groundwater Conservation District's rules cap a fee at") and "a rule, not a bill" not in _ofx("Mid-East Texas GCD")
+      and _ofx("Kinney County GCD") == ""
       and "read as neither a rate nor a cap" in _ofx("Live Oak UWCD") and "$" not in _ofx("Live Oak UWCD"),
-      "  a cap is a cap, and an unclassified figure is not printed at all")
+      "  a cap is a cap, a cap on a use fee is no export charge, and an unclassified figure is not printed at all")
 check("MAY assess it" in _ofx("Lipan-Kickapoo WCD") and "rules print $0.17" in _ofx("Lipan-Kickapoo WCD"),
       "  a discretionary rate is printed with the rules' own MAY, never as charged")
 check(_ofx("Permian Basin UWCD") == "" and _ofx("NONE") == "" and _ofx(None) == "",
@@ -42905,6 +42908,28 @@ finally:
 check(_bad369 and _again369 and _left369,
       "  a figure not in the words it was read from publishes nothing, a reading applied twice gives the same record, and "
       "a document whose bytes changed is not matched")
+release_stores()
+# ---------------------------------------------------------------- Kinney County GCD's ceiling is on its water use fee (2026-11-14)
+print("\ndistrict fees: Kinney County GCD's rules cap its water use fee, not an export fee, read by hand from Rule 7.01")
+import build_district_fees as _bdf370                                         # noqa: E402
+import oilfieldsupply as _ofs370                                              # noqa: E402
+_df370 = json.load(open(os.path.join(_REPO, "data", "water", "district_fees.json"), encoding="utf-8"))
+_k370 = _df370["districts"]["Kinney County Groundwater Conservation District"]
+_h370 = _bdf370.HAND_READ["Kinney County Groundwater Conservation District"]
+check(_h370["charged_on"] == "PRODUCTION_OR_WITHDRAWAL" and "'Limit on Water Use Fees'" in _h370["note"]
+      and (_k370["finding"], _k370["charged_on"], _k370["charged_on_from_language"], _k370["charged_on_read_by_hand"]) ==
+      ("CEILING_ONLY", "PRODUCTION_OR_WITHDRAWAL", "EXPORT_OR_TRANSPORT", True)
+      and _k370["hand_read"] == _h370["note"] and _df370["meta"]["hand_read_findings"]["Kinney County Groundwater Conservation District"] == _h370,
+      "the builder's hand reading and the store agree: a ceiling on the water use fee, charged on production a permit "
+      "authorizes, where the language's export words were the next rule's")
+check(any("E) Limit on Water Use Fees" in _p["quote"] and _p["quote"].index("E) Limit on Water Use Fees") < _p["quote"].index("$1.00")
+          < _p["quote"].index("F) Export Fees") for _p in _k370["passages"])
+      and sum(_df370["meta"]["by_charged_on"].values()) == len(_df370["districts"])
+      and "Kinney County Groundwater Conservation District" in _df370["meta"]["read_again_since_the_build"],
+      "  the passage the store keeps shows why: the heading of 7.01(E) leads into the figures, and 7.01(F) begins after "
+      "them; the store's counts by basis follow, and it names the district read again")
+check(_ofs370.export_clause("Kinney County GCD") == "" and _ofs370.rules_export("Kinney County GCD") is None,
+      "  and the oilfield supply line no longer says its rules cap a fee on water transported out of the district")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

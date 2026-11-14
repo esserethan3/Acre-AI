@@ -10278,3 +10278,17 @@ read, and read by a person, every figure kept with its page and the words it was
 - **What moved in the store and the matrix.** 18 districts' schedules state a rate priced by volume, where 12 did,
   reaching 26 counties where 20 did, and no county is left whose schedule only OCR has read. The golden rows move in
   the schedule store's hash alone.
+
+## Kinney County GCD's ceiling is on its water use fee (2026-11-14)
+
+The oilfield supply line said Kinney County GCD's rules "cap a fee at $1.00 per acre-foot, $10.00 per acre foot on
+water transported out of the district". The rules fee store read the ceiling's basis from the words around it, and the
+words "F) Export Fees" follow the figures, so the language gave export, and the hand reading kept beside it said the
+same. It is not: Rule 7.01(E) of the rules adopted December 16, 2025 is headed "Limit on Water Use Fees" and caps the
+water use fee "Pursuant to the District Act", Rule 7.01(C) charges that fee on "the total annual production authorized
+in the permit whether pumped or not pumped", and 7.01(F), which begins after the figures, sends the export fee to
+Board resolution. The District's fee schedule, read by a person the same day, charges its use fees at $1.00 and $10.00
+an acre-foot a year and says its export fee is "To be negotiated". The hand reading in build_district_fees.py now sets
+the basis to production and says why, the store's Kinney record and its counts by basis follow for that district
+alone, and the oilfield supply line says nothing of an export charge for Kinney County. Mid-East Texas GCD's ceiling,
+whose passage carries both kinds of words, is the suite's example of a cap in its place.

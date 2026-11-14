@@ -3778,10 +3778,43 @@ districts:
     management_zones: "Rule 6.3: the Board by resolution may create management zones on hydrogeologic lines, within which it may assess availability and quality, establish more restrictive spacing, and 'authorize total production and make proportional adjustments to permitted withdrawals'. A reserved power; the entry records no zone as created"
     as_of: "2022-10-20"
     the_cover_and_the_page_footers_disagree: "the title page reads 'As Amended on October 20, 2022' and the procedural history on page ii lists amendments on 21 March 2012, 12 December 2012, 15 May 2014, 1 January 2017, 1 January 2019, 19 November 2020 and 20 October 2022. Every page footer in the body still reads 'As Amended on November 19, 2020' — the footers were not restamped in the 2022 amendment. The as_of follows the cover and the procedural history, which agree with each other, over the stale running footer"
-    how_this_document_was_read: "the district publishes its rules as a 66-page scan with no text layer, so it sat unread here until it was put through OCR (tesseract 5.3.4 at 300 dpi). Every figure encoded above — 17.36 gpm, 25,000 gallons per day, 50 feet, 100 feet, 889 feet, the 2.5 multiplier and the 15 percent buffer — was then checked against the rendered page image rather than trusted from the OCR text, because OCR confuses digits: the same pass read 'January 1, 2017' as 'January I, 2017'. The spacing table sits on PDF page 33, printed page 28"
+    how_this_document_was_read: "the district publishes its rules as a 65-page scan with no text layer, so it sat unread here until it was put through OCR (tesseract 5.3.4 at 300 dpi). Every figure encoded above — 17.36 gpm, 25,000 gallons per day, 50 feet, 100 feet, 889 feet, the 2.5 multiplier and the 15 percent buffer — was then checked against the rendered page image rather than trusted from the OCR text, because OCR confuses digits: the same pass read 'January 1, 2017' as 'January I, 2017'. The spacing table sits on PDF page 33, printed page 28"
     source_title: "Rules for Water Wells in Fannin and Grayson Counties, Texas, Red River Groundwater Conservation District, as amended October 20 2022"
     source_url: "https://img1.wsimg.com/blobby/go/fbee1d66-691f-4b43-b797-a5747b73f26d/Rules.pdf"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules for Water Wells in Fannin and Grayson Counties, Texas, Red River Groundwater Conservation District, as amended on October 20, 2022, a 65-page scan the District's site links, through local OCR
+      source_url: https://img1.wsimg.com/blobby/go/fbee1d66-691f-4b43-b797-a5747b73f26d/Rules.pdf
+      source_sha256: af708960d7fb527bd0a55cd9db65d0f11d7980224be3dd970cf9a8d6af2c923d
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.7(a)(4), (b); Rule 3.1(a)
+        quote: Wells used for certain limited oil and gas operations as specifically exempted from permitting only under Section 36.117(b) of the Texas Water Code.
+        note: exempt from the District's permits only as Water Code § 36.117(b) exempts it, the well registered with a Notice to Proceed before it is drilled (3.1(a)), and metered, reporting and paying production fees on the water it produces (3.7(b))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1(a), (b)
+        quote: all water wells must be registered with the District
+        note: a new exempt well with a Notice to Proceed before it is drilled and a new non-exempt well with a Production Permit (3.1(a)), only wells existing before April 1, 2012 that were exempt and monitoring or leachate wells excepted (3.1(b))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3.7(b); Rule 9.1
+        quote: shall meter, report and pay production fees based on groundwater produced from the well
+        note: a well exempt under Water Code § 36.117(b) for oil and gas operations is metered, reports and pays production fees on the water it produces (3.7(b)), and a non-exempt well reports quarterly with its meter log (9.1)
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 8.1; Rule 8.2; Rule 3.10(a)(16); Rule 9.3
+        quote: must report and submit timely payment of any applicable Groundwater Transport Fee to the District under Rule 9.3 for any water transported out of the District
+        note: no transport permit beyond the well's Production Permit, whose application describes the water available in the District and the receiving area, the effect on the aquifer and its users, and the regional and District plans (3.10(a)(16)), the water transported reported each quarter (8.2) and charged any Groundwater Transport Fee the District imposes under Water Code § 36.122(e), none on a water supplier's own certificated area or where the well and the place of use are contiguous land of one owner (9.3)
+      term_or_temporary_permit:
+        value: an Emergency Permit of no more than 60 days, where no suitable surface water or permitted groundwater is immediately available and the water is needed to prevent the loss of life or severe, imminent threats to public health or safety
+        rule: Rule 3.17
   "Red Sands Groundwater Conservation District":
     production_limit_afy_per_acre: 2
     basis: "Rule 7.1(5): 'Excluding wells operated pursuant to a valid Existing and Historic Use Permit, in no event may a well or well system be operated such that the total annual production exceeds two acre-feet of water per contiguous acre owned or operated, or for which a person can show ownership or possession of groundwater rights, per year. Specific production limitations will be set as a condition of the granted well operating permit.' Checked against the rendered image of printed page 20"

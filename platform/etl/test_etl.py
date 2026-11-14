@@ -41666,6 +41666,56 @@ check("; Real-Edwards C and R District's own rules on oilfield water (" in _qn34
       and _qn344.index("own rules on oilfield water") < _qn344.index("(TWDB Submitted Drillers' Reports"),
       "  at Rocksprings the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Red River GCD's rules on oilfield water (2026-11-14)
+print("\nRed River GCD's own rules on oilfield water, from its rules as amended October 20, 2022, a scan read by local OCR")
+import districtoilfield as _dof345                                            # noqa: E402
+import sitelines as _sl345                                                    # noqa: E402
+_b345 = _dof345.blocks().get("Red River Groundwater Conservation District") or {}
+_v345 = {q: str((_b345.get(q) or {}).get("value")) for q in _dof345.VALUES}
+check({k: v for k, v in _v345.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT"}
+      and _v345["term_or_temporary_permit"].startswith("an Emergency Permit of no more than 60 days")
+      and _b345["rig_supply_exempt"]["rule"] == "Rule 3.7(a)(4), (b); Rule 3.1(a)"
+      and _b345["export_permit_required"]["rule"] == "Rule 8.1; Rule 8.2; Rule 3.10(a)(16); Rule 9.3"
+      and _b345.get("source_sha256") == "af708960d7fb527bd0a55cd9db65d0f11d7980224be3dd970cf9a8d6af2c923d"
+      and _b345.get("source_url") == "https://img1.wsimg.com/blobby/go/fbee1d66-691f-4b43-b797-a5747b73f26d/Rules.pdf"
+      and str(_b345.get("read_on")) == "2026-11-14" and "as amended on October 20, 2022" in _b345.get("read_from", "")
+      and "through local OCR" in _b345.get("read_from", ""),
+      "  the oil and gas well exempt only on the statute's terms but metered and paying production fees, every well "
+      "registered, export inside the Production Permit, a 60-day Emergency Permit, and frac and production water silent, "
+      "read from the scan by its hash")
+_raw345 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "red-river-groundwater-conservation-district--738db59e.txt")
+_q345 = [a["quote"] for a in _b345.values() if isinstance(a, dict) and a.get("quote")]
+_t345 = " ".join(open(_raw345, encoding="utf-8").read().split()) if os.path.exists(_raw345) else None
+check(len(_q345) == 4 and (_t345 is None or all(" ".join(q.split()) in _t345 for q in _q345))
+      and (_t345 is None or ("frac" not in _t345.lower() and "As Amended on October 20, 2022" in _t345))
+      and all(";" not in str(a.get("note") or "") for a in _b345.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, found in the OCR text of all 65 pages, which never says frac "
+      f"({'checked' if _t345 else 'the text is not on this machine'}), and no note carries a semicolon")
+import yaml as _yml345                                                        # noqa: E402
+_e345 = ((_yml345.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Red River Groundwater Conservation District") or {}
+check("a 65-page scan with no text layer" in str(_e345.get("how_this_document_was_read", ""))
+      and "66-page" not in str(_e345.get("how_this_document_was_read", "")),
+      "  the entry counts the scan's 65 pages")
+_c345 = _dof345.clause("Red River GCD")
+check(_c345.startswith("Red River Groundwater Conservation District's own rules on oilfield water (Rules for Water Wells in "
+                       "Fannin and Grayson Counties, Texas, Red River Groundwater Conservation District, as amended on "
+                       "October 20, 2022")
+      and "metering or reporting for such a well is required (Rule 3.7(b); Rule 9.1)" in _c345
+      and "short-term permits: an Emergency Permit of no more than 60 days" in _c345
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c345
+      and _c345.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the metering duty, the Emergency "
+      "Permit and the two silent questions")
+_qn345 = _sl345.LINES["oilfield_supply_wells"]({"location.lat": 33.6357, "location.lon": -96.6089, "parcel.county": "Grayson",
+                                               "parcel.gcd": "Red River GCD"}) or ""
+check("; Red River Groundwater Conservation District's own rules on oilfield water (" in _qn345
+      and _qn345.index("own rules on oilfield water") < _qn345.index("(TWDB Submitted Drillers' Reports"),
+      "  at Sherman the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

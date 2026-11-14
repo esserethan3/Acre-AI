@@ -41817,6 +41817,59 @@ check("; Calhoun County Groundwater Conservation District's own rules on oilfiel
       and _qn347.index("own rules on oilfield water") < _qn347.index("(TWDB Submitted Drillers' Reports"),
       "  at Port Lavaca the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Menard County UWD's rules on oilfield water (2026-11-14)
+print("\nMenard County UWD's own rules on oilfield water, Appendix D of its 2022 plan at TWDB")
+import re as _re349                                                           # noqa: E402
+import districtoilfield as _dof349                                            # noqa: E402
+import sitelines as _sl349                                                    # noqa: E402
+import yaml as _yml349                                                        # noqa: E402
+_b349 = _dof349.blocks().get("Menard County Underground Water District") or {}
+_v349 = {q: str((_b349.get(q) or {}).get("value")) for q in _dof349.VALUES}
+check(_v349 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
+                "term_or_temporary_permit": "SILENT"}
+      and _b349["rig_supply_exempt"]["rule"] == "Rule 10.01(b); Rule 2(t)"
+      and _b349["production_water_requires_permit"]["rule"] == "Rule 2(t); Rule 10.01(b)"
+      and _b349["export_permit_required"]["rule"] == "Rule 12.01; Rule 12.02; Rule 12.07; Rule 12.08"
+      and _b349.get("source_sha256") == "c54a61e910b38128f44896ba33f9601177c4a9f74a319b15cfab49b32cf67420"
+      and _b349.get("source_url") == "https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2022.pdf"
+      and str(_b349.get("read_on")) == "2026-11-14" and "published as of April 14, 2015" in _b349.get("read_from", ""),
+      "  the rig-supply and hydrocarbon wells left to the statute's exemptions, every well registered, a meter on a well "
+      "permitted after April 15, 2015, a transport permit for export, frac water and short-term permits silent, read by "
+      "the plan's hash")
+_raw349 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "menard-county-underground-water-district--fabefce9.txt")
+_q349 = [a["quote"] for a in _b349.values() if isinstance(a, dict) and a.get("quote")]
+_w349 = open(_raw349, encoding="utf-8").read() if os.path.exists(_raw349) else None
+# the rules' own pages, each line's margin number set aside
+_r349 = (" ".join(_re349.sub(r"(?m)^ *\d{1,2} +", "", "\f".join(_w349.split("\f")[94:114])).split())
+         if _w349 is not None else None)
+check(len(_q349) == 5 and (_r349 is None or all(" ".join(q.split()) in _r349 for q in _q349))
+      and (_r349 is None or (_r349.startswith("RULES OF THE MENARD COUNTY UNDERGROUND WATER DISTRICT")
+                             and set(_re349.findall(r"frac\w*", _r349.lower())) == {"fraction"}
+                             and "temporary permit" not in _r349.lower() and "emergency" not in _r349.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b349.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the plan's rules pages, whose one frac is a fraction of a "
+      f"well ({'checked' if _r349 else 'the text is not on this machine'}), and no note carries a semicolon")
+_e349 = ((_yml349.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Menard County Underground Water District") or {}
+check(_e349.get("source_url") == _b349.get("source_url")
+      and "mcuwd_mgmt_plan2021.pdf, which TWDB answers with an empty page" in _e349.get("the_plan_address_corrected", ""),
+      "  the entry names the plan its rules were read from, and says the address it named before answers empty")
+_c349 = _dof349.clause("Menard County UWCD")
+check(_c349.startswith("Menard County Underground Water District's own rules on oilfield water (Rules of the Menard "
+                       "County Underground Water District, published as of April 14, 2015")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 2(t); Rule 10.01(b))" in _c349
+      and "silent on water for hydraulic fracturing" in _c349 and "a short-term permit class" in _c349
+      and _c349.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the statute's exemptions, the "
+      "transport permit and the silent questions")
+_qn349 = _sl349.LINES["oilfield_supply_wells"]({"location.lat": 30.9177, "location.lon": -99.7865, "parcel.county": "Menard",
+                                               "parcel.gcd": "Menard County UWCD"}) or ""
+check("; Menard County Underground Water District's own rules on oilfield water (" in _qn349
+      and _qn349.index("own rules on oilfield water") < _qn349.index("(TWDB Submitted Drillers' Reports"),
+      "  in Menard the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

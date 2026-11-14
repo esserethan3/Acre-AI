@@ -4299,7 +4299,8 @@ districts:
     metering_and_reporting: "Rule 12.08 has fees due the first of each month 'included with the monthly pumping report', so transport production is metered and reported monthly"
     counties: "Menard, per the district's TWDB boundary"
     source_title: "Rules of the Menard County Underground Water District, published as of 14 April 2015, reproduced as Appendix D - District Rules to the district's approved groundwater management plan"
-    source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2021.pdf"
+    source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2022.pdf"
+    the_plan_address_corrected: "this entry named mcuwd_mgmt_plan2021.pdf, which TWDB answers with an empty page (2026-11-14). The plan whose Appendix D was read, 119 pages and 238,618 characters by pdftotext, is mcuwd_mgmt_plan2022.pdf, approved July 22, 2022, the copy the plans store holds, fetched again on 2026-11-14 with the same hash"
     found_on: "TWDB's approved groundwater management plans listing for this district"
     why_this_was_unread_until_now: "the plan-reader requires the literal word RULE before a number to say a plan carries rules. Menard numbers its rules as SECTIONS — 1.01, 10.09, 11.01 — so the reader counted zero numbered rules in a plan whose Appendix D is the complete rulebook, and recorded 'a line names a rules document but only 0 distinct numbered rules follow'. The document was in hand the whole time"
     how_this_document_was_read: "pdftotext -layout over TWDB's copy of the plan, 119 pages and 238,618 characters; the rules occupy the text from the Appendix D heading onward and were read in full from that extraction"
@@ -4307,6 +4308,41 @@ districts:
     as_of: "2015-04-14"
     read_on: "2026-09-17"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Menard County Underground Water District, published as of April 14, 2015, Appendix D of its groundwater management plan approved July 22, 2022
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2022.pdf
+      source_sha256: c54a61e910b38128f44896ba33f9601177c4a9f74a319b15cfab49b32cf67420
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 10.01(b); Rule 2(t)
+        quote: No permit shall be required for the drilling of water supply wells exempt under the provisions of Section 36.117, Texas Water Code, as amended (being generally wells used for the production of oil, gas, or other minerals and water wells used in conjunction therewith).
+        note: exempt from the drilling permit by reference to the statute, which the rule glosses as generally wells for oil, gas or other minerals and the water wells used with them, and still registered before it is drilled (9.01, 9.02)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 2(t); Rule 10.01(b)
+        quote: and certain wells for hydrocarbon production.
+        note: the rules count 'certain wells for hydrocarbon production' among the statute's exempt wells without saying which, and a water well drilled after September 1, 1997 to supply hydrocarbon production is spaced, unless no space is available within 300 feet of the production well or central injection station, and registered before it is drilled (10.01(b))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 9.01; Rule 9.02; Rule 9.05; Rule 10.01(b)
+        quote: Well Registration is required for all existing and future wells, whether exempt or non-exempt in the District and shall be filed with the District on a form and in the manner required by the District.
+        note: every well, exempt or not, and a new one only after its Notice of Intent to Drill is filed and approved (9.02, 9.05)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 10.01(e), (f); Rule 12.11
+        quote: All wells newly permitted after April 15, 2015, including wells for which a permit is amended for a new use pursuant to Rule 10.07 (1)-(4), shall be required to have a meter installed that will accurately measure the amount of water produced from the well.
+        note: a well permitted after April 15, 2015 is metered and reports its use each January 31 (10.01(f)), and a transport facility is metered and reports monthly (12.11), while the rules ask neither of an exempt well
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 12.01; Rule 12.02; Rule 12.07; Rule 12.08
+        quote: all persons or entities desiring to transport groundwater outside of the boundaries of the District must make application and obtain permits from the District before installing and/or operating a transportation facility and/or pipeline and or equipment.
+        note: a transport permit, but none for water used on a landowner's property that straddles the boundary (12.02), issued for at most five years and forfeited if the facility is not begun within two (12.07), with a fee the District may assess of 17 cents per thousand gallons, or a dollar an acre-foot for agriculture, due monthly with the pumping report (12.08)
+      term_or_temporary_permit:
+        value: SILENT
 
   "Crockett County GCD":
     production_limit_afy_per_acre: null

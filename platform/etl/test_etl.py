@@ -21295,11 +21295,14 @@ check("total annual production from all wells, both exempt and nonexempt" in _bp
       "the CGDA is recorded as the instrument that binds exempt and permitted wells alike, with its status unread")
 check("tract larger than ten acres AND incapable" in _bp.get("drought_rules_exclude_the_statutory_domestic_well", ""),
       "and the drought carve-out is recorded as requiring both conditions, not either")
-# An absence found is different from a section not reached.
-check("no transport, export or out-of-district transfer provision" in _bp.get("export", "")
-      and "recorded as an absence found rather than a section not reached" in _bp["export"]
-      and "not a statement that groundwater may be moved out of the district freely" in _bp["export"],
-      "the missing export rule is recorded as an absence found, and not turned into permission")
+# The rules adopted on 2026-10-15 ask an export permit. The 2024 rules' absence of one stays as history, an absence
+# found rather than a section not reached.
+check("Rule 3.6.A of the rules adopted October 15, 2026" in _bp.get("export", "")
+      and "'an export permit must be obtained before exporting any groundwater'" in _bp["export"]
+      and "had no transport, export or out-of-district transfer provision" in _bp["export"]
+      and "an absence found then rather than a section not reached" in _bp["export"],
+      "the export line follows the rules adopted on 2026-10-15, which ask an export permit before any groundwater "
+      "leaves the District, and keeps the 2024 rules' absence of one as history")
 check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
 
 # ---------------------------------------------------------------- Neches and Trinity Valleys: its rules of 15 October 2026 (the 2024 rules' 36,000 gal/day line is gone)
@@ -30327,7 +30330,7 @@ check("water for hydraulic fracturing needs a permit (Rule 3.2(E)(4))" in _dst a
 _dsil = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"]
 check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(next(iter(_dshort[k]))) for k in set(_dsil) - _dgone),
       f"  a district SILENT on frac water ({len(_dsil)} of them) is never rendered as answering it")
-check(_dof.clause("Blanco-Pedernales GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
+check(_dof.clause("Hays Trinity GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
       "  a district with no block, or no district, adds nothing")
 # check-in 2026-11-02: the first district office's answer on such wells, in the block's responses: (REPLIES.md section 3)
 _dlp = _dof.clause("Lost Pines GCD")
@@ -42574,6 +42577,70 @@ _lz363 = _ol363.lens(_rec363, lines={})
 _gd363 = [f["text"] for p in _lz363["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
 check(_qn363 == "" and any(t.startswith("Hill Country UWCD's own rules on oilfield water (") for t in _gd363),
       "  at Fredericksburg, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
+      "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- Blanco-Pedernales GCD's rules on oilfield water (2026-11-14)
+print("\nBlanco-Pedernales GCD's own rules on oilfield water, from its rules adopted October 15, 2026")
+import districtoilfield as _dof365                                            # noqa: E402
+import oilfieldlens as _ol365                                                 # noqa: E402
+import sitelines as _sl365                                                    # noqa: E402
+import yaml as _yml365                                                        # noqa: E402
+_e365 = ((_yml365.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Blanco-Pedernales Groundwater Conservation District") or {}
+_b365 = _dof365.blocks().get("Blanco-Pedernales Groundwater Conservation District") or {}
+_v365 = {q: str((_b365.get(q) or {}).get("value")) for q in _dof365.VALUES}
+check({k: v for k, v in _v365.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "YES"}
+      and _v365["term_or_temporary_permit"].startswith("none for short-term use, beyond an application approved on a "
+                                                     "temporary basis")
+      and _b365["production_water_requires_permit"]["rule"] == "Rule 3.1.B(2); Rule 3.1.A"
+      and _b365["export_permit_required"]["rule"] == "Rule 3.6.A, F, I; Rule 2 (Export Permit, Transportation Facility)"
+      and _b365.get("source_sha256") == "019078e72677b8d5bfd3ac206f3f7a4f60f6999cad806d72eca7e638bd0f7b13"
+      and _b365.get("source_url") == "https://www.blancogroundwatertx.gov/files/1343e7c61/ADOPTED+Rules+v20261019.pdf"
+      and str(_b365.get("read_on")) == "2026-11-14" and "adopted October 15, 2026" in _b365.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, production water under a permit the District may not deny, "
+      "every well registered, a nonexempt well measured and reported each year, an export permit before any water "
+      "leaves, frac water silent, read from the rules adopted on 2026-10-15 by their hash")
+check(_e365.get("source_url", "").endswith("/BPGCD-Rules-Adopted-01.18.2024.pdf") and _e365.get("as_of") == "2024-01-18"
+      and "replace the January 18, 2024 publication this entry was read from" in _e365.get(
+          "the_rules_were_replaced_after_this_entry_was_read", "")
+      and "wait to be read again" in _e365["the_rules_were_replaced_after_this_entry_was_read"]
+      and _e365.get("notice_threshold_gal_per_year") == 10000000
+      and "The January 2024 rules drew the line at 20,000,000 gallons" in _e365.get("notice_threshold_note", "")
+      and _e365.get("permits_do_not_expire_but_are_not_settled", "").startswith("Rule 3.4.D(3): ")
+      and _e365.get("aggregate_withdrawal_permit", "").startswith("Rule 3.4.D(2) ")
+      and _e365.get("export", "").endswith("Read on 2026-11-14 for the oilfield: block below"),
+      "  the entry, read from the 2024 rules, says the 2026 rules replace them and which of its lines follow them: the "
+      "export line, the notice line at 10,000,000 gallons and the Rule 3.4.D citations, the rest waiting to be read")
+_raw365 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "blanco-pedernales-groundwater-conservation-district--bfaaaeda.txt")
+_q365 = [a["quote"] for a in _b365.values() if isinstance(a, dict) and a.get("quote")]
+_t365 = " ".join(open(_raw365, encoding="utf-8").read().split()) if os.path.exists(_raw365) else None
+check(len(_q365) == 6 and (_t365 is None or all(" ".join(q.split()) in _t365 for q in _q365))
+      and (_t365 is None or ("fractur" not in _t365.lower() and "Adopted: October 15, 2026 Effective: November 1, 2026"
+                             in _t365))
+      and all(";" not in str(a.get("note") or "") for a in _b365.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which never names fracturing "
+      f"({'checked' if _t365 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c365 = _dof365.clause("Blanco-Pedernales GCD")
+check(_c365.startswith("Blanco-Pedernales Groundwater Conservation District's own rules on oilfield water (Rules of the "
+                       "Blanco-Pedernales Groundwater Conservation District, adopted October 15, 2026, effective "
+                       "November 1, 2026, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 3.1.B(2); Rule 3.1.A)" in _c365
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c365
+      and _c365.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts production water under permit and "
+      "names the one silent question")
+_rec365 = {"location.lat": 30.2769, "location.lon": -98.4119, "parcel.county": "Blanco",
+           "parcel.gcd": "Blanco-Pedernales GCD"}
+_qn365 = _sl365.LINES["oilfield_supply_wells"](_rec365) or ""
+_lz365 = _ol365.lens(_rec365, lines={})
+_gd365 = [f["text"] for p in _lz365["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn365 == "" and any(t.startswith("Blanco-Pedernales Groundwater Conservation District's own rules on oilfield "
+                                        "water (") for t in _gd365),
+      "  at Johnson City, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
       "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)

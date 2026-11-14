@@ -43071,6 +43071,62 @@ check(len(_dof380.responses(_dof380.blocks()["Brewster County Groundwater Conser
       "quotes it, dated, after the rules, which stay SILENT on frac water")
 del _s380, _s6380, _t380, _bw380, _md380, _bl380, _ml380, _at380, _qq380, _qb380, _qm380, _bc380
 release_stores()
+# ---------------------------------------------------------------- the groundwater line reads the districts' own permit registers (2026-11-15)
+print("\nthe groundwater line: what the District has already permitted, from its own register where one is held")
+import re as _re383                                                          # noqa: E402
+import importlib as _il383                                                   # noqa: E402
+
+_dr383 = _il383.import_module("permitregisters")
+_sl383 = _il383.import_module("sitelines")
+_dr383.reload()
+_md383 = _dr383.clause("Medina County GCD")
+check(_md383.startswith("the District's own permit register, sent in answer to a records request on 2026-11-13, lists 151 "
+                        "permits with a volume allowing 66,064 acre-feet a year; by aquifer, Leona Gravel 36,335 (112 permits), "
+                        "Trinity 15,206 (17 permits), Carrizo-Wilcox 14,523 (22 permits); by use, irrigation 51,467 (133 permits), "
+                        "industrial 10,763 (10 permits), municipal 3,834 (8 permits)")
+      and _md383.endswith("what the permits allow, not what was pumped and not this parcel's water; aggregates only, no holder named"),
+      "Medina County GCD's register on the line: 151 permits allowing 66,064 acre-feet a year, by aquifer and by use, "
+      "largest first, and what the figures are not")
+_bw383 = _dr383.clause("Brewster County GCD")
+check("lists 14 permits with a volume allowing 1,754 acre-feet a year; by aquifer, Igneous 658 (8 permits), with 6 permits "
+      "in 2 smaller groups held back together; by use, municipal 1,077 (9 permits), with 5 permits in 2 smaller groups held "
+      "back together" in _bw383 and "Marathon" not in _bw383 and "not spelled" not in _bw383,
+      "  Brewster County GCD's: a group the store holds back is said to be held back, and an aquifer it did not keep as "
+      "spelled is not named")
+_pc383 = _dr383.clause("Plum Creek CD")
+check("lists 44 permitted wells with a volume allowing 17,505 acre-feet a year; by use, municipal 14,969 (22 wells)" in _pc383
+      and "permits)" not in _pc383,
+      "  Plum Creek CD's list is of permitted wells, and the line says wells")
+_lp383 = _dr383.clause("Lost Pines GCD")
+check(_lp383.startswith("the District's own producer sheets, sent in answer to a records request on 2026-11-02, print for 2025 "
+                        "156,790 acre-feet a year permitted and 34,445 acre-feet pumped by the sheet's own total, which adds "
+                        "21 of 25 producer rows"),
+      "  Lost Pines GCD's producer sheets give their latest year's printed totals and what the pumped total adds")
+check(_dr383.clause("Reeves County GGD") == "" and _dr383.clause(None) == "" and _dr383.clause("NONE") == ""
+      and _dr383.store("Medina County GCD") is not None,
+      "  a district with no register held, and a parcel with no district, add nothing")
+# every number a clause states is one its store states (rounded as the clause rounds it)
+_bad383 = []
+for _n383, _d383 in _dr383._stores().items():
+    _sn383 = {"Plum Creek Conservation District": "Plum Creek CD", "Menard County Underground Water District": "Menard County UWCD",
+              "Neches and Trinity Valleys Groundwater Conservation District": "Neches & Trinity Valleys GCD"}.get(
+        _n383, _n383.replace("Groundwater Conservation District", "GCD").replace("Underground Water Conservation District", "UWCD"))
+    _c383 = _dr383.clause(_sn383)
+    if not _c383:
+        _bad383.append(f"{_n383}: no clause under {_sn383}")
+        continue
+    _have383 = {round(float(x)) for x in _re383.findall(r"\d+(?:\.\d+)?", json.dumps(_d383))}
+    _said383 = {int(x.replace(",", "")) for x in _re383.findall(r"\d[\d,]*", _c383)}
+    if _said383 - _have383:
+        _bad383.append(f"{_n383}: {sorted(_said383 - _have383)[:4]}")
+check(not _bad383 and len(_dr383._stores()) == 9,
+      f"  each of the nine stores gives a clause, and every number it states is one its store states ({_bad383[:3]})")
+_gl383 = _sl383.groundwater_line({"parcel.gcd": "Medina County GCD", "parcel.county": "Medina", "parcel.major_aquifer": "EDWARDS (BFZ)"}) or ""
+check(_md383 in _gl383 and _gl383.index("Medina County GCD permits wells") < _gl383.index(_md383)
+      < _gl383.index(" — TWDB and TCEQ boundaries"),
+      "  on the groundwater line the register follows what the District permits and comes before the boundaries' source note")
+del _md383, _bw383, _pc383, _lp383, _bad383, _gl383
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

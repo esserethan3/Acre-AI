@@ -1762,7 +1762,7 @@ stores:
       Each year's printed totals beside the same sums over every producer row, with
       how many producer rows the printed pumped total adds; no label and no sum over
       fewer than three producers. The workbooks stay in the git-ignored replies
-      folder. No row reads the store yet.
+      folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/menard_county_underground_water_district.json:
     source: "Menard County UWD's list of its non-exempt wells (search_results_11_5_2026.csv), sent in answer to the
       register letter of 2026-11-04 (registers_reply_log.csv n=57)"
@@ -1773,8 +1773,7 @@ stores:
     note: >-
       Counts of its 43 wells by use, aquifer and status, and the permitted volume of
       the 7 that carry one; no sum over fewer than three permits, and no label that
-      does not read as a class. The list stays in the git-ignored replies folder. No
-      row reads the store yet.
+      does not read as a class. The list stays in the git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json:
     source: "Neches and Trinity Valleys GCD's register of operating permits (Operating Permits Issued.xlsx), sent in
       answer to the records request of 2026-10-31 (frac24_reply_log.csv n=26)"
@@ -1785,7 +1784,7 @@ stores:
     note: >-
       Its 610 permits as counts, sums and size bins, by the year each ends, with the
       sheet's own total kept apart; no sum over fewer than three permits. The
-      workbook stays in the git-ignored replies folder. No row reads the store yet.
+      workbook stays in the git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json:
     source: "San Patricio County GCD's list of permitted wells (Permitted wells.xlsx), sent in answer to the register
       letter of 2026-11-04 (registers_reply_log.csv n=46)"
@@ -1797,7 +1796,7 @@ stores:
       Its 70 permits as counts, sums and size bins by status, the sheet's own total
       kept apart with how many permits it adds, and the sum of its metered-use
       column apart; no sum over fewer than three permits. The workbook stays in the
-      git-ignored replies folder. No row reads the store yet.
+      git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/central_texas_groundwater_conservation_district.json:
     source: "Central Texas GCD's permit list (permits_11_10_2026.csv), sent in answer to the register letter of
       2026-11-04 (registers_reply_log.csv n=35)"
@@ -1809,7 +1808,7 @@ stores:
       Its 199 permits as counts, sums and size bins by aquifer, status and the year
       each ends; its reported column, 197 of its 199 amounts zero, states no sum; no
       sum over fewer than three permits. The list stays in the git-ignored replies
-      folder. No row reads the store yet.
+      folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/plum_creek_conservation_district.json:
     source: "Plum Creek CD's list of permitted wells (PCCD Permitted Wells 2026.xlsx), sent in answer to the register
       letter of 2026-11-04 (registers_reply_log.csv n=65)"
@@ -1821,8 +1820,7 @@ stores:
       Its 57 wells (a list of wells, not of permits) as counts, sums and size bins by
       use, the aquifer split withheld whole; read in acre-feet a year, the unit of the
       District's own report, and each sum it states holds three of the District's
-      permits or more. The workbook stays in the git-ignored replies folder. No row
-      reads the store yet.
+      permits or more. The workbook stays in the git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/hemphill_county_underground_water_conservation_district.json:
     source: "Hemphill County UWCD's permit list (Permits.xlsx), sent in answer to the register letter of 2026-11-04
       (registers_reply_log.csv n=39)"
@@ -1837,7 +1835,7 @@ stores:
       a volume; Hemphill County and the Ogallala for the whole list, on the office's
       word. The 115 written to end in 3003 to 3025 have no end in view. No sum over
       fewer than three permits, and none that with the others gives a permit back.
-      The workbook stays in the git-ignored replies folder. No row reads the store yet.
+      The workbook stays in the git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/brewster_county_groundwater_conservation_district.json:
     source: "Brewster County GCD's workbook of its permits and groundwater production (its Production and Fees sheet),
       sent in answer to the records request of 2026-10-31 (frac24_reply_log.csv n=12)"
@@ -1852,7 +1850,7 @@ stores:
       title. The sheet's own total adds all 14, and the ten rows of working below it
       are not read. No sum over fewer than three permits, and none that with the
       others gives a permit back. The workbook stays in the git-ignored replies
-      folder. No row reads the store yet.
+      folder. The groundwater line reads it (permitregisters.py).
   water/district_permit_registers/medina_county_groundwater_conservation_district.json:
     source: "Medina County GCD's permit register (Open Records Request 20261104 - Part 1 Permit Register.xlsx), sent in answer to the
       register letter of 2026-11-04 (registers_reply_log.csv n=42)"
@@ -1865,7 +1863,7 @@ stores:
       and term, read in acre-feet a year: the volume column's header states no unit,
       and the list's Unit column says acre-feet per year on every row. No sum over
       fewer than three permits, and none that with the others gives a permit back.
-      The workbook stays in the git-ignored replies folder. No row reads the store yet.
+      The workbook stays in the git-ignored replies folder. The groundwater line reads it (permitregisters.py).
   reclaimed_auth.json:
     source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
       answered to the records request in platform/docs/reclaimed-water-request.md

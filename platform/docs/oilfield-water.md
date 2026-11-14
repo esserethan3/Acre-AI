@@ -10609,3 +10609,28 @@ version, Brewster County GCD's came out wrong in two ways, and the store it gave
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite, which imports three of the builders; the DSL-2 suite itself; and an import of `build_generators`, which no
   suite imports.
+
+## The groundwater line reads the districts' own permit registers (2026-11-14)
+
+Nine districts' permit registers are held, each the District's answer to a records request, and no row read them,
+though the requests' stated purpose was to say how much groundwater is already permitted from the aquifer under the
+land.
+
+- **What the line says.** `permitregisters.py` finds the store for the parcel's district (the GCD layer's short name,
+  joined to the store's district by `gcdnames.match`) and the groundwater line adds, after the District's own
+  production: the date the register was received, the permits with a volume and what they allow in acre-feet a year
+  (or the sheet's own total and what it adds, or that no total is stated and why), then by aquifer and by use the
+  groups the store states a sum for, largest first and at most four, with how many permits the store holds back
+  together. It closes: what the permits allow, not what was pumped and not this parcel's water; aggregates only, no
+  holder named.
+- **Only what the store states.** Every figure in the clause is one the store states, and the store states no sum over
+  fewer than three permits and none that with the others gives a permit back, so the clause gives none back either. A
+  group whose label the store did not keep as spelled (`(not spelled here)`, `unstated`) is not named.
+- **Two stores of their own kind.** Lost Pines GCD's producer sheets give the latest year's printed permit and pumped
+  totals, and how many producer rows the printed pumped total adds. Plum Creek CD's list is of permitted wells, a row
+  a well, and the clause says wells.
+- **Checked.** The ETL suite holds the clause for Medina County GCD, Brewster County GCD, Plum Creek CD and Lost Pines
+  GCD, and every number each of the nine clauses states to one its store states; a district with no register, and a
+  parcel with no district, add nothing; and on the groundwater line the clause follows the District's own production.
+  No golden row moves: no golden parcel sits in one of the nine districts, and the golden rows do not record the
+  groundwater line.

@@ -134,6 +134,7 @@ import bgpz                                                                # noq
 import reclaimedauth                                                       # noqa: E402
 import prismnormals                                                        # noqa: E402
 import districtproduction                                                  # noqa: E402
+import permitregisters                                                     # noqa: E402
 import districtlevels                                                      # noqa: E402
 import eaawells                                                            # noqa: E402
 import twdbrecorders                                                       # noqa: E402
@@ -1268,6 +1269,13 @@ def groundwater_line(r: dict) -> str | None:
         _prod = districtproduction.clause(gcd, r.get("parcel.county"))
         if _prod:
             bits.append(_prod.lstrip("; "))
+        # AND WHAT THE DISTRICT HAS ALREADY PERMITTED, where it answered a records request with its permit register
+        # (permitregisters.py over data/water/district_permit_registers/): the permits with a volume and what they
+        # allow, by aquifer and by use where the store states those sums, and only sums it states — what may be
+        # produced, never what was pumped and never this parcel's water; no holder is named.
+        _reg = permitregisters.clause(gcd)
+        if _reg:
+            bits.append(_reg)
         # AND THE UNIT THE ALLOWANCE ATTACHES TO, where the district publishes
         # its production units (districtunits.py: North Plains GCD's GPUs) —
         # the unit under the centroid, its acreage, and the unit's own ceiling

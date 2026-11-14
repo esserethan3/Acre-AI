@@ -288,6 +288,16 @@ registers held come out as they were but for the version.
 - `oilfield-water.md` has both in full (*Brewster County GCD's and Medina
   County GCD's registers, and what follows a list's total*).
 
+**The groundwater line reads them (2026-11-14).** For a parcel in one of the
+nine districts whose register is held, the groundwater line now says what the
+District has already permitted, after what its own reports say was pumped: the
+permits with a volume and what they allow, and the stated sums by aquifer and
+by use, largest first, with what the store holds back said to be held back.
+Lost Pines GCD's producer sheets give their latest year's printed totals. Only
+sums the store states are said, so the line gives no permit back, and a label
+the store did not keep is not named. Plum Creek CD's list is of permitted
+wells and is said to be.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE
@@ -310,8 +320,9 @@ ask narrowed to the remainder. A refused or unreachable site is a limitation
 of this crawler, so those letters wait for a person to open the site once. The
 contact route is the district's website, its TWDB entry and TCEQ's GCD contact
 list; no officer's name or address is stored, **and nothing is sent by this
-project** (`data/water/district_request_queue.json` tracks sent, fee and
-response per row, all empty).
+project on its own**: a letter goes only at Ethan's word, the first on
+2026-10-31, and `data/water/district_request_queue.json` tracks sent, fee and
+response per row from the send and reply logs.
 
 ## Retention, determined
 

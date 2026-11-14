@@ -10432,3 +10432,24 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
   suite, which imports eight of the fifteen and the SDWA reader; the portal smoke; and an import of each of the other
   six (`build_ccn`, `build_overlays`, `build_pws_compliance`, `build_pws_enforcement`, `calibration_packet`,
   `county_audit`).
+
+## Eight modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 58 files #376 left on `platform/pyright_pending.txt`, 8 are clean now and off it,
+  which holds 50 files with 770 errors. Seven are in `platform/bulk` (`acreage_audit`, `build_fiber`,
+  `build_gam_grids`, `build_lake_bands`, `precision_audit`, `rrc_infra_bulk`, `value_screen`) and one in
+  `platform/etl` (`export_scored`). They held 57 errors, three to nine each. No refresh job runs any of them (runner
+  parity reaches no source from them), and no store moves.
+- **One path that raised.** `value_screen` looked up a parcel with a latitude and no longitude in the overlays, and
+  `hits()` raised a TypeError on it; that parcel now has no point to look up, as one with no latitude has none.
+- **The rest say what the code rests on.** pyshp's records asserted to hold their attributes and their shape, as every
+  record it reads does, in three modules, and a shape's GeoJSON read as a plain dict; a 2-D file's points unpacked as
+  pairs under a type comment; a holding company's tally declared, and `pyogrio.raw` imported by name; a paging reply
+  read as present once its features are, the pipeline segments handed to STRtree as an array, and the nearest lists
+  declared lists; a layer's features declared the pairs of properties and geometry that `source_features()` already
+  says they are, and the repaired polygons given to STRtree under a type comment; an archive's row and a parcel's row
+  declared dicts; cadio's module spec asserted present; and a row with no license looked up by the empty name, which
+  takes the unknown code as None did.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports six of the eight; the map build suite, which imports `acreage_audit`; and an import of
+  `build_lake_bands`.

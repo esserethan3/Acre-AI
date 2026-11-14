@@ -233,16 +233,18 @@ def probe_source(county: str, sample: int = 400) -> dict | None:
             return {"county": county, "error": "no GIS_AREA field"}
         ratios, lats = [], []
         for i, rec in enumerate(r.iterRecords()):
+            assert rec is not None
             ga = rec[ix["GIS_AREA"]]
             if not (isinstance(ga, (int, float)) and ga > 0.5):
                 continue
             sh = r.shape(i)
+            assert sh is not None
             if not sh.points:
                 continue
             parts = list(sh.parts) or [0]
             ring = sh.points[0:(parts[1] if len(parts) > 1 else len(sh.points))]
             pts = []
-            for x, y in ring:
+            for x, y in ring:  # pyright: ignore[reportAssignmentType]  (a 2-D file's points are pairs)
                 lon, lat = normalise_lonlat(x, y)
                 if lon is None:
                     pts = []

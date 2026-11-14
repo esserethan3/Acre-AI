@@ -125,7 +125,7 @@ def pull(layer: int, bbox: tuple, fields: str, geom: bool = True) -> list[dict]:
             raise SystemExit(f"RRC layer {layer} stopped answering at offset {offset} "
                              f"— aborting rather than measuring against half a network")
         out += feats
-        if not _more(d, feats):
+        if not _more(d or {}, feats):
             return out
         offset += len(feats)
         time.sleep(PAUSE)
@@ -217,14 +217,15 @@ class CommodityLineIndex(LineIndex):
             for sg, tag in zip(segs, tags):
                 uniq.setdefault(sg, tag)
             segs = list(uniq); tags = [uniq[sg] for sg in segs]
-            lines = shapely.linestrings(np.array(segs)) if segs else np.array([])
+            lines = np.asarray(shapely.linestrings(np.array(segs))) if segs else np.array([])
             gas_i = [i for i, t in enumerate(tags) if is_gas(t[0])]
             self._trees = (STRtree(lines) if len(segs) else None, tags,
                            STRtree(lines[gas_i]) if gas_i else None, gas_i)
         tree, tags, gtree, gas_i = self._trees
         pts = shapely.points(np.asarray(lons, dtype=float) * kx, np.asarray(lats, dtype=float) * ky)
         out = [(None, None)] * n
-        best = [None] * n; best_gas = [None] * n
+        best: list = [None] * n
+        best_gas: list = [None] * n
         if tree is not None:
             idx, dist = tree.query_nearest(pts, max_distance=FAR_M, return_distance=True, all_matches=False)
             for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):

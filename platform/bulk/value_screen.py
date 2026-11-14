@@ -289,12 +289,12 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             # is local and already on disk — read it.
             _ov = _overlays()
             _la, _lo = r.get("location.lat"), r.get("location.lon")
-            in_recharge = bool(_ov is not None and _la is not None and any(
+            in_recharge = bool(_ov is not None and _la is not None and _lo is not None and any(
                 "Recharge" in str(h.get("TYPE") or "")
                 for h in _ov.hits(_la, _lo, "edwards_zones")))
             # Travis's lot rules are qualified to the Trinity/Edwards aquifer,
             # so the floor is only theirs to set where the aquifer is.
-            over_aq = bool(_ov is not None and _la is not None and any(
+            over_aq = bool(_ov is not None and _la is not None and _lo is not None and any(
                 "TRINITY" in str(h.get("AQ_NAME") or "").upper()
                 or "EDWARDS" in str(h.get("AQ_NAME") or "").upper()
                 for h in _ov.hits(_la, _lo, "aquifers")))
@@ -303,7 +303,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             # well within 2,000 ft of four lakes). The band id keys the
             # lake_band-qualified rules in county_rules.yaml; no band, no id.
             lake_band = None
-            if _ov is not None and _la is not None and "lake_bands" in _ov.layer_names():
+            if _ov is not None and _la is not None and _lo is not None and "lake_bands" in _ov.layer_names():
                 for h in _ov.hits(_la, _lo, "lake_bands"):
                     lake_band = str(h.get("BAND") or "") or None
                     if lake_band:

@@ -34,6 +34,7 @@ def _cad_load(path):
     import importlib.util as _ilu, os as _os
     _spec = _ilu.spec_from_file_location(
         "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    assert _spec is not None and _spec.loader is not None
     _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
     return _m.load(path)
 
@@ -276,7 +277,7 @@ def export_from_db(county: str, strategy: str, limit: int) -> dict:
         row = dict(row)
         if not _passes(row):
             continue
-        lic = LICENSE_CODES.get(row.get("license"), UNKNOWN_LICENSE)
+        lic = LICENSE_CODES.get(row.get("license") or "", UNKNOWN_LICENSE)
         row["geometry"] = json.loads(row.pop("geom_json"))
         rank += 1
         feats.append(redact(feature_from(row, rank), not lic.redistributable))
@@ -348,7 +349,7 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
     for apn, rec in data.items():
         if not isinstance(rec, dict):
             continue
-        row = dict(zip(COLUMNS, record_to_row(county, apn, rec)))
+        row: dict = dict(zip(COLUMNS, record_to_row(county, apn, rec)))
         # The aquifer answer the county gates key on, per parcel, from the
         # polygons — not a default. Without it Travis's 5-acre well floor
         # cannot fire at all.

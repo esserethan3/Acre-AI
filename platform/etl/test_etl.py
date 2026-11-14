@@ -41348,6 +41348,47 @@ check("; Medina County Groundwater Conservation District's own rules on oilfield
       and _qn336.index("own rules on oilfield water") < _qn336.index("(TWDB Submitted Drillers' Reports"),
       "  at Devine the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Wes-Tex GCD's rules on oilfield water (2026-11-14)
+print("\nWes-Tex GCD's own rules on oilfield water, from its rules revised May 21, 2013 and August 27, 2019")
+import districtoilfield as _dof337                                            # noqa: E402
+import sitelines as _sl337                                                    # noqa: E402
+_b337 = _dof337.blocks().get("Wes-Tex Groundwater Conservation District") or {}
+_v337 = {q: str((_b337.get(q) or {}).get("value")) for q in _dof337.VALUES}
+check({k: v for k, v in _v337.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "YES",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "CONDITIONAL", "export_permit_required": "WITHIN_PERMIT"}
+      and _v337["term_or_temporary_permit"].startswith("a temporary emergency permit, lasting until the Board decides")
+      and _b337["production_water_requires_permit"]["rule"] == "§3.4(a); §2.2(11)"
+      and _b337.get("source_sha256") == "882f8e09c4df58694576a22856f94a7adbdc64f1bfa173034349f22875dedf05"
+      and _b337.get("source_url") == "https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf"
+      and str(_b337.get("read_on")) == "2026-11-14" and "revised May 21, 2013 and August 27, 2019" in _b337.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, production water under permit by the rules' own list of uses, "
+      "export inside the ordinary permit, a temporary emergency permit, and frac water silent, read from the rules by "
+      "their hash")
+_raw337 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "wes-tex-groundwater-conservation-district--5a3ef889.txt")
+_q337 = [a["quote"] for a in _b337.values() if isinstance(a, dict) and a.get("quote")]
+_t337 = " ".join(open(_raw337, encoding="utf-8").read().split()) if os.path.exists(_raw337) else None
+check(len(_q337) == 6 and (_t337 is None or all(" ".join(q.split()) in _t337 for q in _q337))
+      and (_t337 is None or ("frac" not in _t337.lower() and "oil and gas operations, or other uses" in _t337))
+      and all(";" not in str(a.get("note") or "") for a in _b337.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text, which names oil and gas operations among "
+      f"beneficial uses and never says frac ({'checked' if _t337 else 'the text is not on this machine'}), and no note "
+      f"carries a semicolon")
+_c337 = _dof337.clause("Wes-Tex GCD")
+check(_c337.startswith("Wes-Tex Groundwater Conservation District's own rules on oilfield water (Rules of the Wes-Tex "
+                       "Groundwater Conservation District, revised May 21, 2013 and August 27, 2019, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (§3.4(a); §2.2(11))" in _c337
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own" in _c337
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c337
+      and _c337.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's permit, export "
+      "inside the ordinary permit and frac water silent")
+_qn337 = _sl337.LINES["oilfield_supply_wells"]({"location.lat": 32.4709, "location.lon": -100.4059, "parcel.county": "Nolan",
+                                               "parcel.gcd": "Wes-Tex GCD"}) or ""
+check("; Wes-Tex Groundwater Conservation District's own rules on oilfield water (" in _qn337
+      and _qn337.index("own rules on oilfield water") < _qn337.index("(TWDB Submitted Drillers' Reports"),
+      "  at Sweetwater the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

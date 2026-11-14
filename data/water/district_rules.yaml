@@ -2988,6 +2988,43 @@ districts:
     source_url: "https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf"
     as_of: "2019-08-27"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Wes-Tex Groundwater Conservation District, revised May 21, 2013 and August 27, 2019
+      source_url: https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf
+      source_sha256: 882f8e09c4df58694576a22856f94a7adbdc64f1bfa173034349f22875dedf05
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: §3.5(a)(1), (b), (c), (f)
+        quote: a well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: exempt from the drilling permit on the statute's terms, but registered and cased to the District's rules (3.5(c)), its drilling log filed (3.5(d)), the Board able to ask its annual production and require a meter (3.5(f)), and the exemption lost, a major violation, once the well is used for a purpose or in a manner not exempt (3.5(b))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: §3.4(a); §2.2(11)
+        quote: a permit from the District is required prior to drilling, equipping, completing, or substantially altering, any well within the District that is not exempt under §3.5 of these rules.
+        note: the rules' own list of beneficial uses names oil and gas operations and injection operations (2.2(11)), and every well §3.5 does not exempt, which is the rig-supply well and a Railroad Commission Chapter 134 well alone, needs a permit before it is drilled, operated or produced (3.4(a))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: §3.1(a), (c); §3.5(c)(1)
+        quote: all wells within the District whether exempt or non-exempt from permitting are required to be registered with the District on forms approved by the General Manager.
+        note: every well but a leachate, extraction, injection or dewatering well (3.1(c)), the rig-supply well among them (3.5(c)(1))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: §3.5(f); §3.20(b); §3.40(a)
+        quote: The board may require the well owner or operator to submit information verifying the amount of annual production from any well and the Board may require that a water meter be installed within a specified time period.
+        note: the rules set no meter for every well, but wells permitted in aggregate are each measured or metered (3.20(b)), a Railroad Commission Chapter 134 permit holder reports its withdrawals each year (3.40(a)(1)), and an exporter reports the water exported each year (3.40(a)(2))
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: §3.11(b)(2), (e); §3.41(b); §3.5(e)
+        quote: An application for a permit that involves the export of groundwater from the District shall include the following additional information
+        note: the receiving area, the uses there, the effect on the aquifer and any plan to mitigate it (3.11(b)(2)), with an export fee set by Board resolution (3.41(b)), incidental use of 50,000 gallons a year or less, an agricultural operation on the boundary and a retail system straddling it not counted as export (3.11(e)), and water exported from an exempt well needing notice to the District and paying production and export fees (3.5(e))
+      term_or_temporary_permit:
+        value: a temporary emergency permit, lasting until the Board decides the well's permit application, where no other supply is at hand and the need threatens human life or health or severe property damage or economic loss
+        rule: §3.21(a), (e)
+        quote: The term of any temporary emergency permit issued by the General Manager under this rule shall extend only until the Board makes a final decision on the application for the permit under Section 3.14.
   "Presidio County Underground Water Conservation District":
     production_limit_afy_per_acre: null
     by_aquifer_afy_per_acre:

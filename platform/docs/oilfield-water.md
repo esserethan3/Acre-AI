@@ -4437,6 +4437,17 @@ record cites by hash is on `main`.
   type check passed, in 19.3 minutes against 19.4 in run 3433. The checkout took 1.4 minutes against 1.1, and the ETL
   suite, which gained two blocks, 10.2 against 10.7. The presentation suite held at 44 seconds, the portal suite at 99
   against 98, the tenancy suite at 34 against 35 and the type check at 69 against 68.
+- *2026-11-14, #147:* Refugio GCD's, Kenedy County GCD's, Prairielands GCD's, Garza County UWCD's and Hemphill County
+  UWCD's rules on oilfield water, and #146's CI record: `363c8758`, `cfd7a69d`, `fdd9eab5`, `5a6152bf`, `89ff18d3` and
+  `97d3349a`. `checks.sh` passed in full on `97d3349a`, 18 minutes (01:24 to 01:42 UTC); its runner-parity stage found
+  no refresh builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run
+  3436 (id 43542386517), passed every step from 01:44 to 01:50 UTC. #147 merged with a merge commit, `31df53f3`, at
+  01:58 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3437 (id
+  43543629115), from 01:58 to 02:22 UTC: every suite and the type check passed, in 23.9 minutes against 19.3 in run
+  3435. The checkout took 1.3 minutes against 1.4, while the suites and the type check the record follows all ran
+  slower on this runner: the ETL suite, which gained five blocks, 13.3 against 10.2, the presentation suite 57 seconds
+  against 44, the portal suite 138 against 99, the tenancy suite 44 against 34 and the type check 90 against 69. The
+  job ended 6.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

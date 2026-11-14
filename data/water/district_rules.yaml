@@ -2345,6 +2345,40 @@ districts:
     source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     as_of: "2025-12-16"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Kinney County Groundwater Conservation District, adopted December 16, 2025
+      source_url: https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf
+      source_sha256: f27168a5f675a448ffffc386cd185869c1a41394e1475edb4d787be3d30a1dd6
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 2.01(A), (B), (E); Rule 2.03(C)(1)
+        quote: As used in these Rules, the phrase “exempt use wells” means any use exempted by Section 36.117, Water Code.
+        note: the statute's exemptions by reference, the rig-supply well among them, registered before it is built (2.03(C)(1)), and its exemption forfeited after a Board hearing once it is used for a purpose that is not exempt (2.01(E))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 2.01(B); Rule 2.03(A), (C)(1)
+        quote: The District requires that all exempt use wells be registered with the District on the approved District form for purpose of information gathering in the furtherance of groundwater management and groundwater planning.
+        note: every exempt use well, its registration approved before construction begins (2.03(C)(1)), and an unregistered well is left out of the District's planning and its hearings
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 4.02(B); Rule 4.04
+        quote: All operable non-exempt use wells must have installed meters and monitoring equipment approved by the District from a list of approved vendors.
+        note: every operable non-exempt well is metered, a permit holder reports each January its production month by month (4.04), and the rules ask neither of an exempt use well
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 6.01(A), (B); Rule 6.05(A); Rule 3.01(E)
+        quote: Any person or entity wishing to export groundwater outside of the District boundaries must first file an application for and obtain an export permit, pay all related fees, and cooperate with the District in establishing User/Purchaser fees and collection procedures to effect collection of the required charges imposed on water exported.
+        note: an Export Permit backed by a Regular Permit for the water, outside two exceptions, a manufactured product made in Kinney County, bottled water among them, and a tract straddling the boundary owned by the well's owner (6.01(B)), and an exempt use well's water taken out needs the permit and pays the export fees (6.05(A))
+      term_or_temporary_permit:
+        value: a Testing Permit, under which a new or existing well produces on a temporary basis for up to a year, or until an acceptable pumping test, before the Board grants a Regular Permit
+        rule: Rule 3.01(C); Rule 3.04
+        quote: All well production is on a temporary basis.
   "Coastal Plains Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "§6.11 MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS: 'Pending collection of additional hydrogeologic and other scientific data, production is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.' §6.10 sets the permit allocation at the amount authorized in the permit, not by acreage"

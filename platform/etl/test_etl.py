@@ -42199,6 +42199,54 @@ check("; Clearwater UWCD's own rules on oilfield water (" in _qn356
       "  in Bell County, under a mile from the one rig-supply report inside the District, the oilfield supply wells line "
       "closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Kinney County GCD's rules on oilfield water (2026-11-14)
+print("\nKinney County GCD's own rules on oilfield water, from its rules adopted December 16, 2025")
+import districtoilfield as _dof357                                            # noqa: E402
+import oilfieldlens as _ol357                                                 # noqa: E402
+import sitelines as _sl357                                                    # noqa: E402
+_b357 = _dof357.blocks().get("Kinney County Groundwater Conservation District") or {}
+_v357 = {q: str((_b357.get(q) or {}).get("value")) for q in _dof357.VALUES}
+check({k: v for k, v in _v357.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v357["term_or_temporary_permit"].startswith("a Testing Permit, under which a new or existing well produces on a "
+                                                     "temporary basis")
+      and _b357["export_permit_required"]["rule"] == "Rule 6.01(A), (B); Rule 6.05(A); Rule 3.01(E)"
+      and _b357.get("source_sha256") == "f27168a5f675a448ffffc386cd185869c1a41394e1475edb4d787be3d30a1dd6"
+      and _b357.get("source_url") == "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
+      and str(_b357.get("read_on")) == "2026-11-14" and "adopted December 16, 2025" in _b357.get("read_from", ""),
+      "  the statute's exemptions by reference, every exempt use well registered, a non-exempt well metered, an Export "
+      "Permit outside two exceptions, the Testing Permit as the short-term class, frac and production water silent, read "
+      "by the rules' hash")
+_raw357 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "kinney-county-groundwater-conservation-district--f40c6eee.txt")
+_q357 = [a["quote"] for a in _b357.values() if isinstance(a, dict) and a.get("quote")]
+_t357 = " ".join(open(_raw357, encoding="utf-8").read().split()) if os.path.exists(_raw357) else None
+check(len(_q357) == 5 and (_t357 is None or all(" ".join(q.split()) in _t357 for q in _q357))
+      and (_t357 is None or ("frac" not in _t357.lower() and "hydraulic" not in _t357.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b357.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac or hydraulic "
+      f"({'checked' if _t357 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c357 = _dof357.clause("Kinney County GCD")
+check(_c357.startswith("Kinney County Groundwater Conservation District's own rules on oilfield water (Rules of the Kinney "
+                       "County Groundwater Conservation District, adopted December 16, 2025, read by hand 2026-11-14)")
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 6.01(A), (B);" in _c357
+      and "short-term permits: a Testing Permit" in _c357
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c357
+      and _c357.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the export permit's exceptions, "
+      "the Testing Permit and the two silent questions")
+_rec357 = {"location.lat": 29.3105, "location.lon": -100.4182, "parcel.county": "Kinney", "parcel.gcd": "Kinney County GCD"}
+_qn357 = _sl357.LINES["oilfield_supply_wells"](_rec357) or ""
+_lz357 = _ol357.lens(_rec357, lines={})
+_gd357 = [f["text"] for p in _lz357["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn357 == "" and any(t.startswith("Kinney County Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd357),
+      "  at Brackettville, with no drillers' report for rig or frac supply within 5 miles, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

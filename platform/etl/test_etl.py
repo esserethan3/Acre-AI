@@ -41202,6 +41202,47 @@ check("; Prairielands GCD's own rules on oilfield water (" in _qn332
       and _qn332.index("own rules on oilfield water") < _qn332.index("(TWDB Submitted Drillers' Reports"),
       "  at Cleburne the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Garza County UWCD's rules on oilfield water (2026-11-13)
+print("\nGarza County UWCD's own rules on oilfield water, from the county's scan by local OCR")
+import districtoilfield as _dof334                                            # noqa: E402
+import sitelines as _slg334                                                   # noqa: E402
+_b334 = _dof334.blocks().get("Garza County UWCD") or {}
+_v334 = {q: str((_b334.get(q) or {}).get("value")) for q in _dof334.VALUES}
+check(_v334 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "SILENT",
+                "meter_or_report": "SILENT", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b334["rig_supply_exempt"]["rule"] == "Rule 3(a)"
+      and _b334.get("source_sha256") == "1c0a4a232f00cedb606a917450440ca1ca0dde84487a9415d49480f97b81b7ce"
+      and _b334.get("source_url") == "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
+      and str(_b334.get("read_on")) == "2026-11-13" and "adopted October 6, 1998" in _b334.get("read_from", "")
+      and "through local OCR" in _b334.get("read_from", ""),
+      "  the rig-supply well exempt by law, by reference to the statute, and every other question silent, read from the "
+      "county's scan of the 1998 rules by its hash")
+_raw334 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "garza-county-underground-water-conservation-district--87b7ef22.txt")
+_q334 = [a["quote"] for a in _b334.values() if isinstance(a, dict) and a.get("quote")]
+_t334 = " ".join(open(_raw334, encoding="utf-8").read().split()) if os.path.exists(_raw334) else None
+check(len(_q334) == 1 and (_t334 is None or all(" ".join(q.split()) in _t334 for q in _q334))
+      and (_t334 is None or not any(w in _t334.lower() for w in ("transport", "export", "fractur")))
+      and all(";" not in str(a.get("note") or "") for a in _b334.values() if isinstance(a, dict)),
+      f"  its quote is the rules' own words, found in the OCR text of all eighteen pages, which has no transport, export "
+      f"or fracturing ({'checked' if _t334 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c334 = _dof334.clause("Garza County Underground & Fresh Water CD")
+check(_c334.startswith("Garza County UWCD's own rules on oilfield water (Rules of the Garza County Underground Water "
+                       "Conservation District, adopted October 6, 1998, Rules 4 and 6 amended January 25, 2001, in the "
+                       "scan the county's site links, through local OCR, read by hand 2026-11-13)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 3(a))" in _c334
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, an exempt or oilfield "
+          "well, metering or reporting for such a well, moving the water out of the district, a short-term permit class "
+          "— the rules say nothing either way, which is not an exemption" in _c334
+      and _c334.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the rig-supply well's exemption "
+      "and calls the six other questions silent")
+_qn334 = _slg334.LINES["oilfield_supply_wells"]({"location.lat": 33.1912, "location.lon": -101.3790, "parcel.county": "Garza",
+                                                "parcel.gcd": "Garza County Underground & Fresh Water CD"}) or ""
+check("; Garza County UWCD's own rules on oilfield water (" in _qn334
+      and _qn334.index("own rules on oilfield water") < _qn334.index("(TWDB Submitted Drillers' Reports"),
+      "  at Post the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

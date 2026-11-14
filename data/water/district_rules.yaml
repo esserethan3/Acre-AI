@@ -174,7 +174,7 @@ districts:
     exempt_gpd: 25000
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 3(a) and Rule 6(d) both write the threshold as '25,000 gallons of water per day (17.36 GPM)'. Garza writes 17.36 where Guadalupe and Sandy Land write 17.5 for the same statutory threshold; each district's own figure is kept"
-    export: "not read in this pass"
+    export: "the rules say nothing of moving groundwater out of the District: the OCR text of all eighteen pages, read on 2026-11-13 for the oilfield: block below, has no 'transport' and no 'export'"
     counties: "Garza, per the district's TWDB boundary"
     source_title: "Rules of the Garza County Underground Water Conservation District (Rule 6 amended January 25, 2001)"
     source_url: "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
@@ -184,6 +184,29 @@ districts:
     as_of: "2001-01-25"
     read_on: "2026-09-17"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Garza County Underground Water Conservation District, adopted October 6, 1998, Rules 4 and 6 amended January 25, 2001, in the scan the county's site links, through local OCR
+      source_url: https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf
+      source_sha256: 1c0a4a232f00cedb606a917450440ca1ca0dde84487a9415d49480f97b81b7ce
+      read_on: '2026-11-13'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3(a)
+        quote: unless the drilling and operation of the well is exempt by law or by these rules
+        note: the rules take the statute's exemptions by reference, the rig-supply well's among them (§36.117(b)(2)), and restate none of its terms. Any other well that could produce more than 25,000 gallons a day needs a drilling permit
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: SILENT
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "Gateway GCD":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 7.1(2): 'The maximum allowable production for a permitted well shall not exceed two acre-feet/acre/year for contiguous acreage.' Read against the rendered page image (PDF page 15)"

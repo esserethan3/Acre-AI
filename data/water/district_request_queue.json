@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "district-request-queue-1",
-  "built": "2026-11-13",
+  "built": "2026-11-14",
   "requests": 64,
   "by_readiness": {
    "NARROWED": 17,
@@ -20,11 +20,11 @@
   "who": "the locator's REACHED_NO_PERMIT_RECORD, SITE_REFUSED, SITE_UNREACHABLE and NO_WEBSITE authorities, plus the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied",
   "sending": "sending, accepting a fee or entering an agreement is a person's decision, and this builder does none of them; every letter asks for the charge estimate first and accepts a link as a complete answer; what went is what the send logs record, each sent at Ethan's instruction, with its copy as sent",
   "retention": "no officer's name or address is stored; on receipt the aggregate-only importer keeps counts, sums and a size distribution and drops holder name, permit number and per-permit volume at the row",
-  "oilfield_questions": 40,
+  "oilfield_questions": 41,
   "oilfield_questions_sent": 32,
   "oilfield_questions_joined": 20,
-  "oilfield_questions_separate": 20,
-  "oilfield_questions_after_a_sent_letter": 3,
+  "oilfield_questions_separate": 21,
+  "oilfield_questions_after_a_sent_letter": 4,
   "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, so no district is written to twice, unless its permit-register letter went before its rules were read and without the question, when the question is a second letter, prepared and not sent; SILENT is not NO, which is why the question is asked",
   "rules_questions": 2,
   "rules_questions_sent": 1,
@@ -1830,6 +1830,24 @@
    "reply_due": "2026-11-17",
    "reply_received": null,
    "sent_copy": "records_requests/water/sent/2026-10-31/06_evergreen_underground_water_conservation_district.txt",
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Garza County Underground Water Conservation District",
+   "rules_key": "Garza County UWCD",
+   "question": "frac_supply_requires_permit",
+   "why": "the District's rules, read by hand, are SILENT on a well supplying water for hydraulic fracturing",
+   "rules_read_from": "Rules of the Garza County Underground Water Conservation District, adopted October 6, 1998, Rules 4 and 6 amended January 25, 2001, in the scan the county's site links, through local OCR",
+   "rules_read_on": "2026-11-13",
+   "rules_source_url": "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf",
+   "letter": "records_requests/water/districts/garza_county_underground_water_conservation_district_oilfield_water_question.txt",
+   "joined_to_permit_register_letter": false,
+   "after_permit_register_letter_sent": "2026-11-04",
+   "sent": false,
+   "reply_due": null,
+   "reply_received": null,
+   "sent_copy": null,
    "fee_quoted": null,
    "response": null
   },

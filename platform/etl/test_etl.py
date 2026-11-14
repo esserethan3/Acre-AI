@@ -41389,6 +41389,55 @@ check("; Wes-Tex Groundwater Conservation District's own rules on oilfield water
       and _qn337.index("own rules on oilfield water") < _qn337.index("(TWDB Submitted Drillers' Reports"),
       "  at Sweetwater the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Sterling County UWCD's rules on oilfield water (2026-11-14)
+print("\nSterling County UWCD's own rules on oilfield water, from its rules adopted March 9, 2026")
+import districtoilfield as _dof338                                            # noqa: E402
+import sitelines as _sl338                                                    # noqa: E402
+import yaml as _yml338                                                        # noqa: E402
+_e338 = ((_yml338.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Sterling County Underground Water Conservation District") or {}
+_b338 = _dof338.blocks().get("Sterling County Underground Water Conservation District") or {}
+_v338 = {q: str((_b338.get(q) or {}).get("value")) for q in _dof338.VALUES}
+check(_v338 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "WITHIN_PERMIT", "term_or_temporary_permit": "SILENT"}
+      and _b338["rig_supply_exempt"]["rule"] == "Rule 3.202(a)(1), (b); Rule 3.103(a)"
+      and _b338.get("source_sha256") == "1c38cf3d7cdfd42698de16f70b68196fa0aa9cc6d9844557a1b09c25c4bbc6de"
+      and _b338.get("source_url") == "https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf"
+      and str(_b338.get("read_on")) == "2026-11-14" and "adopted March 9, 2026" in _b338.get("read_from", ""),
+      "  the rig-supply well exempt by the statute's reference but registered and preregistered, reports by permittees, "
+      "export inside the ordinary permit, and frac water, production water and a short-term permit silent, read from the "
+      "rules by their hash")
+_raw338 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "sterling-county-underground-water-conservation-district--d8cad71e.txt")
+_q338 = [a["quote"] for a in _b338.values() if isinstance(a, dict) and a.get("quote")]
+_t338 = " ".join(open(_raw338, encoding="utf-8").read().split()) if os.path.exists(_raw338) else None
+check(len(_q338) == 4 and (_t338 is None or all(" ".join(q.split()) in _t338 for q in _q338))
+      and (_t338 is None or ("frac" not in _t338.lower() and "meter" not in _t338.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b338.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, found in the held text, which never says frac or meter "
+      f"({'checked' if _t338 else 'the text is not on this machine'}), and no note carries a semicolon")
+check(str(_e338.get("export", "")).startswith("Rule 3.201(a): a permit is required before exporting groundwater")
+      and "20.6 cents per thousand gallons" in _e338["export"]
+      and _e338["export"].endswith("Read on 2026-11-14 for the oilfield: block below")
+      and _e338.get("source_url") == _b338.get("source_url"),
+      "  the entry's export field is read, and its source is the document its rules were read from")
+_c338 = _dof338.clause("Sterling County UWCD")
+check(_c338.startswith("Sterling County Underground Water Conservation District's own rules on oilfield water (Rules of "
+                       "the Sterling County Underground Water Conservation District, adopted March 9, 2026, read by hand "
+                       "2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 3.202(a)(1), (b); Rule 3.103(a))" in _c338
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, a short-term permit class "
+          "— the rules say nothing either way, which is not an exemption" in _c338
+      and _c338.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption and the three silent "
+      "questions")
+_qn338 = _sl338.LINES["oilfield_supply_wells"]({"location.lat": 31.8363, "location.lon": -100.9840, "parcel.county": "Sterling",
+                                               "parcel.gcd": "Sterling County UWCD"}) or ""
+check("; Sterling County Underground Water Conservation District's own rules on oilfield water (" in _qn338
+      and _qn338.index("own rules on oilfield water") < _qn338.index("(TWDB Submitted Drillers' Reports"),
+      "  at Sterling City the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

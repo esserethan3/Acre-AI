@@ -1206,11 +1206,43 @@ districts:
     permit_threshold_means: "above this an application must add a hydrogeological report; it is not a cap and not an entitlement. The district says in terms that it is not an indicator of the amount that will be permitted"
     applies_to: "operating permit applications and amendments"
     exempt_gpd: 25000
-    export: "the rules carry export provisions; the permit and fee terms were not read here"
+    export: "Rule 3.201(a): a permit is required before exporting groundwater from any non-exempt well, the permittee reporting the amount exported with its production each January 15 (Rule 3.207(d)), and a landowner whose contiguous property straddles the District boundary is not counted as exporting while the use stays on it (Rule 1.101(67)). Rule 6.103: an export fee, negotiated with the transporter or set at a rate within the statute's cap, which rises each year from January 1, 2024 under Water Code § 36.122(e-1) once the Board approves the rise after a hearing; the fee adopted with the rules on March 9, 2026 is 20.6 cents per thousand gallons. Read on 2026-11-14 for the oilfield: block below"
     source_title: "Rules of the Sterling County UWCD, adopted March 09, 2026"
-    source_url: "https://sterlingcountyuwcd.org/"
+    source_url: "https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf"
     as_of: "2026-03-09"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Sterling County Underground Water Conservation District, adopted March 9, 2026
+      source_url: https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf
+      source_sha256: 1c38cf3d7cdfd42698de16f70b68196fa0aa9cc6d9844557a1b09c25c4bbc6de
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.202(a)(1), (b); Rule 3.103(a)
+        quote: any well for which the District is prohibited from requiring a permit according to Section §36.117, Texas Water Code
+        note: the statute's exemptions taken by reference, the rig-supply well's among them, none restated, the District making a preliminary determination of exempt status on the well's preregistration (3.103(a)), and an exempt well registered, preregistered, spaced, its log filed and its required reports made unless the statute provides otherwise (3.202(b))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.101; Rule 3.102(a); Rule 3.202(b)
+        quote: Well registration is required for all existing and future wells, whether exempt or non-exempt, within the District and shall be filed in the District Office on a form(s) and in the manner required by the District.
+        note: with a Notice of Intent to Drill, naming the proposed use, filed at least five business days before any new well is drilled, exempt or not (3.102(a), (b)(6))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 3.207(c), (d); Rule 3.202(b)
+        quote: All permittees shall maintain records of the actual amount of production and amount of production for each use.
+        note: a permittee reports its production by use each January 15, and one producing for use outside the District the amount exported too (3.207(d)), an exempt well makes the reports the rules require unless the statute provides otherwise (3.202(b)), and the rules set no meter
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 3.201(a); Rule 3.207(d); Rule 6.103
+        quote: A permit from the District is required prior to drilling equipping, completing, operating, producing or exporting groundwater from any non-exempt well within the District.
+        note: the export reported each January 15 with the permittee's production (3.207(d)) and charged an export fee, negotiated or set by the Board within the statute's rising cap, 20.6 cents per thousand gallons as adopted on March 9, 2026 (6.103), a landowner whose contiguous property straddles the boundary not counted as exporting while the use stays on it (1.101(67))
+      term_or_temporary_permit:
+        value: SILENT
   "Central Texas Groundwater Conservation District":
     production_limit_afy_per_acre: 0.50
     basis: "Rule 5.02(c): no operating permit may authorize production exceeding the LESSER of the Board's determination under Section 3.22 and Chapters 3-4, or (c)(2) 'an annual amount of groundwater equal to: (i) 1 acre-foot per Contiguous Controlled Acre for wells completed in the Ellenburger-San Saba Aquifer, (ii) 1/2 acre-foot per Contiguous Controlled Acre for wells completed in any aquifer other than the Ellenburger-San Saba Aquifer, or (iii) 1/4 acre-foot per Contiguous Controlled Acre for wells completed in the Trinity Aquifer within the Northeast Burnet County Trinity Aquifer Management Zone'"

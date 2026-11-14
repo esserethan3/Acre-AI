@@ -1149,6 +1149,43 @@ districts:
     source_url: "https://cuwcd.org/about/governing-documents/"
     as_of: "2026-08-26"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Clearwater Underground Water Conservation District Rules, original rules effective February 1, 2002, amended through August 26, 2026
+      source_url: https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf
+      source_sha256: 89c0dd72cc5aa1b8ce437d8ba4258fce672b4f0d5c19bb3c67eaa84e7795fbfb
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 6.3(g), (k)(1), (m)
+        quote: Drilling a Water Well used solely to supply water for a rig that is actively engaged in Drilling or exploration Operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for Drilling and Operating the Water Well and the Well is located on the same lease or field associated with the Drilling rig.
+        note: on the statute's terms, registered and built to the District's casing rules (6.3(m)), and permitted once its water no longer supplies the rig alone (6.3(k)(1))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 6.3(i), (k)(3); Rule 6.1.1
+        quote: An injection water source well permitted by the Railroad Commission of Texas for secondary or enhanced oil or gas recovery.
+        note: an injection water source well the Railroad Commission permits for secondary or enhanced recovery is exempt, and permitted once its water no longer serves that recovery alone (6.3(k)(3)), while other water for producing a well comes from wells that need the District's permits (6.1.1)
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 4.1; Rule 4.2.1; Rule 6.3(m)(1)
+        quote: All Water Wells, existing and new, must be registered with the District and are required to comply with the District’s registration requirements in these Rules.
+        note: every well, before it is drilled, even one exempt from a permit (4.2.1), the rig-supply and injection water source wells among them (6.3(m))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 5.5.1; Rule 5.5.2
+        quote: A Meter must be installed and Operated on all permitted Non-exempt Wells.
+        note: a permitted well is metered and reports its pumpage each month, a Railroad Commission Chapter 134 well reports monthly (5.5.2), and meters are not required on exempt wells, the rig-supply well among them
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 6.10.27; Rule 13.2
+        quote: If the place of use of the groundwater is outside the district’s boundaries, the Applicant must request approval for export of groundwater outside district boundaries.
+        note: export is approved inside the permit on the Board's weighing of supply in both areas, the aquifer and the plans, the District able to review and limit the amount (6.10.27), with an export fee negotiated or at the Board's rate within the statute's cap, the cap rising each year from 2024 (13.2)
+      term_or_temporary_permit:
+        value: an emergency order allowing non-exempt production without a permit for up to 75 days while an Operating Permit Application is made, and an exemption of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 6.11(a)-(c); Rule 6.3(t)
+        quote: An order issued under this Rule will provide a time limit during which it is effective, which may not exceed 75 calendar days.
   "Gonzales County UWCD":
     production_limit_afy_per_acre: null
     basis: "no per-acre cap; projects capable of more than 3,000 acre-feet a year must mitigate effects on existing permitted wells; export permits and per-acre-foot fees (Rule 15, Appendix D); water moved more than half a mile must go by pipeline"

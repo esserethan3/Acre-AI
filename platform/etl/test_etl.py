@@ -42152,6 +42152,53 @@ check("; Uvalde County UWCD's own rules on oilfield water (" in _qn355
       "  in Uvalde County's northeast corner, about three miles from a rig-supply report over the Bandera line, the "
       "oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Clearwater UWCD's rules on oilfield water (2026-11-14)
+print("\nClearwater UWCD's own rules on oilfield water, from its rules approved August 26, 2026")
+import districtoilfield as _dof356                                            # noqa: E402
+import sitelines as _sl356                                                    # noqa: E402
+_b356 = _dof356.blocks().get("Clearwater UWCD") or {}
+_v356 = {q: str((_b356.get(q) or {}).get("value")) for q in _dof356.VALUES}
+check({k: v for k, v in _v356.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "WITHIN_PERMIT"}
+      and _v356["term_or_temporary_permit"].startswith("an emergency order allowing non-exempt production without a permit "
+                                                     "for up to 75 days")
+      and _b356["production_water_requires_permit"]["rule"] == "Rule 6.3(i), (k)(3); Rule 6.1.1"
+      and _b356["export_permit_required"]["rule"] == "Rule 6.10.27; Rule 13.2"
+      and _b356.get("source_sha256") == "89c0dd72cc5aa1b8ce437d8ba4258fce672b4f0d5c19bb3c67eaa84e7795fbfb"
+      and _b356.get("source_url") == "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf"
+      and str(_b356.get("read_on")) == "2026-11-14" and "amended through August 26, 2026" in _b356.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, production water conditional on the Railroad Commission's "
+      "injection water source well, every well registered, export inside the permit, a 75-day emergency order and a "
+      "180-day rig exemption, frac water silent, read by the rules' hash")
+_raw356 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "clearwater-underground-water-conservation-district--e0c238c9.txt")
+_q356 = [a["quote"] for a in _b356.values() if isinstance(a, dict) and a.get("quote")]
+_t356 = " ".join(open(_raw356, encoding="utf-8").read().split()) if os.path.exists(_raw356) else None
+check(len(_q356) == 6 and (_t356 is None or all(" ".join(q.split()) in _t356 for q in _q356))
+      and (_t356 is None or ("frac" not in _t356.lower() and "hydraulic" not in _t356.lower() and "August 26, 2026" in _t356))
+      and all(";" not in str(a.get("note") or "") for a in _b356.values() if isinstance(a, dict)),
+      f"  its six quotes are the rules' own words, found in the held text of the 2026 rules, which never says frac or "
+      f"hydraulic ({'checked' if _t356 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c356 = _dof356.clause("Clearwater UWCD")
+check(_c356.startswith("Clearwater UWCD's own rules on oilfield water (Clearwater Underground Water Conservation District "
+                       "Rules, original rules effective February 1, 2002, amended through August 26, 2026, read by hand "
+                       "2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 6.3(i), (k)(3); Rule 6.1.1)" in _c356
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(Rule 6.10.27; Rule 13.2)" in _c356
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c356
+      and _c356.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's condition, "
+      "export inside the permit and the one silent question")
+_qn356 = _sl356.LINES["oilfield_supply_wells"]({"location.lat": 30.8100, "location.lon": -97.3200, "parcel.county": "Bell",
+                                               "parcel.gcd": "Clearwater UWCD"}) or ""
+check("; Clearwater UWCD's own rules on oilfield water (" in _qn356
+      and _qn356.index("own rules on oilfield water") < _qn356.index("(TWDB Submitted Drillers' Reports"),
+      "  in Bell County, under a mile from the one rig-supply report inside the District, the oilfield supply wells line "
+      "closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

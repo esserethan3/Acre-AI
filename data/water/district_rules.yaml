@@ -2714,6 +2714,40 @@ districts:
     source_url: "https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf"
     as_of: "2026-03-26"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Hickory Underground Water Conservation District No. 1, Amended District Rules, approved and effective March 26, 2026
+      source_url: https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf
+      source_sha256: cd7e69aa976d2a1c29e2a9dc319d12f31a2e9c4c89ef7742ad0be3dfe4be27cf
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 8.2(B), (G), (I)
+        quote: The District may not require a permit for drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well
+        note: on the statute's terms, the well on the rig's own lease or field, still registered (8.2(G)), and no longer exempt once its water goes to another use or place (8.2(I))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 7.0; Rule 8.2(G)
+        quote: Registration is required for all non-permitted wells drilled in the District including (i) wells that are exempt from permitting under Rule 8.2 and (ii) those used for monitoring purposes.
+        note: every well the rules exempt from a permit, the rig-supply well among them
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 8.7(A), (B); Rule 8.4(E)
+        quote: All permittees shall annually report to the District the total amount pumped per well during the previous year.
+        note: a permitted well reports its pumping by March 15 of the next year, with no flow meter required unless the rules or its permit ask one (8.7(B), 8.4(E)), and an exempt well, the rig-supply well among them, reports nothing
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 13.1; Rule 13.2; Rule 13.6; Rule 13.7
+        quote: requires that an application be made and a transport permit be obtained to transfer groundwater out of the District.
+        note: a transport permit for a transfer permitted after September 1, 1997, from wells that are themselves permitted (13.1), except trucked water for emergencies such as firefighting and occasional truckloads for county or state construction or paving projects (13.2), with a fee negotiated or set in the District's fee schedule (13.6), for a term of at least 3 years, or 30 once a conveyance system is begun (13.7)
+      term_or_temporary_permit:
+        value: none for short-term use, beyond an exemption of up to 180 days, which the District may extend, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 8.2(D)
+        quote: The District may not require a permit for drilling a water well for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District, however, such an exemption may not exceed 180 days unless an extension is granted by the District.
   "Lipan-Kickapoo Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rulebook adopted 4 August 2004 and amended 1 November 2006 and 5 September 2007 was read end to end. It sets no production limit: no per-acre volume, no absolute volume, no formula for one, no management zones. The only two places acre-feet appear anywhere in 41 pages are both in Section 16, TRANSPORTATION OF WATER FROM DISTRICT — the 25 acre-feet a year under which a transfer needs no permit, and the dollar-per-acre-foot transport fee. What this district regulates instead is how many wells a tract may have"

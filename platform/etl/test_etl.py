@@ -41870,6 +41870,50 @@ check("; Menard County Underground Water District's own rules on oilfield water 
       and _qn349.index("own rules on oilfield water") < _qn349.index("(TWDB Submitted Drillers' Reports"),
       "  in Menard the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Hickory UWCD No. 1's rules on oilfield water (2026-11-14)
+print("\nHickory UWCD No. 1's own rules on oilfield water, from its rules approved and effective March 26, 2026")
+import districtoilfield as _dof350                                            # noqa: E402
+import sitelines as _sl350                                                    # noqa: E402
+_b350 = _dof350.blocks().get("Hickory Underground Water Conservation District No. 1") or {}
+_v350 = {q: str((_b350.get(q) or {}).get("value")) for q in _dof350.VALUES}
+check({k: v for k, v in _v350.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v350["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption of up to 180 days")
+      and _b350["rig_supply_exempt"]["rule"] == "Rule 8.2(B), (G), (I)"
+      and _b350["export_permit_required"]["rule"] == "Rule 13.1; Rule 13.2; Rule 13.6; Rule 13.7"
+      and _b350.get("source_sha256") == "cd7e69aa976d2a1c29e2a9dc319d12f31a2e9c4c89ef7742ad0be3dfe4be27cf"
+      and _b350.get("source_url") == "https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf"
+      and str(_b350.get("read_on")) == "2026-11-14" and "effective March 26, 2026" in _b350.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms and still registered, a permitted well's annual report, a "
+      "transport permit for export, a 180-day rig exemption, frac and production water silent, read by the rules' hash")
+_raw350 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "hickory-underground-water-conservation-district-no-1--7cccd842.txt")
+_q350 = [a["quote"] for a in _b350.values() if isinstance(a, dict) and a.get("quote")]
+_t350 = " ".join(open(_raw350, encoding="utf-8").read().split()) if os.path.exists(_raw350) else None
+check(len(_q350) == 5 and (_t350 is None or all(" ".join(q.split()) in _t350 for q in _q350))
+      and (_t350 is None or ("frac" not in _t350.lower() and "hydraulic" not in _t350.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b350.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac or hydraulic "
+      f"({'checked' if _t350 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c350 = _dof350.clause("Hickory UWCD No. 1")
+check(_c350.startswith("Hickory Underground Water Conservation District No. 1's own rules on oilfield water (Hickory "
+                       "Underground Water Conservation District No. 1, Amended District Rules, approved and effective March "
+                       "26, 2026, read by hand 2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 8.2(B), (G), (I))" in _c350
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c350
+      and _c350.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the rig-supply exemption and the "
+      "two silent questions")
+_qn350 = _sl350.LINES["oilfield_supply_wells"]({"location.lat": 31.2330, "location.lon": -98.8810, "parcel.county": "San Saba",
+                                               "parcel.gcd": "Hickory UWCD No. 1"}) or ""
+check("; Hickory Underground Water Conservation District No. 1's own rules on oilfield water (" in _qn350
+      and _qn350.index("own rules on oilfield water") < _qn350.index("(TWDB Submitted Drillers' Reports"),
+      "  in San Saba County, by the District's one rig-supply report, the oilfield supply wells line closes on the "
+      "district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

@@ -42408,6 +42408,65 @@ check("; Hudspeth County UWCD No. 1's own rules on oilfield water (" in _qn360
       "  at Dell City, where the county's rig-supply reports lie more than 5 miles off, the oilfield supply wells line "
       "still speaks and closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Central Texas GCD's rules on oilfield water (2026-11-14)
+print("\nCentral Texas GCD's own rules on oilfield water, from its rules as revised August 25, 2026")
+import districtoilfield as _dof361                                            # noqa: E402
+import oilfieldlens as _ol361                                                 # noqa: E402
+import sitelines as _sl361                                                    # noqa: E402
+import yaml as _yml361                                                        # noqa: E402
+_e361 = ((_yml361.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Central Texas Groundwater Conservation District") or {}
+_b361 = _dof361.blocks().get("Central Texas Groundwater Conservation District") or {}
+_v361 = {q: str((_b361.get(q) or {}).get("value")) for q in _dof361.VALUES}
+check({k: v for k, v in _v361.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "SILENT", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "WITHIN_PERMIT"}
+      and _v361["term_or_temporary_permit"].startswith("only an Emergency Permit of no more than 60 days")
+      and _b361["export_permit_required"]["rule"] == "§ 10.01(a), (c), (d); § 10.02(a)"
+      and _b361["meter_or_report"]["rule"] == "§ 11.01(b)(3)-(5), (c); § 11.05"
+      and _b361.get("source_sha256") == "ce0e7a04a26fb7ee383d205f26318e55c6243d3a89e58301388d76aa042c6d87"
+      and _b361.get("source_url") == ("https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/"
+                                      "CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf")
+      and str(_b361.get("read_on")) == "2026-11-14" and "as revised August 25, 2026" in _b361.get("read_from", "")
+      and _e361.get("export", "").startswith("§ 10.01(a): water carried out of the District is produced under an "
+                                             "Operating Permit")
+      and _e361["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e361.get("as_of") == "2026-08-25",
+      "  every well registered before it is drilled, a permitted or exporting well metered, export inside the "
+      "ordinary permit, a 60-day Emergency Permit, the rig-supply well, frac and production water silent, read by the "
+      "rules' hash, and the entry's export line says what Chapters 10 and 12 hold")
+_raw361 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "central-texas-groundwater-conservation-district--ba504276.txt")
+_q361 = [a["quote"] for a in _b361.values() if isinstance(a, dict) and a.get("quote")]
+_t361 = " ".join(open(_raw361, encoding="utf-8").read().split()) if os.path.exists(_raw361) else None
+check(len(_q361) == 4 and (_t361 is None or all(" ".join(q.split()) in _t361 for q in _q361))
+      and (_t361 is None or ("hydraulic fractur" not in _t361.lower() and "drilling rig" not in _t361.lower()
+                             and "As Revised August 25, 2026" in _t361))
+      and all(";" not in str(a.get("note") or "") for a in _b361.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, found in the held text, which names neither hydraulic fracturing "
+      f"nor a drilling rig ({'checked' if _t361 else 'the text is not on this machine'}), and no note carries a "
+      f"semicolon")
+_c361 = _dof361.clause("Central Texas GCD")
+check(_c361.startswith("Central Texas Groundwater Conservation District's own rules on oilfield water (Central Texas "
+                       "Groundwater Conservation District Rules, as revised August 25, 2026, read by hand 2026-11-14)")
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(§ 10.01(a), (c), (d); § 10.02(a))" in _c361
+      and "short-term permits: only an Emergency Permit of no more than 60 days" in _c361
+      and "silent on a well supplying a drilling rig, water for hydraulic fracturing, water used in producing an oil or gas "
+          "well — the rules say nothing either way, which is not an exemption (for the rig-supply well the statute "
+          "supplies one" in _c361
+      and _c361.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names export inside the permit, the "
+      "Emergency Permit and the three silent questions, with the statute's own exemption for the rig-supply well")
+_rec361 = {"location.lat": 30.7582, "location.lon": -98.2284, "parcel.county": "Burnet", "parcel.gcd": "Central Texas GCD"}
+_qn361 = _sl361.LINES["oilfield_supply_wells"](_rec361) or ""
+_lz361 = _ol361.lens(_rec361, lines={})
+_gd361 = [f["text"] for p in _lz361["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn361 == "" and any(t.startswith("Central Texas Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd361),
+      "  at Burnet, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
+      "silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

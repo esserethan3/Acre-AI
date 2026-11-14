@@ -1387,11 +1387,42 @@ districts:
     applies_to: "operating permits for new wells, on Contiguous Controlled Acres; the value recorded is the (ii) case, which is the one that applies outside the Ellenburger-San Saba"
     not_an_entitlement: "Rule 5.02(c) makes the per-acre figure a ceiling on the lesser of two amounts, not the amount granted; Rule 5.02(a): the District 'shall establish production limitations for all permits and may amend such limitations'"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "§ 10.01(a): water carried out of the District is produced under an Operating Permit, Grandfathered Use Permit or amendment to such a permit, obtained 'before transporting the water out of the District', which may carry stricter conditions (§ 10.01(c)), and the Groundwater Transport Fee is set by Board resolution, negotiated or an export surcharge on the volume (§ 12.02(a)), an exempt well's water moved out paying it too (§ 10.02(a)). Read on 2026-11-14 for the oilfield: block below"
     source_title: "CTGCD Rules as Revised August 25, 2026"
     source_url: "https://centraltexasgcd.org/"
     as_of: "2026-08-25"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Central Texas Groundwater Conservation District Rules, as revised August 25, 2026
+      source_url: https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf
+      source_sha256: ce0e7a04a26fb7ee383d205f26318e55c6243d3a89e58301388d76aa042c6d87
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: SILENT
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: § 3.31(a); § 3.40(6); § 3.01(a)(1)
+        quote: No new well may be drilled or completed until the proposed new well has first been registered with the District.
+        note: every well is registered, exempt wells among them, and no well is drilled without registering and, where required, permitting it
+      meter_or_report:
+        value: CONDITIONAL
+        rule: § 11.01(b)(3)-(5), (c); § 11.05
+        quote: The owner of a well required to be metered under this Section shall equip the well with a flow measurement device meeting the specifications of these Rules and shall operate the meter on the well to measure the flow rate and cumulative amount of groundwater withdrawn from the well.
+        note: a new well that needs an Operating Permit is metered whatever its capacity, as is a new well on a system able to produce 25,000 gallons a day or more and any well whose water is moved out of the District, its meter read and logged each month and the log filed by May 1 (§ 11.05)
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: § 10.01(a), (c), (d); § 10.02(a)
+        quote: must obtain an Operating Permit, Grandfathered Use Permit, or amendment to such a permit from the District in the manner provided under these rules for production and use of water within the District before transporting the water out of the District
+        note: the transport is set in the well's Operating or Grandfathered Use Permit, which may carry stricter conditions and a Groundwater Transport Fee (§ 10.01(c), (d)), and an exempt well's water moved out pays the fee (§ 10.02(a))
+      term_or_temporary_permit:
+        value: only an Emergency Permit of no more than 60 days, its term set by the General Manager, where no suitable surface water or permitted groundwater is immediately available and the need threatens life or public health or safety
+        rule: § 3.65(a), (b), (e)
+        quote: Emergency Permits may be issued for a term determined by the General Manager based upon the nature and extent of the emergency, such term not to exceed 60 calendar days.
   "Colorado County Groundwater Conservation District":
     production_limit_afy_per_acre: 1.00
     basis: "Rule 3.5.7(b): 'Maximum Allowable Withdrawal in Management Zone 2 - A well or well system with an approved operating permit in MZ 2 shall not be operated such that the total annual production exceeds one acre-foot per acre owned or operated, or for which a person can show ownership or possession of groundwater rights.'"

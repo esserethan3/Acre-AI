@@ -428,10 +428,11 @@ datasets:
       NO, and a question not read is left out rather than called silent. Rendered on the oilfield supply wells line
       (districtoilfield.py)
     next: >
-      Duval County is asked for its rules as adopted, inside its
-      permit-register letter (prepared, not sent): its posted 2026 file leaves the effective date blank and stops at
-      printed page 75, before Rule 13 on water wells associated with oil, gas and mining activities, and the held 2018
-      text predates its 2025 and 2026 amendments. Then, by wellbores and disposal wells,
+      Duval County was asked for its rules as adopted in its permit-register letter, sent on 2026-10-31, because its
+      posted 2026 file leaves the effective date blank and stops at printed page 75, before Rule 13 on water wells
+      associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments;
+      its office's reply of 2026-11-10 asked who the requester is and whom the requester represents, and said nothing
+      of the rules. Then, by wellbores and disposal wells,
       Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Coke County, whose rules are
       bound into its management plan at TWDB, and Middle Trinity, whose rules as amended November 13, 2025 are held
   oilfield_register_wells:

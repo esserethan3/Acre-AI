@@ -6527,15 +6527,16 @@ line that needs another of the parcel's fields stays silent there, which is not 
 
 ## Still to do
 
-- **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
-  Permian Basin UWCD, Gateway, Texana, Victoria County, Northern Trinity, Guadalupe County, San Patricio County,
-  Refugio, Kenedy County, Prairielands and Garza County, read on 2026-11-13, and Hemphill County, Medina County,
-  Wes-Tex, Sterling County, Clear Fork and Plateau, read on 2026-11-14 (below); then, by wellbores and disposal wells,
-  Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Coke County, whose rules are bound
-  into its management plan at TWDB, and Middle Trinity, whose rules as amended November 13, 2025 are held. The 32
-  frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the records that govern a frac-supply
-  well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's instruction, and the other 24 that
-  evening at his word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
+- **Held-data item 4, the next districts**: Duval County once it sends its rules as adopted, which its office's reply
+  of 2026-11-10 to the letter of 2026-10-31 did not mention; Permian Basin UWCD, Gateway, Texana, Victoria County,
+  Northern Trinity, Guadalupe County, San Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read
+  on 2026-11-13, and Hemphill County, Medina County, Wes-Tex, Sterling County, Clear Fork and Plateau, read on
+  2026-11-14 (below); then, by wellbores and disposal wells, Brush Country, whose site refused the rules crawler (HTTP
+  406) on 2026-09-17, Coke County, whose rules are bound into its management plan at TWDB, and Middle Trinity, whose
+  rules as amended November 13, 2025 are held. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to
+  ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was sent on
+  2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due 2026-11-17
+  (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
   which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
   the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and

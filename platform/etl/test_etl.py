@@ -42048,6 +42048,53 @@ check("; Southern Trinity Groundwater Conservation District's own rules on oilfi
       "  east of Waco, by the one rig-supply report inside the District, the oilfield supply wells line closes on the "
       "district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Saratoga UWCD's rules on oilfield water (2026-11-14)
+print("\nSaratoga UWCD's own rules on oilfield water, from its rules as amended through November 14, 2024")
+import districtoilfield as _dof354                                            # noqa: E402
+import sitelines as _sl354                                                    # noqa: E402
+_b354 = _dof354.blocks().get("Saratoga Underground Water Conservation District") or {}
+_v354 = {q: str((_b354.get(q) or {}).get("value")) for q in _dof354.VALUES}
+check({k: v for k, v in _v354.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v354["term_or_temporary_permit"].startswith("only an Emergency Permit of no more than 60 days")
+      and _b354["meter_or_report"]["rule"] == "Rule 3.7(a); Rule 5.6"
+      and _b354["export_permit_required"]["rule"] == "Rule 5.1; Rule 5.2; Rule 5.4"
+      and _b354.get("source_sha256") == "27ac470d325cdf0fdf4836591d86fad7735774499d04acd6f5789f000c6911b2"
+      and _b354.get("source_url") == "https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf"
+      and str(_b354.get("read_on")) == "2026-11-14" and "November 14, 2024" in _b354.get("read_from", ""),
+      "  the statute's rig-supply well exempt by reference while § 36.117(d) leaves it so, every new well registered, a "
+      "non-exempt well read monthly, a transport permit outside the exempt wells, a 60-day Emergency Permit, frac and "
+      "production water silent, read by the rules' hash")
+_raw354 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "saratoga-underground-water-conservation-district--2dd21aad.txt")
+_q354 = [a["quote"] for a in _b354.values() if isinstance(a, dict) and a.get("quote")]
+_t354 = " ".join(open(_raw354, encoding="utf-8").read().split()) if os.path.exists(_raw354) else None
+check(len(_q354) == 5 and (_t354 is None or all(" ".join(q.split()) in _t354 for q in _q354))
+      and (_t354 is None or ("frac" not in _t354.lower() and "hydraulic" not in _t354.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b354.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac or hydraulic "
+      f"({'checked' if _t354 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c354 = _dof354.clause("Saratoga UWCD")
+check(_c354.startswith("Saratoga Underground Water Conservation District's own rules on oilfield water (Rules of the "
+                       "Saratoga Underground Water Conservation District, published August 13, 2007, amended June 13, "
+                       "2022, December 1, 2023 and November 14, 2024, read by hand 2026-11-14)")
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 3.7(a); Rule 5.6)" in _c354
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 5.1; Rule 5.2; "
+          "Rule 5.4)" in _c354
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c354
+      and _c354.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the monthly reading, the "
+      "transport permit's exceptions and the two silent questions")
+_qn354 = _sl354.LINES["oilfield_supply_wells"]({"location.lat": 31.1100, "location.lon": -97.9600, "parcel.county": "Lampasas",
+                                               "parcel.gcd": "Saratoga UWCD"}) or ""
+check("; Saratoga Underground Water Conservation District's own rules on oilfield water (" in _qn354
+      and _qn354.index("own rules on oilfield water") < _qn354.index("(TWDB Submitted Drillers' Reports"),
+      "  in Lampasas County, under two miles from a rig-supply report over the Coryell line, the oilfield supply wells "
+      "line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

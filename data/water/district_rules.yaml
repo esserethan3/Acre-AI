@@ -3105,6 +3105,40 @@ districts:
     source_url: "https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf"
     as_of: "2024-11-14"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Saratoga Underground Water Conservation District, published August 13, 2007, amended June 13, 2022, December 1, 2023 and November 14, 2024
+      source_url: https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf
+      source_sha256: 27ac470d325cdf0fdf4836591d86fad7735774499d04acd6f5789f000c6911b2
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.2(2); Rule 2.2(a)
+        quote: A well that meets the requirements of Texas Water Code §§ 36.117 (b) (2) or 36.117 (b) (3) [governing wells permitted by the Railroad Commission of Texas] as long as Texas Water Code § 36.117 (d) does not apply to such wells
+        note: the statute's rig-supply and Chapter 134 mining wells by reference, for as long as the statute's §36.117(d) leaves them exempt, and drilled only after the District's Notice to Proceed (2.2(a))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 2.2(a)
+        quote: The owner of a new well proposed to be located in Lampasas County shall file a well registration form with the District prior to the commencement of drilling.
+        note: every new well, and an exempt one is drilled only after the District issues its Notice to Proceed
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 3.7(a); Rule 5.6
+        quote: will be read monthly by the District to determine the amount of water produced during that month.
+        note: a non-exempt well's flow monitoring device is read monthly by the District, and a transport well's daily production records go to it each month (5.6), while the rules ask neither of an exempt well
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 5.1; Rule 5.2; Rule 5.4
+        quote: An owner of a well producing groundwater that is transported outside of Lampasas County shall obtain a transport permit from the District unless the well is exempt from permitting under Rule 3.2 or this Rule.
+        note: a transport permit however the water leaves, watercourses and bottled water included, but none for an exempt well, the rig-supply well among them, nor for trucked emergency water or an exempt well's water used on a tract straddling the boundary (5.2), with the greater of the fee schedule's export fee and the statute's (5.4)
+      term_or_temporary_permit:
+        value: only an Emergency Permit of no more than 60 days, its term set by the Board or General Manager, where no other water is at hand and an emergency need threatens life or public health or safety
+        rule: Rule 3.13(a)-(c)
+        quote: The General Manager or Board may grant an Emergency Permit authorizing the drilling, equipping, or operation of a well that complies with the spacing requirements of these Rules.
   "Wes-Tex Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "this is the one district read so far whose rules say production is not limited, and they say it in terms. Subchapter C, section 6.20, PRODUCTION LIMITS, in full: 'Pending collection of additional hydrogeologic and other scientific data, production is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.' Everywhere else in this store a null means the rules set no ceiling; here the rules affirmatively state there is none"

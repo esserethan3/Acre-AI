@@ -4641,9 +4641,42 @@ districts:
     a_newer_version_may_exist_and_is_not_held: "this is the rulebook as amended 29 August 2019 and bound into the 2021 plan. The district's own site is southerntrinitygcd.org; its rules link was broken when this crawler reached it, so whether a post-2019 amendment has been adopted is UNKNOWN from here and is not asserted either way"
     why_the_automated_readers_missed_this: "the crawler saw a broken rules link, and the management-plan reader looks for rule headings in extracted text and correctly found none, because the rules in this plan are pixels. A missing text-layer match is not evidence that a district has no rules, and this entry exists because that inference was not drawn"
     what_was_read_and_what_was_not: "pages 200-276 of the scan were read: the definitions (Chapter 1), the whole permit and production chapter (Chapter 5, Subchapters A-F) and Chapter 6 Subchapters A-B, which is where the production limits, the permit findings, the exemptions and the spacing live. Pages 277-324 were NOT read — Chapter 6 Subchapters C-F (well drilling permits, construction, capping, plugging), Chapter 7 (fees), Chapter 8 (meters and reporting), Chapter 9 (procedures and contested cases) and Chapter 10. From about page 265 nearly every page was timing out at 180 seconds under CPU contention rather than yielding text, and the pass was stopped there deliberately. NOTHING in this entry comes from those pages, and this district's metering, reporting and fee provisions are therefore UNREAD rather than absent"
+    the_rest_of_the_rulebook_read_on_2026_11_14: "pages 277-316, the rest of the rulebook (Chapter 6 Subchapters C-F and Chapters 7 to 11), were rendered at 300 dpi and read by local OCR on 2026-11-14, with pages 200-276 again, for the oilfield block below, which rests on Section 7.15 (export fees) and Sections 8.1 and 8.7 (meters and reporting) among others. The metering, reporting and fee provisions are read now, not unread. The figures above still come from the first reading of pages 200-276. The rulebook ends at page 316, and pages 317-324 are the plan's adoption resolution and the notice of its hearing, not rules"
     the_rulebook_spells_one_formation_two_ways: "Chapter 5 writes the 'Hensell Management Zone' and Chapter 6 writes the 'Hensel Formation'. Both are the same Trinity unit; the spellings are quoted as each chapter writes them rather than normalised, because a quotation that has been tidied is no longer a quotation"
     read_on: "2026-09-17"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Southern Trinity Groundwater Conservation District Rules, amended and effective August 29, 2019, bound as Appendix 10.12 of the District's 2021 management plan, through local OCR
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/stgcd/stgcd_mgmt_plan2021.pdf
+      source_sha256: 45ebe8e629b56d1b498afd10989e67d1ab08ac040e50cc3f988191eed849330f
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: § 5.501(a)(3), (j); § 5.503
+        quote: a well to supply water solely for a drilling rig that is actively engaged in drilling or exploration operations permitted by the Railroad Commission of Texas
+        note: free of the drilling and withdrawal permits if the Railroad Commission permit holder is responsible for the well and it lies on the rig's lease, within its field or in close proximity to the rig, a reach wider than the statute's same lease or field, and the exemption lost once the well is used for a purpose that is not exempt (5.501(j), 5.503)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: § 5.601(a); § 5.501(e)
+        quote: No person may drill or operate an exempt well within the boundaries of the District without first registering the well with the District using a registration form approved by the District, and obtaining written District approval of the registration and agreement that the well qualifies as exempt.
+        note: the rig-supply well among them, its registration giving where applicable any Railroad Commission permit relevant to the well (5.601(b)(17)), and its driller's log filed within 60 days of completion (5.501(h))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: § 8.1(a); § 8.7; § 5.501(d)
+        quote: The owner and/or operator of a non-exempt well located within the District shall equip the well with a meter meeting the specifications of these Rules
+        note: every non-exempt well is metered before it withdraws and its readings and withdrawals are recorded on the District's form by the 15th of each month (8.7), a Railroad Commission Chapter 134 well reports monthly (5.501(d)), and the exempt rig-supply well is not among them
+      export_permit_required:
+        value: CONDITIONAL
+        rule: § 5.403(a), (b); § 5.401(b); § 5.411; § 7.15; § 5.501(i)
+        quote: Any person seeking to export groundwater to a place of use outside of the District’s boundaries is required to first file with the District an application to export groundwater on a form prescribed by the District and obtain a groundwater exportation permit from the District.
+        note: a groundwater exportation permit of its own, outside four exceptions, an arrangement in effect before January 7, 2010 at no greater volume, water in a product made in the District, and a tract or a certificated utility area straddling the boundary (5.401(b)), for three years, or thirty once a conveyance system is begun (5.411), with an export fee of half the production fee on the metered volume, reported and paid monthly (7.15), and water from an exempt well taken out of the District owes the production and exportation fees (5.501(i))
+      term_or_temporary_permit:
+        value: SILENT
   # Clear Fork is the first authority in this store whose rules were recovered
   # although TWDB's directory lists NO WEBSITE for it at all. The crawler could
   # not fail to find the rulebook on the district's site, because there is no

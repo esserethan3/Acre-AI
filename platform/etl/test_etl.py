@@ -42001,6 +42001,53 @@ check("; Presidio County Underground Water Conservation District's own rules on 
       "  in Presidio County, by one of its two rig-supply reports, the oilfield supply wells line closes on the "
       "district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Southern Trinity GCD's rules on oilfield water (2026-11-14)
+print("\nSouthern Trinity GCD's own rules on oilfield water, from its 2019 rules bound into its 2021 plan, through local OCR")
+import districtoilfield as _dof353                                            # noqa: E402
+import sitelines as _sl353                                                    # noqa: E402
+_b353 = _dof353.blocks().get("Southern Trinity Groundwater Conservation District") or {}
+_v353 = {q: str((_b353.get(q) or {}).get("value")) for q in _dof353.VALUES}
+check(_v353 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL", "term_or_temporary_permit": "SILENT"}
+      and _b353["meter_or_report"]["rule"] == "§ 8.1(a); § 8.7; § 5.501(d)"
+      and _b353["export_permit_required"]["rule"] == "§ 5.403(a), (b); § 5.401(b); § 5.411; § 7.15; § 5.501(i)"
+      and _b353.get("source_sha256") == "45ebe8e629b56d1b498afd10989e67d1ab08ac040e50cc3f988191eed849330f"
+      and _b353.get("source_url") == "https://www.twdb.texas.gov/groundwater/docs/GCD/stgcd/stgcd_mgmt_plan2021.pdf"
+      and str(_b353.get("read_on")) == "2026-11-14" and "amended and effective August 29, 2019" in _b353.get("read_from", "")
+      and "through local OCR" in _b353.get("read_from", ""),
+      "  the rig-supply well exempt on conditions wider than the statute's, registered, a non-exempt well metered, an "
+      "exportation permit outside four exceptions, frac water, production water and a short-term permit silent, read "
+      "from the plan's scan by its hash")
+_raw353 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "southern-trinity-groundwater-conservation-district--8052e46e.txt")
+_q353 = [a["quote"] for a in _b353.values() if isinstance(a, dict) and a.get("quote")]
+_p353 = open(_raw353, encoding="utf-8").read().split("\f") if os.path.exists(_raw353) else None
+_t353 = " ".join(" ".join(_p353).split()) if _p353 else None
+_r353 = " ".join(" ".join(_p353[199:316]).split()).lower() if _p353 else None
+check(len(_q353) == 4 and (_t353 is None or all(" ".join(q.split()) in _t353 for q in _q353))
+      and (_r353 is None or ("frac" not in _r353 and "hydraulic" not in _r353 and _r353.startswith("southern trinity")))
+      and all(";" not in str(a.get("note") or "") for a in _b353.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, found in the held text, whose rulebook pages 200 to 316 never say "
+      f"frac or hydraulic ({'checked' if _t353 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c353 = _dof353.clause("Southern Trinity GCD")
+check(_c353.startswith("Southern Trinity Groundwater Conservation District's own rules on oilfield water (Southern Trinity "
+                       "Groundwater Conservation District Rules, amended and effective August 29, 2019, bound as Appendix "
+                       "10.12 of the District's 2021 management plan, through local OCR, read by hand 2026-11-14)")
+      and "metering or reporting for such a well is required in the cases the rules name (§ 8.1(a); § 8.7; § 5.501(d))" in _c353
+      and "moving the water out of the district needs a permit, outside the cases the rules except (§ 5.403(a), (b);" in _c353
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, a short-term permit class "
+          "— the rules say nothing either way, which is not an exemption" in _c353
+      and _c353.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the metering cases, the "
+      "exportation permit's exceptions and the three silent questions")
+_qn353 = _sl353.LINES["oilfield_supply_wells"]({"location.lat": 31.6000, "location.lon": -96.9700, "parcel.county": "McLennan",
+                                               "parcel.gcd": "Southern Trinity GCD"}) or ""
+check("; Southern Trinity Groundwater Conservation District's own rules on oilfield water (" in _qn353
+      and _qn353.index("own rules on oilfield water") < _qn353.index("(TWDB Submitted Drillers' Reports"),
+      "  east of Waco, by the one rig-supply report inside the District, the oilfield supply wells line closes on the "
+      "district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

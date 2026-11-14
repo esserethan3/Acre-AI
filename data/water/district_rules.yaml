@@ -2233,7 +2233,7 @@ districts:
           says: "The Coastal Bend GCD of Wharton County, TX has had no such record of any water wells used for hydraulic fracturing of an oil or gas well."
   "Hemphill County Underground Water Conservation District":
     production_limit_afy_per_acre: null
-    basis: "§5.107(a) sets a permit at the LESSER of five bounds, none of which is a general per-acre cap: (1) the amount beneficially usable without waste for the permitted purpose — and for irrigators, the crop water duty in Table 1; (2) what the spacing requirements in §5.407 allow; (3) a maximum production allowance of 2,000 gpm for a well; (4) production such that the aquifer's water level does not decline more than 1% per calendar year of the saturated thickness where the well penetrates it; (5) any Sub-Critical Decline Area production allowance in effect. §5.107(c) applies (1) and (3)-(5) to an existing well"
+    basis: "§5.107(a) sets a permit at the LESSER of five bounds, none of which is a general per-acre cap: (1) the amount beneficially usable without waste for the permitted purpose — and for irrigators, the crop water duty in Table 1; (2) what the spacing requirements in §5.407 allow; (3) a maximum production allowance of 2,000 gpm for a well; (4) production such that the aquifer's water level does not decline more than 1% per calendar year of the saturated thickness where the well penetrates it; (5) the production allowance of any strategic conservation depletion area (SCDA) order in effect. §5.107(c) applies (1) and (3)-(5) to an existing well"
     irrigation_water_duty_afy_per_acre:
       alfalfa: 3.0
       corn: 2.0
@@ -2251,11 +2251,45 @@ districts:
     not_an_entitlement: "the permit is the least of the five bounds, so satisfying one says nothing about the others"
     exempt_gpd: 50000
     exempt_note: "Table 2 exempts domestic and livestock wells at the amount beneficially usable without waste or 50,000 gpd (35 gpm), whichever is LESS — higher than the 25,000 gpd statutory floor used elsewhere in this file, and a ceiling rather than an allowance"
-    export: "not read in this pass"
+    export: "§ 5.607: groundwater from a well in the District goes to a place of use outside it only under a Groundwater Exportation Permit, issued for the uses § 5.105 lists (§ 5.605), for at least three years, or at least 30 where construction of a conveyance system in the District has begun (§ 5.611), except an export arrangement in effect before March 2, 1997 that seeks no increase, emergency water such as for fire fighting trucked out per incident, and occasional truckloads for county or state construction or paving projects (§ 5.603(b)). The export is metered (§ 5.503), reported each quarter (§ 5.719) and pays an export fee per thousand gallons, negotiated each year or set by Board order after a hearing within a cap of 20 cents that rises three percent a year, 21.22 cents in 2026, on water lost running the export project and reject water from treating it as well as on the water exported (§ 4.011). Read on 2026-11-14 for the oilfield: block below"
     source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
     source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
     as_of: "2025-12-09"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Hemphill County Underground Water Conservation District Rules, including rules and amendments adopted through December 9, 2025
+      source_url: https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf
+      source_sha256: e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: § 2.003(54); § 5.203(a)(3); § 5.207(b); § 6.103(3)
+        quote: a water well the production from which is used solely to supply water for a rig actively engaged in drilling or exploration operations for an oil and gas well permitted by the RRC provided that the person holding the RRC permit is responsible for drilling and operating the water well and the well is located either on the same lease or field associated with the drilling rig
+        note: exempt from the production and drilling permits on the statute's terms (5.203(a)(3), 6.103(3)), but registered (5.205) and spaced (5.403), held to the water a rig actively drilling uses without waste or to a strategic conservation depletion area order's allowance (5.207(b), 5.109(a)(3)), and the exemption is lost once the well no longer qualifies, its owner telling the District within 30 days (5.209)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: § 5.205; § 5.303(3); § 5.305(d)(2); § 5.307(12)
+        quote: All owners of a new or existing well to which this subchapter applies as identified in § 5.203, shall register the well as provided in Subchapter D of this chapter.
+        note: the rig-supply well among them, an existing unregistered well put to rig supply registered too (5.305(d)(2)), the registrant showing that the RRC permit holder drills and operates the water well on the same lease or field (5.307(12)), with a $15 fee and a $100 well log deposit for a new well (4.005)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: § 5.503; § 5.505(b); § 5.709; § 5.711
+        quote: Meters installed on new large production wells, or export pipelines, shall be installed and in good working order prior to commencing production from the well, or exportation.
+        note: a meter on a new well able to produce more than 200 gpm, on new small wells that commingle 200 gpm or more, on a production well the Board places in a strategic conservation depletion area, and on any export (5.503), read monthly and reported each January 15 (5.709), and the exempt rig-supply well is not among them, though whoever drills, equips or plugs a well files the TDLR well report within 60 days (5.711)
+      export_permit_required:
+        value: CONDITIONAL
+        rule: § 5.603; § 5.607; § 4.011; § 5.719
+        quote: Any person seeking to export groundwater to a place of use outside of the District’s boundaries is required to obtain a groundwater exportation permit from the District and file with the District an application to export groundwater on a form prescribed by the District.
+        note: a Groundwater Exportation Permit, except for an arrangement in effect before March 2, 1997 that seeks no increase, water trucked out for emergencies such as fire fighting, and occasional truckloads for county or state construction or paving projects (5.603(b)), the export metered (5.503) and reported each quarter with an export fee per thousand gallons, negotiated or set by Board order under a cap that rises three percent a year, 21.22 cents in 2026 (4.011, 5.719)
+      term_or_temporary_permit:
+        value: none for short-term use, beyond an exemption from the production and drilling permits of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: § 5.203(a)(6); § 6.103(6)
+        quote: As used herein, the term "temporarily" shall mean a time period not to exceed 180 days, except that this 180-day period may be extended by the District until the well that is, or will be, permitted by the District is complete.
   "Barton Springs/Edwards Aquifer Conservation District":
     production_limit_afy_per_acre: 0.03069
     production_limit_by_aquifer_afy_per_acre:

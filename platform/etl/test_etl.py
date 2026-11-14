@@ -41243,6 +41243,60 @@ check("; Garza County UWCD's own rules on oilfield water (" in _qn334
       and _qn334.index("own rules on oilfield water") < _qn334.index("(TWDB Submitted Drillers' Reports"),
       "  at Post the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Hemphill County UWCD's rules on oilfield water (2026-11-14)
+print("\nHemphill County UWCD's own rules on oilfield water, from its master rules through December 9, 2025")
+import districtoilfield as _dof335                                            # noqa: E402
+import sitelines as _sl335                                                    # noqa: E402
+_b335 = _dof335.blocks().get("Hemphill County Underground Water Conservation District") or {}
+_v335 = {q: str((_b335.get(q) or {}).get("value")) for q in _dof335.VALUES}
+check({k: v for k, v in _v335.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v335["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption from the production and "
+                                                         "drilling permits of up to 180 days")
+      and _b335["rig_supply_exempt"]["rule"] == "§ 2.003(54); § 5.203(a)(3); § 5.207(b); § 6.103(3)"
+      and _b335["export_permit_required"]["rule"] == "§ 5.603; § 5.607; § 4.011; § 5.719"
+      and _b335.get("source_sha256") == "e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe"
+      and _b335.get("source_url") == "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
+      and str(_b335.get("read_on")) == "2026-11-14" and "adopted through December 9, 2025" in _b335.get("read_from", ""),
+      "  the rig-supply well exempt on its definition's conditions but registered, metering in the cases the rules name, an "
+      "export permit outside three exceptions, the 180-day rig exemption for a District-permitted well, and frac and "
+      "production water silent, read from the master rules by their hash")
+_raw335 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "hemphill-county-underground-water-conservation-district--9280704f.txt")
+_q335 = [a["quote"] for a in _b335.values() if isinstance(a, dict) and a.get("quote")]
+_t335 = " ".join(open(_raw335, encoding="utf-8").read().split()) if os.path.exists(_raw335) else None
+check(len(_q335) == 5 and (_t335 is None or all(" ".join(q.split()) in _t335 for q in _q335))
+      and (_t335 is None or "frac" not in _t335.lower())
+      and all(";" not in str(a.get("note") or "") for a in _b335.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, which never says frac "
+      f"({'checked' if _t335 else 'the text is not on this machine'}), and no note carries a semicolon")
+import yaml as _yml335                                                        # noqa: E402
+_e335 = ((_yml335.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Hemphill County Underground Water Conservation District") or {}
+check(str(_e335.get("export", "")).startswith("§ 5.607: groundwater from a well in the District goes to a place of use outside "
+                                               "it only under a Groundwater Exportation Permit")
+      and "21.22 cents in 2026" in _e335["export"] and _e335["export"].endswith("Read on 2026-11-14 for the oilfield: block below")
+      and "strategic conservation depletion area (SCDA) order" in _e335.get("basis", "")
+      and "Sub-Critical" not in _e335.get("basis", ""),
+      "  the entry's export field is read, and its basis spells SCDA as the rules define it (§ 2.003(56))")
+_c335 = _dof335.clause("Hemphill County UWCD")
+check(_c335.startswith("Hemphill County Underground Water Conservation District's own rules on oilfield water (Hemphill "
+                       "County Underground Water Conservation District Rules, including rules and amendments adopted "
+                       "through December 9, 2025, read by hand 2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (§ 2.003(54);" in _c335
+      and "moving the water out of the district needs a permit, outside the cases the rules except (§ 5.603;" in _c335
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c335
+      and _c335.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption, the export permit "
+      "and the two silent questions")
+_qn335 = _sl335.LINES["oilfield_supply_wells"]({"location.lat": 35.9128, "location.lon": -100.3821, "parcel.county": "Hemphill",
+                                               "parcel.gcd": "Hemphill County UWCD"}) or ""
+check("; Hemphill County Underground Water Conservation District's own rules on oilfield water (" in _qn335
+      and _qn335.index("own rules on oilfield water") < _qn335.index("(TWDB Submitted Drillers' Reports"),
+      "  at Canadian the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

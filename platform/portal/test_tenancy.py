@@ -287,10 +287,10 @@ def main() -> None:
     A.x("update reports set expires=? where id=?", (A.now() - 1, rl))
     check(anon.get(f"/r/{tl}").status_code == 410 and c.get(f"/r/{tl}.md").status_code == 410, "a lapsed link answers 410 to everyone, the workspace included")
     check(c.patch(f"/api/reports/{rl}", json={"expires_days": None}).status_code == 200 and anon.get(f"/r/{tl}").status_code == 200, "clearing the expiry reopens it")
-    n_before = A.q1("select count(*) as n from reports")["n"]
+    n_before = (A.q1("select count(*) as n from reports") or {"n": 0})["n"]
     check(c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "access": "public"}).status_code == 400
           and c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "expires_days": 9999}).status_code == 400
-          and A.q1("select count(*) as n from reports")["n"] == n_before,
+          and (A.q1("select count(*) as n from reports") or {"n": 0})["n"] == n_before,
           "an unknown access mode or an expiry past a year is refused, and leaves no memo open behind it")
     check(c.delete(f"/api/reports/{rw}").status_code == 200 and c.get(f"/r/{tw}").status_code == 404, "revoking a workspace-only link removes it for the workspace too")
 

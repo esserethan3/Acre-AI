@@ -123,7 +123,7 @@ def pull_waterbodies(bb: tuple) -> list:
             rings = [r for r in (f.get("geometry") or {}).get("rings", []) if len(r) >= 4]
             if kind and rings:
                 out.append((kind, (a.get("GNIS_NAME") or "").strip(), acres, rings))
-        if len(feats) < PAGE and not d.get("exceededTransferLimit"):
+        if len(feats) < PAGE and not (d or {}).get("exceededTransferLimit"):
             return out
         offset += len(feats)
 
@@ -152,7 +152,7 @@ def pull(bb: tuple) -> list:
             for path in (f.get("geometry") or {}).get("paths", []):
                 if len(path) >= 2:
                     out.append((r[0], r[1], path))
-        if len(feats) < PAGE and not d.get("exceededTransferLimit"):
+        if len(feats) < PAGE and not (d or {}).get("exceededTransferLimit"):
             return out
         offset += len(feats)
 
@@ -187,7 +187,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     # Waterbodies: the shoreline distance from every ring (holes are shoreline
     # too), and a polygon tree of the outer rings for the centroid in the water.
     shore = [(kind, (name, acres), ring) for kind, name, acres, rings in wbs for ring in rings]
-    hits_w = Index(shore, lat0).nearest_many(lons, lats) if shore else [None] * len(recs)
+    hits_w: list = Index(shore, lat0).nearest_many(lons, lats) if shore else [None] * len(recs)
     from polytree import PolyTree
     inside = PolyTree([{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]},
                         "properties": {"kind": kind, "name": name, "acres": acres}}

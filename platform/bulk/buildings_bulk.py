@@ -77,7 +77,7 @@ def load(bbox: tuple):
 def summarise(plon, plat, pacres, blon, blat, barea, bsrc, lat0: float) -> list[dict]:
     """One dict of the six fields per parcel, flat-earth metres, one tree."""
     import numpy as np
-    from scipy.spatial import cKDTree
+    from scipy.spatial import cKDTree  # type: ignore[attr-defined]
     kx, ky = 111320.0 * math.cos(math.radians(lat0)), 110540.0
     px, py = np.asarray(plon, float) * kx, np.asarray(plat, float) * ky
     rads = np.array([radius_m(a) for a in pacres])
@@ -92,7 +92,7 @@ def summarise(plon, plat, pacres, blon, blat, barea, bsrc, lat0: float) -> list[
     inside = tree.query_ball_point(pts, rads)
     dist, _ = tree.query(pts, k=1, distance_upper_bound=NEAR_M)
     for i, hits in enumerate(inside):
-        rec = {"parcel.bldg_checked_m": round(float(rads[i]))}
+        rec: dict = {"parcel.bldg_checked_m": round(float(rads[i]))}
         if hits:
             a = barea[hits]
             j = hits[int(np.argmax(a))]

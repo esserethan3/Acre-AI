@@ -154,7 +154,7 @@ class CityIndex:
         np, sh = self.np, self.sh
         n = len(lons)
         inside = [None] * n; etj = [None] * n
-        if self.tree is None or not n:
+        if self.tree is None or self.geoms is None or not n:
             return list(zip(inside, etj))
         pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
         pi, gi = self.tree.query(pts, predicate="within")
@@ -213,7 +213,7 @@ class MarketIndex:
         out = {}
         for key, far in (("big", BIG_FAR_M), ("town", TOWN_FAR_M)):
             names, tree = self.sets[key]
-            res = [None] * n
+            res: list = [None] * n
             if tree is not None and n:
                 idx, dist = tree.query_nearest(pts, max_distance=far, return_distance=True, all_matches=False)
                 for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
@@ -257,7 +257,7 @@ def run(path: str, ov: Overlays, dry: bool = False) -> dict:
         inside = [names for names, _ in cls]
     else:                                             # no shapely: the edge search and the ring walk
         etj = Boundaries(near, lat0).etj(lons, lats)
-        inside = [{h.get("NAME") for h in ov.hits(r["location.lat"], r["location.lon"], "cities") if h.get("NAME")} or None
+        inside = [{nm for h in ov.hits(r["location.lat"], r["location.lon"], "cities") if (nm := h.get("NAME"))} or None
                   for r in recs]
     mk = make_market_index(layer["features"], lat0)          # every city in the state, this county's metres
     market = mk.nearest(lons, lats) if mk is not None else [(None, None)] * len(recs)

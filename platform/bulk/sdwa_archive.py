@@ -116,7 +116,8 @@ def fetch_texas_rows(member: str, dest: str, dropped: tuple[str, ...] = (), forc
                 yield buf.decode("utf-8-sig", "replace")
 
     rows_nat = rows_kept = 0
-    header = keep = None
+    header: list[str] | None = None
+    keep: list[int] = []
     tmp = dest + ".part"
     with open(tmp, "w", newline="", encoding="utf-8") as out:
         w = csv.writer(out)
@@ -133,6 +134,8 @@ def fetch_texas_rows(member: str, dest: str, dropped: tuple[str, ...] = (), forc
             if len(row) > ki and row[ki].upper().startswith(prefix):
                 rows_kept += 1
                 w.writerow([row[i] if i < len(row) else "" for i in keep])
+    if header is None:
+        raise MemberNotAsDeclared(f"{member}: no header row")
     os.replace(tmp, dest)
     os.remove(blob)
     meta = {"member": member, "archive": archive, "retrieved": dt.date.today().isoformat(),

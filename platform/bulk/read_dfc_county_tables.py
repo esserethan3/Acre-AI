@@ -272,7 +272,7 @@ def read_lines(path: str) -> list:
         return fh.read().split("\n")
 
 
-def rows_after(lines: list, banner: str, known: set, parts: bool = False) -> list:
+def rows_after(lines: list, banner: str, known: dict, parts: bool = False) -> list:
     """Every data row under every appearance of `banner`.
 
     A long table is printed once per page, banner and all, so the banner is
@@ -305,7 +305,7 @@ def rows_after(lines: list, banner: str, known: set, parts: bool = False) -> lis
     return out
 
 
-def split_row(toks: list, known: set, parts: bool) -> tuple:
+def split_row(toks: list, known: dict, parts: bool) -> tuple:
     """A row's county name off the front of its cells.
 
     County names run to two words ("Red River", "San Saba") and Upper Trinity's
@@ -339,7 +339,7 @@ def split_row(toks: list, known: set, parts: bool) -> tuple:
     return None, []
 
 
-def parse_table(spec: dict, known: set) -> list:
+def parse_table(spec: dict, known: dict) -> list:
     lines = read_lines(os.path.join(RAW, spec["file"]))
     parts = spec["shape"] == "county_part_by_column"
     rows = rows_after(lines, spec["banner"], known, parts)
@@ -691,7 +691,7 @@ def area_wide(path: str = AREA_WIDE, verify: bool = True) -> list:
     return out
 
 
-def non_relevant_by_district(cross: str = None) -> tuple:
+def non_relevant_by_district(cross: str | None = None) -> tuple:
     """Non-relevant designations whose Location names a DISTRICT, given counties.
 
     A management area may declare part of a relevant aquifer NON-RELEVANT for

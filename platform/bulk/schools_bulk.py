@@ -81,7 +81,7 @@ def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
             rated += 1
             mix[row["overall_rating"]] = mix.get(row["overall_rating"], 0) + 1
         try:
-            rec["parcel.school_score"] = float(row.get("overall_score"))
+            rec["parcel.school_score"] = float(row.get("overall_score", ""))
         except (TypeError, ValueError):
             pass
     if not dry:

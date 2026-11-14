@@ -106,8 +106,12 @@ def build(out_path: str = OUT) -> dict:
     con.execute(f"CREATE VIEW lv AS SELECT * FROM read_parquet('{LEVELS}')")
     con.execute(f"CREATE VIEW we AS SELECT * FROM read_parquet('{WELLS}')")
 
-    last_year = con.execute(
-        "SELECT max(CAST(substr(date,1,4) AS INTEGER)) FROM lv WHERE date IS NOT NULL").fetchone()[0]
+    last = con.execute(
+        "SELECT max(CAST(substr(date,1,4) AS INTEGER)) FROM lv WHERE date IS NOT NULL").fetchone()
+    last_year = last[0] if last else None
+    if last_year is None:
+        print(f"{LEVELS} holds no dated measurement — run build_gwdb.py first", file=sys.stderr)
+        sys.exit(2)
     lo = last_year - WINDOW_Y
 
     # Usable measurement = TWDB marks it publishable, does not annotate it as
@@ -229,8 +233,8 @@ def build(out_path: str = OUT) -> dict:
                       "joined to the well inventory for county and aquifer",
             "gwdb_retrieved": gwmeta.get("retrieved"),
             "gwdb_sha256": gwmeta.get("sha256"),
-            "measurements_in_store": int(con.execute("SELECT count(*) FROM lv").fetchone()[0]),
-            "measurements_used": int(con.execute("SELECT count(*) FROM ok").fetchone()[0]),
+            "measurements_in_store": int((con.execute("SELECT count(*) FROM lv").fetchone() or (0,))[0]),
+            "measurements_used": int((con.execute("SELECT count(*) FROM ok").fetchone() or (0,))[0]),
             "what_makes_a_measurement_usable":
                 "TWDB marks it Publishable, does not annotate it as questionable, and it carries "
                 "both a depth below land surface and a date. Everything counted here passed that "

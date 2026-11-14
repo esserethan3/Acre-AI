@@ -71,12 +71,16 @@ HIGH = {105, 106, 107, 108, 109, 123, 124, 145, 146, 147, 148, 149, 164, 165, 18
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def fetch(bb: tuple, dest: str, retries: int = 8, albers: tuple | None = None) -> str:
+def fetch(bb: tuple | None, dest: str, retries: int = 8, albers: tuple | None = None) -> str:
     """A box of the fuel-model raster as an int16 GeoTIFF (EPSG:5070, 30 m):
     the county box in degrees, or a tile already in Albers metres. The
     service answers 500 on a West Texas county box (Pecos is 6,700 px
     across), so counties are read in tiles."""
-    x0, y0, x1, y1 = albers if albers else albers_box(bb)
+    if not albers:
+        if bb is None:
+            raise SystemExit("fetch: give a county box in degrees or a tile in Albers metres")
+        albers = albers_box(bb)
+    x0, y0, x1, y1 = albers
     w, h = int((x1 - x0) / PX_M) + 1, int((y1 - y0) / PX_M) + 1
     if w > MAX_PX or h > MAX_PX:
         raise SystemExit(f"county box is {w}x{h} px at 30 m, past {MAX_PX} — tile it")

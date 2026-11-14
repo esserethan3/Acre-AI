@@ -10354,3 +10354,39 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
   before.
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite and the map build suite, which run `stratmap_convert`, `regrid_pull` and the others.
+
+## Twenty-two modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 95 files #374 left on `platform/pyright_pending.txt`, 22 are clean now and off
+  it, which holds 73 files with 891 errors. Eighteen are in `platform/bulk` (`build_fhfa_hpi`,
+  `build_gw_levels_county`, `build_roads_osm`, `build_usgs_gwlevels`, `buildings_bulk`, `city_bulk`,
+  `designations_bulk`, `fuels_bulk`, `oil_counties`, `read_dfc_county_tables`, `schools_bulk`, `sdwa_archive`,
+  `slope_bulk`, `spotcheck`, `streams_bulk`, `terrain_bulk`, `wetlands_bulk`, `zonal_slope_bulk`), three in
+  `platform/etl` (`industrial_sensitivity`, `pacs_layout`, `purge_licensed`), and the last is the tenancy suite
+  (`test_tenancy`). They held 57 errors, two to four each. No refresh job runs any of them (runner parity reaches no
+  source from them), and no store moves.
+- **Seven paths that raised a TypeError, none of them taken by a caller today.** `fuels_bulk`'s and `slope_bulk`'s
+  `fetch()`, given neither a county box nor an Albers tile, says so (every call gives it a tile). `terrain_bulk` gives
+  a parcel with a longitude and no latitude no slope points, as it gives one with neither. `sdwa_archive` stops on an
+  archive member with no rows at all, as it stops on one without its key column. `build_gw_levels_county` stops on a
+  levels store with no dated measurement, as it stops on a missing one. `pacs_layout` stops when the layout is given
+  neither as a spreadsheet nor as a PDF, where openpyxl raised. And `build_usgs_gwlevels`'s retry loop has a failure
+  to raise even when it made no attempt.
+- **The rest say what the code rests on.** The FHFA sheet's Year cell, a number in every Texas row, read under a type
+  comment; a way with no highway tag looked up by the empty name, which takes the default speed as None did; a
+  school's score and a USGS well measurement's value, when missing, read as the empty string, which the same except
+  clause catches; the marker audit's readers, row functions and score functions alike, held in one list, and its
+  phrase reader taking any value, as it always read None as empty; rasterio's `Window`, whose constructor attrs makes
+  at run time, called under a type comment as `cropland.py`'s two calls are; max()'s and COUNT(*)'s one row read once,
+  in two modules and the tenancy suite; SciPy's `cKDTree` imported under a type comment, as in #374; a parcel's
+  building record holding a source name beside its counts; the city tree's absence taken as its geometries' too, as
+  both are made together; a city's name read once where the set already kept only named cities; the nearest lists in
+  four modules declared lists; the LCRA hits' empty-tuple default named in its signature; a county's well tally
+  declared a dict of a count and two Counters; the DFC table reader's county names declared the dict `county_names()`
+  gives, which its readers already looked up with `get()`; a waterbody page's reply read as present once its features
+  are; `pyogrio.raw` imported by name; a sensitivity run's kept baseline taken by value, and its perturbed composite
+  declared a number, since every record it keeps has its freight score; and a synthetic record allowed the missing
+  sub-score it is given.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports seventeen of the 22; the tenancy suite; and an import of each of the other four
+  (`build_fhfa_hpi`, `build_gw_levels_county`, `oil_counties`, `zonal_slope_bulk`).

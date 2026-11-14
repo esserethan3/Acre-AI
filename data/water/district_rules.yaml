@@ -326,12 +326,47 @@ districts:
     spacing: "Rule 12 governs spacing and production together; the spacing distances were not extracted in this pass"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
-    the_file_name_is_not_the_document: "the district links this rulebook as 'District Rules revised 11282023', but the document's own adoption history ends at September 13, 2016 (originally adopted November 28, 1994; amended 1998, 2000, 2002, 2009, 2010 and 2016). The as_of below is the document's own latest amendment, not the file name's date"
-    source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through September 13, 2016"
-    source_url: "https://www.uvaldecountyuwcd.org/downloads"
+    the_title_page_names_a_2023_amendment: "the district links this rulebook as 'District Rules revised 11282023', and the held copy's own title page lists 'Amended November 28, 2023' after September 13, 2016, though the paragraph opening the rules still gives the adoption history only through 2016. This entry first read that paragraph alone and said the document's history ended in 2016 and the file name's date was not the document's. It is: the as_of below is the title page's latest amendment, and the source the document itself, put right on 2026-11-14 when the rules were read for the oilfield block below"
+    source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through November 28, 2023"
+    source_url: "https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
     adopted: "1994-11-28"
-    as_of: "2016-09-13"
+    as_of: "2023-11-28"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through November 28, 2023
+      source_url: https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf
+      source_sha256: fd54163ee5f04a23e8d43313121c9e3e2b15abee7ce754767af0820c23eaaaaf
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.1(b)(2), (c)(2); Rule 5.2(a)
+        quote: the drilling of a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, registered before it is drilled like every exempt well (5.2), and permitted once its purpose is no longer solely to supply the rig (5.1(c)(2))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 5.1(e); Rule 6.1(a)
+        quote: This rule applies to test wells and to wells used to produce groundwater, including wells used to supply groundwater for activities related to the exploration or production of hydrocarbons or minerals.
+        note: the exemption rule names wells supplying water for the production of hydrocarbons among the wells it governs, it exempts none of them but the rig-supply well, and a new well it does not exempt needs a construction and an operating permit (6.1(a))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.2(a), (b), (d)
+        quote: No person shall construct, drill, complete, change type of use, plug, abandon, or alter the size of an exempt well in the District without registering the exempt well.
+        note: the rig-supply well among them, on the District's form with a $100 deposit before the work begins, the registration void if the well is not drilled and completed within four months (5.2(d))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 12.2(e); Rule 5.4
+        quote: Each well that is subject to this Rule shall be equipped with a meter.
+        note: every well permitted under the production limits is metered, a Railroad Commission Chapter 134 well reports monthly (5.4), and the rules ask no meter or report of the exempt rig-supply well
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 9.1; Rule 9.3; Rule 6.1(c); Rule 5.6; Rule 4.3
+        quote: groundwater produced from a well within the District may not be transported outside the District's boundaries, except as provided in Rule 9.3, unless the Board has issued to the well owner or operator a transportation permit and all other permits required to drill and produce water from such well
+        note: a transportation permit outside three exceptions, a project begun by June 1, 1997, water in a manufactured product, bottled water not among them, and irrigation on one owner's tract straddling the county line (9.3), water from an exempt well taken out being subject to the permits and the export fees (5.6), and an export fee negotiated but never less than 2.5 cents a thousand gallons (4.3)
+      term_or_temporary_permit:
+        value: SILENT
   "High Plains UWCD No.1":
     production_limit_afy_per_acre: 1.50
     basis: "Rule 5.2(a): maximum Allowable Production Rate for Permitted Wells is 1.50 acre-feet per Contiguous Acre per year (from 1 January 2015)"

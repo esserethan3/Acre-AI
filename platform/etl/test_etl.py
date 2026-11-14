@@ -23449,8 +23449,9 @@ check(_uv and "not acres owned" in _uv["an_irrigated_acre_is_not_an_owned_acre"]
       "an irrigated acre is not an owned acre, and the entry says so")
 check(_uv and "does not break contiguity" in _uv["contiguity_survives_a_road"],
       "a right of way does not break contiguity here, which is district-specific")
-check(_uv and "2016" in _uv["as_of"] and "11282023" in _uv["the_file_name_is_not_the_document"],
-      "the as_of is the document's own amendment date, not the date in its file name")
+check(_uv and _uv["as_of"] == "2023-11-28"
+      and "Amended November 28, 2023" in _uv["the_title_page_names_a_2023_amendment"],
+      "the as_of is the title page's own latest amendment, November 28, 2023, the date the file's name carries too")
 
 # ---------------------------------------------------------------- the word boundary a filename does not have
 # Southern Trinity GCD publishes its adopted rules as
@@ -42094,6 +42095,62 @@ check("; Saratoga Underground Water Conservation District's own rules on oilfiel
       and _qn354.index("own rules on oilfield water") < _qn354.index("(TWDB Submitted Drillers' Reports"),
       "  in Lampasas County, under two miles from a rig-supply report over the Coryell line, the oilfield supply wells "
       "line closes on the district's own rules, before its source note")
+release_stores()
+# ---------------------------------------------------------------- Uvalde County UWCD's rules on oilfield water (2026-11-14)
+print("\nUvalde County UWCD's own rules on oilfield water, from its rules as amended through November 28, 2023")
+import districtoilfield as _dof355                                            # noqa: E402
+import sitelines as _sl355                                                    # noqa: E402
+import yaml as _yml355                                                        # noqa: E402
+_e355 = ((_yml355.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Uvalde County UWCD") or {}
+_b355 = _dof355.blocks().get("Uvalde County UWCD") or {}
+_v355 = {q: str((_b355.get(q) or {}).get("value")) for q in _dof355.VALUES}
+check(_v355 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL", "term_or_temporary_permit": "SILENT"}
+      and _b355["production_water_requires_permit"]["rule"] == "Rule 5.1(e); Rule 6.1(a)"
+      and _b355["meter_or_report"]["rule"] == "Rule 12.2(e); Rule 5.4"
+      and _b355.get("source_sha256") == "fd54163ee5f04a23e8d43313121c9e3e2b15abee7ce754767af0820c23eaaaaf"
+      and _b355.get("source_url") == "https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
+      and str(_b355.get("read_on")) == "2026-11-14" and "amended through November 28, 2023" in _b355.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, production water under a permit by the exemption rule's own "
+      "reach, registration, metering of permitted wells, a transportation permit outside three exceptions, frac water "
+      "and a short-term permit silent, read by the rules' hash")
+check(_e355.get("as_of") == "2023-11-28" and _e355.get("source_url") == _b355.get("source_url")
+      and "amended through November 28, 2023" in _e355.get("source_title", "")
+      and "Amended November 28, 2023" in _e355.get("the_title_page_names_a_2023_amendment", "")
+      and "the_file_name_is_not_the_document" not in _e355 and _e355.get("status") == "PARTIAL",
+      "  the entry's date is the title page's 2023 amendment, its source the document read, and the field that said "
+      "otherwise is gone")
+_raw355 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "uvalde-county-underground-water-conservation-district--8caee89e.txt")
+_q355 = [a["quote"] for a in _b355.values() if isinstance(a, dict) and a.get("quote")]
+_t355 = " ".join(open(_raw355, encoding="utf-8").read().split()) if os.path.exists(_raw355) else None
+check(len(_q355) == 5 and (_t355 is None or all(" ".join(q.split()) in _t355 for q in _q355))
+      and (_t355 is None or ("frac" not in _t355.lower() and "hydraulic" not in _t355.lower()
+                             and "Amended September 13, 2016 Amended November 28, 2023" in _t355))
+      and all(";" not in str(a.get("note") or "") for a in _b355.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the held text, whose title page lists the 2023 amendment "
+      f"and which never says frac or hydraulic ({'checked' if _t355 else 'the text is not on this machine'}), and no "
+      f"note carries a semicolon")
+_c355 = _dof355.clause("Uvalde County UWCD")
+check(_c355.startswith("Uvalde County UWCD's own rules on oilfield water (Rules of the Uvalde County Underground Water "
+                       "Conservation District, adopted November 28, 1994, amended through November 28, 2023, read by hand "
+                       "2026-11-14)")
+      and "water used in producing an oil or gas well needs a permit (Rule 5.1(e); Rule 6.1(a))" in _c355
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 12.2(e); Rule 5.4)" in _c355
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 9.1;" in _c355
+      and "silent on water for hydraulic fracturing, a short-term permit class — the rules say nothing either way, which "
+          "is not an exemption" in _c355
+      and _c355.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's permit, the "
+      "metering cases, the transportation permit and the two silent questions")
+_qn355 = _sl355.LINES["oilfield_supply_wells"]({"location.lat": 29.6200, "location.lon": -99.4200, "parcel.county": "Uvalde",
+                                               "parcel.gcd": "Uvalde County UWCD"}) or ""
+check("; Uvalde County UWCD's own rules on oilfield water (" in _qn355
+      and _qn355.index("own rules on oilfield water") < _qn355.index("(TWDB Submitted Drillers' Reports"),
+      "  in Uvalde County's northeast corner, about three miles from a rig-supply report over the Bandera line, the "
+      "oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

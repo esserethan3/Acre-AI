@@ -4494,6 +4494,18 @@ record cites by hash is on `main`.
   passed, in 20.8 minutes, against run 3444's 20.7. The checkout took 1.3 minutes against 1.4, the ETL suite, two
   blocks larger, 12.2 against 12.0, and the type check 69 seconds against 67. The presentation, portal and tenancy
   suites took 45, 100 and 34 seconds, as in run 3444. The job ended 9.2 minutes inside its 30-minute limit.
+- *2026-11-14, #152:* Martin County's work resumed, in the guides and the oilfield doc, fifty-two modules off the type
+  check's pending list, and #151's CI record: `cd01b6b6`, `56510bc3`, `5be34c94` and `5869af3d`. `checks.sh` passed in
+  full on `5869af3d`, 23 minutes (18:56 to 19:19 UTC), on its second run; its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change since the branch's last push, and ran nothing. Its first run
+  stopped at the portal suite: a scratch tree's copy of another module had been written through a link over
+  `platform/etl/districtregisters.py`, which was put back from HEAD, and nothing was pushed from that run. Its smoke
+  job, tests run 3447 (id 43631522793), passed every step from 19:20 to 19:25 UTC. #152 merged with a merge commit,
+  `839f3a69`, at 19:26 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3448 (id 43632062857), from 19:26 to 19:46 UTC: every suite and the type check passed, in 19.9 minutes, against run
+  3446's 20.8. The checkout took 1.2 minutes against 1.3, the ETL suite, with no block added, 12.3 against 12.2, the
+  presentation suite 41 seconds against 45, the portal suite 92 against 100, the tenancy suite 33 against 34 and the
+  type check 55 against 69. The job ended 10.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

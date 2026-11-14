@@ -366,12 +366,14 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      19 of the 86 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
+      20 of the 87 districts read for oilfield water answer frac water in their own words, reaching 47 counties: Reeves
       County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
       Sandy Land (Rule 3.1(b)), Upper Trinity (Rule 3.2(b)) and Prairielands (Rule 2.3(b)) say their rig-supply exemption does not take in a well
-      supplying hydraulic fracturing, and Rolling Plains' 2024 rules say a well used for petroleum formation stimulation
+      supplying hydraulic fracturing, Hill Country's rules say rig drilling does not include hydraulic fracturing or
+      secondary recovery operations (Rule 5.2.C(1)), and Rolling Plains' 2024 rules say a well used for petroleum
+      formation stimulation
       is not exempt (Rule 3.40(17)(A)); Brazoria County ends the rig-supply exemption once any of the water goes to
       fracturing (§3.4(b)); Gonzales County exempts a frac-supply well only on the lease or field it serves, and in the
       Yegua-Jackson only below 350 ft (Rules 5.C and 5.D); McMullen (Rules 5(a) and 15(b)(2)), Rusk County (Rules 9.3
@@ -403,8 +405,8 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      86 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 167 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      87 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 168 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -431,7 +433,8 @@ datasets:
       (Presidio), Southern Trinity (McLennan), Saratoga (Lampasas), Uvalde County (Uvalde, with an edge of
       Zavala in TCEQ's layer, both reached already), Clearwater (Bell), Kinney County (Kinney, reached already),
       Barton Springs/Edwards Aquifer (Travis, with Hays and Caldwell reached already), Headwaters (Kerr), Hudspeth
-      County (Hudspeth, reached already), Central Texas (Burnet) and Cow Creek (Kendall), read on 2026-11-14.
+      County (Hudspeth, reached already), Central Texas (Burnet), Cow Creek (Kendall) and Hill Country (Gillespie),
+      read on 2026-11-14.
       Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was
@@ -450,7 +453,9 @@ datasets:
       pages, Clearwater's rules approved August 26, 2026, fetched once on 2026-11-14 (the store holds its 2023
       rules), Barton Springs/Edwards Aquifer's Volume 1 of October 16, 2026, fetched once on 2026-11-11 (the store
       holds its rules of August 14, 2025), Hudspeth County's rules of September 16, 2024, fetched once on 2026-11-14
-      (the copy its entry was read from, which the store did not hold), and Rolling
+      (the copy its entry was read from, which the store did not hold), Hill Country's rules from its 2024 management
+      plan at TWDB, fetched once on 2026-11-14 (the plans store's copy, whose hash it matched, is not on this machine),
+      and Rolling
       Plains' rules as revised June 25, 2024, which its 2025 plan names
       (the store holds the older copy inside TWDB's 2020 plan). The Edwards Aquifer Authority is answered from its own
       closed list of wells that withdraw without a permit, and it forbids export outright (§ 711.220(a)). SILENT is not
@@ -467,7 +472,9 @@ datasets:
       whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County,
       to be read after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River
       Authority and Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules
-      are not held, and Hill Country, whose rules are bound into its 2024 management plan at TWDB
+      are not held, Hays Trinity, whose entry was read from its drought management page and whose rules are not
+      held, Comal Trinity, of whose eleven chapters of rules only the first is held, and Blanco-Pedernales, whose
+      rules are held
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

@@ -4339,6 +4339,46 @@ districts:
     as_of: "2023-11-14"
     read_on: "2026-09-17"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: District Rules of the Hill Country Underground Water Conservation District, amendments adopted November 14, 2023, bound into its 2024 management plan at TWDB
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf
+      source_sha256: bf642d8e39c02edc57938a70c28e55fcf712921321e1c86bff58e54c21613754
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.2.C(1); Rule 5.2.H, I
+        quote: provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: a well for a rig drilling or exploring for an oil or gas well, on the statute's terms, the Railroad Commission permit holder drilling and operating it on the rig's lease or field, though the District may require a permit under Section 36.117(d)(1), registered before it is drilled (5.2.I), and no longer exempt once its water is used otherwise (5.2.H)
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well)
+        quote: Drilling or exploration operations for an oil and gas well does not include hydraulic fracturing operations or secondary recovery operations.
+        note: the rig-supply exemption stops short of fracturing, and a well the exemptions do not reach is a permitted well under the rules' definition
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well)
+        quote: Drilling or exploration operations for an oil and gas well does not include hydraulic fracturing operations or secondary recovery operations.
+        note: water for secondary recovery is outside the rig-supply exemption, so its well is a permitted well, as in Gonzales County's rules
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 6.1.A; Rule 5.2.I
+        quote: All wells exempt from permitting under Rule 5.2 shall be registered with the District.
+        note: an exempt well is registered before it is drilled (5.2.I)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 5.5.A, B
+        quote: A permittee shall file with the District annual reports describing the amount of water produced and used for the permitted purpose during the previous year.
+        note: a permitted well reports each year by March 15, and the Board may require monitoring devices on permitted wells, an hour meter among them
+      export_permit_required:
+        value: CONDITIONAL
+        rule: Rule 10.2; Rule 10.8
+        quote: A permit is required to export groundwater outside the boundaries of the District via pipeline or canal.
+        note: an Export Permit for water carried out by pipeline or canal, for at least three years or thirty once a conveyance system is begun and renewed every five (10.8), while de minimis amounts may go by fire truck, water truck or temporary hoses, and a retail public utility's small exports need no permit
+      term_or_temporary_permit:
+        value: a Temporary Production Permit for a set time and production amount, the Board acting on it, after which the well returns to its earlier status, and a 180-day exemption, extendable, for a rig drilling a District-permitted well
+        rule: Rule 5.8; Rule 1.1 (Temporary Permit); Rule 5.2.C(2)
+        quote: a temporary permit to operate or perform another activity that is not related to a non-exempt well, but the usage is not considered exempt, for a set time and production amount assigned
   "Jeff Davis County UWCD":
     production_limit_afy_per_acre: null
     why_no_scalar: "Rule 11.1(c) sets the cap BY AQUIFER and names only four, with no default for anything else: Igneous 2 acre-feet per surface acre per year, Edwards-Trinity 2, Rustler Downdip 2, West Texas Bolsons 1. Three of the four agree and the fourth is half of them, so a single figure would be right in much of the district and twice the allowance in the Bolsons. Which figure governs depends on the aquifer the well completes in, and this district's boundary spans six counties and several aquifers"

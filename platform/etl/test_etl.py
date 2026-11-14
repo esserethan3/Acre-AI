@@ -42524,6 +42524,58 @@ check(_qn362 == "" and any(t.startswith("Cow Creek Groundwater Conservation Dist
       "  at Boerne, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line is "
       "silent and the oilfield lens's groundwater-district row carries the district's own rules")
 release_stores()
+# ---------------------------------------------------------------- Hill Country UWCD's rules on oilfield water (2026-11-14)
+print("\nHill Country UWCD's own rules on oilfield water, from its rules bound into its 2024 management plan")
+import districtoilfield as _dof363                                            # noqa: E402
+import oilfieldlens as _ol363                                                 # noqa: E402
+import sitelines as _sl363                                                    # noqa: E402
+import yaml as _yml363                                                        # noqa: E402
+_e363 = ((_yml363.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Hill Country UWCD") or {}
+_b363 = _dof363.blocks().get("Hill Country UWCD") or {}
+_v363 = {q: str((_b363.get(q) or {}).get("value")) for q in _dof363.VALUES}
+check({k: v for k, v in _v363.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "YES",
+          "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
+      and _v363["term_or_temporary_permit"].startswith("a Temporary Production Permit for a set time and production amount")
+      and _b363["frac_supply_requires_permit"]["rule"] == "Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well)"
+      and _b363["export_permit_required"]["rule"] == "Rule 10.2; Rule 10.8"
+      and _b363.get("source_sha256") == "bf642d8e39c02edc57938a70c28e55fcf712921321e1c86bff58e54c21613754"
+      and _b363.get("source_url") == _e363.get("source_url")
+      == "https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf"
+      and str(_b363.get("read_on")) == "2026-11-14" and "amendments adopted November 14, 2023" in _b363.get("read_from", ""),
+      "  the rig-supply well exempt on the statute's terms, frac water and secondary-recovery water outside that "
+      "exemption and so under permit, every exempt well registered, a permitted well reporting each year, an Export "
+      "Permit for pipeline or canal, a Temporary Production Permit, read from the plan the entry was read from")
+_raw363 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "hill-country-underground-water-conservation-district--781f0772.txt")
+_q363 = [a["quote"] for a in _b363.values() if isinstance(a, dict) and a.get("quote")]
+_t363 = " ".join(open(_raw363, encoding="utf-8").read().split()) if os.path.exists(_raw363) else None
+check(len(_q363) == 7 and (_t363 is None or all(" ".join(q.split()) in _t363 for q in _q363))
+      and (_t363 is None or _t363.lower().count("hydraulic fracturing") == 1)
+      and all(";" not in str(a.get("note") or "") for a in _b363.values() if isinstance(a, dict)),
+      f"  its seven quotes are the rules' own words, found in the held text of the plan, which names hydraulic "
+      f"fracturing once, in the rig-supply rule ({'checked' if _t363 else 'the text is not on this machine'}), and no "
+      f"note carries a semicolon")
+_c363 = _dof363.clause("Hill Country UWCD")
+check(_c363.startswith("Hill Country UWCD's own rules on oilfield water (District Rules of the Hill Country Underground "
+                       "Water Conservation District, amendments adopted November 14, 2023, bound into its 2024 "
+                       "management plan at TWDB, read by hand 2026-11-14)")
+      and "water for hydraulic fracturing needs a permit (Rule 5.2.C(1); Rule 5.1; Rule 1.1 (Non-exempt (permitted) well))"
+          in _c363
+      and "water used in producing an oil or gas well needs a permit (Rule 5.2.C(1);" in _c363
+      and "silent on" not in _c363 and _c363.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause puts frac water and production water "
+      "under permit, with no question left silent")
+_rec363 = {"location.lat": 30.2752, "location.lon": -98.8720, "parcel.county": "Gillespie", "parcel.gcd": "Hill Country UWCD"}
+_qn363 = _sl363.LINES["oilfield_supply_wells"](_rec363) or ""
+_lz363 = _ol363.lens(_rec363, lines={})
+_gd363 = [f["text"] for p in _lz363["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn363 == "" and any(t.startswith("Hill Country UWCD's own rules on oilfield water (") for t in _gd363),
+      "  at Fredericksburg, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells "
+      "line is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

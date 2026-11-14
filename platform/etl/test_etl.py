@@ -41759,6 +41759,64 @@ check("; Corpus Christi ASRCD's own rules on oilfield water (" in _qn346
       and _qn346.index("own rules on oilfield water") < _qn346.index("(TWDB Submitted Drillers' Reports"),
       "  in Corpus Christi the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Calhoun County GCD's rules on oilfield water (2026-11-14)
+print("\nCalhoun County GCD's own rules on oilfield water, Texana's text but for the date of its first rules")
+import districtoilfield as _dof347                                            # noqa: E402
+import sitelines as _sl347                                                    # noqa: E402
+import yaml as _yml347                                                        # noqa: E402
+_b347 = _dof347.blocks().get("Calhoun County Groundwater Conservation District") or {}
+_bt347 = _dof347.blocks().get("Texana Groundwater Conservation District") or {}
+_v347 = {q: str((_b347.get(q) or {}).get("value")) for q in _dof347.VALUES}
+_pw347, _ptw347 = _b347.get("production_water_requires_permit") or {}, _bt347.get("production_water_requires_permit") or {}
+_cut347 = "unless the well met the definition of an exempt-use well in the "
+check(_v347 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
+                "term_or_temporary_permit": "a temporary permit of up to four months while a contested permit hearing is "
+                                            "completed"}
+      and all(_b347[q] == _bt347.get(q) for q in _dof347.VALUES if q != "production_water_requires_permit")
+      and {k: v for k, v in _pw347.items() if k != "note"} == {k: v for k, v in _ptw347.items() if k != "note"}
+      and _pw347.get("note", "").split(_cut347)[0] == _ptw347.get("note", "").split(_cut347)[0]
+      and _pw347.get("note", "").endswith("first rules, in effect October 1, 2017 (the date the definitions give them), and "
+                                         "was registered before they were superseded")
+      and _b347.get("source_sha256") == "ba3be66fb1329170da924703ac2450a8a179c3029f7c0532f443a66f45ff2297"
+      and str(_b347.get("source_url", "")).startswith("https://www.calhouncountygcd.org/files/03b09a3aa/")
+      and str(_b347.get("read_on")) == "2026-11-14" and "adopted October 28, 2024" in _b347.get("read_from", ""),
+      "  every answer, rule and quote Texana's, the same text, and every note but production water's, which names the "
+      "first rules its exception dates October 1, 2017: frac water silent, read from the 2024 rules by their hash")
+_raw347 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "calhoun-county-groundwater-conservation-district--335fbe67.txt")
+_q347 = [a["quote"] for a in _b347.values() if isinstance(a, dict) and a.get("quote")]
+_t347 = " ".join(open(_raw347, encoding="utf-8").read().split()) if os.path.exists(_raw347) else None
+check(len(_q347) == 6 and (_t347 is None or all(" ".join(q.split()) in _t347 for q in _q347))
+      and (_t347 is None or ("adopted on October 1, 2017, were superseded" in _t347
+                             and "originally in effect as of October 1, 2017" in _t347
+                             and "December 14, 2015" not in _t347 and "frac" not in _t347.lower()))
+      and all(";" not in str(a.get("note") or "") for a in _b347.values() if isinstance(a, dict)),
+      f"  each of its six quotes is the rules' own words, found in the held text with the 2017 rules its exception names "
+      f"and no frac ({'checked' if _t347 else 'the text is not on this machine'}), and no note carries a semicolon")
+_e347 = (_yml347.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {}).get("districts") or {}
+check(all(_e347[n]["export"].startswith("Rule 4.1(27): no produced groundwater may be transferred out of the District")
+          for n in ("Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
+                    "Victoria County Groundwater Conservation District", "Refugio Groundwater Conservation District"))
+      and "(Rule 10.3). Read on 2026-11-14" in _e347["Calhoun County Groundwater Conservation District"]["export"],
+      "  the four entries that share the text say what Rule 4.1(27) reaches in its own words, produced groundwater")
+_c347 = _dof347.clause("Calhoun County GCD")
+check(_c347.startswith("Calhoun County Groundwater Conservation District's own rules on oilfield water (Calhoun County "
+                       "Groundwater Conservation District, Rules of the District, adopted October 28, 2024, read by hand "
+                       "2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c347
+      and "water used in producing an oil or gas well needs a permit (Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule "
+          "4.1(18)) — a purpose of use the rules name and not an exempt-use purpose" in _c347
+      and "silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption" in _c347
+      and _c347.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says each answer with its rule and calls frac water "
+      "silent")
+_qn347 = _sl347.LINES["oilfield_supply_wells"]({"location.lat": 28.6150, "location.lon": -96.6261, "parcel.county": "Calhoun",
+                                               "parcel.gcd": "Calhoun County GCD"}) or ""
+check("; Calhoun County Groundwater Conservation District's own rules on oilfield water (" in _qn347
+      and _qn347.index("own rules on oilfield water") < _qn347.index("(TWDB Submitted Drillers' Reports"),
+      "  at Port Lavaca the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

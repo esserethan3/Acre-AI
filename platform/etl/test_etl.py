@@ -42302,6 +42302,57 @@ check("; Barton Springs/Edwards Aquifer Conservation District's own rules on oil
       "  in the District's Caldwell County part, about four miles from a rig-supply report south of it, the oilfield "
       "supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Headwaters GCD's rules on oilfield water (2026-11-14)
+print("\nHeadwaters GCD's own rules on oilfield water, from its rules revised May 14, 2025")
+import districtoilfield as _dof359                                            # noqa: E402
+import oilfieldlens as _ol359                                                 # noqa: E402
+import sitelines as _sl359                                                    # noqa: E402
+import yaml as _yml359                                                        # noqa: E402
+_e359 = ((_yml359.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
+         .get("districts") or {}).get("Headwaters Groundwater Conservation District") or {}
+_b359 = _dof359.blocks().get("Headwaters Groundwater Conservation District") or {}
+_v359 = {q: str((_b359.get(q) or {}).get("value")) for q in _dof359.VALUES}
+check(_v359 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "SILENT", "term_or_temporary_permit": "SILENT"}
+      and _b359["rig_supply_exempt"]["rule"] == "Rule 4, Section 1.A(2), B; Rule 4, Section 2.A; Rule 13.C(7)"
+      and _b359["meter_or_report"]["rule"] == "Rule 5, Section 7.H; Rule 4, Section 6.C"
+      and _b359.get("source_sha256") == "4a6b8ca848d32e5ebbe48fda2c4ca3184c1bd305449934710cbb3486d5d7a260"
+      and _b359.get("source_url") == "https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf"
+      and str(_b359.get("read_on")) == "2026-11-14" and "revised May 14, 2025" in _b359.get("read_from", "")
+      and _e359.get("export", "").startswith("Rule 11 says only that the District 'will regulate and impose transport fees")
+      and _e359["export"].endswith("Read on 2026-11-14 for the oilfield: block below") and _e359.get("as_of") == "2025-05-14",
+      "  the statute's rig-supply exemption by reference, every well registered before it is drilled, a permitted well "
+      "metered, frac water, production water, export and short-term permits silent, read by the rules' hash, and the "
+      "entry's export line says what Rule 11 holds")
+_raw359 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "headwaters-groundwater-conservation-district--a7a1fb65.txt")
+_q359 = [a["quote"] for a in _b359.values() if isinstance(a, dict) and a.get("quote")]
+_t359 = " ".join(open(_raw359, encoding="utf-8").read().split()) if os.path.exists(_raw359) else None
+check(len(_q359) == 3 and (_t359 is None or all(" ".join(q.split()) in _t359 for q in _q359))
+      and (_t359 is None or ("frac" not in _t359.lower() and "hydraulic fractur" not in _t359.lower()
+                             and "Revised May 14, 2025" in _t359 and "Application to transport Groundwater." in _t359))
+      and all(";" not in str(a.get("note") or "") for a in _b359.values() if isinstance(a, dict)),
+      f"  its three quotes are the rules' own words, found in the held text, which never says frac "
+      f"({'checked' if _t359 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c359 = _dof359.clause("Headwaters UWCD")
+check(_c359.startswith("Headwaters Groundwater Conservation District's own rules on oilfield water (Headwaters Groundwater "
+                       "Conservation District Rules, revised May 14, 2025, read by hand 2026-11-14)")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 4, Section 1.A(2), B;" in _c359
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well, moving the water out of "
+          "the district" in _c359
+      and _c359.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the rig-supply well's conditions "
+      "and the silent questions")
+_rec359 = {"location.lat": 30.0474, "location.lon": -99.1403, "parcel.county": "Kerr", "parcel.gcd": "Headwaters UWCD"}
+_qn359 = _sl359.LINES["oilfield_supply_wells"](_rec359) or ""
+_lz359 = _ol359.lens(_rec359, lines={})
+_gd359 = [f["text"] for p in _lz359["parts"] for f in p["facts"] if f.get("row") == "groundwater_district" and f.get("text")]
+check(_qn359 == "" and any(t.startswith("Headwaters Groundwater Conservation District's own rules on oilfield water (")
+                           for t in _gd359),
+      "  at Kerrville, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
+      "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

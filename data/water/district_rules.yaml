@@ -1266,11 +1266,40 @@ districts:
     applies_to: "all Operating Permits, non-exempt (permit) wells or aggregates of wells — public retail water supply, agriculture and commercial"
     not_an_entitlement: "Rule 7.A.4: 'Operating Permits do not automatically receive the maximum allowed by the Production Cap per acre per year.' Rule 7.B lets the Board adjust the cap at any time"
     exempt_gpd: 25000
-    export: "the rules carry transport-of-groundwater provisions; the permit and fee terms were not read here"
+    export: "Rule 11 says only that the District 'will regulate and impose transport fees as authorized by Water Code Chapter 36.122', and the definitions name an 'Application to transport Groundwater' (Rule 1(J)(6)): no rule sets out a transport permit, its terms or a fee figure. Read on 2026-11-14 for the oilfield: block below"
     source_title: "Headwaters GCD Rules, adopted by the HGCD Board of Directors May 14, 2025"
     source_url: "https://headwatersgcd.org/"
     as_of: "2025-05-14"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Headwaters Groundwater Conservation District Rules, revised May 14, 2025
+      source_url: https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf
+      source_sha256: 4a6b8ca848d32e5ebbe48fda2c4ca3184c1bd305449934710cbb3486d5d7a260
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 4, Section 1.A(2), B; Rule 4, Section 2.A; Rule 13.C(7)
+        quote: Drilling and operating a Groundwater Well in accordance with Section 36.117(b)(2), (b)(3) or (b)(4).
+        note: the statute's rig-supply exemption by reference, registered at least ten days before drilling (Section 2.A), spaced like other exempt wells (Section 6.A), and completed in the Lower or Middle Trinity Aquifer (Rule 13.C(7))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 4, Section 2.A; Rule 4, Section 1.B(1)
+        quote: The drilling of any Well is prohibited until a signed registration form from the District is submitted.
+        note: an exempt well's registration form, with a fee, a survey and proof of ownership, is filed at least ten days before drilling, and the District decides whether the well is exempt
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 5, Section 7.H; Rule 4, Section 6.C
+        quote: All Wells requiring a Production/Operating Permit must place a Monitoring Device on the Well or Well System to monitor the production at a minimum annual basis.
+        note: a permitted well records a meter reading each month and reports the year's production each January, and the rules ask no meter of an exempt well except to report the production the statute's Section 36.117(e) asks for (Section 6.C)
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "Cow Creek Groundwater Conservation District":
     production_limit_afy_per_acre: 0.70
     basis: "Rule 10.2.C: for an application administratively complete after May 16, 2022, 'the total maximum production limit is 0.7 acre-feet/acre/year for contiguous groundwater rights owned or controlled for all aquifers combined, regardless of type or location of use'. Subject to that total, the per-aquifer ceilings are 0.1 af/ac/yr in the Edwards Trinity (Plateau), 0.25 in the Upper Trinity, 0.7 in the Middle Trinity and 0.25 in the Lower Trinity"

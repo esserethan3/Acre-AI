@@ -4328,6 +4328,41 @@ districts:
     counties: ["Fisher", "Jones", "Kent", "Nolan", "Scurry"]
     read_on: "2026-09-17"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of Clear Fork Groundwater Conservation District, adopted November 30, 2017, bound as an attachment to the District's 2022 management plan, through local OCR
+      source_url: https://www.twdb.texas.gov/groundwater/docs/GCD/cfgcd/cfgcd_mgmt_plan2022.pdf
+      source_sha256: 3fecb4da5f3e6eefd336659d0baa3330a1e8914209bae7b1735e86a27e2cd455
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 4.1.B, D, E, F; Rule 3.2
+        quote: A Water Well used solely to supply Water for a rig that is actively engaged in drilling or exploration operations for an oil or gas Well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for drilling and operating the Water Well and the Water Well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, its exemption stated in an Application to Drill and approved by the District before drilling (3.2), the well registered and built to the District's construction rules (4.1.E), its drilling log filed within 60 days (4.1.F), and free of the spacing rules every other exempt well meets (4.1.D)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 13.31; Rule 3.1; Rule 3.2
+        quote: The term shall not include any injection Water source Well regulated by the Railroad Commission of Texas
+        note: an injection water source well the Railroad Commission regulates is not a Well under these rules and needs no Application to Drill or permit, and other water for producing a well comes from Wells the rules treat like any other, each applied for and, if not exempt, permitted (3.1, 3.2)
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1; Rule 3.2; Rule 4.1.E
+        quote: Drilling Application for, and/or Registration of, all Wells are required by these Rules.
+        note: the rig-supply well among them, registered once its logs are filed after completion and a Registration Certificate issued (3.2.E, 4.1.E)
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 9.3.B
+        quote: The fee will be calculated using the sum of the production amount from the meters located on each Well.
+        note: the export fee is figured from the meters on each exporting well, and the rules set no meter or production report for any other well, the exempt rig-supply well among them
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 9.1; Rule 9.2; Rule 9.3; Rule 4.1.H
+        quote: An Applicant shall provide the information required by Chapter 3 hereof to receive an Export Production Permit.
+        note: an Export Production Permit, the District able to ask anything Water Code § 36.122 authorizes (9.2), with an annual export fee at the District's tax rate per hundred dollars of valuation for each thousand gallons exported (9.3), and water from an exempt well taken out of the District owes production and export fees (4.1.H)
+      term_or_temporary_permit:
+        value: SILENT
   # Starr is the second authority recovered this batch from a plan that had been
   # counted as read, and the one where the cover letter would have closed the
   # file wrongly. That letter encloses "a copy of the adopted Groundwater

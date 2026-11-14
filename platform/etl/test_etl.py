@@ -41438,6 +41438,48 @@ check("; Sterling County Underground Water Conservation District's own rules on 
       and _qn338.index("own rules on oilfield water") < _qn338.index("(TWDB Submitted Drillers' Reports"),
       "  at Sterling City the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Clear Fork GCD's rules on oilfield water (2026-11-14)
+print("\nClear Fork GCD's own rules on oilfield water, from its 2017 rules bound into its 2022 plan, through local OCR")
+import districtoilfield as _dof339                                            # noqa: E402
+import sitelines as _sl339                                                    # noqa: E402
+_b339 = _dof339.blocks().get("Clear Fork GCD") or {}
+_v339 = {q: str((_b339.get(q) or {}).get("value")) for q in _dof339.VALUES}
+check(_v339 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+                "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+                "meter_or_report": "CONDITIONAL", "export_permit_required": "YES", "term_or_temporary_permit": "SILENT"}
+      and _b339["production_water_requires_permit"]["rule"] == "Rule 13.31; Rule 3.1; Rule 3.2"
+      and _b339.get("source_sha256") == "3fecb4da5f3e6eefd336659d0baa3330a1e8914209bae7b1735e86a27e2cd455"
+      and _b339.get("source_url") == "https://www.twdb.texas.gov/groundwater/docs/GCD/cfgcd/cfgcd_mgmt_plan2022.pdf"
+      and str(_b339.get("read_on")) == "2026-11-14" and "adopted November 30, 2017" in _b339.get("read_from", "")
+      and "through local OCR" in _b339.get("read_from", ""),
+      "  the rig-supply well exempt and free of spacing, production water CONDITIONAL on the rules leaving an injection "
+      "water source well out of their wells, an Export Production Permit, frac water and a short-term permit silent, read "
+      "from the plan's scan by its hash")
+_raw339 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "clear-fork-groundwater-conservation-district--e3d6f5d2.txt")
+_q339 = [a["quote"] for a in _b339.values() if isinstance(a, dict) and a.get("quote")]
+_t339 = " ".join(open(_raw339, encoding="utf-8").read().split()) if os.path.exists(_raw339) else None
+check(len(_q339) == 5 and (_t339 is None or all(" ".join(q.split()) in _t339 for q in _q339))
+      and (_t339 is None or "frac" not in _t339.lower())
+      and all(";" not in str(a.get("note") or "") for a in _b339.values() if isinstance(a, dict)),
+      f"  its five quotes are the rules' own words, found in the OCR text of all 149 pages, which never says frac "
+      f"({'checked' if _t339 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c339 = _dof339.clause("Clear Fork GCD")
+check(_c339.startswith("Clear Fork GCD's own rules on oilfield water (Rules of Clear Fork Groundwater Conservation "
+                       "District, adopted November 30, 2017, bound as an attachment to the District's 2022 management plan, "
+                       "through local OCR, read by hand 2026-11-14)")
+      and "water used in producing an oil or gas well turns on conditions the rules set (Rule 13.31; Rule 3.1; Rule 3.2)" in _c339
+      and "moving the water out of the district needs a permit (Rule 9.1;" in _c339
+      and "silent on water for hydraulic fracturing, a short-term permit class — the rules say nothing either way, which "
+          "is not an exemption" in _c339
+      and _c339.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names production water's conditions, the "
+      "export permit and the two silent questions")
+_qn339 = _sl339.LINES["oilfield_supply_wells"]({"location.lat": 32.7448, "location.lon": -100.3776, "parcel.county": "Fisher",
+                                               "parcel.gcd": "Clear Fork GCD"}) or ""
+check("; Clear Fork GCD's own rules on oilfield water (" in _qn339
+      and _qn339.index("own rules on oilfield water") < _qn339.index("(TWDB Submitted Drillers' Reports"),
+      "  at Roby the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

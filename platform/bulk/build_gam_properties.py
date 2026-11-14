@@ -127,7 +127,9 @@ def pick_members(names: list[str]) -> tuple[str, list[str], str]:
     return path, sorted(targets & have), folder
 
 
-def _num(s: str):
+def _num(s: str | None) -> float | None:
+    if s is None:
+        return None
     try:
         v = float(s)
     except (TypeError, ValueError):
@@ -335,7 +337,7 @@ def reduce_props(path: str) -> dict:
         low = {c.strip().lower(): c for c in cols}
         return _roles(lambda names: next((low[n] for n in names if n in low), ""))
 
-    base = long_roles() if layout == "long" else None
+    base: dict = long_roles() if layout == "long" else {}     # a wide file reads its plans, never base
     by_lay: dict[str, dict] = {}
     rows = 0
     total = 0
@@ -487,7 +489,7 @@ def build(limit: int, only: str, refetch: bool, max_mb: float,
         n += 1
         zp = os.path.join(RAW_DIR, key)
         work = zp + ".d"
-        row = dict(a, checked_on=today)
+        row: dict = dict(a, checked_on=today)
         remote = None
         try:
             if in_place:

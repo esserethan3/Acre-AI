@@ -418,7 +418,7 @@ def build(limit: int, only: str, refetch: bool, max_mb: float,
             break
         n += 1
         zp = os.path.join(RAW_DIR, key)
-        row = dict(a, checked_on=_dt.date.today().isoformat())
+        row: dict = dict(a, checked_on=_dt.date.today().isoformat())
         try:
             h = hashlib.sha256()
             got = 0

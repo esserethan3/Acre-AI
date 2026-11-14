@@ -4494,6 +4494,18 @@ record cites by hash is on `main`.
   passed, in 20.8 minutes, against run 3444's 20.7. The checkout took 1.3 minutes against 1.4, the ETL suite, two
   blocks larger, 12.2 against 12.0, and the type check 69 seconds against 67. The presentation, portal and tenancy
   suites took 45, 100 and 34 seconds, as in run 3444. The job ended 9.2 minutes inside its 30-minute limit.
+- *2026-11-14, #152:* Martin County's work resumed, in the guides and the oilfield doc, fifty-two modules off the type
+  check's pending list, and #151's CI record: `cd01b6b6`, `56510bc3`, `5be34c94` and `5869af3d`. `checks.sh` passed in
+  full on `5869af3d`, 23 minutes (18:56 to 19:19 UTC), on its second run; its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change since the branch's last push, and ran nothing. Its first run
+  stopped at the portal suite: a scratch tree's copy of another module had been written through a link over
+  `platform/etl/districtregisters.py`, which was put back from HEAD, and nothing was pushed from that run. Its smoke
+  job, tests run 3447 (id 43631522793), passed every step from 19:20 to 19:25 UTC. #152 merged with a merge commit,
+  `839f3a69`, at 19:26 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3448 (id 43632062857), from 19:26 to 19:46 UTC: every suite and the type check passed, in 19.9 minutes, against run
+  3446's 20.8. The checkout took 1.2 minutes against 1.3, the ETL suite, with no block added, 12.3 against 12.2, the
+  presentation suite 41 seconds against 45, the portal suite 92 against 100, the tenancy suite 33 against 34 and the
+  type check 55 against 69. The job ended 10.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10400,3 +10412,83 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
 - **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
   suite, which imports seventeen of the 22; the tenancy suite; and an import of each of the other four
   (`build_fhfa_hpi`, `build_gw_levels_county`, `oil_counties`, `zonal_slope_bulk`).
+
+## Fifteen modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 73 files #375 left on `platform/pyright_pending.txt`, 15 are clean now and off
+  it, which holds 58 files with 827 errors. Twelve are in `platform/bulk` (`build_ccn`, `build_impaired`,
+  `build_overlays`, `build_pws_compliance`, `build_pws_enforcement`, `build_pws_source_wells`, `build_ters`,
+  `build_unique_sites`, `county_audit`, `energy_bulk`, `fiber_bulk`, `roll_diff`), two in `platform/etl`
+  (`calibration_packet`, `export_energy_leads`), and the last is the portal's browser smoke (`smoke_portal`). They
+  held 64 errors, three to five each. No refresh job runs any of them (runner parity reaches no source from them), and
+  no store moves.
+- **Two needed no edit of their own.** `build_pws_compliance` and `build_pws_enforcement` held only calls of the SDWA
+  archive's date reader with a value that may be None. `sdwa_archive.mdy()` always read None as no date, and its
+  signature now says so.
+- **One crash is a failed check now.** The portal smoke's calendar-feed check opened whatever the page answered, so a
+  page that answered with an error crashed the smoke. The check now fails in its own words instead.
+- **The rest say what the code rests on.** pyshp's records asserted to hold their shape and their attributes, as every
+  record it reads does, and a shape's GeoJSON read as a plain dict; a simplified stream's parts read through
+  `getattr`, as `hasattr` tested them, and a polygon asserted a Polygon once a MultiPolygon has given its largest
+  part; a TERS table's title asserted matched, as its caller has matched it, a held line's numbers read only where a
+  line is held, and a title's match read once; a reservoir site row with no name stopping the build, which the name
+  check before the loop already rules out; the nearest lists in two modules declared lists; the fiber layer declared
+  the pair of features and FIPS code it returns; an older roll's match tested itself where `is_new` stood for it, and
+  a parcel's counts given room for the share beside them; a water system's record declared a dict; a county's distance
+  read where the county has a shape, a parcel on the twin grid needing both coordinates, as on the first pass, and a
+  share's wanted value allowed any value; a queue entry and an energy lead with no phase or angle looked up by the
+  empty name; STRtree given its points as an array, as `highway_bulk` gives its segments; cadio's module spec asserted
+  present, as the file is the package's own; and the smoke's missing Node or Chromium named by the empty string, which
+  skips as None did.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports eight of the fifteen and the SDWA reader; the portal smoke; and an import of each of the other
+  six (`build_ccn`, `build_overlays`, `build_pws_compliance`, `build_pws_enforcement`, `calibration_packet`,
+  `county_audit`).
+
+## Eight modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 58 files #376 left on `platform/pyright_pending.txt`, 8 are clean now and off it,
+  which holds 50 files with 770 errors. Seven are in `platform/bulk` (`acreage_audit`, `build_fiber`,
+  `build_gam_grids`, `build_lake_bands`, `precision_audit`, `rrc_infra_bulk`, `value_screen`) and one in
+  `platform/etl` (`export_scored`). They held 57 errors, three to nine each. No refresh job runs any of them (runner
+  parity reaches no source from them), and no store moves.
+- **One path that raised.** `value_screen` looked up a parcel with a latitude and no longitude in the overlays, and
+  `hits()` raised a TypeError on it; that parcel now has no point to look up, as one with no latitude has none.
+- **The rest say what the code rests on.** pyshp's records asserted to hold their attributes and their shape, as every
+  record it reads does, in three modules, and a shape's GeoJSON read as a plain dict; a 2-D file's points unpacked as
+  pairs under a type comment; a holding company's tally declared, and `pyogrio.raw` imported by name; a paging reply
+  read as present once its features are, the pipeline segments handed to STRtree as an array, and the nearest lists
+  declared lists; a layer's features declared the pairs of properties and geometry that `source_features()` already
+  says they are, and the repaired polygons given to STRtree under a type comment; an archive's row and a parcel's row
+  declared dicts; cadio's module spec asserted present; and a row with no license looked up by the empty name, which
+  takes the unknown code as None did.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports six of the eight; the map build suite, which imports `acreage_audit`; and an import of
+  `build_lake_bands`.
+
+## Eight modules more under the type check, the map suite among them (2026-11-14)
+
+- **What came off the list.** Of the 50 files #377 left on `platform/pyright_pending.txt`, 8 are clean now and off it,
+  which holds 42 files with 604 errors. All eight are in `platform/bulk`: `build_gam_properties`,
+  `build_gam_county_properties`, `build_grid_upgrades`, `build_storm_surge`, `explain_parcel`, `large_tracts`,
+  `vet_leads` and the map build suite, `test_tx_map`. They held 166 errors, five to 47 each. No refresh job runs any
+  of them (runner parity reaches no source from them), and no store moves.
+- **One stop that is new.** `build_grid_upgrades` now stops on a TPIT sheet that lacks one of the eleven columns it
+  reads, and names the column's heading. Before, a row that read the missing column raised a TypeError, and a sheet
+  whose rows never reached that column was read without it.
+- **The rest say what the code rests on.** In the GAM builders, the number reader takes a missing value as no number,
+  as `float()` of it always answered; a long file reads its base roles and a wide one its plans (`column_plan` gives
+  no third layout); and an archive's row and the county join's tally are declared dicts. In `large_tracts`, pyshp's
+  records are read as present (it gives a deleted one back as None only when asked to, with `deleted_as_None`), and so
+  is a shape (none is withheld without a bounding box); `Writer.field` is called under a type comment
+  (`functools.wraps` hides that it binds self); and a value that is no number is passed over, as it was, under a type
+  comment, there and in the TPIT voltage. `explain_parcel` and `vet_leads` assert that a county file's record is an
+  object of fields, as every reader of it takes it. `build_storm_surge` calls rasterio's `Window` under the type
+  comment the repository uses elsewhere, asserts the array `rasterize` gives back and the leveed cells the first
+  category sets, and reads the dilated mask as the booleans it is. The map suite asserts a geometry present where each
+  check after it reads it, takes a value a function may not give as a failed check rather than a crash, and imports
+  math as `_math` in its projection helper, the name `_m` holding acres there.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite, which imports five of the eight and reads the GAM properties of a long and a wide file; the map build suite,
+  the eighth; and an import of `large_tracts` and `vet_leads`, which no suite imports. The GAM reader's output on a
+  long LPF file, a long BCF file and a wide file is the same as before the change.

@@ -128,7 +128,8 @@ def convert(src_dir: str) -> None:
         feats = []
         to_dd = _to_lonlat(path)
         for sr in r.shapeRecords():
-            geom = sr.shape.__geo_interface__
+            assert sr.record is not None and sr.shape is not None
+            geom = dict(sr.shape.__geo_interface__)
             if to_dd is not None:
                 geom = _reproject(geom, to_dd)
             g = simplify_geometry(geom, tol, nd=5)

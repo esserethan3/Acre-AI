@@ -194,7 +194,7 @@ def pull_county(res: dict, min_acres: float = MIN_ACRES) -> dict:
                              shx=io.BytesIO(z.read(stem + ".shx")))
         names = [f[0] for f in r.fields[1:]]
         ix = {n.upper(): i for i, n in enumerate(names)}
-        recs = r.records()
+        recs = [x for x in r.records() if x is not None]   # None only with deleted_as_None
         rows_total = len(recs)
         legal = select_keys(r, recs, ix, min_acres)
         tax_year = next((str(x[ix["TAX_YEAR"]]) for x in recs[:50] if "TAX_YEAR" in ix and x[ix["TAX_YEAR"]]), "")
@@ -207,9 +207,10 @@ def pull_county(res: dict, min_acres: float = MIN_ACRES) -> dict:
             base = os.path.join(tmp, "sel")
             w = shapefile.Writer(base, shapeType=r.shapeType)
             for f in r.fields[1:]:
-                w.field(*f)
+                w.field(*f)  # pyright: ignore[reportArgumentType]  (functools.wraps hides that it binds self)
             for i in rows_idx:
                 s = r.shape(i)
+                assert s is not None                      # no bounding box is given
                 w.record(*recs[i])
                 w.shape(s)
                 shapes.setdefault(_key(recs[i], ix), []).append(s)
@@ -324,6 +325,7 @@ def attrs_county(res: dict) -> dict:
         ix = {f[0].upper(): i for i, f in enumerate(r.fields[1:])}
         got: dict = {}
         for rec in r.iterRecords():
+            assert rec is not None                        # None only with deleted_as_None
             k = keys.get(_key(rec, ix))
             if k is None:
                 continue
@@ -333,7 +335,8 @@ def attrs_county(res: dict) -> dict:
                 g["codes"].add(code)
             for f, kk in (("IMP_VALUE", "imp"), ("MKT_VALUE", "mkt")):
                 try:
-                    g[kk] += float(rec[ix[f]] or 0) if f in ix else 0.0
+                    # A value that is no number raises TypeError or ValueError, and is passed over.
+                    g[kk] += float(rec[ix[f]] or 0) if f in ix else 0.0  # pyright: ignore[reportArgumentType]
                 except (TypeError, ValueError):
                     pass
         upd = {k: {"parcel.state_land_use": ",".join(sorted(g["codes"])) or None,

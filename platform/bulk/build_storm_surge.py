@@ -235,7 +235,7 @@ def summed(path: str) -> dict:
         STEP = 2048
         for r in range(r0, r1, STEP):
             h = min(STEP, r1 - r)
-            a = ds.read(1, window=Window(c0, r, c1 - c0, h))
+            a = ds.read(1, window=Window(c0, r, c1 - c0, h))  # pyright: ignore[reportCallIssue]
             ri, ci = np.nonzero(a != NODATA)
             if not len(ri):
                 continue
@@ -272,9 +272,10 @@ def near_texas(nx: int, ny: int):
     names = [f["properties"]["name"] for f in feats]
     burned = rasterize(((f["geometry"], i + 1) for i, f in enumerate(feats)), out_shape=(ny, nx),
                        transform=Affine(CELL, 0, WEST, 0, -CELL, NORTH), fill=0, dtype="int32")
+    assert burned is not None                       # an array, given out_shape and no file to write
     r = int(np.ceil(NEAR_TX_DEG / CELL))
     yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
-    near = binary_dilation(burned > 0, structure=(xx ** 2 + yy ** 2) <= r * r)
+    near = np.asarray(binary_dilation(burned > 0, structure=(xx ** 2 + yy ** 2) <= r * r), dtype=bool)
     return near.ravel(), (burned.astype(np.int64) - 1).ravel(), names
 
 
@@ -333,6 +334,7 @@ def build(out_path: str = OUT, raw: str = RAW, keep_rasters: bool = False) -> di
                    "seconds": round(time.time() - t0, 1)}
         print(f"Category {k}: {cats[k]['flooded_cells']:,} cells flooded, deepest class {cats[k]['deepest_class']} "
               f"({cats[k]['seconds']} s)", flush=True)
+    assert leveed_ref is not None                   # every category was read, the first of them set it
     planes["leveed"] = leveed_ref
     near, county, names = near_texas(nx, ny)
     tiles = encode(planes, nx, ny, near)

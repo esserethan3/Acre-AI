@@ -92,7 +92,7 @@ class EdgeTree:
 
     def nearest_many(self, lons, lats, far_m: float) -> list:
         np, sh = self.np, self.sh
-        out = [None] * len(lons)
+        out: list = [None] * len(lons)
         if self.tree is None or not len(lons):
             return out
         pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
@@ -102,7 +102,7 @@ class EdgeTree:
         return out
 
 
-def layer_for(county: str) -> list:
+def layer_for(county: str) -> tuple[list, str]:
     """The county's served blocks, plus its neighbours' within FAR_M of the
     county box — a parcel at the line is nearest to the block across it."""
     fips = fips_for(county)
@@ -147,7 +147,7 @@ def run(path: str, dry: bool = False) -> dict:
             if b and not (b[2] < bb[0] or b[0] > bb[2] or b[3] < bb[1] or b[1] > bb[3]):
                 feats.append(f)
     inside = PolyTree(feats, bb).all_many(lons, lats) if feats else [[] for _ in recs]
-    near = EdgeTree(feats, sum(lats) / len(lats)).nearest_many(lons, lats, FAR_M) if feats else [None] * len(recs)
+    near: list = EdgeTree(feats, sum(lats) / len(lats)).nearest_many(lons, lats, FAR_M) if feats else [None] * len(recs)
     n = served = nearby = 0
     for i, rec in enumerate(recs):
         n += 1

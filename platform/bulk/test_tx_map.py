@@ -58,6 +58,7 @@ check(len(_dp(big, 0.001)) < 100, "60k vertices simplify without a recursion err
 
 print("\npolygons")
 g = simplify_geometry({"type": "Polygon", "coordinates": [square(-98, 30, 0.01, 25)]}, 50)
+assert g is not None
 ring = g["coordinates"][0]
 check(g["type"] == "Polygon", "a Polygon stays a Polygon")
 check(ring[0] == ring[-1], "the ring is re-closed after simplification")
@@ -68,10 +69,12 @@ check(abs(ring_area_m2(ring, 30) - ring_area_m2(square(-98, 30, 0.01, 25), 30)) 
 holed = {"type": "Polygon", "coordinates": [square(-98, 30, 0.02, 8),
                                             square(-97.995, 30.005, 0.005, 8)]}
 g = simplify_geometry(holed, 20)
+assert g is not None
 check(len(g["coordinates"]) == 2, "a hole big enough to matter is kept")
 tiny_hole = {"type": "Polygon", "coordinates": [square(-98, 30, 0.02, 8),
                                                 square(-97.99, 30.01, 0.00002, 4)]}
 g = simplify_geometry(tiny_hole, 20, min_area_m2=400)
+assert g is not None
 check(len(g["coordinates"]) == 1, "a sub-tolerance hole is dropped, the parcel is not")
 
 check(simplify_geometry({"type": "Polygon", "coordinates": [square(-98, 30, 0.00001, 4)]},
@@ -88,15 +91,18 @@ z = {"type": "MultiPolygon", "coordinates": [[[[-98.123456789, 30.123456789, 341
                                                [-98.1, 30.2, 341.2],
                                                [-98.123456789, 30.123456789, 341.2]]]]}
 g = simplify_geometry(z, 5, nd=5)
+assert g is not None
 pt = g["coordinates"][0][0][0] if g["type"] == "MultiPolygon" else g["coordinates"][0][0]
 check(len(pt) == 2, "Z is dropped from every vertex")
 check(pt == [-98.12346, 30.12346], "coordinates round to 5 decimals (~1 m)")
 
 print("\npoints and lines")
 p = simplify_geometry({"type": "Point", "coordinates": [-98.123456789, 30.5, 12]}, 500)
+assert p is not None
 check(p["coordinates"] == [-98.12346, 30.5], "a well point is rounded, never simplified away")
 ml = simplify_geometry({"type": "MultiLineString",
                         "coordinates": [[[0, 0], [1, 0.0000001], [2, 0]]]}, 100)
+assert ml is not None
 check(ml["type"] == "LineString", "a single surviving line degrades to LineString")
 
 print("\nattribute thinning")
@@ -210,6 +216,7 @@ else:
 
     for name in ("Burnet", "Llano"):
         bb = bbox(by[name]["geometry"])
+        assert bb is not None
         check(-107 < bb[0] < -93 and 25 < bb[1] < 37, f"{name} sits inside Texas")
 
     size = os.path.getsize(cpath)
@@ -792,7 +799,7 @@ check(all(abs(v - _aa.FT2_PER_M2) < 1e-6 for v in _li.STRATMAP_ACRE_FIX.values()
       "every entry divides by the same constant — a per-county fudge factor "
       "would mean the diagnosis was guessed rather than measured")
 check(_li.stratmap_acres("Harris", 10.7639) is not None
-      and abs(_li.stratmap_acres("Harris", 107.639) - 10.0) < 0.01,
+      and abs((_li.stratmap_acres("Harris", 107.639) or 0.0) - 10.0) < 0.01,
       "Harris — 536,505 parcels — is corrected, not just Travis")
 check(_li.stratmap_acres("Midland", 100.0) == 100.0,
       "a county that was measured CLEAN is left alone")
@@ -835,7 +842,7 @@ with tempfile.TemporaryDirectory() as _td:
     again, _ = _ar.apply_to(merc)
     check(again == 0 and abs(json.load(open(merc))["1"]["parcel.gross_acres"] - got) < 1e-9,
           "a second pass is refused, so the correction can never compound")
-    check(_ar.plan(merc)["already"], "...and the plan reports it as already done")
+    check((_ar.plan(merc) or {}).get("already"), "...and the plan reports it as already done")
 
     # The factor varies with latitude, so a parcel with no centroid cannot be
     # corrected at all. Left as published and COUNTED, never quietly guessed.
@@ -1117,7 +1124,7 @@ check(_cs.beyond_uncertainty("Bexar", (_bex.minx + _bex.maxx) / 2,
 # distance to the next edge, so a FracFocus job there was flagged as filed in the wrong county.
 _mar = _cs.shapes()["Martin"]
 _mar_south = min(y for e in _mar._edges for y in (e[1], e[3]))
-check(abs(_cs.distance_m("Martin", -101.83591, _mar_south - 0.0094) - 0.0094 * _cs.M_PER_DEG) < 25
+check(abs((_cs.distance_m("Martin", -101.83591, _mar_south - 0.0094) or 0.0) - 0.0094 * _cs.M_PER_DEG) < 25
       and any(e[1] == e[3] for e in _mar._edges),
       f"the distance to a county is measured to every edge, the due east-west ones included "
       f"({_cs.distance_m('Martin', -101.83591, _mar_south - 0.0094):.0f} m below Martin's south line)")
@@ -1223,13 +1230,14 @@ class _Shape:
         self.parts = parts or [0]
 _sq = [(-98.5, 30.2), (-98.4, 30.2), (-98.4, 30.3), (-98.5, 30.3), (-98.5, 30.2)]
 check(_rb.rings_from(_Shape(_sq)) is not None, "a WGS84 ring converts")
-import math as _m
+import math as _math
 _R = 6378137.0
 def _to_merc(lon, lat):
-    return (_R * _m.radians(lon),
-            _R * _m.log(_m.tan(_m.pi / 4 + _m.radians(lat) / 2)))
+    return (_R * _math.radians(lon),
+            _R * _math.log(_math.tan(_math.pi / 4 + _math.radians(lat) / 2)))
 _merc = _rb.rings_from(_Shape([_to_merc(x, y) for x, y in _sq]))
 check(_merc is not None and len(_merc) == 1, "a Mercator ring converts rather than being refused")
+assert _merc is not None
 _back = _merc[0]
 check(all(abs(_back[i][0] - _sq[i][0]) < 1e-4 and abs(_back[i][1] - _sq[i][1]) < 1e-4
           for i in range(len(_sq))),

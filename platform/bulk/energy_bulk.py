@@ -67,7 +67,8 @@ def queue_fields(entry: dict | None, asof: str | None) -> dict:
            "parcel.ercot_queue_n": int(entry.get("queue_n") or 0), "parcel.ercot_queue_asof": asof}
     top = entry.get("top") or {}
     if top.get("name"):
-        phase = {"agreement": "agreement signed", "full study": "in full study", "screening": "in screening"}.get(top.get("phase"), top.get("phase"))
+        phase = {"agreement": "agreement signed", "full study": "in full study", "screening": "in screening"}.get(
+            top.get("phase") or "", top.get("phase"))
         out["parcel.ercot_queue_top"] = (f"{top['name']} — {top.get('fuel')}, {top.get('mw', 0):,.0f} MW, {phase}"
                                          + (f", COD {top['cod']}" if top.get("cod") else ""))
     return out
@@ -83,11 +84,11 @@ class PointTree:
         self.kx = 111320.0 * math.cos(math.radians(lat0)); self.ky = 110540.0
         self.props = [f.get("properties") or {} for f in feats]
         xy = [(f["geometry"]["coordinates"][0] * self.kx, f["geometry"]["coordinates"][1] * self.ky) for f in feats]
-        self.tree = STRtree(shapely.points(np.asarray(xy))) if xy else None
+        self.tree = STRtree(np.asarray(shapely.points(np.asarray(xy)))) if xy else None
 
     def nearest_many(self, lons, lats, far_m: float) -> list:
         np, sh = self.np, self.sh
-        out = [None] * len(lons)
+        out: list = [None] * len(lons)
         if self.tree is None or not len(lons):
             return out
         pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)

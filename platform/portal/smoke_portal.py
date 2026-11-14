@@ -36,8 +36,8 @@ except SystemExit:
     skip("the portal suite's stack is not installed")
 import smoke_app as SA                                                  # noqa: E402  — the app smoke's Chromium finder, CDP script and target wait
 
-NODE = shutil.which("node") or shutil.which("nodejs")
-CHROME = SA._chromium() or next((p for p in ["/opt/pw-browsers/chromium", *glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome")] if os.path.exists(p)), None)
+NODE = shutil.which("node") or shutil.which("nodejs") or ""
+CHROME = SA._chromium() or next((p for p in ["/opt/pw-browsers/chromium", *glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome")] if os.path.exists(p)), "")
 if not NODE:
     skip("no node runtime for the CDP driver")
 if not CHROME:
@@ -348,7 +348,7 @@ def main() -> None:
         check(until("document.querySelector('#calRes').textContent.includes('shown once') && document.querySelectorAll('#calRes .mono').length === 2 && !!document.querySelector('#calOff')", 20),
               "issuing a link shows the two feed addresses once and offers the removal")
         _cal_url = ev("document.querySelector('#calRes .mono b').textContent")
-        _cal = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(_cal_url), timeout=30) if _cal_url else None
+        _cal = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(_cal_url), timeout=30) if isinstance(_cal_url, str) and _cal_url else None
         check(_cal is not None and _cal.status == 200 and _cal.headers.get_content_type() == "text/calendar" and b"BEGIN:VCALENDAR" in _cal.read(), "the feed address answers a calendar app with an iCalendar document")
         check(go("#/team", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("[...document.querySelectorAll('#view th')].some(t => t.textContent.trim() === 'Signed in') && [...document.querySelectorAll('#view th')].some(t => t.textContent.trim() === 'Deadlines') && [...document.querySelectorAll('#view tbody tr td')].some(t => /\\d+ devices?/.test(t.textContent))") is True,
               "Team counts each person's devices")

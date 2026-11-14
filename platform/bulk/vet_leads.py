@@ -104,6 +104,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
     for t in screen.get("targets", []):
         apn, lat, lon = t["apn"], t.get("lat"), t.get("lon")
         r = cad.get(apn, {})
+        assert isinstance(r, dict), f"{county} {apn}: the county file's record is not an object"
         # jurisdiction, from the polygons
         gcd = None
         if lat is not None and "gcd" in layers:

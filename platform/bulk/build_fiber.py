@@ -104,7 +104,7 @@ def summarise(rows: list) -> dict:
         by[r["blockcode"]].append(r)
     out = {}
     for code, rs in by.items():
-        holds = collections.defaultdict(lambda: {"name": "", "down": 0.0, "up": 0.0})
+        holds: collections.defaultdict = collections.defaultdict(lambda: {"name": "", "down": 0.0, "up": 0.0})
         for r in rs:
             h = holds[(r.get("hocofinal") or r.get("providername") or "?").strip()]
             d, u = _num(r.get("maxaddown")), _num(r.get("maxadup"))
@@ -131,6 +131,7 @@ def _round(coords):
 
 def build(rows_path: str = ROWS, blocks_zip: str = BLOCKS_ZIP, out_dir: str = OUT_DIR, meta_path: str = META) -> dict:
     import pyogrio, shapely
+    import pyogrio.raw
     with open(rows_path, encoding="utf-8") as fh:
         rows = json.load(fh)
     summ = summarise(rows)

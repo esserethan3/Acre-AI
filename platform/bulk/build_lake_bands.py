@@ -98,8 +98,9 @@ def build(src_dir: str, tol_m: float = 25.0) -> None:
     to_wgs = Transformer.from_crs(crs, CRS.from_epsg(4326), always_xy=True).transform
     by_name: dict[str, list] = {}
     for sr in r.shapeRecords():
+        assert sr.record is not None and sr.shape is not None
         props = dict(zip(fields, sr.record))
-        by_name.setdefault(str(props.get("RES_NAME", "")).strip(), []).append(shape(sr.shape.__geo_interface__))
+        by_name.setdefault(str(props.get("RES_NAME", "")).strip(), []).append(shape(dict(sr.shape.__geo_interface__)))
     feats = []
     for b in BANDS:
         polys = by_name.get(b["RES_NAME"])

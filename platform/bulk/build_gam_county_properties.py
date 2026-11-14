@@ -217,7 +217,7 @@ def join_props(csv_path: str, lookup: dict) -> tuple[dict, dict]:
         plans = {"*": _gp._roles(lambda names: next((low[n] for n in names if n in low), ""))}
 
     buckets: dict[tuple, dict] = {}
-    acc = {"rows": 0, "matched": 0, "no_row_col": 0, "not_in_grid": 0}
+    acc: dict = {"rows": 0, "matched": 0, "no_row_col": 0, "not_in_grid": 0}
 
     def _fold(cty: str, lay: str, roles: dict, row: dict) -> None:
         b = buckets.setdefault((cty, lay), {"cells": 0, "kh": [], "thick": [], "from": roles["kh"]})
@@ -337,7 +337,7 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
                                 f"{FREE_FLOOR_MB:.0f} MB floor")
             break
         n += 1
-        row = dict(a, checked_on=today)
+        row: dict = dict(a, checked_on=today)
         gp = os.path.join(RAW_DIR, a["grid_key"])
         pp = os.path.join(RAW_DIR, a["props_key"])
         work = pp + ".d"

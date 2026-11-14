@@ -84,7 +84,7 @@ def _unzip(raw: str, name: str) -> str:
     return dest
 
 
-def _shp(path: str) -> list[tuple[dict, dict]]:
+def _shp(path: str) -> list[tuple[dict, object]]:
     """(properties, lon/lat geometry) from a shapefile, reprojected from its .prj
     when that is a projected system — the builders' own transform."""
     import shapefile
@@ -99,7 +99,8 @@ def _shp(path: str) -> list[tuple[dict, dict]]:
     fields = [f[0] for f in r.fields[1:]]
     out = []
     for sr in r.iterShapeRecords():
-        g = sr.shape.__geo_interface__
+        assert sr.record is not None and sr.shape is not None
+        g = dict(sr.shape.__geo_interface__)
         if g.get("type") not in ("Polygon", "MultiPolygon"):
             continue
         geom = shape(g)
@@ -255,7 +256,7 @@ def audit_layer(layer: str, raw: str, counties: list[str] | None, tol_m: float) 
     sg = [repair(g) for _, g in src]
     ck = [keyf(p) for p, _ in com]
     sk = [keyf(p) for p, _ in src]
-    ctree, stree = shapely.STRtree(cg), shapely.STRtree(sg)
+    ctree, stree = shapely.STRtree(cg), shapely.STRtree(sg)  # pyright: ignore[reportArgumentType]  (geometries)
     edges = {}                                             # source polygon edges in metres, projected on first use
 
     def src_edge(i):

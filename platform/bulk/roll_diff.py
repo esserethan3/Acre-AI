@@ -232,7 +232,8 @@ def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
         return {}
     lat0 = sum(v[3] for _, v in cands) / len(cands)
     kx, ky = 111320.0 * math.cos(math.radians(lat0)), 110540.0
-    tree = STRtree(shapely.points(np.asarray([v[2] for _, v in cands]) * kx, np.asarray([v[3] for _, v in cands]) * ky))
+    tree = STRtree(np.asarray(shapely.points(np.asarray([v[2] for _, v in cands]) * kx,
+                                             np.asarray([v[3] for _, v in cands]) * ky)))
     pts = [(apn, cur[apn]) for apn in unmatched if cur[apn].get("location.lon") is not None and cur[apn].get("location.lat") is not None]
     if not pts:
         return {}
@@ -311,11 +312,11 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
         if o is None and apn in by_place:
             o = old[by_place[apn]]
         is_new = o is None
-        changed = (not is_new) and tokens_differ(o[0], norm_owner(r.get("_owner")))
+        changed = o is not None and tokens_differ(o[0], norm_owner(r.get("_owner")))
         r["parcel.roll_prev"] = prev_label
         r["parcel.roll_new"] = is_new
         r["parcel.roll_owner_changed"] = changed
-        if not is_new:
+        if o is not None:
             a0, a1 = o[1], r.get("parcel.gross_acres")
             try:
                 if a0 and a1 and abs(float(a1) - float(a0) * scale) / (float(a0) * scale) > ACRES_TOL:
@@ -552,7 +553,7 @@ def recount(path: str, dry: bool = False) -> dict:
     both_1mi, chg_1mi = counts(lons, lats, both_mask, chg_mask, lat0)
     updates = {}
     for i, apn in enumerate(keys):
-        u = {"parcel.roll_new_1mi": int(new_1mi[i])}
+        u: dict = {"parcel.roll_new_1mi": int(new_1mi[i])}
         if both_1mi[i] > 0:
             u["parcel.roll_turnover_1mi_pct"] = round(100.0 * float(chg_1mi[i]) / float(both_1mi[i]), 1)
         updates[apn] = u

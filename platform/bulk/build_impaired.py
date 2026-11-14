@@ -119,17 +119,18 @@ def _simplify(coords, kind: str):
     """Douglas-Peucker at SIMPLIFY_DEG with topology kept, coordinates to four
     decimals; a part that collapses is dropped, a feature whose parts all
     collapse returns None."""
-    from shapely.geometry import MultiLineString, Polygon
+    from shapely.geometry import MultiLineString, MultiPolygon, Polygon
     try:
         if kind == "stream":
             g = MultiLineString([p for p in coords if len(p) >= 2]).simplify(SIMPLIFY_DEG, preserve_topology=True)
-            parts = [list(ls.coords) for ls in (g.geoms if hasattr(g, "geoms") else [g]) if not ls.is_empty]
+            parts = [list(ls.coords) for ls in getattr(g, "geoms", [g]) if not ls.is_empty]
             return [[[round(x, 4), round(y, 4)] for x, y in ls] for ls in parts if len(ls) >= 2] or None
         g = Polygon(coords[0], [r for r in coords[1:] if len(r) >= 4]).buffer(0).simplify(SIMPLIFY_DEG, preserve_topology=True)
         if g.is_empty:
             return None
-        if g.geom_type == "MultiPolygon":
+        if isinstance(g, MultiPolygon):
             g = max(g.geoms, key=lambda q: q.area)
+        assert isinstance(g, Polygon)
         rings = [list(g.exterior.coords)] + [list(i.coords) for i in g.interiors]
         return [[[round(x, 4), round(y, 4)] for x, y in r] for r in rings if len(r) >= 4] or None
     except (ValueError, TypeError):

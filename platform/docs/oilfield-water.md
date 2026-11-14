@@ -4533,6 +4533,16 @@ record cites by hash is on `main`.
   3446's 20.8. The checkout took 1.2 minutes against 1.3, the ETL suite, with no block added, 12.3 against 12.2, the
   presentation suite 41 seconds against 45, the portal suite 92 against 100, the tenancy suite 33 against 34 and the
   type check 55 against 69. The job ended 10.1 minutes inside its 30-minute limit.
+- *2026-11-14, #153:* thirty-one more modules off the type check's pending list, in three commits, and #152's CI
+  record: `7ddbc68e`, `b13b268e`, `88bdd0b2` and `395fa158`. `checks.sh` passed in full on `395fa158`, 23 minutes
+  (20:18 to 20:41 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change since the branch's last push, and ran nothing. Its smoke job, tests run 3449 (id 43638862771), passed every
+  step from 20:41 to 20:47 UTC. #153 merged with a merge commit, `24d15cfc`, at 20:47 UTC, and the session's branch
+  went on from it. The push that merged it ran the full job, run 3450 (id 43639364763), from 20:47 to 21:09 UTC: every
+  suite and the type check passed, in 22.3 minutes, against run 3448's 19.9. The checkout took 1.4 minutes against
+  1.2, the ETL suite, with no block added, 12.8 against 12.3, the presentation suite 48 seconds against 41, the portal
+  suite 110 against 92, the tenancy suite 37 against 33 and the type check 73 against 55. The job ended 7.7 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

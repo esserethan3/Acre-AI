@@ -84,7 +84,7 @@ class WellIndex:
 
     def __init__(self, recs: list, lat0: float = 31.0):
         import numpy as np
-        from scipy.spatial import cKDTree
+        from scipy.spatial import cKDTree  # type: ignore[attr-defined]
         self.np = np
         self.kx = 111320.0 * math.cos(math.radians(lat0))
         self.ky = 110540.0

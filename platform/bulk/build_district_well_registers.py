@@ -556,7 +556,7 @@ def halff_gms(spec: dict) -> tuple[list[dict], dict]:
                          "static_level_ft", "casing_height_ft", "casing_depth_ft", "top_of_screen_ft"):
                 r[dst] = _pos(v)
             elif dst in ("sdr_report_number", "plugging_report_number"):
-                r[dst] = int(v) if _pos(v) else None
+                r[dst] = int(v) if v is not None and _pos(v) else None
             elif dst == "has_water_levels":
                 r[dst] = bool(v) if v is not None else None
             else:
@@ -749,7 +749,7 @@ def agol_register(spec: dict) -> tuple[list[dict], dict]:
                     out_of_range[dst] += 1
                     r[dst] = None
             elif dst == "sdr_report_number":
-                r[dst] = int(v) if _pos(v) else None
+                r[dst] = int(v) if v is not None and _pos(v) else None
             else:
                 t = str(v).strip() if v not in (None, "") else None
                 if t and dst == "county":

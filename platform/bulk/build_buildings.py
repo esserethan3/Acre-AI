@@ -92,7 +92,8 @@ def main() -> None:
         part = os.path.join(PARTS, f"{key}.parquet")
         t0 = time.time()
         con.execute(f"COPY ({SQL.format(path=BUCKET.format(rel=a.release), x0=x0, x1=x1, y0=y0, y1=y1)}) TO '{part}' (FORMAT PARQUET, COMPRESSION ZSTD)")
-        n = con.execute(f"SELECT count(*) FROM read_parquet('{part}')").fetchone()[0]
+        row = con.execute(f"SELECT count(*) FROM read_parquet('{part}')").fetchone()
+        n = row[0] if row else 0
         led["cells"][key] = {"n": n, "s": round(time.time() - t0), "bytes": os.path.getsize(part)}
         with open(LEDGER, "w", encoding="utf-8") as fh:
             json.dump(led, fh, indent=1)

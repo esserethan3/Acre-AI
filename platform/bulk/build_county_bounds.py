@@ -114,7 +114,7 @@ def displacement_m(full: dict, simp: dict) -> float:
     worst = 0.0
     for ring in _rings(full):
         for px, py in ((p[0], p[1]) for p in ring):
-            best = min(_seg_dist_deg(px, py, *s, kx) for s in segs)
+            best = min(_seg_dist_deg(px, py, s[0], s[1], s[2], s[3], kx) for s in segs)
             if best > worst:
                 worst = best
     return worst * 111_320.0

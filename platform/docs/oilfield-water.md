@@ -10320,3 +10320,37 @@ Ethan unpaused Martin County for the proof of concept once the statewide layers 
   paused, and whether a presentation carries it now is Ethan's to say: the region's comments, its test's label and this
   page's line on the default region now say so, and nothing the presentation does has changed. `ACRE_PRESENT_REGION`
   sets the counties either way.
+
+## Thirty modules more under the type check (2026-11-14)
+
+- **What came off the list.** Of the 125 files on `platform/pyright_pending.txt`, 30 are clean now and off it, which
+  holds 95 files with 948 errors. Twenty-two had one error each: sixteen in `platform/bulk` (`build_buildings`,
+  `build_county_bounds`, `build_designstorm`, `build_district_registry`, `build_spc_severe`, `build_water_districts`,
+  `build_wug_areas`, `build_zoning`, `fetch_district_rules`, `geology_bulk`, `ordinance_probe`, `polytree`,
+  `traffic_bulk`, `twdb_wells_bulk`, `wellstatus_bulk`, `zoning_bulk`) and six in `platform/etl` (`lead_clusters`,
+  `market_import`, `order_reader`, `pricecard`, `regrid_pull`, `stratmap_convert`). Eight water builders had two each
+  (`build_dfc_reports`, `build_district_well_registers`, `build_entity_pumpage`, `build_evaporation`,
+  `build_gwdb_chemistry`, `build_pws_lcr`, `build_sso`, `gwdb_bulk`). No refresh job runs any of the thirty (runner
+  parity reaches no source from them), and no store moves.
+- **Two were faults.** `twdb_wells_bulk`'s closing reconcile line subtracted from the service's own count when the
+  service had given none (its count query answers None when it fails), a TypeError in place of the line: the line now
+  says what was pulled and no comparison. `build_water_districts` read a viewer sublayer's statistics when they were
+  neither cached nor fetched (downloads off), an AttributeError: it stops now in its own words, nothing written, as it
+  does for a sublayer it cannot name.
+- **The rest say what the code rests on.** COUNT(*)'s and max()'s one row, read once; a segment's four coordinates
+  spelled out in the call that takes seven; the first grid's header held present once a grid is read; the retrieval
+  stamp declared as possibly absent; a tornado track's end kept only with both its coordinates, as the line before it
+  already made sure; the polygon tree present whenever it is available; a MultiPolygon tested by its class; a held
+  record present once its document has been picked; the overlays present when the collapse layer is; `urllib.error`
+  imported, not reached through `urllib.request`; shapely's two imports tested together; the nearest-station list
+  declared a list; SciPy's `cKDTree`, which its stubs leave out of `scipy.spatial`, imported under a type comment in
+  two modules; a city list without None before the sort; numpy named for the checker alone; a price read once; an
+  order's count of thin pages absent only when its pages are; a card with no tier given no provenance line, as before;
+  a parcel's pieces computed once; a Mercator source's gross acres declared the number they are; the joint-planning
+  page held read once its block has run; a register's report number read only where one is printed; the pumpage
+  viewer's year key taking the county report's county, under a type comment, and a set difference that takes the row's
+  own names; an evaporation year's series, every one present; a GWDB county no longer sharing its name with a dict; a
+  missing and an empty sample date read alike; and a sewer overflow's missing cause falling to the unstated class, as
+  before.
+- **Checked.** The type check over every module, with the list pruned by `sh platform/pyright.sh --prune`; the ETL
+  suite and the map build suite, which run `stratmap_convert`, `regrid_pull` and the others.

@@ -190,7 +190,7 @@ def run(path: str, units: dict, dry: bool = False) -> dict:
         if fault is not None and fault[0] <= FAULT_FAR_M:
             rec["parcel.fault_m"] = round(fault[0], 1)
             faulted += 1
-        if collapse:
+        if collapse and ov is not None:
             names = [h.get("NAME") for h in ov.hits(rec["location.lat"], rec["location.lon"],
                                                    "collapse_structures") if h.get("NAME")]
             if names:

@@ -69,8 +69,9 @@ def parse_rows(rows, kind: str, source: str, licence: str) -> tuple[dict, list]:
                 f["acres"] = _num(r.get("acres"))
         else:
             ppa, acres = _num(r.get("price_per_acre")), _num(r.get("acres"))
-            if ppa is None and _num(r.get("price")) and acres:
-                ppa = _num(r.get("price")) / acres
+            price = _num(r.get("price"))
+            if ppa is None and price and acres:
+                ppa = price / acres
             if ppa is None or ppa <= 0:
                 rejected.append((i, "comp needs price_per_acre, or price and acres")); continue
             if not r.get("date"):

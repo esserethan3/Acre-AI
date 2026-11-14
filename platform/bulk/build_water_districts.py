@@ -486,8 +486,11 @@ def viewer_type_names(raw_dir: str, do_download: bool) -> tuple[dict, list]:
         stats = cached(f"viewer_types_{lyr['id']}.json", lambda lyr=lyr: AP.query(
             f"{VIEWER}/{lyr['id']}", {"where": "1=1", "groupByFieldsForStatistics": "TYPE",
                                     "outStatistics": count, "f": "json"}))
-        codes = sorted({_code((f.get("attributes") or {}).get("TYPE")) for f in stats.get("features") or []} - {""})
         label = " ".join(str(lyr.get("name") or "").split())
+        if stats is None:
+            raise RuntimeError(f"the viewer's sublayer {label!r} has no cached statistics and downloads are off; "
+                               "nothing is written")
+        codes = sorted({_code((f.get("attributes") or {}).get("TYPE")) for f in stats.get("features") or []} - {""})
         if not codes:
             empty.append(label)
             continue

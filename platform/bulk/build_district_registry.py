@@ -200,7 +200,7 @@ def held() -> dict:
                       "pws": {k: (v.get("name") or "") for k, v in ((load(os.path.join(ROOT, "data", "pws", "systems.json"))).get("systems") or {}).items()}}}
 
 
-def judge(number: str, name: str, rec: dict, h: dict, url: str, read: str) -> list[dict]:
+def judge(number: str, name: str, rec: dict, h: dict, url: str, read: str | None) -> list[dict]:
     """The links one district record states, each judged on identifiers."""
     out = []
     ev = {"source": SOURCE, "district": number, "url": url, "read": read}

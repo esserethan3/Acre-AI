@@ -112,7 +112,7 @@ def build(raw: str | None = None) -> dict:
                 elat, elon = _f(r.get("elat")), _f(r.get("elon"))
                 if not elat or not elon:
                     elat, elon = None, None
-                if not (_in_box(slat, slon) or (elat and _in_box(elat, elon))):
+                if not (_in_box(slat, slon) or (elat and elon and _in_box(elat, elon))):
                     continue
                 out["tornado"].append([round(slat, 3), round(slon, 3), elat and round(elat, 3), elon and round(elon, 3),
                                        yr, mo, dy, None if mag is None or mag < 0 else int(mag),

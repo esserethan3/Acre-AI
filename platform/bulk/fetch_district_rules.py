@@ -479,7 +479,7 @@ def repick_needed(held_rec: dict | None, ranked: list) -> bool:
     pick = (held_rec or {}).get("document_url")
     if not pick:
         return False
-    rejected = {o.get("url") for o in (held_rec.get("passed_over") or [])}
+    rejected = {o.get("url") for o in ((held_rec or {}).get("passed_over") or [])}
     ranks = {d["url"]: doc_rank(d) for d in ranked}
     if pick not in ranks:
         return False        # the site no longer lists what we hold; that is the crawler's question

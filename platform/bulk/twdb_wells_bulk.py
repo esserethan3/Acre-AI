@@ -128,7 +128,7 @@ def pull_wells(bbox: tuple, verbose: bool = True) -> list[dict]:
     # separate count query to discover 6 records had never been returned.
     if verbose:
         pct = (100.0 * len(out) / want) if want else 0.0
-        note = "complete" if want and len(out) == want else \
+        note = "" if not want else "complete" if len(out) == want else \
                (f"{want - len(out):+,} vs the service's own count — ArcGIS offset "
                 f"paging over a spatial query does not always return every row")
         print(f"  pulled {len(out):,} distinct well reports"

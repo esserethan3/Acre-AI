@@ -426,7 +426,7 @@ class _water_bodies:
                 break
 
     def __call__(self, p) -> bool | None:
-        if not self.available:
+        if not self.available or self._tree is None:
             return None
         return any(_contains(self._geoms[i], p) for i in self._tree.query(p))
 

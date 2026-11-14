@@ -10253,3 +10253,28 @@ questions.
   District. Comal County holds no drillers' report for rig or frac supply, so the oilfield supply wells line is silent
   at Bulverde, and the suite holds the block where it does reach the parcel: the oilfield lens's groundwater-district
   row.
+
+## District fee schedules read by a person (2026-11-14)
+
+The oilfield supply line names what a district charges on water taken out of it, from the fee schedule the district
+publishes, so water sold off a tract for a frac job elsewhere is priced where a schedule states it. Twelve schedules
+were scans, read by OCR and never published as a rate, and two were Word documents that could not be converted where
+the store was built. Each was fetched once after its site's robots.txt, found byte for byte the file the store had
+read, and read by a person, every figure kept with its page and the words it was read from
+(data/water/district_fee_hand_read.yaml).
+
+- **What moved for oilfield water.** Calhoun County, Refugio, Texana and Victoria County GCDs each charge "$67.12 per
+  acre-foot transferred out of the District" under their resolutions of October 2024, and the oilfield supply line now
+  says so. Water produced within a permit is charged $0.00, and production beyond it a surcharge of $20, $100 or $500
+  an acre-foot, marked as a penalty and never as the price of water.
+- **Production fees.** Kinney County's schedule charges $1.00 an acre-foot a year for agriculture, $0.25 at the CRP
+  rate and $10.00 for all other uses, on what a permit authorizes whether pumped or not (Rule 7.01(C)); its export fee
+  is "To be negotiated". Fayette County's 2014 schedule charges $0.20 an acre-foot for agriculture and $1.00 to $10.00
+  for other uses, and a minimum of $0.025 per 1,000 gallons on water transported out of the county, kept apart as a
+  floor and not a rate. Colorado County's charges $0 for production.
+- **No figure.** Hemphill County's order for fiscal year 2025-2026 leaves its export rate a blank line, and its three
+  earlier orders (2.605 cents, "$0.20 cents" and 20.6 cents per thousand gallons) are kept as what was charged before
+  and never stand in front of it. Clearwater's scan is a rule-change resolution with no figure.
+- **What moved in the store and the matrix.** 18 districts' schedules state a rate priced by volume, where 12 did,
+  reaching 26 counties where 20 did, and no county is left whose schedule only OCR has read. The golden rows move in
+  the schedule store's hash alone.

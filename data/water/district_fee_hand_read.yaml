@@ -1,0 +1,642 @@
+# Fee documents read by a person, keyed by the sha256 of the exact bytes read (read_district_fee_docs.py).
+#
+# The scans had no text layer and were read by OCR, whose figures were published as SEEN IN OCR TEXT and never as a
+# rate: a decimal point a machine misread would be a wrong price for water under a district's name. Two Word
+# documents could not be converted where the store was built. On 2026-11-14 each was fetched once after its site's
+# robots.txt, its bytes found identical to the ones the store had read, and read by a person: every page of a scan
+# rendered and read by eye, a Word file read from LibreOffice Writer's text of it. Each figure below names the page
+# and the words it was read from. A reading holds only for the bytes it was made from: a document whose sha256 has
+# changed is not matched, and is read as the reader reads any other.
+#
+# rates        figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
+# not_a_rate   what was read and is not a price for water by volume, with why
+# replaced_by  the district's own later order that took the document's place
+
+read_on: '2026-11-14'
+documents:
+  4de73d184facbda7edf022739aaa2aa68a55529ab27d0bc7e0281cb3ac08d66c:
+    district: Calhoun County Groundwater Conservation District
+    url: https://www.calhouncountygcd.org/files/ab2d3fa9c/CCGCD+-+Resolution+Establishing+District+Fee+and+Surcharge+Schedule+-+20241028.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    what_it_is: Resolution RES-20241028-A, Establishing the District Fee and Surcharge Schedule (page 1), and the Fee and
+      Surcharge Schedule it attaches (page 2), word for word the schedule Calhoun, Refugio, Texana and Victoria each adopted
+      in October 2024. Production up to a well's authorized amount is charged $0.00, production beyond it a surcharge in
+      four brackets, and water transferred out of the District $67.12 an acre-foot
+    stated_dates:
+    - word: effective
+      date: October 28, 2024
+      page: 1
+      read_from: '''the schedule becomes effective upon approval of this resolution'', adopted ''on this the 28th day of
+        October 2024'''
+    rates:
+    - figure: $67.12 per acre-foot
+      basis: EXPORT_OR_TRANSPORT
+      page: 2
+      as_printed: 'Fee associated with the transfer of groundwater under the transfer permit: $67.12 per acre-foot transferred
+        out of the District.'
+    - figure: $20.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 2 – production of 1 acre-foot to 10 acre-feet of excess production groundwater
+        in a calendar year from a well: $20.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $100.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 3: production of 10 acre-feet to 100 acre-feet of excess production of groundwater
+        in a calendar year from a well: $100.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $500.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 4: production of 100 acre-feet or more of excess production groundwater in
+        a calendar year from a well: $500.00 per acre-foot of groundwater produced in a calendar year in excess of the annual
+        production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production of groundwater
+        in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    not_a_rate:
+    - page: 2
+      as_printed: 'Fee for the production of groundwater less than or equal to the authorized groundwater production amount
+        of a non-exempt-use well in a calendar year: $0.00.'
+      why: the production fee on water within a well's authorized amount is $0.00, a charge of nothing that is priced per
+        no volume, so it is said here and not counted as a rate
+    - page: 2
+      as_printed: 'Excess Production Bracket 1 – production of less than 1 acre-foot of excess production of groundwater
+        in a calendar year from a well: $10.00 for groundwater produced in a calendar year in excess of the annual production
+        amount authorized for the subject well.'
+      why: a flat $10.00 surcharge for less than an acre-foot produced beyond the authorized amount
+    - page: 2
+      as_printed: 'Fee for an application for a historic-use production permit: $150.00. Fee for an application for a high-capacity
+        non-historic-use production permit: $6,500.00. Fee for an application for a deep-saline non-historic-use production
+        permit: $6,500.00. Fee for an application for a transfer permit: $6,500.00. Fee for an application for a district
+        waiver request: $6,500.00.'
+      why: flat application fees, real charges and not the price of water
+  2e15774abce441bd2b7f5303262ce18018d5ce8be28daf0a4767b241292fc8d8:
+    district: Texana Groundwater Conservation District
+    url: https://www.texanagcd.org/files/1abb21058/TGCD+-+Resolution+Establishing+District+Fee+and+Surcharge+Schedule+-+20241017.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    what_it_is: Resolution RES-20241017-A, Establishing the District Fee and Surcharge Schedule (page 2), and the Fee and
+      Surcharge Schedule it attaches (page 1), word for word the schedule Calhoun, Refugio, Texana and Victoria each adopted
+      in October 2024. Production up to a well's authorized amount is charged $0.00, production beyond it a surcharge in
+      four brackets, and water transferred out of the District $67.12 an acre-foot
+    stated_dates:
+    - word: effective
+      date: October 17, 2024
+      page: 2
+      read_from: '''the schedule becomes effective upon approval of this resolution'', adopted ''on this the 17th day of
+        October 2024'''
+    rates:
+    - figure: $67.12 per acre-foot
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: 'Fee associated with the transfer of groundwater under the transfer permit: $67.12 per acre-foot transferred
+        out of the District.'
+    - figure: $20.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Excess Production Bracket 2 – production of 1 acre-foot to 10 acre-feet of excess production groundwater
+        in a calendar year from a well: $20.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $100.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Excess Production Bracket 3: production of 10 acre-feet to 100 acre-feet of excess production of groundwater
+        in a calendar year from a well: $100.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $500.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Excess Production Bracket 4: production of 100 acre-feet or more of excess production groundwater in
+        a calendar year from a well: $500.00 per acre-foot of groundwater produced in a calendar year in excess of the annual
+        production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production of groundwater
+        in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    not_a_rate:
+    - page: 1
+      as_printed: 'Fee for the production of groundwater less than or equal to the authorized groundwater production amount
+        of a non-exempt-use well in a calendar year: $0.00.'
+      why: the production fee on water within a well's authorized amount is $0.00, a charge of nothing that is priced per
+        no volume, so it is said here and not counted as a rate
+    - page: 1
+      as_printed: 'Excess Production Bracket 1 – production of less than 1 acre-foot of excess production of groundwater
+        in a calendar year from a well: $10.00 for groundwater produced in a calendar year in excess of the annual production
+        amount authorized for the subject well.'
+      why: a flat $10.00 surcharge for less than an acre-foot produced beyond the authorized amount
+    - page: 1
+      as_printed: 'Fee for an application for a historic-use production permit: $150.00. Fee for an application for a high-capacity
+        non-historic-use production permit: $6,500.00. Fee for an application for a deep-saline non-historic-use production
+        permit: $6,500.00. Fee for an application for a transfer permit: $6,500.00. Fee for an application for a district
+        waiver request: $6,500.00.'
+      why: flat application fees, real charges and not the price of water
+  abe46479ba8c95c6040045e73e8007d3ca3dfdc0162d534624402a5106c4568d:
+    district: Refugio Groundwater Conservation District
+    url: https://www.rgcd.org/files/6a57fcba8/RGCD+-+Resolution+Establishing+the+District+Fee+and+Surcharge+Schedule+-+20241029.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    what_it_is: Resolution RES-20241021-A, Establishing the District Fee and Surcharge Schedule (page 1), and the Fee and
+      Surcharge Schedule it attaches (page 2), word for word the schedule Calhoun, Refugio, Texana and Victoria each adopted
+      in October 2024. Production up to a well's authorized amount is charged $0.00, production beyond it a surcharge in
+      four brackets, and water transferred out of the District $67.12 an acre-foot
+    stated_dates:
+    - word: effective
+      date: October 21, 2024
+      page: 1
+      read_from: '''the schedule becomes effective upon approval of this resolution'', adopted ''on this the 21st day of
+        October 2024'''
+    rates:
+    - figure: $67.12 per acre-foot
+      basis: EXPORT_OR_TRANSPORT
+      page: 2
+      as_printed: 'Fee associated with the transfer of groundwater under the transfer permit: $67.12 per acre-foot transferred
+        out of the District.'
+    - figure: $20.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 2 – production of 1 acre-foot to 10 acre-feet of excess production groundwater
+        in a calendar year from a well: $20.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $100.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 3: production of 10 acre-feet to 100 acre-feet of excess production of groundwater
+        in a calendar year from a well: $100.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $500.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 4: production of 100 acre-feet or more of excess production groundwater in
+        a calendar year from a well: $500.00 per acre-foot of groundwater produced in a calendar year in excess of the annual
+        production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production of groundwater
+        in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    not_a_rate:
+    - page: 2
+      as_printed: 'Fee for the production of groundwater less than or equal to the authorized groundwater production amount
+        of a non-exempt-use well in a calendar year: $0.00.'
+      why: the production fee on water within a well's authorized amount is $0.00, a charge of nothing that is priced per
+        no volume, so it is said here and not counted as a rate
+    - page: 2
+      as_printed: 'Excess Production Bracket 1 – production of less than 1 acre-foot of excess production of groundwater
+        in a calendar year from a well: $10.00 for groundwater produced in a calendar year in excess of the annual production
+        amount authorized for the subject well.'
+      why: a flat $10.00 surcharge for less than an acre-foot produced beyond the authorized amount
+    - page: 2
+      as_printed: 'Fee for an application for a historic-use production permit: $150.00. Fee for an application for a high-capacity
+        non-historic-use production permit: $6,500.00. Fee for an application for a deep-saline non-historic-use production
+        permit: $6,500.00. Fee for an application for a transfer permit: $6,500.00. Fee for an application for a district
+        waiver request: $6,500.00.'
+      why: flat application fees, real charges and not the price of water
+  5683139863f69a3d5405b7fc75922325fe8b93588317e81390c2255f089d589f:
+    district: Victoria County Groundwater Conservation District
+    url: https://www.vcgcd.org/files/a90721b9d/VCGCD+-+Resolution+Establishing+District+Fee+and+Surcharge+Schedule+-+20241018.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    what_it_is: Resolution RES-202410178A, Establishing the District Fee and Surcharge Schedule (page 1), and the Fee and
+      Surcharge Schedule it attaches (page 2), word for word the schedule Calhoun, Refugio, Texana and Victoria each adopted
+      in October 2024. Production up to a well's authorized amount is charged $0.00, production beyond it a surcharge in
+      four brackets, and water transferred out of the District $67.12 an acre-foot
+    stated_dates:
+    - word: effective
+      date: October 18, 2024
+      page: 1
+      read_from: '''the schedule becomes effective upon approval of this resolution'', adopted ''on this the 18th day of
+        October 2024'''
+    rates:
+    - figure: $67.12 per acre-foot
+      basis: EXPORT_OR_TRANSPORT
+      page: 2
+      as_printed: 'Fee associated with the transfer of groundwater under the transfer permit: $67.12 per acre-foot transferred
+        out of the District.'
+    - figure: $20.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 2 – production of 1 acre-foot to 10 acre-feet of excess production groundwater
+        in a calendar year from a well: $20.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $100.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 3: production of 10 acre-feet to 100 acre-feet of excess production of groundwater
+        in a calendar year from a well: $100.00 per acre-foot of groundwater produced in a calendar year in excess of the
+        annual production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production
+        of groundwater in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    - figure: $500.00 per acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Excess Production Bracket 4: production of 100 acre-feet or more of excess production groundwater in
+        a calendar year from a well: $500.00 per acre-foot of groundwater produced in a calendar year in excess of the annual
+        production amount authorized for the subject well, not to exceed $10,000.00 per day of continued production of groundwater
+        in excess of the annual production amount authorized for the subject well.'
+      is_a_penalty: true
+      penalty_words:
+      - excess production
+      - in excess of
+    not_a_rate:
+    - page: 2
+      as_printed: 'Fee for the production of groundwater less than or equal to the authorized groundwater production amount
+        of a non-exempt-use well in a calendar year: $0.00.'
+      why: the production fee on water within a well's authorized amount is $0.00, a charge of nothing that is priced per
+        no volume, so it is said here and not counted as a rate
+    - page: 2
+      as_printed: 'Excess Production Bracket 1 – production of less than 1 acre-foot of excess production of groundwater
+        in a calendar year from a well: $10.00 for groundwater produced in a calendar year in excess of the annual production
+        amount authorized for the subject well.'
+      why: a flat $10.00 surcharge for less than an acre-foot produced beyond the authorized amount
+    - page: 2
+      as_printed: 'Fee for an application for a historic-use production permit: $150.00. Fee for an application for a high-capacity
+        non-historic-use production permit: $6,500.00. Fee for an application for a deep-saline non-historic-use production
+        permit: $6,500.00. Fee for an application for a transfer permit: $6,500.00. Fee for an application for a district
+        waiver request: $6,500.00.'
+      why: flat application fees, real charges and not the price of water
+  bce438d79f6c73e12715c809d3d3b417d3b734bc744b74f4a6d920749d306d21:
+    district: Kinney County Groundwater Conservation District
+    url: https://www.kinneycountygcd.org/files/e9cc76fee/Fees.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    what_it_is: the District's Fee Schedule, Revised September 20.2020 as it prints the day, and its Schedule of Rule Violation
+      Penalties. Its Groundwater Use Fees are $1.00 an acre-foot a year for agriculture, $0.25 at the CRP rate and $10.00
+      for all other uses, and its export fee is To be negotiated. The District's proposal for fiscal year 2025-2026 offers
+      this schedule again and says it 'has been approved each September since then, along with approval of the budget'
+    basis_read_from_the_rules: Rule 7.01(C) of the District's rules adopted December 16, 2025 applies the water use fee
+      rate schedule 'to the total authorized annual production for each historic use, existing use, and regular permit',
+      and reads water used as 'the total annual production authorized in the permit whether pumped or not pumped'. The fee
+      is charged on the amount a permit authorizes
+    stated_dates:
+    - word: revised
+      date: September 20, 2020
+      page: 1
+      as_printed: Revised September 20.2020
+    rates:
+    - figure: $1.00 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Agriculture Use: $1.00 per acre-foot per year.'
+    - figure: $0.25 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'CRP Rate: $0.25 per acre-foot per year.'
+    - figure: $10.00 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'All Other Uses: $10.00 per acre-foot per year'
+    not_a_rate:
+    - page: 1
+      as_printed: 'CRP Rate: per acre-foot per year, provided there is no production from the well(s) under the permit.'
+      why: 'the CRP line before the figure states its condition and no amount: the rate applies where no water is produced
+        under the permit'
+    - page: 1
+      as_printed: 'Groundwater Export Fee: (ref. Rule 7.01(F)) To be negotiated.'
+      why: the export fee is negotiated, and the schedule states no figure for it
+    - page: 2
+      as_printed: SCHEDULE OF RULE VIOLATION PENALTIES
+      why: the next page's penalties are daily maxima from $1,000.00 to $25,000.00, none priced by volume
+  58ef09e8f6b892c65e388f3443a95a70647f80bc54ff18399228aaa9b102ae4f:
+    district: Kinney County Groundwater Conservation District
+    url: https://www.kinneycountygcd.org/files/1d9c5f36b/Proposed+Fee+Schedule.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    - 3
+    what_it_is: a cover page headed PROPOSED FEE SCHEDULE FY 2025-2026 over the District's Fee Schedule Revised September
+      20.2020 and its penalties page, unchanged. The cover says the schedule 'has been approved each September since then,
+      along with approval of the budget', and asks the board to set its public hearing. A proposal is not an adopted fee
+    basis_read_from_the_rules: Rule 7.01(C) of the District's rules adopted December 16, 2025 applies the water use fee
+      rate schedule 'to the total authorized annual production for each historic use, existing use, and regular permit',
+      and reads water used as 'the total annual production authorized in the permit whether pumped or not pumped'. The fee
+      is charged on the amount a permit authorizes
+    stated_dates:
+    - word: revised
+      date: September 20, 2020
+      page: 2
+      as_printed: Revised September 20.2020
+    rates:
+    - figure: $1.00 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'Agriculture Use: $1.00 per acre-foot per year.'
+    - figure: $0.25 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'CRP Rate: $0.25 per acre-foot per year.'
+    - figure: $10.00 per acre-foot per year
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: 'All Other Uses: $10.00 per acre-foot per year'
+    not_a_rate:
+    - page: 2
+      as_printed: 'CRP Rate: per acre-foot per year, provided there is no production from the well(s) under the permit.'
+      why: 'the CRP line before the figure states its condition and no amount: the rate applies where no water is produced
+        under the permit'
+    - page: 2
+      as_printed: 'Groundwater Export Fee: (ref. Rule 7.01(F)) To be negotiated.'
+      why: the export fee is negotiated, and the schedule states no figure for it
+    - page: 3
+      as_printed: SCHEDULE OF RULE VIOLATION PENALTIES
+      why: the next page's penalties are daily maxima from $1,000.00 to $25,000.00, none priced by volume
+  64400fdf07aadd84a5dcf181f37b72491862bf021b13a469f9c28170bfc0a3b7:
+    district: Colorado County Groundwater Conservation District
+    url: https://www.ccgcd.net/documents/1278/Resolution_to_Amend_District_Fee_Schedule.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    what_it_is: Resolution 2017-2, the Resolution to Amend District Fee Schedule, effective immediately and passed and approved
+      on September 21, 2017. Its Water Use Fees charge nothing for production and set the transport fee by its enabling
+      act's ceiling. Every other figure is a flat fee
+    stated_dates:
+    - word: approved
+      date: September 21, 2017
+      page: 1
+      as_printed: Passed and approved this 21st day of September, 2017.
+    rates: []
+    not_a_rate:
+    - page: 1
+      as_printed: Production = $0
+      why: its water use fee on production is nothing, a figure priced per no volume
+    - page: 1
+      as_printed: Transport = amount as specified by District's amended Enabling Act (i.e. not to exceed 150% of Maximum
+        Wholesale Water Rate Charged by the City of Houston)
+      why: a ceiling set by reference to another rate, with no figure
+    - page: 1
+      as_printed: 'Application for Operating Permit: Class A = $25; Class B = $50; Class C = $75'
+      why: flat application fees, real charges and not the price of water
+  56993f42df0f90b9083ab1484d2dd52eee038d784778d122ef187df26ea6d5f3:
+    district: Clearwater Underground Water Conservation District
+    url: https://cuwcd.org/wp-content/uploads/2025/11/District-Rule-Changes-Resolution-signed.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    - 3
+    what_it_is: A Resolution Adopting and Amending Certain District Rules, from the board's meeting of August 27, 2025,
+      not a fee schedule. It names the amendments it adopts, among them Rule 13.2's export fee at the maximum allowable
+      rate, and states no figure
+    stated_dates:
+    - word: adopted
+      date: August 27, 2025
+      page: 3
+      as_printed: and the motion thereby carried on the 27th day of August, 2025.
+    rates: []
+    not_a_rate:
+    - page: 1
+      as_printed: (3) to District Rule 13.2 Groundwater Export Fee at the maximum allowable rate at which the District may
+        assess a transport fee per HB 1689
+      why: the export fee is set at a maximum the statute fixes, and the resolution states no figure for it
+  224f3008043866c31702b758017f4afcb149ebcb5724690097049072a2955d8b:
+    district: Hemphill County Underground Water Conservation District
+    url: https://www.hemphilluwcd.org/wp-content/uploads/2026/03/Export-Fee-Order-2025-2026.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    - 3
+    - 4
+    what_it_is: the Order Adopting Export Fee for Fiscal Year 2025-2026, passed and approved to be effective September 8,
+      2025 and in effect through September 30, 2026. Its rate is a blank line, so it states no figure. It ended by its own
+      words on September 30, 2026, and no order for fiscal year 2026-2027 is among the documents the District's site linked
+    stated_dates:
+    - word: effective
+      date: September 8, 2025
+      until: September 30, 2026
+      page: 4
+      as_printed: TO BE EFFECTIVE THIS 8th DAY OF SEPTEMBER 2025
+      until_read_from: '''This Order continues in effect from its date of adoption through September 30, 2026'' (page 3)'
+    statute_recited: a rate not to exceed 21.22 cents for each thousand gallons of water exported from the district, rising
+      three percent each calendar year from January 1, 2024 (page 2)
+    rates: []
+    not_a_rate:
+    - page: 3
+      as_printed: an export fee for Fiscal Year 2025-2026 is set and shall be assessed at a rate of _______ cents per thousand
+        gallons of (1) water actually exported from within the District's boundaries to a place of use outside the District
+      why: the rate is a blank line in the copy the District publishes, signed and dated, so the order states no figure
+  0cf7f31c71c5dafc887085c09d489e770f6262faa51c3a6b3334cc90160ac43b:
+    district: Hemphill County Underground Water Conservation District
+    url: https://www.hemphilluwcd.org/wp-content/uploads/2025/04/Export-Fee-Order-2024-2025_Signed.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 2
+    - 3
+    - 4
+    what_it_is: the order adopting the export fee for fiscal year 2024-2025, its rate 20.6 cents per thousand gallons exported,
+      written by hand, and its day of effect left blank in September 2024. In effect through September 30, 2025
+    stated_dates:
+    - word: effective
+      date: September 2024
+      until: September 30, 2025
+      page: 4
+      as_printed: TO BE EFFECTIVE THIS __ DAY OF SEPTEMBER 2024
+      until_read_from: '''This Order continues in effect from its date of adoption through September 30, 2025'' (page 3)'
+    statute_recited: a rate not to exceed 20 cents for each thousand gallons, rising three percent each calendar year from
+      January 1, 2024 (page 2)
+    rates:
+    - figure: 20.6 cents per thousand gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 3
+      as_printed: an export fee for Fiscal Year 2024-2025 is set and shall be assessed at a rate of 20.6 cents per thousand
+        gallons of (1) water actually exported from within the District's boundaries to a place of use outside the District
+    not_a_rate: []
+    replaced_by: the order adopting the export fee for fiscal year 2025-2026
+  42fd41e9dd767119d9fef6cb002b351a0b612184c24ab8b9da355e3b93104bd3:
+    district: Hemphill County Underground Water Conservation District
+    url: https://www.hemphilluwcd.org/wp-content/uploads/2025/04/Order-Adopting-Export-Fee-2023-2024.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 2
+    - 3
+    - 4
+    what_it_is: the order adopting the export fee for fiscal year 2023-2024. Its rate is written by hand as $0.20 on a blank
+      the form prints before the word cents, so the order reads '$0.20 cents per thousand gallons', and is kept as printed.
+      In effect from September 6, 2023 through September 30, 2024
+    stated_dates:
+    - word: effective
+      date: September 6, 2023
+      until: September 30, 2024
+      page: 4
+      as_printed: TO BE EFFECTIVE THIS 6th DAY OF SEPTEMBER 2023
+      until_read_from: '''This Order continues in effect from its date of adoption through September 30, 2024'' (page 3)'
+    statute_recited: a rate not to exceed 20 cents for each thousand gallons (page 2)
+    rates:
+    - figure: $0.20 cents per thousand gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 3
+      as_printed: an export fee for Fiscal Year 2023-2024 is set and shall be assessed at a rate of $0.20 cents per thousand
+        gallons of (1) water actually exported from within the District's boundaries to a place of use outside the District
+    not_a_rate: []
+    replaced_by: the order adopting the export fee for fiscal year 2024-2025
+  ef9cd4f6296ab66364b32d9093f420af3adb9a64ab8a0fd1da4f892b17158650:
+    district: Hemphill County Underground Water Conservation District
+    url: https://www.hemphilluwcd.org/wp-content/uploads/2025/04/Order-Adopting-Export-Fee-2022-2023.pdf
+    read_on: '2026-11-14'
+    how: each page rendered at 100 dpi and read by eye
+    pages_read:
+    - 2
+    - 3
+    - 4
+    what_it_is: the order adopting the export fee for fiscal year 2022-2023, its rate 2.605 cents per thousand gallons exported,
+      in effect from August 25, 2022 through September 30, 2023
+    stated_dates:
+    - word: effective
+      date: August 25, 2022
+      until: September 30, 2023
+      page: 4
+      as_printed: TO BE EFFECTIVE THIS 25th DAY OF AUGUST 2022
+      until_read_from: '''This Order continues in effect from its date of adoption through September 30, 2023'' (page 3)'
+    statute_recited: a rate not to exceed the equivalent of the District's tax rate per hundred dollars of valuation for
+      each thousand gallons, or 2.5 cents per thousand gallons where that tax rate is less than 2.5 cents (page 2)
+    rates:
+    - figure: 2.605 cents per thousand gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 3
+      as_printed: an export fee for Fiscal Year 2022-2023 is set and shall be assessed at a rate of 2.605 cents per thousand
+        gallons of (1) water actually exported from within the District's boundaries to a place of use outside the District
+    not_a_rate: []
+    replaced_by: the order adopting the export fee for fiscal year 2023-2024
+  be4d8bd4a41a000ee311fbc76e6266976e8cf440997de097fab9e68957a9282e:
+    district: Fayette County Groundwater Conservation District
+    url: https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_0586c2c7a59f4db0af314b16f48154b9.doc?dn=FCGCD%20Deposits%20and%20Fee%20Schedule%2010172014
+    read_on: '2026-11-14'
+    how: converted to UTF-8 text by LibreOffice Writer, which this machine has, and read line by line. The characters come
+      out of the file, not out of a picture of it
+    what_it_is: the District's 2014 Deposits and Fee Schedule, adopted by the Board on November 3, 2014, a Word 97 document.
+      Its Annual Production Fees are $0.20 an acre-foot for agricultural use, $0.00 for agricultural existing and historic
+      use, and $1.00 to $10.00 an acre-foot for any other non-exempt purpose by the acre-feet in five bands. Groundwater
+      transported out of the county pays a minimum of $0.025 per 1,000 gallons
+    stated_dates:
+    - word: adopted
+      date: November 3, 2014
+      as_printed: Adopted by the Board on November 3, 2014
+    rates:
+    - figure: $0.20 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: Annual Production Fees Agricultural Use $0.20 / acre foot
+    - figure: $0.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: Agricultural Use – Existing and Historic Use $0.00 / acre foot
+    - figure: $1.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: Any Other (non – exempt) Purpose 0-799 acre feet $1.00 / acre foot
+    - figure: $2.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: 800-1599 acre feet $2.00 / acre foot
+    - figure: $4.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: 1600-2399 acre feet $4.00 / acre foot
+    - figure: $8.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: 2400-3199 acre feet $8.00 / acre foot
+    - figure: $10.00 / acre foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: 3200 or more acre feet $10.00 / acre foot
+    not_a_rate:
+    - as_printed: Transportation Fees Groundwater Transported Out of County Minimum $0.025 / 1000 gallons
+      why: 'a minimum: the transportation fee is at least this, and the schedule does not state the fee itself'
+  735437153e84258abb67b9c58686b287bd227197291b4d6be8c986c2954fb04c:
+    district: Bluebonnet Groundwater Conservation District
+    url: https://www.bluebonnetgroundwater.org/wp-content/uploads/2023/08/Fee-Schedule-effective-01-18-2017.docx
+    read_on: '2026-11-14'
+    how: converted to UTF-8 text by LibreOffice Writer, which this machine has, and read line by line. The characters come
+      out of the file, not out of a picture of it
+    what_it_is: the District's Fee Schedule effective January 18, 2017, a Word document its site still links among its earlier
+      schedules. Production was $0.045 per 1,000 gallons and transport $0.125, with an excess pumpage fee of $0.125 and
+      the three together capped at $0.17
+    stated_dates:
+    - word: effective
+      date: January 18, 2017
+      as_printed: Fee Schedule (effective January 18, 2017)
+    - word: effective
+      date: December 1, 2010
+      as_printed: The excess pumpage fee is effective for water pumpage after December 1, 2010.
+    rates:
+    - figure: $0.045 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      as_printed: Production Fee $0.045 per 1000 gallons (Monthly charge for production from a non-exempt well)
+    - figure: $0.125 per 1000 gallons
+      basis: EXPORT_OR_TRANSPORT
+      as_printed: Transport Fee $0.125 per 1000 gallons
+    - figure: $0.125 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      is_a_penalty: true
+      penalty_words:
+      - excess pumpage
+      as_printed: Excess Pumpage Fee $0.125 per 1000 gallons
+    - figure: $0.17 per 1000 gallons
+      basis: BOTH_APPEAR
+      is_a_ceiling: true
+      ceiling_words:
+      - shall not exceed
+      as_printed: The total of the production fee, transport fee and excess pumpage fee shall not exceed $0.17 per 1000
+        gallons.
+    not_a_rate:
+    - as_printed: Minimum Fee $3.50 per well per month
+      why: a monthly charge on each non-exempt well whatever it produces, not priced by volume

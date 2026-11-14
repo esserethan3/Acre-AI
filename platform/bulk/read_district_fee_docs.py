@@ -73,9 +73,19 @@ for, and from 2026-11-12 each host's robots.txt is asked again before its
 documents are (robotsrule.py): one it does not allow today is NOT_FETCHED, and
 a redirect into one is not followed.
 
+READ BY A PERSON (2026-11-14). What OCR found in a scan points a person at a page and is never a rate. So the person
+reads the page: every scanned schedule the store held was rendered and read by eye, and the two Word documents were
+read from LibreOffice Writer's text of them. Each reading is in data/water/district_fee_hand_read.yaml, keyed by the
+sha256 of the exact bytes read, with every figure's page and the words it was read from. A document whose bytes match
+one is given the person's figures, held to this module's own rule as a text reading is (a ceiling is not a rate, a
+penalty is not a price, only a figure priced by volume is a rate), and keeps the OCR's figures beside them as they
+were. A document whose bytes have changed is not matched, and is read as any other. A district's order that its own
+later order replaced (Hemphill County's export fee orders, one a fiscal year) is kept and never stands first.
+
 Usage:
   python3 platform/bulk/read_district_fee_docs.py --build [--limit N]
                           [--pause 1.0] [--only NAME] [--refetch] [--ocr]
+  python3 platform/bulk/read_district_fee_docs.py --hand-read     # the readings into the store as it stands
 """
 from __future__ import annotations
 
@@ -103,6 +113,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "data", "water", "district_fee_docs.json")
 OUT = os.path.join(ROOT, "data", "water", "district_fee_schedules.json")
 RAW = os.path.join(ROOT, "data", "water", "raw", "district_fee_docs")
+HAND_READ_PATH = os.path.join(ROOT, "data", "water", "district_fee_hand_read.yaml")
 
 MAX_MB = 25.0            # a fee schedule is a few pages; anything larger is not one
 FREE_FLOOR_MB = 600.0    # stop rather than fill the disk
@@ -226,15 +237,15 @@ def office_to_text(path: str, work: str) -> str:
     text carries the same confidence as a PDF's own text layer, and the store
     says which converter produced it either way.
 
-    IT DOES NOT WORK IN THIS ENVIRONMENT AND THE REASON IS RECORDED RATHER THAN
-    GUESSED AT. soffice is on the PATH, but LibreOffice is installed without its
-    Writer component — /usr/lib/libreoffice/share/registry/ holds pdfimport.xcd
-    and no writer.xcd, and libreoffice-writer is not among the installed
-    packages — so it answers "source file could not be loaded" for a file that
-    file(1) reads as a valid Word 97 document. Nothing here scrapes the binary
+    IT DID NOT WORK WHERE THE STORE WAS BUILT, AND THE REASON WAS RECORDED RATHER
+    THAN GUESSED AT. soffice was on the PATH, but LibreOffice was installed without
+    its Writer component — /usr/lib/libreoffice/share/registry/ held pdfimport.xcd
+    and no writer.xcd — so it answered "source file could not be loaded" for a file
+    that file(1) reads as a valid Word 97 document. Nothing here scrapes the binary
     instead: a garbled digit in a fee schedule is a wrong price for water, and a
-    document nobody could read is a better record than a number nobody can
-    trust.
+    document nobody could read is a better record than a number nobody can trust.
+    On 2026-11-14 a machine with Writer converted Fayette's and Bluebonnet's Word
+    schedules, and a person read the text (district_fee_hand_read.yaml).
     """
     if not shutil.which("soffice"):
         return ""
@@ -416,7 +427,120 @@ def rates_in(flat: str) -> list:
     return out
 
 
+def finding_of(rates: list) -> tuple[str, str]:
+    """The schedule reading's verdict on a document's volume-priced figures, and why: the rule read_one applies to a
+    document's text, and the rule a person's figures are held to (with_hand_reading)."""
+    priced = [r for r in rates if not r["is_a_ceiling"] and not r["is_a_penalty"]]
+    penalties = [r for r in rates if r["is_a_penalty"] and not r["is_a_ceiling"]]
+    if rates and priced:
+        return "SCHEDULE_STATES_RATES", (
+            f"{len(priced)} volume-priced figure(s) stated as a price for water, each kept with the "
+            "clause it applies to"
+            + (f"; {len(rates) - len(priced) - len(penalties)} are ceilings" if
+               len(rates) - len(priced) - len(penalties) else "")
+            + (f"; {len(penalties)} charge overproduction or a late filing and are marked as penalties, "
+               "not as the price of permitted water" if penalties else ""))
+    if penalties and not [r for r in rates if not r["is_a_ceiling"]]:
+        return "ONLY_PENALTY_RATES", ("every volume-priced figure here charges overproduction or a late filing. What "
+                                      "the district charges for PERMITTED water is not in this document")
+    if penalties:
+        return "ONLY_PENALTY_RATES", ("the volume-priced figures here are penalties and ceilings. What the district "
+                                      "charges for PERMITTED water is not stated in this document")
+    if rates:
+        return "CEILING_ONLY", ("every volume-priced figure in this document sits behind ceiling wording. A maximum is "
+                                "not a rate, and the rate is set somewhere this document does not state")
+    return "NO_VOLUME_PRICED_FIGURE", ("the document carries no figure priced per acre-foot, per thousand gallons or per "
+                                       "gallon. Flat application and permit fees are not a price for water and are not "
+                                       "read as one")
+
+
+_HAND_READINGS: dict = {}
+
+
+def hand_readings() -> dict:
+    """{sha256 of the bytes read: a person's reading}, from HAND_READ_PATH; {} where it is not held."""
+    if "documents" not in _HAND_READINGS:
+        got = {}
+        if os.path.exists(HAND_READ_PATH):
+            import yaml
+            with open(HAND_READ_PATH, encoding="utf-8") as fh:
+                got = (yaml.safe_load(fh) or {}).get("documents") or {}
+        _HAND_READINGS["documents"] = got
+    return _HAND_READINGS["documents"]
+
+
+# What a person's reading replaces in a document's record. Everything else is kept as it was read: the bytes, the
+# file, the converter, the OCR and the figures OCR saw.
+_HAND_REPLACES = ("rates", "rates_stated", "penalty_rates_stated", "stated_dates", "charged_on", "bases_stated",
+                  "finding", "why", "what_the_reading_found", "how_the_finding_is_made", "read_by_hand",
+                  "stated_dates_seen_in_the_ocr_text")
+
+
+def with_hand_reading(rec: dict) -> dict:
+    """The document's record with a person's reading of its exact bytes in it, where one is held; else the record as it
+    was. Each figure is found in the words the person read it from, or nothing is published from the reading.
+
+    The figures are held to finding_of, as a text reading's are, so a person's surcharge is a penalty and a person's
+    ceiling a ceiling. The OCR's figures stay where they were, under rates_seen_in_the_ocr_text, and what the reading
+    replaced is kept under read_by_hand. Applying it twice gives the same record."""
+    h = hand_readings().get(rec.get("sha256") or "")
+    if not h or h.get("url") != rec.get("url"):
+        return rec
+    had = rec.get("read_by_hand") or {}
+    before = had.get("finding_before_this_reading") or rec.get("finding") or ""
+    why_before = had.get("why_before_this_reading") or rec.get("why") or ""
+    ocr_dates = (rec.get("stated_dates_seen_in_the_ocr_text") if had
+                 else rec.get("stated_dates") if before == "SCHEDULE_SCAN_READ_BY_OCR" else None)
+    rates = []
+    for r in h.get("rates") or []:
+        words = " ".join(str(r["as_printed"]).split())
+        i = words.find(r["figure"])
+        if i < 0:
+            raise ValueError(f"{h.get('district')}: {r['figure']!r} is not in the words it was read from")
+        rates.append(dict({"figure": r["figure"], "applies_to": words[i + len(r["figure"]):].strip()[:220],
+                           "lead_in": words[:i].strip()[-150:], "basis": r["basis"],
+                           "is_a_ceiling": bool(r.get("is_a_ceiling")), "ceiling_words": list(r.get("ceiling_words") or []),
+                           "is_a_penalty": bool(r.get("is_a_penalty")), "penalty_words": list(r.get("penalty_words") or []),
+                           "read_by": "a person"}, **({"page": r["page"]} if r.get("page") else {})))
+    finding, why = finding_of(rates)
+    priced = [r for r in rates if not r["is_a_ceiling"] and not r["is_a_penalty"]]
+    bases = sorted({r["basis"] for r in priced})
+    out = {k: v for k, v in rec.items() if k not in _HAND_REPLACES}
+    out["rates"] = rates
+    out["rates_stated"] = len(rates)
+    out["penalty_rates_stated"] = sum(1 for r in rates if r["is_a_penalty"] and not r["is_a_ceiling"])
+    out["stated_dates"] = [dict(d) for d in h.get("stated_dates") or []]
+    if ocr_dates is not None:
+        out["stated_dates_seen_in_the_ocr_text"] = ocr_dates
+    out["charged_on"] = (bases[0] if len(bases) == 1 else "BOTH_APPEAR") if priced else "NO_FIGURE_TO_CHARGE"
+    if priced:
+        out["bases_stated"] = bases
+    said = f"read by a person on {h['read_on']}, {h['how']}: "
+    if out.get("name_says_proposed"):
+        out["finding"] = "PROPOSED_NOT_ADOPTED"
+        out["what_the_reading_found"] = finding
+        out["why"] = (said + "the document names itself a proposal, so no figure in it is this district's adopted rate. "
+                      f"The reading found {finding} and that is kept beside the finding, not published as a rate")
+    else:
+        out["finding"] = finding
+        out["why"] = said + why + (f". Its place was taken by {h['replaced_by']}, and it is kept as what was charged "
+                                   "before" if h.get("replaced_by") else "")
+    out["how_the_finding_is_made"] = (
+        "by a person reading the document (read_by_hand), each figure then held to finding_of, the rule a text reading "
+        "is held to: a ceiling is not a rate, a penalty is not a price, and only a figure priced by volume is a rate")
+    out["read_by_hand"] = {k: h[k] for k in ("read_on", "how", "pages_read", "what_it_is", "basis_read_from_the_rules",
+                                             "statute_recited", "not_a_rate", "replaced_by") if h.get(k)}
+    out["read_by_hand"].update(finding_before_this_reading=before, why_before_this_reading=why_before,
+                               kept_in="data/water/district_fee_hand_read.yaml, under this document's sha256")
+    return out
+
+
 def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr: bool = False, robots=None) -> dict:
+    """One document read as its bytes allow, then a person's reading of those bytes put in it where one is held."""
+    return with_hand_reading(_read_one(session, district, doc, pause, refetch, ocr, robots))
+
+
+def _read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr: bool = False, robots=None) -> dict:
     url = doc["url"]
     rec = {"url": url, "label": doc.get("label", ""), "found_on": doc.get("found_on", ""),
            "name_says_proposed": bool(doc.get("name_says_proposed")),
@@ -554,32 +678,10 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr
     priced = [r for r in rates if not r["is_a_ceiling"] and not r["is_a_penalty"]]
     penalties = [r for r in rates if r["is_a_penalty"] and not r["is_a_ceiling"]]
     rec["penalty_rates_stated"] = len(penalties)
-    if rates and priced:
-        finding = "SCHEDULE_STATES_RATES"
-        why = (f"{len(priced)} volume-priced figure(s) stated as a price for water, each kept with the "
-               "clause it applies to"
-               + (f"; {len(rates) - len(priced) - len(penalties)} are ceilings" if
-                  len(rates) - len(priced) - len(penalties) else "")
-               + (f"; {len(penalties)} charge overproduction or a late filing and are marked as penalties, "
-                  "not as the price of permitted water" if penalties else ""))
+    finding, why = finding_of(rates)
+    if finding == "SCHEDULE_STATES_RATES":
         rec["charged_on"] = _fees.charged_on(ps) or ""
         rec["bases_stated"] = sorted({r["basis"] for r in priced})
-    elif penalties and not [r for r in rates if not r["is_a_ceiling"]]:
-        finding = "ONLY_PENALTY_RATES"
-        why = ("every volume-priced figure here charges overproduction or a late filing. What the district "
-               "charges for PERMITTED water is not in this document")
-    elif penalties:
-        finding = "ONLY_PENALTY_RATES"
-        why = ("the volume-priced figures here are penalties and ceilings. What the district charges for "
-               "PERMITTED water is not stated in this document")
-    elif rates:
-        finding = "CEILING_ONLY"
-        why = ("every volume-priced figure in this document sits behind ceiling wording. A maximum is not "
-               "a rate, and the rate is set somewhere this document does not state")
-    else:
-        finding = "NO_VOLUME_PRICED_FIGURE"
-        why = ("the document carries no figure priced per acre-foot, per thousand gallons or per gallon. "
-               "Flat application and permit fees are not a price for water and are not read as one")
     if rec["name_says_proposed"]:
         rec["finding"] = "PROPOSED_NOT_ADOPTED"
         rec["what_the_reading_found"] = finding
@@ -625,6 +727,79 @@ def stated_ordinal(doc: dict) -> int:
 RANK = {"SCHEDULE_STATES_RATES": 0, "CEILING_ONLY": 1, "ONLY_PENALTY_RATES": 2,
         "SCHEDULE_SCAN_READ_BY_OCR": 3, "NO_VOLUME_PRICED_FIGURE": 4, "PROPOSED_NOT_ADOPTED": 5,
         "NEEDS_OCR": 6, "NOT_CONVERTED": 7, "NOT_A_DOCUMENT": 8, "NOT_FETCHED": 9}
+
+
+def document_order(d: dict) -> tuple:
+    """Where a document stands among its district's: one the district's own later order replaced last of all, then by
+    finding, then newest first by the date it states. The first is the one a reader is given, and a district that
+    replaces its schedule each fiscal year keeps the old one at its old address. The order had followed the site's own,
+    which put the newest first only where the district listed it so; and a replaced order that states a rate had stood
+    in front of the order that replaced it, as Hemphill County's would have (2026-11-14)."""
+    return (bool((d.get("read_by_hand") or {}).get("replaced_by")), RANK.get(str(d.get("finding") or ""), 9), -stated_ordinal(d),
+            -len(d.get("stated_dates") or []))
+
+
+def district_record(counties: list, docs: list) -> dict:
+    """A district's entry in the store: its documents in document_order, and the first one's finding as its own. A
+    document is counted as read where its text was read or a person read it."""
+    docs = sorted(docs, key=document_order)
+    best = docs[0] if docs else {}
+    return {
+        "counties": counties,
+        "counties_from": ("data/water/district_fees.json, which keys on the same district names the GCD "
+                          "directory prints; absent here means that store does not carry this district"),
+        "documents": docs,
+        "documents_read": sum(1 for d in docs if d.get("text_chars") or d.get("read_by_hand")),
+        "finding": best.get("finding", ""),
+        "why": best.get("why", ""),
+        "charged_on": best.get("charged_on", ""),
+        "from": best.get("url", ""),
+        "every_document_is_kept": ("a district that publishes several schedules keeps all of them here. "
+                                   "A superseded schedule is evidence of what the rate was and when it "
+                                   "changed, and dropping it would leave a rate with no history"),
+    }
+
+
+def _read_by_a_person(districts: dict) -> dict:
+    """The meta's account of the readings a person made, as the store holds them."""
+    read = sorted((n, d.get("url")) for n, r in districts.items() for d in r.get("documents") or [] if d.get("read_by_hand"))
+    return {"file": "data/water/district_fee_hand_read.yaml",
+            "documents": len(read),
+            "districts": sorted({n for n, _u in read}),
+            "matched_by": ("the sha256 of the bytes a person read. A document whose bytes have changed is not matched, "
+                           "and is read as any other"),
+            "what_it_is": ("each scanned schedule's pages rendered and read by eye, and each Word document read from "
+                           "LibreOffice Writer's text of it; every figure is kept with its page and the words it was "
+                           "read from, and held to the same rule as a figure read from a text layer")}
+
+
+def apply_hand_readings() -> int:
+    """The held readings into the store as it stands: each district one of whose documents a person read is given the
+    reading and put in order again, the counts follow, and nothing is fetched. A document no reading matches, and every
+    other district, stays as it was read."""
+    with open(OUT, encoding="utf-8") as fh:
+        store = json.load(fh)
+    meta, districts = store["meta"], store["districts"]
+    touched = []
+    for name, rec in districts.items():
+        docs = rec.get("documents") or []
+        new = [with_hand_reading(d) for d in docs]
+        if new == docs:
+            continue
+        touched.append(name)
+        extra = {k: v for k, v in rec.items() if k not in district_record([], [])}
+        districts[name] = dict(district_record(rec.get("counties") or [], new), **extra)
+    by = {}
+    for r in districts.values():
+        by[r["finding"]] = by.get(r["finding"], 0) + 1
+    meta["by_finding"] = by
+    meta["districts_whose_published_schedule_settles_a_rate"] = sorted(
+        d for d, r in districts.items() if r["finding"] == "SCHEDULE_STATES_RATES")
+    meta["read_by_a_person"] = _read_by_a_person(districts)
+    storeio.write_json(OUT, store)
+    print(f"{len(touched)} district(s) given a person's reading: {', '.join(touched)}")
+    print(json.dumps({"by_finding": by, "read_by_a_person": meta["read_by_a_person"]["documents"]}))
+    return 0
 
 
 def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False, today: str = "") -> int:
@@ -684,31 +859,13 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False,
                 new = read_one(session, district, doc, pause, refetch, ocr, robots=robots)
                 if was is not None and was.get("text_chars") and new.get("finding") in ("NOT_FETCHED", "NOT_A_DOCUMENT"):
                     new = dict(was, kept_from_an_earlier_reading={"tried": today, "why_not_read_now": new.get("why")})
+            new = with_hand_reading(new)
             for k in ("not_linked_at_the_look_of", "last_seen_linked"):
                 if doc.get(k):
                     new[k] = doc[k]
             docs.append(new)
-        # Newest first by the date each one states, within a finding: the first document is the one a reader is
-        # given, and a district that replaces its schedule each fiscal year keeps the old one at its old address.
-        # The order had followed the site's own, which put the newest first only where the district listed it so.
-        docs.sort(key=lambda d: (RANK.get(d.get("finding"), 9), -stated_ordinal(d),
-                                 -len(d.get("stated_dates") or [])))
-        best = docs[0] if docs else {}
-        out[district] = {
-            "counties": counties_of.get(district, []),
-            "counties_from": ("data/water/district_fees.json, which keys on the same district names the GCD "
-                              "directory prints; absent here means that store does not carry this district"),
-            "documents": docs,
-            "documents_read": sum(1 for d in docs if d.get("text_chars")),
-            "finding": best.get("finding", ""),
-            "why": best.get("why", ""),
-            "charged_on": best.get("charged_on", ""),
-            "from": best.get("url", ""),
-            "every_document_is_kept": ("a district that publishes several schedules keeps all of them here. "
-                                       "A superseded schedule is evidence of what the rate was and when it "
-                                       "changed, and dropping it would leave a rate with no history"),
-        }
-        print(f"  {district[:52]:54s} {len(docs)} doc(s)  {best.get('finding','')}", flush=True)
+        out[district] = district_record(counties_of.get(district, []), docs)
+        print(f"  {district[:52]:54s} {len(docs)} doc(s)  {out[district]['finding']}", flush=True)
 
     # A district the locator's last look could not read is not in the list above, having no document linked at that
     # look. What was read from it before is kept, in a narrowed run and a full one alike, and marked with the look
@@ -776,6 +933,7 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False,
             "a district's schedule states what it charges. What a particular well owes depends on the permit, "
             "the exemption and the volume actually produced, none of which is here"),
         "nothing_was_sent": "this reads public documents. No form is submitted and no office is contacted",
+        "read_by_a_person": _read_by_a_person(out),
     }
     storeio.write_json(OUT, {"meta": meta, "districts": out})
     print(json.dumps(meta, indent=1)[:1600])
@@ -791,7 +949,11 @@ def main(argv=None) -> int:
     ap.add_argument("--refetch", action="store_true")
     ap.add_argument("--ocr", action="store_true",
                     help="read the scanned schedules too; what OCR finds is never published as a rate")
+    ap.add_argument("--hand-read", action="store_true",
+                    help="put the readings a person made (district_fee_hand_read.yaml) into the store as it stands, fetching nothing")
     a = ap.parse_args(argv)
+    if a.hand_read:
+        return apply_hand_readings()
     if not a.build:
         ap.print_help()
         return 0

@@ -26229,7 +26229,9 @@ check(_fs["meta"]["documents_read"] == 46 and len(_fsd) == 26,
       f"({_fs['meta']['documents_read']}, {len(_fsd)})")
 _states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
 # 2026-11-11: 12 since Blanco-Pedernales GCD's schedule for fiscal year 2027 states one, where its FY26 schedule stated none.
-check(len(_states) == 12, f"  12 districts' schedules state a rate priced by volume ({len(_states)})")
+# 2026-11-14: 18 since a person read the scanned schedules and the Word documents (district_fee_hand_read.yaml): Calhoun
+# County's, Refugio's, Texana's, Victoria County's, Kinney County's and Fayette County's state one.
+check(len(_states) == 18, f"  18 districts' schedules state a rate priced by volume ({len(_states)})")
 _all = [x for v in _fsd.values() for d in v["documents"] for x in (d.get("rates") or [])]
 check(_all and all("is_a_ceiling" in x and "is_a_penalty" in x for x in _all),
       f"  every figure read carries both marks ({len(_all)} figures)")
@@ -26280,8 +26282,10 @@ _rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
 # 2026-11-10: 40 and 19 since a district's counties are gcd_counties.json's verdict (0.5% of its area or 5 km2), where
 # the schedule store's copies had carried the directory's tenth-of-a-square-mile floor (85 and 41).
 # 2026-11-11: 41 and 20 since the locator's second look: Lampasas under Saratoga UWCD, and Blanco with a rate.
-check(_pub == 41 and _rate == 20,
-      f"  41 counties under a district publishing a schedule, 20 where it states a rate ({_pub}, {_rate})")
+# 2026-11-14: 41 and 26 since a person read the scans and the Word documents: Calhoun, Fayette, Jackson, Kinney, Refugio
+# and Victoria with a rate.
+check(_pub == 41 and _rate == 26,
+      f"  41 counties under a district publishing a schedule, 26 where it states a rate ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
 # What a downloaded file IS, is decided by its own magic bytes.
@@ -26291,26 +26295,31 @@ check("office document" in _rfd.kind_of(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1rest")
 check(_rfd.kind_of(b"<!DOCTYPE html><html>") == "html page",
       "  and a page a page, which is how a 404 stops reading as a scan needing OCR")
 _fay = _fsd["Fayette County Groundwater Conservation District"]["documents"][0]
-check(_fay["finding"] == "NOT_CONVERTED" and "Writer component" in _fay["why"],
-      "  a Word schedule this environment cannot convert says WHY, measured, not that it is not a PDF")
+# 2026-11-14: the reading that could not convert it is kept under read_by_hand, and a person has read it since.
+check(_fay["read_by_hand"]["finding_before_this_reading"] == "NOT_CONVERTED"
+      and "Writer component" in _fay["read_by_hand"]["why_before_this_reading"] and _fay["finding"] == "SCHEDULE_STATES_RATES",
+      "  a Word schedule the store's machine could not convert said WHY, measured, not that it is not a PDF, and a person "
+      "has read it since from LibreOffice Writer's text of it")
 check("DEPOSITS AND FEE SCHEDULE" in _fay.get("the_document_describes_itself_as", ""),
       "  and records what the document says about itself instead of recording nothing")
 check("Van Dresar" not in json.dumps(_fsd),
       "  while the person who last saved it is dropped: a name is not evidence about water")
 
 # The scanned schedules were read, and what OCR found is NEVER a rate.
+# 2026-11-14: each scan has since been read by a person, and its finding is the person's; what OCR found stays where it was.
 _scans = [(n, d) for n, v in _fsd.items() for d in v["documents"]
-          if d.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR"]
+          if "SCHEDULE_SCAN_READ_BY_OCR" in (d.get("finding"), (d.get("read_by_hand") or {}).get("finding_before_this_reading"))]
 check(len(_scans) == 12, f"  12 scanned fee documents were read by OCR ({len(_scans)})")
 _seen = [x for _, d in _scans for x in (d.get("rates_seen_in_the_ocr_text") or [])]
 check(len(_seen) == 22, f"  22 volume-priced figures came out of them ({len(_seen)})")
-check(all(not d.get("rates") for _, d in _scans),
-      "  and not one of them is in `rates`, which is where a published rate lives")
-check(all(_dfe.clause(n) == "" for n, _ in _scans),
-      "  no district whose only evidence is an OCR'd scan gets a rate clause")
+check(all(all(x.get("read_by") == "a person" for x in (d.get("rates") or [])) for _, d in _scans),
+      "  and not one of them is in `rates`, which is where a published rate lives: every figure there was read by a person")
+check(not [n for n, d in _scans if not d.get("read_by_hand") and _dfe.clause(n)],
+      "  no district whose only evidence is an OCR'd scan gets a rate clause, and none is left: a person has read all twelve")
 _ocr_col = sum(1 for v in _cov.values() if v.get("district_fee_schedule_seen_by_ocr"))
 # 2026-11-10: 8 since a district's counties are gcd_counties.json's verdict (22 under the directory's old floor).
-check(_ocr_col == 8, f"  the matrix counts them in their own column ({_ocr_col})")
+# 2026-11-14: 0 since a person read every scan, and each district counts by what the person read.
+check(_ocr_col == 0, f"  the matrix's own column for them is empty, every scan read by a person ({_ocr_col})")
 # What must hold is that no DISTRICT is counted under both, which is where the distinction lives. By county the
 # columns were taken to overlap at six counties -- Austin, Colorado, DeWitt, Goliad, Matagorda and Victoria -- each
 # thought to sit under two districts, one whose schedule was read and one whose scan was OCR'd. They did not: the
@@ -37681,10 +37690,14 @@ check(_rfd277.stated_ordinal({"stated_dates": [{"word": "effective", "date": "Se
       "amendment's date is not it, and a date that cannot be read is none")
 with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fh277:
     _fs277 = json.load(_fh277)
-_key277 = lambda d: (_rfd277.RANK.get(d.get("finding"), 9), -_rfd277.stated_ordinal(d), -len(d.get("stated_dates") or []))    # noqa: E731
+# 2026-11-14: an order the district's own later order replaced stands last of all (Hemphill County's three export fee
+# orders behind its order for 2025-2026), and only then by finding and date, as document_order holds them.
+_key277 = lambda d: (bool((d.get("read_by_hand") or {}).get("replaced_by")), _rfd277.RANK.get(d.get("finding"), 9),    # noqa: E731
+                     -_rfd277.stated_ordinal(d), -len(d.get("stated_dates") or []))
 _moved277 = [n for n, v in _fs277["districts"].items() if sorted(v["documents"], key=_key277) != v["documents"]]
 check(not _moved277 and sum(1 for v in _fs277["districts"].values() if len(v["documents"]) > 1) >= 10,
-      f"  every district's documents are held in that order, the ten with more than one among them ({_moved277})")
+      f"  every district's documents are held in that order, a replaced order last, the ten with more than one among them "
+      f"({_moved277})")
 
 # the three stores, for the District
 _bs277 = _fs277["districts"][_D277]
@@ -38075,10 +38088,11 @@ check(list(_bl278) == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+AD
 
 _sm278, _sd278 = _fs278["meta"], _fs278["districts"]
 _bp278 = _sd278[_BP278]["documents"]
-check(len(_sd278) == 26 and _sm278["documents_read"] == 46 and len(_sm278["districts_whose_published_schedule_settles_a_rate"]) == 12
+# 2026-11-14: 18 settling a rate where 12 did, since a person read the scanned schedules and the Word documents.
+check(len(_sd278) == 26 and _sm278["documents_read"] == 46 and len(_sm278["districts_whose_published_schedule_settles_a_rate"]) == 18
       and sorted(_sm278["read_again_since_the_build"]) == sorted(["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT278, _PO278, _SA278])
       and all(v.startswith("2026-11-11: ") for v in _sm278["read_again_since_the_build"].values()) and _sm278["built"] == "2026-09-18",
-      f"the schedules read: 46 documents across 26 districts, 12 of them settling a rate; the five districts read again on "
+      f"the schedules read: 46 documents across 26 districts, 18 of them settling a rate; the five districts read again on "
       f"2026-11-11 are named, the rest standing as read when the store was built ({_sm278['by_finding']})")
 check([d["url"].rsplit("/", 1)[-1] for d in _bp278] == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
       and _bp278[0]["finding"] == "SCHEDULE_STATES_RATES" and (_bp278[0]["bytes"], _bp278[0]["pages"]) == (108339, 2)
@@ -38140,8 +38154,9 @@ check(sorted(n for n, w in _qw278s.items() if w.get("site_notices")) == [_BV278,
 
 _cp278 = _cc278["meta"]["per_dataset"]
 _cn278 = _cc278["counties"]
+# 2026-11-14: 26 and 0 where 20 and 8 stood, since a person read the scanned schedules and the Word documents.
 check((_cp278["district_fee_schedule_published"]["counties"], _cp278["district_fee_rate_in_schedule"]["counties"],
-       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (41, 20, 8)
+       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (41, 26, 0)
       and _cn278["Lampasas"]["district_fee_schedule_published"] == 1 and _cn278["Lampasas"]["district_fee_rate_in_schedule"] == 0
       and _cn278["Blanco"]["district_fee_rate_in_schedule"] == 1 and _cn278["Brazoria"]["district_fee_schedule_published"] == 1,
       "the county coverage: a district publishing a schedule in 41 counties, Lampasas new among them, and stating a rate priced "
@@ -38183,8 +38198,9 @@ _cl279 = {n: _dfe279.clause(n) for n in _st279}
 _hd279 = {n: c[len("district fee schedule"):c.index(":")] for n, c in _cl279.items() if c}
 check(len(_hd279) == len(_st279) >= 12
       and all(h.startswith(", effective ") for n, h in _hd279.items() if any(x["word"] == "effective" for x in _st279[n].get("stated_dates") or []))
-      and all("adopted" not in h and "approved" not in h for h in _hd279.values()),
-      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses): none is dated by an adoption today")
+      and [n for n, h in _hd279.items() if "adopted" in h or "approved" in h] == ["Fayette County Groundwater Conservation District"],
+      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses): one is dated by an adoption, "
+      "Fayette County's 2014 schedule, which prints no other day (2026-11-14)")
 _NT279, _CT279 = "Northern Trinity Groundwater Conservation District", "Comal Trinity Groundwater Conservation District"
 _TG279, _BB279 = "Trinity Glen Rose Groundwater Conservation District", "Bluebonnet Groundwater Conservation District"
 _SW279 = "Southwestern Travis County Groundwater Conservation District"
@@ -38197,10 +38213,11 @@ check(_hd279[_CT279] == ", effective October 19, 2020, the latest of the 3 effec
       and _hd279[_BB279] == ", effective October 1, 2025, the latest of the 2 effective dates it prints",
       "  Comal Trinity GCD's, revised in place; Trinity Glen Rose GCD's, with a rate that starts later than the schedule; and "
       "Bluebonnet GCD's, with an older day beside its excess pumpage fee: each is dated by the latest day it prints, and says so")
-check(sum(1 for h in _hd279.values() if h == " with no effective date printed on it") == 3
+# 2026-11-14: 4 since Kinney County's schedule, which prints only the day it was revised, states a rate.
+check(sum(1 for h in _hd279.values() if h == " with no effective date printed on it") == 4
       and "published fee schedule (effective October 1, 2025, the latest of the 2 effective dates it prints) charges" in _ofs279.export_clause("Bluebonnet GCD")
       and "published fee schedule (effective December 28, 2010) charges" in _ofs279.export_clause("Panola County GCD"),
-      "  three schedules print no day at all and are told so; and the oilfield supply line's export clause carries the same words")
+      "  four schedules print no day it takes effect and are told so; and the oilfield supply line's export clause carries the same words")
 release_stores()
 # ---------------------------------------------------------------- one robots.txt rule for every crawler, and the scheduled change check asks first (2026-11-12)
 print("\nrobots.txt: one rule kept by the fee locator and by the scheduled change check, which asks each host before any document of it")
@@ -42800,6 +42817,94 @@ check(_qn368 == "" and any(t.startswith("Comal Trinity Groundwater Conservation 
                            for t in _gd368),
       "  at Bulverde, in a county that holds no drillers' report for rig or frac supply, the oilfield supply wells line "
       "is silent and the oilfield lens's groundwater-district row carries the district's own rules")
+release_stores()
+# ---------------------------------------------------------------- fee documents read by a person (2026-11-14)
+print("\ndistrict fees: the scanned schedules and the Word documents, read by a person, each figure with its page and words")
+import yaml as _y369                                                          # noqa: E402
+import read_district_fee_docs as _rfd369                                      # noqa: E402
+import districtfees as _dfe369                                                # noqa: E402
+import oilfieldsupply as _ofs369                                              # noqa: E402
+_dfe369.reload()
+_hr369 = _y369.safe_load(open(os.path.join(_REPO, "data", "water", "district_fee_hand_read.yaml"), encoding="utf-8"))["documents"]
+_fs369 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))
+_fd369 = _fs369["districts"]
+_byh369 = {d["sha256"]: (n, d) for n, r in _fd369.items() for d in r["documents"] if d.get("sha256") in _hr369}
+_txt369 = open(os.path.join(_REPO, "data", "water", "district_fee_hand_read.yaml"), encoding="utf-8").read()
+check(len(_hr369) == len(_byh369) == 14 and all(len(k) == 64 for k in _hr369)
+      and all(r["figure"] in " ".join(r["as_printed"].split()) for h in _hr369.values() for r in h.get("rates") or [])
+      and all(r.get("page") for h in _hr369.values() if "rendered" in h["how"] for r in h.get("rates") or [])
+      and not any(w in _txt369 for w in ("President", "Secretary", "Director", "General Counsel")),
+      "fourteen documents a person read, each matched by the sha256 of the bytes read, every figure found in the words it was "
+      "read from and every figure off a scan with its page, and no signature block's office named, so no name beside one")
+check(all(d.get("read_by_hand") and d["read_by_hand"]["finding_before_this_reading"] in ("SCHEDULE_SCAN_READ_BY_OCR", "NOT_CONVERTED")
+          and [x["figure"] for x in d["rates"]] == [r["figure"] for r in _hr369[k].get("rates") or []]
+          and all(x["read_by"] == "a person" for x in d["rates"]) for k, (n, d) in _byh369.items())
+      and sum(len(d.get("rates_seen_in_the_ocr_text") or []) for _n, d in _byh369.values()) == 22
+      and _fs369["meta"]["read_by_a_person"]["documents"] == 14,
+      "  each is in the store with the person's figures and what the earlier reading found beside them, and the 22 figures OCR "
+      "saw are kept where they were")
+_d369 = {n: _fd369[n] for n in ("Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
+                                "Refugio Groundwater Conservation District", "Victoria County Groundwater Conservation District")}
+check(all(r["finding"] == "SCHEDULE_STATES_RATES" and r["charged_on"] == "EXPORT_OR_TRANSPORT"
+          and [(x["figure"], x["basis"], x["is_a_penalty"]) for x in r["documents"][0]["rates"]] ==
+          [("$67.12 per acre-foot", "EXPORT_OR_TRANSPORT", False), ("$20.00 per acre-foot", "PRODUCTION_OR_WITHDRAWAL", True),
+           ("$100.00 per acre-foot", "PRODUCTION_OR_WITHDRAWAL", True), ("$500.00 per acre-foot", "PRODUCTION_OR_WITHDRAWAL", True)]
+          and "$0.00" in r["documents"][0]["read_by_hand"]["not_a_rate"][0]["as_printed"] for r in _d369.values()),
+      "  Calhoun County's, Texana's, Refugio's and Victoria County's resolutions of October 2024: $67.12 an acre-foot on water "
+      "transferred out, their $20, $100 and $500 an acre-foot surcharges on production beyond a permit marked as penalties, "
+      "and the $0.00 on production within one said and not counted as a rate")
+_cal369 = _dfe369.clause("Calhoun County GCD")
+check(_cal369.startswith("district fee schedule, effective October 28, 2024: $67.12 per acre-foot on water taken out of the district. "
+                         "Separately, $100.00 per acre-foot, $20.00 per acre-foot, $500.00 per acre-foot is charged on water produced beyond")
+      and "published fee schedule (effective October 18, 2024) charges $67.12 per acre-foot on water taken out of the district"
+      in _ofs369.export_clause("Victoria County GCD"),
+      "  the groundwater line names Calhoun County's transfer fee and its surcharges apart, and the oilfield supply line "
+      "names Victoria County's transfer fee as what water sold off a tract pays")
+_ki369 = _fd369["Kinney County Groundwater Conservation District"]
+check(_ki369["finding"] == "SCHEDULE_STATES_RATES" and [d["finding"] for d in _ki369["documents"]] == ["SCHEDULE_STATES_RATES", "PROPOSED_NOT_ADOPTED"]
+      and _dfe369.clause("Kinney County GCD").startswith(
+          "district fee schedule with no effective date printed on it: $0.25, $1.00, $10.00 per acre-foot per year on production")
+      and "whether pumped or not pumped" in _ki369["documents"][0]["read_by_hand"]["basis_read_from_the_rules"],
+      "  Kinney County's 2020 schedule states its use fees, charged on what a permit authorizes, and its proposal for "
+      "2025-2026, the same schedule offered again, is a proposal")
+_fa369 = _fd369["Fayette County Groundwater Conservation District"]["documents"][0]
+check(_dfe369.clause("Fayette County GCD").startswith(
+          "district fee schedule, adopted November 3, 2014: $0.00, $0.20, $1.00, $2.00, $4.00, $8.00, $10.00 per acre foot on production")
+      and "Minimum $0.025 / 1000 gallons" in _fa369["read_by_hand"]["not_a_rate"][0]["as_printed"] and not _ofs369.export_clause("Fayette County GCD"),
+      "  Fayette County's 2014 Word schedule, read from LibreOffice Writer's text: its production fees, and its minimum on water "
+      "transported out of the county kept apart, a floor and not a rate")
+_hm369 = _fd369["Hemphill County Underground Water Conservation District"]
+check(_hm369["finding"] == "NO_VOLUME_PRICED_FIGURE" and _hm369["documents"][0]["url"].endswith("Export-Fee-Order-2025-2026.pdf")
+      and "_______ cents" in _hm369["documents"][0]["read_by_hand"]["not_a_rate"][0]["as_printed"]
+      and sorted(x["figure"] for d in _hm369["documents"][1:] for x in d["rates"]) ==
+      ["$0.20 cents per thousand gallons", "2.605 cents per thousand gallons", "20.6 cents per thousand gallons"]
+      and all(d["read_by_hand"].get("replaced_by") for d in _hm369["documents"][1:]) and _dfe369.clause("Hemphill County UWCD") == "",
+      "  Hemphill County's order for 2025-2026 leaves its rate a blank line and stands first, so the district states no figure; "
+      "the three orders before it, each replaced by the next year's, keep what they charged and never stand in front of it")
+check(all(_fd369[n]["finding"] == "NO_VOLUME_PRICED_FIGURE" and _dfe369.clause(n) == ""
+          for n in ("Colorado County Groundwater Conservation District", "Clearwater Underground Water Conservation District")),
+      "  Colorado County's resolution charges $0 for production and sets transport by its act's ceiling, and Clearwater's scan "
+      "is a rule-change resolution with no figure: neither states a rate")
+_one369 = next(d for _n, d in _byh369.values() if d["url"].endswith("Fees.pdf"))
+_was369 = dict(_rfd369._HAND_READINGS)
+try:
+    _rfd369._HAND_READINGS["documents"] = {_one369["sha256"]: dict(_hr369[_one369["sha256"]], rates=[
+        dict(_hr369[_one369["sha256"]]["rates"][0], figure="$1.50 per acre-foot per year")])}
+    try:
+        _rfd369.with_hand_reading(_one369)
+        _bad369 = False
+    except ValueError:
+        _bad369 = True
+    _rfd369._HAND_READINGS["documents"] = _hr369
+    _again369 = _rfd369.with_hand_reading(_one369) == _one369
+    _other369 = dict(_one369, sha256="0" * 64)
+    _left369 = _rfd369.with_hand_reading(_other369) == _other369
+finally:
+    _rfd369._HAND_READINGS.clear()
+    _rfd369._HAND_READINGS.update(_was369)
+check(_bad369 and _again369 and _left369,
+      "  a figure not in the words it was read from publishes nothing, a reading applied twice gives the same record, and "
+      "a document whose bytes changed is not matched")
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

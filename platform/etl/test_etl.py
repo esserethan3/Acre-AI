@@ -41578,6 +41578,51 @@ check("; Coke County UWCD's own rules on oilfield water (" in _qn342
       and _qn342.index("own rules on oilfield water") < _qn342.index("(TWDB Submitted Drillers' Reports"),
       "  at Robert Lee the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
+# ---------------------------------------------------------------- Middle Trinity GCD's rules on oilfield water (2026-11-14)
+print("\nMiddle Trinity GCD's own rules on oilfield water, from its rules amended November 13, 2025")
+import districtoilfield as _dof343                                            # noqa: E402
+import sitelines as _sl343                                                    # noqa: E402
+_b343 = _dof343.blocks().get("Middle Trinity GCD") or {}
+_v343 = {q: str((_b343.get(q) or {}).get("value")) for q in _dof343.VALUES}
+check({k: v for k, v in _v343.items() if k != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
+          "oilfield_well_registration": "REQUIRED", "meter_or_report": "REQUIRED", "export_permit_required": "WITHIN_PERMIT"}
+      and _v343["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption of up to 180 days")
+      and _b343["rig_supply_exempt"]["rule"] == "Rule 5.4(a)(3), (c)(1), (e), (f); Rule 5.3(a)"
+      and _b343["export_permit_required"]["rule"] == "Rule 12.1; Rule 12.2; Rule 13.1(a)"
+      and _b343.get("source_sha256") == "2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0"
+      and _b343.get("source_url") == "https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
+      and str(_b343.get("read_on")) == "2026-11-14" and "amended November 13, 2025" in _b343.get("read_from", ""),
+      "  the rig-supply well exempt only when the permit holder drills it on the rig's own lease or field, every well "
+      "registered, monthly production reports, export inside the ordinary permit, the 180-day rig exemption for a "
+      "District-permitted well, and frac and production water silent, read by the rules' hash")
+_raw343 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "middle-trinity-groundwater-conservation-district--dfbf147f.txt")
+_q343 = [a["quote"] for a in _b343.values() if isinstance(a, dict) and a.get("quote")]
+_t343 = " ".join(open(_raw343, encoding="utf-8").read().split()) if os.path.exists(_raw343) else None
+check(len(_q343) == 4 and (_t343 is None or all(" ".join(q.split()) in _t343 for q in _q343))
+      and (_t343 is None or ("frac" not in _t343.lower()
+                             and "exploring for, producing, handling, or treating oil, gas, sulphur, or other minerals" in _t343))
+      and all(";" not in str(a.get("note") or "") for a in _b343.values() if isinstance(a, dict)),
+      f"  its four quotes are the rules' own words, which never say frac and define beneficial use in the statute's words "
+      f"({'checked' if _t343 else 'the text is not on this machine'}), and no note carries a semicolon")
+_c343 = _dof343.clause("Middle Trinity GCD")
+check(_c343.startswith("Middle Trinity GCD's own rules on oilfield water (Middle Trinity Groundwater Conservation District "
+                       "Rules, amended November 13, 2025")
+      and "a well supplying a drilling rig is exempt on conditions (Rule 5.4(a)(3), (c)(1), (e), (f); Rule 5.3(a))" in _c343
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
+          "(Rule 12.1; Rule 12.2; Rule 13.1(a))" in _c343
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
+          "either way, which is not an exemption" in _c343
+      and _c343.endswith("the board decides each application"),
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption's conditions, export "
+      "inside the permit and the two silent questions")
+_qn343 = _sl343.LINES["oilfield_supply_wells"]({"location.lat": 32.2207, "location.lon": -98.2023, "parcel.county": "Erath",
+                                               "parcel.gcd": "Middle Trinity GCD"}) or ""
+check("; Middle Trinity GCD's own rules on oilfield water (" in _qn343
+      and _qn343.index("own rules on oilfield water") < _qn343.index("(TWDB Submitted Drillers' Reports"),
+      "  at Stephenville the oilfield supply wells line closes on the district's own rules, before its source note")
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

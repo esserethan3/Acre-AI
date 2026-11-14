@@ -795,6 +795,39 @@ districts:
     as_of: "2025-11-13"
     read_on: "2026-09-17"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025, in the copy the District's site links
+      source_url: https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf
+      source_sha256: 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0
+      read_on: '2026-11-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.4(a)(3), (c)(1), (e), (f); Rule 5.3(a)
+        quote: provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: exempt only while it supplies a rig drilling or exploring for an oil or gas well the Railroad Commission permits, drilled and operated by the permit holder on the same lease or field as the rig, registered, cased and spaced like any exempt well (5.4(e)), its drilling log filed (5.4(f)) and its production reported each month (5.3(a)), and permitted under all the District's rules once its water goes to anything else (5.4(c)(1))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.1; Rule 5.2(a), (b); Rule 5.4(e)(1)
+        quote: All water wells, existing and new, must be registered with the District
+        note: no well is drilled, operated or altered before it is registered, even one exempt from a permit, the District's staff deciding from the registration whether it is exempt before drilling begins (5.2(a), (b))
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 5.3(a), (b); Rule 13.1(a)
+        quote: shall file monthly reports with the District indicating the amount of production from the well for the previous month
+        note: a well exempt as a rig-supply well (5.4(a)(3)) or under a Railroad Commission permit under Chapter 134 of the Natural Resources Code reports its production by the 5th of each month (5.3), and any well whose water bears a fee figured on the amount produced or transported is metered (13.1(a))
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 12.1; Rule 12.2; Rule 13.1(a)
+        quote: No permit other than a Grandfather Permit or an Operating Permit is required to transport groundwater produced in the District for use outside of the District.
+        note: no export permit beyond the well's Grandfather or Operating Permit, amended for any change in where or how its water is used (12.2), with an export fee or surcharge the Board may set after a public hearing of up to 20 cents per thousand gallons, the ceiling rising three percent a year from January 1, 2024, and the water exported metered and reported each January 15 (12.1)
+      term_or_temporary_permit:
+        value: none for short-term use, beyond an exemption of up to 180 days, which the District may extend until the well is complete, for a well supplying a rig that drills a groundwater production well the District permits
+        rule: Rule 5.4(a)(5); Rule 5.4(h)
   "Upper Trinity GCD":
     production_limit_afy_per_acre: null
     why_no_scalar: "the per-acre allocation is a FORMULA ON AQUIFER THICKNESS, not a number. Rule 5.2(d)-(e) multiplies a gallons-per-acre-per-foot rate by a depth measured at the tract, then clamps the product between a floor AND a ceiling. Two identical tracts in the same aquifer get different allocations because the aquifer is thicker under one of them"

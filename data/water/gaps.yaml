@@ -366,7 +366,7 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      19 of the 67 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
+      19 of the 68 districts read for oilfield water answer frac water in their own words, reaching 46 counties: Reeves
       County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
@@ -379,24 +379,24 @@ datasets:
       name while treating a frac well apart from the rig-supply well; the Edwards Aquifer Authority asks a withdrawal
       permit of every well outside its closed list, whatever the water is for (§ 711.224(a)); and Panola County permits
       it only where the water leaves the district or the well is not the Railroad Commission permit holder's (Rule
-      3.5(b)). The other 48 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a
-      frac-supply well fits it is for the board to decide. Each of the 48 is asked for its records on such a well in a
+      3.5(b)). The other 49 are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a
+      frac-supply well fits it is for the board to decide. Each of the 49 is asked for its records on such a well in a
       letter prepared by prepare_district_requests.py (oilfield_questions): 32 were sent at Ethan's word, and Permian
       Basin UWCD's, Gateway's, Texana's, Victoria County's, Northern Trinity's, Guadalupe County's, San Patricio
       County's, Refugio's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Sterling County's, Clear
-      Fork's, Plateau's and Coke County's, prepared since 2026-11-13, are not. Gateway's, Guadalupe County's, San
-      Patricio County's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's, Plateau's and
-      Coke County's are second letters: their permit-register letters went on 2026-11-04, before their rules were
-      read, and did not carry the question, San Patricio County's office answered its letter with records the same
-      day, and Hemphill County's with its register and production on 2026-11-12. The count is the finding, not a gap
-      to close
+      Fork's, Plateau's, Coke County's and Middle Trinity's, prepared since 2026-11-13, are not. Gateway's, Guadalupe
+      County's, San Patricio County's, Garza County's, Hemphill County's, Medina County's, Wes-Tex's, Clear Fork's,
+      Plateau's and Coke County's are second letters: their permit-register letters went on 2026-11-04, before their
+      rules were read, and did not carry the question, San Patricio County's office answered its letter with records
+      the same day, and Hemphill County's with its register and production on 2026-11-12. Middle Trinity's is inside
+      its permit-register letter, which has not been sent. The count is the finding, not a gap to close
   # ---- partial: real work remains ----------------------------------------
   district_oilfield_rules_read:
     state: PARTIAL
     gap: parsing
     why: >
-      67 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 141 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      68 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 145 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -414,7 +414,8 @@ datasets:
       Medina County (Medina, with an edge of Frio in TCEQ's layer, both reached already), Wes-Tex (Nolan) and Sterling
       County (Sterling, with an edge of Tom Green reached already), next by wellbores among the districts whose
       current rules are held, Clear Fork (Fisher), whose rules are bound into its 2022 management plan, Plateau
-      (Schleicher) and Coke County (Coke), whose rules are bound into its management plan at TWDB, read on 2026-11-14.
+      (Schleicher), Coke County (Coke), whose rules are bound into its management plan at TWDB, and Middle Trinity
+      (Bosque, Comanche, Coryell and Erath), read on 2026-11-14.
       Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was
@@ -436,8 +437,9 @@ datasets:
       associated with oil, gas and mining activities, and the held 2018 text predates its 2025 and 2026 amendments;
       its office's reply of 2026-11-10 asked who the requester is and whom the requester represents, and said nothing
       of the rules. Then, by wellbores and disposal wells,
-      Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, and Middle Trinity, whose rules
-      as amended November 13, 2025 are held
+      Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Red River, whose rules are a
+      65-page scan read once by OCR for their limits and not held as text, and Real-Edwards, whose rules are not held
+      as text
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

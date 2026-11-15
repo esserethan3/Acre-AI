@@ -2658,15 +2658,22 @@ counties:
       provenance:
         status: VERIFIED
         severity: MATERIAL
-        source_type: news
-        source_url: "https://communityimpact.com/austin/cedar-park-far-northwest-austin/government/2024/02/15/wilco-groups-petition-for-annexation-into-groundwater-district-voted-down/"
-        as_of: "2026-07-21"
+        source_type: primary_agency
+        source_url: "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0"
+        as_of: "2026-11-06"
         ttl_days: 90
         note: >
-          Corroborated across three independent sources including Williamson
-          County's own published newsflash. Short TTL because the political
-          pressure is live and a district could be created legislatively or by a
-          renewed petition.
+          Re-verified on 2026-11-15 against TCEQ's groundwater conservation
+          district layer as read on 2026-11-06 (data/overlays/gcd.geojson, its
+          newest boundary change of 2025-12-17): no district's boundary covers
+          Williamson County. Four neighbours touch it only along an edge, under
+          the crosswalk's floor of 0.5 per cent of the district or 5 km2 -
+          Central Texas, Clearwater, Lost Pines and Post Oak Savannah
+          (data/water/gcd_counties.json). The petition history was corroborated
+          across three independent sources including Williamson County's own
+          published newsflash (read 2026-07-21; Community Impact,
+          2024-02-15). Short TTL because the political pressure is live and a
+          district could be created legislatively or by a renewed petition.
 
   aquifer_stress_indicators:
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: news, as_of: "2026-07-21" }

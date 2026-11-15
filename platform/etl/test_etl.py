@@ -43852,6 +43852,45 @@ check(not _dups398,
       "value is silently another's, as Medina's title was Guadalupe's")
 del _raw398, _spec398, _by398, _mtxt398, _gtxt398
 release_stores()
+# ------------ county records' districts against TCEQ's district layer, and Williamson's re-verified (2026-11-15)
+print("\nCounty records' groundwater districts against TCEQ's district layer, as the crosswalk reads it")
+import gcdnames as _gcn401                                                # noqa: E402
+import yaml as _yr401                                                     # noqa: E402
+
+with open(os.path.join(_REPO, "county_rules.yaml"), encoding="utf-8") as _fh401:
+    _spec401 = _yr401.safe_load(_fh401)
+with open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8") as _fh401:
+    _gc401 = json.load(_fh401)["districts"]
+with open(os.path.join(_REPO, "data", "overlays", "gcd.meta.json"), encoding="utf-8") as _fh401:
+    _meta401 = json.load(_fh401)
+_cover401: dict = {}
+for _k401, _d401 in _gc401.items():
+    for _c401 in _d401.get("counties") or []:
+        _cover401.setdefault(_c401, set()).add(_gcn401.canon(_d401.get("name") or _k401))
+_pairs401, _miss401, _none401 = [], [], []
+for _cty401 in _spec401["counties"]:
+    _gds401 = _cty401.get("groundwater_districts") or []
+    _named401 = [g["district_name"] for g in _gds401
+                 if g.get("district_type") not in (None, "none") and g.get("district_name")]
+    if _gds401 and not _named401:
+        _none401.append(_cty401["name"])
+    for _dn401 in _named401:
+        _pairs401.append((_cty401["name"], _dn401))
+        if _gcn401.canon(_dn401) not in _cover401.get(_cty401["name"], set()):
+            _miss401.append((_cty401["name"], _dn401))
+check(len(_pairs401) >= 28 and not _miss401,
+      f"every groundwater district a county record names covers that county on TCEQ's layer, as gcd_counties.json "
+      f"reads it ({len(_pairs401)} districts in {len({c for c, _ in _pairs401})} counties; not covering: "
+      f"{_miss401[:3]})")
+check("Williamson" in _none401 and not any(_cover401.get(c) for c in _none401),
+      f"a county whose record says no district covers it has none on the layer ({', '.join(_none401)})")
+_wp401 = next(c for c in _spec401["counties"] if c["name"] == "Williamson")["groundwater_districts"][0]["provenance"]
+check(_wp401["status"] == "VERIFIED" and _wp401["source_type"] == "primary_agency"
+      and _wp401["source_url"] == _meta401["source_url"] and _wp401["as_of"] == _meta401["read_at"][:10],
+      f"Williamson's no-district record cites TCEQ's layer at its own address and read date ({_wp401['as_of']}), not "
+      "the news report of 2024 it was first read from")
+del _spec401, _gc401, _cover401
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

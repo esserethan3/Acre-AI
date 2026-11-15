@@ -495,7 +495,7 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 644.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `groundwater_districts[0]` |  | VERIFIED | MATERIAL | news | [https://communityimpact.com/austin/cedar-park-far-northwest-…](https://communityimpact.com/austin/cedar-park-far-northwest-austin/government/2024/02/15/wilco-groups-petition-for-annexation-into-groundwater-district-voted-down/) | 2026-07-21 |
+| `groundwater_districts[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
 | `aquifer_stress_indicators` |  | VERIFIED | MATERIAL | news |  | 2026-07-21 |
 | `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://public.destinyhosted.com/wilcomindocs/2021/COM/20210…](https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf) | 2026-08-07 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | Applies notwithstanding the absence of a GCD. LGC 232.0032 is triggered by groun | 2026-07-21 |

@@ -1,8 +1,8 @@
 """What a groundwater district's own office says was pumped in its district, where it answered a records request —
-from a printed report or a summary sheet the District typed itself, data/water/district_reply_production.yaml, read by
-a person page by page or cell by cell, or from its own readings, data/water/district_reply_production/<slug>_readings.json
-(import_district_production_readings.py), yearly sums under a floor of three — read at render time from parcel.gcd on
-the groundwater line.
+from a printed report, a chart it made or a summary sheet the District typed itself,
+data/water/district_reply_production.yaml, read by a person page by page, bar by bar or cell by cell, or from its own
+readings, data/water/district_reply_production/<slug>_readings.json (import_district_production_readings.py), yearly
+sums under a floor of three — read at render time from parcel.gcd on the groundwater line.
 
 The rules say how much a tract MAY produce, the register (permitregisters.py) how much the district has permitted, its
 published report (districtproduction.py) what it states was pumped, and this what its office sent when asked: the
@@ -12,8 +12,9 @@ that drilled oil and gas wells, those estimates, said apart from what its permit
 
 ONLY WHAT THE REPORT PRINTS. Each figure is the report's own, as printed. A total the report prints is said as printed
 and never replaced by a sum of its parts, which may differ from it by a rounding, and nothing is summed into a whole
-the report does not print. The store keeps no column that, beside the district's register, could give one permit's
-volume back, so nothing said here can either.
+the report does not print: a chart that prints each aquifer's bar and no total is said bar by bar, as printed, and a
+bar fewer than three permits made is held back and named as held back, with no figure. The store keeps no column
+that, beside the district's register, could give one permit's volume back, so nothing said here can either.
 
 WHAT IT IS NOT. A district-wide figure for a past year: not this parcel's water, not water available to a buyer, not a
 sustainable yield and not a permit. A non-exempt total leaves out exempt wells.
@@ -100,6 +101,9 @@ _REPORTS = {
     "total_used_reported_af": ("its own yearly water-use reports", "acre-feet used in {y}",
                                " — what the District's permit holders reported, district-wide, not this parcel's water and "
                                "not water available to a buyer"),
+    "total_billed_af": ("its own billing sheets for its metered production wells", "acre-feet billed in {y}",
+                        " — what the District billed the owners of its metered production wells for, district-wide, not "
+                        "this parcel's water and not water available to a buyer"),
 }
 
 
@@ -123,6 +127,24 @@ def _classes(by_class: dict) -> str:
 def _words(xs: list) -> str:
     xs = [str(x) for x in xs]
     return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _chart_clause(d: dict) -> str:
+    """A chart that prints each aquifer's bar and no total: the latest year's bars as printed, to the tenth the chart
+    gives, never summed into a whole, and the bars the store holds back named as held back."""
+    bars = {y: v["used_af"] for y, v in (d.get("years") or {}).items() if v.get("used_af")}
+    if not bars:
+        return ""
+    last = max(bars)
+    said = [f"{v:,.1f} from the {aq}" for aq, v in bars[last].items()]
+    said[0] = said[0].replace(" from the ", " acre-feet from the ", 1)
+    out = (f"the District's office sent, in answer to a records request on {d.get('received')}, its own chart of "
+           f"{last}'s reported production by aquifer: {_words(said)}, as the chart prints them, with no total")
+    held = [f"its {aq} bar, {why}," for aq, why in (d.get("held_back") or {}).items()]
+    if held:
+        out += f", and {_words(held)} not said"
+    return out + (" — what was reported to the District, district-wide, not this parcel's water and not water "
+                  "available to a buyer")
 
 
 def _readings_clause(d: dict) -> str:
@@ -155,7 +177,7 @@ def clause(gcd) -> str:
     ys = d.get("years") or {}
     key = next((k for k in _REPORTS if any(v.get(k) is not None for v in ys.values())), None)
     if key is None:
-        return ""
+        return _chart_clause(d) if d.get("prints_no_total") else ""
     sent, said, end = _REPORTS[key]
     totals = {y: v[key] for y, v in ys.items() if v.get(key) is not None}
     last = max(totals)

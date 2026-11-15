@@ -4614,6 +4614,16 @@ record cites by hash is on `main`.
   ran: it merged on that `checks.sh` pass, with a merge commit, `7b989b0a`, at 05:38 UTC, and the session's branch
   went on from it. The push that merged it touched only Markdown too and started no run; the workflow's nightly run,
   at 09:23 UTC, is the next full job on main.
+- *2026-11-15, #161:* a suite check keeps the oilfield doc's lens table in step with the lens, the register doc says
+  the lens carries the districts' own records, and #160's CI record: `6b5172b8` and `8d534c85`. `checks.sh` passed in
+  full on `8d534c85`, 23 minutes (06:00 to 06:23 UTC); its runner-parity stage found no builder, builder module,
+  refresh driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3463
+  (id 43685228773), passed every step from 06:23 to 06:28 UTC. #161 merged with a merge commit, `8442f910`, at 06:31
+  UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3464 (id 43685798100),
+  from 06:31 to 06:56 UTC: every suite and the type check passed, in 25.7 minutes, against run 3462's 20.9. The
+  checkout took 1.1 minutes against 1.2, the ETL suite, one block larger, 15.4 against 12.3, the presentation suite 56
+  seconds against 45, the portal suite 142 against 99, the tenancy suite 43 against 34 and the type check 95 against
+  70. The job ended 4.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10955,3 +10965,29 @@ nothing of how much it has permitted or what was used. Its supply part now says 
   lens card's name.
 - **What it does not touch.** The stores, the three readers, the groundwater line's words, every site line and the
   golden rows.
+
+## The ETL suite keeps three readers through its store releases (2026-11-15)
+
+Main's full job took 25.7 minutes on #161's merge (run 3464), 4.3 inside the workflow's 30-minute limit, its ETL suite
+15.4 minutes against 12.3 the run before. Timed here section by section, none of the suite's 459 sections ran longer
+than 48 seconds, so no one block held the time. A profile of the whole suite (cProfile) found one cost under many of
+them: `release_stores()`, which the suite runs at 134 places to keep its peak inside the runner's memory, clears every
+reader's cache, and the next block to read a store builds it again.
+
+- **Three readers kept.** `release_stores()` now clears every reader but three, which `KEPT_READERS` names: the
+  protection-depths store's three tables (`protectiondepths`: `_load`, `_plugged` and `_h15`, with `_meta`), which
+  take 5.3 seconds to build and hold 431 MB, and which the suite built 23 to 36 times; the districts' oilfield blocks
+  (`districtoilfield._load`), 0.5 seconds and 2 MB, built 53 times; and the names TWDB's district layer gives
+  (`gcdnames`: `_rows` and `_pairs`), 0.4 seconds and under 1 MB, built 72 times. Each was measured in a fresh process
+  under the suite's collector thresholds. Every other reader is built again after a release as before, the production
+  index and the oil wells store's county files among them.
+- **What a check sees.** The same. A check that points one of the three at another file calls its module's own
+  `reload()`, as each such check does. Run with the change, the suite gave every line of the run before it word for
+  word, but the count of caches its first release clears (220 before, 219 now), two lines that print the run's own
+  clock or free memory, and two checks more: that a release keeps the named readers built and clears the rest, and
+  that each reader the list names is a cached reader of its module under the name given, so a reader renamed cannot
+  drop out of the list unseen. It passed 8,963 checks against 8,961.
+- **Time and memory.** In two runs here under the same sampler, the suite took 14.0 minutes with the change against
+  15.1 without it, and its peak, sampled every tenth of a second, was 5.34 GB against 5.51 GB, inside the 8 GB of the
+  runner.
+- **What it does not touch.** Every module outside the suite, every store, every site line and the golden rows.

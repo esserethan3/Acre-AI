@@ -87,11 +87,22 @@ import gc as _gc_rel                                                   # noqa: E
 # collects in full where it drops the stores.
 _gc_rel.set_threshold(100_000, 50, 100)
 _REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")) + os.sep
+# Three readers are kept through release_stores(): each is slow to build again and holds little beside the suite's
+# peak. Measured on 2026-11-15, each in a fresh process under the thresholds above: the protection-depths store's three
+# tables (protectiondepths: _load, _plugged and _h15, with _meta) take 5.3 seconds to build and hold 431 MB, and the
+# suite built them 23 to 36 times; the districts' oilfield blocks (districtoilfield._load) take 0.5 seconds and hold 2
+# MB, built 53 times; the names TWDB's district layer gives (gcdnames: _rows and _pairs) take 0.4 seconds and hold
+# under 1 MB, built 72 times. A check that points one of them at another file calls its module's own reload(), as each
+# such check does, so what a check sees is unchanged.
+KEPT_READERS = frozenset({("protectiondepths", "_load"), ("protectiondepths", "_plugged"), ("protectiondepths", "_h15"),
+                          ("protectiondepths", "_meta"), ("districtoilfield", "_load"), ("gcdnames", "_rows"),
+                          ("gcdnames", "_pairs")})
 
 
 def release_stores(*names: str) -> int:
     """Drop the suite's own names given (each past its last use, so nothing below reads it), clear the lru_cache of
-    every function the repository's own modules hold, then collect; the count of caches cleared."""
+    every function the repository's own modules hold but the readers KEPT_READERS names, then collect; the count of
+    caches cleared."""
     for _nm in names:
         globals().pop(_nm, None)
     n = 0
@@ -99,7 +110,8 @@ def release_stores(*names: str) -> int:
         if not (getattr(_m, "__file__", None) or "").startswith(_REL_ROOT):
             continue
         for _v in list(vars(_m).values()):
-            if callable(getattr(_v, "cache_clear", None)) and hasattr(_v, "cache_info"):
+            if (callable(getattr(_v, "cache_clear", None)) and hasattr(_v, "cache_info")
+                    and (getattr(_v, "__module__", None), getattr(_v, "__qualname__", None)) not in KEPT_READERS):
                 _v.cache_clear()
                 n += 1
     _gc_rel.collect()
@@ -1207,9 +1219,22 @@ check(not _OWNER_AMBIG.search("SMITH JOHN"),
 
 # ---- lead exports -----------------------------------------------------------
 print()
+import gcdnames as _gcn_kept                                             # noqa: E402
+import oilproduction as _opr_kept                                        # noqa: E402
+_gcn_kept._pairs()
+_opr_kept.meta()
 _rel_n = release_stores('_ovx')
 check(_rel_n > 50 and "_ovx" not in globals(),
       f"release_stores clears the readers' caches ({_rel_n} of them) and drops the suite's names it is given")
+check(_gcn_kept._rows.cache_info().currsize == 1 and _gcn_kept._pairs.cache_info().currsize == 1
+      and _opr_kept.meta.cache_info().currsize == 0,
+      "...and keeps built the readers KEPT_READERS names (the names of TWDB's district layer here), while it clears "
+      "the rest (the production index's metadata here)")
+_kept_fns = [getattr(__import__(_km), _kf, None) for _km, _kf in sorted(KEPT_READERS)]
+check(len(_kept_fns) == 7 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
+                                  and (_kv.__module__, _kv.__qualname__) in KEPT_READERS for _kv in _kept_fns),
+      "each of the 7 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
+      "reader renamed cannot drop out of the list unseen")
 print("export_leads")
 from export_leads import (feature as lead_feature, manifest_entry as lead_manifest,
                           slug as lead_slug)

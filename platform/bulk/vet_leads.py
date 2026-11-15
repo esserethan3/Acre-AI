@@ -107,9 +107,11 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         assert isinstance(r, dict), f"{county} {apn}: the county file's record is not an object"
         # jurisdiction, from the polygons
         gcd = None
+        gcds = None
         if lat is not None and "gcd" in layers:
             hits = ov.hits(lat, lon, "gcd")
             names = [str(h.get("DISTNAME") or "").strip() for h in hits if h.get("DISTNAME")]
+            gcds = names
             ch36 = [n for n in names if "AUTHORITY" not in n.upper()]
             gcd = (ch36 or names or ["NONE"])[0] if (names or True) else None
             if not names:
@@ -192,7 +194,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
                                                 for n in (aquifer or []))
                                             if aquifer is not None else recharge),
-                   gcd=gcd,
+                   gcd=gcd, gcds=gcds,
                    within_lcra_water_quality_zone=lcra,
                    in_pgma=bool(pgma),
                    lake_band=lake_band,

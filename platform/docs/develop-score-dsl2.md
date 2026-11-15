@@ -236,6 +236,61 @@ Measured on a 40-acre well parcel in every county: the 156 move, each from 45
 to 50 at the same confidence (0.45), and its develop-and-sell-lots score by
 1.0; no other county's score moves. The engine suite holds it in three checks.
 
+## A parcel's own districts (2026-11-15)
+
+`parcel.gcd` keeps one district: `landingest` the Chapter 36 district where
+the Edwards Aquifer Authority overlaps it, `overlay_bulk` the first hit. The
+moratorium gate decided by it whether a district reaches the parcel, so the
+EAA's moratorium could not reach a parcel inside both the EAA and a Chapter 36
+district; and the water sub-score read every district a county record names
+for every parcel in the county, so a parcel inside Barton Springs/Edwards
+Aquifer CD alone was scored on Hays Trinity GCD's moratorium.
+
+- **Every district at the parcel.** `parcel.gcds` holds every district
+  boundary TCEQ's layer puts at the parcel, in the layer's own names: None
+  where that is not known, [] where the layer puts the parcel outside every
+  district. `landingest`, `overlay_bulk` and `vet_leads` fill it beside
+  `parcel.gcd`.
+- **Where it is known,** the water sub-score reads only the record's districts
+  that reach the parcel and scores a district at the parcel that the record
+  does not name as a district not read; outside every district it takes the
+  no-district path, its evidence "TCEQ's district layer at the parcel: none".
+  The moratorium gate reaches by it.
+- **Where it is not,** both read as before: every district the record names,
+  county-wide, and the gate by `parcel.gcd`.
+- **"&" is "and".** The gate's name matcher did not pair Henderson's record,
+  "Neches and Trinity Valleys Groundwater Conservation District", with the
+  layer's "NECHES & TRINITY VALLEYS GROUNDWATER CONSERVATION DISTRICT"; it
+  does now. Each district a county record names (28 names in 21 records)
+  matches its own name on the layer there and no other, and the engine suite
+  holds it.
+
+Measured on a 40-acre well parcel. In every county a parcel whose districts
+are not known scores as before, on the spec alone and through the overlay. On
+the sets of districts the layer puts at points 0.02 degrees apart, 396 sets in
+the 254 counties, the water sub-score of 70 sets moves on the spec alone (17
+up, 53 down) and of 81 through the overlay (28 up, 53 down). Most of the fall
+is outside every district: in 53 counties a district covers part of the county,
+and a parcel the layer puts outside it takes the no-district path, below the
+county's score. 97% of Aransas' points lie outside Corpus Christi ASRCD, the
+one district the layer puts there. In Hays, inside Barton Springs/Edwards
+Aquifer CD, the EAA or Plum Creek CD and not Hays Trinity GCD (45% of its
+points), the moratorium gate passes and the water sub-score rises from 0 to
+between 37.5 and 50 through the overlay; inside Hays Trinity GCD it stays at 0
+and the gate does not pass.
+
+`landingest` (behind `score_parcel.py`) and `vet_leads` fill `parcel.gcds`
+when they assemble a parcel, and `overlay_bulk`'s stored fields carry it once
+it is run again. The database scoring path (`score_to_db.py`) passes neither
+`parcel.gcd` nor `parcel.gcds` to the engine, so the parcels it scores read
+county-wide, as before.
+
+Plum Creek CD is on 156 km² of Hays on the layer (18.6% of the district) and
+is not in Hays' record. A parcel there is scored as at a district not named.
+Named in the record, it would count under the missing-data share (districts
+not read over districts named) as one of four districts for every Hays parcel
+whose districts are not known, so it is left out of the record.
+
 ## Reproduce
 
 The Burnet run below was built on the Regrid export. That export and everything derived from it were

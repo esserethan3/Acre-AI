@@ -76,6 +76,10 @@ FIELDS = {
         "gcd",
         lambda hs: next((str(h["DISTNAME"]).title() for h in hs if h.get("DISTNAME")),
                         "NONE")),
+    # every district at the point, where parcel.gcd keeps the first: [] outside them all
+    "parcel.gcds": (
+        "gcd",
+        lambda hs: sorted({str(h["DISTNAME"]).title() for h in hs if h.get("DISTNAME")})),
 }
 
 
@@ -132,6 +136,9 @@ def main() -> None:
         vals = [r.get(f) for r in data.values() if isinstance(r, dict) and f in r]
         if f == "parcel.gcd":
             inside = sum(1 for v in vals if v and v != "NONE")
+            print(f"  {f:38s} in a district {inside:,} / {len(vals):,}")
+        elif f == "parcel.gcds":
+            inside = sum(1 for v in vals if v)
             print(f"  {f:38s} in a district {inside:,} / {len(vals):,}")
         elif f == "parcel.aquifers":
             named = sum(1 for v in vals if v)

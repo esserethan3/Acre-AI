@@ -1168,6 +1168,67 @@ def layer_district_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def reach_checks() -> list[tuple[str, bool, str]]:
+    """The parcel's own districts (parcel.gcds) scope the water score and the moratorium gate."""
+    import landspec as ls
+    out: list[tuple[str, bool, str]] = []
+    ht, bs = "Hays Trinity Groundwater Conservation District", "Barton Springs/Edwards Aquifer Conservation District"
+    hays = {"name": "Hays", "groundwater_districts": [
+        {"district_name": ht, "district_type": "gcd_ch36", "live_feed": {"new_permit_moratorium": {"value": True}}},
+        {"district_name": bs, "district_type": "gcd_ch36", "live_feed": {"current_stage": {"value": "Stage 3"}}}]}
+
+    def water(gcds):
+        return score_water(hays, Parcel(county="Hays", gross_acres=40, water_strategy="individual_well", gcds=gcds))
+    inside, every = water(["BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT"]), water(None)
+    out.append(("district reach: a parcel inside Barton Springs alone is not scored on Hays Trinity's moratorium",
+                not any("MORATORIUM" in p for p in inside.penalties) and any("Stage 3" in p for p in inside.penalties)
+                and any("MORATORIUM" in p for p in every.penalties), "; ".join(inside.penalties)[:120]))
+    pc = water(["PLUM CREEK CONSERVATION DISTRICT"])
+    out.append(("district reach: a district at the parcel that the record does not name is scored as not read",
+                pc.value == 50.0 and any(p.startswith("PLUM CREEK CONSERVATION DISTRICT: at the parcel on TCEQ's")
+                                         for p in pc.penalties), "; ".join(pc.penalties)[:120]))
+    outside = water([])
+    out.append(("district reach: a parcel outside every district takes the no-district path, at the parcel",
+                outside.value == 45.0 and any(p.startswith("NO GCD") for p in outside.penalties)
+                and any(e.get("source") == "TCEQ's district layer at the parcel: none" for e in outside.evidence or []),
+                "; ".join(outside.penalties)[:120]))
+    comal = {"name": "Comal", "completeness": {}, "groundwater_districts": [
+        {"district_name": "Comal Trinity Groundwater Conservation District", "district_type": "gcd_ch36",
+         "live_feed": {}},
+        {"district_name": "Edwards Aquifer Authority", "district_type": "special_act_authority",
+         "live_feed": {"new_permit_moratorium": {"value": True}}}]}
+
+    def gate(**kw):
+        p = ls.Parcel(county="Comal", gross_acres=40, water_strategy="individual_well", **kw)
+        return next(r for r in ls.run_gates({}, comal, p) if r.gate_id == "GCD_PERMIT_MORATORIUM")
+    both = gate(gcd="Comal Trinity Groundwater Conservation District",
+                gcds=["COMAL TRINITY GROUNDWATER CONSERVATION DISTRICT", "EDWARDS AQUIFER AUTHORITY"])
+    one = gate(gcd="Comal Trinity Groundwater Conservation District")
+    out.append(("district reach: the EAA's moratorium reaches a parcel inside it and a Chapter 36 district",
+                not both.passed, f"{both.reason}; by parcel.gcd alone: {'passes' if one.passed else one.reason}"))
+    import landscore as lsc
+    with open(lsc.LAYER_PATH, encoding="utf-8") as fh:
+        layer = json.load(fh)["districts"]
+    there: dict[str, list[str]] = {}
+    for d in layer.values():
+        for c in d.get("counties") or []:
+            there.setdefault(str(c), []).append(str(d.get("name") or ""))
+    pairs, astray, recs = 0, [], set()
+    for c in SPEC["counties"]:
+        for g in c.get("groundwater_districts") or []:
+            if g.get("district_type") in (None, "none") or not g.get("district_name"):
+                continue
+            pairs += 1
+            recs.add(c["name"])
+            hits = [x for x in there.get(c["name"], []) if ls._same_district(g["district_name"], x)]
+            if len(hits) != 1:
+                astray.append((c["name"], g["district_name"], hits))
+    out.append(("district reach: each district a county record names matches its own name on TCEQ's layer there and no "
+                "other, under the matcher the gate and the water score use", pairs >= 28 and not astray,
+                f"{pairs} districts named in {len(recs)} county records; astray: {astray[:2]}"))
+    return out
+
+
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
@@ -1659,7 +1720,7 @@ def main():
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks() + stale_water_checks()
               + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
-              + solar_checks() + frontage_checks() + state_floor_checks() + layer_district_checks()
+              + solar_checks() + frontage_checks() + state_floor_checks() + layer_district_checks() + reach_checks()
               + water_assumption_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")

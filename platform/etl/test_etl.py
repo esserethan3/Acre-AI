@@ -43141,7 +43141,7 @@ _rp381.reload()
 _st381 = _rp381._load()
 _md381 = _st381["districts"]["Medina County Groundwater Conservation District"]
 _ys381 = _md381["years"]
-check(_st381["meta"]["version"] == "district-reply-production-1" and list(_st381["districts"]) == ["Medina County Groundwater Conservation District"]
+check(_st381["meta"]["version"] == "district-reply-production-1" and "Medina County Groundwater Conservation District" in _st381["districts"]
       and sorted(_ys381) == [2020, 2021, 2022, 2023, 2024] and [_ys381[y]["page"] for y in (2024, 2023, 2022, 2021, 2020)] == [1, 2, 3, 4, 5],
       "Medina County GCD's usage report, read by a person: five years, 2024 back to 2020, a page each in the report's order")
 _pr381 = {k: v for k, v in _md381["permits_in_register"].items() if k != "note"}
@@ -43169,10 +43169,10 @@ def _leaves381(o, path=()):
         yield path, o
 
 
-_nums381 = {v for p, v in _leaves381(_st381) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+_nums381 = {v for p, v in _leaves381({"meta": _st381["meta"], "district": _md381}) if isinstance(v, (int, float)) and not isinstance(v, bool)}
 _kept381 = ({v for y in _ys381.values() for v in y["used_af"].values()} | {y["total_non_exempt_pumped_af"] for y in _ys381.values()}
             | {y["page"] for y in _ys381.values()} | set(_pr381.values()) | {3})
-_wordnums381 = {n for p, v in _leaves381(_st381) if isinstance(v, str) and p[-1:] not in (("record",), ("file",))
+_wordnums381 = {n for p, v in _leaves381({"meta": _st381["meta"], "district": _md381}) if isinstance(v, str) and p[-1:] not in (("record",), ("file",))
                 for n in _re381.findall(r"\d+(?:,\d{3})*", v) if len(n.replace(",", "")) >= 3}
 check({k for y in _ys381.values() for k in y} == {"page", "used_af", "total_non_exempt_pumped_af"} and _nums381 == _kept381
       and _wordnums381 <= {"2020", "2021", "2022", "2023", "2024", "2026", "202", "200", "250"},
@@ -43299,6 +43299,85 @@ check(not [r["n"] for r in _ar385 if _re385.search(r"invoice", r["attachment"], 
       "  no attachment name in the record says invoice, and no other row lost its name: an invoice made out to the "
       "requester goes in with --name-not-kept")
 del _ar385, _inv385
+release_stores()
+# ---------------------------------------------------------------- the groundwater line reads two districts' own summary sheets (2026-11-15)
+print("\nthe groundwater line: Colorado County GCD's and San Patricio County GCD's own summary sheets, read cell by cell")
+import csv as _csv386                                                      # noqa: E402
+import importlib as _il386                                                 # noqa: E402
+
+_rp386 = _il386.import_module("replyproduction")
+_sl386 = _il386.import_module("sitelines")
+_rp386.reload()
+_st386 = _rp386._load()
+_co386 = _st386["districts"]["Colorado County Groundwater Conservation District"]
+_sp386 = _st386["districts"]["San Patricio County Groundwater Conservation District"]
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh386:
+    _at386 = list(_csv386.DictReader(_fh386))
+check({"Colorado County Groundwater Conservation District", "Medina County Groundwater Conservation District",
+       "San Patricio County Groundwater Conservation District"} <= set(_st386["districts"])
+      and [_co386["received"], _sp386["received"]] == ["2026-11-02", "2026-11-04"]
+      and all(sum(1 for a in _at386 if a["sha256"] == e["record"] and a["attachment"] == os.path.basename(e["file"])
+                  and f"{a['log']} n={a['n']}" == e["request"].split(",")[0] and a["received"] == e["received"]) == 1
+              for e in (_co386, _sp386)),
+      "Colorado County GCD's summary (frac24 n=15, 2026-11-02) and San Patricio County GCD's water-used sheet (registers n=46, "
+      "2026-11-04) are the attachments logged under their sha256")
+
+
+def _leaves386(o, path=()):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _leaves386(v, path + (k,))
+    elif isinstance(o, list):
+        for v in o:
+            yield from _leaves386(v, path)
+    else:
+        yield path, o
+
+
+_cn386 = {k: v for k, v in _co386["permits_by_class"].items() if k != "note"}
+_cy386 = _co386["years"][2025]
+_cp386 = _co386["permitted_af"]
+check(list(_cn386) == _co386["classes_as_printed"] == list(_cy386["by_class_af"]) == list(_cp386["by_class"]) == ["Class A", "Class B", "Class C"]
+      and min(_cn386.values()) >= _st386["meta"]["min_permits_for_a_sum"] == 3
+      and abs(sum(_cy386["by_class_af"].values()) - _cy386["total_reported_production_af"]) < 0.01
+      and abs(sum(_cp386["by_class"].values()) - _cp386["total"]) < 0.01,
+      f"  each of Colorado's permit classes holds three permits or more by the sheet's own counts ({_cn386}), and each total is "
+      "the sum of its classes, as the sheet's own SUM gives it")
+_cpaths386 = {p for p, v in _leaves386(_co386) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+check(sorted(_co386["years"]) == [2025]
+      and _cpaths386 == ({("permits_by_class", c) for c in _cn386} | {("permitted_af", "by_class", c) for c in _cn386}
+                         | {("years", 2025, "by_class_af", c) for c in _cn386}
+                         | {("permitted_af", "total"), ("years", 2025, "total_reported_production_af"), ("registered_wells",)}),
+      "  Colorado's entry keeps its classes' 2025 production and permitted totals, their counts and its registered wells, and "
+      "no figure by the year a permit expires")
+_reg386 = json.load(open(os.path.join(_REPO, "data", "water", "district_permit_registers",
+                                      "san_patricio_county_groundwater_conservation_district.json"), encoding="utf-8"))
+check(sorted(_sp386["years"]) == list(range(2019, 2026)) and all(set(v) == {"total_used_af"} for v in _sp386["years"].values())
+      and {p for p, v in _leaves386(_sp386) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+      == {("years", y, "total_used_af") for y in range(2019, 2026)} | {("permits_in_register", "total")}
+      and _sp386["permits_in_register"]["total"] == _reg386["totals"]["permits"] == 54 and _reg386["by_use"] is None
+      and _sp386["uses_as_printed"] == ["Agriculture", "Municipal", "Industrial"],
+      "  San Patricio's entry keeps each year's Total from 2019 to 2025 alone, over the 54 permits its register counts, and "
+      "none of its three uses' rows, since the register gives no permit's use")
+_cc386 = _rp386.clause("Colorado County GCD")
+_cs386 = _rp386.clause("San Patricio County GCD")
+check(_cc386 == ("the District's office sent, in answer to a records request on 2026-11-02, its own summary of the water used "
+                 "against what it has permitted: 28,012 acre-feet of reported production in 2025, by permit class 1,167 under "
+                 "Class A, 2,566 under Class B and 24,279 under Class C, as the summary prints them, against 295,129 acre-feet "
+                 "permitted as of 2026-05-14, in the 363 permits it counts by class — what the District's permittees reported, "
+                 "district-wide, not this parcel's water and not water available to a buyer, and exempt wells are outside it")
+      and _cs386 == ("the District's office sent, in answer to a records request on 2026-11-04, its own sheet of the acre-feet "
+                     "used in the District each year: 3,186 acre-feet used in 2025; over 2019–2025 the total ran from 2,335 "
+                     "(2020) to 4,048 (2022) acre-feet a year — the sheet's own total of its agriculture, municipal and "
+                     "industrial use, district-wide, not this parcel's water and not water available to a buyer"),
+      "  on the line: Colorado's 2025 production by permit class against what its permits total, and San Patricio's yearly "
+      "total over seven years")
+_gc386 = _sl386.groundwater_line({"parcel.gcd": "Colorado County GCD", "parcel.county": "Colorado", "parcel.major_aquifer": "GULF COAST"}) or ""
+_gs386 = _sl386.groundwater_line({"parcel.gcd": "San Patricio County GCD", "parcel.county": "San Patricio", "parcel.major_aquifer": "GULF COAST"}) or ""
+_rs386 = _il386.import_module("permitregisters").clause("San Patricio County GCD")
+check(_cc386 in _gc386 and bool(_rs386) and _cs386 in _gs386 and _gs386.index(_rs386) < _gs386.index(_cs386),
+      "  each sits on its District's groundwater line, San Patricio's after the District's register")
+del _st386, _co386, _sp386, _at386, _cn386, _cy386, _cp386, _cpaths386, _reg386, _cc386, _cs386, _gc386, _gs386, _rs386
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

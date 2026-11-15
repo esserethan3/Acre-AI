@@ -10728,3 +10728,31 @@ that name the requester: Jeff Davis County UWCD's of 2026-11-04 (frac24 n=19) an
 still found by its hash. From now on `log_reply.py` takes such a file with `--name-not-kept FILE`, as `REPLIES.md`
 says, and its self-test logs a file that way and finds its name nowhere in the record. The suite holds the two rows
 and that no attachment name says invoice. The commits before this one still hold the two names.
+
+## Two districts' own summary sheets on the groundwater line (2026-11-15)
+
+Two offices answered with summary sheets they typed themselves, a few cells and not a row for each permit or reading.
+A person reads each cell by cell into `district_reply_production.yaml`, as a printed report is read, with its formulas
+beside the values they give, and `replyproduction.py` says them on the groundwater line.
+
+- **Colorado County GCD** (frac24 n=15, 2026-11-02): a 16-row sheet of its water use against what it has permitted.
+  Kept: the 2025 reported production by permit class, 1,167, 2,566 and 24,279 acre-feet under Class A, B and C, 28,012
+  in all; the acre-feet its permits total by class as of 2026-05-14, 295,129 in all; its own counts of permits by
+  class, 158, 66 and 139; and its 6,420 registered wells. The classes are the permit classes its rules set by a well's
+  pumping rate, for its operating permits and its existing and historic use permits alike (Rules 3.4.1(a) and 3.4.2(a)
+  for operating permits). Not kept: the acre-feet permitted by class for each year a permit expires, and the three
+  figures each class's production cell adds in its formula, since the sheet counts no permits under them. The sheet
+  does not say whether a permit's acre-feet are a year's or its three-year term's, so neither is said.
+- **San Patricio County GCD** (registers n=46, 2026-11-04): "AC/FT used" in each year from 2019 to 2025 for
+  Agriculture, Municipal and Industrial, and their Total. Only the Total is kept, over the 54 permits its register
+  counts: the register gives no permit's use, so a use's own figure could be one permit's.
+- **On the line.** For a parcel in Colorado County GCD: 28,012 acre-feet of reported production in 2025, by permit
+  class, against 295,129 acre-feet permitted as of 2026-05-14 in the 363 permits it counts by class. For one in San
+  Patricio County GCD, after the District's register: 3,186 acre-feet used in 2025, and from 2,335 (2020) to 4,048
+  (2022) acre-feet a year over 2019 to 2025, the sheet's own total of its agriculture, municipal and industrial use.
+  Neither is this parcel's water or water available to a buyer.
+- **The usage report's checks restated.** Three of them read the whole store when it held Medina County GCD alone;
+  they now read Medina's entry and the store's header, and hold the same.
+- **Checked.** The suite holds that both sheets are the attachments logged under their sha256, that each Colorado
+  class holds three permits or more and each total is the sum of its parts, that the two entries keep no other figure,
+  the two clauses, and their places on each District's groundwater line.

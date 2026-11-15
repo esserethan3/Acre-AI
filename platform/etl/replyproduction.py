@@ -1,11 +1,13 @@
 """What a groundwater district's own office says was pumped in its district, where it answered a records request —
-from a printed report, data/water/district_reply_production.yaml, read by a person page by page, or from its own
-readings, data/water/district_reply_production/<slug>_readings.json (import_district_production_readings.py), yearly sums
-under a floor of three — read at render time from parcel.gcd on the groundwater line.
+from a printed report or a summary sheet the District typed itself, data/water/district_reply_production.yaml, read by
+a person page by page or cell by cell, or from its own readings, data/water/district_reply_production/<slug>_readings.json
+(import_district_production_readings.py), yearly sums under a floor of three — read at render time from parcel.gcd on
+the groundwater line.
 
 The rules say how much a tract MAY produce, the register (permitregisters.py) how much the district has permitted, its
 published report (districtproduction.py) what it states was pumped, and this what its office sent when asked: the
-latest year's total and its aquifers, and the run of years the report covers.
+latest year's total and its aquifers or permit classes, what its permits total where the same sheet says, and the run
+of years the report covers.
 
 ONLY WHAT THE REPORT PRINTS. Each figure is the report's own, as printed. A total the report prints is said as printed
 and never replaced by a sum of its parts, which may differ from it by a rounding, and nothing is summed into a whole
@@ -83,10 +85,35 @@ def _af(v) -> str:
     return f"{v:,.0f}"
 
 
+# the year's total, as each kind of report names it: (what the office sent, the total's words, how the clause ends)
+_ENDS = (" — what the District's permittees reported, district-wide, not this parcel's water and not water available "
+         "to a buyer, and exempt wells are outside it")
+_REPORTS = {
+    "total_non_exempt_pumped_af": ("its own report of the water its permitted wells used",
+                                   "acre-feet pumped from non-exempt wells in {y}", _ENDS),
+    "total_reported_production_af": ("its own summary of the water used against what it has permitted",
+                                     "acre-feet of reported production in {y}", _ENDS),
+    "total_used_af": ("its own sheet of the acre-feet used in the District each year", "acre-feet used in {y}",
+                      " — the sheet's own total of its {uses} use, district-wide, not this parcel's water and not water "
+                      "available to a buyer"),
+}
+
+
 def _aquifers(used: dict) -> str:
     """'632 from the Carrizo-Wilcox, 3,725 from the Leona Gravel and 2,884 from the Trinity', in the report's order."""
     bits = [f"{_af(v)} from the {aq}" for aq, v in used.items()]
     return bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + " and " + bits[-1]
+
+
+def _classes(by_class: dict) -> str:
+    """'1,167 under Class A, 2,566 under Class B and 24,279 under Class C', in the sheet's order."""
+    bits = [f"{_af(v)} under {c}" for c, v in by_class.items()]
+    return bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + " and " + bits[-1]
+
+
+def _words(xs: list) -> str:
+    xs = [str(x) for x in xs]
+    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def _readings_clause(d: dict) -> str:
@@ -117,18 +144,30 @@ def clause(gcd) -> str:
         return _readings_clause(r) if r else ""
     d = e[1]
     ys = d.get("years") or {}
-    totals = {y: v["total_non_exempt_pumped_af"] for y, v in ys.items() if v.get("total_non_exempt_pumped_af") is not None}
-    if not totals:
+    key = next((k for k in _REPORTS if any(v.get(k) is not None for v in ys.values())), None)
+    if key is None:
         return ""
+    sent, said, end = _REPORTS[key]
+    totals = {y: v[key] for y, v in ys.items() if v.get(key) is not None}
     last = max(totals)
-    out = (f"the District's office sent, in answer to a records request on {d.get('received')}, its own report of the "
-           f"water its permitted wells used: {_af(totals[last])} acre-feet pumped from non-exempt wells in {last}")
+    out = (f"the District's office sent, in answer to a records request on {d.get('received')}, {sent}: "
+           f"{_af(totals[last])} {said.format(y=last)}")
     used = ys[last].get("used_af") or {}
     if used:
         out += f", by aquifer {_aquifers(used)}, as the report prints them"
+    by_class = ys[last].get("by_class_af") or {}
+    if by_class:
+        out += f", by permit class {_classes(by_class)}, as the summary prints them"
+    permitted, counts = d.get("permitted_af") or {}, d.get("permits_by_class") or {}
+    if permitted.get("total") is not None and counts:
+        n = sum(v for k, v in counts.items() if k != "note")
+        out += (f", against {_af(permitted['total'])} acre-feet permitted as of {permitted.get('as_of')}, in the {n} "
+                f"permits it counts by class")
     if len(totals) >= 3:
         lo, hi = min(totals, key=lambda y: totals[y]), max(totals, key=lambda y: totals[y])
         out += (f"; over {min(totals)}–{last} the total ran from {_af(totals[lo])} ({lo}) to {_af(totals[hi])} ({hi}) "
                 f"acre-feet a year")
-    return out + (" — what the District's permittees reported, district-wide, not this parcel's water and not water "
-                  "available to a buyer, and exempt wells are outside it")
+    uses = _words([u.lower() for u in d.get("uses_as_printed") or []])
+    if "{uses}" in end and not uses:
+        return ""                       # a sheet's total is said with the uses it adds, or not at all
+    return out + end.replace("{uses}", uses)

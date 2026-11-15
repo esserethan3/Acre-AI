@@ -324,6 +324,17 @@ reported, which is not always the year it was pumped: the District's December
 already pass every full year's. Only the well, date and acre-feet columns are
 read; the notes and who reported each are passed over unread.
 
+**Colorado County GCD's and San Patricio County GCD's sheets (2026-11-15).**
+Two offices answered with summary sheets they typed themselves, a few cells
+and not a row for each permit, and a person reads them cell by cell into
+`district_reply_production.yaml`, as a printed report is read. Colorado County
+GCD's of 11-02 gives the 2025 reported production by permit class, 28,012
+acre-feet, beside the 295,129 acre-feet its permits total as of 2026-05-14,
+and each class holds 66 permits or more by the sheet's own counts. San
+Patricio County GCD's of 11-04 gives the acre-feet used each year from 2019 to
+2025, 3,186 in 2025, and only its Total is kept: the District's register gives
+no permit's use, so a use's own figure could be one permit's.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

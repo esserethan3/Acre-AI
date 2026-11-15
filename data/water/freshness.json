@@ -4713,7 +4713,7 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
@@ -4726,8 +4726,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-11-14",
-   "retrieved":"2026-11-14",
+   "refreshed":"2026-11-15",
+   "retrieved":"2026-11-15",
    "source":"derived here from the other water stores",
    "source_cadence":"",
    "status":"DERIVED",

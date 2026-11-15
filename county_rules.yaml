@@ -4614,6 +4614,30 @@ counties:
   primary_aquifers: [Trinity, "Edwards (Northern segment)"]
   etj_cities: [Belton, Temple, Killeen, Harker Heights, Salado, Nolanville,
                Troy, Rogers, Holland, Bartlett, Little River-Academy]
+  groundwater_districts:
+    - district_name: "Clearwater Underground Water Conservation District"
+      district_type: gcd_ch36
+      coverage: countywide
+      coverage_note: "2,813.3 of the county's 2,823.4 km2 on TCEQ's district layer (data/water/gcd_counties.json)."
+      live_feed:
+        url: "https://cuwcd.org/"
+        parser_id: cuwcd_drought_v1
+        note: >
+          Read from 2026-11-15 by parse_cuwcd, the homepage's Current Drought Status panel, which said
+          "Edwards BFZ Aquifer: NO DROUGHT" and "Trinity Aquifer: No Drought", as of 11/6/2026, over the
+          District's stages, whose usage reductions of 10 to 40% it recommends. Until then this record named
+          no district, and a Bell parcel took the District from TCEQ's layer as one whose stage was not read.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: statute
+        source_url: "https://tcss.legis.texas.gov/resources/SD/htm/SD.8877.htm"
+        as_of: "2026-11-10"
+        note: >
+          Special District Local Laws Code section 8877.004, District Territory: "The district includes the
+          territory located in Bell County unless the district's territory has been modified under: (1)
+          Subchapter J or K, Chapter 36, Water Code; or (2) other law." As data/water/district_enabling_laws.json
+          holds it, read 2026-11-10.
 
   exempt_well_rules:
     district: "Clearwater Underground Water Conservation District"

@@ -32,7 +32,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Taylor County (48441) | 2 | 2 | 0 | 0 |
 | Wilson County (48493) | 3 | 3 | 0 | 0 |
 | Collin County (48085) | 3 | 3 | 0 | 0 |
-| Bell County (48027) | 3 | 3 | 0 | 0 |
+| Bell County (48027) | 4 | 4 | 0 | 0 |
 | Wise County (48497) | 2 | 2 | 0 | 0 |
 | Van Zandt County (48467) | 3 | 3 | 0 | 0 |
 | McLennan County (48309) | 2 | 2 | 0 | 0 |
@@ -262,7 +262,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 653.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 654.
 
 ## State rules
 
@@ -636,10 +636,11 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 653.
 
 ## Bell County (48027)
 
-3 cited nodes — VERIFIED 3
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Clearwater Underground Water Conservation District | VERIFIED | MATERIAL | statute | [https://tcss.legis.texas.gov/resources/SD/htm/SD.8877.htm](https://tcss.legis.texas.gov/resources/SD/htm/SD.8877.htm) | 2026-11-10 |
 | `exempt_well_rules` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.cuwcd.org/](https://www.cuwcd.org/) | 2026-08-26 |
 | `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bellcountyhealth.org/environmental_health/on-sit…](https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php) | 2026-08-29 |
 | `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_…](https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf) | 2026-09-04 |

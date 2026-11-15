@@ -735,12 +735,105 @@ def parse_recrd(text: str, url: str) -> FeedReading:
     return r
 
 
+_CUWCD_AQUIFERS = (("edwards_bfz", "Edwards BFZ Aquifer"), ("trinity", "Trinity Aquifer"))
+
+
+def parse_cuwcd(text: str, url: str) -> FeedReading:
+    """Clearwater UWCD (Bell) — the homepage's Current Drought Status panel.
+
+    Until 2026-11-15 Bell's record named no district, so a Bell parcel took the
+    District from TCEQ's layer as one whose stage was never read. The panel
+    states each aquifer's status in its own words, 'Edwards BFZ Aquifer: NO
+    DROUGHT' and 'Trinity Aquifer: No Drought', each over the District's table
+    of its stages ('Stage 1: Awareness Recommend 10% Usage Reduction' to
+    'Stage 4: Critical Recommend 40% Usage Reduction') and the date its figures
+    are 'As of'. Three things this reads carefully:
+
+    * The table names every stage, so only the words after an aquifer's own
+      label are its status, and each of the two aquifers must state exactly
+      one. A panel missing either is read as none: a Bell parcel draws on both.
+    * A stage's cut is the one the table prints beside it, and the status must
+      name the stage as the table does. The District recommends the cut, so it
+      is keyed `voluntary_*`; a table that said it requires one is keyed as
+      required.
+    * The figures are dated ('As of 11/6/2026'). The earliest date is the
+      reading's, aged by age_confidence from 0.9, the poller's rate for a
+      status panel (the EAA's widget).
+
+    Only the panel is read. It says nothing of permits, so the reading claims
+    no moratorium and no absence of one (None, not False), whatever else the
+    homepage says."""
+    today = date.today().isoformat()
+    r = FeedReading("cuwcd_drought_v1", False, url, today)
+    i = text.find("Current Drought Status")
+    if i < 0:
+        r.note = "no Current Drought Status panel on the District's homepage"
+        return r
+    end = text.find("Bell County Drought Status", i)
+    panel = text[i:end] if end > i else text[i:i + 4000]
+    table: dict[str, set[tuple[str, str, int]]] = {}
+    for m in re.finditer(r"Stage\s*([1-4])\s*:\s*([A-Za-z]+)\s+(Recommend|Require)s?\s+(\d{1,2})\s*%\s+Usage\s+"
+                         r"Reduction", panel, re.I):
+        table.setdefault(m.group(1), set()).add((m.group(2).title(), m.group(3).lower(), int(m.group(4))))
+    if any(len(v) != 1 for v in table.values()):
+        r.note = "the panel's stage tables give one stage two names or cuts; nothing is read"
+        return r
+    said: dict[str, tuple[int, str]] = {}
+    words: dict[str, str] = {}
+    for key, label in _CUWCD_AQUIFERS:
+        found: set[tuple[int, str]] = set()
+        for m in re.finditer(label.replace(" ", r"\s+") + r"\s*:\s*(?:No\s+Drought|Stage\s*([1-4])\s*:\s*([A-Za-z]+))",
+                             panel, re.I):
+            found.add((0, "") if m.group(1) is None else (int(m.group(1)), m.group(2).title()))
+            words.setdefault(key, " ".join(m.group(0).split()))
+        if len(found) != 1:
+            r.note = (f"no '{label}:' status on the panel; nothing is read" if not found
+                      else f"the panel gives the {label} {len(found)} statuses; nothing is read")
+            return r
+        said[key] = found.pop()
+    parts: list[str] = []
+    cut: dict[str, int] = {}
+    for key, label in sorted(_CUWCD_AQUIFERS, key=lambda kl: -said[kl[0]][0]):
+        n, name = said[key]
+        if n == 0:
+            continue
+        own = next(iter(table.get(str(n)) or {("", "", 0)}))
+        if own[0] != name:
+            r.note = f"the {label}'s status names Stage {n}: {name}, which the panel's table does not; nothing is read"
+            return r
+        parts.append(f"Stage {n}: {name} ({label})")
+        cut[("voluntary_" if own[1] == "recommend" else "") + key] = own[2]
+    calm = [label for key, label in _CUWCD_AQUIFERS if said[key][0] == 0]
+    if not parts:
+        r.current_stage = "No Drought (Edwards BFZ and Trinity aquifers)"
+    else:
+        r.current_stage = "; ".join(parts + [f"No Drought ({label})" for label in calm])
+    r.curtailment_pct = cut or None
+    dates: list[date] = []
+    for m in re.finditer(r"As\s+of\s+(\d{1,2})/(\d{1,2})/(\d{4})", panel):
+        try:
+            dates.append(date(int(m.group(3)), int(m.group(1)), int(m.group(2))))
+        except ValueError:
+            pass
+    declared = min(dates) if dates else None
+    r.declared_on = declared.isoformat() if declared else None
+    r.ok = True
+    r.new_permit_moratorium = True if re.search(
+        r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", panel, re.I) else None
+    r.confidence = age_confidence(0.9, declared)
+    r.evidence = "; ".join(f"'{words[key]}'" for key, _ in _CUWCD_AQUIFERS)
+    if declared:
+        r.evidence += f", as of {declared.month}/{declared.day}/{declared.year}"
+    r.note = "the homepage's Current Drought Status panel" + ("" if declared else " (undated)")
+    return r
+
+
 PARSERS = {"eaa_cpm_v1": parse_eaa, "eaa_uvalde_v1": parse_eaa_uvalde, "htgcd_drought_v1": parse_htgcd,
            "tgrgcd_drought_v1": parse_tgrgcd,
            "hcuwcd_drought_v1": parse_hcuwcd,
            "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd,
            "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd,
-           "hgcd_drought_v1": parse_hgcd, "recrd_drought_v1": parse_recrd}
+           "hgcd_drought_v1": parse_hgcd, "recrd_drought_v1": parse_recrd, "cuwcd_drought_v1": parse_cuwcd}
 
 # Some feeds live on a specific page, not the district's spec `url` homepage (where
 # the stage is only revealed by client-side JS). Override the fetch URL by parser.

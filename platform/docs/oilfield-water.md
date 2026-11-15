@@ -6862,8 +6862,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Trinity Glen Rose, Southwestern Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and
   disposal wells, Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose
   rules are not held, Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands,
-  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, to be
-  read after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River Authority and
+  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose
+  site's robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
+  water export fee rule must come another way, Bandera County River Authority and
   Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays
   Trinity, whose entry was read from its drought management page and whose rules are not held. Every other district
   with an entry has been read. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the
@@ -6927,8 +6928,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
   year 2027 was on 2026-11-12. The locator's own look at its site on 11-13, narrowed to that district and written to
   scratch, not to the store, found no fee document on the six pages it followed, and the hearing's notice is no longer
-  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30:
-  look at its site again after that day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
+  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30,
+  and its site's robots.txt answered HTTP 403 on 2026-11-15, so the site is not asked again: what the hearing decides
+  must come another way. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
   not reached. Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either.
   The scheduled change check, and the crawlers a person runs for district rules, management plans, permit registers,
   production reports and fee documents, ask each host for its robots.txt since 2026-11-12.

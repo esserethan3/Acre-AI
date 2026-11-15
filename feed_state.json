@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15T20:59:52",
+  "generated": "2026-11-15T22:20:47",
   "readings": {
     "bseacd_drought_v1": {
       "parser_id": "bseacd_drought_v1",
@@ -245,6 +245,20 @@
       "evidence": "'Uvalde Pool is in No Stage: 0% reduction', the widget's '0% CURRENT REDUCTION', J-27 10-day avg 855.5 ft",
       "declared_on": null,
       "refused": null
+    },
+    "cuwcd_drought_v1": {
+      "parser_id": "cuwcd_drought_v1",
+      "ok": true,
+      "source_url": "https://cuwcd.org/",
+      "as_of": "2026-11-15",
+      "note": "the homepage's Current Drought Status panel [HTTP 200, 178087 bytes]",
+      "current_stage": "No Drought (Edwards BFZ and Trinity aquifers)",
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.9,
+      "evidence": "'Edwards BFZ Aquifer: NO DROUGHT'; 'Trinity Aquifer: No Drought', as of 11/6/2026",
+      "declared_on": "2026-11-06",
+      "refused": null
     }
   },
   "robots": {
@@ -291,6 +305,12 @@
       "asked_on": "2026-11-15"
     },
     "https://www.trinityglenrose.com": {
+      "status": 200,
+      "says": "read",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
+    },
+    "https://cuwcd.org": {
       "status": 200,
       "says": "read",
       "crawl_delay": null,

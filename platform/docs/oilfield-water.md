@@ -4644,6 +4644,17 @@ record cites by hash is on `main`.
   minutes, against run 3466's 19.7. The checkout took 1.2 minutes against 1.1, the ETL suite, two blocks larger, 12.7
   against 11.3, the presentation suite 43 seconds against 44, the portal suite 97 against 97, the tenancy suite 36
   against 33 and the type check 56 against 66. The job ended 9.1 minutes inside its 30-minute limit.
+- *2026-11-15, #164:* the drought-feed poll keeps the crawlers' network rule, Blanco-Pedernales' parser reads its page
+  as it is now, the DSL-2 suite's drought check no longer depends on the day of the last poll, `feed_state.json`
+  carries the poll of 2026-11-15, and #163's CI record: `2b10e38a` and `4bd1ad44`. `checks.sh` passed in full on
+  `4bd1ad44`, 21 minutes (10:37 to 10:58 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3470 (id
+  43706672480), passed every step from 10:59 to 11:05 UTC. #164 merged with a merge commit, `66047520`, at 11:10 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3471 (id 43707619558), from
+  11:10 to 11:30 UTC: every suite and the type check passed, in 20.1 minutes, against run 3469's 20.9. The checkout
+  took 1.2 minutes against 1.2, the ETL suite, unchanged, 11.8 against 12.7, the presentation suite 42 seconds against
+  43, the portal suite 98 against 97, the tenancy suite 34 against 36 and the type check 66 against 56. The job ended
+  9.9 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

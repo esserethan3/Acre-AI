@@ -4607,6 +4607,13 @@ record cites by hash is on `main`.
   against run 3460's 20.6. The checkout took 1.2 minutes against 1.3, the ETL suite, one block larger, 12.3 against
   12.1, the presentation suite 45 seconds against 43, the portal suite 99 against 96, the tenancy suite 34 against 33
   and the type check 70 against 65. The job ended 9.1 minutes inside its 30-minute limit.
+- *2026-11-15, #160:* the oilfield doc's lens section says what the lens holds today, and #159's CI record: `f106a3e5`
+  and `05180690`. `checks.sh` passed in full on `05180690`, 22 minutes (05:07 to 05:29 UTC); its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change since the branch's last push, and ran
+  nothing. Its whole diff was Markdown, which the tests workflow's pull-request trigger leaves alone, so no smoke job
+  ran: it merged on that `checks.sh` pass, with a merge commit, `7b989b0a`, at 05:38 UTC, and the session's branch
+  went on from it. The push that merged it touched only Markdown too and started no run; the workflow's nightly run,
+  at 09:23 UTC, is the next full job on main.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -43637,6 +43637,50 @@ check(any(t.startswith(f"  · Medina County GCD, the parcel's groundwater distri
       "  the fact memo's lens says each with its reach and its read span, and the tract page's lens card names the row")
 del _lzm391, _fm391, _glm391, _fh391, _glh391, _gp391, _at391, _hon391, _fo391, _all391, _tl391, _js391
 release_stores()
+# ---------------------------------------------------------------- the oilfield doc's lens table keeps pace with the lens (2026-11-15)
+print("\nthe oilfield doc's lens table: each part's row says what the part is about and names as many rows as it carries")
+import importlib as _il394                                                 # noqa: E402
+
+_ol394 = _il394.import_module("oilfieldlens")
+_doc394 = open(os.path.join(_REPO, "platform", "docs", "oilfield-water.md"), encoding="utf-8").read()
+_h394 = "\n## The oilfield lens and the oilfield presentation (next-steps step 12)\n"
+_sec394 = _doc394[_doc394.index(_h394) + 1:] if _doc394.count(_h394) == 1 else ""
+_sec394 = _sec394[:_sec394.index("\n## ")] if "\n## " in _sec394 else _sec394
+
+
+def _cut394(text, mark):
+    """text split at each top-level mark (never inside parentheses)."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        depth += (ch == "(") - (ch == ")")
+        if ch == mark and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()]
+
+
+def _row394(title):
+    """(what the row says the part is about, the rows it names before the lens's own facts, which follow a ';')."""
+    line = next((ln for ln in _sec394.splitlines() if ln.startswith(f"| {title} |")), "")
+    cells = line.split(" | ", 3)
+    if len(cells) < 3:
+        return None, []
+    return cells[1], [x for x in _cut394(_cut394(cells[2].rstrip(" |"), ";")[0], ",") if x]
+
+
+_parts394 = [(title, about, len(rows)) for _k, title, about, rows in _ol394.PARTS]
+_got394 = {title: _row394(title) for title, _a, _n in _parts394}
+check(bool(_sec394) and all(_got394[t][0] == a for t, a, _n in _parts394),
+      "the lens section's table gives each part as the lens names it: "
+      + "; ".join(f"{t}, {a}" for t, a, _n in _parts394))
+check(all(len(_got394[t][1]) == n for t, _a, n in _parts394),
+      "  and each part's row names as many rows as the part carries, before the lens's own facts: "
+      + ", ".join(f"{t} {len(_got394[t][1])} of {n}" for t, _a, n in _parts394)
+      + " (a row added to the lens is added to the doc's table)")
+del _doc394, _sec394, _got394
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

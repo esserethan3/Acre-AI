@@ -4732,6 +4732,16 @@ record cites by hash is on `main`.
   took 0.9 minutes against 1.2, the ETL suite, unchanged, 14.1 against 13.7, the presentation suite 56 seconds against
   50, the portal suite 142 against 121, the tenancy suite 43 against 39 and the type check 97 against 84. The job
   ended 5.6 minutes inside its 30-minute limit.
+- *2026-11-15, #174:* the district crosswalk's km² are on the ellipsoid, held to the acreage TCEQ's layer prints, and
+  #173's CI record: `5bb9cb85` and `c331f2c2`. `checks.sh` passed in full on `c331f2c2`, 21 minutes (19:00 to 19:21
+  UTC); its runner-parity stage found that no refresh source runs or imports any file changed since the branch's last
+  push, the crosswalk's builder among them, and ran nothing. Its smoke job, tests run 3486 (id 43752088482), passed
+  every step from 19:22 to 19:28 UTC. #174 merged with a merge commit, `1a729dd8`, at 19:29 UTC, and the session's
+  branch went on from it. The push that merged it ran the full job, run 3487 (id 43752732988), from 19:29 to 19:50
+  UTC: every suite and the type check passed, in 20.8 minutes, against run 3485's 24.4. The checkout took 1.3 minutes
+  against 0.9, the ETL suite, one check larger, 12.0 against 14.1, the presentation suite 45 seconds against 56, the
+  portal suite 99 against 142, the tenancy suite 35 against 43 and the type check 76 against 97. The job ended 9.2
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

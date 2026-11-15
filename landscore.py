@@ -15,6 +15,8 @@ Three principles carried from the spec:
 """
 
 from __future__ import annotations
+import json
+import os
 from dataclasses import dataclass, field
 
 from landlocation import score_location_full
@@ -224,6 +226,26 @@ def _apply_well_evidence(parcel: Parcel, s: float, conf: float,
 
 
 LIVE_READINGS = ("current_stage", "new_permit_moratorium", "curtailment_pct")
+LAYER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "water", "gcd_counties.json")
+_LAYER: dict[str, list[str]] | None = None
+
+
+def _layer_districts(county_name: str) -> list[str] | None:
+    """The districts TCEQ's district layer puts in a county, as the crosswalk (data/water/gcd_counties.json) reads
+    the layer with slivers set aside, in the layer's own spelling; [] where it puts none, None where the crosswalk is
+    not held."""
+    global _LAYER
+    if _LAYER is None:
+        try:
+            with open(LAYER_PATH, encoding="utf-8") as fh:
+                districts = json.load(fh).get("districts") or {}
+        except (OSError, ValueError):
+            return None
+        _LAYER = {}
+        for name, d in districts.items():
+            for c in d.get("counties") or []:
+                _LAYER.setdefault(str(c), []).append(name)
+    return sorted(_LAYER.get(county_name, []))
 
 
 def _held(value) -> bool:
@@ -378,6 +400,12 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     s, drivers, pens, conf = 60.0, [], [], 1.0
     evid: list = []
     gcds = county.get("groundwater_districts", []) or []
+    # A record that names no district is not a reading that none covers the county: Williamson's says so in its
+    # own words. Where TCEQ's district layer puts districts in a county whose record names none, they are scored as
+    # districts not read, not as the absence of one.
+    layer = None if gcds else _layer_districts(str(county.get("name") or ""))
+    if layer:
+        gcds = [{"district_name": n, "district_type": "on_tceq_layer"} for n in layer]
     has_district = any(g.get("district_type") not in (None, "none") for g in gcds)
 
     # Four evidence levels, and only the first is ever in hand from public data:
@@ -411,6 +439,12 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
                        f"covers {parcel.water_ccn_share:.0%} of the polygon — under half, so the tract is scored on wells"))
         pens.append(f"{parcel.water_ccn_name} CCN covers only {parcel.water_ccn_share:.0%} of the parcel — scored as well water")
 
+    if layer:
+        pens.append(f"{', '.join(layer)}: on TCEQ's district layer, not named in the county record — "
+                    "rules and drought stage not read")
+        evid.append(ev("groundwater district", ", ".join(layer), "measured",
+                       "TCEQ's district layer (gcd_counties.json)",
+                       "the county record names none; scored as districts not read"))
     if not has_district:
         # Williamson case. Do NOT reward the absence of a drought stage.
         s = 45.0
@@ -427,7 +461,9 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         # nothing; actual completed supply wells nearby earn a little.
         s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=True)
         evid += _well_evidence(parcel)
-        evid.append(ev("groundwater district", None, "measured", "county spec", "none — scored at 45, not rewarded"))
+        evid.append(ev("groundwater district", None, "measured",
+                       "county spec" if layer is None else "TCEQ's district layer (gcd_counties.json): none",
+                       "none — scored at 45, not rewarded"))
         return SubScore("water", clamp(s), drivers, pens, conf, evid)
 
     # A reading past its TTL is not a reading (the moratorium gate's words), but losing sight of a district must

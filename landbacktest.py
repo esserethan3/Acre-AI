@@ -1136,6 +1136,38 @@ def stale_water_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def layer_district_checks() -> list[tuple[str, bool, str]]:
+    """A county whose record names no district: the districts TCEQ's district layer puts there are scored as
+    districts not read, and as no district only where the layer puts none."""
+    import landscore as lsc
+    out: list[tuple[str, bool, str]] = []
+
+    def water(name: str, gcds: list):
+        return score_water({"name": name, "groundwater_districts": gcds},
+                           Parcel(county=name, gross_acres=40, water_strategy="individual_well"))
+    on = lsc._layer_districts("Bexar")
+    bexar = water("Bexar", [])
+    out.append(("layer districts: a record that names none takes the districts TCEQ's layer puts in the county",
+                on == ["EDWARDS AQUIFER AUTHORITY", "TRINITY GLEN ROSE GCD"] and bexar.value == 50.0
+                and any(p.startswith("EDWARDS AQUIFER AUTHORITY, TRINITY GLEN ROSE GCD: on TCEQ's district layer")
+                        for p in bexar.penalties)
+                and not any(p.startswith("NO GCD") for p in bexar.penalties), "; ".join(bexar.penalties)[:120]))
+    mid = water("Midland", [])
+    out.append(("layer districts: where the layer puts none, the no-district path stands and cites the layer",
+                lsc._layer_districts("Midland") == [] and mid.value == 45.0
+                and any(p.startswith("NO GCD") for p in mid.penalties)
+                and any("TCEQ's district layer" in str(e.get("source")) for e in mid.evidence or []),
+                "; ".join(mid.penalties)[:120]))
+    said = water("Bexar", [{"district_name": "none", "district_type": "none"}])
+    named = water("Bexar", [{"district_name": "Edwards Aquifer Authority", "district_type": "special_act_authority",
+                             "live_feed": {}}])
+    out.append(("layer districts: a record that says none, or names its districts, is read as it says",
+                said.value == 45.0 and not any("TCEQ's district layer" in p for p in said.penalties + named.penalties)
+                and any(e.get("source") == "county spec" for e in said.evidence or [])
+                and not any("TRINITY GLEN ROSE" in p for p in named.penalties), "; ".join(named.penalties)[:120]))
+    return out
+
+
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
@@ -1627,7 +1659,7 @@ def main():
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks() + stale_water_checks()
               + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
-              + solar_checks() + frontage_checks() + state_floor_checks()
+              + solar_checks() + frontage_checks() + state_floor_checks() + layer_district_checks()
               + water_assumption_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")

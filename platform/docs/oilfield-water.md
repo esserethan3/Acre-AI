@@ -4564,6 +4564,16 @@ record cites by hash is on `main`.
   minutes, against run 3452's 25.4. The checkout took 1.2 minutes against 1.3, the ETL suite, two blocks larger, 15.0
   against 14.7, the presentation suite 56 seconds against 57, the portal suite 142 against 144, the tenancy suite 44
   against 43 and the type check 103 against 105. The job ended 4.2 minutes inside its 30-minute limit.
+- *2026-11-15, #156:* Hemphill County UWCD's readings and two districts' summary sheets on the groundwater line, the
+  attachment record kept free of a name, and #155's CI record: `0206d45f`, `6b5a1161`, `48da757b` and `a44fbe8e`.
+  `checks.sh` passed in full on `a44fbe8e`, 26 minutes (00:35 to 01:01 UTC); its runner-parity stage ran one source,
+  earthquakes, the quick source it runs when a change reaches only the step every source runs alike, and it passed in
+  148 seconds. Its smoke job, tests run 3455 (id 43661286129), passed every step from 01:04 to 01:09 UTC. #156 merged
+  with a merge commit, `60c5d0a8`, at 01:09 UTC, and the session's branch went on from it. The push that merged it ran
+  the full job, run 3456 (id 43661770610), from 01:10 to 01:31 UTC: every suite and the type check passed, in 21.3
+  minutes, against run 3454's 25.8. The checkout took 1.8 minutes against 1.2, the ETL suite, three blocks larger,
+  12.2 against 15.0, the presentation suite 44 seconds against 56, the portal suite 100 against 142, the tenancy suite
+  35 against 44 and the type check 68 against 103. The job ended 8.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6698,19 +6708,29 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the Tuesday batch of 2026-11-10.
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
-  produced acre-feet still has no import route; that waits for a plan round.
+  produced acre-feet is read by a person into `district_reply_production.yaml` since 2026-11-15, and the groundwater
+  line says it ("Two districts' own summary sheets on the groundwater line", below).
 - **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register is
   imported (2026-11-11): the importer takes a header below a title and keeps a sheet's own foot total apart from its
-  permits. Its production workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well,
-  have no route, like Colorado County's summary. Those are held in `replies/`; a plan round decides.
+  permits. Its production workbooks, a row for each customer, and Jeff Davis County UWCD's billing sheets, a
+  district's own production by well, still have no route; Colorado County's summary has one since 2026-11-15. Those
+  are held in `replies/`; a plan round decides.
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
-  County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved from
-  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day Hemphill
-  County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit back
-  ("Hemphill County UWCD's register, and no permit given back across splits", below). No row reads a register store
-  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production,
-  Plum Creek CD's annual reports and Hemphill County UWCD's metered readings become a store.
+  County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved
+  from Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day
+  Hemphill County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit
+  back ("Hemphill County UWCD's register, and no permit given back across splits", below), and on 2026-11-14 Brewster
+  County GCD's and Medina County GCD's ("Brewster County GCD's and Medina County GCD's registers, and what follows a
+  list's total", below). The groundwater line reads the nine register stores since 2026-11-14 ("The groundwater line
+  reads the districts' own permit registers", below), and what the offices report their wells used: Medina County
+  GCD's usage report and Hemphill County UWCD's meter readings, summed by year, since 2026-11-14, Colorado County
+  GCD's and San Patricio County GCD's own summary sheets since 2026-11-15 and Plum Creek CD's yearly water-use reports
+  since 2026-11-15, each in its section below. Still without a route: Central Texas GCD's monthly volumes by well,
+  which state no unit and, read as gallons, come in 2025 to 93 percent of the District's own 2025 chart; Brewster
+  County GCD's two production sheets, which name different permits in most years, so none of its figures is read until
+  which sheet the office's totals rest on is settled; and Rolling Plains GCD's meters, which came as an Access
+  database.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -10766,3 +10786,29 @@ beside the values they give, and `replyproduction.py` says them on the groundwat
 - **Checked.** The suite holds that both sheets are the attachments logged under their sha256, that each Colorado
   class holds three permits or more and each total is the sum of its parts, that the two entries keep no other figure,
   the two clauses, and their places on each District's groundwater line.
+
+## Plum Creek CD's yearly water-use reports on the groundwater line (2026-11-15)
+
+Plum Creek CD's answer of 2026-11-10 to the register letter (registers n=65) carried its yearly water-use reports, a
+PDF a year from 2011 to 2024 with its own text layer, and its draft report for 2025. Each report ranks the District's
+production permit holders and gives every holder a page of its own; none of that is read. A person reads each report's
+district-total sentences alone into `district_reply_production.yaml`.
+
+- **Kept, year by year.** The permitted total and the year's use ("Of the ... of total permitted groundwater, only ...
+  acre-feet of water were used during calendar year ..."), the permit holders and wells it counts, 17 to 20 holders,
+  and the District's estimates of its exempt wells' use and of the water to drill oil wells, where the report's own
+  sentence names that year. The 2016 file is a two-page table of holders and their permitted amounts, with no district
+  total, so 2016 has no figure. The 2019 report prints 2018's use to the thousandth, and the 2023 report 2022's, and
+  each is kept as printed and marked so.
+- **Not kept.** Every holder's own amount, use and ranking, each report's split of its permitted total by aquifer and
+  by use (the District's register counts one Carrizo permit and one industrial permit, so a split could be a single
+  permit's), a footnote's figure for the holders who did not report, and an estimate a report dates to an earlier year
+  than its own.
+- **On the line.** After the District's register, for a parcel in Plum Creek CD: 1,903 acre-feet used in 2025 by the
+  District's draft report, against 17,467 acre-feet permitted, and from 1,504 (2020) to 2,375 (2011) acre-feet a year
+  over 2011 to 2025, what its permit holders reported. Beside it, the District's own estimate: its exempt wells used
+  403 acre-feet in 2025, about 2.6 of it to drill oil and gas wells, from the oil wells drilled in Caldwell County and
+  the water each takes.
+- **Checked.** The suite holds that both files are the attachments logged under their sha256, the years and the draft,
+  that every figure kept is a district total over three permits or more and no other number is kept, the two years
+  printed as the year before's, the clause, and its place after the register.

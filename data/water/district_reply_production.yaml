@@ -124,6 +124,129 @@ districts:
         page: 5
         used_af: {Carrizo-Wilcox: 852, Leona Gravel: 7452, Trinity: 2154}
         total_non_exempt_pumped_af: 10458
+  Plum Creek Conservation District:
+    received: '2026-11-10'
+    request: registers n=65, records_requests/water/registers_reply_log.csv
+    record: 732c6d2703785c07c5e09a4aedd5336770ab86780ce4ae4a6a0b389557dda3fb
+    file: records_requests/water/replies/registers_65/1a1c589892e50bc2/Water Use.zip
+    record_draft: d5f90c022c55e930ebe1ad01b925f711a342df5040aef8799ba60be684026162
+    file_draft: records_requests/water/replies/registers_65/1a1c589892e50bc2/Draft Water Use 2025 4.10.2026.docx
+    the_file: >-
+      a zip of the District's yearly water-use reports, a PDF for each year from 2011 to 2024 made from a Word
+      document, with its own text layer, and beside it the District's draft report for 2025, a Word document
+      dated 4.10.2026. The file for 2016 is a two-page table of holders and their permitted amounts, with no
+      district total
+    read_how: >-
+      each report's text read for its own district-total sentences alone, the permitted total ("has a total of
+      ... acre-feet of water permitted"), the year's use ("Of the ... of total permitted groundwater, only ...
+      acre-feet of water were used during calendar year ..."), the holders and wells, and the exempt and oil
+      and gas estimates; the ranking and every holder's own pages passed over
+    unit: acre-feet, as the reports print them
+    words:
+      total: only ... acre-feet of water were used during calendar year ...
+      exempt: The total exempt water use for PCCD during ... was approximated at ...
+      oil_gas: oil and gas water use within PCCD equates to approximately ...
+      oil_gas_is: >-
+        the District's own estimate of the water used to drill oil wells, from the wells drilled in Caldwell
+        County and the water a driller needs for each; one of its three exempt uses, with domestic use and
+        livestock
+    permits_in_register:
+      note: >-
+        the District's register of 2026-11-10 counts 44 permits with a volume, and each report counts 17 to
+        20 production permit holders
+      total: 44
+    not_kept: >-
+      every holder's own permitted amount, use and ranking, the 2016 table, each report's split of its
+      permitted total by aquifer and by use (the District's register counts one Carrizo permit and one
+      industrial permit, so a split could be a single permit's), and a footnote's figure for the holders who
+      did not report. An exempt or oil and gas estimate a report dates to an earlier year is kept under that
+      year's own report, or not at all
+    years:
+      2025:
+        total_used_reported_af: 1902.686
+        permitted_af: 17466.67
+        exempt_af: 402.55
+        oil_gas_af: 2.6
+        draft: true
+      2024:
+        total_used_reported_af: 1758.4419
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+        exempt_af: 402.55
+        oil_gas_af: 2.6
+      2023:
+        total_used_reported_af: 2010.797
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+        exempt_af: 402.55
+        oil_gas_af: 2.6
+        use_as_printed_for: 2022
+      2022:
+        total_used_reported_af: 2010.797
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+        exempt_af: 402.55
+      2021:
+        total_used_reported_af: 1593.45
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+      2020:
+        total_used_reported_af: 1503.69
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+        exempt_af: 340.4
+        oil_gas_af: 2.6
+      2019:
+        total_used_reported_af: 1704.474
+        permitted_af: 17466.67
+        holders: 20
+        wells: 55
+        exempt_af: 340.4
+        oil_gas_af: 2.6
+        use_as_printed_for: 2018
+      2018:
+        total_used_reported_af: 1704.474
+        permitted_af: 17504
+        holders: 20
+        wells: 55
+        exempt_af: 340.4
+        oil_gas_af: 5.39
+      2017:
+        total_used_reported_af: 1562.538
+        permitted_af: 17504
+        holders: 20
+        wells: 55
+      2015:
+        total_used_reported_af: 1675.49
+        permitted_af: 12804
+        holders: 19
+        wells: 53
+      2014:
+        total_used_reported_af: 1668.45
+        permitted_af: 12764.5
+        holders: 18
+        wells: 52
+      2013:
+        total_used_reported_af: 1560.1
+        permitted_af: 13965.17
+        holders: 17
+        wells: 55
+      2012:
+        total_used_reported_af: 2011.87
+        permitted_af: 13965.17
+        holders: 17
+        wells: 55
+      2011:
+        total_used_reported_af: 2375.28
+        permitted_af: 17957.5
+        holders: 17
+        wells: 53
+        exempt_af: 176
   San Patricio County Groundwater Conservation District:
     received: '2026-11-04'
     request: registers n=46, records_requests/water/registers_reply_log.csv

@@ -43706,6 +43706,63 @@ check(all(len(_got394[t][1]) == n for t, _a, n in _parts394),
       + " (a row added to the lens is added to the doc's table)")
 del _doc394, _sec394, _got394
 release_stores()
+# ------------ Henderson County's record follows Neches and Trinity Valleys GCD's adopted rules (2026-11-15)
+print("\nHenderson County's record: Neches and Trinity Valleys GCD's rules as amended 15 October 2026, its moratorium "
+      "over")
+import yaml as _yr397                                                      # noqa: E402
+import landspec as _ls397                                                  # noqa: E402
+
+with open(os.path.join(_REPO, "county_rules.yaml"), encoding="utf-8") as _fh397:
+    _spec397 = _yr397.safe_load(_fh397)
+_h397 = next(c for c in _spec397["counties"] if c.get("name") == "Henderson")
+_d397 = _h397["groundwater_districts"][0]
+_p397 = _d397["provenance"]
+_n397 = " ".join(str(_p397.get("note") or "").split())
+check(_d397["district_name"] == "Neches and Trinity Valleys Groundwater Conservation District"
+      and _p397["status"] == "VERIFIED" and _p397["source_url"].endswith("/District_Rules__as_of_October_15__2026_.pdf")
+      and str(_p397["as_of"]) == "2026-11-05" and "ttl_days" not in _p397,
+      "Henderson's district node is VERIFIED from the rules as amended 15 October 2026 (the copy fetched 2026-11-05), "
+      "on the default TTL and not the 45 days an in-flux reading had")
+_q397 = ("25,000 gallons of groundwater a day and is located on a tract of land equal to or greater than 10 acres",
+         "10,000 gallons of groundwater a day, meets the spacing requirements of these rules, and is located on a "
+         "tract of land smaller than 10 acres")
+check(all(f'"{q}"' in _n397 for q in _q397) and '"The moratorium (Board Resolution 2026-1) has expired."' in _n397,
+      "  its note quotes § 5.401(a)(1)'s two exemptions and the District's notice that the moratorium has expired")
+with open(os.path.join(_REPO, "sources", "districts", "ntvgcd-rules-2026-10-15.txt"), encoding="utf-8") as _fh397:
+    _flat397 = " ".join(_fh397.read().split())
+check(all(q in _flat397 for q in _q397) and "Amended October 15, 2026" in _flat397,
+      "  and both exemptions are word for word in the rules' archived text layer (sources/districts/"
+      "ntvgcd-rules-2026-10-15.txt)")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh397:
+    _dr397 = ((_yr397.safe_load(_fh397) or {})["districts"]
+              ["Neches and Trinity Valleys Groundwater Conservation District"])
+check(_dr397["source_sha256"] in _n397 and _dr397["source_url"] == _p397["source_url"],
+      "  the same document, by hash and address, as the district's own entry in district_rules.yaml")
+check(_h397["gates"] == [] and not any("NTVGCD" in str(g.get("gate_id")) for c in _spec397["counties"]
+                                       for g in (c.get("gates") or [])),
+      "the moratorium gate is retired: the order ran until the amended rules were adopted, and no county carries an "
+      "NTVGCD gate")
+_lot397 = _h397["lot_size_rules"][0]
+_ln397 = " ".join(str(_lot397["min_lot_acres"]["provenance"]["note"]).split())
+check(_lot397["water_source"] == "individual_well" and _lot397["min_lot_acres"]["value"] == 1.0
+      and "up to 10,000 gallons a day where it meets the District's spacing" in _ln397 and "IN_FLUX" not in _ln397,
+      "the lot on a private well stays at the state floor's acre, and its note gives the adopted small-tract "
+      "exemption, 10,000 gallons a day with the spacing condition, not the draft's")
+_nodes397 = list(_ls397.walk_provenance(_h397))
+_ver397 = sum(1 for _pth, pv in _nodes397 if pv.get("status") == "VERIFIED")
+_cm397 = _h397["completeness"]
+check(not any("NTVGCD" in m or "moratorium" in m for m in _cm397["material_unverified"])
+      and _cm397["pct_verified"] == round(100 * _ver397 / len(_nodes397)) == 89
+      and not any(pv.get("status") == "IN_FLUX" for _pth, pv in _nodes397),
+      f"the completeness block lists no district item, and {_ver397} of the record's {len(_nodes397)} cited nodes "
+      f"are verified ({_cm397['pct_verified']} per cent), none in flux")
+_fl397 = " ".join(" ".join(_h397["underwriting_flags"]).split())
+check("draft passes" not in _fl397 and "adopted new rules on 15 October 2026" in _fl397
+      and "a well supplying a platted subdivision is never exempt" in _fl397,
+      "no underwriting flag tells a buyer to assume the June draft passes: the flag says the rules adopted on 15 "
+      "October 2026, and that a well supplying a platted subdivision is never exempt")
+del _spec397, _h397, _dr397, _flat397
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

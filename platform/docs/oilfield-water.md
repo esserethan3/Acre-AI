@@ -6835,9 +6835,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
-  2026", above). **Still to do from it:** the rules crawler's stores and the fee store's hand-read note, at the
-  crawler's next run, and Henderson County's `county_rules.yaml` record, in the county-rules pass. San Patricio County
-  GCD's first sheet (Water_Used.xlsx) was saved and hashed on 2026-11-13 (step 55).
+  2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
+  Neches and Trinity Valleys GCD's adopted rules", below). **Still to do from it:** the rules crawler's stores and the
+  fee store's hand-read note, at the crawler's next run. San Patricio County GCD's first sheet (Water_Used.xlsx) was
+  saved and hashed on 2026-11-13 (step 55).
 - **Round 10's letters and questions:** sent on 2026-11-04 at Ethan's word (step 88, "Sent on 2026-11-04"):
   - the 36 permit-register letters, now in `records_requests/water/sent/2026-11-04/`, every reply due 2026-11-19, so
     their follow-ups are drafted from 2026-11-20;
@@ -10991,3 +10992,34 @@ reader's cache, and the next block to read a store builds it again.
   15.1 without it, and its peak, sampled every tenth of a second, was 5.34 GB against 5.51 GB, inside the 8 GB of the
   runner.
 - **What it does not touch.** Every module outside the suite, every store, every site line and the golden rows.
+
+## Henderson County's record follows Neches and Trinity Valleys GCD's adopted rules (2026-11-15)
+
+Henderson County's record in `county_rules.yaml` still carried what was read on 2026-09-04: the District's rules of 18
+July 2024, its June 2026 draft and the gate `NTVGCD_NONEXEMPT_MORATORIUM` for the moratorium of Resolution and Order
+2026-001, the district node and the gate both IN_FLUX on a 45-day TTL that ran out on 2026-10-19. Its underwriting
+flag told a buyer to underwrite a well under ten acres "on the assumption the draft passes". The District adopted new
+rules as of 15 October 2026, read on 2026-11-05 for its entry in `district_rules.yaml` ("Neches and Trinity Valleys
+GCD's rules of 15 October 2026", above), and the county record is now read against the same copy (sha256 `6134c7b2`).
+
+- **The district node.** VERIFIED from the rules as amended 15 October 2026, on the default TTL. A domestic or
+  livestock well needs no operating permit if it is incapable of producing more than 25,000 gallons a day on a tract
+  of ten acres or more, or 10,000 gallons a day on a smaller tract where it meets the District's spacing (§
+  5.401(a)(1)), and no well construction permit either, only a notice of intent to drill (§ 6.202(1)). The June
+  draft's 1,500-gallon well under ten acres was not adopted. A well supplying a subdivision whose plat needs approval
+  under Local Government Code chapter 232 is never exempt (§ 5.401(f)).
+- **The moratorium gate, retired.** The order stopped new non-exempt permit applications through 2026-10-01 or the
+  adoption of amended rules, whichever was later, and the District's notice of 16 October 2026 says "The moratorium
+  (Board Resolution 2026-1) has expired."
+- **The rest of the record.** The lot on a private well stays at the state floor's acre, its note giving the adopted
+  small-tract exemption. The completeness block drops the district item, and 8 of the record's 9 cited nodes are
+  verified (89 per cent, from 70). The underwriting flag says the rules were adopted and that a community well needs
+  an operating permit. `platform/docs/gates.md` is written again from the file: Henderson's rows, the totals (IN_FLUX
+  7 to 5, VERIFIED 643 to 644) and the date in its header.
+- **Archived.** The rules' text layer, `sources/districts/ntvgcd-rules-2026-10-15.txt` (pdftotext's layout mode, as
+  the District's other files there), with its row in `research_log.csv`. The PDF is cited by its hash.
+- **Checked.** The ETL suite holds the district node to the adopted rules, both exemptions word for word in the
+  archived text, the same document as the district's entry in `district_rules.yaml` by hash and address, no NTVGCD
+  gate in any county, the lot note, the completeness count and the flag.
+- **What it does not touch.** Every other county, the state rules, the district's entry in `district_rules.yaml` and
+  the golden rows.

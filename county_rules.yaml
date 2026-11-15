@@ -25615,31 +25615,34 @@ counties:
       url: https://ntvgcd.org/rules-and-documents
       parser_id: null
     provenance:
-      status: IN_FLUX
+      status: VERIFIED
       severity: MATERIAL
       source_type: primary_agency
-      source_url: https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf
-      as_of: '2026-09-04'
-      ttl_days: 45
+      source_url: https://www.ntvgcd.org/documents/1966/District_Rules__as_of_October_15__2026_.pdf
+      as_of: '2026-11-05'
       note: >
-        District Rules amended 2024-07-18 (24 pp, read in full): an exempt well is a domestic or agricultural
-        well incapable of more than 36,000 gallons a day, with NO tract-size condition (Rule 1.1(l)); a well
-        supplying a platted subdivision is never exempt; non-exempt wells sit 50 ft from property lines and the
-        Board may limit wells per tract (Rule 7). Rule 7(a)(3) carries the VOLUNTARY-SUBDIVISION clause found at
-        Uvalde County UWCD: a tract cut after the spacing rule that needs a spacing exception before a well can
-        be drilled is a voluntary subdivision and "not entitled to a permit to prevent confiscation".
+        District Rules as amended 15 October 2026 (the copy fetched 2026-11-05, sha256
+        6134c7b2d05a495bc79da7bb63e2aba45e5a60c595c5c21c36f6e881b69c62c4), read for the exemption, the spacing
+        and the moratorium. A well drilled and operated solely for domestic use or for livestock, poultry or
+        wildlife needs no operating permit if it is incapable of producing more than "25,000 gallons of
+        groundwater a day and is located on a tract of land equal to or greater than 10 acres", or more than
+        "10,000 gallons of groundwater a day, meets the spacing requirements of these rules, and is located on a
+        tract of land smaller than 10 acres" (§ 5.401(a)(1)); such a well needs no well construction permit
+        either, only the notice of intent to drill (§ 6.202(1), § 6.212). Every exempt well is registered
+        (§ 5.401(c)), a well exempt under the earlier rules keeps its exemption until it is altered (§
+        5.401(a)(9)), and a well supplying a subdivision whose plat needs approval under Local Government Code
+        chapter 232 is never exempt (§ 5.401(f)). A new well sits at least the greater of 50 feet or one foot per
+        gallon a minute from the perimeter of its property and two feet per gallon a minute from a well in the
+        same aquifer (§ 6.101(a)), an exempt well's rate being its pump's rated capacity (§ 6.101(e)).
 
-        IN FLUX ON TWO COUNTS. (1) Resolution and Order 2026-001 declares a TEMPORARY MORATORIUM on accepting new
-        NON-EXEMPT drilling, operating and transport permit applications through 2026-10-01 or until amended
-        rules are adopted, whichever is later; exempt-well registrations continue. A subdivision on a community
-        well (centralized groundwater) cannot get its permit until the moratorium lifts. (2) The PROPOSED 2026
-        rules (97 pp, June 2026 stakeholder draft) rewrite the exemption as sec. 5.401(a)(1): domestic wells up to
-        25,000 gpd are exempt only "on a tract of land equal to or greater than 10 acres", or wells exempt before
-        adoption, or a domestic well capped at 1,500 gpd that meets spacing where no public water supply is
-        available. If adopted as drafted, a new lot under ten acres on its own well needs a permit — the Lost
-        Pines and Clearwater shape arriving in East Texas. Not adopted as of 2026-09-04; re-read after the
-        hearing. Archived: sources/districts/ntvgcd-rules-2024-07-18.pdf, ntvgcd-moratorium-2026-001.pdf,
-        ntvgcd-proposed-amendments-2026-06.pdf.
+        WHAT CHANGED SINCE THE READING OF 2026-09-04. The 2024 rules' exemption of 36,000 gallons a day with no
+        tract condition, and their voluntary-subdivision clause (Rule 7(a)(3)), are gone. The June 2026 draft's
+        1,500-gallon well on a tract under ten acres was not adopted: the adopted figure is 10,000 gallons a day,
+        with the spacing condition. Resolution and Order 2026-001 stopped new non-exempt permit applications
+        through 2026-10-01 or the adoption of amended rules, whichever was later, and the District's notice of
+        16 October 2026 says "The moratorium (Board Resolution 2026-1) has expired." Archived: the 2026 rules'
+        text layer, sources/districts/ntvgcd-rules-2026-10-15.txt (the PDF cited by its hash above), and
+        ntvgcd-rules-2024-07-18.pdf, ntvgcd-moratorium-2026-001.pdf, ntvgcd-proposed-amendments-2026-06.pdf.
   special_district_overlays:
   - TRWD 2,000 ft band around the Cedar Creek Reservoir Flood Pool (data/overlays/lake_bands.geojson,
     TRWD_CEDAR_CREEK) — Tarrant Regional Water District is the OSSF authorized agent there, not the county
@@ -25722,8 +25725,9 @@ counties:
           285.4(a)(1)(B)''s one acre on a private well is the countywide figure. Henderson is a TCEQ authorized
           agent under its own order (the register''s "own order"; the regulations name a County OSSF Inspector),
           and that order is unread — the Colorado shape: verified as the statute, open as to whether the county
-          raises it. NTVGCD sets no tract minimum today; its proposed 2026 rules would (ten acres for the
-          exemption) and are carried IN_FLUX on the district node.'
+          raises it. NTVGCD sets no lot minimum either: under its rules as amended 15 October 2026 a
+          domestic well on a tract under ten acres needs no operating permit at up to 10,000 gallons a day where
+          it meets the District''s spacing (§ 5.401(a)(1)(B)), so the state floor stands.'
   - water_source: public_water_ccn
     sewer_source: ossf_septic
     measured_on: gross
@@ -25787,34 +25791,13 @@ counties:
       note: Henderson County's TCEQ-approved OSSF order (the register's "own order") is not on the CivicPlus site's
         Development page or DocumentCenter; requested through the ordinance records letter
         (contacts/ordinance_requests.csv). The UNRMWA Lake Palestine order is likewise unread.
-  gates:
-  - gate_id: NTVGCD_NONEXEMPT_MORATORIUM
-    description: Neches and Trinity Valleys GCD is not accepting new non-exempt drilling, operating or transport
-      permit applications through 2026-10-01 or until its amended rules are adopted, whichever is later
-      (Resolution and Order 2026-001); a subdivision supplied by a community well cannot be permitted until it
-      lifts. Individual domestic wells stay exempt and unaffected.
-    evaluation:
-      expression: parcel.water_strategy == 'centralized_groundwater'
-    on_fail:
-      action: FLAG_ONLY
-      reason_code: GCD_PERMIT_MORATORIUM
-      curable: true
-    provenance:
-      status: IN_FLUX
-      severity: MATERIAL
-      source_type: primary_agency
-      source_url: https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.pdf
-      as_of: '2026-09-04'
-      ttl_days: 45
-      note: Two-page signed order; re-read after 2026-10-01. Archived sources/districts/ntvgcd-moratorium-2026-001.pdf.
+  gates: []
   completeness:
-    pct_verified: 70
+    pct_verified: 89
     blocking_unverified: []
     material_unverified:
     - Henderson County OSSF order (authorized agent; could raise both countywide rows)
     - UNRMWA Lake Palestine Water Quality Zone OSSF order (525 ft band on the county's eastern shore)
-    - NTVGCD proposed 2026 rules (ten-acre exemption threshold) — hearing pending; moratorium through at least
-      2026-10-01
     overlays_resolved:
     - TRWD Cedar Creek band drawn from TWDB's normal-pool outline buffered 2,000 ft (lake_bands.geojson); the
       legal band runs from the flood pool, so the drawn band errs toward leaving a lakefront lot on the
@@ -25825,10 +25808,11 @@ counties:
   - Countywide Henderson is a state-floor county by its 2024 regulations; the lake is where the numbers change
     — two acres on a well and one on public water within 2,000 ft of Cedar Creek under TRWD, and an unread
     UNRMWA order at Lake Palestine.
-  - The groundwater district is mid-rewrite. Today a domestic well needs no permit at any lot size; the June 2026
-    draft would make ten acres the exemption line, and the district has frozen non-exempt permits meanwhile.
-    Anything on a community well waits; anything on individual wells under ten acres should be underwritten
-    on the assumption the draft passes.
+  - The groundwater district adopted new rules on 15 October 2026, and its freeze on non-exempt permit
+    applications ended with them. A domestic well needs no operating permit on ten acres or more at up to
+    25,000 gallons a day, or under ten acres at up to 10,000 where it meets the District's spacing; every
+    well is registered, and a well supplying a platted subdivision is never exempt, so a community well
+    needs an operating permit.
 
 - fips: '48495'
   name: Winkler

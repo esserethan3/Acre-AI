@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -15,7 +15,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Kendall County (48259) | 11 | 11 | 0 | 0 |
 | Real County (48385) | 7 | 7 | 0 | 0 |
 | Bandera County (48019) | 8 | 8 | 0 | 0 |
-| Medina County (48325) | 13 | 12 | 1 | 1 |
+| Medina County (48325) | 12 | 12 | 0 | 0 |
 | Atascosa County (48013) | 8 | 8 | 0 | 0 |
 | Comal County (48091) | 14 | 14 | 0 | 0 |
 | Williamson County (48491) | 8 | 8 | 0 | 0 |
@@ -147,7 +147,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Colorado County (48089) | 8 | 6 | 2 | 2 |
 | Shackelford County (48417) | 6 | 6 | 0 | 0 |
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
-| Henderson County (48213) | 10 | 7 | 3 | 3 |
+| Henderson County (48213) | 9 | 8 | 1 | 1 |
 | Winkler County (48495) | 6 | 4 | 2 | 2 |
 | Reeves County (48389) | 7 | 5 | 2 | 2 |
 | Irion County (48235) | 7 | 6 | 1 | 1 |
@@ -262,7 +262,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 644.
 
 ## State rules
 
@@ -380,8 +380,8 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Hill Country Underground Water Conservation District | VERIFIED | MATERIAL | primary_agency | [https://texasgroundwater.org/about/tagd-areas/](https://texasgroundwater.org/about/tagd-areas/) | 2026-07-21 |
-| `platting` |  | VERIFIED | MATERIAL | primary_ordinance |  | 2026-07-21 |
-| `platting.last_amended` | 2025-02-10 | VERIFIED | MATERIAL | primary_ordinance | One of the most recently amended rulesets in the set. Good sign for data freshne | 2026-07-21 |
+| `platting` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.gillespiecounty.gov/DocumentCenter/View/823/Subd…](https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF) | 2026-11-15 |
+| `platting.last_amended` | 2024-12-23 | VERIFIED | MATERIAL | primary_ordinance | [https://www.gillespiecounty.gov/DocumentCenter/View/823/Subd…](https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF) | 2026-11-15 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute |  | 2026-07-21 |
 | `lot_size_rules[0].min_lot_acres` | 8.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.gillespiecounty.gov/DocumentCenter/View/823/Subd…](https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF) | 2026-08-07 |
 | `lot_size_rules[1].min_lot_acres` | 3.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.gillespiecounty.gov/DocumentCenter/View/823/Subd…](https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF) | 2026-08-07 |
@@ -436,18 +436,17 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
 
 ## Medina County (48325)
 
-13 cited nodes — IN_FLUX 1, VERIFIED 12
+12 cited nodes — VERIFIED 12
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Medina County Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://texasgroundwater.org/about/tagd-areas/](https://texasgroundwater.org/about/tagd-areas/) | 2026-07-21 |
 | `groundwater_districts[1]` | Edwards Aquifer Authority | VERIFIED | BLOCKING | statute | [https://capitol.texas.gov/tlodocs/79R/billtext/html/SB01857E…](https://capitol.texas.gov/tlodocs/79R/billtext/html/SB01857E.htm) | 2026-07-21 |
 | `groundwater_districts[1].live_feed.current_stage` | Stage 3 CPM (San Antonio Pool) | VERIFIED | BLOCKING | news | EAA declared lifting of Stage 4 and return to Stage 3 on April 26 2026, based on | 2026-07-21 |
-| `platting` |  | VERIFIED | MATERIAL | primary_ordinance |  | 2026-07-21 |
+| `platting` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-11-15 |
 | `platting.last_amended` | 2025-02-10 | VERIFIED | MATERIAL | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-08-26 |
-| `platting.amendment_in_progress` | True | IN_FLUX | MATERIAL | primary_ordinance | [https://www.guadalupetx.gov/upload/page/0366/docs/Draft%20Su…](https://www.guadalupetx.gov/upload/page/0366/docs/Draft%20Subdivision%20Regs%20as%20of%202-13-2025%20-%20Redlined.pdf) | 2026-07-21 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute |  | 2026-07-21 |
-| `platting.enforcement_hook` | The County shall issue NO DRIVEWAY PERMIT for any lot or tra | VERIFIED | BLOCKING | primary_ordinance |  | 2026-07-21 |
+| `platting.enforcement_hook` | 3.4: the Medina County Environmental Health Group "shall not | VERIFIED | BLOCKING | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-11-15 |
 | `lot_size_rules[0].min_lot_acres` | 3.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-08-07 |
 | `lot_size_rules[1].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-08-07 |
 | `lot_size_rules[2].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.medinatx.gov/upload/page/0071/docs/Commissioners…](https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf) | 2026-08-07 |
@@ -1734,11 +1733,11 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
 
 ## Henderson County (48213)
 
-10 cited nodes — IN_FLUX 2, UNVERIFIED 1, VERIFIED 7
+9 cited nodes — UNVERIFIED 1, VERIFIED 8
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `groundwater_districts[0]` | Neches and Trinity Valleys Groundwater Conservation District | IN_FLUX | MATERIAL | primary_agency | [https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL…](https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf) | 2026-09-04 |
+| `groundwater_districts[0]` | Neches and Trinity Valleys Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://www.ntvgcd.org/documents/1966/District_Rules__as_of_…](https://www.ntvgcd.org/documents/1966/District_Rules__as_of_October_15__2026_.pdf) | 2026-11-05 |
 | `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
 | `platting.last_amended` | 2024-01-01 | VERIFIED | MATERIAL | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
@@ -1747,7 +1746,6 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
 | `lot_size_rules[2].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-09-04 |
 | `lot_size_rules[3].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-09-04 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | Henderson County's TCEQ-approved OSSF order (the register's "own order") is not | 2026-09-04 |
-| `gates[0]` |  | IN_FLUX | MATERIAL | primary_agency | [https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.p…](https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.pdf) | 2026-09-04 |
 
 ## Winkler County (48495)
 

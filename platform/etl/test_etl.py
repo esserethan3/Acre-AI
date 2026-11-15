@@ -43706,6 +43706,152 @@ check(all(len(_got394[t][1]) == n for t, _a, n in _parts394),
       + " (a row added to the lens is added to the doc's table)")
 del _doc394, _sec394, _got394
 release_stores()
+# ------------ Henderson County's record follows Neches and Trinity Valleys GCD's adopted rules (2026-11-15)
+print("\nHenderson County's record: Neches and Trinity Valleys GCD's rules as amended 15 October 2026, its moratorium "
+      "over")
+import yaml as _yr397                                                      # noqa: E402
+import landspec as _ls397                                                  # noqa: E402
+
+with open(os.path.join(_REPO, "county_rules.yaml"), encoding="utf-8") as _fh397:
+    _spec397 = _yr397.safe_load(_fh397)
+_h397 = next(c for c in _spec397["counties"] if c.get("name") == "Henderson")
+_d397 = _h397["groundwater_districts"][0]
+_p397 = _d397["provenance"]
+_n397 = " ".join(str(_p397.get("note") or "").split())
+check(_d397["district_name"] == "Neches and Trinity Valleys Groundwater Conservation District"
+      and _p397["status"] == "VERIFIED" and _p397["source_url"].endswith("/District_Rules__as_of_October_15__2026_.pdf")
+      and str(_p397["as_of"]) == "2026-11-05" and "ttl_days" not in _p397,
+      "Henderson's district node is VERIFIED from the rules as amended 15 October 2026 (the copy fetched 2026-11-05), "
+      "on the default TTL and not the 45 days an in-flux reading had")
+_q397 = ("25,000 gallons of groundwater a day and is located on a tract of land equal to or greater than 10 acres",
+         "10,000 gallons of groundwater a day, meets the spacing requirements of these rules, and is located on a "
+         "tract of land smaller than 10 acres")
+check(all(f'"{q}"' in _n397 for q in _q397) and '"The moratorium (Board Resolution 2026-1) has expired."' in _n397,
+      "  its note quotes § 5.401(a)(1)'s two exemptions and the District's notice that the moratorium has expired")
+with open(os.path.join(_REPO, "sources", "districts", "ntvgcd-rules-2026-10-15.txt"), encoding="utf-8") as _fh397:
+    _flat397 = " ".join(_fh397.read().split())
+check(all(q in _flat397 for q in _q397) and "Amended October 15, 2026" in _flat397,
+      "  and both exemptions are word for word in the rules' archived text layer (sources/districts/"
+      "ntvgcd-rules-2026-10-15.txt)")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh397:
+    _dr397 = ((_yr397.safe_load(_fh397) or {})["districts"]
+              ["Neches and Trinity Valleys Groundwater Conservation District"])
+check(_dr397["source_sha256"] in _n397 and _dr397["source_url"] == _p397["source_url"],
+      "  the same document, by hash and address, as the district's own entry in district_rules.yaml")
+check(_h397["gates"] == [] and not any("NTVGCD" in str(g.get("gate_id")) for c in _spec397["counties"]
+                                       for g in (c.get("gates") or [])),
+      "the moratorium gate is retired: the order ran until the amended rules were adopted, and no county carries an "
+      "NTVGCD gate")
+_lot397 = _h397["lot_size_rules"][0]
+_ln397 = " ".join(str(_lot397["min_lot_acres"]["provenance"]["note"]).split())
+check(_lot397["water_source"] == "individual_well" and _lot397["min_lot_acres"]["value"] == 1.0
+      and "up to 10,000 gallons a day where it meets the District's spacing" in _ln397 and "IN_FLUX" not in _ln397,
+      "the lot on a private well stays at the state floor's acre, and its note gives the adopted small-tract "
+      "exemption, 10,000 gallons a day with the spacing condition, not the draft's")
+_nodes397 = list(_ls397.walk_provenance(_h397))
+_ver397 = sum(1 for _pth, pv in _nodes397 if pv.get("status") == "VERIFIED")
+_cm397 = _h397["completeness"]
+check(not any("NTVGCD" in m or "moratorium" in m for m in _cm397["material_unverified"])
+      and _cm397["pct_verified"] == round(100 * _ver397 / len(_nodes397)) == 89
+      and not any(pv.get("status") == "IN_FLUX" for _pth, pv in _nodes397),
+      f"the completeness block lists no district item, and {_ver397} of the record's {len(_nodes397)} cited nodes "
+      f"are verified ({_cm397['pct_verified']} per cent), none in flux")
+_fl397 = " ".join(" ".join(_h397["underwriting_flags"]).split())
+check("draft passes" not in _fl397 and "adopted new rules on 15 October 2026" in _fl397
+      and "a well supplying a platted subdivision is never exempt" in _fl397,
+      "no underwriting flag tells a buyer to assume the June draft passes: the flag says the rules adopted on 15 "
+      "October 2026, and that a well supplying a platted subdivision is never exempt")
+del _spec397, _h397, _dr397, _flat397
+release_stores()
+# ------------ the URL transposition's leftovers out of Medina's and Gillespie's records (2026-11-15)
+print("\nMedina's and Gillespie's records: each county's own rules, nothing the transposition of the first pass left")
+import re as _re398                                                       # noqa: E402
+import yaml as _yr398                                                     # noqa: E402
+import landscore as _lsc398                                               # noqa: E402
+import landspec as _lsp398                                                # noqa: E402
+
+_raw398 = open(os.path.join(_REPO, "county_rules.yaml"), encoding="utf-8").read()
+_spec398 = _yr398.safe_load(_raw398)
+_by398 = {c.get("name"): c for c in _spec398["counties"]}
+
+
+def _rec398(name):
+    """The county's record as the file's own text: from its name line to the next county."""
+    i = _raw398.index(f"\n  name: {name}\n")
+    return _raw398[i:_raw398.index("\n- fips:", i)]
+
+
+def _flat398(path):
+    """A text layer's words in one line, a word broken at a line's end ("On- Site") joined again."""
+    with open(os.path.join(_REPO, path), encoding="utf-8") as fh:
+        return _re398.sub(r"(\w)- (\w)", r"\1-\2", " ".join(fh.read().split()))
+
+
+_med398, _gil398 = _by398["Medina"]["platting"], _by398["Gillespie"]["platting"]
+check(_med398["document_title"] == "Medina County Subdivision Rules and Regulations (adopted 2025-02-10)"
+      and _gil398["document_title"]
+      == "Subdivision and Manufactured Home Rental Community Regulations for Gillespie County"
+      and _rec398("Medina").count("document_title:") == 1 and _rec398("Gillespie").count("document_title:") == 1,
+      "each record names its own county's regulations, once: the second document_title each carried, which PyYAML "
+      "silently took over the first (Guadalupe's under Medina, Medina's under Gillespie), is gone")
+check(not any(k in _med398 for k in ("amendment_in_progress", "draft_url", "structure"))
+      and not any("Guadalupe" in str(_med398.get(k)) for k in ("document_title", "enforcement_hook",
+                                                               "administering_department", "notable_provisions")),
+      "Medina's platting block holds none of Guadalupe's items: its redlined draft (adopted by Guadalupe on "
+      "2025-02-25), the amendment in progress it stood for, its contents line, its driveway hook and its department")
+_mtxt398 = _flat398("sources/medina/subdivision-rules-2025-02-10.txt")
+_hook398 = " ".join(_med398["enforcement_hook"]["value"].split())
+_q398 = _re398.search(r'"([^"]+)"', _hook398).group(1)
+check(_q398 in _mtxt398 and "shall not issue an On-Site Sewage Facility (OSSF) Permit" in _q398
+      and "DRIVEWAY" not in _hook398.upper()
+      and _med398["administering_department"].startswith("Medina County Environmental Health Group (2.12)"),
+      "Medina's enforcement hook is its own 3.4, word for word in its archived rules (no OSSF or floodplain "
+      "development permit for land that does not comply), and its department is its own Environmental Health Group")
+_prov398 = [" ".join(p.split()) for p in _med398["notable_provisions"]]
+check(len(_prov398) == 5 and "shall generally not be permitted" in _prov398[0]
+      and "Flag lots shall generally not be permitted" in _mtxt398 and "eighteen (18) characters" in _mtxt398
+      and "Medina County 911 ECD" in _prov398[2] and "notable_provisions" not in _gil398,
+      "the five provisions Gillespie's record held are Medina's, and sit under Medina, the flag-lot one saying what "
+      "9.14 says, that flag lots shall generally not be permitted")
+_gtxt398 = _flat398("sources/gillespie/subdivision-regs-amd-2024-12-23.txt")
+check(_gil398["last_amended"]["value"] == "2024-12-23"
+      and "Regulations for Gillespie County, Texas effective on December 23, 2024" in _gtxt398,
+      "Gillespie's rules were last amended on 2024-12-23, its Exhibit 1's own date, not Medina's 2025-02-10")
+_pm398 = _lsp398.Parcel(county="Medina", gross_acres=30.0, water_strategy="individual_well")
+_pg398 = _lsp398.Parcel(county="Guadalupe", gross_acres=30.0, water_strategy="individual_well")
+_em398 = _lsc398.score_entitlement(_by398["Medina"], _pm398)
+_eg398 = _lsc398.score_entitlement(_by398["Guadalupe"], _pg398)
+_rw398 = "rules actively being rewritten"
+check(_rw398 not in _em398.penalties and _rw398 not in _eg398.penalties
+      and not (_by398["Guadalupe"]["platting"].get("amendment_in_progress") or {}).get("value"),
+      f"no Medina parcel loses entitlement for a rewrite: the 18 points the engine takes for one came from "
+      f"Guadalupe's draft, which Guadalupe adopted (Medina {_em398.value:g}, Guadalupe {_eg398.value:g})")
+_dups398 = []
+
+
+class _Dup398(_yr398.SafeLoader):
+    """PyYAML's safe loader, noting each key a mapping gives twice (it keeps the last, without a word)."""
+
+
+def _map398(loader, node, deep=False):
+    seen = set()
+    for k_node, _v in node.value:
+        k = loader.construct_object(k_node, deep=deep)
+        if k in seen:
+            _dups398.append((k, k_node.start_mark.line + 1))
+        seen.add(k)
+    return _yr398.SafeLoader.construct_mapping(loader, node, deep)
+
+
+_Dup398.add_constructor(_yr398.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _map398)
+for _f398 in ("county_rules.yaml", os.path.join("data", "water", "district_rules.yaml")):
+    with open(os.path.join(_REPO, _f398), encoding="utf-8") as _fh398:
+        _yr398.load(_fh398, Loader=_Dup398)
+check(not _dups398,
+      f"no mapping in county_rules.yaml or district_rules.yaml gives a key twice ({_dups398[:3]}), so no county's "
+      "value is silently another's, as Medina's title was Guadalupe's")
+del _raw398, _spec398, _by398, _mtxt398, _gtxt398
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

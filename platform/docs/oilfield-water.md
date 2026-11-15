@@ -4554,6 +4554,16 @@ record cites by hash is on `main`.
   suite, a block larger, 14.7 against 12.8, the presentation suite 57 seconds against 48, the portal suite 144 against
   110, the tenancy suite 43 against 37 and the type check 105 against 73. The job ended 4.6 minutes inside its
   30-minute limit.
+- *2026-11-14, #155:* the groundwater line reads the districts' own permit registers and what their offices report was
+  used, from Medina County GCD's usage report, and #154's CI record: `80856929`, `0a2558fd` and `75acb14a`.
+  `checks.sh` passed in full on `75acb14a`, 26 minutes (22:41 to 23:07 UTC); its runner-parity stage ran one source,
+  earthquakes, the quick source it runs when a change reaches only the step every source runs alike, and it passed in
+  149 seconds. Its smoke job, tests run 3453 (id 43651732289), passed every step from 23:08 to 23:14 UTC. #155 merged
+  with a merge commit, `db09a61a`, at 23:15 UTC, and the session's branch went on from it. The push that merged it ran
+  the full job, run 3454 (id 43652274380), from 23:15 to 23:40 UTC: every suite and the type check passed, in 25.8
+  minutes, against run 3452's 25.4. The checkout took 1.2 minutes against 1.3, the ETL suite, two blocks larger, 15.0
+  against 14.7, the presentation suite 56 seconds against 57, the portal suite 142 against 144, the tenancy suite 44
+  against 43 and the type check 103 against 105. The job ended 4.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

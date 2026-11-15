@@ -4624,6 +4624,16 @@ record cites by hash is on `main`.
   checkout took 1.1 minutes against 1.2, the ETL suite, one block larger, 15.4 against 12.3, the presentation suite 56
   seconds against 45, the portal suite 142 against 99, the tenancy suite 43 against 34 and the type check 95 against
   70. The job ended 4.3 minutes inside its 30-minute limit.
+- *2026-11-15, #162:* the ETL suite keeps three slow-to-build readers through its store releases, and #161's CI
+  record: `d5599044` and `5bfc2228`. `checks.sh` passed in full on `5bfc2228`, 21 minutes (08:33 to 08:54 UTC); its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change since the branch's last
+  push, and ran nothing. Its smoke job, tests run 3465 (id 43696705877), passed every step from 08:54 to 09:07 UTC.
+  #162 merged with a merge commit, `cb42009e`, at 09:07 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3466 (id 43697701324), from 09:07 to 09:27 UTC: every suite and the type check
+  passed, in 19.7 minutes, against run 3464's 25.7. The checkout took 1.1 minutes against 1.1, the ETL suite, its
+  three readers kept, 11.3 against 15.4, the presentation suite 44 seconds against 56, the portal suite 97 against
+  142, the tenancy suite 33 against 43 and the type check 66 against 95. The job ended 10.3 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10989,8 +10999,10 @@ reader's cache, and the next block to read a store builds it again.
   that each reader the list names is a cached reader of its module under the name given, so a reader renamed cannot
   drop out of the list unseen. It passed 8,963 checks against 8,961.
 - **Time and memory.** In two runs here under the same sampler, the suite took 14.0 minutes with the change against
-  15.1 without it, and its peak, sampled every tenth of a second, was 5.34 GB against 5.51 GB, inside the 8 GB of the
-  runner.
+  15.1 without it. Its memory did not fall: the sampler's highest readings, taken every tenth of a second, were 5.34
+  GB against 5.51 GB, but the land's own run, counted by the kernel, peaked at 5.52 GB, as the lands before it did
+  (5.51), inside the 8 GB of the runner. (Put right with #162's CI record: the bullet first gave the sampler's
+  readings as the peak.)
 - **What it does not touch.** Every module outside the suite, every store, every site line and the golden rows.
 
 ## Henderson County's record follows Neches and Trinity Valleys GCD's adopted rules (2026-11-15)

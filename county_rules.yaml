@@ -5601,6 +5601,51 @@ counties:
   etj_cities: ["San Antonio", Converse, Schertz, Selma, Universal City, Helotes,
                "Leon Valley", "China Grove", Elmendorf, "Hill Country Village",
                "Shavano Park", "Hollywood Park"]
+  groundwater_districts:
+    - district_name: "Edwards Aquifer Authority"
+      district_type: special_act_authority
+      coverage: countywide
+      coverage_note: >
+        All of Bexar is in the Authority's jurisdiction, which is limited to the Edwards Aquifer: a tract over the
+        Trinity is not under the Authority for that water. On TCEQ's district layer the Authority covers 3,251.1 of
+        the county's 3,252.4 km2 (data/water/gcd_counties.json).
+      live_feed:
+        url: "https://www.edwardsaquifer.org/"
+        parser_id: eaa_cpm_v1
+        note: >
+          From 2026-11-15. Bexar lies in the San Antonio pool, whose stage this feed reads; the Authority's
+          homepage gives J-17, the pool's index well, as Bexar's. Until then this record named no district, and a
+          Bexar parcel took the Authority from TCEQ's layer as a district whose stage was not read.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf"
+        as_of: "2026-11-15"
+        note: >
+          The Authority's management plan (approved 2011-01-05), as data/water/gcd_plan_extent.yaml quotes it:
+          "The Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of
+          Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties".
+    - district_name: "Trinity Glen Rose Groundwater Conservation District"
+      district_type: gcd_ch36
+      coverage: partial
+      coverage_note: "Northern Bexar: 792.5 km2 of the county on TCEQ's district layer."
+      live_feed:
+        url: "https://www.trinityglenrose.com/"
+        parser_id: tgrgcd_drought_v1
+        note: >
+          Read from 2026-11-15 by parse_tgrgcd: the homepage says the District "is still in Stage 2 of its
+          Drought Management Plan", and its dashboard shows "(Drought Stage 2 ) DROUGHT STAGE", undated.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0"
+        as_of: "2026-11-06"
+        note: >
+          TCEQ's groundwater conservation district layer as read on 2026-11-06 (data/overlays/gcd.geojson):
+          792.5 km2 of Bexar, as the crosswalk (data/water/gcd_counties.json) measures it.
+          98% of the district lies in Bexar.
 
   lot_size_rules:
     - water_source: public_water_ccn
@@ -18873,6 +18918,79 @@ counties:
   trerc_region: 7
   primary_aquifers: ["Carrizo"]
   etj_cities: [Lockhart, Luling, Martindale, Niederwald, Mustang Ridge, Uhland, "San Marcos (partial)"]
+  groundwater_districts:
+    - district_name: "Plum Creek Conservation District"
+      district_type: gcd_ch36
+      coverage: partial
+      coverage_note: "702.3 km2 of Caldwell on TCEQ's district layer, half the county."
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/pccd/pccd_mgmt_plan2023.PDF"
+        as_of: "2026-11-15"
+        note: >
+          The District's management plan (approved 2023-02-20), as data/water/gcd_plan_extent.yaml quotes it:
+          "The District is situated within parts of Caldwell and Hays Counties, but the District’s
+          boundaries are not conterminous with those of either Caldwell or Hays Counties".
+    - district_name: "Edwards Aquifer Authority"
+      district_type: special_act_authority
+      coverage: partial
+      coverage_note: >
+        527.5 km2 of Caldwell on TCEQ's district layer. The Authority's jurisdiction is limited to the Edwards
+        Aquifer.
+      live_feed:
+        url: "https://www.edwardsaquifer.org/"
+        parser_id: eaa_cpm_v1
+        note: >
+          From 2026-11-15: Caldwell's part lies in the San Antonio pool, whose stage this feed reads.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf"
+        as_of: "2026-11-15"
+        note: >
+          The Authority's management plan (approved 2011-01-05), as data/water/gcd_plan_extent.yaml quotes it:
+          "The Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of
+          Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties".
+    - district_name: "Gonzales County Underground Water Conservation District"
+      district_type: gcd_ch36
+      coverage: partial
+      coverage_note: "292.7 km2 of Caldwell on TCEQ's district layer."
+      live_feed:
+        url: "https://gcuwcd.org/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so
+          there is nothing to poll and no parser.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0"
+        as_of: "2026-11-06"
+        note: >
+          TCEQ's groundwater conservation district layer as read on 2026-11-06 (data/overlays/gcd.geojson):
+          292.7 km2 of Caldwell, as the crosswalk (data/water/gcd_counties.json) measures it.
+    - district_name: "Barton Springs/Edwards Aquifer Conservation District"
+      district_type: gcd_ch36
+      coverage: partial
+      coverage_note: "64.5 km2 of Caldwell on TCEQ's district layer."
+      live_feed:
+        url: "https://bseacd.org/"
+        parser_id: bseacd_drought_v1
+        note: >
+          From 2026-11-15, the same feed as Travis' and Hays'.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0"
+        as_of: "2026-11-06"
+        note: >
+          TCEQ's groundwater conservation district layer as read on 2026-11-06 (data/overlays/gcd.geojson):
+          64.5 km2 of Caldwell, as the crosswalk (data/water/gcd_counties.json) measures it.
 
   # Order Adopting Rules of Caldwell County for On-Site Sewage Facilities,
   # passed 2007-09-24, served with the TCEQ Executive Director's approval
@@ -40236,8 +40354,8 @@ counties:
         url: "http://www.sterlinguwcd.org/"
         parser_id: null
         note: >
-          Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so there is nothing
-          to poll and no parser.
+          Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so there
+          is nothing to poll and no parser.
       well_setback_rules:
         property_line_setback_ft: 330
         applies_to: every_new_well_exempt_or_not
@@ -40565,8 +40683,9 @@ counties:
         url: "http://suttoncountyuwcd.org/"
         parser_id: null
         note: >
-          Looked at once on 2026-11-15, under the network rule: neither the homepage nor its Drought Contingency Plan page, which links the plan, states a current stage, so there is nothing
-          to poll and no parser.
+          Looked at once on 2026-11-15, under the network rule: neither the homepage nor its Drought
+          Contingency Plan page, which links the plan, states a current stage, so there is nothing to poll
+          and no parser.
       exempt_well_rules:
         min_tract_acres: 10.0
         max_gal_per_day: 25000
@@ -41516,6 +41635,48 @@ counties:
   primary_aquifers: ["Edwards", "Edwards-Trinity", "Edwards / Trinity"]
   etj_cities: ["Uvalde", "Sabinal"]
   groundwater_district_names: ["Edwards Aquifer Authority / Uvalde County UWCD"]
+  groundwater_districts:
+    - district_name: "Edwards Aquifer Authority"
+      district_type: special_act_authority
+      coverage: countywide
+      coverage_note: >
+        All of Uvalde is in the Authority's jurisdiction, limited to the Edwards Aquifer, and in its Uvalde pool. On
+        TCEQ's district layer the Authority covers 4,034.2 of the county's 4,036.9 km2.
+      live_feed:
+        url: "https://www.edwardsaquifer.org/"
+        parser_id: eaa_uvalde_v1
+        note: >
+          Read from 2026-11-15 by parse_eaa_uvalde, the Uvalde pool's own stage: the homepage says "Uvalde
+          Pool is in No Stage: 0% reduction". Never the San Antonio pool's stage, which is not this county's.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf"
+        as_of: "2026-11-15"
+        note: >
+          The Authority's management plan (approved 2011-01-05), as data/water/gcd_plan_extent.yaml quotes it:
+          "The Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of
+          Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties".
+    - district_name: "Uvalde County Underground Water Conservation District"
+      district_type: gcd_ch36
+      coverage: countywide
+      coverage_note: "4,032.5 of the county's 4,036.9 km2 on TCEQ's district layer."
+      live_feed:
+        url: "https://www.uvaldecountyuwcd.org/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so
+          there is nothing to poll and no parser.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0"
+        as_of: "2026-11-06"
+        note: >
+          TCEQ's groundwater conservation district layer as read on 2026-11-06 (data/overlays/gcd.geojson):
+          4,032.5 km2 of Uvalde, as the crosswalk (data/water/gcd_counties.json) measures it.
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic

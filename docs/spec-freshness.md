@@ -174,9 +174,10 @@ applied for.
 
 ## Current state
 
-Seven of fifteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
+Nine of seventeen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
 `ctgcd_drought_v1`, `bpgcd_drought_v1`, `hcuwcd_drought_v1`, and since
-2026-11-15 `hgcd_drought_v1` and `recrd_drought_v1` (below). Of the rest:
+2026-11-15 `hgcd_drought_v1`, `recrd_drought_v1`, `eaa_uvalde_v1` and
+`tgrgcd_drought_v1` (below). Of the rest:
 
 - **Three districts had MOVED, and the spec recorded dead domains.** An earlier
   note said `comaltrinitygcd.org`, `guadalupecountygcd.org` and
@@ -255,6 +256,48 @@ Through the overlay, a 40-acre well parcel in Real now scores water 30.0 (it was
 in all (47.8); in Edwards 30.0, 0.70 and 49.0 (53.0); in Kerr 37.5, 0.70 and
 45.3 (47.8). On the spec alone no county moves. The overlay applies 12 district
 feeds through 2026-11-29.
+
+**Three counties whose records named no district.** A district read live
+reached only the counties whose records name it, and three counties a live-read
+district covers named none: Bexar and Uvalde, both wholly in the Edwards
+Aquifer Authority's jurisdiction, and Caldwell, in part. Their parcels took the
+districts from TCEQ's layer as districts not read. Since 2026-11-15:
+
+- **Bexar** names the Authority (countywide, with the San Antonio pool's feed:
+  J-17, the pool's index well, is in Bexar) and Trinity Glen Rose GCD (792.5 km²
+  of northern Bexar), whose homepage says the District "is still in Stage 2 of
+  its Drought Management Plan"; `parse_tgrgcd` (`tgrgcd_drought_v1`) reads it
+  at 0.7, undated.
+- **Uvalde** names the Authority (countywide) and Uvalde County UWCD
+  (countywide; its homepage states no stage). Uvalde is in the Authority's
+  Uvalde pool, which `parse_eaa` never reads, so `parse_eaa_uvalde`
+  (`eaa_uvalde_v1`) reads the pool's own sentence, "Uvalde Pool is in No Stage:
+  0% reduction", against the Authority's schedule for the pool (its rules'
+  Table 1, in `data/water/eaa_program.json`: Stages II to V cut 5, 20, 35 and
+  44%).
+- **Caldwell** names Plum Creek CD (702.3 km²), the Authority (527.5), Gonzales
+  County UWCD (292.7; its homepage states no stage) and Barton Springs/Edwards
+  Aquifer CD (64.5), with the Authority's and BSEACD's feeds as other counties
+  have them.
+
+Through the overlay, a 40-acre well parcel in Bexar now scores water 52.5 (it
+was 50.0) at confidence 0.63 (0.45), and 57.6 in all (57.1); in Uvalde 55.0,
+0.725 and 52.8 (51.8); in Caldwell 38.7, 0.655 and 52.2 (54.5). Caldwell's
+figure is capped by BSEACD's Stage 3 although that district covers 4.6% of the
+county: where a parcel's districts are not known, a read district's stage caps
+the county's figure whatever its share of the area, as in Hays and Travis. On
+the spec alone no score moves, and Uvalde's band narrows from 12.0-91.6 to
+18.3-85.3. The overlay applies 17 district feeds.
+
+The gate's and the water score's name matcher (`_same_district`) reads a hyphen
+or a slash as a space since the same day. TCEQ's layer writes "TRINITY-GLEN
+ROSE" and the district "Trinity Glen Rose"; dropping the hyphen joined two words
+into one, and Bexar's new entry matched no district on the layer until the
+engine suite's district-reach check said so. Every other name the records and
+the layer share carries the same mark on both sides, and none of the layer's
+short names is an initialism of a marked name before or after, so no other
+match with the layer moves. A hand-keyed initialism now reads the marked words
+as words: Barton Springs/Edwards Aquifer CD is BSEACD, not BSACD.
 
 **A reading past its TTL** is no longer current to the water score either:
 since 2026-11-15 it scores no higher than as last read or as never read

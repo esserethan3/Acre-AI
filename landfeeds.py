@@ -557,10 +557,100 @@ def parse_hcuwcd(text: str, url: str) -> FeedReading:
     return r
 
 
+def parse_hgcd(text: str, url: str) -> FeedReading:
+    """Headwaters GCD (Kerr) — the homepage's Special Announcement.
+
+    Until 2026-11-15 Kerr's feed carried a url and no parser, so every Kerr
+    parcel on a well was scored as one whose district was never read. The
+    homepage says it in one sentence and two headings: 'Kerr County is
+    Currently in Stage 3 Drought Conditions', 'STAGE 3 Goal: 30% reduction in
+    water use' and 'Required Practices for Stage 3 Drought'. Three things this
+    reads carefully:
+
+    * The stage is the sentence's, and the goal is kept only where its heading
+      names the same stage. A goal that names another stage is not this
+      stage's goal, and is left out with a note.
+    * The goal is a reduction the district requires ('Required Practices for
+      Stage N'), so it is keyed `district_goal` (a required cut, as
+      Blanco-Pedernales' stage goal is), not `voluntary_*`. Where the page also
+      says that exempt wells are held to no percentage, the evidence says so:
+      the cut then binds a permitted well, not a household well.
+    * The sentence carries no date. An undated current-stage sentence is read
+      at 0.7, Blanco-Pedernales' rule for one, and age_confidence leaves it
+      alone (no date is not evidence of age). The district's drought page
+      links the release of its downgrade to this stage, and the county record
+      says when that release was dated.
+
+    The page says nothing of permits, so the reading claims no moratorium and
+    no absence of one (None, not False)."""
+    today = date.today().isoformat()
+    r = FeedReading("hgcd_drought_v1", False, url, today)
+    found = set(re.findall(r"Currently\s+in\s+Stage\s*([1-4])\s+Drought\s+Conditions", text, re.I))
+    if len(found) != 1:
+        r.note = ("no 'Currently in Stage N Drought Conditions' sentence on the homepage" if not found
+                  else f"the homepage's sentences name {len(found)} stages ({', '.join(sorted(found))}); none is read")
+        return r
+    stage = found.pop()
+    r.ok = True
+    r.current_stage = f"Stage {stage} Drought"
+    r.new_permit_moratorium = True if re.search(
+        r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I) else None
+    r.confidence = age_confidence(0.7, None)
+    r.evidence = f"'Currently in Stage {stage} Drought Conditions'"
+    goals = {(g.group(1), int(g.group(2))) for g in re.finditer(
+        r"STAGE\s*([1-4])\s+Goal:\s*(\d{1,3})\s*%\s*reduction\s+in\s+water\s+use", text, re.I)}
+    required = re.search(rf"Required\s+Practices\s+for\s+Stage\s*{stage}\s+Drought", text, re.I)
+    own = sorted(p for s, p in goals if s == stage)
+    if len(own) == 1 and required:
+        r.curtailment_pct = {"district_goal": own[0]}
+        r.evidence += (f"; 'STAGE {stage} Goal: {own[0]}% reduction in water use', "
+                       f"'Required Practices for Stage {stage}'")
+        if re.search(r"Exempt\s+Well\s+Owners\s+are\s+not\s+restricted\s+in\s+terms\s+of\s+percentage", text, re.I):
+            r.evidence += "; exempt wells held to no percentage (the page's words), so the cut binds a permitted well"
+        r.note = "the homepage's Special Announcement (undated)"
+    elif goals:
+        r.note = (f"the homepage's Special Announcement (undated); its goal heading names "
+                  f"{', '.join(f'Stage {s} at {p}%' for s, p in sorted(goals))}"
+                  + ("" if required else ", without the stage's required practices") + ", so no cut is read")
+    else:
+        r.note = "the homepage's Special Announcement (undated); no goal heading for the stage, so no cut is read"
+    return r
+
+
+def parse_recrd(text: str, url: str) -> FeedReading:
+    """Real-Edwards C&RD (Real and Edwards) — the stage in the site's header.
+
+    Every page of recrd.org heads itself 'Current Drought Stage: Stage N'. The
+    rules store calls the September reading of that header what it is, the
+    district's posted status on one day and neither a rule nor a permanent
+    condition, so it belongs here, read each poll. A heading on the district's
+    site, undated, is read at 0.7, as Cow Creek's is. The header names no
+    reduction and nothing of permits, so the reading claims no cut and no
+    moratorium either way. A page whose header names two stages is read as
+    none."""
+    today = date.today().isoformat()
+    r = FeedReading("recrd_drought_v1", False, url, today)
+    found = set(re.findall(r"Current\s+Drought\s+Stage:\s*Stage\s*([0-9])\b", text, re.I))
+    if len(found) != 1:
+        r.note = ("no 'Current Drought Stage: Stage N' header on the page" if not found
+                  else f"the page's headers name {len(found)} stages ({', '.join(sorted(found))}); none is read")
+        return r
+    stage = found.pop()
+    r.ok = True
+    r.current_stage = f"Drought Stage {stage}"
+    r.new_permit_moratorium = True if re.search(
+        r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I) else None
+    r.confidence = age_confidence(0.7, None)
+    r.evidence = f"'Current Drought Stage: Stage {stage}'"
+    r.note = "the stage in the district site's header (undated)"
+    return r
+
+
 PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
            "hcuwcd_drought_v1": parse_hcuwcd,
            "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd,
-           "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd}
+           "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd,
+           "hgcd_drought_v1": parse_hgcd, "recrd_drought_v1": parse_recrd}
 
 # Some feeds live on a specific page, not the district's spec `url` homepage (where
 # the stage is only revealed by client-side JS). Override the fetch URL by parser.

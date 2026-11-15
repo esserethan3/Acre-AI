@@ -1480,6 +1480,42 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     out.append(("feeds: hcuwcd with no declaration on the page reads NOTHING",
                 not r_none.ok and r_none.current_stage is None, r_none.note))
 
+    # ---- Headwaters GCD (Kerr) and Real-Edwards C&RD (Real, Edwards) ---------
+    # Both pages as they read on 2026-11-15. Headwaters' homepage carries
+    # zero-width spaces between its headings, kept here because the page has them.
+    hg = ("Meeting Info' Webpage ​ Special Announcement Kerr County is Currently in Stage 3 Drought "
+          "Conditions STAGE 3 Goal: 30% reduction in water use ​ ​ Required Practices for Stage 3 "
+          "Drought A.  Limit the irrigation of landscaped areas including lawns, parks,")
+    r = lf.parse_hgcd(hg, "fixture://hgcd")
+    out.append(("feeds: hgcd reads the homepage's current-stage sentence, and the stage's own goal as a required cut",
+                r.ok and r.current_stage == "Stage 3 Drought" and r.curtailment_pct == {"district_goal": 30}
+                and r.confidence == 0.7 and r.declared_on is None,
+                f"{r.current_stage} {r.curtailment_pct} conf {r.confidence}"))
+    out.append(("feeds: hgcd claims no moratorium, and no absence of one, where the page says nothing of permits",
+                r.new_permit_moratorium is None, str(r.new_permit_moratorium)))
+    r = lf.parse_hgcd(hg.replace("STAGE 3 Goal: 30%", "STAGE 4 Goal: 40%"), "fixture://hgcd")
+    out.append(("feeds: hgcd keeps no goal whose heading names another stage",
+                r.ok and r.current_stage == "Stage 3 Drought" and r.curtailment_pct is None
+                and "Stage 4 at 40%" in r.note, r.note[:90]))
+    r = lf.parse_hgcd(hg + " Exempt Well Owners are not restricted in terms of percentage reduction but are "
+                      "encouraged", "fixture://hgcd")
+    out.append(("feeds: hgcd says where the page holds exempt wells to no percentage",
+                r.curtailment_pct == {"district_goal": 30} and "exempt wells held to no percentage" in r.evidence,
+                r.evidence[-90:]))
+    r = lf.parse_hgcd(hg + " Kerr County is Currently in Stage 4 Drought Conditions", "fixture://hgcd")
+    out.append(("feeds: hgcd reads no stage where the page's sentences name two", not r.ok, r.note))
+    rx = ("Skip to content Real-Edwards Conservation & Reclamation District Current Drought Stage: Stage 4 Home "
+          "Directors and Staff District Overview Well Applications / Registration")
+    r = lf.parse_recrd(rx, "fixture://recrd")
+    out.append(("feeds: recrd reads the stage in the site's header, and no cut or moratorium it does not state",
+                r.ok and r.current_stage == "Drought Stage 4" and r.confidence == 0.7
+                and r.curtailment_pct is None and r.new_permit_moratorium is None,
+                f"{r.current_stage} conf {r.confidence}"))
+    r = lf.parse_recrd(rx + " Current Drought Stage: Stage 3", "fixture://recrd")
+    out.append(("feeds: recrd reads none where its headers name two stages", not r.ok, r.note))
+    r = lf.parse_recrd("Real-Edwards Conservation & Reclamation District Home", "fixture://recrd")
+    out.append(("feeds: recrd with no header on the page reads nothing", not r.ok and r.current_stage is None, r.note))
+
     # age: one threshold, set where the PAGE's currency is in doubt — not where
     # the declaration merely stops being recent. A stage held for a year is
     # ordinary; three years without a revisit is not.

@@ -105,7 +105,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Goliad County (48175) | 2 | 2 | 0 | 0 |
 | Calhoun County (48057) | 2 | 2 | 0 | 0 |
 | Rockwall County (48397) | 2 | 2 | 0 | 0 |
-| Edwards County (48137) | 2 | 2 | 0 | 0 |
+| Edwards County (48137) | 3 | 3 | 0 | 0 |
 | Schleicher County (48413) | 2 | 2 | 0 | 0 |
 | Gray County (48179) | 2 | 2 | 0 | 0 |
 | La Salle County (48283) | 2 | 2 | 0 | 0 |
@@ -262,7 +262,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 644.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 645.
 
 ## State rules
 
@@ -1331,10 +1331,11 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 644.
 
 ## Edwards County (48137)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Real-Edwards Conservation and Reclamation District | VERIFIED | MATERIAL | primary_agency | [https://recrd.org/wp-content/uploads/2023/11/2023-District-R…](https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf) | 2026-11-14 |
 | `lot_size_rules[0].min_lot_acres` | 100.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20R…](https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20Rules%20and%20Reg%2003%2014%202023.pdf) | 2026-09-02 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20R…](https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20Rules%20and%20Reg%2003%2014%202023.pdf) | 2026-09-02 |
 

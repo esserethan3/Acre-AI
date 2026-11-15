@@ -26,7 +26,8 @@ back quietly. Run: python3 platform/etl/test_dsl2.py  (no network, no county fil
                fills a gap
 """
 from __future__ import annotations
-import os, sys
+import copy, os, sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for _p in (ROOT, os.path.join(ROOT, "platform", "etl"), os.path.join(ROOT, "platform", "bulk")):
@@ -43,9 +44,9 @@ def check(cond, msg):
 
 import landscore as LS                                              # noqa: E402
 import landlocation as LL                                           # noqa: E402
-from landspec import Parcel, Ownership                              # noqa: E402
+from landspec import Parcel, Ownership, load, recompute_readiness  # noqa: E402
 from landlocation import LocationInputs                             # noqa: E402
-from landfeeds import load_live                                     # noqa: E402
+from landfeeds import apply_overlay, load_live                      # noqa: E402
 import score_to_db as s2d                                           # noqa: E402
 from load_cad_local import record_to_row, COLUMNS, water_strategy_for   # noqa: E402
 
@@ -132,9 +133,33 @@ check(any("homestead" in e["item"] and e["status"] == "unknown" for e in ra_abs[
       "the homestead exemption is listed as unknown — the address match is not presented as one")
 
 print("drought")
-dr = [e for e in run(burnet())["subscores"]["water"].evidence if "drought" in e["item"]]
+# SPEC carries the live overlay, whose readings count for 14 days after a poll: what it holds for Burnet's district
+# depends on the day the feeds were last polled. So the unpolled stage is made from the file alone, as county_for
+# makes a county, and a fresh reading is applied to a copy of it.
+RAW = load(os.path.join(ROOT, "county_rules.yaml"))
+
+
+def county_of(spec: dict, name: str) -> dict:
+    entry = next(c for c in spec["counties"] if c["name"] == name)
+    return entry if recompute_readiness(entry)[0] else s2d.degrade_county(entry)
+
+
+def drought(spec: dict) -> list:
+    sub = LS.score(spec, county_of(spec, "Burnet"), burnet(), "develop_and_sell_lots")["subscores"]["water"]
+    return [e for e in sub.evidence if "drought" in e["item"]]
+
+
+dr = drought(RAW)
 check(dr and all(e["status"] == "unknown" and "missing-data prior" in e["treatment"] for e in dr),
       "an unpolled drought stage is evidence 'unknown' with the −10 missing-data prior named, not 'no deduction'")
+FED = copy.deepcopy(RAW)
+fed_n = apply_overlay(FED, {"readings": {"ctgcd_drought_v1": {
+    "parser_id": "ctgcd_drought_v1", "ok": True, "source_url": "fixture://ctgcd", "as_of": date.today().isoformat(),
+    "current_stage": "Stage 2 (Moderate)", "new_permit_moratorium": False, "curtailment_pct": None,
+    "confidence": 0.7, "evidence": "a fixture reading"}}})
+check(fed_n == 1 and not drought(FED) and drought(RAW) == dr,
+      "a fresh reading of the district's stage is scored as read, with no missing-data prior, and the file is "
+      "untouched")
 
 print("location")
 names = set(LL.JOB_CENTERS)

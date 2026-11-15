@@ -333,6 +333,9 @@ class Parcel:
     area_supply_well_count: int | None = None      # nearby wells drilled FOR WATER
     area_well_median_depth_ft: float | None = None  # how deep you must drill here
     gcd: str | None = None
+    # Every district boundary at the parcel, from TCEQ's layer: parcel.gcd keeps one, the Chapter 36 district
+    # where an authority such as the EAA overlaps it. None = unknown; [] = outside every district.
+    gcds: list[str] | None = None
     # Inside the LCRA Water Quality Zone, development above 10,000 sq ft of
     # impervious cover or 1 acre disturbed needs an LCRA permit, and Llano
     # County defers OSSF lot sizing to LCRA entirely. None = unknown; the
@@ -552,11 +555,13 @@ def _same_district(spec_name: str, parcel_gcd: str) -> bool:
     The spec writes "Hays Trinity Groundwater Conservation District"; the TWDB
     overlay publishes "HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT"; a hand-
     keyed value may be just "HTGCD". Compare on normalized text and accept an
-    initialism of the full name, so all three agree. "NONE" (the overlay's
-    explicit outside-every-district answer) matches nothing, by design.
+    initialism of the full name, so all three agree. "&" reads as "and": the
+    overlay writes "NECHES & TRINITY VALLEYS", Henderson's record "Neches and
+    Trinity Valleys". "NONE" (the overlay's explicit outside-every-district
+    answer) matches nothing, by design.
     """
     def norm(x: str) -> str:
-        return " ".join("".join(c for c in x.upper() if c.isalnum() or c.isspace()).split())
+        return " ".join("".join(c for c in x.upper().replace("&", " AND ") if c.isalnum() or c.isspace()).split())
     a, b = norm(spec_name), norm(parcel_gcd)
     if not a or not b or b == "NONE":
         return bool(a) and a == b   # only literal "NONE" == "NONE" survives
@@ -564,6 +569,17 @@ def _same_district(spec_name: str, parcel_gcd: str) -> bool:
         return True
     initials = "".join(w[0] for w in a.split())
     return b.replace(" ", "") == initials
+
+
+def _reaches(dname: str, parcel: Parcel) -> bool:
+    """Does a district the county record names reach this parcel? By every district at the parcel (parcel.gcds)
+    where that is known; else by the one parcel.gcd names, which misses an authority overlapping it; else yes,
+    county-wide, because unknown fails closed."""
+    if not dname:
+        return True
+    if parcel.gcds is not None:
+        return any(_same_district(dname, x) for x in parcel.gcds)
+    return parcel.gcd is None or _same_district(dname, parcel.gcd)
 
 
 def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
@@ -606,8 +622,7 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
         # coverage notes — and this is now evaluated for every district, not
         # only the ones already known to declare a moratorium.
         dname = gcd.get("district_name") or ""
-        reaches = not (parcel.gcd is not None and dname
-                       and not _same_district(dname, parcel.gcd))
+        reaches = _reaches(dname, parcel)
         # A reading past its TTL is not a reading. Answering "not issuing
         # permits" from a page last seen 36 days ago states as fact something
         # nobody has checked in over a month; answering "issuing permits" from

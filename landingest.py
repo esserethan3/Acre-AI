@@ -1062,11 +1062,12 @@ class OverlayConnector(Connector):
     GROUNDWATER CONSERVATION DISTRICT"). Where districts overlap (EAA over
     Comal Trinity), the Chapter-36 district is preferred over the special-act
     authority for the single-string field, and the full list rides in the
-    source note — the moratorium gate matches on substring, so nothing is lost.
+    source note and as parcel.gcds, which the moratorium gate and the water score read: parcel.gcd
+    alone never reached the EAA where it overlaps a Chapter-36 district.
     """
     name = "overlays"
     source = "TWDB / TCEQ / LCRA published boundary layers (local)"
-    fills = ("parcel.gcd", "parcel.over_edwards_recharge",
+    fills = ("parcel.gcd", "parcel.gcds", "parcel.over_edwards_recharge",
              "parcel.over_trinity_or_edwards", "parcel.within_lcra_water_quality_zone")
     license = PUBLIC_DOMAIN
 
@@ -1106,9 +1107,11 @@ class OverlayConnector(Connector):
                 primary = (ch36 or dist)[0]
                 extra = "" if len(dist) == 1 else f" (also: {', '.join(d for d in dist if d != primary)})"
                 out["parcel.gcd"] = FieldValue(primary, src("gcd") + extra, today, 0.85)
+                out["parcel.gcds"] = FieldValue(dist, src("gcd"), today, 0.85)
             else:
                 # a real answer, not a gap: the point is outside every district
                 out["parcel.gcd"] = FieldValue("NONE", src("gcd"), today, 0.85)
+                out["parcel.gcds"] = FieldValue([], src("gcd"), today, 0.85)
 
         if "edwards_zones" in names:
             zones = [str(h.get("TYPE") or "") for h in ov.hits(ref.lat, ref.lon, "edwards_zones")]

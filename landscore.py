@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 
 from landlocation import score_location_full
 from landspec import (Parcel, Ownership, load, run_gates, yield_bound, walk_provenance,
-                      is_stale, attenuate, age_days, DEFAULT_TTL)
+                      is_stale, attenuate, age_days, DEFAULT_TTL, _same_district)
 
 
 # ------------------------------------------------------------- strategies ----
@@ -400,10 +400,20 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     s, drivers, pens, conf = 60.0, [], [], 1.0
     evid: list = []
     gcds = county.get("groundwater_districts", []) or []
+    # Where the parcel's own districts are known (parcel.gcds, every district boundary at it), only the record's
+    # districts that reach it count, as in the moratorium gate, and a district at the parcel that the record does
+    # not name is scored as one not read. Unknown, every district the record names counts, county-wide.
+    here = parcel.gcds
+    unnamed: list[str] = []
+    if here is not None:
+        named = [g for g in gcds if g.get("district_type") not in (None, "none")]
+        unnamed = [x for x in here if not any(_same_district(g.get("district_name") or "", x) for g in named)]
+        gcds = ([g for g in named if any(_same_district(g.get("district_name") or "", x) for x in here)]
+                + [{"district_name": x, "district_type": "at_the_parcel"} for x in unnamed])
     # A record that names no district is not a reading that none covers the county: Williamson's says so in its
     # own words. Where TCEQ's district layer puts districts in a county whose record names none, they are scored as
     # districts not read, not as the absence of one.
-    layer = None if gcds else _layer_districts(str(county.get("name") or ""))
+    layer = None if (gcds or here is not None) else _layer_districts(str(county.get("name") or ""))
     if layer:
         gcds = [{"district_name": n, "district_type": "on_tceq_layer"} for n in layer]
     has_district = any(g.get("district_type") not in (None, "none") for g in gcds)
@@ -439,6 +449,9 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
                        f"covers {parcel.water_ccn_share:.0%} of the polygon — under half, so the tract is scored on wells"))
         pens.append(f"{parcel.water_ccn_name} CCN covers only {parcel.water_ccn_share:.0%} of the parcel — scored as well water")
 
+    if unnamed:
+        pens.append(f"{', '.join(unnamed)}: at the parcel on TCEQ's district layer, not named in the county record — "
+                    "rules and drought stage not read")
     if layer:
         pens.append(f"{', '.join(layer)}: on TCEQ's district layer, not named in the county record — "
                     "rules and drought stage not read")
@@ -462,7 +475,8 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=True)
         evid += _well_evidence(parcel)
         evid.append(ev("groundwater district", None, "measured",
-                       "county spec" if layer is None else "TCEQ's district layer (gcd_counties.json): none",
+                       "TCEQ's district layer at the parcel: none" if here is not None
+                       else "county spec" if layer is None else "TCEQ's district layer (gcd_counties.json): none",
                        "none — scored at 45, not rewarded"))
         return SubScore("water", clamp(s), drivers, pens, conf, evid)
 

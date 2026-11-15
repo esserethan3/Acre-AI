@@ -6862,7 +6862,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   volumes by well, which state no unit and, read as gallons, come in 2025 to 93 percent of the District's own 2025
   chart; Brewster County GCD's two production sheets, which name different permits in most years, so none of its
   figures is read until which sheet the office's totals rest on is settled; and Rolling Plains GCD's meters, which
-  came as an Access database.
+  came as an Access database whose readings give a meter's multiplier and not its unit ("Rolling Plains GCD's meter
+  database", below).
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -11160,3 +11161,24 @@ is not a live reading.
   that moratorium, and the EAA's stage under Medina. The two moratorium facts starve the gates that read them; the
   water score read the stages, the moratorium and the curtailment as current, the inconsistency that
   `docs/spec-freshness.md` named and, later that day, settled ("A reading past its TTL in the water score").
+
+## Rolling Plains GCD's meter database (2026-11-15)
+
+Rolling Plains GCD answered the register letter of 2026-11-04 the same day (`registers` n=68) with its meter database,
+`RPGCD Meters.zip` (its sha256 in `reply_attachments.csv`), as its groundwater production data and its only responsive
+record. It was read on 2026-11-15 for whether its readings can be summed by year, as Hemphill County UWCD's are. They
+cannot yet.
+
+- **What it holds.** An Access database of two tables. `Locations` has 34 rows (a meter's serial number, its owner and
+  operator, a position and a place name); only its row count was read. `Readings` has 97 rows (a date, `Units`, `Crop`,
+  `Reading` and the meter's serial number): 32 meters read between 2004-06-14 and 2026-11-03, 51 of the readings in
+  2025 and 2026.
+- **No unit.** `Units` gives a multiplier for 95 readings (X100 for 63, X1000 for 18, X1 for 14) and "Gallons" for 2.
+  A multiplier is not a unit: the database does not say what the register of a meter marked X100 counts, and no unit
+  is inferred here.
+- **Not said whether a reading is a register or a use.** Of the 17 meters read more than once, 5 read the same or
+  higher each time, 12 read lower at some step, and 7 change their `Units` label from one reading to another. Whether
+  a reading is the meter's running register, a volume only as the difference of two, or the use of a period, the
+  database does not say.
+- **So nothing is summed.** No figure from it is on the groundwater line, and no store is built from it. Whether to ask
+  the District what its meters count is Ethan's to decide. The file stays in `replies/registers_68/`.

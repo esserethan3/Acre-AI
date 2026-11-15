@@ -176,7 +176,9 @@ def fetch_text(url: str, net: Net | None = None) -> tuple[str | None, str, str |
     except (URLError, TimeoutError, OSError, ValueError) as e:
         return None, f"fetch failed: {e}", None
     if barred:
-        return None, f"not fetched: it redirects to {barred}, which the site's robots.txt disallows", None
+        said = rb.rule(barred)
+        refused = f"robots.txt HTTP {said['status']}" if said["says"] == "refused" else None
+        return None, f"not fetched: it redirects to {barred}, where {rb.why_not(barred)}", refused
     if code in REFUSALS:
         return None, f"refused (HTTP {code})", f"HTTP {code}"
     body = _decoded(raw)

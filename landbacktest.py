@@ -1609,6 +1609,15 @@ def feed_network_checks() -> list[tuple[str, bool, str]]:
     out.append(("feeds: a redirect the site's robots.txt disallows is not followed",
                 barred is None and held.barred == "https://a.example/private/p"
                 and went is not None and went.full_url == "https://a.example/open", str(held.barred)))
+
+    class _Moved(_Table):
+        def get(self, url: str) -> tuple[int, bytes, str | None]:
+            self.asked.append(url)
+            return 302, b"", "https://c.example/p"
+    _, moved, moved_refused = lf.fetch_text("https://a.example/x", _Moved({"https://c.example": (0, "")}, {}))
+    out.append(("feeds: a redirect not followed is put down to the target's own robots.txt",
+                "where the site's robots.txt could not be reached" in moved and "disallows" not in moved
+                and moved_refused is None, moved[:90]))
     return out
 
 

@@ -335,6 +335,17 @@ Patricio County GCD's of 11-04 gives the acre-feet used each year from 2019 to
 2025, 3,186 in 2025, and only its Total is kept: the District's register gives
 no permit's use, so a use's own figure could be one permit's.
 
+**Plum Creek CD's yearly reports (2026-11-15).** The District's answer of
+11-10 carried its water-use reports for 2011 to 2024 and its draft for 2025,
+each with a page for every permit holder. A person reads each report's own
+district-total sentences alone into `district_reply_production.yaml`, and no
+holder's figure: 1,903 acre-feet used in 2025 by the draft, against 17,467
+acre-feet permitted, and from 1,504 (2020) to 2,375 (2011) acre-feet a year
+over 2011 to 2025. The reports' splits by aquifer and by use are not kept,
+since the District's register counts a single Carrizo permit and a single
+industrial one. Beside that, the District estimates its exempt wells used 403
+acre-feet in 2025, about 2.6 of it to drill oil and gas wells.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

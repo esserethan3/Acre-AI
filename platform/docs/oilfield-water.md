@@ -10766,3 +10766,29 @@ beside the values they give, and `replyproduction.py` says them on the groundwat
 - **Checked.** The suite holds that both sheets are the attachments logged under their sha256, that each Colorado
   class holds three permits or more and each total is the sum of its parts, that the two entries keep no other figure,
   the two clauses, and their places on each District's groundwater line.
+
+## Plum Creek CD's yearly water-use reports on the groundwater line (2026-11-15)
+
+Plum Creek CD's answer of 2026-11-10 to the register letter (registers n=65) carried its yearly water-use reports, a
+PDF a year from 2011 to 2024 with its own text layer, and its draft report for 2025. Each report ranks the District's
+production permit holders and gives every holder a page of its own; none of that is read. A person reads each report's
+district-total sentences alone into `district_reply_production.yaml`.
+
+- **Kept, year by year.** The permitted total and the year's use ("Of the ... of total permitted groundwater, only ...
+  acre-feet of water were used during calendar year ..."), the permit holders and wells it counts, 17 to 20 holders,
+  and the District's estimates of its exempt wells' use and of the water to drill oil wells, where the report's own
+  sentence names that year. The 2016 file is a two-page table of holders and their permitted amounts, with no district
+  total, so 2016 has no figure. The 2019 report prints 2018's use to the thousandth, and the 2023 report 2022's, and
+  each is kept as printed and marked so.
+- **Not kept.** Every holder's own amount, use and ranking, each report's split of its permitted total by aquifer and
+  by use (the District's register counts one Carrizo permit and one industrial permit, so a split could be a single
+  permit's), a footnote's figure for the holders who did not report, and an estimate a report dates to an earlier year
+  than its own.
+- **On the line.** After the District's register, for a parcel in Plum Creek CD: 1,903 acre-feet used in 2025 by the
+  District's draft report, against 17,467 acre-feet permitted, and from 1,504 (2020) to 2,375 (2011) acre-feet a year
+  over 2011 to 2025, what its permit holders reported. Beside it, the District's own estimate: its exempt wells used
+  403 acre-feet in 2025, about 2.6 of it to drill oil and gas wells, from the oil wells drilled in Caldwell County and
+  the water each takes.
+- **Checked.** The suite holds that both files are the attachments logged under their sha256, the years and the draft,
+  that every figure kept is a district total over three permits or more and no other number is kept, the two years
+  printed as the year before's, the clause, and its place after the register.

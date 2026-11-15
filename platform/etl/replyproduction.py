@@ -7,7 +7,8 @@ the groundwater line.
 The rules say how much a tract MAY produce, the register (permitregisters.py) how much the district has permitted, its
 published report (districtproduction.py) what it states was pumped, and this what its office sent when asked: the
 latest year's total and its aquifers or permit classes, what its permits total where the same sheet says, and the run
-of years the report covers.
+of years the report covers; and, where a district's yearly report estimates its exempt wells' use and the share of it
+that drilled oil and gas wells, those estimates, said apart from what its permit holders reported.
 
 ONLY WHAT THE REPORT PRINTS. Each figure is the report's own, as printed. A total the report prints is said as printed
 and never replaced by a sum of its parts, which may differ from it by a rounding, and nothing is summed into a whole
@@ -96,7 +97,15 @@ _REPORTS = {
     "total_used_af": ("its own sheet of the acre-feet used in the District each year", "acre-feet used in {y}",
                       " — the sheet's own total of its {uses} use, district-wide, not this parcel's water and not water "
                       "available to a buyer"),
+    "total_used_reported_af": ("its own yearly water-use reports", "acre-feet used in {y}",
+                               " — what the District's permit holders reported, district-wide, not this parcel's water and "
+                               "not water available to a buyer"),
 }
+
+
+def _small(v) -> str:
+    """'2.6' for a figure under ten, which a whole number would round away; '403' otherwise."""
+    return f"{v:,.1f}" if v < 10 else _af(v)
 
 
 def _aquifers(used: dict) -> str:
@@ -152,6 +161,10 @@ def clause(gcd) -> str:
     last = max(totals)
     out = (f"the District's office sent, in answer to a records request on {d.get('received')}, {sent}: "
            f"{_af(totals[last])} {said.format(y=last)}")
+    if ys[last].get("draft"):
+        out += " by the District's draft report"
+    if isinstance(ys[last].get("permitted_af"), (int, float)):
+        out += f", against {_af(ys[last]['permitted_af'])} acre-feet permitted"
     used = ys[last].get("used_af") or {}
     if used:
         out += f", by aquifer {_aquifers(used)}, as the report prints them"
@@ -170,4 +183,10 @@ def clause(gcd) -> str:
     uses = _words([u.lower() for u in d.get("uses_as_printed") or []])
     if "{uses}" in end and not uses:
         return ""                       # a sheet's total is said with the uses it adds, or not at all
-    return out + end.replace("{uses}", uses)
+    out += end.replace("{uses}", uses)
+    ex = ys[last].get("exempt_af")
+    if isinstance(ex, (int, float)):    # the District's own estimate for wells it does not permit, said apart from the rest
+        og = ys[last].get("oil_gas_af")
+        out += (f"; beside it the District estimates its exempt wells used {_af(ex)} acre-feet in {last}"
+                + (f", about {_small(og)} of it to drill oil and gas wells" if isinstance(og, (int, float)) else ""))
+    return out

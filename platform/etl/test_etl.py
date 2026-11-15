@@ -43379,6 +43379,56 @@ check(_cc386 in _gc386 and bool(_rs386) and _cs386 in _gs386 and _gs386.index(_r
       "  each sits on its District's groundwater line, San Patricio's after the District's register")
 del _st386, _co386, _sp386, _at386, _cn386, _cy386, _cp386, _cpaths386, _reg386, _cc386, _cs386, _gc386, _gs386, _rs386
 release_stores()
+# ---------------------------------------------------------------- the groundwater line reads Plum Creek CD's yearly reports (2026-11-15)
+print("\nthe groundwater line: Plum Creek CD's yearly water-use reports, their district totals alone")
+import csv as _csv387                                                      # noqa: E402
+import importlib as _il387                                                 # noqa: E402
+
+_rp387 = _il387.import_module("replyproduction")
+_sl387 = _il387.import_module("sitelines")
+_rp387.reload()
+_pc387 = _rp387._load()["districts"]["Plum Creek Conservation District"]
+_ys387 = _pc387["years"]
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh387:
+    _at387 = [a for a in _csv387.DictReader(_fh387) if (a["log"], a["n"]) == ("registers", "65")]
+check(_pc387["received"] == "2026-11-10" and _pc387["request"].startswith("registers n=65,")
+      and all(sum(1 for a in _at387 if a["sha256"] == _pc387[r] and a["attachment"] == os.path.basename(_pc387[f])
+                  and a["received"] == "2026-11-10") == 1 for r, f in (("record", "file"), ("record_draft", "file_draft"))),
+      "Plum Creek CD's reports (registers n=65, 2026-11-10): the zip of its yearly reports and its 2025 draft are the "
+      "attachments logged under their sha256")
+check(sorted(_ys387) == [y for y in range(2011, 2026) if y != 2016]
+      and [y for y, v in _ys387.items() if v.get("draft")] == [2025]
+      and all(v["holders"] >= 17 for v in _ys387.values() if "holders" in v)
+      and _pc387["permits_in_register"]["total"] == 44 >= _rp387._load()["meta"]["min_permits_for_a_sum"],
+      "  2011 to 2025 but 2016, whose file is a table of holders with no district total; 2025 from the draft; every "
+      "year's use over 17 permit holders or more, and 44 permits in the register")
+_leaf387 = {(k, type(v).__name__) for v in _ys387.values() for k, v in v.items()}
+check({k for k, _t in _leaf387} <= {"total_used_reported_af", "permitted_af", "holders", "wells", "exempt_af", "oil_gas_af",
+                                     "use_as_printed_for", "draft"}
+      and all(isinstance(v, (int, float, bool)) for y in _ys387.values() for v in y.values())
+      and {k for k, v in _pc387.items() if isinstance(v, (int, float))} == set()
+      and set(_pc387["permits_in_register"]) == {"note", "total"},
+      "  the entry keeps each year's district totals, its holders and wells, and the District's estimates, and no "
+      "holder's figure: no other number is kept")
+check({y: v["use_as_printed_for"] for y, v in _ys387.items() if "use_as_printed_for" in v} == {2019: 2018, 2023: 2022}
+      and _ys387[2019]["total_used_reported_af"] == _ys387[2018]["total_used_reported_af"]
+      and _ys387[2023]["total_used_reported_af"] == _ys387[2022]["total_used_reported_af"],
+      "  the 2019 and 2023 reports print the year before's use to the thousandth, kept as printed and marked so")
+_c387 = _rp387.clause("Plum Creek CD")
+check(_c387 == ("the District's office sent, in answer to a records request on 2026-11-10, its own yearly water-use reports: "
+                "1,903 acre-feet used in 2025 by the District's draft report, against 17,467 acre-feet permitted; over "
+                "2011–2025 the total ran from 1,504 (2020) to 2,375 (2011) acre-feet a year — what the District's permit "
+                "holders reported, district-wide, not this parcel's water and not water available to a buyer; beside it "
+                "the District estimates its exempt wells used 403 acre-feet in 2025, about 2.6 of it to drill oil and gas "
+                "wells"),
+      "  on the line: 2025's use by the draft against what is permitted, the run of years, and apart, the District's "
+      "estimate for its exempt wells and the oil and gas wells drilled")
+_gl387 = _sl387.groundwater_line({"parcel.gcd": "Plum Creek CD", "parcel.county": "Caldwell", "parcel.major_aquifer": "CARRIZO"}) or ""
+_rg387 = _il387.import_module("permitregisters").clause("Plum Creek CD")
+check(bool(_rg387) and _c387 in _gl387 and _gl387.index(_rg387) < _gl387.index(_c387),
+      "  on Plum Creek CD's groundwater line the reports follow the District's register")
+del _pc387, _ys387, _at387, _leaf387, _c387, _gl387, _rg387
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

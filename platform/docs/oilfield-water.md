@@ -4675,6 +4675,16 @@ record cites by hash is on `main`.
   passed, in 26.6 minutes, against run 3473's 20.7. The checkout took 1.2 minutes against 1.1, the ETL suite,
   unchanged, 15.4 against 12.6, the presentation suite 59 seconds against 45, the portal suite 149 against 98, the
   tenancy suite 45 against 35 and the type check 113 against 61. The job ended 3.4 minutes inside its 30-minute limit.
+- *2026-11-15, #167:* a county whose record names no groundwater district is scored with the districts TCEQ's district
+  layer puts there, and #166's CI record: `bd2c65d7` and `923b56c2`. `checks.sh` passed in full on `923b56c2`, 24
+  minutes (13:22 to 13:46 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3476 (id 43720789059),
+  passed every step from 13:47 to 13:52 UTC. #167 merged with a merge commit, `337bd539`, at 13:52 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3477 (id 43721272774), from 13:52 to
+  14:14 UTC: every suite and the type check passed, in 21.9 minutes, against run 3475's 26.6. The checkout took 1.1
+  minutes against 1.2, the ETL suite, unchanged, 13.7 against 15.4, the presentation suite 47 seconds against 59, the
+  portal suite 102 against 149, the tenancy suite 38 against 45 and the type check 60 against 113. The job ended 8.1
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -2851,7 +2851,11 @@ counties:
   groundwater_districts:
     - district_name: "Guadalupe County Groundwater Conservation District"
       district_type: gcd_ch36
-      coverage: countywide
+      coverage: partial
+      coverage_note: >
+        About three-fifths of the county on TCEQ's district layer as read on 2026-11-06, 1,090.6 km2 as the
+        crosswalk (data/water/gcd_counties.json) measures it, beside the Edwards Aquifer Authority's 960.1; the
+        two overlap. The entry said countywide, from TAGD's areas page as of 2026-07-21.
       live_feed:
         url: "https://www.gcgcd.org/"
         parser_id: guadalupe_gcd_v1

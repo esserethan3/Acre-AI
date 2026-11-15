@@ -24,6 +24,69 @@ meta:
     total leaves out exempt wells, which the District does not meter.
   min_permits_for_a_sum: 3
 districts:
+  Central Texas Groundwater Conservation District:
+    received: '2026-11-10'
+    request: registers n=35, records_requests/water/registers_reply_log.csv
+    record: 4111e5556a43d9772d28cf2839215e63fbfb321126d8a217fad2009994f59679
+    file: records_requests/water/replies/registers_35/1a1c70355124283e/2025 CTGCD_Aquifer_Total_Production_UPDATED.pdf
+    record_first: 75d59b4d5ea20c7b2060e0131b8027939b94d90124d661c353fb86a8c62d212b
+    file_first: records_requests/water/replies/registers_35/1a1c70355124283e/2025 CTGCD_Aquifer_Total_Production.pdf
+    record_by_permit: 75b212592bdb558d5fd4c1e655208088ec6c041ef478daaf81b2d98eca6e3662
+    file_by_permit: records_requests/water/replies/registers_35/1a1c70355124283e/2025 CTGCD_Permit_Production_By_Aquifer_UPDATED.pdf
+    the_file: >-
+      a one-page chart the District made, "2025 Total Reported Groundwater Production by Aquifer", a bar for each of
+      seven aquifers with its acre-feet printed beside it, and no total. The office sent it twice the same day, the
+      second marked UPDATED, each as a PDF and an image. The first differs in three bars (the Ellenburger, which it
+      names Ellenburger-San Saba, the Trinity and the Hickory), and only the UPDATED chart is read
+    read: '2026-11-15'
+    read_how: >-
+      the UPDATED chart's text layer read, and the chart rendered and read by eye beside it and beside the office's
+      own image of it, the three agreeing on every bar
+    unit: acre-feet, as the chart's axis says ("Reported Production (Acre-Feet)")
+    words:
+      by_aquifer: 2025 Total Reported Groundwater Production by Aquifer
+    prints_no_total: the chart prints each aquifer's bar and no total, so none is kept or said
+    aquifers_as_printed:
+      Ellenburger: Ellenburger on the UPDATED chart, Ellenburger-San Saba on the first
+    permits_in_register:
+      note: >-
+        the chart prints no permit, so the permits under each bar are counted in the District's register of
+        2026-11-10, received with it, under the aquifer's own name there (the Ellenburger under Ellenburger-San Saba,
+        the name the first chart gives it)
+      Ellenburger: 33
+      Trinity: 17
+      Alluvium: 4
+      Granite Gravel: 12
+      Hickory: 7
+      Granite: 4
+      Marble Falls: 3
+    permits_above_zero_by_permit_chart:
+      note: >-
+        a zero adds nothing to a sum, so the floor counts the permits that produced: the District's UPDATED chart of
+        2025 production by permit and aquifer, a bar for each permit, read for its counts alone, the bars under each
+        aquifer's heading whose share of the permit's amount is above 0%
+      Ellenburger: 28
+      Trinity: 17
+      Alluvium: 4
+      Granite Gravel: 10
+      Hickory: 6
+      Granite: 4
+      Marble Falls: 2
+    held_back:
+      Marble Falls: fewer than three permits' production
+    not_kept: >-
+      the Marble Falls bar, which the chart by permit shows two of the aquifer's three permits made, so it could be two
+      permits' own; the chart by permit itself, a bar for each permit labelled by its holder, past its counts; and the
+      monthly volumes by well (production_volumes_11_10_2026.csv), which state no unit and leave many months blank
+    years:
+      2025:
+        used_af:
+          Ellenburger: 2277.3
+          Trinity: 420.5
+          Alluvium: 313.8
+          Granite Gravel: 208.5
+          Hickory: 81.5
+          Granite: 11.2
   Colorado County Groundwater Conservation District:
     received: '2026-11-02'
     request: frac24 n=15, records_requests/water/frac24_reply_log.csv

@@ -6725,12 +6725,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   list's total", below). The groundwater line reads the nine register stores since 2026-11-14 ("The groundwater line
   reads the districts' own permit registers", below), and what the offices report their wells used: Medina County
   GCD's usage report and Hemphill County UWCD's meter readings, summed by year, since 2026-11-14, Colorado County
-  GCD's and San Patricio County GCD's own summary sheets since 2026-11-15 and Plum Creek CD's yearly water-use reports
-  since 2026-11-15, each in its section below. Still without a route: Central Texas GCD's monthly volumes by well,
-  which state no unit and, read as gallons, come in 2025 to 93 percent of the District's own 2025 chart; Brewster
-  County GCD's two production sheets, which name different permits in most years, so none of its figures is read until
-  which sheet the office's totals rest on is settled; and Rolling Plains GCD's meters, which came as an Access
-  database.
+  GCD's and San Patricio County GCD's own summary sheets since 2026-11-15, Plum Creek CD's yearly water-use reports
+  since 2026-11-15 and Central Texas GCD's own 2025 chart by aquifer since 2026-11-15, each in its section below.
+  Still without a route: Central Texas GCD's monthly volumes by well, which state no unit and, read as gallons, come
+  in 2025 to 93 percent of the District's own 2025 chart; Brewster County GCD's two production sheets, which name
+  different permits in most years, so none of its figures is read until which sheet the office's totals rest on is
+  settled; and Rolling Plains GCD's meters, which came as an Access database.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -8360,10 +8360,10 @@ each with its row in `reply_attachments.csv`.
   (2026's months mostly empty), for 180 wells, the well's number dropped. The header states no unit. Each year's
   volumes above zero add to, as gallons, 314 acre-feet in 2010 (24 wells), 1,651 in 2011, 1,428 in 2012, 1,607 in
   2013, 1,710 in 2014, 1,888 in 2015, 1,244 in 2016, 1,719 in 2017, 1,991 in 2018, 2,115 in 2019, 2,664 in 2020, 2,528
-  in 2021 (100 wells), 3,474 in 2022, 3,031 in 2023, 2,905 in 2024 and 3,098 in 2025 (126 wells). The District's chart
-  of 2025's reported production by aquifer adds to 3,312.3 acre-feet, and its updated chart to 3,324.9, so the file's
-  2025 sum, as gallons, is 7% below the District's own. Two more PDFs chart each permit's permitted and reported
-  production in 2025: a permit's own figures, not read.
+  in 2021 (100 wells), 3,474 in 2022, 3,031 in 2023, 2,905 in 2024 and 3,098 in 2025 (126 wells). The bars of the
+  District's chart of 2025's reported production by aquifer, first and updated, add to more, so the file's 2025 sum,
+  as gallons, is 7% below the District's own. Two more PDFs chart each permit's permitted and reported production in
+  2025: a permit's own figures, not read.
 - **Its well registry** (`search_results_11_10_2026.csv`), which the letter did not ask for: 9,954 registered wells in
   138 columns, the owners', drillers' and pump installers' names and addresses and each well's position, parcel and
   legal description beside its use, aquifer, depth, casing, pump and status. It is kept in `replies/` and not read.
@@ -10741,7 +10741,7 @@ acre-feet and gallons. They are the first readings to reach the line.
   not every permit, and not this parcel's water. A part year is not said. A printed report, where one is held, still
   speaks for its district.
 - **Not yet.** Central Texas GCD's monthly volumes by well, 2010 to 2026, state no unit: read as gallons, its 2025
-  rows come to 93 percent of the 3,324.9 acre-feet its own 2025 chart prints, so they wait until the difference is
+  rows come to 93 percent of what the bars of its own 2025 chart add to, so they wait until the difference is
   understood. Neches and Trinity Valleys GCD's yearly workbooks are a row for each customer, Plum Creek CD's water-use
   reports are PDFs for a person to read, Colorado County GCD's and San Patricio County GCD's sheets are not read yet,
   and Rolling Plains GCD's meters came as an Access database.
@@ -10812,3 +10812,37 @@ district-total sentences alone into `district_reply_production.yaml`.
 - **Checked.** The suite holds that both files are the attachments logged under their sha256, the years and the draft,
   that every figure kept is a district total over three permits or more and no other number is kept, the two years
   printed as the year before's, the clause, and its place after the register.
+
+## Central Texas GCD's own 2025 chart on the groundwater line (2026-11-15)
+
+Central Texas GCD's answer of 2026-11-10 to the register letter (registers n=35) carried, beside its permit list and
+its monthly volumes by well, two charts it made of 2025, each sent twice that day, the second marked UPDATED: its
+reported production by aquifer, and its production by permit and aquifer. The monthly volumes state no unit and wait;
+the chart by aquifer states its own.
+
+- **What is read.** The UPDATED chart by aquifer, "2025 Total Reported Groundwater Production by Aquifer", in
+  acre-feet ("Reported Production (Acre-Feet)"): seven bars, each with its figure printed beside it, and no total. Its
+  text layer was read, and the chart rendered and read by eye beside it and beside the office's own image of it; the
+  three agree on every bar. The first chart differs in three bars, the Ellenburger (which it names Ellenburger-San
+  Saba), the Trinity and the Hickory, and is not read.
+- **One bar held back.** Each bar is a sum over the District's permits in that aquifer, and the register received the
+  same day counts three or more under every aquifer the chart names. But a zero adds nothing to a sum: the District's
+  chart by permit, read for its counts alone, shows three Marble Falls permits, one of them at 0% of its amount, so
+  the Marble Falls bar could be two permits' own production and is not said. Every bar said stands over four permits
+  or more above 0%: 28 in the Ellenburger, 17 in the Trinity, 10 in the Granite Gravel, 6 in the Hickory and 4 each in
+  the Alluvium and the Granite.
+- **No total.** The chart prints none, and none is made. This page gave the two charts' totals on 2026-11-13 and
+  2026-11-14; with six bars on the line a total would give the seventh back, so both passages now give none. The
+  commits before this one still hold them.
+- **On the line.** After the District's register, for a parcel in Central Texas GCD: 2,277.3 acre-feet from the
+  Ellenburger, 420.5 from the Trinity, 313.8 from the Alluvium, 208.5 from the Granite Gravel, 81.5 from the Hickory
+  and 11.2 from the Granite, as the chart prints them, with no total and the Marble Falls bar not said: what was
+  reported to the District, district-wide, not this parcel's water and not water available to a buyer.
+- **Not read.** The chart by permit past its counts, a bar for each permit labelled by its holder; the monthly volumes
+  by well, which state no unit and leave 423 of 2025's monthly cells blank, which may be why their sum as gallons
+  falls short of the chart; and the well registry.
+- **Checked.** The suite holds the three charts' sha256 (the UPDATED chart, the first and the chart by permit) among
+  the attachments logged for registers n=35, the six bars as printed and no total, the floor against the register's
+  own counts and the chart's counts above 0%, the Marble Falls bar held back with no figure, no other number in the
+  entry, the clause, its place after the register on the groundwater line, and that the docs give no total of the
+  chart.

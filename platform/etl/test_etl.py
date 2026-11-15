@@ -43429,6 +43429,64 @@ check(bool(_rg387) and _c387 in _gl387 and _gl387.index(_rg387) < _gl387.index(_
       "  on Plum Creek CD's groundwater line the reports follow the District's register")
 del _pc387, _ys387, _at387, _leaf387, _c387, _gl387, _rg387
 release_stores()
+# ---------------------------------------------------------------- the groundwater line reads Central Texas GCD's own chart (2026-11-15)
+print("\nthe groundwater line: Central Texas GCD's own chart of 2025's reported production by aquifer, bar by bar")
+import csv as _csv389                                                      # noqa: E402
+import importlib as _il389                                                 # noqa: E402
+
+_rp389 = _il389.import_module("replyproduction")
+_sl389 = _il389.import_module("sitelines")
+_rp389.reload()
+_ct389 = _rp389._load()["districts"]["Central Texas Groundwater Conservation District"]
+_ys389 = _ct389["years"]
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh389:
+    _at389 = [a for a in _csv389.DictReader(_fh389) if (a["log"], a["n"]) == ("registers", "35")]
+check(_ct389["received"] == "2026-11-10" and _ct389["request"].startswith("registers n=35,")
+      and all(sum(1 for a in _at389 if a["sha256"] == _ct389[r] and a["attachment"] == os.path.basename(_ct389[f])
+                  and a["received"] == "2026-11-10") == 1 for r, f in (("record", "file"), ("record_first", "file_first"), ("record_by_permit", "file_by_permit")))
+      and os.path.basename(_ct389["file"]).endswith("_UPDATED.pdf"),
+      "Central Texas GCD's chart (registers n=35, 2026-11-10): the UPDATED chart read, the first one and the chart by "
+      "permit counted are the attachments logged under their sha256")
+_bars389 = _ys389[2025]["used_af"]
+check(list(_ys389) == [2025] and list(_bars389) == ["Ellenburger", "Trinity", "Alluvium", "Granite Gravel", "Hickory", "Granite"]
+      and list(_bars389.values()) == [2277.3, 420.5, 313.8, 208.5, 81.5, 11.2]
+      and set(_ys389[2025]) == {"used_af"} and bool(_ct389["prints_no_total"])
+      and not any(k in _ys389[2025] for k in _rp389._REPORTS),
+      "  2025's six bars as the chart prints them, in its order, and no total, which the chart does not print")
+_reg389 = json.load(open(os.path.join(_REPO, "data", "water", "district_permit_registers",
+                                      "central_texas_groundwater_conservation_district.json"), encoding="utf-8"))["by_aquifer"]
+_named389 = {"Ellenburger": "Ellenburger-San Saba"}
+_in389, _up389 = _ct389["permits_in_register"], _ct389["permits_above_zero_by_permit_chart"]
+check(all(_in389[a] == _reg389[_named389.get(a, a)]["permits"] >= 3 for a in list(_bars389) + ["Marble Falls"])
+      and all(_up389[a] >= _rp389._load()["meta"]["min_permits_for_a_sum"] for a in _bars389)
+      and all(_up389[a] <= _in389[a] for a in _bars389),
+      "  every bar said stands over three permits or more in the District's register, and over three or more that "
+      "produced by its chart by permit")
+check(list(_ct389["held_back"]) == ["Marble Falls"] and _up389["Marble Falls"] < 3 and "Marble Falls" not in _bars389
+      and not any(isinstance(v, (int, float)) for v in _ct389["held_back"].values()),
+      "  the Marble Falls bar, fewer than three permits' production, is held back with no figure")
+_num389 = [(k, v) for k, v in _ct389.items() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+check(not _num389 and all(isinstance(v, int) for d in (_in389, _up389) for k, v in d.items() if k != "note")
+      and all(isinstance(v, float) for v in _bars389.values()),
+      "  the entry keeps the six bars and counts of permits, and no other number")
+_c389 = _rp389.clause("Central Texas GCD")
+check(_c389 == ("the District's office sent, in answer to a records request on 2026-11-10, its own chart of 2025's reported "
+                "production by aquifer: 2,277.3 acre-feet from the Ellenburger, 420.5 from the Trinity, 313.8 from the "
+                "Alluvium, 208.5 from the Granite Gravel, 81.5 from the Hickory and 11.2 from the Granite, as the chart "
+                "prints them, with no total, and its Marble Falls bar, fewer than three permits' production, not said — "
+                "what was reported to the District, district-wide, not this parcel's water and not water available to a "
+                "buyer"),
+      "  on the line: the six bars as printed, no total, and the Marble Falls bar named as not said")
+_gl389 = _sl389.groundwater_line({"parcel.gcd": "Central Texas GCD", "parcel.county": "Burnet", "parcel.major_aquifer": "TRINITY"}) or ""
+_rg389 = _il389.import_module("permitregisters").clause("Central Texas GCD")
+_docs389 = "".join(open(os.path.join(_REPO, "platform", "docs", f), encoding="utf-8").read()
+                   for f in ("oilfield-water.md", "groundwater-permits.md"))
+check(bool(_rg389) and _c389 in _gl389 and _gl389.index(_rg389) < _gl389.index(_c389)
+      and not any(t in _docs389 for t in ("3,324.9", "3,312.3", "3324.9", "3312.3")),
+      "  on Central Texas GCD's groundwater line the chart follows the District's register, and the docs give no total "
+      "of the chart that would give the held-back bar back")
+del _ct389, _ys389, _at389, _bars389, _reg389, _named389, _in389, _up389, _num389, _c389, _gl389, _rg389, _docs389
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

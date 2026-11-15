@@ -1428,6 +1428,45 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     r = lf.parse_eaa("Uvalde Pool 20% CURRENT REDUCTION only", "fixture://eaa")
     out.append(("feeds: eaa never reads the Uvalde pool as San Antonio",
                 not r.ok, r.note))
+    # ---- the Authority's Uvalde pool, and Trinity Glen Rose GCD (both pages as they read on 2026-11-15) ----
+    uv = ("CURRENT AQUIFER CONDITIONS San Antonio Pool 30% CURRENT REDUCTION Uvalde Pool 0% CURRENT "
+          "REDUCTION Critical Period/Drought Management San Antonio (J17WL) 643.7 10 DAY AVERAGE 645.5 TODAY "
+          "645.2 YESTERDAY Uvalde (J27WL) 855.5 10 DAY AVERAGE 855.8 TODAY 855.8 YESTERDAY ... Uvalde Pool is "
+          "in No Stage: 0% reduction San Antonio Pool is in Stage 2: 30% reduction Understanding the levels")
+    r = lf.parse_eaa_uvalde(uv, "fixture://eaa")
+    out.append(("feeds: eaa_uvalde reads the Uvalde pool's own sentence, No Stage at 0%, and claims no cut",
+                r.ok and r.current_stage == "No Stage (Uvalde Pool)" and r.curtailment_pct is None
+                and r.confidence == 0.9 and "855.5" in r.evidence, f"{r.current_stage} {r.curtailment_pct}"))
+    r = lf.parse_eaa(uv, "fixture://eaa")
+    out.append(("feeds: ...and parse_eaa reads the San Antonio pool from the same page, not the Uvalde pool",
+                r.ok and r.current_stage == "Stage 2 CPM (San Antonio Pool)"
+                and r.curtailment_pct == {"san_antonio_pool": 30}, str(r.current_stage)))
+    s3 = (uv.replace("Uvalde Pool is in No Stage: 0% reduction", "Uvalde Pool is in Stage 3: 20% reduction")
+          .replace("Uvalde Pool 0% CURRENT", "Uvalde Pool 20% CURRENT"))
+    r = lf.parse_eaa_uvalde(s3, "fixture://eaa")
+    out.append(("feeds: eaa_uvalde reads a stage on the Authority's Uvalde schedule (Stage 3 at 20%), at 0.9",
+                r.ok and r.current_stage == "Stage 3 CPM (Uvalde Pool)" and r.curtailment_pct == {"uvalde_pool": 20}
+                and r.confidence == 0.9, f"{r.current_stage} conf {r.confidence}"))
+    r = lf.parse_eaa_uvalde(s3.replace("Stage 3: 20%", "Stage 3: 25%").replace("Pool 20% CURRENT", "Pool 25% CURRENT"),
+                            "fixture://eaa")
+    out.append(("feeds: eaa_uvalde reads a cut off the Uvalde schedule provisionally, at 0.55",
+                r.ok and r.confidence == 0.55 and "provisionally" in r.note, f"conf {r.confidence}"))
+    r = lf.parse_eaa_uvalde(uv.replace("Uvalde Pool 0% CURRENT", "Uvalde Pool 5% CURRENT"), "fixture://eaa")
+    out.append(("feeds: eaa_uvalde reads nothing where the widget and the sentence disagree", not r.ok, r.note))
+    r = lf.parse_eaa_uvalde("San Antonio Pool is in Stage 2: 30% reduction", "fixture://eaa")
+    out.append(("feeds: eaa_uvalde never reads the San Antonio pool as Uvalde", not r.ok, r.note))
+    tg = ("Drought Dashboard \u200b South Texas Drought Conditions With the severity of the current drought "
+          "condition continuing into 2026, the TGR District will be providing up to date information ... t he "
+          "Trinity Glen Rose District is still in Stage 2 of its Drought Management Plan. Local Rainfall Amounts - "
+          "October Bexar County ... 2025 PRODUCTION 5 DISTRICT PRECINCTS 2 (Drought Stage 2 ) DROUGHT STAGE")
+    r = lf.parse_tgrgcd(tg, "fixture://tgrgcd")
+    out.append(("feeds: tgrgcd reads the homepage's stage sentence and its dashboard together, undated at 0.7",
+                r.ok and r.current_stage == "Drought Stage 2" and r.confidence == 0.7 and r.curtailment_pct is None
+                and r.new_permit_moratorium is None, f"{r.current_stage} conf {r.confidence}"))
+    r = lf.parse_tgrgcd(tg.replace("(Drought Stage 2 )", "(Drought Stage 3 )"), "fixture://tgrgcd")
+    out.append(("feeds: tgrgcd reads nothing where the sentence and the dashboard name two stages", not r.ok, r.note))
+    r = lf.parse_tgrgcd("Drought Dashboard (Drought Stage 2 ) DROUGHT STAGE", "fixture://tgrgcd")
+    out.append(("feeds: tgrgcd reads no stage from the dashboard tile alone", not r.ok, r.note))
 
     ht = ("Hays Trinity GCD Drought Status: EMERGENCY. The District will "
           "not accept new well permit applications during this stage. "
@@ -1483,8 +1522,8 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     # ---- Headwaters GCD (Kerr) and Real-Edwards C&RD (Real, Edwards) ---------
     # Both pages as they read on 2026-11-15. Headwaters' homepage carries
     # zero-width spaces between its headings, kept here because the page has them.
-    hg = ("Meeting Info' Webpage ​ Special Announcement Kerr County is Currently in Stage 3 Drought "
-          "Conditions STAGE 3 Goal: 30% reduction in water use ​ ​ Required Practices for Stage 3 "
+    hg = ("Meeting Info' Webpage \u200b Special Announcement Kerr County is Currently in Stage 3 Drought "
+          "Conditions STAGE 3 Goal: 30% reduction in water use \u200b \u200b Required Practices for Stage 3 "
           "Drought A.  Limit the irrigation of landscaped areas including lawns, parks,")
     r = lf.parse_hgcd(hg, "fixture://hgcd")
     out.append(("feeds: hgcd reads the homepage's current-stage sentence, and the stage's own goal as a required cut",

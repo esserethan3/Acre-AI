@@ -293,6 +293,95 @@ def parse_eaa(text: str, url: str) -> FeedReading:
     return r
 
 
+# The Authority's own schedule for the Uvalde pool (its rules' Table 1, held in data/water/eaa_program.json):
+# Stages II to V cut 5, 20, 35 and 44%, at J-27 below 850, 845, 842 and 840 ft; the pool has no Stage I.
+_EAA_UV = {5: "II", 20: "III", 35: "IV", 44: "V"}
+
+
+def parse_eaa_uvalde(text: str, url: str) -> FeedReading:
+    """The Edwards Aquifer Authority's Uvalde pool, from the same homepage as the San Antonio pool's widget.
+
+    parse_eaa reads the San Antonio pool and never the Uvalde pool, so until 2026-11-15 nothing read the
+    Uvalde pool, and Uvalde County, which lies in it whole, took no stage. The homepage states each pool's
+    position in a sentence ('Uvalde Pool is in No Stage: 0% reduction', 'San Antonio Pool is in Stage 2: 30%
+    reduction') beside the widget's 'Uvalde Pool 0% CURRENT REDUCTION'. The sentence is read, and the widget's
+    figure must agree with it, or nothing is read. A stage's cut must be the one the Authority's schedule gives
+    it, or the reading is provisional at reduced confidence. No Stage is read as such: the pool is in no
+    critical period, and no cut is claimed."""
+    today = date.today().isoformat()
+    r = FeedReading("eaa_uvalde_v1", False, url, today)
+    said = set(re.findall(r"Uvalde\s+Pool\s+is\s+in\s+(No\s+Stage|Stage\s+(?:[1-5]|I{1,3}|IV|V))\s*:\s*(\d{1,3})\s*%\s*"
+                          r"reduction", text, re.I))
+    widget = set(int(p) for p in re.findall(r"Uvalde\s+Pool\s+(\d{1,3})\s*%\s*CURRENT\s+REDUCTION", text, re.I))
+    if len(said) != 1:
+        r.note = ("no 'Uvalde Pool is in ...: N% reduction' sentence on the homepage" if not said
+                  else f"the homepage's Uvalde pool sentences disagree ({len(said)}); none is read")
+        return r
+    stage_words, pct_s = said.pop()
+    pct = int(pct_s)
+    if widget and widget != {pct}:
+        r.note = f"the sentence says {pct}% and the widget {sorted(widget)}; nothing is read"
+        return r
+    stage_words = " ".join(stage_words.split())
+    num = re.sub(r"(?i)^stage\s+", "", stage_words)
+    roman = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V"}.get(num, num.upper())
+    j27 = re.search(r"Uvalde\s*\(J27WL\)\s*(\d{3}\.\d)\s*10\s*DAY\s*AVERAGE", text, re.I)
+    r.ok = True
+    r.new_permit_moratorium = False
+    if stage_words.lower() == "no stage":
+        r.current_stage = "No Stage (Uvalde Pool)"
+        r.confidence = 0.9 if pct == 0 else 0.55
+        r.note = "Uvalde pool sentence on the homepage" + (
+            "" if pct == 0 else f"; No Stage with a {pct}% cut is not on the schedule")
+        if pct:
+            r.curtailment_pct = {"uvalde_pool": pct}
+    else:
+        arabic = {"I": "1", "II": "2", "III": "3", "IV": "4", "V": "5"}.get(roman, roman)
+        r.current_stage = f"Stage {arabic} CPM (Uvalde Pool)"
+        r.curtailment_pct = {"uvalde_pool": pct}
+        if _EAA_UV.get(pct) == roman:
+            r.confidence = 0.9
+            r.note = "Uvalde pool sentence on the homepage"
+        else:
+            r.confidence = 0.55
+            r.note = f"Stage {roman} at {pct}% is not on the Authority's Uvalde pool schedule; read provisionally"
+    r.evidence = (f"'Uvalde Pool is in {stage_words}: {pct}% reduction'"
+                  + (f", the widget's '{pct}% CURRENT REDUCTION'" if widget else "")
+                  + (f", J-27 10-day avg {j27.group(1)} ft" if j27 else ""))
+    return r
+
+
+def parse_tgrgcd(text: str, url: str) -> FeedReading:
+    """Trinity Glen Rose GCD (northern Bexar) — the stage its homepage states.
+
+    The homepage says it twice: in a sentence, 'the Trinity Glen Rose District is still in Stage 2 of its Drought
+    Management Plan', and on its dashboard, '(Drought Stage 2 ) DROUGHT STAGE'. Both are read and must name one
+    stage, or nothing is read. Neither is dated, so the reading is an undated current-stage statement at 0.7, as
+    Blanco-Pedernales' is. The page names no reduction for the stage and nothing of permits, so the reading claims
+    no cut and no moratorium either way."""
+    today = date.today().isoformat()
+    r = FeedReading("tgrgcd_drought_v1", False, url, today)
+    said = set(re.findall(r"Trinity\s+Glen\s+Rose\s+District\s+is\s+(?:still\s+|now\s+|currently\s+)?in\s+"
+                          r"Stage\s*([1-5])\s+of\s+its\s+Drought\s+Management\s+Plan", text, re.I))
+    tile = set(re.findall(r"\(\s*Drought\s+Stage\s*([1-5])\s*\)\s*DROUGHT\s+STAGE", text, re.I))
+    found = said | tile
+    if not said or len(found) != 1:
+        r.note = ("no 'District is ... in Stage N of its Drought Management Plan' sentence on the homepage" if not said
+                  else f"the homepage's sentence and dashboard name {len(found)} stages ({', '.join(sorted(found))}); "
+                  "none is read")
+        return r
+    stage = found.pop()
+    r.ok = True
+    r.current_stage = f"Drought Stage {stage}"
+    r.new_permit_moratorium = True if re.search(
+        r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I) else None
+    r.confidence = age_confidence(0.7, None)
+    r.evidence = (f"'in Stage {stage} of its Drought Management Plan'"
+                  + (f", the dashboard's '(Drought Stage {stage}) DROUGHT STAGE'" if tile else ""))
+    r.note = "the homepage's stage sentence (undated)"
+    return r
+
+
 _HTGCD_STAGES = ["EXCEPTIONAL", "EMERGENCY", "CRITICAL", "ALARM",
                  "STAGE V", "STAGE IV", "STAGE III", "STAGE II", "STAGE I"]
 
@@ -646,7 +735,8 @@ def parse_recrd(text: str, url: str) -> FeedReading:
     return r
 
 
-PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
+PARSERS = {"eaa_cpm_v1": parse_eaa, "eaa_uvalde_v1": parse_eaa_uvalde, "htgcd_drought_v1": parse_htgcd,
+           "tgrgcd_drought_v1": parse_tgrgcd,
            "hcuwcd_drought_v1": parse_hcuwcd,
            "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd,
            "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd,

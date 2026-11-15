@@ -557,11 +557,15 @@ def _same_district(spec_name: str, parcel_gcd: str) -> bool:
     keyed value may be just "HTGCD". Compare on normalized text and accept an
     initialism of the full name, so all three agree. "&" reads as "and": the
     overlay writes "NECHES & TRINITY VALLEYS", Henderson's record "Neches and
-    Trinity Valleys". "NONE" (the overlay's explicit outside-every-district
-    answer) matches nothing, by design.
+    Trinity Valleys". Any other mark between letters separates words: TCEQ's
+    layer writes "TRINITY-GLEN ROSE", the district and Bexar's record "Trinity
+    Glen Rose", and until 2026-11-15 the hyphen was dropped, joining two words
+    into one the record does not have. "NONE" (the overlay's explicit
+    outside-every-district answer) matches nothing, by design.
     """
     def norm(x: str) -> str:
-        return " ".join("".join(c for c in x.upper().replace("&", " AND ") if c.isalnum() or c.isspace()).split())
+        return " ".join("".join(c if c.isalnum() or c.isspace() else " "
+                                for c in x.upper().replace("&", " AND ")).split())
     a, b = norm(spec_name), norm(parcel_gcd)
     if not a or not b or b == "NONE":
         return bool(a) and a == b   # only literal "NONE" == "NONE" survives

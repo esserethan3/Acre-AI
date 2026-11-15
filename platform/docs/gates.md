@@ -39,7 +39,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Ellis County (48139) | 2 | 2 | 0 | 0 |
 | Grayson County (48181) | 4 | 4 | 0 | 0 |
 | Montague County (48337) | 3 | 3 | 0 | 0 |
-| Bexar County (48029) | 2 | 2 | 0 | 0 |
+| Bexar County (48029) | 4 | 4 | 0 | 0 |
 | Dallas County (48113) | 3 | 3 | 0 | 0 |
 | Victoria County (48469) | 2 | 2 | 0 | 0 |
 | Kaufman County (48257) | 3 | 3 | 0 | 0 |
@@ -95,7 +95,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Tyler County (48457) | 2 | 2 | 0 | 0 |
 | Bosque County (48035) | 2 | 2 | 0 | 0 |
 | Andrews County (48003) | 2 | 2 | 0 | 0 |
-| Caldwell County (48055) | 2 | 2 | 0 | 0 |
+| Caldwell County (48055) | 6 | 6 | 0 | 0 |
 | Comanche County (48093) | 2 | 2 | 0 | 0 |
 | Brown County (48049) | 2 | 2 | 0 | 0 |
 | Franklin County (48159) | 2 | 2 | 0 | 0 |
@@ -253,7 +253,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Throckmorton County (48447) | 4 | 1 | 3 | 3 |
 | Upshur County (48459) | 5 | 1 | 4 | 4 |
 | Upton County (48461) | 5 | 1 | 4 | 4 |
-| Uvalde County (48463) | 4 | 1 | 3 | 3 |
+| Uvalde County (48463) | 6 | 3 | 3 | 3 |
 | Val Verde County (48465) | 5 | 1 | 4 | 4 |
 | Ward County (48475) | 4 | 1 | 3 | 3 |
 | Wheeler County (48483) | 4 | 1 | 3 | 3 |
@@ -262,7 +262,7 @@ Generated 2026-11-15 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 645.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 653.
 
 ## State rules
 
@@ -704,10 +704,12 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 645.
 
 ## Bexar County (48029)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Edwards Aquifer Authority | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt…](https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf) | 2026-11-15 |
+| `groundwater_districts[1]` | Trinity Glen Rose Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
 | `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/3218/On-Site-Sewage-Facilities](https://www.bexar.org/3218/On-Site-Sewage-Facilities) | 2026-08-29 |
 | `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/3218/On-Site-Sewage-Facilities](https://www.bexar.org/3218/On-Site-Sewage-Facilities) | 2026-08-29 |
 
@@ -1241,10 +1243,14 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 645.
 
 ## Caldwell County (48055)
 
-2 cited nodes — VERIFIED 2
+6 cited nodes — VERIFIED 6
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Plum Creek Conservation District | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/docs/GCD/pccd/pccd_mg…](https://www.twdb.texas.gov/groundwater/docs/GCD/pccd/pccd_mgmt_plan2023.PDF) | 2026-11-15 |
+| `groundwater_districts[1]` | Edwards Aquifer Authority | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt…](https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf) | 2026-11-15 |
+| `groundwater_districts[2]` | Gonzales County Underground Water Conservation District | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
+| `groundwater_districts[3]` | Barton Springs/Edwards Aquifer Conservation District | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20Cou…](https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20County%20On%20Site%20Sewage%20Facilities%20Rules.pdf) | 2026-09-02 |
 | `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20Cou…](https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20County%20On%20Site%20Sewage%20Facilities%20Rules.pdf) | 2026-09-02 |
 
@@ -2979,10 +2985,12 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 645.
 
 ## Uvalde County (48463)
 
-4 cited nodes — UNVERIFIED 3, VERIFIED 1
+6 cited nodes — UNVERIFIED 3, VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Edwards Aquifer Authority | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt…](https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf) | 2026-11-15 |
+| `groundwater_districts[1]` | Uvalde County Underground Water Conservation District | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
 | `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |

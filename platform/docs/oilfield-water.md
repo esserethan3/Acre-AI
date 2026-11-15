@@ -4752,6 +4752,16 @@ record cites by hash is on `main`.
   check passed, in 19.6 minutes, against run 3487's 20.8. The checkout took 1.1 minutes against 1.3, the ETL suite,
   unchanged, 12.1 against 12.0, the presentation suite 41 seconds against 45, the portal suite 94 against 99, the
   tenancy suite 34 against 35 and the type check 54 against 76. The job ended 10.4 minutes inside its 30-minute limit.
+- *2026-11-15, #178:* Headwaters GCD's and Real-Edwards C&RD's drought stages read from their own pages, Edwards'
+  record naming its district, and #176's CI record: `e8297f14` and `b1f0cb97`. `checks.sh` passed in full on
+  `b1f0cb97`, 21 minutes (20:49 to 21:10 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3490 (id
+  43762363954), passed every step from 21:12 to 21:18 UTC. #178 merged with a merge commit, `13931105`, at 21:18 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3491 (id 43762959394), from
+  21:18 to 21:43 UTC: every suite and the type check passed, in 24.4 minutes, against run 3489's 19.6. The checkout
+  took 1.2 minutes against 1.1, the ETL suite, unchanged, 13.9 against 12.1, the presentation suite 57 seconds against
+  41, the portal suite 142 against 94, the tenancy suite 43 against 34 and the type check 100 against 54. The job
+  ended 5.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

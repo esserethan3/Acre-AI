@@ -98,6 +98,12 @@ def _f(v):
     return None if v is None else float(v)
 
 
+def _gcds(v) -> list[str] | None:
+    """The site document's districts at the parcel (overlay_bulk's parcel.gcds, the layer's own names), or None where
+    the pass has not stamped a list: [] is the pass's answer that the parcel lies outside every district."""
+    return [str(x) for x in v] if isinstance(v, list) else None
+
+
 def build_parcel(row: dict) -> Parcel:
     from load_cad_local import site_of, water_strategy_for
     site = site_of(row)
@@ -181,6 +187,11 @@ def build_parcel(row: dict) -> Parcel:
                   # Reservoir OSSF band id, where the caller stamped one from
                   # the lake_bands overlay; absent, no band-qualified rule fires.
                   lake_band=(str(row.get("lake_band")) if row.get("lake_band") else None),
+                  # Every district at the parcel, as overlay_bulk read TCEQ's layer. Where it is known the water
+                  # score and the moratorium gate read only the record's districts that reach the parcel; absent,
+                  # the record county-wide, as before. Never the site's "gcd": designations_bulk writes the layer's
+                  # SHORTNAMs there, joined " / ", which the gate's name matcher does not pair with the record's.
+                  gcds=_gcds(site.get("gcds")),
                   ownership=own, location=loc)
 
 

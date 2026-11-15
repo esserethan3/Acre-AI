@@ -2205,7 +2205,7 @@ SITE_FIELDS = (
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
     "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
     "parcel.protected_area_type", "parcel.protected_area_m",
-    "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz",
+    "parcel.gcd", "parcel.gcds", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz",
     "parcel.critical_habitat",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",

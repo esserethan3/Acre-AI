@@ -4598,6 +4598,15 @@ record cites by hash is on `main`.
   3458's 20.8. The checkout took 1.3 minutes against 1.4, the ETL suite, two blocks larger, 12.1 against 12.2, the
   presentation suite 43 seconds against 44, the portal suite 96 against 99, the tenancy suite 33 against 34 and the
   type check 65 against 64. The job ended 9.4 minutes inside its 30-minute limit.
+- *2026-11-15, #159:* the oilfield lens says the district's own water records, and #158's CI record: `8bf80ad3` and
+  `90702a8e`. `checks.sh` passed in full on `90702a8e`, 22 minutes (04:13 to 04:35 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change since the branch's last push, and ran nothing. Its
+  smoke job, tests run 3461 (id 43677489197), passed every step from 04:36 to 04:41 UTC. #159 merged with a merge
+  commit, `448a07aa`, at 04:43 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3462 (id 43678024567), from 04:43 to 05:04 UTC: every suite and the type check passed, in 20.9 minutes,
+  against run 3460's 20.6. The checkout took 1.2 minutes against 1.3, the ETL suite, one block larger, 12.3 against
+  12.1, the presentation suite 45 seconds against 43, the portal suite 99 against 96, the tenancy suite 34 against 33
+  and the type check 70 against 65. The job ended 9.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

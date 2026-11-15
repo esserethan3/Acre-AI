@@ -4614,6 +4614,16 @@ record cites by hash is on `main`.
   ran: it merged on that `checks.sh` pass, with a merge commit, `7b989b0a`, at 05:38 UTC, and the session's branch
   went on from it. The push that merged it touched only Markdown too and started no run; the workflow's nightly run,
   at 09:23 UTC, is the next full job on main.
+- *2026-11-15, #161:* a suite check keeps the oilfield doc's lens table in step with the lens, the register doc says
+  the lens carries the districts' own records, and #160's CI record: `6b5172b8` and `8d534c85`. `checks.sh` passed in
+  full on `8d534c85`, 23 minutes (06:00 to 06:23 UTC); its runner-parity stage found no builder, builder module,
+  refresh driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3463
+  (id 43685228773), passed every step from 06:23 to 06:28 UTC. #161 merged with a merge commit, `8442f910`, at 06:31
+  UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3464 (id 43685798100),
+  from 06:31 to 06:56 UTC: every suite and the type check passed, in 25.7 minutes, against run 3462's 20.9. The
+  checkout took 1.1 minutes against 1.2, the ETL suite, one block larger, 15.4 against 12.3, the presentation suite 56
+  seconds against 45, the portal suite 142 against 99, the tenancy suite 43 against 34 and the type check 95 against
+  70. The job ended 4.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

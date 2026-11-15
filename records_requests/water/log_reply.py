@@ -3,7 +3,8 @@
 own log, and each attachment's name, size and sha256 in reply_attachments.csv.
 
     python3 records_requests/water/log_reply.py --log frac24 --n 3 --received 2026-11-12 --kind estimate \\
-        --fee 45.00 --note "itemized estimate; acceptance drafted in the thread for Ethan" [FILE ...]
+        --fee 45.00 --note "itemized estimate; acceptance drafted in the thread for Ethan" [FILE ...] \\
+        [--name-not-kept FILE ...]
     python3 records_requests/water/log_reply.py --self-test
 
 THE RECORDS stay in Gmail, and in the git-ignored folder records_requests/water/replies/ while they are worked on (save
@@ -19,7 +20,9 @@ reply_received, which is the first ANSWER's date: a request that has only been a
 the follow-up (REPLIES.md).
 
 NO PERSON'S NAME OR PERSONAL ADDRESS is stored: a note names the office ("the District's office"), not who signed, and a
-note or an attachment name holding an e-mail address is refused, to be renamed or reworded first.
+note or an attachment name holding an e-mail address is refused, to be renamed or reworded first. An attachment whose
+file name names a person (an invoice made out to the requester, say) is given with --name-not-kept FILE instead: it is
+logged by its size and sha256 alone, and its row says NAME_NOT_KEPT where the name would be.
 """
 from __future__ import annotations
 
@@ -41,6 +44,7 @@ KINDS = ("records", "partial", "estimate", "clarification", "no_records", "ag_ru
 ATTACH = "reply_attachments.csv"
 ATTACH_COLS = ["log", "n", "office", "received", "kind", "attachment", "bytes", "sha256", "saved_under"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+NAME_NOT_KEPT = "(not kept: the file name names a person)"
 
 
 def sha256(path: str) -> str:
@@ -74,14 +78,18 @@ def _write(path: str, cols: list[str], rows: list[dict]) -> None:
 
 
 def log_reply(base: str, log: str, n: int, received: str, kind: str, fee: str | None, note: str | None,
-              files: list[str]) -> dict:
-    """Record the reply in its log and its attachments in reply_attachments.csv; return the log's row as written."""
+              files: list[str], names_not_kept: list[str] | tuple[str, ...] = ()) -> dict:
+    """Record the reply in its log and its attachments in reply_attachments.csv; return the log's row as written. A file
+    in names_not_kept, which must be among files, is recorded without its name."""
     if log not in LOGS:
         raise SystemExit(f"--log must be one of {', '.join(LOGS)}")
     if kind not in KINDS:
         raise SystemExit(f"--kind must be one of {', '.join(KINDS)}")
     dt.date.fromisoformat(received)
-    for text in [note or ""] + [os.path.basename(f) for f in files]:
+    hide = {os.path.realpath(f) for f in names_not_kept}
+    if not hide <= {os.path.realpath(f) for f in files}:
+        raise SystemExit("a file whose name is not kept must be one of the files logged")
+    for text in [note or ""] + [os.path.basename(f) for f in files if os.path.realpath(f) not in hide]:
         if EMAIL.search(text):
             raise SystemExit(f"an e-mail address in {text!r}: no person's address is stored; reword or rename it first")
     replies = os.path.realpath(os.path.join(base, "replies"))
@@ -110,7 +118,8 @@ def log_reply(base: str, log: str, n: int, received: str, kind: str, fee: str | 
     office = row.get("district") or row.get("recipient") or ""
     for f in files:
         arows.append({"log": log, "n": str(n), "office": office, "received": received, "kind": kind,
-                      "attachment": os.path.basename(f), "bytes": str(os.path.getsize(f)), "sha256": sha256(f),
+                      "attachment": NAME_NOT_KEPT if os.path.realpath(f) in hide else os.path.basename(f),
+                      "bytes": str(os.path.getsize(f)), "sha256": sha256(f),
                       "saved_under": os.path.relpath(os.path.dirname(os.path.realpath(f)), base)})
     _write(apath, acols, arows)
     return row
@@ -142,14 +151,25 @@ def self_test() -> int:
         ok = ok and ack["reply_received"] == "" and ack["reply_kind"] == "acknowledged" and "acknowledged 2026-11-02" in ack["notes"]
         ack2 = log_reply(t, "frac24", m, "2026-11-10", "records", None, "the records", [])
         ok = ok and ack2["reply_received"] == "2026-11-10" and ack2["reply_kind"] == "acknowledged; records"
+        # a file whose name names a person is logged by its size and sha256 alone: its name is nowhere in the record
+        inv = os.path.join(t, "replies", f"frac24_{n}", "Invoice for Q Zyxwv.pdf")
+        with open(inv, "wb") as fh:
+            fh.write(b"%PDF-1.4 invoice")
+        log_reply(t, "frac24", n, "2026-11-22", "estimate", "15.00", "an invoice", [inv], names_not_kept=[inv])
+        a2 = _rows(os.path.join(t, ATTACH))[1][-1]
+        rec = open(os.path.join(t, ATTACH), encoding="utf-8").read() + open(os.path.join(t, LOGS["frac24"]), encoding="utf-8").read()
+        ok = ok and a2["attachment"] == NAME_NOT_KEPT and a2["sha256"] == hashlib.sha256(b"%PDF-1.4 invoice").hexdigest() \
+            and "Zyxwv" not in rec
         # the log keeps its own line ending and changes in that one row only (frac24's is CRLF)
         before = open(os.path.join(HERE, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
         after = open(os.path.join(t, LOGS["frac24"]), "rb").read().splitlines(keepends=True)
         ok = ok and len(before) == len(after) and sum(x != y for x, y in zip(before, after)) == 2 and all(
             x.endswith(b"\r\n") == before[0].endswith(b"\r\n") for x in after)
-        for bad in (dict(kind="maybe"), dict(note="from someone@example.org"), dict(files=[os.path.join(t, "elsewhere.pdf")])):
+        for bad in (dict(kind="maybe"), dict(note="from someone@example.org"), dict(files=[os.path.join(t, "elsewhere.pdf")]),
+                    dict(files=[f], hide=[inv])):
             try:
-                log_reply(t, "frac24", n, "2026-11-21", bad.get("kind", "records"), None, bad.get("note"), bad.get("files", []))
+                log_reply(t, "frac24", n, "2026-11-21", bad.get("kind", "records"), None, bad.get("note"), bad.get("files", []),
+                          names_not_kept=bad.get("hide", ()))
                 ok = False
             except SystemExit:
                 pass
@@ -168,15 +188,18 @@ def main(argv=None) -> int:
     ap.add_argument("--fee")
     ap.add_argument("--note")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--name-not-kept", action="append", default=[], metavar="FILE",
+                    help="an attachment whose file name names a person: logged by its size and sha256, without its name")
     ap.add_argument("files", nargs="*")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
     if not (a.log and a.n and a.received and a.kind):
         ap.error("--log, --n, --received and --kind are needed")
-    row = log_reply(HERE, a.log, a.n, a.received, a.kind, a.fee, a.note, a.files)
+    files = a.files + a.name_not_kept
+    row = log_reply(HERE, a.log, a.n, a.received, a.kind, a.fee, a.note, files, names_not_kept=a.name_not_kept)
     print(f"{LOGS[a.log]} n={a.n}: received {row['reply_received']}, kind {row['reply_kind']}, fee {row.get('fee_quoted') or '-'}; "
-          f"{len(a.files)} attachment(s) in {ATTACH}")
+          f"{len(files)} attachment(s) in {ATTACH}" + (f", {len(a.name_not_kept)} of them without its name" if a.name_not_kept else ""))
     return 0
 
 

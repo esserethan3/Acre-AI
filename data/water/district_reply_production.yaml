@@ -1,27 +1,74 @@
 # What a groundwater district's own office says was pumped in its district, where it answered a records request with a
-# printed report (a PDF or a scan): read by a person page by page, each figure with its page and the words it was
-# printed under. Read at render time by platform/etl/replyproduction.py on the groundwater line.
+# printed report (a PDF or a scan), read by a person page by page, or with a summary sheet it typed itself (a few
+# cells, not a row for each permit or reading), read cell by cell beside its formulas: each figure with its page or
+# the words it sits under. Read at render time by platform/etl/replyproduction.py on the groundwater line.
 #
 # The rules say what a tract MAY produce, the District's register (district_permit_registers/) what it has permitted,
 # its published report (district_production.json) what it states was pumped, and this what its office sent when asked.
-# A sheet a district sends goes through import_district_permit_register.py instead (records_requests/water/REPLIES.md).
+# A sheet with a row for each permit goes through import_district_permit_register.py instead, and one with a row for
+# each reading through import_district_production_readings.py (records_requests/water/REPLIES.md).
 #
-# KEPT: the figures the report prints for the whole District and for each aquifer, as printed. A total the report prints
-# is kept as printed beside its parts, which may not add to it by a rounding, and nothing is summed into a whole the
-# report does not print.
+# KEPT: the figures the report prints for the whole District and for each aquifer or permit class, as printed. A total
+# the report prints is kept as printed beside its parts, which may not add to it by a rounding, and nothing is summed
+# into a whole the report does not print.
 # NOT KEPT: any holder, permit, well or operator, and any column that, beside the District's register, could give one
 # permit's volume back by a difference (a report's Permitted and Acres Owned columns, where the register is held too).
-# Every figure here is a sum over at least three permits in the District's own register.
+# Every figure here is a sum over at least three permits, counted in the District's own register or by its own sheet.
 meta:
   version: district-reply-production-1
   what: >-
-    the water a district's office reports its permitted wells used, district-wide and by aquifer, year by year, from a
-    printed report it sent in answer to a records request, read by a person
+    the water a district's office reports its permitted wells used, district-wide and by aquifer or permit class, year
+    by year, from a printed report or a summary sheet it sent in answer to a records request, read by a person
   is_not: >-
     not this parcel's water, not water available to a buyer, not a sustainable yield and not a permit. A non-exempt
     total leaves out exempt wells, which the District does not meter.
   min_permits_for_a_sum: 3
 districts:
+  Colorado County Groundwater Conservation District:
+    received: '2026-11-02'
+    request: frac24 n=15, records_requests/water/frac24_reply_log.csv
+    record: 2846fcb759fa0e23ef5f6782e7ae56d549f9cb461f212acf37cb9c3ae8841478
+    file: records_requests/water/replies/frac24_15/2025 Water Use Vs Permitted.xlsx
+    the_file: >-
+      a one-sheet workbook of 16 rows the District typed itself, under its name and "Total Volume in Acre Feet
+      Permitted as of 5/14/2026": the acre-feet its permits allow by class and by the year each expires, their "3 Year
+      Total Permitted Amount", the "Reported Production 2025" by class, and its counts of registered wells and of
+      permits by class
+    read: '2026-11-14'
+    read_how: >-
+      every cell read from the workbook, its formulas beside the values they give: each total is the sheet's own SUM
+      of the cells beside it
+    unit: acre-feet, as the sheet's own rows say ("acre feet")
+    words:
+      total: Reported Production 2025
+      permitted: 3 Year Total Permitted Amount
+      permitted_as_of: Total Volume in Acre Feet Permitted as of 5/14/2026
+    classes_as_printed: [Class A, Class B, Class C]
+    classes_are: >-
+      the permit classes its rules set by a well's pumping rate, alike for its operating permits and its existing and
+      historic use permits: in Management Zone 1 "Operating Permit Class A – Any non-exempt well or well system that has
+      a maximum pumping rate of 200 gpm or less" (Rule 3.4.1(a)), in Management Zone 2 the same at "50 gpm or less"
+      (Rule 3.4.2(a)), and Class C the largest in each
+    permits_by_class:
+      note: the sheet's own counts, its rows "Class A Permits", "Class B Permits" and "Class C Permits"
+      Class A: 158
+      Class B: 66
+      Class C: 139
+    registered_wells: 6420
+    permitted_af:
+      as_of: '2026-05-14'
+      by_class: {Class A: 6350.2, Class B: 27925.9, Class C: 260853.2}
+      total: 295129.3
+      note: >-
+        the sheet does not say whether a permit's acre-feet are a year's or its three-year term's, so neither is said
+    not_kept: >-
+      the acre-feet permitted by class for each year a permit expires (2026, 2027 and 2028), and the three figures
+      each class's 2025 production cell adds in its formula, which the sheet does not label: the sheet counts no
+      permits under any of them, and one could be a single permit's
+    years:
+      2025:
+        by_class_af: {Class A: 1167.1, Class B: 2566.005, Class C: 24278.8}
+        total_reported_production_af: 28011.905
   Medina County Groundwater Conservation District:
     received: '2026-11-13'
     request: registers n=42, records_requests/water/registers_reply_log.csv
@@ -77,3 +124,34 @@ districts:
         page: 5
         used_af: {Carrizo-Wilcox: 852, Leona Gravel: 7452, Trinity: 2154}
         total_non_exempt_pumped_af: 10458
+  San Patricio County Groundwater Conservation District:
+    received: '2026-11-04'
+    request: registers n=46, records_requests/water/registers_reply_log.csv
+    record: 6674feaf20b77d46582fbfad61b018de30a563ba238a06e47c45ea079168bb97
+    file: records_requests/water/replies/registers_46/1a1a852b0436d339/Water_Used.xlsx
+    the_file: >-
+      a one-sheet workbook the District typed itself, "AC/FT used" in each year from 2019 to 2025 for Agriculture,
+      Municipal and Industrial, and their Total, which is the sheet's own SUM of the three
+    read: '2026-11-14'
+    read_how: every cell read from the workbook, its formulas beside the values they give
+    unit: acre-feet, as the sheet's label says ("AC/FT used")
+    words:
+      total: Total
+      label: AC/FT used
+    uses_as_printed: [Agriculture, Municipal, Industrial]
+    permits_in_register:
+      note: >-
+        the District's register, received the same day, counts 54 permits with a volume. It has no use column, so the
+        permits under each use are not known
+      total: 54
+    not_kept: >-
+      the sheet's Agriculture, Municipal and Industrial rows: the District's register gives no permit's use, so how
+      many permits each use's figure adds is not known, and one could be a single permit's. Only the Total is kept
+    years:
+      2025: {total_used_af: 3186.28}
+      2024: {total_used_af: 3173}
+      2023: {total_used_af: 2891.05}
+      2022: {total_used_af: 4048.15}
+      2021: {total_used_af: 2883.7}
+      2020: {total_used_af: 2335.27}
+      2019: {total_used_af: 2622.97}

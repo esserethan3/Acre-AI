@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "version": "district-production-readings-1",
+  "district": "Hemphill County Underground Water Conservation District",
+  "received": "2026-11-12",
+  "retrieved": "2026-11-12",
+  "imported": "2026-11-14",
+  "request_ref": "registers n=39",
+  "source_file": "Production.xlsx",
+  "source_sha256": "6a8a2bf9db93176c1529737f47be8e6860b20df706fe799b7834c6c4d7545634",
+  "sheet": "New query",
+  "header_row": 1,
+  "columns_read": {
+   "well": "WellId",
+   "date": "Reported On",
+   "volume": "Acre-Feet"
+  },
+  "columns_passed_over_unread": [
+   "Gallons",
+   "Method",
+   "Notes",
+   "Reported By",
+   "Id",
+   "Reading Id"
+  ],
+  "date_is": "the date the reading was reported to the District",
+  "unit_as_received": "af",
+  "unit_from": "the volume column's label, Acre-Feet",
+  "rows_read": 333,
+  "rows_without_a_volume": 0,
+  "rows_without_a_date": 0,
+  "well_dates_with_more_than_one_reading": 56,
+  "first_date": "2021-12-14",
+  "last_date": "2026-10-13",
+  "min_wells_for_a_sum": 3,
+  "what_is_not_here": "no well, permit or holder identifier and no reading; a year with fewer than three wells above zero keeps its counts and no sum; every column but the three read is passed over unread",
+  "is_not": "not what any permit allows, not every well in the District, and not any parcel's water"
+ },
+ "years": {
+  "2021": {
+   "readings": 23,
+   "wells": 17,
+   "wells_above_zero": 12,
+   "partial": "the file's readings begin in December 2021",
+   "af": 868.2
+  },
+  "2022": {
+   "readings": 48,
+   "wells": 18,
+   "wells_above_zero": 17,
+   "af": 4274.7
+  },
+  "2023": {
+   "readings": 66,
+   "wells": 17,
+   "wells_above_zero": 16,
+   "af": 3468.8
+  },
+  "2024": {
+   "readings": 69,
+   "wells": 18,
+   "wells_above_zero": 17,
+   "af": 4282.1
+  },
+  "2025": {
+   "readings": 62,
+   "wells": 17,
+   "wells_above_zero": 17,
+   "af": 3517.8
+  },
+  "2026": {
+   "readings": 65,
+   "wells": 17,
+   "wells_above_zero": 16,
+   "partial": "the file's readings end in October 2026",
+   "af": 4671.3
+  }
+ }
+}

@@ -4,16 +4,16 @@
   "by_status":{
    "DERIVED":8,
    "DUE":4,
-   "FRESH":168,
+   "FRESH":169,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":232,
+  "files_the_declarations_name":233,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":209,
+  "stores":210,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -4034,6 +4034,29 @@
    "store":"water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
    "superseded_by":"",
    "version":"district-permit-register-5"
+  },
+  {
+   "age_days":2,
+   "also_files":[],
+   "basis":"a district's answer to a records request, received 2026-11-12; later readings come only by asking again",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/import_district_production_readings.py --district \"Hemphill County Underground Water Conservation District\" --received 2026-11-12 --request-ref \"registers n=39\" --file \"records_requests/water/replies/registers_39/1a1d0fbfd33defda/Production.xlsx\" --sheet \"New query\" --entity-col WellId --date-col \"Reported On\" --date-is reported --volume-col Acre-Feet --unit af --unit-from \"the volume column's label, Acre-Feet\"",
+   "bytes":2012,
+   "derived":false,
+   "failures":{},
+   "note":"Its 333 metered readings, 2021-12-14 to 2026-10-13, as yearly sums by the date each was reported: a year is stated where three wells or more read above zero, and 2021 and 2026 are part years. Only the well, date and acre-feet columns are read, the rest passed over by name. The workbook stays in the git-ignored replies folder. The groundwater line reads it (replyproduction.py).",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-11-12",
+   "retrieved":"2026-11-12",
+   "source":"Hemphill County UWCD's meter readings (Production.xlsx), sent in answer to the register letter of 2026-11-04 (registers_reply_log.csv n=39)",
+   "source_cadence":"on request",
+   "status":"FRESH",
+   "store":"water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
+   "superseded_by":"",
+   "version":"district-production-readings-1"
   },
   {
    "age_days":7,

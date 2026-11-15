@@ -4554,6 +4554,16 @@ record cites by hash is on `main`.
   suite, a block larger, 14.7 against 12.8, the presentation suite 57 seconds against 48, the portal suite 144 against
   110, the tenancy suite 43 against 37 and the type check 105 against 73. The job ended 4.6 minutes inside its
   30-minute limit.
+- *2026-11-14, #155:* the groundwater line reads the districts' own permit registers and what their offices report was
+  used, from Medina County GCD's usage report, and #154's CI record: `80856929`, `0a2558fd` and `75acb14a`.
+  `checks.sh` passed in full on `75acb14a`, 26 minutes (22:41 to 23:07 UTC); its runner-parity stage ran one source,
+  earthquakes, the quick source it runs when a change reaches only the step every source runs alike, and it passed in
+  149 seconds. Its smoke job, tests run 3453 (id 43651732289), passed every step from 23:08 to 23:14 UTC. #155 merged
+  with a merge commit, `db09a61a`, at 23:15 UTC, and the session's branch went on from it. The push that merged it ran
+  the full job, run 3454 (id 43652274380), from 23:15 to 23:40 UTC: every suite and the type check passed, in 25.8
+  minutes, against run 3452's 25.4. The checkout took 1.2 minutes against 1.3, the ETL suite, two blocks larger, 15.0
+  against 14.7, the presentation suite 56 seconds against 57, the portal suite 142 against 144, the tenancy suite 44
+  against 43 and the type check 103 against 105. The job ended 4.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10685,3 +10695,74 @@ sheets reached the line, through the register importer.
   the attachments logged for registers n=42, the clause, and its place on the groundwater line after the register. No
   golden row moves: no golden parcel sits in Medina County GCD, and the golden rows do not record the groundwater
   line.
+
+## A district's own meter readings, summed by year, on the groundwater line (2026-11-14)
+
+Hemphill County UWCD's answer of 2026-11-12 (registers n=39) carried its meter readings beside its permit list: 333
+metered readings from 2021-12-14 to 2026-10-13, a row for each well and the date the reading was reported, with its
+acre-feet and gallons. They are the first readings to reach the line.
+
+- **The importer.** `import_district_production_readings.py` reads the three columns it is named (the well, the date,
+  the volume) and passes every other column over by name alone: Hemphill's gallons, method, notes, who reported each
+  and its record numbers. It sums each year by the year of the reading's date and says what that date is (here, when
+  the reading was reported). A year is stated only where three wells or more read above zero, since a zero adds
+  nothing to a sum, and a year the file covers in part is marked. No well, permit or holder identifier and no reading
+  is kept.
+- **What Hemphill's readings show.** The readings rise and fall over time for every well read three times or more, so
+  each is a period's volume and not a running meter total; gallons agree with acre-feet on 324 of the 333 rows, and
+  the acre-feet are read. Every full year has 16 or 17 wells above zero: 4,275 acre-feet reported in 2022, 3,469 in
+  2023, 4,282 in 2024 and 3,518 in 2025. 2021 holds the December round alone, 868, and 2026's readings through
+  October, 4,671, already pass every full year's, so a reading's year is when it was reported, not always when it was
+  pumped. 56 well-days carry two readings, 9 of them the same volume twice; the sums count every reading the file
+  holds.
+- **On the line.** After the District's register, for a parcel in Hemphill County UWCD: 3,518 acre-feet reported in
+  2025 from 17 wells read above zero, the full years' run from 3,469 (2023) to 4,282 (2024), each summed by the year
+  it was reported, which is not always the year it was pumped, and that these are the wells in the District's file,
+  not every permit, and not this parcel's water. A part year is not said. A printed report, where one is held, still
+  speaks for its district.
+- **Not yet.** Central Texas GCD's monthly volumes by well, 2010 to 2026, state no unit: read as gallons, its 2025
+  rows come to 93 percent of the 3,324.9 acre-feet its own 2025 chart prints, so they wait until the difference is
+  understood. Neches and Trinity Valleys GCD's yearly workbooks are a row for each customer, Plum Creek CD's water-use
+  reports are PDFs for a person to read, Colorado County GCD's and San Patricio County GCD's sheets are not read yet,
+  and Rolling Plains GCD's meters came as an Access database.
+- **Checked.** The ETL suite holds the store's columns, its six years and part years, the floor in every stated year,
+  that it keeps no number but counts and sums, the importer itself on a file made in the suite (two wells above zero
+  give no sum, gallons are read as acre-feet, a column not named is passed over), the clause, and its place after the
+  register on Hemphill County's groundwater line.
+
+## The attachment record keeps no file name that names a person (2026-11-14)
+
+The reply logger kept each attachment's file name in `reply_attachments.csv`, and two invoices had gone in under names
+that name the requester: Jeff Davis County UWCD's of 2026-11-04 (frac24 n=19) and Colorado County GCD's of 2026-11-06
+(frac24 n=15). Their rows now keep the size, sha256 and folder alone and say the name is not kept, so each file is
+still found by its hash. From now on `log_reply.py` takes such a file with `--name-not-kept FILE`, as `REPLIES.md`
+says, and its self-test logs a file that way and finds its name nowhere in the record. The suite holds the two rows
+and that no attachment name says invoice. The commits before this one still hold the two names.
+
+## Two districts' own summary sheets on the groundwater line (2026-11-15)
+
+Two offices answered with summary sheets they typed themselves, a few cells and not a row for each permit or reading.
+A person reads each cell by cell into `district_reply_production.yaml`, as a printed report is read, with its formulas
+beside the values they give, and `replyproduction.py` says them on the groundwater line.
+
+- **Colorado County GCD** (frac24 n=15, 2026-11-02): a 16-row sheet of its water use against what it has permitted.
+  Kept: the 2025 reported production by permit class, 1,167, 2,566 and 24,279 acre-feet under Class A, B and C, 28,012
+  in all; the acre-feet its permits total by class as of 2026-05-14, 295,129 in all; its own counts of permits by
+  class, 158, 66 and 139; and its 6,420 registered wells. The classes are the permit classes its rules set by a well's
+  pumping rate, for its operating permits and its existing and historic use permits alike (Rules 3.4.1(a) and 3.4.2(a)
+  for operating permits). Not kept: the acre-feet permitted by class for each year a permit expires, and the three
+  figures each class's production cell adds in its formula, since the sheet counts no permits under them. The sheet
+  does not say whether a permit's acre-feet are a year's or its three-year term's, so neither is said.
+- **San Patricio County GCD** (registers n=46, 2026-11-04): "AC/FT used" in each year from 2019 to 2025 for
+  Agriculture, Municipal and Industrial, and their Total. Only the Total is kept, over the 54 permits its register
+  counts: the register gives no permit's use, so a use's own figure could be one permit's.
+- **On the line.** For a parcel in Colorado County GCD: 28,012 acre-feet of reported production in 2025, by permit
+  class, against 295,129 acre-feet permitted as of 2026-05-14 in the 363 permits it counts by class. For one in San
+  Patricio County GCD, after the District's register: 3,186 acre-feet used in 2025, and from 2,335 (2020) to 4,048
+  (2022) acre-feet a year over 2019 to 2025, the sheet's own total of its agriculture, municipal and industrial use.
+  Neither is this parcel's water or water available to a buyer.
+- **The usage report's checks restated.** Three of them read the whole store when it held Medina County GCD alone;
+  they now read Medina's entry and the store's header, and hold the same.
+- **Checked.** The suite holds that both sheets are the attachments logged under their sha256, that each Colorado
+  class holds three permits or more and each total is the sum of its parts, that the two entries keep no other figure,
+  the two clauses, and their places on each District's groundwater line.

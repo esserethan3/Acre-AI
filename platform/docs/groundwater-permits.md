@@ -311,6 +311,30 @@ annual reports and the other sheets of production still have no route, and
 Brewster County GCD's sheets disagree on which permits produced, so none of
 its figures is read yet.
 
+**Hemphill County UWCD's readings (2026-11-14).** The District's answer of
+11-12 carried its meter readings too: 333 of them from 2021-12-14 to
+2026-10-13, each a well, the date it was reported and its acre-feet.
+`import_district_production_readings.py` keeps them as yearly sums in
+`data/water/district_reply_production/`, a year stated only where three wells
+or more read above zero, and the groundwater line now says the latest full
+year's, 3,518 acre-feet reported in 2025 from 17 wells, and the full years'
+run, from 3,469 (2023) to 4,282 (2024). A reading counts in the year it was
+reported, which is not always the year it was pumped: the District's December
+2021 round alone adds 868 acre-feet, and 2026's readings through October
+already pass every full year's. Only the well, date and acre-feet columns are
+read; the notes and who reported each are passed over unread.
+
+**Colorado County GCD's and San Patricio County GCD's sheets (2026-11-15).**
+Two offices answered with summary sheets they typed themselves, a few cells
+and not a row for each permit, and a person reads them cell by cell into
+`district_reply_production.yaml`, as a printed report is read. Colorado County
+GCD's of 11-02 gives the 2025 reported production by permit class, 28,012
+acre-feet, beside the 295,129 acre-feet its permits total as of 2026-05-14,
+and each class holds 66 permits or more by the sheet's own counts. San
+Patricio County GCD's of 11-04 gives the acre-feet used each year from 2019 to
+2025, 3,186 in 2025, and only its Total is kept: the District's register gives
+no permit's use, so a use's own figure could be one permit's.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

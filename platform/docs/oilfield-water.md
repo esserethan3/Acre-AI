@@ -4587,6 +4587,16 @@ record cites by hash is on `main`.
   3456's 21.3. The checkout took 1.4 minutes against 1.8, the ETL suite, one block larger, 12.2 against 12.2, the
   presentation suite 44 seconds against 44, the portal suite 99 against 100, the tenancy suite 34 against 35 and the
   type check 64 against 68. The job ended 9.2 minutes inside its 30-minute limit.
+- *2026-11-15, #158:* Central Texas GCD's own 2025 chart and Jeff Davis County UWCD's billing sheets on the
+  groundwater line, and #157's CI record: `acab4325`, `be43417b` and `e4bc570d`. `checks.sh` passed in full on
+  `e4bc570d`, 27 minutes (03:00 to 03:27 UTC); its runner-parity stage ran one source, earthquakes, the quick source
+  it runs when a change reaches only the step every source runs alike, and it passed in 148 seconds. Its smoke job,
+  tests run 3459 (id 43672499664), passed every step from 03:28 to 03:34 UTC. #158 merged with a merge commit,
+  `7cdf3dab`, at 03:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3460 (id 43673027619), from 03:35 to 03:55 UTC: every suite and the type check passed, in 20.6 minutes, against run
+  3458's 20.8. The checkout took 1.3 minutes against 1.4, the ETL suite, two blocks larger, 12.1 against 12.2, the
+  presentation suite 43 seconds against 44, the portal suite 96 against 99, the tenancy suite 33 against 34 and the
+  type check 65 against 64. The job ended 9.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

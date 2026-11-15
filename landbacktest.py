@@ -1229,6 +1229,56 @@ def reach_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def area_share_checks() -> list[tuple[str, bool, str]]:
+    """Where the parcel's own districts are not known, the missing-data share weighs each district the county record
+    names by its area in the county on TCEQ's district layer (the crosswalk), not one vote each."""
+    import landscore as lsc
+    out: list[tuple[str, bool, str]] = []
+    evg, eaa = "Evergreen Underground Water Conservation District", "Edwards Aquifer Authority"
+
+    def county(first: str) -> dict:
+        return {"name": "Atascosa", "groundwater_districts": [
+            {"district_name": first, "district_type": "gcd_ch36", "live_feed": {}},
+            {"district_name": eaa, "district_type": "special_act_authority",
+             "live_feed": {"current_stage": {"value": "Stage 1"}}}]}
+
+    def water(c: dict, gcds=None):
+        return score_water(c, Parcel(county="Atascosa", gross_acres=40, water_strategy="individual_well", gcds=gcds))
+    atascosa = county(evg)
+    w = lsc._area_weights("Atascosa", atascosa["groundwater_districts"]) or {}
+    share = w.get(evg, 0.0) / max(1e-9, sum(w.values()))
+    wide = water(atascosa)
+    item = "districts not read, share of the record's districts by area"
+    row = [e for e in wide.evidence or [] if e.get("item") == item]
+    out.append(("area share: on a county-wide read the EAA's 17 km² of Atascosa does not vouch for Evergreen's 3,040",
+                len(w) == 2 and share > 0.99 and len(row) == 1 and row[0].get("value") == round(share, 3)
+                and f"{evg}: drought stage not polled — missing-data prior −10 applied" in wide.penalties,
+                f"share {share:.3f}, water {wide.value:.1f}, confidence {wide.confidence:.3f}"))
+    own = water(atascosa, ["EVERGREEN UNDERGROUND WATER CONSERVATION DISTRICT", "EDWARDS AQUIFER AUTHORITY"])
+    out.append(("area share: where the parcel's own districts are known, each covers it and keeps one vote",
+                f"{evg}: drought stage not polled — missing-data prior −5 applied" in own.penalties
+                and not any(e.get("item", "").startswith("districts not read, share") for e in own.evidence or [])
+                and own.confidence > wide.confidence,
+                f"water {own.value:.1f}, confidence {own.confidence:.3f}"))
+    odd = water(county("Nowhere Groundwater Conservation District"))
+    out.append(("area share: a named district with no area on the crosswalk there leaves the share one vote each",
+                lsc._area_weights("Atascosa", county("Nowhere Groundwater Conservation District")
+                                  ["groundwater_districts"]) is None
+                and any(p.endswith("missing-data prior −5 applied") for p in odd.penalties),
+                "; ".join(odd.penalties)[:120]))
+    multi, missing = 0, []
+    for c in SPEC["counties"]:
+        named = [g for g in c.get("groundwater_districts") or [] if g.get("district_type") not in (None, "none")]
+        if len(named) < 2:
+            continue
+        multi += 1
+        if lsc._area_weights(c["name"], named) is None:
+            missing.append(c["name"])
+    out.append(("area share: every county record naming two districts or more has each one's area there",
+                multi >= 6 and not missing, f"{multi} county records; without an area: {missing}"))
+    return out
+
+
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
@@ -1721,6 +1771,7 @@ def main():
     checks = (consistency_checks() + freshness_checks() + overlay_checks() + stale_water_checks()
               + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
               + solar_checks() + frontage_checks() + state_floor_checks() + layer_district_checks() + reach_checks()
+              + area_share_checks()
               + water_assumption_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")

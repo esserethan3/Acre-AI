@@ -174,8 +174,9 @@ applied for.
 
 ## Current state
 
-Five of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
-`ctgcd_drought_v1`, `bpgcd_drought_v1`, `hcuwcd_drought_v1`. Of the rest:
+Seven of fifteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
+`ctgcd_drought_v1`, `bpgcd_drought_v1`, `hcuwcd_drought_v1`, and since
+2026-11-15 `hgcd_drought_v1` and `recrd_drought_v1` (below). Of the rest:
 
 - **Three districts had MOVED, and the spec recorded dead domains.** An earlier
   note said `comaltrinitygcd.org`, `guadalupecountygcd.org` and
@@ -225,6 +226,35 @@ Hill Country UWCD was not asked: its site answered the permit-register crawler
 406 on 2026-09-22 (`data/water/district_permit_registers.json`). The four
 readings count through 2026-11-29, 14 days, and every scoring path is back on
 the raw spec after that until the next poll.
+
+**Two feeds added the same evening.** Nine districts named in county records
+had never been looked at for a stage. Each was looked at once on 2026-11-15,
+under the network rule:
+
+- `hgcd_drought_v1` (Kerr): Headwaters GCD's homepage says "Kerr County is
+  Currently in Stage 3 Drought Conditions", with "STAGE 3 Goal: 30% reduction
+  in water use" and "Required Practices for Stage 3 Drought". `parse_hgcd`
+  reads the stage, and the goal as a required cut (`district_goal`, as
+  Blanco-Pedernales' is), at 0.7 for an undated current-stage sentence. The
+  district's drought-information page links the release of its downgrade to
+  Stage 3, dated October 11, 2023; Kerr's record says so, since the homepage
+  carries no date for the reading to be aged by.
+- `recrd_drought_v1` (Real, Edwards): Real-Edwards C&RD heads its pages
+  "Current Drought Stage: Stage 4", undated; `parse_recrd` reads it at 0.7. The
+  district's rules define its boundaries as those of Edwards and Real counties,
+  and Edwards' record, which named no district, now names it with the same
+  feed.
+- **No stage to read:** Neches and Trinity Valleys GCD, Brazos Valley GCD,
+  Colorado County GCD, Irion County WCD, Sterling County UWCD and Sutton County
+  UWCD state none in their pages' HTML, and Reeves County GCD's robots.txt
+  answered HTTP 403, so nothing of its site was read. Each record's feed says
+  so, dated.
+
+Through the overlay, a 40-acre well parcel in Real now scores water 30.0 (it was
+50.0, the default for a district not read), at confidence 0.70 (0.45), and 43.8
+in all (47.8); in Edwards 30.0, 0.70 and 49.0 (53.0); in Kerr 37.5, 0.70 and
+45.3 (47.8). On the spec alone no county moves. The overlay applies 12 district
+feeds through 2026-11-29.
 
 **A reading past its TTL** is no longer current to the water score either:
 since 2026-11-15 it scores no higher than as last read or as never read

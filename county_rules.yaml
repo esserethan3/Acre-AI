@@ -1680,7 +1680,14 @@ counties:
     - district_name: "Real-Edwards Conservation and Reclamation District"
       district_type: river_authority_gwd
       coverage: countywide
-      live_feed: { url: null, parser_id: null }
+      live_feed:
+        url: "https://recrd.org/"
+        parser_id: recrd_drought_v1
+        note: >
+          Read from 2026-11-15 by parse_recrd: the district's site heads its pages "Current Drought Stage:
+          Stage 4", undated, as it did when the rules store read it on 2026-09-17. The header names no
+          reduction and nothing of permits. The district covers Edwards County too, whose record names it
+          with this feed from the same day.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
   platting:
@@ -7943,6 +7950,13 @@ counties:
       district_type: gcd_ch36
       coverage: full
       gma: 12
+      live_feed:
+        url: "https://brazosvalleygcd.org/drought-status-reports/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: the Drought Status Reports page and the
+          homepage state no current drought stage in their HTML (the homepage lists the District Drought
+          Contingency Plan as approved August 13, 2026), so there is nothing to poll and no parser.
       provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15" }
       desired_future_conditions:
         adopted_on: "2021-11-30"
@@ -20405,6 +20419,27 @@ counties:
   trerc_region: 7
   primary_aquifers: ["Edwards-Trinity"]
   etj_cities: [Rocksprings]
+  groundwater_districts:
+    - district_name: "Real-Edwards Conservation and Reclamation District"
+      district_type: river_authority_gwd
+      coverage: countywide
+      live_feed:
+        url: "https://recrd.org/"
+        parser_id: recrd_drought_v1
+        note: >
+          The same feed as Real's, from 2026-11-15. Until then this record named no district, and an
+          Edwards parcel took the district from TCEQ's layer, as one whose rules and stage were not read.
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf"
+        as_of: "2026-11-14"
+        note: >
+          The District's rules, revised through October 18, 2023, define its boundaries as "coexisting
+          with the outside boundary lines of Edwards and Real Counties" (data/water/district_rules.yaml).
+          On TCEQ's district layer it covers 5,489.8 of the county's 5,490.3 km2, as the crosswalk
+          (data/water/gcd_counties.json) and the county boundary measure them on the ellipsoid.
 
   # Edwards County Subdivision and Land Development Rules and Regulations,
   # served as "Sudivision Rules and Reg 03 14 2023" (118-page scan, OCR'd);
@@ -25028,7 +25063,15 @@ counties:
     coverage: countywide
     live_feed:
       url: https://www.hgcd.org/
-      parser_id: null
+      parser_id: hgcd_drought_v1
+      note: >
+        Read from 2026-11-15 by parse_hgcd, from the homepage's Special Announcement: "Kerr County is
+        Currently in Stage 3 Drought Conditions", "STAGE 3 Goal: 30% reduction in water use" and "Required
+        Practices for Stage 3 Drought". The district's drought-information page links the release of its
+        downgrade from Stage 4 to Stage 3, dated October 11, 2023, and says "Exempt Well Owners are not
+        restricted in terms of percentage reduction". The homepage carries no date, so the reading is not
+        discounted for age (no date is not evidence of age); the release's date is here so that the doubt is
+        on the record.
     provenance:
       status: VERIFIED
       severity: MATERIAL
@@ -25207,8 +25250,11 @@ counties:
     district_type: gcd_ch36
     coverage: countywide
     live_feed:
-      url: null
+      url: http://www.ccgcd.net/
       parser_id: null
+      note: >
+        Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so
+        there is nothing to poll and no parser.
     provenance:
       status: VERIFIED
       severity: MATERIAL
@@ -25648,6 +25694,10 @@ counties:
     live_feed:
       url: https://ntvgcd.org/rules-and-documents
       parser_id: null
+      note: >
+        Looked at once on 2026-11-15, under the network rule: neither the homepage nor the drought page
+        (https://www.ntvgcd.org/drought-monitor-and-contingency) states a current drought stage in its HTML,
+        so there is nothing to poll and no parser.
     provenance:
       status: VERIFIED
       severity: MATERIAL
@@ -25973,6 +26023,9 @@ counties:
     live_feed:
       url: https://reevescountygcd.org/
       parser_id: null
+      note: >
+        Not read. On 2026-11-15 the robots.txt of http://www.reevescountygcd.org answered HTTP 403, so under
+        the network rule nothing of the site was read, and it is not asked again until a person says to.
     provenance:
       status: VERIFIED
       severity: MATERIAL
@@ -26097,8 +26150,11 @@ counties:
     district_type: gcd_ch36
     coverage: countywide (2,943 of 2,954 parcels by the district overlay; Lipan-Kickapoo WCD touches 4)
     live_feed:
-      url: null
+      url: http://www.irionwcd.org/
       parser_id: null
+      note: >
+        Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so
+        there is nothing to poll and no parser.
     provenance:
       status: UNVERIFIED
       severity: MATERIAL
@@ -38357,6 +38413,13 @@ counties:
       district_type: gcd_ch36
       coverage: full
       gma: 12
+      live_feed:
+        url: "https://brazosvalleygcd.org/drought-status-reports/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: the Drought Status Reports page and the
+          homepage state no current drought stage in their HTML (the homepage lists the District Drought
+          Contingency Plan as approved August 13, 2026), so there is nothing to poll and no parser.
       provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15" }
       desired_future_conditions:
         adopted_on: "2021-11-30"
@@ -40169,6 +40232,12 @@ counties:
     - district_name: Sterling County Underground Water Conservation District
       district_type: gcd_ch36
       coverage: countywide
+      live_feed:
+        url: "http://www.sterlinguwcd.org/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: the homepage states no drought stage, so there is nothing
+          to poll and no parser.
       well_setback_rules:
         property_line_setback_ft: 330
         applies_to: every_new_well_exempt_or_not
@@ -40492,6 +40561,12 @@ counties:
     - district_name: Sutton County Underground Water Conservation District
       district_type: gcd_ch36
       coverage: countywide
+      live_feed:
+        url: "http://suttoncountyuwcd.org/"
+        parser_id: null
+        note: >
+          Looked at once on 2026-11-15, under the network rule: neither the homepage nor its Drought Contingency Plan page, which links the plan, states a current stage, so there is nothing
+          to poll and no parser.
       exempt_well_rules:
         min_tract_acres: 10.0
         max_gal_per_day: 25000

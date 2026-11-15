@@ -137,8 +137,10 @@ LIKELY GO or readiness ≥ 68. Example from the module: 12,147,932 parcels analy
 - **Live feeds** (`landfeeds.py`): groundwater-district drought stages and the Edwards Aquifer Authority's
   critical-period stage are polled into `feed_state.json` and merged onto the spec **in memory** — the curated YAML is
   never written by a scraper. A fetch that cannot be completed writes nothing and keeps the last good reading at its
-  original date. Live parsers: EAA CPM, BSEACD, CTGCD, Cow Creek, Blanco-Pedernales (5 of 13 district feeds); HTGCD and
-  several others sit behind bot challenges that are out of bounds to defeat (see `ref-spec-freshness.md`).
+  original date. Live parsers: EAA CPM, BSEACD, CTGCD, Blanco-Pedernales, Hill Country UWCD, and since 2026-11-15
+  Headwaters (Kerr) and Real-Edwards (Real, Edwards): 7 of 15 district feeds. Cow Creek's site has answered 403 since
+  2026-08-27, and HTGCD and several others sit behind bot challenges that are out of bounds to defeat (see
+  `ref-spec-freshness.md`).
 - **The ruleset** (`county_rules.yaml`, 2.5 MB): see `05-county-rules-and-ordinance-research.md`.
 
 ## Licensing inside the engine

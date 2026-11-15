@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": "gcd-counties-3",
-  "built": "2026-11-10",
+  "version": "gcd-counties-4",
+  "built": "2026-11-15",
   "districts": 101,
   "source_boundaries": "TCEQ's groundwater conservation district layer (data/overlays/gcd.geojson, build_gcd_overlay.py; TWDB's November 2019 file until 2026-11-06)",
   "source_counties": "US Census TIGER county boundaries (data/boundaries/tx_counties.geojson)",
@@ -207,6 +207,7 @@
   "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 542 county touches were rejected on that floor and each is named on its district.",
   "min_share": 0.005,
   "min_km2": 5.0,
+  "km2_on_the_ellipsoid": "An overlap's km2 is its area on the WGS84 ellipsoid (pyproj's Geod), since 2026-11-15 (gcd-counties-4). It was square degrees at one latitude, about 6 per cent short at the state's southern edge and 4 per cent over at its northern; the floor's verdicts did not move. share_of_district is the ratio of the polygons' areas in degrees, as before.",
   "the_enabling_law_settles_an_edge": "A county the 5 km2 leg alone admits (under 0.5% of the district) is set aside where the district's enabling law (district_enabling_laws.json, the Special District Local Laws Code) names the counties it was created in and not this one AND the publisher's own count says fewer counties than found, smallest first until the count is met: 6 set aside, each listed on its district under set_aside_by_enabling_law and among its slivers. Neither statement alone is enough: a chapter names a district's first counties and annexations follow, and the count understates real multi-county districts.",
   "enabling_laws_read": 71,
   "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements on TWDB's 2019 file were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter; the enabling acts are now read (the_enabling_law_settles_an_edge).",
@@ -228,7 +229,7 @@
     {
      "county": "Bandera",
      "share_of_district": 0.9992,
-     "km2": 2003.8
+     "km2": 2064.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -269,17 +270,17 @@
     {
      "county": "Hays",
      "share_of_district": 0.6591,
-     "km2": 694.5
+     "km2": 713.8
     },
     {
      "county": "Travis",
      "share_of_district": 0.2811,
-     "km2": 296.2
+     "km2": 303.8
     },
     {
      "county": "Caldwell",
      "share_of_district": 0.0596,
-     "km2": 62.8
+     "km2": 64.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -303,7 +304,7 @@
     {
      "county": "Bee",
      "share_of_district": 0.9993,
-     "km2": 2166.5
+     "km2": 2259.9
     }
    ],
    "boundary_type": "Delimitation",
@@ -329,7 +330,7 @@
     {
      "county": "Blanco",
      "share_of_district": 0.9976,
-     "km2": 1802.9
+     "km2": 1847.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -360,22 +361,22 @@
     {
      "county": "Walker",
      "share_of_district": 0.2893,
-     "km2": 2032.3
+     "km2": 2072.8
     },
     {
      "county": "Grimes",
      "share_of_district": 0.2888,
-     "km2": 2028.4
+     "km2": 2073.0
     },
     {
      "county": "Austin",
      "share_of_district": 0.2349,
-     "km2": 1650.2
+     "km2": 1697.5
     },
     {
      "county": "Waller",
      "share_of_district": 0.1854,
-     "km2": 1302.0
+     "km2": 1337.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -408,7 +409,7 @@
     {
      "county": "Brazoria",
      "share_of_district": 0.9995,
-     "km2": 3713.9
+     "km2": 3846.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -435,12 +436,12 @@
     {
      "county": "Robertson",
      "share_of_district": 0.5946,
-     "km2": 2201.5
+     "km2": 2238.8
     },
     {
      "county": "Brazos",
      "share_of_district": 0.4037,
-     "km2": 1494.7
+     "km2": 1525.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -467,7 +468,7 @@
     {
      "county": "Brewster",
      "share_of_district": 0.9995,
-     "km2": 15574.9
+     "km2": 16033.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -495,22 +496,22 @@
     {
      "county": "Jim Hogg",
      "share_of_district": 0.428,
-     "km2": 2785.5
+     "km2": 2941.9
     },
     {
      "county": "Jim Wells",
      "share_of_district": 0.3076,
-     "km2": 2001.8
+     "km2": 2101.1
     },
     {
      "county": "Brooks",
      "share_of_district": 0.2546,
-     "km2": 1656.7
+     "km2": 1749.6
     },
     {
      "county": "Hidalgo",
      "share_of_district": 0.0096,
-     "km2": 62.5
+     "km2": 66.1
     }
    ],
    "boundary_type": "Delimitation",
@@ -540,12 +541,12 @@
     {
      "county": "Calhoun",
      "share_of_district": 0.9862,
-     "km2": 2267.0
+     "km2": 2363.7
     },
     {
      "county": "Refugio",
      "share_of_district": 0.0132,
-     "km2": 30.4
+     "km2": 31.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -570,7 +571,7 @@
     {
      "county": "Burnet",
      "share_of_district": 0.9994,
-     "km2": 2588.9
+     "km2": 2639.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -598,7 +599,7 @@
     {
      "county": "Fisher",
      "share_of_district": 0.9991,
-     "km2": 2337.3
+     "km2": 2333.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -624,7 +625,7 @@
     {
      "county": "Bell",
      "share_of_district": 0.9994,
-     "km2": 2766.8
+     "km2": 2813.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -652,7 +653,7 @@
     {
      "county": "Wharton",
      "share_of_district": 0.9981,
-     "km2": 2737.0
+     "km2": 2832.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -679,7 +680,7 @@
     {
      "county": "Matagorda",
      "share_of_district": 0.9995,
-     "km2": 3455.5
+     "km2": 3591.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -703,7 +704,7 @@
     {
      "county": "Coke",
      "share_of_district": 0.9978,
-     "km2": 2383.1
+     "km2": 2401.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -729,7 +730,7 @@
     {
      "county": "Colorado",
      "share_of_district": 0.999,
-     "km2": 2442.7
+     "km2": 2519.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -761,7 +762,7 @@
     {
      "county": "Comal",
      "share_of_district": 0.999,
-     "km2": 1440.8
+     "km2": 1483.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -790,22 +791,22 @@
     {
      "county": "Nueces",
      "share_of_district": 0.8726,
-     "km2": 1133.3
+     "km2": 1189.5
     },
     {
      "county": "Kleberg",
      "share_of_district": 0.0571,
-     "km2": 74.2
+     "km2": 78.0
     },
     {
      "county": "San Patricio",
      "share_of_district": 0.0404,
-     "km2": 52.5
+     "km2": 55.1
     },
     {
      "county": "Aransas",
      "share_of_district": 0.0298,
-     "km2": 38.7
+     "km2": 40.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -825,7 +826,7 @@
     {
      "county": "Kendall",
      "share_of_district": 0.9996,
-     "km2": 1659.7
+     "km2": 1706.2
     }
    ],
    "boundary_type": "Delimitation",
@@ -852,7 +853,7 @@
     {
      "county": "Crockett",
      "share_of_district": 0.9992,
-     "km2": 7118.6
+     "km2": 7261.4
     }
    ],
    "boundary_type": "Delimitation",
@@ -881,12 +882,12 @@
     {
      "county": "Culberson",
      "share_of_district": 0.9979,
-     "km2": 4407.9
+     "km2": 4473.8
     },
     {
      "county": "Hudspeth",
      "share_of_district": 0.0021,
-     "km2": 9.2
+     "km2": 9.4
     }
    ],
    "boundary_type": "Delimitation",
@@ -908,7 +909,7 @@
     {
      "county": "Duval",
      "share_of_district": 0.9996,
-     "km2": 4427.3
+     "km2": 4649.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -944,52 +945,52 @@
     {
      "county": "Uvalde",
      "share_of_district": 0.3009,
-     "km2": 3901.7
+     "km2": 4034.2
     },
     {
      "county": "Medina",
      "share_of_district": 0.2578,
-     "km2": 3342.5
+     "km2": 3456.1
     },
     {
      "county": "Bexar",
      "share_of_district": 0.2427,
-     "km2": 3147.2
+     "km2": 3251.1
     },
     {
      "county": "Guadalupe",
      "share_of_district": 0.074,
-     "km2": 960.1
+     "km2": 990.0
     },
     {
      "county": "Comal",
      "share_of_district": 0.0455,
-     "km2": 589.4
+     "km2": 607.2
     },
     {
      "county": "Caldwell",
      "share_of_district": 0.0395,
-     "km2": 512.6
+     "km2": 527.5
     },
     {
      "county": "Hays",
      "share_of_district": 0.0358,
-     "km2": 464.1
+     "km2": 477.2
     },
     {
      "county": "Atascosa",
      "share_of_district": 0.0013,
-     "km2": 17.2
+     "km2": 17.8
     },
     {
      "county": "Zavala",
      "share_of_district": 0.0011,
-     "km2": 14.5
+     "km2": 15.1
     },
     {
      "county": "Frio",
      "share_of_district": 0.001,
-     "km2": 12.8
+     "km2": 13.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -1019,22 +1020,22 @@
     {
      "county": "Atascosa",
      "share_of_district": 0.3117,
-     "km2": 3040.1
+     "km2": 3157.7
     },
     {
      "county": "Frio",
      "share_of_district": 0.2884,
-     "km2": 2813.2
+     "km2": 2922.3
     },
     {
      "county": "Wilson",
      "share_of_district": 0.2069,
-     "km2": 2017.8
+     "km2": 2089.6
     },
     {
      "county": "Karnes",
      "share_of_district": 0.1926,
-     "km2": 1878.4
+     "km2": 1951.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -1067,7 +1068,7 @@
     {
      "county": "Fayette",
      "share_of_district": 0.9993,
-     "km2": 2415.0
+     "km2": 2484.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -1095,7 +1096,7 @@
     {
      "county": "Fort Bend",
      "share_of_district": 0.9986,
-     "km2": 2219.2
+     "km2": 2290.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -1121,7 +1122,7 @@
     {
      "county": "Garza",
      "share_of_district": 0.9982,
-     "km2": 2335.0
+     "km2": 2320.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -1161,32 +1162,32 @@
     {
      "county": "Motley",
      "share_of_district": 0.2028,
-     "km2": 2604.2
+     "km2": 2561.5
     },
     {
      "county": "King",
      "share_of_district": 0.1862,
-     "km2": 2391.8
+     "km2": 2365.4
     },
     {
      "county": "Cottle",
      "share_of_district": 0.1848,
-     "km2": 2373.6
+     "km2": 2334.4
     },
     {
      "county": "Foard",
      "share_of_district": 0.1449,
-     "km2": 1860.5
+     "km2": 1832.2
     },
     {
      "county": "Hardeman",
      "share_of_district": 0.1424,
-     "km2": 1829.5
+     "km2": 1794.9
     },
     {
      "county": "Childress",
      "share_of_district": 0.1383,
-     "km2": 1775.9
+     "km2": 1737.7
     }
    ],
    "boundary_type": null,
@@ -1218,12 +1219,12 @@
     {
      "county": "Glasscock",
      "share_of_district": 0.9027,
-     "km2": 2312.7
+     "km2": 2331.0
     },
     {
      "county": "Reagan",
      "share_of_district": 0.0967,
-     "km2": 247.7
+     "km2": 250.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -1247,7 +1248,7 @@
     {
      "county": "Goliad",
      "share_of_district": 0.9992,
-     "km2": 2137.6
+     "km2": 2224.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -1274,12 +1275,12 @@
     {
      "county": "Gonzales",
      "share_of_district": 0.8878,
-     "km2": 2268.7
+     "km2": 2343.4
     },
     {
      "county": "Caldwell",
      "share_of_district": 0.1113,
-     "km2": 284.5
+     "km2": 292.7
     }
    ],
    "boundary_type": "Delimitation",
@@ -1307,7 +1308,7 @@
     {
      "county": "Guadalupe",
      "share_of_district": 0.9993,
-     "km2": 1090.6
+     "km2": 1125.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -1333,12 +1334,12 @@
     {
      "county": "Harris",
      "share_of_district": 0.7275,
-     "km2": 4469.9
+     "km2": 4599.3
     },
     {
      "county": "Galveston",
      "share_of_district": 0.2717,
-     "km2": 1669.3
+     "km2": 1725.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -1377,7 +1378,7 @@
     {
      "county": "Hays",
      "share_of_district": 0.9998,
-     "km2": 940.3
+     "km2": 965.0
     }
    ],
    "boundary_type": "Delimitation",
@@ -1401,7 +1402,7 @@
     {
      "county": "Kerr",
      "share_of_district": 0.9997,
-     "km2": 2791.8
+     "km2": 2867.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -1427,7 +1428,7 @@
     {
      "county": "Hemphill",
      "share_of_district": 0.9988,
-     "km2": 2452.3
+     "km2": 2361.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -1456,32 +1457,32 @@
     {
      "county": "Mason",
      "share_of_district": 0.3548,
-     "km2": 2365.1
+     "km2": 2412.8
     },
     {
      "county": "McCulloch",
      "share_of_district": 0.2999,
-     "km2": 1999.3
+     "km2": 2030.7
     },
     {
      "county": "San Saba",
      "share_of_district": 0.2425,
-     "km2": 1616.4
+     "km2": 1642.3
     },
     {
      "county": "Menard",
      "share_of_district": 0.0463,
-     "km2": 308.6
+     "km2": 314.2
     },
     {
      "county": "Concho",
      "share_of_district": 0.0435,
-     "km2": 290.0
+     "km2": 294.5
     },
     {
      "county": "Kimble",
      "share_of_district": 0.0125,
-     "km2": 83.6
+     "km2": 85.4
     }
    ],
    "boundary_type": "Delimitation",
@@ -1519,82 +1520,82 @@
     {
      "county": "Lamb",
      "share_of_district": 0.086,
-     "km2": 2679.9
+     "km2": 2635.8
     },
     {
      "county": "Hale",
      "share_of_district": 0.0849,
-     "km2": 2645.3
+     "km2": 2602.1
     },
     {
      "county": "Deaf Smith",
      "share_of_district": 0.0766,
-     "km2": 2387.3
+     "km2": 2323.9
     },
     {
      "county": "Swisher",
      "share_of_district": 0.0765,
-     "km2": 2384.2
+     "km2": 2332.6
     },
     {
      "county": "Lubbock",
      "share_of_district": 0.0757,
-     "km2": 2359.2
+     "km2": 2333.0
     },
     {
      "county": "Floyd",
      "share_of_district": 0.0752,
-     "km2": 2343.0
+     "km2": 2304.9
     },
     {
      "county": "Parmer",
      "share_of_district": 0.0752,
-     "km2": 2343.1
+     "km2": 2292.3
     },
     {
      "county": "Lynn",
      "share_of_district": 0.0748,
-     "km2": 2329.0
+     "km2": 2314.3
     },
     {
      "county": "Castro",
      "share_of_district": 0.0736,
-     "km2": 2293.2
+     "km2": 2243.8
     },
     {
      "county": "Hockley",
      "share_of_district": 0.0714,
-     "km2": 2225.4
+     "km2": 2200.7
     },
     {
      "county": "Bailey",
      "share_of_district": 0.07,
-     "km2": 2179.1
+     "km2": 2143.4
     },
     {
      "county": "Cochran",
      "share_of_district": 0.0651,
-     "km2": 2029.2
+     "km2": 2006.9
     },
     {
      "county": "Crosby",
      "share_of_district": 0.0487,
-     "km2": 1516.8
+     "km2": 1499.1
     },
     {
      "county": "Randall",
      "share_of_district": 0.0368,
-     "km2": 1147.1
+     "km2": 1116.5
     },
     {
      "county": "Armstrong",
      "share_of_district": 0.0053,
-     "km2": 166.5
+     "km2": 162.3
     },
     {
      "county": "Potter",
      "share_of_district": 0.0034,
-     "km2": 107.3
+     "km2": 104.1
     }
    ],
    "boundary_type": "Delimitation",
@@ -1624,7 +1625,7 @@
     {
      "county": "Gillespie",
      "share_of_district": 0.9989,
-     "km2": 2680.6
+     "km2": 2745.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -1651,7 +1652,7 @@
     {
      "county": "Hudspeth",
      "share_of_district": 1.0,
-     "km2": 2306.1
+     "km2": 2325.5
     }
    ],
    "boundary_type": "Delimitation",
@@ -1672,12 +1673,12 @@
     {
      "county": "Irion",
      "share_of_district": 0.953,
-     "km2": 2685.5
+     "km2": 2723.2
     },
     {
      "county": "Tom Green",
      "share_of_district": 0.0467,
-     "km2": 131.5
+     "km2": 132.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -1701,7 +1702,7 @@
     {
      "county": "Jeff Davis",
      "share_of_district": 0.9997,
-     "km2": 5746.3
+     "km2": 5862.0
     }
    ],
    "boundary_type": "Delimitation",
@@ -1733,37 +1734,37 @@
     {
      "county": "Kenedy",
      "share_of_district": 0.5938,
-     "km2": 4359.7
+     "km2": 4608.9
     },
     {
      "county": "Kleberg",
      "share_of_district": 0.23,
-     "km2": 1688.4
+     "km2": 1776.9
     },
     {
      "county": "Brooks",
      "share_of_district": 0.0881,
-     "km2": 646.6
+     "km2": 683.4
     },
     {
      "county": "Hidalgo",
      "share_of_district": 0.0391,
-     "km2": 286.9
+     "km2": 303.8
     },
     {
      "county": "Willacy",
      "share_of_district": 0.0225,
-     "km2": 165.4
+     "km2": 175.4
     },
     {
      "county": "Jim Wells",
      "share_of_district": 0.015,
-     "km2": 110.0
+     "km2": 115.7
     },
     {
      "county": "Nueces",
      "share_of_district": 0.0116,
-     "km2": 85.0
+     "km2": 89.4
     }
    ],
    "boundary_type": "Delimitation",
@@ -1783,7 +1784,7 @@
     {
      "county": "Kimble",
      "share_of_district": 0.9995,
-     "km2": 3083.6
+     "km2": 3153.3
     }
    ],
    "boundary_type": "Delimitation",
@@ -1809,7 +1810,7 @@
     {
      "county": "Kinney",
      "share_of_district": 0.9992,
-     "km2": 3411.6
+     "km2": 3527.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -1837,17 +1838,17 @@
     {
      "county": "Tom Green",
      "share_of_district": 0.3595,
-     "km2": 2770.2
+     "km2": 2807.2
     },
     {
      "county": "Runnels",
      "share_of_district": 0.349,
-     "km2": 2689.4
+     "km2": 2711.9
     },
     {
      "county": "Concho",
      "share_of_district": 0.2911,
-     "km2": 2243.2
+     "km2": 2273.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -1876,7 +1877,7 @@
     {
      "county": "Live Oak",
      "share_of_district": 0.9992,
-     "km2": 2676.4
+     "km2": 2793.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -1904,7 +1905,7 @@
     {
      "county": "Gaines",
      "share_of_district": 0.9991,
-     "km2": 3893.8
+     "km2": 3888.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -1930,7 +1931,7 @@
     {
      "county": "Montgomery",
      "share_of_district": 0.999,
-     "km2": 2720.8
+     "km2": 2787.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -1957,7 +1958,7 @@
     {
      "county": "Mitchell",
      "share_of_district": 0.9986,
-     "km2": 2362.7
+     "km2": 2370.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -1985,12 +1986,12 @@
     {
      "county": "Bastrop",
      "share_of_district": 0.5846,
-     "km2": 2256.7
+     "km2": 2316.3
     },
     {
      "county": "Lee",
      "share_of_district": 0.4149,
-     "km2": 1601.8
+     "km2": 1640.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2018,12 +2019,12 @@
     {
      "county": "Polk",
      "share_of_district": 0.6383,
-     "km2": 2818.8
+     "km2": 2873.4
     },
     {
      "county": "San Jacinto",
      "share_of_district": 0.3602,
-     "km2": 1590.6
+     "km2": 1624.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -2051,7 +2052,7 @@
     {
      "county": "McMullen",
      "share_of_district": 0.9962,
-     "km2": 2869.5
+     "km2": 2995.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -2070,7 +2071,7 @@
     {
      "county": "La Salle",
      "share_of_district": 0.0018,
-     "km2": 5.2
+     "km2": 5.4
     },
     {
      "county": "Atascosa",
@@ -2090,12 +2091,12 @@
     {
      "county": "Medina",
      "share_of_district": 0.9954,
-     "km2": 3341.2
+     "km2": 3454.7
     },
     {
      "county": "Frio",
      "share_of_district": 0.0038,
-     "km2": 12.8
+     "km2": 13.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -2121,7 +2122,7 @@
     {
      "county": "Menard",
      "share_of_district": 0.9991,
-     "km2": 1983.3
+     "km2": 2019.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -2145,7 +2146,7 @@
     {
      "county": "Dawson",
      "share_of_district": 0.9996,
-     "km2": 2338.8
+     "km2": 2335.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -2173,17 +2174,17 @@
     {
      "county": "Collingsworth",
      "share_of_district": 0.4929,
-     "km2": 2442.6
+     "km2": 2377.6
     },
     {
      "county": "Hall",
      "share_of_district": 0.4818,
-     "km2": 2387.3
+     "km2": 2335.7
     },
     {
      "county": "Childress",
      "share_of_district": 0.0231,
-     "km2": 114.2
+     "km2": 111.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -2202,7 +2203,7 @@
     {
      "county": "Briscoe",
      "share_of_district": 0.0015,
-     "km2": 7.6
+     "km2": 7.4
     }
    ]
   },
@@ -2218,17 +2219,17 @@
     {
      "county": "Leon",
      "share_of_district": 0.4412,
-     "km2": 2758.2
+     "km2": 2797.1
     },
     {
      "county": "Freestone",
      "share_of_district": 0.3657,
-     "km2": 2286.5
+     "km2": 2308.7
     },
     {
      "county": "Madison",
      "share_of_district": 0.192,
-     "km2": 1200.5
+     "km2": 1221.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -2258,7 +2259,7 @@
     {
      "county": "Pecos",
      "share_of_district": 0.9997,
-     "km2": 12096.1
+     "km2": 12331.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2288,22 +2289,22 @@
     {
      "county": "Erath",
      "share_of_district": 0.2668,
-     "km2": 2809.5
+     "km2": 2820.8
     },
     {
      "county": "Coryell",
      "share_of_district": 0.2564,
-     "km2": 2700.2
+     "km2": 2735.9
     },
     {
      "county": "Bosque",
      "share_of_district": 0.2445,
-     "km2": 2574.8
+     "km2": 2594.6
     },
     {
      "county": "Comanche",
      "share_of_district": 0.2313,
-     "km2": 2435.9
+     "km2": 2453.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -2345,17 +2346,17 @@
     {
      "county": "Anderson",
      "share_of_district": 0.3483,
-     "km2": 2766.9
+     "km2": 2790.8
     },
     {
      "county": "Cherokee",
      "share_of_district": 0.3432,
-     "km2": 2726.0
+     "km2": 2748.8
     },
     {
      "county": "Henderson",
      "share_of_district": 0.3077,
-     "km2": 2444.2
+     "km2": 2454.7
     }
    ],
    "boundary_type": "Delimitation",
@@ -2394,42 +2395,42 @@
     {
      "county": "Dallam",
      "share_of_district": 0.2039,
-     "km2": 4069.1
+     "km2": 3897.0
     },
     {
      "county": "Hartley",
      "share_of_district": 0.1647,
-     "km2": 3287.8
+     "km2": 3165.0
     },
     {
      "county": "Lipscomb",
      "share_of_district": 0.1263,
-     "km2": 2520.8
+     "km2": 2414.4
     },
     {
      "county": "Sherman",
      "share_of_district": 0.125,
-     "km2": 2495.2
+     "km2": 2389.5
     },
     {
      "county": "Hansford",
      "share_of_district": 0.1247,
-     "km2": 2489.4
+     "km2": 2384.0
     },
     {
      "county": "Ochiltree",
      "share_of_district": 0.1244,
-     "km2": 2482.8
+     "km2": 2378.1
     },
     {
      "county": "Moore",
      "share_of_district": 0.0938,
-     "km2": 1872.7
+     "km2": 1803.0
     },
     {
      "county": "Hutchinson",
      "share_of_district": 0.0369,
-     "km2": 735.6
+     "km2": 707.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -2456,17 +2457,17 @@
     {
      "county": "Denton",
      "share_of_district": 0.346,
-     "km2": 2479.2
+     "km2": 2462.7
     },
     {
      "county": "Cooke",
      "share_of_district": 0.3279,
-     "km2": 2349.5
+     "km2": 2322.5
     },
     {
      "county": "Collin",
      "share_of_district": 0.3222,
-     "km2": 2308.6
+     "km2": 2293.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2488,7 +2489,7 @@
     {
      "county": "Tarrant",
      "share_of_district": 0.0017,
-     "km2": 12.3
+     "km2": 12.6
     }
    ]
   },
@@ -2502,7 +2503,7 @@
     {
      "county": "Tarrant",
      "share_of_district": 0.9995,
-     "km2": 2330.7
+     "km2": 2326.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -2535,42 +2536,42 @@
     {
      "county": "Gray",
      "share_of_district": 0.1454,
-     "km2": 2486.3
+     "km2": 2407.2
     },
     {
      "county": "Roberts",
      "share_of_district": 0.1453,
-     "km2": 2484.3
+     "km2": 2392.4
     },
     {
      "county": "Donley",
      "share_of_district": 0.1452,
-     "km2": 2481.9
+     "km2": 2415.7
     },
     {
      "county": "Carson",
      "share_of_district": 0.1446,
-     "km2": 2471.9
+     "km2": 2393.3
     },
     {
      "county": "Wheeler",
      "share_of_district": 0.143,
-     "km2": 2445.4
+     "km2": 2367.6
     },
     {
      "county": "Potter",
      "share_of_district": 0.1379,
-     "km2": 2358.2
+     "km2": 2283.1
     },
     {
      "county": "Armstrong",
      "share_of_district": 0.1323,
-     "km2": 2261.6
+     "km2": 2200.9
     },
     {
      "county": "Hutchinson",
      "share_of_district": 0.006,
-     "km2": 102.8
+     "km2": 99.0
     }
    ],
    "boundary_type": "Delimitation",
@@ -2600,7 +2601,7 @@
     {
      "county": "Panola",
      "share_of_district": 0.9994,
-     "km2": 2114.8
+     "km2": 2125.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -2631,7 +2632,7 @@
     {
      "county": "DeWitt",
      "share_of_district": 0.9991,
-     "km2": 2272.5
+     "km2": 2356.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -2658,12 +2659,12 @@
     {
      "county": "Martin",
      "share_of_district": 0.5163,
-     "km2": 2363.0
+     "km2": 2370.8
     },
     {
      "county": "Howard",
      "share_of_district": 0.483,
-     "km2": 2210.6
+     "km2": 2217.9
     }
    ],
    "boundary_type": "Delimitation",
@@ -2691,12 +2692,12 @@
     {
      "county": "Nacogdoches",
      "share_of_district": 0.5317,
-     "km2": 2512.1
+     "km2": 2539.2
     },
     {
      "county": "Angelina",
      "share_of_district": 0.467,
-     "km2": 2206.3
+     "km2": 2238.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -2726,7 +2727,7 @@
     {
      "county": "Schleicher",
      "share_of_district": 0.9989,
-     "km2": 3323.9
+     "km2": 3384.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -2753,12 +2754,12 @@
     {
      "county": "Caldwell",
      "share_of_district": 0.814,
-     "km2": 682.4
+     "km2": 702.3
     },
     {
      "county": "Hays",
      "share_of_district": 0.186,
-     "km2": 156.0
+     "km2": 160.2
     }
    ],
    "boundary_type": "Shared",
@@ -2781,12 +2782,12 @@
     {
      "county": "Milam",
      "share_of_district": 0.601,
-     "km2": 2592.2
+     "km2": 2642.5
     },
     {
      "county": "Burleson",
      "share_of_district": 0.3968,
-     "km2": 1711.6
+     "km2": 1750.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -2817,22 +2818,22 @@
     {
      "county": "Hill",
      "share_of_district": 0.3431,
-     "km2": 2532.3
+     "km2": 2549.3
     },
     {
      "county": "Ellis",
      "share_of_district": 0.3328,
-     "km2": 2456.1
+     "km2": 2463.1
     },
     {
      "county": "Johnson",
      "share_of_district": 0.2569,
-     "km2": 1896.0
+     "km2": 1900.6
     },
     {
      "county": "Somervell",
      "share_of_district": 0.0667,
-     "km2": 492.0
+     "km2": 494.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -2862,7 +2863,7 @@
     {
      "county": "Presidio",
      "share_of_district": 0.9995,
-     "km2": 9715.8
+     "km2": 9983.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -2887,17 +2888,17 @@
     {
      "county": "Edwards",
      "share_of_district": 0.7508,
-     "km2": 5341.9
+     "km2": 5489.8
     },
     {
      "county": "Real",
      "share_of_district": 0.2476,
-     "km2": 1761.4
+     "km2": 1812.9
     },
     {
      "county": "Kinney",
      "share_of_district": 0.0007,
-     "km2": 5.2
+     "km2": 5.4
     }
    ],
    "boundary_type": "Coextensive",
@@ -2925,12 +2926,12 @@
     {
      "county": "Grayson",
      "share_of_district": 0.5203,
-     "km2": 2561.2
+     "km2": 2532.2
     },
     {
      "county": "Fannin",
      "share_of_district": 0.4777,
-     "km2": 2351.9
+     "km2": 2326.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -2957,7 +2958,7 @@
     {
      "county": "Hidalgo",
      "share_of_district": 0.9998,
-     "km2": 277.9
+     "km2": 294.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -2980,7 +2981,7 @@
     {
      "county": "Reeves",
      "share_of_district": 0.9991,
-     "km2": 6746.7
+     "km2": 6839.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -3006,7 +3007,7 @@
     {
      "county": "Refugio",
      "share_of_district": 0.9988,
-     "km2": 1997.7
+     "km2": 2085.8
     }
    ],
    "boundary_type": "Coextensive",
@@ -3035,17 +3036,17 @@
     {
      "county": "Haskell",
      "share_of_district": 0.3402,
-     "km2": 2372.1
+     "km2": 2357.3
     },
     {
      "county": "Baylor",
      "share_of_district": 0.3383,
-     "km2": 2359.3
+     "km2": 2332.9
     },
     {
      "county": "Knox",
      "share_of_district": 0.3213,
-     "km2": 2240.1
+     "km2": 2215.2
     }
    ],
    "boundary_type": "Coextensive",
@@ -3074,7 +3075,7 @@
     {
      "county": "Rusk",
      "share_of_district": 0.9983,
-     "km2": 2414.6
+     "km2": 2427.7
     }
    ],
    "boundary_type": "Coextensive",
@@ -3101,7 +3102,7 @@
     {
      "county": "San Patricio",
      "share_of_district": 0.9976,
-     "km2": 1747.0
+     "km2": 1829.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3128,7 +3129,7 @@
     {
      "county": "Yoakum",
      "share_of_district": 0.9997,
-     "km2": 2082.5
+     "km2": 2069.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3152,7 +3153,7 @@
     {
      "county": "Reagan",
      "share_of_district": 0.9988,
-     "km2": 2755.5
+     "km2": 2792.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -3178,7 +3179,7 @@
     {
      "county": "Lampasas",
      "share_of_district": 0.999,
-     "km2": 1819.2
+     "km2": 1846.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -3206,12 +3207,12 @@
     {
      "county": "Terry",
      "share_of_district": 0.9815,
-     "km2": 2319.4
+     "km2": 2304.9
     },
     {
      "county": "Hockley",
      "share_of_district": 0.0173,
-     "km2": 41.0
+     "km2": 40.6
     }
    ],
    "boundary_type": "Delimitation",
@@ -3238,22 +3239,22 @@
     {
      "county": "Jasper",
      "share_of_district": 0.2593,
-     "km2": 2461.9
+     "km2": 2510.8
     },
     {
      "county": "Newton",
      "share_of_district": 0.251,
-     "km2": 2383.8
+     "km2": 2430.2
     },
     {
      "county": "Tyler",
      "share_of_district": 0.2502,
-     "km2": 2375.8
+     "km2": 2422.3
     },
     {
      "county": "Hardin",
      "share_of_district": 0.2389,
-     "km2": 2268.3
+     "km2": 2323.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -3281,7 +3282,7 @@
     {
      "county": "McLennan",
      "share_of_district": 0.9981,
-     "km2": 2714.3
+     "km2": 2745.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3308,7 +3309,7 @@
     {
      "county": "Travis",
      "share_of_district": 0.9999,
-     "km2": 540.5
+     "km2": 553.6
     }
    ],
    "boundary_type": "Coextensive",
@@ -3332,7 +3333,7 @@
     {
      "county": "Starr",
      "share_of_district": 0.9993,
-     "km2": 3000.9
+     "km2": 3182.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3378,12 +3379,12 @@
     {
      "county": "Sterling",
      "share_of_district": 0.9857,
-     "km2": 2369.5
+     "km2": 2389.5
     },
     {
      "county": "Tom Green",
      "share_of_district": 0.0139,
-     "km2": 33.4
+     "km2": 33.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -3405,7 +3406,7 @@
     {
      "county": "Sutton",
      "share_of_district": 0.9973,
-     "km2": 3680.5
+     "km2": 3763.2
     }
    ],
    "boundary_type": "Delimitation",
@@ -3439,7 +3440,7 @@
     {
      "county": "Terrell",
      "share_of_district": 0.9993,
-     "km2": 5953.8
+     "km2": 6104.0
     }
    ],
    "boundary_type": "Coextensive",
@@ -3464,7 +3465,7 @@
     {
      "county": "Jackson",
      "share_of_district": 0.9985,
-     "km2": 2135.1
+     "km2": 2216.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3493,17 +3494,17 @@
     {
      "county": "Bexar",
      "share_of_district": 0.9812,
-     "km2": 768.7
+     "km2": 792.5
     },
     {
      "county": "Kendall",
      "share_of_district": 0.0123,
-     "km2": 9.6
+     "km2": 9.9
     },
     {
      "county": "Comal",
      "share_of_district": 0.0059,
-     "km2": 4.6
+     "km2": 4.8
     }
    ],
    "boundary_type": "Delimitation",
@@ -3529,22 +3530,22 @@
     {
      "county": "Montague",
      "share_of_district": 0.2937,
-     "km2": 2457.8
+     "km2": 2428.6
     },
     {
      "county": "Wise",
      "share_of_district": 0.2875,
-     "km2": 2405.4
+     "km2": 2389.1
     },
     {
      "county": "Parker",
      "share_of_district": 0.2822,
-     "km2": 2361.4
+     "km2": 2357.1
     },
     {
      "county": "Hood",
      "share_of_district": 0.1348,
-     "km2": 1128.4
+     "km2": 1130.5
     }
    ],
    "boundary_type": "Coextensive",
@@ -3575,12 +3576,12 @@
     {
      "county": "Uvalde",
      "share_of_district": 0.996,
-     "km2": 3900.1
+     "km2": 4032.5
     },
     {
      "county": "Zavala",
      "share_of_district": 0.0037,
-     "km2": 14.5
+     "km2": 15.1
     }
    ],
    "boundary_type": "Coextensive",
@@ -3605,7 +3606,7 @@
     {
      "county": "Victoria",
      "share_of_district": 0.9993,
-     "km2": 2212.2
+     "km2": 2299.9
     }
    ],
    "boundary_type": "Coextensive",
@@ -3631,7 +3632,7 @@
     {
      "county": "Nolan",
      "share_of_district": 0.9989,
-     "km2": 2355.5
+     "km2": 2363.3
     }
    ],
    "boundary_type": "Coextensive",
@@ -3659,17 +3660,17 @@
     {
      "county": "La Salle",
      "share_of_district": 0.3611,
-     "km2": 3700.0
+     "km2": 3862.3
     },
     {
      "county": "Dimmit",
      "share_of_district": 0.3232,
-     "km2": 3311.9
+     "km2": 3454.7
     },
     {
      "county": "Zavala",
      "share_of_district": 0.3152,
-     "km2": 3230.1
+     "km2": 3355.5
     }
    ],
    "boundary_type": "Coextensive",

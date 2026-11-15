@@ -4722,6 +4722,16 @@ record cites by hash is on `main`.
   passed, in 23.4 minutes, against run 3481's 20.0. The checkout took 1.2 minutes against 1.2, the ETL suite,
   unchanged, 13.7 against 11.7, the presentation suite 50 seconds against 44, the portal suite 121 against 98, the
   tenancy suite 39 against 33 and the type check 84 against 70. The job ended 6.6 minutes inside its 30-minute limit.
+- *2026-11-15, #173:* Guadalupe's county record gives Guadalupe County GCD's coverage as TCEQ's layer has it, about
+  three-fifths of the county, and #172's CI record: `d2fafeee` and `66d1da96`. `checks.sh` passed in full on
+  `66d1da96`, 23 minutes (18:02 to 18:25 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3484 (id
+  43746834019), passed every step from 18:27 to 18:33 UTC. #173 merged with a merge commit, `e2632e15`, at 18:34 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3485 (id 43747489117), from
+  18:34 to 18:58 UTC: every suite and the type check passed, in 24.4 minutes, against run 3483's 23.4. The checkout
+  took 0.9 minutes against 1.2, the ETL suite, unchanged, 14.1 against 13.7, the presentation suite 56 seconds against
+  50, the portal suite 142 against 121, the tenancy suite 43 against 39 and the type check 97 against 84. The job
+  ended 5.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

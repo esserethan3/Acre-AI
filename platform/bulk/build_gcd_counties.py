@@ -50,7 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GCD = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 OUT = os.path.join(ROOT, "data", "water", "gcd_counties.json")
-VERSION = "gcd-counties-3"
+VERSION = "gcd-counties-4"
 PLAN_EXTENT = os.path.join(ROOT, "data", "water", "gcd_plan_extent.yaml")
 ENABLING = os.path.join(ROOT, "data", "water", "district_enabling_laws.json")
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
@@ -124,9 +124,15 @@ def build(out: str = OUT, enabling: str = ENABLING) -> dict:
         gjs = json.load(fh)
     gfs = gjs["features"]
 
-    # Square kilometres from square degrees, at Texas's latitude. Crude, and it
-    # only ever decides whether a sliver clears a floor — never a published area.
-    KM2_PER_DEG2 = 111.32 * 111.32 * 0.84
+    # Square kilometres on the ellipsoid (WGS84, pyproj's Geod), since 2026-11-15. They were square degrees at one
+    # latitude (111.32 x 111.32 x 0.84 km2 a square degree), about 6 per cent short at the state's southern edge and
+    # 4 per cent over at its northern, while they only decided whether a sliver clears the floor; the water score now
+    # weighs a county's districts by them and prints them. On TCEQ's layer as read on 2026-11-06 the floor's verdict
+    # on every county stood, and each district's km2, summed, came within 2 per cent of the ACREAGE the layer prints.
+    # The share of the district stays the ratio of the polygons' areas in degrees: within one district the latitude
+    # all but cancels.
+    from pyproj import Geod
+    geod = Geod(ellps="WGS84")
 
     districts, disagree, slivers = {}, [], 0
     law = law_counties(enabling)
@@ -155,7 +161,7 @@ def build(out: str = OUT, enabling: str = ENABLING) -> dict:
                 continue
             a = inter.area
             share = (a / area) if area else 0.0
-            km2 = a * KM2_PER_DEG2
+            km2 = abs(geod.geometry_area_perimeter(inter)[0]) / 1e6
             if share >= MIN_SHARE or km2 >= MIN_KM2:
                 hits.append({"county": cname, "share_of_district": round(share, 4), "km2": round(km2, 1)})
             else:
@@ -237,6 +243,11 @@ def build(out: str = OUT, enabling: str = ENABLING) -> dict:
             f"where the overlap reaches {MIN_SHARE:.1%} of the district's area or {MIN_KM2:g} km2. "
             f"{slivers} county touches were rejected on that floor and each is named on its district."),
         "min_share": MIN_SHARE, "min_km2": MIN_KM2,
+        "km2_on_the_ellipsoid": (
+            "An overlap's km2 is its area on the WGS84 ellipsoid (pyproj's Geod), since 2026-11-15 (gcd-counties-4). "
+            "It was square degrees at one latitude, about 6 per cent short at the state's southern edge and 4 per "
+            "cent over at its northern; the floor's verdicts did not move. share_of_district is the ratio of the "
+            "polygons' areas in degrees, as before."),
         "the_enabling_law_settles_an_edge": (
             f"A county the {MIN_KM2:g} km2 leg alone admits (under {MIN_SHARE:.1%} of the district) is set aside where "
             "the district's enabling law (district_enabling_laws.json, the Special District Local Laws Code) names the "

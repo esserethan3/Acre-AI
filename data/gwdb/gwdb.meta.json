@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-11-10T17:51Z",
- "zip_last_modified": "Tue, 10 Nov 2026 03:02:46 GMT",
- "zip_sha256": "21b5a449531e787cd27b5f4af94d2a58e48bad7927d6dc453671777882ff03e0",
- "zip_bytes": 83498159,
+ "retrieved": "2026-11-15T16:35Z",
+ "zip_last_modified": "Sat, 14 Nov 2026 03:02:48 GMT",
+ "zip_sha256": "039212b533c7dafed1752cdcfba8dd06d805195f8957a5505951d203e9e4c3e0",
+ "zip_bytes": 83501148,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -102,14 +102,14 @@
    }
   },
   "levels": {
-   "rows": 2404667,
-   "source_lines": 2404667,
+   "rows": 2404665,
+   "source_lines": 2404665,
    "date_min": "1895-01-01",
    "date_max": "2026-12-08",
    "status": {
-    "Publishable": 2311542,
+    "Publishable": 2310483,
     "No Measurement": 53301,
-    "Questionable": 39824
+    "Questionable": 40881
    },
    "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 63
+ "seconds": 44
 }

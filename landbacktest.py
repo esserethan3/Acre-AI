@@ -1250,7 +1250,7 @@ def area_share_checks() -> list[tuple[str, bool, str]]:
     wide = water(atascosa)
     item = "districts not read, share of the record's districts by area"
     row = [e for e in wide.evidence or [] if e.get("item") == item]
-    out.append(("area share: on a county-wide read the EAA's 17 km² of Atascosa does not vouch for Evergreen's 3,040",
+    out.append(("area share: on a county-wide read the EAA's 18 km² of Atascosa does not vouch for Evergreen's 3,158",
                 len(w) == 2 and share > 0.99 and len(row) == 1 and row[0].get("value") == round(share, 3)
                 and f"{evg}: drought stage not polled — missing-data prior −10 applied" in wide.penalties,
                 f"share {share:.3f}, water {wide.value:.1f}, confidence {wide.confidence:.3f}"))

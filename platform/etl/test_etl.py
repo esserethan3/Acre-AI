@@ -34410,8 +34410,8 @@ release_stores()
 print("\ndistrict counties: a county the 5 km2 leg alone admits is set aside where the enabling law and the publisher's count both say no")
 import build_gcd_counties as _gc242                                         # noqa: E402
 
-# Three one-degree counties and a district that covers A and reaches 0.0005 degrees into B: about 5.2 km2, 0.05% of the
-# district, so the 5 km2 leg alone admits B.
+# Three one-degree counties and a district that covers A and reaches 0.0005 degrees into B: about 6.2 km2 on the
+# ellipsoid, 0.05% of the district, so the 5 km2 leg alone admits B.
 _sq242 = lambda x0, y0, x1, y1: {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
 
 
@@ -34445,7 +34445,7 @@ check(_a242["counties"] == ["Alpha"] and [h["county"] for h in _a242["set_aside_
       "  a county the 5 km2 leg alone admits is set aside only where the district's chapter names its counties without "
       "it AND the publisher's count says fewer; the law naming it, a count with room, or no chapter keeps it")
 
-# On the state: the six edges set aside, High Plains No. 1's 107 km2 of Potter County kept (the count supports it), the
+# On the state: the six edges set aside, High Plains No. 1's 104 km2 of Potter County kept (the count supports it), the
 # Edwards Aquifer Authority's three kept (its act is not in the code), and no county the share leg admits touched.
 _v242 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8"))
 _sa242 = {(k, h["county"]) for k, d in _v242["districts"].items() for h in (d.get("set_aside_by_enabling_law") or [])}
@@ -34459,6 +34459,23 @@ check(_sa242 == {("MCMULLEN GCD", "Atascosa"), ("MCMULLEN GCD", "La Salle"), ("M
       f"  {len(_sa242)} edge counties set aside on the state's districts (McMullen's Atascosa and La Salle, Mesquite's "
       f"Briscoe, Middle Trinity's Eastland, North Texas's Tarrant, Sutton's Schleicher), each under 0.5% of its "
       f"district; High Plains No. 1 keeps Potter and the Edwards Aquifer Authority its three")
+
+# The km2 are on the ellipsoid (gcd-counties-4, 2026-11-15): summed over its counties, each district's km2 come
+# within 2% of the acreage TCEQ's layer prints for it, and nearly every one within 1%. As square degrees at one
+# latitude they came within 1% for 27 of 101 and missed by up to 6%.
+_ac242: dict = {}
+for _f242 in json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]:
+    _p242 = _f242["properties"]
+    if _p242.get("ACREAGE"):
+        _k242 = _gc242.norm((_p242.get("DISTNAME") or "").strip())
+        _ac242[_k242] = _ac242.get(_k242, 0.0) + float(_p242["ACREAGE"]) * 0.0040468564224
+_dv242 = {k: sum(o["km2"] for o in d.get("overlap") or []) / _ac242[k] - 1 for k, d in _by242.items() if _ac242.get(k)}
+check(_v242["meta"]["version"] == "gcd-counties-4" and len(_dv242) >= 95
+      and max(abs(x) for x in _dv242.values()) <= 0.02
+      and sum(1 for x in _dv242.values() if abs(x) <= 0.01) >= 0.95 * len(_dv242),
+      f"  each district's km2, summed over its counties, within 2% of the acreage TCEQ's layer prints for it "
+      f"({sum(1 for x in _dv242.values() if abs(x) <= 0.01)} of {len(_dv242)} within 1%, the most "
+      f"{max(_dv242.values(), key=abs):+.2%}): the km2 are on the ellipsoid")
 
 # A chapter is matched to its district by the district's name on the boundary layer, through the directory: Calhoun
 # County GCD's chapter reaches the layer's CALHOUN GROUNDWATER CONSERVATION DISTRICT, which its own title would not.

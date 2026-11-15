@@ -292,13 +292,13 @@ does not carry it does not move; a Hays row whose site document carries Barton
 Springs/Edwards Aquifer CD and the EAA rises from a water sub-score of 0, held
 at the moratorium gate, to 50, and its score from 46.5 to 56.5.
 
-Plum Creek CD is on 156 km² of Hays on the layer (18.6% of the district) and
+Plum Creek CD is on 160.2 km² of Hays on the layer (18.6% of the district) and
 is not in Hays' record. A parcel there is scored as at a district not named.
 Named in the record, it would have counted under the missing-data share
 (districts not read over districts named) as one of four districts for every
 Hays parcel whose districts are not known, so it was left out of the record.
-Since the share is by area on such a parcel (below), it would weigh 156 of
-2,254.9 km² there.
+Since the share is by area on such a parcel (below), it would weigh 160.2 of
+2,316.2 km² there.
 
 ## The share not read, by area, where the parcel's districts are not known (2026-11-15)
 
@@ -308,8 +308,8 @@ its value. The share counted districts, one vote each. Where the parcel's own
 districts are known, each covers the parcel, and one vote each is right. Where
 they are not, a parcel may lie anywhere in the county, and a district on a
 corner of it is not half of what it may lie under. Atascosa's record names
-Evergreen UWCD, 3,040.1 km² of the county on TCEQ's layer as the crosswalk
-measures it, and the Edwards Aquifer Authority, 17.2 km²; with the EAA's stage
+Evergreen UWCD, 3,157.7 km² of the county on TCEQ's layer as the crosswalk
+measures it, and the Edwards Aquifer Authority, 17.8 km²; with the EAA's stage
 read and Evergreen's not, the share was one half.
 
 - **By area.** On a county-wide read each district the record names weighs in
@@ -329,18 +329,30 @@ Measured on a 40-acre well parcel in every county, on the spec alone and
 through the overlay of 2026-11-15. Through the overlay six counties move: in
 Atascosa Evergreen's share is 0.994, and the water sub-score falls from 47.5 to
 42.6, its confidence from 0.725 to 0.453, the score from 57.3 to 56.3. In
-Travis Southwestern Travis County GCD's share is 540.5 of 836.7 km² (water 40.0
+Travis Southwestern Travis County GCD's share is 553.6 of 857.4 km² (water 40.0
 to 38.5, confidence 0.725 to 0.645, score 53.6 to 53.3); in Comal Comal Trinity
-GCD's 1,440.8 of 2,030.2 (water 47.5 to 45.4, confidence 0.725 to 0.610, score
-51.9 to 51.5); in Guadalupe Guadalupe County GCD's 1,090.6 of 2,050.7 (water
-47.5 to 47.2, confidence 0.725 to 0.708, score 54.0 to 53.9). In Hays, where
-Hays Trinity GCD's reading past its TTL is scored as never read, its 940.3 of
-2,098.9 km² takes the confidence from 0.81 to 0.754 and widens the band by half
+GCD's 1,483.3 of 2,090.5 (water 47.5 to 45.4, confidence 0.725 to 0.610, score
+51.9 to 51.5); in Guadalupe Guadalupe County GCD's 1,125.8 of 2,115.8 (water
+47.5 to 47.2, confidence 0.725 to 0.707, score 54.0 to 53.9). In Hays, where
+Hays Trinity GCD's reading past its TTL is scored as never read, its 965.0 of
+2,156.0 km² takes the confidence from 0.81 to 0.754 and widens the band by half
 a point a side; the water sub-score stays at 0. In Medina the two districts'
-areas differ by 1.3 km² (3,341.2 and 3,342.5), and no figure moves at the
+areas differ by 1.4 km² (3,454.7 and 3,456.1), and no figure moves at the
 precision it is printed. On the spec alone only Hays' lines move (its two
 districts not read weigh 0.552 of its area, against two of three) and Medina's
 sub-score, by less than a thousandth of a point; no other county moves.
+
+**The km² on the ellipsoid (later on 2026-11-15).** The crosswalk measured an
+overlap's km² as square degrees at one latitude (111.32 × 111.32 × 0.84 km² a
+square degree), which its builder called crude and never a published area:
+about 6 per cent short at the state's southern edge and 4 per cent over at its
+northern, 3.7 per cent short in Atascosa. Since the evidence row prints them,
+the crosswalk (`gcd-counties-4`) gives each overlap's km² on the WGS84
+ellipsoid, and the figures above are on it. Summed over its counties, each
+district's km² come within 2 per cent of the acreage TCEQ's layer prints for
+it, and 100 of 101 within 1 (the square degrees came within 1 per cent for
+27). No district's counties moved, nor any share at three decimals; of the
+figures above only Guadalupe's confidence moved, to 0.707 from 0.708.
 
 ## Reproduce
 

@@ -4762,6 +4762,17 @@ record cites by hash is on `main`.
   took 1.2 minutes against 1.1, the ETL suite, unchanged, 13.9 against 12.1, the presentation suite 57 seconds against
   41, the portal suite 142 against 94, the tenancy suite 43 against 34 and the type check 100 against 54. The job
   ended 5.6 minutes inside its 30-minute limit.
+- *2026-11-15, #179:* the Edwards Aquifer Authority's Uvalde pool and Trinity Glen Rose GCD's drought stages read from
+  their own pages, Bexar's, Caldwell's and Uvalde's records naming their districts, the district matcher reading a
+  hyphen as a space, and #178's CI record: `991b5a3c` and `d03464a9`. `checks.sh` passed in full on `d03464a9`, 22
+  minutes (21:44 to 22:06 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3492 (id 43767579388),
+  passed every step from 22:08 to 22:13 UTC. #179 merged with a merge commit, `a968f75e`, at 22:13 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3493 (id 43768113757), from 22:13 to
+  22:33 UTC: every suite and the type check passed, in 19.4 minutes, against run 3491's 24.4. The checkout took 1.2
+  minutes against 1.2, the ETL suite, unchanged, 11.2 against 13.9, the presentation suite 42 seconds against 57, the
+  portal suite 93 against 142, the tenancy suite 32 against 43 and the type check 66 against 100. The job ended 10.6
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6862,8 +6873,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Trinity Glen Rose, Southwestern Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and
   disposal wells, Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose
   rules are not held, Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands,
-  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, to be
-  read after its board's hearing of 2026-11-30 on its water export fee rule, Bandera County River Authority and
+  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose
+  site's robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
+  water export fee rule must come another way, Bandera County River Authority and
   Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays
   Trinity, whose entry was read from its drought management page and whose rules are not held. Every other district
   with an entry has been read. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the
@@ -6927,8 +6939,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
   year 2027 was on 2026-11-12. The locator's own look at its site on 11-13, narrowed to that district and written to
   scratch, not to the store, found no fee document on the six pages it followed, and the hearing's notice is no longer
-  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30:
-  look at its site again after that day. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
+  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30,
+  and its site's robots.txt answered HTTP 403 on 2026-11-15, so the site is not asked again: what the hearing decides
+  must come another way. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
   not reached. Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either.
   The scheduled change check, and the crawlers a person runs for district rules, management plans, permit registers,
   production reports and fee documents, ask each host for its robots.txt since 2026-11-12.

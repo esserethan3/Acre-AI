@@ -174,10 +174,10 @@ applied for.
 
 ## Current state
 
-Nine of seventeen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
+Ten of eighteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
 `ctgcd_drought_v1`, `bpgcd_drought_v1`, `hcuwcd_drought_v1`, and since
-2026-11-15 `hgcd_drought_v1`, `recrd_drought_v1`, `eaa_uvalde_v1` and
-`tgrgcd_drought_v1` (below). Of the rest:
+2026-11-15 `hgcd_drought_v1`, `recrd_drought_v1`, `eaa_uvalde_v1`,
+`tgrgcd_drought_v1` and `cuwcd_drought_v1` (below). Of the rest:
 
 - **Three districts had MOVED, and the spec recorded dead domains.** An earlier
   note said `comaltrinitygcd.org`, `guadalupecountygcd.org` and
@@ -298,6 +298,39 @@ the layer share carries the same mark on both sides, and none of the layer's
 short names is an initialism of a marked name before or after, so no other
 match with the layer moves. A hand-keyed initialism now reads the marked words
 as words: Barton Springs/Edwards Aquifer CD is BSEACD, not BSACD.
+
+**The districts no county record names.** TCEQ's layer has 75 districts that
+no county record names, and a parcel in one of their counties takes them from
+the layer as districts not read. Seven have no site in TWDB's directory, four
+are on a county's or a city's pages, and nine had refused an earlier look or
+answered it without a page of the district's (Brush Country, Lone Star,
+Pineywoods, Red Sands, South Plains, Brazoria County, Lost Pines and the two
+subsidence districts). On 2026-11-15 the homepage of each of the other 55 was
+read once under the network rule (robots.txt first, the records-reader name),
+and Medina County GCD's at mcgcd.org with them. One states a current stage:
+
+- `cuwcd_drought_v1` (Bell): Clearwater UWCD's homepage panel, "Current Drought
+  Status", says "Edwards BFZ Aquifer: NO DROUGHT" and "Trinity Aquifer: No
+  Drought", each as of 11/6/2026, over the District's table of its stages
+  (Stage 1: Awareness to Stage 4: Critical), each with the usage reduction it
+  recommends, 10 to 40%. `parse_cuwcd` reads each aquifer's status after its
+  own label, a stage's cut from the table as voluntary, and the date, at 0.9.
+  Bell's record, which named no district, now names it: the District's enabling
+  law gives it "the territory located in Bell County" (Special District Local
+  Laws Code § 8877.004), and TCEQ's layer has it over 2,813.3 of the county's
+  2,823.4 km².
+- **No current stage.** Saratoga UWCD's homepage links a PDF on its drought
+  stages, and Lower Trinity GCD's links the US Drought Monitor, whose
+  classification is not a district's stage; the other 51 that answered, Medina
+  County GCD's among them, state none in their HTML. Kimble County GCD's
+  robots.txt answered HTTP 403, so nothing of its site was read and it is not
+  asked again; Rolling Plains GCD's robots.txt could not be reached. No record
+  is written for these: a district not read is what the layer already gives
+  their counties.
+
+Through the overlay, a 40-acre well parcel in Bell now scores water 60.0 (it
+was 50.0) at confidence 0.90 (0.45), and 59.1 in all (57.1). On the spec alone
+no county moves. The overlay applies 18 district feeds.
 
 **A reading past its TTL** is no longer current to the water score either:
 since 2026-11-15 it scores no higher than as last read or as never read

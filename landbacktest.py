@@ -1555,6 +1555,57 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     r = lf.parse_recrd("Real-Edwards Conservation & Reclamation District Home", "fixture://recrd")
     out.append(("feeds: recrd with no header on the page reads nothing", not r.ok and r.current_stage is None, r.note))
 
+    # ---- Clearwater UWCD (Bell) ---------------------------------------------
+    # The homepage's Current Drought Status panel as it read on 2026-11-15: each aquifer's status after its own
+    # label, over the District's table of its stages, and the date its figures are as of.
+    cw = ("Current Drought Status Edwards Aquifer Trinity Aquifer Salado Creek Drought Edwards BFZ Aquifer: "
+          "NO DROUGHT 1093.69 Ac-ft per month 18.38 cfs 2,000 901 No Drought 100% 80% 900 701 Stage 1: "
+          "Awareness Recommend 10% Usage Reduction 79% 70% 700 401 Stage 2: Concern Recommend 20% Usage "
+          "Reduction 69% 60% 400 201 Stage 3: Serious Recommend 30% Usage Reduction 59% 50% 200 0 Stage 4: "
+          "Critical Recommend 40% Usage Reduction 49% 0% 34.036 PDI 103.14% Salado Creek Spring Discharge As "
+          "of 11/6/2026 Precipitation Deficit Index (PDI) Trinity Aquifer: No Drought No Drought 100% 80% "
+          "Stage 1: Awareness Recommend 10% Usage Reduction 79% 70% Stage 2: Concern Recommend 20% Usage "
+          "Reduction 69% 60% Stage 3: Serious Recommend 30% Usage Reduction 59% 50% Stage 4: Critical "
+          "Recommend 40% Usage Reduction 49% 0% 36.236 PDI 109.81% As of 11/6/2026 Precipitation Deficit "
+          "Index (PDI) Salado Creek: Discharge & Gage Height Bell County Drought Status")
+    from datetime import date as _cd
+    r = lf.parse_cuwcd(cw, "fixture://cuwcd")
+    out.append(("feeds: cuwcd reads each aquifer's own status, dated, and claims no cut the panel does not state",
+                r.ok and r.current_stage == "No Drought (Edwards BFZ and Trinity aquifers)"
+                and r.curtailment_pct is None and r.declared_on == "2026-11-06"
+                and r.confidence == lf.age_confidence(0.9, _cd(2026, 11, 6)),
+                f"{r.current_stage} {r.curtailment_pct} declared {r.declared_on} conf {r.confidence}"))
+    r = lf.parse_cuwcd("A moratorium on new permits was lifted. " + cw, "fixture://cuwcd")
+    out.append(("feeds: cuwcd claims no moratorium, and no absence of one, from a panel that says nothing of permits",
+                r.ok and r.new_permit_moratorium is None, str(r.new_permit_moratorium)))
+    t2 = cw.replace("Trinity Aquifer: No Drought", "Trinity Aquifer: Stage 2: Concern")
+    r = lf.parse_cuwcd(t2, "fixture://cuwcd")
+    out.append(("feeds: cuwcd reads a stage and the cut the District's table recommends for it, as voluntary",
+                r.ok and r.current_stage == "Stage 2: Concern (Trinity Aquifer); No Drought (Edwards BFZ Aquifer)"
+                and r.curtailment_pct == {"voluntary_trinity": 20}, f"{r.current_stage} {r.curtailment_pct}"))
+    t3 = (cw.replace("Aquifer: NO DROUGHT", "Aquifer: Stage 3: Serious")
+          .replace("Trinity Aquifer: No Drought", "Trinity Aquifer: Stage 1: Awareness"))
+    r = lf.parse_cuwcd(t3, "fixture://cuwcd")
+    out.append(("feeds: cuwcd names the worse aquifer's stage first, each with its own cut",
+                r.ok and r.current_stage == ("Stage 3: Serious (Edwards BFZ Aquifer); "
+                                             "Stage 1: Awareness (Trinity Aquifer)")
+                and r.curtailment_pct == {"voluntary_edwards_bfz": 30, "voluntary_trinity": 10},
+                str(r.current_stage)))
+    r = lf.parse_cuwcd(t2.replace("Stage 2: Concern Recommend 20%", "Stage 2: Concern Require 20%"), "fixture://cuwcd")
+    out.append(("feeds: cuwcd keys a cut the table says the District requires as required",
+                r.ok and r.curtailment_pct == {"trinity": 20}, str(r.curtailment_pct)))
+    r = lf.parse_cuwcd(cw.replace("Trinity Aquifer: No Drought", "Trinity Aquifer No Drought"), "fixture://cuwcd")
+    out.append(("feeds: cuwcd reads nothing where an aquifer states no status of its own",
+                not r.ok and "no 'Trinity Aquifer:' status" in r.note, r.note))
+    two = cw.replace("Salado Creek: Discharge", "Trinity Aquifer: Stage 1: Awareness Salado Creek: Discharge")
+    r = lf.parse_cuwcd(two, "fixture://cuwcd")
+    out.append(("feeds: cuwcd reads nothing where an aquifer states two statuses",
+                not r.ok and "2 statuses" in r.note, r.note))
+    bad = cw.replace("Trinity Aquifer: No Drought", "Trinity Aquifer: Stage 2: Serious")
+    r = lf.parse_cuwcd(bad, "fixture://cuwcd")
+    out.append(("feeds: cuwcd reads nothing where a status names a stage as the table does not",
+                not r.ok and "which the panel's table does not" in r.note, r.note))
+
     # age: one threshold, set where the PAGE's currency is in doubt — not where
     # the declaration merely stops being recent. A stage held for a year is
     # ordinary; three years without a revisit is not.

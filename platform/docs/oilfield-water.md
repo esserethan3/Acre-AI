@@ -4762,6 +4762,17 @@ record cites by hash is on `main`.
   took 1.2 minutes against 1.1, the ETL suite, unchanged, 13.9 against 12.1, the presentation suite 57 seconds against
   41, the portal suite 142 against 94, the tenancy suite 43 against 34 and the type check 100 against 54. The job
   ended 5.6 minutes inside its 30-minute limit.
+- *2026-11-15, #179:* the Edwards Aquifer Authority's Uvalde pool and Trinity Glen Rose GCD's drought stages read from
+  their own pages, Bexar's, Caldwell's and Uvalde's records naming their districts, the district matcher reading a
+  hyphen as a space, and #178's CI record: `991b5a3c` and `d03464a9`. `checks.sh` passed in full on `d03464a9`, 22
+  minutes (21:44 to 22:06 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3492 (id 43767579388),
+  passed every step from 22:08 to 22:13 UTC. #179 merged with a merge commit, `a968f75e`, at 22:13 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3493 (id 43768113757), from 22:13 to
+  22:33 UTC: every suite and the type check passed, in 19.4 minutes, against run 3491's 24.4. The checkout took 1.2
+  minutes against 1.2, the ETL suite, unchanged, 11.2 against 13.9, the presentation suite 42 seconds against 57, the
+  portal suite 93 against 142, the tenancy suite 32 against 43 and the type check 66 against 100. The job ended 10.6
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

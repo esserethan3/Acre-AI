@@ -213,6 +213,29 @@ In Burnet, only the new gate changes anything: two aggregate and lime holdings
 (53.3 and 56.6) now fail it. No Burnet score moves. Burnet's flood shares predate
 the area method; see the statewide report's limitations.
 
+## Districts on TCEQ's layer where a county record names none (2026-11-15)
+
+232 of the 254 county records in `county_rules.yaml` name no groundwater
+district; Williamson's alone says, in its own words, that none covers it. The
+water sub-score read every such record as the absence of a district: a well
+parcel in Bexar or Lubbock was scored "NO GCD — unmanaged and unmeasured" at
+45, though the Edwards Aquifer Authority and Trinity Glen Rose GCD, and High
+Plains UWCD No. 1, govern their wells. TCEQ's district layer, as
+`data/water/gcd_counties.json` reads it with slivers set aside, puts a district
+in 156 of those counties.
+
+- **Districts not read.** Where a record names no district, the districts the
+  layer puts in the county are scored as districts not read: the missing-data
+  prior and its confidence cap, with a line naming them and saying the county
+  record does not.
+- **No district on the layer.** In the other 76 the no-district path stands,
+  and its evidence cites the layer.
+- **A record that names its districts, or says none,** is read as it says.
+
+Measured on a 40-acre well parcel in every county: the 156 move, each from 45
+to 50 at the same confidence (0.45), and its develop-and-sell-lots score by
+1.0; no other county's score moves. The engine suite holds it in three checks.
+
 ## Reproduce
 
 The Burnet run below was built on the Regrid export. That export and everything derived from it were

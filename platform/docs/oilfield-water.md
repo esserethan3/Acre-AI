@@ -4705,6 +4705,13 @@ record cites by hash is on `main`.
   ETL suite, two checks larger, 11.7 against 12.9, the presentation suite 44 seconds against 48, the portal suite 98
   against 115, the tenancy suite 33 against 38 and the type check 70 against 75. The job ended 10.0 minutes inside its
   30-minute limit.
+- *2026-11-15, #170:* the engine docs' water rows say what the water score does with a stale reading and the parcel's
+  own districts, and #169's CI record: `02445e93` and `feecc121`. `checks.sh` passed in full on `feecc121`, 23 minutes
+  (16:10 to 16:33 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change since the branch's last push, and ran nothing. Its whole diff was Markdown, which the tests workflow's
+  pull-request trigger leaves alone, so no smoke job ran: it merged on that `checks.sh` pass, with a merge commit,
+  `f548e15a`, at 16:34 UTC, and the session's branch went on from it. The push that merged it touched only Markdown
+  too and started no run.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

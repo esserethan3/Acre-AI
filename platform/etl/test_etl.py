@@ -43530,6 +43530,113 @@ check(_c390 in _gl390 and _gl390.index("its enabling law (Special District Local
       "  on Jeff Davis County UWCD's groundwater line the billing totals follow the District's enabling law")
 del _jd390, _ys390, _at390, _ob390, _num390, _c390, _gl390
 release_stores()
+# ---------------------------------------------------------------- the oilfield lens says the district's own water records (2026-11-15)
+print("\nthe oilfield lens: the district's own records of what it has permitted and what was used, in the supply part")
+import importlib as _il391                                                 # noqa: E402
+
+_ol391 = _il391.import_module("oilfieldlens")
+_sl391 = _il391.import_module("sitelines")
+_pr391 = _il391.import_module("permitregisters")
+_rp391 = _il391.import_module("replyproduction")
+_dp391 = _il391.import_module("districtproduction")
+_gcd391 = _ol391.store_date("data/overlays/gcd.geojson")
+
+
+def _recs391(lz, part="supply"):
+    return [f for p in lz["parts"] if p["part"] == part for f in p["facts"] if f["row"] == "district_water_records"]
+
+
+_med391 = {"parcel.gcd": "Medina County GCD", "parcel.county": "Medina"}
+_lzm391 = _ol391.lens(_med391, lines={})
+_fm391 = _recs391(_lzm391)
+_glm391 = _sl391.groundwater_line(_med391) or ""
+_rgm391 = (_pr391.store("Medina County GCD") or {}).get("meta", {}).get("received")
+_rpm391 = (_rp391.entry("Medina County GCD") or ("", {}))[1].get("received")
+check(len(_fm391) == 2 and [f["text"] for f in _fm391] == [_pr391.clause("Medina County GCD"), _rp391.clause("Medina County GCD")]
+      and all(f["text"] and f["text"] in _glm391 for f in _fm391)
+      and _glm391.index(_fm391[0]["text"]) < _glm391.index(_fm391[1]["text"])
+      and all(f["reach"] == "Medina County GCD, the parcel's groundwater district (the parcel's own stamp)" for f in _fm391),
+      "at a parcel stamped Medina County GCD the supply part says the District's permit register and then the usage report "
+      "its office sent, each the groundwater line's own clause word for word and in the line's order")
+check(_rgm391 == _rpm391 == "2026-11-13"
+      and _fm391[0]["stores"] == {"data/water/district_permit_registers/": _rgm391, "data/overlays/gcd.geojson": _gcd391}
+      and _fm391[1]["stores"] == {"data/water/district_reply_production.yaml": _rpm391, "data/overlays/gcd.geojson": _gcd391}
+      and all(f["read"] == min(_rgm391, _gcd391) and f["read_last"] == max(_rgm391, _gcd391) for f in _fm391),
+      f"  each dated by the day the District's answer was received ({_rgm391}), beside TWDB's district map ({_gcd391}), the "
+      "fact by its oldest store")
+_sup391 = [f["row"] for p in _lzm391["parts"] if p["part"] == "supply" for f in p["facts"]]
+check(_sup391.index("district_water_records") >= len(_ol391.PARTS[0][3])
+      and all(r == "district_water_records" for r in _sup391[_sup391.index("district_water_records"):])
+      and not any(_recs391(_lzm391, p) for p in ("demand", "disposal")),
+      "  they follow the supply part's rows and its other district facts, and the demand and disposal parts have none")
+_hem391 = {"parcel.gcd": "Hemphill County UWCD", "parcel.county": "Hemphill"}
+_fh391 = _recs391(_ol391.lens(_hem391, lines={}))
+_glh391 = _sl391.groundwater_line(_hem391) or ""
+_rdh391 = (_rp391.readings("Hemphill County UWCD") or {}).get("meta", {}).get("received")
+check(len(_fh391) == 2 and all(f["text"] in _glh391 for f in _fh391)
+      and _fh391[1]["text"] == _rp391.clause("Hemphill County UWCD") and _fh391[1]["text"].startswith("the District's own meter readings")
+      and _rdh391 == "2026-11-12"
+      and _fh391[1]["stores"] == {"data/water/district_reply_production/": _rdh391, "data/overlays/gcd.geojson": _gcd391},
+      f"  at Hemphill County UWCD the meter readings its office sent are dated by their own store, received {_rdh391}")
+_gp391 = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))["parcels"]
+_at391 = {n: _recs391(_ol391.lens(p["record"], lines={})) for n, p in _gp391.items()}
+_pub391 = _ol391.store_date("data/water/district_production.json")
+check(sorted(n for n, fs in _at391.items() if fs) == ["kendall_hill_country", "pecos_fort_stockton", "reeves_orla"]
+      and all(len(_at391[n]) == 1 and _at391[n][0]["stores"] == {"data/water/district_production.json": _pub391,
+                                                                 "data/overlays/gcd.geojson": _gcd391}
+              and _at391[n][0]["text"] == _dp391.clause(_gp391[n]["record"].get("parcel.gcd"),
+                                                       _gp391[n]["record"].get("parcel.county")).lstrip("; ")
+              and _at391[n][0]["text"] in (_sl391.groundwater_line(_gp391[n]["record"]) or "")
+              for n in ("kendall_hill_country", "pecos_fort_stockton", "reeves_orla"))
+      and _at391["reeves_orla"][0]["text"].startswith("the district's own ")
+      and "approved" in _at391["reeves_orla"][0]["text"] and "produced in" in _at391["pecos_fort_stockton"][0]["text"],
+      f"  at the golden parcels: Orla, Fort Stockton and the Hill Country parcel each get its district's published report "
+      f"(Reeves County GGD's permit approvals, Middle Pecos GCD's and Cow Creek GCD's reported totals), dated by the "
+      f"store's read ({_pub391}); the other five, in districts with no record held or in none, get nothing")
+_hon391 = _ol391.lens({"location.lat": 29.3477, "location.lon": -99.1411, "parcel.county": "Medina"}, lines={})
+_fo391 = _recs391(_hon391)
+check(_hon391["district"] == "Edwards Aquifer Authority / Medina County GCD"
+      and [f["text"] for f in _fo391] == [f["text"] for f in _fm391]
+      and all(f["reach"] == "Medina County GCD, the parcel's groundwater district (TWDB's district map at the centroid)"
+              for f in _fo391),
+      "  at a point in two districts by TWDB's map and in no record's stamp (Hondo), each district speaks for itself: "
+      "Medina County GCD's two records, and none for the Edwards Aquifer Authority, which has none held")
+_real391 = _pr391.clause
+try:
+    _pr391.clause = lambda name: "a made-up register clause"
+    _gone391 = _ol391._record_facts({}, "Starr County GCD", "the parcel's own stamp")
+    _succ391 = _ol391._record_facts({}, "Starr County Drainage GCD", "the parcel's own stamp")
+finally:
+    _pr391.clause = _real391
+check(_gone391 == [] and [f["text"] for f in _succ391] == ["a made-up register clause"]
+      and _ol391._record_facts({}, None, "unknown") == [],
+      "  a stamp naming a district an enabling act replaced gets no record, as its groundwater line says none, while its "
+      "successor would; a point in no district gets none")
+_names391 = sorted({(f.get("properties") or {}).get("SHORTNAM") for f in json.load(open(os.path.join(
+    _REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]} - {None, ""})
+_all391 = {n: _ol391._record_facts({"parcel.gcd": n}, n, "the parcel's own stamp") for n in _names391}
+_bad391 = [n for n, fs in _all391.items() for f in fs
+           if f["text"] not in (_sl391.groundwater_line({"parcel.gcd": n}) or "") or not f["read"]]
+_by391 = {k: sum(1 for fs in _all391.values() for f in fs if k in f["stores"])
+          for k in ("data/water/district_production.json", "data/water/district_permit_registers/",
+                    "data/water/district_reply_production.yaml", "data/water/district_reply_production/")}
+check(not _bad391 and sum(_by391.values()) == sum(len(fs) for fs in _all391.values())
+      and all(len(fs) <= 3 for fs in _all391.values()),
+      f"  over TWDB's {len(_names391)} districts, {sum(1 for fs in _all391.values() if fs)} get a fact: "
+      f"{_by391['data/water/district_production.json']} by a published report, "
+      f"{_by391['data/water/district_permit_registers/']} by a register, "
+      f"{_by391['data/water/district_reply_production.yaml']} by a report or sheet their office sent and "
+      f"{_by391['data/water/district_reply_production/']} by meter readings; every one is word for word in that "
+      f"district's groundwater line and dated (not so: {_bad391[:2]})")
+_tl391 = _ol391.text_lines(_lzm391)
+_js391 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(any(t.startswith(f"  · Medina County GCD, the parcel's groundwater district (the parcel's own stamp) (read "
+                       f"{min(_rgm391, _gcd391)} to {max(_rgm391, _gcd391)}): the District's own permit register")
+          for t in _tl391)
+      and "district_water_records: 'District permits and use (its own records)'" in _js391,
+      "  the fact memo's lens says each with its reach and its read span, and the tract page's lens card names the row")
+del _lzm391, _fm391, _glm391, _fh391, _glh391, _gp391, _at391, _hon391, _fo391, _all391, _tl391, _js391
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

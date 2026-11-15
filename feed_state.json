@@ -1,18 +1,19 @@
 {
-  "generated": "2026-08-27T01:15:05",
+  "generated": "2026-11-15T09:26:09",
   "readings": {
     "bseacd_drought_v1": {
       "parser_id": "bseacd_drought_v1",
       "ok": true,
       "source_url": "https://bseacd.org/drought-status/",
-      "as_of": "2026-08-27",
-      "note": "drought-status page [HTTP 200, 103850 bytes]",
+      "as_of": "2026-11-15",
+      "note": "drought-status page [HTTP 200, 103386 bytes]",
       "current_stage": "Stage 3 Exceptional Drought",
       "new_permit_moratorium": false,
       "curtailment_pct": null,
       "confidence": 0.9,
       "evidence": "'District is in Stage 3 Exceptional Drought', effective 2025-10-01",
-      "declared_on": "2025-10-01"
+      "declared_on": "2025-10-01",
+      "refused": null
     },
     "swtcgcd_drought_v1": {
       "parser_id": "swtcgcd_drought_v1",
@@ -38,50 +39,57 @@
       "curtailment_pct": null,
       "confidence": 0.0,
       "evidence": "",
-      "declared_on": null
+      "declared_on": null,
+      "refused": {
+        "on": "2026-08-27",
+        "answer": "HTTP 202 (a challenge)"
+      }
     },
     "eaa_cpm_v1": {
       "parser_id": "eaa_cpm_v1",
       "ok": true,
       "source_url": "https://www.edwardsaquifer.org/",
-      "as_of": "2026-08-27",
-      "note": "San Antonio pool current-status widget [HTTP 200, 598939 bytes]",
+      "as_of": "2026-11-15",
+      "note": "San Antonio pool current-status widget [HTTP 200, 609623 bytes]",
       "current_stage": "Stage 2 CPM (San Antonio Pool)",
       "new_permit_moratorium": false,
       "curtailment_pct": {
         "san_antonio_pool": 30
       },
       "confidence": 0.9,
-      "evidence": "'30% CURRENT REDUCTION', J-17 10-day avg 641.2 ft",
-      "declared_on": null
+      "evidence": "'30% CURRENT REDUCTION', J-17 10-day avg 645.2 ft",
+      "declared_on": null,
+      "refused": null
     },
     "bpgcd_drought_v1": {
       "parser_id": "bpgcd_drought_v1",
       "ok": true,
       "source_url": "https://www.blancogroundwatertx.gov/drought",
-      "as_of": "2026-04-16",
-      "note": "dated district press release (2026-04-16) [HTTP 200, 108926 bytes]",
-      "current_stage": "Stage 2 (Moderate Drought)",
+      "as_of": "2026-11-15",
+      "note": "the district's press release and handout for the stage, the handout dated 2026-05-04 (the titles of documents on /drought) [HTTP 200, 114489 bytes]",
+      "current_stage": "Stage 3 (Severe Drought)",
       "new_permit_moratorium": false,
       "curtailment_pct": {
-        "district_goal": 10
+        "district_goal": 20
       },
-      "confidence": 0.85,
-      "evidence": "Drought Update 20260416 Drought Stage 2",
-      "declared_on": null
+      "confidence": 0.7,
+      "evidence": "'Press Release Drought Stage 3', 'DROUGHT STAGE 3-Handout 20260504'; the stage's goal: '20-50% reduction in groundwater use'",
+      "declared_on": "2026-05-04",
+      "refused": null
     },
     "ctgcd_drought_v1": {
       "parser_id": "ctgcd_drought_v1",
       "ok": true,
       "source_url": "https://www.centraltexasgcd.org/",
-      "as_of": "2026-08-27",
-      "note": "stage taken from a district ANNOUNCEMENT, not a live status widget; the post carries no publish date, so it cannot be aged against the drought TTL \u2014 treat as evidence of the current stage, not proof [HTTP 200, 276225 bytes]",
+      "as_of": "2026-11-15",
+      "note": "stage taken from a district ANNOUNCEMENT, not a live status widget; the post carries no publish date, so it cannot be aged against the drought TTL \u2014 treat as evidence of the current stage, not proof [HTTP 200, 290717 bytes]",
       "current_stage": "Stage 2 (Moderate)",
       "new_permit_moratorium": false,
       "curtailment_pct": null,
       "confidence": 0.7,
       "evidence": "'Drought Stage from 3 to 2' (moved 3 -> 2)",
-      "declared_on": null
+      "declared_on": null,
+      "refused": null
     },
     "hcuwcd_drought_v1": {
       "parser_id": "hcuwcd_drought_v1",
@@ -109,7 +117,11 @@
       "curtailment_pct": null,
       "confidence": 0.0,
       "evidence": "",
-      "declared_on": null
+      "declared_on": null,
+      "refused": {
+        "on": "2026-08-27",
+        "answer": "HTTP 403"
+      }
     },
     "bcragd_drought_v1": {
       "parser_id": "bcragd_drought_v1",
@@ -175,6 +187,38 @@
       "confidence": 0.0,
       "evidence": "",
       "declared_on": null
+    }
+  },
+  "robots": {
+    "https://bseacd.org": {
+      "status": 404,
+      "says": "none published",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
+    },
+    "https://www.edwardsaquifer.org": {
+      "status": 200,
+      "says": "read",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
+    },
+    "https://www.blancogroundwatertx.gov": {
+      "status": 200,
+      "says": "read",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
+    },
+    "https://www.centraltexasgcd.org": {
+      "status": 200,
+      "says": "read",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
+    },
+    "https://centraltexasgcd.org": {
+      "status": 200,
+      "says": "read",
+      "crawl_delay": null,
+      "asked_on": "2026-11-15"
     }
   }
 }

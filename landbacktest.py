@@ -1151,12 +1151,27 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
           "Conservation Goals Stage 1 Stage 2 Stage 3 Stage 4 Mild Drought "
           "Moderate Drought Severe Drought Critical Drought 20% reduction in "
           "groundwater use 30% reduction in groundwater use")
+    from datetime import date as _bd
     r = lf.parse_bpgcd(bp, "fixture://bpgcd")
     out.append(("feeds: bpgcd anchors on the dated press release, not the stage table",
-                r.ok and r.current_stage == "Stage 2 (Moderate Drought)"
-                and r.as_of == "2026-04-16", f"{r.current_stage} as_of {r.as_of}"))
+                r.ok and r.current_stage == "Stage 2 (Moderate Drought)" and r.declared_on == "2026-04-16"
+                and r.as_of == _bd.today().isoformat(), f"{r.current_stage} declared {r.declared_on}, read {r.as_of}"))
     out.append(("feeds: bpgcd confidence reflects a dated source",
-                r.confidence == 0.85, str(r.confidence)))
+                r.confidence == lf.age_confidence(0.85, _bd(2026, 4, 16)), str(r.confidence)))
+    bp2 = ("Press Release Drought Stage 3 (Severe).pdf DROUGHT STAGE 3-Handout 20260504.pdf TWDB Guide to Reservoir "
+           "Data 20260720.pdf Stages of Drought Conservation Goals Stage 1 Stage 2 Stage 3 Stage 4 Mild Drought "
+           "Moderate Drought Severe Drought Critical Drought 5-10% reduction in groundwater use 20% reduction in "
+           "groundwater use 20-50% reduction in groundwater use 50% + reduction in groundwater use")
+    r = lf.parse_bpgcd(bp2, "fixture://bpgcd")
+    out.append(("feeds: bpgcd reads its press release and dated handout, and the stage's own goal",
+                r.ok and r.current_stage == "Stage 3 (Severe Drought)" and r.declared_on == "2026-05-04"
+                and r.curtailment_pct == {"district_goal": 20}
+                and r.confidence == lf.age_confidence(0.7, _bd(2026, 5, 4)),
+                f"{r.current_stage} declared {r.declared_on}, goal {r.curtailment_pct}"))
+    two = bp2.replace("Press Release Drought Stage 3 (Severe).pdf",
+                      "Press Release Drought Stage 2 (Moderate).pdf Press Release Drought Stage 3 (Severe).pdf")
+    r = lf.parse_bpgcd(two, "fixture://bpgcd")
+    out.append(("feeds: bpgcd reads no stage where its press releases name two", not r.ok, r.note[:60]))
 
     eaa = ("Aquifer Conditions ... San Antonio Pool J-17 Index Well 10-day "
            "average 632.7 ft 35% CURRENT REDUCTION Uvalde Pool J-27 Index "
@@ -1426,12 +1441,120 @@ def calibrate() -> dict:
 
 # -------------------------------------------------------------------- main ---
 
+def feed_network_checks() -> list[tuple[str, bool, str]]:
+    """The live-feed poll under the crawlers' network rule (landfeeds.py, THE NETWORK RULE), on a connection that
+    answers from a table and records what it was asked: nothing here reaches a site."""
+    import json as _j, os as _os, tempfile as _tf
+    from datetime import date as _d
+    from typing import Any
+    from urllib.request import Request as _Req
+    import landfeeds as lf
+    rr = lf._robotsrule()
+    today = _d.today().isoformat()
+    out = []
+
+    class _Table(lf.Net):
+        def __init__(self, robots: dict, pages: dict) -> None:
+            self.answers, self.pages, self.asked, self.waits = robots, pages, [], []
+            self.robots = rr.Robots(self._robots_txt, lf.ROBOT_NAMES)
+            self.sleep = self.waits.append
+
+        def _robots_txt(self, origin: str) -> tuple[int, str]:
+            self.asked.append(origin + "/robots.txt")
+            return self.answers.get(origin, (404, ""))
+
+        def get(self, url: str) -> tuple[int, bytes, str | None]:
+            self.asked.append(url)
+            code, body = self.pages[url]
+            return code, body, None
+
+    eaa_url, bse_url = "https://a.example/", lf.PARSER_URLS["bseacd_drought_v1"]
+    eaa_page = b"<p>San Antonio Pool Stage 2 30% CURRENT REDUCTION, J-17 10-day avg 641.2 ft</p>" + b" " * 2100
+    bse_page = b"<p>The District is in Stage 2 Alarm Drought, effective October 1, 2026.</p>" + b" " * 2100
+    spec = {"counties": [{"name": "T", "groundwater_districts": [
+        {"district_name": "A", "live_feed": {"url": eaa_url, "parser_id": "eaa_cpm_v1"}},
+        {"district_name": "B", "live_feed": {"url": "https://b.example/", "parser_id": "bseacd_drought_v1"}}]}]}
+    eaa, rob = {"eaa_cpm_v1"}, "https://a.example/robots.txt"
+
+    def _state(readings: dict, prior: dict | None = None) -> dict:
+        fd, path = _tf.mkstemp(suffix=".json")
+        _os.close(fd)
+        if prior is not None:
+            with open(path, "w") as fh:
+                _j.dump({"readings": prior}, fh)
+        lf.write_state(readings, path, keep={"eaa_cpm_v1", "bseacd_drought_v1"})
+        with open(path) as fh:
+            st = _j.load(fh)
+        _os.unlink(path)
+        return st
+
+    t = _Table({"https://a.example": (200, "User-agent: *\nDisallow: /\n")}, {})
+    r = lf.poll_spec(spec, None, eaa, net=t)["eaa_cpm_v1"]
+    out.append(("feeds: robots.txt first, and a page it disallows is not asked",
+                not r.ok and "disallows" in r.note and r.refused is None and t.asked == [rob],
+                f"asked {t.asked}"))
+    t = _Table({"https://a.example": (200, "User-agent: *\nCrawl-delay: 7\n")}, {eaa_url: (200, eaa_page)})
+    r = lf.poll_spec(spec, None, eaa, net=t)["eaa_cpm_v1"]
+    out.append(("feeds: a site's Crawl-delay is kept before its page",
+                r.ok and r.current_stage == "Stage 2 CPM (San Antonio Pool)" and t.waits == [7.0]
+                and t.asked == [rob, eaa_url], f"waited {t.waits}"))
+    t = _Table({}, {eaa_url: (403, b"")})
+    r = lf.poll_spec(spec, None, eaa, net=t)["eaa_cpm_v1"]
+    st = _state({"eaa_cpm_v1": r})
+    t2, t3 = _Table({}, {eaa_url: (200, eaa_page)}), _Table({}, {eaa_url: (200, eaa_page)})
+    left, asked = lf.poll_spec(spec, st, eaa, net=t2), lf.poll_spec(spec, st, eaa, again=True, net=t3)
+    out.append(("feeds: a 403 is kept as the site's refusal, and not asked again",
+                r.refused == {"on": today, "answer": "HTTP 403"}
+                and st["readings"]["eaa_cpm_v1"]["refused"] == r.refused
+                and left == {} and t2.asked == [] and asked["eaa_cpm_v1"].ok and eaa_url in t3.asked,
+                f"refused {r.refused}; then asked {t2.asked}, with --again {t3.asked}"))
+    t = _Table({}, {eaa_url: (202, b"<html>a challenge</html>")})
+    r = lf.poll_spec(spec, None, eaa, net=t)["eaa_cpm_v1"]
+    t2 = _Table({"https://a.example": (403, "")}, {})
+    r2 = lf.poll_spec(spec, None, eaa, net=t2)["eaa_cpm_v1"]
+    out.append(("feeds: a challenge's 202 and a refused robots.txt are refusals too",
+                (r.refused or {}).get("answer") == "HTTP 202 (a challenge)"
+                and (r2.refused or {}).get("answer") == "robots.txt HTTP 403" and t2.asked == [rob],
+                f"{(r.refused or {}).get('answer')}; {(r2.refused or {}).get('answer')}"))
+    t = _Table({"https://a.example": (0, "")}, {})
+    r = lf.poll_spec(spec, None, eaa, net=t)["eaa_cpm_v1"]
+    out.append(("feeds: a robots.txt that does not answer is no refusal, and no page is asked",
+                not r.ok and r.refused is None and "could not be reached" in r.note
+                and t.asked == [rob], r.note[:60]))
+    was = {"eaa_cpm_v1": {"parser_id": "eaa_cpm_v1", "ok": True, "source_url": eaa_url, "as_of": "2026-11-01",
+                          "current_stage": "Stage 3 CPM (San Antonio Pool)", "note": "w", "refused": None},
+           "bseacd_drought_v1": {"parser_id": "bseacd_drought_v1", "ok": True, "source_url": bse_url,
+                                 "as_of": "2026-11-01", "current_stage": "Stage 1 Drought", "note": "w"}}
+    t = _Table({}, {bse_url: (200, bse_page)})
+    st = _state(lf.poll_spec(spec, {"readings": was}, {"bseacd_drought_v1"}, net=t), was)
+    sr = st["readings"]
+    out.append(("feeds: a poll of some feeds keeps the others' readings as they were",
+                sr["eaa_cpm_v1"] == was["eaa_cpm_v1"] and sr["bseacd_drought_v1"]["as_of"] == today
+                and sr["bseacd_drought_v1"]["current_stage"] == "Stage 2 Alarm Drought" and t.asked[-1] == bse_url,
+                str(sorted(sr))))
+    t = _Table({}, {eaa_url: (403, b"")})
+    st = _state(lf.poll_spec(spec, {"readings": was}, eaa, net=t), was)
+    kept = st["readings"]["eaa_cpm_v1"]
+    out.append(("feeds: a refusal keeps the last good reading at its own date, and says so",
+                kept["ok"] and kept["as_of"] == "2026-11-01" and kept["refused"] == {"on": today, "answer": "HTTP 403"}
+                and "refused (HTTP 403)" in kept["last_poll_failed"], str(kept.get("last_poll_failed"))[:60]))
+    held = lf._HeldRedirects()
+    held.robots = rr.Robots(lambda o: (200, "User-agent: *\nDisallow: /private\n"), lf.ROBOT_NAMES)
+    follow: Any = held.redirect_request
+    barred = follow(_Req("https://a.example/x"), None, 302, "Found", {}, "https://a.example/private/p")
+    went = follow(_Req("https://a.example/x"), None, 302, "Found", {}, "https://a.example/open")
+    out.append(("feeds: a redirect the site's robots.txt disallows is not followed",
+                barred is None and held.barred == "https://a.example/private/p"
+                and went is not None and went.full_url == "https://a.example/open", str(held.barred)))
+    return out
+
+
 def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks()
-              + parser_fixture_checks() + yield_mechanics_checks() + energy_checks()
+              + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
               + solar_checks() + frontage_checks() + state_floor_checks()
               + water_assumption_checks())
     for name, ok, detail in checks:

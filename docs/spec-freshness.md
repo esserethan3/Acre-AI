@@ -7,6 +7,8 @@ can be switched off by a very small mistake. This is how to check they are on.
 ```bash
 python3 landspec.py          # spec health, expiring facts, live feed coverage
 python3 landfeeds.py         # poll the district feeds (add --write to save)
+python3 landfeeds.py --only eaa_cpm_v1 --write   # poll one feed; the rest stay
+python3 landfeeds.py --again # ask again the sources that refused
 python3 landbacktest.py      # 30 checks, 9 of them freshness
 ```
 
@@ -98,6 +100,49 @@ is enforceable against a permit. The water sub-score priced both at
 restriction nobody imposed. Parsers key a recommendation under `voluntary_*`;
 it now carries half the weight and says which it is.
 
+## The poll asks the way the crawlers ask (2026-11-15)
+
+`landfeeds.py` fetched the district pages without a look at robots.txt, and each
+poll asked again the sites that had refused the one before it: Cow Creek's 403
+and Hays Trinity's challenge of 2026-08-27 would have been asked again at the
+next run. It keeps the rule the repository's crawlers keep now
+(`platform/bulk/robotsrule.py`):
+
+- **robots.txt first**, once a poll and before any page of the site. A page it
+  disallows, or a redirect to one, is not requested, and its Crawl-delay is
+  kept. What each site's file said is kept in `feed_state.json` under `robots`.
+- **A refusal is the site's word.** A page answered 401, 403, 406 or 407, a
+  robots.txt refused, or the 202 of a bot challenge is recorded as `refused`
+  (the day, and what the site answered). It is never retried, and later polls do
+  not ask that source until a person passes `--again`. A refusal keeps the last
+  good reading at its own date, as every failed poll does.
+- **A poll of some feeds** (`--only eaa_cpm_v1,bseacd_drought_v1`) leaves the
+  other feeds' records as they were. `write_state` replaced the whole map
+  before, so a poll of one feed would have dropped the rest.
+
+The two refusals the file already held, Cow Creek's and Hays Trinity's of
+2026-08-27, are written as `refused`. Cow Creek's site answered the
+permit-register crawler on 2026-09-22; a person who wants its stage polled again
+passes `--again`.
+
+**Blanco-Pedernales' parser reads the page as it is now.** Its `/drought` page
+no longer carries the dated Drought Update line; it lists the stage's press
+release and handout ("Press Release Drought Stage 3 (Severe)", "DROUGHT STAGE
+3-Handout 20260504"), read where every one names the same stage. Two older
+faults go with it. The release's date was stamped as the reading's `as_of`, so a
+release more than 14 days old never reached a score, and Blanco's stage had not
+since April: it is the declaration's date now (`declared_on`), aged by
+`age_confidence` as every parser's is. And the goal was the table's first cell,
+Stage 1's 5-10%, whatever the stage: it is the stage's own cell now, a range
+read at its floor.
+
+**The DSL-2 suite no longer depends on the day of the last poll.** It scores
+through the live overlay, and its drought check needed Burnet's stage unpolled,
+which held only because `feed_state.json` had not been written since 2026-08-27:
+a poll would have failed it for the 14 days a reading counts. The check makes
+the unpolled stage from the file alone now, and a second check applies a fresh
+reading to a copy and finds it scored as read.
+
 ## Current state
 
 Five of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
@@ -133,6 +178,24 @@ Five of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
   browser poll from the operator's machine, or dated manual entry. Its staleness
   no longer excludes the county — see the starved-gate handling in
   [platform/docs/value-leads.md](../platform/docs/value-leads.md).
+
+**The poll of 2026-11-15** asked four feeds, under the rule above, and Blanco's
+again once its parser read the page:
+
+- `bseacd_drought_v1` (Travis, Hays): Stage 3 Exceptional Drought, effective
+  2025-10-01.
+- `eaa_cpm_v1` (Hays, Medina, Atascosa, Comal, Guadalupe): Stage 2 CPM for the
+  San Antonio pool, a 30% reduction; J-17's 10-day average 645.2 ft.
+- `ctgcd_drought_v1` (Burnet): Stage 2 (Moderate), from an undated announcement
+  (confidence 0.7).
+- `bpgcd_drought_v1` (Blanco): Stage 3 (Severe Drought), from the district's
+  press release and its handout of 2026-05-04 (confidence 0.7); the stage's goal
+  a 20-50% reduction in groundwater use, read as 20.
+
+Hill Country UWCD was not asked: its site answered the permit-register crawler
+406 on 2026-09-22 (`data/water/district_permit_registers.json`). The four
+readings count through 2026-11-29, 14 days, and every scoring path is back on
+the raw spec after that until the next poll.
 
 **Known inconsistency, next on the list:** `run_gates` now reports
 `GCD_PERMIT_MORATORIUM` as UNKNOWN when its reading is past TTL, but

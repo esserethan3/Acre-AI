@@ -22,15 +22,23 @@ Two parsers, the pair CONTINUE_HERE.md flagged as highest value:
 Discipline, unchanged: a fetch we cannot complete or parse returns ok=False and
 writes NOTHING. It never overwrites a verified value with a guess.
 
+The sites are asked under the crawlers' network rule (THE NETWORK RULE below):
+robots.txt first, and a source that refused is not asked again until a person
+says so.
+
     python3 landfeeds.py            # poll and show readings
     python3 landfeeds.py --write    # also write feed_state.json overlay
+    python3 landfeeds.py --only eaa_cpm_v1,bseacd_drought_v1 --write
+                                    # poll these feeds; the others' readings stay
+    python3 landfeeds.py --again    # ask again the sources that refused
 """
 
 from __future__ import annotations
-import re, html, json, os, ssl, sys
+import re, html, json, os, ssl, sys, time
 from dataclasses import dataclass, asdict
 from datetime import date, datetime
-from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request
+from typing import Any
+from urllib.request import build_opener, ProxyHandler, HTTPSHandler, HTTPRedirectHandler, Request
 from urllib.error import URLError, HTTPError
 from urllib.request import getproxies
 
@@ -43,42 +51,143 @@ STATE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "feed_stat
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
+# ------------------------------------------------------------ the network rule ----
+#
+# THE NETWORK RULE. The sites polled here are the districts' and the EAA's own,
+# and they are asked the way the repository's crawlers ask them
+# (platform/bulk/robotsrule.py): a site's robots.txt first, once a poll and
+# before any page of it; a page it disallows, or a redirect to one, is not
+# requested; its Crawl-delay is kept. A refusal -- 401, 403, 406 or 407, a
+# robots.txt refused, or the 202 a bot challenge answers with -- is the site's
+# word. It is recorded as one (`refused`), never retried or worked around, and
+# later polls do not ask that source again until a person says to (--again).
+# Until 2026-11-15 this module asked no robots.txt, and every poll asked again
+# the sites that had refused the one before it.
+UA = "Mozilla/5.0 (landfeeds)"
+# What a robots.txt group may call this poller: its own name, and its library's.
+ROBOT_NAMES = (UA, "Python-urllib")
+REFUSALS = (401, 403, 406, 407)
+CHALLENGE = 202          # how a bot challenge answers a page (Hays Trinity's, 2026-08-27)
+
+
+def _robotsrule():
+    """The crawlers' rule, platform/bulk/robotsrule.py. Asked for only when a
+    poll runs, so the scoring paths that import this module for its overlay put
+    nothing on the import path; appended, so no module of the same name is
+    shadowed."""
+    bulk = os.path.join(os.path.dirname(os.path.abspath(__file__)), "platform", "bulk")
+    if bulk not in sys.path:
+        sys.path.append(bulk)
+    import robotsrule
+    return robotsrule
+
+
+class _HeldRedirects(HTTPRedirectHandler):
+    """A page's redirects held to the rule: one to an address the site's
+    robots.txt does not allow is not followed, and the answer that redirects is
+    the one returned; one it allows waits the target's Crawl-delay first. A
+    robots.txt's own redirects are followed as they come."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.robots: Any = None
+        self.barred: str | None = None
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        rb = self.robots
+        if rb is not None and not rb.asking:
+            if not rb.allows(newurl):
+                self.barred = newurl
+                return None
+            time.sleep(rb.wait(newurl, 0.0))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _decoded(raw: bytes) -> str:
+    # Some district sites send gzip regardless of Accept-Encoding
+    # (ccgcd.org does). Un-gzipped bytes decoded with replace produce
+    # mojibake that contains no words at all — every regex "fails" and
+    # the reading looks like a page with nothing on it, which is the
+    # dangerous kind of wrong. Sniff the magic bytes instead of
+    # trusting headers.
+    if raw[:2] == b"\x1f\x8b":
+        import gzip as _gz
+        try:
+            raw = _gz.decompress(raw)
+        except OSError:
+            pass
+    return raw.decode("utf-8", "replace")
+
+
+class Net:
+    """One poll's connection: a single opener (the session's proxy, TLS verified
+    against its CA bundle) whose redirects are held to the rule, and the rule,
+    each robots.txt asked through that opener under this poller's name."""
+
+    def __init__(self, timeout: int = 40) -> None:
+        try:
+            ctx = ssl.create_default_context(cafile=_CA)
+        except Exception:
+            ctx = ssl.create_default_context()
+        self.timeout = timeout
+        self.sleep = time.sleep          # a check hands in its own, to wait for nothing
+        self.held = _HeldRedirects()
+        self.opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx), self.held)
+        self.robots = _robotsrule().Robots(self._robots_txt, ROBOT_NAMES)
+        self.held.robots = self.robots
+
+    def _robots_txt(self, origin: str) -> tuple[int, str]:
+        """(status, text) of a site's robots.txt; status 0 where no answer came."""
+        try:
+            req = Request(origin + "/robots.txt", headers={"User-Agent": UA})
+            with self.opener.open(req, timeout=self.timeout) as r:
+                return r.getcode() or 0, _decoded(r.read())
+        except HTTPError as e:
+            return e.code, ""
+        except (URLError, TimeoutError, OSError, ValueError):
+            return 0, ""
+
+    def get(self, url: str) -> tuple[int, bytes, str | None]:
+        """(status, body, barred) of one GET: barred names the address of a
+        redirect the rule did not let it follow, which was never requested."""
+        self.held.barred = None
+        try:
+            with self.opener.open(Request(url, headers={"User-Agent": UA}), timeout=self.timeout) as r:
+                return r.getcode() or 0, r.read(), None
+        except HTTPError as e:
+            return e.code, b"", self.held.barred
+
+
 # ------------------------------------------------------------------ fetch ----
 
-def fetch_text(url: str, timeout: int = 40) -> tuple[str | None, str]:
-    """Return (plaintext, note). plaintext is None on any failure — the caller
-    must treat None as UNKNOWN, never as an empty/absent stage."""
+def fetch_text(url: str, net: Net | None = None) -> tuple[str | None, str, str | None]:
+    """Return (plaintext, note, refused). plaintext is None on any failure — the
+    caller must treat None as UNKNOWN, never as an empty/absent stage. refused
+    is the site's refusal as it answered, None where it did not refuse."""
+    net = net or Net()
+    rb = net.robots
+    if not rb.allows(url):
+        said = rb.rule(url)
+        refused = f"robots.txt HTTP {said['status']}" if said["says"] == "refused" else None
+        return None, f"not fetched: {rb.why_not(url)}", refused
+    net.sleep(rb.wait(url, 0.0))
     try:
-        ctx = ssl.create_default_context(cafile=_CA)
-    except Exception:
-        ctx = ssl.create_default_context()
-    opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx))
-    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (landfeeds)"})
-    try:
-        with opener.open(req, timeout=timeout) as r:
-            code = r.getcode()
-            raw = r.read()
-            # Some district sites send gzip regardless of Accept-Encoding
-            # (ccgcd.org does). Un-gzipped bytes decoded with replace produce
-            # mojibake that contains no words at all — every regex "fails" and
-            # the reading looks like a page with nothing on it, which is the
-            # dangerous kind of wrong. Sniff the magic bytes instead of
-            # trusting headers.
-            if raw[:2] == b"\x1f\x8b":
-                import gzip as _gz
-                try:
-                    raw = _gz.decompress(raw)
-                except OSError:
-                    pass
-            body = raw.decode("utf-8", "replace")
-    except HTTPError as e:
-        return None, f"HTTP {e.code}"
-    except (URLError, TimeoutError, OSError) as e:
-        return None, f"fetch failed: {e}"
-    if code != 200 or len(body) < 2000:
-        return None, f"HTTP {code}, {len(body)} bytes (challenge/stub?)"
+        code, raw, barred = net.get(url)
+    except (URLError, TimeoutError, OSError, ValueError) as e:
+        return None, f"fetch failed: {e}", None
+    if barred:
+        return None, f"not fetched: it redirects to {barred}, which the site's robots.txt disallows", None
+    if code in REFUSALS:
+        return None, f"refused (HTTP {code})", f"HTTP {code}"
+    body = _decoded(raw)
+    if code == CHALLENGE:
+        return None, f"refused (HTTP {code}, {len(body)} bytes: a challenge)", f"HTTP {code} (a challenge)"
+    if code != 200:
+        return None, f"HTTP {code}", None
+    if len(body) < 2000:
+        return None, f"HTTP {code}, {len(body)} bytes (challenge/stub?)", None
     text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)))
-    return text, f"HTTP {code}, {len(body)} bytes"
+    return text, f"HTTP {code}, {len(body)} bytes", None
 
 
 # ---------------------------------------------------------------- reading ----
@@ -103,6 +212,10 @@ class FeedReading:
     # years without an update is a reason for doubt, and that doubt has to live
     # somewhere other than a human's memory.
     declared_on: str | None = None
+    # The site's refusal, where it refused: {"on": the day, "answer": what it
+    # answered}. A source that refused is not asked again until a person says
+    # to (THE NETWORK RULE).
+    refused: dict | None = None
 
 
 def _declared_on(text: str) -> date | None:
@@ -328,39 +441,63 @@ def parse_cowcreek(text: str, url: str) -> FeedReading:
 
 
 def parse_bpgcd(text: str, url: str) -> FeedReading:
-    """Blanco-Pedernales GCD. The /drought page carries a DATED press-release
+    """Blanco-Pedernales GCD. The /drought page carried a DATED press-release
     line — 'PRESS RELEASE - Drought Update 20260416 Drought Stage 2' — which is
-    better sourcing than most districts manage. The page ALSO carries the full
-    four-stage definitions table ('Stage 1 Stage 2 Stage 3 Stage 4 Mild
-    Moderate Severe Critical'), so the regex anchors on the Drought Update line
-    rather than the first 'Stage N' on the page, which would read the TABLE."""
+    better sourcing than most districts manage. By 2026-11-15 it lists the
+    stage's documents instead, a press release and a dated handout ('Press
+    Release Drought Stage 3 (Severe).pdf', 'DROUGHT STAGE 3-Handout
+    20260504.pdf'), read where every press release and handout named is one
+    stage's. The page ALSO carries the full four-stage definitions table
+    ('Stage 1 Stage 2 Stage 3 Stage 4 Mild Moderate Severe Critical'), so no
+    regex reads the first 'Stage N' on the page, which would read the TABLE.
+
+    The release's date is the DECLARATION's (declared_on, aged by
+    age_confidence like every parser's), not the reading's. Until 2026-11-15 it
+    was stamped as as_of, so a release more than 14 days old never reached a
+    score, and Blanco's stage had not since April. And the goal is the stage's
+    own cell of the table's goal row ('5-10%', '20%', '20-50%', '50% +'; a
+    range read at its floor), not the row's first, Stage 1's, whatever the
+    stage."""
     today = date.today().isoformat()
     r = FeedReading("bpgcd_drought_v1", False, url, today)
     m = re.search(r"Drought\s+Update\s*(\d{8})\s*.{0,40}?Drought\s+Stage\s*([0-4])", text, re.I)
-    if not m:
+    releases = set(re.findall(r"Press\s+Release\s+Drought\s+Stage\s*([0-4])", text, re.I))
+    handouts = re.findall(r"DROUGHT\s+STAGE\s*([0-4])\s*-\s*Handout\s*(\d{8})", text, re.I)
+    if m:
+        upd, stage = m.group(1), m.group(2)
+        base, how = 0.85, f"dated district press release ({upd[:4]}-{upd[4:6]}-{upd[6:]})"
+        r.evidence = re.sub(r"\s+", " ", m.group(0)).strip()
+    elif len(releases) == 1 and handouts and {s for s, _ in handouts} == releases:
+        stage = next(iter(releases))
+        upd = max(d for _, d in handouts)
+        base = 0.7
+        how = (f"the district's press release and handout for the stage, the handout dated "
+               f"{upd[:4]}-{upd[4:6]}-{upd[6:]} (the titles of documents on /drought)")
+        r.evidence = f"'Press Release Drought Stage {stage}', 'DROUGHT STAGE {stage}-Handout {upd}'"
+    else:
         m2 = re.search(r"(?:currently|now|declared|remains?)\s+in\s+Drought\s+Stage\s*([0-4])", text, re.I)
         if not m2:
-            r.note = "no dated Drought Update line or current-stage sentence on /drought"
+            r.note = "no dated Drought Update line, stage documents or current-stage sentence on /drought"
             return r
         stage, upd = m2.group(1), None
-        r.confidence = 0.7
+        base, how = 0.7, "current-stage sentence without a date"
         r.evidence = re.sub(r"\s+", " ", m2.group(0)).strip()
-        r.note = "current-stage sentence without a date"
-    else:
-        upd, stage = m.group(1), m.group(2)
-        r.confidence = 0.85
-        r.evidence = re.sub(r"\s+", " ", m.group(0)).strip()
-        r.note = f"dated district press release ({upd[:4]}-{upd[4:6]}-{upd[6:]})"
-        r.as_of = f"{upd[:4]}-{upd[4:6]}-{upd[6:]}"   # the release date, not the poll date
+    declared = date(int(upd[:4]), int(upd[4:6]), int(upd[6:])) if upd else None
+    r.declared_on = declared.isoformat() if declared else None
+    r.confidence = age_confidence(base, declared)
+    r.note = how
     label = {"1": "Stage 1 (Mild Drought)", "2": "Stage 2 (Moderate Drought)",
              "3": "Stage 3 (Severe Drought)", "4": "Stage 4 (Critical Drought)"}.get(stage)
     r.ok = True
     r.current_stage = label or f"Drought Stage {stage}"
     r.new_permit_moratorium = bool(
         re.search(r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I))
-    mc = re.search(r"(\d{1,3})\s*%\s*(?:\+\s*)?reduction in groundwater use", text, re.I)
-    if mc:
-        r.curtailment_pct = {"district_goal": int(mc.group(1))}
+    goals = list(re.finditer(r"(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*%\s*(?:\+\s*)?reduction in groundwater use",
+                             text, re.I))
+    if len(goals) == 4 and stage in ("1", "2", "3", "4"):
+        g = goals[int(stage) - 1]
+        r.curtailment_pct = {"district_goal": int(g.group(1))}
+        r.evidence += f"; the stage's goal: '{' '.join(g.group(0).split())}'"
     return r
 
 
@@ -444,24 +581,42 @@ def feeds_in_spec(spec: dict):
                 yield c["name"], g["district_name"], lf
 
 
-def poll_spec(spec: dict) -> dict[str, FeedReading]:
-    """Poll each DISTINCT (parser_id,url) once; key readings by parser_id."""
+def refused_sources(state: dict | None) -> dict[str, dict]:
+    """The sources a state records as refused, by parser_id: their refusal."""
+    return {pid: rd["refused"] for pid, rd in ((state or {}).get("readings") or {}).items()
+            if isinstance(rd, dict) and isinstance(rd.get("refused"), dict)}
+
+
+def poll_spec(spec: dict, prior: dict | None = None, only: set[str] | None = None,
+              again: bool = False, net: Net | None = None) -> dict[str, FeedReading]:
+    """Poll each DISTINCT (parser_id,url) once; key readings by parser_id.
+
+    Under THE NETWORK RULE. `prior` is the state the last poll wrote: a source
+    it records as refused is not asked unless `again`, and is left out of the
+    result, as is every feed `only` (where given) does not name, so that
+    write_state keeps their records as they were."""
+    held = refused_sources(prior)
     seen: dict[tuple, FeedReading] = {}
     for _, _, lf in feeds_in_spec(spec):
         pid = lf["parser_id"]
         url = PARSER_URLS.get(pid) or lf.get("url", "")
         key = (pid, url)
-        if key in seen:
+        if key in seen or (only is not None and pid not in only) or (pid in held and not again):
             continue
         parser = PARSERS.get(pid)
         if not parser:
             seen[key] = FeedReading(pid, False, url, date.today().isoformat(),
                                     note="no parser registered")
             continue
-        text, fnote = fetch_text(url) if url else (None, "no url")
+        if url:
+            net = net or Net()
+            text, fnote, refused = fetch_text(url, net)
+        else:
+            text, fnote, refused = None, "no url", None
         if text is None:
             seen[key] = FeedReading(pid, False, url, date.today().isoformat(),
-                                    note=f"fetch blocked ({fnote}) — keeping verified spec value")
+                                    note=f"fetch blocked ({fnote}) — keeping verified spec value",
+                                    refused={"on": date.today().isoformat(), "answer": refused} if refused else None)
         else:
             rd = parser(text, url)
             rd.note = f"{rd.note} [{fnote}]"
@@ -469,7 +624,8 @@ def poll_spec(spec: dict) -> dict[str, FeedReading]:
     return {rd.parser_id: rd for rd in seen.values()}
 
 
-def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH) -> None:
+def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH,
+                keep=(), robots: dict | None = None) -> None:
     """Persist EVERY reading, including the failures.
 
     This used to filter on `rd.ok`, which threw away the one record that says a
@@ -496,24 +652,43 @@ def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH) -> Non
     ORIGINAL as_of — never restamped, or it would be immortal — plus a note and
     `last_poll_failed` saying the refresh did not happen. It then ages out on
     its own through apply_overlay's freshness window instead of disappearing.
-    A parser with no prior success keeps today's failure exactly as before."""
-    prior = {pid: rd for pid, rd in load_state(path).get("readings", {}).items()
-             if isinstance(rd, dict) and rd.get("ok")}
-    out = {}
+    A parser with no prior success keeps today's failure exactly as before.
+
+    A refusal travels with the reading it leaves standing: the carried-forward
+    reading takes the failure's `refused` (None where the failure was no
+    refusal), so the next poll knows not to ask. And a poll that did not take a
+    feed -- one `--only` left out, or a refused source not asked again -- leaves
+    it out of `readings`; its record, where `keep` names it, is written as it
+    was, so a partial poll never drops a reading it did not take. `robots` is
+    what each site's robots.txt said at this poll, kept beside the readings
+    with the day it was asked; a site this poll did not ask keeps its entry."""
+    prior_state = load_state(path)
+    prior_all = {pid: rd for pid, rd in (prior_state.get("readings") or {}).items()
+                 if isinstance(rd, dict)}
+    prior = {pid: rd for pid, rd in prior_all.items() if rd.get("ok")}
+    new = {}
     for pid, rd in readings.items():
         d = asdict(rd)
         if not d.get("ok") and pid in prior:
-            keep = dict(prior[pid])
-            keep["last_poll_failed"] = (f"{date.today().isoformat()}: "
+            kept = dict(prior[pid])
+            kept["last_poll_failed"] = (f"{date.today().isoformat()}: "
                                         f"{d.get('note') or 'poll failed'}")
-            keep["note"] = (f"{keep.get('note', '')} "
+            kept["note"] = (f"{kept.get('note', '')} "
                             f"[NOT REFRESHED — reading still as of "
-                            f"{keep.get('as_of')}]").strip()
-            out[pid] = keep
+                            f"{kept.get('as_of')}]").strip()
+            kept["refused"] = d.get("refused")
+            new[pid] = kept
         else:
-            out[pid] = d
-    payload = {"generated": datetime.now().isoformat(timespec="seconds"),
-               "readings": out}
+            new[pid] = d
+    keep = set(keep)
+    out = {pid: new[pid] if pid in new else prior_all[pid]
+           for pid in dict.fromkeys([*prior_all, *new]) if pid in new or pid in keep}
+    payload: dict[str, Any] = {"generated": datetime.now().isoformat(timespec="seconds"),
+                               "readings": out}
+    said = dict(prior_state.get("robots") or {})
+    said.update({o: {**r, "asked_on": date.today().isoformat()} for o, r in (robots or {}).items()})
+    if said:
+        payload["robots"] = said
     with open(path, "w") as fh:
         json.dump(payload, fh, indent=2)
 
@@ -614,8 +789,21 @@ def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14)
 
 def main() -> None:
     import yaml
+    args = sys.argv[1:]
+    only = None
+    for i, a in enumerate(args):
+        if a.startswith("--only="):
+            only = {p for p in a.split("=", 1)[1].split(",") if p}
+        elif a == "--only" and i + 1 < len(args):
+            only = {p for p in args[i + 1].split(",") if p}
+    again = "--again" in args
     spec = yaml.safe_load(open("county_rules.yaml"))
-    readings = poll_spec(spec)
+    declared = {lf["parser_id"] for _, _, lf in feeds_in_spec(spec)}
+    if only is not None and not only <= declared:
+        raise SystemExit(f"--only names no feed in the spec: {', '.join(sorted(only - declared))}")
+    prior = load_state()
+    net = Net()
+    readings = poll_spec(spec, prior, only, again, net)
     print("=" * 68)
     print("LIVE FEED POLL")
     print("=" * 68)
@@ -628,11 +816,17 @@ def main() -> None:
                   f"  curtail={rd.curtailment_pct}  conf={rd.confidence}")
             print(f"       evidence: {rd.evidence}")
         print(f"       note: {rd.note}")
+        if rd.refused:
+            print(f"       refused: {rd.refused['answer']} -- not asked again until --again")
+    for pid, ref in sorted(refused_sources(prior).items()):
+        if pid not in readings and (only is None or pid in only):
+            print(f"[-- ] {pid}")
+            print(f"       not asked: the source refused on {ref.get('on')} ({ref.get('answer')}); --again asks it")
     n_ok = sum(r.ok for r in readings.values())
     print("-" * 68)
     print(f"{n_ok}/{len(readings)} feeds live.")
-    if "--write" in sys.argv:
-        write_state(readings)
+    if "--write" in args:
+        write_state(readings, keep=declared, robots=net.robots.record())
         touched = apply_overlay(spec, load_state())
         print(f"wrote {STATE_PATH}; overlay would refresh {touched} district feed(s).")
 

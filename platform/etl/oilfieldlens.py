@@ -11,15 +11,19 @@ landscore.py) import nothing of this, and nothing here reads a score.
 
 WHAT A FACT IS. A site line's own sentence (sitelines.LINES, so the lens and the rows never say different things), with
 the reach the line measures over and the date each store under it was read (data/water/freshness.json, or an overlay's or
-a rules file's own date); the fact is dated by its oldest store. A line with nothing to say is said as an absence within
+a rules file's own date, or the day a district's answer to a records request was received); the fact is dated by its
+oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
 that district's own rules where the supply row is silent, what its enabling law says of oilfield water (districtlaws.py:
 wells the Railroad Commission permits, water leaving the district and the chapter's own lines on oil and gas in the
 supply part, its standing before the Commission on an injection well in the disposal part),
-and a basin label: which of USGS's assessment units hold the
-point (build_permian_aus.py: the Midland and Delaware Basins' shale releases, then the Permian Basin Province's 2008
-assessment; build_eagleford_aus.py: the Eagle Ford Group), said as assessment units, never as the basin itself.
+what its own records give of what it has permitted and what was used, in the groundwater line's own words, in the
+supply part (districtproduction.py: the report it publishes; permitregisters.py: the permit register its office sent;
+replyproduction.py: the reports, charts, sheets and readings its office sent), and a basin label: which of USGS's
+assessment units hold the point (build_permian_aus.py: the Midland and Delaware Basins' shale releases, then the
+Permian Basin Province's 2008 assessment; build_eagleford_aus.py: the Eagle Ford Group), said as assessment units,
+never as the basin itself.
 
 THE PARTS.
   supply    water an oilfield draws near here and the rules on drawing it
@@ -41,13 +45,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import districtlaws                                                        # noqa: E402
 import districtoilfield                                                    # noqa: E402
+import districtproduction                                                  # noqa: E402
+import gcdnames                                                            # noqa: E402
 import oilfieldsupply                                                      # noqa: E402
+import permitregisters                                                     # noqa: E402
+import replyproduction                                                     # noqa: E402
 import sitelines                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
 GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 LAW_STORE = "data/water/district_enabling_laws.json"
+# The district's own records of what it has permitted and what was used, as the groundwater line reads them: the report
+# it publishes, the registers the districts' offices sent, and the records they sent of what was pumped or billed (the
+# reports, charts and sheets a person read into one file, the meter readings imported store by store).
+PRODUCTION_STORE = "data/water/district_production.json"
+REGISTER_STORE = "data/water/district_permit_registers/"
+REPLY_STORE = "data/water/district_reply_production.yaml"
+READINGS_STORE = "data/water/district_reply_production/"
 AU_LAYER = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
 EF_LAYER = os.path.join(ROOT, "data", "overlays", "eagleford_aus.geojson")
 HV_LAYER = os.path.join(ROOT, "data", "overlays", "haynesville_aus.geojson")
@@ -206,10 +221,20 @@ def _own_date(rel: str) -> str | None:
 
 def store_date(rel: str, district: str | None = None) -> str | None:
     """When the source under a store was read: freshness.json's retrieved date, else the store's own date; for the district
-    rules file, the date the parcel's district's oilfield block was read by hand."""
+    rules file, the date the parcel's district's oilfield block was read by hand; for the registers and the records the
+    districts' offices sent, the day the parcel's district's answer was received, which is what the record is as of."""
     if rel == "data/water/district_rules.yaml":
         hit = districtoilfield.record(district) if district else None
         return (hit[1].get("read_on") if hit else None)
+    if rel == REGISTER_STORE:
+        reg = permitregisters.store(district) if district else None
+        return ((reg or {}).get("meta") or {}).get("received")
+    if rel == REPLY_STORE:
+        sent = replyproduction.entry(district) if district else None
+        return (sent[1].get("received") if sent else None)
+    if rel == READINGS_STORE:
+        read = replyproduction.readings(district) if district else None
+        return ((read or {}).get("meta") or {}).get("received")
     name = rel[len("data/water/"):] if rel.startswith("data/water/") else rel[len("data/"):]
     f = _freshness()
     for k in (name, name.rstrip("/") + ".json"):
@@ -341,6 +366,8 @@ def lens(record: dict, lines: dict | None = None) -> dict:
             facts += _district_facts(facts[0], rec, district, known_by)
         if key in ("supply", "disposal"):
             facts += _law_facts(key, district, known_by)
+        if key == "supply":
+            facts += _record_facts(rec, district, known_by)
         parts.append({"part": key, "title": title, "about": about, "facts": facts, "not_held": list(NOT_HELD.get(key, ()))})
     return {"parts": parts, "district": district, "district_from": known_by, "basin": basin_of(rec), "is_not": IS_NOT}
 
@@ -389,6 +416,29 @@ def _law_facts(part: str, district: str | None, known_by: str) -> list[dict]:
                              + "; ".join(said) + " — the chapter as the code prints it, beside chapter 36 of the "
                              "Water Code; not the district's rules, and not a permit"),
                     "stores": dated, **_span(dated)})
+    return out
+
+
+def _record_facts(rec: dict, district: str | None, known_by: str) -> list[dict]:
+    """What the district's own records give of what it has permitted and what was used: the groundwater line's own
+    clauses for the report it publishes, the permit register its office sent and the records of what was pumped or
+    billed that its office sent, a fact each, in the line's order, each dated by its store beside TWDB's district map.
+    One set for each district the parcel lies in; none for a district an enabling act replaced, whose line says the
+    dissolved district's records are not its successor's, and none for a district with no record held. Each clause says
+    in its own words what it is not: a district-wide figure for a past year, not this parcel's water."""
+    out = []
+    for name in (district.split(" / ") if district else ()):
+        if gcdnames.succeeded_by(name):
+            continue
+        said = ((districtproduction.clause(name, rec.get("parcel.county")).lstrip("; "), PRODUCTION_STORE),
+                (permitregisters.clause(name), REGISTER_STORE),
+                (replyproduction.clause(name), REPLY_STORE if replyproduction.entry(name) else READINGS_STORE))
+        for text, store in said:
+            if not text:
+                continue
+            dated = {store: store_date(store, name), "data/overlays/gcd.geojson": store_date("data/overlays/gcd.geojson")}
+            out.append({"row": "district_water_records", "reach": f"{name}, the parcel's groundwater district ({known_by})",
+                        "text": text, "stores": dated, **_span(dated)})
     return out
 
 

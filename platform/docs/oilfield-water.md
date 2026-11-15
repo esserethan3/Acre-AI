@@ -244,7 +244,7 @@ rows into three parts. Each part is a set of dated facts with their reach.
 
 | Part | What it holds | Rows |
 |---|---|---|
-| Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
+| Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band, the nearest desalination plant, University Lands water charges; the groundwater district itself where the supply row does not say it, or that there is none; what its enabling law says of oilfield water; and the district's own records of what it has permitted and what was used |
 | Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), oilfield demand (TWDB's mining water for the county) |
 | Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, commercial waste sites, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, orphan wells, the usable-water bound, produced-water chemistry, produced-water discharge applications, inspection violations at wells (Oil/ICE), oilfield water quality |
 
@@ -260,7 +260,10 @@ Master was, both on 2026-11-08; none does now.
 
 The lens's only facts of its own are about the groundwater district:
 - which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
-- that district's own rules, where the supply row is silent.
+- that district's own rules, where the supply row is silent;
+- what its enabling law says of oilfield water (2026-11-11, below);
+- what its own records give of what it has permitted and what was used, as the groundwater line says them
+  (2026-11-15, below).
 
 **Rendered at the five golden parcels.** The lens has three parts and 71 facts across the five parcels (66 before the daily-injection row joined it). Every golden row
 still as checked by hand reads the same in the lens. Each row is dated by every store its golden trace read. At
@@ -4584,6 +4587,16 @@ record cites by hash is on `main`.
   3456's 21.3. The checkout took 1.4 minutes against 1.8, the ETL suite, one block larger, 12.2 against 12.2, the
   presentation suite 44 seconds against 44, the portal suite 99 against 100, the tenancy suite 34 against 35 and the
   type check 64 against 68. The job ended 9.2 minutes inside its 30-minute limit.
+- *2026-11-15, #158:* Central Texas GCD's own 2025 chart and Jeff Davis County UWCD's billing sheets on the
+  groundwater line, and #157's CI record: `acab4325`, `be43417b` and `e4bc570d`. `checks.sh` passed in full on
+  `e4bc570d`, 27 minutes (03:00 to 03:27 UTC); its runner-parity stage ran one source, earthquakes, the quick source
+  it runs when a change reaches only the step every source runs alike, and it passed in 148 seconds. Its smoke job,
+  tests run 3459 (id 43672499664), passed every step from 03:28 to 03:34 UTC. #158 merged with a merge commit,
+  `7cdf3dab`, at 03:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3460 (id 43673027619), from 03:35 to 03:55 UTC: every suite and the type check passed, in 20.6 minutes, against run
+  3458's 20.8. The checkout took 1.3 minutes against 1.4, the ETL suite, two blocks larger, 12.1 against 12.2, the
+  presentation suite 43 seconds against 44, the portal suite 96 against 99, the tenancy suite 33 against 34 and the
+  type check 65 against 64. The job ended 9.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -10882,3 +10895,46 @@ its "Total AF" column.
 - **Checked.** The suite holds each year's workbook among the attachments logged under its sha256, the five totals and
   nothing else of a year, the owners counted under each against the floor, that the entry keeps no row, the clause,
   and its place on the groundwater line.
+
+## The district's own water records in the oilfield lens (2026-11-15)
+
+The groundwater line says what a district's own records give for the whole district: the report it publishes
+(`districtproduction.py`), the permit register its office sent in answer to a records request (`permitregisters.py`),
+and the reports, charts, summary sheets, billing sheets and meter readings its office sent (`replyproduction.py`). The
+oilfield lens did not. Of a district it said its rules on oilfield water, its export charge and its enabling law, and
+nothing of how much it has permitted or what was used. Its supply part now says each record as a fact of the district.
+
+- **What it says.** A fact for each record held for the parcel's district, in the groundwater line's order: the
+  published report, the register, then the office's own records. Each is the groundwater line's clause word for word,
+  so the lens and the line never say different things, and each keeps its own words on what it is not, such as not
+  this parcel's water or not what was pumped. Plum Creek CD's says, apart, the District's own estimate of the water
+  used to drill oil and gas wells, as its line does.
+- **Its date.** A published report by the day its store was read, 2026-09-22 (`district_production.json`); a register
+  or an office's records by the day the District's answer was received, the date its clause names. Each sits beside
+  TWDB's district map, as the lens's other district facts do, and the fact is dated by the older of the two.
+- **Whose district.** The parcel's own stamp, or TWDB's district map at the centroid where the record carries none. A
+  point in two districts by the map gets each district's records under its own name: at Hondo, Medina County GCD's
+  two, and none for the Edwards Aquifer Authority, which has none held. A stamp naming a district an enabling act
+  replaced gets none, as its groundwater line says none.
+- **How many.** Of the 101 districts on TWDB's map, 23 get a fact: 12 by a published report, 9 by a register, 6 by a
+  report or sheet their office sent and 1 by its meter readings. Every fact is word for word in that district's
+  groundwater line.
+- **At the golden parcels.** Three. Orla's supply part says Reeves County GGD's annual report, the permits it approved
+  in 2024 and the volumes they allot. Fort Stockton's says Middle Pecos GCD's Production Explorer, 92,400 acre-feet
+  produced in 2025. The Hill Country parcel's says Cow Creek GCD's staff report, 1,513 acre-feet produced in 2025. The
+  other five get none: McMullen GCD, Permian Basin UWCD, Sandy Land UWCD and Santa Rita UWCD have no record held, and
+  Gardendale lies in no district.
+- **Where it shows.** On the tract page's lens card, where the row is named "District permits and use (its own
+  records)"; in the fact memo's lens; and in a dossier's water section, which reads the lens at the mean of its wells'
+  points.
+- **What it is not.** A district's own figures for the whole district, never this parcel's share, and, as the lens
+  says of every fact, not water available to anyone, not a permit or the chance of one, and no part of the Readiness
+  Water score. A district with no record held gets no fact, and its silence is not said.
+- **Checked.** The ETL suite holds, at a parcel stamped Medina County GCD, the register's and the usage report's
+  facts, each its groundwater line's clause in the line's order, with their stores, their dates and their place after
+  the supply part's rows; Hemphill County UWCD's meter readings, dated by their own store; the three golden parcels'
+  published reports and the other five's none; Hondo's two districts by the map; a dissolved district's stamp; every
+  fact over TWDB's map, word for word in its district's groundwater line and dated; and the fact memo's line and the
+  lens card's name.
+- **What it does not touch.** The stores, the three readers, the groundwater line's words, every site line and the
+  golden rows.

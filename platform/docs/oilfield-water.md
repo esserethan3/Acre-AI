@@ -10719,3 +10719,12 @@ acre-feet and gallons. They are the first readings to reach the line.
   that it keeps no number but counts and sums, the importer itself on a file made in the suite (two wells above zero
   give no sum, gallons are read as acre-feet, a column not named is passed over), the clause, and its place after the
   register on Hemphill County's groundwater line.
+
+## The attachment record keeps no file name that names a person (2026-11-14)
+
+The reply logger kept each attachment's file name in `reply_attachments.csv`, and two invoices had gone in under names
+that name the requester: Jeff Davis County UWCD's of 2026-11-04 (frac24 n=19) and Colorado County GCD's of 2026-11-06
+(frac24 n=15). Their rows now keep the size, sha256 and folder alone and say the name is not kept, so each file is
+still found by its hash. From now on `log_reply.py` takes such a file with `--name-not-kept FILE`, as `REPLIES.md`
+says, and its self-test logs a file that way and finds its name nowhere in the record. The suite holds the two rows
+and that no attachment name says invoice. The commits before this one still hold the two names.

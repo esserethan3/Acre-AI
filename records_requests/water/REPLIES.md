@@ -21,7 +21,9 @@ check-in looks for replies; whoever handles one follows this page, after reading
   estimate, a question, a no-records answer or a ruling request comes, so a request only acknowledged by its due date
   still gets its follow-up.
 - **No person's name or personal address is stored.** A note names the office ("the District's office"), not whoever
-  signed. A note or an attachment name holding an e-mail address is refused until reworded or renamed.
+  signed. A note or an attachment name holding an e-mail address is refused until reworded or renamed. An attachment
+  whose file name names a person, as an invoice made out to the requester does, goes in with `--name-not-kept FILE`
+  instead of among the files: it is logged by its size and sha256, and its row says the name is not kept.
 
 ## 2. What a reply needs back
 

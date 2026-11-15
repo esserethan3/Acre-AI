@@ -32944,8 +32944,9 @@ _lr65 = _ilu65.module_from_spec(_sp65)
 _sp65.loader.exec_module(_lr65)
 check(_lr65.self_test() == 0,
       "the reply logger writes a reply's date, kind and fee into a copy of its request's log and each attachment's size and "
-      "sha256, puts a second reply after the first, notes an acknowledgement without taking it for an answer, and refuses an "
-      "unknown kind, an e-mail address and a file outside the git-ignored replies folder")
+      "sha256, puts a second reply after the first, notes an acknowledgement without taking it for an answer, logs a file "
+      "whose name names a person by its size and sha256 alone, and refuses an unknown kind, an e-mail address and a file "
+      "outside the git-ignored replies folder")
 with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8") as _fh:
     _ra65 = _fh.readline().strip()
 with open(os.path.join(_REPO, ".gitignore"), encoding="utf-8") as _fh:
@@ -43275,6 +43276,29 @@ _rg384 = _il384.import_module("permitregisters").clause("Hemphill County UWCD")
 check(bool(_rg384) and _c384 in _gl384 and _gl384.index(_rg384) < _gl384.index(_c384),
       "  on Hemphill County's groundwater line the readings follow the District's register")
 del _hs384, _hm384, _hy384, _numkeys384, _bt384, _c384, _gl384, _rg384
+release_stores()
+# ---------------------------------------------------------------- the attachment record keeps no file name that names a person (2026-11-14)
+print("\nthe replies' attachment record: no file name that names a person")
+import csv as _csv385                                                     # noqa: E402
+import importlib.util as _ilu385                                          # noqa: E402
+import re as _re385                                                       # noqa: E402
+
+_sp385 = _ilu385.spec_from_file_location("log_reply_385", os.path.join(_REPO, "records_requests", "water", "log_reply.py"))
+_lr385 = _ilu385.module_from_spec(_sp385)
+_sp385.loader.exec_module(_lr385)
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh385:
+    _ar385 = list(_csv385.DictReader(_fh385))
+_inv385 = {"72b1c09402691d0282a23a0cc0ce5e659bb2d5532a3c7dd603ff506b48ecbd45": ("19", "43461", "replies/frac24_19"),
+           "6484edcf9ccfbbb3ad8d6c92760979ce2394210460e0b859ede02b5389d421bd": ("15", "131831", "replies/frac24_15/1a1b225b322d4a2e")}
+check(all(sum(1 for r in _ar385 if r["sha256"] == h and r["log"] == "frac24" and (r["n"], r["bytes"], r["saved_under"]) == v
+              and r["attachment"] == _lr385.NAME_NOT_KEPT) == 1 for h, v in _inv385.items()),
+      "the two invoices, Jeff Davis County UWCD's (frac24 n=19) and Colorado County GCD's (n=15), are logged by their size, "
+      "sha256 and folder, and their file names, which name the requester, are not kept")
+check(not [r["n"] for r in _ar385 if _re385.search(r"invoice", r["attachment"], _re385.I)]
+      and _lr385.NAME_NOT_KEPT not in {r["attachment"] for r in _ar385 if r["sha256"] not in _inv385},
+      "  no attachment name in the record says invoice, and no other row lost its name: an invoice made out to the "
+      "requester goes in with --name-not-kept")
+del _ar385, _inv385
 release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")

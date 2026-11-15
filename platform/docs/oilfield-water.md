@@ -4695,6 +4695,16 @@ record cites by hash is on `main`.
   against run 3477's 21.9. The checkout took 1.0 minutes against 1.1, the ETL suite, unchanged, 12.9 against 13.7, the
   presentation suite 48 seconds against 47, the portal suite 115 against 102, the tenancy suite 38 against 38 and the
   type check 75 against 60. The job ended 8.1 minutes inside its 30-minute limit.
+- *2026-11-15, #169:* the database scorer hands the engine the districts overlay_bulk put at the parcel, and #168's CI
+  record: `0cb96cdc` and `d86795e2`. `checks.sh` passed in full on `d86795e2`, 27 minutes (15:12 to 15:39 UTC); its
+  runner-parity stage ran one source, earthquakes, the quick source it runs when a change reaches only the step every
+  source runs alike, and it passed in 151 seconds. Its smoke job, tests run 3480 (id 43731213355), passed every step
+  from 15:40 to 15:46 UTC. #169 merged with a merge commit, `49818c8b`, at 15:47 UTC, and the session's branch went on
+  from it. The push that merged it ran the full job, run 3481 (id 43731852091), from 15:47 to 16:07 UTC: every suite
+  and the type check passed, in 20.0 minutes, against run 3479's 21.9. The checkout took 1.2 minutes against 1.0, the
+  ETL suite, two checks larger, 11.7 against 12.9, the presentation suite 44 seconds against 48, the portal suite 98
+  against 115, the tenancy suite 33 against 38 and the type check 70 against 75. The job ended 10.0 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

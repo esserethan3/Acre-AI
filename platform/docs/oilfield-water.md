@@ -4634,6 +4634,16 @@ record cites by hash is on `main`.
   three readers kept, 11.3 against 15.4, the presentation suite 44 seconds against 56, the portal suite 97 against
   142, the tenancy suite 33 against 43 and the type check 66 against 95. The job ended 10.3 minutes inside its
   30-minute limit.
+- *2026-11-15, #163:* Henderson County's record follows Neches and Trinity Valleys GCD's adopted rules, the URL
+  transposition's leftovers come out of Medina's and Gillespie's records, and #162's CI record: `43e34c4f`, `325f47fd`
+  and `49b2fc14`. `checks.sh` passed in full on `49b2fc14`, 22 minutes (09:44 to 10:06 UTC); its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change since the branch's last push, and ran
+  nothing. Its smoke job, tests run 3468 (id 43702523906), passed every step from 10:07 to 10:12 UTC. #163 merged with
+  a merge commit, `f31abf98`, at 10:14 UTC, and the session's branch went on from it. The push that merged it ran the
+  full job, run 3469 (id 43703105170), from 10:14 to 10:35 UTC: every suite and the type check passed, in 20.9
+  minutes, against run 3466's 19.7. The checkout took 1.2 minutes against 1.1, the ETL suite, two blocks larger, 12.7
+  against 11.3, the presentation suite 43 seconds against 44, the portal suite 97 against 97, the tenancy suite 36
+  against 33 and the type check 56 against 66. The job ended 9.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

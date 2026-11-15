@@ -1279,6 +1279,40 @@ def area_share_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def coverage_checks() -> list[tuple[str, bool, str]]:
+    """A district a county record calls countywide (or full) covers nearly all of the county on TCEQ's district layer:
+    its km² there on the crosswalk over the county's own area on the ellipsoid. Guadalupe County GCD, so called until
+    2026-11-15, covers about three-fifths of Guadalupe; a partial entry can be all but a strip its law leaves out."""
+    import landscore as lsc
+    from pyproj import Geod
+    from shapely.geometry import shape
+    geod = Geod(ellps="WGS84")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "boundaries", "tx_counties.geojson")
+    with open(path, encoding="utf-8") as fh:
+        feats = json.load(fh)["features"]
+    area: dict[str, float] = {}
+    for f in feats:
+        g = shape(f["geometry"])
+        g = g if g.is_valid else g.buffer(0)
+        area[str(f["properties"]["name"])] = abs(geod.geometry_area_perimeter(g)[0]) / 1e6
+    rows: list[tuple[float, str, str]] = []
+    short: list[tuple[str, str, float]] = []
+    for c in SPEC["counties"]:
+        for g in c.get("groundwater_districts") or []:
+            cov = str(g.get("coverage") or "")
+            if g.get("district_type") in (None, "none") or not (cov.startswith("countywide") or cov == "full"):
+                continue
+            w = lsc._area_weights(c["name"], [g]) or {}
+            share = w.get(str(g.get("district_name") or ""), 0.0) / area[c["name"]]
+            rows.append((share, c["name"], str(g.get("district_name"))))
+            if share < 0.95:
+                short.append((c["name"], str(g.get("district_name")), round(share, 3)))
+    rows.sort()
+    least = f"the least {rows[0][0]:.1%} ({rows[0][2]} in {rows[0][1]})" if rows else "none"
+    name = "coverage: each district a county record calls countywide covers 95% or more of the county on TCEQ's layer"
+    return [(name, len(rows) >= 15 and not short, f"{len(rows)} entries, {least}; short: {short[:2]}")]
+
+
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
@@ -1771,7 +1805,7 @@ def main():
     checks = (consistency_checks() + freshness_checks() + overlay_checks() + stale_water_checks()
               + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
               + solar_checks() + frontage_checks() + state_floor_checks() + layer_district_checks() + reach_checks()
-              + area_share_checks()
+              + area_share_checks() + coverage_checks()
               + water_assumption_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")

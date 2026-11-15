@@ -11108,5 +11108,5 @@ is not a live reading.
   Williamson parcel scores as it did, on a well or on a CCN, the node being VERIFIED and MATERIAL before and after.
   The facts past their TTL are five live readings now: Hays Trinity's stage, moratorium and curtailment, Hays' gate on
   that moratorium, and the EAA's stage under Medina. The two moratorium facts starve the gates that read them; the
-  water score still reads the stages, the moratorium and the curtailment as current, the inconsistency
-  `docs/spec-freshness.md` names.
+  water score read the stages, the moratorium and the curtailment as current, the inconsistency that
+  `docs/spec-freshness.md` named and, later that day, settled ("A reading past its TTL in the water score").

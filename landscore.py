@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from landlocation import score_location_full
 from landspec import (Parcel, Ownership, load, run_gates, yield_bound, walk_provenance,
-                      is_stale, attenuate)
+                      is_stale, attenuate, age_days, DEFAULT_TTL)
 
 
 # ------------------------------------------------------------- strategies ----
@@ -223,6 +223,151 @@ def _apply_well_evidence(parcel: Parcel, s: float, conf: float,
     return s, conf
 
 
+LIVE_READINGS = ("current_stage", "new_permit_moratorium", "curtailment_pct")
+
+
+def _held(value) -> bool:
+    """Does a live reading's value say anything? None, an empty map and an empty string say nothing."""
+    return value is not None and value != {} and value != ""
+
+
+def _last_read(prov: dict) -> str:
+    """'last read DATE, N days ago, past its T-day TTL'."""
+    return (f"last read {prov.get('as_of')}, {age_days(prov)} days ago, past its "
+            f"{prov.get('ttl_days', DEFAULT_TTL)}-day TTL")
+
+
+def _readings_past_ttl(gcds: list) -> dict[str, dict]:
+    """{district name: the provenance of its oldest live reading past its TTL}, over the readings that hold a value."""
+    out: dict[str, dict] = {}
+    for g in gcds:
+        if g.get("district_type") in (None, "none"):
+            continue
+        for key in LIVE_READINGS:
+            node = (g.get("live_feed") or {}).get(key) or {}
+            prov = node.get("provenance") or {}
+            if _held(node.get("value")) and is_stale(prov):
+                name = g.get("district_name") or "groundwater district"
+                if name not in out or (age_days(prov) or 0) > (age_days(out[name]) or 0):
+                    out[name] = prov
+    return out
+
+
+def _reading(feed: dict, key: str, as_unread: bool) -> dict:
+    """A live reading's node, or none where as_unread is set and the reading is past its TTL."""
+    node = feed.get(key) or {}
+    if as_unread and _held(node.get("value")) and is_stale(node.get("provenance") or {}):
+        return {}
+    return node
+
+
+def _note(node: dict) -> str:
+    """' (last read ...)' after a line drawn from a reading past its TTL, and nothing after any other."""
+    prov = node.get("provenance") or {}
+    return f" ({_last_read(prov)})" if _held(node.get("value")) and is_stale(prov) else ""
+
+
+def _district_readings(gcds: list, s: float, conf: float, as_unread: bool
+                       ) -> tuple[float, float, list, list, list]:
+    """The districts' live readings on the water score, as (s, conf, drivers, penalties, evidence). With as_unread
+    a reading past its TTL counts as none, and its district is scored as one not read."""
+    drivers: list = []
+    pens: list = []
+    evid: list = []
+    # BUGFIX 2026-07-21. Previously only feeds explicitly flagged
+    # `runtime_required` cut confidence when unpolled. Every other district with a
+    # null stage fell through to the neutral default at FULL confidence — the
+    # exact silent-default failure this sub-score exists to prevent. Comal was
+    # scoring 60.0/conf 1.00 on two unpolled districts. Now: ANY district whose
+    # stage cannot be resolved reduces confidence, flag or no flag.
+    unpolled: list[str] = []
+    masked: dict[str, dict] = {}
+
+    for g in gcds:
+        if g.get("district_type") in (None, "none"):
+            continue
+        feed = g.get("live_feed") or {}
+        if as_unread:
+            masked.update(_readings_past_ttl([g]))
+        st_n = _reading(feed, "current_stage", as_unread)
+        mo_n = _reading(feed, "new_permit_moratorium", as_unread)
+        cu_n = _reading(feed, "curtailment_pct", as_unread)
+        stage = st_n.get("value")
+        # How well the source was READ is part of what the reading says. A stage
+        # lifted from an undated district announcement (Central Texas GCD, 0.7)
+        # must not produce the same confidence as the EAA's live widget (0.9),
+        # and neither should reach 1.00 — before this, both did. Attenuate
+        # rather than floor, so two shaky feeds compound instead of the second
+        # one being free.
+        fc = (st_n.get("provenance") or {}).get("feed_confidence")
+        if stage is not None and isinstance(fc, (int, float)) and 0 < fc < 1:
+            conf = attenuate(conf, float(fc))
+        moratorium = mo_n.get("value")
+        curtail = cu_n.get("value")
+        resolved = False
+
+        if moratorium:
+            s = 5.0; resolved = True
+            pens.append(f"{g['district_name']}: NEW PERMIT MORATORIUM{_note(mo_n)}")
+        elif isinstance(stage, str):
+            resolved = True
+            st = stage.upper()
+            if "EMERGENCY" in st:
+                s = min(s, 15.0); pens.append(f"{g['district_name']}: emergency stage{_note(st_n)}")
+            elif "STAGE 5" in st or "STAGE 4" in st:
+                s = min(s, 30.0); pens.append(f"{g['district_name']}: {stage}{_note(st_n)}")
+            elif "STAGE 3" in st:
+                s = min(s, 45.0); pens.append(f"{g['district_name']}: {stage}{_note(st_n)}")
+            else:
+                drivers.append(f"{g['district_name']}: {stage}{_note(st_n)}")
+
+        if isinstance(curtail, dict) and curtail:
+            # A district that ORDERS a 20% cut and one that RECOMMENDS a 20% cut
+            # have not done the same thing to a future permit holder, and this
+            # priced them identically. Hill Country UWCD "recommends a 20%
+            # reduction... encourages all permit holders to comply" — real, worth
+            # scoring, but not enforceable against a permit the way the EAA's
+            # critical-period reduction is. Parsers key a recommendation under
+            # `voluntary_*`; here it carries half the weight and says which it is,
+            # because a popup line reading "curtailment up to 20%" on a voluntary
+            # measure is the map asserting a restriction nobody imposed.
+            vol = {k: v for k, v in curtail.items() if str(k).startswith("voluntary")}
+            req = {k: v for k, v in curtail.items() if not str(k).startswith("voluntary")}
+            if req:
+                worst = max(req.values())
+                s -= worst * 0.25
+                pens.append(f"curtailment up to {worst}%{_note(cu_n)}")
+            if vol:
+                worst_v = max(vol.values())
+                s -= worst_v * 0.125
+                pens.append(f"{worst_v}% reduction requested (voluntary){_note(cu_n)}")
+            resolved = True
+
+        if not resolved:
+            unpolled.append(g["district_name"])
+
+    if unpolled:
+        # Confidence falls with the SHARE of governing districts we cannot see,
+        # and the neutral default is pulled downward — an unseen Hill Country
+        # district in 2026 is more likely to be restricted than unrestricted.
+        share = len(unpolled) / max(1, len([g for g in gcds
+                                            if g.get("district_type") not in (None, "none")]))
+        conf = min(conf, 1.0 - 0.55 * share)
+        s -= 10.0 * share
+        for name in unpolled:
+            if name in masked:
+                pens.append(f"{name}: reading past its TTL — missing-data prior −{10.0 * share:.0f} applied")
+                evid.append(ev(f"{name} drought stage", None, "unknown", "district announcements (past its TTL)",
+                               f"{_last_read(masked[name])}: missing-data prior −{10.0 * share:.0f} points and "
+                               f"confidence ≤ {1.0 - 0.55 * share:.2f}"))
+                continue
+            pens.append(f"{name}: drought stage not polled — missing-data prior −{10.0 * share:.0f} applied")
+            evid.append(ev(f"{name} drought stage", None, "unknown", "district announcements (not polled)",
+                           f"missing-data prior: −{10.0 * share:.0f} points and confidence ≤ {1.0 - 0.55 * share:.2f} — "
+                           "an unseen Hill Country district is likelier restricted than not"))
+    return s, conf, drivers, pens, evid
+
+
 def score_water(county: dict, parcel: Parcel) -> SubScore:
     """
     The one that must not be naive.
@@ -285,85 +430,30 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         evid.append(ev("groundwater district", None, "measured", "county spec", "none — scored at 45, not rewarded"))
         return SubScore("water", clamp(s), drivers, pens, conf, evid)
 
-    # BUGFIX 2026-07-21. Previously only feeds explicitly flagged
-    # `runtime_required` cut confidence when unpolled. Every other district with a
-    # null stage fell through to the neutral default at FULL confidence — the
-    # exact silent-default failure this sub-score exists to prevent. Comal was
-    # scoring 60.0/conf 1.00 on two unpolled districts. Now: ANY district whose
-    # stage cannot be resolved reduces confidence, flag or no flag.
-    unpolled: list[str] = []
-
-    for g in gcds:
-        if g.get("district_type") in (None, "none"):
-            continue
-        feed = g.get("live_feed") or {}
-        stage = (feed.get("current_stage") or {}).get("value")
-        # How well the source was READ is part of what the reading says. A stage
-        # lifted from an undated district announcement (Central Texas GCD, 0.7)
-        # must not produce the same confidence as the EAA's live widget (0.9),
-        # and neither should reach 1.00 — before this, both did. Attenuate
-        # rather than floor, so two shaky feeds compound instead of the second
-        # one being free.
-        fc = ((feed.get("current_stage") or {}).get("provenance") or {}).get("feed_confidence")
-        if stage is not None and isinstance(fc, (int, float)) and 0 < fc < 1:
-            conf = attenuate(conf, float(fc))
-        moratorium = (feed.get("new_permit_moratorium") or {}).get("value")
-        curtail = (feed.get("curtailment_pct") or {}).get("value")
-        resolved = False
-
-        if moratorium:
-            s = 5.0; resolved = True
-            pens.append(f"{g['district_name']}: NEW PERMIT MORATORIUM")
-        elif isinstance(stage, str):
-            resolved = True
-            st = stage.upper()
-            if "EMERGENCY" in st:
-                s = min(s, 15.0); pens.append(f"{g['district_name']}: emergency stage")
-            elif "STAGE 5" in st or "STAGE 4" in st:
-                s = min(s, 30.0); pens.append(f"{g['district_name']}: {stage}")
-            elif "STAGE 3" in st:
-                s = min(s, 45.0); pens.append(f"{g['district_name']}: {stage}")
-            else:
-                drivers.append(f"{g['district_name']}: {stage}")
-
-        if isinstance(curtail, dict) and curtail:
-            # A district that ORDERS a 20% cut and one that RECOMMENDS a 20% cut
-            # have not done the same thing to a future permit holder, and this
-            # priced them identically. Hill Country UWCD "recommends a 20%
-            # reduction... encourages all permit holders to comply" — real, worth
-            # scoring, but not enforceable against a permit the way the EAA's
-            # critical-period reduction is. Parsers key a recommendation under
-            # `voluntary_*`; here it carries half the weight and says which it is,
-            # because a popup line reading "curtailment up to 20%" on a voluntary
-            # measure is the map asserting a restriction nobody imposed.
-            vol = {k: v for k, v in curtail.items() if str(k).startswith("voluntary")}
-            req = {k: v for k, v in curtail.items() if not str(k).startswith("voluntary")}
-            if req:
-                worst = max(req.values())
-                s -= worst * 0.25
-                pens.append(f"curtailment up to {worst}%")
-            if vol:
-                worst_v = max(vol.values())
-                s -= worst_v * 0.125
-                pens.append(f"{worst_v}% reduction requested (voluntary)")
-            resolved = True
-
-        if not resolved:
-            unpolled.append(g["district_name"])
-
-    if unpolled:
-        # Confidence falls with the SHARE of governing districts we cannot see,
-        # and the neutral default is pulled downward — an unseen Hill Country
-        # district in 2026 is more likely to be restricted than unrestricted.
-        share = len(unpolled) / max(1, len([g for g in gcds
-                                            if g.get("district_type") not in (None, "none")]))
-        conf = min(conf, 1.0 - 0.55 * share)
-        s -= 10.0 * share
-        for name in unpolled:
-            pens.append(f"{name}: drought stage not polled — missing-data prior −{10.0 * share:.0f} applied")
-            evid.append(ev(f"{name} drought stage", None, "unknown", "district announcements (not polled)",
-                           f"missing-data prior: −{10.0 * share:.0f} points and confidence ≤ {1.0 - 0.55 * share:.2f} — "
-                           "an unseen Hill Country district is likelier restricted than not"))
+    # A reading past its TTL is not a reading (the moratorium gate's words), but losing sight of a district must
+    # never raise its score: one last seen refusing permits is not the same unknown as one never read. Such a
+    # reading is scored both ways, as last read and as never read, and the parcel takes the lower score at the
+    # lower confidence. Its lines say when it was read.
+    s_read, conf_read, d_read, p_read, e_read = _district_readings(gcds, s, conf, as_unread=False)
+    past = _readings_past_ttl(gcds)
+    if past:
+        s_un, conf_un, d_un, p_un, e_un = _district_readings(gcds, s, conf, as_unread=True)
+        names = ", ".join(past)
+        if s_un <= s_read:
+            d_read, p_read, e_read = d_un, p_un, e_un
+            p_read.append(f"{names}: reading past its TTL — scored as never read, no higher than as last read")
+        else:
+            p_read.append(f"{names}: reading past its TTL — scored as last read, lower than as never read, its "
+                          "confidence capped as for a district never read")
+            for name, prov in past.items():
+                e_read.append(ev(f"{name} live reading", None, "unknown", "district announcements (past its TTL)",
+                                 f"{_last_read(prov)}: scored as last read, lower than as never read, at "
+                                 f"confidence ≤ {min(conf_read, conf_un):.2f}"))
+        s_read, conf_read = min(s_read, s_un), min(conf_read, conf_un)
+    s, conf = s_read, conf_read
+    drivers += d_read
+    pens += p_read
+    evid += e_read
 
     # Either the county-wide flag or this parcel's own point-in-PGMA answer;
     # the penalty applies once, whichever said so.

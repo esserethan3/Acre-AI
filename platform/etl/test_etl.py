@@ -180,6 +180,23 @@ check(s2d.build_parcel(row_from_rec("Comal", "S-2", dict(REC, **{"parcel.water_c
 check(s2d.build_parcel(row_from_rec("Comal", "S-3", REC)).water_strategy == "individual_well",
       "an unstamped parcel keeps the engine's well default")
 check("site" in s2d._SELECT.split("FROM")[0], "the DB scorer selects the site column")
+# 2026-11-15: the districts at the parcel (parcel.gcds, overlay_bulk's read of TCEQ's layer) travel with the site
+# document, and the DB scorer hands them to the engine; designations_bulk's SHORTNAM stamp (parcel.gcd) it does not.
+_gcds405 = ["Barton Springs/Edwards Aquifer Conservation District", "Edwards Aquifer Authority"]
+_g405 = s2d.build_parcel(row_from_rec("Hays", "D-1", dict(REC, **{"parcel.gcds": _gcds405})))
+_cw405 = s2d.build_parcel(row_from_rec("Hays", "D-3", REC))
+check(_g405.gcds == _gcds405 and _cw405.gcds is None
+      and s2d.build_parcel(row_from_rec("Hays", "D-2", dict(REC, **{"parcel.gcds": []}))).gcds == []
+      and s2d.build_parcel(row_from_rec("Hays", "D-4", dict(REC, **{
+          "parcel.gcd": "Barton Springs/Edwards Aquifer CD / Edwards Aquifer Authority"}))).gcds is None,
+      "the DB scorer hands the engine the districts overlay_bulk put at the parcel, [] outside them all and none "
+      "where the pass has not run, never designations_bulk's SHORTNAM stamp")
+from landscore import score as _sc405                                   # noqa: E402
+_hays405, _ = s2d.county_for(SPEC, "Hays")
+_bk405 = [[g[0] for g in _sc405(SPEC, _hays405, p, "develop_and_sell_lots")["blocking_gates"]] for p in (_g405, _cw405)]
+check("GCD_PERMIT_MORATORIUM" not in _bk405[0] and "GCD_PERMIT_MORATORIUM" in _bk405[1],
+      "a DB-scored Hays parcel inside Barton Springs/Edwards Aquifer CD and the EAA is not held at Hays Trinity GCD's "
+      f"moratorium gate, where a parcel whose districts are not known still is ({_bk405})")
 import export_scored as _es                              # noqa: E402
 check("p.site" in _es._SELECT, "the DB exporter selects the site column")
 _site_feat = _es.feature_from({**_site_row, "score": 50.0, "geometry": {"type": "Point", "coordinates": [0, 0]}}, 1)

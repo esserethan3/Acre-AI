@@ -281,9 +281,16 @@ and the gate does not pass.
 
 `landingest` (behind `score_parcel.py`) and `vet_leads` fill `parcel.gcds`
 when they assemble a parcel, and `overlay_bulk`'s stored fields carry it once
-it is run again. The database scoring path (`score_to_db.py`) passes neither
-`parcel.gcd` nor `parcel.gcds` to the engine, so the parcels it scores read
-county-wide, as before.
+it is run again. It travels with the site document, and the database scoring
+path (`score_to_db.py`) hands it to the engine; a row whose site document does
+not carry it reads county-wide, as before. That path never reads the site's
+`gcd`: `designations_bulk` writes the layer's SHORTNAMs there, joined with
+" / ", and the gate's matcher pairs 6 of the 28 names in the county records
+with their SHORTNAMs, against all 28 with their DISTNAMEs. Measured on a
+40-acre well row in every county, on the spec alone: a row whose site document
+does not carry it does not move; a Hays row whose site document carries Barton
+Springs/Edwards Aquifer CD and the EAA rises from a water sub-score of 0, held
+at the moratorium gate, to 50, and its score from 46.5 to 56.5.
 
 Plum Creek CD is on 156 km² of Hays on the layer (18.6% of the district) and
 is not in Hays' record. A parcel there is scored as at a district not named.

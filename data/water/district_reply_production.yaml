@@ -132,6 +132,52 @@ districts:
       2025:
         by_class_af: {Class A: 1167.1, Class B: 2566.005, Class C: 24278.8}
         total_reported_production_af: 28011.905
+  Jeff Davis County Underground Water Conservation District:
+    received: '2026-11-04'
+    request: frac24 n=19, records_requests/water/frac24_reply_log.csv
+    records:
+      2021: b3275dc3284a9d6f033029c2598b8cc65de235e85bd5dbae782e729ebdae9c3f
+      2022: 9f94f01516839a944316d1c8585c08db3ddaf341a0398cab14cc072ae83f2010
+      2023: ae54ed035ab9f8d6fc9af5992752b645ab45dc253aa4f6306be730d5c4f34c27
+      2024: 7be61c000afadef47f28ba0d7be36ef675b7c54d430dc57cc5f8f347650bc95e
+      2025: 9d732d89db8f80183ee495f0611f502b0c21f280537295fb60543b515281afb5
+    files:
+      2021: records_requests/water/replies/frac24_19/Production Wells Meter readings_2021.xls
+      2022: records_requests/water/replies/frac24_19/Production Wells Meter readings_2022.xls
+      2023: records_requests/water/replies/frac24_19/Production Wells Meter readings_2023 xls.xls
+      2024: records_requests/water/replies/frac24_19/Production Wells Meter readings_2024 xls.xls
+      2025: records_requests/water/replies/frac24_19/Production Wells Meter readings_2025 xls.xls
+    the_file: >-
+      five workbooks, one a year from 2021 to 2025, each the District's billing sheet "production wells paid": a row
+      for each meter with its gallons and acre-feet, each owner's acre-feet and bill beside the owner's last meter, and
+      at the foot the sheet's own SUM of its "Total AF" column
+    read: '2026-11-15'
+    read_how: >-
+      each sheet converted to xlsx in scratch, as the register importer converts an xls, and its "Total AF" column's
+      foot cell read, the SUM formula beside the value it gives, with a count of the owners' totals above zero
+    unit: acre-feet, the column's own label ("Total AF")
+    words:
+      total: Total AF
+      sheet: production wells paid
+    owners_billed:
+      note: >-
+        the owners' totals above zero in each sheet's "Total AF" column, counted and not read: the sheet's foot sums
+        them
+      2021: 22
+      2022: 22
+      2023: 19
+      2024: 19
+      2025: 19
+    not_kept: >-
+      every row of every sheet: the owners' names and addresses, the meters, the bills, each owner's acre-feet, and
+      the gallons, which do not always agree with the acre-feet row by row. The foot total is the District's own, as
+      billed
+    years:
+      2025: {total_billed_af: 1347.36}
+      2024: {total_billed_af: 1634.5}
+      2023: {total_billed_af: 1567.7}
+      2022: {total_billed_af: 1653.35}
+      2021: {total_billed_af: 1455.46}
   Medina County Groundwater Conservation District:
     received: '2026-11-13'
     request: registers n=42, records_requests/water/registers_reply_log.csv

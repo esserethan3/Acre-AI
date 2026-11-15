@@ -6712,9 +6712,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   line says it ("Two districts' own summary sheets on the groundwater line", below).
 - **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register is
   imported (2026-11-11): the importer takes a header below a title and keeps a sheet's own foot total apart from its
-  permits. Its production workbooks, a row for each customer, and Jeff Davis County UWCD's billing sheets, a
-  district's own production by well, still have no route; Colorado County's summary has one since 2026-11-15. Those
-  are held in `replies/`; a plan round decides.
+  permits. Its production workbooks, a row for each customer, still have no route: their pumping columns state no
+  unit. Jeff Davis County UWCD's billing sheets have one since 2026-11-15, and Colorado County's summary since
+  2026-11-15. Those are held in `replies/`; a plan round decides.
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
   County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved
@@ -6726,11 +6726,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reads the districts' own permit registers", below), and what the offices report their wells used: Medina County
   GCD's usage report and Hemphill County UWCD's meter readings, summed by year, since 2026-11-14, Colorado County
   GCD's and San Patricio County GCD's own summary sheets since 2026-11-15, Plum Creek CD's yearly water-use reports
-  since 2026-11-15 and Central Texas GCD's own 2025 chart by aquifer since 2026-11-15, each in its section below.
-  Still without a route: Central Texas GCD's monthly volumes by well, which state no unit and, read as gallons, come
-  in 2025 to 93 percent of the District's own 2025 chart; Brewster County GCD's two production sheets, which name
-  different permits in most years, so none of its figures is read until which sheet the office's totals rest on is
-  settled; and Rolling Plains GCD's meters, which came as an Access database.
+  since 2026-11-15, Central Texas GCD's own 2025 chart by aquifer since 2026-11-15 and Jeff Davis County UWCD's
+  billing sheets since 2026-11-15, each in its section below. Still without a route: Central Texas GCD's monthly
+  volumes by well, which state no unit and, read as gallons, come in 2025 to 93 percent of the District's own 2025
+  chart; Brewster County GCD's two production sheets, which name different permits in most years, so none of its
+  figures is read until which sheet the office's totals rest on is settled; and Rolling Plains GCD's meters, which
+  came as an Access database.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
@@ -10846,3 +10847,28 @@ the chart by aquifer states its own.
   own counts and the chart's counts above 0%, the Marble Falls bar held back with no figure, no other number in the
   entry, the clause, its place after the register on the groundwater line, and that the docs give no total of the
   chart.
+
+## Jeff Davis County UWCD's billing sheets on the groundwater line (2026-11-15)
+
+Jeff Davis County UWCD's answer of 2026-11-04 (frac24 n=19) carried its production wells' meter-reading workbooks for
+2021 to 2025, the District's billing sheets, "production wells paid". Each has a row for every meter with its gallons
+and acre-feet, each owner's acre-feet and bill beside the owner's last meter, and at the foot the sheet's own SUM of
+its "Total AF" column.
+
+- **What is read.** Each workbook, an `.xls`, converted to `.xlsx` in scratch as the register importer converts one,
+  and the "Total AF" column's foot cell read, its SUM formula beside the value it gives: 1,455.46 acre-feet billed for
+  2021, 1,653.35 for 2022, 1,567.70 for 2023, 1,634.50 for 2024 and 1,347.36 for 2025, the totals the step-55 record
+  gave on 2026-11-04. Beside each, the owners' totals above zero that the foot cell adds were counted and not read:
+  22, 22, 19, 19 and 19, so every total stands over three owners or more.
+- **Not read.** Every row: the owners' names and addresses, the meters, the bills, each owner's acre-feet, and the
+  gallons, which do not always agree with the acre-feet row by row. A total is the District's own, as billed: what it
+  charged for, not a meter's reading.
+- **On the line.** For a parcel in Jeff Davis County UWCD, after the District's enabling law: 1,347 acre-feet billed
+  in 2025, and from 1,347 (2025) to 1,653 (2022) acre-feet a year over 2021 to 2025, what the District billed the
+  owners of its metered production wells for, district-wide, not this parcel's water and not water available to a
+  buyer. The District sent no register with volumes, so no register clause precedes it.
+- **Not yet.** Neches and Trinity Valleys GCD's production workbooks total each year at their foot too, but their
+  pumping columns state no unit and their permitted total is not the District's register's, so they wait.
+- **Checked.** The suite holds each year's workbook among the attachments logged under its sha256, the five totals and
+  nothing else of a year, the owners counted under each against the floor, that the entry keeps no row, the clause,
+  and its place on the groundwater line.

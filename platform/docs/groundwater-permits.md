@@ -359,6 +359,16 @@ for its counts alone, shows two of that aquifer's three permits producing, so
 the bar could be two permits' own. The monthly volumes by well still wait on
 their unit.
 
+**Jeff Davis County UWCD's billing sheets (2026-11-15).** The District's
+answer of 11-04 carried its billing sheets for 2021 to 2025, a row for each
+meter with its gallons and acre-feet and each owner's bill, and at the foot
+the sheet's own SUM of its "Total AF" column. A person read that foot cell
+alone from each, and a count of the owners' totals it adds, 19 to 22 a year:
+the groundwater line now says 1,347 acre-feet billed in 2025, and from 1,347
+(2025) to 1,653 (2022) acre-feet a year over 2021 to 2025, as billed. No row
+is read: not the owners' names and addresses, the meters, the bills or the
+gallons, which do not always agree with the acre-feet row by row.
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

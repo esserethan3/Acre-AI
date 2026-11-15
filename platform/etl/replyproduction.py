@@ -101,6 +101,9 @@ _REPORTS = {
     "total_used_reported_af": ("its own yearly water-use reports", "acre-feet used in {y}",
                                " — what the District's permit holders reported, district-wide, not this parcel's water and "
                                "not water available to a buyer"),
+    "total_billed_af": ("its own billing sheets for its metered production wells", "acre-feet billed in {y}",
+                        " — what the District billed the owners of its metered production wells for, district-wide, not "
+                        "this parcel's water and not water available to a buyer"),
 }
 
 

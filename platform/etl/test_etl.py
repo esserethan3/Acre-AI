@@ -43487,6 +43487,49 @@ check(bool(_rg389) and _c389 in _gl389 and _gl389.index(_rg389) < _gl389.index(_
       "of the chart that would give the held-back bar back")
 del _ct389, _ys389, _at389, _bars389, _reg389, _named389, _in389, _up389, _num389, _c389, _gl389, _rg389, _docs389
 release_stores()
+# ---------------------------------------------------------------- the groundwater line reads Jeff Davis County UWCD's billing sheets (2026-11-15)
+print("\nthe groundwater line: Jeff Davis County UWCD's own billing sheets, their foot totals alone")
+import csv as _csv390                                                      # noqa: E402
+import importlib as _il390                                                 # noqa: E402
+
+_rp390 = _il390.import_module("replyproduction")
+_sl390 = _il390.import_module("sitelines")
+_rp390.reload()
+_jd390 = _rp390._load()["districts"]["Jeff Davis County Underground Water Conservation District"]
+_ys390 = _jd390["years"]
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh390:
+    _at390 = [a for a in _csv390.DictReader(_fh390) if (a["log"], a["n"]) == ("frac24", "19")]
+check(_jd390["received"] == "2026-11-04" and _jd390["request"].startswith("frac24 n=19,")
+      and sorted(_jd390["records"]) == sorted(_jd390["files"]) == list(range(2021, 2026))
+      and all(sum(1 for a in _at390 if a["sha256"] == _jd390["records"][y] and a["received"] == "2026-11-04"
+                  and a["attachment"] == os.path.basename(_jd390["files"][y])) == 1 for y in range(2021, 2026)),
+      "Jeff Davis County UWCD's billing sheets (frac24 n=19, 2026-11-04): each year's workbook is an attachment logged "
+      "under its sha256")
+check(sorted(_ys390) == list(range(2021, 2026)) and all(set(v) == {"total_billed_af"} for v in _ys390.values())
+      and [_ys390[y]["total_billed_af"] for y in range(2021, 2026)] == [1455.46, 1653.35, 1567.7, 1634.5, 1347.36]
+      and _jd390["words"]["total"] == "Total AF",
+      "  2021 to 2025, each the sheet's own foot total of its \"Total AF\" column, and nothing else of the year")
+_ob390 = _jd390["owners_billed"]
+check(all(_ob390[y] >= _rp390._load()["meta"]["min_permits_for_a_sum"] for y in range(2021, 2026))
+      and [_ob390[y] for y in range(2021, 2026)] == [22, 22, 19, 19, 19],
+      "  every year's total is a sum over three owners or more: 19 to 22 owners' totals above zero")
+_num390 = [(k, v) for k, v in _jd390.items() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+check(not _num390 and all(isinstance(v, int) for k, v in _ob390.items() if k != "note")
+      and set(_jd390) == {"received", "request", "records", "files", "the_file", "read", "read_how", "unit", "words",
+                          "owners_billed", "not_kept", "years"},
+      "  the entry keeps the five totals and counts of owners, and no row: no owner, meter, bill or gallons")
+_c390 = _rp390.clause("Jeff Davis County UWCD")
+check(_c390 == ("the District's office sent, in answer to a records request on 2026-11-04, its own billing sheets for its "
+                "metered production wells: 1,347 acre-feet billed in 2025; over 2021–2025 the total ran from 1,347 (2025) "
+                "to 1,653 (2022) acre-feet a year — what the District billed the owners of its metered production wells "
+                "for, district-wide, not this parcel's water and not water available to a buyer"),
+      "  on the line: 2025's total as billed and the run of years, district-wide")
+_gl390 = _sl390.groundwater_line({"parcel.gcd": "Jeff Davis County UWCD", "parcel.county": "Jeff Davis",
+                                  "parcel.major_aquifer": "EDWARDS-TRINITY (PLATEAU)"}) or ""
+check(_c390 in _gl390 and _gl390.index("its enabling law (Special District Local Laws Code ch. 8891") < _gl390.index(_c390),
+      "  on Jeff Davis County UWCD's groundwater line the billing totals follow the District's enabling law")
+del _jd390, _ys390, _at390, _ob390, _num390, _c390, _gl390
+release_stores()
 # ---------------------------------------------------------------- USGS ShakeMap shaking at the parcel (2026-11-10)
 print("shaking: USGS ShakeMap estimates of the shaking at the centroid, for earthquakes of M4 or more since 2000")
 import build_shakemaps as _bsk                                             # noqa: E402

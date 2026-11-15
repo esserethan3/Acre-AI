@@ -369,6 +369,15 @@ the groundwater line now says 1,347 acre-feet billed in 2025, and from 1,347
 is read: not the owners' names and addresses, the meters, the bills or the
 gallons, which do not always agree with the acre-feet row by row.
 
+**The oilfield lens says them too (2026-11-15).** For a parcel in a district
+whose register or office's records are held, the oilfield lens's supply part
+now says each of them, under the row "District permits and use (its own
+records)": the groundwater line's own clause, word for word, dated by the day
+the District's answer was received, beside TWDB's district map. A district's
+published report is said the same way, dated by the day its store was read.
+`oilfield-water.md` has the whole (*The district's own water records in the
+oilfield lens*).
+
 ## What has to be asked, and how
 
 58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE

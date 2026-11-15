@@ -4742,6 +4742,16 @@ record cites by hash is on `main`.
   against 0.9, the ETL suite, one check larger, 12.0 against 14.1, the presentation suite 45 seconds against 56, the
   portal suite 99 against 142, the tenancy suite 35 against 43 and the type check 76 against 97. The job ended 9.2
   minutes inside its 30-minute limit.
+- *2026-11-15, #176:* the engine suite holds a district a county record calls countywide to 95% or more of the county
+  on TCEQ's layer, and #174's CI record: `f18a2419` and `77ffd38c`. `checks.sh` passed in full on `77ffd38c`, 22
+  minutes (19:56 to 20:18 UTC), after a first run begun at 19:53 was cut off a minute in by a restart of the session's
+  container; its runner-parity stage found no builder, builder module, refresh driver or requirements change since the
+  branch's last push, and ran nothing. Its smoke job, tests run 3488 (id 43757418548), passed every step from 20:19 to
+  20:25 UTC. #176 merged with a merge commit, `1681ff72`, at 20:26 UTC, and the session's branch went on from it. The
+  push that merged it ran the full job, run 3489 (id 43758102345), from 20:26 to 20:46 UTC: every suite and the type
+  check passed, in 19.6 minutes, against run 3487's 20.8. The checkout took 1.1 minutes against 1.3, the ETL suite,
+  unchanged, 12.1 against 12.0, the presentation suite 41 seconds against 45, the portal suite 94 against 99, the
+  tenancy suite 34 against 35 and the type check 54 against 76. The job ended 10.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

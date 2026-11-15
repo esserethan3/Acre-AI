@@ -294,9 +294,53 @@ at the moratorium gate, to 50, and its score from 46.5 to 56.5.
 
 Plum Creek CD is on 156 km² of Hays on the layer (18.6% of the district) and
 is not in Hays' record. A parcel there is scored as at a district not named.
-Named in the record, it would count under the missing-data share (districts
-not read over districts named) as one of four districts for every Hays parcel
-whose districts are not known, so it is left out of the record.
+Named in the record, it would have counted under the missing-data share
+(districts not read over districts named) as one of four districts for every
+Hays parcel whose districts are not known, so it was left out of the record.
+Since the share is by area on such a parcel (below), it would weigh 156 of
+2,254.9 km² there.
+
+## The share not read, by area, where the parcel's districts are not known (2026-11-15)
+
+A district the water sub-score cannot read caps its confidence at 1 − 0.55 ×
+the share of the record's districts not read, and takes 10 × that share off
+its value. The share counted districts, one vote each. Where the parcel's own
+districts are known, each covers the parcel, and one vote each is right. Where
+they are not, a parcel may lie anywhere in the county, and a district on a
+corner of it is not half of what it may lie under. Atascosa's record names
+Evergreen UWCD, 3,040.1 km² of the county on TCEQ's layer as the crosswalk
+measures it, and the Edwards Aquifer Authority, 17.2 km²; with the EAA's stage
+read and Evergreen's not, the share was one half.
+
+- **By area.** On a county-wide read each district the record names weighs in
+  the share by its area in the county, from the crosswalk
+  (`data/water/gcd_counties.json`, slivers set aside), matched to the record's
+  name by the gate's matcher. An evidence row gives the share and the km² it
+  rests on.
+- **One vote each, as before,** where the parcel's own districts are known,
+  for the layer's districts in a county whose record names none (none of them
+  is read), and wherever a named district has no one area there on the
+  crosswalk.
+- Six county records name two districts or more (Travis, Hays, Medina,
+  Atascosa, Comal and Guadalupe), and each district in them has its area on
+  the crosswalk; the engine suite holds that.
+
+Measured on a 40-acre well parcel in every county, on the spec alone and
+through the overlay of 2026-11-15. Through the overlay six counties move: in
+Atascosa Evergreen's share is 0.994, and the water sub-score falls from 47.5 to
+42.6, its confidence from 0.725 to 0.453, the score from 57.3 to 56.3. In
+Travis Southwestern Travis County GCD's share is 540.5 of 836.7 km² (water 40.0
+to 38.5, confidence 0.725 to 0.645, score 53.6 to 53.3); in Comal Comal Trinity
+GCD's 1,440.8 of 2,030.2 (water 47.5 to 45.4, confidence 0.725 to 0.610, score
+51.9 to 51.5); in Guadalupe Guadalupe County GCD's 1,090.6 of 2,050.7 (water
+47.5 to 47.2, confidence 0.725 to 0.708, score 54.0 to 53.9). In Hays, where
+Hays Trinity GCD's reading past its TTL is scored as never read, its 940.3 of
+2,098.9 km² takes the confidence from 0.81 to 0.754 and widens the band by half
+a point a side; the water sub-score stays at 0. In Medina the two districts'
+areas differ by 1.3 km² (3,341.2 and 3,342.5), and no figure moves at the
+precision it is printed. On the spec alone only Hays' lines move (its two
+districts not read weigh 0.552 of its area, against two of three) and Medina's
+sub-score, by less than a thousandth of a point; no other county moves.
 
 ## Reproduce
 

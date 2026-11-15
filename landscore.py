@@ -248,6 +248,39 @@ def _layer_districts(county_name: str) -> list[str] | None:
     return sorted(_LAYER.get(county_name, []))
 
 
+_AREA: dict[str, list[tuple[str, float]]] | None = None
+
+
+def _area_weights(county_name: str, gcds: list) -> dict[str, float] | None:
+    """Each district the county record names, by its area in the county in km² as the crosswalk
+    (data/water/gcd_counties.json) measures TCEQ's district layer there, slivers set aside, matched by the name
+    matcher the moratorium gate uses; None where any of them has no one area there or the crosswalk is not held."""
+    global _AREA
+    if _AREA is None:
+        try:
+            with open(LAYER_PATH, encoding="utf-8") as fh:
+                districts = json.load(fh).get("districts") or {}
+        except (OSError, ValueError):
+            return None
+        _AREA = {}
+        for d in districts.values():
+            for o in d.get("overlap") or []:
+                km = o.get("km2")
+                if isinstance(km, (int, float)) and km > 0:
+                    _AREA.setdefault(str(o.get("county")), []).append((str(d.get("name") or ""), float(km)))
+    there = _AREA.get(county_name, [])
+    out: dict[str, float] = {}
+    for g in gcds:
+        if g.get("district_type") in (None, "none"):
+            continue
+        name = str(g.get("district_name") or "")
+        hits = [km for layer_name, km in there if _same_district(name, layer_name)]
+        if len(hits) != 1:
+            return None
+        out[name] = hits[0]
+    return out or None
+
+
 def _held(value) -> bool:
     """Does a live reading's value say anything? None, an empty map and an empty string say nothing."""
     return value is not None and value != {} and value != ""
@@ -289,10 +322,11 @@ def _note(node: dict) -> str:
     return f" ({_last_read(prov)})" if _held(node.get("value")) and is_stale(prov) else ""
 
 
-def _district_readings(gcds: list, s: float, conf: float, as_unread: bool
-                       ) -> tuple[float, float, list, list, list]:
+def _district_readings(gcds: list, s: float, conf: float, as_unread: bool,
+                       weights: dict[str, float] | None = None) -> tuple[float, float, list, list, list]:
     """The districts' live readings on the water score, as (s, conf, drivers, penalties, evidence). With as_unread
-    a reading past its TTL counts as none, and its district is scored as one not read."""
+    a reading past its TTL counts as none, and its district is scored as one not read. With weights (each named
+    district's km² in the county) the share of districts not read is a share of their area, not of their count."""
     drivers: list = []
     pens: list = []
     evid: list = []
@@ -372,8 +406,12 @@ def _district_readings(gcds: list, s: float, conf: float, as_unread: bool
         # Confidence falls with the SHARE of governing districts we cannot see,
         # and the neutral default is pulled downward — an unseen Hill Country
         # district in 2026 is more likely to be restricted than unrestricted.
-        share = len(unpolled) / max(1, len([g for g in gcds
-                                            if g.get("district_type") not in (None, "none")]))
+        named = [g for g in gcds if g.get("district_type") not in (None, "none")]
+        if weights:
+            share = (sum(weights[n] for n in unpolled)
+                     / sum(weights[str(g.get("district_name") or "")] for g in named))
+        else:
+            share = len(unpolled) / max(1, len(named))
         conf = min(conf, 1.0 - 0.55 * share)
         s -= 10.0 * share
         for name in unpolled:
@@ -387,6 +425,11 @@ def _district_readings(gcds: list, s: float, conf: float, as_unread: bool
             evid.append(ev(f"{name} drought stage", None, "unknown", "district announcements (not polled)",
                            f"missing-data prior: −{10.0 * share:.0f} points and confidence ≤ {1.0 - 0.55 * share:.2f} — "
                            "an unseen Hill Country district is likelier restricted than not"))
+        if weights:
+            evid.append(ev("districts not read, share of the record's districts by area", round(share, 3), "measured",
+                           "TCEQ's district layer (gcd_counties.json): km² in the county",
+                           f"{', '.join(unpolled)}: {sum(weights[n] for n in unpolled):,.1f} of "
+                           f"{sum(weights.values()):,.1f} km² — the parcel's own districts are not known"))
     return s, conf, drivers, pens, evid
 
 
@@ -484,10 +527,15 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     # never raise its score: one last seen refusing permits is not the same unknown as one never read. Such a
     # reading is scored both ways, as last read and as never read, and the parcel takes the lower score at the
     # lower confidence. Its lines say when it was read.
-    s_read, conf_read, d_read, p_read, e_read = _district_readings(gcds, s, conf, as_unread=False)
+    # Where the parcel's own districts are not known, each district the record names weighs in the missing-data
+    # share by its area in the county, not one vote each: the EAA's 17 km² of Atascosa is not half of what a parcel
+    # there may lie under. A district at a known parcel covers it, so there each keeps one vote, as do the layer's
+    # districts of a county whose record names none.
+    weights = _area_weights(str(county.get("name") or ""), gcds) if (here is None and not layer) else None
+    s_read, conf_read, d_read, p_read, e_read = _district_readings(gcds, s, conf, as_unread=False, weights=weights)
     past = _readings_past_ttl(gcds)
     if past:
-        s_un, conf_un, d_un, p_un, e_un = _district_readings(gcds, s, conf, as_unread=True)
+        s_un, conf_un, d_un, p_un, e_un = _district_readings(gcds, s, conf, as_unread=True, weights=weights)
         names = ", ".join(past)
         if s_un <= s_read:
             d_read, p_read, e_read = d_un, p_un, e_un

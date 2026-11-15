@@ -4644,6 +4644,17 @@ record cites by hash is on `main`.
   minutes, against run 3466's 19.7. The checkout took 1.2 minutes against 1.1, the ETL suite, two blocks larger, 12.7
   against 11.3, the presentation suite 43 seconds against 44, the portal suite 97 against 97, the tenancy suite 36
   against 33 and the type check 56 against 66. The job ended 9.1 minutes inside its 30-minute limit.
+- *2026-11-15, #164:* the drought-feed poll keeps the crawlers' network rule, Blanco-Pedernales' parser reads its page
+  as it is now, the DSL-2 suite's drought check no longer depends on the day of the last poll, `feed_state.json`
+  carries the poll of 2026-11-15, and #163's CI record: `2b10e38a` and `4bd1ad44`. `checks.sh` passed in full on
+  `4bd1ad44`, 21 minutes (10:37 to 10:58 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change since the branch's last push, and ran nothing. Its smoke job, tests run 3470 (id
+  43706672480), passed every step from 10:59 to 11:05 UTC. #164 merged with a merge commit, `66047520`, at 11:10 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3471 (id 43707619558), from
+  11:10 to 11:30 UTC: every suite and the type check passed, in 20.1 minutes, against run 3469's 20.9. The checkout
+  took 1.2 minutes against 1.2, the ETL suite, unchanged, 11.8 against 12.7, the presentation suite 42 seconds against
+  43, the portal suite 98 against 97, the tenancy suite 34 against 36 and the type check 66 against 56. The job ended
+  9.9 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11075,3 +11086,27 @@ two keys without a word, so each county's title read as the other's.
   `district_rules.yaml` to no repeated key in any mapping.
 - **What it does not touch.** Every other county, the rest of the three records (their lot rules, districts and
   gates), the state rules and the golden rows.
+
+## Williamson County's record re-verified from TCEQ's layer, and every county record's districts held to it (2026-11-15)
+
+Williamson County's record says no groundwater conservation district covers it, and its district node was VERIFIED
+from a news report of the vote on the Clearwater UWCD annexation petition (2024-02-15), on a 90-day TTL as of
+2026-07-21. It lapsed on 2026-10-19, and once #163 merged it was the one fact in `county_rules.yaml` past its TTL that
+is not a live reading.
+
+- **The source.** TCEQ's groundwater conservation district layer as the repository holds it
+  (`data/overlays/gcd.geojson`, read 2026-11-06, its newest boundary change of 2025-12-17): no district's boundary
+  covers Williamson. Central Texas, Clearwater, Lost Pines and Post Oak Savannah touch it only along an edge, under
+  the crosswalk's floor of 0.5 per cent of the district or 5 km2 (`data/water/gcd_counties.json`). The node cites the
+  layer at its own address and read date now, and keeps the petition history it was first read for.
+- **Every county record against the layer.** The suite now holds each district a county record names to TCEQ's layer
+  as the crosswalk reads it, 28 districts in 21 counties, every one covering its county there, and a county whose
+  record says no district covers it, Williamson, to none. The layer is rebuilt by a person (`build_gcd_overlay.py`,
+  its recheck set at 90 days in `freshness.yaml`), not by the scheduled refresh, so an annexation or a new district
+  shows as a failing check in the land that rebuilds the layer.
+- **The rest.** `platform/docs/gates.md` is written again; only Williamson's district row moves. No score moves: a
+  Williamson parcel scores as it did, on a well or on a CCN, the node being VERIFIED and MATERIAL before and after.
+  The facts past their TTL are five live readings now: Hays Trinity's stage, moratorium and curtailment, Hays' gate on
+  that moratorium, and the EAA's stage under Medina. The two moratorium facts starve the gates that read them; the
+  water score still reads the stages, the moratorium and the curtailment as current, the inconsistency
+  `docs/spec-freshness.md` names.

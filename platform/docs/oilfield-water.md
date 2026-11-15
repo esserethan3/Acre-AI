@@ -11023,3 +11023,33 @@ GCD's rules of 15 October 2026", above), and the county record is now read again
   gate in any county, the lot note, the completeness count and the flag.
 - **What it does not touch.** Every other county, the state rules, the district's entry in `district_rules.yaml` and
   the golden rows.
+
+## The URL transposition's leftovers out of Medina's and Gillespie's records (2026-11-15)
+
+An early pass of the county rules transposed three counties' regulations: Medina's entry pointed at Guadalupe's
+document, and Gillespie's at Medina's. The addresses were put right on 2026-08-07, but parts of each block were not. A
+scan of `county_rules.yaml` for repeated keys found Medina's platting block giving a second `document_title`,
+"Guadalupe County Subdivision Regulations", and Gillespie's a second naming Medina's rules; PyYAML keeps the last of
+two keys without a word, so each county's title read as the other's.
+
+- **Medina.** Its block also held Guadalupe's redlined draft of 2/13/2025, as `draft_url` and as an amendment in
+  progress (IN_FLUX on a 30-day TTL, read 2026-07-21), with Guadalupe's contents line, driveway-permit hook and health
+  department. Guadalupe adopted that draft on 2025-02-25, as its own entry says. The engine took 18 points off every
+  Medina parcel's entitlement subscore for it ("rules actively being rewritten"): a 30-acre parcel on a well scored 47
+  there, and scores 65 now, as in Guadalupe. The hook is Medina's own, § 3.4 of its Subdivision Rules (adopted
+  2025-02-10): no OSSF or floodplain development permit for land that does not comply, a division made before June 1,
+  1984 grandfathered. The department is its Environmental Health Group (§ 2.12).
+- **Gillespie.** Its block held Medina's adoption date, 2025-02-10, as `last_amended`, and five of Medina's
+  provisions. The date is now Gillespie's own: its Exhibit 1 amendment, effective December 23, 2024. The five
+  provisions are Medina's, each found in its rules, and sit under Medina, the flag-lot one put right: Medina defines a
+  flag lot (§ 2.22), but flag lots "shall generally not be permitted" (§ 9.14), which the old line left out.
+- **The rest.** `platform/docs/gates.md` is written again: Medina's 13 cited nodes are 12, all verified, the in-flux
+  amendment gone; Gillespie's date and both counties' platting rows cite their own documents; and the totals' IN_FLUX
+  count falls by one. The only other repeated key, Hudspeth's `hearing_noticed_for`, gave one value twice; its second
+  line is taken out.
+- **Checked.** The ETL suite holds each record to one title of its own county's, Medina's block to none of Guadalupe's
+  items, its hook word for word in its archived rules, the five provisions under Medina, Gillespie's date to its
+  Exhibit 1, and Medina's and Guadalupe's parcels to no rewrite penalty; and it holds `county_rules.yaml` and
+  `district_rules.yaml` to no repeated key in any mapping.
+- **What it does not touch.** Every other county, the rest of the three records (their lot rules, districts and
+  gates), the state rules and the golden rows.

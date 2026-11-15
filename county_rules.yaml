@@ -1937,14 +1937,16 @@ counties:
       district_type: gcd_ch36
       coverage: countywide
       live_feed:
-        url: "https://medinagwcd.org/"
+        url: "https://mcgcd.org/"
         parser_id: medina_gcd_v1
         note: >
-          URL located 2026-08-26 (was null). The site sits behind a
-          one-moment-please JS challenge — the same wall as HTGCD and BCRAGD —
-          so the parser stays unregistered on purpose: defeating the challenge
-          is out of bounds, and the cure is an official endpoint, an ordinary-
-          browser poll from the operator's machine, or manual entry.
+          URL located 2026-08-26 (was null) at medinagwcd.org, which then sat
+          behind a one-moment-please JS challenge, the same wall as HTGCD and
+          BCRAGD. The District has since moved: medinagwcd.org redirects to
+          mcgcd.org, whose homepage, titled as the District's and looked at once
+          on 2026-11-15 under the network rule, answers and states no drought
+          stage. So the parser stays unregistered, with no stage to poll, as
+          Comal Trinity's and Guadalupe County's do.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
     - district_name: "Edwards Aquifer Authority"

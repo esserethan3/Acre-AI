@@ -245,18 +245,18 @@ rows into three parts. Each part is a set of dated facts with their reach.
 | Part | What it holds | Rows |
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band, the nearest desalination plant, University Lands water charges; the groundwater district itself where the supply row does not say it, or that there is none; what its enabling law says of oilfield water; and the district's own records of what it has permitted and what was used |
-| Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), oilfield demand (TWDB's mining water for the county) |
-| Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, commercial waste sites, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, orphan wells, the usable-water bound, produced-water chemistry, produced-water discharge applications, inspection violations at wells (Oil/ICE), oilfield water quality |
+| Demand | water oilfield work takes near here | frac jobs (FracFocus), drilling permits and spuds (RRC's Drilling Permit Master), the frac water ahead (what the horizontal wells RRC permitted would take at the play's median job), oilfield demand (TWDB's mining water for the county), the water and proppant to develop the assessment unit (USGS) |
+| Disposal | where produced water goes near here, and what bounds putting it there | produced water on test (the W-10s and G-10s), disposal wells, enhanced recovery injection (RRC's H-10s), carbon storage (Class VI), storage and brine mining wells, commercial waste sites, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, shaking (USGS ShakeMap), oil and gas wellbores, orphan wells, the usable-water bound, produced-water chemistry, produced-water discharge applications, inspection violations at wells (Oil/ICE), H-8 loss reports, oilfield water quality, salinity over time in water wells; and the district's standing before the Commission on an injection well, where its enabling law gives one |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
 - the reach the row measures over;
 - the date each store under it was read, from `freshness.json` or the overlay's or rules file's own date;
 - the span from the oldest store's date to the newest.
 
-A silent row is said as an absence within its reach. A row whose store is not built yet says so: today that is the frac
-row, until FracFocus is downloaded. A part also named what it would hold and did not yet: the protection depth well by
-well (§9) until RRC's Full Wellbore file was read, and drilling permits and spud dates (§7) until its Drilling Permit
-Master was, both on 2026-11-08; none does now.
+A silent row is said as an absence within its reach. A row whose store is not built yet says so: the frac row did
+until FracFocus was built, and at the eight golden parcels none does now. A part also named what it would hold and did
+not yet: the protection depth well by well (§9) until RRC's Full Wellbore file was read, and drilling permits and spud
+dates (§7) until its Drilling Permit Master was, both on 2026-11-08; none does now.
 
 The lens's only facts of its own are about the groundwater district:
 - which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
@@ -265,9 +265,10 @@ The lens's only facts of its own are about the groundwater district:
 - what its own records give of what it has permitted and what was used, as the groundwater line says them
   (2026-11-15, below).
 
-**Rendered at the five golden parcels.** The lens has three parts and 71 facts across the five parcels (66 before the daily-injection row joined it). Every golden row
-still as checked by hand reads the same in the lens. Each row is dated by every store its golden trace read. At
-Gardendale, whose record carries no district, the centroid is tested against TWDB's map and the absence is said.
+**Rendered at the eight golden parcels.** On 2026-11-15 the lens has three parts and 239 facts across the eight
+parcels: 38 in the supply part, 40 in the demand part and 161 in the disposal part. Every golden row still as checked
+by hand reads the same in the lens. Each row is dated by every store its golden trace read. At Gardendale, whose
+record carries no district, the centroid is tested against TWDB's map and the absence is said.
 
 **None of it touches the Readiness Water score.** The ETL suite holds this three ways:
 - no key of the scoring model appears anywhere in the lens;

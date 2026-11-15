@@ -6698,19 +6698,29 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the Tuesday batch of 2026-11-10.
 - **What two districts sent:** Southeast Texas GCD's whole reply, its exempt well registration form named and its
   question quoted, is in its block since round 10, step 88. Colorado County GCD's own summary of permitted and
-  produced acre-feet still has no import route; that waits for a plan round.
+  produced acre-feet is read by a person into `district_reply_production.yaml` since 2026-11-15, and the groundwater
+  line says it ("Two districts' own summary sheets on the groundwater line", below).
 - **What three more sent (the check-in of 2026-11-04, step 55):** Neches and Trinity Valleys GCD's register is
   imported (2026-11-11): the importer takes a header below a title and keeps a sheet's own foot total apart from its
-  permits. Its production workbooks and Jeff Davis County UWCD's billing sheets, a district's own production by well,
-  have no route, like Colorado County's summary. Those are held in `replies/`; a plan round decides.
+  permits. Its production workbooks, a row for each customer, and Jeff Davis County UWCD's billing sheets, a
+  district's own production by well, still have no route; Colorado County's summary has one since 2026-11-15. Those
+  are held in `replies/`; a plan round decides.
 - **The registers held, and the importer:** settled 2026-11-11 ("The register importer under a floor of three",
   below). The importer has its floor, and San Patricio County GCD's, Neches and Trinity Valleys GCD's and Menard
-  County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved from
-  Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day Hemphill
-  County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit back
-  ("Hemphill County UWCD's register, and no permit given back across splits", below). No row reads a register store
-  yet; a plan round decides what the groundwater line says of one, and whether Central Texas GCD's monthly production,
-  Plum Creek CD's annual reports and Hemphill County UWCD's metered readings become a store.
+  County UWD's registers are imported, and on 2026-11-13 Central Texas GCD's and Plum Creek CD's, their files saved
+  from Gmail with the attachment tool ("Two more registers, and a zero adds nothing", below), and the same day
+  Hemphill County UWCD's, under the importer's fourth version, which states no sum that with the others gives a permit
+  back ("Hemphill County UWCD's register, and no permit given back across splits", below), and on 2026-11-14 Brewster
+  County GCD's and Medina County GCD's ("Brewster County GCD's and Medina County GCD's registers, and what follows a
+  list's total", below). The groundwater line reads the nine register stores since 2026-11-14 ("The groundwater line
+  reads the districts' own permit registers", below), and what the offices report their wells used: Medina County
+  GCD's usage report and Hemphill County UWCD's meter readings, summed by year, since 2026-11-14, Colorado County
+  GCD's and San Patricio County GCD's own summary sheets since 2026-11-15 and Plum Creek CD's yearly water-use reports
+  since 2026-11-15, each in its section below. Still without a route: Central Texas GCD's monthly volumes by well,
+  which state no unit and, read as gallons, come in 2025 to 93 percent of the District's own 2025 chart; Brewster
+  County GCD's two production sheets, which name different permits in most years, so none of its figures is read until
+  which sheet the office's totals rest on is settled; and Rolling Plains GCD's meters, which came as an Access
+  database.
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.

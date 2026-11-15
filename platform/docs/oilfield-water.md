@@ -4665,6 +4665,16 @@ record cites by hash is on `main`.
   checkout took 1.1 minutes against 1.2, the ETL suite, one block larger, 12.6 against 11.8, the presentation suite 45
   seconds against 42, the portal suite 98 against 98, the tenancy suite 35 against 34 and the type check 61 against
   66. The job ended 9.3 minutes inside its 30-minute limit.
+- *2026-11-15, #166:* a live reading past its TTL scores no higher than as last read or as never read, the live
+  overlay's TTL is its 14-day window, the poller says why it did not follow a redirect, and #165's CI record:
+  `7a6a335e`, `b21dd9a2` and `42b40ce7`. `checks.sh` passed in full on `42b40ce7`, 22 minutes (12:24 to 12:46 UTC);
+  its runner-parity stage found no builder, builder module, refresh driver or requirements change since the branch's
+  last push, and ran nothing. Its smoke job, tests run 3474 (id 43715633300), passed every step from 12:47 to 12:52
+  UTC. #166 merged with a merge commit, `8c08b7f4`, at 12:53 UTC, and the session's branch went on from it. The push
+  that merged it ran the full job, run 3475 (id 43716172796), from 12:53 to 13:20 UTC: every suite and the type check
+  passed, in 26.6 minutes, against run 3473's 20.7. The checkout took 1.2 minutes against 1.1, the ETL suite,
+  unchanged, 15.4 against 12.6, the presentation suite 59 seconds against 45, the portal suite 149 against 98, the
+  tenancy suite 45 against 35 and the type check 113 against 61. The job ended 3.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

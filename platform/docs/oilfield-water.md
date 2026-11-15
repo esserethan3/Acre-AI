@@ -4712,6 +4712,16 @@ record cites by hash is on `main`.
   pull-request trigger leaves alone, so no smoke job ran: it merged on that `checks.sh` pass, with a merge commit,
   `f548e15a`, at 16:34 UTC, and the session's branch went on from it. The push that merged it touched only Markdown
   too and started no run.
+- *2026-11-15, #172:* where a parcel's districts are not known, the water score weighs each district not read by its
+  area in the county, Rolling Plains GCD's meter database is recorded as not summed, and #170's CI record: `d57f74cc`,
+  `108abdc6` and `a985c529`. `checks.sh` passed in full on `a985c529`, 22 minutes (16:56 to 17:18 UTC); its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change since the branch's last
+  push, and ran nothing. Its smoke job, tests run 3482 (id 43740418032), passed every step from 17:19 to 17:25 UTC.
+  #172 merged with a merge commit, `68554afa`, at 17:26 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3483 (id 43741110795), from 17:26 to 17:49 UTC: every suite and the type check
+  passed, in 23.4 minutes, against run 3481's 20.0. The checkout took 1.2 minutes against 1.2, the ETL suite,
+  unchanged, 13.7 against 11.7, the presentation suite 50 seconds against 44, the portal suite 121 against 98, the
+  tenancy suite 39 against 33 and the type check 84 against 70. The job ended 6.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

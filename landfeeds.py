@@ -176,7 +176,9 @@ def fetch_text(url: str, net: Net | None = None) -> tuple[str | None, str, str |
     except (URLError, TimeoutError, OSError, ValueError) as e:
         return None, f"fetch failed: {e}", None
     if barred:
-        return None, f"not fetched: it redirects to {barred}, which the site's robots.txt disallows", None
+        said = rb.rule(barred)
+        refused = f"robots.txt HTTP {said['status']}" if said["says"] == "refused" else None
+        return None, f"not fetched: it redirects to {barred}, where {rb.why_not(barred)}", refused
     if code in REFUSALS:
         return None, f"refused (HTTP {code})", f"HTTP {code}"
     body = _decoded(raw)
@@ -768,11 +770,13 @@ def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14)
         # the reading says, so it travels with it.
         # kind travels with the reading: this is a CONDITION, not a rule, so
         # when it later ages out it starves the moratorium gate rather than
-        # declaring the county's ordinance unknown.
+        # declaring the county's ordinance unknown. Its TTL is the window a reading is applied in, so no reading
+        # applied here is past its TTL: it was 7 days against a window of 14, and from a reading's eighth day the
+        # moratorium gate went unknown on a reading the overlay still applied.
         prov = {"status": "VERIFIED", "severity": "BLOCKING",
                 "kind": "live_condition",
                 "source_type": "primary_agency", "source_url": rd["source_url"],
-                "as_of": rd["as_of"], "ttl_days": 7,
+                "as_of": rd["as_of"], "ttl_days": max_age_days,
                 "feed_confidence": rd.get("confidence"),
                 "note": f"live overlay ({rd['parser_id']}): {rd.get('evidence','')}"}
         if rd.get("current_stage") is not None:

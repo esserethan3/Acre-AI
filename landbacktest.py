@@ -1073,6 +1073,69 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def stale_water_checks() -> list[tuple[str, bool, str]]:
+    """A live reading past its TTL in the water score: no higher than as last read, nor than as never read."""
+    import copy
+    from datetime import date, timedelta
+    import landspec as ls
+    import landfeeds as lf
+    out: list[tuple[str, bool, str]] = []
+
+    def water(age: int, **live):
+        # Hays Trinity GCD's reading, aged; a second district never read, as Hays and Medina each have one
+        prov = {"as_of": (ls.TODAY - timedelta(days=age)).isoformat(), "ttl_days": 30,
+                "severity": "BLOCKING", "status": "VERIFIED"}
+        county = {"name": "T", "groundwater_districts": [
+            {"district_name": "Hays Trinity Groundwater Conservation District", "district_type": "gcd",
+             "live_feed": {k: {"value": v, "provenance": dict(prov)} for k, v in live.items()}},
+            {"district_name": "Edwards Aquifer Authority", "district_type": "gcd", "live_feed": {}}]}
+        return score_water(county, Parcel(county="T", gross_acres=40, water_strategy="individual_well"))
+
+    cases = [{"new_permit_moratorium": True}, {"new_permit_moratorium": False}, {"current_stage": "EMERGENCY"},
+             {"current_stage": "Stage 3"}, {"current_stage": "Stage 1"}, {"curtailment_pct": {"district_wide": 20}},
+             {"curtailment_pct": {"district_wide": 40}}, {"curtailment_pct": {"voluntary_daily_demand": 20}}]
+    unread = water(45)
+    bad = []
+    for c in cases:
+        fresh, stale = water(5, **c), water(45, **c)
+        if (stale.value != min(fresh.value or 0, unread.value or 0)
+                or stale.confidence != min(fresh.confidence, unread.confidence)):
+            bad.append(f"{c}: {stale.value}/{stale.confidence:.2f}")
+    out.append(("stale water: a reading past its TTL scores as the lower of as last read and as never read",
+                not bad, "; ".join(bad) or f"{len(cases)} readings, at the lower confidence"))
+    mor = water(45, new_permit_moratorium=True)
+    out.append(("stale water: a moratorium past its TTL still binds, and says when it was last read",
+                mor.value == water(5, new_permit_moratorium=True).value
+                and any("NEW PERMIT MORATORIUM (last read" in p and "past its 30-day TTL" in p for p in mor.penalties)
+                and any("scored as last read" in p for p in mor.penalties), "; ".join(mor.penalties)[:160]))
+    one = water(45, current_stage="Stage 1")
+    out.append(("stale water: a stage past its TTL that restricts nothing is scored as never read",
+                one.value == unread.value
+                and any("reading past its TTL — missing-data prior" in p for p in one.penalties),
+                "; ".join(one.penalties)[:160]))
+    fresh3 = water(5, current_stage="Stage 3")
+    out.append(("stale water: a fresh reading is scored as read, with no TTL line",
+                not any("TTL" in x for x in fresh3.penalties + fresh3.drivers + [str(e) for e in fresh3.evidence]),
+                "; ".join(fresh3.penalties)[:160]))
+
+    spec = {"counties": [{"name": "T", "groundwater_districts": [
+        {"district_name": "D", "live_feed": {"parser_id": "x"}}]}]}
+
+    def applied(age: int) -> tuple[int, dict]:
+        sp = copy.deepcopy(spec)
+        as_of = (date.today() - timedelta(days=age)).isoformat()
+        state = {"readings": {"x": {"ok": True, "parser_id": "x", "as_of": as_of,
+                                    "current_stage": "Stage 2", "source_url": "u", "confidence": 0.9}}}
+        n = lf.apply_overlay(sp, state)
+        node = sp["counties"][0]["groundwater_districts"][0]["live_feed"].get("current_stage") or {}
+        return n, node.get("provenance") or {}
+    n14, p14 = applied(14)
+    n15, _ = applied(15)
+    out.append(("stale water: a reading the overlay applies is inside its TTL for the overlay's whole window",
+                n14 == 1 and p14.get("ttl_days") == 14 and n15 == 0, f"ttl_days {p14.get('ttl_days')}"))
+    return out
+
+
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
@@ -1546,6 +1609,15 @@ def feed_network_checks() -> list[tuple[str, bool, str]]:
     out.append(("feeds: a redirect the site's robots.txt disallows is not followed",
                 barred is None and held.barred == "https://a.example/private/p"
                 and went is not None and went.full_url == "https://a.example/open", str(held.barred)))
+
+    class _Moved(_Table):
+        def get(self, url: str) -> tuple[int, bytes, str | None]:
+            self.asked.append(url)
+            return 302, b"", "https://c.example/p"
+    _, moved, moved_refused = lf.fetch_text("https://a.example/x", _Moved({"https://c.example": (0, "")}, {}))
+    out.append(("feeds: a redirect not followed is put down to the target's own robots.txt",
+                "where the site's robots.txt could not be reached" in moved and "disallows" not in moved
+                and moved_refused is None, moved[:90]))
     return out
 
 
@@ -1553,7 +1625,7 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = (consistency_checks() + freshness_checks() + overlay_checks()
+    checks = (consistency_checks() + freshness_checks() + overlay_checks() + stale_water_checks()
               + parser_fixture_checks() + feed_network_checks() + yield_mechanics_checks() + energy_checks()
               + solar_checks() + frontage_checks() + state_floor_checks()
               + water_assumption_checks())

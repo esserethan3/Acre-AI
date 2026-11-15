@@ -143,6 +143,35 @@ a poll would have failed it for the 14 days a reading counts. The check makes
 the unpolled stage from the file alone now, and a second check applies a fresh
 reading to a copy and finds it scored as read.
 
+## A reading past its TTL in the water score (2026-11-15)
+
+`run_gates` says it does not know when a moratorium reading is past its TTL,
+and `score_water` read the same reading as current: Hays Trinity GCD's
+emergency stage, moratorium and 40% curtailment, and the EAA's Stage 3 under
+Medina, all read on 2026-07-21, were scored in November as though read that
+day. The water score now scores such a reading both ways, as last read and as
+never read, and takes the lower score at the lower confidence. Losing sight of
+a district never raises a parcel's score, and a restriction last seen there
+still binds; a reading that restricted nothing is scored as never read. The
+lines say when the reading was last made, and the record's unknowns name it.
+The engine suite holds it in five checks.
+
+Measured on a 40-acre well parcel in every county: on the spec alone only Hays
+and Medina move, and neither one's score. Hays' water confidence falls from
+0.63 to 0.45 and Medina's from 0.725 to 0.45, which widens each parcel's band by
+1.4 and 2.2 points a side; the water sub-scores (0 and 40) and the scores (42.8
+and 51.0) stay. Through the overlay of 2026-11-15 only Hays' lines move:
+Medina's EAA reading is the poll's.
+
+**The overlay's TTL is its window.** It wrote each reading it applies with a
+TTL of 7 days and applies a reading for 14, so from a reading's eighth day the
+moratorium gate said it did not know on a reading the overlay still applied,
+and from its fifteenth passed on silence. With the poll of 2026-11-15 made nine
+days old, the gate said so for a well parcel in each of the eight polled
+counties; it passes in each now but Hays, where Hays Trinity's own reading of
+July is past its TTL. A reading the overlay applies carries the 14 days it is
+applied for.
+
 ## Current state
 
 Five of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
@@ -197,11 +226,9 @@ Hill Country UWCD was not asked: its site answered the permit-register crawler
 readings count through 2026-11-29, 14 days, and every scoring path is back on
 the raw spec after that until the next poll.
 
-**Known inconsistency, next on the list:** `run_gates` now reports
-`GCD_PERMIT_MORATORIUM` as UNKNOWN when its reading is past TTL, but
-`score_water` still applies the stale moratorium as a hard 5.0 floor. The gate
-and the score therefore disagree about Hays. Fixing it moves water scores for
-every Hays well parcel, so it wants measuring rather than bolting on.
+**A reading past its TTL** is no longer current to the water score either:
+since 2026-11-15 it scores no higher than as last read or as never read
+(section above).
 
 ## Pinning the date
 

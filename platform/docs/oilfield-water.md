@@ -4574,6 +4574,16 @@ record cites by hash is on `main`.
   minutes, against run 3454's 25.8. The checkout took 1.8 minutes against 1.2, the ETL suite, three blocks larger,
   12.2 against 15.0, the presentation suite 44 seconds against 56, the portal suite 100 against 142, the tenancy suite
   35 against 44 and the type check 68 against 103. The job ended 8.7 minutes inside its 30-minute limit.
+- *2026-11-15, #157:* Plum Creek CD's yearly water-use reports on the groundwater line, the Still-to-do bullets on the
+  districts' replies put right, and #156's CI record: `4730ee3f`, `4c8aab5f` and `146bcac9`. `checks.sh` passed in
+  full on `146bcac9`, 24 minutes (01:48 to 02:12 UTC); its runner-parity stage ran one source, earthquakes, the quick
+  source it runs when a change reaches only the step every source runs alike, and it passed in 135 seconds. Its smoke
+  job, tests run 3457 (id 43666702192), passed every step from 02:12 to 02:19 UTC. #157 merged with a merge commit,
+  `92cb3085`, at 02:20 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3458 (id 43667293672), from 02:20 to 02:41 UTC: every suite and the type check passed, in 20.8 minutes, against run
+  3456's 21.3. The checkout took 1.4 minutes against 1.8, the ETL suite, one block larger, 12.2 against 12.2, the
+  presentation suite 44 seconds against 44, the portal suite 99 against 100, the tenancy suite 34 against 35 and the
+  type check 64 against 68. The job ended 9.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

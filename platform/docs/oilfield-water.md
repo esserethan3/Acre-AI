@@ -4685,6 +4685,16 @@ record cites by hash is on `main`.
   minutes against 1.2, the ETL suite, unchanged, 13.7 against 15.4, the presentation suite 47 seconds against 59, the
   portal suite 102 against 149, the tenancy suite 38 against 45 and the type check 60 against 113. The job ended 8.1
   minutes inside its 30-minute limit.
+- *2026-11-15, #168:* the water score and the moratorium gate read the districts TCEQ's district layer puts at the
+  parcel, where those are known, the gate's name matcher reads "&" as "and", and #167's CI record: `e8d1de92` and
+  `449e39d6`. `checks.sh` passed in full on `449e39d6`, 22 minutes (14:17 to 14:39 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change since the branch's last push, and ran nothing. Its
+  smoke job, tests run 3478 (id 43725670609), passed every step from 14:40 to 14:46 UTC. #168 merged with a merge
+  commit, `83335b91`, at 14:47 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3479 (id 43726242135), from 14:47 to 15:09 UTC: every suite and the type check passed, in 21.9 minutes,
+  against run 3477's 21.9. The checkout took 1.0 minutes against 1.1, the ETL suite, unchanged, 12.9 against 13.7, the
+  presentation suite 48 seconds against 47, the portal suite 115 against 102, the tenancy suite 38 against 38 and the
+  type check 75 against 60. The job ended 8.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

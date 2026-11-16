@@ -11374,3 +11374,15 @@ Creek GCD's two files had moved.
   every run, Middle Pecos GCD's, North Plains GCD's and South Plains UWCD's among them, which refused theirs to the
   trial of 2026-11-12. A change to it would make the runner-parity stage run the rulebooks' check, and so ask those
   hosts, and it is not made here.
+
+## The district rainfall store read again (2026-11-16)
+
+The rainfall store, read on 2026-09-22, was read again on 2026-11-16 with the builder as changed above. Hickory UWCD
+No. 1's two county tables and Glasscock GCD's were fetched again and are, byte for byte, the documents read in
+September, so their years and figures stand. Cow Creek GCD's CSV and PDF answered 404 at their September addresses,
+and the October addresses the District's resources page links for them answered 404 as well, so its Kendall County
+table, through August 2026, is carried as read on 2026-09-22, the reason kept beside it. South Plains UWCD's site was
+not asked, and its Terry County table is carried as read the same day. The store is dated 2026-11-16, the day its
+latest tables were read, and the freshness page dates it so; no other page moved, and no golden row reads the store.
+Whether Cow Creek's October files were taken down or moved again is for a person who opens the page to see; the
+builder guesses no address.

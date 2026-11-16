@@ -4901,6 +4901,17 @@ record cites by hash is on `main`.
   148 against 92, the tenancy suite 44 against 34 and the type check 106 against 61. Of those six steps, the checkout
   took as long as in run 3516 to the tenth of a minute, and the other five longer. The job ended 7.6 minutes inside
   its 30-minute limit.
+- *2026-11-16, #192:* Golden reader for the carbon storage rows, and noticed projects beyond 50 mi said as noticed,
+  and #191's CI record: `8d548e2a` and `b5b05eef`. `checks.sh` passed in full on `b5b05eef`, 33 minutes (16:40 to
+  17:13 UTC); its runner-parity stage ran the one scheduled refresh the change reaches, the earthquake refresh through
+  `classvi.py`, and it passed, exit 0 in 200 seconds. Its smoke job, tests run 3519 (id 43916292409), passed every
+  step from 17:14 to 17:21 UTC. #192 merged with a merge commit, `87a79f8c`, at 17:21 UTC, and the session's branch
+  went on from it. The push that merged it ran the full job, run 3520 (id 43917578942), from 17:21 to 17:42 UTC: every
+  suite and the type check passed, in 20.2 minutes, against run 3518's 22.4. The checkout took 1.0 minutes against
+  1.2, the ETL suite, two checks larger, the carbon storage line's clause for a placed project beyond 50 mi, 11.8
+  against 11.5, the presentation suite 45 seconds against 58, the portal suite 102 against 148, the tenancy suite 39
+  against 44 and the type check 66 against 106. Of those six steps, only the ETL suite took longer than in run 3518,
+  the other five less time. The job ended 9.8 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

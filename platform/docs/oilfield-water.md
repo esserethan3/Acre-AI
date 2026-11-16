@@ -4792,6 +4792,16 @@ record cites by hash is on `main`.
   check passed, in 24.3 minutes, against run 3495's 24.7. The checkout took 1.2 minutes against 0.9, the ETL suite,
   unchanged, 14.5 against 14.2, the presentation suite 54 seconds against 57, the portal suite 126 against 146, the
   tenancy suite 42 against 45 and the type check 91 against 104. The job ended 5.7 minutes inside its 30-minute limit.
+- *2026-11-16, #182:* The Edwards Aquifer Authority's three builders brought under the robots and network rules, and
+  #181's CI record: `45819862` and `1c6b7b01`. `checks.sh` passed in full on `1c6b7b01`, 21 minutes (00:42 to 01:03
+  UTC); its runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder
+  module, driver or requirements (the three builders are run by a person, never by a refresh), and ran nothing. Its
+  smoke job, tests run 3498 (id 43784084537), passed every step from 01:04 to 01:10 UTC. #182 merged with a merge
+  commit, `a335cad8`, at 01:11 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3499 (id 43784806306), from 01:11 to 01:36 UTC: every suite and the type check passed, in 24.9 minutes,
+  against run 3497's 24.3. The checkout took 0.9 minutes against 1.2, the ETL suite, one block larger, 14.4 against
+  14.5, the presentation suite 59 seconds against 54, the portal suite 147 against 126, the tenancy suite 45 against
+  42 and the type check 97 against 91. The job ended 5.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11297,3 +11307,28 @@ and DFC tracking builders were brought under both rules on 2026-11-12 (above); t
   recheck, is the first of the three to be read again under the rules. The water levels and well registers builders
   still wait on the question put to Ethan about the agencies' data hosts, under which a map service falls (2026-11-12,
   above).
+
+## The Authority's monitoring wells read again, and a year in progress is not a full one (2026-11-16)
+
+The monitoring wells store, read on 2026-09-22, was read again on 2026-11-16 by `build_eaa_wells.py` under both rules
+(above): 69 sites listed against 68, 62 of them active against 61, and 256,132 daily highs against 252,649, from 1932
+at J-17 to 2026-11-14. The site added is a Bexar County well whose record begins on 2026-09-21; its name, as every
+site's but the two index wells', is dropped at the row. A site that had no record now has one, so 66 sites carry a
+daily-high record, against 64. No year before 2026 moved at any site. The pages were read without a cache, so nothing
+of them is kept.
+
+- **A year in progress is not a full year.** The reader's ten-year change sets the latest full year's median against
+  the full year ten before it, and took a year with 300 days or more as full. By the read, J-17's 2026 held 318 days,
+  to 2026-11-14, so its clause would have said "2016 → 2026: 672.2 → 639.0 ft, lower by 33.2 ft", a part year's
+  median against a whole one's. A full year must now also have ended before the store was read, and the clause says
+  "2015 → 2025: 648.5 → 629.4 ft, lower by 19.2 ft", as it did; a past year with 300 days or more still counts.
+- **What the line says now.** For a parcel at J-17: its latest daily high, 645.1 ft above sea level (85.7 ft below
+  land surface) on 2026-11-14, provisional, below the Stage II level of 650 ft, beside the rule that a stage follows
+  10-day averages and springflow, never one day's reading.
+- **The pages that count it.** The county coverage gives Bexar 30 wells with a record (29) and Medina 6 (5), 66 in
+  all; the gap inventory says the same, its figures for the network put right in `gaps.yaml`; and the freshness page
+  dates the store 2026-11-16. Each was regenerated, and nothing else on them moved but the build dates and the day's
+  ages.
+- **Tests.** The ETL suite's figures for the store follow it (69 sites, 62 active, Bexar 31), and one check more holds
+  that the year the store was read in is never full, whatever its days, while a past year with as many is.
+- **Golden parcels.** None reads the store: `goldenparcels.py --check` gives 272 rows as checked by hand, none moved.

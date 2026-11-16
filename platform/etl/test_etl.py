@@ -16354,7 +16354,7 @@ if os.path.exists(_dap):
           "the store says what a contour, a flow test and a sample are not, what was dropped, and that a refresh keeps the other districts")
 
 # ---------------------------------------------------------------- the Edwards Aquifer Authority's own monitoring wells: daily highs folded to years, names dropped, the index wells' stage levels
-print("build_eaa_wells / eaawells: the Authority's 68 wells, the daily-high record, retention, the count check, the index wells and the clause")
+print("build_eaa_wells / eaawells: the Authority's 69 wells, the daily-high record, retention, the count check, the index wells and the clause")
 import build_eaa_wells as _bew                                        # noqa: E402
 import eaawells as _eaw                                                # noqa: E402
 _ewy, _ewr = _bew.fold([{"dailyHighDate": "2020-01-03T00:00:00", "depthFromLsd": 40.0, "waterLevelElevation": 700.0, "measStatusDesc": "Provisional"},
@@ -16375,10 +16375,10 @@ check(_ewi.get("J17WL", {}).get("pool") == "San Antonio Pool" and _ewi.get("J27W
 check(_bew.embedded('<script>\n    var fooJSON = [{"a": 1}, {"a": 2}];\n</script>', "fooJSON") == [{"a": 1}, {"a": 2}], "the embedded array is read from the page's script")
 if os.path.exists(_eaw.PATH):
     _ewd = _eaw._load(); _ewm = _ewd["meta"]; _eww = _ewd["wells"]
-    check(_ewm["sites"] == 68 and _ewm["sites"] == len(_eww) and _ewm["sites_listed"] == 68 and _ewm["active"] == 61 and _ewm["years"] == [1932, 2026]
+    check(_ewm["sites"] == 69 and _ewm["sites"] == len(_eww) and _ewm["sites_listed"] == 69 and _ewm["active"] == 62 and _ewm["years"] == [1932, 2026]
           and _ewm["days"] == sum(w["daily_high_record"].get("days_read", 0) for w in _eww) and _ewm["days"] >= 252_000
-          and _ewm["by_county"] == {"Atascosa": 1, "Bexar": 30, "Comal": 17, "Hays": 4, "Medina": 7, "Uvalde": 9} and _ewm["index_wells"] == {"J17WL": "San Antonio Pool", "J27WL": "Uvalde Pool"},
-          f"the committed store holds the Authority's 68 sites (61 active) in six counties, every daily high counted, 1932–2026: {_ewm.get('sites')} {_ewm.get('days')} {_ewm.get('by_county')}")
+          and _ewm["by_county"] == {"Atascosa": 1, "Bexar": 31, "Comal": 17, "Hays": 4, "Medina": 7, "Uvalde": 9} and _ewm["index_wells"] == {"J17WL": "San Antonio Pool", "J27WL": "Uvalde Pool"},
+          f"the committed store holds the Authority's 69 sites (62 active) in six counties, every daily high counted, 1932–2026: {_ewm.get('sites')} {_ewm.get('days')} {_ewm.get('by_county')}")
     check(all(k not in w for w in _eww for k in ("comments", "entity", "eagisid", "twdbLink", "siteInfoId")) and all(w["name"] is None for w in _eww if w["site"] not in ("J17WL", "J27WL"))
           and all(w["name"] and "Owner" not in w["name"] for w in _eww if w["site"] in ("J17WL", "J27WL")) and "private owner" in _ewm["retention"],
           "retention: the comment, entity, GIS-id and link fields are gone and only the two index wells keep a name")
@@ -16413,6 +16413,15 @@ if os.path.exists(_eaw.PATH):
     check(_ewt is not None and (_ewt[0]["year"], _ewt[1]["year"]) == (2015, 2025) and _eaw.ten_year_change({"years": [{"year": 2026, "days": 200}]}) is None
           and _eaw.ten_year_change({"years": [{"year": 2024, "days": 366, "median_ft_msl": 1.0}, {"year": 2025, "days": 365, "median_ft_msl": 2.0}]})[0]["year"] == 2024,
           f"the ten-year change compares full years only: {_ewt and (_ewt[0]['year'], _ewt[1]['year'])}")
+    _ewx = {"years": [{"year": 2015, "days": 365, "median_ft_msl": 1.0},
+                      {"year": 2025, "days": 365, "median_ft_msl": 2.0},
+                      {"year": 2026, "days": 318, "median_ft_msl": 3.0}]}
+    check([y["year"] for y in _eaw.ten_year_change(_ewx, 2026) or ()] == [2015, 2025]
+          and [y["year"] for y in _eaw.ten_year_change(_ewx, 2027) or ()] == [2015, 2026]
+          and _ewm["retrieved"][:4] == "2026" and _eaw._read_year() == 2026
+          and [y["days"] for y in _ewj["years"] if y["year"] == 2026][0] >= _eaw.FULL_YEAR_DAYS,
+          "  the year the store was read in is never full, however many days it holds: J-17's 2026, past 300 days by "
+          "the read of 2026-11-16, is not set against 2016, and a past year with as many days is a full one")
     _ewl = _slg.LINES["usgs_groundwater"]({"location.lat": 29.48, "location.lon": -98.44})
     check(_ewl is not None and _ewl.startswith("USGS groundwater: ") and "; the Edwards Aquifer Authority's own monitoring well J17WL" in _ewl, "the USGS groundwater line carries the Authority's well after the USGS site")
     check(_ewm["publisher"].startswith("the Edwards Aquifer Authority itself") and "edwardsaquifer.org" in _ewm["public_evidence"] and "PROVISIONAL" in _ewm["provisional"] and "never one day's value" in _ewm["is_not"],

@@ -53,7 +53,11 @@ water produced: critical-period reductions cut an authorised volume by up to 44
 percent while a stage is in force, which is in eaa_program.json and not here.
 """
 from __future__ import annotations
-import argparse, collections, csv, datetime as dt, hashlib, io, json, os, re, subprocess
+import argparse, collections, csv, datetime as dt, hashlib, io, json, os, re, sys, time, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
+import robotsrule  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "data", "water", "raw", "eaa")
@@ -69,6 +73,12 @@ EXPORTS = {
     "excel": "https://www.edwardsaquifer.org/wp-content/themes/planeteriaweb/export-permit_excel.php",
     "pdf": "https://www.edwardsaquifer.org/wp-content/themes/planeteriaweb/export-permit_pdf.php",
 }
+UA = "acre-ai water/1.0"
+# BOTH RULES, FROM 2026-11-16. The site's robots.txt is asked first (robotsrule.py) and an export it does not allow is
+# not requested; the fetch itself is the network rule's (netrule.py), a 403 or 407 never tried again. Until that day
+# this reader fetched with curl, asked no robots.txt and sent no name of its own.
+ROBOT_NAMES = (UA, "Python-urllib")
+_RULE: "robotsrule.Robots | None" = None
 
 # The columns this parser reads. The four it does NOT read -- Permit No, Old
 # Permit, Entity Name, Entity No -- are dropped at the row, not filtered later.
@@ -89,10 +99,41 @@ class RegisterNotAsDeclared(Exception):
     """The export did not arrive in the shape this parser requires."""
 
 
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
+    try:
+        body = netrule.get(origin + "/robots.txt", "a robots.txt", headers={"User-Agent": UA}, timeout=60)
+        return 200, body.decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
+
+
+def _rule() -> "robotsrule.Robots":
+    global _RULE
+    if _RULE is None:
+        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+    return _RULE
+
+
+def _get(url: str) -> bytes:
+    """One export under both rules; an export the rule bars, or any failure, ends the run naming the address."""
+    rb = _rule()
+    if not rb.allows(url):
+        raise SystemExit(f"{url}: not fetched: {rb.why_not(url)}")
+    time.sleep(rb.wait(url, 0.0))
+    try:
+        return netrule.get(url, url, headers={"User-Agent": UA}, timeout=180)
+    except Exception as e:                                # noqa: BLE001
+        raise SystemExit(f"{url}: {e}") from e
+
+
 def fetch(dest: str = CSV_PATH) -> str:
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    subprocess.run(["curl", "-sS", "-L", "--max-time", "180", "-o", dest, EXPORTS["csv"]],
-                   check=True)
+    body = _get(EXPORTS["csv"])
+    with open(dest + ".tmp", "wb") as fh:
+        fh.write(body)
+    os.replace(dest + ".tmp", dest)
     return dest
 
 

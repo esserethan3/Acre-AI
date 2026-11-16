@@ -11262,3 +11262,29 @@ cannot yet.
   database does not say.
 - **So nothing is summed.** No figure from it is on the groundwater line, and no store is built from it. Whether to ask
   the District what its meters count is Ethan's to decide. The file stays in `replies/registers_68/`.
+
+## The Edwards Aquifer Authority's builders under both rules (2026-11-16)
+
+Three builders a person runs read the Edwards Aquifer Authority's own websites at fixed addresses:
+`build_eaa_wells.py`, the Authority's monitoring wells from its data portal (data.edwardsaquifer.org), and on
+www.edwardsaquifer.org `build_eaa_withdrawals.py`, the discharge tables of its hydrologic data report, and
+`read_eaa_permits.py`, the CSV export of its permit holders list. None asked a robots.txt. The wells builder tried
+every failure, a 403 among them, five times, and the permits reader fetched with curl, under curl's name. The rainfall
+and DFC tracking builders were brought under both rules on 2026-11-12 (above); these three were not.
+
+- **Both rules.** Each host's robots.txt is asked first, once a run (`robotsrule.Robots`), and a page it does not
+  allow is not requested; a host that refuses the file is not read. The fetch itself is the network rule's
+  (`netrule.get`): a reset, a timeout, a rate limit or a server error is tried again three times at most, a 403 or 407
+  never. The wells builder pauses a second before each of the portal's 69 pages, or the host's Crawl-delay where it
+  states a longer one, and the other two keep a Crawl-delay where one is stated.
+- **What it costs.** Nothing, as the two hosts answered on 2026-11-16. www.edwardsaquifer.org's robots.txt disallows
+  nothing to any crawler and states no Crawl-delay; data.edwardsaquifer.org publishes none (HTTP 404), which is no
+  rule. Each file was asked for once that day, under the name this project's looks by hand use, and the addresses the
+  three builders use were held to it.
+- **Tests.** Three checks in a new block of the ETL suite, on made-up hosts through a stand-in for the network rule,
+  as the rainfall builders' block does: each builder's answers and the order of its requests, the Crawl-delay and the
+  wells builder's pause, and that none of the three opens a URL outside the two rules.
+- **No store changes.** The monitoring wells store, read on 2026-09-22 and due again from 2026-11-22 on its 60-day
+  recheck, is the first of the three to be read again under the rules. The water levels and well registers builders
+  still wait on the question put to Ethan about the agencies' data hosts, under which a map service falls (2026-11-12,
+  above).

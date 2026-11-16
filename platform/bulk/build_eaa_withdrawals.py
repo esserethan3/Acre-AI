@@ -54,13 +54,24 @@ import os
 import re
 import subprocess
 import sys
-import urllib.request
+import time
+import urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
+import robotsrule  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "eaa")
 PDF = os.path.join(RAW, "appendix_c_2024_hydrologic_data_reports.pdf")
 OUT = os.path.join(ROOT, "data", "water", "eaa_withdrawals.json")
 PAGE = "https://www.edwardsaquifer.org/appendix_c_2024_hydrologic_data_reports/"
+UA = "acre-ai/1.0"
+# BOTH RULES, FROM 2026-11-16. The site's robots.txt is asked first (robotsrule.py) and a document it does not allow is
+# not requested; the fetch itself is the network rule's (netrule.py), a 403 or 407 never tried again. Until that day
+# this builder asked no robots.txt.
+ROBOT_NAMES = (UA, "Python-urllib")
+_RULE: "robotsrule.Robots | None" = None
 
 NUM = r"[\d,]+(?:\.\d+)?"
 T1_COUNTIES = ["Uvalde", "Medina", "Bexar", "Comal", "Hays"]
@@ -73,13 +84,40 @@ def _f(s: str) -> float:
     return float(s.replace(",", ""))
 
 
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
+    try:
+        body = netrule.get(origin + "/robots.txt", "a robots.txt", headers={"User-Agent": UA}, timeout=60)
+        return 200, body.decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
+
+
+def _rule() -> "robotsrule.Robots":
+    global _RULE
+    if _RULE is None:
+        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+    return _RULE
+
+
+def _get(url: str) -> bytes:
+    """One document under both rules; a document the rule bars, or any failure, ends the run naming the address."""
+    rb = _rule()
+    if not rb.allows(url):
+        raise SystemExit(f"{url}: not fetched: {rb.why_not(url)}")
+    time.sleep(rb.wait(url, 0.0))
+    try:
+        return netrule.get(url, url, headers={"User-Agent": UA}, timeout=120)
+    except Exception as e:                                # noqa: BLE001
+        raise SystemExit(f"{url}: {e}") from e
+
+
 def fetch() -> None:
     os.makedirs(RAW, exist_ok=True)
     if os.path.exists(PDF):
         return
-    req = urllib.request.Request(PAGE, headers={"User-Agent": "acre-ai/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        body = r.read()
+    body = _get(PAGE)
     if not body.startswith(b"%PDF"):
         raise SystemExit(f"{PAGE} did not answer with a PDF (it served {body[:40]!r})")
     with open(PDF, "wb") as fh:

@@ -38842,6 +38842,74 @@ _src284 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding=
 check(all("urlopen(" not in s and "netrule." in s and "robotsrule.Robots(" in s for s in _src284.values()),
       "  and neither opens a URL outside the two rules")
 release_stores()
+# ---------------------------------------------------------------- the EAA's builders under both rules (2026-11-16)
+print("\nrobots.txt and the network rule: the three builders that read the Edwards Aquifer Authority's sites keep both")
+import build_eaa_wells as _ew419                                             # noqa: E402
+import build_eaa_withdrawals as _ewd419                                      # noqa: E402
+import read_eaa_permits as _ep419                                            # noqa: E402
+
+_net419: list = []
+
+
+def _netget419(url, what, **_kw):
+    _net419.append(url)
+    if url == "https://ok.example/robots.txt":
+        return b"User-agent: *\nDisallow: /private/\nCrawl-delay: 2\n"
+    if url == "https://shut.example/robots.txt":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    if url == "https://none.example/robots.txt":
+        raise RuntimeError(f"{what}: 404 made up") from _http284(url, 404)
+    if url == "https://ok.example/refuses":
+        raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+    return b"a made-up page"
+
+
+def _ask419(get):
+    out = {}
+    for u in ("https://ok.example/page", "https://ok.example/private/page", "https://shut.example/page",
+              "https://none.example/page", "https://ok.example/refuses"):
+        try:
+            out[u] = get(u)
+        except SystemExit as e:
+            out[u] = str(e)
+    return out
+
+
+_was419 = (_nr284.get, _ew419._RULE, _ewd419._RULE, _ep419._RULE, _ew419.time.sleep)
+_slept419: list = []
+_res419: dict = {}
+try:
+    _nr284.get = _netget419
+    _ew419.time.sleep = _slept419.append
+    for _n419, _m419, _g419 in (("wells", _ew419, _ew419._text), ("withdrawals", _ewd419, _ewd419._get),
+                                ("permits", _ep419, _ep419._get)):
+        _m419._RULE = None
+        _net419.clear()
+        _slept419.clear()
+        _res419[_n419] = (_ask419(_g419), list(_net419), list(_slept419))
+finally:
+    _nr284.get, _ew419._RULE, _ewd419._RULE, _ep419._RULE, _ew419.time.sleep = _was419
+_order419 = ["https://ok.example/robots.txt", "https://ok.example/page", "https://shut.example/robots.txt",
+             "https://none.example/robots.txt", "https://none.example/page", "https://ok.example/refuses"]
+_page419 = {"wells": "a made-up page", "withdrawals": b"a made-up page", "permits": b"a made-up page"}
+check(sorted(_res419) == ["permits", "wells", "withdrawals"]
+      and all(r["https://ok.example/page"] == _page419[n] and r["https://none.example/page"] == _page419[n]
+              and "not fetched: the site's robots.txt disallows this page" in r["https://ok.example/private/page"]
+              and "not fetched: the site refused its robots.txt (HTTP 403)" in r["https://shut.example/page"]
+              and "(not retried)" in r["https://ok.example/refuses"] and asked == _order419
+              for n, (r, asked, _s) in _res419.items()),
+      "the Authority's wells, withdrawals and permits builders each ask a host's robots.txt once, before any page of "
+      "it: a page the rule bars, or any page of a host that refuses the file, is not requested; no file is no rule; "
+      "and a 403 on a page is asked once, never again")
+check(_res419["wells"][2] == [2.0, 1.0, 2.0] and _res419["withdrawals"][2] == _res419["permits"][2] == [2.0, 0.0, 2.0],
+      "  each keeps the host's Crawl-delay before a page, and the wells builder pauses a second between the "
+      "portal's pages where the host states none")
+_src419 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
+           for m in ("build_eaa_wells", "build_eaa_withdrawals", "read_eaa_permits")}
+check(all("urlopen(" not in s and '"curl"' not in s and "netrule.get(" in s and "robotsrule.Robots(" in s
+          for s in _src419.values()),
+      "  and none of the three opens a URL outside the two rules")
+release_stores()
 # ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
 print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")
 import importlib.util as _ilu272                                             # noqa: E402

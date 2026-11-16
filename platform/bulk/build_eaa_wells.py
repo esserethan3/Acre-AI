@@ -66,9 +66,13 @@ import os
 import re
 import sys
 import time
-import urllib.request
+import urllib.error
 from collections import Counter
 from statistics import median
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
+import robotsrule  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "eaa_wells.json")
@@ -77,22 +81,47 @@ PORTAL = "https://data.edwardsaquifer.org"
 LIST_URL = f"{PORTAL}/GroundWater"
 DETAIL_URL = f"{PORTAL}/GroundWater/Details/{{id}}"
 UA = "AcreAI water programme (public data read; contact via repository)"
+# BOTH RULES, FROM 2026-11-16. The portal's robots.txt is asked first, once a run (robotsrule.py), and a page it does
+# not allow is not requested; its Crawl-delay, or a pause of PAUSE_S where it states none, is kept between pages. The
+# fetch itself is the network rule's (netrule.py): a reset, a timeout, a rate limit or a server error tried again three
+# times at most, a 403 or 407 never tried again. Until that day this builder asked no robots.txt and tried every
+# failure, a refusal among them, five times.
+ROBOT_NAMES = (UA, "Python-urllib")
+PAUSE_S = 1.0
+_RULE: "robotsrule.Robots | None" = None
 PUBLISHER = "the Edwards Aquifer Authority itself, from its own data portal (data.edwardsaquifer.org, linked from edwardsaquifer.org)"
 DROP = ["comments", "entity", "eagisid", "twdbLink", "siteName (except the two index wells)"]
 NAMED = {"J17WL", "J27WL"}  # the names the Authority's rules use; every other site's name is dropped (see RETENTION)
 STATUS_KEYS = {"Approved": "approved", "Imputed": "imputed", "Provisional": "provisional", "Questionable": "questionable", "Estimated": "estimated", "Calculated": "calculated"}
 
 
-def _text(url: str, tries: int = 5) -> str:
-    last = None
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=300) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(2 ** i)
-    raise SystemExit(f"{url}: {last}")
+def _robots_txt(origin: str) -> tuple[int, str]:
+    """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
+    try:
+        body = netrule.get(origin + "/robots.txt", "a robots.txt", headers={"User-Agent": UA}, timeout=60)
+        return 200, body.decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
+
+
+def _rule() -> "robotsrule.Robots":
+    global _RULE
+    if _RULE is None:
+        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+    return _RULE
+
+
+def _text(url: str) -> str:
+    """One portal page under both rules; a page the rule bars, or any failure, ends the run naming the address."""
+    rb = _rule()
+    if not rb.allows(url):
+        raise SystemExit(f"{url}: not fetched: {rb.why_not(url)}")
+    time.sleep(rb.wait(url, PAUSE_S))
+    try:
+        return netrule.get(url, url, headers={"User-Agent": UA}, timeout=300).decode("utf-8", "replace")
+    except Exception as e:                                # noqa: BLE001
+        raise SystemExit(f"{url}: {e}") from e
 
 
 def _page(url: str, cache: str | None, name: str) -> str:

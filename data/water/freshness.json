@@ -2017,7 +2017,7 @@
    "basis":"observed",
    "basis_note":"RRC's H-8 page (oil-and-gas/compliance-enforcement/h-8/, read 2026-11-09) says only that the reports 'are available for download as an Excel file by year'. At the fetch of 2026-11-09 RRC's server dated the 2026 workbook 2026-09-23 and every earlier one 2026-06-02, and the 2026 workbook's newest loss was of 2026-08-07. The recheck is ours",
    "builder":"python3 platform/bulk/build_h8_spills.py --fetch",
-   "bytes":370873,
+   "bytes":370801,
    "derived":false,
    "failures":{},
    "note":"Built by hand from a Claude Code session. The workbooks come from www.rrc.texas.gov, but a report that gives no coordinates of its own is placed at its lease's wells, read from the PDQ dump and the wells store (build_oil_wells.py --fetch), and those come from RRC's download server, which no GitHub runner has been shown to reach; without them the builder stops rather than leave some 9,800 reports at their county alone. The fetch keeps each workbook's sha256 and the Last-Modified RRC's server gave it, and the build refuses workbooks its manifest does not record.",
@@ -2025,14 +2025,14 @@
    "present":true,
    "published":"2026-09-23",
    "recheck_days":90,
-   "refreshed":"2026-11-09",
+   "refreshed":"2026-11-16",
    "retrieved":"2026-11-09",
    "source":"Railroad Commission of Texas, the Form H-8 loss reports (crude oil, gas well liquids and associated products lost), one workbook a year from 2009, from RRC's H-8 page",
    "source_cadence":"the current year's workbook is replaced as reports come in; RRC states no schedule",
    "status":"FRESH",
    "store":"h8_spills.json.gz",
    "superseded_by":"",
-   "version":"h8-spills-1"
+   "version":"h8-spills-2"
   },
   {
    "age_days":9,

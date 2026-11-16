@@ -56,6 +56,7 @@ step 81).
 | `storage_brine` | `storage_check.py` | RRC's UIC well location table, live (below) | below |
 | `enhanced_recovery` | `recovery_check.py` | RRC's UIC well location and H-10 tables, live (below) | below |
 | `carbon_storage` | `class_vi_check.py` | RRC's Class VI tracker and fact sheets, as downloaded (below) | below |
+| `h8_spills` | `h8_check.py` | RRC's H-8 workbooks and PDQ well table, as held; its GIS viewer, live (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -99,6 +100,20 @@ the tracker reads Approved with a date; an amended permit's earlier permit the o
 counties, formation, interval and wells; counties neighbours within 100 m of each other in EPSG:3083) and writes the
 row's figures as the row phrases them. Run: `python3 platform/qa/class_vi_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The H-8 loss-report reader** (`h8_check.py`, 2026-11-16). It reads the Railroad Commission's yearly Form H-8
+workbooks as `build_h8_spills.py` downloaded them, under `data/water/raw/rrc_h8/`, each held to the sha256 the
+download's manifest records, as sheet XML with zipfile rather than openpyxl, apart from `build_h8_spills.py` and
+`h8spills.py`. Only the cells of the columns the row speaks of are dereferenced, the header checked to name them: the
+operator, the lease and field names, the remedy, the remarks and the name of a water body reached never are, and the
+location text is searched for coordinates and dropped. A report is placed by its own coordinates within a mile of the
+county it names, else at the centre of its lease's wells, an identifier of 2025 on being a lease only where its kind
+names one: the wells from the Production Data Query dump's well completion table (`PDQ_DSV.zip`, held), an H-8
+district matched to the dump's by the dump's own DISTRICT_NAME column, and their positions from RRC's GIS viewer,
+live, layer 9 then layer 1, not the wells store the builder reads. It keeps the line's own rule (near is within 2 mi,
+by a report's own GPS or by a lease whose wells lie within a mile of their centre; the county's count is every report
+filed under it, matched on its letters) and writes the row's parts as the row writes them. Run: `python3
+platform/qa/h8_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

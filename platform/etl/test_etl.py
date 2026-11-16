@@ -38743,7 +38743,7 @@ _SRC282 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding=
            for m in ("build_district_rule_docs", "fetch_district_rules", "fetch_district_mgmt_plans", "fetch_district_permit_registers",
                      "fetch_production_reports", "fetch_district_fee_docs", "read_district_fee_docs")}
 check(all("robotsrule" in s for s in _SRC282.values()) and not any("requests.get(" in s for s in _SRC282.values())
-      and all("robotsrule.for_session(" in _SRC282[m] for m in ("fetch_district_rules", "fetch_district_mgmt_plans", "fetch_production_reports", "read_district_fee_docs"))
+      and all("refusalrecord.for_session(" in _SRC282[m] for m in ("fetch_district_rules", "fetch_district_mgmt_plans", "fetch_production_reports", "read_district_fee_docs"))
       and "robotsrule.guard(s, rb, time.sleep)" in _SRC282["build_district_rule_docs"],
       "  every crawler of district sites asks through the rule, none fetches outside a session, and every session it "
       "makes has its redirects held to the rule")
@@ -38848,7 +38848,8 @@ check(_d1 == (b"%PDF-1.4 a tracking report", {"last-modified": "Tue, 10 Nov 2026
       "  the DFC tracking builder the same, its report's Last-Modified kept from the network rule's download")
 _src284 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
            for m in ("build_district_rainfall", "build_dfc_district_tracking")}
-check(all("urlopen(" not in s and "netrule." in s and "robotsrule.Robots(" in s for s in _src284.values()),
+check(all("urlopen(" not in s and "netrule." in s and ("robotsrule.Robots(" in s or "refusalrecord.Held(" in s)
+          for s in _src284.values()),
       "  and neither opens a URL outside the two rules")
 release_stores()
 # ---------------------------------------------------------------- the EAA's builders under both rules (2026-11-16)
@@ -39091,6 +39092,234 @@ check([c["key"] for c in _st423["meta"]["tables_carried"]] == ["moved"]
       and _st423["meta"]["retrieved"] == "2026-09-22" and _st423["meta"]["refused"] == {},
       "  and a table whose document is gone, and not found again, is carried as the last run read it, under its own "
       "date, as a declined one is, so one district's broken link holds up no other table")
+release_stores()
+# ---------------------------------------------------------------- one record of refusals (2026-11-16)
+print("\nthe record of refusals: a host or an address that refused one district crawler is asked by none of them again")
+import requests as _rq425                                                    # noqa: E402
+import requests.adapters as _rqa425                                          # noqa: E402
+import refusalrecord as _rr425                                               # noqa: E402
+import fetch_district_fee_docs as _ffd425                                    # noqa: E402
+import build_district_rule_docs as _drd425                                   # noqa: E402
+import fetch_district_permit_registers as _fpr425                            # noqa: E402
+import fetch_district_rules as _fdr425                                       # noqa: E402
+import build_dfc_district_tracking as _dt425                                 # noqa: E402
+import contextlib as _cl425, io as _io425, shutil as _sh425, tempfile as _tf425  # noqa: E402,E401
+
+# the record's first entries, as committed
+with open(os.path.join(_REPO, "data", "crawl", "site_refusals.json"), encoding="utf-8") as _fh425:
+    _rec425 = json.load(_fh425)["refused"]
+check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwater.com", "hgsubsidence.org",
+                       "kimblecountygcd.org", "northplainsgcd.org", "reevescountygcd.org", "spuwcd.org",
+                       "www.bcragd.org", "www.ccgcd.org", "www.hcuwcd.org", "www.kimblecountygcd.org",
+                       "www.lonestargcd.org", "www.middlepecosgcd.org", "www.pccd.org", "www.pgcd.org",
+                       "www.reevescountygcd.org", "www.spuwcd.org"}
+      and all(e["at"] in ("its robots.txt", "its home page") and e["at"] == _rr425.where(e["url"])
+              and _rr425.host(e["url"]) in (k, "www." + k, k[4:]) and e["to"] and e["on"] >= "2026-08-27"
+              and (e["answer"] in ("HTTP 401", "HTTP 403", "HTTP 406", "HTTP 407", "HTTP 202 (a challenge)"))
+              for k, e in _rec425.items())
+      and _rec425["www.pccd.org"]["on"] == "2026-09-17" and _rec425["www.pccd.org"]["answer"] == "HTTP 406"
+      and [a["on"] for a in _rec425["haysgroundwater.com"]["also"]] == ["2026-08-27", "2026-09-22"]
+      and _rec425["spuwcd.org"]["on"] == "2026-11-12" and _rec425["www.spuwcd.org"]["on"] == "2026-11-11"
+      and "ccgcd.org" not in _rec425 and "rsgcd.org" not in _rec425 and "www.bcgroundwater.org" not in _rec425,
+      "the record holds the 18 hosts the stores, the poller's state and the docs record as refusing: the nine that "
+      "refused the rule-document locator on 2026-09-17, South Plains' two names, Middle Pecos' and North Plains' "
+      "robots.txt of 2026-11-12, Kimble's and Reeves' of 2026-11-15 under both names, and Cow Creek's www. "
+      "host; a site that was down, or whose robots.txt disallows, is not a refusal")
+
+_td425 = ""
+_was425 = (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
+           _drd425._get, _drd425._head, _drd425._robots_txt, _fpr425._get, _fpr425._head, _fdr425._RUN,
+           _dt425._RULE, _ffd425.time.sleep)
+_asked425: list = []
+
+
+class _Ad425(_rqa425.BaseAdapter):
+    """A made-up network: each address answers as the table says, and nothing leaves the suite."""
+
+    def __init__(self, answers):
+        super().__init__()
+        self.answers = answers
+
+    def send(self, request, **_kw):
+        _asked425.append(request.url)
+        st, body = self.answers.get(request.url, (404, b""))
+        r = _rq425.models.Response()
+        r.status_code, r._content, r._content_consumed, r.url, r.request = st, body, True, request.url, request
+        r.headers["content-type"] = "text/html" if body.startswith(b"<") else "text/plain"
+        r.encoding = "utf-8"
+        return r
+
+    def close(self):
+        pass
+
+
+def _ses425(answers):
+    s = _rq425.Session()
+    s.mount("https://", _Ad425(answers))
+    s.headers["User-Agent"] = "a made-up crawler"
+    return s
+
+
+def _get425(_s, url):
+    _asked425.append(("GET", url))
+    return 200, url, "<p>home</p>"
+
+
+def _head425(_s, url):
+    _asked425.append(("HEAD", url))
+    return {"status": 200}
+
+
+def _look425(fn, site, robots=(200, "User-agent: *\nDisallow:\n")):
+    _asked425.clear()
+    _ffd425._get = _drd425._get = _fpr425._get = _get425
+    _ffd425._head = _drd425._head = _fpr425._head = _head425
+    _ffd425._robots_txt = _drd425._robots_txt = lambda _s, o: (_asked425.append(("ROBOTS", o)) or robots)
+    return fn(site, pause=0.0), list(_asked425)
+
+
+_SEED425 = {"seed.example": {"on": "2026-09-17", "answer": "HTTP 406", "at": "its home page",
+                             "url": "https://seed.example/", "to": "a crawler of the suite"},
+            "doc.example/private/fees.pdf": {"on": "2026-11-01", "answer": "HTTP 403", "at": "this address",
+                                             "url": "https://doc.example/private/fees.pdf", "to": "x"}}
+_ANS425 = {"https://shut.example/robots.txt": (403, b""), "https://page.example/robots.txt": (404, b""),
+           "https://page.example/": (406, b""), "https://drive.example/robots.txt": (404, b""),
+           "https://drive.example/file/d/1/view": (403, b""),
+           "https://drive.example/file/d/2/view": (200, b"<p>ok</p>"),
+           "https://bot.example/robots.txt": (202, b"<html>a challenge</html>"),
+           "https://slow.example/robots.txt": (429, b""), "https://down.example/robots.txt": (503, b"")}
+_NAMES425 = ("a made-up crawler", "python-requests")
+try:
+    _td425 = _tf425.mkdtemp()
+    _rr425.PATH = os.path.join(_td425, "site_refusals.json")
+    _rr425._today = lambda: "2026-11-16"
+    _ffd425.time.sleep = lambda _x: None
+    with open(_rr425.PATH, "w", encoding="utf-8") as _fh425:
+        json.dump({"refused": _SEED425}, _fh425)
+    # a host on record: no crawler asks it anything, its robots.txt among them
+    _f1, _a1 = _look425(_ffd425.discover, "https://seed.example/")
+    _d1, _b1 = _look425(_drd425.discover, "https://seed.example/")
+    _p1, _c1 = _look425(_fpr425.discover, "https://seed.example/")
+    _ses425a = _ses425({})
+    _fdr425._RUN = (_ses425a, _rr425.for_session(_ses425a, _fdr425.ROBOT_NAMES, "fetch_district_rules"))
+    _asked425.clear()
+    _r1 = _fdr425.fetch("https://seed.example/rules.pdf", os.path.join(_td425, "r1.pdf"), 0.0)
+    _r2 = _fdr425.fetch("https://doc.example/private/fees.pdf", os.path.join(_td425, "r2.pdf"), 0.0)
+    _ra1 = list(_asked425)
+    _dt425._RULE = None
+    try:
+        _dt425._get("https://seed.example/tracking.pdf")
+        _t1 = "fetched"
+    except SystemExit as _e:
+        _t1 = str(_e)
+    check(_f1["finding"] == "SITE_REFUSED"
+          and _f1["reason"].startswith("not asked: seed.example answered HTTP 406 at its home page to a crawler of "
+                                       "the suite on 2026-09-17")
+          and _a1 == [] and _b1 == [] and _c1 == [] and _d1["reachable"] is False
+          and _d1.get("refused_on_record") is True and "refused_by_robots" not in _d1
+          and _p1["finding"] == "SITE_REFUSED" and _p1["reason"] == _f1["reason"]
+          and _f1["robots"] == {"https://seed.example": {"status": None, "says": "refused", "crawl_delay": None,
+                                                        "asked": False, "on_record": "seed.example"}},
+          "a host on record is asked nothing by the fee-document, rule-document and permit-register locators, its "
+          "robots.txt not even, and each files it refused with the record's words; the rule-document store marks it "
+          "refused_on_record, not refused_by_robots")
+    check(_r1[0] is False and _r1[1].startswith(_fdr425.NOT_FETCHED + "not asked: seed.example answered HTTP 406")
+          and _r2[0] is False and "not asked: doc.example/private/fees.pdf answered HTTP 403 at this address" in _r2[1]
+          and _ra1 == [] and _t1.startswith("https://seed.example/tracking.pdf: not fetched: not asked: seed.example"),
+          "  the rules reader and the DFC tracking builder the same, and an address on record is not asked either: "
+          "nothing leaves for a host or a document the record holds")
+
+    # refusals given during a run: noted under the host or the address, and on record when the run ends
+    _ses425b = _ses425(_ANS425)
+    _rb425 = _rr425.for_session(_ses425b, _NAMES425, "fetch_district_rules")
+    _asked425.clear()
+    _al = {u: _rb425.allows(u) for u in ("https://shut.example/x", "https://page.example/", "https://bot.example/x",
+                                          "https://slow.example/x", "https://down.example/x")}
+    _pg = _ses425b.get("https://page.example/")
+    _dv1 = _ses425b.get("https://drive.example/file/d/1/view")
+    _al2 = {u: _rb425.allows(u) for u in ("https://page.example/other", "https://drive.example/file/d/1/view",
+                                           "https://drive.example/file/d/2/view")}
+    _why_shut = _rb425.why_not("https://shut.example/x")
+    _why_page = _rb425.why_not("https://page.example/other")
+    _new425 = dict(_rr425.record().new)
+    check(set(_new425) == {"shut.example", "page.example", "bot.example", "drive.example/file/d/1/view"}
+          and _new425["shut.example"]["at"] == "its robots.txt" and _new425["page.example"]["at"] == "its home page"
+          and _new425["bot.example"]["answer"] == "HTTP 202 (a challenge)"
+          and _new425["drive.example/file/d/1/view"]["at"] == "this address"
+          and all(e["to"] == "the rules reader (fetch_district_rules.py)" and e["on"] == "2026-11-16"
+                  for e in _new425.values())
+          and _al["https://slow.example/x"] is False and _al["https://down.example/x"] is False
+          and _al2 == {"https://page.example/other": False, "https://drive.example/file/d/1/view": False,
+                       "https://drive.example/file/d/2/view": True},
+          "a refused robots.txt, a refused home page and a bot challenge bar their hosts for the rest of the run, "
+          "and a document refused on a host that serves others bars that document alone; a rate limit and a server "
+          "error are no refusal and go on no record")
+    check(_why_shut == "the site refused its robots.txt (HTTP 403), so nothing of the site was read at this look"
+          and _why_page.startswith("not asked: page.example answered HTTP 406 at its home page to the rules reader")
+          and _asked425.count("https://shut.example/robots.txt") == 1,
+          "  a robots.txt refused at this run keeps the rule's own words; a page refused at this run is why not "
+          "with the record's; and the refused file is asked for once")
+    with _cl425.redirect_stdout(_io425.StringIO()):
+        _n425 = _rr425.save()
+    with open(_rr425.PATH, encoding="utf-8") as _fh425:
+        _onfile425 = json.load(_fh425)["refused"]
+    _rr425._RECORD = None                                    # the next run reads the record afresh
+    _rb2 = _rr425.for_session(_ses425(_ANS425), _NAMES425, "fetch_district_fee_docs")
+    _asked425.clear()
+    _al3 = {u: _rb2.allows(u) for u in ("https://shut.example/x", "https://page.example/",
+                                         "https://drive.example/file/d/2/view")}
+    _why3 = _rb2.why_not("https://shut.example/x")
+    _ask3 = list(_asked425)
+    with _cl425.redirect_stdout(_io425.StringIO()), _cl425.redirect_stderr(_io425.StringIO()):
+        _fg = _rr425.main(["--forget", "shut.example"])
+        _fg2 = _rr425.main(["--forget", "shut.example"])
+    _rr425._RECORD = None
+    _rb3 = _rr425.for_session(_ses425(_ANS425), _NAMES425, "fetch_district_fee_docs")
+    _asked425.clear()
+    _al4 = _rb3.allows("https://shut.example/x")
+    check(_n425 == 4 and set(_onfile425) == {"seed.example", "doc.example/private/fees.pdf", "shut.example",
+                                             "page.example", "bot.example", "drive.example/file/d/1/view"}
+          and _onfile425["seed.example"]["to"] == "a crawler of the suite"
+          and _al3 == {"https://shut.example/x": False, "https://page.example/": False,
+                       "https://drive.example/file/d/2/view": True}
+          and _ask3 == ["https://drive.example/robots.txt"]
+          and _why3.startswith("not asked: shut.example answered HTTP 403 at its robots.txt to the rules reader "
+                               "(fetch_district_rules.py) on 2026-11-16")
+          and _why3.endswith("(python3 platform/bulk/refusalrecord.py --forget shut.example)")
+          and _fg == 0 and _fg2 == 1 and _al4 is False and _asked425 == ["https://shut.example/robots.txt"],
+          "  at the run's end what it was refused goes on record beside what was there; the next run, of another "
+          "crawler, asks none of it and says who was refused and how to take it off; a person's --forget takes it "
+          "off, and the run after asks it again, once")
+
+    # the eight crawlers' sources: each asks through the record, and each main() keeps what it was refused
+    _src425 = {}
+    for _m425 in _rr425.CRAWLERS:
+        with open(os.path.join(_REPO, "platform", "bulk", _m425 + ".py"), encoding="utf-8") as _fh425:
+            _src425[_m425] = _fh425.read()
+    with open(os.path.join(_REPO, "platform", "bulk", "refusalrecord.py"), encoding="utf-8") as _fh425:
+        _rrsrc425 = _fh425.read()
+    check(len(_src425) == 8
+          and all("refusalrecord.keep()" in s and "robotsrule.for_session(" not in s for s in _src425.values())
+          and all("class Robots(refusalrecord.Held):" in _src425[m]
+                  for m in ("fetch_district_fee_docs", "build_district_rule_docs"))
+          and all(f'refusalrecord.for_session(s, ROBOT_NAMES, "{m}"' in _src425[m]
+                  for m in ("fetch_district_rules", "fetch_district_mgmt_plans", "fetch_production_reports"))
+          and ('refusalrecord.for_session(session, (UA, "python-requests"), "read_district_fee_docs"'
+               in _src425["read_district_fee_docs"])
+          and ('session_and_rule(\n        "fetch_district_permit_registers")'
+               in _src425["fetch_district_permit_registers"])
+          and ('refusalrecord.Held(_robots_txt, ROBOT_NAMES, "build_dfc_district_tracking")'
+               in _src425["build_dfc_district_tracking"])
+          and "robotsrule.Robots(" not in _src425["build_dfc_district_tracking"]
+          and "import requests" not in _rrsrc425,
+          "  every one of the eight crawlers asks through the record and puts what it is refused on record as its "
+          "run ends; none asks robotsrule's rule alone, and the record needs no requests to import")
+finally:
+    (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
+     _drd425._get, _drd425._head, _drd425._robots_txt, _fpr425._get, _fpr425._head, _fdr425._RUN,
+     _dt425._RULE, _ffd425.time.sleep) = _was425
+    if _td425:
+        _sh425.rmtree(_td425, ignore_errors=True)
 release_stores()
 # ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
 print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")

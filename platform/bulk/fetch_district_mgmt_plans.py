@@ -64,6 +64,8 @@ import sys
 from urllib.parse import urljoin as _urljoin, urlparse as _urlparse
 
 import robotsrule
+
+import refusalrecord
 import storeio
 
 VERSION = "district-mgmt-plans-2"
@@ -362,12 +364,13 @@ def build(limit: int, pause: float, refetch: bool, only: str,
     import requests
 
     # One session for the pass, under this reader's name, its redirects held to the rule; each host's robots.txt is
-    # asked once, before any plan of it. A caller may hand its own session in.
+    # asked once, before any plan of it, and the record of refusals stands in front of the rule (refusalrecord.py,
+    # from 2026-11-16): a host or an address on it is not asked. A caller may hand its own session in.
     s = session
     if s is None:
         s = requests.Session()
         s.headers["User-Agent"] = UA
-    rb = robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep)
+    rb = refusalrecord.for_session(s, ROBOT_NAMES, "fetch_district_mgmt_plans", sleep=time.sleep)
 
     with open(DIRECTORY, encoding="utf-8") as fh:
         directory = json.load(fh)
@@ -610,6 +613,7 @@ def main(argv: list[str] | None = None) -> int:
                     help=f"ceiling for one plan in megabytes (default {MAX_MB:.0f}); the two "
                          "scanned plans above it are Lower Trinity's and Medina's")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if not a.build:
         ap.print_help()
         return 2

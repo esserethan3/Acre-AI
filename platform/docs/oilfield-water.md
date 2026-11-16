@@ -4812,6 +4812,16 @@ record cites by hash is on `main`.
   3499's 24.9. The checkout took 1.1 minutes against 0.9, the ETL suite, one check larger, 13.0 against 14.4, the
   presentation suite 48 seconds against 59, the portal suite 113 against 147, the tenancy suite 37 against 45 and the
   type check 71 against 97. The job ended 8.4 minutes inside its 30-minute limit.
+- *2026-11-16, #184:* The rainfall builder's refusals kept and its moved documents followed, the rainfall store read
+  again, and #183's CI record: `813c01a5`, `1984c844` and `50827ff7`. `checks.sh` passed in full on `50827ff7`, 23
+  minutes (02:48 to 03:11 UTC); its runner-parity stage found no change since the branch's last push to a scheduled
+  refresh's builder, builder module, driver or requirements (the rainfall builder is run by a person, never by a
+  refresh), and ran nothing. Its smoke job, tests run 3502 (id 43796757951), passed every step from 03:12 to 03:18
+  UTC. #184 merged with a merge commit, `64c3a4bb`, at 03:19 UTC, and the session's branch went on from it. The push
+  that merged it ran the full job, run 3503 (id 43797474362), from 03:19 to 03:39 UTC: every suite and the type check
+  passed, in 20.4 minutes, against run 3501's 21.6. The checkout took 1.1 minutes against 1.1, the ETL suite, two
+  blocks larger, 12.6 against 13.0, the presentation suite 42 seconds against 48, the portal suite 97 against 113, the
+  tenancy suite 35 against 37 and the type check 58 against 71. The job ended 9.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11396,3 +11406,49 @@ not asked, and its Terry County table is carried as read the same day. The store
 latest tables were read, and the freshness page dates it so; no other page moved, and no golden row reads the store.
 Whether Cow Creek's October files were taken down or moved again is for a person who opens the page to see; the
 builder guesses no address.
+
+## One record of refusals for the district crawlers (2026-11-16)
+
+- **Why.** The eight crawlers a person runs for district sites (the rule-document locator, the rules reader, the
+  management-plan fetcher, the permit-register locator, the production-report fetcher, the fee-document locator and
+  reader, and the DFC tracking builder) asked each site afresh at every run, its robots.txt first, and nothing kept
+  what a site had answered before. Their stores filed nine sites as refusing them in September 2026, and the next run
+  of any of them would have asked each of the nine again. The live-feed poller (landfeeds.py) and the rainfall builder
+  keep their own refusals; the crawlers kept none.
+- **The record.** `data/crawl/site_refusals.json`, kept by `platform/bulk/refusalrecord.py` and read by each of the
+  eight at its first request. A refusal is a robots.txt answered 401, 403 or 407, or any address answered 401, 403,
+  406 or 407, or 202, the answer a bot challenge gives in place of a page. A rate limit, a server error, a 404 or no
+  answer at all is none, and a robots.txt that disallows a page is a rule, which the crawlers keep at every run. A
+  refused robots.txt or home page bars the host; a refusal of any other address bars that address alone, since a
+  document a site keeps private, a Drive file that is not shared among them, says nothing of the rest of its host. A
+  host or an address on record is asked nothing, its robots.txt not even, and the finding says why in the record's
+  words; a refusal given during a run bars the host or the address for the rest of that run, and goes on record as the
+  run ends. Nothing comes off the record but by a person, with `refusalrecord.py --forget`.
+- **Its first entries.** Eighteen hosts, each as the stores, the poller's state file or these docs record it. The nine
+  that refused the rule-document locator on 2026-09-17 and the permit-register locator on 2026-09-22: Bandera County
+  River Authority and Groundwater District, Brush Country GCD, Fort Bend Subsidence District, Harris-Galveston
+  Subsidence District, Hays Trinity GCD (a bot challenge, as it answered the feed poller on 2026-08-27), Hill Country
+  UWCD, Lone Star GCD, Pineywoods GCD and Plum Creek CD. South Plains UWCD under both its names: its robots.txt
+  refused the fee-document locator on 2026-11-11, and two trials on 2026-11-12. Middle Pecos GCD's site and North
+  Plains GCD's bare host, whose robots.txt refused the scheduled change check's trial on 2026-11-12; Middle Pecos'
+  site, and North Plains' www. host, served theirs to other names on 2026-11-11 and 2026-11-15, and the record says
+  so. Kimble County GCD's and Reeves County GCD's, refused to two probes on 2026-11-15 and entered under both names,
+  since the host that answered after any redirect was not recorded. And Cow Creek GCD's www. host, which refused the
+  feed poller on 2026-08-27; ccgcd.org, the address its directory entry gives, served the crawlers and is not on
+  record.
+- **What a run now asks.** Nothing of the eighteen. The fee-document locator looks again at a district filed
+  SITE_REFUSED at every run, and asks such a district's site nothing now that its host is on record. The rule-document
+  store marks a site on record `refused_on_record`, apart from one whose robots.txt refused at the run itself
+  (`refused_by_robots`).
+- **Not changed here.** The scheduled change check (`source_check.py`) asks each host's robots.txt at every run, the
+  three sites that refused it on 2026-11-12 among them; a change to it would make the runner-parity stage run the
+  rulebooks' check, and so ask those hosts, and it waits for a person's word. The rainfall builder and the feed poller
+  go on keeping their own refusals.
+- **Tests.** Seven checks in a new block of the ETL suite, on made-up hosts through a made-up network: the record's
+  first entries; a host on record asked nothing by the fee-document, rule-document and permit-register locators, the
+  rules reader or the DFC tracking builder, and an address on record not asked either; a refused robots.txt, home page
+  and challenge barring their hosts and a refused document only itself, a rate limit and a server error no refusal; a
+  robots.txt refused at the run keeping the rule's own words; the record written at the run's end, read by the next
+  run of another crawler, and a person's `--forget` letting the run after ask once; and the eight crawlers' sources
+  asking through the record. Two older checks of the crawlers' sources, in the suite's blocks on the robots.txt rule
+  and on the rainfall and DFC tracking builders, follow them onto the record.

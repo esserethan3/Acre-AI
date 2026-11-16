@@ -106,6 +106,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_district_fees as _fees
 import ocr_mgmt_plans as _ocr
 import robotsrule                                                          # noqa: E402
+
+import refusalrecord                                                          # noqa: E402
 from build_district_rule_docs import PAUSE_S, UA                         # noqa: E402
 
 VERSION = "district-fee-schedules-1"
@@ -822,8 +824,8 @@ def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False,
     session = requests.Session()
     session.headers["User-Agent"] = UA
     # Each host's robots.txt is asked once, before its documents, under this reader's names, and the session's
-    # redirects are held to it (robotsrule.py).
-    robots = robotsrule.for_session(session, (UA, "python-requests"), sleep=time.sleep)
+    # redirects are held to it (robotsrule.py), the record of refusals in front of it (refusalrecord.py).
+    robots = refusalrecord.for_session(session, (UA, "python-requests"), "read_district_fee_docs", sleep=time.sleep)
 
     todo = [(n, r) for n, r in found.items() if r.get("documents")]
     if only:
@@ -952,6 +954,7 @@ def main(argv=None) -> int:
     ap.add_argument("--hand-read", action="store_true",
                     help="put the readings a person made (district_fee_hand_read.yaml) into the store as it stands, fetching nothing")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if a.hand_read:
         return apply_hand_readings()
     if not a.build:

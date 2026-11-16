@@ -51,6 +51,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robotsrule  # noqa: E402
+
+import refusalrecord  # noqa: E402
 from build_district_rule_docs import (  # noqa: E402
     PAUSE_S, TIMEOUT, UA, _abs, _embeds, _get, _head, _links, _same_site, page_role,
 )
@@ -150,15 +152,18 @@ def _robots_txt(s, origin: str) -> tuple[int, str]:
         return 0, ""
 
 
-class Robots(robotsrule.Robots):
-    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names.
+class Robots(refusalrecord.Held):
+    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names, with
+    the record of refusals in front of it (refusalrecord.py, from 2026-11-16): a site or an address on record is not
+    asked, and a refusal the session is given goes on record.
 
     The looks of September 2026 asked no site this. What the rule is, and why a refusal and a failure to reach a site
     are filed apart, is in robotsrule.py."""
 
     def __init__(self, s):
-        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES, MAX_DELAY_S)
+        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES, "fetch_district_fee_docs", MAX_DELAY_S)
         self.s = s
+        refusalrecord.watch(s, self)
 
 
 FIRST_PAGES = 3                    # of the pages a document was found on before, how many are read ahead of the crawl
@@ -609,6 +614,7 @@ def main(argv=None) -> int:
                     help="look once more at every district not looked at today, the pages its documents were found on "
                          "first, and keep what an earlier look found beside what this one finds")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     m = build(limit=a.limit, pause=a.pause, refresh=a.refresh, again=a.again)
     print(f"{m['districts_looked_at']} of {m['districts_targeted']} districts looked at: {m['by_finding']} → {OUT}")
     return 0

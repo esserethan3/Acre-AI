@@ -50,11 +50,12 @@ RECORDS PROGRAMS: records_requests/ (prepared letters, trackers) · data/deeds, 
 | Path | What it holds |
 |---|---|
 | `/` (root) | the engine: `landspec.py`, `landscore.py`, `landcost.py`, `landfinance.py`, `landlocation.py`, `landingest.py`, `landfeeds.py`, `landoverlay.py`, `landtax.py`, `landbacktest.py`, `readiness.py`, `criteria.py`, `strategyscore.py`, `industrialscore.py`, `energyscore.py`, `solarscore.py`, `personas.py`, `score_parcel.py`, `txgio_pull.py`, `kingsland_scan.py`, `build_scorecards.py`; `county_rules.yaml`; `README.md`, `ENGINE.md`, `ROADMAP.md`, `CLAUDE.md` |
-| `platform/bulk/` (296 modules) | builders (`build_*`), intake passes (`*_bulk`), drivers (`intake_chain`, `refresh_exports`, `restamp_counties`), audits and repairs, screens (`value_screen`, `vet_leads`, `statewide_screen`, `large_tracts`), research (`ordinance_probe`, `research_queue`, district rule/fee/plan readers), request writers, safe I/O (`cadio`, `storeio`, `httpfile`, `zipremote`), test suites |
-| `platform/etl/` (177 modules) | render-time readers (one per store), `sitelines.py` (one sentence per field), site engines (costs, underwrite, timeline, incentives, power_econ, values, assembly, wwcapacity, …), exporters, the taxroll pipeline, deed references and clerk registry, the `lgs_*` archive pipeline, skip trace, PostGIS loaders, `test_etl.py` |
+| `platform/bulk/` (391 modules on 2026-11-16) | builders (`build_*`), intake passes (`*_bulk`), drivers (`intake_chain`, `refresh_exports`, `restamp_counties`), audits and repairs, screens (`value_screen`, `vet_leads`, `statewide_screen`, `large_tracts`), research (`ordinance_probe`, `research_queue`, district rule/fee/plan readers), request writers, safe I/O (`cadio`, `storeio`, `httpfile`, `zipremote`), test suites |
+| `platform/etl/` (255 modules on 2026-11-16) | render-time readers (one per store), `sitelines.py` (one sentence per field), site engines (costs, underwrite, timeline, incentives, power_econ, values, assembly, wwcapacity, …), exporters, the taxroll pipeline, deed references and clerk registry, the `lgs_*` archive pipeline, skip trace, PostGIS loaders, `test_etl.py` |
 | `platform/portal/` (38 modules) | the customer portal (`app.py`, `db.py`, `memo.py`, `present.py`, geometry/pads/concept, verification, research, data room, offers, knowledge, monitor, hooks, records desk), `static/` front end, test suites |
 | `platform/deeds/` | the county-drive inspector, import and one deed-index format |
 | `platform/delinquency/` (30 modules) | the 254-county delinquency registry and pipeline |
+| `platform/qa/` (37 modules) | readers that check a refreshed store against its source; runner parity; line lint |
 | `platform/video/` | film pipelines (`ctx`, `hcranch`, `devdemo`, `demo`, `statewide`, `landrecords`, `martin`, `showcase`, `hillcountry`) |
 | `platform/app/` | the static map: `index.html`, `minerals.html`, `datasets.json`, 16 committed scored datasets (the Burnet one left with the Regrid purge), vendored MapLibre and PMTiles |
 | `platform/site/` | acreai.com marketing page (static) |
@@ -68,7 +69,7 @@ RECORDS PROGRAMS: records_requests/ (prepared letters, trackers) · data/deeds, 
 | `reports/` | generated reports (delinquency QA, etc.) |
 | `cad_local/` (gitignored, ~5–18 GB depending on machine) | county files, the index, tiles, ledgers, raw downloads, the portal database, private cover lists |
 | `.claude/skills/` | agent skills; the Acre-specific ones are `deal-document-intake-parser`, `property-condition-and-environmental-review`, `submarket-study`, `title-and-survey-reviewer` |
-| `.github/workflows/tests.yml`, `platform/checks.sh` | CI and the local equivalent |
+| `.github/workflows/`, `platform/checks.sh`, `platform/refresh.sh` | CI, the scheduled refreshes, local runs |
 
 ## Stores and what may leave them
 

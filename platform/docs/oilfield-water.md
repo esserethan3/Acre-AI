@@ -4867,6 +4867,18 @@ record cites by hash is on `main`.
   and five readers more kept, 11.0 against 11.8, the presentation suite 55 seconds against 42, the portal suite 142
   against 94, the tenancy suite 42 against 34 and the type check 95 against 56. Of those six steps, only the ETL suite
   took less time than in run 3509. The job ended 8.6 minutes inside its 30-minute limit.
+- *2026-11-16, #189:* The requester's own mail address kept out of the water request records, the knowledge guides
+  brought up to date, and #188's CI record: `88563e9b`, `3348a162` and `c38731bf`. `checks.sh` passed in full on
+  `c38731bf`, 22 minutes (10:47 to 11:10 UTC); its runner-parity stage found no change since the branch's last push to
+  a scheduled refresh's builder, builder module, driver or requirements, and ran nothing. Its smoke job, tests run
+  3513 (id 43855465967), passed every step from 11:11 to 11:16 UTC. #189 merged with a merge commit, `b3cd5bd2`, at
+  11:17 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3514 (id
+  43856457490), from 11:17 to 11:38 UTC: every suite and the type check passed, in 21.1 minutes, against run 3512's
+  21.4. The checkout took 1.6 minutes against 1.1, the ETL suite, two checks larger, the requester's address looked
+  for in every tracked text file outside data/, 11.2 against 11.0, the presentation suite 50 seconds against 55, the
+  portal suite 120 against 142, the tenancy suite 39 against 42 and the type check 90 against 95. Of those six steps,
+  the checkout and the ETL suite took longer than in run 3512, the other four less time. The job ended 8.9 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

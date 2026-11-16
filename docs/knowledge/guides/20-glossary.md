@@ -18,6 +18,8 @@
   unchecked against the clerk.
 - **CCN** — Certificate of Convenience and Necessity (PUC): the right and obligation of a retail utility to serve an area.
   An obligation to serve, not a pipe at the fence. **CCN release** — Water Code §13.254 / §13.2541 decertification.
+- **ComCat** — USGS's earthquake catalogue, TexNet's located events among its contributors; the earthquakes row
+  (`seismicity.py`) counts the events within 25 km.
 - **Conduct quarantine / SENSITIVE** — distress signals (probate, heirship, delinquency) route to human conduct handling,
   never a ranked buy list.
 - **Confirm** — a figure no public layer answers; an engineer, utility, district or attorney must.
@@ -41,9 +43,20 @@
 - **Fact / estimate / confirm** — the three tiers every figure is filed under.
 - **Floodway / SFHA / 0.2%** — FEMA's regulatory floodway (no fill, no structure), the 1% annual chance Special Flood
   Hazard Area, and the 0.2% (500-year) zone. **LOMR/CLOMR** — map revisions after fill.
+- **FracFocus** — the hydraulic fracturing disclosure registry (GWPC / IOGCC): each job's dates and the base water it
+  disclosed; read from a download Ethan makes by hand, since its file host refuses automated clients (`fracfocus.py`,
+  the frac jobs row).
+- **Full Wellbore file** — the Railroad Commission's bulk file of every well bore's records (`dbf900.txt.gz`); Acre
+  reads from it the depth of usable water each bore's records give, in its protection letter, its W-3 and its H-15
+  (`build_protection_depths.py`).
 - **Gate** — a binary pass/fail test run before scoring; curable or terminal.
+- **GAU** — the Railroad Commission's Groundwater Advisory Unit. Its water classes: fresh under 1,000 mg/L,
+  usable-quality (BUQW) under 3,000 mg/L, underground source of drinking water (USDW) under 10,000 mg/L.
 - **GCD / UWCD** — groundwater conservation district / underground water conservation district (Water Code ch. 36);
 - **GMA** — groundwater management area; **PGMA** — priority groundwater management area (TCEQ).
+- **Golden parcels** — eight parcel records whose 34 oilfield rows each were read by hand against their sources
+  (`goldenparcels.py`): while a row's stores are unchanged it must be the text checked, and once a store is refreshed
+  a person re-reads it.
 - **GWDB** — TWDB's Groundwater Database (observation wells, levels, quality, tests). **SDR** — Submitted Drillers'
   Reports (every well a driller reported).
 - **Heirship / probate** — inheritance situations; SENSITIVE signals.
@@ -75,11 +88,20 @@
 - **Quoting phase** — the clerk campaign's current phase: collect prices and requirements only.
 - **Readiness components** — Power, Water, Development, Transportation, Commercial, Land fit.
 - **Residual land value** — the most a buyer can pay for the land after the program's costs and margin.
+- **Refresh pull request** — what a scheduled refresh opens when a source's stores change, one per source, naming the
+  golden rows to re-read; nothing merges by itself, and the open ones reach main together in the **Tuesday batch**.
 - **Roll diff** — changes between two StratMap vintages (new accounts, owner changed, acreage moved).
 - **RRC** — Railroad Commission of Texas (oil, gas, pipelines, injection/disposal wells). **W-1** — drilling permit.
+- **Seismic Response Area** — one of the Railroad Commission's three areas in the Permian drawn for seismicity and
+  disposal (February 2023 notice, revised December 2023), each with rings: the row says which and which ring, and the
+  disposal-site screen what review a new disposal well would meet under RRC's 2025 Permian guidelines
+  (`swdscreen.py`).
 - **StratMap Land Parcels** — TxGIO's free statewide parcel collection (the appraisal rolls joined to geometry).
 - **State floor** — the 30 TAC 285.4 minimum used where a county's own order is unread (an upper bound on yield).
 - **Strategy** — develop_and_sell_lots, hold_and_entitle, recreational_hold, ag_exempt_split.
+- **TexNet** — the Texas seismic network. Its located earthquakes reach Acre through ComCat; the daily volume and
+  pressure disposal wells report to the Railroad Commission through it are the daily injection row
+  (`texnetinjection.py`).
 - **Tier 1 / Qualified** — the funnel's top classes (readiness ≥ 68 or LIKELY GO; ≥ 55 and not NO-GO).
 - **TPDES / NPDES** — wastewater discharge permits (TCEQ / EPA); **DMR** — discharge monitoring report; **SSO** —
   sanitary sewer overflow.
@@ -87,7 +109,12 @@
 - **TWDB / TCEQ / PUC / GLO / TxGIO / TxDOT** — Texas Water Development Board; Commission on Environmental Quality;
   Public Utility Commission; General Land Office; Texas Geographic Information Office (formerly TNRIS); Department of
   Transportation.
+- **UIC** — the Railroad Commission's Underground Injection Control records: the disposal wells within 5 mi, how many
+  under a W-14 and how many under an H-1, and the barrels their H-10 reports give (`uic.py`, the disposal wells row).
 - **UNKNOWN (three-valued)** — a gate whose inputs are absent reports UNKNOWN, never a silent pass.
+- **W-3 / H-15** — two of the Railroad Commission's forms in the Full Wellbore file: the W-3, a well's plugging record
+  (the plugs set and the depth of usable water), and the H-15, a test of an inactive well, whose base of usable water
+  and top of fluid Acre reads.
 - **WAM / WRAP** — TCEQ's Water Availability Models (surface-water rights) and the model code.
 - **Will-serve letter** — a utility's written statement it will serve a development; always a *confirm* item.
 - **WUG** — water user group in the State Water Plan.

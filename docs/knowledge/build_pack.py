@@ -17,12 +17,13 @@ What never goes in: the licensed county files under cad_local/ are not read at a
 addresses, situs and legal descriptions live there); the campaign tracker is read for county, status, the quoted
 price and what the clerk offers, never its notes column, and emails, phone numbers and staff names are scrubbed
 from the rest; the parcel memos (platform/docs/meeting/, docs/video/*/memos) are not copied. The scan at the end
-fails the build on a key, the vendor's drive link, a local user path, the private site pilot, or any name the
-film covers withhold (read from cad_local/devdemo_covers.json when it is present and never printed).
+fails the build on a key, the vendor's drive link, a local user path, the private site pilot, the requester's own
+mail address (known by its sha256 alone, as the ETL suite knows it), or any name the film covers withhold (read
+from cad_local/devdemo_covers.json when it is present and never printed).
 """
 from __future__ import annotations
 
-import argparse, csv, glob, json, os, re, shutil, subprocess, sys, zipfile
+import argparse, csv, glob, hashlib, json, os, re, shutil, subprocess, sys, zipfile
 from collections import Counter
 from datetime import date
 
@@ -77,6 +78,9 @@ FAIL = [
     (re.compile(r"\bmiddens?\b|burned[- ]rock", re.I), "the private site pilot"),
 ]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+# The requester's own mail address, lower-cased, by its sha256: the pack fails on it wherever it is found, as the
+# ETL suite fails on it in the repository (its block "the requester's own mail address"). Never the address.
+REQUESTER_SHA256 = "6bf49ca1180802a4583b975ded794bbf1191de14ee504ff285ba79f2874746d3"
 PHONE = re.compile(r"\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
 # A staff name: after the words that introduce one ("from Amy", "attn Haylee", "cc Stacey Kemp", "Ms. Puente"), before
 # the words that follow one ("Kerrie says"), or two capitalised words that are not both places, months or records-office
@@ -478,6 +482,9 @@ def scan(out: str) -> list[str]:
         if hits:
             problems.append(f"{rel}: {hits} withheld name(s)")
         for m in EMAIL.finditer(text):
+            if hashlib.sha256(m.group(0).lower().encode()).hexdigest() == REQUESTER_SHA256:
+                problems.append(f"{rel}: the requester's own mail address at character {m.start()}")
+                continue
             emails[m.group(0).split("@")[1].lower()] += 1
         phones += len(PHONE.findall(text))
     print(f"scan: {len(names)} withheld names checked; public office contacts in the copied documents: "

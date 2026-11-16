@@ -64,7 +64,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-11-11 | 5 | 60 |
 | `district_plan_ocr.json` | FRESH | it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read | observed | — | 2026-09-18 | 59 | 180 |
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-11-02 | 14 | 180 |
-| `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 55 | 60 |
+| `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-11-16 | 0 | 60 |
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 47 | 90 |
 | `district_request_queue.json` | FRESH | derived | derived | — | 2026-11-14 | 2 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 60 | 180 |

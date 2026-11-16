@@ -38919,6 +38919,179 @@ check(all("urlopen(" not in s and '"curl"' not in s and "netrule.get(" in s and 
           for s in _src419.values()),
       "  and none of the three opens a URL outside the two rules")
 release_stores()
+# --------------------------------------------------------- the rainfall builder asks no refusal again (2026-11-16)
+print("\nthe rainfall builder: a host or a document that refused is not asked again, and its table is carried as read")
+import datetime as _dt421                                                    # noqa: E402
+import hashlib as _hl421                                                     # noqa: E402
+
+_net421: list = []
+
+
+def _netget421(url, what, **_kw):
+    _net421.append(url)
+    if url == "https://fresh.example/robots.txt":
+        return b"User-agent: *\nDisallow:\n"
+    if url == "https://fresh.example/table.pdf":
+        return b"%PDF-1.4 the table as read again"
+    raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+
+
+_was421 = (_nr284.get, _rf284._RULE, _rf284.time.sleep, _rf284.RAW, dict(_rf284._REFUSED))
+with open(_rf284.OUT, encoding="utf-8") as _fh421:
+    _held421 = json.load(_fh421)
+_runs421: dict = {}
+try:
+    _nr284.get = _netget421
+    _rf284.time.sleep = lambda _s: None
+    _td421 = tempfile.mkdtemp()
+    _rf284.RAW = _td421
+    for _n421 in ("first", "next", "again"):
+        _rf284._RULE = None
+        _net421.clear()
+        _kw421 = {"held": _held421} if _n421 == "first" else {"held": _runs421["first"][0], "again": _n421 == "again"}
+        _runs421[_n421] = (_rf284.build(**_kw421), list(_net421))
+    _p421 = os.path.join(_td421, "t.pdf")
+    with open(_p421, "wb") as _fh421:
+        _fh421.write(b"%PDF-1.4 the table as held")
+    with open(_p421 + ".txt", "w", encoding="utf-8") as _fh421:
+        _fh421.write("the text read from the copy held")
+    os.utime(_p421, (1757000000, 1757000000))
+    _rf284._REFUSED.clear()
+    _rf284._REFUSED["https://shut.example"] = {"on": "2026-11-12", "answer": "robots.txt HTTP 403"}
+    _rf284._RULE = None
+    _net421.clear()
+    _hc421 = _rf284._cached(_p421, "https://shut.example/table.pdf", True)
+    _sha421 = _hl421.sha256(b"%PDF-1.4 the table as held").hexdigest()
+    _ro421 = [_rf284._read_on(_p421, _hc421[0], False, "2026-11-16",
+                              {"retrieved": "2026-09-22", "files": {"pdf": {"sha256": _s}}}, "pdf")
+              for _s in (_sha421, "0" * 64)]
+    try:
+        _rf284._cached(os.path.join(_td421, "none.pdf"), "https://shut.example/none.pdf", True)
+        _nc421 = "read"
+    except _rf284.Declined as _e421:
+        _nc421 = str(_e421)
+    _fr421 = _rf284._cached(_p421, "https://fresh.example/table.pdf", True)
+    _ha421 = list(_net421)
+finally:
+    _nr284.get, _rf284._RULE, _rf284.time.sleep, _rf284.RAW = _was421[:4]
+    _rf284._REFUSED.clear()
+    _rf284._REFUSED.update(_was421[4])
+_today421 = _dt421.date.today().isoformat()
+_f421, _fa421 = _runs421["first"]
+_x421, _xa421 = _runs421["next"]
+_g421, _ga421 = _runs421["again"]
+_hk421 = {t["key"]: t for t in _held421["tables"]}
+_o421 = ["https://ccgcd.org", "https://www.hickoryuwcd.org", "https://www.glasscock-groundwater.org"]
+_r421 = {o: {"on": _today421, "answer": "robots.txt HTTP 403"} for o in _o421}
+_r421["https://spuwcd.org"] = {"on": "2026-11-12", "answer": "robots.txt HTTP 403"}
+check(_fa421 == [o + "/robots.txt" for o in _o421] and _xa421 == []
+      and not any("spuwcd.org" in u for u in _fa421 + _xa421)
+      and _f421["meta"]["refused"] == dict(sorted(_r421.items()))
+      and _x421["meta"]["refused"] == _f421["meta"]["refused"],
+      "the rainfall builder asks no refusal again: South Plains UWCD's robots.txt, refused on 2026-11-12, is not "
+      "asked, a host that refuses its robots.txt is asked once and kept on record with the day, and the next run "
+      "asks none")
+_sp421 = {t["key"]: t for t in _f421["tables"]}["spuwcd_terry"]["carried"]["why"]
+check([c["key"] for c in _f421["meta"]["tables_carried"]] == [t["key"] for t in _rf284.TABLES]
+      and all({k: v for k, v in t.items() if k != "carried"}
+              == {k: v for k, v in _hk421[t["key"]].items() if k != "carried"}
+              and t["carried"]["as_read"] == _hk421[t["key"]]["retrieved"] for t in _f421["tables"])
+      and _f421["meta"]["retrieved"] == max(t["retrieved"] for t in _held421["tables"])
+      and _f421["meta"]["built"] == _today421
+      and "not asked: robots.txt HTTP 403 on 2026-11-12" in _sp421,
+      "  a table its site declines is carried as the last run read it, under its own retrieved date, and the store is "
+      "dated by the latest table it read, not by the day of the run")
+check(_ga421 == [o + "/robots.txt" for o in _o421[:2]] + ["https://spuwcd.org/robots.txt", _o421[2] + "/robots.txt"]
+      and _g421["meta"]["refused"]["https://spuwcd.org"]["on"] == _today421,
+      "  and --again, a person's word, asks each of them again, South Plains among them, once")
+check(_hc421 == (b"%PDF-1.4 the table as held", False) and _ro421[0] == "2026-09-22"
+      and _ro421[1] == _dt421.date.fromtimestamp(1757000000).isoformat()
+      and "not asked: robots.txt HTTP 403 on 2026-11-12" in _nc421
+      and _fr421 == (b"%PDF-1.4 the table as read again", True) and not os.path.exists(_p421 + ".txt")
+      and _ha421 == ["https://fresh.example/robots.txt", "https://fresh.example/table.pdf"],
+      "  a copy held under data/water/raw/ is read where its site declines, dated by the store that recorded it, "
+      "else by its own file; with none held the document is declined; and a download fetches it again, the old text "
+      "gone")
+release_stores()
+# --------------------------------------------------------- the rainfall builder finds a moved document (2026-11-16)
+print("\nthe rainfall builder: a document whose address answers 404 is found again on the District's own page")
+_net423: list = []
+_old423 = "https://moved.example/up/2026/09/T.csv"
+_new423 = "https://moved.example/up/2026/10/T.csv"
+_page423 = {"one": b'<a href="/up/2026/10/T.csv">T</a> <a href="/up/2026/10/Other.csv">O</a> '
+                   b'<a href="https://elsewhere.example/up/T.csv">E</a>',
+            "two": b'<a href="/up/2026/10/T.csv">T</a> <a href="/up/2026/11/t.CSV">T again</a>',
+            "none": b'<a href="/up/2026/09/T.csv">the gone address itself</a>'}
+_which423: list = ["one", True]
+
+
+def _netget423(url, what, **_kw):
+    _net423.append(url)
+    if url == "https://moved.example/robots.txt":
+        return b"User-agent: *\nDisallow:\n"
+    if url == "https://moved.example/page/":
+        return _page423[_which423[0]]
+    if url == _new423 and _which423[1]:
+        return b"the table as moved"
+    raise RuntimeError(f"{what}: 404 made up") from _http284(url, 404)
+
+
+_t423 = {"key": "moved", "kind": "csv", "page": "https://moved.example/page/", "csv": _old423,
+         "pdf": "https://moved.example/up/2026/09/T.pdf", "sources": []}
+_ht423 = {"key": "moved", "district": "a district", "county": "a county", "retrieved": "2026-09-22",
+          "files": {"csv": {"url": _old423}}, "stats": {}}
+_runs423 = [("first", "one", True, None), ("next", "one", True, {"files": {"csv": {"url": _new423}}}),
+            ("two", "two", True, None), ("none", "none", True, None), ("gone too", "one", False, None)]
+_was423 = (_nr284.get, _rf284._RULE, _rf284.time.sleep, dict(_rf284._REFUSED), dict(_rf284._PAGES), _rf284.TABLES,
+           _rf284.RAW)
+_res423: dict = {}
+try:
+    _nr284.get = _netget423
+    _rf284.time.sleep = lambda _s: None
+    _td423 = tempfile.mkdtemp()
+    _rf284._REFUSED.clear()
+    for _n423, _w423, _there423, _held423 in _runs423:
+        _rf284._RULE = None
+        _rf284._PAGES.clear()
+        _net423.clear()
+        _which423[:] = [_w423, _there423]
+        try:
+            _got423 = _rf284._fetch_or_follow(_t423, "csv", os.path.join(_td423, _n423 + ".csv"), True, _held423)
+        except _rf284.Gone as _e423:
+            _got423 = str(_e423)
+        _res423[_n423] = (_got423, list(_net423))
+    _rf284.TABLES, _rf284.RAW, _rf284._RULE = [_t423], _td423, None
+    _which423[:] = ["one", False]
+    _st423 = _rf284.build(held={"meta": {"refused": {}}, "tables": [_ht423]})
+finally:
+    _nr284.get, _rf284._RULE, _rf284.time.sleep = _was423[:3]
+    _rf284._REFUSED.clear()
+    _rf284._REFUSED.update(_was423[3])
+    _rf284._PAGES.clear()
+    _rf284._PAGES.update(_was423[4])
+    _rf284.TABLES, _rf284.RAW = _was423[5:7]
+_rb423 = "https://moved.example/robots.txt"
+check(_res423["first"] == ((b"the table as moved", True,
+                            {"url": _new423, "moved_from": _old423, "found_on": "https://moved.example/page/"}),
+                           [_rb423, _old423, "https://moved.example/page/", _new423]),
+      "a document whose address answers 404 is found on the District's own page by its file name, on its own host, "
+      "and fetched there: the store keeps the new address, the gone one and the page it was found on")
+check(_res423["next"] == ((b"the table as moved", True, {"url": _new423}), [_rb423, _new423]),
+      "  the next run asks first the address the last run read, and nothing else")
+check(all(isinstance(_res423[k][0], str) and "nothing is guessed" in _res423[k][0] for k in ("two", "none"))
+      and "links 2 other address(es) of that file name" in _res423["two"][0]
+      and "links 0 other address(es) of that file name" in _res423["none"][0]
+      and _res423["two"][1] == [_rb423, _old423, "https://moved.example/page/"]
+      and "is gone too" in _res423["gone too"][0] and _res423["gone too"][1][-1] == _new423,
+      "  a page that links the name at two addresses, or only at the gone one, gives none, and an address it links "
+      "that is gone too is no better: no address is guessed")
+check([c["key"] for c in _st423["meta"]["tables_carried"]] == ["moved"]
+      and _st423["tables"][0]["carried"]["as_read"] == "2026-09-22"
+      and "is gone too" in _st423["tables"][0]["carried"]["why"]
+      and _st423["meta"]["retrieved"] == "2026-09-22" and _st423["meta"]["refused"] == {},
+      "  and a table whose document is gone, and not found again, is carried as the last run read it, under its own "
+      "date, as a declined one is, so one district's broken link holds up no other table")
+release_stores()
 # ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
 print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")
 import importlib.util as _ilu272                                             # noqa: E402

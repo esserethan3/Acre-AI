@@ -11332,3 +11332,45 @@ of them is kept.
 - **Tests.** The ETL suite's figures for the store follow it (69 sites, 62 active, Bexar 31), and one check more holds
   that the year the store was read in is never full, whatever its days, while a past year with as many is.
 - **Golden parcels.** None reads the store: `goldenparcels.py --check` gives 272 rows as checked by hand, none moved.
+
+## The rainfall builder asks no refusal again, and follows a moved document (2026-11-16)
+
+Since 2026-11-12 the rainfall builder has asked each host's robots.txt before any document of it (above), but it asked
+anew at every run, so a host that had refused was asked again: South Plains UWCD's site refused its robots.txt to the
+trial of that day, and the store's next run, due on 2026-11-22, would have asked it again. A refusal is the site's
+word. The feed poller (`landfeeds.py`) has kept its refusals since 2026-11-15, and the rainfall builder now keeps them
+the same way. A trial of the next run found a second fault: the builder reads each table at a fixed address, and Cow
+Creek GCD's two files had moved.
+
+- **A refusal on record.** A host that refuses its robots.txt (401, 403 or 407), or a document that answers one of
+  them, is kept in the store's `meta.refused`, by origin or by address, with the day and the answer, and a later run
+  asks it nothing until a person says to (`--again`). South Plains' refusal of 2026-11-12 came before the store kept
+  any, and is entered in the builder from that day's record; it is read only where the held store keeps no record of
+  its own.
+- **A table its site declines.** It is read from the copy held under `data/water/raw/` where one is held, and is
+  otherwise carried as the last run read it, under its own `retrieved` date, never rebuilt from a guess. The store
+  lists each table carried (`meta.tables_carried`) and is dated by the latest table it read, not by the day of the
+  run, so Terry County's table keeps 2026-09-22, and the rainfall line says it was read that day, until the site is
+  read again.
+- **A document that moved.** A district re-uploads its table when it adds a month, and the address can change with it:
+  Cow Creek GCD's CSV and PDF went from `uploads/2026/09/` to `uploads/2026/10/`, and the September addresses answer
+  404. Where an address answers 404 or 410 the District's own page, the table's `page`, is read under both rules, and
+  the one link on the document's host whose file name is the gone address's, in any letter case, is taken. The store
+  keeps the new address with the gone one (`moved_from`) and the page (`found_on`), and a later run asks first the
+  address the last run read. With no such link, or more than one address, or where that address is gone too, no
+  address is guessed and the table is carried as last read, as a declined one is, so one district's broken link holds
+  up no other table.
+- **A held copy and a fresh one.** A run that downloads now fetches each document again and replaces the copy held,
+  with the text read from it. Until 2026-11-16 a held copy was read whatever the run, so a run on a machine with
+  copies held fetched nothing and stamped them with the day. Such a copy, where it is read, is now dated by the store
+  that recorded it (its sha256), or else by its own file.
+- **Tests.** Eight checks in two new blocks of the ETL suite, on the committed store and made-up hosts through a
+  stand-in for the network rule: no refused host is asked, South Plains' never; each table carried as read, under its
+  own date, and the store dated by its latest table; `--again` asks each again, once; a held copy read and dated, or
+  fetched again; a moved document found by its file name; the next run asking its new address first; a page that links
+  the name twice, or only at the gone address, or at an address gone too, giving none; and a table whose document is
+  gone carried as read.
+- **What it does not change.** The scheduled change check (`source_check.py`) also asks each host's robots.txt at
+  every run, Middle Pecos GCD's, North Plains GCD's and South Plains UWCD's among them, which refused theirs to the
+  trial of 2026-11-12. A change to it would make the runner-parity stage run the rulebooks' check, and so ask those
+  hosts, and it is not made here.

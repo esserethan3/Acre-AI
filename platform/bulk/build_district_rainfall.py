@@ -16,7 +16,7 @@ District's own website links:
   RAINFALL FROM DISTRICT RAIN GAUGE NETWORK' (1996 on), the rest a single
   record the document does not name; 'NO RAIN DATA FOR BLANK AREAS'.
 
-    python3 platform/bulk/build_district_rainfall.py [--no-download]
+    python3 platform/bulk/build_district_rainfall.py [--no-download] [--again]
 
 → data/water/district_rainfall.json: per table the year rows with their
 twelve months as printed (a blank month is null, never zero; a trace 'T'
@@ -41,6 +41,7 @@ import collections
 import csv
 import datetime as dt
 import hashlib
+import html
 import io
 import json
 import os
@@ -50,6 +51,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402
@@ -128,6 +130,92 @@ UA = "acre-ai water/1.0"
 ROBOT_NAMES = (UA, "Python-urllib")
 _RULE: "robotsrule.Robots | None" = None
 
+# A REFUSAL IS NOT ASKED AGAIN, FROM 2026-11-16. A host that refused its robots.txt (401, 403 or 407), or a document
+# that answered one of them, is the site's word. The store keeps each under meta.refused, by origin or by address, with
+# the day and the answer, and a later run asks nothing of it until a person says to (--again), as the feed poller keeps
+# its refusals (landfeeds.py). A table whose document is not asked for is read from the copy held under data/water/raw/
+# where one is held, and is otherwise carried as the last run read it, under its own retrieved date. South Plains
+# UWCD's site refused its robots.txt to the trial of 2026-11-12, before the store kept refusals, and that day's record
+# is entered here (REFUSED_BEFORE, read only where the held store keeps no record of its own). Until 2026-11-16 each run
+# asked every host again, and the next would have asked that one.
+REFUSALS = (401, 403, 407)
+REFUSED_BEFORE = {"https://spuwcd.org": {"on": "2026-11-12", "answer": "robots.txt HTTP 403"}}
+_REFUSED: dict[str, dict] = {}          # by origin (its robots.txt) or by address (the document): the refusal on record
+
+
+class Declined(RuntimeError):
+    """A document this run does not read from its site: its host or its address refused, at this run or before."""
+
+
+def _refusal(url: str) -> dict | None:
+    """The refusal on record that bars an address: its own, or its host's robots.txt."""
+    return _REFUSED.get(url) or _REFUSED.get(robotsrule.origin(url))
+
+
+def _held(path: str = OUT) -> dict:
+    """The store as the last run wrote it, or {} where none is held."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+class Gone(RuntimeError):
+    """A document's address answered 404 or 410: the District moved or removed it."""
+
+
+# A DOCUMENT THAT MOVED, FROM 2026-11-16. A district re-uploads its table when it adds a month, and the address can
+# change with it: Cow Creek GCD's CSV and PDF went from uploads/2026/09/ to uploads/2026/10/, and the September
+# addresses answer 404. Where an address answers 404 or 410 the District's own page (the table's page) is read under
+# both rules, and the one link on the document's host whose file name is the gone address's, in any letter case, is
+# taken, and nothing is guessed: with none, or more than one address, or where that address is gone too, the table
+# is carried as the last run read it, as a declined one is. On 2026-11-16 Cow Creek's page linked October's two files
+# and both answered 404 as well. The store keeps a new address with the gone one (moved_from) and the page (found_on),
+# and a later run asks first the address the last run read.
+_PAGES: dict[str, str] = {}             # a page read this run, by address, so two documents on it read it once
+
+
+def _address(t: dict, kind: str, was: dict | None) -> str:
+    """Where a table's document is asked for: the address the last run read it at, else the one written here."""
+    return str((((was or {}).get("files") or {}).get(kind) or {}).get("url") or t[kind])
+
+
+def _moved(t: dict, gone: str) -> str:
+    """The address the District's own page now links for a document whose address answered 404 or 410: the one link
+    on the gone address's host whose file name is the gone address's, in any letter case."""
+    page = t["page"]
+    if page not in _PAGES:
+        _PAGES[page] = _get(page).decode("utf-8", "replace")
+    g = urllib.parse.urlparse(gone)
+    name, host = g.path.rsplit("/", 1)[-1].lower(), g.netloc.lower()
+    found = set()
+    for m in re.finditer(r"<a\b[^>]*?\bhref\s*=\s*[\"']([^\"']+)[\"']", _PAGES[page], re.I):
+        u = urllib.parse.urljoin(page, html.unescape(m.group(1)))
+        p = urllib.parse.urlparse(u)
+        if p.netloc.lower() == host and p.path.rsplit("/", 1)[-1].lower() == name and u != gone:
+            found.add(u)
+    if len(found) != 1:
+        raise Gone(f"{gone}: gone, and {page} links {len(found)} other address(es) of that file name, so nothing is "
+                   "guessed")
+    return found.pop()
+
+
+def _fetch_or_follow(t: dict, kind: str, path: str, download: bool, was: dict | None) -> tuple[bytes, bool, dict]:
+    """(body, fetched now, where): the document at the address the last run read, or, where that answers 404 or 410,
+    at the one the District's page now links; where names the address read, and a move with it."""
+    url = _address(t, kind, was)
+    try:
+        body, got = _cached(path, url, download)
+        return body, got, {"url": url}
+    except Gone:
+        new = _moved(t, url)
+    try:
+        body, got = _cached(path, new, download)
+    except Gone as e:
+        raise Gone(f"{url}: gone, and the address {t['page']} links for it now, {new}, is gone too") from e
+    return body, got, {"url": new, "moved_from": url, "found_on": t["page"]}
+
 
 def _robots_txt(origin: str) -> tuple[int, str]:
     """(status, text) of a host's robots.txt, asked once a run under the network rule; status 0 where none came."""
@@ -146,29 +234,104 @@ def _rule() -> "robotsrule.Robots":
 
 
 def _get(url: str) -> bytes:
-    """One document under both rules; any failure, the rule's no among them, a RuntimeError naming the address."""
+    """One document under both rules; any failure, the rule's no among them, a RuntimeError naming the address. A host
+    or an address on record as refused is not asked (Declined), and a refusal this run meets is put on record."""
+    was = _refusal(url)
+    if was:
+        raise Declined(f"{url}: not asked: {was['answer']} on {was['on']}, not asked again until a person says to")
     rb = _rule()
     if not rb.allows(url):
+        r = rb.rule(url)
+        if r["says"] == "refused":
+            _REFUSED[robotsrule.origin(url)] = {"on": dt.date.today().isoformat(),
+                                                "answer": f"robots.txt HTTP {r['status']}"}
+            raise Declined(f"{url}: not fetched: {rb.why_not(url)}")
         raise RuntimeError(f"{url}: not fetched: {rb.why_not(url)}")
     time.sleep(rb.wait(url, 0.0))
     try:
         return netrule.get(url, url, headers={"User-Agent": UA}, timeout=90)
     except Exception as e:                                # noqa: BLE001
+        c = e.__cause__
+        code = c.code if isinstance(c, urllib.error.HTTPError) else None
+        if isinstance(e, netrule.Refused) or code in REFUSALS:
+            _REFUSED[url] = {"on": dt.date.today().isoformat(), "answer": f"HTTP {code}" if code else "refused"}
+            raise Declined(f"{url}: {e}") from e
+        if code in (404, 410):
+            raise Gone(f"{url}: {e}") from e
         raise RuntimeError(f"{url}: {e}") from e
 
 
-def _cached(path: str, url: str, download: bool) -> bytes:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
-        with open(path, "rb") as fh:
-            return fh.read()
-    if not download:
+def _cached(path: str, url: str, download: bool) -> tuple[bytes, bool]:
+    """(body, fetched now). With download the document is fetched again and the copy under data/water/raw/ replaced,
+    the text read from the old copy with it; a document declined is read from that copy where one is held. Without
+    download the copy is read, and a document with no copy is not read (FileNotFoundError). Until 2026-11-16 a held
+    copy was read whatever the run, so a run with copies held fetched nothing and stamped them with the day."""
+    held = os.path.exists(path) and os.path.getsize(path) > 0
+    if download:
+        try:
+            body = _get(url)
+        except Declined:
+            if not held:
+                raise
+        else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path + ".part", "wb") as fh:
+                fh.write(body)
+            os.replace(path + ".part", path)
+            for ext in (".txt", ".tsv"):
+                if os.path.exists(path + ext):
+                    os.remove(path + ext)
+            return body, True
+    if not held:
         raise FileNotFoundError(path)
-    body = _get(url)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".part", "wb") as fh:
-        fh.write(body)
-    os.replace(path + ".part", path)
-    return body
+    with open(path, "rb") as fh:
+        return fh.read(), False
+
+
+def _file(url: str, body: bytes, fetched: bool) -> dict:
+    rec = {"url": url, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
+    if not fetched:
+        rec["read_from"] = "the copy held under data/water/raw/district_rainfall/"
+    return rec
+
+
+def _read_on(path: str, body: bytes, fetched: bool, today: str, was: dict | None, kind: str) -> str:
+    """The day a document was read: today where fetched now. For a held copy, the held store's day where the store
+    recorded this very copy (its sha256), else the copy's own file date."""
+    if fetched:
+        return today
+    rec = ((was or {}).get("files") or {}).get(kind) or {}
+    if was and was.get("retrieved") and rec.get("sha256") == hashlib.sha256(body).hexdigest():
+        return str(was["retrieved"])
+    return dt.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+
+
+def _documents(t: dict, download: bool, today: str, was: dict | None) -> tuple[dict, dict, str]:
+    """(files, parsed, the day read) of one table: the CSV where the table is one, and the PDF. The table's own document
+    declined is raised (Declined) for build() to carry the table; a CSV table's PDF beside it is left out."""
+    files: dict[str, dict] = {}
+    days: list[str] = []
+    parsed = None
+    if t["kind"] == "csv":
+        csv_path = os.path.join(RAW, f"{t['key']}.csv")
+        body, got, where = _fetch_or_follow(t, "csv", csv_path, download, was)
+        files["csv"] = {**_file(where["url"], body, got), **{k: v for k, v in where.items() if k != "url"}}
+        days.append(_read_on(csv_path, body, got, today, was, "csv"))
+        parsed = parse_table(body.decode("utf-8-sig"), t["sources"])
+    pdf_path = os.path.join(RAW, f"{t['key']}.pdf")
+    try:
+        pb, got, where = _fetch_or_follow(t, "pdf", pdf_path, download, was)
+        files["pdf"] = {**_file(where["url"], pb, got), **{k: v for k, v in where.items() if k != "url"}}
+        days.append(_read_on(pdf_path, pb, got, today, was, "pdf"))
+    except (RuntimeError, FileNotFoundError):
+        if t["kind"] != "csv":
+            raise                         # the table's own document: carried by build() where declined, else the end
+    if t["kind"] == "pdf_rows":
+        parsed = parse_rows(_pdf_text(pdf_path), t["sources"])
+    elif t["kind"] == "pdf_split_columns":
+        parsed = parse_split_columns(_pdf_tsv(pdf_path), t["sources"])
+    assert parsed is not None
+    return files, parsed, min(days)
 
 
 def _pdf_text(path: str) -> str:
@@ -374,27 +537,27 @@ def _stats(rows: list[dict]) -> dict:
             "month_means_in": [round(statistics.fmean(y["months_in"][i] for y in usable), 2) for i in range(12)]}
 
 
-def build(download: bool = True) -> dict:
+def build(download: bool = True, again: bool = False, held: dict | None = None) -> dict:
+    """The store. held is the store as the last run wrote it (read from OUT where not given): a table whose document
+    is declined is carried from it, and its refusals are kept, unless again, a person's word to ask them again."""
     today = dt.date.today().isoformat()
+    held = _held() if held is None else held
+    was_meta = held.get("meta") or {}
+    _REFUSED.clear()
+    _PAGES.clear()
+    if not again:
+        _REFUSED.update(was_meta["refused"] if "refused" in was_meta else REFUSED_BEFORE)
+    held_tables = {t["key"]: t for t in held.get("tables") or []}
     tables = []
     for t in TABLES:
-        files: dict[str, dict] = {}
-        parsed = None
-        if t["kind"] == "csv":
-            body = _cached(os.path.join(RAW, f"{t['key']}.csv"), t["csv"], download)
-            files["csv"] = {"url": t["csv"], "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
-            parsed = parse_table(body.decode("utf-8-sig"), t["sources"])
-        pdf_path = os.path.join(RAW, f"{t['key']}.pdf")
+        was = held_tables.get(t["key"])
         try:
-            pb = _cached(pdf_path, t["pdf"], download)
-            files["pdf"] = {"url": t["pdf"], "sha256": hashlib.sha256(pb).hexdigest(), "bytes": len(pb)}
-        except (RuntimeError, FileNotFoundError):
-            pb = None
-        if t["kind"] == "pdf_rows":
-            parsed = parse_rows(_pdf_text(pdf_path), t["sources"])
-        elif t["kind"] == "pdf_split_columns":
-            parsed = parse_split_columns(_pdf_tsv(pdf_path), t["sources"])
-        assert parsed is not None
+            files, parsed, read_on = _documents(t, download, today, was)
+        except (Declined, Gone) as e:
+            if was is None:
+                raise SystemExit(f"{t['key']}: {e}, and no table is held to carry") from e
+            tables.append({**was, "carried": {"as_read": was["retrieved"], "why": str(e)}})
+            continue
         years = parsed["years"]
         by_src: dict[str, dict] = {}
         for y in years:
@@ -427,7 +590,7 @@ def build(download: bool = True) -> dict:
         printed_avg = avg.get("annual")
         tables.append({
             **{k: t.get(k) for k in ("key", "kind", "district", "county", "page", "page_link_text", "title_as_printed")},
-            "retrieved": today, "files": files,
+            "retrieved": read_on, "files": files,
             "unit": "inches, monthly totals as the District prints them",
             "sources": t["sources"], "months_by_source": by_src,
             "years": years, "summary_rows_as_printed": parsed["summary_rows_as_printed"], "notes_as_printed": parsed["notes_as_printed"],
@@ -439,7 +602,7 @@ def build(download: bool = True) -> dict:
                                   "note": "the District's printed 'Average' row is kept as printed and compared with the mean of every printed annual figure (the current partial year included) and with the mean over usable years, which is the figure rendered"} if printed_avg is not None else None,
         })
     meta = {
-        "version": VERSION, "built": today, "retrieved": today,
+        "version": VERSION, "built": today, "retrieved": max(t["retrieved"] for t in tables),
         "publisher": "the groundwater districts themselves, from the rainfall tables their own websites publish",
         "public_evidence": "a CSV or PDF linked from the District's own website (a Rainfall or Resources page), read without login",
         "tables": len(tables), "counties": sorted({t["county"] for t in tables}), "districts": sorted({t["district"] for t in tables}),
@@ -453,6 +616,8 @@ def build(download: bool = True) -> dict:
         "not_read": {"glasscock_rainfall_calendars": "the District's per-year 'Rainfall Calendar' files (2016–2021) list its gauges by the observers' names; not read",
                      "spuwcd_2026_totals": "the District's '2026 Totals' PDF is a scanned image with no text layer; not read",
                      "hickory_current_year": "the District's Rainfall page carries the two historical tables and no current-year file"},
+        "refused": dict(sorted(_REFUSED.items())),
+        "tables_carried": [{"key": t["key"], **t["carried"]} for t in tables if t.get("carried")],
     }
     return {"meta": meta, "tables": tables}
 
@@ -467,16 +632,23 @@ def write(store: dict, out: str = OUT) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--again", action="store_true",
+                    help="ask again the hosts and documents the store records as refused (a person's word)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
-    store = build(download=not a.no_download)
+    store = build(download=not a.no_download, again=a.again)
     write(store, a.out)
     for t in store["tables"]:
         s = t["stats"]
+        if t.get("carried"):
+            c = t["carried"]
+            print(f"{t['district']} ({t['county']}): carried as read on {c['as_read']}: {c['why']}")
         print(f"{t['district']} ({t['county']}): {s['years_printed']} year rows, {s['usable_years']} usable {s.get('usable_span')}, median {s.get('median_annual_in')} in, "
               f"driest {s.get('driest_year')}, wettest {s.get('wettest_year')}, latest complete {s['latest_complete_year']} {s['latest_complete_year_annual_in']} in; "
               f"flagged {s['years_whose_printed_annual_differs_from_their_months']}, incomplete {s['incomplete_years']}, notes {s['years_with_a_note_instead_of_figures']}, "
               f"trace {s['trace_months']}, implausible {s['implausible_values']}, twice {s['years_printed_twice']}")
+    for k, r in store["meta"]["refused"].items():
+        print(f"refused, not asked again: {k} ({r['answer']} on {r['on']})")
     print(f"→ {a.out} ({os.path.getsize(a.out):,} bytes)")
     return 0
 

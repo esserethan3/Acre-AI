@@ -4833,6 +4833,17 @@ record cites by hash is on `main`.
   presentation suite 55 seconds against 42, the portal suite 124 against 97, the tenancy suite 39 against 35 and the
   type check 89 against 58. Each of those six steps ran longer than in run 3503. The job ended 6.4 minutes inside its
   30-minute limit.
+- *2026-11-16, #186:* The rainfall builder and the live-feed poller on the record of refusals, and #185's CI record:
+  `987be450` and `e13cf9eb`. `checks.sh` passed in full on `e13cf9eb`, 23 minutes (05:13 to 05:36 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements (the two readers and the record are run by a person, never by a refresh), and ran nothing.
+  Its smoke job, tests run 3506 (id 43811475207), passed every step from 05:37 to 05:43 UTC. #186 merged with a merge
+  commit, `c1231bba`, at 05:45 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3507 (id 43812256257), from 05:45 to 06:10 UTC: every suite and the type check passed, in 25.3 minutes,
+  against run 3505's 23.6. The checkout took 1.3 minutes against 1.2, the ETL suite, one block larger, 14.2 against
+  13.8, the presentation suite 57 seconds against 55, the portal suite 144 against 124, the tenancy suite 43 against
+  39 and the type check 106 against 89. Each of those six steps ran longer than in run 3505. The job ended 4.7 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11468,8 +11479,8 @@ builder guesses no address.
 
 - **Why.** The record of refusals (above) bars a refused host for the eight district crawlers. The rainfall builder
   (`build_district_rainfall.py`) and the live-feed poller (`landfeeds.py`) read district sites too, and each kept only
-  its own refusals: a host the crawlers were refused could be asked by either, and a host either was refused stayed
-  off the crawlers' record.
+  its own refusals: a host the crawlers were refused could still be asked by either, and a refusal either was given
+  went on no record but its own.
 - **What changed.** Both now ask through the record's rule: a host or an address on it is not asked, its robots.txt
   not even, and the reason given is the record's. What either is refused goes on the record as a person's run ends,
   the poller's when the poll writes its state (`--write`). Each one's `--again` lifts only its own state's refusals,
@@ -11477,7 +11488,7 @@ builder guesses no address.
   until it comes off the record with `refusalrecord.py --forget`. The record's module now appends its folder to the
   import path rather than putting it first, as the poller does, so that importing it from the repository root shadows
   no module. The record's meta names the ten readers that keep it.
-- **What it changes today.** An ordinary run asks nothing it asked before and nothing new: the rainfall builder's own
+- **What it changes today.** An ordinary run of either asks just what it asked before: the rainfall builder's own
   record already bars South Plains UWCD's site, the poller's state already holds its two refused sources (Hays Trinity
   GCD's site and Cow Creek GCD's www. host), and the poller's feed for Bandera County River Authority and Groundwater
   District, whose host is on the record, has no parser and is not polled. What changes is `--again`: it no longer
@@ -11489,3 +11500,30 @@ builder guesses no address.
   home page refused goes on the record and bars its host for the rest of the poll, and its own connection is held to
   the record; and both sources read through it. The rainfall builder's refusal block runs with the record empty, as it
   ran before.
+
+## The gap inventory's search and the ETL suite's end, in less time (2026-11-16)
+
+- **Why.** Main's full job after #185's merge (run 3505) took 23.6 of its 30 minutes, the ETL suite 13.8 of them.
+  Timed line by line on #186's merge, the suite ran 952 seconds on this machine: 72 of them in the three gap
+  inventories it builds, and 18 in the interpreter's teardown after its last line.
+- **The gap inventory's search.** For every store name, `build_water_gaps.readers_of` searched every module under the
+  render and stamp directories with a regular expression, 25 of a build's 26 seconds when profiled. A match of either
+  kind holds its own text, the name or the stem an f-string builds the name from, so a module that does not hold that
+  text is now passed over unsearched. Built side by side on 2026-11-16, the inventory's two files are byte for byte
+  what they were, in 0.9 seconds against 23.6, and for 155 names the readers found are the same, in 0.8 seconds
+  against 21.1.
+- **The suite's end.** `test_etl.py` ends with `os._exit` once its exit handlers have run, the temporary folders'
+  removal among them, and flushes its output after them; a run with a failure ends as before. Nothing the suite leaves
+  needs the teardown, which freed its objects one at a time: every temporary folder the suite opens is closed by a
+  `with` block or removed by its exit handler, and its one test server is shut down where it is used.
+- **Tests.** One check more: for six stores, over the repository's own modules, the search finds what searching every
+  module finds. It fails with a search that wants a slash before the name, and with the stem's route taken out. The
+  suite's earlier checks of the search pass as they were, the left boundary between `wells.json` and
+  `disposal_wells.json` among them. Run alone on a dry tree, the suite's two stretches that build the inventory took
+  about 7 seconds against 81.
+- **The section above.** It said an ordinary run of either reader asks nothing it asked before: it asks just what it
+  asked before. And it said a host either was refused stayed off the crawlers' record, where the record's first
+  entries held the poller's own refusals: what it says now is that a refusal either was given went on no record but
+  its own.
+- **Not changed here.** The golden parcels' block, 48 seconds, renders the eight parcels in a process of its own, as
+  it must, and so reads their stores afresh; about half of its time is decoding the stores' JSON.

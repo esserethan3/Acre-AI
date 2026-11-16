@@ -4844,6 +4844,18 @@ record cites by hash is on `main`.
   13.8, the presentation suite 57 seconds against 55, the portal suite 144 against 124, the tenancy suite 43 against
   39 and the type check 106 against 89. Each of those six steps ran longer than in run 3505. The job ended 4.7 minutes
   inside its 30-minute limit.
+- *2026-11-16, #187:* The gap inventory's search and the ETL suite's end, in less time, and #186's CI record:
+  `37ba1898` and `31b87321`. `checks.sh` passed in full on `31b87321`, 20 minutes (06:51 to 07:11 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements (the gap inventory's builder is run by a person, never by a refresh), and ran nothing. Its
+  smoke job, tests run 3508 (id 43822136765), passed every step from 07:12 to 07:17 UTC. #187 merged with a merge
+  commit, `d36a53ee`, at 07:17 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3509 (id 43822822407), from 07:17 to 07:37 UTC: every suite and the type check passed, in 19.3 minutes,
+  against run 3507's 25.3. The checkout took 1.0 minutes against 1.3, the ETL suite, one check larger, its gap
+  inventories searched faster and its teardown skipped, 11.8 against 14.2, the presentation suite 42 seconds against
+  57, the portal suite 94 against 144, the tenancy suite 34 against 43 and the type check 56 against 106. Each of
+  those six steps took less time than in run 3507, not the ETL suite alone. The job ended 10.7 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11527,3 +11539,43 @@ builder guesses no address.
   its own.
 - **Not changed here.** The golden parcels' block, 48 seconds, renders the eight parcels in a process of its own, as
   it must, and so reads their stores afresh; about half of its time is decoding the stores' JSON.
+
+## The ETL suite keeps the protection-depths tables through its made-up stores, and five readers more (2026-11-16)
+
+- **Why.** Main's full job after #187's merge (run 3509) took 19.3 of its 30 minutes, the ETL suite 11.8 of them. A
+  run of the suite here that logged every build of its slowest readers found 209 of its 906 seconds spent building
+  again what it had built before: 109 after `release_stores()` had cleared a reader, 66 after a module's `reload()`,
+  45 of them the protection-depths store's tables, and 33 where a reader's own cache, of a few entries, had let one
+  go.
+- **The protection-depths checks.** The eleven checks that point `protectiondepths` at a made-up store and back did so
+  with `reload()`, which threw the committed store's tables away, so the next check to read them built them again, 5
+  to 7 seconds each time. They now go through `pointed_at()`, a context manager in the suite: for the block, each
+  cached reader the module defines gets a cache of its own, which the module's `reload()`, called as the block begins,
+  clears as it would the reader's; after it the path and the readers are put back as they were, the readers with what
+  they had built. Should the file the path names be written in the block, the readers put back are cleared. The tables
+  are kept through `release_stores()` already, so keeping them through these checks too holds nothing more.
+- **Five readers more kept.** `KEPT_READERS` names five more, each counted in the logged run and measured in a fresh
+  process under the suite's collector thresholds: the Railroad Commission's mapped bottom spots (`wellbores._load`),
+  1.6 seconds and 104 MB, built again 6 times after a release; TWDB's drillers' reports for rig and frac supply
+  (`oilfieldsupply._load`), 0.1 seconds and 34 MB, 50 times; the Commission's drilling permits
+  (`drillingpermits._load`), 0.2 seconds and 28 MB, 19 times; USGS's assessment units (`oilfieldlens._units`), 0.2
+  seconds and 28 MB, 12 times; and the Storm Prediction Center's reports (`hazards._spc`), 0.4 seconds and 31 MB, 4
+  times. Every check that points one of their modules at another file calls the module's `reload()`. The wastewater
+  capacity table (`wwcapacity._by_county`) is not kept: it is built from two other modules' stores, which a check can
+  point elsewhere without clearing it.
+- **Tests.** Two checks more, of `pointed_at()` itself: the four readers get caches of their own for the block, where
+  the made-up store is read, and are put back after it, themselves, with what they had built; and they are cleared
+  where the store they read was written while they were aside, and kept where it was not. Run alone on a dry tree, the
+  protection-depths blocks pass all 62 of their checks; with the readers given no caches of their own, or not put
+  back, 11 fail, and with the write not looked for, the second check fails.
+- **What a check sees.** The same. Run with the change, the suite gave every line of the run before it word for word
+  but the two checks added, the count of caches its first release clears (219 before, 215 now) and the count of
+  readers the list names (7 before, 12 now). It passed 9,009 checks against 9,007.
+- **Time and memory.** In two runs here under the same sampler, one after the other since this machine's speed moves
+  from hour to hour, the suite took 13.8 minutes with the change against 15.6 without it; the protection-depths
+  sections gained most, 5 to 9 seconds each. The sampler's highest readings were 5.31 GB against 5.51 GB, inside the
+  runner's 8 GB.
+- **Not changed here.** The production index (`oilproduction`, 788 MB, its tables built 18 to 23 times), the aquifer
+  geology (406 MB, 8 times) and the district registers (384 MB, 7 times) each hold too much to keep beside the suite's
+  peak, and the oil wells store's county files are let go by the module's own cache of eight, its bound for a parcel's
+  render, 54 times in the suite.

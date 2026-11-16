@@ -87,16 +87,23 @@ import gc as _gc_rel                                                   # noqa: E
 # collects in full where it drops the stores.
 _gc_rel.set_threshold(100_000, 50, 100)
 _REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")) + os.sep
-# Three readers are kept through release_stores(): each is slow to build again and holds little beside the suite's
+# These readers are kept through release_stores(): each is slow to build again and holds little beside the suite's
 # peak. Measured on 2026-11-15, each in a fresh process under the thresholds above: the protection-depths store's three
 # tables (protectiondepths: _load, _plugged and _h15, with _meta) take 5.3 seconds to build and hold 431 MB, and the
 # suite built them 23 to 36 times; the districts' oilfield blocks (districtoilfield._load) take 0.5 seconds and hold 2
 # MB, built 53 times; the names TWDB's district layer gives (gcdnames: _rows and _pairs) take 0.4 seconds and hold
-# under 1 MB, built 72 times. A check that points one of them at another file calls its module's own reload(), as each
-# such check does, so what a check sees is unchanged.
+# under 1 MB, built 72 times. Five more since 2026-11-16, measured the same way, each counted in a run of the suite that
+# logged every build of its readers: the Railroad Commission's mapped bottom spots (wellbores._load) take 1.6 seconds
+# and hold 104 MB, built again 6 times after release_stores() had cleared them; TWDB's drillers' reports for rig and
+# frac supply (oilfieldsupply._load), 0.1 seconds and 34 MB, 50 times; the Commission's drilling permits
+# (drillingpermits._load), 0.2 seconds and 28 MB, 19 times; USGS's assessment units (oilfieldlens._units), 0.2
+# seconds and 28 MB, 12 times; and the Storm Prediction Center's reports (hazards._spc), 0.4 seconds and 31 MB, 4
+# times. A check that points one of them at another file calls its module's own reload(), itself or through
+# pointed_at(), so what a check sees is unchanged.
 KEPT_READERS = frozenset({("protectiondepths", "_load"), ("protectiondepths", "_plugged"), ("protectiondepths", "_h15"),
                           ("protectiondepths", "_meta"), ("districtoilfield", "_load"), ("gcdnames", "_rows"),
-                          ("gcdnames", "_pairs")})
+                          ("gcdnames", "_pairs"), ("wellbores", "_load"), ("oilfieldsupply", "_load"),
+                          ("drillingpermits", "_load"), ("oilfieldlens", "_units"), ("hazards", "_spc")})
 
 
 def release_stores(*names: str) -> int:
@@ -116,6 +123,44 @@ def release_stores(*names: str) -> int:
                 n += 1
     _gc_rel.collect()
     return n
+
+
+import contextlib as _cl_pt                                             # noqa: E402
+import functools as _ft_pt                                              # noqa: E402
+
+
+@_cl_pt.contextmanager
+def pointed_at(module, **attrs):
+    """module with the attributes given set for the block (a store's path, as a rule), and each cached reader the module
+    defines given a cache of its own there, which the module's reload(), called as the block begins, clears as it would
+    the reader's; after the block the attributes and the readers are put back as they were, the readers with what they
+    had built, so the check after it does not build the module's own store again. Should a file the attributes named be
+    written in the block (its time or size changed), the readers put back are cleared, as reload() would clear them."""
+    saved = {k: getattr(module, k) for k in attrs}
+    readers = {n: f for n, f in vars(module).items()
+               if callable(getattr(f, "cache_clear", None)) and hasattr(f, "cache_parameters")
+               and hasattr(f, "__wrapped__") and getattr(f, "__module__", None) == module.__name__}
+
+    def stamp():
+        return [(v, os.stat(v).st_mtime_ns, os.stat(v).st_size) if os.path.exists(v) else (v,)
+                for v in saved.values() if isinstance(v, str)]
+
+    before = stamp()
+    try:
+        for n, f in readers.items():
+            setattr(module, n, _ft_pt.lru_cache(**f.cache_parameters())(f.__wrapped__))
+        for k, v in attrs.items():
+            setattr(module, k, v)
+        module.reload()
+        yield module
+    finally:
+        for k, v in saved.items():
+            setattr(module, k, v)
+        for n, f in readers.items():
+            setattr(module, n, f)
+        if stamp() != before:
+            for f in readers.values():
+                f.cache_clear()
 
 
 def row_from_rec(county, apn, rec):
@@ -1248,9 +1293,9 @@ check(_gcn_kept._rows.cache_info().currsize == 1 and _gcn_kept._pairs.cache_info
       "...and keeps built the readers KEPT_READERS names (the names of TWDB's district layer here), while it clears "
       "the rest (the production index's metadata here)")
 _kept_fns = [getattr(__import__(_km), _kf, None) for _km, _kf in sorted(KEPT_READERS)]
-check(len(_kept_fns) == 7 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
+check(len(_kept_fns) == 12 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
                                   and (_kv.__module__, _kv.__qualname__) in KEPT_READERS for _kv in _kept_fns),
-      "each of the 7 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
+      "each of the 12 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
       "reader renamed cannot drop out of the list unseen")
 print("export_leads")
 from export_leads import (feature as lead_feature, manifest_entry as lead_manifest,
@@ -31026,16 +31071,11 @@ _pdwout = os.path.join(_pdwd, "protection_depths.json.gz")
 with _pdgz.open(_pdwout, "wt", encoding="utf-8") as fh:
     json.dump(_pdwf, fh)
 _pdwpath0 = _pdr.PATH
-_pdr.PATH = _pdwout
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_pdwout):
     _pdwl = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
     _pdwh = _pdr.clause(31.82, -103.93) or ""
     _pdwdep = _pdr.depths([38934347, 38900002, 11111111]).tolist()
     _pdwt = _pdr.against_casing([38934347, 38900002, 38900001], [1200, 400, 1500])
-finally:
-    _pdr.PATH = _pdwpath0
-    _pdr.reload()
 check(_pdwh.startswith("usable-water protection on file: 3 wells within 2 mi of the centroid carry the Railroad Commission's "
                        "protection depths")
       and "to a median 900 ft (450–1,150 ft across the wells), the nearest, API 42-389-34347 at 0.1 mi, to 1,150 ft" in _pdwh
@@ -31056,6 +31096,31 @@ check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": 
       if os.path.exists(_pdwpath0) else
       (_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or "").startswith("usable-water bound from surface casing: "),
       "  and with the committed store restored, the line reads it again (the casing bound alone where it is absent)")
+# Each check below points the module at its made-up store through pointed_at(): the readers it set aside come back as
+# they were, with what they had built, and are cleared where the store they read was written while they were aside.
+_pa_live = {n: getattr(_pdr, n) for n in ("_load", "_plugged", "_h15", "_meta")}
+_pa_size = {n: f.cache_info().currsize for n, f in _pa_live.items()}
+with pointed_at(_pdr, PATH=_pdwout):
+    _pa_in = _pdr.PATH == _pdwout and all(getattr(_pdr, n) is not f and getattr(_pdr, n).cache_info().currsize == 0
+                                          for n, f in _pa_live.items())
+    _pa_h = _pdr.clause(31.82, -103.93) or ""
+check(_pa_in and _pa_h == _pdwh and _pdr.PATH == _pdwpath0
+      and all(getattr(_pdr, n) is f and f.cache_info().currsize == _pa_size[n] for n, f in _pa_live.items()),
+      "  pointed_at gives the module's four readers caches of their own for the block, where the made-up store is "
+      "read, and puts back after it the committed store's path and the readers themselves, with what they had built")
+_pa_a = os.path.join(_pdwd, "protection_depths_aside.json.gz")
+_shutil.copyfile(_pdwout, _pa_a)
+with pointed_at(_pdr, PATH=_pa_a):
+    _pdr._load(), _pdr._plugged()
+    with pointed_at(_pdr, PATH=_pdwout):
+        pass
+    _pa_kept = _pdr._load.cache_info().currsize == _pdr._plugged.cache_info().currsize == 1
+    with pointed_at(_pdr, PATH=_pdwout):
+        os.utime(_pa_a, ns=(os.stat(_pa_a).st_atime_ns, os.stat(_pa_a).st_mtime_ns + 10 ** 9))
+    _pa_cleared = _pdr._load.cache_info().currsize == _pdr._plugged.cache_info().currsize == 0
+check(_pa_kept and _pa_cleared and _pdr.PATH == _pdwpath0,
+      "  ...and clears the readers it puts back where the store they read was written while they were set aside (its "
+      "time changed), and keeps them built where it was not")
 if os.path.exists(_pdwpath0):
     _pdwm, _pdwc = _pdr._load()
     _pdwmk = _pdwm.get("counts") or {}
@@ -40056,18 +40121,12 @@ check([_pdr._plug_class(*x) for x in ((500, 8000, [[1, 35], [600, 700]]), (700, 
 _o287 = os.path.join(_d287, "protection_depths.json.gz")
 with _pdgz.open(_o287, "wt", encoding="utf-8") as fh:
     json.dump(_b287, fh)
-_p0_287 = _pdr.PATH
-_pdr.PATH = _o287
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o287):
     _s287 = _pdr.plugs_summary(31.82, -103.93)
     _cl287 = _pdr.plugs_clause(31.82, -103.93) or ""
     _ln287 = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
     _far287 = _pdr.plugs_clause(29.0, -98.0)
     _deep287 = _pdr.plugs_clause(31.70, -103.93) or ""
-finally:
-    _pdr.PATH = _p0_287
-    _pdr.reload()
 # A's letter (500 ft, 1980) gives the line the letters' part since 2026-11-12: one bore, said as one.
 check(_s287 is not None and {k: _s287[k] for k in ("n", "across", "around", "above", "below", "maybe", "deeper")}
       == {"n": 8, "across": 2, "around": 2, "above": 1, "below": 1, "maybe": 2, "deeper": 1}
@@ -40133,10 +40192,7 @@ with _pdgz.open(_f288, "wt", encoding="utf-8") as fh:
                "api": [], "lat": [], "lon": [], "surface_point": [], "intervals": [],
                "plugged": {"api": [int(a) for a in sorted(_r288)], "lat": [3182000000] * 6, "lon": [-10393000000] * 6,
                            "surface_point": [0] * 6, "record": [_r288[a] for a in sorted(_r288)]}}, fh)
-_p0_288 = _pdr.PATH
-_pdr.PATH = _f288
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_f288):
     _got288 = _pdr.plug_records(["99900001", "99900002", "99900007", "x"])
     _all288 = _odo288._plugs_water([{"api": a} for a in ("99900001", "99900002", "99900003", "99900004", "99900005",
                                                           "99900006")])
@@ -40144,9 +40200,6 @@ try:
     _none288 = _odo288._plugs_water([{"api": "99900005"}, {"api": "99900006"}])
     _one288 = _odo288._plugs_water([{"api": "99900001"}])
     _zero288 = _odo288._plugs_water([{"api": "99900002"}])
-finally:
-    _pdr.PATH = _p0_288
-    _pdr.reload()
 check(set(_got288) == {"99900001", "99900002"} and _got288["99900002"] == (_pdr.AROUND, _r288["99900002"])
       and _none288 is None and _all288 is not None and _all288["basis"] == "calculated"
       and _all288["says"] == ("RRC's Full Wellbore file gives the latest W-3 plugging record of 3 of its well bores with the "
@@ -40241,14 +40294,8 @@ check(_b289["plugged"]["api"] == [99900021, 99900025, 99900026]
 _o289 = os.path.join(_d289, "protection_depths.json.gz")
 with _pdgz.open(_o289, "wt", encoding="utf-8") as fh:
     json.dump(_b289, fh)
-_p0_289 = _pdr.PATH
-_pdr.PATH = _o289
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o289):
     _s289 = _pdr.plugs_summary(31.82, -103.93)
-finally:
-    _pdr.PATH = _p0_289
-    _pdr.reload()
 check(_s289 is not None and {k: _s289[k] for k in ("n", "across", "around", "below", "maybe")}
       == {"n": 3, "across": 1, "around": 1, "below": 1, "maybe": 0},
       "  and the line counts only those: a plug across at one, none across at the other two, and nothing of the three "
@@ -40323,19 +40370,13 @@ check(_rec290[99900031] == ["2005-03-01", 700, 9000, [[600, 700]], 1] and _rec29
 _o290 = os.path.join(_d290, "protection_depths.json.gz")
 with _pdgz.open(_o290, "wt", encoding="utf-8") as fh:
     json.dump(_b290, fh)
-_p0_290 = _pdr.PATH
-_pdr.PATH = _o290
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o290):
     _s290 = _pdr.plugs_summary(31.82, -103.93)
     _cl290 = _pdr.plugs_clause(31.82, -103.93) or ""
     _one290 = _pdr.plugs_clause(31.70, -103.93) or ""
     _fl290 = _odo290._plugs_flags([{"api": f"999000{n}"} for n in range(31, 37)])
     _fl1_290 = _odo290._plugs_flags([{"api": "99900036"}, {"api": "99900034"}])
     _none290 = _odo290._plugs_flags([{"api": "99900034"}, {"api": "99900035"}, {"api": "99900099"}])
-finally:
-    _pdr.PATH = _p0_290
-    _pdr.reload()
 check(_s290 is not None and (_s290["n"], _s290["state_funded"], _s290["material_left"]) == (4, 2, 2)
       and "plugs set; of them 3 report a plug across that depth; at 1 every plug lies above it; the nearest with none "
           "across it is API 42-999-00032 at " in _cl290
@@ -40409,19 +40450,13 @@ with _pdgz.open(_f292, "wt", encoding="utf-8") as fh:
                "plugged": {"api": [int(a) for a in sorted(_r292)], "lat": [round(_at292[a] * 10 ** 8) for a in sorted(_r292)],
                            "lon": [-10393000000] * len(_r292), "surface_point": [1] * len(_r292),
                            "record": [_r292[a] for a in sorted(_r292)]}}, fh)
-_p0_292 = _pdr.PATH
-_pdr.PATH = _f292
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_f292):
     _s292 = _pdr.plugs_summary(31.82, -103.93)
     _cl292 = _pdr.plugs_clause(31.82, -103.93) or ""
     _only292 = _pdr.plugs_clause(32.05, -103.93) or ""
     _lr292 = _pdr.letter_records(["99900041", "99900042", "99900045", "99900047", "x"])
     _st292 = _odo292._plugs_letters([{"api": f"999000{n}"} for n in range(41, 48)])
     _no292 = _odo292._plugs_letters([{"api": "99900045"}])
-finally:
-    _pdr.PATH = _p0_292
-    _pdr.reload()
 _L292 = (_s292 or {}).get("letters") or {}
 check(_s292 is not None and (_s292["n"], _s292["across"], _s292["around"], _s292["above"]) == (4, 2, 1, 1)
       and {k: _L292.get(k) for k in ("n", "across", "around", "above", "below", "maybe", "deeper")}
@@ -40553,15 +40588,9 @@ check(_b296["api"] == [99900051, 99900052, 99900053, 99900054, 99900055]
 _o296 = os.path.join(_d296, "protection_depths.json.gz")
 with _pdgz.open(_o296, "wt", encoding="utf-8") as fh:
     json.dump(_b296, fh)
-_p0_296 = _pdr.PATH
-_pdr.PATH = _o296
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o296):
     _s296 = _pdr.summary(31.832, -103.932)
     _ps296 = _pdr.plugs_summary(31.836, -103.93)
-finally:
-    _pdr.PATH = _p0_296
-    _pdr.reload()
 check(_s296 is not None and _s296["n"] == 4 and _s296["nearest"]["api"] == 99900052 and _s296["nearest"]["mi"] < 0.01
       and _s296["median"] == 650 and _ps296 is not None and _ps296["n"] == 1,
       "  the reader takes each bore where the store places it: the bore at its own position is the nearest there, 1.2 mi "
@@ -40590,18 +40619,12 @@ import criteria as _cr298                                                  # noq
 
 def _tables298(path):
     """The reader's metadata (read first, from the file's head), tables and records for the store at path."""
-    p0 = _pdr.PATH
-    _pdr.PATH = path
-    _pdr.reload()
-    try:
+    with pointed_at(_pdr, PATH=path):
         mt = _pdr.meta()
         head_only = _pdr._meta.cache_info().currsize == 1 and _pdr._load.cache_info().currsize == 0
         m, w = _pdr._load()
         pc, recs = _pdr._plugged()
         return (mt, m, {k: v.tolist() for k, v in w.items()}, {k: v.tolist() for k, v in pc.items()}, recs), head_only
-    finally:
-        _pdr.PATH = p0
-        _pdr.reload()
 
 
 # #296's made-up store, written once with json.dump's own spacing and once as the builder writes (no spaces).
@@ -40806,18 +40829,12 @@ check(sorted(_at304) == [99900061, 99900062, 99900063, 99900064, 99900065]
 _o304 = os.path.join(_d304, "protection_depths.json.gz")
 with _pdgz.open(_o304, "wt", encoding="utf-8") as fh:
     json.dump(_b304, fh)
-_p0_304 = _pdr.PATH
-_pdr.PATH = _o304
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o304):
     _zc304 = {a: _pdr.zone_classes(r) for a, r in _at304.items()}
     _s304 = _pdr.plugs_summary(31.833, -103.93)
     _cl304 = _pdr.plugs_clause(31.833, -103.93) or ""
     _dz304 = _ods304._plugs_zones([{"api": f"999000{n}"} for n in range(61, 66)])
     _dn304 = _ods304._plugs_zones([{"api": "99900065"}])
-finally:
-    _pdr.PATH = _p0_304
-    _pdr.reload()
 check(_zc304[99900061] == ([([0, 300], _pdr.ACROSS), ([450, 500], _pdr.ACROSS)], 0)
       and _zc304[99900062] == ([([100, 400], _pdr.ACROSS), ([900, 1200], _pdr.AROUND)], 0)
       and _zc304[99900063] == ([([0, 200], _pdr.BELOW), ([2500, 3500], _pdr.DEEPER)], 0)
@@ -40929,19 +40946,13 @@ check(_h306t["api"] == [99900071, 99900072, 99900073]
 _o306 = os.path.join(_d306, "protection_depths.json.gz")
 with _pdgz.open(_o306, "wt", encoding="utf-8") as fh:
     json.dump(_b306, fh, separators=(",", ":"))
-_p0_306 = _pdr.PATH
-_pdr.PATH = _o306
-_pdr.reload()
-try:
+with pointed_at(_pdr, PATH=_o306):
     _s306 = _pdr.h15_summary(31.833, -103.93)
     _cl306 = _pdr.h15_clause(31.833, -103.93) or ""
     _hr306 = _pdr.h15_records(["99900071", "99900074", "99900076"])
     _row306 = _slg.usable_water_bound_line({"location.lat": 31.833, "location.lon": -103.93}) or ""
     _dz306 = _ods306._h15_bases([{"api": f"999000{n}"} for n in range(71, 77)])
     _dn306 = _ods306._h15_bases([{"api": "99900076"}])
-finally:
-    _pdr.PATH = _p0_306
-    _pdr.reload()
 check(_s306 is not None and {k: _s306[k] for k in ("n", "median", "low", "high", "without_a_letter", "with_fluid",
                                                    "fluid_above")}
       == {"n": 3, "median": 400, "low": 300, "high": 500, "without_a_letter": 2, "with_fluid": 2, "fluid_above": 1}
@@ -40973,15 +40984,9 @@ with _pdgz.open(_oo306, "wt", encoding="utf-8") as fh:
 
 def _t306(path):
     """The reader's h15 columns, as lists, and records for the store at path."""
-    p0 = _pdr.PATH
-    _pdr.PATH = path
-    _pdr.reload()
-    try:
+    with pointed_at(_pdr, PATH=path):
         c, recs = _pdr._h15()
         return {k: v.tolist() for k, v in c.items()}, recs
-    finally:
-        _pdr.PATH = p0
-        _pdr.reload()
 
 
 _tc306, _ts306, _to306 = _t306(_o306), _t306(_os306), _t306(_oo306)

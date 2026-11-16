@@ -4890,6 +4890,17 @@ record cites by hash is on `main`.
   10.1 against 11.2, the presentation suite 41 seconds against 50, the portal suite 92 against 120, the tenancy suite
   34 against 39 and the type check 61 against 90. Each of those six steps took less time than in run 3514. The job
   ended 12.0 minutes inside its 30-minute limit.
+- *2026-11-16, #191:* Golden readers for the salinity trend, storage and brine, and enhanced recovery rows, and #190's
+  CI record: `c732b922` and `7324bb11`. `checks.sh` passed in full on `7324bb11`, 23 minutes (14:33 to 14:57 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements, and ran nothing. Its smoke job, tests run 3517 (id 43891606070), passed every step from
+  14:59 to 15:05 UTC. #191 merged with a merge commit, `7d2ec73e`, at 15:06 UTC, and the session's branch went on from
+  it. The push that merged it ran the full job, run 3518 (id 43892791633), from 15:06 to 15:28 UTC: every suite and
+  the type check passed, in 22.4 minutes, against run 3516's 18.0. The checkout took 1.2 minutes against 1.2, the ETL
+  suite, its checks the same 9,013, 11.5 against 10.1, the presentation suite 58 seconds against 41, the portal suite
+  148 against 92, the tenancy suite 44 against 34 and the type check 106 against 61. Of those six steps, the checkout
+  took as long as in run 3516 to the tenth of a minute, and the other five longer. The job ended 7.6 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11653,3 +11664,30 @@ builder guesses no address.
   report, and every one of those 50,000 dates is written as a date, which the store reads.
 - **Not changed.** No store, no row and no builder. The rows' `checked` lists are as they were. Tuesday's batch of
   2026-11-17 runs the salinity reader on #171's eight rows; the UIC readers run with the next rrc refresh.
+
+## A reader for the carbon storage row, and a project placed beyond 50 mi (2026-11-16)
+
+- **Why.** The carbon storage row (UIC Class VI) is one of the golden rows' 14 kinds that no reader in `platform/qa/`
+  re-read at source, and none of its facts was checked: the four golden rows that speak (Ector, Martin, Yoakum and
+  Reagan counties) had empty `checked` lists. The tracker and the fact sheets it rests on are held as downloaded
+  (`data/water/raw/rrc_class_vi/`, read 2026-11-10), so a reader can re-read them without asking RRC again.
+- **The reader.** `platform/qa/class_vi_check.py` reads the tracker cell by cell from pdftotext's word boxes, and each
+  fact sheet's well positions, tonnage, injection years, area of review and whether it amends a permit, each file held
+  to the length and sha256 the manifest records, apart from `build_class_vi.py` and `classvi.py`. The operator, project
+  and docket columns are stepped over and never assembled. It reads the tracker's 20 applications as the store holds
+  them, field for field, and the six sheets' 21 wells and figures as the store holds them; the one sheet that prints no
+  tracking number (57803, in Jefferson County) is taken as the download saved it. All eight golden rows agree: the four
+  that speak, and the four that are silent, with no placed well within 50 mi and no live application in the county or
+  a county that touches it. On a copy of the golden file bent four ways (a distance, a well count, an area of review,
+  and a line where none should be) it found the four.
+- **The fault it found, put right.** The line said the applications in the parcel's county and in the counties that
+  touch it that it had not already said were "not noticed, so placed by no fact sheet", and it had already said only
+  the projects within 50 mi. So a project a fact sheet places, with every well beyond 50 mi, was called unnoticed: at
+  Ozona (Crockett County, which touches Upton) Upton's draft permit, its well 78 mi away; at Cleveland (Liberty County)
+  two of the five Jefferson County applications it listed so, 57803 and 58339, both with fact sheets. None of
+  the eight golden parcels meets the case, so no golden row moves. The line now says such projects in a clause of
+  their own, "N noticed beyond 50 mi in X County or a county that touches it", each with its county, distance and
+  figures as a project within the reach is said, and "not noticed" only of what no fact sheet places
+  (`platform/etl/classvi.py`). The ETL suite's carbon storage block gains two checks, a neighbour's placed project
+  beyond 50 mi and the county's own with the permit an amendment amends said once.
+- **Not changed.** The store, its builder and every golden row. The reader writes the new clause as the line does.

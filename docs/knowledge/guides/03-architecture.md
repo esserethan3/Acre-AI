@@ -55,7 +55,7 @@ RECORDS PROGRAMS: records_requests/ (prepared letters, trackers) · data/deeds, 
 | `platform/portal/` (38 modules) | the customer portal (`app.py`, `db.py`, `memo.py`, `present.py`, geometry/pads/concept, verification, research, data room, offers, knowledge, monitor, hooks, records desk), `static/` front end, test suites |
 | `platform/deeds/` | the county-drive inspector, import and one deed-index format |
 | `platform/delinquency/` (30 modules) | the 254-county delinquency registry and pipeline |
-| `platform/qa/` (40 modules) | readers that check a refreshed store against its source; runner parity; line lint |
+| `platform/qa/` (41 modules) | readers that check a refreshed store against its source; runner parity; line lint |
 | `platform/video/` | film pipelines (`ctx`, `hcranch`, `devdemo`, `demo`, `statewide`, `landrecords`, `martin`, `showcase`, `hillcountry`) |
 | `platform/app/` | the static map: `index.html`, `minerals.html`, `datasets.json`, 16 committed scored datasets (the Burnet one left with the Regrid purge), vendored MapLibre and PMTiles |
 | `platform/site/` | acreai.com marketing page (static) |

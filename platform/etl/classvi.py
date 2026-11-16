@@ -7,7 +7,9 @@ formation, injection interval, wells and status, and for each project at the not
 fact sheet places the injection wells and states the CO2 planned and the area of review. Within 50 mi of the centroid,
 this says the nearest noticed project's distance and figures and how many more lie within the reach; and, from the
 tracker, the applications in the parcel's county and in the counties that touch it, which have no position until RRC
-notices them. A withdrawn application is said only beside others, and never makes the line speak.
+notices them. A noticed project in those counties whose wells all lie beyond the reach is said with its distance and
+figures, so no project a fact sheet places is called unnoticed (2026-11-16). A withdrawn application is said only beside
+others, and never makes the line speak.
 
 WHAT IT IS NOT. An application is not a permit and a permit is not injection. The tonnage is the operator's plan, and
 an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five years:
@@ -56,31 +58,34 @@ def _status(a: dict) -> str:
 
 
 def near(lat, lon, county) -> dict | None:
-    """{"projects": [(miles, project, application)] within REACH_MI, nearest first; "county": [applications naming the
-    county]; "neighbours": [applications naming a county that touches it, none of them already among "county"]}.
-    None without the store, or where nothing but withdrawn applications would be said."""
+    """{"projects": [(miles, project, application)] within REACH_MI, nearest first; "beyond": the same for the placed
+    projects of "county" and "neighbours" whose wells all lie farther out; "county": [applications naming the county];
+    "neighbours": [applications naming a county that touches it, none of them already among "county"]}. None without
+    the store, or where nothing but withdrawn applications would be said."""
     d = _load()
     if not d.get("applications"):
         return None
     apps = {a["tracking"]: a for a in d["applications"]}
-    projects = []
+    placed = []
     try:
         la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         la = lo = None
     if la is not None:
         for p in d.get("projects") or []:
-            m = min(distance_m(la, lo, w["lat"], w["lon"]) for w in p["wells"]) / MILE_M
-            if m <= REACH_MI and p["tracking"] in apps:
-                projects.append((m, p, apps[p["tracking"]]))
-    projects.sort(key=lambda t: t[0])
+            if p["tracking"] in apps:
+                m = min(distance_m(la, lo, w["lat"], w["lon"]) for w in p["wells"]) / MILE_M
+                placed.append((m, p, apps[p["tracking"]]))
+    placed.sort(key=lambda t: t[0])
+    projects = [t for t in placed if t[0] <= REACH_MI]
     k = _key(county)
     own = [a for a in d["applications"] if k and k in {_key(c) for c in a["counties"]}]
     nb = [a for a in d["applications"] if k and a not in own and k in {_key(c) for c in a.get("neighbours") or []}]
+    beyond = [t for t in placed if t[0] > REACH_MI and any(t[2] is a for a in own + nb)]
     live = [a for a in own + nb if _status(a) != WITHDRAWN]
     if not projects and not live:
         return None
-    return {"projects": projects, "county": own, "neighbours": nb}
+    return {"projects": projects, "beyond": beyond, "county": own, "neighbours": nb}
 
 
 def _counties(a: dict) -> str:
@@ -131,7 +136,7 @@ def clause(lat, lon, county) -> str | None:
     d = _load()
     m = d.get("meta") or {}
     apps = {a["tracking"]: a for a in d["applications"]}
-    said = {p["tracking"] for _mi, p, _a in n["projects"]}
+    said = {p["tracking"] for _mi, p, _a in n["projects"] + n["beyond"]}
     said |= {apps[t]["amends"] for t in list(said) if apps.get(t, {}).get("amends")}
     parts = []
     if n["projects"]:
@@ -146,6 +151,9 @@ def clause(lat, lon, county) -> str | None:
         parts.append(f"no storage project the Railroad Commission has noticed or approved has a well within "
                      f"{REACH_MI} mi of the centroid")
     cname = f"{county} County" if county else "the parcel's county"
+    if n["beyond"]:
+        parts.append(f"{len(n['beyond'])} noticed beyond {REACH_MI} mi in {cname} or a county that touches it: "
+                     + "; ".join(f"{_counties(a)}, {mi:.1f} mi ({_project(p, a, apps)})" for mi, p, a in n["beyond"]))
     own = [a for a in n["county"] if a["tracking"] not in said]
     nbr = [a for a in n["neighbours"] if a["tracking"] not in said]
     tracker = f"its Class VI tracker of {m.get('published')}" if not n["projects"] else "the tracker"

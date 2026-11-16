@@ -45612,6 +45612,21 @@ check(_cvy.startswith("carbon storage (UIC Class VI): no storage project the Rai
       f"  beyond 50 mi of every placed well, a neighbouring county's application is said by its county alone: {_cvy[:120]}")
 check(_cvr.clause(31.8, -103.9, "Reeves") is None and _cvr.clause(29.9, -98.7, "Kendall") is None,
       "  a neighbour's withdrawn application alone does not make the line speak, nor does nothing at all")
+_cvo = _cvr.clause(30.9, -101.3, "Reagan") or ""                # 64.0 mi from the Upton well, 103.7 from Ector's
+check("no storage project the Railroad Commission has noticed or approved has a well within 50 mi of the centroid; 1 "
+      "noticed beyond 50 mi in Reagan County or a county that touches it: Upton County, 64.0 mi (a draft permit "
+      "noticed; the tracker's status: drafting response to comments, referred to hearing 2026-04-28: 1 injection well "
+      "into the Devonian at 12,200–13,849 ft true vertical depth" in _cvo
+      and "lists no application in Reagan County; none in a neighbouring county but those already said" in _cvo
+      and "not noticed" not in _cvo,
+      "  a neighbouring county's project a fact sheet places, its well beyond 50 mi, is said with its distance and "
+      f"figures, not as one no sheet places: {_cvo[:150]}")
+_cvu = _cvr.clause(30.9, -101.3, "Upton") or ""
+check("2 noticed beyond 50 mi in Upton County or a county that touches it: Upton County, 64.0 mi (" in _cvu
+      and "; Ector County, 103.7 mi (approved 2026-08-20, an amendment of the permit approved 2025-10-16" in _cvu
+      and "lists no other application in Upton County; none in a neighbouring county but those already said" in _cvu
+      and "not noticed" not in _cvu,
+      "  the county's own placed project beyond 50 mi too, nearest first, and the permit an amendment amends said once")
 _cvstore["applications"][1]["status"] = "Public Comment Perdiod"
 _cvstore["projects"] = []
 with open(os.path.join(_cvd, "class_vi.json"), "w", encoding="utf-8") as fh:

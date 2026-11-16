@@ -23,7 +23,8 @@ The build writes a flat pack (Projects hold a flat list of files):
 
 **Kept out**: the licensed county files (`cad_local/` — owner names, mailing addresses, situs, legal descriptions), the
 campaign tracker's notes column, the parcel memos (`platform/docs/meeting/`, `docs/video/*/memos`), keys, the vendor's
-drive link, local user paths, the private site pilot, and the names the film covers withhold. The scan at the end of the
+drive link, local user paths, the private site pilot, the requester's own mail address, and the names the film
+covers withhold. The scan at the end of the
 build fails on any of them (the withheld-name check reads `cad_local/devdemo_covers.json` when it is present and never
 prints a name). Public office contacts that the copied documents carry (county offices on the ordinance call sheet,
 vendors' published addresses) are counted and reported.

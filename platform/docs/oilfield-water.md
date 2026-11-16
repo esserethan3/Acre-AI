@@ -4955,6 +4955,18 @@ record cites by hash is on `main`.
   register lines, 9.5 against 11.8, the presentation suite 44 seconds against 45, the portal suite 98 against 102, the
   tenancy suite 34 against 39 and the type check 70 against 66. Of those six steps, the checkout and the type check
   took longer than in run 3520, the other four less time. The job ended 12.1 minutes inside its 30-minute limit.
+- *2026-11-16, #194:* The check-in of 2026-11-16: three water replies logged, Evergreen UWCD's answer in its oilfield
+  block, an acceptance drafted, and #193's CI record: `c7b323b8` and `28f589ce`. `checks.sh` passed in full on
+  `28f589ce`, 25 minutes (19:00 to 19:25 UTC); its runner-parity stage found no change since the branch's last push to
+  a scheduled refresh's builder, builder module, driver or requirements, and ran nothing. Its smoke job, tests run
+  3523 (id 43939488208), passed every step from 19:27 to 19:34 UTC. #194 merged with a merge commit, `a3d8d8ca`, at
+  19:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3524 (id
+  43940968641), from 19:35 to 19:53 UTC: every suite and the type check passed, in 18.2 minutes, against run 3522's
+  17.9. The checkout took 1.0 minutes against 1.3, the ETL suite, three checks larger, the check-in's reply logs,
+  request queue and Evergreen UWCD's clause, 9.8 against 9.5, the presentation suite 45 seconds against 44, the portal
+  suite 101 against 98, the tenancy suite 34 against 34 and the type check 74 against 70. Of those six steps, the
+  checkout took less time than in run 3522 and the tenancy suite the same, the other four longer. The job ended 11.8
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

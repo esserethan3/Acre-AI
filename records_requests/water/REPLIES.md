@@ -24,6 +24,9 @@ check-in looks for replies; whoever handles one follows this page, after reading
   signed. A note or an attachment name holding an e-mail address is refused until reworded or renamed. An attachment
   whose file name names a person, as an invoice made out to the requester does, goes in with `--name-not-kept FILE`
   instead of among the files: it is logged by its size and sha256, and its row says the name is not kept.
+- **Nor is the requester's own address.** A send is recorded as from Ethan's Gmail, and a text kept under `sent/`
+  reads `[his Gmail address: not kept in the repository]` where his address stood. The ETL suite fails on the
+  address in any tracked text outside `data/` and the deed records.
 
 ## 2. What a reply needs back
 

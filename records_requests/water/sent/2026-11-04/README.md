@@ -1,12 +1,16 @@
 # The permit-register letters sent on 2026-11-04 (oilfield-water round 10, step 88)
 
-**Sent 2026-11-04**, 18:18 to 18:22 UTC (12:18 to 12:22 Central), by Claude Code from Ethan's Gmail
-(esserethan3@gmail.com), at his word in the session: "send whatever needs to be sent". Round 10 had approved sending
+**Sent 2026-11-04**, 18:18 to 18:22 UTC (12:18 to 12:22 Central), by Claude Code from Ethan's Gmail,
+at his word in the session: "send whatever needs to be sent". Round 10 had approved sending
 these, by Ethan or by Claude Code in a session he is present in. Each file holds the text as it went, with its Gmail
 message id: the drafted letter under `districts/` with the same three changes the 10-31 letters carried (copies of the
 records themselves even where posted online, delivery as e-mail attachments, the sign-off filled in). Each row of
 `../../registers_reply_log.csv` has its sent date, Gmail id and due date (`pia_due.py`: 2026-11-19, ten business days with Veterans Day out). Gmail held no
 earlier thread with any of the 36, searched by each one's address just before sending, and none bounced.
+
+**His address is not kept here** (2026-11-16). Each copy names the account it went from as Ethan's Gmail, and its
+sign-off reads `[his Gmail address: not kept in the repository]` where his address stood; the Gmail message id on each
+copy keeps the text as it went.
 
 **Two texts tidied before sending.** Blanco-Pedernales's (51) read "no copy is needed: nothing: the well database's
 data route redirects to a login"; it now says plainly that the viewer could not be read and asks for the database

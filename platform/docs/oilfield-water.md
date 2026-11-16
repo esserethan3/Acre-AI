@@ -2218,8 +2218,8 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 - *Golden rows:* all eight re-read at source by `desal_check.py`, and every figure agreed. Fort Stockton lies 2.1 mi from an operating 7 MGD groundwater plant. Gardendale's nearest, 16.1 mi off in Midland County, is idle. The farthest is Reagan's, 53.6 mi. The golden check reads all 136 rows as checked.
 
 **4. The oil set: sent on 2026-10-31.** On 2026-10-31 Ethan asked Claude Code to send the requests itself ("gather the
-drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from his Gmail
-(esserethan3@gmail.com), one e-mail each.
+drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from his Gmail,
+one e-mail each.
 - *Checked first:* his Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
   public information request but the county clerks'. So none was asked twice.
 - *The addresses:* each district's own published address, cross-checked against TCEQ's GCD contact list. Santa Rita's

@@ -45884,6 +45884,47 @@ check("has 1 depth-to-water reading, 10.9 ft below land surface on 1992-09-03; 2
       f"  the USGS groundwater line: one reading is 1 reading on its date, three in one year are in that year: {_l5u1[-210:]}")
 
 
+# ---------------------------------------------------------------- the requester's own mail address (2026-11-16)
+print("\nthe requester's own mail address: in no tracked text outside data/ and the deed records, and each text as "
+      "sent names the account it went from")
+import hashlib as _hl430                                                 # noqa: E402
+import re as _re430                                                      # noqa: E402
+_H430 = "6bf49ca1180802a4583b975ded794bbf1191de14ee504ff285ba79f2874746d3"   # the address's sha256, lower-cased
+_EM430 = _re430.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+_TX430 = (".md", ".txt", ".csv", ".tsv", ".json", ".yaml", ".yml", ".py", ".eml", ".html", ".sh", ".toml", ".cfg",
+          ".ini", ".js", ".xml", ".sql")
+_ls430 = subprocess.run(["git", "ls-files", "-z"], cwd=_REPO, capture_output=True, check=True).stdout.decode()
+_ls430 = [f for f in _ls430.split("\0") if f]
+_n430, _at430 = 0, []
+for _f430 in _ls430:
+    if not _f430.endswith(_TX430) or _f430.startswith(("data/", "records_requests/deeds/")):
+        continue
+    _p430 = os.path.join(_REPO, _f430)
+    if not os.path.isfile(_p430):
+        continue
+    with open(_p430, encoding="utf-8", errors="replace") as _fh430:
+        _s430 = _fh430.read()
+    _n430 += 1
+    if "@" in _s430 and any(_hl430.sha256(m.lower().rstrip(".").encode()).hexdigest() == _H430
+                            for m in _EM430.findall(_s430)):
+        _at430.append(_f430)
+check(_n430 > 2000 and not _at430,
+      f"  {_n430} tracked text files read outside data/ and the deed records, none holding the requester's own address "
+      f"(its sha256 is compared, never the address): {_at430[:5]}")
+_SP430 = _re430.compile(r"records_requests/water/sent/\d{4}-\d\d-\d\d/\d\d_[a-z0-9_]+\.txt")
+_sent430 = [f for f in _ls430 if _SP430.fullmatch(f)]
+_bad430 = []
+for _f430 in _sent430:
+    with open(os.path.join(_REPO, _f430), encoding="utf-8") as _fh430:
+        _s430 = _fh430.read()
+    if not (", by e-mail from Ethan's Gmail, " in _s430.split("\n", 1)[0]
+            and _s430.count("\n[his Gmail address: not kept in the repository]\n") == 1):
+        _bad430.append(_f430)
+check(len(_sent430) >= 70 and not _bad430,
+      f"  each of the {len(_sent430)} texts as sent names the account it went from as Ethan's Gmail, and its sign-off "
+      f"reads [his Gmail address: not kept in the repository] where his address stood: {_bad430[:3]}")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

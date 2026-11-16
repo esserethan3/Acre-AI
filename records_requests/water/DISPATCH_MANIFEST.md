@@ -152,7 +152,7 @@ Duval County GCD is asked for its rules as adopted, as item 3 of `duval_county_g
 
 ## The oil set: send checklist (prepared 2026-10-30; sent 2026-10-31)
 
-**Sent on 2026-10-31**, all nine, by Claude Code from Ethan's Gmail (esserethan3@gmail.com) at his instruction that day: "gather
+**Sent on 2026-10-31**, all nine, by Claude Code from Ethan's Gmail at his instruction that day: "gather
 the drafts and send the emails ... I want them to provide everything." The texts sent, each recipient, where its address came
 from and the Gmail id are in `sent/2026-10-31/`; the replies are due 2026-11-17 (`oil_set_reply_log.csv`). The other 24 frac
 questions went the same evening, at Ethan's word, the same way (`frac24_reply_log.csv`; replies due 2026-11-17). The

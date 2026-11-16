@@ -4856,6 +4856,17 @@ record cites by hash is on `main`.
   57, the portal suite 94 against 144, the tenancy suite 34 against 43 and the type check 56 against 106. Each of
   those six steps took less time than in run 3507, not the ETL suite alone. The job ended 10.7 minutes inside its
   30-minute limit.
+- *2026-11-16, #188:* The protection-depths tables kept through the ETL suite's made-up stores, five readers more
+  kept, and #187's CI record: `1f47588b` and `f50f754a`. `checks.sh` passed in full on `f50f754a`, 26 minutes (09:10
+  to 09:36 UTC); its runner-parity stage found no change since the branch's last push to a scheduled refresh's
+  builder, builder module, driver or requirements, and ran nothing. Its smoke job, tests run 3510 (id 43841364292),
+  passed every step from 09:37 to 09:44 UTC. #188 merged with a merge commit, `001592a7`, at 09:45 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3512 (id 43842679096), from 09:45 to
+  10:07 UTC: every suite and the type check passed, in 21.4 minutes, against run 3509's 19.3. The checkout took 1.1
+  minutes against 1.0, the ETL suite, two checks larger, the protection-depths tables kept through its made-up stores
+  and five readers more kept, 11.0 against 11.8, the presentation suite 55 seconds against 42, the portal suite 142
+  against 94, the tenancy suite 42 against 34 and the type check 95 against 56. Of those six steps, only the ETL suite
+  took less time than in run 3509. The job ended 8.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

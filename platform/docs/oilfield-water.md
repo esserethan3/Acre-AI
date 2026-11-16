@@ -11602,3 +11602,43 @@ builder guesses no address.
   geology (406 MB, 8 times) and the district registers (384 MB, 7 times) each hold too much to keep beside the suite's
   peak, and the oil wells store's county files are let go by the module's own cache of eight, its bound for a parcel's
   render, 54 times in the suite.
+
+## Readers for the salinity trend, storage and brine, and enhanced recovery rows (2026-11-16)
+
+- **Why.** Seventeen of the golden rows' 34 kinds had no reader in `platform/qa/README.md`, so a row a refresh left
+  stale was held unchanged because the records near each parcel were the same, not re-read at source. Three of them
+  go stale with the scheduled refreshes. Each weekly gwdb refresh leaves the eight `salinity_trend` rows stale: the
+  reader apart from the builder that the oil package's section names (2026-11-09) was not kept, and Tuesday's merge
+  of 2026-11-10 held the rows because the wells within 5 mi of each parcel were the same records in both stores. Each
+  monthly rrc refresh does the same to the `storage_brine` and `enhanced_recovery` rows ("run 57 having read them
+  again (no reader is named for them)", the same merge).
+- **The salinity trend reader.** `platform/qa/salinity_check.py` reads TWDB's own download, `GWDBDownload.zip`,
+  apart from `build_gwdb.py`, `build_salinity_trends.py` and `salinitytrends.py`: WellMain's position, aquifer, depth
+  and well type, and chloride and dissolved solids in mg/L from the four WaterQuality splits, by named columns, each
+  line held to its header's field count. No owner, driller, remarks, other well number, collecting entity,
+  laboratory or collection remark is read past the split. It keeps the store's own rule and writes each row's
+  figures as the row phrases them.
+- **The storage and brine reader.** `platform/qa/storage_check.py` asks the Texas Open Data Portal for the
+  Commission's UIC well location rows of types 5 to 8 around each parcel, apart from `build_uic.py`, `uic.py` and
+  `storagewells.py`, by named fields only, never the operator, lease, well or field, each box held to the portal's
+  count. A well is active where its permit is active and no plugging date is given, in whatever form the date takes.
+- **The enhanced recovery reader.** `platform/qa/recovery_check.py` asks for types 1 to 3 within 10 mi, and has the
+  portal sum each well's H-10 months over the window the row names, apart from `build_uic.py`, `uic.py` and
+  `recovery.py`; a window that has moved on since the store was built is not read as a difference.
+- **First runs.** Every reader's eight rows agree, and on a copy of the golden file bent three ways each found its
+  three. The salinity reader read the download of 2026-11-10, the one main's store was built from (sha256
+  `21b5a449…`): 201 wells within 3 mi of the parcels, in 14 seconds; Stanton's nearest rising well, 2850704, lies
+  70 m inside the 3 mi, so no rounding of a position moves it. The two UIC readers read the portal live, its table
+  updated at 13:34 UTC that day, against rows built from its read of 2026-11-10: Stanton's 7 brine mining wells within
+  5 mi, 3 of them active; Sandy Land's 1,425 recovery wells within 5 mi, 987 active, 998 of them reporting 60,750,111
+  bbl over August 2024 to July 2025; Tilden's and Kendall County's storage rows and Kendall County's recovery row
+  silent, as the rows are.
+- **Two points checked, neither changed.** The salinity builder keeps the later of two results for one parameter on
+  one date by comparing their sample numbers as text, where the reader compares them as numbers. In the download, the
+  2,318 well-parameter-dates with more than one result carry sample numbers 1 to 9 only, so the two agree on every
+  one; a tenth sample on one date would part them, and the reader would say so at any golden parcel it reached. And
+  the UIC table keeps the activated flag set beside a plugging date on 35,693 of the first 50,000 wells it returned
+  with one, so the flag alone is not the permit's state; the lines already count a well active only with no plugging
+  report, and every one of those 50,000 dates is written as a date, which the store reads.
+- **Not changed.** No store, no row and no builder. The rows' `checked` lists are as they were. Tuesday's batch of
+  2026-11-17 runs the salinity reader on #171's eight rows; the UIC readers run with the next rrc refresh.

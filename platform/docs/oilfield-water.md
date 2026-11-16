@@ -4879,6 +4879,17 @@ record cites by hash is on `main`.
   portal suite 120 against 142, the tenancy suite 39 against 42 and the type check 90 against 95. Of those six steps,
   the checkout and the ETL suite took longer than in run 3512, the other four less time. The job ended 8.9 minutes
   inside its 30-minute limit.
+- *2026-11-16, #190:* The readings importer's floor, the glossary's oilfield terms, the knowledge pack's scan, and
+  #189's CI record: `e6a65f30`, `872e78c1`, `cae6c2be` and `f0dd7adf`. `checks.sh` passed in full on `f0dd7adf`, 22
+  minutes (12:05 to 12:27 UTC); its runner-parity stage found no change since the branch's last push to a scheduled
+  refresh's builder, builder module, driver or requirements, and ran nothing. Its smoke job, tests run 3515 (id
+  43866841837), passed every step from 12:28 to 12:33 UTC. #190 merged with a merge commit, `53de042f`, at 12:34 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3516 (id 43867784856), from
+  12:34 to 12:52 UTC: every suite and the type check passed, in 18.0 minutes, against run 3514's 21.1. The checkout
+  took 1.2 minutes against 1.6, the ETL suite, two checks larger, the readings importer's floor held on made-up rows,
+  10.1 against 11.2, the presentation suite 41 seconds against 50, the portal suite 92 against 120, the tenancy suite
+  34 against 39 and the type check 61 against 90. Each of those six steps took less time than in run 3514. The job
+  ended 12.0 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

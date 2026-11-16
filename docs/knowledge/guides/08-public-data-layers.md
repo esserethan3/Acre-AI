@@ -55,6 +55,11 @@ own source geometry.
 The site page's environmental screen (`platform/etl/envscreen.py`, `platform/docs/environmental-screen.md`) says what
 was searched, how far, what was found and what each registry is **not** (a registry is not a Phase I).
 
+The oilfield-water stores (2026-10-29 on: the Railroad Commission's UIC records, Full Wellbore file, drilling permits,
+W-10 and G-10 tests and inspection violations; FracFocus; TexNet; USGS ComCat, ShakeMap and produced-water samples;
+University Lands' and the GLO's schedules) are described in 09-water.md, and each one's record is in
+`platform/docs/oilfield-water.md`.
+
 ## Access and transportation
 
 | Layer | Builder → store | Read by |

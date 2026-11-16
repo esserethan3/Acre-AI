@@ -4822,6 +4822,17 @@ record cites by hash is on `main`.
   passed, in 20.4 minutes, against run 3501's 21.6. The checkout took 1.1 minutes against 1.1, the ETL suite, two
   blocks larger, 12.6 against 13.0, the presentation suite 42 seconds against 48, the portal suite 97 against 113, the
   tenancy suite 35 against 37 and the type check 58 against 71. The job ended 9.6 minutes inside its 30-minute limit.
+- *2026-11-16, #185:* One record of refusals for the district crawlers, and #184's CI record: `4002d391` and
+  `6bcf2825`. `checks.sh` passed in full on `6bcf2825`, 22 minutes (04:12 to 04:34 UTC); its runner-parity stage found
+  no change since the branch's last push to a scheduled refresh's builder, builder module, driver or requirements (the
+  eight crawlers and the record are run by a person, never by a refresh), and ran nothing. Its smoke job, tests run
+  3504 (id 43805067909), passed every step from 04:35 to 04:40 UTC. #185 merged with a merge commit, `6c38cf23`, at
+  04:43 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3505 (id
+  43805770417), from 04:43 to 05:06 UTC: every suite and the type check passed, in 23.6 minutes, against run 3503's
+  20.4. The checkout took 1.2 minutes against 1.1, the ETL suite, one block larger, 13.8 against 12.6, the
+  presentation suite 55 seconds against 42, the portal suite 124 against 97, the tenancy suite 39 against 35 and the
+  type check 89 against 58. Each of those six steps ran longer than in run 3503. The job ended 6.4 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -201,7 +201,11 @@ Ten of eighteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
   restriction" would be a lie.
 - **`swtcgcd`, `bcragd`, `medina_gcd`** resolve but reset the connection
   (`swtcgcd.org` → `swtcgcd.com` and `medinagwcd.org` → `mcgcd.org` are both
-  moves). **`evergreen_v1`** serves static HTML that publishes no stage at all.
+  moves). Medina County GCD's site at `mcgcd.org` answered on 2026-11-15 and
+  states no stage, so `medina_gcd_v1` stays unregistered, as Comal Trinity's
+  and Guadalupe County's do; Medina's record points the feed there from that
+  day.
+  **`evergreen_v1`** serves static HTML that publishes no stage at all.
   **`cowcreek_drought_v1`** began returning 403 on 2026-08-27 after answering
   earlier the same day.
 - **`htgcd_drought_v1` (Hays Trinity)** — still blocked by a bot challenge.

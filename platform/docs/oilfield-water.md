@@ -11820,3 +11820,47 @@ builder guesses no address.
   the county each names, does not move, nor does the gap inventory but for the calendar's turn of the PWS restrictions
   store, which the Tuesday batch takes up.
 - **Not changed.** The line, the reports' counts by county, and every other store.
+
+## A reader for the drilling-permit and frac-water-ahead rows, and wells the map does not place (2026-11-16)
+
+- **Why.** The drilling-permit and frac-water-ahead rows were two of the 12 kinds of golden row that no reader in
+  `platform/qa/` re-read at source. The drilling-permit rows' facts were checked by hand on 2026-11-08, by a reader
+  written apart from the builder that was not kept; the frac-water-ahead rows' were never checked. Both rows are read
+  from RRC's Drilling Permit Master, the second from FracFocus's disclosures and the Full Wellbore file too, and all
+  three are held as downloaded, so one reader can re-read both rows, asking RRC for nothing but positions.
+- **The reader.** `platform/qa/drilling_permits_check.py` reads the permit file of 2026-11-07, held to the size its
+  download note records, at the manual's positions alone: 843,441 permits, 98,290 of them issued, or with a well
+  spudded, in the ten years to the file's date, the 98,193 the store holds the same in every field it keeps. It reads
+  FracFocus's 122,084 Texas jobs by column index, the store's own jobs in every key, volume, conflict and record
+  point, and the Full Wellbore file's completion dates. It places each permit as the store does, from RRC's GIS viewer
+  read live (layer 9's surface hole; a horizontal or directional well nowhere else; any other at layer 1's permitted
+  location, else its bottom spot on the Open Data Portal), a few dozen requests a parcel at most. All eight
+  drilling-permit rows agree with it, figure for figure, the seven that speak and Kendall's, silent; so does every
+  ring of the seven frac-water-ahead rows that speak, and Kendall's silence.
+- **Where it reads apart from the builder.** A bore's completion: the reader takes the latest date any of its
+  completion filings gives, where the wells store keeps one a record. For 20 of the 11,863 wells permitted
+  horizontally in the 24 months they differ (19 later in the file, one the store lacks), and for none does the reached
+  test differ.
+- **The fault it found, put right.** A play's median job is over the jobs on the wells a horizontal new-hole permit of
+  the permit file's ten years names, but the line took those wells from the permit store, which keeps only the permits
+  it can place: a horizontal or directional permit layer 9 of the viewer does not map is counted and not kept (72 in
+  the file of 2026-11-07, 35 of them new holes permitted horizontally, on 35 wells, of which layer 9 maps one today).
+  Seven jobs on those wells ended in the 24 months to FracFocus's file with a volume, four in the Delaware Basin, two
+  in the Eagle Ford and one in the Midland Basin, so the line said 2,112, 2,113 and 4,994 jobs where the file holds
+  2,116, 2,115 and 4,995. The medians and middle halves round the same, and no estimate moves. The builder now keeps
+  the permits it finds no position for in the store's meta (`unplaced`, the store's own columns but the position;
+  store version `drilling-permits-2`), and `fracahead._horizontal_apis` counts their wells. The store is not built
+  again, since a build reads layers 9 and 1 whole and live and they have moved since 2026-11-09: its columns stay as
+  built, and its meta gains the 97 permits, read again from the same file by the builder's own reader as the window's
+  permits the store does not hold, 72 horizontal or directional and 25 not, as the store's counts give them, and a
+  note of the amendment. The ETL suite gains three checks: a permit with no position kept apart, the committed store's
+  97, and a play's median that counts a well the map does not place.
+- **The golden rows.** The amended store's hash made the eight drilling-permit and eight frac-water-ahead rows stale.
+  The drilling-permit rows render as before; the frac-water-ahead rows move in the play's count of jobs alone (Orla
+  and Fort Stockton 2,112 to 2,116, Tilden 2,113 to 2,115, Gardendale, Stanton, Sandy Land and Reagan 4,994 to 4,995).
+  The reader re-read all 16 at source on a copy of the golden file holding the rows as the amended store renders them,
+  every one agreeing, and the golden file is written again. The frac-water-ahead rows' facts go into the `checked`
+  lists with the other readers' in the Tuesday batch. The store's freshness entry is written again for its version and
+  size.
+- **Not changed.** The rings, the drilling-permit line, the dossier's list of a well's permits (`drillingpermits.of`,
+  the permits placed), and every other store.

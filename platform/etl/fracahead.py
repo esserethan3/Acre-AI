@@ -11,8 +11,10 @@ The line counts, within 5 and 10 mi of the centroid, the horizontal wells so per
 (each API number once, at its latest permit), how many of them spudded, and what they would take at the play's median
 job: the base water of the horizontal jobs disclosed to FracFocus with a volume that ended in the 24 months to its
 file's own date, in the play the design read names for where each job lies (oildesign.play_of), the middle half beside
-it, from MIN_PLAY_JOBS jobs or more. Every month is counted back from each file's own date, never from the day the line
-is read. Silent where no horizontal well permitted in those 24 months lies within 10 mi, or before the stores are built.
+it, from MIN_PLAY_JOBS jobs or more; a job is horizontal where a horizontal new-hole permit of the permit file's ten
+years names its well, placed on the map or not. Every month is counted back from each file's own date, never from the
+day the line is read. Silent where no horizontal well permitted in those 24 months lies within 10 mi, or before
+the stores are built.
 
 WHAT IT IS NOT. An estimate from a median job, as if each permitted well were drilled and fracked like the play's
 middle job: not an operator's plan, not a forecast of drilling or of water bought, and not water this parcel holds or
@@ -61,13 +63,18 @@ def _jobs_by_api() -> dict:
 
 @functools.lru_cache(maxsize=1)
 def _horizontal_apis() -> frozenset:
-    """The API numbers (api10) a horizontal new-hole permit of the permit file's ten years was issued for."""
+    """The API numbers (api10) a horizontal new-hole permit of the permit file's ten years was issued for, placed or
+    not: the store keeps the permits it found no position for in its meta (`unplaced`, drilling-permits-2), so a
+    well the GIS viewer does not map still has its jobs counted in its play."""
     m, c = drillingpermits._load()
     if not m:
         return frozenset()
     import numpy as np
     keep = np.isin(c["type"], drillingpermits.NEW_HOLE) & ((c["hd"] & drillingpermits.HORIZONTAL) > 0)
-    return frozenset(f"42{int(a):08d}" for a in np.unique(c["api"][keep]))
+    u = m.get("unplaced") or {}
+    rest = {int(a) for a, t, h in zip(u.get("api") or [], u.get("type") or [], u.get("hd") or [])
+            if str(t).isdigit() and int(t) in drillingpermits.NEW_HOLE and int(h) & drillingpermits.HORIZONTAL}
+    return frozenset(f"42{int(a):08d}" for a in set(np.unique(c["api"][keep]).tolist()) | rest)
 
 
 @functools.lru_cache(maxsize=8)

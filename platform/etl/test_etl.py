@@ -31214,8 +31214,13 @@ check(_pmtf["placed"] == [0, 0, 2, 0, 1, 0, 1, 1] and _pmtk["placed_at_surface_h
       and _pmtk["placed_at_permitted_location"] == 3 and _pmtk["placed_at_bottom_spot"] == 4
       and _pmtk["unplaced_horizontal_or_directional_with_no_surface_hole"] == 1 and _pmtk["placed"] == 8
       and _pmtf["lat"][_pmtf["permit"].index(911854)] == 3183000000 and _pmtm["position_scale"] == 10 ** 8,
-      "  a horizontal permit sits at layer 9's surface hole or is not kept (never at its bottom spot, which can lie miles from the "
-      "pad); any other at its permitted location in layer 1, else its bottom spot, at degrees × 10^8")
+      "  a horizontal permit sits at layer 9's surface hole or nowhere (never at its bottom spot, which can lie miles "
+      "from the pad); any other at its permitted location in layer 1, else its bottom spot, at degrees × 10^8")
+_pmtu = _pmtm.get("unplaced") or {}
+check(_pmtu.get("permit") == [900003] and _pmtu.get("api") == [38900003] and _pmtu.get("hd") == [1]
+      and _pmtu.get("issued") == [20240315] and _pmtu.get("type") == ["01"] and _pmtu.get("expired") == [20260315]
+      and "lat" not in _pmtu and _pmtm["version"] == "drilling-permits-2",
+      "  a permit no position is found for is kept apart, in the meta's unplaced columns, and in no ring")
 _pmtdump = json.dumps(_pmtf)
 check(all(_pmtbuilt[n]["permit"] == _pmtf["permit"] and _pmtbuilt[n]["spud"] == _pmtf["spud"] for n in _pmtfiles)
       and not any(s in _pmtdump for s in ("SECRET LEASE", "SMITH J SURVEY", "FREE FORM", "CANCELLATION REASON", "123787"))
@@ -31299,7 +31304,7 @@ check(_pmth.startswith("drilling permits on file: the Railroad Commission's perm
 if os.path.exists(_pmtpath0):
     _pmtcm, _pmtcc = _pmtr._load()
     _pmtck = _pmtcm.get("counts") or {}
-    check(_pmtcm.get("version") == "drilling-permits-1" and _pmtcm.get("position_scale") == 10 ** 8
+    check(_pmtcm.get("version") == "drilling-permits-2" and _pmtcm.get("position_scale") == 10 ** 8
           and _pmtck.get("placed", 0) + _pmtck.get("unplaced_horizontal_or_directional_with_no_surface_hole", 0)
           + _pmtck.get("unplaced_no_position", 0) == _pmtck.get("permits_in_the_window")
           and _pmtck.get("placed", 0) > 90_000 and len(_pmtcc["api"]) == _pmtck.get("placed") == len(_pmtcc["issued"])
@@ -31310,6 +31315,15 @@ if os.path.exists(_pmtpath0):
           and "lease name" in (_pmtcm.get("not_read") or ""),
           f"  the committed store: every permit of the window placed or counted unplaced, positions at 10^8, both layers read whole, "
           f"nothing issued after the file's date ({ {k: _pmtck.get(k) for k in ('permits_in_the_window', 'placed')} })")
+    _pmtcu = _pmtcm.get("unplaced") or {}
+    _pmtcn = (_pmtck.get("unplaced_horizontal_or_directional_with_no_surface_hole", 0),
+              _pmtck.get("unplaced_no_position", 0))
+    check(len(_pmtcu.get("api") or []) == sum(_pmtcn) > 0
+          and len(_pmtcu["api"]) == len(_pmtcu["hd"]) == len(_pmtcu["type"]) == len(_pmtcu["permit"])
+          and sum(1 for h in _pmtcu["hd"] if h & 3) == _pmtcn[0]
+          and not set(_pmtcu["permit"]) & set(_pmtcc["permit"].tolist()),
+          f"  the committed store keeps the permits of the window it could not place beside the rest, none of them "
+          f"placed too ({_pmtcn[0]} horizontal or directional, {_pmtcn[1]} with no position)")
 _pmtr.reload()
 
 # ---------------------------------------------------------------- produced water on test, RRC's W-10 and G-10 files (step 27)
@@ -45294,6 +45308,23 @@ check("within 5 mi, the one permitted, not spudded" in _fwo
 check(_fwsl.LINES["frac_water_ahead"]({"location.lat": 31.8, "location.lon": -103.5}) == _fwa.clause(31.8, -103.5)
       and _fwsl.LINES["frac_water_ahead"]({}) is None,
       "  the site line is the module's clause, silent without a point")
+with _fwgz.open(os.path.join(_fwd, "permits.json.gz"), "rt", encoding="utf-8") as fh:
+    _fwu = json.load(fh)
+_fwu["meta"]["unplaced"] = {"api": [38900170, 38900171], "permit": [900, 901], "issued": [20230101] * 2,
+                            "type": ["01", "01"], "spud": [20230201] * 2, "expired": [20250101] * 2, "hd": [1, 0],
+                            "td": [12000] * 2}
+with _fwgz.open(os.path.join(_fwd, "permits.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump(_fwu, fh)
+with _fwgz.open(os.path.join(_fwd, "ff.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"as_of": "2026-10-29", "fields": _FWF},
+               "jobs": _fwjobs + [_fwjob(38900170, "2025-06-15", 21e6), _fwjob(38900171, "2025-06-15", 99e6)]}, fh)
+for _m in (_fwdp, _fwff, _fwa):
+    _m.reload()
+_fwju, _fwhz = _fwa.play_jobs("Permian (Delaware)"), _fwa._horizontal_apis()
+check(_fwju and _fwju["n"] == 61 and _fwju["median"] == 21e6 and "4238900170" in _fwhz and "4238900171" not in _fwhz
+      and (_fwa.ahead(31.8, -103.5) or {}).get("rings") == (_fws or {}).get("rings"),
+      f"  a horizontal well whose permit the store could not place still has its job counted in the play's median, a "
+      f"vertical one not, and neither sits in a ring: {_fwju}")
 _fwdp.PATH, _fwff.PATH, _fwow.DIR = _fwsave
 for _m in (_fwdp, _fwff, _fwow, _fwa):
     _m.reload()

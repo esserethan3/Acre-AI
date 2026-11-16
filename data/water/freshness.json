@@ -1104,7 +1104,7 @@
    "basis":"source states",
    "basis_note":"RRC's Data Sets Available for Download page, read 2026-11-08: Drilling Permit Master, 'Monthly Available By the 7th working day'",
    "builder":"python3 platform/bulk/build_drilling_permits.py --fetch",
-   "bytes":1919435,
+   "bytes":1920627,
    "derived":false,
    "failures":{},
    "note":"Built by hand from a Claude Code session, as the protection depths are: --fetch downloads daf804.txt.gz through the public link on the Data Sets page, then reads layer 9 and layer 1's permitted locations of the RRC GIS viewer (about ten minutes). The file of 2026-11-07 was the first read. The line counts its months back from the file's own date. No refresh workflow runs it, since no GitHub runner has been shown to reach that server.",
@@ -1119,7 +1119,7 @@
    "status":"FRESH",
    "store":"drilling_permits.json.gz",
    "superseded_by":"",
-   "version":"drilling-permits-1"
+   "version":"drilling-permits-2"
   },
   {
    "age_days":59,

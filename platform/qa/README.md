@@ -57,6 +57,8 @@ step 81).
 | `enhanced_recovery` | `recovery_check.py` | RRC's UIC well location and H-10 tables, live (below) | below |
 | `carbon_storage` | `class_vi_check.py` | RRC's Class VI tracker and fact sheets, as downloaded (below) | below |
 | `h8_spills` | `h8_check.py` | RRC's H-8 workbooks and PDQ well table, as held; its GIS viewer, live (below) | below |
+| `drilling_permits` | `drilling_permits_check.py` | RRC's permit master, as held; its viewer, live (below) | below |
+| `frac_water_ahead` | `drilling_permits_check.py` | the same, FracFocus and the Full Wellbore file (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -114,6 +116,20 @@ live, layer 9 then layer 1, not the wells store the builder reads. It keeps the 
 by a report's own GPS or by a lease whose wells lie within a mile of their centre; the county's count is every report
 filed under it, matched on its letters) and writes the row's parts as the row writes them. Run: `python3
 platform/qa/h8_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The drilling-permit and frac-water-ahead reader** (`drilling_permits_check.py`, 2026-11-16). It reads RRC's Drilling
+Permit Master (`daf804.txt.gz`) as `build_drilling_permits.py` downloaded it, held to the size its download note
+records, slicing each 510-byte permit record only at the positions the Drilling Permit Master Tapes manual (OGA049)
+gives for the permit number, sequence, type of application, dates, flags and API number; the Full Wellbore file's root
+API numbers and completion dates; and FracFocus's disclosure table by column index, never an operator, well, supplier
+or ingredient column. It reads them apart from both builders, `build_oil_wells.py`, `drillingpermits.py` and
+`fracahead.py`. Each permit is placed by the store's own rule from RRC's GIS viewer, live: layer 9's surface hole, a
+horizontal or directional well nowhere else, any other at layer 1's permitted location, else its bottom spot
+(`uumf-5r4y`). It writes both rows as they write themselves: in each ring the permits issued, the wells spudded and
+the recompletions, then the nearest permit, the open ones and the busiest year; and the horizontal wells permitted in
+the 24 months that no frac job has reached, how many spudded, and what they would take at the play's median job, over
+the jobs on every well a horizontal new-hole permit of the ten years names, placed on the map or not. Run: `python3
+platform/qa/drilling_permits_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

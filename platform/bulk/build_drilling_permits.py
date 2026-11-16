@@ -42,6 +42,12 @@ read as a date and is counted. The cancellation
 fields (DA-PERMIT-CANCELLED-DATE, DA-CANCELLED-FLAG) carry nothing after 2005 in the file of 2026-11-07, so no permit in
 the window reads as cancelled and they are not read.
 
+UNPLACED (drilling-permits-2). A permit of the window that no position is found for, a horizontal or directional one
+layer 9 does not map or any other with no surface hole, permitted location or bottom spot, is kept apart in the
+meta's `unplaced`: the store's own columns but the position. No distance can be measured to it, but a count by API
+number or kind misses none: the frac-water-ahead row's play medians count the jobs on every well a horizontal
+permit of the ten years names, the wells the map does not place among them.
+
 NOT READ. The lease name, the well number, the operator's number, address and ZIP code, the survey, block and abstract,
 the location's distances, the free-form explanation and the cancellation reason are stepped over: no person's or
 company's name or address is read or kept.
@@ -71,7 +77,7 @@ import build_surface_casing as bsc                                         # noq
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "drilling_permits.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_permits")
-VERSION = "drilling-permits-1"
+VERSION = "drilling-permits-2"
 SCALE = 10 ** 8          # degrees × 10^8, as the casing, wellbore and protection depth stores (round 9, step 80)
 REC = 510
 MASTER_ID = b"02"
@@ -231,6 +237,27 @@ def place(permits: dict, surface: dict, permitted: dict, bottom: dict) -> tuple[
     return out, c
 
 
+UNPLACED_RULE = ("the permits of the window with no position, kept so a count by API number or kind misses none: a "
+                 "horizontal or directional permit layer 9 does not map, and any other with no surface hole, permitted "
+                 "location or bottom spot; the store's own columns, without lat, lon and placed")
+
+
+def unplaced(permits: dict, placed: list) -> dict:
+    """The permits place() found no position for, in the store's own columns but the position, by permit number."""
+    held = {p[0] for p in placed}
+    cols: dict = {k: [] for k in ("api", "permit", "issued", "type", "spud", "expired", "hd", "td")}
+    for p in sorted((p for p in permits if p not in held), key=int):
+        v = permits[p]
+        cols["api"].append(int(v["api"]))
+        cols["permit"].append(v["permit"])
+        for k in ("issued", "spud", "expired"):
+            cols[k].append(int(v[k].replace("-", "")) if v[k] else 0)
+        cols["type"].append(v["type"])
+        cols["hd"].append(v["hd"])
+        cols["td"].append(v["td"])
+    return {"rule": UNPLACED_RULE, **cols}
+
+
 def build(path: str, downloaded: str | None = None, layers: tuple | None = None) -> dict:
     """The store from the file; layers is ((layer 9 points, what was read), (layer 1 permitted points, what was read)),
     read here when not given."""
@@ -290,6 +317,7 @@ def build(path: str, downloaded: str | None = None, layers: tuple | None = None)
                      "carry nothing after 2005"),
         "is_not": ("the Commission's leave to drill, re-enter or recomplete a well: not a well drilled, not a frac job, not "
                    "water used or bought; a spud date is drilling begun as reported, not completion"),
+        "unplaced": unplaced(permits, placed),
     }
     return {"meta": meta, **cols}
 

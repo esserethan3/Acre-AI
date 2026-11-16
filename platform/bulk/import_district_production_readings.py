@@ -10,8 +10,9 @@ year the file covers in part — before its first January or after its last Dece
 
 WHAT IS NOT KEPT. No well, permit or holder identifier, no reading, and no column the importer was not told to read:
 the three columns read are named, and every other column is passed over unread, its label alone recorded. A year
-under the floor keeps its counts and says why it has no sum. Nothing here is what a permit allows (the register says
-that) or any parcel's water.
+under the floor keeps its counts and says why it has no sum. A reading that names no well is counted and left out of
+every sum: it is no well of its own for the floor, and could be any well's. A well named as 7, 7.0 or "7" is one
+well. Nothing here is what a permit allows (the register says that) or any parcel's water.
 
     python3 platform/bulk/import_district_production_readings.py --district "<name>" --received YYYY-MM-DD \\
         --request-ref "<log> n=<n>" --file records_requests/water/replies/<log>_<n>/<id>/<file> [--sheet NAME] \\
@@ -69,6 +70,14 @@ def _date(v) -> dt.date | None:
     return None
 
 
+def _well(v) -> str | None:
+    """The well a reading names, as one key however the cell is typed (7, 7.0 and "7" are one well), or None."""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    s = str(v).strip() if v is not None else ""
+    return s or None
+
+
 def _number(v) -> float | None:
     if isinstance(v, bool):
         return None
@@ -95,19 +104,22 @@ def build(a: argparse.Namespace) -> dict:
     sums: dict[int, float] = collections.defaultdict(float)
     count: collections.Counter = collections.Counter()
     pairs: collections.Counter = collections.Counter()
-    no_volume = no_date = 0
+    no_volume = no_date = no_well = 0
     first = last = None
     for r in rows[hdr + 1:]:
         if all(c is None or str(c).strip() == "" for c in r):
             continue
         d = _date(r[idt] if idt < len(r) else None)
         v = _number(r[iv] if iv < len(r) else None)
-        e = r[ie] if ie < len(r) else None
+        e = _well(r[ie] if ie < len(r) else None)
         if d is None:
             no_date += 1
             continue
         if v is None:
             no_volume += 1
+            continue
+        if e is None:                       # no well is named: not a well of its own, and in no sum
+            no_well += 1
             continue
         af = v / GAL_PER_AF if a.unit == "gal" else v
         y = d.year
@@ -120,14 +132,14 @@ def build(a: argparse.Namespace) -> dict:
             above[y].add(e)
             sums[y] += af
     if first is None or last is None:
-        raise SystemExit("no row carries both a date and a volume")
+        raise SystemExit("no row carries a date, a volume and a well")
     for y in sorted(count):
         n = len(above[y])
         row: dict = {"readings": count[y], "wells": len(seen[y]), "wells_above_zero": n}
-        if y == first.year and first.month > 1:
-            row["partial"] = f"the file's readings begin in {first:%B %Y}"
-        if y == last.year and last.month < 12:
-            row["partial"] = f"the file's readings end in {last:%B %Y}"
+        ends = ([f"begin in {first:%B %Y}"] if y == first.year and first.month > 1 else []) + \
+            ([f"end in {last:%B %Y}"] if y == last.year and last.month < 12 else [])
+        if ends:
+            row["partial"] = "the file's readings " + " and ".join(ends)
         if n >= FLOOR:
             row["af"] = round(sums[y], 1)
         else:
@@ -149,11 +161,12 @@ def build(a: argparse.Namespace) -> dict:
                         "measured": "the month the reading measures"}[a.date_is],
             "unit_as_received": a.unit, "unit_from": a.unit_from,
             "rows_read": sum(count.values()), "rows_without_a_volume": no_volume, "rows_without_a_date": no_date,
+            "rows_without_a_well": no_well,
             "well_dates_with_more_than_one_reading": sum(1 for c in pairs.values() if c > 1),
             "first_date": first.isoformat(), "last_date": last.isoformat(), "min_wells_for_a_sum": FLOOR,
             "what_is_not_here": ("no well, permit or holder identifier and no reading; a year with fewer than three "
-                                 "wells above zero keeps its counts and no sum; every column but the three read is "
-                                 "passed over unread"),
+                                 "wells above zero keeps its counts and no sum; a reading that names no well is "
+                                 "counted and in no sum; every column but the three read is passed over unread"),
             "is_not": "not what any permit allows, not every well in the District, and not any parcel's water",
         },
         "years": {str(y): v for y, v in years.items()},

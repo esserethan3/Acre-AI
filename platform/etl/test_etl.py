@@ -43920,7 +43920,8 @@ def _leaves384(o, path=()):
 
 _numkeys384 = {p[-1] for p, v in _leaves384(_hs384) if isinstance(v, (int, float)) and not isinstance(v, bool)}
 check(_numkeys384 <= {"readings", "wells", "wells_above_zero", "af", "header_row", "rows_read", "rows_without_a_volume",
-                      "rows_without_a_date", "well_dates_with_more_than_one_reading", "min_wells_for_a_sum"},
+                      "rows_without_a_date", "rows_without_a_well", "well_dates_with_more_than_one_reading",
+                      "min_wells_for_a_sum"},
       f"  every number the store keeps is a count or a year's sum: no well's identifier or reading ({sorted(_numkeys384)})")
 # the importer's floor, part years and unit, on a file made here
 _ib384 = _il384.import_module("import_district_production_readings")
@@ -43943,6 +43944,32 @@ check(_bt384["years"]["2023"] == {"readings": 3, "wells": 3, "wells_above_zero":
       and _bt384["meta"]["columns_passed_over_unread"] == ["Owner"] and "someone" not in json.dumps(_bt384),
       "  the importer: two wells above zero give no sum, gallons are read as acre-feet, part years are marked, and a "
       "column it was not told to read is passed over by name alone")
+# a reading that names no well makes up no floor and joins no sum; a well typed three ways is one; a year partial at
+# both ends says both (2026-11-16)
+_rw434 = _ib384._rows
+try:
+    _ib384._rows = lambda path, sheet: [["Well", "Month", "AF"]] + [
+        [w, f"{m:02d}/2025", 1.0] for w, m in [("a", 3), ("b", 5), (None, 6), ("", 7), (" ", 10)]]
+    _bn434 = _ib384.build(_ib384.argparse.Namespace(**dict(vars(_ns384), file=_ib384.__file__, entity_col="Well",
+                                                           date_col="Month", volume_col="AF", unit="af")))
+    _ib384._rows = lambda path, sheet: [["Well", "Month", "AF"]] + [
+        [w, f"{m:02d}/2025", 1.0] for w, m in [(7, 3), (7.0, 4), ("7", 5), ("b", 6), ("c", 10)]]
+    _bk434 = _ib384.build(_ib384.argparse.Namespace(**dict(vars(_ns384), file=_ib384.__file__, entity_col="Well",
+                                                           date_col="Month", volume_col="AF", unit="af")))
+finally:
+    _ib384._rows = _rw434
+check(_bn434["years"]["2025"] == {"readings": 2, "wells": 2, "wells_above_zero": 2,
+                                  "partial": "the file's readings begin in March 2025 and end in May 2025",
+                                  "why_no_sum": ("fewer than 3 wells read above zero: the sum would be "
+                                                 "one or two wells' own")}
+      and _bn434["meta"]["rows_without_a_well"] == 3,
+      "  the importer: three readings that name no well are counted apart and make up no third well, so two wells' "
+      "readings give no sum, and a year the file begins and ends inside says both")
+check(_bk434["years"]["2025"] == {"readings": 5, "wells": 3, "wells_above_zero": 3, "af": 5.0,
+                                  "partial": "the file's readings begin in March 2025 and end in October 2025"}
+      and _bk434["meta"]["rows_without_a_well"] == 0,
+      "  ...and a well named 7, 7.0 and '7' is one well, so the year counts three wells, not five")
+del _rw434, _bn434, _bk434
 _c384 = _rp384.clause("Hemphill County UWCD")
 check(_c384 == ("the District's own meter readings, sent in answer to a records request on 2026-11-12, add to 3,518 acre-feet "
                 "reported in 2025 from 17 wells read above zero; over 2022–2025 a year's readings ran from 3,469 (2023) to "

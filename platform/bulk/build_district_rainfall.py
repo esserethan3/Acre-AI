@@ -56,6 +56,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402
 import robotsrule  # noqa: E402
+import refusalrecord  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "district_rainfall.json")
@@ -128,7 +129,7 @@ UA = "acre-ai water/1.0"
 # builder asked no robots.txt and tried every failure, a refusal among them, again. A redirect is followed as urllib
 # follows it, the rule asked of the address this builder names.
 ROBOT_NAMES = (UA, "Python-urllib")
-_RULE: "robotsrule.Robots | None" = None
+_RULE: "refusalrecord.Held | None" = None
 
 # A REFUSAL IS NOT ASKED AGAIN, FROM 2026-11-16. A host that refused its robots.txt (401, 403 or 407), or a document
 # that answered one of them, is the site's word. The store keeps each under meta.refused, by origin or by address, with
@@ -137,7 +138,10 @@ _RULE: "robotsrule.Robots | None" = None
 # where one is held, and is otherwise carried as the last run read it, under its own retrieved date. South Plains
 # UWCD's site refused its robots.txt to the trial of 2026-11-12, before the store kept refusals, and that day's record
 # is entered here (REFUSED_BEFORE, read only where the held store keeps no record of its own). Until 2026-11-16 each run
-# asked every host again, and the next would have asked that one.
+# asked every host again, and the next would have asked that one. From later that day the district crawlers' record of
+# refusals (refusalrecord.py) stands in front of the rule as well: a host or a document any of them was refused is not
+# asked here either, and what this builder is refused goes on that record. --again lifts only this store's refusals: a
+# host or a document that record holds as well stays unasked until it comes off it (refusalrecord.py --forget).
 REFUSALS = (401, 403, 407)
 REFUSED_BEFORE = {"https://spuwcd.org": {"on": "2026-11-12", "answer": "robots.txt HTTP 403"}}
 _REFUSED: dict[str, dict] = {}          # by origin (its robots.txt) or by address (the document): the refusal on record
@@ -226,10 +230,10 @@ def _robots_txt(origin: str) -> tuple[int, str]:
         return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
 
 
-def _rule() -> "robotsrule.Robots":
+def _rule() -> "refusalrecord.Held":
     global _RULE
     if _RULE is None:
-        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+        _RULE = refusalrecord.Held(_robots_txt, ROBOT_NAMES, "build_district_rainfall")
     return _RULE
 
 
@@ -241,6 +245,8 @@ def _get(url: str) -> bytes:
         raise Declined(f"{url}: not asked: {was['answer']} on {was['on']}, not asked again until a person says to")
     rb = _rule()
     if not rb.allows(url):
+        if rb.on_record(url) is not None:                  # the crawlers' record holds the refusal, in its own words,
+            raise Declined(f"{url}: not fetched: {rb.why_not(url)}")   # and the host's rule is not asked for it
         r = rb.rule(url)
         if r["says"] == "refused":
             _REFUSED[robotsrule.origin(url)] = {"on": dt.date.today().isoformat(),
@@ -253,6 +259,7 @@ def _get(url: str) -> bytes:
     except Exception as e:                                # noqa: BLE001
         c = e.__cause__
         code = c.code if isinstance(c, urllib.error.HTTPError) else None
+        rb.answered(url, code)                              # a refusal, by the record's reckoning, goes on it
         if isinstance(e, netrule.Refused) or code in REFUSALS:
             _REFUSED[url] = {"on": dt.date.today().isoformat(), "answer": f"HTTP {code}" if code else "refused"}
             raise Declined(f"{url}: {e}") from e
@@ -636,6 +643,7 @@ def main(argv=None) -> int:
                     help="ask again the hosts and documents the store records as refused (a person's word)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on the crawlers' record as it ends
     store = build(download=not a.no_download, again=a.again)
     write(store, a.out)
     for t in store["tables"]:

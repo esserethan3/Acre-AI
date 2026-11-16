@@ -11452,3 +11452,29 @@ builder guesses no address.
   run of another crawler, and a person's `--forget` letting the run after ask once; and the eight crawlers' sources
   asking through the record. Two older checks of the crawlers' sources, in the suite's blocks on the robots.txt rule
   and on the rainfall and DFC tracking builders, follow them onto the record.
+
+## The rainfall builder and the feed poller on the record of refusals (2026-11-16)
+
+- **Why.** The record of refusals (above) bars a refused host for the eight district crawlers. The rainfall builder
+  (`build_district_rainfall.py`) and the live-feed poller (`landfeeds.py`) read district sites too, and each kept only
+  its own refusals: a host the crawlers were refused could be asked by either, and a host either was refused stayed
+  off the crawlers' record.
+- **What changed.** Both now ask through the record's rule: a host or an address on it is not asked, its robots.txt
+  not even, and the reason given is the record's. What either is refused goes on the record as a person's run ends,
+  the poller's when the poll writes its state (`--write`). Each one's `--again` lifts only its own state's refusals,
+  the rainfall store's `meta.refused` or the poller's `feed_state.json`: a host the record holds as well stays unasked
+  until it comes off the record with `refusalrecord.py --forget`. The record's module now appends its folder to the
+  import path rather than putting it first, as the poller does, so that importing it from the repository root shadows
+  no module. The record's meta names the ten readers that keep it.
+- **What it changes today.** An ordinary run asks nothing it asked before and nothing new: the rainfall builder's own
+  record already bars South Plains UWCD's site, the poller's state already holds its two refused sources (Hays Trinity
+  GCD's site and Cow Creek GCD's www. host), and the poller's feed for Bandera County River Authority and Groundwater
+  District, whose host is on the record, has no parser and is not polled. What changes is `--again`: it no longer
+  reaches those three, since the record holds each of them too. Hill Country UWCD's feed is read from hcuwcd.org,
+  which served the poller; the record holds www.hcuwcd.org, which refused the crawlers. No store moved.
+- **Tests.** Three checks in a new block of the ETL suite, on made-up hosts: the rainfall builder asks nothing of a
+  host or a document on the record, with its own record emptied as `--again` empties it, and a document it is refused
+  goes on both records; the poller asks nothing of a source on the record and files no refusal of its own for it, a
+  home page refused goes on the record and bars its host for the rest of the poll, and its own connection is held to
+  the record; and both sources read through it. The rainfall builder's refusal block runs with the record empty, as it
+  ran before.

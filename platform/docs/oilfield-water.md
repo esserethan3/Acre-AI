@@ -4944,6 +4944,17 @@ record cites by hash is on `main`.
   against 11.5, the presentation suite 45 seconds against 58, the portal suite 102 against 148, the tenancy suite 39
   against 44 and the type check 66 against 106. Of those six steps, only the ETL suite took longer than in run 3518,
   the other five less time. The job ended 9.8 minutes inside its 30-minute limit.
+- *2026-11-16, #193:* Lines match a county on its letters: DeWitt's loss reports and cases, McMullen's name, and
+  #192's CI record: `95c55d48` and `976d6b50`. `checks.sh` passed in full on `976d6b50`, 25 minutes (18:01 to 18:27
+  UTC); its runner-parity stage ran the one scheduled refresh the change reaches, the earthquake refresh through the
+  three lines' modules, and it passed, exit 0 in 175 seconds. Its smoke job, tests run 3521 (id 43929231837), passed
+  every step from 18:28 to 18:34 UTC. #193 merged with a merge commit, `6b0a965b`, at 18:34 UTC, and the session's
+  branch went on from it. The push that merged it ran the full job, run 3522 (id 43930320976), from 18:34 to 18:52
+  UTC: every suite and the type check passed, in 17.9 minutes, against run 3520's 20.2. The checkout took 1.3 minutes
+  against 1.0, the ETL suite, three checks larger, a county matched on its letters in the H-8, water quality and
+  register lines, 9.5 against 11.8, the presentation suite 44 seconds against 45, the portal suite 98 against 102, the
+  tenancy suite 34 against 39 and the type check 70 against 66. Of those six steps, the checkout and the type check
+  took longer than in run 3520, the other four less time. The job ended 12.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

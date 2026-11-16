@@ -4955,6 +4955,18 @@ record cites by hash is on `main`.
   register lines, 9.5 against 11.8, the presentation suite 44 seconds against 45, the portal suite 98 against 102, the
   tenancy suite 34 against 39 and the type check 70 against 66. Of those six steps, the checkout and the type check
   took longer than in run 3520, the other four less time. The job ended 12.1 minutes inside its 30-minute limit.
+- *2026-11-16, #194:* The check-in of 2026-11-16: three water replies logged, Evergreen UWCD's answer in its oilfield
+  block, an acceptance drafted, and #193's CI record: `c7b323b8` and `28f589ce`. `checks.sh` passed in full on
+  `28f589ce`, 25 minutes (19:00 to 19:25 UTC); its runner-parity stage found no change since the branch's last push to
+  a scheduled refresh's builder, builder module, driver or requirements, and ran nothing. Its smoke job, tests run
+  3523 (id 43939488208), passed every step from 19:27 to 19:34 UTC. #194 merged with a merge commit, `a3d8d8ca`, at
+  19:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3524 (id
+  43940968641), from 19:35 to 19:53 UTC: every suite and the type check passed, in 18.2 minutes, against run 3522's
+  17.9. The checkout took 1.0 minutes against 1.3, the ETL suite, three checks larger, the check-in's reply logs,
+  request queue and Evergreen UWCD's clause, 9.8 against 9.5, the presentation suite 45 seconds against 44, the portal
+  suite 101 against 98, the tenancy suite 34 against 34 and the type check 74 against 70. Of those six steps, the
+  checkout took less time than in run 3522 and the tenancy suite the same, the other four longer. The job ended 11.8
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11768,3 +11780,43 @@ builder guesses no address.
   spelt apart, and McMullen's water quality row stays silent (the county holds no RRC case and no oil and gas outfall,
   however spelt). The ETL suite gains three checks, one for each line.
 - **Not changed.** No store or builder: the stores keep their sources' spellings, and the lines match past them.
+
+## A reader for the H-8 loss-report row, and an identifier that names no lease (2026-11-16)
+
+- **Why.** The H-8 row is one of the 13 kinds of golden row that no reader in `platform/qa/` re-read at source, and
+  none of its facts was checked: the eight golden parcels' `checked` lists held nothing for it, though seven of its
+  rows speak. RRC's yearly workbooks and the Production Data Query dump are held as downloaded
+  (`data/water/raw/rrc_h8/`, read 2026-11-09, and `data/water/raw/rrc_pdq/`), so a reader can re-read them without
+  asking RRC again for anything but the wells' positions.
+- **The reader.** `platform/qa/h8_check.py` reads the 18 workbooks as sheet XML, each held to the sha256 the manifest
+  records, apart from `build_h8_spills.py` and `h8spills.py`. Only the cells of the columns the row speaks of are
+  dereferenced, the header checked to name them: never the operator, the lease or field name, the remedy, the remarks
+  or the name of a water body reached, and the location text is searched for coordinates and dropped. It reads the
+  14,679 reports the store holds, in the same order, and every field the store keeps (the date, county, liquid,
+  barrels, facility, cause and water) the same in every one. A report it cannot place by its own coordinates it places
+  at the centre of its lease's wells, the wells read from the dump's well completion table and their positions from
+  RRC's GIS viewer, live (layer 9, then layer 1), not from the wells store the builder reads. All eight golden rows
+  agree with it: the seven that speak, part for part, and Kendall's, silent.
+- **Where it reads apart from the builder,** none of it near a golden parcel: 13 reports' own coordinates. Nine give a
+  number run into another or a run of digits ("102.102.3014", "32.31.826870", "102048.934"), which the builder reads
+  by cutting or splitting it and the reader does not read; three lie 1.01 to 1.04 mi outside the county they name,
+  which the builder keeps because its county test rounds the distance to a tenth of a mile first
+  (`countyplace.miles_outside`, which three other builders share, so it is left as it is); and one gives its
+  coordinates before the word GPS, where the builder looks only after it.
+- **The fault it found, put right.** From 2025 a workbook gives each report one identifier and its kind. The builder
+  read every such number as a lease, an oil lease and then a gas well, whatever its kind. Of the 460 reports of 2025
+  and 2026, 430 give a lease id, four none, and 26 a T-4 pipeline (13), a commingling permit (8), a T-1 transporter
+  (3) or a drilling permit (2). Eight of those, six T-4 pipeline numbers and two commingling permits, had been placed
+  at the centre of whatever lease carries the same number, each such lease's wells within a mile of their centre, so
+  each could be counted near a parcel it has nothing to do with. An identifier is now a lease only where its kind
+  names a lease or a gas well (`lease_keys` in `build_h8_spills.py`, store version `h8-spills-2`), and the store
+  counts the 23 whose identifier is a number that names none. The store is rebuilt from the same workbooks, dump and
+  wells store: the eight move from a lease's centre to their county alone, and every other report is as it was. The
+  ETL suite gains two checks: an identifier's kinds, and the store at the builder's own version.
+- **The golden rows.** The rebuilt store's hash made the eight H-8 rows stale. They render as before, and the reader
+  re-read them at source on a copy of the golden file holding the rows as the rebuilt store renders them, all eight
+  agreeing; they are stamped again for the hash alone. Their facts go into the `checked` lists with the other readers'
+  in the Tuesday batch. The store's freshness entry is written again. The county coverage, which counts the reports by
+  the county each names, does not move, nor does the gap inventory but for the calendar's turn of the PWS restrictions
+  store, which the Tuesday batch takes up.
+- **Not changed.** The line, the reports' counts by county, and every other store.

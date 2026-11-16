@@ -19,7 +19,11 @@ PLACEMENT, in this order:
           between), or degrees and decimal minutes, or degrees, minutes and seconds; inside Texas and within a mile of
           the county the report names (a point farther out disagrees with its own report and is not used)
   lease   the centre of the positioned wells RRC lists on the report's oil lease or gas well, with the farthest of them
-          from that centre as the spread, so a reader knows how loose the point is
+          from that centre as the spread, so a reader knows how loose the point is. From 2025 a workbook gives one
+          identifier and its kind: a lease id is tried as an oil lease, then a gas well, and a T-4 pipeline, T-1
+          transporter, commingling permit or drilling permit number names no lease and places nothing (lease_keys;
+          h8-spills-2, 2026-11-16: eight such reports, six T-4 pipeline numbers and two commingling permits, had been
+          set at the centre of whatever lease carried the same number)
   county  no point: the report counts in its county only
 WATER. "Reached water" is the report's own Water field (creek, river, lake, stock tank, bay, other); a numeric code the
 workbook does not define is counted apart and never read as water reached.
@@ -59,7 +63,7 @@ WELLS = os.path.join(ROOT, "data", "oil", "wells")
 OUT = os.path.join(ROOT, "data", "water", "h8_spills.json.gz")
 PAGE = "https://www.rrc.texas.gov/oil-and-gas/compliance-enforcement/h-8/"
 UA = "ACRE AI (reading the Railroad Commission's open data)"
-VERSION = "h8-spills-1"
+VERSION = "h8-spills-2"
 MIN_REPORTS = 12_000
 DIST = {"01": "01", "1": "01", "02": "02", "2": "02", "03": "03", "3": "03", "04": "04", "4": "04", "05": "05", "5": "05",
         "06": "06", "6": "06", "6E": "07", "7B": "08", "7C": "09", "08": "10", "8": "10", "8A": "11", "09": "13", "9": "13",
@@ -240,6 +244,23 @@ def _http_day(v) -> str | None:
         return None
 
 
+def lease_keys(dist: str, lease: str, gas: str, rid: str, kind: str) -> list[str]:
+    """The leases a report may be placed by, in order: its oil lease, then its gas well id; from 2025 its identifier,
+    where the identifier's kind names a lease (an oil lease, then a gas well) or a gas well. A T-4 pipeline, T-1
+    transporter, commingling permit or drilling permit number is no lease's, and places nothing."""
+    keys = []
+    if lease.isdigit() and int(lease):
+        keys.append(f"O-{dist}-{int(lease):06d}")
+    if gas.isdigit() and int(gas):
+        keys.append(f"G-{dist}-{int(gas):06d}")
+    if rid.isdigit() and int(rid):
+        if "gas" in kind:
+            keys.append(f"G-{dist}-{int(rid):06d}")
+        elif "lease" in kind:
+            keys += [f"O-{dist}-{int(rid):06d}", f"G-{dist}-{int(rid):06d}"]
+    return keys
+
+
 def _lease_points() -> tuple[dict, dict]:
     """({lease key: [(lat, lon), ...]}, counts): the positioned wells on each oil lease and gas well, in memory only."""
     import zipfile
@@ -305,15 +326,11 @@ def build(log=print) -> dict:
             if pt:
                 rec.update(lat=keep(round(pt[0], 6)), lon=keep(round(pt[1], 6)), placed="gps")
             elif dist and leases:
-                keys = []
                 lease, gas = str(g(r, "LeaseNumber") or "").strip(), str(g(r, "Gasident") or "").strip()
                 rid, kind = str(g(r, "Report_Identifier_Number") or "").strip(), str(g(r, "Report_Identifier") or "").lower()
-                if lease.isdigit() and int(lease):
-                    keys.append(f"O-{dist}-{int(lease):06d}")
-                if gas.isdigit() and int(gas):
-                    keys.append(f"G-{dist}-{int(gas):06d}")
-                if rid.isdigit() and int(rid):
-                    keys += ([f"G-{dist}-{int(rid):06d}"] if "gas" in kind else [f"O-{dist}-{int(rid):06d}", f"G-{dist}-{int(rid):06d}"])
+                keys = lease_keys(dist, lease, gas, rid, kind)
+                if rid.isdigit() and int(rid) and "gas" not in kind and "lease" not in kind:
+                    counts["identifier_not_a_lease"] += 1
                 for k in keys:
                     pts = leases.get(k)
                     if pts:

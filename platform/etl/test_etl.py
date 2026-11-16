@@ -33476,6 +33476,19 @@ check(_bh11.gps_point("GPS: 31.938775, -102.182582") == (31.938775, -102.182582)
       and abs(_bh11.gps_point('GPS 31DE. 50\' 28.64"N 101 DEG. 53\'45.45"W')[1] + (101 + 53 / 60 + 45.45 / 3600)) < 1e-9,
       "  an H-8 report's coordinates read in decimal pairs, with N/W or LAT between, in degrees and minutes or with seconds; "
       "a latitude alone places nothing")
+check(_bh11.lease_keys("10", "12345", "0", "", "") == ["O-10-012345"]
+      and _bh11.lease_keys("10", "0", "251", "", "") == ["G-10-000251"]
+      and _bh11.lease_keys("10", "", "", "40210", "lease id") == ["O-10-040210", "G-10-040210"]
+      and all(_bh11.lease_keys("10", "", "", "40210", k) == [] for k in ("t-4 pipeline id", "t-1 transporter id",
+                                                                       "commingle permit no.", "drilling permit no.")),
+      "  an H-8 report is placed by a lease only where its identifier names one: its oil lease, then its gas well, and "
+      "from 2025 a lease id; a T-4 pipeline, T-1 transporter, commingling permit or drilling permit number places "
+      "nothing")
+_h8v11 = json.load(__import__("gzip").open(os.path.join(_REPO, "data", "water", "h8_spills.json.gz"), "rt",
+                                           encoding="utf-8"))["meta"]
+check(_h8v11["version"] == _bh11.VERSION and _h8v11["counts"].get("identifier_not_a_lease", 0) > 0,
+      f"  the H-8 store is the builder's own version, {_h8v11['version']}, which counts the reports whose identifier "
+      f"names no lease ({_h8v11['counts'].get('identifier_not_a_lease', 0)})")
 check(_bh11._date("01/02/2025") == "2025-01-02" and _bh11._date(_dt11.datetime(2014, 7, 23)) == "2014-07-23"
       and _bh11._date("2024-10-29 00:00:00") == "2024-10-29" and _bh11._date("13/40/2025") is None
       and _bh11._year(2025.0) == 2025 and _bh11._year("2014") == 2014 and _bh11._year(None) is None,

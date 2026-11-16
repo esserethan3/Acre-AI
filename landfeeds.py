@@ -62,7 +62,12 @@ _CA = "/root/.ccr/ca-bundle.crt"
 # word. It is recorded as one (`refused`), never retried or worked around, and
 # later polls do not ask that source again until a person says to (--again).
 # Until 2026-11-15 this module asked no robots.txt, and every poll asked again
-# the sites that had refused the one before it.
+# the sites that had refused the one before it. From 2026-11-16 the district
+# crawlers' record of refusals (platform/bulk/refusalrecord.py) stands in front
+# of the rule too: a host or an address any of them was refused is not asked,
+# and a poll that writes its state (--write) puts on that record what it was
+# refused. --again lifts only this state's refusals: a host that record holds
+# as well stays unasked until it comes off it (refusalrecord.py --forget).
 UA = "Mozilla/5.0 (landfeeds)"
 # What a robots.txt group may call this poller: its own name, and its library's.
 ROBOT_NAMES = (UA, "Python-urllib")
@@ -80,6 +85,13 @@ def _robotsrule():
         sys.path.append(bulk)
     import robotsrule
     return robotsrule
+
+
+def _refusalrecord():
+    """The district crawlers' record of refusals, platform/bulk/refusalrecord.py, asked for as the rule is."""
+    _robotsrule()
+    import refusalrecord
+    return refusalrecord
 
 
 class _HeldRedirects(HTTPRedirectHandler):
@@ -133,7 +145,7 @@ class Net:
         self.sleep = time.sleep          # a check hands in its own, to wait for nothing
         self.held = _HeldRedirects()
         self.opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx), self.held)
-        self.robots = _robotsrule().Robots(self._robots_txt, ROBOT_NAMES)
+        self.robots = _refusalrecord().Held(self._robots_txt, ROBOT_NAMES, "landfeeds")
         self.held.robots = self.robots
 
     def _robots_txt(self, origin: str) -> tuple[int, str]:
@@ -166,7 +178,11 @@ def fetch_text(url: str, net: Net | None = None) -> tuple[str | None, str, str |
     is the site's refusal as it answered, None where it did not refuse."""
     net = net or Net()
     rb = net.robots
+    on_record = getattr(rb, "on_record", None)                 # the crawlers' record, where the rule is held to it
+    answered = getattr(rb, "answered", None)
     if not rb.allows(url):
+        if on_record is not None and on_record(url) is not None:   # the record keeps that refusal, in its own words,
+            return None, f"not fetched: {rb.why_not(url)}", None    # and the host's rule is not asked for it
         said = rb.rule(url)
         refused = f"robots.txt HTTP {said['status']}" if said["says"] == "refused" else None
         return None, f"not fetched: {rb.why_not(url)}", refused
@@ -179,6 +195,8 @@ def fetch_text(url: str, net: Net | None = None) -> tuple[str | None, str, str |
         said = rb.rule(barred)
         refused = f"robots.txt HTTP {said['status']}" if said["says"] == "refused" else None
         return None, f"not fetched: it redirects to {barred}, where {rb.why_not(barred)}", refused
+    if answered is not None:
+        answered(url, code)                                    # a refusal goes on the crawlers' record too
     if code in REFUSALS:
         return None, f"refused (HTTP {code})", f"HTTP {code}"
     body = _decoded(raw)
@@ -1074,6 +1092,8 @@ def main() -> None:
         elif a == "--only" and i + 1 < len(args):
             only = {p for p in args[i + 1].split(",") if p}
     again = "--again" in args
+    if "--write" in args:
+        _refusalrecord().keep()        # a poll that writes its state puts on the crawlers' record what it was refused
     spec = yaml.safe_load(open("county_rules.yaml"))
     declared = {lf["parser_id"] for _, _, lf in feeds_in_spec(spec)}
     if only is not None and not only <= declared:

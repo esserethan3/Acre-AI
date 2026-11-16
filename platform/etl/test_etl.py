@@ -38938,6 +38938,7 @@ def _netget421(url, what, **_kw):
 
 
 _was421 = (_nr284.get, _rf284._RULE, _rf284.time.sleep, _rf284.RAW, dict(_rf284._REFUSED))
+_wasrr421 = (_rf284.refusalrecord.PATH, _rf284.refusalrecord._RECORD)
 with open(_rf284.OUT, encoding="utf-8") as _fh421:
     _held421 = json.load(_fh421)
 _runs421: dict = {}
@@ -38946,6 +38947,8 @@ try:
     _rf284.time.sleep = lambda _s: None
     _td421 = tempfile.mkdtemp()
     _rf284.RAW = _td421
+    _rf284.refusalrecord.PATH = os.path.join(_td421, "no_refusals.json")  # the crawlers' record holds none here
+    _rf284.refusalrecord._RECORD = None
     for _n421 in ("first", "next", "again"):
         _rf284._RULE = None
         _net421.clear()
@@ -38975,6 +38978,7 @@ try:
     _ha421 = list(_net421)
 finally:
     _nr284.get, _rf284._RULE, _rf284.time.sleep, _rf284.RAW = _was421[:4]
+    _rf284.refusalrecord.PATH, _rf284.refusalrecord._RECORD = _wasrr421
     _rf284._REFUSED.clear()
     _rf284._REFUSED.update(_was421[4])
 _today421 = _dt421.date.today().isoformat()
@@ -39293,7 +39297,7 @@ try:
 
     # the eight crawlers' sources: each asks through the record, and each main() keeps what it was refused
     _src425 = {}
-    for _m425 in _rr425.CRAWLERS:
+    for _m425 in [m for m in _rr425.CRAWLERS if m not in ("build_district_rainfall", "landfeeds")]:
         with open(os.path.join(_REPO, "platform", "bulk", _m425 + ".py"), encoding="utf-8") as _fh425:
             _src425[_m425] = _fh425.read()
     with open(os.path.join(_REPO, "platform", "bulk", "refusalrecord.py"), encoding="utf-8") as _fh425:
@@ -39320,6 +39324,116 @@ finally:
      _dt425._RULE, _ffd425.time.sleep) = _was425
     if _td425:
         _sh425.rmtree(_td425, ignore_errors=True)
+release_stores()
+# ---------------------------------------------------------------- two more readers on the record (2026-11-16)
+print("\nthe record of refusals: the rainfall builder and the feed poller ask nothing on it, and add to it")
+import landfeeds as _lf426                                                    # noqa: E402
+_rr426 = _rr425
+_was426 = (_rr426.PATH, _rr426._RECORD, _rr426._today, _nr284.get, _rf284._RULE, _rf284.time.sleep,
+           dict(_rf284._REFUSED))
+_td426 = ""
+_asked426: list = []
+
+
+def _netget426(url, what, **_kw):
+    _asked426.append(url)
+    if url.endswith("/robots.txt"):
+        return b"User-agent: *\nDisallow:\n"
+    raise _nr284.Refused(f"{what}: 403 made up (not retried)") from _http284(url, 403)
+
+
+class _Net426(_lf426.Net):
+    """The poller's connection with a made-up network: robots.txt from a table, each page from a table."""
+
+    def __init__(self, robots: dict, pages: dict):
+        self.answers, self.pages, self.asked, self.waits = robots, pages, [], []
+        self.robots = _lf426._refusalrecord().Held(self._robots_txt, _lf426.ROBOT_NAMES, "landfeeds")
+        self.sleep = self.waits.append
+
+    def _robots_txt(self, origin: str) -> tuple[int, str]:
+        self.asked.append(origin + "/robots.txt")
+        return self.answers.get(origin, (404, ""))
+
+    def get(self, url: str):
+        self.asked.append(url)
+        code, body = self.pages.get(url, (404, b""))
+        return code, body, None
+
+
+try:
+    _td426 = _tf425.mkdtemp()
+    _rr426.PATH = os.path.join(_td426, "site_refusals.json")
+    _rr426._RECORD = None
+    _rr426._today = lambda: "2026-11-16"
+    _rf284.time.sleep = lambda _s: None
+    with open(_rr426.PATH, "w", encoding="utf-8") as _fh426:
+        json.dump({"refused": _SEED425}, _fh426)
+    # the rainfall builder: its own record emptied, as --again empties it, and the crawlers' record in front
+    _nr284.get = _netget426
+    _rf284._RULE = None
+    _rf284._REFUSED.clear()
+    _rd426 = {}
+    for _u426 in ("https://seed.example/rain/table.pdf", "https://doc.example/private/fees.pdf",
+                  "https://fresh2.example/rain/table.pdf"):
+        try:
+            _rf284._get(_u426)
+            _rd426[_u426] = "fetched"
+        except RuntimeError as _e426:
+            _rd426[_u426] = (type(_e426).__name__, str(_e426))
+    _ra426 = list(_asked426)
+    _rn426 = dict(_rr426.record().new)
+    _sd426, _dd426, _fd426 = (_rd426[u] for u in ("https://seed.example/rain/table.pdf",
+                                                    "https://doc.example/private/fees.pdf",
+                                                    "https://fresh2.example/rain/table.pdf"))
+    _fn426 = _rn426.get("fresh2.example/rain/table.pdf", {})
+    check(_sd426[0] == "Declined"
+          and "not fetched: not asked: seed.example answered HTTP 406 at its home page" in _sd426[1]
+          and _dd426[0] == "Declined" and _fd426[0] == "Declined"
+          and _ra426 == ["https://fresh2.example/robots.txt", "https://fresh2.example/rain/table.pdf"]
+          and _fn426.get("to") == "the rainfall builder (build_district_rainfall.py)"
+          and _fn426.get("at") == "this address"
+          and "https://fresh2.example/rain/table.pdf" in _rf284._REFUSED
+          and not any(k.startswith("https://seed.example") for k in _rf284._REFUSED),
+          "the rainfall builder asks nothing of a host or a document on the crawlers' record, its own record emptied "
+          "as --again empties it, and says why in the record's words; a document it is refused goes on both records")
+    # the live-feed poller, through a connection held to the record
+    _rr426._RECORD = None
+    _t426 = _Net426({}, {"https://feed2.example/": (406, b"")})
+    _p1 = _lf426.fetch_text("https://seed.example/drought/", _t426)
+    _p2 = _lf426.fetch_text("https://feed2.example/", _t426)
+    _p3 = _lf426.fetch_text("https://feed2.example/stage/", _t426)
+    _pn426 = dict(_rr426.record().new)
+    _real426 = _lf426.Net()
+    check(_p1[0] is None and _p1[1].startswith("not fetched: not asked: seed.example answered HTTP 406")
+          and _p1[2] is None and "https://seed.example/robots.txt" not in _t426.asked
+          and _p2[2] == "HTTP 406" and _pn426.get("feed2.example", {}).get("at") == "its home page"
+          and _pn426["feed2.example"]["to"] == "the live-feed poller (landfeeds.py)"
+          and _p3[0] is None and "not asked: feed2.example answered HTTP 406" in _p3[1]
+          and _t426.asked == ["https://feed2.example/robots.txt", "https://feed2.example/"]
+          and isinstance(_real426.robots, _rr426.Held),
+          "  the live-feed poller the same: a source on the record is not asked and is no refusal of its own state's, "
+          "a home page refused goes on the record and bars its host for the rest of the poll, and the poller's own "
+          "connection is held to the record")
+    with open(os.path.join(_REPO, "platform", "bulk", "build_district_rainfall.py"), encoding="utf-8") as _fh426:
+        _rsrc426 = _fh426.read()
+    with open(os.path.join(_REPO, "landfeeds.py"), encoding="utf-8") as _fh426:
+        _lsrc426 = _fh426.read()
+    with open(os.path.join(_REPO, "platform", "bulk", "refusalrecord.py"), encoding="utf-8") as _fh426:
+        _msrc426 = _fh426.read()
+    check('refusalrecord.Held(_robots_txt, ROBOT_NAMES, "build_district_rainfall")' in _rsrc426
+          and "refusalrecord.keep()" in _rsrc426 and "robotsrule.Robots(" not in _rsrc426
+          and '_refusalrecord().Held(self._robots_txt, ROBOT_NAMES, "landfeeds")' in _lsrc426
+          and 'if "--write" in args:\n        _refusalrecord().keep()' in _lsrc426
+          and "sys.path.insert(0" not in _msrc426 and "sys.path.append(" in _msrc426
+          and set(_rr426.CRAWLERS) >= {"build_district_rainfall", "landfeeds"} and len(_rr426.CRAWLERS) == 10,
+          "  both read the record through its rule, both put on it what a person's run was refused (the poller when "
+          "it writes its state), and the record's module appends its folder to the import path, shadowing nothing")
+finally:
+    (_rr426.PATH, _rr426._RECORD, _rr426._today, _nr284.get, _rf284._RULE, _rf284.time.sleep) = _was426[:6]
+    _rf284._REFUSED.clear()
+    _rf284._REFUSED.update(_was426[6])
+    if _td426:
+        _sh425.rmtree(_td426, ignore_errors=True)
 release_stores()
 # ---------------------------------------------------------------- the repository as Markdown files, made again from any commit (2026-11-12)
 print("\nthe Markdown set: one commit's files as Markdown, rebuilt from the set byte for byte, and a folder that is not a set left alone")

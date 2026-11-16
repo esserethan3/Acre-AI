@@ -10,7 +10,10 @@ WHY. Each of the crawlers a person runs for district sites (CRAWLERS below) aske
 robots.txt first (robotsrule.py, from 2026-11-12), and nothing kept what a site had answered before. Their stores
 filed nine sites as refusing them in September 2026, and the next run of any of them would have asked each of the
 nine again; the live-feed poller (landfeeds.py, 2026-11-15) and the rainfall builder (build_district_rainfall.py,
-2026-11-16) keep their own refusals, and the crawlers kept none.
+2026-11-16) kept their own refusals, and the crawlers kept none. The poller and the rainfall builder read the record
+too, from later the same day, in front of their own: a host one of the ten readers was refused is asked by none of
+them, and each puts on it what it is refused. Each one's --again lifts only its own state's refusals: a host this
+record holds as well stays unasked until it comes off it with --forget.
 
 WHAT A REFUSAL IS. A robots.txt answered 401, 403 or 407 (robotsrule's refused), and any address answered 401, 403,
 406 or 407, or 202, the answer a bot challenge gives in place of a page (landfeeds.py's REFUSALS and CHALLENGE). It is
@@ -51,7 +54,8 @@ import os
 import sys
 import urllib.parse as _urlp
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:   # appended, so no module of the same name is shadowed
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))  # (the poller imports this from the repository root)
 import robotsrule  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -70,6 +74,8 @@ CRAWLERS = {
     "fetch_district_fee_docs": "the fee-document locator (fetch_district_fee_docs.py)",
     "read_district_fee_docs": "the fee-document reader (read_district_fee_docs.py)",
     "build_dfc_district_tracking": "the DFC tracking builder (build_dfc_district_tracking.py)",
+    "build_district_rainfall": "the rainfall builder (build_district_rainfall.py)",
+    "landfeeds": "the live-feed poller (landfeeds.py)",
 }
 
 META = {

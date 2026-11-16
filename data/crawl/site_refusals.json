@@ -5,12 +5,14 @@
   "what_is_barred": "a host, where it refused its robots.txt or its home page (the path /); otherwise the address alone (a key with a path)",
   "crawlers": [
    "build_dfc_district_tracking",
+   "build_district_rainfall",
    "build_district_rule_docs",
    "fetch_district_fee_docs",
    "fetch_district_mgmt_plans",
    "fetch_district_permit_registers",
    "fetch_district_rules",
    "fetch_production_reports",
+   "landfeeds",
    "read_district_fee_docs"
   ],
   "updated": "2026-11-16",

@@ -4890,6 +4890,17 @@ record cites by hash is on `main`.
   10.1 against 11.2, the presentation suite 41 seconds against 50, the portal suite 92 against 120, the tenancy suite
   34 against 39 and the type check 61 against 90. Each of those six steps took less time than in run 3514. The job
   ended 12.0 minutes inside its 30-minute limit.
+- *2026-11-16, #191:* Golden readers for the salinity trend, storage and brine, and enhanced recovery rows, and #190's
+  CI record: `c732b922` and `7324bb11`. `checks.sh` passed in full on `7324bb11`, 23 minutes (14:33 to 14:57 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements, and ran nothing. Its smoke job, tests run 3517 (id 43891606070), passed every step from
+  14:59 to 15:05 UTC. #191 merged with a merge commit, `7d2ec73e`, at 15:06 UTC, and the session's branch went on from
+  it. The push that merged it ran the full job, run 3518 (id 43892791633), from 15:06 to 15:28 UTC: every suite and
+  the type check passed, in 22.4 minutes, against run 3516's 18.0. The checkout took 1.2 minutes against 1.2, the ETL
+  suite, its checks the same 9,013, 11.5 against 10.1, the presentation suite 58 seconds against 41, the portal suite
+  148 against 92, the tenancy suite 44 against 34 and the type check 106 against 61. Of those six steps, the checkout
+  took as long as in run 3516 to the tenth of a minute, and the other five longer. The job ended 7.6 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

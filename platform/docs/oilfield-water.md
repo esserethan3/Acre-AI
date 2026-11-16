@@ -2668,6 +2668,38 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     is described with it at the end. The records answer the request, so nothing is asked back.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 15 are answered and
     none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
+- *The check-in of 2026-11-16:* three offices wrote after the check-in of 11-15, which had found none after the
+  check-in of 11-14, and nothing bounced. Nothing was sent; one acceptance is drafted for Ethan.
+  - *How the mail was read:* the 80 ids of the list, each by its Gmail id, as metadata, three of them holding a message
+    newer than the check-in of 11-15 recorded, which were then read in full. Two of the ids, which return no thread,
+    are messages inside two of the threads read (Menard County UWD's and Comal Trinity GCD's replies of 11-11). Then
+    21 searches by sender and by domain from 11-15, four senders at a time, which found no thread outside those, and
+    the delivery notices since 11-15 (none).
+  - *Evergreen UWCD* (`oil_set` n=6, `records`): at 15:16 UTC on 11-16, in the request's own thread, the District's
+    office named the responsive records, "the District Rules and the District permitting application, both of which
+    are available on the District's website", and sent none. It added that "water wells used for hydraulic
+    fracturing—and all methods of oil and gas production—are permitted as non-exempt wells under Section 7 of
+    District Rules", which its oilfield block now quotes, dated, under `responses:`. Its rules stay SILENT on frac
+    water. Both documents were read where the reply points, robots.txt first, on 11-16: the rules are byte for byte
+    the copy read by hand on 10-29 (sha256 `cacf5d27…`), and the New Permit Application on its permitted-wells
+    page (six pages, sha256 `8ee40e02…`) asks nothing of oil and gas use, though its Part 11 asks a well owner who
+    sells water, for any use, for a water conservation plan. No charge is stated, and nothing is asked back.
+  - *Irion County WCD* (`oil_set` n=7, `estimate`): at 14:47 UTC on 11-16, in the request's own thread, the District's
+    office answered Ethan's reply of 11-04, which asked for the industrial-use production permits it had named. They
+    are paper records, 87 pages, and it gave two estimates: paper copies at $0.10 a page ($8.70), with 3 hours of labor
+    at $15 an hour ($45.00), a $0.38 envelope and the postage, or a scanned PDF for the 3 hours of labor alone, $45.00.
+    The request asked for the records by e-mail, so an acceptance of the scanned PDF is drafted in that thread: it
+    accepts the $45.00, agrees to pay it and asks for the PDF with the invoice or payment instructions. It is due by
+    the tenth business day after the estimate of 11-16, or the request is withdrawn: 2026-12-02 with Thanksgiving and
+    the day after not counted, 11-30 if they were, so the draft is best sent by 11-25. The permits name their holders,
+    and when they come they are read under the register route's rules, no holder's name or permit kept.
+  - *McMullen GCD* (`registers` n=63, `no_records`, its second answer): at 15:17 UTC on 11-16, in the letter's own
+    thread, the District's office wrote: "The McMullen GCD does not have any permitted wells. All of the wells are for
+    O&G or domestic use which is exempt." Its oilfield block reads the District's 2012 rules as asking a permit of a
+    frac-supply well (Rules 5(a) and 15(b)(2)), and the office's words are not put in it: an answer to a register
+    letter is recorded here and in its log, as the first was on 11-04.
+  - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
+    none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:

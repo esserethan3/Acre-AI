@@ -751,6 +751,17 @@ districts:
         value: a temporary permit of up to four months while a contested case is completed
         rule: Rule 13.4(e)
         quote: may also recommend issuance of a temporary permit for a period not to exceed 4 months
+      # Check-in of 2026-11-16: the office's answer (no officer's name kept). It sends no document and names two on the
+      # District's site, both read there on 2026-11-16: its rules, byte for byte the copy read by hand on 2026-10-29
+      # (source_sha256 above), and its New Permit Application (six pages, sha256
+      # 8ee40e022fcf59dd540d056c3236c0ac46d5e3758ce1a7a72be985d82d463eac), which asks nothing of oil and gas use.
+      # Nothing here changes a rule value.
+      responses:
+        - received: '2026-11-16'
+          kind: records
+          request: oil_set n=6, records_requests/water/oil_set_reply_log.csv
+          record: Gmail message 1a1e4eed0edc7f7a, the reply's own text, which names two documents on the District's site and sends none
+          says: "Under the PIA, the responsive documents are the District Rules and the District permitting application, both of which are available on the District's website ... water wells used for hydraulic fracturing—and all methods of oil and gas production—are permitted as non-exempt wells under Section 7 of District Rules and are required to comply with all of the District's applicable regulatory requirements."
   "Prairielands GCD":
     production_limit_afy_per_acre: 0.153
     basis: "Operating Permits: the maximum annual amount that can be authorized is 50,000 gallons per surface acre of land around the well (0.153 acre-feet per acre), which the Board can reduce to meet aquifer management goals; Historic Use Permits are separate"

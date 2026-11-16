@@ -4844,6 +4844,18 @@ record cites by hash is on `main`.
   13.8, the presentation suite 57 seconds against 55, the portal suite 144 against 124, the tenancy suite 43 against
   39 and the type check 106 against 89. Each of those six steps ran longer than in run 3505. The job ended 4.7 minutes
   inside its 30-minute limit.
+- *2026-11-16, #187:* The gap inventory's search and the ETL suite's end, in less time, and #186's CI record:
+  `37ba1898` and `31b87321`. `checks.sh` passed in full on `31b87321`, 20 minutes (06:51 to 07:11 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements (the gap inventory's builder is run by a person, never by a refresh), and ran nothing. Its
+  smoke job, tests run 3508 (id 43822136765), passed every step from 07:12 to 07:17 UTC. #187 merged with a merge
+  commit, `d36a53ee`, at 07:17 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3509 (id 43822822407), from 07:17 to 07:37 UTC: every suite and the type check passed, in 19.3 minutes,
+  against run 3507's 25.3. The checkout took 1.0 minutes against 1.3, the ETL suite, one check larger, its gap
+  inventories searched faster and its teardown skipped, 11.8 against 14.2, the presentation suite 42 seconds against
+  57, the portal suite 94 against 144, the tenancy suite 34 against 43 and the type check 56 against 106. Each of
+  those six steps took less time than in run 3507, not the ETL suite alone. The job ended 10.7 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -43753,6 +43753,52 @@ check(len(_dof380.responses(_dof380.blocks()["Brewster County Groundwater Conser
       "quotes it, dated, after the rules, which stay SILENT on frac water")
 del _s380, _s6380, _t380, _bw380, _md380, _bl380, _ml380, _at380, _qq380, _qb380, _qm380, _bc380
 release_stores()
+# ---------------------------------------------------------------- the check-in's three replies, logged (2026-11-16)
+print("\nthe water replies of 2026-11-16: Evergreen UWCD's answer, Irion County WCD's estimate and McMullen "
+      "GCD's second answer, in their logs, the queue and Evergreen's clause")
+_rq442 = os.path.join(_REPO, "records_requests", "water")
+with open(os.path.join(_rq442, "oil_set_reply_log.csv"), encoding="utf-8", newline="") as _fh442:
+    _os442 = {r["n"]: r for r in csv.DictReader(_fh442)}
+with open(os.path.join(_rq442, "registers_reply_log.csv"), encoding="utf-8", newline="") as _fh442:
+    _mc442 = next(r for r in csv.DictReader(_fh442) if r["n"] == "63")
+_ev442, _ir442 = _os442["6"], _os442["7"]
+check(_ev442["reply_received"] == "2026-11-16" and _ev442["reply_kind"] == "records" and not _ev442["fee_quoted"]
+      and _ir442["reply_received"] == "2026-11-03" and _ir442["reply_kind"] == "acknowledged; clarification; estimate"
+      and _ir442["fee_quoted"] == "45.00"
+      and _mc442["reply_received"] == "2026-11-04" and _mc442["reply_kind"] == "no_records; no_records"
+      and all("reply 2026-11-16 (" in r["notes"] and "@" not in r["notes"].split("reply 2026-11-16 (")[-1]
+              for r in (_ev442, _ir442, _mc442)),
+      "  Evergreen UWCD's answer is logged as records, Irion County WCD's $45.00 estimate after its clarification "
+      "and McMullen GCD's second answer after its first, each first answer's date kept; no note added today holds "
+      "an address")
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh442:
+    _qd442 = json.load(_fh442)
+_qo442 = {r["district"]: r for r in _qd442["oilfield_questions"]}
+_qr442 = {r["district"]: r for r in _qd442["requests"]}
+_qe442 = _qo442["Evergreen Underground Water Conservation District"]
+_qi442 = _qo442["Irion County Water Conservation District"]
+_qm442 = _qr442["McMullen Groundwater Conservation District"]
+check(_qe442["reply_received"] == "2026-11-16" and _qe442["response"] == "records"
+      and _qi442["reply_received"] == "2026-11-03" and _qi442["response"] == "acknowledged; clarification; estimate"
+      and str(_qi442["fee_quoted"]) in ("45.00", "45.0")
+      and _qm442["reply_received"] == "2026-11-04" and _qm442["response"] == "no_records; no_records",
+      "  and the request queue carries the three replies from the logs")
+import districtoilfield as _dof442                                         # noqa: E402
+_eb442 = _dof442.blocks()["Evergreen UWCD"]
+_ec442 = _dof442.clause("Evergreen UWCD")
+check(len(_dof442.responses(_eb442)) == 1 and _eb442["frac_supply_requires_permit"]["value"] == "SILENT"
+      and not _eb442["responses"][0].get("documents")
+      and ("asked for its records on such wells, the District's office answered on 2026-11-16: “Under the PIA, the "
+           "responsive documents are the District Rules and the District permitting application") in _ec442
+      and ("water wells used for hydraulic fracturing—and all methods of oil and gas production—are permitted as "
+           "non-exempt wells under Section 7 of District Rules") in _ec442
+      and _ec442.index("silent on") < _ec442.index("answered on 2026-11-16")
+      and _ec442.endswith("the board decides each application"),
+      "Evergreen UWCD's office named its rules and its permit application, both on its site, and wrote that a "
+      "frac-supply well is permitted as non-exempt: the clause quotes it, dated, after the rules, which stay SILENT on "
+      "frac water")
+del _rq442, _os442, _mc442, _ev442, _ir442, _qd442, _qo442, _qr442, _qe442, _qi442, _qm442, _eb442, _ec442
+release_stores()
 # ---------------------------------------------------------------- the groundwater line reads the districts' own permit registers (2026-11-15)
 print("\nthe groundwater line: what the District has already permitted, from its own register where one is held")
 import re as _re383                                                          # noqa: E402

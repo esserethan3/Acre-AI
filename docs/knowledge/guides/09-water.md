@@ -7,8 +7,9 @@ publishes it, joins it to parcels, and keeps a strict line between **what is mea
 and acquisition queue, 2026-09-18), `water-county-coverage.md` (per county), `water-gaps.md` (what each coverage
 number means, 2026-09-22), `water-evidence.md`, `water-freshness.md`, `groundwater-districts.md`,
 `groundwater-permits.md`, `aquifer-geology.md`, `ccn-provider.md`, `pws-source-wells.md`, `wastewater-capacity.md`,
-`wam-simulation.md`, `well-depth.md`, `precipitation-normals.md`, `reclaimed-water-request.md` (all copied into
-`extended/` as `ref-*.md`) and the builders and readers in `extended/code-bulk-builders.md` and `code-etl.md`.
+`wam-simulation.md`, `well-depth.md`, `precipitation-normals.md`, `reclaimed-water-request.md`, `oilfield-water.md`
+(all copied into `extended/` as `ref-*.md`), `records_requests/water/REPLIES.md` and the builders and readers in
+`extended/code-bulk-builders.md` and `code-etl.md`.
 
 ## How water data is organised
 
@@ -30,6 +31,12 @@ number means, 2026-09-22), `water-evidence.md`, `water-freshness.md`, `groundwat
 - **A dataset copied between agencies is counted once**, under the copy read.
 - **Freshness** (`water_freshness.py` → `platform/docs/water-freshness.md`): three dates kept apart — *published* (the
   source's own vintage), *retrieved*, *refreshed* — and `--check` exits 1 if anything is stale.
+- **Scheduled refreshes** (`.github/workflows/oilfield-refresh.yml`, on main since 2026-10-30): each source's builders
+  run on its own schedule through `platform/refresh.sh` (earthquakes daily, TCEQ's pending discharge applications
+  weekly, TexNet injection, RRC's open-data sets and TWDB pumpage monthly, BRACS quarterly, among others), then two
+  checks: the source's own stores and the golden parcels. A change opens one pull request per source, naming the
+  golden rows to re-read by hand. Nothing merges by itself: the open refresh pull requests reach main together in the
+  Tuesday batch.
 
 ## Groundwater
 
@@ -75,6 +82,33 @@ number means, 2026-09-22), `water-evidence.md`, `water-freshness.md`, `groundwat
 - Planning: the 2022 State Water Plan (demand, supply, need by water-use type), the 2022 and 2027 plan data workbooks,
   TWDB historical water use (by category and by source) and per-entity pumpage.
 
+## Oilfield water (2026-10-29 on)
+
+The water an oil and gas operation draws, uses and disposes of, read from the Railroad Commission, TWDB, TCEQ, USGS,
+FracFocus, TexNet and the groundwater districts themselves. What was built, round by round, is recorded in
+`platform/docs/oilfield-water.md` (`ref-oilfield-water.md`). The water stack's rules hold here too: measured,
+estimated and confirm-only stay apart, permitted is not pumped, no holder's or operator's name is carried (the
+Railroad Commission's lease and operator numbers may be), and nothing of it feeds the Readiness Water score.
+
+- **Site rows** (`sitelines.LINES`): oilfield supply wells (drillers' reports filed for rig and frac supply), oilfield
+  demand (TWDB's mining pumpage), frac jobs (FracFocus), oilfield water quality (the Commission's contamination
+  cases), the brackish band (BRACS), disposal wells (the Commission's UIC records and their H-10 volumes), daily
+  injection (TexNet), earthquakes (USGS ComCat), the seismic response area and the disposal-site screen (the
+  Commission's 2025 Permian guidelines), oil and gas wellbores and the depths their records give for usable water (the
+  Commission's Full Wellbore file: protection letters, W-3 plugging records, H-15s), orphan wells, the usable-water
+  bound (surface casing), produced-water chemistry (USGS) and produced-water discharge applications (TCEQ).
+- **The districts' own rules on oilfield water**: `data/water/district_rules.yaml` holds 96 districts, 91 of them with
+  an `oilfield:` block read by hand from the adopted rules (whether rig supply is exempt, whether frac supply or
+  production water needs a permit, oilfield well registration, export permits, metering or reporting, term or
+  temporary permits), each with its source, sha256 and the date it was read; 12 carry the district's own answers under
+  `responses:` (counted 2026-11-16).
+- **The oilfield lens** (`platform/etl/oilfieldlens.py`) puts a parcel's rows in three parts, supply, demand and
+  disposal, and the oilfield presentation (`ACRE_PRESENTATION=oilfield`) opens on it.
+- **Golden parcels** (`platform/etl/golden/oilfield_parcels.json`): eight parcel records whose 34 oilfield rows each
+  (272 in all) were read by hand against their sources. While a row's stores are unchanged the row must be the text
+  checked; once a store is refreshed the row is reported for a person to re-read. CI's smoke job and the ETL suite
+  both run the check.
+
 ## How water reaches a customer
 
 - **Site Intelligence page and memo**: one sentence per finding from `platform/etl/sitelines.py`, each with its source
@@ -86,16 +120,41 @@ number means, 2026-09-22), `water-evidence.md`, `water-freshness.md`, `groundwat
   district permit, State Water Plan) — **Acre never promises water**.
 - **The engine's water sub-score** (`04-engine-and-scoring.md`): CCN, district, drought stage, well evidence.
 
-## What is still a request (nothing has been sent)
+## Records requests: what went and what came back
 
-`water-coverage.md` §2 lists the manual downloads and requests for a person: TWDB's pre-2000 county water use (an
-asynchronous report viewer), the TCEQ Drinking Water Viewer per-system Excel export (reCAPTCHA app), SARA (login),
-utility capacity and will-serve (the verification workflow prepares the questions), the sanitary-survey narratives.
-Prepared letters under `records_requests/water/`: TCEQ SDWIS facility capacity, the TCEQ water utility database, the
-PUCT CCN↔PWS identifiers, and **65 quote-first Public Information Act letters to groundwater districts** (`records_requests/water/districts/`)
-for the permit registers and reported production no published record carries (`prepare_district_requests.py` —
-"NEVER sent"; `district_fee_requests.py` lists what
-still has to be asked about fees). None goes out without Ethan's go-ahead.
+**Sent at Ethan's instruction, from his Gmail** (`records_requests/water/DISPATCH_MANIFEST.md`; the texts as sent are
+in `records_requests/water/sent/`):
+- **2026-10-31, 34 e-mails**: 33 to groundwater districts, carrying the frac-water question to 32 of them, 21
+  permit-register letters and Duval County GCD's question on its rules as adopted, and TCEQ's request for its
+  reclaimed-water (Chapter 210) authorisations. The replies were due 2026-11-17.
+- **2026-11-04, 37 e-mails**: 36 more permit-register letters (due 2026-11-19), and a question to TCEQ on what the
+  status codes in its public water system map service mean; `build_pws_sources.py` waits on the answer.
+
+**What came back by 2026-11-16** (four logs, `oil_set_reply_log.csv`, `frac24_reply_log.csv`,
+`registers_reply_log.csv` and `tceq_reclaimed_request_log.csv`; each attachment's name, size and sha256 in
+`reply_attachments.csv`; the records themselves stay in Gmail): answers from 16 of the 34 of 2026-10-31 and 14 of the
+36 letters of 2026-11-04, and four more acknowledgements. The answers are records, partial records, no-records
+answers, questions and estimates. Four charges are quoted, each Ethan's to pay: TCEQ's estimate of $72.00, Colorado
+County GCD's $50.00, Jeff Davis County UWCD's $36.00 and Hemphill County UWCD's $15.00.
+
+**Where the records went** (`records_requests/water/REPLIES.md` names each route):
+- nine districts' permit registers, under `data/water/district_permit_registers/`, on the groundwater line under a
+  floor of three: no holder, permit number or per-permit volume is carried;
+- seven districts' own production records: printed reports a person reads into
+  `data/water/district_reply_production.yaml`, and Hemphill County UWCD's meter readings summed by year;
+- Lost Pines GCD's water levels, in the district water-level store (rebuilt for them on 2026-11-04);
+- the districts' answers on oilfield water, quoted under `responses:` in `district_rules.yaml`.
+
+**Follow-ups** are drafts in each office's own thread, never a request sent again: from 2026-11-18 for the requests of
+2026-10-31, and from 2026-11-20 for the letters of 2026-11-04. Nothing goes out without Ethan's word.
+
+**Not sent**: TCEQ's SDWIS facility-capacity extract and the PUCT CCN↔PWS identifiers (the TCEQ water utility database
+letter was withdrawn on 2026-09-29: the utility programs moved to the PUC in 2014); the eight permit-register letters
+to districts whose registers are read from a public layer, which would ask only for permitted volumes and production;
+Kinney County GCD's hand-written letter; and the fee questions `district_fee_requests.py` lists. `water-coverage.md`
+§2 lists the manual downloads and requests for a person: TWDB's pre-2000 county water use (an asynchronous report
+viewer), the TCEQ Drinking Water Viewer per-system Excel export (reCAPTCHA app), SARA (login), utility capacity and
+will-serve (the verification workflow prepares the questions), the sanitary-survey narratives.
 
 ## Commands
 

@@ -22,15 +22,20 @@ and the docstrings of the QA tools.
 
 ## Tests and CI
 
-`.github/workflows/tests.yml` runs on every push and pull request on a checkout with **none of the gitignored county
-data** (fixtures and committed layers only):
+`.github/workflows/tests.yml` runs on GitHub's ubuntu-24.04 runners, on a checkout with **none of the gitignored
+county data** (fixtures and committed layers only), as two jobs: a **smoke job** on each pull request into main (the
+fast suites, the golden parcels and the type check; a 15-minute limit), and the **full job** on each push to main,
+nightly and on demand (every suite below and the type check; a 30-minute limit). A push or pull request that changes
+only Markdown or `docs/` starts no run, and a pull request whose whole diff is data starts no smoke job.
 
 | Suite | File |
 |---|---|
 | Syntax of every module | `python -m compileall` |
-| ETL transform suite (24,509 lines of offline unit tests) | `platform/etl/test_etl.py` |
+| ETL transform suite (offline; 45,939 lines and 9,011 checks on 2026-11-16) | `platform/etl/test_etl.py` |
 | Map build suite (owns the popup contract: every `sitelines.LINES` row must reach the map) | `platform/bulk/test_tx_map.py` |
 | App smoke (the real map in headless Chromium, the lead popup rendered) | `platform/bulk/smoke_app.py` |
+| Presentation suite (the developer and oilfield presentations) | `platform/portal/test_present.py` |
+| Golden parcels (the oilfield rows as checked by hand; 09-water.md) | `platform/etl/goldenparcels.py --check` |
 | Engine regression (177 checks) | `landbacktest.py` |
 | Develop-score dsl-2 (one check per error the Burnet audit demonstrated) | `platform/etl/test_dsl2.py` |
 | Deed-records import, drive inspector, deed-index format | `platform/deeds/test_*.py` |
@@ -43,9 +48,11 @@ data** (fixtures and committed layers only):
 | Pyright over every module, held to the list of files not yet clean, which only shrinks | `sh platform/pyright.sh` |
 
 `sh platform/checks.sh [--pyright]` runs the same list locally in CI's order and stops at the first failure; the map
-suite checks that every workflow step appears in `checks.sh`, so the two cannot drift. **CI status** (observed October 2026):
-the GitHub Actions runs fail in 1–2 seconds with no runner assigned because the account's Actions minutes are used up —
-not a code failure; the suites are run locally instead.
+suite checks that every workflow step appears in `checks.sh`, so the two cannot drift. **CI status** (2026-11-16):
+both jobs run and pass. Main's full run after #188's merge (run 3512) took 21.4 of its 30 minutes, the ETL suite 11.0
+of them; each pull request's CI record, its smoke run and main's run after the merge, is kept in
+`platform/docs/oilfield-water.md`. The scheduled refreshes have a workflow of their own (`oilfield-refresh.yml`,
+09-water.md), which never runs the full suites.
 
 ## Readiness and audit tools
 

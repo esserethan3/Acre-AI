@@ -104,9 +104,9 @@ datasets:
     state: PARTIAL
     gap: source_absence
     why: >
-      The Edwards Aquifer Authority publishes its own monitoring network on its data portal: 68 wells in
-      Bexar, Comal, Uvalde, Medina, Hays and Atascosa with daily high water elevations, 252,649 days from
-      1932 (J-17) to the day before the read, 64 of them with a record. The Authority is one of the few
+      The Edwards Aquifer Authority publishes its own monitoring network on its data portal: 69 wells in
+      Bexar, Comal, Uvalde, Medina, Hays and Atascosa with daily high water elevations, 256,132 days from
+      1932 (J-17) to 2026-11-14 as read on 2026-11-16, 66 of them with a record. The Authority is one of the few
       authorities whose network is published day by day; the dataset covers only its six counties and
       only the wells it reads.
     next: >

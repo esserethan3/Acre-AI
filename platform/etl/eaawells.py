@@ -2,11 +2,12 @@
 its daily-high water-elevation record, from data/water/eaa_wells.json
 (build_eaa_wells.py), read at render time on the USGS groundwater line.
 
-The Authority reads 68 wells across Bexar, Comal, Uvalde, Medina, Hays and
+The Authority reads 69 wells (2026-11-16) across Bexar, Comal, Uvalde, Medina, Hays and
 Atascosa and publishes each well's daily high water elevation on its own
 portal, back to 1932 at J-17. Within 10 miles of a parcel the line names the
 nearest such well, its record, its latest day and status, the record's own
-extremes, the change in the yearly median over the last ten full years and,
+extremes, the change in the yearly median over the last ten full years (a full
+year holds 300 days or more and ended before the store was read) and,
 for the two index wells the Authority's rules name (J-17 for the San Antonio
 Pool, J-27 for the Uvalde Pool), the critical-period stage levels the
 Authority declares stages below.
@@ -88,9 +89,20 @@ def nearest(lat, lon):
     return hits[0] if hits else None
 
 
-def ten_year_change(w: dict):
-    """(earlier year row, latest full year row) — the latest year with 300+ days against the full year ten before it (or the earliest full year)."""
-    full = [y for y in w.get("years") or [] if (y.get("days") or 0) >= FULL_YEAR_DAYS]
+def _read_year() -> int | None:
+    r = str(meta().get("retrieved") or "")[:4]
+    return int(r) if r.isdigit() else None
+
+
+def ten_year_change(w: dict, read_year: int | None = None):
+    """(earlier year row, latest full year row) — the latest full year against the full year ten before it (or the
+    earliest full year). A full year holds 300 days or more and ended before the record was read: the year the store
+    was read in (read_year, else the store's own) is never full, however many days it holds. Until 2026-11-16 a year
+    in progress counted once it passed 300 days, and J-17's 2026, 318 days to 11-14, was set against 2016."""
+    if read_year is None:
+        read_year = _read_year()
+    full = [y for y in w.get("years") or [] if (y.get("days") or 0) >= FULL_YEAR_DAYS
+            and (read_year is None or y["year"] < read_year)]
     if len(full) < 2:
         return None
     last = full[-1]

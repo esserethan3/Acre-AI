@@ -52,6 +52,39 @@ step 81).
 | `desal_plant` | `desal_check.py` | TWDB's Desalination Plants map service, live: county, source water, status, the figure and the six-decimal position, never the plant's name, held to the layer's count | `python3 platform/qa/desal_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `brackish_band` | `brackish_check.py` | TWDB's BRACS GIS release: the well positions, the laboratory analyses and the log-interpreted TDS | `python3 platform/qa/brackish_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs_gis OUT.json` |
 | `brackish_band` (the zones by depth) | `brackish_zones_check.py` | TWDB's BRACS Access database, through mdbtools (`apt-get install mdbtools`; round 7, step 64), apart from the builder's access_parser: `tblWell_Location`'s position and state and `tblWell_Geology`'s salinity-zone picks, by named columns (the owner, address, directions and remarks are never asked for), each table held to its own row count | `python3 platform/qa/brackish_zones_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs/dbBracs_Public_01272025.zip OUT.json` |
+| `salinity_trend` | `salinity_check.py` | TWDB's own GWDB download (the paragraphs below) | below |
+| `storage_brine` | `storage_check.py` | RRC's UIC well location table, live (below) | below |
+| `enhanced_recovery` | `recovery_check.py` | RRC's UIC well location and H-10 tables, live (below) | below |
+
+**The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
+(`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
+`salinitytrends.py`: WellMain's position, aquifer, depth and well type, and the four WaterQuality splits' chloride
+(00940, 00941) and dissolved solids (70301, 70300) in mg/L, each line split on the pipe and held to its header's field
+count. The owner, the driller, the remarks, the other well numbers, the collecting entity, the laboratory and the
+collection remarks are never read past the split. It keeps the store's own rule (the later sample of a date, two
+dates three years apart, a rise half again the first and 100 mg/L above it, neither a less-than) and writes the row's
+figures as the row phrases them: the wells and springs within 3 mi with a series, how many rise, and the nearest that
+rises with its aquifer, depth and each rising parameter's first and latest results. Run:
+`python3 platform/qa/salinity_check.py platform/etl/golden/oilfield_parcels.json data/gwdb/raw/GWDBDownload.zip
+OUT.json`, on the zip `build_gwdb.py` keeps or one downloaded the day the store was built.
+
+**The storage and brine reader** (`storage_check.py`, 2026-11-16). It asks the Texas Open Data Portal for RRC-UIC
+well location (`givw-z9t4`) rows of injection types 5 to 8 in a box around each parcel, apart from `build_uic.py`,
+`uic.py` and `storagewells.py`, by named fields only: the UIC and API numbers, the type, the activated flag, the W-3
+plugging date, the permitted pressure and interval and the NAD83 position, never the operator, lease, well or field.
+Each box is held to the portal's own count. A well is active where its permit is active and no plugging date is
+given, in whatever form. Within 1 and 5 mi it writes each kind's wells and active wells and the nearest active well's
+permit, as the row writes them. Run: `python3 platform/qa/storage_check.py platform/etl/golden/oilfield_parcels.json
+OUT.json`.
+
+**The enhanced recovery reader** (`recovery_check.py`, 2026-11-16). The same table for types 1 to 3 within 10 mi, and
+RRC-UIC H10 Injection Monitoring (`qq2j-f2zm`) summed by the portal for those wells over the row's own window (the
+months the row names, so a window that has moved on since is not read as a difference): the months each reported,
+its liquid barrels and its highest pressure, and the nearest well's latest month. It writes the recovery wells and
+the active ones within 5 and 10 mi, those that reported and their barrels, a day's average over the window, the
+median permitted top of the intervals of those that reported a volume, the disposal wells' barrels over the same
+months, and the nearest active recovery well beside its reports, apart from `build_uic.py`, `uic.py` and
+`recovery.py`. Run: `python3 platform/qa/recovery_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

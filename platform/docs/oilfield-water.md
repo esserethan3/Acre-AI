@@ -4802,6 +4802,16 @@ record cites by hash is on `main`.
   against run 3497's 24.3. The checkout took 0.9 minutes against 1.2, the ETL suite, one block larger, 14.4 against
   14.5, the presentation suite 59 seconds against 54, the portal suite 147 against 126, the tenancy suite 45 against
   42 and the type check 97 against 91. The job ended 5.1 minutes inside its 30-minute limit.
+- *2026-11-16, #183:* The Edwards Aquifer Authority's monitoring wells read again under both rules, a year in progress
+  no longer taken for a full year, and #182's CI record: `461575ee` and `d57d33ec`. `checks.sh` passed in full on
+  `d57d33ec`, 26 minutes (01:40 to 02:06 UTC); its runner-parity stage ran one source, earthquakes, the quick source
+  it runs when a change reaches only the step every source runs alike, and it passed in 146 seconds. Its smoke job,
+  tests run 3500 (id 43790264050), passed every step from 02:07 to 02:13 UTC. #183 merged with a merge commit,
+  `d763f22f`, at 02:14 UTC, and the session's branch went on from it. The push that merged it ran the full job, run
+  3501 (id 43790915715), from 02:14 to 02:35 UTC: every suite and the type check passed, in 21.6 minutes, against run
+  3499's 24.9. The checkout took 1.1 minutes against 0.9, the ETL suite, one check larger, 13.0 against 14.4, the
+  presentation suite 48 seconds against 59, the portal suite 113 against 147, the tenancy suite 37 against 45 and the
+  type check 71 against 97. The job ended 8.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

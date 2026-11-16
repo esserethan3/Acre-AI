@@ -46,6 +46,8 @@ import sys
 import time
 
 import robotsrule
+
+import refusalrecord
 import storeio
 
 VERSION = "district-rule-passages-4"
@@ -296,7 +298,8 @@ def _session_and_rule():
         import requests
         s = requests.Session()
         s.headers["User-Agent"] = UA
-        _RUN = (s, robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep))
+        # the record of refusals in front of the rule (refusalrecord.py, from 2026-11-16): nothing on it is asked
+        _RUN = (s, refusalrecord.for_session(s, ROBOT_NAMES, "fetch_district_rules", sleep=time.sleep))
     return _RUN
 
 
@@ -650,6 +653,7 @@ def main(argv=None) -> int:
                     help="also redo a district already read when a better-ranked document now exists "
                          "— what makes a doc_rank correction reach the store")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if not a.build:
         ap.print_help()
         return 0

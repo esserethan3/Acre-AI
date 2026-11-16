@@ -79,6 +79,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402
 import robotsrule  # noqa: E402
 
+import refusalrecord  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "dfc_district_tracking.json")
 UA = "AcreAI water-data builder (contact: data@acreai.example)"
@@ -94,9 +96,11 @@ ROW = re.compile(r"^\s*(20\d\d)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+\.\d+)\s+(-?\d+)\s+(
 # BOTH RULES, FROM 2026-11-12. The host's robots.txt is asked first (robotsrule.py) and a document it does not allow is
 # not requested; the fetch itself is the network rule's (netrule.py), a 403 or 407 never tried again. Until that day this
 # builder asked no robots.txt and tried every failure, a refusal among them, again. A redirect is followed as urllib
-# follows it, the rule asked of the address this builder names.
+# follows it, the rule asked of the address this builder names. From 2026-11-16 the record of refusals stands in front
+# of the rule (refusalrecord.py): a host or a document that refused a district crawler is not asked, and one this
+# builder is refused goes on record.
 ROBOT_NAMES = (UA, "Python-urllib")
-_RULE: "robotsrule.Robots | None" = None
+_RULE: "refusalrecord.Held | None" = None
 
 
 def _robots_txt(origin: str) -> tuple[int, str]:
@@ -108,10 +112,10 @@ def _robots_txt(origin: str) -> tuple[int, str]:
         return (c.code if isinstance(c, urllib.error.HTTPError) else 0), ""
 
 
-def _rule() -> "robotsrule.Robots":
+def _rule() -> "refusalrecord.Held":
     global _RULE
     if _RULE is None:
-        _RULE = robotsrule.Robots(_robots_txt, ROBOT_NAMES)
+        _RULE = refusalrecord.Held(_robots_txt, ROBOT_NAMES, "build_dfc_district_tracking")
     return _RULE
 
 
@@ -131,6 +135,8 @@ def _get(url: str) -> tuple[bytes, dict]:
         try:
             got = netrule.download(url, dest, url[:120], headers={"User-Agent": UA}, timeout=120)
         except Exception as e:  # noqa: BLE001
+            c = e.__cause__
+            rb.answered(url, c.code if isinstance(c, urllib.error.HTTPError) else None)   # a refusal goes on record
             raise SystemExit(f"{url[:120]}: {e}")
         with open(dest, "rb") as fh:
             body = fh.read()
@@ -740,6 +746,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pdf", default=HW_PDF, help="the tracking report (URL, file:// or a local path)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     store = build(a.pdf)
     write(store, a.out)
     d = store["districts"][0]

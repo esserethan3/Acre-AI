@@ -65,6 +65,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_district_rule_docs import (  # noqa: E402
     PAUSE_S, UA, _embeds, _get, _head, _links, _same_site, page_role, session_and_rule,
 )
+import refusalrecord  # noqa: E402
 
 VERSION = "district-permit-registers-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -136,7 +137,8 @@ def classify(label: str, url: str) -> dict | None:
 def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, session=None, robots=None) -> dict:
     """Permit-record and production-record candidates on one district's site. The site's robots.txt is asked first and
     kept: a page or document it does not allow is not requested."""
-    s, rb = (session, robots) if session is not None and robots is not None else session_and_rule()
+    s, rb = (session, robots) if session is not None and robots is not None else session_and_rule(
+        "fetch_district_permit_registers")                          # the record of refusals in front (refusalrecord.py)
     if not rb.allows(site):
         return {"finding": rb.finding(site), "reason": rb.why_not(site), "status": None, "pages": [], "candidates": [],
                 "robots": rb.record()}
@@ -326,6 +328,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--reclassify", action="store_true", help="re-judge held candidates under the current vocabulary; no fetch")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     d = reclassify(a.out) if a.reclassify else build(limit=a.limit, pause=a.pause, out_path=a.out, only=a.only)
     m = d["meta"]
     print(f"{m['districts']} districts: {m['findings']}")

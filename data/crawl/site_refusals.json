@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "what": "hosts and addresses that refused a crawler of district sites: none of the crawlers that keep this record asks them again until a person takes them off it (platform/bulk/refusalrecord.py)",
+  "a_refusal": "a robots.txt answered 401, 403 or 407; any address answered 401, 403, 406 or 407, or 202, the answer of a bot challenge",
+  "what_is_barred": "a host, where it refused its robots.txt or its home page (the path /); otherwise the address alone (a key with a path)",
+  "crawlers": [
+   "build_dfc_district_tracking",
+   "build_district_rule_docs",
+   "fetch_district_fee_docs",
+   "fetch_district_mgmt_plans",
+   "fetch_district_permit_registers",
+   "fetch_district_rules",
+   "fetch_production_reports",
+   "read_district_fee_docs"
+  ],
+  "updated": "2026-11-16",
+  "first_entries": "the refusals the crawlers' stores and the poller's state file held on 2026-11-16, and those the docs record from the trials of 2026-11-12 and the probes of 2026-11-15"
+ },
+ "refused": {
+  "brushcountrygcd.com": {
+   "answer": "HTTP 406",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://brushcountrygcd.com/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 406",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "fbsubsidence.org": {
+   "answer": "HTTP 406",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://fbsubsidence.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 406",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "haysgroundwater.com": {
+   "answer": "HTTP 202 (a challenge)",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://haysgroundwater.com/",
+   "also": [
+    {
+     "on": "2026-08-27",
+     "answer": "HTTP 202 (a challenge)",
+     "at": "this address",
+     "to": "the live-feed poller (landfeeds.py)",
+     "url": "https://haysgroundwater.com/drought-management/"
+    },
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 202 (a challenge)",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "hgsubsidence.org": {
+   "answer": "HTTP 406",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://hgsubsidence.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 406",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "kimblecountygcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-15",
+   "to": "the probe of the districts' home pages for a drought stage (2026-11-15)",
+   "url": "http://www.kimblecountygcd.org/robots.txt",
+   "note": "the probe asked www.kimblecountygcd.org, and the host that answered after any redirect was not recorded, so both names are on record"
+  },
+  "northplainsgcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-12",
+   "to": "the scheduled change check's trial run (source_check.py, under a generic client name)",
+   "url": "https://northplainsgcd.org/robots.txt",
+   "note": "www.northplainsgcd.org served its robots.txt to the fee-document locator's name on 2026-11-11 and to the home-page probe's on 2026-11-15"
+  },
+  "reevescountygcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-15",
+   "to": "the probe of the named districts' drought feeds (2026-11-15)",
+   "url": "http://www.reevescountygcd.org/robots.txt",
+   "note": "the probe asked www.reevescountygcd.org, and the host that answered after any redirect was not recorded, so both names are on record"
+  },
+  "spuwcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-12",
+   "to": "the rainfall builder's trial run (build_district_rainfall.py)",
+   "url": "https://spuwcd.org/robots.txt",
+   "also": [
+    {
+     "on": "2026-11-12",
+     "answer": "HTTP 403",
+     "at": "its robots.txt",
+     "to": "the scheduled change check's trial run (source_check.py, under a generic client name)"
+    }
+   ]
+  },
+  "www.bcragd.org": {
+   "answer": "HTTP 403",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "http://www.bcragd.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 403",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "www.ccgcd.org": {
+   "answer": "HTTP 403",
+   "at": "its home page",
+   "on": "2026-08-27",
+   "to": "the live-feed poller (landfeeds.py)",
+   "url": "https://www.ccgcd.org/",
+   "note": "ccgcd.org, the District's site as its directory entry names it, is not on record"
+  },
+  "www.hcuwcd.org": {
+   "answer": "HTTP 406",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://www.hcuwcd.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 406",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "www.kimblecountygcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-15",
+   "to": "the probe of the districts' home pages for a drought stage (2026-11-15)",
+   "url": "http://www.kimblecountygcd.org/robots.txt",
+   "note": "the probe asked this host; the host that answered after any redirect was not recorded, so kimblecountygcd.org is on record too"
+  },
+  "www.lonestargcd.org": {
+   "answer": "HTTP 403",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "https://www.lonestargcd.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 202 (a challenge)",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "www.middlepecosgcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-12",
+   "to": "the scheduled change check's trial run (source_check.py, under a generic client name)",
+   "url": "https://www.middlepecosgcd.org/robots.txt",
+   "note": "its robots.txt was served to the fee-document locator's name on 2026-11-11 and to the home-page probe's on 2026-11-15"
+  },
+  "www.pccd.org": {
+   "answer": "HTTP 406",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "http://www.pccd.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 406",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "www.pgcd.org": {
+   "answer": "HTTP 403",
+   "at": "its home page",
+   "on": "2026-09-17",
+   "to": "the rule-document locator (build_district_rule_docs.py)",
+   "url": "http://www.pgcd.org/",
+   "also": [
+    {
+     "on": "2026-09-22",
+     "answer": "HTTP 403",
+     "at": "its home page",
+     "to": "the permit-register locator (fetch_district_permit_registers.py)"
+    }
+   ]
+  },
+  "www.reevescountygcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-15",
+   "to": "the probe of the named districts' drought feeds (2026-11-15)",
+   "url": "http://www.reevescountygcd.org/robots.txt",
+   "note": "the probe asked this host; the host that answered after any redirect was not recorded, so reevescountygcd.org is on record too"
+  },
+  "www.spuwcd.org": {
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "on": "2026-11-11",
+   "to": "the fee-document locator (fetch_district_fee_docs.py)",
+   "url": "http://www.spuwcd.org/robots.txt"
+  }
+ }
+}

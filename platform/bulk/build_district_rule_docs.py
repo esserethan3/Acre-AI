@@ -25,7 +25,9 @@ does not allow is not requested, nor is a redirect into one followed, and the
 record says which. A site that refuses the file itself, or bars the home page,
 is recorded as not reachable with that reason and refused_by_robots; one whose
 robots.txt could not be reached at all is this crawl's failure, as any site
-that does not answer.
+that does not answer. From 2026-11-16 a site or an address on the record of
+refusals (refusalrecord.py) is not asked at all, and is recorded
+refused_on_record; a refusal this crawl is given goes on that record.
 
 Every candidate keeps the page it was found on and the link text that named
 it, because "this PDF is the district's rules" is a claim that has to be
@@ -47,6 +49,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetchguard                                                   # noqa: E402
 import robotsrule                                                   # noqa: E402
+
+import refusalrecord                                                   # noqa: E402
 import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
@@ -346,28 +350,35 @@ def _robots_txt(s, origin: str) -> tuple[int, str]:
         return 0, ""
 
 
-class Robots(robotsrule.Robots):
-    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names."""
+class Robots(refusalrecord.Held):
+    """The rule as this crawler asks it: each robots.txt through the look's own session, for this crawler's names, with
+    the record of refusals in front of it (refusalrecord.py, from 2026-11-16). `by` names the crawler a refusal is given
+    to: this one, or fetch_district_permit_registers.py, which looks at the same sites through this rule."""
 
-    def __init__(self, s):
-        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES)
+    def __init__(self, s, by: str = "build_district_rule_docs"):
+        super().__init__(lambda o: _robots_txt(s, o), ROBOT_NAMES, by)
+        refusalrecord.watch(s, self)
 
 
-def session_and_rule():
+def session_and_rule(by: str = "build_district_rule_docs"):
     """A session under this crawler's name, its redirects held to the rule, and the rule it asks."""
     import requests
     s = requests.Session()
     s.headers["User-Agent"] = UA
-    rb = Robots(s)
+    rb = Robots(s, by)
     robotsrule.guard(s, rb, time.sleep)
     return s, rb
 
 
 def _declined(rb, url: str, status) -> dict:
     """The record of a site whose robots.txt does not let its pages be read: not reachable, with the rule's reason, and
-    refused_by_robots where that is the site's word rather than this crawl failing to reach it."""
+    refused_by_robots where that is the site's word rather than this crawl failing to reach it; refused_on_record where
+    the site or the address was on the record of refusals when this crawl began, and was not asked."""
     rec = {"reachable": False, "reason": rb.why_not(url), "status": status, "pages": [], "documents": [], "robots": rb.record()}
-    if rb.reached(url):
+    on_record = getattr(rb, "on_record", None)
+    if on_record is not None and on_record(url) is not None:
+        rec["refused_on_record"] = True
+    elif rb.reached(url):
         rec["refused_by_robots"] = True
     return rec
 
@@ -611,6 +622,7 @@ def _write(held: dict, out_path: str) -> dict:
                    "for first and kept: a page or document it does not allow is not requested, nor a redirect into "
                    "one followed; the crawls before that day asked no site."),
         "refused_by_robots": sorted(k for k, v in held.items() if v.get("refused_by_robots")),
+        "refused_on_record": sorted(k for k, v in held.items() if v.get("refused_on_record")),
         "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "
                                     "label. That is a lead, not a verified rule source: the file may be an old "
                                     "vintage, a summary, or a management plan rather than the adopted rules. "
@@ -633,6 +645,7 @@ def main(argv=None) -> int:
                     help="also crawl again any authority already in the store whose last crawl found "
                          "no document naming itself rules — what makes a page-filter fix reach the store")
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if a.build:
         build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl)
     else:

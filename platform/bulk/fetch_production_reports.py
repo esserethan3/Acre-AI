@@ -46,6 +46,8 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robotsrule  # noqa: E402
 
+import refusalrecord  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 LOCATOR = os.path.join(ROOT, "data", "water", "district_permit_registers.json")
 RAW = os.path.join(ROOT, "data", "water", "raw", "production_reports")
@@ -100,7 +102,8 @@ def _session_and_rule():
         import requests
         s = requests.Session()
         s.headers["User-Agent"] = UA
-        _RUN = (s, robotsrule.for_session(s, ROBOT_NAMES, sleep=time.sleep))
+        # the record of refusals in front of the rule (refusalrecord.py, from 2026-11-16): nothing on it is asked
+        _RUN = (s, refusalrecord.for_session(s, ROBOT_NAMES, "fetch_production_reports", sleep=time.sleep))
     return _RUN
 
 
@@ -182,6 +185,7 @@ def main(argv=None) -> int:
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--pause", type=float, default=1.0)
     a = ap.parse_args(argv)
+    refusalrecord.keep()                  # what this run is refused goes on record as it ends
     cs = candidates(a.district)
     if a.limit:
         cs = cs[:a.limit]

@@ -25872,6 +25872,30 @@ _probe = _bwg.readers_of(["wells.json", "disposal_wells.json"])
 check("disposal.py" in _probe["disposal_wells.json"]["render"],
       "  and disposal.py is still found for the store it actually reads")
 
+# The search passes over a module that does not hold the text a match would hold (2026-11-16): for six stores, over
+# the repository's own modules, it finds what searching every module for every name finds.
+def _ref427(names):
+    _rs427 = (_bwg._sources(_bwg.RENDER_DIRS), _bwg._sources(_bwg.STAMP_DIRS, skip_builders=True))
+    out = {}
+    for n in names:
+        stem = n[:-len(".json")] if n.endswith(".json") else n
+        gen = _re.sub(r"[0-9]+", "", stem).rstrip("_")
+        pats = ([_re.compile(_re.escape(gen) + r"_?\{[^}]*\}(\.json)?")]
+                if gen and gen != stem and len(gen) >= 3 else [])
+        lit = _re.compile(r"(?<![\w-])" + _re.escape(n))
+        out[n] = {k: [os.path.basename(p) for p, t in src if lit.search(t) or any(q.search(t) for q in pats)]
+                  for k, src in zip(("render", "stamp"), _rs427)}
+    return out
+
+
+_n427 = ["wells.json", "disposal_wells.json", "swp_2022.json", "desal_plants.json", "gw_levels_county.json",
+         "zz_read_by_nothing.json"]
+_got427, _want427 = _bwg.readers_of(_n427), _ref427(_n427)
+check(_got427 == _want427 and bool(_got427["swp_2022.json"]["render"])
+      and not any(_got427["zz_read_by_nothing.json"].values()),
+      "  and the search, which passes over a module without the name or the stem a match would hold, finds for six "
+      "stores what searching every module finds: an f-stringed name, a shared suffix kept apart, a store read by none")
+
 # THE OVERLAYS. Reach is deliberately not measured: Overlays.where() returns a
 # hit from every layer without naming one, and the layer names are ordinary
 # words. Classification is refused-on rather than guessed.
@@ -45860,3 +45884,10 @@ if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)
 print("all ETL transform tests passed, to the end of the file")
+# The process ends as soon as its exit handlers have run, the temporary folders' removal among them, and what they and
+# the suite printed is flushed. The interpreter's own teardown frees the suite's objects one at a time, 18 of the
+# suite's 952 seconds on 2026-11-16, and nothing the suite or a module it imports leaves behind needs it.
+_atexit._run_exitfuncs()
+sys.stdout.flush()
+sys.stderr.flush()
+os._exit(0)

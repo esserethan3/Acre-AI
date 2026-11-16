@@ -125,12 +125,15 @@ def _fstring_patterns(name: str):
     that claim about swp_2022.json before the guard forced the question. So a
     store also counts as read where a module names its alphabetic stem beside
     a .json, which is what an f-stringed name looks like in source.
+
+    Each pattern comes with the stem it begins with, which any text it matches
+    holds.
     """
     stem = name[:-len(".json")] if name.endswith(".json") else name
     generic = re.sub(r"[0-9]+", "", stem).rstrip("_")
     out = []
     if generic and generic != stem and len(generic) >= 3:
-        out.append(re.compile(re.escape(generic) + r"_?\{[^}]*\}" + r"(\.json)?"))
+        out.append((generic, re.compile(re.escape(generic) + r"_?\{[^}]*\}" + r"(\.json)?")))
     return out
 
 
@@ -156,10 +159,13 @@ def readers_of(names) -> dict:
         # every real reference is preceded by a quote, a slash or a space.
         lit = re.compile(r"(?<![\w-])" + re.escape(name))
 
+        # A match of either kind holds its own text, the name or the stem, so a source that does not hold it is
+        # passed over unsearched: the same modules are found, in about a second for the 175 names where searching
+        # every source for every name took 25 (2026-11-16).
         def hits(sources):
             found = []
             for path, text in sources:
-                if lit.search(text) or any(p.search(text) for p in pats):
+                if (name in text and lit.search(text)) or any(stem in text and p.search(text) for stem, p in pats):
                     found.append(os.path.basename(path))
             return found
 

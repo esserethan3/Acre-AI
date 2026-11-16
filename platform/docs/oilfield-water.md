@@ -4783,6 +4783,15 @@ record cites by hash is on `main`.
   against run 3493's 19.4. The checkout took 0.9 minutes against 1.2, the ETL suite, unchanged, 14.2 against 11.2, the
   presentation suite 57 seconds against 42, the portal suite 146 against 93, the tenancy suite 45 against 32 and the
   type check 104 against 66. The job ended 5.3 minutes inside its 30-minute limit.
+- *2026-11-16, #181:* Medina County GCD's feed pointed at the District's own site, which states no drought stage, and
+  #180's CI record: `f3e091d1` and `25951a14`. `checks.sh` passed in full on `25951a14`, 21 minutes (23:35 to 23:56
+  UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change since the
+  branch's last push, and ran nothing. Its smoke job, tests run 3496 (id 43777561943), passed every step from 23:57 to
+  00:03 UTC. #181 merged with a merge commit, `e807d7ae`, at 00:03 UTC, and the session's branch went on from it. The
+  push that merged it ran the full job, run 3497 (id 43778110046), from 00:03 to 00:27 UTC: every suite and the type
+  check passed, in 24.3 minutes, against run 3495's 24.7. The checkout took 1.2 minutes against 0.9, the ETL suite,
+  unchanged, 14.5 against 14.2, the presentation suite 54 seconds against 57, the portal suite 126 against 146, the
+  tenancy suite 42 against 45 and the type check 91 against 104. The job ended 5.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -4833,6 +4833,17 @@ record cites by hash is on `main`.
   presentation suite 55 seconds against 42, the portal suite 124 against 97, the tenancy suite 39 against 35 and the
   type check 89 against 58. Each of those six steps ran longer than in run 3503. The job ended 6.4 minutes inside its
   30-minute limit.
+- *2026-11-16, #186:* The rainfall builder and the live-feed poller on the record of refusals, and #185's CI record:
+  `987be450` and `e13cf9eb`. `checks.sh` passed in full on `e13cf9eb`, 23 minutes (05:13 to 05:36 UTC); its
+  runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder module,
+  driver or requirements (the two readers and the record are run by a person, never by a refresh), and ran nothing.
+  Its smoke job, tests run 3506 (id 43811475207), passed every step from 05:37 to 05:43 UTC. #186 merged with a merge
+  commit, `c1231bba`, at 05:45 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3507 (id 43812256257), from 05:45 to 06:10 UTC: every suite and the type check passed, in 25.3 minutes,
+  against run 3505's 23.6. The checkout took 1.3 minutes against 1.2, the ETL suite, one block larger, 14.2 against
+  13.8, the presentation suite 57 seconds against 55, the portal suite 144 against 124, the tenancy suite 43 against
+  39 and the type check 106 against 89. Each of those six steps ran longer than in run 3505. The job ended 4.7 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

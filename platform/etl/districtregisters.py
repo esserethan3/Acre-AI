@@ -25,6 +25,7 @@ import gzip
 import json
 import math
 import os
+import re
 from collections import Counter
 import sys
 
@@ -113,6 +114,16 @@ def rollup(district: str, scope: str, name: str, kind: str = "register") -> dict
         if r["district"] == district and r["scope"] == scope and r["name"] == name and r.get("kind", "register") == kind:
             return r
     return None
+
+
+_CASED = {"dewitt": "DeWitt", "mcculloch": "McCulloch", "mclennan": "McLennan", "mcmullen": "McMullen"}
+
+
+def _county_name(name) -> str:
+    """A register's county as the county boundaries name it: its own "De Witt" and "Mcculloch" are DeWitt and
+    McCulloch, the four names title case does not give (2026-11-16)."""
+    s = " ".join(str(name or "").split())
+    return _CASED.get(re.sub(r"[^a-z]", "", s.lower())) or (s.title() if s in (s.upper(), s.lower()) else s)
 
 
 def _low(s) -> str:
@@ -213,7 +224,7 @@ def clause(lat, lon) -> str:
             r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]
-                s += (f"; the {'file holds' if permitted else 'register holds'} {r['wells']:,} {'permitted ' if permitted else ''}wells across the whole of {r['name']} County, "
+                s += (f"; the {'file holds' if permitted else 'register holds'} {r['wells']:,} {'permitted ' if permitted else ''}wells across the whole of {_county_name(r['name'])} County, "
                       + " and ".join(f"{n:,} {'use not stated' if u in ('(not stated)', 'not stated') else _use_word(u)}" for u, n in top) + " among them"
                       + (f", median filed depth {r['median_depth_ft']:,.0f} ft over the {r['wells_with_depth']:,} with one" if r.get("median_depth_ft") else ""))
             if subset:

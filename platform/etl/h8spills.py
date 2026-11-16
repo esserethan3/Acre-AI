@@ -11,6 +11,11 @@ in the county and never near the parcel.
 WHAT IT IS NOT. A spill's footprint, its cleanup or a finding of contamination: a loss the operator reported, as
 reported. A lease-placed point is the centre of the lease's wells, not where the loss happened. Produced water appears as
 its own liquid only from 2025. No operator, lease or location text is held.
+
+THE COUNTY is matched on its letters alone and named as the parcel's record names it (2026-11-16): the workbooks write
+"DE WITT" and "MCMULLEN", which the store keeps as "De Witt" and "Mcmullen", and a parcel carries the county boundaries'
+"DeWitt" and "McMullen". Matched by their title case, DeWitt's reports were never found and McMullen's were said to be
+"Mcmullen County"'s.
 """
 from __future__ import annotations
 
@@ -19,6 +24,7 @@ import gzip
 import json
 import math
 import os
+import re
 import sys
 from collections import Counter
 
@@ -85,6 +91,11 @@ def _a(word: str) -> str:
     return ("an " if word[:1].lower() in "aeiou" else "a ") + word
 
 
+def _key(name) -> str:
+    """A county on its letters alone, so "De Witt", "Dewitt" and "DeWitt" are one county."""
+    return re.sub(r"[^a-z]", "", str(name or "").lower())
+
+
 def clause(lat, lon, county: str | None = None) -> str | None:
     """The h8_spills line, or None without the store or a point; silent where none lies near and the county has none."""
     rs = near(lat, lon)
@@ -93,9 +104,11 @@ def clause(lat, lon, county: str | None = None) -> str | None:
     m, reps = _load()
     cty = None
     if county:
-        cty = " ".join(str(county).split()).title()
-        cty = cty[:-7] if cty.endswith(" County") else cty
-    in_cty = [r for r in reps if cty and r.get("county") == cty]
+        cty = " ".join(str(county).split())
+        cty = cty[:-7] if cty.lower().endswith(" county") else cty
+        cty = cty.title() if cty in (cty.upper(), cty.lower()) else cty      # "DeWitt" and "McMullen" kept as named
+    k = _key(cty)
+    in_cty = [r for r in reps if k and _key(r.get("county")) == k]
     if not rs and not in_cty:
         return None
     years = sorted({r["year"] for r in reps if r.get("year")})

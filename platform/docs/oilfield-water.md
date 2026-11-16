@@ -4792,6 +4792,16 @@ record cites by hash is on `main`.
   check passed, in 24.3 minutes, against run 3495's 24.7. The checkout took 1.2 minutes against 0.9, the ETL suite,
   unchanged, 14.5 against 14.2, the presentation suite 54 seconds against 57, the portal suite 126 against 146, the
   tenancy suite 42 against 45 and the type check 91 against 104. The job ended 5.7 minutes inside its 30-minute limit.
+- *2026-11-16, #182:* The Edwards Aquifer Authority's three builders brought under the robots and network rules, and
+  #181's CI record: `45819862` and `1c6b7b01`. `checks.sh` passed in full on `1c6b7b01`, 21 minutes (00:42 to 01:03
+  UTC); its runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder
+  module, driver or requirements (the three builders are run by a person, never by a refresh), and ran nothing. Its
+  smoke job, tests run 3498 (id 43784084537), passed every step from 01:04 to 01:10 UTC. #182 merged with a merge
+  commit, `a335cad8`, at 01:11 UTC, and the session's branch went on from it. The push that merged it ran the full
+  job, run 3499 (id 43784806306), from 01:11 to 01:36 UTC: every suite and the type check passed, in 24.9 minutes,
+  against run 3497's 24.3. The checkout took 0.9 minutes against 1.2, the ETL suite, one block larger, 14.4 against
+  14.5, the presentation suite 59 seconds against 54, the portal suite 147 against 126, the tenancy suite 45 against
+  42 and the type check 97 against 91. The job ended 5.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

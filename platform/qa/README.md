@@ -55,6 +55,7 @@ step 81).
 | `salinity_trend` | `salinity_check.py` | TWDB's own GWDB download (the paragraphs below) | below |
 | `storage_brine` | `storage_check.py` | RRC's UIC well location table, live (below) | below |
 | `enhanced_recovery` | `recovery_check.py` | RRC's UIC well location and H-10 tables, live (below) | below |
+| `carbon_storage` | `class_vi_check.py` | RRC's Class VI tracker and fact sheets, as downloaded (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -85,6 +86,19 @@ the active ones within 5 and 10 mi, those that reported and their barrels, a day
 median permitted top of the intervals of those that reported a volume, the disposal wells' barrels over the same
 months, and the nearest active recovery well beside its reports, apart from `build_uic.py`, `uic.py` and
 `recovery.py`. Run: `python3 platform/qa/recovery_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The carbon storage reader** (`class_vi_check.py`, 2026-11-16). It reads the Railroad Commission's Class VI
+Application Tracker and its notices' fact sheets as `build_class_vi.py` downloaded them, under
+`data/water/raw/rrc_class_vi/`, each held to the length and sha256 the download's manifest records, apart from
+`build_class_vi.py` and `classvi.py`. The tracker is read from pdftotext's word boxes, a cell being one paragraph of
+words, set under the column whose label lies nearest and in the row whose tracking number lies nearest; the operator,
+project and docket columns are found only to be stepped over, and never assembled. Each fact sheet gives its injection
+wells' positions, the CO2 planned and over how many years, the area of review, and whether the permit is an amended
+one; a tracking number it prints must be the one its file is saved under. It keeps the line's own rule (approved where
+the tracker reads Approved with a date; an amended permit's earlier permit the one approved row before it with the same
+counties, formation, interval and wells; counties neighbours within 100 m of each other in EPSG:3083) and writes the
+row's figures as the row phrases them. Run: `python3 platform/qa/class_vi_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

@@ -1,4 +1,4 @@
-# Status, open items and the roadmap (as of 2026-10-28)
+# Status, open items and the roadmap (as of 2026-10-28; the water and CI rows 2026-11-16)
 
 Every figure below carries the date of the document it comes from; the generated files in this pack (`30-`, `31-`,
 `32-`) were counted on the day the pack was built. When a number matters, re-run the generator named beside it.
@@ -13,7 +13,7 @@ Every figure below carries the date of the document it comes from; the generated
 | **Engine** | gate-then-score with bands; dsl-2 develop-lots model (2026-10-08); 177/177 self-consistency checks pass; **calibration not started** (no broker verdicts) | `landbacktest.py` |
 | **Leads** | 234,440 leads in 724 datasets (82,249 value, 75,891 industrial, 43,600 energy, 32,700 solar) | README |
 | **Statewide develop-lots screen** | 56 tracts statewide at 65+, 22 in the Hill Country at 60+ (financial imputed at 25 everywhere) | 2026-10-08 screen |
-| **Water** | the state's public water record from every agency integrated (GWDB, SDR, USGS, WQP, PWS/SDWIS, CCNs, districts, DFC/MAG/TERS/GAM, water rights, WAM inputs, climate); 16 datasets with real work remaining; 65 district letters and 3 agency letters prepared, none sent | `water-gaps.md` (2026-09-22), `water-coverage.md` |
+| **Water** | the state's public water record from every agency integrated (GWDB, SDR, USGS, WQP, PWS/SDWIS, CCNs, districts, DFC/MAG/TERS/GAM, water rights, WAM inputs, climate); 16 datasets with real work remaining; the oilfield-water stack on top (the Railroad Commission, FracFocus, TexNet, USGS, and 91 districts' rules on oilfield water read by hand); 71 records requests sent at Ethan's instruction (34 on 2026-10-31, 37 on 2026-11-04), 30 answered and four charges quoted by 2026-11-16 | `water-gaps.md` (2026-09-22), `water-coverage.md`, `oilfield-water.md`, the request logs (2026-11-16) |
 | **Tax roll** | 131 of 254 counties stamped from the districts' own exports; 112 PIA letters ready, none sent | `taxroll-sweep.md`, taxroll manifest (2026-09-15) |
 | **Delinquency** | 254 of 254 researched (13 automated, 1 download, 3 portal, 6 partial, 2 blocked, 229 records request required); 238 letters prepared, none sent | registry; manifest (2026-09-14) |
 | **Deeds** | CAD deed references in 64 counties (5.4 M parcels); 300 Harris clerk index rows; 0 document images read | `deeds-coverage.md` (2026-09-21) |
@@ -21,7 +21,7 @@ Every figure below carries the date of the document it comes from; the generated
 | **Martin archive** | delivered archive manifest, page reading, index reconciliation and links built and run (347,085 index entries, 46,421 confirmed; 47,143 documents linked); **paused 2026-10-25** | `data/records/martin/` |
 | **Portal** | feature-complete product (search, site intelligence, memo, pipeline, monitoring, verification, research agent, data room, CRM, knowledge network, API, presentation mode); security-reviewed; **not deployed** (hosting is the account owner's decision) | `hosting-handoff.md` (2026-09-23) |
 | **Films** | a series of films since 2026-10-08 (statewide, land records, product demo, showcase, Hill Country, Martin, Central Texas, Hill Country ranches); the developer demonstration (water, infrastructure, subdivision feasibility, clerk records) delivered 2026-10-28 at native 1920×972 with a private player page | `16-films-and-media.md` |
-| **CI** | suites green locally; GitHub Actions runs fail for want of Actions minutes | Oct 2026 |
+| **CI** | a smoke job on pull requests, the full job on main and nightly; run 3512 passed, 21.4 min | 2026-11-16 |
 | **Customers** | 0 paying (demo workspace); the plan targets five design partners | `company-plan.md` |
 
 ## What limits the product (in order of how much it moves the result)
@@ -53,8 +53,10 @@ Every figure below carries the date of the document it comes from; the generated
 ## Decisions waiting on a person (Ethan)
 
 - Which clerk backfiles to buy, and when (and the drive and label logistics each county asked for).
-- Whether and when to send the prepared request batches (tax rolls, delinquency, water districts and agencies,
-  ordinances), county by county.
+- Whether and when to send the prepared request batches (tax rolls, delinquency, ordinances, and the water letters
+  still unsent), county by county; paying the water requests' four quoted charges (TCEQ $72.00, Colorado County GCD
+  $50.00, Jeff Davis County UWCD $36.00, Hemphill County UWCD $15.00); and sending the follow-up drafts, from
+  2026-11-18.
 - Hosting for the portal (VM, domain, backups) and the first design partners.
 - Licensing a listing or sales feed (MLS/IDX, title data) — terms to get in writing are in `ref-regrid-call-playbook.md`.
 - Whether the Martin archive work resumes.

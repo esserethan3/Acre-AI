@@ -3,12 +3,16 @@
 Two batches: the oil set's nine districts and TCEQ (1 to 10, in the afternoon), and the other 24 frac-water letters
 (11 to 34, about 19:00 Central, at Ethan's later word: "yes send the other 24 now too").
 
-Sent by Claude Code from Ethan's Gmail (esserethan3@gmail.com), at his instruction on 2026-10-31: "gather the drafts and
+Sent by Claude Code from Ethan's Gmail, at his instruction on 2026-10-31: "gather the drafts and
 send the emails ... I want them to provide everything." Each file holds the exact text sent, with its recipients, where the
 address came from, and the Gmail message id.
 
+**His address is not kept here** (2026-11-16). Each copy names the account it went from as Ethan's Gmail, and its
+sign-off reads `[his Gmail address: not kept in the repository]` where his address stood; the Gmail message id on each
+copy keeps the text as it went.
+
 **How the texts differ from the drafts** in `OIL_SET_SEND_PACKET.md` and `TCEQ_RECLAIMED_WATER_PACKET.md`:
-- the sign-off is filled in: Ethan Esser, esserethan3@gmail.com;
+- the sign-off is filled in: Ethan Esser and his Gmail address;
 - each asks for copies of the records themselves, even where they are posted online, in place of "a link is a complete
   response", and for delivery as e-mail attachments, so that nothing is left to fetch;
 - TCEQ's also asks for the authorizations themselves if no list is kept, the reclaimed-water volumes providers report under

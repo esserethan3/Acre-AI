@@ -4967,6 +4967,19 @@ record cites by hash is on `main`.
   suite 101 against 98, the tenancy suite 34 against 34 and the type check 74 against 70. Of those six steps, the
   checkout took less time than in run 3522 and the tenancy suite the same, the other four longer. The job ended 11.8
   minutes inside its 30-minute limit.
+- *2026-11-16, #195:* A reader for the H-8 loss-report row, a report identifier that names no lease placing none, and
+  #194's CI record: `ff2fdb61` and `765bb492`. `checks.sh` passed in full on `765bb492`, 19 minutes (20:35 to 20:54
+  UTC); its runner-parity stage found no change since the branch's last push to a scheduled refresh's builder, builder
+  module, driver or requirements, and ran nothing. Its smoke job, tests run 3525 (id 43954698387), passed every step
+  from 20:55 to 21:01 UTC. #195 merged with a merge commit, `c119f568`, at 21:02 UTC, and the session's branch went on
+  from it. The push that merged it ran the full job, run 3526 (id 43955911050), from 21:02 to 21:25 UTC: every suite
+  and the type check passed, in 22.7 minutes, against run 3524's 18.2. The checkout took 0.9 minutes against 1.0, the
+  ETL suite, two checks larger, an H-8 report's identifier kinds and the store's version, 10.4 against 9.8, the
+  presentation suite 53 seconds against 45, the portal suite 131 against 101, the tenancy suite 40 against 34 and the
+  type check 100 against 74. Of those six steps, the checkout took less time than in run 3524, the other five longer.
+  The app smoke, a step the record does not time, took 171 seconds against 16, 161 of them before headless Chromium
+  asked for the first page: more than half of the 4.5 minutes the job took over run 3524, and #195 changed nothing
+  that step serves or runs. The job ended 7.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

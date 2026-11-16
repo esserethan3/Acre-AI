@@ -89,6 +89,12 @@ def _county(c) -> str | None:
     return s if s and s.upper() != "NONE" else None
 
 
+def _key(name) -> str:
+    """A county on its letters alone: the stores keep "Dewitt", "Mcmullen" and "Mclennan", a parcel the county
+    boundaries' "DeWitt", "McMullen" and "McLennan" (2026-11-16)."""
+    return re.sub(r"[^a-z]", "", str(name or "").lower())
+
+
 def _count(n: int) -> str:
     return f"{n:,}" if n else "none"
 
@@ -141,7 +147,9 @@ def clause(lat, lon, county=None) -> str | None:
     cty = _county(county)
     where = f" of the centroid{' in ' + cty + ' County' if cty else ''}"
     in_cases, in_perms = _counties()
-    c_cty, p_cty = (in_cases.get(cty, 0), in_perms.get(cty, 0)) if cty else (0, 0)
+    k = _key(cty)
+    c_cty = sum(n for c, n in in_cases.items() if k and _key(c) == k)
+    p_cty = sum(n for c, n in in_perms.items() if k and _key(c) == k)
     bits = []
     if cases and cases["n"]:
         c, m = cases["nearest"]["case"], cases["nearest"]["m"]

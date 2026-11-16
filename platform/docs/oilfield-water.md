@@ -11691,3 +11691,26 @@ builder guesses no address.
   (`platform/etl/classvi.py`). The ETL suite's carbon storage block gains two checks, a neighbour's placed project
   beyond 50 mi and the county's own with the permit an amendment amends said once.
 - **Not changed.** The store, its builder and every golden row. The reader writes the new clause as the line does.
+
+## County names the stores spell apart from the county boundaries (2026-11-16)
+
+- **Why.** Fifteen water stores keep a county as their source writes it: "De Witt" or "Dewitt", "Mcmullen",
+  "Mcculloch", "Mclennan", where the county boundaries, and so every parcel record, say DeWitt, McMullen, McCulloch and
+  McLennan. A line that matched or named a county by its exact spelling went wrong in three places, found while the
+  carbon storage reader was written. Most lines were right already: the leaking-tank, cleanup and release lines key a
+  county on its letters or in lower case, and the others place by position alone.
+- **The H-8 line** (`h8spills.py`) title-cased the parcel's county to match the store. "DeWitt" became "Dewitt",
+  which no report carries ("De Witt", 81 of them), so a DeWitt parcel's line lost its county clause; "McMullen" became
+  "Mcmullen", which matched, and the line said "Mcmullen County holds 105 reports". The county is now matched on its
+  letters and named as the parcel's record names it.
+- **The oilfield water quality line** (`oilfieldquality.py`) looked a county up as the parcel names it, and the
+  contamination cases file DeWitt's nine Railroad Commission cases under "Dewitt": a DeWitt parcel with none near was
+  never told the county holds nine. Its counts are now matched on the letters.
+- **The district register line** (`districtregisters.py`) named a register's county as the register spells it: "across
+  the whole of Mcculloch County" (Hickory UWCD No. 1, 1,267 wells) and "De Witt County" (Gonzales County UWCD). It now
+  names the county as the boundaries do.
+- **The golden rows.** McMullen's H-8 row is the only one that moves: "McMullen County holds 105 reports however
+  placed", re-checked against the county boundaries' name; its stores are unchanged. No other golden parcel's county is
+  spelt apart, and McMullen's water quality row stays silent (the county holds no RRC case and no oil and gas outfall,
+  however spelt). The ETL suite gains three checks, one for each line.
+- **Not changed.** No store or builder: the stores keep their sources' spellings, and the lines match past them.

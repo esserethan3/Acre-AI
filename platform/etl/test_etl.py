@@ -45861,6 +45861,45 @@ check("none placed within 2 mi — Collin County holds 1 report however placed, 
       and not _l5.lint(_l5h1),
       f"  the H-8 line: a county's one report is 1 report, not reaching water: {_l5h1[:160]}")
 
+# County names the stores spell apart from the county boundaries (2026-11-16): the H-8 workbooks write "DE WITT" and
+# "MCMULLEN", TCEQ's files "Dewitt", a register "Mcculloch"; a parcel carries "DeWitt", "McMullen" and "McCulloch".
+_l5d2 = _l5tf.mkdtemp()
+with _l5gz.open(os.path.join(_l5d2, "h8_spelt.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"note": "three reports, for the test"},
+               "reports": [{"county": c, "year": 2015, "placed": "none", "lat": None, "lon": None,
+                            "reached_water": None, "liquid": "crude oil"} for c in ("De Witt", "De Witt", "Mcmullen")]},
+              fh)
+_l5save = _l5h8.PATH
+try:
+    _l5h8.PATH = os.path.join(_l5d2, "h8_spelt.json.gz")
+    _l5h8.reload()
+    _l5dw = _l5h8.clause(29.08, -97.36, "DeWitt") or ""
+    _l5mm = _l5h8.clause(28.46, -98.55, "McMullen") or ""
+finally:
+    _l5h8.PATH = _l5save
+    _l5h8.reload()
+check("DeWitt County holds 2 reports however placed, 0 of them reaching water" in _l5dw
+      and "McMullen County holds 1 report however placed, not reaching water" in _l5mm and "Mcmullen" not in _l5mm,
+      "  the H-8 line: the workbooks' De Witt and Mcmullen are the parcel's DeWitt and McMullen, matched on their "
+      f"letters and named as the parcel's record names them: {_l5dw[_l5dw.find('DeWitt County'):][:70]}")
+_l5oq = (_ofq.rrc_cases, _ofq.og_permits, _ofq._counties)
+try:
+    _ofq.rrc_cases = lambda lat, lon, radius_m=0: {"n": 0}
+    _ofq.og_permits = lambda lat, lon, radius_m=0: {"n": 0}
+    _ofq._counties = lambda: ({"Dewitt": 9}, {"Dewitt": 2})
+    _l5qd = _ofq.clause(29.08, -97.36, "DeWitt") or ""
+finally:
+    _ofq.rrc_cases, _ofq.og_permits, _ofq._counties = _l5oq
+check("no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in DeWitt County "
+      "(the county holds 9)" in _l5qd and "(the county holds 2 such outfalls)" in _l5qd,
+      "  the oilfield water quality line: a county the cases and outfalls file as Dewitt is the parcel's DeWitt, its "
+      "cases and outfalls counted")
+import districtregisters as _l5dr                                          # noqa: E402
+check([_l5dr._county_name(n) for n in ("Mcculloch", "De Witt", "LA SALLE", "Gonzales", "McLennan", "Mcmullen")]
+      == ["McCulloch", "DeWitt", "La Salle", "Gonzales", "McLennan", "McMullen"],
+      "  the district register line: a register's county as the county boundaries name it, DeWitt and McCulloch among "
+      "them")
+
 # The map change line: FEMA's own "None" is quoted; its other statuses read as before.
 _l5mn = _l5mc.letter({"category": "LOMA", "case": "13-06-0001A", "ended": "2013-03-07", "lot": "Single structure",
                       "outcome": "Structure denied", "reval": "None"})

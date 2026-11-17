@@ -36197,7 +36197,7 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
-      and "keys" not in _old262 and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8"),
+      and "keys" not in _old262 and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9"),
       "  the builder's record carries each of them, and never the lease key that joined it")
 # A record that sums more than one lease says how many, and the site line says a total of several leases as one.
 import oilwells as _ow262                                                    # noqa: E402
@@ -36342,7 +36342,7 @@ _wm263 = _owl263.meta()
 _alone263 = ({v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
              | {v["sole_producer"] for v in _opr263._index().values() if v.get("sole_producer")})
 _own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
-check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8")
+check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9")
       and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
       and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
       and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
@@ -36773,7 +36773,7 @@ _two265 = {"O-10-000001": dict(_a265, wells=["32900001", "32900009"]), "O-10-000
 _pl265, _g265 = _bow265._production(["O-10-000001", "O-10-000003"], "32900001", _two265)
 check(_pr265 is not None and _pr265["basis"] == "well" and _pr265.get("y12") == [10, 9] and _pr265.get("m12") == [1800, 0, 0, 0]
       and _pl265 is not None and "y12" not in _pl265 and "m12" not in _pl265
-      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8"),
+      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9"),
       "  the builder keeps the two counts beside a well-basis record's first twelve months, and a record that sums two "
       "leases has neither the months nor the counts")
 _ph265 = [_ow265.first_year_months_phrase({"y12": y} if y else {}) for y in ([12, 12], [12, 9], [10, 9], [11, 11], [0, 0], None)]
@@ -36800,7 +36800,7 @@ for _w in _ws265:
         _cmp265.append((_w, _od265.own_first_year(_w["api"], str(_w["production"]["first"]))))
 _same265 = [w for w, g in _cmp265 if g is not None and list(g) == list(w["production"].get("y12") or [])]
 _part265 = [w for w, g in _cmp265 if g is not None and not (g[0] == 12 and g[1] == 12)]
-check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8") and _pc265 is not None
+check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9") and _pc265 is not None
       and (_wm265.get("production") or {}).get("months_not_filed_with_a_figure") == _pc265
       and len(_cmp265) > 1000 and len(_same265) == len(_cmp265),
       f"  on the stores as built: the wells store is {_wm265.get('version')} and left out {_pc265} figures in months "
@@ -39954,7 +39954,7 @@ check(len(_sole263s) == _pm263s.get("entities_with_a_sole_producer") and len(_so
       f"  on the stores as built: the production index names {len(_sole263s):,} sole producers, as "
       "its meta counts, each one of the entity's two or more bores on file, its first month on file with production inside the "
       "entity's cycle")
-check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8")
+check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8", "oil-wells-9")
       and (_wm263s.get("counts") or {}).get("production_well_by_its_lease_s_other_bores_plugged_before_its_first_month", 0) > 500
       and "others_plugged_before_first" in (_wm263s.get("rules") or {})
       and len(_pb263s) > 10 and all(w["production"]["basis"] == "well" and w["api"] in _sp317_263s for w in _pb263s)
@@ -41245,6 +41245,50 @@ check(bool(_h308) and _cl308.split(" — ")[1] == _h308 and _h308.startswith(f"{
       f"plugged and carry H-15 reports")
 del _near308, _open308
 release_stores()
+# ---------------------------------------------------------------- a formation at its newest filing's depth (2026-11-17)
+print("\noil wells: a formation counts at the depth its newest filing gives, and the reader that re-reads the row")
+import oil_sources as _os462                                                 # noqa: E402
+
+
+def _bore462(*filings):
+    """A well bore's record from one completion's filings, as the Full Wellbore file's reader makes it."""
+    return _os462._well({"api": "50199999", "td": 5000, "completions": [{"key": None, "filings": list(filings)}]})
+
+
+def _last462(rec):
+    """{formation: depth} by the line's rule: a formation's last pair with a depth."""
+    out = {}
+    for nm, dp in rec.get("forms") or []:
+        if dp:
+            out[nm] = dp
+    return out
+
+
+# Yoakum's three shapes on 2026-11-17 (oil_wells_check.py found them): a newer filing gives an older one's depth
+# again after a middle one; the newest gives one formation two depths; the oldest's depth comes back in the newest.
+_a462 = _bore462({"w2g1": "1997-02-10", "forms": [["SAN ANDRES", 4555]]},
+                 {"w2g1": "1991-09-09", "forms": [["SAN ANDRES", 4710]]},
+                 {"w2g1": "1990-11-14", "forms": [["SAN ANDRES", 4555]]})
+_b462 = _bore462({"w2g1": "2019-03-18", "forms": [["SAN ANDRES", 4600], ["SAN ANDRES", 4680]]},
+                 {"w2g1": "1989-12-18", "forms": [["SAN ANDRES", 4680]]})
+_c462 = _bore462({"w2g1": "2022-04-06", "forms": [["YATES", 3166], ["SEVEN RIVERS", 3300]]},
+                 {"w2g1": "2021-12-07", "forms": [["YATES", 2401]]},
+                 {"w2g1": "2021-10-13", "forms": [["YATES", 3166], ["QUEEN", 3700]]})
+check(_last462(_a462) == {"SAN ANDRES": 4555} and _last462(_b462) == {"SAN ANDRES": 4680}
+      and _last462(_c462) == {"YATES": 3166, "SEVEN RIVERS": 3300, "QUEEN": 3700}
+      and sorted(map(tuple, _a462["forms"])) == [("SAN ANDRES", 4555), ("SAN ANDRES", 4710)]
+      and len(_c462["forms"]) == 4,
+      "  a formation's last pair is the depth its newest filing gives, each pair kept once where its latest filing "
+      "gives it (kept where it first came, a newer filing's repeat of an older depth left the middle one last)")
+_owsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import oil_wells_check as _owck                                              # noqa: E402
+sys.path[:] = _owsp
+check(_owck.self_test(quiet=True) == 0,
+      "  the oil wells reader's self-test: the Full Wellbore file's fields at the guide's positions, a bore "
+      "placed at its new location or its first bottom spot, horizontal by permit, bottom spot or perforations, the "
+      "H-15 statuses and the formations by the newest filing, and the row's phrases, with no request made")
+del _a462, _b462, _c462, _owsp
 # ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
 print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
 import tempfile as _tf311                                                     # noqa: E402
@@ -45371,7 +45415,7 @@ _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
 check(_drw["meta"]["version"] == "design-read-4"
-      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8")
+      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9")
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]

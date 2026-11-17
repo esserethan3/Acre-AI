@@ -142,17 +142,17 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
-     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/301.json.gz": "2f9399f927ef4e64",
+     "data/oil/wells/389.json.gz": "28fff87a64f8d5af"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
-     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/301.json.gz": "2f9399f927ef4e64",
+     "data/oil/wells/389.json.gz": "28fff87a64f8d5af"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -183,9 +183,9 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/109.json.gz": "79519997808f30eb",
-     "data/oil/wells/301.json.gz": "f5f4cff91089ea15",
-     "data/oil/wells/389.json.gz": "ef9f4bab730c2b5a",
+     "data/oil/wells/109.json.gz": "6e1d62fe9395c830",
+     "data/oil/wells/301.json.gz": "2f9399f927ef4e64",
+     "data/oil/wells/389.json.gz": "28fff87a64f8d5af",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -781,16 +781,16 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/135.json.gz": "8c7991164a959392"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d",
-     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/135.json.gz": "8c7991164a959392",
+     "data/oil/wells/329.json.gz": "c57fff5cd961e55c"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -821,9 +821,9 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/135.json.gz": "8f2ad871f0ee535d",
-     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/135.json.gz": "8c7991164a959392",
+     "data/oil/wells/329.json.gz": "c57fff5cd961e55c",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -1385,17 +1385,17 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
-     "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/371.json.gz": "51679569ce70dcaf",
+     "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/003.json.gz": "0b53873a6006dbac",
-     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
-     "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/003.json.gz": "3f5af74f3ed86b09",
+     "data/oil/wells/371.json.gz": "51679569ce70dcaf",
+     "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -1426,7 +1426,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
+     "data/oil/wells/371.json.gz": "51679569ce70dcaf",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -1913,15 +1913,15 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
-     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/311.json.gz": "282d32bd2406eee0",
+     "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
-     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/311.json.gz": "282d32bd2406eee0",
+     "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -1952,7 +1952,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/311.json.gz": "1bf28bc93cd50b2e",
+     "data/oil/wells/311.json.gz": "282d32bd2406eee0",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -2482,19 +2482,19 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
-     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
-     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
-     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/173.json.gz": "808a9488a85ec22a",
+     "data/oil/wells/227.json.gz": "06b2e38ab146a9e1",
+     "data/oil/wells/317.json.gz": "98ae54d3a686b00c",
+     "data/oil/wells/329.json.gz": "c57fff5cd961e55c"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
-     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
-     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
-     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/173.json.gz": "808a9488a85ec22a",
+     "data/oil/wells/227.json.gz": "06b2e38ab146a9e1",
+     "data/oil/wells/317.json.gz": "98ae54d3a686b00c",
+     "data/oil/wells/329.json.gz": "c57fff5cd961e55c"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -2525,10 +2525,10 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/173.json.gz": "c77cf61e989830c6",
-     "data/oil/wells/227.json.gz": "cdbbb2a81faff174",
-     "data/oil/wells/317.json.gz": "fbb35f524b9a0369",
-     "data/oil/wells/329.json.gz": "a0bd7ca998ca5969",
+     "data/oil/wells/173.json.gz": "808a9488a85ec22a",
+     "data/oil/wells/227.json.gz": "06b2e38ab146a9e1",
+     "data/oil/wells/317.json.gz": "98ae54d3a686b00c",
+     "data/oil/wells/329.json.gz": "c57fff5cd961e55c",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -3060,24 +3060,24 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/009.json.gz": "dbe64f6bd45aa741",
-     "data/oil/wells/089.json.gz": "acffd0911d58e97a",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/009.json.gz": "8cb224d277eaea79",
+     "data/oil/wells/089.json.gz": "99097fa57a596b3f",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
-     "data/oil/wells/149.json.gz": "4a352381de4ce0fb",
-     "data/oil/wells/307.json.gz": "cb1031fadde40f3b",
-     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
+     "data/oil/wells/149.json.gz": "2fa242c54010167a",
+     "data/oil/wells/307.json.gz": "62513a5ac220ebc0",
+     "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/009.json.gz": "dbe64f6bd45aa741",
-     "data/oil/wells/089.json.gz": "acffd0911d58e97a",
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/009.json.gz": "8cb224d277eaea79",
+     "data/oil/wells/089.json.gz": "99097fa57a596b3f",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
-     "data/oil/wells/149.json.gz": "4a352381de4ce0fb",
+     "data/oil/wells/149.json.gz": "2fa242c54010167a",
      "data/oil/wells/259.json.gz": "80a5c56c7e06ab47",
-     "data/oil/wells/307.json.gz": "cb1031fadde40f3b",
-     "data/oil/wells/355.json.gz": "5a61c3cb7c1b5eca"
+     "data/oil/wells/307.json.gz": "62513a5ac220ebc0",
+     "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -3289,7 +3289,7 @@
     "drilling_permits": "drilling permits on file: the Railroad Commission's permits to drill or re-enter a well (its Drilling Permit Master of 2026-11-07, read 2026-11-08), counted back from the file's date — within 5 mi, 30 permits issued in the 12 months and 42 in the 36 (30 and 38 horizontal), 30 and 45 wells spudded, and 29 permits to recomplete a well in the 36 months; within 10 mi, 68 permits issued in the 12 months and 134 in the 36 (60 and 112 horizontal), 65 and 134 wells spudded, and 42 permits to recomplete a well in the 36 months; the nearest of the last 12 months, API 42-501-37694 at 1.1 mi, issued 2026-04-29, horizontal, a spud date 2026-07-02; 17 permits of the last 24 months within 10 mi carry no spud date and have not expired; the busiest year of 2017–2025 within 10 mi was 2017, with 83 permits — a permit is leave to drill: not a well drilled, not a frac job and not water used, and a permit with no spud date may expire undrilled",
     "produced_water_tests": "produced water on test: the Railroad Commission's oil and gas well tests (its W-10 and G-10 files of 2026-10-24, read 2026-11-08), each completion's latest of the 24 months — within 5 mi, 1,059 oil wells reported 241,743 barrels of water a day between them on their latest tests, a median of 152 a well and the largest 5,262, 88 percent of the liquids they made; 209 more completions were reported shut in; within 10 mi, 2,761 oil wells reported 768,078, a median of 183 a well and the largest 6,517, 90 percent of the liquids they made; 601 more completions were reported shut in; the tests dated 2025-04 to 2026-09 — a test-day rate is one day's production as the operator reported it on Form W-10 or G-10: not an annual volume and not water anyone sells, and an oil lease's only producing well or a gas well at or under 100 MCF a day may file no test",
     "oilfield_violations": "inspection violations on file: the Railroad Commission's inspectors' findings at oil and gas wells since August 2015 (its Oil/ICE violations file of 2026-11-07, read 2026-11-08) — within 2 mi, 131 violations at 102 wells, 62 of them in the 5 years to the file's date: by rule, 44 waste and pit, 4 spill cleanup, 5 plugging, 19 casing and well-control, 47 disposal and injection well and 12 other; 1 found not corrected on a backcheck; within 5 mi, 397 violations at 286 wells, 227 of them in the 5 years to the file's date; 5 found not corrected on a backcheck, 2 sent to the state's plugging or cleanup programs — a violation is an inspector's finding at a well, certified on RRC's review: not contamination found in water, a finding since corrected stays on file, and a lease's or facility's with no well named is not counted",
-    "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 1,265 well bores, 44 horizontal, 1,165 on a lease or gas well reporting production in the last 12 months, 274 plugged — 140 of the well bores not plugged carry H-15 reports, whose status RRC's guide gives as that of \"the 25+ year old inactive wellbore relative to H-15 test requirements\"; by each one's most current report: 97 \"Wellbore status has changed and bore is now COMPLIANT\", 28 \"H15 filed was APPROVED\", 1 \"H15 was filed but not APPROVED\", 1 \"UIC H5 Violation\", 13 with no status on it — formations their filings top most often: SAN ANDRES (median 4,583 ft, 695 wells), YATES (median 3,120 ft, 377 wells), GRAYBURG (median 4,304 ft, 237 wells) — the horizontals: 1 parent, 1 child, 9 standalone, and 33 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-501-33548 at 0.1 mi, vertical or directional, total depth 5,300 ft, in the Permian (Midland) play, completed 2018-08; 16,941,420 bbl of oil and condensate and 32,367,938 mcf of gas from 1993-01 (where RRC's production data begins) to 2026-08, its lease's (lease of 120 wells), not split among them; the last 12 months reported 238,590 bbl and 674,438 mcf; casing 13.375 in to 520 ft, 5.5 in to 5,300 ft; latest test (W-10, 2025-05-02): 870 bbl/d of water with 20.0 bbl/d of oil and 593 mcf/d of gas (43.5 bbl of water a barrel of oil) — nearest horizontal: API 42-501-36430 at 0.1 mi, horizontal, total depth 5,934 ft (true vertical), lateral 2,040 ft, in the Permian (Delaware) play, completed 2014-12; 820,967 bbl of oil and condensate and 109,944 mcf of gas from 2014-12 to 2026-08, its lease's (lease of 2 wells), not split among them; the last 12 months reported 68,936 bbl and 4,759 mcf; casing 9.625 in to 2,370 ft, 5.5 in to 9,175 ft; frac (FracFocus, 2014-12-18): 339,160 lb of proppant, 166 lb/ft (sand; 100 mesh), 487,762 gal of base water, 6 bbl/ft, gel or hybrid; no offset lateral within a quarter mile in its zone; latest test (W-10, 2026-04-26): 1,644 bbl/d of water with 216.0 bbl/d of oil and 0 mcf/d of gas (7.6 bbl of water a barrel of oil) — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
+    "oil_wells": "oil and gas wells within 2 mi (RRC's Full Wellbore file of 2026-11-07, production through 2026-08, FracFocus): 1,265 well bores, 44 horizontal, 1,165 on a lease or gas well reporting production in the last 12 months, 274 plugged — 140 of the well bores not plugged carry H-15 reports, whose status RRC's guide gives as that of \"the 25+ year old inactive wellbore relative to H-15 test requirements\"; by each one's most current report: 97 \"Wellbore status has changed and bore is now COMPLIANT\", 28 \"H15 filed was APPROVED\", 1 \"H15 was filed but not APPROVED\", 1 \"UIC H5 Violation\", 13 with no status on it — formations their filings top most often: SAN ANDRES (median 4,582 ft, 695 wells), YATES (median 3,121 ft, 377 wells), GRAYBURG (median 4,304 ft, 237 wells) — the horizontals: 1 parent, 1 child, 9 standalone, and 33 not classed for want of a bottom location or a start on file — nearest with a completion on file: API 42-501-33548 at 0.1 mi, vertical or directional, total depth 5,300 ft, in the Permian (Midland) play, completed 2018-08; 16,941,420 bbl of oil and condensate and 32,367,938 mcf of gas from 1993-01 (where RRC's production data begins) to 2026-08, its lease's (lease of 120 wells), not split among them; the last 12 months reported 238,590 bbl and 674,438 mcf; casing 13.375 in to 520 ft, 5.5 in to 5,300 ft; latest test (W-10, 2025-05-02): 870 bbl/d of water with 20.0 bbl/d of oil and 593 mcf/d of gas (43.5 bbl of water a barrel of oil) — nearest horizontal: API 42-501-36430 at 0.1 mi, horizontal, total depth 5,934 ft (true vertical), lateral 2,040 ft, in the Permian (Delaware) play, completed 2014-12; 820,967 bbl of oil and condensate and 109,944 mcf of gas from 2014-12 to 2026-08, its lease's (lease of 2 wells), not split among them; the last 12 months reported 68,936 bbl and 4,759 mcf; casing 9.625 in to 2,370 ft, 5.5 in to 9,175 ft; frac (FracFocus, 2014-12-18): 339,160 lb of proppant, 166 lb/ft (sand; 100 mesh), 487,762 gal of base water, 6 bbl/ft, gel or hybrid; no offset lateral within a quarter mile in its zone; latest test (W-10, 2026-04-26): 1,644 bbl/d of water with 216.0 bbl/d of oil and 0 mcf/d of gas (7.6 bbl of water a barrel of oil) — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split among its wells, and Texas reports no produced water monthly",
     "offset_design": null,
     "h8_spills": "oilfield loss reports within 2 mi (RRC Form H-8, 2009–2026): 8 placed closely enough to count here (2 by their own GPS; 6 at the centre of the wells on their lease, all within a mile of that centre), 431 bbl lost and 397 recovered as reported — nearest: 2011-02-01, crude, 10 bbl lost and 7 bbl recovered, at a tank battery, equipment failure, 0.6 mi away by the centre of its lease's 110 wells — Yoakum County holds 335 reports however placed, 0 of them reaching water, 10 of produced water — a loss the operator reported, as reported: not a spill's footprint, its cleanup or a finding of contamination; a lease-placed point is the centre of the lease's wells, not where the loss was",
     "salinity_trend": "salinity over time in water wells and springs within 3 mi (TWDB groundwater database): 1 well sampled for chloride or dissolved solids on dates at least three years apart, not rising (rising: the latest result at least half again the first and 100 mg/L above it) — what TWDB's samples show over time, not a cause or a finding about any site",
@@ -3390,13 +3390,13 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/501.json.gz": "fb834ad1abf9c297"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/501.json.gz": "124a009b3a1d9900"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/501.json.gz": "fb834ad1abf9c297"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/501.json.gz": "124a009b3a1d9900"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -3427,8 +3427,8 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/165.json.gz": "dd160d0a68616f51",
-     "data/oil/wells/501.json.gz": "fb834ad1abf9c297",
+     "data/oil/wells/165.json.gz": "9b6b21ef5a43f1e0",
+     "data/oil/wells/501.json.gz": "124a009b3a1d9900",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },
@@ -3993,21 +3993,21 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/235.json.gz": "42a432ec424a2872",
-     "data/oil/wells/331.json.gz": "29000c391dacf28f",
-     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
-     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
-     "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/235.json.gz": "319b6942008d3cd8",
+     "data/oil/wells/331.json.gz": "9646e55769b846fc",
+     "data/oil/wells/371.json.gz": "51679569ce70dcaf",
+     "data/oil/wells/383.json.gz": "cec4e9d9d70ed1b4",
+     "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "offset_design": {
-     "data/oil/design_read.json": "e22f87f0f2efcacd",
-     "data/oil/wells.meta.json": "bd01ae459d0bf412",
-     "data/oil/wells/235.json.gz": "42a432ec424a2872",
-     "data/oil/wells/331.json.gz": "29000c391dacf28f",
-     "data/oil/wells/371.json.gz": "14a1a41e56ad6fb4",
-     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
-     "data/oil/wells/385.json.gz": "9ff1eaea76c27da8"
+     "data/oil/design_read.json": "a9b626791151d540",
+     "data/oil/wells.meta.json": "588936dcd1983221",
+     "data/oil/wells/235.json.gz": "319b6942008d3cd8",
+     "data/oil/wells/331.json.gz": "9646e55769b846fc",
+     "data/oil/wells/371.json.gz": "51679569ce70dcaf",
+     "data/oil/wells/383.json.gz": "cec4e9d9d70ed1b4",
+     "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "h8_spills": {
      "data/water/h8_spills.json.gz": "e66861ab558e255a"
@@ -4038,7 +4038,7 @@
      "data/water/shakemaps.json.gz": "c0b39cd632f62706"
     },
     "frac_water_ahead": {
-     "data/oil/wells/383.json.gz": "578c9c57b01c04de",
+     "data/oil/wells/383.json.gz": "cec4e9d9d70ed1b4",
      "data/water/drilling_permits.json.gz": "0c6ab4607ed2b5c1",
      "data/water/fracfocus_tx.json.gz": "c7b433301943701f"
     },

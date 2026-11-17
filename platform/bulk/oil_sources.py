@@ -107,7 +107,10 @@ def _size(inch: str, num_: str, den: str) -> float | None:
 
 def _well(w: dict) -> dict:
     """A well bore's record from its segments: the current completion is the latest filing with perforations, else the
-    latest filing; casing strings and formation tops are every filing's, each kept once, oldest first."""
+    latest filing; casing strings are every filing's, each kept once, oldest first; formation tops are every
+    filing's, each [name, depth] kept once where its latest filing gives it, oldest first, so a formation's last pair
+    is the depth its newest filing gives (a pair an older filing gave and a newer one gives again sits with the newer;
+    kept where it first came, as until 2026-11-17, a formation's last pair could be an older filing's)."""
     fl = [f for c in w["completions"] for f in c["filings"]]
     order = lambda f: (f.get("w2g1") or f.get("compl") or f.get("filed") or "")      # noqa: E731
     perf_f = [f for f in fl if f.get("perfs")]
@@ -118,12 +121,11 @@ def _well(w: dict) -> dict:
             if (c[0], c[2]) not in seen:
                 seen.add((c[0], c[2]))
                 cas.append(c)
-    forms, seen = [], set()
-    for f in sorted(fl, key=order):
-        for nm, dp in f.get("forms", []):
-            if (nm, dp) not in seen:
-                seen.add((nm, dp))
-                forms.append([nm, dp])
+    at: dict = {}
+    for i, f in enumerate(sorted(fl, key=order)):
+        for j, (nm, dp) in enumerate(f.get("forms", [])):
+            at[(nm, dp)] = (i, j)             # the latest place a filing gives the pair
+    forms = [[nm, dp] for (nm, dp), _where in sorted(at.items(), key=lambda kv: kv[1])]
     rec = {k: w[k] for k in ("api", "orig_compl", "td", "plugged", "shut_in", "loc", "ext") if w.get(k) is not None}
     rec["keys"] = [c["key"] for c in w["completions"] if c.get("key")]
     dated: list[list] = []

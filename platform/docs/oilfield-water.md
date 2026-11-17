@@ -5025,6 +5025,17 @@ record cites by hash is on `main`.
   and its self-test, 9.5 against 10.8, the presentation suite 43 seconds against 49, the portal suite 98 against 119,
   the tenancy suite 34 against 39 and the type check 75 against 84. Of those six steps, only the checkout took longer
   than in run 3532, the other five less time. The job ended 11.3 minutes inside its 30-minute limit.
+- *2026-11-17, #200:* A reader for the violations row, a chapter cited alone, and #199's CI record: `ae88c5c3` and
+  `d4932796`. `checks.sh` passed in full on `d4932796`, 20 minutes (03:29 to 03:49 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change (`build_violations.py` is no scheduled builder),
+  and had nothing to run. Its smoke job, tests run 3535 (id 44013628818), passed every step from 03:56 to 04:01 UTC.
+  #200 merged with a merge commit, `4bb9fb65`, at 04:02 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3536 (id 44014342254), from 04:02 to 04:22 UTC: every suite and the type check
+  passed, in 19.8 minutes, against run 3534's 18.7. The checkout took 1.3 minutes against 1.4, the ETL suite, four
+  checks larger, a chapter cited alone, every committed violation's group, the violations reader's reading of the
+  block's file and its self-test, 10.8 against 9.5, the presentation suite 48 seconds against 43, the portal suite 115
+  against 98, the tenancy suite 37 against 34 and the type check 76 against 75. Of those six steps, only the checkout
+  took less time than in run 3534, the other five longer. The job ended 10.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

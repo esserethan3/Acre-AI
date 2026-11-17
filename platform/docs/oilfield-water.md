@@ -4980,6 +4980,18 @@ record cites by hash is on `main`.
   The app smoke, a step the record does not time, took 171 seconds against 16, 161 of them before headless Chromium
   asked for the first page: more than half of the 4.5 minutes the job took over run 3524, and #195 changed nothing
   that step serves or runs. The job ended 7.3 minutes inside its 30-minute limit.
+- *2026-11-16, #196:* A reader for the drilling-permit and frac-water-ahead rows, the wells the map does not place
+  counted in a play's median, and #195's CI record: `9a457209` and `25f63465`. `checks.sh` passed in full on
+  `25f63465`, 28 minutes (22:58 to 23:26 UTC); its runner-parity stage ran the one scheduled refresh the change
+  reaches, the earthquake refresh through `fracahead.py`, and it passed, exit 0 in 160 seconds. Its smoke job, tests
+  run 3527 (id 43979538517), passed every step from 23:28 to 23:35 UTC. #196 merged with a merge commit, `037e4373`,
+  at 23:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3528 (id
+  43980595541), from 23:35 to 23:54 UTC: every suite and the type check passed, in 18.8 minutes, against run 3526's
+  22.7. The checkout took 1.2 minutes against 0.9, the ETL suite, three checks larger, the permits with no position
+  kept and counted, 9.7 against 10.4, the presentation suite 45 seconds against 53, the portal suite 101 against 131,
+  the tenancy suite 35 against 40 and the type check 78 against 100. Of those six steps, only the checkout took longer
+  than in run 3526, the other five less time. The app smoke, a step the record does not time, took 25 seconds against
+  run 3526's 171. The job ended 11.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

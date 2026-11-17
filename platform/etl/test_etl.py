@@ -44800,6 +44800,25 @@ check(_mesk.get("events") == len(_sgsk.get("events") or []) > 0
       and _mesk.get("events_with_a_shakemap", 0) >= _mesk["events"]
       and sorted(e["time"] for e in _sgsk["events"]) == [e["time"] for e in _sgsk["events"]],
       f"  the store's {_mesk.get('events')} ShakeMaps each hold a whole grid reaching Texas, in time order")
+# A point amid four nodes of 3.5 is on MMI IV's bound: the four weighted nodes summed once gave 3.499999999999999, and
+# so III, at the Fort Stockton golden parcel (2026-11-17)
+_q35sk = _bsk.read_grid(_sk_cov(-104.11666666666667, 30.583333333333332, 1 / 60, 200, 40, [3.5] * 8000))
+_v35sk = _skw.mmi_at(_q35sk, bytes.fromhex(_q35sk["mmi10"]), 30.89, -102.88)
+check(_v35sk == 3.5 and _skw.roman(_v35sk) == "MMI IV (light, 3.5)"
+      and _skw.mmi_at(_gsk, bytes.fromhex(_gsk["mmi10"]), 31.05, -103.95) == 4.0,
+      f"  a point amid four nodes of 3.5 reads MMI IV, on the class's bound ({_v35sk!r}), and one halfway "
+      "between 3.0 and 5.0 reads 4.0 exactly")
+_fssk = _skw.at(30.89, -102.88)
+_lfssk = _skw.clause(30.89, -102.88) or ""
+check([e["id"] for v, e in _fssk if v >= 3.5] == ["tx2022wmmd", "tx2022yplg", "tx2024shcj"] and _fssk[2][0] == 3.5
+      and "the strongest shaking estimated at the centroid is MMI IV (light, 3.9)" in _lfssk
+      and "; 3 of them reached MMI IV or more here (" in _lfssk,
+      "  on the store as built, the third strongest map reads 3.5 exactly at the Fort Stockton golden parcel's "
+      "centroid, so the line counts three events at MMI IV or more there, not two")
+import shakemap_check as _scsk                                             # noqa: E402
+check(_scsk.self_test(quiet=True) == 0,
+      "  the ShakeMap reader (platform/qa/shakemap_check.py) takes the version ComCat held at the store's read, "
+      "reads a coverage and a grid.xml by the store's rule, and four nodes of 3.5 as 3.5, with no request made")
 import sitelines as _slsk                                                  # noqa: E402
 import goldenparcels as _gpsk                                              # noqa: E402
 import oilfieldlens as _olsk                                               # noqa: E402

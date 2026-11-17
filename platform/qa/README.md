@@ -59,6 +59,7 @@ step 81).
 | `h8_spills` | `h8_check.py` | RRC's H-8 workbooks and PDQ well table, as held; its GIS viewer, live (below) | below |
 | `drilling_permits` | `drilling_permits_check.py` | RRC's permit master, as held; its viewer, live (below) | below |
 | `frac_water_ahead` | `drilling_permits_check.py` | the same, FracFocus and the Full Wellbore file (below) | below |
+| `shaking` | `shakemap_check.py` | USGS ComCat's ShakeMaps as held at the store's read, live (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -130,6 +131,20 @@ the recompletions, then the nearest permit, the open ones and the busiest year; 
 the 24 months that no frac job has reached, how many spudded, and what they would take at the play's median job, over
 the jobs on every well a horizontal new-hole permit of the ten years names, placed on the map or not. Run: `python3
 platform/qa/drilling_permits_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The shaking reader** (`shakemap_check.py`, 2026-11-17). It asks USGS ComCat's FDSN event service, as
+`build_shakemaps.py` asks it, for every earthquake of M4 or more since 2000 that carries a ShakeMap in the seismicity
+store's box, held to ComCat's count of the same query, and reads each event's record with its superseded products: the
+ShakeMap read is the one ComCat held at the store's `read_at` (of each map's versions, the last updated by then unless
+it is a deletion; of those, the highest preferred weight, then the latest). Each version's medium-resolution MMI
+coverage, or an older map's `grid.xml` thinned to about 1/60 degree, is read by a parser of its own and held to its
+axes and shape, every node to the tenth. A grid is fetched only where the version's stated extent comes within 0.1
+degree of a golden centroid or of the edge of Texas's box; elsewhere the extent alone says whether the map reaches
+Texas. At each centroid every covering grid is interpolated in exact fractions, and the reader writes the row's facts
+as the row phrases them: how many events' maps reach Texas, the strongest at the centroid with its numeral, name and
+tenth, its event and the epicentre's distance (GRS80), and how many reach MMI IV and V there. A ShakeMap version or an
+event updated after the read is listed under `after_read`. Its self-test runs in the ETL suite. Run: `python3
+platform/qa/shakemap_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

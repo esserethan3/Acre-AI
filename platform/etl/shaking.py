@@ -8,7 +8,7 @@ The line speaks where some event's ShakeMap estimates Modified Mercalli Intensit
 read off the grid by bilinear interpolation: the strongest — its intensity in Roman numerals with ShakeMap's own tenth,
 the event's magnitude, date and place, and how far its epicentre lies from the centroid (GRS80, pointgrid) — then how
 many events reached IV or more there, and how many V or more. An intensity's Roman numeral is ShakeMap's value rounded,
-so IV runs from 3.5 to 4.5.
+so IV runs from 3.5 to 4.5, and an interpolated value is taken to the billionth so that one on a bound is on it.
 
 WHAT IT IS NOT. A model's estimate of the shaking at the centroid, from each event's magnitude, location, ground-motion
 models and the stations that recorded it: not a measurement at the parcel, not a forecast of earthquakes to come, not a
@@ -62,7 +62,9 @@ def meta() -> dict:
 
 
 def mmi_at(g: dict, cells: bytes, lat: float, lon: float) -> float | None:
-    """ShakeMap's MMI at a point, by bilinear interpolation between the four grid nodes around it; None off the grid."""
+    """ShakeMap's MMI at a point, by bilinear interpolation between the four grid nodes around it; None off the grid.
+    Written from the south-west node by its differences to the other three, so that four nodes of one value give that
+    value exactly, and taken to the billionth: four nodes of 3.5 give MMI IV, never 3.499999999999999 and III."""
     fx, fy = (lon - g["x0"]) / g["dx"], (lat - g["y0"]) / g["dy"]
     nx, ny = g["nx"], g["ny"]
     eps = 1e-6                                                  # a point on the grid's edge, give or take the float
@@ -73,7 +75,7 @@ def mmi_at(g: dict, cells: bytes, lat: float, lon: float) -> float | None:
     t, u = fx - i, fy - j
     v00, v10 = cells[j * nx + i], cells[j * nx + i + 1]
     v01, v11 = cells[(j + 1) * nx + i], cells[(j + 1) * nx + i + 1]
-    return ((1 - t) * (1 - u) * v00 + t * (1 - u) * v10 + (1 - t) * u * v01 + t * u * v11) / 10.0
+    return round((v00 + t * (v10 - v00) + u * (v01 - v00) + t * u * (v11 - v10 - v01 + v00)) / 10.0, 9)
 
 
 def at(lat, lon) -> list[tuple[float, dict]]:

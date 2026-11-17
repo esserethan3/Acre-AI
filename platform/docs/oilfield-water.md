@@ -4992,6 +4992,17 @@ record cites by hash is on `main`.
   the tenancy suite 35 against 40 and the type check 78 against 100. Of those six steps, only the checkout took longer
   than in run 3526, the other five less time. The app smoke, a step the record does not time, took 25 seconds against
   run 3526's 171. The job ended 11.2 minutes inside its 30-minute limit.
+- *2026-11-17, #197:* The dossier lists a well's permits the map does not place, and #196's CI record: `4dc61263` and
+  `0dcee23a`. `checks.sh` passed in full on `0dcee23a`, 25 minutes (00:03 to 00:28 UTC); its runner-parity stage ran
+  the one scheduled refresh the change reaches, the earthquake refresh through `drillingpermits.py`, and it passed,
+  exit 0 in 152 seconds. Its smoke job, tests run 3529 (id 43987994145), passed every step from 00:29 to 00:34 UTC.
+  #197 merged with a merge commit, `75ad7704`, at 00:48 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3530 (id 43990553047), from 00:48 to 01:08 UTC: every suite and the type check
+  passed, in 20.3 minutes, against run 3528's 18.8. The checkout took 1.1 minutes against 1.2, the ETL suite, two
+  checks larger, the dossier's permits the map does not place, 11.2 against 9.7, the presentation suite 49 seconds
+  against 45, the portal suite 116 against 101, the tenancy suite 39 against 35 and the type check 73 against 78. Of
+  those six steps, the checkout and the type check took less time than in run 3528, the other four longer. The job
+  ended 9.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11911,3 +11922,32 @@ builder guesses no address.
   bores, beside the eight placed permits of those bores), and a bore whose only permits of the window are unplaced has
   them said in its dossier and among its dates.
 - **Not changed.** The rings, the drilling-permit and frac-water-ahead lines, the golden rows, and every store.
+
+## A reader for the shaking row, and an intensity on its class's bound (2026-11-17)
+
+- **Why.** The shaking rows' facts were checked on 2026-11-10 by a reader written apart from the builder and never
+  kept, and no reader in `platform/qa/` re-read them: the shaking row was one of the ten kinds of golden row, of 34,
+  without one.
+- **The reader.** `platform/qa/shakemap_check.py` asks ComCat, as the builder asks it, for the earthquakes of M4 or
+  more since 2000 with a ShakeMap in the seismicity store's box, held to ComCat's count, and reads each event's
+  ShakeMap as ComCat held it at the store's read: of each map's versions, the last updated by then unless it is a
+  deletion, and of those the highest preferred weight, then the latest. Each version's MMI grid is read by a parser of
+  its own and held to its axes and shape, interpolated at each centroid in exact fractions, and the row's facts
+  written as the row phrases them. Read live on 2026-11-17: 177 events, every one reaching Texas as of the store's
+  read (2026-11-10, 04:20 UTC), 76 grids fetched; five events' records were updated after the read, their maps not,
+  and are listed for a person to read. Seven of the eight rows agreed with it, Kendall's in its silence.
+- **The fault it found, put right.** At the Fort Stockton golden parcel the third strongest map, ComCat's tx2024shcj,
+  reads exactly 3.5 at the centroid, the four grid nodes around it all 3.5. `shaking.mmi_at` summed the four weighted
+  nodes, and in floating point the weights came to a hair under one: 3.499999999999999, under MMI IV's bound, so the
+  line counted two events at MMI IV or more where its own rule gives three. `mmi_at` now writes the interpolation from
+  the south-west node by its differences to the other three, so that nodes of one value give that value exactly, and
+  takes the result to the billionth. Of 3,000 random points in Texas's box the line speaks at 996, and the change
+  moves nine lines: seven in their words, two from silent to speaking, a strongest map of exactly 3.5.
+- **The golden rows.** Fort Stockton's shaking row alone moves, "2 of them reached MMI IV or more here" to "3 of
+  them". The reader re-read all eight at source on a copy of the golden file holding the rows as the line now renders
+  them, every one agreeing, and the golden file is written again. The shaking rows' facts go into the `checked` lists
+  with the other readers' in the Tuesday batch.
+- **The suite.** Three checks: a point amid four nodes of 3.5 reads MMI IV; on the store as built, Fort Stockton's
+  centroid counts three events at MMI IV or more; and the reader's self-test, the version held at the read, the two
+  grid formats and the exact interpolation, with no request made.
+- **Not changed.** The store and its builder, every other line, and every other store.

@@ -62,6 +62,9 @@ step 81).
 | `shaking` | `shakemap_check.py` | USGS ComCat's ShakeMaps as held at the store's read, live (below) | below |
 | `produced_water_tests` | `well_tests_check.py` | RRC's W-10, G-10 and wellbore files, as held (below) | below |
 | `oilfield_violations` | `violations_check.py` | RRC's Oil/ICE violations file, as held (below) | below |
+| `state_easement_rates` | `glo_rates_check.py` | the GLO's easement application and its map, as held (below) | below |
+| `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
+| `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -171,6 +174,39 @@ that reader places it. Each rule's group follows its chapter and number, a chapt
 writes each ring's violations, wells, recent ones, groups, uncorrected, major and state-program counts as the row
 phrases them. Its self-test, and its reading of the ETL suite's violations fixture against the builder's, run in the
 ETL suite. Run: `python3 platform/qa/violations_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The easement rates reader** (`glo_rates_check.py`, 2026-11-17). It reads the General Land Office's easement
+application as the builder downloaded it, held to the sha256 and size its download note records, and its second page
+alone, as laid-out text (`pdftotext -layout`), each table from its own half of the page, where the builder reads the
+page word by word with each word's box. A row is its label and the dollar figures on its line: the pipeline rows under
+each term with five figures, the power line rows with four. The fiscal year is the one the page prints, the minimums
+and fees are read by their own sentences, and each table must say a rod is 16.5 feet. Region 2's counties are the ones
+`glo_regions_check.py`, run as a process of its own, reads off the regions map as wholly inside. It writes the region,
+the fiscal year, the pipeline and power line rates in the parcel's region, the damages and the minimums as the row
+phrases them. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_rates_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The University Lands reader** (`ul_check.py`, 2026-11-17). It reads University Lands' Rate and Damage Schedule as
+the builder downloaded it, held to the sha256 and size its download note records, as laid-out text (`pdftotext
+-layout`) where the builder reads it in reading order, and only the schedule's pages 1 to 13, sections I to XIII: the
+pages after them, on payment and the University's representatives, are not read. Each page's head and foot come off,
+the effective date must be the same on the first page's head and every page's foot, and each figure is read from its
+own section and item by the item's own words. University Lands' own layer of its sections is on ArcGIS Online, which
+the program does not ask, so the sections are read from the overlay the builder wrote, and the reader finds the one
+holding the centroid, or the nearest outline and how many lie within 25 mi, its own way (shapely in EPSG:3083,
+measured on GRS80). It writes both rows' phrases. Its self-test runs in the ETL suite. Run: `python3
+platform/qa/ul_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The lease-bids reader** (`glo_bids_check.py`, 2026-11-17). It reads every Tabulation of Bids the builder downloaded,
+each held to the sha256 and size of its download note, as words with their boxes (`pdftotext -bbox`) where the builder
+reads laid-out text, and places them by each tabulation's own headings. A tract is a line opening "MGL # n"; its acres
+are the figure under ACRES (a name glued to it split off), its counties the roster's names at the end of the words
+between the description's column and the acres (glued, joined by "and", "an", "&" or a comma, or cut short), its bids
+the dollar figures to the next tract, the high bid the largest. It is a water tract where the words after its number
+and left of the description name water and do not open SURVEYED or PUBLIC SCHOOL LAND, the next line counting only
+where it holds no bid. The bidders, lease numbers and legal descriptions are never printed or kept. It writes each
+county's row as the line phrases it. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_bids_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

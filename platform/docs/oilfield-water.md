@@ -5025,6 +5025,17 @@ record cites by hash is on `main`.
   and its self-test, 9.5 against 10.8, the presentation suite 43 seconds against 49, the portal suite 98 against 119,
   the tenancy suite 34 against 39 and the type check 75 against 84. Of those six steps, only the checkout took longer
   than in run 3532, the other five less time. The job ended 11.3 minutes inside its 30-minute limit.
+- *2026-11-17, #200:* A reader for the violations row, a chapter cited alone, and #199's CI record: `ae88c5c3` and
+  `d4932796`. `checks.sh` passed in full on `d4932796`, 20 minutes (03:29 to 03:49 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change (`build_violations.py` is no scheduled builder),
+  and had nothing to run. Its smoke job, tests run 3535 (id 44013628818), passed every step from 03:56 to 04:01 UTC.
+  #200 merged with a merge commit, `4bb9fb65`, at 04:02 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3536 (id 44014342254), from 04:02 to 04:22 UTC: every suite and the type check
+  passed, in 19.8 minutes, against run 3534's 18.7. The checkout took 1.3 minutes against 1.4, the ETL suite, four
+  checks larger, a chapter cited alone, every committed violation's group, the violations reader's reading of the
+  block's file and its self-test, 10.8 against 9.5, the presentation suite 48 seconds against 43, the portal suite 115
+  against 98, the tenancy suite 37 against 34 and the type check 76 against 75. Of those six steps, only the checkout
+  took less time than in run 3534, the other five longer. The job ended 10.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12028,3 +12039,72 @@ builder guesses no address.
   store's check takes its new version.
 - **Not changed.** The line, its rings and words, the file and the wells' positions in the store, and every other
   store. The freshness page takes the store's new size and version when it is next generated.
+
+## A reader for the state easement rates row (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the state easement rates rows: `glo_regions_check.py` reads the
+  application's regions map again, but not its rates. With the violations reader in, the row was one of the seven
+  kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/glo_rates_check.py` reads the application as held, its fee page as laid-out text, each
+  table from its own half of the page, not word by word as the builder reads it. Each row is its label and the dollar
+  figures on its line, the fiscal year the one the page prints, the minimums and fees their own sentences. Region 2's
+  counties are the ones `glo_regions_check.py` reads off the map as wholly inside, run as a process of its own. It
+  writes the row's phrases: the region, the fiscal year and its months, both terms' pipeline rates by size in the
+  parcel's region, the damages, the power line rates by capacity and the minimums. No request is made.
+- **Read on 2026-11-17.** The application of 2026-09-30, for fiscal year 2027, as read on 2026-11-10 and held: the
+  regions check read 19 counties wholly inside Region 2, its fit putting 99.7% of the state's outline on the map's
+  dark pixels. All eight rows agreed with the reader, each in its eight phrases, in 15 seconds. With five rows made
+  wrong by one figure each (a pipeline rate, the power line minimum, the fiscal year, a capacity's rate and Region 2's
+  count of counties), the reader found each.
+- **The suite.** One check, the reader's self-test, on the page's text as laid out: both tables' rows, the minimums
+  and fees, the fiscal year, the regions check's output and the row's phrases in Regions 2 and 3, and that a row with
+  a figure missing, a term or capacity not printed, a rod not 16.5 feet, a minimum not as printed, the regions check
+  failing or a county split, and damages that differ between the terms each fail.
+- **Not changed.** The store and its builder, the line, the golden rows, the regions check, and every other store.
+
+## A reader for the University Lands rows (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the two University Lands rows, the surface rates and the water charges:
+  with the easement rates reader in, they were two of the six kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/ul_check.py` reads the schedule as held, as laid-out text, its pages 1 to 13 alone
+  (sections I to XIII; the pages on payment and the University's representatives are not read), each figure from its
+  own section and item by the item's own words, and the effective date from the first page's head and every page's
+  foot. The sections come from the overlay the builder wrote, since University Lands' own layer is on ArcGIS Online,
+  which the program does not ask: the reader finds the section holding the centroid, or the nearest outline and the
+  count within 25 mi, with shapely in Texas Centric Albers, measured on the GRS80 ellipsoid, where the line works on a
+  plane about the centroid. It writes both rows' phrases. No request is made.
+- **Read on 2026-11-17.** The schedule effective January 1, 2026 (its file of 2026-10-13, read 2026-11-10) as held,
+  and the overlay's 3,226 sections: all 16 rows agreed with the reader, the Ector, Pecos and Reagan parcels' rows
+  speaking and the other ten silent, in a second. With six rows made wrong by one figure each (a count within 25 mi, a
+  distance, a count of more sections, a pipeline minimum, a price per 1,000 gallons and a section's number) and a
+  silent row made to speak, the reader found each.
+- **The suite.** One check, the reader's self-test, on pages written here: the pages' heads and feet, the sections in
+  order, every figure by its item's words, both rows' dollars and phrases, and the sections found its own way, with a
+  foot of another date or page number, a depth with no fee, a section missing and a produced-water figure not a
+  barrel's each failing.
+- **Not changed.** The stores and their builder, both lines, the overlay, the golden rows, and every other store.
+
+## A reader for the state lease bids row, and a bidder's name read as a tract's area (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the state lease bids rows: with the University Lands reader in, the row
+  was one of the four kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/glo_bids_check.py` reads the ten tabulations as held, as words with their boxes placed
+  by each tabulation's own headings, where the builder reads laid-out text and the end of each line. It finds each
+  tract's acres under ACRES, its counties at the end of the words left of them, its bids from its line to the next
+  tract's, and its water and depth flags by the builder's stated rules, and writes each county's row. The bidders,
+  lease numbers and legal descriptions are read only for those and never printed or kept. No request is made.
+- **Read on 2026-11-17.** Its 224 tracts from the ten sales, 2019-10-08 to 2026-10-20, are the store's to the record,
+  field by field: counties, acres, bids, high bid, the high bid an acre, depth limit and water. Getting there took the
+  layouts the ten print: a county cut short glued to its acres ("Throckmorto168.35"), a second county cut to "an"
+  glued to the acres, a dollar sign printed apart from its figure, an AREA heading set right of the area's words. All
+  eight rows agreed, the four counties with tracts in their figures and the other four in their silence, and with five
+  rows made wrong, a count, a range, an acreage, a date and a silent row made to speak, it found each.
+- **The fault it found, put right.** The builder reads a tract's area from its line and the first 40 characters of the
+  next, whatever that next line holds. Where it is a bid's line, the bidder's name is read as the area, so a bidder
+  named for a river or a bay would make a state tract a water tract. No bidder in the ten tabulations sets it off, so
+  no tract moves: the builder now reads the next line only where it holds no bid, and both it and the builder as it
+  was give the store's 224 tracts from the held tabulations to the record. The store is as built.
+- **The suite.** Two checks: a bid line under a tract is no part of its area (a bidder named for a river leaves a
+  state tract upland, and a bay's tract is still the bay's), failing against the builder as it was; and the reader's
+  self-test, on word boxes written here, the real layouts above among them.
+- **Not changed.** The store, the line, the golden rows, and every other store.

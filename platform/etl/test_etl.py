@@ -34069,6 +34069,15 @@ import goldenparcels as _gpus                                              # noq
 check("ul_surface" in _sllus.LINES and "oil/university_lands_surface.json" in (_fyus.get("stores") or {})
       and "ul_surface" in _gpus.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+# The University Lands reader (platform/qa/ul_check.py, 2026-11-17) reads the schedule as laid-out text, its pages 1 to
+# 13 alone, and finds the sections its own way, apart from the builder and both lines.
+_ulsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import ul_check as _ulck                                                   # noqa: E402
+sys.path[:] = _ulsp
+check(_ulck.self_test(quiet=True) == 0,
+      "  the University Lands reader's self-test: the pages' heads and feet, the sections in order, every figure by "
+      "its own item's words, both rows' dollars and phrases, and the sections found its own way, with no request made")
 release_stores()
 
 # ---------------------------------------------------------------- the GLO's lease sales of state minerals, by county (2026-11-10)
@@ -34116,6 +34125,16 @@ check(_pgl["sale"] == "2026-05-12" and sorted(_agl) == [2, 4, 6, 7, 22, 51, 71, 
       and not any("Bidder" in json.dumps(t) or "MF" in json.dumps(t) for t in _pgl["tracts"]),
       "  each tract's county is read from the county column as spelt (glued, two counties, wrapped, cut short), its acres "
       "where printed, its high bid, depth limit, water and geothermal flags; no bidder or lease number is kept")
+# A bid line under a tract is no part of its area (2026-11-17): the next line's first 40 characters were read whatever
+# they held, so a bidder named for a river made a state tract a water tract.
+_wgl = _bgl.parse("\n".join([
+    "   TABULATION OF BIDS", "   TUESDAY MAY 12, 2026",
+    "          AREA             LEGAL DESCRIPTION                       COUNTY ACRES",
+    "MGL # 12  STATE TRACT      10 ACRES OUT OF A TRACT                  Ward 10.00000",
+    "          Blue River Oil LLC                      $5,000.00 MF122999"]), "a made-up tabulation")["tracts"][0]
+check(not _wgl["water"] and _agl[51]["water"] and _wgl["high_usd"] == 5000.0,
+      "  a bid line under a tract is no part of its area: a bidder named for a river leaves a state tract upland, "
+      "and a bay's tract is still the bay's")
 
 
 def _refgl(text: str) -> str | None:
@@ -34170,6 +34189,15 @@ _fygl = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "
 check("state_lease_bids" in _slgl.LINES and "oil/glo_lease_bids.json" in (_fygl.get("stores") or {})
       and "state_lease_bids" in _gpgl.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+# The lease-bids reader (platform/qa/glo_bids_check.py, 2026-11-17) reads the tabulations' word boxes by their column
+# headings, apart from the builder's laid-out text.
+_gbsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import glo_bids_check as _gbck                                             # noqa: E402
+sys.path[:] = _gbsp
+check(_gbck.self_test(quiet=True) == 0,
+      "  the lease-bids reader's self-test: the word boxes, the columns, each tract's counties (glued, joined, cut "
+      "short), acres, bids and flags, and the row's phrases, with no request made")
 release_stores()
 
 # ---------------------------------------------------------------- the GLO's right-of-way rates across state land, by region (2026-11-10)
@@ -34348,6 +34376,15 @@ check(_g7s["page"] in _g7.PAGES and isinstance(_g7s.get("also_linked"), list)
       and all(a["fiscal_year"] < _g7s["fiscal_year"] and a["page"] in _g7.PAGES for a in _g7s["also_linked"]),
       f"  the store's form is from one of the two pages and every other form linked is of an earlier year: FY "
       f"{_g7s['fiscal_year']} from {_g7s['page']}, also {[(a['fiscal_year'], a['page']) for a in _g7s.get('also_linked', [])]}")
+# The easement rates reader (platform/qa/glo_rates_check.py, 2026-11-17) reads the application's fee page apart from the
+# builder: as laid-out text, each table from its own half of the page, not word by word with each word's box.
+_grsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import glo_rates_check as _grck                                            # noqa: E402
+sys.path[:] = _grsp
+check(_grck.self_test(quiet=True) == 0,
+      "  the easement rates reader's self-test: both tables' rows by their labels, the minimums and fees by their own "
+      "sentences, the fiscal year, the regions check's counties and the row's phrases, with no request made")
 release_stores()
 # ---------------------------------------------------------------- a district's counties, one rule (2026-11-10)
 print("\ndistrict counties: the directory takes gcd_counties.json's verdict, and every store's copy is the directory's")

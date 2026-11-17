@@ -165,7 +165,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-10 | 7 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-10 | 7 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 16 | 90 |
-| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-10 | 7 | 30 |
+| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-17 | 0 | 30 |
 | `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 7 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 60 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 17 | 90 |
@@ -227,7 +227,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_water_proppant.json` | ONE_OFF | — | source states | 2026-01-09 | 2026-11-09 | 8 | — |
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 62 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-16 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-17 | 0 | — |
 | `district_fee_requests.json` | DERIVED | — | not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing | — | — | — | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-17 | 0 | — |
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 8 | — |

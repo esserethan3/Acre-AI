@@ -5036,6 +5036,18 @@ record cites by hash is on `main`.
   block's file and its self-test, 10.8 against 9.5, the presentation suite 48 seconds against 43, the portal suite 115
   against 98, the tenancy suite 37 against 34 and the type check 76 against 75. Of those six steps, only the checkout
   took less time than in run 3534, the other five longer. The job ended 10.2 minutes inside its 30-minute limit.
+- *2026-11-17, #201:* Readers for the state easement rates, University Lands and state lease bids rows, a bidder's
+  name read as no tract's area, and #200's CI record: `5c294a91`, `3e0d5049`, `d7b089a3` and `35e83208`. `checks.sh`
+  passed in full on `35e83208`, 20 minutes (04:59 to 05:20 UTC); its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change (`build_glo_lease_bids.py` is no scheduled builder), and had nothing
+  to run. Its smoke job, tests run 3537 (id 44023548129), passed every step from 05:21 to 05:26 UTC. #201 merged with
+  a merge commit, `b8f44d76`, at 05:28 UTC, and the session's branch went on from it. The push that merged it ran the
+  full job, run 3538 (id 44024400240), from 05:28 to 05:49 UTC: every suite and the type check passed, in 20.7
+  minutes, against run 3536's 19.8. The checkout took 1.1 minutes against 1.3, the ETL suite, four checks larger, the
+  easement rates, University Lands and lease-bids readers' self-tests and a bid line under a tract read as no part of
+  its area, 11.6 against 10.8, the presentation suite 49 seconds against 48, the portal suite 122 against 115, the
+  tenancy suite 39 against 37 and the type check 87 against 76. Of those six steps, only the checkout took less time
+  than in run 3536, the other five longer. The job ended 9.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

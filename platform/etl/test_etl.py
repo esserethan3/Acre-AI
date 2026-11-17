@@ -34348,6 +34348,15 @@ check(_g7s["page"] in _g7.PAGES and isinstance(_g7s.get("also_linked"), list)
       and all(a["fiscal_year"] < _g7s["fiscal_year"] and a["page"] in _g7.PAGES for a in _g7s["also_linked"]),
       f"  the store's form is from one of the two pages and every other form linked is of an earlier year: FY "
       f"{_g7s['fiscal_year']} from {_g7s['page']}, also {[(a['fiscal_year'], a['page']) for a in _g7s.get('also_linked', [])]}")
+# The easement rates reader (platform/qa/glo_rates_check.py, 2026-11-17) reads the application's fee page apart from the
+# builder: as laid-out text, each table from its own half of the page, not word by word with each word's box.
+_grsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import glo_rates_check as _grck                                            # noqa: E402
+sys.path[:] = _grsp
+check(_grck.self_test(quiet=True) == 0,
+      "  the easement rates reader's self-test: both tables' rows by their labels, the minimums and fees by their own "
+      "sentences, the fiscal year, the regions check's counties and the row's phrases, with no request made")
 release_stores()
 # ---------------------------------------------------------------- a district's counties, one rule (2026-11-10)
 print("\ndistrict counties: the directory takes gcd_counties.json's verdict, and every store's copy is the directory's")

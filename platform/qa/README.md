@@ -62,6 +62,7 @@ step 81).
 | `shaking` | `shakemap_check.py` | USGS ComCat's ShakeMaps as held at the store's read, live (below) | below |
 | `produced_water_tests` | `well_tests_check.py` | RRC's W-10, G-10 and wellbore files, as held (below) | below |
 | `oilfield_violations` | `violations_check.py` | RRC's Oil/ICE violations file, as held (below) | below |
+| `state_easement_rates` | `glo_rates_check.py` | the GLO's easement application and its map, as held (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -171,6 +172,17 @@ that reader places it. Each rule's group follows its chapter and number, a chapt
 writes each ring's violations, wells, recent ones, groups, uncorrected, major and state-program counts as the row
 phrases them. Its self-test, and its reading of the ETL suite's violations fixture against the builder's, run in the
 ETL suite. Run: `python3 platform/qa/violations_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The easement rates reader** (`glo_rates_check.py`, 2026-11-17). It reads the General Land Office's easement
+application as the builder downloaded it, held to the sha256 and size its download note records, and its second page
+alone, as laid-out text (`pdftotext -layout`), each table from its own half of the page, where the builder reads the
+page word by word with each word's box. A row is its label and the dollar figures on its line: the pipeline rows under
+each term with five figures, the power line rows with four. The fiscal year is the one the page prints, the minimums
+and fees are read by their own sentences, and each table must say a rod is 16.5 feet. Region 2's counties are the ones
+`glo_regions_check.py`, run as a process of its own, reads off the regions map as wholly inside. It writes the region,
+the fiscal year, the pipeline and power line rates in the parcel's region, the damages and the minimums as the row
+phrases them. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_rates_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

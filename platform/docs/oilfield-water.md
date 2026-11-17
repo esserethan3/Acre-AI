@@ -12028,3 +12028,25 @@ builder guesses no address.
   store's check takes its new version.
 - **Not changed.** The line, its rings and words, the file and the wells' positions in the store, and every other
   store. The freshness page takes the store's new size and version when it is next generated.
+
+## A reader for the state easement rates row (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the state easement rates rows: `glo_regions_check.py` reads the
+  application's regions map again, but not its rates. With the violations reader in, the row was one of the seven
+  kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/glo_rates_check.py` reads the application as held, its fee page as laid-out text, each
+  table from its own half of the page, not word by word as the builder reads it. Each row is its label and the dollar
+  figures on its line, the fiscal year the one the page prints, the minimums and fees their own sentences. Region 2's
+  counties are the ones `glo_regions_check.py` reads off the map as wholly inside, run as a process of its own. It
+  writes the row's phrases: the region, the fiscal year and its months, both terms' pipeline rates by size in the
+  parcel's region, the damages, the power line rates by capacity and the minimums. No request is made.
+- **Read on 2026-11-17.** The application of 2026-09-30, for fiscal year 2027, as read on 2026-11-10 and held: the
+  regions check read 19 counties wholly inside Region 2, its fit putting 99.7% of the state's outline on the map's
+  dark pixels. All eight rows agreed with the reader, each in its eight phrases, in 15 seconds. With five rows made
+  wrong by one figure each (a pipeline rate, the power line minimum, the fiscal year, a capacity's rate and Region 2's
+  count of counties), the reader found each.
+- **The suite.** One check, the reader's self-test, on the page's text as laid out: both tables' rows, the minimums
+  and fees, the fiscal year, the regions check's output and the row's phrases in Regions 2 and 3, and that a row with
+  a figure missing, a term or capacity not printed, a rod not 16.5 feet, a minimum not as printed, the regions check
+  failing or a county split, and damages that differ between the terms each fail.
+- **Not changed.** The store and its builder, the line, the golden rows, the regions check, and every other store.

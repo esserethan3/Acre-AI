@@ -36196,7 +36196,7 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "  a lease the completion table gives one well and another bore's filings also name is a lease of two: the well "
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
-_OW_VERSIONS = tuple(f"oil-wells-{_i}" for _i in range(6, 12))     # the wells store's versions the checks take
+_OW_VERSIONS = tuple(f"oil-wells-{_i}" for _i in range(6, 13))     # the wells store's versions the checks take
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
       and "keys" not in _old262
       and _bow262.VERSION in _OW_VERSIONS,
@@ -41296,9 +41296,9 @@ del _a462, _b462, _c462, _owsp
 print("\noil wells: a bore in the Permian box is a Permian play's whatever its field is named, and the reader that "
       "re-reads the offset design row")
 import oildesign as _od465                                                   # noqa: E402
-check(_od465.play_of("XX BARNETT XX", 32.3, -102.5) == "Permian (Midland)"
+check(_od465.play_of("XX BARNETT XX", 31.9, -102.3) == "Permian (Midland)"
       and _od465.play_of("XX EAGLE XX", 31.9, -103.2) == "Permian (Delaware)"
-      and _od465.play_of(None, 32.3, -102.5) == "Permian (Midland)"
+      and _od465.play_of(None, 31.9, -102.3) == "Permian (Midland)"
       and _od465.play_of("XX (BARNETT SHALE)", 33.0, -97.5) == "Barnett"
       and _od465.play_of("XX (EAGLE FORD) XX", 30.8, -96.5) == "Eagle Ford"
       and _od465.play_of("XX HAYNESVILLE", 31.5, -94.6) == "Haynesville"
@@ -41363,6 +41363,46 @@ check(_ef467 == ["Eagle Ford", "Eagle Ford", "Eagle Ford", "other"]
       "a name, 15 of them in Galveston and Chambers counties, none with a filing that tops the Eagle Ford; inside the "
       "box a bore is still the play's by place" + ("" if _ef467[3] == "other" else f" ({_ef467})"))
 del _ef467
+# ---------------------------------------------------------------- the Permian plays by USGS's units (2026-11-17)
+print("\noil wells: in the Permian box a basin's play only inside its USGS shale units, the shelf and platform's "
+      "inside the Province's other units, else other")
+import oildesign as _od470                                                   # noqa: E402
+import fracahead as _fa470                                                   # noqa: E402
+_qasp470 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import qa_common as _qa470                                                   # noqa: E402
+import drilling_permits_check as _dp470                                      # noqa: E402
+import offset_design_check as _odc470                                        # noqa: E402
+sys.path[:] = _qasp470
+_pts470 = {(31.9, -102.3): "Permian (Midland)", (31.8, -103.9): "Permian (Delaware)", (32.3, -102.5): _od470.SHELF,
+           (33.05, -102.75): _od470.SHELF, (30.89, -102.88): _od470.SHELF, (36.0, -101.5): "other",
+           (35.9, -100.9): "other"}
+_got470 = {p: {_od470.play_of(None, *p), _od470.play_of("XX BARNETT XX", *p), _qa470.permian_play(*p),
+               _dp470.play_of(*p), _odc470.play_at(*p)} for p in _pts470}
+_ok470 = all(v == {_pts470[p]} for p, v in _got470.items())
+check(_ok470,
+      "  in the Permian box a bore is the Delaware's or the Midland's only inside that basin's USGS shale units, the "
+      "shelf and platform's inside the Permian Basin Province's other units, else other, whatever its field's name "
+      "holds, by the store's rule and both readers' alike: by the 102.75 W meridian alone, 6,081 horizontals on the "
+      "Central Basin Platform and the shelves were the one basin's or the other's, as were 3,055 outside every Permian "
+      "unit, 3,047 of them in the Panhandle" + ("" if _ok470 else f" ({_got470})"))
+check(_od470.SHELF in _fa470.NAMED_PLAYS and "other" not in _fa470.NAMED_PLAYS
+      and _od470.TARGETS[_od470.SHELF] == _od470.TARGETS["Permian (Midland)"]
+      and _odc470.TARGETS[_od470.SHELF] == _odc470.TARGETS["Permian (Midland)"],
+      "  the shelf and platform is a play of its own: the frac line takes its median job, and its wells' landings are "
+      "read against the Midland's targets, the San Andres and the Clear Fork among them")
+_ow470 = os.path.join(_REPO, "data", "oil", "wells")
+if all(os.path.exists(os.path.join(_ow470, f"{_c470}.json.gz")) for _c470 in ("195", "357", "393")):
+    import gzip as _gz470                                                    # noqa: E402
+    _pp470: dict = {}
+    for _c470 in ("195", "357", "393"):
+        with _gz470.open(os.path.join(_ow470, f"{_c470}.json.gz"), "rt", encoding="utf-8") as _fh470:
+            for _w470 in json.load(_fh470)["wells"]:
+                _pp470[_w470.get("play")] = _pp470.get(_w470.get("play"), 0) + 1
+    check(set(_pp470) == {"other"},
+          f"  the store on disk gives none of the Panhandle's bores in Hansford, Ochiltree and Roberts counties a "
+          f"Permian play: {_pp470}")
+del _pts470, _got470, _ok470, _qasp470, _ow470
 # ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
 print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
 import tempfile as _tf311                                                     # noqa: E402
@@ -45464,6 +45504,12 @@ check(_phw == "water on the offsets' latest tests: 4 of them tested as oil wells
                                                                    "as oil wells, a median 2.2 bbl of water a barrel of oil",
       f"  the line says the offsets' own median from four tests of a kind, beside the formation most of them landed in "
       f"where the read holds it, else the play's, and alone where the read holds neither: {_phw}")
+_pho473 = _odw.water_phrase(_ow, "other", _pw, None) or ""
+check(_pho473.endswith("(oil wells outside the named plays: 2.0 in their first two years on production (500 wells), "
+                       "2.2 after that (900 wells))") and "other play" not in _pho473,
+      "  offsets of no named play are set beside the wells outside the named plays, not \"the other play's\" wells "
+      "(since 2026-11-17 the Panhandle's, which no Permian unit holds)")
+del _pho473
 check(_odw.water_phrase([_ww("W-10", 0, "2026-01-15", "2023-01", wor=r) for r in (0.0, 2.0, 2.5, 3.0)],
                         "Permian (Midland)", {}, None)
       == "water on the offsets' latest tests: 4 of them tested as oil wells (1 reporting no water), a median 2.2 bbl of "
@@ -45623,6 +45669,9 @@ if os.path.exists(_fwdp.PATH) and os.path.exists(_fwff.PATH):
     _fwmb = _fwa.play_jobs("Permian (Midland)")
     check(_fwmb and _fwmb["n"] >= 1000 and 5e6 < _fwmb["median"] < 60e6,
           f"  the stores on disk give the Midland Basin's median horizontal job: {_fwmb}")
+    _fwsp, _fwdb = _fwa.play_jobs("Permian (shelf and platform)"), _fwa.play_jobs("Permian (Delaware)")
+    check(bool(_fwsp and _fwmb and _fwdb) and _fwsp["median"] < min(_fwmb["median"], _fwdb["median"]),
+          f"  and the shelf and platform's, a median job of its own, smaller than either basin's: {_fwsp}")
 
 
 # ---------------------------------------------------------------- enhanced recovery injection near a parcel (2026-11-10)

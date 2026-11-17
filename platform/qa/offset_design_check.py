@@ -51,8 +51,9 @@ is the first that gives base water, and its water per foot that job's gallons ov
 hundredth. An offset first produced from 2016 to the read's last first month, no more than one month before its job
 ended or six after it (the read's window), inside the read's ranges of lateral, proppant and water per foot; its first
 twelve months all filed and at least nine with production, else set aside; four offsets or more, else the row is
-silent. The play is said by place (the Permian west of 100.4 W and north of 30.6 N, the Delaware west of 102.75 W): a
-play the store names by its field name is not read. A horizontal landed in the deepest of its play's targets whose top
+silent. The play is said by place (in the Permian box, west of 100.4 W and north of 30.6 N, by USGS's units: the
+Delaware's or the Midland's shale units, the Province's other units for the shelf and platform, else other): a play
+the store names by its field name is not read. A horizontal landed in the deepest of its play's targets whose top
 lies at or above its job's true vertical depth (1,000 to 20,000 ft, and within a tenth of its total depth where that is
 on file): its own filings' shallowest top for a target, with 100 ft of slack, else the median of the tops of at least
 three bores within 3,000 m that filed one; above the targets where every top known lies deeper. A test is a well's
@@ -127,6 +128,7 @@ TARGETS: dict[str, tuple[tuple[str, str], ...]] = {
         ("Cotton Valley", r"^COTTON VALLEY"), ("Haynesville or Bossier", r"^(?:HAYNESVILL?E?|BOSSIER)")),
     "Barnett": (("Barnett", r"^BARNETT?\b"), ("below the Barnett", r"^(?:VIOLA|ELLENBURGER)")),
 }
+TARGETS["Permian (shelf and platform)"] = TARGETS["Permian (Midland)"]
 _RX = {p: tuple((c, re.compile(rx)) for c, rx in t) for p, t in TARGETS.items()}
 _BASE = re.compile(r"^(?:BASE OF |BASE/|BASE |B\. ?|B/)")
 _TOP = re.compile(r"^(?:TOP OF |TOP/|TOP |T\. ?|T/|T )")
@@ -140,7 +142,7 @@ def play_at(lat: float, lon: float) -> str:
     if 27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0:
         return "Eagle Ford"
     if lon < -100.4 and lat > 30.6:
-        return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
+        return qa.permian_play(lat, lon)
     return "other"
 
 
@@ -1091,9 +1093,11 @@ def _self_checks(ok: Callable[..., None]) -> None:
        and target_of("BASE DEAN", "Permian (Midland)") is None and target_of("WOLFCAMP", "other") is None,
        "a filed name tops a target: remarks dropped, a bracket read, a top or bench word dropped, a base never a top")
     ok(play_at(31.9, -102.3) == "Permian (Midland)" and play_at(31.8, -103.9) == "Permian (Delaware)"
+       and play_at(32.3, -102.5) == "Permian (shelf and platform)" and play_at(36.0, -101.5) == "other"
        and play_at(28.4, -98.5) == "Eagle Ford" and play_at(32.2, -94.2) == "Haynesville"
-       and play_at(32.9, -97.3) == "other", "the play by place: the Permian's two basins, the Eagle Ford, the "
-       "Haynesville, and a Barnett well, whose play only a field name gives, read as none")
+       and play_at(32.9, -97.3) == "other", "the play by place: the Permian's two basins and the shelf and platform "
+       "by USGS's units, the Panhandle outside them, the Eagle Ford, the Haynesville, and a Barnett well, whose play "
+       "only a field name gives, read as none")
     with tempfile.TemporaryDirectory() as d:
         wb = _wb(d)
         latest = dt.date(2026, 11, 8)

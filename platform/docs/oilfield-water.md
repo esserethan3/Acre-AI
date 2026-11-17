@@ -5113,6 +5113,16 @@ record cites by hash is on `main`.
   type check 87 against 98. Of those six steps, the portal suite, the tenancy suite and the type check took less time
   than in run 3547 and the checkout, the ETL suite and the presentation suite longer. The job ended 6.7 minutes inside
   its 30-minute limit.
+- *2026-11-17, #207:* the check-in of 11-17, Tuesday's seven refresh merges, `62705925` to `b054d460`, then the
+  check-in itself and #206's CI record, `012bd175` and `8db31557`. `checks.sh` passed in full on `8db31557`, 21
+  minutes (17:53 to 18:15 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3550 (id 44146081865), passed every step from 18:16
+  to 18:22 UTC. #207 merged with a merge commit, `cb122e06`, at 18:24 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3551 (id 44147415649), from 18:24 to 18:46 UTC: every suite and the
+  type check passed, in 22.3 minutes, against run 3549's 23.3. The checkout took 1.1 minutes against 1.5, the ETL
+  suite 11.5 against 11.3, the presentation suite 58 seconds against 54, the portal suite 147 against 119, the tenancy
+  suite 45 against 38 and the type check 105 against 87. Of those six steps, only the checkout took less time than in
+  run 3549, the other five longer. The job ended 7.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12397,3 +12407,74 @@ builder guesses no address.
   writes its Eagle Ford field's name as one that states the formation, and the six checks that name the wells
   store's versions take them from one tuple, `oil-wells-6` to `oil-wells-11`.
 - **Not changed.** The line's other rules, and every other store.
+
+## The Permian plays by USGS's assessment units, not by a meridian (2026-11-17)
+
+- **Why.** In the Permian box (west of 100.4 W and north of 30.6 N) `oildesign.play_of` gives a bore its play by place
+  alone, and the place was one meridian: west of 102.75 W the Delaware's play, east of it the Midland's. Between and
+  beside the two basins lie the Central Basin Platform and the shelves, and the box has no edge to the north. So
+  6,081 horizontals on the platform and the shelves were the one basin's or the other's, and 3,055 outside every
+  Permian unit as well, 3,047 of them in the Panhandle. Yoakum's nearest horizontal, on the Northwest Shelf, read "in
+  the Permian (Delaware) play", and the frac line priced the permits round Yoakum and Fort Stockton at a basin's
+  median job, 22.5 and 21.6 million gallons, where the platform's and the shelves' own is 9.0.
+- **The fix.** In the box a bore is the Delaware's or the Midland's only inside that basin's USGS shale assessment
+  units (the 2016 to 2018 releases in `data/overlays/permian_aus.geojson`, the units the lens's basin label reads);
+  inside the Permian Basin Province's 2008 units it is the play of its own the store now names `Permian (shelf and
+  platform)`; outside them all it is none of the named plays. USGS's own unit names place the new play's horizontals:
+  4,183 lie in a unit it names for the Central Basin Platform, 1,852 more in units it names for the shelves, and the
+  other 46 in its slope and basin units alone. A field's name still gives no play in the box. The frac line names the
+  new play (`fracahead.NAMED_PLAYS`), so its median job is said from its own jobs; its wells' landings are read
+  against the Midland's targets, the San Andres and the Clear Fork among them. The drilling permits and offset design
+  readers read a play by place the same way (`qa_common.permian_play`).
+- **The wells store** is `oil-wells-12`, rebuilt from the held downloads, every input the 11-12 build's: 66 of its 269
+  county files move, bore for bore in nothing but the play of 189,442 bores: 145,076 of them (6,081 horizontals) from
+  the Midland's or the Delaware's play to the shelf and platform's, and 44,366 (3,055 horizontals) to none.
+- **The design read**, refit over it: 433 of its 12,563 wells move, 325 to the shelf and platform's play and 108 to
+  none (the Midland's 5,240 wells are 4,967, the Delaware's 3,366 are 3,206). The folds' skill is 0.509 without design
+  and 0.530 with it, as it was (the gain 0.021 against 0.020): the design still adds skill. The new play has curves of
+  its own, two more, 26 in all; each play's curves and medians move a little, the model being one fit across the
+  plays. The landing check: 5,756 of the 6,596 wells its tops name agree with the formation their field states
+  (87.3%), 149 counted apart.
+- **The frac medians**, FracFocus's horizontal jobs that ended in the 24 months to 2026-10-29: the shelf and
+  platform's 9.0 million gallons (385 jobs, the middle half 5.2 to 21.1), the Midland's 22.9 (4,678 jobs, where it
+  was 22.5 over 4,995) and the Delaware's 21.6 (2,029 jobs, where it was 21.6 over 2,116).
+- **The golden rows.** Over the rebuilt stores 21 rows go stale, the eight design rows, the eight oil wells rows and
+  five frac-water-ahead rows, and one more differs with its stores unchanged, Reagan's frac line, which the Midland's
+  median job moved under it. Twelve rows' words move:
+  - at Yoakum and Fort Stockton the frac line takes the shelf and platform's median job: at Yoakum roughly 410
+    acre-feet within 5 mi and 990 within 10, where it said 1,000 and 2,500, and at Fort Stockton 83 within 10 mi,
+    where it said 200; and their oil wells rows name the new play;
+  - at Ector, Martin, Reagan and Reeves the frac line's median job moves with its play's jobs;
+  - at Ector the design row reads the shelf and platform's 325 wells and their curves, its nearest offset lying
+    outside the Midland's shale units;
+  - at Martin, Reagan and Reeves the design row's play counts, curves, bands and medians move with the refit.
+
+  Re-read over the rows as rendered, the offset design reader agrees with all eight design rows, the oil wells reader
+  with its eight and the drilling permits reader with all 16 of its rows. The 22 are re-recorded with the stores' new
+  hashes, and the facts the three readers found go into the rows' checked lists.
+- **The oil wells reader** re-reads the play too: it finds each bore an oil wells row describes by its API number
+  among the bores it reads and, in the Permian box, holds the play the row gives it to its place by USGS's units
+  (`qa_common.permian_play`); outside the box a field's name may give the play, and it is not re-read there. Over the
+  rows as they stood it found the three plays this fix puts right, the nearest bore's at Fort Stockton and both
+  described bores' at Yoakum; over the rows as rendered it agrees with all eight. Its self-test holds five more checks.
+- **The suite.** Four checks: the play at points inside each basin's shale units, on the platform and the shelves and
+  in the Panhandle, by the store's rule and both readers' alike, whatever a field's name holds; the new play's place
+  in the frac line and its targets; the store on disk, where none of the Panhandle's bores in Hansford, Ochiltree and
+  Roberts counties has a Permian play; and the stores on disk, where the shelf and platform's median job is its own
+  and smaller than either basin's. #204's check of the box names a point inside the Midland's shale units (31.9 N,
+  102.3 W) where it named one on the platform, and the checks that name the wells store's versions take
+  `oil-wells-12`. The QA README says how the offset design and oil wells readers read the play.
+- **The lens** dates the frac row by the units too. The row reads `data/overlays/permian_aus.geojson` through the play
+  rule, so the lens's list of the row's stores (`oilfieldlens.py`) holds it, as the suite's check that a row is dated
+  by every store it reads asks. The units were read on 2026-10-31, inside the row's span, so no date it gives moves.
+- **Not changed.** The rule outside the box, and every other store.
+
+## The wells outside the named plays, named so (2026-11-17)
+
+- **Why.** The design row's water clause sets the offsets' own test water beside their play's, naming the play's wells
+  "the {play} play's". Where the nearest offset is of no named play, the store's `other`, that read "the other play's
+  oil wells". Since the Permian plays were read by USGS's units (the section above), the Panhandle's wells are among
+  them.
+- **The fix.** `oildesign.water_phrase` names those wells as lying outside the named plays: "oil wells outside the
+  named plays". No golden row has offsets of no named play, so none moves. One ETL suite check, on wells written here.
+- **Not changed.** The figures, and the words for every named play.

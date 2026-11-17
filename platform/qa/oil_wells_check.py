@@ -35,7 +35,12 @@ the guide does not list being no status. The statuses are said most often first,
 with no status, and the nearest bore whose most current report is delinquent (D) is named with the date that status was
 assigned. A formation counts once for a bore, at the depth the newest of its filings that gives the formation a depth
 gives (of two dated alike, the later in the file); the three most bores carry are said, ties by name, each at the median
-of its bores' depths to the foot (Python's formatting, half to even).
+of its bores' depths to the foot (Python's formatting, half to even). The bores the row describes, the nearest with a
+completion on file (else the nearest) and the nearest horizontal, are found by their API numbers among the bores read,
+and inside the Permian box (west of 100.4 W and north of 30.6 N) the play the row gives each is held to the place the
+reader puts it, by USGS's assessment units as qa_common.permian_play reads them: none of the named plays outside them
+all, and so no play said. Outside the box a field's name may give the play, which no reader reads: there the play is
+not re-read.
 
 The row's phrases are written as the row gives them and held to the row text the golden file keeps (qa_common); a
 clause the reader finds nothing for must be absent from the row. No operator, lease, well or field name is read or
@@ -48,6 +53,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import statistics
 import sys
 import tempfile
@@ -81,6 +87,9 @@ H15_ORDER = [k for k, _ in H15]
 DELINQUENT = "D"
 _POS, _NEG = "{ABCDEFGHI", "}JKLMNOPQR"  # a sign over-punched on the last digit: plus 0-9, minus 0-9
 KEPT = (b"02", b"03", b"07", b"09", b"23")
+# the bores the row describes, each by its API number up to the first clause after its head (oilwells.describe_well)
+DESCRIBED = re.compile(r"(?:nearest with a completion on file|nearest horizontal|nearest): API 42-(\d{3})-(\d{5}) at "
+                       r"\d+\.\d mi, ([^;—]*)")
 
 
 # ---------------------------------------------------------------- the files as held
@@ -381,6 +390,34 @@ def phrases(t: dict[str, Any]) -> tuple[list[str], list[str]]:
     return out, absent
 
 
+def in_box(lat: float, lon: float) -> bool:
+    """The Permian box, where the store's rule gives a bore its play by place alone."""
+    return lon < -100.4 and lat > 30.6
+
+
+def plays_said(line: str | None, bores: dict[str, dict[str, Any]],
+               spots: dict[str, tuple[float, float]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """([{api, play, said}], [what differs]) for each bore the row describes: found by its API number among the bores
+    read and placed as they are; in the Permian box the play the row says (`said`) is held to the place's (`play`,
+    "other" saying none), and outside it the play is not re-read (`play` None)."""
+    read: list[dict[str, Any]] = []
+    wrong: list[str] = []
+    for m in DESCRIBED.finditer(line or ""):
+        api, shown = m.group(1) + m.group(2), f"API 42-{m.group(1)}-{m.group(2)}"
+        b = bores.get(api)
+        at = (b["loc"] or spots.get(api)) if b else None
+        if at is None:
+            wrong.append(f"{shown}: a bore the row describes that the reader did not place")
+            continue
+        said = next((x[7:-5] for x in m.group(3).split(", ") if x.startswith("in the ") and x.endswith(" play")), None)
+        play = qa.permian_play(at[0], at[1]) if in_box(at[0], at[1]) else None
+        read.append({"api": api, "play": play, "said": said})
+        if play is not None and said != (None if play == "other" else play):
+            wrong.append(f"{shown}: the row says " + (f"the {said} play" if said else "no play") + ", its place "
+                         + ("none of the named plays" if play == "other" else f"the {play} play"))
+    return read, wrong
+
+
 def held_to(name: str, line: str | None, got: list[str], absent: list[str]) -> dict[str, Any]:
     r = qa.compare(name, ROW, line, got, silent=not got)
     there = [a for a in absent if line and a in line]
@@ -413,8 +450,12 @@ def main(argv: list[str]) -> int:
         near = placed(p["record"]["location.lat"], p["record"]["location.lon"], bores, spots)
         t = tally(near, permits, spots)
         got, absent = phrases(t)
-        print(f"{name}: {json.dumps(t, ensure_ascii=False)}")
-        results.append({**held_to(name, p["lines"].get(ROW), got, absent), "read": t})
+        plays, wrong = plays_said(p["lines"].get(ROW), bores, spots)
+        print(f"{name}: {json.dumps(t, ensure_ascii=False)}; plays {json.dumps(plays, ensure_ascii=False)}")
+        r = held_to(name, p["lines"].get(ROW), got, absent)
+        if wrong:
+            r = {**r, "agrees": False, "not_found": r.get("not_found", []) + wrong}
+        results.append({**r, "read": {**t, "plays": plays}})
     return qa.report(results, out_path)
 
 
@@ -584,6 +625,39 @@ def _self_checks(ok: Callable[..., None]) -> None:
                 fh.write(bytes(r) + b"\r\n")
         ok(horizontal_permits(dp) == {"38900003", "38912300"}, "DAF318's API numbers, a zero unique number naming none",
            horizontal_permits(dp))
+    pb = {"50100001": {"api": "50100001", "loc": (33.05, -102.75)}, "32900002": {"api": "32900002", "loc": None},
+          "39300003": {"api": "39300003", "loc": (36.0, -101.5)}, "28300004": {"api": "28300004", "loc": (28.8, -98.0)}}
+    ps = {"32900002": (31.9, -102.3)}
+    row = ("— nearest with a completion on file: API 42-501-00001 at 0.1 mi, vertical or directional, total "
+           "depth 5,300 ft, in the Permian (shelf and platform) play, completed 2018-08; 100 bbl of oil — nearest "
+           "horizontal: API 42-329-00002 at 0.3 mi, horizontal, total depth 9,000 ft (true vertical), lateral "
+           "10,000 ft, landed in the Wolfcamp by the formation tops filed for it and around it, in the Permian "
+           "(Midland) play, completed 2020-01 — what each well's RRC filings say")
+    read, wrong = plays_said(row, pb, ps)
+    ok(not wrong and [(x["api"], x["play"], x["said"]) for x in read]
+       == [("50100001", "Permian (shelf and platform)", "Permian (shelf and platform)"),
+           ("32900002", "Permian (Midland)", "Permian (Midland)")],
+       "each bore the row describes, found by its API number and placed at its new location or first bottom spot, "
+       "the play said (its own clause, not the landing's) held to its place in the Permian box", (read, wrong))
+    said = ("API 42-501-00001: the row says the Permian (Delaware) play, its place the Permian (shelf and "
+            "platform) play")
+    ok(plays_said(row.replace("(shelf and platform)", "(Delaware)"), pb, ps)[1] == [said],
+       "a basin's play said of a bore on the shelf is found")
+    pan = ("— nearest: API 42-393-00003 at 0.4 mi, vertical or directional, total depth 8,000 ft, completed "
+           "1990-01 —")
+    ok(not plays_said(pan, pb, ps)[1]
+       and plays_said(pan.replace("ft, completed", "ft, in the Permian (Midland) play, completed"), pb, ps)[1]
+       == ["API 42-393-00003: the row says the Permian (Midland) play, its place none of the named plays"],
+       "in the Panhandle, which no Permian unit holds, no play is said, and one said is found")
+    ef = "— nearest: API 42-283-00004 at 0.2 mi, horizontal, in the Barnett play, completed 2015-03 —"
+    ok(plays_said(ef, pb, ps) == ([{"api": "28300004", "play": None, "said": "Barnett"}], []),
+       "outside the box the play a field's name may give is not re-read")
+    ok(plays_said("— nearest: API 42-501-09999 at 0.1 mi, horizontal, completed 2015-03 —", pb, ps)[1]
+       == ["API 42-501-09999: a bore the row describes that the reader did not place"]
+       and plays_said("the nearest delinquent is API 42-501-00001 at 0.6 mi, the status assigned 2025-03-01", pb,
+                      ps) == ([], []),
+       "a bore the row describes that the reader has not placed is found; the H-15 clause's nearest delinquent is not "
+       "a described bore")
 
 
 def self_test(quiet: bool = False) -> int:

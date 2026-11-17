@@ -41,7 +41,8 @@ RADII_MI = (5.0, 10.0)
 MONTHS = 24                        # the permits issued, and the play's jobs ended, in the 24 months to each file's date
 MIN_PLAY_JOBS = 50                 # a play's median job is said from this many disclosed horizontal jobs
 GAL_PER_ACRE_FOOT = fracfocus.GAL_PER_ACRE_FOOT
-NAMED_PLAYS = ("Permian (Midland)", "Permian (Delaware)", "Eagle Ford", "Haynesville", "Barnett")
+NAMED_PLAYS = ("Permian (Midland)", "Permian (Delaware)", "Permian (shelf and platform)", "Eagle Ford", "Haynesville",
+               "Barnett")
 
 
 def _iso(v: int) -> str:

@@ -12050,3 +12050,25 @@ builder guesses no address.
   a figure missing, a term or capacity not printed, a rod not 16.5 feet, a minimum not as printed, the regions check
   failing or a county split, and damages that differ between the terms each fail.
 - **Not changed.** The store and its builder, the line, the golden rows, the regions check, and every other store.
+
+## A reader for the University Lands rows (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the two University Lands rows, the surface rates and the water charges:
+  with the easement rates reader in, they were two of the six kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/ul_check.py` reads the schedule as held, as laid-out text, its pages 1 to 13 alone
+  (sections I to XIII; the pages on payment and the University's representatives are not read), each figure from its
+  own section and item by the item's own words, and the effective date from the first page's head and every page's
+  foot. The sections come from the overlay the builder wrote, since University Lands' own layer is on ArcGIS Online,
+  which the program does not ask: the reader finds the section holding the centroid, or the nearest outline and the
+  count within 25 mi, with shapely in Texas Centric Albers, measured on the GRS80 ellipsoid, where the line works on a
+  plane about the centroid. It writes both rows' phrases. No request is made.
+- **Read on 2026-11-17.** The schedule effective January 1, 2026 (its file of 2026-10-13, read 2026-11-10) as held,
+  and the overlay's 3,226 sections: all 16 rows agreed with the reader, the Ector, Pecos and Reagan parcels' rows
+  speaking and the other ten silent, in a second. With six rows made wrong by one figure each (a count within 25 mi, a
+  distance, a count of more sections, a pipeline minimum, a price per 1,000 gallons and a section's number) and a
+  silent row made to speak, the reader found each.
+- **The suite.** One check, the reader's self-test, on pages written here: the pages' heads and feet, the sections in
+  order, every figure by its item's words, both rows' dollars and phrases, and the sections found its own way, with a
+  foot of another date or page number, a depth with no fee, a section missing and a produced-water figure not a
+  barrel's each failing.
+- **Not changed.** The stores and their builder, both lines, the overlay, the golden rows, and every other store.

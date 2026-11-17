@@ -34069,6 +34069,15 @@ import goldenparcels as _gpus                                              # noq
 check("ul_surface" in _sllus.LINES and "oil/university_lands_surface.json" in (_fyus.get("stores") or {})
       and "ul_surface" in _gpus.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+# The University Lands reader (platform/qa/ul_check.py, 2026-11-17) reads the schedule as laid-out text, its pages 1 to
+# 13 alone, and finds the sections its own way, apart from the builder and both lines.
+_ulsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import ul_check as _ulck                                                   # noqa: E402
+sys.path[:] = _ulsp
+check(_ulck.self_test(quiet=True) == 0,
+      "  the University Lands reader's self-test: the pages' heads and feet, the sections in order, every figure by "
+      "its own item's words, both rows' dollars and phrases, and the sections found its own way, with no request made")
 release_stores()
 
 # ---------------------------------------------------------------- the GLO's lease sales of state minerals, by county (2026-11-10)

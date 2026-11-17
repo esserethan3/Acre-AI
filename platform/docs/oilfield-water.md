@@ -5048,6 +5048,17 @@ record cites by hash is on `main`.
   its area, 11.6 against 10.8, the presentation suite 49 seconds against 48, the portal suite 122 against 115, the
   tenancy suite 39 against 37 and the type check 87 against 76. Of those six steps, only the checkout took less time
   than in run 3536, the other five longer. The job ended 9.3 minutes inside its 30-minute limit.
+- *2026-11-17, #202:* A reader for the unit water row, and #201's CI record: `c36ddd11` and `52f63e52`. `checks.sh`
+  passed in full on `52f63e52` at its second run, 21 minutes (06:17 to 06:39 UTC), the first having failed five of the
+  land records suite's OCR checks with the machine busy beside it; its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change, and had nothing to run. Its smoke job, tests run 3539 (id
+  44032979215), passed every step from 06:40 to 06:46 UTC. #202 merged with a merge commit, `622013fd`, at 06:48 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3540 (id 44033924564), from
+  06:48 to 07:07 UTC: every suite and the type check passed, in 19.1 minutes, against run 3538's 20.7. The checkout
+  took 2.1 minutes against 1.1, the ETL suite, one check larger, the unit-water reader's self-test, 9.5 against 11.6,
+  the presentation suite 44 seconds against 49, the portal suite 99 against 122, the tenancy suite 33 against 39 and
+  the type check 75 against 87. Of those six steps, only the checkout took longer than in run 3538, the other five
+  less. The job ended 10.9 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

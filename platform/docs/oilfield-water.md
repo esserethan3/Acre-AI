@@ -12108,3 +12108,32 @@ builder guesses no address.
   state tract upland, and a bay's tract is still the bay's), failing against the builder as it was; and the reader's
   self-test, on word boxes written here, the real layouts above among them.
 - **Not changed.** The store, the line, the golden rows, and every other store.
+
+## A reader for the unit water row (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the unit water rows, USGS's estimate of the water and proppant that
+  developing the rest of an assessment unit would take: with the lease-bids reader in, the row was one of the three
+  kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/unit_water_check.py` reads the two fact sheets as held, as words with their boxes
+  placed by each table's own column headings, where the builder reads the Eagle Ford sheet as laid-out text and takes
+  the Haynesville figures from the data release's tables: the fractiles of each quantity for each unit (table 2), the
+  inputs per well and each unit's produced water ratio (table 1), the wells drilled each year (table 3) and the water
+  produced and withdrawn in each unit's map area (table 5). The years of the two assessments come from each sheet's
+  title and its one reference to the petroleum assessment of its formation, where the builder writes them in its code.
+  The units' outlines come from USGS's release shapefiles as held, read by the module itself and tested by even-odd
+  ray casting, where the line uses the overlays with shapely. It writes the row's phrases. No request is made.
+- **Read on 2026-11-17.** Both sheets as held: the five units' figures are the store's to the record, every fractile
+  of every quantity, the inputs, the wells by year, the water budget, the years and the sheet numbers, and the
+  Haynesville unit's share of its area in Texas is 0.6021, the store's 0.602 measured on the ellipsoid. Each section
+  of the Eagle Ford sheet's table 2 adds to its printed total, and its table 3 to its totals row. All eight rows
+  agreed with the reader, the McMullen parcel's in its ten phrases and the other seven in their silence, in 3 seconds.
+  With seven rows made wrong by one figure each (the water for hydraulic fracturing, its F95, its acre-feet, the wells
+  drilled, the year of the withdrawals, the fact sheet's number and the proppant-to-water ratio) and a silent row made
+  to speak, the reader found each.
+- **The suite.** One check, the reader's self-test, on word boxes and files written here: both layouts of table 2 (a
+  section per quantity over its units, and a row per quantity under one unit), table 1's inputs, table 3 with and
+  without a name on its row, table 5 with a name wrapped around its figures' line, the front matter, release
+  shapefiles of polygon and polygon-Z records, ray casting past a hole, and the row's phrases at each of its scales,
+  with a section that does not add to its total, a totals row that does not add, a reference missing and a unit no
+  shapefile names each failing.
+- **Not changed.** The store, the overlays, the line, the golden rows, and every other store.

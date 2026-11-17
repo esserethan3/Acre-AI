@@ -65,6 +65,7 @@ step 81).
 | `state_easement_rates` | `glo_rates_check.py` | the GLO's easement application and its map, as held (below) | below |
 | `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
 | `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
+| `unit_water` | `unit_water_check.py` | USGS's two fact sheets and its units' shapefiles, as held (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -206,6 +207,22 @@ the dollar figures to the next tract, the high bid the largest. It is a water tr
 and left of the description name water and do not open SURVEYED or PUBLIC SCHOOL LAND, the next line counting only
 where it holds no bid. The bidders, lease numbers and legal descriptions are never printed or kept. It writes each
 county's row as the line phrases it. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_bids_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The unit-water reader** (`unit_water_check.py`, 2026-11-17). It reads USGS's two water and proppant fact sheets as
+the builder downloaded them (the Eagle Ford Group's, Fact Sheet 2020-3037 in its version 1.1, and the Haynesville
+Formation's, Fact Sheet 2025-3053), each held to the sha256 and size of the store's record of its download, as words
+with their boxes (`pdftotext -bbox`), where the builder reads the Eagle Ford sheet as laid-out text and the
+Haynesville figures from the data release's tables. Each figure is placed by its own table's column headings: table
+2's fractiles of each quantity for each unit, the units' means adding to each section's printed total, table 1's
+inputs, table 3's wells by year, adding to its totals row where it prints one, and table 5's water produced and
+withdrawn in each unit's map area, with the years its headings or its note give. A row is a label left of the columns
+and nothing right of it but figures, so the text around a table is never read as one. The years of the two assessments
+and the sheet's number come from its title, its references and its series line. The units' outlines are read from
+USGS's release shapefiles as held (each .shp and .dbf to the size and sha256 its overlay's meta records) by the
+module's own shapefile reader, a centroid is in a unit where even-odd ray casting over every ring says so, and a
+unit's share of its area in Texas is its rings against the Census county outlines in EPSG:5070. It writes the row's
+phrases. Its self-test runs in the ETL suite. Run: `python3 platform/qa/unit_water_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the

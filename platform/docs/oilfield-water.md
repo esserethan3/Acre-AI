@@ -5015,6 +5015,16 @@ record cites by hash is on `main`.
   39 and the type check 84 against 73. Of those six steps, only the ETL suite took less time than in run 3530: the
   presentation and tenancy suites took the same, and the checkout, the portal suite and the type check longer. The job
   ended 9.8 minutes inside its 30-minute limit.
+- *2026-11-17, #199:* A reader for the produced-water tests row, and #198's CI record: `0f104233` and `a4f90bd4`.
+  `checks.sh` passed in full on `a4f90bd4`, 19 minutes (02:39 to 02:59 UTC); its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and had nothing to run. Its smoke job, tests run 3533 (id
+  44007054707), passed every step from 03:00 to 03:06 UTC. #199 merged with a merge commit, `8dc96062`, at 03:07 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3534 (id 44007955224), from
+  03:07 to 03:26 UTC: every suite and the type check passed, in 18.7 minutes, against run 3532's 20.2. The checkout
+  took 1.4 minutes against 1.2, the ETL suite, two checks larger, the well-tests reader's reading of the block's files
+  and its self-test, 9.5 against 10.8, the presentation suite 43 seconds against 49, the portal suite 98 against 119,
+  the tenancy suite 34 against 39 and the type check 75 against 84. Of those six steps, only the checkout took longer
+  than in run 3532, the other five less time. The job ended 11.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

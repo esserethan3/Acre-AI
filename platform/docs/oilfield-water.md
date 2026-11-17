@@ -4992,6 +4992,17 @@ record cites by hash is on `main`.
   the tenancy suite 35 against 40 and the type check 78 against 100. Of those six steps, only the checkout took longer
   than in run 3526, the other five less time. The app smoke, a step the record does not time, took 25 seconds against
   run 3526's 171. The job ended 11.2 minutes inside its 30-minute limit.
+- *2026-11-17, #197:* The dossier lists a well's permits the map does not place, and #196's CI record: `4dc61263` and
+  `0dcee23a`. `checks.sh` passed in full on `0dcee23a`, 25 minutes (00:03 to 00:28 UTC); its runner-parity stage ran
+  the one scheduled refresh the change reaches, the earthquake refresh through `drillingpermits.py`, and it passed,
+  exit 0 in 152 seconds. Its smoke job, tests run 3529 (id 43987994145), passed every step from 00:29 to 00:34 UTC.
+  #197 merged with a merge commit, `75ad7704`, at 00:48 UTC, and the session's branch went on from it. The push that
+  merged it ran the full job, run 3530 (id 43990553047), from 00:48 to 01:08 UTC: every suite and the type check
+  passed, in 20.3 minutes, against run 3528's 18.8. The checkout took 1.1 minutes against 1.2, the ETL suite, two
+  checks larger, the dossier's permits the map does not place, 11.2 against 9.7, the presentation suite 49 seconds
+  against 45, the portal suite 116 against 101, the tenancy suite 39 against 35 and the type check 73 against 78. Of
+  those six steps, the checkout and the type check took less time than in run 3528, the other four longer. The job
+  ended 9.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

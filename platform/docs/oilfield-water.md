@@ -5059,6 +5059,17 @@ record cites by hash is on `main`.
   the presentation suite 44 seconds against 49, the portal suite 99 against 122, the tenancy suite 33 against 39 and
   the type check 75 against 87. Of those six steps, only the checkout took longer than in run 3538, the other five
   less. The job ended 10.9 minutes inside its 30-minute limit.
+- *2026-11-17, #203:* A reader for the oil and gas wells row, a formation at its newest filing's depth, and #202's CI
+  record: `5d055167` and `85463253`. `checks.sh` passed in full on `85463253`, 21 minutes (07:39 to 08:00 UTC); its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change (`build_oil_wells.py`
+  and `oil_sources.py` are no scheduled builder's), and had nothing to run. Its smoke job, tests run 3541 (id
+  44043292763), passed every step from 08:01 to 08:08 UTC. #203 merged with a merge commit, `f01de221`, at 08:09 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3542 (id 44044314278), from
+  08:09 to 08:31 UTC: every suite and the type check passed, in 22.4 minutes, against run 3540's 19.1. The checkout
+  took 1.3 minutes against 2.1, the ETL suite, two checks larger, the formation rule's three shapes and the oil wells
+  reader's self-test, 11.4 against 9.5, the presentation suite 57 seconds against 44, the portal suite 146 against 99,
+  the tenancy suite 44 against 33 and the type check 110 against 75. Of those six steps, only the checkout took less
+  time than in run 3540, the other five longer. The job ended 7.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

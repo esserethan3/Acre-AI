@@ -2858,7 +2858,7 @@
    "version":"produced-water-chem-1"
   },
   {
-   "age_days":7,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the page printed Modified 2026-10-21 when read on 2026-10-29",
@@ -2871,8 +2871,8 @@
    "present":true,
    "published":"",
    "recheck_days":30,
-   "refreshed":"2026-11-10",
-   "retrieved":"2026-11-10",
+   "refreshed":"2026-11-17",
+   "retrieved":"2026-11-17",
    "source":"TCEQ Pending TPDES Applications page, with each confirmed application's notice packages",
    "source_cadence":"the page changes as applications are filed and move through notice; it carries its own modified date",
    "status":"FRESH",
@@ -4713,7 +4713,7 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
@@ -4726,8 +4726,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-11-16",
-   "retrieved":"2026-11-16",
+   "refreshed":"2026-11-17",
+   "retrieved":"2026-11-17",
    "source":"derived here from the other water stores",
    "source_cadence":"",
    "status":"DERIVED",

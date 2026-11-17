@@ -147,7 +147,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-02 | 15 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 57 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 15 | 365 |
-| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-10 | 7 | 30 |
+| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-17 | 0 | 30 |
 | `protection_depths.json.gz` | FRESH | weekly | source states | 2026-11-07 | 2026-11-08 | 9 | 35 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 48 | 120 |
 | `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 61 | 180 |
@@ -227,7 +227,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_water_proppant.json` | ONE_OFF | — | source states | 2026-01-09 | 2026-11-09 | 8 | — |
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 62 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-16 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-17 | 0 | — |
 | `district_fee_requests.json` | DERIVED | — | not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing | — | — | — | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-17 | 0 | — |
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 8 | — |

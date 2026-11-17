@@ -11877,3 +11877,25 @@ builder guesses no address.
   size.
 - **Not changed.** The rings, the drilling-permit line, the dossier's list of a well's permits (`drillingpermits.of`,
   the permits placed), and every other store.
+
+## The dossier lists a well's permits the map does not place (2026-11-16)
+
+- **Why.** land230 kept the permits of the window the store finds no position for in its meta (`unplaced`,
+  `drilling-permits-2`), so that a play's median counts their wells, and left the dossier's list of a well's own
+  permits as it was: `drillingpermits.of` read the placed columns alone. A bore's permits are its own whether RRC's
+  GIS viewer maps them or not, but the dossier counted a bore whose only permits of the window are among the 97 as
+  having none in the store. Where none of an entity's bores had one, it said RRC's Drilling Permit Master holds no
+  permit for them, and where the Full Wellbore file lists a permit number for such a bore, that the number was all the
+  file gave of it.
+- **What it reached.** Of the 97 permits, two name no API number. The other 95 sit on 93 bores, 50 of them on 48
+  entities the production store holds. Rendered before the change, 22 of those 48 dossiers said the Master held no
+  permit for bores it holds a permit for, and 42 gave a bore's permit numbers as all the file gave; after it, none and
+  17, for other bores of theirs with no permit of the window. Every one of the 48 moves in its sentences on permits or
+  in its bores' dates.
+- **The change.** `drillingpermits.of` lists the meta's unplaced permits beside the placed ones, in the same fields,
+  and flags each permit `placed`, true or false. The dossier's sentence on an entity's own permits and its bores'
+  dates take them as they take the rest. Nothing else reads `of`. The ETL suite gains two checks: every unplaced
+  permit that names an API number listed among its bore's permits, flagged and as the meta keeps it (95 permits on 93
+  bores, beside the eight placed permits of those bores), and a bore whose only permits of the window are unplaced has
+  them said in its dossier and among its dates.
+- **Not changed.** The rings, the drilling-permit and frac-water-ahead lines, the golden rows, and every store.

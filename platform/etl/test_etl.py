@@ -35814,6 +35814,49 @@ check(_d260 is not None and _d260["sections"][7]["id"] == "permits" and len(_p26
       and all(v and os.path.exists(os.path.join(_REPO, p)) for p, v in _p260[0]["stores"].items()),
       f"  on the stores as built, the dossier of the entity that bore reports on ({_k260}) says its own permits in the "
       "section on permits, every bore named being one of the entity's, and opens to the permits store with its date")
+# The permits of the window the store found no position for (its meta's `unplaced`, drilling-permits-2) are a bore's own
+# all the same: of() lists them, flagged as not placed, and the dossier says them (2026-11-16).
+_u448 = _m260.get("unplaced") or {}
+_rows448 = [j for j, a in enumerate(_u448.get("api") or []) if a]
+_ua448 = sorted({f"{_u448['api'][j]:08d}" for j in _rows448})
+_of448 = _dp260.of(_ua448)
+_flat448 = [(a, p) for a in _of448 for p in _of448[a]]
+
+
+def _same448(p, j):
+    return (p["permit"] == _u448["permit"][j] and p["issued"] == _iso260(_u448["issued"][j])
+            and p["spud"] == _iso260(_u448["spud"][j]) and p["expires"] == _iso260(_u448["expired"][j])
+            and p["type"] == _u448["type"][j] and p["type_means"] == _m260["types"].get(_u448["type"][j])
+            and p["horizontal"] == bool(_u448["hd"][j] & _m260["hd_bits"]["horizontal"])
+            and p["directional"] == bool(_u448["hd"][j] & _m260["hd_bits"]["directional"])
+            and p["total_depth_ft"] == (_u448["td"][j] or None) and p.get("placed") is False)
+
+
+check(len(_rows448) > 0
+      and all(sum(1 for a, p in _flat448 if a == f"{_u448['api'][j]:08d}" and _same448(p, j)) == 1 for j in _rows448)
+      and sum(1 for _, p in _flat448 if p.get("placed") is False) == len(_rows448)
+      and all(type(p.get("placed")) is bool for _, p in _flat448)
+      and all(p.get("placed") is True for v in _dp260.of([_a260]).values() for p in v),
+      f"  every permit the store found no position for that names an API number is listed among its bore's permits, "
+      f"flagged as not placed and as the meta keeps it ({len(_rows448)} permits on {len(_ua448)} bores; "
+      f"{len(_u448.get('api') or []) - len(_rows448)} name no API number and are listed nowhere), beside the "
+      f"{sum(1 for _, p in _flat448 if p.get('placed'))} placed permits of those bores, flagged as placed")
+_held448 = set(_raw260["api"])
+_j448 = next((j for j in _rows448 if _u448["issued"][j] and int(_u448["api"][j]) not in _held448
+              and _opr260.entities_of([f"{_u448['api'][j]:08d}"])), None)
+_b448 = f"{_u448['api'][_j448]:08d}" if _j448 is not None else ""
+_mine448 = _of448.get(_b448) or []
+_st448, _un448 = _ods260._own_permits([{"api": _b448}]) if _b448 else ([], [])
+check(bool(_b448) and len(_st448) >= 1 and "holds no permit" not in _st448[0]["says"]
+      and f"holds {_ods260._s(len(_mine448), 'permit', 'permits')} for its 1 well bore" in _st448[0]["says"]
+      and f"permit {_u448['permit'][_j448]}" in _st448[0]["says"]
+      and _st448[0]["detail"]["permits"] == {_b448: _mine448} and _un448 == []
+      and any(e["what"] == f"drilling permit {_u448['permit'][_j448]} issued"
+              for e in _ods260._events(None, _mine448)),
+      f"  a bore whose only permits of the window the store found no position for (API {_b448}, on an entity the "
+      "production store holds) has them said in the dossier's sentence on its permits and among its dates, where the "
+      "sentence said the file held no permit for the bore")
+del _held448
 del _raw260
 release_stores()
 # ---------------------------------------------------------------- a well bore's dates, and one year against the one before (2026-11-11)

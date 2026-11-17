@@ -66,6 +66,7 @@ step 81).
 | `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
 | `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
 | `unit_water` | `unit_water_check.py` | USGS's two fact sheets and its units' shapefiles, as held (below) | below |
+| `oil_wells` | `oil_wells_check.py` | RRC's Full Wellbore file and DAF318 as held, bottom spots live (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -223,6 +224,20 @@ USGS's release shapefiles as held (each .shp and .dbf to the size and sha256 its
 module's own shapefile reader, a centroid is in a unit where even-odd ray casting over every ring says so, and a
 unit's share of its area in Texas is its rings against the Census county outlines in EPSG:5070. It writes the row's
 phrases. Its self-test runs in the ETL suite. Run: `python3 platform/qa/unit_water_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The oil wells reader** (`oil_wells_check.py`, 2026-11-17). It reads RRC's Full Wellbore file as the wells store's
+builder downloaded it, held to the size its download note and the store's record of it give, at the positions RRC's
+guide to the file (wba091) gives and nowhere else: the root's API number, total depth and plug flag, each filing's
+dates, perforations' bottoms and formations' depths, the new location's WGS84 position, and each H-15 report's status
+and the date it was assigned; of a completion segment only its code, never its lease or gas well number. DAF318's
+horizontal permits as held (to their sha256), each permit's API number alone, and RRC's bottom spots on the Texas Open
+Data Portal, read live, each API number's first. A bore sits at its new location, else its first bottom spot, and
+counts within 2 mi on the GRS80 ellipsoid; it is horizontal by a permit, a bottom spot 1,500 ft or more from its new
+location or a perforation 1,000 ft or more below its total depth, and plugged by its plug flag; its H-15 status is its
+first report's, and a formation's depth its newest filing's. It writes the row's counts of bores, horizontals and
+plugged bores, its H-15 clause and its three formations, and a clause it finds no ground for must be absent from the
+row. Its self-test runs in the ETL suite. Run: `python3 platform/qa/oil_wells_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the

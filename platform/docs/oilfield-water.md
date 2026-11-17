@@ -5048,6 +5048,17 @@ record cites by hash is on `main`.
   its area, 11.6 against 10.8, the presentation suite 49 seconds against 48, the portal suite 122 against 115, the
   tenancy suite 39 against 37 and the type check 87 against 76. Of those six steps, only the checkout took less time
   than in run 3536, the other five longer. The job ended 9.3 minutes inside its 30-minute limit.
+- *2026-11-17, #202:* A reader for the unit water row, and #201's CI record: `c36ddd11` and `52f63e52`. `checks.sh`
+  passed in full on `52f63e52` at its second run, 21 minutes (06:17 to 06:39 UTC), the first having failed five of the
+  land records suite's OCR checks with the machine busy beside it; its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change, and had nothing to run. Its smoke job, tests run 3539 (id
+  44032979215), passed every step from 06:40 to 06:46 UTC. #202 merged with a merge commit, `622013fd`, at 06:48 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3540 (id 44033924564), from
+  06:48 to 07:07 UTC: every suite and the type check passed, in 19.1 minutes, against run 3538's 20.7. The checkout
+  took 2.1 minutes against 1.1, the ETL suite, one check larger, the unit-water reader's self-test, 9.5 against 11.6,
+  the presentation suite 44 seconds against 49, the portal suite 99 against 122, the tenancy suite 33 against 39 and
+  the type check 75 against 87. Of those six steps, only the checkout took longer than in run 3538, the other five
+  less. The job ended 10.9 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12149,3 +12160,39 @@ builder guesses no address.
   with a section that does not add to its total, a totals row that does not add, a reference missing and a unit no
   shapefile names each failing.
 - **Not changed.** The store, the overlays, the line, the golden rows, and every other store.
+
+## A reader for the oil and gas wells row, and a formation at its newest filing's depth (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the oil and gas wells row's counts: with the unit-water reader in, it
+  was one of the two kinds of golden row, of 34, without a reader, and `offset_design` is now the one left.
+- **The reader.** `platform/qa/oil_wells_check.py` reads the Full Wellbore file and DAF318 as held, each to its
+  download note and the wells store's record of it, at the guide's positions alone, and RRC's bottom spots live; it
+  places each bore, counts the bores within 2 mi, the horizontals and the plugged, reads each bore's most current H-15
+  status and each formation's depth by the newest filing, and writes the row's phrases, a clause it finds no ground
+  for having to be absent from the row. It reads no operator, lease, well or field name, and of a completion segment
+  only its code.
+- **Read on 2026-11-17, before the fix.** In 106 seconds, the file read whole: 2,678 bores for the eight parcels'
+  boxes. Seven rows agreed, Kendall's silent at source too: every count of bores, horizontals (by permit, bottom spot
+  or perforations) and plugged bores, every H-15 clause, and the formations at six parcels. Yoakum's formations
+  differed by a foot in two medians: SAN ANDRES at 4,582 ft against the row's 4,583, YATES at 3,121 against 3,120,
+  their well counts the row's.
+- **The fault.** The store kept each [formation, depth] pair of a bore's filings once, where it first came, oldest
+  first, and the line reads a formation's last pair as the depth its newest filing gives. Where a newer filing gave an
+  older filing's depth again, the pair stayed with the older filing and a middle filing's depth came last: three of
+  Yoakum's bores, one of them in a filing that gives SAN ANDRES two depths. Statewide 1,453 bores' formations moved by
+  it, 2,077 formations in all.
+- **The fix.** `oil_sources._well` keeps each pair where its latest filing gives it, oldest first, so a formation's
+  last pair is its newest filing's depth; the store is `oil-wells-9`. The wells store rebuilt from the held downloads,
+  every input the 11-12 build's: 227 of its 269 county files move, and bore for bore nothing in them but the order of
+  a formation list moves, the same pairs in each. The design read, rebuilt over it, moves only in the store version it
+  names (its landing formations take a target's shallowest top, which no order moves).
+- **The golden rows.** 23 rows read the wells store; re-read, Yoakum's oil wells row moves in its two medians and no
+  other in a word, and the reader re-reads all eight oil wells rows: 8 of 8 agree. The seven frac-water-ahead rows and
+  the eight design rows move in no word, and the drilling permits reader, re-run over the rows as rendered, agrees
+  with all 16 of its rows. They are re-recorded with the stores' new hashes; the freshness page moves with them, and
+  catches up the violations store's version and size, which #200 moved.
+- **The suite.** Two checks: the three shapes of Yoakum's bores through `oil_sources._well`, and the reader's
+  self-test, on Full Wellbore and DAF318 records written here (each field at its position, the over-punched position,
+  a bore at its first spot, the three ways to be horizontal, the H-15 statuses, the formations, the phrases and a
+  clause the source gives no ground for). Six checks that named `oil-wells-8` take `oil-wells-9` too.
+- **Not changed.** The line, and every other store.

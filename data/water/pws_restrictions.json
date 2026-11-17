@@ -1,7 +1,7 @@
 {
 "meta": {
 "version": "pws-restrictions-1",
-"retrieved": "2026-11-01",
+"retrieved": "2026-11-15",
 "source_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtw.html",
 "stage_dictionary_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtdic.html",
 "columns_as_printed": [
@@ -13,7 +13,7 @@
 "Priority",
 "Population"
 ],
-"systems": 178,
+"systems": 183,
 "since": "self-reported since 2025-01-01 (the page's own statement)",
 "stages": [
 "M1",
@@ -1811,6 +1811,56 @@
 "stage": "V",
 "priority": "Greater than 180-day supply",
 "population": 11002
+},
+{
+"sdwis_id": "TX2520007",
+"name": "Fort Belknap WSC",
+"county": "Young",
+"notified": "2026-09-25",
+"notified_as_printed": "9/25/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 8070
+},
+{
+"sdwis_id": "TX2150007",
+"name": "Stephens Regional SUD",
+"county": "Stephens",
+"notified": "2026-10-12",
+"notified_as_printed": "10/12/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 5220
+},
+{
+"sdwis_id": "TX0160030",
+"name": "Rockin J Ranch",
+"county": "Blanco",
+"notified": "2026-10-20",
+"notified_as_printed": "10/20/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1839
+},
+{
+"sdwis_id": "TX1820001",
+"name": "City of Mineral Wells",
+"county": "Palo Pinto",
+"notified": "2026-10-22",
+"notified_as_printed": "10/22/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 15564
+},
+{
+"sdwis_id": "TX2490007",
+"name": "City of Rhome",
+"county": "Wise",
+"notified": "2026-11-04",
+"notified_as_printed": "11/4/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1680
 }
 ]
 }

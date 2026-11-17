@@ -5036,6 +5036,18 @@ record cites by hash is on `main`.
   block's file and its self-test, 10.8 against 9.5, the presentation suite 48 seconds against 43, the portal suite 115
   against 98, the tenancy suite 37 against 34 and the type check 76 against 75. Of those six steps, only the checkout
   took less time than in run 3534, the other five longer. The job ended 10.2 minutes inside its 30-minute limit.
+- *2026-11-17, #201:* Readers for the state easement rates, University Lands and state lease bids rows, a bidder's
+  name read as no tract's area, and #200's CI record: `5c294a91`, `3e0d5049`, `d7b089a3` and `35e83208`. `checks.sh`
+  passed in full on `35e83208`, 20 minutes (04:59 to 05:20 UTC); its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change (`build_glo_lease_bids.py` is no scheduled builder), and had nothing
+  to run. Its smoke job, tests run 3537 (id 44023548129), passed every step from 05:21 to 05:26 UTC. #201 merged with
+  a merge commit, `b8f44d76`, at 05:28 UTC, and the session's branch went on from it. The push that merged it ran the
+  full job, run 3538 (id 44024400240), from 05:28 to 05:49 UTC: every suite and the type check passed, in 20.7
+  minutes, against run 3536's 19.8. The checkout took 1.1 minutes against 1.3, the ETL suite, four checks larger, the
+  easement rates, University Lands and lease-bids readers' self-tests and a bid line under a tract read as no part of
+  its area, 11.6 against 10.8, the presentation suite 49 seconds against 48, the portal suite 122 against 115, the
+  tenancy suite 39 against 37 and the type check 87 against 76. Of those six steps, only the checkout took less time
+  than in run 3536, the other five longer. The job ended 9.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12108,3 +12120,32 @@ builder guesses no address.
   state tract upland, and a bay's tract is still the bay's), failing against the builder as it was; and the reader's
   self-test, on word boxes written here, the real layouts above among them.
 - **Not changed.** The store, the line, the golden rows, and every other store.
+
+## A reader for the unit water row (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the unit water rows, USGS's estimate of the water and proppant that
+  developing the rest of an assessment unit would take: with the lease-bids reader in, the row was one of the three
+  kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/unit_water_check.py` reads the two fact sheets as held, as words with their boxes
+  placed by each table's own column headings, where the builder reads the Eagle Ford sheet as laid-out text and takes
+  the Haynesville figures from the data release's tables: the fractiles of each quantity for each unit (table 2), the
+  inputs per well and each unit's produced water ratio (table 1), the wells drilled each year (table 3) and the water
+  produced and withdrawn in each unit's map area (table 5). The years of the two assessments come from each sheet's
+  title and its one reference to the petroleum assessment of its formation, where the builder writes them in its code.
+  The units' outlines come from USGS's release shapefiles as held, read by the module itself and tested by even-odd
+  ray casting, where the line uses the overlays with shapely. It writes the row's phrases. No request is made.
+- **Read on 2026-11-17.** Both sheets as held: the five units' figures are the store's to the record, every fractile
+  of every quantity, the inputs, the wells by year, the water budget, the years and the sheet numbers, and the
+  Haynesville unit's share of its area in Texas is 0.6021, the store's 0.602 measured on the ellipsoid. Each section
+  of the Eagle Ford sheet's table 2 adds to its printed total, and its table 3 to its totals row. All eight rows
+  agreed with the reader, the McMullen parcel's in its ten phrases and the other seven in their silence, in 3 seconds.
+  With seven rows made wrong by one figure each (the water for hydraulic fracturing, its F95, its acre-feet, the wells
+  drilled, the year of the withdrawals, the fact sheet's number and the proppant-to-water ratio) and a silent row made
+  to speak, the reader found each.
+- **The suite.** One check, the reader's self-test, on word boxes and files written here: both layouts of table 2 (a
+  section per quantity over its units, and a row per quantity under one unit), table 1's inputs, table 3 with and
+  without a name on its row, table 5 with a name wrapped around its figures' line, the front matter, release
+  shapefiles of polygon and polygon-Z records, ray casting past a hole, and the row's phrases at each of its scales,
+  with a section that does not add to its total, a totals row that does not add, a reference missing and a unit no
+  shapefile names each failing.
+- **Not changed.** The store, the overlays, the line, the golden rows, and every other store.

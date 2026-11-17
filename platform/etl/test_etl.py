@@ -33723,6 +33723,16 @@ _gy12 = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "
 check(all(k in _gy12["datasets"] for k in ("h8_loss_reports", "salinity_trend_wells", "salinity_trend_rising"))
       and _gy12["datasets"]["salinity_trend_rising"]["state"] == "MEASURE" and "haynesville_aus" in _gy12["overlays"]["water"],
       "  and the gap inventory says what each new row's absent counties mean, a rise being a finding, not coverage")
+# The unit-water reader (platform/qa/unit_water_check.py, 2026-11-17) reads USGS's two fact sheets by their word boxes
+# and the units' outlines from the release shapefiles, apart from the builder, the overlays and the line.
+_uwsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import unit_water_check as _uwck                                           # noqa: E402
+sys.path[:] = _uwsp
+check(_uwck.self_test(quiet=True) == 0,
+      "  the unit-water reader's self-test: each table by its column headings (a section's units adding to its "
+      "total, a name wrapped around its figures), the front matter, the release shapefiles read here and the row's "
+      "phrases, with no request made")
 release_stores()
 
 # ---------------------------------------------------------------- the gwdb refresh rebuilds the salinity trends (2026-11-09)

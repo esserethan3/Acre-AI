@@ -54,13 +54,16 @@ def play_of(field, lat, lon) -> str:
     north of 30.6 N) by place alone, the Delaware west of 102.75 W, whatever its RRC field's name holds; elsewhere by
     that name, else by place. Until 2026-11-17 the name was read first everywhere: 323 bores in the box whose field's
     name holds "BARNETT", north of 32 N, were the Barnett play's, the Fort Worth Basin's, with its targets and its
-    curves, and 8 whose field's name holds "EAGLE" the Eagle Ford's."""
+    curves, and 8 whose field's name holds "EAGLE" the Eagle Ford's. A name gives the Eagle Ford only where it
+    states it (EAGLE FORD, EAGLEFORD, EAGLEBINE): until 2026-11-17 any name holding "EAGLE" did, and 17 bores
+    outside the Eagle Ford's box had the play by such a name, 15 of them in Galveston and Chambers counties, none
+    with a filing that tops the Eagle Ford."""
     f = (field or "").upper()
     if lon < -100.4 and lat > 30.6:
         return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
     if "HAYNESVILLE" in f or (lon > -95.2 and lat > 31.0):
         return "Haynesville"
-    if "EAGLE" in f or (27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0):
+    if re.search(r"EAGLE ?FORD|EAGLEBINE", f) or (27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0):
         return "Eagle Ford"
     if "BARNETT" in f and lat > 32.0:
         return "Barnett"

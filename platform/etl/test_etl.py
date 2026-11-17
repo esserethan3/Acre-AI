@@ -36196,9 +36196,10 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "  a lease the completion table gives one well and another bore's filings also name is a lease of two: the well "
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
+_OW_VERSIONS = tuple(f"oil-wells-{_i}" for _i in range(6, 12))     # the wells store's versions the checks take
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
       and "keys" not in _old262
-      and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10"),
+      and _bow262.VERSION in _OW_VERSIONS,
       "  the builder's record carries each of them, and never the lease key that joined it")
 # A record that sums more than one lease says how many, and the site line says a total of several leases as one.
 import oilwells as _ow262                                                    # noqa: E402
@@ -36343,7 +36344,7 @@ _wm263 = _owl263.meta()
 _alone263 = ({v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
              | {v["sole_producer"] for v in _opr263._index().values() if v.get("sole_producer")})
 _own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
-check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
+check(_wm263.get("version") in _OW_VERSIONS
       and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
       and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
       and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
@@ -36774,7 +36775,7 @@ _two265 = {"O-10-000001": dict(_a265, wells=["32900001", "32900009"]), "O-10-000
 _pl265, _g265 = _bow265._production(["O-10-000001", "O-10-000003"], "32900001", _two265)
 check(_pr265 is not None and _pr265["basis"] == "well" and _pr265.get("y12") == [10, 9] and _pr265.get("m12") == [1800, 0, 0, 0]
       and _pl265 is not None and "y12" not in _pl265 and "m12" not in _pl265
-      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10"),
+      and _bow265.VERSION in _OW_VERSIONS,
       "  the builder keeps the two counts beside a well-basis record's first twelve months, and a record that sums two "
       "leases has neither the months nor the counts")
 _ph265 = [_ow265.first_year_months_phrase({"y12": y} if y else {}) for y in ([12, 12], [12, 9], [10, 9], [11, 11], [0, 0], None)]
@@ -36801,7 +36802,7 @@ for _w in _ws265:
         _cmp265.append((_w, _od265.own_first_year(_w["api"], str(_w["production"]["first"]))))
 _same265 = [w for w, g in _cmp265 if g is not None and list(g) == list(w["production"].get("y12") or [])]
 _part265 = [w for w, g in _cmp265 if g is not None and not (g[0] == 12 and g[1] == 12)]
-check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
+check(_wm265.get("version") in _OW_VERSIONS
       and _pc265 is not None
       and (_wm265.get("production") or {}).get("months_not_filed_with_a_figure") == _pc265
       and len(_cmp265) > 1000 and len(_same265) == len(_cmp265),
@@ -39956,7 +39957,7 @@ check(len(_sole263s) == _pm263s.get("entities_with_a_sole_producer") and len(_so
       f"  on the stores as built: the production index names {len(_sole263s):,} sole producers, as "
       "its meta counts, each one of the entity's two or more bores on file, its first month on file with production inside the "
       "entity's cycle")
-check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
+check(_wm263s.get("version") in _OW_VERSIONS[1:]
       and (_wm263s.get("counts") or {}).get("production_well_by_its_lease_s_other_bores_plugged_before_its_first_month", 0) > 500
       and "others_plugged_before_first" in (_wm263s.get("rules") or {})
       and len(_pb263s) > 10 and all(w["production"]["basis"] == "well" and w["api"] in _sp317_263s for w in _pb263s)
@@ -41299,7 +41300,7 @@ check(_od465.play_of("XX BARNETT XX", 32.3, -102.5) == "Permian (Midland)"
       and _od465.play_of("XX EAGLE XX", 31.9, -103.2) == "Permian (Delaware)"
       and _od465.play_of(None, 32.3, -102.5) == "Permian (Midland)"
       and _od465.play_of("XX (BARNETT SHALE)", 33.0, -97.5) == "Barnett"
-      and _od465.play_of("XX EAGLE XX", 30.8, -96.5) == "Eagle Ford"
+      and _od465.play_of("XX (EAGLE FORD) XX", 30.8, -96.5) == "Eagle Ford"
       and _od465.play_of("XX HAYNESVILLE", 31.5, -94.6) == "Haynesville"
       and _od465.play_of("XX BARNETT XX", 31.5, -98.0) == "other",
       "  a bore in the Permian box is the Midland's or the Delaware's by place, whatever its field's name holds (323 "
@@ -41349,6 +41350,19 @@ check(not any(_odd466.values()),
       f"{len(_readers466)} readers, every one in platform/qa/: a new kind of row comes with its reader"
       + ("" if not any(_odd466.values()) else f" ({_odd466})"))
 del _kinds466, _readers466, _qa466, _odd466, _c466, _ln466
+# ---------------------------------------------------------------- the Eagle Ford play by a field's name (2026-11-17)
+print("\noil wells: a field's name gives the Eagle Ford play only where it states the Eagle Ford")
+import oildesign as _od467                                                   # noqa: E402
+_ef467 = [_od467.play_of(f, 30.8, -96.5)
+          for f in ("XX (EAGLE FORD-1)", "XX (EAGLEFORD)", "XX (EAGLEBINE)", "XX EAGLE XX")]
+check(_ef467 == ["Eagle Ford", "Eagle Ford", "Eagle Ford", "other"]
+      and _od467.play_of("XX EAGLE XX", 29.4, -94.9) == "other"
+      and _od467.play_of("XX EAGLE XX", 28.8, -98.0) == _od467.play_of(None, 28.8, -98.0) == "Eagle Ford",
+      "  outside the Permian box a field's name gives the Eagle Ford play where it states the Eagle Ford (EAGLE FORD, "
+      "EAGLEFORD, EAGLEBINE), not wherever it holds EAGLE: 17 bores outside the Eagle Ford's box had the play by such "
+      "a name, 15 of them in Galveston and Chambers counties, none with a filing that tops the Eagle Ford; inside the "
+      "box a bore is still the play's by place" + ("" if _ef467[3] == "other" else f" ({_ef467})"))
+del _ef467
 # ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
 print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
 import tempfile as _tf311                                                     # noqa: E402
@@ -45475,7 +45489,7 @@ _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
 check(_drw["meta"]["version"] == "design-read-4"
-      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
+      and _drw["meta"]["wells_store"] in _OW_VERSIONS
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]

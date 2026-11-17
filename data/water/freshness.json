@@ -2515,7 +2515,7 @@
    "status":"FRESH",
    "store":"oil/wells.meta.json",
    "superseded_by":"",
-   "version":"oil-wells-10"
+   "version":"oil-wells-11"
   },
   {
    "age_days":15,

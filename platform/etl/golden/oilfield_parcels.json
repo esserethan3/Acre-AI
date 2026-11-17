@@ -142,14 +142,14 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/301.json.gz": "2f9399f927ef4e64",
      "data/oil/wells/389.json.gz": "19b50ebffc02eade"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/301.json.gz": "2f9399f927ef4e64",
      "data/oil/wells/389.json.gz": "19b50ebffc02eade"
@@ -781,13 +781,13 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/135.json.gz": "a42256478b2a77bd"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/135.json.gz": "a42256478b2a77bd",
      "data/oil/wells/329.json.gz": "9044bf05e3c042ab"
@@ -1385,14 +1385,14 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/371.json.gz": "51679569ce70dcaf",
      "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/003.json.gz": "740f3f70d9264841",
      "data/oil/wells/371.json.gz": "51679569ce70dcaf",
      "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
@@ -1913,13 +1913,13 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/311.json.gz": "282d32bd2406eee0",
      "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/311.json.gz": "282d32bd2406eee0",
      "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
@@ -2482,15 +2482,15 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/173.json.gz": "5624674a90aa06e9",
      "data/oil/wells/227.json.gz": "4863c3a8cce89f28",
      "data/oil/wells/317.json.gz": "cd180a02b1d73d6f",
      "data/oil/wells/329.json.gz": "9044bf05e3c042ab"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/173.json.gz": "5624674a90aa06e9",
      "data/oil/wells/227.json.gz": "4863c3a8cce89f28",
      "data/oil/wells/317.json.gz": "cd180a02b1d73d6f",
@@ -3060,7 +3060,7 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/009.json.gz": "8cb224d277eaea79",
      "data/oil/wells/089.json.gz": "99097fa57a596b3f",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
@@ -3069,8 +3069,8 @@
      "data/oil/wells/355.json.gz": "05e038e6c810605e"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/009.json.gz": "8cb224d277eaea79",
      "data/oil/wells/089.json.gz": "99097fa57a596b3f",
      "data/oil/wells/091.json.gz": "6315dee11853aebc",
@@ -3390,12 +3390,12 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/501.json.gz": "124a009b3a1d9900"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/501.json.gz": "124a009b3a1d9900"
     },
     "h8_spills": {
@@ -3993,7 +3993,7 @@
      "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/235.json.gz": "3705f8daf15ec993",
      "data/oil/wells/331.json.gz": "9646e55769b846fc",
      "data/oil/wells/371.json.gz": "51679569ce70dcaf",
@@ -4001,8 +4001,8 @@
      "data/oil/wells/385.json.gz": "2114dbf0d56c7d84"
     },
     "offset_design": {
-     "data/oil/design_read.json": "290429466e49c93d",
-     "data/oil/wells.meta.json": "a6045eadfa989193",
+     "data/oil/design_read.json": "3708f6684f7ef3f9",
+     "data/oil/wells.meta.json": "4d26ca4e5a493300",
      "data/oil/wells/235.json.gz": "3705f8daf15ec993",
      "data/oil/wells/331.json.gz": "9646e55769b846fc",
      "data/oil/wells/371.json.gz": "51679569ce70dcaf",

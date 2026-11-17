@@ -5082,6 +5082,17 @@ record cites by hash is on `main`.
   11.4, the presentation suite 44 seconds against 57, the portal suite 100 against 146, the tenancy suite 34 against
   44 and the type check 77 against 110. Of those six steps, only the checkout took longer than in run 3542, the other
   five less. The job ended 10.6 minutes inside its 30-minute limit.
+- *2026-11-17, #205:* Every kind of golden row has its reader, the suite holding the QA README's table to the golden
+  file, and #204's CI record: `94cc36c8` and `ab062cc8`. `checks.sh` passed in full on `ab062cc8`, 21 minutes (11:11
+  to 11:32 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change, and
+  had nothing to run. Its smoke job, tests run 3546 (id 44075107671), passed every step from 11:33 to 11:39 UTC. #205
+  merged with a merge commit, `9adac391`, at 11:40 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3547 (id 44076169590), from 11:40 to 12:01 UTC: every suite and the type check passed, in
+  20.6 minutes, against run 3545's 19.4. The checkout took 1.1 minutes against 1.5, the ETL suite, one check larger,
+  the QA README's reader table held to the golden file, 10.4 against 9.7, the presentation suite 53 seconds against
+  44, the portal suite 132 against 100, the tenancy suite 40 against 34 and the type check 98 against 77. Of those six
+  steps, only the checkout took less time than in run 3545, the other five longer. The job ended 9.4 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12282,3 +12293,30 @@ builder guesses no address.
   `goldenparcels.KEYS` names is in the table's first column, every kind named there is one of them, and every reader
   its second column names is a file in `platform/qa/`. 34 kinds, 34 readers; the README says so under the table.
 - **Not changed.** The readers, the rows and the stores.
+
+## A field's name gives the Eagle Ford play only where it states the Eagle Ford (2026-11-17)
+
+- **Why.** Outside the Permian box `oildesign.play_of` reads a bore's RRC field name before its place, and a name
+  holding "EAGLE" anywhere gave the Eagle Ford play: a bore in a field so named, outside the Eagle Ford's own box (27.5
+  to 30.2 N, 96.0 to 100.6 W), took the play's targets, landing classes and curves.
+- **The fix.** A name gives the Eagle Ford play only where it states the formation: EAGLE FORD, EAGLEFORD or
+  EAGLEBINE. Inside the Eagle Ford's box a bore is still the play's by place, and the Barnett and Haynesville rules
+  are as they were. With no field name given the rule is unchanged, so `fracahead.py` and the drilling permits
+  reader, which pass none, move in nothing; the offset design reader reads a play by place alone.
+- **The wells store** is `oil-wells-11`, rebuilt from the held downloads, every input the 11-12 build's: 4 of its 269
+  county files move (Chambers, Galveston, Wilbarger and Zapata), bore for bore in nothing but the play of 17 bores,
+  from the Eagle Ford to none of the named plays. Fifteen lie in Galveston (14) and Chambers (1) counties, 9 of
+  them horizontals, and one vertical each in Wilbarger and Zapata counties. Their filings name 64 formation tops: the
+  Frio in 13 of the 15 on the coast, the Miocene, the Vicksburg and the Anahuac there, the Canyon and the Caddo in
+  Wilbarger, the Wilcox and the Queen City in Zapata, and not one the Eagle Ford.
+- **The design read**, rebuilt over the store, is the read on disk but for the store it names: none of the 17 is in
+  it (4 of the horizontals first produced before 2016, 5 have no first twelve months on file, and 8 are verticals).
+- **The golden rows.** The eight oil wells rows and the eight design rows read the wells store's meta, which names
+  its version, and go stale; none of their words move. Re-read over the rows as rendered, the oil wells reader
+  agrees with its eight and the offset design reader with its eight. The 16 are re-recorded with the stores' new
+  hashes.
+- **The suite.** One check: outside the Eagle Ford's box a field's name that states the formation gives the play and
+  one that only holds EAGLE does not; inside it a bore is the play's by place. #204's check of the Permian box now
+  writes its Eagle Ford field's name as one that states the formation, and the six checks that name the wells
+  store's versions take them from one tuple, `oil-wells-6` to `oil-wells-11`.
+- **Not changed.** The line's other rules, and every other store.

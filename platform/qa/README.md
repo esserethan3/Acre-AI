@@ -64,6 +64,7 @@ step 81).
 | `oilfield_violations` | `violations_check.py` | RRC's Oil/ICE violations file, as held (below) | below |
 | `state_easement_rates` | `glo_rates_check.py` | the GLO's easement application and its map, as held (below) | below |
 | `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
+| `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -195,6 +196,17 @@ the program does not ask, so the sections are read from the overlay the builder 
 holding the centroid, or the nearest outline and how many lie within 25 mi, its own way (shapely in EPSG:3083,
 measured on GRS80). It writes both rows' phrases. Its self-test runs in the ETL suite. Run: `python3
 platform/qa/ul_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The lease-bids reader** (`glo_bids_check.py`, 2026-11-17). It reads every Tabulation of Bids the builder downloaded,
+each held to the sha256 and size of its download note, as words with their boxes (`pdftotext -bbox`) where the builder
+reads laid-out text, and places them by each tabulation's own headings. A tract is a line opening "MGL # n"; its acres
+are the figure under ACRES (a name glued to it split off), its counties the roster's names at the end of the words
+between the description's column and the acres (glued, joined by "and", "an", "&" or a comma, or cut short), its bids
+the dollar figures to the next tract, the high bid the largest. It is a water tract where the words after its number
+and left of the description name water and do not open SURVEYED or PUBLIC SCHOOL LAND, the next line counting only
+where it holds no bid. The bidders, lease numbers and legal descriptions are never printed or kept. It writes each
+county's row as the line phrases it. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_bids_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

@@ -23,7 +23,8 @@ tabulation whose sale date is not one date, writes nothing.
 
 KEPT. For each tract: the sale's date, its area number on the tabulation, its county or counties, its acres, how many
 bids it drew, the high bid and that bid an acre, whether its description limits it to depths below a well already
-drilled, whether it lies under a bay, a lake, the Gulf or a river rather than upland, and whether its lease is
+drilled, whether it lies under a bay, a lake, the Gulf or a river rather than upland (read from its line and the
+start of the next, unless the next is a bid's: a bidder's name is no tract's area), and whether its lease is
 geothermal. NOT KEPT: the bidders, the
 lease numbers and the legal descriptions (their surveys among them).
 
@@ -218,7 +219,8 @@ def parse(text: str, name: str = "the tabulation") -> dict:
                         break
             if p is None:
                 raise SystemExit(f"{name}: tract {m.group(1)} is placed in no county; nothing is written")
-            kind = m.group(2) + " " + (lines[i + 1][:40] if i + 1 < len(lines) else "")
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            kind = m.group(2) + " " + ("" if MONEY.search(nxt) else nxt[:40])
             cur = {"sale": day, "area": int(m.group(1)), "counties": p[0], "acres": p[1],
                    "placed": p[2] or how or "its line", "bids": [], "text": line,
                    "water": bool(WATER.search(kind)) and not UPLAND.match(m.group(2)), "geothermal": False}

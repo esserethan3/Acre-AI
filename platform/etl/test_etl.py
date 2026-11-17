@@ -34125,6 +34125,16 @@ check(_pgl["sale"] == "2026-05-12" and sorted(_agl) == [2, 4, 6, 7, 22, 51, 71, 
       and not any("Bidder" in json.dumps(t) or "MF" in json.dumps(t) for t in _pgl["tracts"]),
       "  each tract's county is read from the county column as spelt (glued, two counties, wrapped, cut short), its acres "
       "where printed, its high bid, depth limit, water and geothermal flags; no bidder or lease number is kept")
+# A bid line under a tract is no part of its area (2026-11-17): the next line's first 40 characters were read whatever
+# they held, so a bidder named for a river made a state tract a water tract.
+_wgl = _bgl.parse("\n".join([
+    "   TABULATION OF BIDS", "   TUESDAY MAY 12, 2026",
+    "          AREA             LEGAL DESCRIPTION                       COUNTY ACRES",
+    "MGL # 12  STATE TRACT      10 ACRES OUT OF A TRACT                  Ward 10.00000",
+    "          Blue River Oil LLC                      $5,000.00 MF122999"]), "a made-up tabulation")["tracts"][0]
+check(not _wgl["water"] and _agl[51]["water"] and _wgl["high_usd"] == 5000.0,
+      "  a bid line under a tract is no part of its area: a bidder named for a river leaves a state tract upland, "
+      "and a bay's tract is still the bay's")
 
 
 def _refgl(text: str) -> str | None:
@@ -34179,6 +34189,15 @@ _fygl = __import__("yaml").safe_load(open(os.path.join(_REPO, "data", "water", "
 check("state_lease_bids" in _slgl.LINES and "oil/glo_lease_bids.json" in (_fygl.get("stores") or {})
       and "state_lease_bids" in _gpgl.KEYS,
       "  the line is registered, the golden file keeps its row, and the freshness page declares the store")
+# The lease-bids reader (platform/qa/glo_bids_check.py, 2026-11-17) reads the tabulations' word boxes by their column
+# headings, apart from the builder's laid-out text.
+_gbsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import glo_bids_check as _gbck                                             # noqa: E402
+sys.path[:] = _gbsp
+check(_gbck.self_test(quiet=True) == 0,
+      "  the lease-bids reader's self-test: the word boxes, the columns, each tract's counties (glued, joined, cut "
+      "short), acres, bids and flags, and the row's phrases, with no request made")
 release_stores()
 
 # ---------------------------------------------------------------- the GLO's right-of-way rates across state land, by region (2026-11-10)

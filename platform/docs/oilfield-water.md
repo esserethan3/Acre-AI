@@ -12072,3 +12072,28 @@ builder guesses no address.
   foot of another date or page number, a depth with no fee, a section missing and a produced-water figure not a
   barrel's each failing.
 - **Not changed.** The stores and their builder, both lines, the overlay, the golden rows, and every other store.
+
+## A reader for the state lease bids row, and a bidder's name read as a tract's area (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the state lease bids rows: with the University Lands reader in, the row
+  was one of the four kinds of golden row, of 34, without a reader.
+- **The reader.** `platform/qa/glo_bids_check.py` reads the ten tabulations as held, as words with their boxes placed
+  by each tabulation's own headings, where the builder reads laid-out text and the end of each line. It finds each
+  tract's acres under ACRES, its counties at the end of the words left of them, its bids from its line to the next
+  tract's, and its water and depth flags by the builder's stated rules, and writes each county's row. The bidders,
+  lease numbers and legal descriptions are read only for those and never printed or kept. No request is made.
+- **Read on 2026-11-17.** Its 224 tracts from the ten sales, 2019-10-08 to 2026-10-20, are the store's to the record,
+  field by field: counties, acres, bids, high bid, the high bid an acre, depth limit and water. Getting there took the
+  layouts the ten print: a county cut short glued to its acres ("Throckmorto168.35"), a second county cut to "an"
+  glued to the acres, a dollar sign printed apart from its figure, an AREA heading set right of the area's words. All
+  eight rows agreed, the four counties with tracts in their figures and the other four in their silence, and with five
+  rows made wrong, a count, a range, an acreage, a date and a silent row made to speak, it found each.
+- **The fault it found, put right.** The builder reads a tract's area from its line and the first 40 characters of the
+  next, whatever that next line holds. Where it is a bid's line, the bidder's name is read as the area, so a bidder
+  named for a river or a bay would make a state tract a water tract. No bidder in the ten tabulations sets it off, so
+  no tract moves: the builder now reads the next line only where it holds no bid, and both it and the builder as it
+  was give the store's 224 tracts from the held tabulations to the record. The store is as built.
+- **The suite.** Two checks: a bid line under a tract is no part of its area (a bidder named for a river leaves a
+  state tract upland, and a bay's tract is still the bay's), failing against the builder as it was; and the reader's
+  self-test, on word boxes written here, the real layouts above among them.
+- **Not changed.** The store, the line, the golden rows, and every other store.

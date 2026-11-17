@@ -12458,3 +12458,13 @@ builder guesses no address.
   rule, so the lens's list of the row's stores (`oilfieldlens.py`) holds it, as the suite's check that a row is dated
   by every store it reads asks. The units were read on 2026-10-31, inside the row's span, so no date it gives moves.
 - **Not changed.** The rule outside the box, and every other store.
+
+## The wells outside the named plays, named so (2026-11-17)
+
+- **Why.** The design row's water clause sets the offsets' own test water beside their play's, naming the play's wells
+  "the {play} play's". Where the nearest offset is of no named play, the store's `other`, that read "the other play's
+  oil wells". Since the Permian plays were read by USGS's units (the section above), the Panhandle's wells are among
+  them.
+- **The fix.** `oildesign.water_phrase` names those wells as lying outside the named plays: "oil wells outside the
+  named plays". No golden row has offsets of no named play, so none moves. One ETL suite check, on wells written here.
+- **Not changed.** The figures, and the words for every named play.

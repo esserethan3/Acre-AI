@@ -358,6 +358,11 @@ def _wells_in(c: str) -> str:
     return f"wells {c}" if c.startswith(("below ", "above ")) else f"{c} wells"
 
 
+def _group(play: str, wells: str) -> str:
+    """A play's wells as the line names them: the wells of no named play ("other") as lying outside the named plays."""
+    return f"{wells} outside the named plays" if play == "other" else f"the {play} play's {wells}"
+
+
 def _lead(lands: list) -> str | None:
     """The formation more than half of the offsets landed in, else None."""
     from collections import Counter
@@ -476,8 +481,8 @@ def water_phrase(ws: list, play: str, pr: dict, lead: str | None) -> str | None:
         none = sum(1 for r in mine if r == 0)       # a test that reported no water at all, kept as reported
         s = (f"{len(mine)} of them tested as {wells}" + (f" ({none} reporting no water)" if none else "")
              + f", a median {fmt.format(st.median(mine))} {unit}")
-        bands, who = ((by[kind], f"the {play} play's {_wells_in(lead)}") if lead and by.get(kind)
-                      else ((wt.get("all") or {}).get(kind), f"the {play} play's {wells}"))
+        bands, who = ((by[kind], _group(play, _wells_in(lead))) if lead and by.get(kind)
+                      else ((wt.get("all") or {}).get(kind), _group(play, wells)))
         said = [f"{fmt.format(v['median'])} {label} ({v['n']:,} wells)" for _lo, _hi, label in WATER_AGES
                 for v in [(bands or {}).get(label)] if v]
         if said:

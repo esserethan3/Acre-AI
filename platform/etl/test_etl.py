@@ -45504,6 +45504,12 @@ check(_phw == "water on the offsets' latest tests: 4 of them tested as oil wells
                                                                    "as oil wells, a median 2.2 bbl of water a barrel of oil",
       f"  the line says the offsets' own median from four tests of a kind, beside the formation most of them landed in "
       f"where the read holds it, else the play's, and alone where the read holds neither: {_phw}")
+_pho473 = _odw.water_phrase(_ow, "other", _pw, None) or ""
+check(_pho473.endswith("(oil wells outside the named plays: 2.0 in their first two years on production (500 wells), "
+                       "2.2 after that (900 wells))") and "other play" not in _pho473,
+      "  offsets of no named play are set beside the wells outside the named plays, not \"the other play's\" wells "
+      "(since 2026-11-17 the Panhandle's, which no Permian unit holds)")
+del _pho473
 check(_odw.water_phrase([_ww("W-10", 0, "2026-01-15", "2023-01", wor=r) for r in (0.0, 2.0, 2.5, 3.0)],
                         "Permian (Midland)", {}, None)
       == "water on the offsets' latest tests: 4 of them tested as oil wells (1 reporting no water), a median 2.2 bbl of "

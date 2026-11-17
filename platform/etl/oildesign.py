@@ -49,10 +49,44 @@ FIRST_YEAR_MIN_PRODUCING = 9  # a first year is read where all twelve months are
 PLATEAU_NOTE = 0.9
 
 
+UNITS = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
+SHELF = "Permian (shelf and platform)"
+_UNIT_PLAYS = (("Delaware Basin", "Permian (Delaware)"), ("Midland Basin", "Permian (Midland)"),
+               ("Permian Basin Province", SHELF))
+
+
+@functools.lru_cache(maxsize=1)
+def _permian_units() -> tuple:
+    """USGS's assessment units in UNITS, prepared for point tests, as ((play, geometry), ...): the Delaware's and the
+    Midland's shale units first, then the Permian Basin Province's 2008 units, for the platform and the shelves."""
+    from shapely.geometry import shape
+    from shapely.prepared import prep
+    with open(UNITS, encoding="utf-8") as fh:
+        feats = json.load(fh).get("features") or []
+    out = tuple((play, prep(shape(f["geometry"]))) for basin, play in _UNIT_PLAYS for f in feats
+                if (f.get("properties") or {}).get("basin") == basin)
+    if {p for p, _g in out} != {p for _b, p in _UNIT_PLAYS}:
+        raise SystemExit(f"{UNITS}: the Delaware's, the Midland's or the Province's units are not all there")
+    return out
+
+
+def _permian(lat, lon) -> str:
+    """A point in the Permian box by the units that hold it: the Delaware's or the Midland's play inside that basin's
+    shale units, SHELF inside the Province's other units, else "other" (the Panhandle, which no Permian unit holds)."""
+    from shapely.geometry import Point
+    pt = Point(lon, lat)
+    return next((p for p, g in _permian_units() if g.contains(pt)), "other")
+
+
 def play_of(field, lat, lon) -> str:
     """The play a horizontal sits in: the rule the design read was fit with. In the Permian box (west of 100.4 W and
-    north of 30.6 N) by place alone, the Delaware west of 102.75 W, whatever its RRC field's name holds; elsewhere by
-    that name, else by place. Until 2026-11-17 the name was read first everywhere: 323 bores in the box whose field's
+    north of 30.6 N) by place alone, whatever its RRC field's name holds: the Delaware's or the Midland's inside that
+    basin's USGS shale assessment units (UNITS), the shelf and platform's (SHELF) inside the Permian Basin Province's
+    other units, else "other"; elsewhere by that name, else by place. Until 2026-11-17 the box was split at 102.75 W
+    and nothing more: 6,081 horizontals on the Central Basin Platform and the shelves were the one basin's or the
+    other's, their frac jobs priced at a basin's median job of some 22 million gallons where their own is 9.0, and
+    so, the box having no edge to the north, were 3,055 outside every Permian unit, 3,047 of them in the Panhandle.
+    Until 2026-11-17 the name was read first everywhere: 323 bores in the box whose field's
     name holds "BARNETT", north of 32 N, were the Barnett play's, the Fort Worth Basin's, with its targets and its
     curves, and 8 whose field's name holds "EAGLE" the Eagle Ford's. A name gives the Eagle Ford only where it
     states it (EAGLE FORD, EAGLEFORD, EAGLEBINE): until 2026-11-17 any name holding "EAGLE" did, and 17 bores
@@ -60,7 +94,7 @@ def play_of(field, lat, lon) -> str:
     with a filing that tops the Eagle Ford."""
     f = (field or "").upper()
     if lon < -100.4 and lat > 30.6:
-        return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
+        return _permian(lat, lon)
     if "HAYNESVILLE" in f or (lon > -95.2 and lat > 31.0):
         return "Haynesville"
     if re.search(r"EAGLE ?FORD|EAGLEBINE", f) or (27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0):
@@ -210,6 +244,7 @@ TARGETS: dict = {                    # each play's targets, shallow to deep, as 
         ("Barnett", r"^BARNETT?\b"),
         ("below the Barnett", r"^(?:VIOLA|ELLENBURGER)")),
 }
+TARGETS[SHELF] = TARGETS["Permian (Midland)"]      # the platform and the shelves, San Andres and Clear Fork among them
 _TARGET_RX = {p: tuple((c, re.compile(rx)) for c, rx in t) for p, t in TARGETS.items()}
 LANDING_CLASSES = tuple(sorted({c for t in TARGETS.values() for c, _rx in t})) + (ABOVE_TARGETS,)
 

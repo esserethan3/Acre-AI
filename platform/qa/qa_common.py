@@ -13,8 +13,10 @@ No reader reads or prints an operator, lease, well, supplier, trade, ingredient 
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
+import os
 import sys
 import time
 import urllib.error
@@ -90,6 +92,31 @@ def soda(dataset: str, params: dict, host: str = "https://data.texas.gov") -> li
         if n != len(out):
             raise RuntimeError(f"{dataset}: {len(out):,} rows read against the {n:,} the portal counts")
     return out
+
+
+PERMIAN_UNITS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data",
+                             "overlays", "permian_aus.geojson")
+
+
+@functools.lru_cache(maxsize=1)
+def _permian_units() -> tuple:
+    """USGS's Permian assessment units as the overlay holds them, for point tests: ((play, geometry), ...), the two
+    basins' shale units first, then the Permian Basin Province's 2008 units."""
+    from shapely.geometry import shape
+    from shapely.prepared import prep
+    with open(PERMIAN_UNITS, encoding="utf-8") as fh:
+        feats = json.load(fh).get("features") or []
+    plays = (("Delaware Basin", "Permian (Delaware)"), ("Midland Basin", "Permian (Midland)"),
+             ("Permian Basin Province", "Permian (shelf and platform)"))
+    return tuple((p, prep(shape(f["geometry"]))) for b, p in plays for f in feats
+                 if (f.get("properties") or {}).get("basin") == b)
+
+
+def permian_play(lat: float, lon: float) -> str:
+    """A point in the Permian box by USGS's units: the Delaware's, the Midland's, shelf and platform, else other."""
+    from shapely.geometry import Point
+    pt = Point(lon, lat)
+    return next((p for p, g in _permian_units() if g.contains(pt)), "other")
 
 
 def hav(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

@@ -241,7 +241,7 @@ def play_of(lat: float, lon: float) -> str:
     if 27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0:
         return "Eagle Ford"
     if lon < -100.4 and lat > 30.6:
-        return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
+        return qc.permian_play(lat, lon)
     return "other"
 
 

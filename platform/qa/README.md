@@ -242,7 +242,9 @@ counts within 2 mi on the GRS80 ellipsoid; it is horizontal by a permit, a botto
 location or a perforation 1,000 ft or more below its total depth, and plugged by its plug flag; its H-15 status is its
 first report's, and a formation's depth its newest filing's. It writes the row's counts of bores, horizontals and
 plugged bores, its H-15 clause and its three formations, and a clause it finds no ground for must be absent from the
-row. Its self-test runs in the ETL suite. Run: `python3 platform/qa/oil_wells_check.py
+row. The bores the row describes it finds by their API numbers, and in the Permian box holds the play the row gives
+each to its place, by USGS's assessment units (`qa_common.permian_play`); outside the box a field's name may give the
+play, and it is not re-read. Its self-test runs in the ETL suite. Run: `python3 platform/qa/oil_wells_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 **The offset design reader** (`offset_design_check.py`, 2026-11-17). It reads RRC's Full Wellbore file as the oil
@@ -260,11 +262,13 @@ read's last first month, inside the read's window from its FracFocus job (the fi
 its ranges, is an offset; one whose first twelve months are not all filed with nine producing is set aside. Its output
 is its first twelve months' BOE per 1,000 ft of lateral; it landed in the deepest of its play's targets topped at or
 above its job's depth, by its own tops or the median of three neighbours' within 3,000 m; the play is by place, in the
-Permian box whatever its field is named. Each offset's proppant per foot is the wells store's (FracFocus's ingredient
-rows are read by no reader), and the play's curves, skill, formation medians and water on test are the design read's,
-as held. It writes every clause of the row and holds the row to the whole, a clause more or less differing. Its
-self-test runs in the ETL suite. Run: `python3 platform/qa/offset_design_check.py
-platform/etl/golden/oilfield_parcels.json OUT.json` (about 11 minutes: the dump's lease months are read whole).
+Permian box by USGS's assessment units (the Delaware's and the Midland's shale units, the Permian Basin Province's
+other units for the shelf and platform, none for other), whatever its field is named. Each offset's proppant per foot
+is the wells store's (FracFocus's ingredient rows are read by no reader), and the play's curves, skill, formation
+medians and water on test are the design read's, as held. It writes every clause of the row and holds the row to the
+whole, a clause more or less differing. Its self-test runs in the ETL suite. Run: `python3
+platform/qa/offset_design_check.py platform/etl/golden/oilfield_parcels.json OUT.json` (about 11 minutes: the dump's
+lease months are read whole).
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

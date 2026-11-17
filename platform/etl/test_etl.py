@@ -31635,6 +31635,12 @@ check([_vlb.group(r) for r in ("SWR 3.8(d)(1)", "SWR 4.103(a)", "SWR 3.91(d)(1)"
       and _vlm["actions"][_vlf["action"][_vlrule.index("SWR 3.14(b)(2)")]] == "Referred to State-Managed Plugging",
       "  the rules group by their number (Rule 8 and Chapter 4, 91, 14 and 15, 13 and 17, 9 and 46, the rest; Rule 81 is not 8), "
       "and the backcheck, major flag and last enforcement action are kept as the file gives them")
+# A chapter cited alone is that chapter (2026-11-17): "SWR 4" ("Chapter 4 Compliance with Permit Conditions", 154
+# violations in the file of 2026-11-07) fell to the rest, the pattern asking for a chapter and a rule.
+check(_vlb.group("SWR 4") == 0 and _vlb.group("SWR4") == 0 and _vlb.group("SWR 3") == 5
+      and _vlb.group("SWR 4.103(a)") == 0 and _vlb.VERSION == "rrc-violations-2",
+      "  a chapter cited alone is that chapter: SWR 4, Chapter 4 Compliance with Permit Conditions, groups with the "
+      "waste and pit rules as Chapter 4's rules do, and Chapter 3 cited alone with the rest")
 _vldump = json.dumps(_vlf)
 check(not any(s in _vldump for s in ("SECRET", "654321", "123456", "WOLFCAMP")) and "operator's name" in _vlm["not_read"]
       and _vlm["manual"]["sha256"].startswith("26f06a85") and _vlf["placed"][_vlf["api"].index(38941025)] == 1
@@ -31719,7 +31725,7 @@ check(_vll.startswith("inspection violations on file: the Railroad Commission's 
 if os.path.exists(_vlpath0):
     _vlcm, _vlcc = _vlr._load()
     _vlck = _vlcm.get("counts") or {}
-    check(_vlcm.get("version") == "rrc-violations-1" and _vlcm.get("position_scale") == 10 ** 8
+    check(_vlcm.get("version") == "rrc-violations-2" and _vlcm.get("position_scale") == 10 ** 8
           and _vlck.get("kept", 0) > 250_000 and len(_vlcc["group"]) == _vlck.get("kept")
           and _vlck.get("kept", 0) + _vlck.get("unplaced_no_well_named", 0) + _vlck.get("unplaced_no_position", 0)
           == _vlck.get("records") and _vlck.get("records_not_17_fields") == 0
@@ -31728,6 +31734,39 @@ if os.path.exists(_vlpath0):
           and "operator's name" in (_vlcm.get("not_read") or ""),
           f"  the committed store: every violation kept or counted unplaced, every record split into the manual's fields "
           f"({ {k: _vlck.get(k) for k in ('records', 'kept', 'wells')} })")
+    with _pdgz.open(_vlpath0, "rt", encoding="utf-8") as fh:
+        _vlraw = json.load(fh)
+    _vlrr = _vlraw["meta"]["rules"]
+    _vlbad = sum(1 for _r, _g in zip(_vlraw["rule"], _vlraw["group"]) if _vlb.group(_vlrr[_r][0]) != _g)
+    _vlam = _vlraw["meta"].get("amended") or {}
+    _vl4 = sum(1 for _r in _vlraw["rule"] if _vlrr[_r][0].strip() == "SWR 4")
+    check(not _vlbad and _vlam.get("rows") == _vl4 == 16 and _vlam.get("on") == "2026-11-17",
+          f"  every committed violation's group is its rule's: the {_vl4} at a well citing Chapter 4 alone moved to "
+          f"the waste and pit rules by the store's amendment of {_vlam.get('on')} ({_vlbad} not)")
+    del _vlraw, _vlrr
+# The violations reader (platform/qa/violations_check.py, 2026-11-17) reads the block's file apart from the builder, by
+# position alone: each violation at its API number or its gas well ID's well, each rule in its group.
+_vcsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import violations_check as _vck                                            # noqa: E402
+sys.path[:] = _vcsp
+_vckc = _vck.Counter()
+_vckp = _vck.by_api(_vck.violations(io.StringIO(_vltext), "2026-11-08", _vckc),
+                    _vck.wtc.keymap(io.BytesIO(_wltfiles["dbf900.txt"]), _vckc), _vckc)
+_vckr = sorted((int(a), v["group"], v["found"], {"Y": 1, "N": 0}.get(v["backcheck"], -1), int(v["major"]), v["action"])
+               for a, vs in _vckp.items() for v in vs)
+_vckb = sorted((a, g, f, b, mj, _vlm["actions"][ac]) for a, g, f, b, mj, ac
+               in zip(_vlf["api"], _vlf["group"], _vlf["found"], _vlf["backcheck"], _vlf["major"], _vlf["action"]))
+check([r for r in _vckr if r[0] != 38900099] == _vckb and [r[0] for r in _vckr].count(38900099) == 1
+      and _vckc["no_well_named"] == _vlk["unplaced_no_well_named"]
+      and _vckc["joined_by_gas_well_id"] == _vlk["joined_by_gas_well_id"]
+      and not any(x in json.dumps(_vckr) for x in ("SECRET", "654321", "123456", "WOLFCAMP")),
+      "  the violations reader (platform/qa/violations_check.py) reads the block's file apart from the builder: the "
+      f"same {len(_vckb)} violations, each at the same well with the same group, date, backcheck, flag and action, the "
+      "one at a well with no position too, and no name")
+check(_vck.self_test(quiet=True) == 0,
+      "  the violations reader's self-test: the file's fields by position, the groups (a chapter cited alone among "
+      "them), the dates, the join and the row's phrases, with no request made")
 _vlr.reload()
 
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)

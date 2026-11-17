@@ -5015,6 +5015,16 @@ record cites by hash is on `main`.
   39 and the type check 84 against 73. Of those six steps, only the ETL suite took less time than in run 3530: the
   presentation and tenancy suites took the same, and the checkout, the portal suite and the type check longer. The job
   ended 9.8 minutes inside its 30-minute limit.
+- *2026-11-17, #199:* A reader for the produced-water tests row, and #198's CI record: `0f104233` and `a4f90bd4`.
+  `checks.sh` passed in full on `a4f90bd4`, 19 minutes (02:39 to 02:59 UTC); its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and had nothing to run. Its smoke job, tests run 3533 (id
+  44007054707), passed every step from 03:00 to 03:06 UTC. #199 merged with a merge commit, `8dc96062`, at 03:07 UTC,
+  and the session's branch went on from it. The push that merged it ran the full job, run 3534 (id 44007955224), from
+  03:07 to 03:26 UTC: every suite and the type check passed, in 18.7 minutes, against run 3532's 20.2. The checkout
+  took 1.4 minutes against 1.2, the ETL suite, two checks larger, the well-tests reader's reading of the block's files
+  and its self-test, 9.5 against 10.8, the presentation suite 43 seconds against 49, the portal suite 98 against 119,
+  the tenancy suite 34 against 39 and the type check 75 against 84. Of those six steps, only the checkout took longer
+  than in run 3532, the other five less time. The job ended 11.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11987,3 +11997,34 @@ builder guesses no address.
   and the reader's self-test, OLA001's and GSA018's positions and dates, the latest test, the window, the join and the
   row's phrases, with no request made.
 - **Not changed.** The store and its builder, the line, the golden rows, and every other store.
+
+## A reader for the violations row, and a chapter cited alone (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the oilfield violations rows: with the produced-water tests reader in,
+  the row was one of the eight kinds of golden row, of 34, without one.
+- **The reader.** `platform/qa/violations_check.py` reads RRC's Oil/ICE violations file as held, held to the manual's
+  17 field names and split by position, reading only the gas well ID, API number, rule, major indicator, backcheck,
+  last action and date first found. It places each violation at its API number's well, else its gas well ID's through
+  the Full Wellbore file's keys, each well live as the produced-water tests reader places it, groups each rule by its
+  chapter and number, and writes each ring's counts as the row phrases them. No operator, lease, well or field name,
+  operator number or permit number is read.
+- **Read on 2026-11-17.** Its counts of the file are the builder's to the record: 405,049 violations, 298,731 at a
+  well named, 28,407 of them by gas well ID, 92 IDs not in the Full Wellbore file and 106,318 naming no well. All
+  eight rows agreed with it, Kendall's in its silence, every non-silent row in its three phrases (the file's dates and
+  both rings), in 132 seconds.
+- **The fault it found, put right.** Two forms of citation in the file give no chapter and rule: "SWR 4", Chapter 4
+  cited alone ("Chapter 4 Compliance with Permit Conditions", 154 violations), and "TNRC 91", the Natural Resources
+  Code (100, rightly the rest). The builder's docstring groups Chapter 4 with the waste and pit rules, but its pattern
+  asked for a chapter and a rule, so the 16 Chapter 4 citations placed at a well fell to the rest.
+  `build_violations.group` now reads a chapter cited alone as that chapter (rrc-violations-2), and the store is
+  amended in place from the same file: each violation's group recomputed from its own rule, the 16 moving to the waste
+  and pit rules, nothing else in it moving (its meta records the amendment). None of the 16 lies within 5 mi of a
+  golden parcel.
+- **The golden rows.** The eight violation rows' store moved, so each was re-read at source by the reader, every one
+  agreeing, and the golden file written again: their words are as they were, their store's hash new.
+- **The suite.** Four checks: a chapter cited alone is that chapter's group; every committed violation's group is its
+  rule's, the 16 by the amendment; the reader reads the violations block's fixture file as the builder does, the same
+  eight violations and the one at a well with no position; and its self-test, with no request made. The committed
+  store's check takes its new version.
+- **Not changed.** The line, its rings and words, the file and the wells' positions in the store, and every other
+  store. The freshness page takes the store's new size and version when it is next generated.

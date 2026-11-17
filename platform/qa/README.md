@@ -61,6 +61,7 @@ step 81).
 | `frac_water_ahead` | `drilling_permits_check.py` | the same, FracFocus and the Full Wellbore file (below) | below |
 | `shaking` | `shakemap_check.py` | USGS ComCat's ShakeMaps as held at the store's read, live (below) | below |
 | `produced_water_tests` | `well_tests_check.py` | RRC's W-10, G-10 and wellbore files, as held (below) | below |
+| `oilfield_violations` | `violations_check.py` | RRC's Oil/ICE violations file, as held (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -159,6 +160,17 @@ API order). It writes each ring's producing completions, their water (the oil we
 the largest, the share of the liquids and the completions shut in, and the tests' span, as the row phrases them. Its
 self-test, and its reading of the ETL suite's W-10 fixture files against the builder's, run in the ETL suite. Run:
 `python3 platform/qa/well_tests_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The violations reader** (`violations_check.py`, 2026-11-17). It reads RRC's Oil/ICE violations file as held, held to
+the size its download note gives and to the 17 field names its manual (Inspections and Violations Data, version 10)
+gives, each line split at its delimiter and read by position alone: the oil lease number or gas well ID, the API
+number, the rule violated, the major-violation indicator, the backcheck's finding, the last enforcement action and the
+date first found, and no name or other number. Each violation sits at the well its API number names, else at the well
+the Full Wellbore file holds its gas well ID under (the keys `well_tests_check.py` reads), each well placed live as
+that reader places it. Each rule's group follows its chapter and number, a chapter cited alone being that chapter. It
+writes each ring's violations, wells, recent ones, groups, uncorrected, major and state-program counts as the row
+phrases them. Its self-test, and its reading of the ETL suite's violations fixture against the builder's, run in the
+ETL suite. Run: `python3 platform/qa/violations_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

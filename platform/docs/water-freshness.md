@@ -14,9 +14,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| DUE | 5 | past its recheck interval, under twice it |
 | UNDECLARED | 14 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 168 | rechecked inside its interval |
+| FRESH | 173 | rechecked inside its interval |
 | ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 8 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -26,11 +25,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ's records come: the request sent 2026-10-31 (PIR 122177) was estimated at $72.00 on 2026-11-13, and the records follow within ten business days of a written acceptance; MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
-| `drought.json` | DUE | weekly | source states | — | 2026-11-06 | 11 | 7 |
-| `gauge_conditions.json.gz` | DUE | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-06 | 11 | 7 |
-| `gauge_conditions_rows.json.gz` | DUE | with gauge_conditions.json.gz | observed | — | 2026-11-06 | 11 | 7 |
-| `pws_restrictions.json` | DUE | as systems enter and leave restrictions | observed | — | 2026-11-01 | 16 | 14 |
-| `reservoirs.json` | DUE | daily | source states | — | 2026-11-06 | 11 | 7 |
 | `ccn_release.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 63 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 56 | 400 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 56 | 180 |
@@ -73,6 +67,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_well_registers.json.gz` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 56 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 62 | 90 |
 | `drilling_permits.json.gz` | FRESH | monthly: 'Available By the 7th working day' | source states | 2026-11-07 | 2026-11-08 | 9 | 40 |
+| `drought.json` | FRESH | weekly | source states | — | 2026-11-13 | 4 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 60 | 90 |
 | `eaa_permits.json` | FRESH | continuous: the register changes as permits are amended, transferred and severed | observed | — | 2026-11-07 | 10 | 90 |
 | `eaa_program.json` | FRESH | the Authority republishes its rules when its Board amends them, on no schedule | observed | — | 2026-09-18 | 60 | 180 |
@@ -97,16 +92,18 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 61 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 62 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 61 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-11-16 | 1 | 180 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-11-17 | 0 | 180 |
+| `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-11-13 | 4 | 7 |
+| `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-11-13 | 4 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-10-31 | 17 | 180 |
 | `gcd_counties.json` | FRESH | derived | derived | — | 2026-11-15 | 2 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-11-06 | 11 | 180 |
-| `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-02 | 15 | 30 |
-| `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-02 | 15 | 30 |
+| `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-11-10 | 7 | 30 |
+| `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-11-10 | 7 | 30 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 15 | 180 |
 | `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 60 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-11-09 | 2026-11-09 | 8 | 45 |
-| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-10 | 7 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-11-17 | 0 | 90 |
 | `gwdb_chemistry.json` | FRESH | nightly | source states | — | 2026-09-18 | 60 | 180 |
 | `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 62 | 180 |
 | `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 60 | 180 |
@@ -118,8 +115,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `lpst_sites.json` | FRESH | daily | source states | — | 2026-11-07 | 10 | 30 |
 | `market/glo_easement_rates.json` | FRESH | yearly: the base rates may rise on September 1, the first day of the state's fiscal year | source states | — | 2026-11-10 | 7 | 90 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 60 | 180 |
-| `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-02 | 15 | 35 |
-| `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-02 | 15 | 35 |
+| `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-11-10 | 7 | 35 |
+| `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-11-10 | 7 | 35 |
 | `nfip_communities.json` | FRESH | OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule | observed | 2026-09-18 | 2026-11-05 | 12 | 30 |
 | `nfip_multiple_loss.json` | FRESH | the file's rows carry an as-of date (2026-10-21 in the 2026-11-07 read) and OpenFEMA's dataset record a refresh of 2026-10-22; FEMA states no schedule | observed | 2026-10-21 | 2026-11-07 | 10 | 45 |
 | `nid_dams.json` | FRESH | 'This layer is checked weekly for updates' (the layer's item page), from USACE's enterprise source; each record carries the date it was last updated, the newest 2026-11-04 on 2026-11-08 | source states | 2026-11-06 | 2026-11-08 | 9 | 90 |
@@ -147,7 +144,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-02 | 15 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 57 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 15 | 365 |
-| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-10 | 7 | 30 |
+| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-17 | 0 | 30 |
 | `protection_depths.json.gz` | FRESH | weekly | source states | 2026-11-07 | 2026-11-08 | 9 | 35 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 48 | 120 |
 | `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 61 | 180 |
@@ -157,15 +154,17 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 60 | 180 |
 | `pws_enforcement.json` | FRESH | quarterly | source states | — | 2026-09-18 | 60 | 120 |
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 60 | 120 |
+| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-11-15 | 2 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 60 | 120 |
 | `remediation_sites.json` | FRESH | TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date | observed | — | 2026-11-07 | 10 | 90 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-11-04 | 13 | 30 |
+| `reservoirs.json` | FRESH | daily | source states | — | 2026-11-13 | 4 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-11-10 | 7 | 45 |
 | `rrc_violations.json.gz` | FRESH | weekly: 'Weekly on Mondays' | source states | 2026-11-07 | 2026-11-08 | 9 | 35 |
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-11-10 | 7 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-11-10 | 7 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 16 | 90 |
-| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-10 | 7 | 30 |
+| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-17 | 0 | 30 |
 | `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 7 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 60 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 17 | 90 |
@@ -227,13 +226,13 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_water_proppant.json` | ONE_OFF | — | source states | 2026-01-09 | 2026-11-09 | 8 | — |
 | `usgs_waterservices_p90.json` | ONE_OFF | — | observed | — | — | — | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 62 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-16 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-11-17 | 0 | — |
 | `district_fee_requests.json` | DERIVED | — | not a source — rebuild it whenever district_fees.json or district_fee_docs.json is refreshed; it fetches and sends nothing | — | — | — | — |
 | `oil/design_read.json` | DERIVED | — | not a source — rebuild it after the wells store or the production store is rebuilt, the two of one dump. It needs scikit-learn 1.5.2, which requirements.txt does not carry: the model is fit by hand and only its read is committed | — | 2026-11-17 | 0 | — |
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 8 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 48 | — |
 | `pws_source_wells.json` | DERIVED | — | not a source — rebuild it whenever pws_sources.json or the GWDB tables move; it fetches nothing of its own | — | — | — | — |
-| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-11-10 | 7 | — |
+| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-11-17 | 0 | — |
 | `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them
@@ -285,11 +284,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | Store | Command |
 |---|---|
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
-| `drought.json` | `python3 platform/bulk/build_drought.py` |
-| `gauge_conditions.json.gz` | `python3 platform/bulk/build_gauge_conditions.py` |
-| `gauge_conditions_rows.json.gz` | `python3 platform/bulk/build_gauge_conditions.py` |
-| `pws_restrictions.json` | `python3 platform/bulk/build_pws_restrictions.py` |
-| `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `dfc_district_tracking.json` | `python3 platform/bulk/build_dfc_district_tracking.py` |
 | `district_agol_probe.json` | `python3 platform/bulk/probe_district_agol.py` |
@@ -332,6 +326,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_well_registers.json.gz` | `python3 platform/bulk/build_district_well_registers.py` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drilling_permits.json.gz` | `python3 platform/bulk/build_drilling_permits.py --fetch` |
+| `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |
 | `eaa_permits.json` | `python3 platform/bulk/read_eaa_permits.py --fetch` |
 | `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
@@ -357,6 +352,8 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gam_models.json` | `python3 platform/bulk/build_gam_registry.py --build` |
 | `gam_properties.json` | `python3 platform/bulk/build_gam_properties.py --build` |
 | `gaps.json` | `python3 platform/bulk/build_water_gaps.py` |
+| `gauge_conditions.json.gz` | `python3 platform/bulk/build_gauge_conditions.py` |
+| `gauge_conditions_rows.json.gz` | `python3 platform/bulk/build_gauge_conditions.py` |
 | `gauges.json` | `python3 platform/bulk/build_gauges.py` |
 | `gcd_counties.json` | `python3 platform/bulk/build_gcd_counties.py` |
 | `gcd_directory.json` | `python3 platform/bulk/build_gcd_directory.py --build` |
@@ -416,9 +413,11 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `pws_connections.json` | `python3 platform/bulk/build_pws_connections.py --force` |
 | `pws_enforcement.json` | `python3 platform/bulk/build_pws_enforcement.py --force` |
 | `pws_lcr.json` | `python3 platform/bulk/build_pws_lcr.py --force` |
+| `pws_restrictions.json` | `python3 platform/bulk/build_pws_restrictions.py` |
 | `pws_site_visits.json` | `python3 platform/bulk/build_pws_site_visits.py --force` |
 | `remediation_sites.json` | `python3 platform/bulk/build_remediation_sites.py` |
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
+| `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
 | `rrc_api_locations.json` | `python3 platform/bulk/build_rrc_api_locations.py` |
 | `rrc_violations.json.gz` | `python3 platform/bulk/build_violations.py --fetch` |
 | `rrc_waste_sites.json` | `python3 platform/bulk/build_rrc_waste_sites.py` |

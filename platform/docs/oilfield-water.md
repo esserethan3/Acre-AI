@@ -5113,6 +5113,16 @@ record cites by hash is on `main`.
   type check 87 against 98. Of those six steps, the portal suite, the tenancy suite and the type check took less time
   than in run 3547 and the checkout, the ETL suite and the presentation suite longer. The job ended 6.7 minutes inside
   its 30-minute limit.
+- *2026-11-17, #207:* the check-in of 11-17, Tuesday's seven refresh merges, `62705925` to `b054d460`, then the
+  check-in itself and #206's CI record, `012bd175` and `8db31557`. `checks.sh` passed in full on `8db31557`, 21
+  minutes (17:53 to 18:15 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3550 (id 44146081865), passed every step from 18:16
+  to 18:22 UTC. #207 merged with a merge commit, `cb122e06`, at 18:24 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3551 (id 44147415649), from 18:24 to 18:46 UTC: every suite and the
+  type check passed, in 22.3 minutes, against run 3549's 23.3. The checkout took 1.1 minutes against 1.5, the ETL
+  suite 11.5 against 11.3, the presentation suite 58 seconds against 54, the portal suite 147 against 119, the tenancy
+  suite 45 against 38 and the type check 105 against 87. Of those six steps, only the checkout took less time than in
+  run 3549, the other five longer. The job ended 7.7 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

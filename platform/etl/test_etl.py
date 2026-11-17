@@ -31550,6 +31550,31 @@ if os.path.exists(_wltpath0):
           f"  the committed store: every kept completion placed, every record read as its manual lays it out, every test in "
           f"its window ({ {k: _wltck.get(k) for k in ('kept', 'w10_records', 'g10_records')} })")
 _wltr.reload()
+# The well-tests reader (platform/qa/well_tests_check.py, 2026-11-17) reads the same files apart from the builder,
+# by its own slicing of the positions OLA001, GSA018 and wba091 give: the same completions, each joined to the same API
+# number with the same test, and the one the builder places nowhere (no position on file) joined too.
+_wtsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import well_tests_check as _wtck                                           # noqa: E402
+sys.path[:] = _wtsp
+_wtkc = _wtck.Counter()
+_wtkt = {**_wtck.latest(_wtck.w10(_wtck.records(_pdgz.decompress(_wltfiles["wlf607.ebc.gz"]), 110, "w10"),
+                                  "2026-11-08", _wtkc), "2024-10-24", _wtkc, "w10"),
+         **_wtck.latest(_wtck.g10(_wtck.records(_wltfiles["gse10.ebc"], 130, "g10"), "2026-11-08", _wtkc),
+                        "2024-10-24", _wtkc, "g10")}
+_wtkm = _wtck.keymap(io.BytesIO(_wltfiles["dbf900.txt"]), _wtkc)
+_wtkj = sorted((int(_wtkm[k] or 0), t["kind"], int(t["test"].replace("-", "")), t["state"], t["water"], t["liquid"])
+               for k, t in _wtkt.items() if _wtkm.get(k))
+_wtkb = sorted(zip(_wltf["api"], _wltf["kind"], _wltf["test"], _wltf["state"], _wltf["water"], _wltf["liquid"]))
+check([r for r in _wtkj if r[0] != 38900012] == [tuple(r) for r in _wtkb] and [r[0] for r in _wtkj].count(38900012) == 1
+      and _wtkc["w10_completions"] == _wltk["w10_completions"] and _wtkc["g10_completions"] == _wltk["g10_completions"]
+      and _wtkc["wellbore_keys_under_two_api_numbers"] == _wltk["wellbore_keys_under_two_apis"],
+      "  the well-tests reader (platform/qa/well_tests_check.py) reads the block's files apart from the builder: the "
+      f"same {len(_wtkb)} completions, each with the same API number, test date, state, water and liquid, and the one "
+      "the builder places nowhere")
+check(_wtck.self_test(quiet=True) == 0,
+      "  the well-tests reader's self-test: OLA001's and GSA018's positions and dates, the latest test, the window, "
+      "the join, and the row's phrases ring by ring, with no request made")
 
 # ---------------------------------------------------------------- inspection violations at wells, RRC's Oil/ICE file
 # build_violations.py reads VIOLATIONS.txt (the Inspections and Violations Data manual: "}"-delimited, the 17 field names

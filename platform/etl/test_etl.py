@@ -41333,6 +41333,22 @@ check(_odck.self_test(quiet=True) == 0,
       "and plugging records at the guide's positions, the dump's lease months and wells, FracFocus's registry by "
       "column index, the tests, the landing rule and the row's clauses, with no request made")
 del _odsp
+# ---------------------------------------------------------------- every kind of golden row has its reader (2026-11-17)
+print("\nthe readers: the QA README's table names a reader in platform/qa/ for every kind of golden row")
+import goldenparcels as _gp466                                               # noqa: E402
+_kinds466, _readers466, _qa466 = set(), set(), os.path.join(_REPO, "platform", "qa")
+for _ln466 in open(os.path.join(_qa466, "README.md"), encoding="utf-8").read().splitlines():
+    _c466 = _ln466.split(" | ")
+    if _ln466.startswith("| `") and len(_c466) >= 3:
+        _kinds466 |= set(_re.findall(r"`([a-z0-9_]+)`", _c466[0]))
+        _readers466 |= set(_re.findall(r"`([a-z0-9_]+[.]py)`", _c466[1]))
+_odd466 = {"not named": sorted(set(_gp466.KEYS) - _kinds466), "no such kind": sorted(_kinds466 - set(_gp466.KEYS)),
+           "no such file": sorted(f for f in _readers466 if not os.path.exists(os.path.join(_qa466, f)))}
+check(not any(_odd466.values()),
+      f"  the QA README's table names a reader for each of the golden file's {len(_gp466.KEYS)} kinds of row, "
+      f"{len(_readers466)} readers, every one in platform/qa/: a new kind of row comes with its reader"
+      + ("" if not any(_odd466.values()) else f" ({_odd466})"))
+del _kinds466, _readers466, _qa466, _odd466, _c466, _ln466
 # ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
 print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
 import tempfile as _tf311                                                     # noqa: E402

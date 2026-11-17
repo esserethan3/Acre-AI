@@ -5070,6 +5070,18 @@ record cites by hash is on `main`.
   reader's self-test, 11.4 against 9.5, the presentation suite 57 seconds against 44, the portal suite 146 against 99,
   the tenancy suite 44 against 33 and the type check 110 against 75. Of those six steps, only the checkout took less
   time than in run 3540, the other five longer. The job ended 7.6 minutes inside its 30-minute limit.
+- *2026-11-17, #204:* A reader for the offset design row, the play in the Permian box by place, the landing check read
+  through each well's own play, and #203's CI record: `70f8050c` and `ad7f37ea`. `checks.sh` passed in full on
+  `ad7f37ea`, 26 minutes (10:13 to 10:40 UTC); its runner-parity stage found the change reaching one source,
+  `earthquakes`, through the derived step (`oildesign.py` is a module of it), ran it on the runner's packages and
+  passed, 1 of 1. Its smoke job, tests run 3544 (id 44067250883), passed every step from 10:42 to 10:48 UTC. #204
+  merged with a merge commit, `bbb77c4c`, at 10:48 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3545 (id 44068246617), from 10:48 to 11:08 UTC: every suite and the type check passed, in
+  19.4 minutes, against run 3542's 22.4. The checkout took 1.5 minutes against 1.3, the ETL suite, three checks
+  larger, the play in the Permian box, the landing comparison and the offset design reader's self-test, 9.7 against
+  11.4, the presentation suite 44 seconds against 57, the portal suite 100 against 146, the tenancy suite 34 against
+  44 and the type check 77 against 110. Of those six steps, only the checkout took longer than in run 3542, the other
+  five less. The job ended 10.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -12261,3 +12273,12 @@ builder guesses no address.
   their positions, the dump's lease months and wells, FracFocus's registry, the tests, the landing rule, and the row's
   clauses held to the row whole). Six checks that named `oil-wells-9` take `oil-wells-10` too.
 - **Not changed.** The line's other rules, and every other store.
+
+## Every kind of golden row has its reader (2026-11-17)
+
+- **Why.** With the offset design reader (#204) each of the golden file's 34 kinds of row has a reader in
+  `platform/qa/`, and nothing held it so: a new kind of row could have come without one.
+- **The check.** The ETL suite reads the QA README's reader table and holds it to the golden file: every kind of row
+  `goldenparcels.KEYS` names is in the table's first column, every kind named there is one of them, and every reader
+  its second column names is a file in `platform/qa/`. 34 kinds, 34 readers; the README says so under the table.
+- **Not changed.** The readers, the rows and the stores.

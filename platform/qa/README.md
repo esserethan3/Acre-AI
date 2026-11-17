@@ -67,6 +67,7 @@ step 81).
 | `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
 | `unit_water` | `unit_water_check.py` | USGS's two fact sheets and its units' shapefiles, as held (below) | below |
 | `oil_wells` | `oil_wells_check.py` | RRC's Full Wellbore file and DAF318 as held, bottom spots live (below) | below |
+| `offset_design` | `offset_design_check.py` | RRC's wellbore, dump and tests, FracFocus, as held (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -239,6 +240,27 @@ first report's, and a formation's depth its newest filing's. It writes the row's
 plugged bores, its H-15 clause and its three formations, and a clause it finds no ground for must be absent from the
 row. Its self-test runs in the ETL suite. Run: `python3 platform/qa/oil_wells_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The offset design reader** (`offset_design_check.py`, 2026-11-17). It reads RRC's Full Wellbore file as the oil
+wells reader holds it, at the positions RRC's guide gives and nowhere else: the root's API number, total depth and
+plug flag, each completion's oil lease or gas well (joined in memory to the production dump, never kept or printed),
+each filing's dates, each perforation's top and bottom, each formation's name and depth, the new location's WGS84
+position and each plugging record's dates. RRC's Production Data Query dump to its note's size and sha256: the
+completion table's lease and API numbers (never a well number), the lease cycle table's key, month, filed flag and
+four volumes, nothing past them, and its newest month. FracFocus's registry by column index: the disclosure id, the
+job's dates, the API number, the true vertical depth and the base water, and no other column. The W-10 and G-10 files
+as the produced-water tests reader reads them, the G-10's gas kept. A bore within 3 mi, horizontal by the oil wells
+reader's rule, with a lateral (its current completion's gross perforated interval) and a lease or gas well of its own
+(alone on it, or every other bore gone before its first month with production), first producing from 2016 to the
+read's last first month, inside the read's window from its FracFocus job (the first that gives base water) and inside
+its ranges, is an offset; one whose first twelve months are not all filed with nine producing is set aside. Its output
+is its first twelve months' BOE per 1,000 ft of lateral; it landed in the deepest of its play's targets topped at or
+above its job's depth, by its own tops or the median of three neighbours' within 3,000 m; the play is by place, in the
+Permian box whatever its field is named. Each offset's proppant per foot is the wells store's (FracFocus's ingredient
+rows are read by no reader), and the play's curves, skill, formation medians and water on test are the design read's,
+as held. It writes every clause of the row and holds the row to the whole, a clause more or less differing. Its
+self-test runs in the ETL suite. Run: `python3 platform/qa/offset_design_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json` (about 11 minutes: the dump's lease months are read whole).
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

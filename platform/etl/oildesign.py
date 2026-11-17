@@ -50,16 +50,20 @@ PLATEAU_NOTE = 0.9
 
 
 def play_of(field, lat, lon) -> str:
-    """The play a horizontal sits in, by its RRC field name, else by place: the rule the design read was fit with."""
+    """The play a horizontal sits in: the rule the design read was fit with. In the Permian box (west of 100.4 W and
+    north of 30.6 N) by place alone, the Delaware west of 102.75 W, whatever its RRC field's name holds; elsewhere by
+    that name, else by place. Until 2026-11-17 the name was read first everywhere: 323 bores in the box whose field's
+    name holds "BARNETT", north of 32 N, were the Barnett play's, the Fort Worth Basin's, with its targets and its
+    curves, and 8 whose field's name holds "EAGLE" the Eagle Ford's."""
     f = (field or "").upper()
+    if lon < -100.4 and lat > 30.6:
+        return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
     if "HAYNESVILLE" in f or (lon > -95.2 and lat > 31.0):
         return "Haynesville"
     if "EAGLE" in f or (27.5 <= lat <= 30.2 and -100.6 <= lon <= -96.0):
         return "Eagle Ford"
     if "BARNETT" in f and lat > 32.0:
         return "Barnett"
-    if lon < -100.4 and lat > 30.6:
-        return "Permian (Delaware)" if lon < -102.75 else "Permian (Midland)"
     return "other"
 
 

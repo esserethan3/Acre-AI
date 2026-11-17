@@ -12196,3 +12196,57 @@ builder guesses no address.
   a bore at its first spot, the three ways to be horizontal, the H-15 statuses, the formations, the phrases and a
   clause the source gives no ground for). Six checks that named `oil-wells-8` take `oil-wells-9` too.
 - **Not changed.** The line, and every other store.
+
+## A reader for the offset design row, and the play in the Permian box (2026-11-17)
+
+- **Why.** The offset design row was the last of the 34 kinds of golden row without a reader in `platform/qa/`.
+- **The reader.** `platform/qa/offset_design_check.py` re-reads the row's offsets at source: RRC's Full Wellbore file
+  (positions, horizontals, laterals, formation tops, each completion's lease and each bore's plugging records), its
+  Production Data Query dump (each offset's own lease's months), FracFocus's registry (each job's dates, depth and
+  base water, by column index) and the W-10 and G-10 files (each well's latest test), all as held, and RRC's bottom
+  spots live. It decides each offset by the row's rules in its own code, writes every clause of the row and holds the
+  row to the whole.
+- **Not re-read.** Each offset's proppant per foot is the wells store's: its pounds come of FracFocus's ingredient
+  rows, which no reader reads. The play's curves, the model's skill, the play's medians by landing formation and its
+  water on test are the design read's, as held: they are its model's and its training set's, and no reader refits the
+  model.
+- **Read on 2026-11-17, before the fix.** In 648 seconds, the dump's 79,374,069 lease months read whole: seven rows
+  agreed whole, Reeves' 36 offsets (3 more set aside), Martin's 29 and Reagan's 19, and the four silent rows silent at
+  source too. At Ector the landing differed: the reader read "below the Wolfcamp 4, the Spraberry 1, the Wolfcamp 1",
+  the row "below the Wolfcamp 3, the Spraberry 1, above the play's targets 1 (1 not named)".
+- **The fault.** The store gives each bore a play by `oildesign.play_of`, which read a field's name first: a name
+  holding "BARNETT", north of 32 N, gave the Barnett play, the Fort Worth Basin's, wherever the bore lay. Two of
+  Ector's offsets lie in the Permian box with such a field name, and against the Barnett play's targets (the Barnett,
+  and the Viola and Ellenburger below it) one had no landing and the other landed above them. Statewide 323 bores in
+  the box, 320 of them horizontals, were the Barnett play's by a field's name, and 8 verticals the Eagle Ford's by one
+  holding "EAGLE".
+- **The fix.** `play_of` reads a bore in the Permian box (west of 100.4 W and north of 30.6 N) by place alone, the
+  Delaware west of 102.75 W; elsewhere a field's name still gives the Barnett, the Eagle Ford or the Haynesville play.
+  The wells store is `oil-wells-10`, rebuilt from the held downloads, every input the 11-12 build's: 11 of its 269
+  county files move, bore for bore in nothing but the play of those 331 bores. The design read, refit over it, moves
+  with them: 88 of its 12,563 wells move from the Barnett play (393 wells to 305) to the Midland's (5,152 to 5,240),
+  the folds' skill is 0.509 without design and 0.530 with it, against 0.512 and 0.533 (the gain 0.020 against 0.021),
+  and each play's curves and medians move a little, the model being one fit across the plays: the Barnett play's fluid
+  curve, its band +1% to +12% before, now 0% to +12%, is one of five of its 24 curves whose band holds zero, where the
+  line says no response (no golden parcel lies in that play).
+- **The landing check.** The design read checks each well's landing against the formation its RRC field's name states
+  (DAF318's, read in memory). It compared the two by name, so a Midland or Delaware well whose field states the
+  Barnett, landed "below the Wolfcamp", the class that holds the Barnett there, counted as differing: over the fixed
+  store the check fell from 5,676 of 6,516 (87.1%) to 5,652 of 6,573 (86.0%). `build_oil_design.compare_landing` reads
+  the stated formation as the well's own play's target, and counts apart a well whose field states one outside its
+  play's targets (162 wells, none with a landing named): 5,743 of 6,573 agree (87.4%).
+- **The golden rows.** 23 rows read the wells store or the design read: the eight design rows, the eight oil wells
+  rows and seven frac-water-ahead rows. Over the rebuilt stores 19 go stale, the eight design rows, the eight oil
+  wells rows and three frac-water-ahead rows, and four design rows' words move: at Ector its landing, as the reader
+  read it, the medians of the formations its offsets landed in, and the Midland play's well count (5,152 to 5,240),
+  curves and bands; at Martin and Reagan the Midland play's Wolfcamp wells (3,326 to 3,333: seven of the moved wells
+  landed in the Wolfcamp), their curves, bands and median, and their water on test; at Reeves the Delaware play's
+  band, which only the refit moves. Re-read over the rows as rendered, the reader agrees with all eight design rows
+  (576 seconds), the oil wells reader with its eight and the drilling permits reader with all 16 of its rows. The 19
+  are re-recorded with the stores' new hashes.
+- **The suite.** Three checks: the play of a bore in the Permian box whatever its field's name holds, and outside it
+  by the name; the landing check read through each well's own play, on wells written here; and the reader's self-test,
+  on records written here (the wellbore file's completions, filings, perforations, formations and plugging records at
+  their positions, the dump's lease months and wells, FracFocus's registry, the tests, the landing rule, and the row's
+  clauses held to the row whole). Six checks that named `oil-wells-9` take `oil-wells-10` too.
+- **Not changed.** The line's other rules, and every other store.

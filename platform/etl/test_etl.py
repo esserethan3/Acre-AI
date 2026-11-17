@@ -36197,7 +36197,8 @@ check(_was262["basis"] == "well" and _more262 == 1 and _L262["O-08-041234"]["wel
       "that read as producing alone is the lease's, its figures the lease's own and unsplit; a lease no filing adds to "
       "is left as it was, and a lease the dump does not hold is not made")
 check(all(k in _old262 for k in ("filings", "dir_survey", "w12", "elev", "plugs", "permits", "ext", "h15"))
-      and "keys" not in _old262 and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9"),
+      and "keys" not in _old262
+      and _bow262.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10"),
       "  the builder's record carries each of them, and never the lease key that joined it")
 # A record that sums more than one lease says how many, and the site line says a total of several leases as one.
 import oilwells as _ow262                                                    # noqa: E402
@@ -36342,7 +36343,7 @@ _wm263 = _owl263.meta()
 _alone263 = ({v["wells"][0] for v in _opr263._index().values() if len(v.get("wells") or []) == 1}
              | {v["sole_producer"] for v in _opr263._index().values() if v.get("sole_producer")})
 _own263 = [a for a, w in _by263.items() if (w.get("production") or {}).get("basis") == "well"]
-check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9")
+check(_wm263.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
       and (_wm263.get("counts") or {}).get("leases_with_a_bore_by_its_filings_alone", 0) > 0
       and all(k in (_wm263.get("rules") or {}) for k in ("filings", "elev", "plugs", "permits", "ext", "h15"))
       and len(_own263) > 1000 and all(a in _alone263 for a in _own263),
@@ -36773,7 +36774,7 @@ _two265 = {"O-10-000001": dict(_a265, wells=["32900001", "32900009"]), "O-10-000
 _pl265, _g265 = _bow265._production(["O-10-000001", "O-10-000003"], "32900001", _two265)
 check(_pr265 is not None and _pr265["basis"] == "well" and _pr265.get("y12") == [10, 9] and _pr265.get("m12") == [1800, 0, 0, 0]
       and _pl265 is not None and "y12" not in _pl265 and "m12" not in _pl265
-      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9"),
+      and _bow265.VERSION in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10"),
       "  the builder keeps the two counts beside a well-basis record's first twelve months, and a record that sums two "
       "leases has neither the months nor the counts")
 _ph265 = [_ow265.first_year_months_phrase({"y12": y} if y else {}) for y in ([12, 12], [12, 9], [10, 9], [11, 11], [0, 0], None)]
@@ -36800,7 +36801,8 @@ for _w in _ws265:
         _cmp265.append((_w, _od265.own_first_year(_w["api"], str(_w["production"]["first"]))))
 _same265 = [w for w, g in _cmp265 if g is not None and list(g) == list(w["production"].get("y12") or [])]
 _part265 = [w for w, g in _cmp265 if g is not None and not (g[0] == 12 and g[1] == 12)]
-check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9") and _pc265 is not None
+check(_wm265.get("version") in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
+      and _pc265 is not None
       and (_wm265.get("production") or {}).get("months_not_filed_with_a_figure") == _pc265
       and len(_cmp265) > 1000 and len(_same265) == len(_cmp265),
       f"  on the stores as built: the wells store is {_wm265.get('version')} and left out {_pc265} figures in months "
@@ -39954,7 +39956,7 @@ check(len(_sole263s) == _pm263s.get("entities_with_a_sole_producer") and len(_so
       f"  on the stores as built: the production index names {len(_sole263s):,} sole producers, as "
       "its meta counts, each one of the entity's two or more bores on file, its first month on file with production inside the "
       "entity's cycle")
-check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8", "oil-wells-9")
+check(_wm263s.get("version") in ("oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
       and (_wm263s.get("counts") or {}).get("production_well_by_its_lease_s_other_bores_plugged_before_its_first_month", 0) > 500
       and "others_plugged_before_first" in (_wm263s.get("rules") or {})
       and len(_pb263s) > 10 and all(w["production"]["basis"] == "well" and w["api"] in _sp317_263s for w in _pb263s)
@@ -41289,6 +41291,48 @@ check(_owck.self_test(quiet=True) == 0,
       "placed at its new location or its first bottom spot, horizontal by permit, bottom spot or perforations, the "
       "H-15 statuses and the formations by the newest filing, and the row's phrases, with no request made")
 del _a462, _b462, _c462, _owsp
+# ---------------------------------------------------------------- the play in the Permian box (2026-11-17)
+print("\noil wells: a bore in the Permian box is a Permian play's whatever its field is named, and the reader that "
+      "re-reads the offset design row")
+import oildesign as _od465                                                   # noqa: E402
+check(_od465.play_of("XX BARNETT XX", 32.3, -102.5) == "Permian (Midland)"
+      and _od465.play_of("XX EAGLE XX", 31.9, -103.2) == "Permian (Delaware)"
+      and _od465.play_of(None, 32.3, -102.5) == "Permian (Midland)"
+      and _od465.play_of("XX (BARNETT SHALE)", 33.0, -97.5) == "Barnett"
+      and _od465.play_of("XX EAGLE XX", 30.8, -96.5) == "Eagle Ford"
+      and _od465.play_of("XX HAYNESVILLE", 31.5, -94.6) == "Haynesville"
+      and _od465.play_of("XX BARNETT XX", 31.5, -98.0) == "other",
+      "  a bore in the Permian box is the Midland's or the Delaware's by place, whatever its field's name holds (323 "
+      "bores in the box were the Barnett play's by a field's name, 8 the Eagle Ford's); outside it a field's name "
+      "still gives the Barnett (north of 32 N), the Eagle Ford or the Haynesville play")
+import build_oil_design as _bod465                                           # noqa: E402
+_rs465 = [{"_api": "A", "play": "Permian (Midland)", "landing": "below the Wolfcamp"},
+          {"_api": "B", "play": "Barnett", "landing": "Barnett"},
+          {"_api": "C", "play": "Permian (Midland)", "landing": "Spraberry"},
+          {"_api": "D", "play": "Permian (Delaware)", "landing": "Wolfcamp"},
+          {"_api": "E", "play": "Permian (Midland)", "landing": "Wolfcamp"},
+          {"_api": "F", "play": "Eagle Ford", "landing": _od465.ABOVE_TARGETS},
+          {"_api": "G", "play": "Eagle Ford", "landing": "below the Eagle Ford"},
+          {"_api": "H", "play": "Permian (Midland)", "landing": None},
+          {"_api": "I", "play": "other", "landing": None}]
+_fn465 = {"A": "XX (BARNETT)", "B": "XX (BARNETT SHALE)", "C": "XX (WOLFCAMP)", "D": "XX (CLEAR FORK)",
+          "E": "XX (WOLFBONE)", "F": "XX (EAGLE FORD)", "G": "XX (BUDA)", "H": "XX (TREND AREA)", "I": "XX (BARNETT)"}
+check(_bod465.compare_landing(_rs465, _fn465.get)
+      == {"wells_whose_field_states_a_formation": 7, "of_a_formation_outside_their_plays_targets": 2,
+          "named_by_tops": 4, "agree": 3, "agree_share": 0.75},
+      "  a well's landing is held to the formation its field's name states, read as its own play's target: a Midland "
+      "well whose field states the Barnett agrees landed below the Wolfcamp, the class that holds the Barnett there, "
+      "and a well whose field states a formation outside its play's targets is counted apart, not compared")
+del _rs465, _fn465
+_odsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import offset_design_check as _odck                                          # noqa: E402
+sys.path[:] = _odsp
+check(_odck.self_test(quiet=True) == 0,
+      "  the offset design reader's self-test: the Full Wellbore file's completions, filings, perforations, formations "
+      "and plugging records at the guide's positions, the dump's lease months and wells, FracFocus's registry by "
+      "column index, the tests, the landing rule and the row's clauses, with no request made")
+del _odsp
 # ---------------------------------------------------------------- the gap inventory names its last full build (2026-11-13)
 print("\nthe gap inventory: carried from an inventory that was itself carried, it names the full build that one came from")
 import tempfile as _tf311                                                     # noqa: E402
@@ -45415,7 +45459,7 @@ _drw = _odw.read()
 _mbw = (_drw["plays"].get("Permian (Midland)") or {}).get("water_on_test") or {}
 _tested = _drw["meta"]["water_on_test"]["tested"]
 check(_drw["meta"]["version"] == "design-read-4"
-      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9")
+      and _drw["meta"]["wells_store"] in ("oil-wells-6", "oil-wells-7", "oil-wells-8", "oil-wells-9", "oil-wells-10")
       and set((_mbw.get("all") or {}).get("oil") or {}) == {b for _lo, _hi, b in _odw.WATER_AGES}
       and all(v["n"] >= _odw.MIN_WATER_WELLS and v["p25"] <= v["median"] <= v["p75"]
               for p in _drw["plays"].values() for part in [(p.get("water_on_test") or {}).get("all") or {}]

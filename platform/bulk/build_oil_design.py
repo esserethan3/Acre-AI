@@ -216,27 +216,41 @@ def rows(first_max: str) -> tuple[list, dict]:
     return out, aside
 
 
-def landing_check(rs: list, log=print) -> dict | None:
-    """The landing formation against the one an RRC field name states, where RAW_PERMITS is held: counts only, the
-    field names and API numbers read in memory and dropped."""
-    if not os.path.exists(RAW_PERMITS):
-        return None
+def compare_landing(rs: list, field_of) -> dict:
+    """Each well's landing against the formation its RRC field's name states (FIELD_FORMATION), read as its own play's
+    target (oildesign.target_of): a Midland or Delaware well whose field's name states the Barnett is held to "below
+    the Wolfcamp", the class that holds the Barnett there. A stated formation that is none of the play's targets is
+    counted apart and not compared: until 2026-11-17 it was compared by its own name, and could never agree. Counts
+    only; field_of gives a well's field name by its API number, read in memory."""
     import re
-    import oil_sources
-    hp = oil_sources.horizontal_permits(RAW_PERMITS)
-    named = agree = stated = 0
+    named = agree = stated = outside = 0
     for r in rs:
-        fld = ((hp.get(r["_api"]) or (None, None, None))[2] or "").upper()
+        fld = (field_of(r["_api"]) or "").upper()
         fc = next((c for c, rx in FIELD_FORMATION if re.search(rx, fld)), None)
         if not fc or fc == "Wolfbone":
             continue
         stated += 1
+        own = {c for c, _rx in TARGETS.get(r["play"], ())}
+        want = target_of(fc, r["play"]) or (fc if fc in own else None)
+        if want is None:
+            outside += 1
+            continue
         if r["landing"] in LANDING_CLASSES[:-1]:
             named += 1
-            agree += r["landing"] == fc
+            agree += r["landing"] == want
+    return {"wells_whose_field_states_a_formation": stated, "of_a_formation_outside_their_plays_targets": outside,
+            "named_by_tops": named, "agree": agree, "agree_share": round(agree / named, 3) if named else None}
+
+
+def landing_check(rs: list, log=print) -> dict | None:
+    """The landing formation against the one an RRC field name states, where RAW_PERMITS is held (compare_landing):
+    counts only, the field names and API numbers read in memory and dropped."""
+    if not os.path.exists(RAW_PERMITS):
+        return None
+    import oil_sources
+    hp = oil_sources.horizontal_permits(RAW_PERMITS)
+    out = compare_landing(rs, lambda a: (hp.get(a) or (None, None, None))[2])
     del hp
-    out = {"wells_whose_field_states_a_formation": stated, "named_by_tops": named, "agree": agree,
-           "agree_share": round(agree / named, 3) if named else None}
     log(f"  landing against the field names: {out}")
     return out
 

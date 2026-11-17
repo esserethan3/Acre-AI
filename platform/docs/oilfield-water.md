@@ -5003,6 +5003,18 @@ record cites by hash is on `main`.
   against 45, the portal suite 116 against 101, the tenancy suite 39 against 35 and the type check 73 against 78. Of
   those six steps, the checkout and the type check took less time than in run 3528, the other four longer. The job
   ended 9.7 minutes inside its 30-minute limit.
+- *2026-11-17, #198:* A reader for the shaking row, an intensity on its class's bound, and #197's CI record:
+  `e2a156f6` and `af582074`. `checks.sh` passed in full on `af582074`, 23 minutes (01:44 to 02:07 UTC); its
+  runner-parity stage ran the one scheduled refresh the change reaches, the earthquake refresh through `shaking.py`,
+  and it passed, exit 0 in 147 seconds. Its smoke job, tests run 3531 (id 44000780066), passed every step from 02:08
+  to 02:14 UTC. #198 merged with a merge commit, `30e08769`, at 02:15 UTC, and the session's branch went on from it.
+  The push that merged it ran the full job, run 3532 (id 44001692090), from 02:16 to 02:36 UTC: every suite and the
+  type check passed, in 20.2 minutes, against run 3530's 20.3. The checkout took 1.2 minutes against 1.1, the ETL
+  suite, three checks larger, an intensity on its class's bound and the ShakeMap reader's self-test, 10.8 against
+  11.2, the presentation suite 49 seconds against 49, the portal suite 119 against 116, the tenancy suite 39 against
+  39 and the type check 84 against 73. Of those six steps, only the ETL suite took less time than in run 3530: the
+  presentation and tenancy suites took the same, and the checkout, the portal suite and the type check longer. The job
+  ended 9.8 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

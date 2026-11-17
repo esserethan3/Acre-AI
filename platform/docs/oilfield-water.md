@@ -5101,6 +5101,18 @@ record cites by hash is on `main`.
   44, the portal suite 132 against 100, the tenancy suite 40 against 34 and the type check 98 against 77. Of those six
   steps, only the checkout took less time than in run 3545, the other five longer. The job ended 9.4 minutes inside
   its 30-minute limit.
+- *2026-11-17, #206:* A field's name gives the Eagle Ford play only where it states the Eagle Ford, and #205's CI
+  record: `7af1d89a` and `fe4091f6`. `checks.sh` passed in full on `fe4091f6`, 26 minutes (12:52 to 13:19 UTC); its
+  runner-parity stage found the change reaching one source, `earthquakes`, through the derived step (`oildesign.py` is
+  a module of it), ran it on the runner's packages and passed, 1 of 1. Its smoke job, tests run 3548 (id 44091728231),
+  passed every step from 13:20 to 13:26 UTC. #206 merged with a merge commit, `8ffa634c`, at 13:27 UTC, and the
+  session's branch went on from it. The push that merged it ran the full job, run 3549 (id 44092931422), from 13:27 to
+  13:50 UTC: every suite and the type check passed, in 23.3 minutes, against run 3547's 20.6. The checkout took 1.5
+  minutes against 1.1, the ETL suite, one check larger, the Eagle Ford play by a field's name, 11.3 against 10.4, the
+  presentation suite 54 seconds against 53, the portal suite 119 against 132, the tenancy suite 38 against 40 and the
+  type check 87 against 98. Of those six steps, the portal suite, the tenancy suite and the type check took less time
+  than in run 3547 and the checkout, the ETL suite and the presentation suite longer. The job ended 6.7 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

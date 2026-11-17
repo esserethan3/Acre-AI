@@ -12261,3 +12261,12 @@ builder guesses no address.
   their positions, the dump's lease months and wells, FracFocus's registry, the tests, the landing rule, and the row's
   clauses held to the row whole). Six checks that named `oil-wells-9` take `oil-wells-10` too.
 - **Not changed.** The line's other rules, and every other store.
+
+## Every kind of golden row has its reader (2026-11-17)
+
+- **Why.** With the offset design reader (#204) each of the golden file's 34 kinds of row has a reader in
+  `platform/qa/`, and nothing held it so: a new kind of row could have come without one.
+- **The check.** The ETL suite reads the QA README's reader table and holds it to the golden file: every kind of row
+  `goldenparcels.KEYS` names is in the table's first column, every kind named there is one of them, and every reader
+  its second column names is a file in `platform/qa/`. 34 kinds, 34 readers; the README says so under the table.
+- **Not changed.** The readers, the rows and the stores.

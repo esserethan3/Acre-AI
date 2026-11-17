@@ -69,6 +69,10 @@ step 81).
 | `oil_wells` | `oil_wells_check.py` | RRC's Full Wellbore file and DAF318 as held, bottom spots live (below) | below |
 | `offset_design` | `offset_design_check.py` | RRC's wellbore, dump and tests, FracFocus, as held (below) | below |
 
+The ETL suite holds this table to the golden file: each kind of row `goldenparcels.KEYS` names is in its first column,
+every kind there is one of them, and every reader in its second column is a file in this folder, so a new kind of row
+comes with its reader (2026-11-17).
+
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
 `salinitytrends.py`: WellMain's position, aquifer, depth and well type, and the four WaterQuality splits' chloride

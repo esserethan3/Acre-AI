@@ -14,7 +14,8 @@ date, never from the day the line is read, so a store not refreshed says what it
 built, or no permit of the ten years lies within 10 mi, it says nothing.
 
 `of(apis)` gives the permits the store holds for given well bores, by API number: what a dossier says of an entity's
-own wells. The store keeps the ten years to its file's date, so a well bore with no permit here may have an older one.
+own wells, the permits the store found no position for among them. The store keeps the ten years to its file's date,
+so a well bore with no permit here may have an older one.
 
 WHAT IT IS NOT. A permit is the Commission's leave to drill: not a well drilled, not a frac job, not water used or
 bought. A spud date is when the operator reported drilling began, and a permit with none may yet be drilled, or may
@@ -112,29 +113,40 @@ def of(apis) -> dict[str, list[dict]]:
     application's code as RRC files it, "type_means": that code in the words the store's meta gives from RRC's manual
     (None for a code it does not list), "spud": the latest spud date any filing carries or None, "expires": the latest
     filing's expiry or None, "horizontal", "directional", "sidetrack": the latest filing's flags, "total_depth_ft": the
-    latest filing's total depth or None}. Dates are YYYY-MM-DD."""
+    latest filing's total depth or None, "placed": whether the store found it a position}. The permits the store found
+    no position for, kept in its meta's `unplaced` (drilling-permits-2), are listed with the rest: a bore's permits are
+    its own whether RRC's GIS viewer maps them or not. Dates are YYYY-MM-DD."""
     m, c = _load()
     if not m:
         return {}
     import numpy as np
     want = sorted({int(str(a)[-8:]) for a in apis if str(a)[-8:].isdigit()})
-    if not want or not len(c["api"]):
+    if not want:
         return {}
     bits = m.get("hd_bits") or {}
     words = m.get("types") or {}
+
+    def one(permit: int, issued: int, code: str, spud: int, expired: int, hd: int, td: int, placed: bool) -> dict:
+        return {"permit": permit, "issued": _d(issued) if issued else None, "type": code, "type_means": words.get(code),
+                "spud": _d(spud) if spud else None, "expires": _d(expired) if expired else None,
+                "horizontal": bool(hd & int(bits.get("horizontal", HORIZONTAL))),
+                "directional": bool(hd & int(bits.get("directional", DIRECTIONAL))),
+                "sidetrack": bool(hd & int(bits.get("sidetrack", 4))),
+                "total_depth_ft": td if td > 0 else None, "placed": placed}
+
     out: dict[str, list[dict]] = {}
     for i in np.nonzero(np.isin(c["api"], np.asarray(want, dtype=np.int64)))[0]:
-        code = f"{int(c['type'][i]):02d}" if int(c["type"][i]) >= 0 else ""
-        hd = int(c["hd"][i])
-        out.setdefault(f"{int(c['api'][i]):08d}", []).append({
-            "permit": int(c["permit"][i]), "issued": _d(int(c["issued"][i])) if int(c["issued"][i]) else None,
-            "type": code, "type_means": words.get(code),
-            "spud": _d(int(c["spud"][i])) if int(c["spud"][i]) else None,
-            "expires": _d(int(c["expired"][i])) if int(c["expired"][i]) else None,
-            "horizontal": bool(hd & int(bits.get("horizontal", HORIZONTAL))),
-            "directional": bool(hd & int(bits.get("directional", DIRECTIONAL))),
-            "sidetrack": bool(hd & int(bits.get("sidetrack", 4))),
-            "total_depth_ft": int(c["td"][i]) if int(c["td"][i]) > 0 else None})
+        out.setdefault(f"{int(c['api'][i]):08d}", []).append(one(
+            int(c["permit"][i]), int(c["issued"][i]), f"{int(c['type'][i]):02d}" if int(c["type"][i]) >= 0 else "",
+            int(c["spud"][i]), int(c["expired"][i]), int(c["hd"][i]), int(c["td"][i]), True))
+    u = m.get("unplaced") or {}
+    asked = set(want) - {0}
+    for j, a in enumerate(u.get("api") or []):
+        if int(a) in asked:
+            t = str(u["type"][j])
+            out.setdefault(f"{int(a):08d}", []).append(one(
+                int(u["permit"][j]), int(u["issued"][j]), f"{int(t):02d}" if t.isdigit() else "", int(u["spud"][j]),
+                int(u["expired"][j]), int(u["hd"][j]), int(u["td"][j]), False))
     for v in out.values():
         v.sort(key=lambda p: (p["issued"] or "", p["permit"]))
     return out

@@ -4980,6 +4980,18 @@ record cites by hash is on `main`.
   The app smoke, a step the record does not time, took 171 seconds against 16, 161 of them before headless Chromium
   asked for the first page: more than half of the 4.5 minutes the job took over run 3524, and #195 changed nothing
   that step serves or runs. The job ended 7.3 minutes inside its 30-minute limit.
+- *2026-11-16, #196:* A reader for the drilling-permit and frac-water-ahead rows, the wells the map does not place
+  counted in a play's median, and #195's CI record: `9a457209` and `25f63465`. `checks.sh` passed in full on
+  `25f63465`, 28 minutes (22:58 to 23:26 UTC); its runner-parity stage ran the one scheduled refresh the change
+  reaches, the earthquake refresh through `fracahead.py`, and it passed, exit 0 in 160 seconds. Its smoke job, tests
+  run 3527 (id 43979538517), passed every step from 23:28 to 23:35 UTC. #196 merged with a merge commit, `037e4373`,
+  at 23:35 UTC, and the session's branch went on from it. The push that merged it ran the full job, run 3528 (id
+  43980595541), from 23:35 to 23:54 UTC: every suite and the type check passed, in 18.8 minutes, against run 3526's
+  22.7. The checkout took 1.2 minutes against 0.9, the ETL suite, three checks larger, the permits with no position
+  kept and counted, 9.7 against 10.4, the presentation suite 45 seconds against 53, the portal suite 101 against 131,
+  the tenancy suite 35 against 40 and the type check 78 against 100. Of those six steps, only the checkout took longer
+  than in run 3526, the other five less time. The app smoke, a step the record does not time, took 25 seconds against
+  run 3526's 171. The job ended 11.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -11877,3 +11889,25 @@ builder guesses no address.
   size.
 - **Not changed.** The rings, the drilling-permit line, the dossier's list of a well's permits (`drillingpermits.of`,
   the permits placed), and every other store.
+
+## The dossier lists a well's permits the map does not place (2026-11-16)
+
+- **Why.** land230 kept the permits of the window the store finds no position for in its meta (`unplaced`,
+  `drilling-permits-2`), so that a play's median counts their wells, and left the dossier's list of a well's own
+  permits as it was: `drillingpermits.of` read the placed columns alone. A bore's permits are its own whether RRC's
+  GIS viewer maps them or not, but the dossier counted a bore whose only permits of the window are among the 97 as
+  having none in the store. Where none of an entity's bores had one, it said RRC's Drilling Permit Master holds no
+  permit for them, and where the Full Wellbore file lists a permit number for such a bore, that the number was all the
+  file gave of it.
+- **What it reached.** Of the 97 permits, two name no API number. The other 95 sit on 93 bores, 50 of them on 48
+  entities the production store holds. Rendered before the change, 22 of those 48 dossiers said the Master held no
+  permit for bores it holds a permit for, and 42 gave a bore's permit numbers as all the file gave; after it, none and
+  17, for other bores of theirs with no permit of the window. Every one of the 48 moves in its sentences on permits or
+  in its bores' dates.
+- **The change.** `drillingpermits.of` lists the meta's unplaced permits beside the placed ones, in the same fields,
+  and flags each permit `placed`, true or false. The dossier's sentence on an entity's own permits and its bores'
+  dates take them as they take the rest. Nothing else reads `of`. The ETL suite gains two checks: every unplaced
+  permit that names an API number listed among its bore's permits, flagged and as the meta keeps it (95 permits on 93
+  bores, beside the eight placed permits of those bores), and a bore whose only permits of the window are unplaced has
+  them said in its dossier and among its dates.
+- **Not changed.** The rings, the drilling-permit and frac-water-ahead lines, the golden rows, and every store.

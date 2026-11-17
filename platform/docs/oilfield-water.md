@@ -11987,3 +11987,34 @@ builder guesses no address.
   and the reader's self-test, OLA001's and GSA018's positions and dates, the latest test, the window, the join and the
   row's phrases, with no request made.
 - **Not changed.** The store and its builder, the line, the golden rows, and every other store.
+
+## A reader for the violations row, and a chapter cited alone (2026-11-17)
+
+- **Why.** No reader in `platform/qa/` re-read the oilfield violations rows: with the produced-water tests reader in,
+  the row was one of the eight kinds of golden row, of 34, without one.
+- **The reader.** `platform/qa/violations_check.py` reads RRC's Oil/ICE violations file as held, held to the manual's
+  17 field names and split by position, reading only the gas well ID, API number, rule, major indicator, backcheck,
+  last action and date first found. It places each violation at its API number's well, else its gas well ID's through
+  the Full Wellbore file's keys, each well live as the produced-water tests reader places it, groups each rule by its
+  chapter and number, and writes each ring's counts as the row phrases them. No operator, lease, well or field name,
+  operator number or permit number is read.
+- **Read on 2026-11-17.** Its counts of the file are the builder's to the record: 405,049 violations, 298,731 at a
+  well named, 28,407 of them by gas well ID, 92 IDs not in the Full Wellbore file and 106,318 naming no well. All
+  eight rows agreed with it, Kendall's in its silence, every non-silent row in its three phrases (the file's dates and
+  both rings), in 132 seconds.
+- **The fault it found, put right.** Two forms of citation in the file give no chapter and rule: "SWR 4", Chapter 4
+  cited alone ("Chapter 4 Compliance with Permit Conditions", 154 violations), and "TNRC 91", the Natural Resources
+  Code (100, rightly the rest). The builder's docstring groups Chapter 4 with the waste and pit rules, but its pattern
+  asked for a chapter and a rule, so the 16 Chapter 4 citations placed at a well fell to the rest.
+  `build_violations.group` now reads a chapter cited alone as that chapter (rrc-violations-2), and the store is
+  amended in place from the same file: each violation's group recomputed from its own rule, the 16 moving to the waste
+  and pit rules, nothing else in it moving (its meta records the amendment). None of the 16 lies within 5 mi of a
+  golden parcel.
+- **The golden rows.** The eight violation rows' store moved, so each was re-read at source by the reader, every one
+  agreeing, and the golden file written again: their words are as they were, their store's hash new.
+- **The suite.** Four checks: a chapter cited alone is that chapter's group; every committed violation's group is its
+  rule's, the 16 by the amendment; the reader reads the violations block's fixture file as the builder does, the same
+  eight violations and the one at a well with no position; and its self-test, with no request made. The committed
+  store's check takes its new version.
+- **Not changed.** The line, its rings and words, the file and the wells' positions in the store, and every other
+  store. The freshness page takes the store's new size and version when it is next generated.

@@ -139,7 +139,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -778,7 +778,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -1382,7 +1382,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -1910,7 +1910,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -2479,7 +2479,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -3057,7 +3057,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -3387,7 +3387,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",
@@ -3990,7 +3990,7 @@
      "data/water/well_tests.json.gz": "5217bb13908a44ba"
     },
     "oilfield_violations": {
-     "data/water/rrc_violations.json.gz": "957860398685ff85"
+     "data/water/rrc_violations.json.gz": "c59f6eef8ac07efc"
     },
     "oil_wells": {
      "data/oil/wells.meta.json": "bd01ae459d0bf412",

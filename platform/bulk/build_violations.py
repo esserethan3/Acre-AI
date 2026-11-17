@@ -25,6 +25,8 @@ THE RULES IN GROUPS, by the statewide rule's number: the waste and pit rules (Ru
 spill cleanup rule (Rule 91); the plugging and inactive-well rules (Rules 14 and 15); the casing, cementing and
 well-control rules (Rule 13) with the bradenhead pressure rule (Rule 17); the disposal and injection well rules (Rules 9
 and 46); and every other rule (signs, fire walls, power lines, reports and the rest), each kept with its own citation.
+A chapter cited alone is that chapter: "SWR 4" ("Chapter 4 Compliance with Permit Conditions", 154 violations in the
+file of 2026-11-07) is Chapter 4, with the waste and pit rules (rrc-violations-2, 2026-11-17).
 
 NOT READ. The operator's name and P-5 number, the lease or facility name, the well number, the field name and the
 drilling permit number. No person's or company's name is kept.
@@ -52,7 +54,7 @@ import build_well_tests as bwt                                             # noq
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "rrc_violations.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_ice")
-VERSION = "rrc-violations-1"
+VERSION = "rrc-violations-2"  # 2: a chapter cited alone (SWR 4) is that chapter's group, as its rules are
 SCALE = 10 ** 8          # degrees × 10^8, as the casing, wellbore and protection depth stores (round 9, step 80)
 SOURCE_PAGE = bpd.SOURCE_PAGE
 LINK = "https://mft.rrc.texas.gov/link/c7c28dc9-b218-4f0a-8278-bf15d009def1"
@@ -73,15 +75,16 @@ GROUPS = {0: "waste and pits (Rule 8, Chapter 4)", 1: "spill cleanup (Rule 91)",
 BACKCHECK = {"Y": 1, "N": 0, "--": -1, "-": -1}
 PLACED = {1: "surface hole (layer 9 of the RRC GIS viewer, or the casing store's)",
           0: "bottom spot (rrc_wellbores.json.gz), a vertical well's"}
-_RULE = re.compile(r"^SWR\s*(\d+)\.(\d+)")
+_RULE = re.compile(r"^SWR\s*(\d+)(?:\.(\d+))?")
 
 
 def group(rule: str) -> int:
-    """The rule's group, from its chapter and rule number (SWR 3.8(d)(1) → chapter 3, rule 8)."""
+    """The rule's group, from its chapter and rule number (SWR 3.8(d)(1) → chapter 3, rule 8); a chapter cited alone
+    (SWR 4) is that chapter."""
     m = _RULE.match(rule.strip())
     if not m:
         return 5
-    ch, n = int(m.group(1)), int(m.group(2))
+    ch, n = int(m.group(1)), (int(m.group(2)) if m.group(2) else None)
     if ch == 4 or (ch, n) == (3, 8):
         return 0
     if (ch, n) == (3, 91):

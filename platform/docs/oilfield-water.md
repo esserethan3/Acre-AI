@@ -5082,6 +5082,17 @@ record cites by hash is on `main`.
   11.4, the presentation suite 44 seconds against 57, the portal suite 100 against 146, the tenancy suite 34 against
   44 and the type check 77 against 110. Of those six steps, only the checkout took longer than in run 3542, the other
   five less. The job ended 10.6 minutes inside its 30-minute limit.
+- *2026-11-17, #205:* Every kind of golden row has its reader, the suite holding the QA README's table to the golden
+  file, and #204's CI record: `94cc36c8` and `ab062cc8`. `checks.sh` passed in full on `ab062cc8`, 21 minutes (11:11
+  to 11:32 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change, and
+  had nothing to run. Its smoke job, tests run 3546 (id 44075107671), passed every step from 11:33 to 11:39 UTC. #205
+  merged with a merge commit, `9adac391`, at 11:40 UTC, and the session's branch went on from it. The push that merged
+  it ran the full job, run 3547 (id 44076169590), from 11:40 to 12:01 UTC: every suite and the type check passed, in
+  20.6 minutes, against run 3545's 19.4. The checkout took 1.1 minutes against 1.5, the ETL suite, one check larger,
+  the QA README's reader table held to the golden file, 10.4 against 9.7, the presentation suite 53 seconds against
+  44, the portal suite 132 against 100, the tenancy suite 40 against 34 and the type check 98 against 77. Of those six
+  steps, only the checkout took less time than in run 3545, the other five longer. The job ended 9.4 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

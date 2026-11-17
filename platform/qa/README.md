@@ -60,6 +60,7 @@ step 81).
 | `drilling_permits` | `drilling_permits_check.py` | RRC's permit master, as held; its viewer, live (below) | below |
 | `frac_water_ahead` | `drilling_permits_check.py` | the same, FracFocus and the Full Wellbore file (below) | below |
 | `shaking` | `shakemap_check.py` | USGS ComCat's ShakeMaps as held at the store's read, live (below) | below |
+| `produced_water_tests` | `well_tests_check.py` | RRC's W-10, G-10 and wellbore files, as held (below) | below |
 
 **The salinity trend reader** (`salinity_check.py`, 2026-11-16). It reads TWDB's "Full GWDB Database Download"
 (`GWDBDownload.zip`) whole and by named columns, apart from `build_gwdb.py`, `build_salinity_trends.py` and
@@ -145,6 +146,19 @@ as the row phrases them: how many events' maps reach Texas, the strongest at the
 tenth, its event and the epicentre's distance (GRS80), and how many reach MMI IV and V there. A ShakeMap version or an
 event updated after the read is listed under `after_read`. Its self-test runs in the ETL suite. Run: `python3
 platform/qa/shakemap_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The produced-water tests reader** (`well_tests_check.py`, 2026-11-17). It reads RRC's Oil Well Status and Gas Well
+Status files as held, each held to the size its download note gives, by slicing only the positions their tape manuals
+give (OLA001 for the W-10's district, lease and well number, dates, oil, water, gas and type of well; GSA018 for the
+G-10's record id, identification number, dates, gas, condensate, water and shut-in indicator), and takes each
+completion's latest test of the 24 months to its file's date by the builder's stated rules. It joins each to its API
+number by a key map of its own from the Full Wellbore file's completion (02) and well-ID (21) segments, the district
+numbered as wba091's table of converted values gives it, and places each well live: layer 9's surface hole (each API
+number's first feature by OBJECTID), else its bottom location on the Texas Open Data Portal (`uumf-5r4y`, the first in
+API order). It writes each ring's producing completions, their water (the oil wells' and the gas wells'), the median,
+the largest, the share of the liquids and the completions shut in, and the tests' span, as the row phrases them. Its
+self-test, and its reading of the ETL suite's W-10 fixture files against the builder's, run in the ETL suite. Run:
+`python3 platform/qa/well_tests_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 The ten readers added in round 6, step 54, the two of step 55 and round 7's zone reader share `qa_common.py` (the parcel records, the network rule, distances, and the
 comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for

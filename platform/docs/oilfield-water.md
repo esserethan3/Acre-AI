@@ -11951,3 +11951,27 @@ builder guesses no address.
   centroid counts three events at MMI IV or more; and the reader's self-test, the version held at the read, the two
   grid formats and the exact interpolation, with no request made.
 - **Not changed.** The store and its builder, every other line, and every other store.
+
+## A reader for the produced-water tests row (2026-11-17)
+
+- **Why.** The produced-water tests rows were checked on 2026-11-08 by a reader written apart from the builder and
+  never kept, and no reader in `platform/qa/` re-read them: with the shaking row's reader in, the row was one of the
+  nine kinds of golden row, of 34, without one.
+- **The reader.** `platform/qa/well_tests_check.py` reads the W-10 and G-10 files as held, slicing only the positions
+  OLA001 and GSA018 give, takes each completion's latest test of the 24 months by the builder's stated rules, joins it
+  to its API number through a key map of its own from the Full Wellbore file's 02 and 21 segments, and places each
+  well live, at layer 9's surface hole, else its bottom location on the Texas Open Data Portal. It writes the row's
+  rings, their water, median, largest and share of the liquids, the completions shut in, and the tests' span as the
+  row phrases them. No operator, lease, well or field name is read; the lease and well numbers and the gas well's
+  number join a test to its API number and are neither kept nor printed.
+- **Read on 2026-11-17.** Its counts of the files are the builder's to the record: 213,921 oil and 49,299 gas
+  completions with a test, 34 and 3,037 whose latest is older than the window, 1,282 test days of 00, 1,073,777 keys
+  in the Full Wellbore file, 31 of them under two API numbers, and 260,146 completions joined. All eight rows agreed
+  with it, Kendall's in its silence, every non-silent row in its four phrases: the files' dates, both rings, and the
+  span of the tests. Every completion it found within 10 mi of a centroid was placed, at a surface hole or a bottom
+  location.
+- **The suite.** Two checks: the reader reads the W-10 block's fixture files as the builder does, the same seven
+  completions with the same API number, test date, state, water and liquid, and the one the builder places nowhere;
+  and the reader's self-test, OLA001's and GSA018's positions and dates, the latest test, the window, the join and the
+  row's phrases, with no request made.
+- **Not changed.** The store and its builder, the line, the golden rows, and every other store.

@@ -12282,3 +12282,30 @@ builder guesses no address.
   `goldenparcels.KEYS` names is in the table's first column, every kind named there is one of them, and every reader
   its second column names is a file in `platform/qa/`. 34 kinds, 34 readers; the README says so under the table.
 - **Not changed.** The readers, the rows and the stores.
+
+## A field's name gives the Eagle Ford play only where it states the Eagle Ford (2026-11-17)
+
+- **Why.** Outside the Permian box `oildesign.play_of` reads a bore's RRC field name before its place, and a name
+  holding "EAGLE" anywhere gave the Eagle Ford play: a bore in a field so named, outside the Eagle Ford's own box (27.5
+  to 30.2 N, 96.0 to 100.6 W), took the play's targets, landing classes and curves.
+- **The fix.** A name gives the Eagle Ford play only where it states the formation: EAGLE FORD, EAGLEFORD or
+  EAGLEBINE. Inside the Eagle Ford's box a bore is still the play's by place, and the Barnett and Haynesville rules
+  are as they were. With no field name given the rule is unchanged, so `fracahead.py` and the drilling permits
+  reader, which pass none, move in nothing; the offset design reader reads a play by place alone.
+- **The wells store** is `oil-wells-11`, rebuilt from the held downloads, every input the 11-12 build's: 4 of its 269
+  county files move (Chambers, Galveston, Wilbarger and Zapata), bore for bore in nothing but the play of 17 bores,
+  from the Eagle Ford to none of the named plays. Fifteen lie in Galveston (14) and Chambers (1) counties, 9 of
+  them horizontals, and one vertical each in Wilbarger and Zapata counties. Their filings name 64 formation tops: the
+  Frio in 13 of the 15 on the coast, the Miocene, the Vicksburg and the Anahuac there, the Canyon and the Caddo in
+  Wilbarger, the Wilcox and the Queen City in Zapata, and not one the Eagle Ford.
+- **The design read**, rebuilt over the store, is the read on disk but for the store it names: none of the 17 is in
+  it (4 of the horizontals first produced before 2016, 5 have no first twelve months on file, and 8 are verticals).
+- **The golden rows.** The eight oil wells rows and the eight design rows read the wells store's meta, which names
+  its version, and go stale; none of their words move. Re-read over the rows as rendered, the oil wells reader
+  agrees with its eight and the offset design reader with its eight. The 16 are re-recorded with the stores' new
+  hashes.
+- **The suite.** One check: outside the Eagle Ford's box a field's name that states the formation gives the play and
+  one that only holds EAGLE does not; inside it a bore is the play's by place. #204's check of the Permian box now
+  writes its Eagle Ford field's name as one that states the formation, and the six checks that name the wells
+  store's versions take them from one tuple, `oil-wells-6` to `oil-wells-11`.
+- **Not changed.** The line's other rules, and every other store.

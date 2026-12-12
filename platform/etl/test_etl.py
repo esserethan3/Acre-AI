@@ -46872,6 +46872,215 @@ check(bool(_rg612) and _rg612 in _gl612 and _cj612 in _gl612 and _gl612.index(_r
 del _rs612, _py612, _ly612, _sy612, _nk612, _cj612, _gl612, _rg612, _by612, _bw612, _bc612, _bx612
 release_stores()
 
+# ---------------------------------------------------------------- the weekly merge's tools (2026-12-12)
+print("\nthe weekly merge: the merge script on a stand-in repository, the moved facts' rewrite, and two readers' rules")
+import datetime as _dt1212                                                   # noqa: E402
+import gzip as _gz1212                                                       # noqa: E402
+import subprocess as _sp1212                                                 # noqa: E402
+import tempfile as _tf1212                                                   # noqa: E402
+_qa1212 = os.path.join(_REPO, "platform", "qa")
+_GEN1212 = ("data/water/county_coverage.json", "data/water/freshness.json", "platform/docs/water-county-coverage.md",
+            "platform/docs/water-freshness.md")
+with _tf1212.TemporaryDirectory() as _d1212:
+    _env1212 = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+                "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid", "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_CONFIG_SYSTEM": os.devnull}
+    _env1212.pop("MERGE_TRAILER", None)
+
+    def _git1212(*a):
+        r = _sp1212.run(["git", "-C", _d1212, *a], capture_output=True, text=True, env=_env1212)
+        if r.returncode:
+            raise RuntimeError(f"git {' '.join(a)}: {r.stderr}")
+        return r.stdout.strip()
+
+    def _put1212(path, text):
+        p = os.path.join(_d1212, path)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def _commit1212(msg):
+        _git1212("add", "-A")
+        _git1212("commit", "-q", "-m", msg)
+        return _git1212("rev-parse", "HEAD")
+
+    def _refresh1212(name, base, changes):
+        _git1212("checkout", "-q", "-b", f"tmp-{name}", base)
+        for path, text in changes.items():
+            _put1212(path, text)
+        sha = _commit1212(f"Refresh {name}")
+        _git1212("update-ref", f"refs/remotes/origin/refresh/{name}", sha)
+        _git1212("checkout", "-q", "main")
+        _git1212("branch", "-q", "-D", f"tmp-{name}")
+        return sha
+
+    def _run1212(*items, trailer=None):
+        e = dict(_env1212)
+        if trailer:
+            e["MERGE_TRAILER"] = trailer
+        return _sp1212.run(["sh", os.path.join(_qa1212, "merge_refresh.sh"), "a test merge", *items],
+                           capture_output=True, text=True, cwd=_d1212, env=e)
+
+    def _read1212(path):
+        with open(os.path.join(_d1212, path), encoding="utf-8") as fh:
+            return fh.read()
+
+    _git1212("init", "-q", "-b", "main")
+    for _g1212 in _GEN1212:
+        _put1212(_g1212, f"main's {_g1212}\n")
+    _put1212("data/water/a.json", '{"a": 1}\n')
+    _put1212("data/water/b.json", '{"b": 1}\n')
+    _lines1212 = [f"line {i}\n" for i in range(1, 12)]
+    _put1212("data/water/d.txt", "".join(_lines1212))
+    _base1212 = _commit1212("main")
+    _a1212 = _refresh1212("a", _base1212, {"data/water/a.json": '{"a": 2}\n', "data/water/inputs/a.json": "{}\n",
+                                           **{g: f"a's {g}\n" for g in _GEN1212}})
+    for _g1212 in _GEN1212:
+        _put1212(_g1212, f"main's {_g1212}, regenerated\n")
+    _put1212("platform/code.py", "x = 1\n")
+    _main1212 = _commit1212("main moves")
+    _r1212 = _run1212(f"a:11:{_a1212}", trailer="Trailer-Line: kept")
+    _par1212 = _git1212("rev-list", "--parents", "-n", "1", "HEAD").split()
+    _msg1212 = _git1212("log", "-1", "--format=%B")
+    check(_r1212.returncode == 0 and "2 files staged of 2" in _r1212.stdout
+          and _par1212[1:] == [_main1212, _a1212]
+          and all(_read1212(g) == f"main's {g}, regenerated\n" for g in _GEN1212)
+          and _read1212("data/water/a.json") == '{"a": 2}\n' and _read1212("data/water/inputs/a.json") == "{}\n"
+          and _msg1212.startswith("Merge refresh/a into main (a test merge, #11)")
+          and _msg1212.rstrip().endswith("Trailer-Line: kept") and _git1212("status", "--porcelain") == "",
+          "  merge_refresh.sh merges a refresh branch as one merge commit of main and the pull request: its store and "
+          "inputs record are the pull request's, the four generated files stay main's own though both sides changed "
+          "them, the message names the source, the batch and the pull request, and the trailer given ends it"
+          + ("" if _r1212.returncode == 0 else f" ({_r1212.stdout[-200:]!r})"))
+    _head1212 = _git1212("rev-parse", "HEAD")
+    _r1212 = _run1212(f"a:11:{_a1212}")
+    _b1212 = _refresh1212("b", _base1212, {"data/water/b.json": '{"b": 2}\n'})
+    _r2_1212 = _run1212(f"b:12:{'0' * 40}")
+    check(_r1212.returncode == 1 and "merged already" in _r1212.stdout and _r2_1212.returncode == 1
+          and "compared at" in _r2_1212.stdout and _git1212("rev-parse", "HEAD") == _head1212,
+          "  a branch merged already is refused, and so is one that moved since its stores were compared")
+    _put1212("data/water/b.json", '{"b": 3}\n')
+    _head1212 = _commit1212("main changes b too")
+    _r1212 = _run1212(f"b:12:{_b1212}")
+    _d2_1212 = _refresh1212("d", _base1212, {"data/water/d.txt": "".join(_lines1212[:9] + ["line 10, the refresh's\n"]
+                                                                           + _lines1212[10:])})
+    _put1212("data/water/d.txt", "".join(["line 1, main's\n"] + _lines1212[1:]))
+    _head2_1212 = _commit1212("main changes d's first line")
+    _r2_1212 = _run1212(f"d:13:{_d2_1212}")
+    check(_r1212.returncode == 1 and "conflicts outside the four generated files" in _r1212.stdout
+          and _r2_1212.returncode == 1 and "data/water/d.txt is not the pull request's" in _r2_1212.stdout
+          and _git1212("rev-parse", "HEAD") == _head2_1212 and _git1212("status", "--porcelain") == "",
+          "  a store both sides changed is refused and the merge aborted, the tree as it was: where the two conflict, "
+          "and where git would merge them cleanly into a file that is no longer the pull request's")
+    _c1_1212 = _refresh1212("c1", _head2_1212, {"data/water/c1.json": "1\n"})
+    _c2_1212 = _refresh1212("c2", _head2_1212, {"data/water/c2.json": "2\n"})
+    _r1212 = _run1212(f"c1:14:{_c1_1212}", f"c2:15:{_c2_1212}")
+    _top1212 = _git1212("log", "-1", "--format=%s")
+    _put1212("stray.txt", "x\n")
+    _r2_1212 = _run1212(f"c1:14:{_c1_1212}")
+    check(_r1212.returncode == 0 and _r1212.stdout.count("merged #") == 2
+          and _top1212 == "Merge refresh/c2 into main (a test merge, #15)"
+          and _r2_1212.returncode == 1 and "the tree is not clean" in _r2_1212.stdout,
+          "  several branches merge in the order given, one merge commit each, and a tree that is not clean is refused "
+          "before anything is merged")
+del _d1212, _env1212, _r1212, _r2_1212, _par1212, _msg1212, _lines1212
+
+_qasp1212 = list(sys.path)
+sys.path.insert(0, _qa1212)
+import casing_check as _cc1212                                               # noqa: E402
+import casing_depths_check as _cd1212                                        # noqa: E402
+import disposal_uic_check as _du1212                                         # noqa: E402
+import golden_moved as _gm1212                                               # noqa: E402
+import golden_now as _gn1212                                                 # noqa: E402
+sys.path[:] = _qasp1212
+_old1212 = ("wells: 59 wells completed 2014–2025 set casing at a median 1,217 ft (838–2,955 ft); it reported "
+            "460,459 bbl in the 6 months it filed for August 2024 to July 2025; the nearest 0.26 mi away, total depth "
+            "11,422 ft (read 2026-11-10)")
+_new1212 = ("wells: 60 wells completed 2014–2026 set casing at a median 1,218 ft (842–2,955 ft); it reported "
+            "463,390 bbl in the 7 months it filed for September 2024 to August 2025; the nearest 0.09 mi away "
+            "(read 2026-12-12)")
+_f1212 = ["59 wells completed 2014–2025 set casing at a median 1,217 ft (838–2,955 ft)",
+          "it reported 460,459 bbl in the 6 months it filed",
+          "the nearest 0.26 mi away, total depth 11,422 ft", "wells:"]
+_g1212 = {"parcels": {"p": {"lines": {"k": _old1212},
+                            "checked": {"k": [{"text": t, "source": "checked once"} for t in _f1212]}}}}
+_n1212 = {"parcels": {"p": {"lines": {"k": _new1212}}}}
+_c1212 = _gm1212.candidates(_g1212, _n1212)
+check([c["new"] for c in _c1212] == ["60 wells completed 2014–2026 set casing at a median 1,218 ft (842–2,955 ft)",
+                                     "it reported 463,390 bbl in the 7 months it filed", "the nearest 0.09 mi away"]
+      and all(c["old"] == t for c, t in zip(_c1212, _f1212)),
+      "  golden_moved.py finds each moved fact's span in the row as rendered now, a number one token, so a fact that "
+      "begins or ends at a changed figure takes the whole new figure, and a fact still in its row is not listed"
+      + f" ({[c['new'] for c in _c1212]})")
+_m1212 = [{"parcel": "p", "kind": "k", "old": c["old"], "new": c["new"], "note": "Re-read 2026-12-12: as read"}
+          for c in _c1212]
+import copy as _copy1212                                                     # noqa: E402
+_bad1212, _left1212 = _gm1212.apply(_copy1212.deepcopy(_g1212), _m1212[:2], _n1212)
+_g2_1212 = _copy1212.deepcopy(_g1212)
+_bad2_1212, _left2_1212 = _gm1212.apply(_g2_1212, _m1212, _n1212)
+_bad3_1212, _ = _gm1212.apply(_copy1212.deepcopy(_g1212),
+                               [{**_m1212[0], "new": "61 wells"}, {**_m1212[1], "note": " "},
+                                {**_m1212[2], "old": "never held"}], _n1212)
+check(not _bad1212 and len(_left1212) == 1 and "the nearest 0.26 mi" in _left1212[0]
+      and not _bad2_1212 and not _left2_1212
+      and [c["text"] for c in _g2_1212["parcels"]["p"]["checked"]["k"]] == [c["new"] for c in _c1212] + ["wells:"]
+      and _g2_1212["parcels"]["p"]["checked"]["k"][0]["source"] == "checked once Re-read 2026-12-12: as read"
+      and len(_bad3_1212) == 3,
+      "  its apply rewrites a fact and puts the dated note at the end of its source, says which checked facts are "
+      "still missing from their rows, and refuses a new wording that is not in the row, a move with no note and an "
+      "old fact that is not held")
+_w1212 = _du1212.window("x; 11 reported on Form H-10 for September 2024 to August 2025, 3 bbl in all")
+_near1212 = [{"m": 536.8, "uic": "000000001", "api": "38900001", "type": 1, "plugged": None, "active": True,
+              "bbl_day": 25000.0, "psi": 2300.0, "top": 4900.0, "bottom": 5660.0},
+             {"m": 900.0, "uic": "000000002", "api": "38900000", "type": 2, "plugged": "2020-01-01", "active": False,
+              "bbl_day": None, "psi": None, "top": None, "bottom": None}]
+_ph1212, _rd1212 = _du1212.phrases(_near1212, {"000000001": {"months": 12, "bbl": 533052.0}}, {"000000002": 1},
+                                   *_w1212)
+_ph2_1212, _ = _du1212.phrases(_near1212[:1], {"000000001": {"months": 7, "bbl": 463390.0}}, {}, *_w1212)
+check(_w1212 == (_dt1212.date(2024, 9, 1), _dt1212.date(2025, 8, 1)) and _du1212.window("no window here") is None
+      and _ph1212 == ["the Commission's UIC records hold 2 disposal wells within 5 mi (1 W-14 into a nonproductive "
+                      "zone, 1 H-1 into a productive zone), 1 with an active permit, 1 marked commercial on at least "
+                      "one H-10 report; 1 reported on Form H-10 for September 2024 to August 2025, 533,052 bbl in all",
+                      "the nearest active is UIC 000000001 (API 42-389-00001) 537 m away, a W-14 disposal well (into "
+                      "a nonproductive zone), permitted 25,000 bbl/day at up to 2,300 psi into 4,900–5,660 ft; it "
+                      "reported 533,052 bbl in the 12 months it filed for September 2024 to August 2025, an average "
+                      "1,460 bbl a day over those months"]
+      and ("463,390 bbl in the 7 months it filed for September 2024 to August 2025, an average 2,175 bbl a day"
+           in _ph2_1212[1]),
+      "  disposal_uic_check.py reads the window from the row's own words and writes the clause as the row words it: a "
+      "well that filed every month of the window is averaged over the window's own days, one that filed seven over "
+      "seven average months" + f" ({_ph1212[1][-60:]!r})")
+with _tf1212.TemporaryDirectory() as _d1212:
+    _p1212 = os.path.join(_d1212, "dbf900.txt.gz")
+    _rec1212 = lambda code, body: (code + body).ljust(247).encode("ascii") + b"\n"      # noqa: E731
+    with _gz1212.open(_p1212, "wb") as _fh1212:
+        _fh1212.write(_rec1212("01", "38900001" + "OPERATOR NEVER READ"))
+        _fh1212.write(_rec1212("11", "001" + "20101123" + "N" + "0000" + "1000"))
+        _fh1212.write(_rec1212("11", "002" + "20190514" + "Y" + "0000" + "0850"))
+        _fh1212.write(_rec1212("11", "003" + "20190514" + "Y" + "0000" + "0850"))
+        _fh1212.write(_rec1212("11", "004" + "00000000" + "N" + "0000" + "0000"))
+        _fh1212.write(_rec1212("14", "A PLUGGING RECORD, NEVER SLICED"))
+        _fh1212.write(_rec1212("01", "38900002" + "ANOTHER"))
+        _fh1212.write(_rec1212("11", "001" + "00000000" + "N" + "0000" + "0400"))
+        _fh1212.write(_rec1212("01", "38900003"))
+        _fh1212.write(_rec1212("11", "001" + "20200101" + "N" + "0000" + "0300"))
+    _iv1212, _n2_1212 = _cd1212.fresh_intervals(_p1212, {"38900001", "38900002", "38900009"})
+check(_iv1212 == {"38900001": [[0, 1000, "20101123", 0], [0, 850, "20190514", 1]], "38900002": [[0, 400, None, 0]]}
+      and _n2_1212 == {"root_records": 3, "wbfresh_records": 6}
+      and _cd1212.depth_of(_iv1212["38900001"]) == 850 and _cd1212.depth_of(_iv1212["38900002"]) == 400,
+      "  casing_depths_check.py reads a well's WBFRESH intervals from the Full Wellbore file by the root's API number "
+      "and segment 11's date, field-rule code, top and bottom alone: a repeated record once, a bottom of 0 not kept, a "
+      "well not asked for not read, and a well's depth its latest dated letter's, else its deepest bottom"
+      + f" ({_iv1212})")
+check(callable(_cc1212.wells_within) and callable(_gn1212.build)
+      and open(os.path.join(_qa1212, "casing_check.py"), encoding="utf-8").read().rstrip().endswith(
+          'if __name__ == "__main__":\n    main()'),
+      "  casing_check.py gives its wells and shoes to another reader (wells_within) and runs only when it is the "
+      "program run, and golden_now.py builds the rows as rendered now without writing in the repository")
+del _qa1212, _qasp1212, _old1212, _new1212, _f1212, _g1212, _n1212, _c1212, _m1212, _bad1212, _left1212, _g2_1212
+del _bad2_1212, _left2_1212, _bad3_1212, _w1212, _near1212, _ph1212, _rd1212, _ph2_1212, _iv1212, _n2_1212, _p1212
+del _d1212
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

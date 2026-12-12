@@ -2700,6 +2700,85 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     letter is recorded here and in its log, as the first was on 11-04.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
     none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
+- *The mail check of 2026-12-12 (in the session):* no check-in read the mail from 2026-11-18 to 12-11, while Ethan
+  had the work stopped; he lifted the stop on 12-12. Seven offices wrote in that time, the first at 17:57 UTC on
+  11-17: six sent records and one sent its invoice again. Nothing was sent. For each of the 32 requests that are
+  past due, unanswered and delivered, a follow-up is drafted for Ethan.
+  - *How the mail was read:* the 71 request threads and the three reply threads the check-in names, each by its
+    Gmail id as metadata, five of them holding a message newer than 11-17, which were then read in full. Then 19
+    searches by sender and by domain from 11-17, four senders at a time, which found two threads outside those;
+    the delivery notices since 11-17 (none); and two searches by the requests' subject line and by words, which
+    found the same seven messages and no other from a district.
+  - *Southwestern Travis County GCD* (`registers` n=69, `records`): at 20:47 UTC on 11-18, in the letter's own
+    thread, the District's office sent one workbook of "all production authorizations (operating permits and
+    general permits) issued by the District as of the date of this email", a sheet each, and wrote: "All
+    production volumes are reported in gallons." It added that general permits reported no metered production
+    before 2025-10-01, that 2026's totals are those reported to the date of the reply, that a temporary operating
+    permit covers an existing well while its application for a regular one is pending, that its rules have no
+    historic-use permit, and that "the District has not issued any transport permits to date". No charge is
+    stated. The workbook's own file name names the requester, so it is logged without its name and saved under
+    another.
+  - *Prairielands GCD* (`registers` n=53, `acknowledged` then `records`): at 16:10 UTC on 11-18, in a thread of
+    its own headed "RESPONSE DOCUMENTS", the District's office sent a list of its permits and the production
+    reported by well and month from 2021 to November 2026, and pointed to its published annual reports for 2021 to
+    2025 for "the requested water use classifications". It wrote that this concluded its response. Its
+    acknowledgement of 11-04, in another thread of its own, was not found in November: it is logged now, under
+    its own date. No charge is stated.
+  - *Presidio County UWCD* (`registers` n=44, `records`, $40.00): at 19:56 UTC on 11-20, in the letter's own
+    thread, the District's office sent its "production permits and reported production from 2020-2025" as a link
+    to a zip file on Google Drive, "completed to the best of my knowledge". The link is Ethan's to download:
+    nothing here fetches from Drive, so no file is logged yet. "The charges for this request equal $40", by check
+    payable to the District, mailed to its post office box in Marfa. No due date is given. Paying is Ethan's, so
+    nothing is drafted.
+  - *Blanco-Pedernales GCD* (`registers` n=51, `records`): at 21:14 UTC on 11-23, in the letter's own thread, the
+    District's records office sent a spreadsheet "exported from the District's Hydros database containing the
+    well information and fields requested", "A permit spreadsheet containing the requested permit information and
+    fields", and three one-page reports of one subdivision's production for 2024 to 2026. It wrote that "in April
+    2026, the District's Board adopted revised rules that made annual production reporting a requirement for all
+    permit holders", and that it "anticipates receiving production reports from permit holders beginning in late
+    January 2027". No charge is stated. The three reports are one holder's, and are logged without their names.
+  - *Saratoga UWCD* (`registers` n=47, `records`): at 23:36 UTC on 11-24, in the letter's own thread, the
+    District's office sent one sheet of its four permitted well registrations. It wrote that "a significant
+    portion of the requested information is not currently available in the District's database", that the
+    pumping capacity and estimated volume "were self-reported by well owners" and "have not been independently
+    verified by the District", and that for some recent permits it "has not yet received confirmation that the
+    associated wells have been drilled". It sent no reported production. No charge is stated.
+  - *Lone Star GCD* (`registers` n=62, `records`): at 16:48 UTC on 12-09, in the letter's own thread, the
+    District's permitting office sent five workbooks, one a year for 2021 to 2025, "a list of permits and
+    production/allocation for each year" pulled from its database. It wrote: "The District does consider this
+    matter closed", and that any further need should come on its own request form "with clear expectations of
+    needs". No charge is stated. Two signature images are not saved.
+  - *Jeff Davis County UWCD* (`frac24` n=19, its invoice again): at 17:57 UTC on 11-17, in a thread of its own
+    headed "invoice", the District's office sent its invoice of 11-04 once more: the same $36.00, two hours at
+    $15.00 and a 20% overhead charge, by check payable to the District at its post office box in Fort Davis. It
+    is the charge of 11-04, not a second one, and names no due date. It is logged `estimate`, with no second fee
+    and without its file name, as an invoice is. Paying is Ethan's.
+  - *Past due, and their follow-ups:* the replies to the 10-31 requests were due 2026-11-17 and those to the 11-04
+    letters 2026-11-19. 17 of the first and 16 of the second have no answer.
+    - Of the 10-31 requests: Santa Rita, Glasscock, Mesa, Wintergarden, Middle Pecos, Pecan Valley, Bee, Coastal
+      Plains, Crockett County, Lipan-Kickapoo, Llano Estacado, Lone Wolf, Lower Trinity, Mid-East Texas, North
+      Plains, Pineywoods and Terrell County.
+    - Of the 11-04 letters: Garza County, Gateway, Guadalupe County, Kenedy County, Live Oak, Plateau,
+      Real-Edwards, Uvalde County, Wes-Tex, Clear Fork, Coke County, Hudspeth County No. 1, Bandera County, Goliad
+      County, Hill Country and Red Sands.
+    - For each but Hudspeth County's, a short follow-up is drafted in the request's own thread, to the addresses
+      the request went to. It asks when the records or an itemized estimate can be expected and repeats nothing
+      of the request. Llano Estacado's is addressed only to the Gmail address that did not bounce.
+    - Hudspeth County's letter was never delivered (11-07), so nothing follows it up; the District's second
+      address still waits for Ethan's word.
+    - Each draft is noted in its log row. Ethan sends them, or says to.
+  - *Acceptances not sent in time:* three estimates were accepted only in drafts, which were still drafts on
+    12-12: Colorado County GCD's $50.00 (the acceptance was due by 2026-11-23), TCEQ's $72.00 (by 12-01) and Irion
+    County WCD's $45.00 (by 12-02). Under section 552.2615(b) a request whose estimate is not answered within ten
+    business days is considered withdrawn, so each office may ask for the request to be made again before it does
+    the work. The drafts are left as they are, for Ethan.
+  - *Not this campaign's:* the two word searches also showed four county clerks' offices writing between 11-19
+    and 12-11 (Val Verde, Ward, Winkler and McMullen counties). Those belong to the deed-records campaign, which
+    stays in its quoting phase, and were not opened.
+  - *Nothing is imported in this record.* The five offices' permit lists and production files are saved under
+    `replies/` and go through the register route in a change of their own.
+  - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
+    none is only acknowledged, and of the 36 register letters 20 are answered and none is only acknowledged.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2899,6 +2978,36 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   nightly run, due at 09:23, started at 09:27 (run 3543, id 44055751509) and passed at 09:48. `water_freshness.py
   --check --as-of 2026-11-24` finds nothing STALE after Tuesday's merge: drought, the reservoirs and the two
   gauge-conditions stores fall due, and Friday's 13:07 conditions slot (11-20) refreshes them.
+- *2026-11-18 to 2026-12-12, the stop:* Ethan stopped the work on 11-17 and lifted the stop on 12-12, so no check-in
+  looked at a slot, dispatched a run or merged a refresh between them. GitHub ran the schedule by itself: 47 runs,
+  75 to 121, and every slot in the window ran.
+  - *On time:* the 11:17 earthquake slot every day from 11-18 to 12-12 (25 runs, each started by 11:27), the four
+    Friday conditions slots, the three Sunday gwdb slots, the pws slot of 12-01, and the Tuesday tceq slots of
+    11-24 and 12-01.
+  - *Late, and passed:* tceq's slot of 11-17 again at 22:42 (run 75, after the check-in's own run 74); rulebooks on
+    11-18 at 23:09 (run 77, 6 h 22 min late), the first scheduled run of `source_check.py`; texnet on 11-20 at
+    20:41 (run 81); epa on 11-21 at 22:20 (run 83); tceq-quality on 11-22 at 22:52 (run 86); npdes, due 11-24 at
+    15:53, at 00:08 on 11-25 (run 90); levels on 12-04 at 21:38 (run 107); rrc on 12-06 at 21:24 (run 111); twdb,
+    due 12-09 at 15:11, at 05:39 on 12-10 (run 116); and climate, due 12-10 at 14:13, at 07:06 on 12-11 (run 118).
+  - *Two runs did not pass:*
+    - Run 114 (id 48087614869), tceq: Tuesday's slot of 12-08 started at 14:57 and failed in its first seconds,
+      on "TCEQ's pending TPDES applications page: 404 Not Found". It opened issue #221.
+    - Run 104 (id 47145213843), plan-reviews: due 12-02 at 13:31, it started at 15:59 on 12-03 and was cancelled
+      at the job's sixty-minute limit with its refresh step still running. No store moved and no issue opened.
+  - *The cause, read on 12-12:* TCEQ's site answers with a "TCEQ temporary homepage", which says the agency is
+    responding to "a cyber incident" with the Texas Cyber Command and the Department of Information Resources, and
+    that "Some systems and services may be temporarily unavailable". Every deeper address asked answered 404: the
+    pending-applications page, the wastewater permitting pages and the site's robots.txt. That is run 114's
+    failure, and most likely what run 104 waited on. Nothing in the builders is at fault, and a run dispatched now
+    would fail the same way, so none was dispatched and the committed stores stay as they are. The tceq, pws,
+    plan-reviews and tceq-quality refreshes read that site, and fail or hang until it returns; #221 stays open
+    until a tceq run passes.
+  - *Open pull requests into `main`*, one for each source that ran: #209 tceq, #210 earthquakes, #211 rulebooks,
+    #212 conditions, #213 texnet, #214 epa, #215 gwdb, #216 tceq-quality, #217 npdes, #218 pws, #219 levels, #220
+    rrc, #222 twdb and #223 climate, and #1. The Tuesday merges of 11-24, 12-01 and 12-08 did not happen; the
+    catch-up merge is recorded under "Weekly refresh merges".
+  - *The tests workflow's nightly run* passed every night from 11-18 to 12-12 (runs 3554 to 3578, each started
+    between 09:25 and 09:35), all on `480421dc`: `main` did not move during the stop.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -7335,6 +7444,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   statement gives no way to pay: a question is drafted in its thread. The drafts to Culberson County, Colorado County
   (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity, North Texas GCD, Duval County, Comal Trinity
   and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
+- **For Ethan from the mail check of 2026-12-12:** Presidio County UWCD's $40.00, by check payable to the District,
+  with its records on a Google Drive link for him to download. Jeff Davis County UWCD's $36.00, by check, which the
+  District asked for again on 11-17. The 32 follow-up drafts to the offices past due, for him to send or to say so.
+  The acceptances of Colorado County GCD's $50.00, TCEQ's $72.00 and Irion County WCD's $45.00 were not sent by
+  their dates, so each request may have to be made again. Hemphill County UWCD's $15.00 and November's other
+  drafts still wait, as does Hudspeth County UWCD No. 1's second address. (Step 55, above.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows

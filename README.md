@@ -34,6 +34,11 @@ county_rules.yaml ─→ landspec (gates) ─→ landscore (six sub-scores)┤
                                                       [export_scored] ─→ the map
 ```
 
+**Also here: Renovo.** [`renovo/`](renovo/) holds the Renovo (Texas Mineral Desk) repository, copied in whole on
+2026-12-12: the Permian mineral platform's PostGIS schema, loaders, API, county clerk adapters, title pipeline
+and web apps. It stands apart for now, and nothing in the engine or the platform reads it.
+[`renovo/ACRE_IMPORT.md`](renovo/ACRE_IMPORT.md) says what came in and what was left out.
+
 ## Quick start
 
 **See the map with no database and no Docker** — this works from a fresh clone,

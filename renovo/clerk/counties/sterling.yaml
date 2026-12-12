@@ -1,0 +1,69 @@
+# Sterling County (48431) clerk delivery: one folder per month, <year>/<MMYYYY>/, each holding the scanned printed
+# GRANTOR / GRANTEE INDEX for the month and one PDF of every document recorded that month in book-page order.
+# 1998 is index only. The index is read by OCR and each document is placed in its month's PDF by book page
+# (checked against the names typed on each document's first page):
+#   python -m clerk.tools.sterling_ocr          (-> /mnt/data/landman/ocr/sterling/sterling.jsonl, review.csv)
+#   python -m clerk.tools.load_doc_csv sterling (adapter prebuilt_jsonl -> the database)
+# Images are stored as "<month PDF>#p=<first>-<last>"; clerk_api cuts those pages out for the viewer.
+county_fips: '48431'
+name: Sterling
+root: /mnt/data/landman/E_drive/Sterling
+received: 2026-11
+# document types written out in words (2020-on index printouts) go through the shared full-word rules
+extra_sql: [066_type_map_fullword.sql]
+adapters:
+- name: prebuilt_jsonl
+  files: [/mnt/data/landman/ocr/sterling/sterling.jsonl]
+type_overrides:
+  LEASE: [OIL_GAS_LEASE, LEASE]
+  OGL: [OIL_GAS_LEASE, LEASE]
+  O&GL: [OIL_GAS_LEASE, LEASE]
+  MOGL: [MEMO_OIL_GAS_LEASE, LEASE]
+  EXT: [DEED_OF_TRUST, LIEN]
+  MOD&EXT AG: [DEED_OF_TRUST, LIEN]
+  MODSEXT O: [DEED_OF_TRUST, LIEN]
+  REALES: [DEED_OF_TRUST, LIEN]
+  DTT: [DEED_OF_TRUST, LIEN]
+  MD: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  MWD: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  ROYDEED: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  STIP: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  STIP & CC: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  C C OF PP: [PROBATE_RECORD, PROBATE]
+  CC OF PP: [PROBATE_RECORD, PROBATE]
+  PROB: [PROBATE_RECORD, PROBATE]
+  CERT: [PROBATE_RECORD, PROBATE]
+  STATDURPOA: [POWER_OF_ATTORNEY, OTHER]
+  REVOC OGDP: [POWER_OF_ATTORNEY, OTHER]
+  LIS P: [LIS_PENDENS, OTHER]
+  SSWDL: [EASEMENT_SURFACE, SURFACE]
+  SWDL: [EASEMENT_SURFACE, SURFACE]
+  SUB & FR: [FORECLOSURE, LIEN]
+  RLP: [LIEN_RELEASE, RELEASE]
+  REL OMP: [LIEN_RELEASE, RELEASE]
+  AMEND: [LEASE_AMENDMENT, LEASE]
+  ASIGN: [ASSIGNMENT, ASSIGNMENT]
+  AOGL: [ASSIGNMENT, ASSIGNMENT]
+  ABOS: [ASSIGNMENT, ASSIGNMENT]
+  ACBOS: [ASSIGNMENT, ASSIGNMENT]
+  C&BOS: [ASSIGNMENT, ASSIGNMENT]
+  BOS: [BILL_OF_SALE, OTHER]
+  MRDEED: [MINERAL_ROYALTY_DEED, CONVEYANCE]
+  PROGML: [OIL_GAS_LEASE, LEASE]
+  PROGL: [OIL_GAS_LEASE, LEASE]
+  RELOGL: [LEASE_RELEASE, LEASE]
+  AMENRAT: [RATIFICATION, LEASE]
+  DES O ACRE: [POOLING_DESIGNATION, POOLING]
+  COMVEY: [CONVEYANCE, CONVEYANCE]
+  DIST: [FIDUCIARY_OR_CORRECTION_DEED, CONVEYANCE]
+  TD: [FIDUCIARY_OR_CORRECTION_DEED, CONVEYANCE]
+  TDB: [FIDUCIARY_OR_CORRECTION_DEED, CONVEYANCE]
+  DI: [DEED_OF_TRUST, LIEN]
+  MODIF: [DEED_OF_TRUST, LIEN]
+  ASSUME: [DEED_OF_TRUST, LIEN]
+  TRANS: [LIEN_OR_JUDGMENT, LIEN]
+  MLC: [LIEN_OR_JUDGMENT, LIEN]
+  PROBAT: [PROBATE_RECORD, PROBATE]
+  CCLWT: [PROBATE_RECORD, PROBATE]
+  NOTICE: [MEMORANDUM, OTHER]
+  APPT: [MEMORANDUM, OTHER]

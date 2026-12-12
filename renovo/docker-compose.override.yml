@@ -1,0 +1,6 @@
+# Linux only (read automatically by `docker compose` next to docker-compose.yml).
+# Docker gives a container 64 MB of shared memory by default. Postgres parallel queries on this 128-thread machine need
+# more: without this, large joins fail with "could not resize shared memory segment ... No space left on device".
+services:
+  db:
+    shm_size: "8gb"

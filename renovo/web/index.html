@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyst Map · Renovo</title>
+<link rel="icon" type="image/png" href="/app/renovo-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<style>
+/* Analyst map. Same theme as the subscriber app (web/app/): grey bar, red accent,
+   IBM Plex, flat grey ground, 4px corners. Light only. */
+:root{
+  --bg:#f2f2f2; --surf:#ffffff; --surf2:#fafafa; --ink:#0a0a0a; --ink2:#5c5c5c; --muted:#8a8a8a;
+  --line:#d4d4d4; --line2:#e6e6e6; --edge:#bdbdbd; --acc:#960c23; --acc2:#6b0818; --accbg:#f5dfe2; --hot:#bf1f17;
+  --bar:#353535; --dark:#353535; --barink:#ffffff; --barmuted:#dedede;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  /* map: value metrics keep the blue ramp */
+  --r1:#cde2fb;--r2:#9ec5f4;--r3:#6da7ec;--r4:#3987e5;--r5:#256abf;--r6:#184f95;--r7:#0d366b;
+  /* opportunity: one red, light to dark */
+  --o1:#fbd5d9;--o2:#f4a8b1;--o3:#ea7a88;--o4:#da4b5e;--o5:#c8102e;--o6:#9a0c23;--o7:#6b0818;
+  /* HBP, ordinal: held by horizontals (neutral) -> not held (darkest) */
+  --h1:#e0e0e0;--h2:#e7808c;--h3:#d6475a;--h4:#b80f2b;--h5:#7a0a1c;
+  /* points */
+  --oil:#0a0a0a; --gas:#2a78d6; --plug:#8a8a8a; --water:#1baf7a; --lat:#474747; --parc:#6b5fb5;
+  --mapbg:#fafafa; --ctxfill:#ececec; --ctx:#c4c4c4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
+a{color:var(--acc)} a:hover{color:var(--acc2)}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--cond);margin:0;line-height:1.1;text-wrap:balance}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* bar -- identical to the subscriber app */
+.bar{height:56px;background:var(--bar);color:var(--barink);display:flex;align-items:center;gap:22px;padding:0 20px;position:sticky;top:0;z-index:30}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:500;font-size:19px;letter-spacing:.32em;color:var(--barink);text-decoration:none;white-space:nowrap}
+.brand img{height:30px;width:auto;display:block}.brand .n{color:#c8161b}
+.brand:hover{color:var(--barink)}
+.bar nav{display:flex;gap:18px}
+.bar nav a{color:var(--barink);text-decoration:none;font-size:14px;opacity:.85}
+.bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--barink);opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bar .grow{flex:1}
+.stamp{font-family:var(--mono);font-size:11.5px;color:var(--barmuted);text-align:right;line-height:1.5;white-space:nowrap}
+.stamp b{color:var(--barink);font-weight:500}
+
+.shell{max-width:1480px;margin:0 auto;padding:24px 28px 56px}
+.phead{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.phead h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.phead .sub{margin:6px 0 0;color:var(--ink2);font-size:14px;max-width:72ch}
+
+.counties{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2);min-width:0}
+label.f select{height:38px;border:1px solid var(--line);border-radius:4px;padding:0 30px 0 10px;background:#fff;font-size:14px;color:var(--ink);min-width:210px;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+label.f select:hover{border-color:var(--ink)}
+.cty-note{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px}
+
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:18px 0 0}
+.cell{background:var(--surf2);padding:12px 14px}
+.cell .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.cell .v{font-family:var(--mono);font-size:21px;font-weight:500;margin-top:2px}
+.cell .s{font-size:12px;color:var(--ink2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* controls */
+.ctl{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:2px}
+.ctl button{height:32px;padding:0 11px;border:1px solid var(--line);border-radius:4px;background:var(--surf2);cursor:pointer;font-size:13px;color:var(--ink);white-space:nowrap}
+.ctl button:hover{border-color:var(--ink)}
+.ctl button[aria-pressed="true"]{background:var(--dark);color:#fafafa;border-color:var(--dark)}
+.ctl button .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.ctl button[aria-pressed="true"] .sw{box-shadow:0 0 0 1.5px #fafafa}
+input[type=search]{height:36px;font-size:14px;padding:0 12px;min-width:250px;width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:4px}
+input[type=search]:hover{border-color:var(--ink)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.mapwrap{position:relative;background:var(--mapbg);border:1px solid var(--line);border-radius:4px;overflow:hidden;height:680px}
+#map{position:absolute;inset:0}
+.maplibregl-canvas{outline:none}
+.maplibregl-ctrl-attrib{display:none}
+.maplibregl-ctrl-group{border-radius:4px!important;box-shadow:none!important;border:1px solid var(--line)}
+.legend{position:absolute;left:12px;bottom:12px;z-index:3;background:var(--surf);border:1px solid var(--line);
+  padding:10px 12px;border-radius:4px;font-size:12px;color:var(--ink2);box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:260px}
+.legend .lt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.legend .rw{display:flex;align-items:center;gap:8px;margin-top:5px;line-height:1.25}
+.legend .rw:first-of-type{margin-top:0}
+.legend .sep{border-top:1px solid var(--line2);margin:8px 0 6px}
+.legend .note{font-size:11px;color:var(--muted);margin-top:6px}
+.ramp{display:flex;width:140px;height:9px;border-radius:2px;overflow:hidden;gap:1px;background:#fff}
+.ramp i{flex:1}
+.sq{width:13px;height:11px;border-radius:2px;display:inline-block;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.ring{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;border:2px solid var(--ink);background:#fff}
+.hint{position:absolute;right:12px;top:12px;z-index:3;font-family:var(--mono);font-size:10.5px;color:var(--ink2);
+  background:var(--surf);border:1px solid var(--line);padding:4px 8px;border-radius:4px}
+#load{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:rgba(250,250,250,.8);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);pointer-events:none}
+#load[hidden]{display:none!important}
+
+/* side panel */
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:16px 18px 18px;max-height:680px;overflow-y:auto}
+.panel h2{font-size:22px;font-weight:700}
+.panel .desc{color:var(--ink2);font-size:13px;margin:4px 0 12px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
+.kv span{color:var(--ink2)}
+.kv b{font-family:var(--mono);font-weight:500;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.sec{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);
+  margin:18px 0 6px;padding-top:12px;border-top:2px solid var(--ink)}
+.olist{display:flex;flex-direction:column}
+.orow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.orow .nm{font-weight:500;line-height:1.3}
+.orow .mt{font-size:12px;color:var(--ink2)}
+.orow .di{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;white-space:nowrap;display:inline-block;
+  border:1px solid var(--line);color:var(--ink2);background:#fff;vertical-align:1px}
+.tag.e,.tag.ab{border-color:var(--ink);background:#e8e8e8;color:var(--ink)}
+.tag.ex{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.tag.lk{border-color:#9a5a08;background:#f6e6cc;color:#7a4606}
+.tag.sn{border:1px dashed #4d4d4d;background:#fff;color:#4d4d4d}
+.tag.live{border-color:#0e6a5a;background:#d8ebe5;color:#0e6a5a}
+.tag.gas{border-color:var(--gas);background:#e3eefb;color:#1d5aa5}
+.tag.wat{border-color:#0f7f58;background:#dcf2ea;color:#0f6b4a}
+.empty{color:var(--ink2);font-size:13px;padding:16px 0}
+.verdict{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:4px;background:var(--surf2);border:1px solid var(--line);margin:4px 0 6px}
+.verdict .sq{width:16px;height:16px;margin-top:2px}
+.verdict b{display:block;font-family:var(--cond);font-size:16px}
+.verdict .mt{font-size:12.5px;color:var(--ink2)}
+.score{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+.score b{font-family:var(--mono);font-size:30px;font-weight:500}
+.score span{color:var(--ink2);font-size:12.5px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.parts div{background:var(--surf2);padding:7px 8px}
+.parts span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.parts b{font-family:var(--mono);font-weight:500;font-size:14px}
+.parts b small{font-size:10px;color:var(--ink2);font-weight:400}
+/* clerk documents */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips button{height:28px;padding:0 9px;border:1px solid var(--line);border-radius:4px;background:var(--surf2);cursor:pointer;font-size:12px;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--dark);color:#fafafa;border-color:var(--dark)}
+.drow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line2);
+  font-size:13px;cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);font-family:var(--sans)}
+.drow:hover,.drow:focus-visible{background:var(--surf2)}
+.drow .nm{font-weight:600;line-height:1.3}
+.drow .mt{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}
+.drow .dt{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--ink2);white-space:nowrap}
+.cat{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:0 4px;border-radius:3px;
+  border:1px solid var(--line);color:var(--ink2);vertical-align:1px;margin-right:5px}
+.cat.CONVEYANCE{border-color:var(--ink);color:var(--ink);background:#e8e8e8}
+.cat.LEASE,.cat.POOLING{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
+.cat.PROBATE{border-color:#9a5a08;color:#7a4606;background:#f6e6cc}
+.cat.LIEN,.cat.RELEASE{border:1px dashed #4d4d4d;color:#4d4d4d}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btnrow a,.btnrow button,.btn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--surf2);cursor:pointer;font-size:13.5px;
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btnrow a:hover,.btnrow button:hover,.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btnrow .pri,.btn.dark{background:var(--dark);color:#fafafa;border-color:var(--dark)}
+.btnrow .red,.btn.red{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.btnrow .pri:hover,.btn.dark:hover{color:#fff}
+.btnrow [aria-disabled="true"]{opacity:.45;pointer-events:none}
+.more{margin-top:8px}
+.desc-txt{font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink2);background:var(--surf2);border:1px solid var(--line2);
+  padding:8px 10px;border-radius:4px;overflow-wrap:anywhere}
+.grp-h{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);
+  padding:6px 12px;background:var(--surf2);border-bottom:1px solid var(--line)}
+
+/* listing */
+.listing{margin-top:16px;background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:16px 18px 18px}
+.listing h3{font-size:19px;font-weight:700}
+.listing .desc{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.tscroll{overflow-x:auto;max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--surf2);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink2);text-align:left;font-weight:500;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 12px;border-bottom:1px solid var(--line2)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+td.mono{font-size:12.5px}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--surf2)}
+tbody tr.on td{background:#fdeeee}
+
+#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .09s;z-index:60;background:#fff;
+  border:1px solid var(--line);padding:8px 10px;border-radius:4px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-width:300px}
+#tip .t{font-weight:600;margin-bottom:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#tip .r{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+#tip .r b{color:var(--ink);font-weight:500;text-align:right}
+#tip .hd{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:7px 0 2px;padding-top:5px;border-top:1px solid var(--line2)}
+#tip .sm{font-size:11px;color:var(--muted);margin-top:5px}
+
+.owner-wrap{position:relative;flex:1;min-width:250px;max-width:420px}
+#owner-results{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:40;background:#fff;
+  border:1px solid var(--line);border-radius:4px;max-height:340px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+#owner-results[hidden]{display:none}
+#owner-results button{display:block;width:100%;height:auto;text-align:left;background:none;border:0;border-radius:0;
+  border-bottom:1px solid var(--line2);padding:9px 12px;cursor:pointer;color:var(--ink)}
+#owner-results button:last-child{border-bottom:0}
+#owner-results button:hover,#owner-results button:focus-visible{background:var(--surf2)}
+#owner-results .nm{font-size:13.5px;font-weight:600}
+#owner-results .mt{font-size:12px;color:var(--ink2);margin-top:1px}
+#owner-results .di{float:right;font-family:var(--mono);font-size:12px;color:var(--acc)}
+.pin{margin:14px 0 0;padding:10px 14px;background:var(--accbg);border:1px solid var(--acc);border-radius:4px;
+  font-size:13px;color:var(--ink);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.pin button{height:30px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;white-space:nowrap}
+.pin[hidden]{display:none}
+.dl{font-size:13px;color:var(--acc);white-space:nowrap}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px;max-width:110ch}
+footer code{font-family:var(--mono);font-size:11px}
+@media (max-width:1000px){.shell{padding:18px 16px 48px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.bar nav{display:none}}
+@media (max-width:640px){label.f select{min-width:0}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.mapwrap{height:520px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.lkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2);margin-top:6px}.lkey span{display:inline-flex;align-items:center;gap:5px}.lkey i{display:inline-block;width:12px;height:10px;border:1px solid rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/app/#/" aria-label="Renovo home"><img src="/app/renovo-mark.png" alt=""><span>RE<span class="n">N</span>OVO</span></a>
+  <nav aria-label="Main">
+    <a href="/app/#/search">Search</a>
+    <a href="/app/#/parcels">Parcels</a>
+    <a href="/app/#/indexbooks">Index Books</a>
+    <a href="/app/#/account">Downloads</a>
+    <a href="/" aria-current="page">Analyst map</a>
+  </nav>
+  <div class="grow"></div>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<div class="shell">
+<div class="phead">
+  <div>
+    <div class="eyebrow" id="kick">Analyst map · Permian Basin</div>
+    <h1 id="h1">Renovo</h1>
+    <p class="sub">Survey tracts shaded by value, production, held-by-production status or opportunity score, with oil and gas wells, drilling permits and water wells. Owner search runs across every loaded county.</p>
+  </div>
+  <div class="counties" id="cty">
+    <label class="f">Region <select id="sel-region" aria-label="RRC oil and gas district"></select></label>
+    <label class="f">County <select id="sel-county" aria-label="County"></select></label>
+    <span class="cty-note" id="cty-note"></span>
+  </div>
+</div>
+
+<div class="pin" id="pin" hidden></div>
+<div class="strip" id="strip"></div>
+
+<div class="ctl">
+  <div class="grp"><span class="lbl">Shade by</span><span class="grp" id="metrics"></span></div>
+</div>
+<div class="ctl" style="margin-top:0">
+  <div class="grp"><span class="lbl">Layers</span>
+    <button id="tg-well" aria-pressed="true"><span class="sw" style="background:var(--oil)"></span>Wells</button>
+    <button id="tg-gas" aria-pressed="false"><span class="sw" style="background:var(--gas)"></span>Gas wells only</button>
+    <button id="tg-lat" aria-pressed="true">Laterals</button>
+    <button id="tg-plug" aria-pressed="false"><span class="sw" style="background:var(--plug)"></span>Plugged</button>
+    <button id="tg-permit" aria-pressed="false"><span class="sw" style="background:#fff;box-shadow:inset 0 0 0 2px var(--ink)"></span>Permits</button>
+    <button id="tg-pad" aria-pressed="false"><span class="sw" style="border:1.5px dashed var(--acc);background:transparent"></span>Pads</button>
+    <button id="tg-water" aria-pressed="false"><span class="sw" style="background:var(--water)"></span>Water wells</button>
+    <button id="tg-parc" aria-pressed="false">Parcels</button>
+  </div>
+  <div class="grp owner-wrap">
+    <input type="search" id="owner-q" placeholder="Search mineral owners in every county…" aria-label="Search mineral owners across counties" autocomplete="off">
+    <div id="owner-results" hidden role="listbox"></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div id="load">loading</div>
+    <div class="hint">scroll to zoom · hover for detail · click to open</div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside class="panel" id="panel"><h2>Pick a tract</h2><div class="empty">Click a tract, well, permit or water well on the map, or a row in the table below.</div></aside>
+</div>
+
+<div class="listing">
+  <h3 id="lst-title">Tracts</h3>
+  <div class="desc" id="lst-desc">Click a row to open it on the map.</div>
+  <div class="tscroll"><table id="lst"><thead id="lst-head"></thead><tbody></tbody></table></div>
+</div>
+
+<footer id="foot">
+Served from PostgreSQL + PostGIS as vector tiles (<code>ST_AsMVT</code>), so the browser fetches only the current viewport. Wells and survey tracts: Railroad Commission county GIS layers and <code>rrc_api_master.csv</code>; production: RRC Production Data Query; drilling permits: RRC W-1 permit master (2018 on); water wells: TWDB Submitted Driller Reports and Groundwater Database; surface parcels: TxGIO StratMap; mineral ownership and value: county CAD certified mineral rolls (Tax Code §25.025 records excluded). Held-by-production and opportunity are a screen built from production, lease records and permits, not a title opinion.
+</footer>
+</div>
+<div id="tip"></div>
+
+<script>
+/* Renovo -- MapLibre front end over the PostGIS API.
+   Every layer is a vector tile from /tiles/<layer>/{z}/{x}/{y}.pbf, so nothing
+   here holds a county's data in memory; the panels are fetched per click. */
+(function () {
+"use strict";
+
+var API = (window.PERMIAN_API || "");
+/* MapLibre loads tiles from a Web Worker, which has no document to resolve a
+   relative URL against, so tile templates must be absolute. Built by hand
+   rather than with new URL(), which percent-encodes the {z}/{x}/{y} braces. */
+var TILE_BASE = API || (location.protocol + "//" + location.host);
+var $ = function (s) { return document.querySelector(s); };
+var fmt = function (n) { return (n == null || n !== n) ? "—" : Math.round(n).toLocaleString("en-US"); };
+var f2 = function (n) { return (n == null) ? "—" : Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }); };
+var f6 = function (n) { return (n == null) ? "—" : Number(n).toLocaleString("en-US", { minimumFractionDigits: 6, maximumFractionDigits: 6 }); };
+var usd = function (n) {
+  if (n == null || !n) return "—";
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(1) + "M";
+  if (n >= 1e3) return "$" + Math.round(n / 1e3) + "K";
+  return "$" + Math.round(n).toLocaleString("en-US");
+};
+var usdx = function (n) { return (n == null || !n) ? "—" : "$" + Math.round(n).toLocaleString("en-US"); };
+var esc = function (s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+};
+var cssv = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+var RAMP = ["--r1", "--r2", "--r3", "--r4", "--r5", "--r6", "--r7"];
+
+function get(path) {
+  return fetch(API + path, { headers: { "Accept": "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error(path + " -> " + r.status); return r.json(); });
+}
+function busy(on, msg) {
+  var l = $("#load"); if (!l) return;
+  l.hidden = !on; if (msg) l.textContent = msg;
+}
+
+/* ---------- state ---------- */
+var COUNTIES = [], county = "", region = "", meta = null, map = null;
+/* RRC districts are labels, not numbers: 7B sorts before 7C, 8A after 08,
+   and none of them are integers. Explicit order beats a sort comparator. */
+var REGION_ORDER = ["01","02","03","04","05","06","7B","7C","08","8A","09","10"];
+var metric = "val_ri", breaks = [], countyBreaks = [], listRows = [];
+/* Metrics the county rollup can answer. acres and absentee_pct have no
+   county equivalent, so at statewide zoom those two simply do not shade
+   rather than shading by a stand-in that would read as real. */
+var COUNTY_METRICS = ["val_ri", "val_total", "val_wi", "ri_per_owner",
+                      "owners", "interests", "wells", "vol12"];
+var selTract = null, ownerPin = null, pendingFit = null;
+var show = { well: true, gas: false, lat: true, plug: false, parc: false, permit: false, water: false, pad: false };
+
+var METRICS = [
+  { k: "val_ri", n: "Royalty value", money: 1, roll: 1 },
+  { k: "opp", n: "Opportunity", kind: "opp" },
+  { k: "val_mid", n: "Royalty value per net acre", kind: "nma", money: 1 },
+  { k: "wellcond", n: "Well condition (plugged / idle)", kind: "wc" },
+  { k: "hbp_band", n: "HBP status", kind: "hbp" },
+  { k: "val_total", n: "Total mineral value", money: 1, roll: 1 },
+  { k: "val_wi", n: "Working-interest value", money: 1, roll: 1 },
+  { k: "ri_per_owner", n: "Value per owner", money: 1, roll: 1 },
+  { k: "owners", n: "Mineral owners", roll: 1 },
+  { k: "absentee_pct", n: "Absentee %", roll: 1, pct: 1 },
+  { k: "interests", n: "Interest records", roll: 1 },
+  { k: "wells", n: "Well count" },
+  { k: "vol12", n: "Production, 12-mo BOE" },
+  { k: "acres", n: "Acres" }
+];
+function activeMetrics() {
+  var roll = scopeCounties().some(function (c) { return c.has_mineral_roll; });
+  return METRICS.filter(function (m) { return roll || !m.roll; });
+}
+function isMoney(k) { return METRICS.some(function (m) { return m.k === k && m.money; }); }
+function metricKind() { var m = METRICS.filter(function (x) { return x.k === metric; })[0]; return m && m.kind || "value"; }
+
+/* Held-by-production, ordinal: 1 held by producing horizontals (neutral) up to
+   5 not held by any producing well (darkest). Validated against #f2f2f2;
+   recently leased tracts add a dashed outline so the band is never colour alone. */
+var HBP = [
+  [1, "--h1", "Held by producing horizontals", "Production holds the lease; little open"],
+  [2, "--h2", "Held by vertical wells only", "Deeper or lateral rights may be open"],
+  [3, "--h3", "Held by 1–2 marginal wells", "One well stopping could free it"],
+  [4, "--h4", "Shut-in or at risk", "No production in the last months"],
+  [5, "--h5", "Not held", "No producing well on the tract"]
+];
+var OPP_BREAKS = [1, 10, 20, 30, 40, 50, 60];      /* v2 scores run 0-71; median 18, top 1% 54 */
+var NMA_BREAKS = [1, 1000, 3000, 6000, 12000, 20000, 30000];   /* royalty PV per net mineral acre, mid case */
+var WC_BREAKS = [1, 3, 5, 7, 9, 11, 13];                      /* well-condition points, 0-15 */
+var OPP_RAMP = ["--o1", "--o2", "--o3", "--o4", "--o5", "--o6", "--o7"];
+function hbpLabel(b) { var r = HBP.filter(function (x) { return x[0] === +b; })[0]; return r ? r[2] : "—"; }
+var LEASE_READ = {
+  LEASED_IN_TERM: "Leased, in primary term", HELD_PUGH_LIMITED: "Held; Pugh clause limits it",
+  HELD_DEPTH_LIMITED: "Held; depth clause limits it", HELD: "Held by production",
+  SHUT_IN_ROYALTY: "Held by shut-in royalty", CESSATION_WINDOW: "Inside a cessation window",
+  LIKELY_OPEN_TOP_LEASED: "Likely open; top-leased", LIKELY_OPEN: "Likely open — leases past term",
+  TOP_LEASED: "Top-leased", TERMS_UNKNOWN: "Lease terms not read",
+  HELD_BY_LEASE_ELSEWHERE: "Held by a well elsewhere on its lease", PERMITTED_NO_LEASE_FOUND: "Permitted — lease not found in the index"
+};
+var HBP_STATUS = { HBP: "Held by production", HBP_UNIT: "Held through a pooled unit", SHUT_IN: "Shut-in",
+  AT_RISK: "At risk — production stopped", LAPSED: "Lapsed — no recent production", NO_PRODUCTION: "Never produced" };
+var VERDICT = { PRIMARY_TERM: ["In primary term", "ex"], OPTION_WINDOW: ["In option window", "ex"], TOP_LEASE: ["Top lease", "lk"],
+  HELD: ["Held", "ab"], HELD_PUGH: ["Held · Pugh", "ab"], HELD_DEPTH: ["Held · depth clause", "ab"],
+  SHUT_IN_ROYALTY: ["Shut-in royalty", "lk"], CESSATION_WINDOW: ["Cessation window", "lk"],
+  LIKELY_TERMINATED: ["Likely terminated", "sn"], TERMS_UNKNOWN: ["Terms unknown", "sn"],
+  HELD_ELSEWHERE: ["Held elsewhere on lease", "ab"], PUGH_RELEASED: ["Released by Pugh", "ex"] };
+var USE = { domestic: "Domestic", stock: "Livestock", irrigation: "Irrigation", public_supply: "Public supply",
+  industrial: "Industrial", oil_gas: "Oil & gas (rig supply)", monitor: "Monitoring", injection: "Injection",
+  environmental: "Environmental", other: "Other", unknown: "Unknown" };
+function useName(u) { return USE[u] || (u ? String(u).replace(/_/g, " ") : "Unknown"); }
+
+/* ---------- map ---------- */
+var TILE = function (layer) {
+  var q = [];
+  if (county) q.push("county=" + county);
+  if (layer === "well" && show.plug) q.push("plugged=true");
+  if (layer === "opp") q = [];                   /* the heat map shows the whole screen built so far */
+  return TILE_BASE + "/tiles/" + layer + "/{z}/{x}/{y}.pbf" +
+         (q.length ? "?" + q.join("&") : "");
+};
+
+function sources() {
+  return {
+    county: { type: "vector", tiles: [TILE("county")], minzoom: 0, maxzoom: 14 },
+    state: { type: "vector", tiles: [TILE("state")], minzoom: 0, maxzoom: 14 },
+    tract: { type: "vector", tiles: [TILE("tract")], minzoom: 9, maxzoom: 14 },
+    parcel: { type: "vector", tiles: [TILE("parcel")], minzoom: 12, maxzoom: 16 },
+    lateral: { type: "vector", tiles: [TILE("lateral")], minzoom: 10, maxzoom: 16 },
+    well: { type: "vector", tiles: [TILE("well")], minzoom: 9, maxzoom: 16 },
+    water: { type: "vector", tiles: [TILE("water")], minzoom: 11, maxzoom: 16 },
+    permit: { type: "vector", tiles: [TILE("permit")], minzoom: 9, maxzoom: 16 },
+    permitpath: { type: "vector", tiles: [TILE("permitpath")], minzoom: 11, maxzoom: 16 },
+    opp: { type: "vector", tiles: [TILE("opp")], minzoom: 0, maxzoom: 12 },
+    pad: { type: "vector", tiles: [TILE("pad")], minzoom: 7, maxzoom: 16 },
+    padbox: { type: "vector", tiles: [TILE("padbox")], minzoom: 10, maxzoom: 16 }
+  };
+}
+
+function fillExpression() {
+  /* step expression over the current metric, using breaks from the listing */
+  var kind = metricKind();
+  if (kind === "hbp") {
+    var m = ["match", ["coalesce", ["get", "hbp_band"], 0]];
+    HBP.forEach(function (h) { m.push(h[0], cssv(h[1])); });
+    m.push("rgba(0,0,0,0)");
+    return m;
+  }
+  if (kind === "opp") {
+    var o = ["step", ["coalesce", ["get", "opp"], 0], "rgba(0,0,0,0)"];
+    OPP_BREAKS.forEach(function (b, i) { o.push(b, cssv(OPP_RAMP[i])); });
+    return o;
+  }
+  if (kind === "nma" || kind === "wc") {
+    var z = ["step", ["coalesce", ["get", kind === "nma" ? "val_mid" : "wc"], 0], "rgba(0,0,0,0)"];
+    (kind === "nma" ? NMA_BREAKS : WC_BREAKS).forEach(function (b, i) { z.push(b, cssv(kind === "nma" ? RAMP[i] : OPP_RAMP[i])); });
+    return z;
+  }
+  if (!breaks.length) return cssv("--r3");
+  var e = ["step", ["coalesce", ["get", metric], 0], "rgba(0,0,0,0)"];
+  for (var i = 0; i < breaks.length; i++) {
+    e.push(breaks[i], cssv(RAMP[Math.min(i, RAMP.length - 1)]));
+  }
+  return e;
+}
+
+function countyValue(c, k) {
+  /* the /api/counties row, not the tile: names differ on two fields */
+  if (k === "ri_per_owner")
+    return c.mineral_owners ? Math.round(c.val_ri / c.mineral_owners) : 0;
+  if (k === "owners")    return +c.mineral_owners || 0;
+  if (k === "val_wi")    return +c.val_wi || 0;
+  if (k === "val_total") return +c.val_total || 0;
+  if (k === "interests") return +c.mineral_interests || 0;
+  /* barrels of oil equivalent: gas at the conventional 6 mcf to the barrel */
+  if (k === "vol12") return Math.round((+c.prod_oil_12 || 0) + (+c.prod_cond_12 || 0) + (+c.prod_gas_12 || 0) / 6);
+  return +c[k] || 0;
+}
+
+function computeCountyBreaks() {
+  /* County royalty totals are three orders of magnitude above tract totals, so
+     the tract breaks would paint every county the darkest step. Same quantile
+     method, its own scale. */
+  countyBreaks = [];
+  if (COUNTY_METRICS.indexOf(metric) < 0) return;
+  var vals = COUNTIES.map(function (c) { return countyValue(c, metric); })
+    .filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
+  if (!vals.length) return;
+  RAMP.forEach(function (_, i) {
+    var v = vals[Math.floor(vals.length * (i + 1) / RAMP.length) - 1] || 0;
+    if (!countyBreaks.length || v > countyBreaks[countyBreaks.length - 1])
+      countyBreaks.push(v);
+  });
+}
+
+function countyFillExpression() {
+  if (COUNTY_METRICS.indexOf(metric) < 0 || !countyBreaks.length)
+    return "rgba(0,0,0,0)";
+  var e = ["step", ["coalesce", ["get", metric], 0], "rgba(0,0,0,0)"];
+  for (var i = 0; i < countyBreaks.length; i++)
+    e.push(countyBreaks[i], cssv(RAMP[Math.min(i, RAMP.length - 1)]));
+  return e;
+}
+
+function style() {
+  return {
+    version: 8,
+    sources: sources(),
+    layers: [
+      { id: "bg", type: "background", paint: { "background-color": cssv("--mapbg") } },
+      { id: "county-fill", type: "fill", source: "county", "source-layer": "county",
+        filter: ["!", ["to-boolean", ["get", "is_loaded"]]],
+        paint: { "fill-color": cssv("--ctxfill"), "fill-opacity": 1 } },
+      /* Statewide choropleth. Tracts start at z9; this fades out as they
+         arrive so the handoff is a dissolve rather than a blink. */
+      { id: "county-metric", type: "fill", source: "county", "source-layer": "county",
+        filter: ["to-boolean", ["get", "is_loaded"]],
+        paint: { "fill-color": countyFillExpression(),
+                 "fill-opacity": ["interpolate", ["linear"], ["zoom"],
+                                  7.5, 0.92, 9, 0] } },
+      /* Opportunity heat map: the county-zoom view of where the screen scores
+         high. Weighted by score, it hands off to the tract shading by z10.5. */
+      { id: "opp-heat", type: "heatmap", source: "opp", "source-layer": "opp",
+        layout: { visibility: "none" },
+        paint: {
+          "heatmap-weight": ["interpolate", ["linear"], ["coalesce", ["get", "score"], 0], 0, 0, 15, 0.12, 35, 0.6, 55, 1],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 10, 1.6],
+          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 5, 6, 8, 16, 10, 34],
+          "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"],
+            0, "rgba(251,213,217,0)", 0.15, cssv("--o1"), 0.35, cssv("--o3"), 0.55, cssv("--o4"),
+            0.75, cssv("--o5"), 0.9, cssv("--o6"), 1, cssv("--o7")],
+          "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 10.5, 0]
+        } },
+      { id: "tract-fill", type: "fill", source: "tract", "source-layer": "tract",
+        paint: { "fill-color": fillExpression(), "fill-opacity": 0.9 } },
+      { id: "tract-none", type: "line", source: "tract", "source-layer": "tract",
+        filter: ["!", [">", ["coalesce", ["get", metric], 0], 0]],
+        paint: { "line-color": cssv("--edge"), "line-width": 0.6, "line-dasharray": [2, 2] } },
+      { id: "tract-line", type: "line", source: "tract", "source-layer": "tract",
+        paint: { "line-color": "#ffffff", "line-width": 0.6 } },
+      /* recently leased (a lease or top lease still in its primary term):
+         dashed ink outline, shown with the HBP and opportunity shadings */
+      { id: "tract-leased", type: "line", source: "tract", "source-layer": "tract",
+        filter: ["==", ["get", "leased_recently"], true], layout: { visibility: "none" },
+        paint: { "line-color": cssv("--ink"), "line-width": 1.3, "line-dasharray": [2, 1.5] } },
+      { id: "tract-sel", type: "line", source: "tract", "source-layer": "tract",
+        filter: ["==", ["get", "id"], -1],
+        paint: { "line-color": cssv("--acc"), "line-width": 2.6 } },
+      { id: "tract-owner", type: "line", source: "tract", "source-layer": "tract",
+        filter: ["in", ["get", "id"], ["literal", []]],
+        paint: { "line-color": cssv("--gas"), "line-width": 2.2 } },
+      /* The chosen district, drawn as one heavy outline. Every county in it
+         gets the same line, so shared interior edges double up -- that reads
+         as a single boundary at any zoom the district is visible at. */
+      { id: "region-line", type: "line", source: "county", "source-layer": "county",
+        filter: ["==", ["get", "district"], "\u0000"],
+        paint: { "line-color": cssv("--ink"),
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.6, 8, 2.6, 12, 3.4],
+                 "line-opacity": 0.9 } },
+      { id: "county-line", type: "line", source: "county", "source-layer": "county",
+        paint: { "line-color": cssv("--ctx"),
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 8, 0.8, 12, 1.2] } },
+      { id: "state-line", type: "line", source: "state", "source-layer": "state",
+        paint: { "line-color": cssv("--edge"),
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.8, 8, 1.6, 12, 2.2] } },
+      { id: "parcel-line", type: "line", source: "parcel", "source-layer": "parcel",
+        layout: { visibility: "none" },
+        paint: { "line-color": cssv("--parc"), "line-width": 0.5, "line-opacity": 0.6 } },
+      { id: "lateral-line", type: "line", source: "lateral", "source-layer": "lateral",
+        paint: { "line-color": cssv("--lat"), "line-width": 0.9, "line-opacity": 0.4 } },
+      { id: "permit-path", type: "line", source: "permitpath", "source-layer": "permitpath",
+        layout: { visibility: "none" },
+        paint: { "line-color": cssv("--ink"), "line-width": 1.2, "line-opacity": 0.75, "line-dasharray": [3, 2] } },
+      { id: "water-dot", type: "circle", source: "water", "source-layer": "water",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2, 14, 3.4, 16, 5],
+          "circle-color": cssv("--water"),
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 0.8,
+          "circle-opacity": 0.95
+        } },
+      { id: "well-dot", type: "circle", source: "well", "source-layer": "well",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 1.3, 12, 2.4, 16, 4.8],
+          "circle-color": ["case",
+            ["get", "plugged"], cssv("--plug"),
+            ["get", "gas"], cssv("--gas"),
+            cssv("--oil")],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 0, 13, 0.8],
+          "circle-opacity": ["case", ["get", "producing"], 1, 0.7]
+        } },
+      /* permits: hollow rings, ink for live (permitted, not yet drilled),
+         grey for those already drilled or expired in the last three years */
+      { id: "permit-ring", type: "circle", source: "permit", "source-layer": "permit",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 13, 5.5, 16, 8],
+          "circle-color": "rgba(255,255,255,0.01)",
+          "circle-stroke-color": ["match", ["get", "state"], "permitted", cssv("--ink"), "pending", cssv("--acc"), cssv("--plug")],
+          "circle-stroke-width": ["match", ["get", "state"], "permitted", 2, "pending", 2.2, 1.2]
+        } },
+      /* drilling pads (schema/036): one dot per cluster of horizontal permit surface
+         points, sized by permit count, red while any well is permitted but not drilled */
+      /* zoomed in, each pad is a dashed box (red while any well is not yet drilled) */
+      { id: "pad-fill", type: "fill", source: "padbox", "source-layer": "padbox", minzoom: 11,
+        layout: { visibility: "none" },
+        paint: { "fill-color": ["case", [">", ["get", "open_permits"], 0], cssv("--acc"), cssv("--plug")], "fill-opacity": 0.1 } },
+      { id: "pad-line", type: "line", source: "padbox", "source-layer": "padbox", minzoom: 11,
+        layout: { visibility: "none", "line-join": "miter" },
+        paint: { "line-color": ["case", [">", ["get", "open_permits"], 0], cssv("--acc"), cssv("--plug")],
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 15, 2.2], "line-dasharray": [3, 2] } },
+      { id: "pad-dot", type: "circle", source: "pad", "source-layer": "pad", maxzoom: 11,
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"],
+            7, ["interpolate", ["linear"], ["get", "permits"], 1, 1.5, 6, 3, 20, 5],
+            12, ["interpolate", ["linear"], ["get", "permits"], 1, 4, 6, 7, 20, 11],
+            16, ["interpolate", ["linear"], ["get", "permits"], 1, 8, 6, 13, 20, 20]],
+          "circle-color": ["case", [">", ["get", "open_permits"], 0], cssv("--acc"), cssv("--plug")],
+          "circle-opacity": ["case", [">", ["get", "open_permits"], 0], 0.85, 0.5],
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 1
+        } }
+    ]
+  };
+}
+
+function initMap(bbox) {
+  if (typeof maplibregl === "undefined") {
+    busy(true, "MapLibre did not load from the CDN — check the network tab");
+    return;
+  }
+  try {
+  map = new maplibregl.Map({
+    container: "map", style: style(), attributionControl: false,
+    bounds: bbox, fitBoundsOptions: { padding: 24 }, maxZoom: 18, dragRotate: false
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+  window.__map = map;          /* so the map is inspectable from the console */
+  map.on("load", function () {
+    busy(false);
+    wireInteractions();
+    map.resize();              /* the container is only its real size once laid out */
+    if (pendingFit) {
+      /* first paint: no animation, there is nothing to travel from */
+      map.fitBounds(pendingFit, { padding: FIT.padding, maxZoom: FIT.maxZoom, duration: 0 });
+      pendingFit = null;
+    }
+    /* the style was built before a region could have been restored from
+       localStorage or the query string, so apply it once here */
+    map.setFilter("region-line", ["==", ["get", "district"], region || "\u0000"]);
+    map.setPaintProperty("county-metric", "fill-color", countyFillExpression());
+    refreshSources();
+  });
+  setTimeout(function () {
+    /* A hidden or background tab gets no animation frames, and MapLibre
+       finishes its style setup inside the render loop -- so "not loaded" there
+       is expected, not a fault. Only complain if the tab is actually visible. */
+    if (map && !map.loaded() && !document.hidden) {
+      busy(true, "map style did not finish loading — see the browser console");
+    }
+  }, 12000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && map) { map.resize(); busy(false); }
+  });
+  map.on("error", function (e) {
+    console.error("maplibre:", e && e.error);
+    if (e && e.error && /Failed to fetch|NetworkError/.test(String(e.error.message))) {
+      busy(true, "cannot reach the API — is uvicorn running?");
+    }
+  });
+  } catch (err) {
+    console.error("map init failed:", err);
+    busy(true, "map failed to start: " + (err && err.message ? err.message : err));
+  }
+}
+
+function refreshSources() {
+  if (!map || !map.isStyleLoaded()) return;
+  ["county", "state", "tract", "parcel", "lateral", "well", "water", "permit", "permitpath", "pad", "padbox"].forEach(function (s) {
+    var src = map.getSource(s);
+    if (src && src.setTiles) src.setTiles([TILE(s)]);
+  });
+  computeCountyBreaks();
+  map.setPaintProperty("county-metric", "fill-color", countyFillExpression());
+  /* a filter no feature matches is how a layer is hidden without touching
+     visibility, which would need a second style diff */
+  map.setFilter("region-line", ["==", ["get", "district"], region || "\u0000"]);
+  map.setPaintProperty("tract-fill", "fill-color", fillExpression());
+  map.setFilter("tract-none", ["!", [">", ["coalesce", ["get", metric], 0], 0]]);
+  map.setLayoutProperty("parcel-line", "visibility", show.parc ? "visible" : "none");
+  map.setLayoutProperty("lateral-line", "visibility", show.lat ? "visible" : "none");
+  map.setLayoutProperty("well-dot", "visibility", show.well || show.gas ? "visible" : "none");
+  map.setFilter("well-dot", show.gas ? ["==", ["get", "gas"], true] : null);
+  map.setLayoutProperty("water-dot", "visibility", show.water ? "visible" : "none");
+  map.setLayoutProperty("permit-ring", "visibility", show.permit ? "visible" : "none");
+  map.setLayoutProperty("permit-path", "visibility", show.permit ? "visible" : "none");
+  map.setLayoutProperty("pad-dot", "visibility", show.pad ? "visible" : "none");
+  map.setLayoutProperty("pad-fill", "visibility", show.pad ? "visible" : "none");
+  map.setLayoutProperty("pad-line", "visibility", show.pad ? "visible" : "none");
+  var k = metricKind();
+  map.setLayoutProperty("opp-heat", "visibility", k === "opp" || k === "nma" || k === "wc" ? "visible" : "none");
+  map.setPaintProperty("opp-heat", "heatmap-weight", k === "nma"
+    ? ["interpolate", ["linear"], ["coalesce", ["get", "val_mid"], 0], 0, 0, 3000, 0.12, 10000, 0.5, 25000, 1]
+    : k === "wc" ? ["interpolate", ["linear"], ["coalesce", ["get", "wc"], 0], 0, 0, 4, 0.15, 8, 0.6, 13, 1]
+    : ["interpolate", ["linear"], ["coalesce", ["get", "score"], 0], 0, 0, 15, 0.12, 35, 0.6, 55, 1]);
+  map.setLayoutProperty("tract-leased", "visibility", k === "opp" || k === "hbp" ? "visible" : "none");
+  buildLegend();
+}
+
+/* ---------- legend ---------- */
+function buildLegend() {
+  var k = metricKind(), h = "";
+  var m = METRICS.filter(function (x) { return x.k === metric; })[0];
+  h += '<div class="lt">' + esc(m ? m.n : metric) + '</div>';
+  if (k === "hbp") {
+    HBP.forEach(function (r) {
+      h += '<div class="rw"><span class="sq" style="background:var(' + r[1] + ')"></span>' + esc(r[2]) + '</div>';
+    });
+    h += '<div class="rw"><span class="sq" style="background:#fff;border:1.5px dashed var(--ink)"></span>Leased recently (in primary term)</div>';
+    h += '<div class="note">Built for Martin County so far. Zoom to 9+ to see tracts.</div>';
+  } else if (k === "opp") {
+    h += '<div class="rw"><span class="mono">0</span><span class="ramp">' + OPP_RAMP.map(function (v) {
+      return '<i style="background:var(' + v + ')"></i>'; }).join("") + '</span><span class="mono">70+</span></div>';
+    h += '<div class="rw"><span class="sq" style="background:#fff;border:1.5px dashed var(--ink)"></span>Leased recently</div>';
+    h += '<div class="note">Availability + royalty value + ease of reaching owners + well condition, with a confidence adjustment. Heat map below zoom 10; Martin County so far.</div>';
+  } else if (k === "nma") {
+    h += '<div class="rw"><span class="mono">$0</span><span class="ramp">' + RAMP.map(function (v) {
+      return '<i style="background:var(' + v + ')"></i>'; }).join("") + '</span><span class="mono">$30k+</span></div>';
+    h += '<div class="note">Present value of a 1/8 royalty per net mineral acre, mid case: permitted wells not yet producing plus existing producers, at $65 oil / $2.50 gas, 10% discount. Heat map below zoom 10; Martin County so far.</div>';
+  } else if (k === "wc") {
+    h += '<div class="rw"><span class="mono">0</span><span class="ramp">' + OPP_RAMP.map(function (v) {
+      return '<i style="background:var(' + v + ')"></i>'; }).join("") + '</span><span class="mono">15</span></div>';
+    h += '<div class="note">Points for dormancy against the cessation clause, share of wells plugged or shut in, how recently the last producer stopped, and revenue near operating cost. Only tracts not held by horizontals.</div>';
+  } else {
+    h += '<div class="rw"><span class="mono" id="lo">' + esc(legendLo) + '</span><span class="ramp">' + RAMP.map(function (v) {
+      return '<i style="background:var(' + v + ')"></i>'; }).join("") + '</span><span class="mono" id="hi">' + esc(legendHi) + '</span></div>';
+    h += '<div class="rw"><span class="sq" style="background:#fff;border:1px dashed var(--edge)"></span>No data for this measure</div>';
+  }
+  var pts = [];
+  if (show.well || show.gas) {
+    if (!show.gas) pts.push('<div class="rw"><span class="dot" style="background:var(--oil)"></span>Oil well</div>');
+    pts.push('<div class="rw"><span class="dot" style="background:var(--gas)"></span>Gas well</div>');
+    if (show.plug) pts.push('<div class="rw"><span class="dot" style="background:var(--plug)"></span>Plugged well</div>');
+  }
+  if (show.lat) pts.push('<div class="rw"><span style="width:14px;height:2px;background:var(--lat);display:inline-block;opacity:.6"></span>Horizontal lateral</div>');
+  if (show.permit) {
+    pts.push('<div class="rw"><span class="ring"></span>Permit, not yet drilled</div>');
+    pts.push('<div class="rw"><span class="ring" style="border-color:var(--plug);border-width:1.5px"></span>Permit, last 3 yrs (drilled or expired)</div>');
+  }
+  if (show.water) pts.push('<div class="rw"><span class="dot" style="background:var(--water)"></span>Water well <span class="muted" style="color:var(--muted)">(zoom 11+)</span></div>');
+  if (show.parc) pts.push('<div class="rw"><span class="sq" style="background:#fff;border:1px solid var(--parc)"></span>Surface parcel</div>');
+  if (pts.length) h += '<div class="sep"></div>' + pts.join("");
+  $("#legend").innerHTML = h;
+}
+var legendLo = "0", legendHi = "—";
+
+/* ---------- interactions ---------- */
+var tip = $("#tip");
+function moveTip(e) {
+  var w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = e.originalEvent.clientX + 15, y = e.originalEvent.clientY + 15;
+  if (x + w > innerWidth - 8) x = e.originalEvent.clientX - w - 15;
+  if (y + h > innerHeight - 8) y = Math.max(8, e.originalEvent.clientY - h - 15);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+
+function tipRow(k, v) { return v == null || v === "" ? "" : '<div class="r"><span>' + k + '</span><b>' + v + '</b></div>'; }
+function hitLayers() {
+  var L = ["well-dot"];
+  if (show.permit) L.unshift("permit-ring");
+  if (show.water) L.unshift("water-dot");
+  if (show.pad) L.push("pad-dot", "pad-fill");
+  return L.filter(function (l) { return map.getLayer(l); });
+}
+function topPoint(e) {
+  /* a 6-px box, so small dots are easy to hit; wells win over permits and
+     water wells when they overlap, because a well is the thing you came for */
+  var b = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
+  var fs = map.queryRenderedFeatures(b, { layers: hitLayers() });
+  var pick = function (id) { return fs.filter(function (f) { return f.layer.id === id; })[0]; };
+  return pick("well-dot") || pick("permit-ring") || pick("water-dot") || pick("pad-dot") || pick("pad-fill") || null;
+}
+
+function wireInteractions() {
+  map.on("mousemove", function (e) {
+    var f = topPoint(e);
+    if (f) {
+      map.getCanvas().style.cursor = "pointer";
+      var p = f.properties, h;
+      if (f.layer.id === "well-dot") {
+        h = '<div class="t">' + esc(p.api8) +
+          (p.gas ? ' <span class="tag gas">GAS</span>' : ' <span class="tag ab">OIL</span>') +
+          (p.horizontal ? ' <span class="tag">HORIZ</span>' : '') + '</div>' +
+          tipRow("Operator", esc(p.operator || "—").slice(0, 30)) +
+          tipRow("Lease", esc(p.lease_name || "—").slice(0, 30)) +
+          tipRow("Status", p.plugged ? "plugged" : (p.producing ? "producing" : "not reporting"));
+      } else if (f.layer.id === "permit-ring") {
+        h = '<div class="t">Permit ' + esc(p.permit_no) +
+          (p.state === "pending" ? ' <span class="tag ex">PENDING APPROVAL</span>' : p.state === "permitted" ? ' <span class="tag ex">NOT YET DRILLED</span>' : ' <span class="tag sn">' + esc(String(p.state || "").toUpperCase()) + '</span>') +
+          (p.horizontal ? ' <span class="tag">HORIZ</span>' : '') + '</div>' +
+          tipRow("Operator", esc(p.operator || "—").slice(0, 30)) +
+          tipRow("Lease · well", esc((p.lease || "—").slice(0, 22) + (p.well_no ? " #" + p.well_no : ""))) +
+          tipRow("Permitted depth", p.depth ? fmt(p.depth) + " ft" : "—") +
+          tipRow("Issued", esc(p.issued || "—"));
+      } else if (f.layer.id === "pad-dot" || f.layer.id === "pad-fill") {
+        h = '<div class="t">Drilling pad' + (p.open_permits > 0 ? ' <span class="tag ex">' + fmt(p.open_permits) + ' NOT YET DRILLED</span>' : '') + '</div>' +
+          tipRow("Operator", esc(p.operator || "—").slice(0, 30)) +
+          tipRow("Units", esc(p.leases || "—").slice(0, 30)) +
+          tipRow("Horizontal permits", fmt(p.permits) + " (" + fmt(p.drilled) + " drilled)") +
+          tipRow("Last permit", esc(p.issued || "—")) +
+          (p.approx ? '<div class="sm">placed from survey calls; approximate</div>' : '');
+      } else {
+        h = '<div class="t">Water well <span class="tag wat">' + esc(p.ref) + '</span></div>' +
+          tipRow("Use", esc(useName(p.use_class))) +
+          tipRow("Depth", p.depth ? fmt(p.depth) + " ft" : "—") +
+          (p.tds ? tipRow("TDS", fmt(p.tds) + " mg/L") : "") +
+          tipRow("Completed", p.year ? String(p.year) : "—") +
+          '<div class="sm">' + esc(p.source === "driller report" ? "TWDB driller report" : "TWDB groundwater database") + '</div>';
+      }
+      tip.innerHTML = h + '<div class="sm">click for the full record</div>';
+      tip.style.opacity = 1; moveTip(e); return;
+    }
+    if (show.parc) {
+      var q = map.queryRenderedFeatures(e.point, { layers: ["parcel-line"] })[0];
+      if (q) {
+        map.getCanvas().style.cursor = "pointer";
+        tip.innerHTML = '<div class="t">' + esc(q.properties.owner_name || "—") + '</div>' +
+          tipRow("Market value", usdx(q.properties.market_value)) +
+          tipRow("Acres", f2(q.properties.acres)) +
+          '<div class="sm">surface parcel · click for the full record</div>';
+        tip.style.opacity = 1; moveTip(e); return;
+      }
+    }
+    var t = map.queryRenderedFeatures(e.point, { layers: ["tract-fill"] })[0];
+    if (t) {
+      map.getCanvas().style.cursor = "pointer";
+      var tp = t.properties;
+      var hb = tp.hbp_band != null;
+      tip.innerHTML = '<div class="t">' + esc(tp.abstract_label || "Tract") +
+        (tp.survey_name ? ' · ' + esc(tp.survey_name) : '') + '</div>' +
+        (tp.owners ? tipRow("Mineral owners", fmt(tp.owners)) : '') +
+        tipRow("Wells", fmt(tp.wells) + (tp.gas_wells ? ' · ' + fmt(tp.gas_wells) + ' gas producing' : '')) +
+        tipRow("Acres", fmt(tp.acres)) +
+        (tp.val_ri ? tipRow("Royalty value", usd(tp.val_ri)) : '') +
+        (hb ? '<div class="hd">Held by production</div>' +
+          '<div class="r"><span><span class="sq" style="width:10px;height:9px;vertical-align:-1px;margin-right:5px;background:var(' + HBP[tp.hbp_band - 1][1] + ')"></span>' +
+          esc(hbpLabel(tp.hbp_band)) + '</span></div>' +
+          (tp.lease_read ? tipRow("Leases", esc(LEASE_READ[tp.lease_read] || tp.lease_read)) : '') +
+          tipRow("Opportunity", '<span style="color:var(--acc)">' + fmt(tp.opp) + '</span> / 100') : '') +
+        (tp.val_mid ? tipRow("Royalty value / net acre", usd(tp.val_mid)) : '') +
+        (tp.wc ? tipRow("Well condition", fmt(tp.wc) + ' / 15') : '') +
+        (tp.permits_open ? tipRow("Open permits", fmt(tp.permits_open)) : '') +
+        (tp.water_wells ? tipRow("Water wells", fmt(tp.water_wells)) : '');
+      tip.style.opacity = 1; moveTip(e); return;
+    }
+    map.getCanvas().style.cursor = ""; hideTip();
+  });
+  map.on("mouseout", hideTip);
+
+  map.on("click", function (e) {
+    var f = topPoint(e);
+    if (f) {
+      if (f.layer.id === "well-dot") openWell(f.properties.id);
+      else if (f.layer.id === "permit-ring") openPermit(f.properties.permit_no);
+      else if (f.layer.id === "pad-dot" || f.layer.id === "pad-fill") openPad(f.properties.id);
+      else openWater(f.properties.ref);
+      return;
+    }
+    if (show.parc) {
+      var q = map.queryRenderedFeatures(e.point, { layers: ["parcel-line"] })[0];
+      if (q) { openParcel(q.properties.id); return; }
+    }
+    var t = map.queryRenderedFeatures(e.point, { layers: ["tract-fill"] })[0];
+    if (t) openTract(t.properties.id);
+  });
+}
+
+/* ---------- panels ---------- */
+function openTract(id) {
+  selTract = id;
+  if (map.getLayer("tract-sel")) map.setFilter("tract-sel", ["==", ["get", "id"], id]);
+  var el = $("#panel");
+  el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/tract/" + id).then(function (t) {
+    var h = '<h2>' + esc(t.abstract_label) + '</h2><div class="desc">' +
+      esc(t.county_name) + ' County · ' + esc(t.survey_name || '—') +
+      (t.block ? ' · Block ' + esc(t.block) : '') + (t.section ? ' · Sec ' + esc(t.section) : '') + '</div>';
+    h += '<div class="btnrow" style="margin-top:0"><a class="pri" href="/app/#/tract/' + t.id + '/hbp">Open in the subscriber app</a></div>';
+    h += hbpBlock(t);
+    h += kv("Acres", fmt(t.acres));
+    h += kv("Wells (plugged)", fmt(t.wells) + ' (' + fmt(t.wells_plugged) + ')');
+    if (t.gas_wells_producing) h += kv("Gas wells producing", fmt(t.gas_wells_producing));
+    if (t.permits_open || t.permits_3y) h += kv("Drilling permits · open / 3 yrs", fmt(t.permits_open) + ' / ' + fmt(t.permits_3y));
+    if (t.water_wells) h += kv("Water wells (plugged)", fmt(t.water_wells) + ' (' + fmt(t.water_wells_plugged) + ')');
+    if (t.owners) {
+      h += kv("Mineral owners", fmt(t.owners));
+      h += kv("Interest records", fmt(t.interests));
+      h += kv("Entities / individuals", fmt(t.entities) + ' / ' + fmt(t.owners - t.entities));
+      h += kv("Out-of-state owners", f2(t.absentee_pct) + '%');
+      h += kv("Total decimal interest", f6(t.decimal_total));
+    }
+    if (t.val_ri) {
+      h += '<div class="sec">Appraised value — CAD</div>';
+      h += '<div class="empty" style="margin:-2px 0 8px">This tract’s share of every lease that touches it, apportioned by royalty decimal; horizontal units are spread over the tracts their laterals cross, by footage.</div>';
+      h += kv("Royalty interest", usdx(t.val_ri));
+      h += kv("Working interest", usdx(t.val_wi));
+      h += kv("Total (8/8)", usdx(t.val_88));
+      h += kv("Royalty value per owner", usdx(t.ri_per_owner));
+      if (t.ann_oil_bbl != null) h += kv("Annual oil · gas", fmt(t.ann_oil_bbl) + ' bbl · ' + fmt(t.ann_gas_mcf) + ' mcf');
+      if (t.opex) h += kv("Operating expenses", usdx(t.opex));
+      if (t.wi_net_revenue) h += kv("WI net revenue", usdx(t.wi_net_revenue));
+    }
+    if (t.leases && t.leases.length) {
+      h += '<div class="sec">Lease sheets (' + t.leases.length + ')</div><div class="olist">';
+      t.leases.forEach(function (L) {
+        var part = L.pct_here != null && L.pct_here < 99.5;
+        h += '<div class="orow"><div><div class="nm">' + esc(L.lease_name) + '</div>' +
+          '<div class="mt">RRC ' + esc(L.rrc_number) + ' · ' + esc(L.operator_name) + ' · ' +
+          fmt(L.well_count) + ' well' + (L.well_count === 1 ? '' : 's') +
+          (part ? ' · ' + L.pct_here + '% of the lease sits here' + (L.by_lateral ? ' (by lateral)' : '') : '') + '</div></div>' +
+          '<div class="di">' + usd(part ? L.val_here : L.ri_value) + '</div></div>';
+      });
+      h += '</div>';
+    }
+    if (t.owners_list && t.owners_list.length) {
+      h += '<div class="sec">Mineral owners by royalty value here (' + t.owners_list.length +
+        (t.owners > t.owners_list.length ? ' of ' + t.owners : '') + ')</div><div class="olist">';
+      t.owners_list.forEach(function (o) {
+        h += '<div class="orow"><div><div class="nm"><a href="#" class="ownlink" data-n="' +
+          esc(o.name_norm) + '">' + esc(o.name) + '</a> <span class="tag' + (o.is_entity ? ' e' : '') + '">' +
+          (o.is_entity ? 'ENT' : 'IND') + '</span></div>' +
+          '<div class="mt">' + esc(o.mail_line || ((o.city || '—') +
+            (o.state_abbr ? ', ' + o.state_abbr : ''))) + '</div>' +
+          (o.in_care_of ? '<div class="mt">c/o ' + esc(o.in_care_of) + '</div>' : '') +
+          '<div class="mt" style="color:var(--muted)">' + o.interests +
+          ' interest' + (o.interests === 1 ? '' : 's') + '</div></div>' +
+          '<div class="di">' + f6(o.decimal_interest) + '</div></div>';
+      });
+      h += '</div>';
+    } else if (!t.owners) {
+      h += '<div class="sec">Mineral owners</div><div class="empty">No mineral roll loaded for ' +
+        esc(t.county_name) + ' County yet. Wells, tracts and surface ownership are complete.</div>';
+    }
+    if (t.hbp || t.permits_3y || t.water_wells)
+      h += '<div id="hbpx"><div class="sec">Leases, permits and water</div><div class="empty">Loading…</div></div>';
+    h += '<div class="sec">Recorded documents — county clerk</div><div id="docs"><div class="empty">Loading…</div></div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    if ($("#hbpx")) loadHbpDetail(id, $("#hbpx"));
+    el.querySelectorAll(".ownlink").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openOwner(a.dataset.n); });
+    });
+    loadDocs("/api/tract/" + id + "/documents", $("#docs"), { kind: "tract", id: id, label: t.abstract_label });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load tract</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+function kv(k, v) { return '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>'; }
+
+/* ---------- held by production ---------- */
+function hbpBlock(t) {
+  var x = t.hbp;
+  if (!x) return '';
+  var band = x.hbp_band || 5;
+  var h = '<div class="verdict"><span class="sq" style="background:var(' + HBP[band - 1][1] + ')"></span><div><b>' +
+    esc(hbpLabel(band)) + '</b><div class="mt">' + esc(HBP_STATUS[x.status] || x.status) +
+    (x.lease_read ? ' · ' + esc(LEASE_READ[x.lease_read] || x.lease_read) : '') +
+    (x.leased_recently ? ' · <span class="tag ex">LEASED RECENTLY</span>' : '') + '</div></div></div>';
+  if (x.score != null) {
+    h += '<div class="score"><b style="color:var(--acc)">' + fmt(x.score) + '</b><span>opportunity score of 100</span></div>' +
+      (x.model === 'v2' ? '<div class="parts"><div><span>Avail.</span><b>' + fmt(x.avail_pts) + '<small>/30</small></b></div>' +
+      '<div><span>Value</span><b>' + fmt(x.value_pts) + '<small>/40</small></b></div>' +
+      '<div><span>Owners</span><b>' + fmt(x.exec_pts) + '<small>/12</small></b></div>' +
+      '<div><span>Wells</span><b>' + fmt(x.wellcond_pts) + '<small>/15</small></b></div></div>' +
+      (x.conf_adj ? '<div class="mt" style="font-size:12px;color:var(--ink2)">Confidence adjustment ' + x.conf_adj + ' (unread leases or owners)</div>' : '') +
+      (x.val_mid ? kv("Royalty value per net mineral acre", usd(x.val_low) + ' – <b>' + usd(x.val_mid) + '</b> – ' + usd(x.val_high)) : '')
+      : '<div class="parts"><div><span>Avail.</span><b>' + fmt(x.availability) + '<small>/45</small></b></div>' +
+      '<div><span>Open ac</span><b>' + fmt(x.open_pts) + '<small>/20</small></b></div>' +
+      '<div><span>Permits</span><b>' + fmt(x.activity_pts) + '<small>/20</small></b></div>' +
+      '<div><span>Rock</span><b>' + fmt(x.rock_pts) + '<small>/15</small></b></div></div>');
+    if (x.reasons) h += '<div class="mt" style="font-size:12.5px;color:var(--ink2);margin:4px 0 8px">' + esc(x.reasons) + '.</div>';
+  }
+  h += kv("Producing wells (horizontal)", fmt(x.wells_producing) + ' (' + fmt(x.horiz_producing) + ')');
+  if (x.wells_shut_in || x.wells_stopped_12) h += kv("Shut-in · stopped 3–12 mo", fmt(x.wells_shut_in) + ' · ' + fmt(x.wells_stopped_12));
+  if (x.last_prod) h += kv("Last production", esc(String(x.last_prod).slice(0, 7)));
+  if (x.covered_pct != null) h += kv("Inside producing wellbores' reach", f2(x.covered_pct) + '% · ' + fmt(x.open_acres) + ' ac open');
+  if (x.deepest_prod_td) h += kv("Deepest producing TD", fmt(x.deepest_prod_td) + ' ft');
+  if (x.operators) h += kv("Producing operators", '<span style="font-family:var(--sans);font-size:12px">' + esc(x.operators) + '</span>');
+  if (x.unit_via) h += kv("Held through unit with", esc(x.unit_via));
+  if (x.term_until) h += kv("Lease term runs to", esc(x.term_until));
+  return h;
+}
+function loadHbpDetail(id, box) {
+  get("/api/app/tract/" + id + "/hbp").then(function (d) {
+    var h = '';
+    if (d.held_elsewhere && d.held_elsewhere.length) {
+      h += '<div class="sec">Why it counts as held</div><div class="olist">';
+      d.held_elsewhere.slice(0, 8).forEach(function (x) {
+        h += '<div class="orow"><div><div class="nm">' + esc(x.lease) + (x.lessee ? ' · ' + esc(x.lessee) : '') + '</div>' +
+          '<div class="mt">' + (x.api8 ? 'Well 42-' + esc(String(x.api8).slice(0, 3)) + '-' + esc(String(x.api8).slice(3)) + ' ' + esc(x.lease_name || '') + ' (' + esc(x.operator || '') + ') on ' + esc(x.on_tract) + ', last produced ' + esc(String(x.last_prod || '').slice(0, 7))
+            : esc(x.basis) + ' (' + esc(x.lease_name) + '); producing tracts on it: ' + esc(x.on_tract)) + '</div></div></div>';
+      });
+      h += '</div>';
+    }
+    if (d.leases && d.leases.length) {
+      h += '<div class="sec">Recorded leases read (' + d.leases.length + ')</div><div class="olist">';
+      d.leases.slice(0, 12).forEach(function (L) {
+        var v = VERDICT[L.verdict] || [L.verdict, "sn"];
+        h += '<div class="orow"><div><div class="nm">' + esc(L.lessee || '—') + ' <span class="tag ' + v[1] + '">' + esc(v[0].toUpperCase()) + '</span></div>' +
+          '<div class="mt">' + esc(L.lease_date || '—') + (L.primary_term_years ? ' · ' + f2(L.primary_term_years) + '-yr term' : '') +
+          (L.extension_option_years ? ' + ' + f2(L.extension_option_years) + ' option' : '') +
+          (L.royalty ? ' · ' + esc(L.royalty) + ' royalty' : '') +
+          [L.pugh_clause ? 'Pugh' : '', L.depth_clause ? 'depth clause' : '', L.shut_in_clause ? 'shut-in clause' : ''].filter(Boolean).map(function (c) { return ' · ' + c; }).join('') + '</div>' +
+          '<div class="mt" style="color:var(--muted)">' + esc(L.series ? L.series + ' ' + (L.volume || '') + '/' + (L.page || '') : (L.cite || '')) +
+          (L.gross_acres ? ' · ' + fmt(L.gross_acres) + ' ac' : '') + '</div></div>' +
+          '<div class="di">' + esc(L.term_end || '') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    var open = (d.permits || []).filter(function (p) { return p.state === "permitted"; });
+    var recent = (d.permits || []).filter(function (p) { return p.state !== "permitted" && p.issued && p.issued >= threeYearsAgo(); });
+    if (open.length || recent.length) {
+      h += '<div class="sec">Drilling permits · ' + open.length + ' open, ' + recent.length + ' more in 3 yrs</div><div class="olist">';
+      open.concat(recent).slice(0, 14).forEach(function (p) {
+        h += '<div class="orow"><div><div class="nm"><a href="#" class="pmlink" data-p="' + esc(p.permit_no) + '">' + esc(p.lease_name || '—') +
+          (p.well_no ? ' #' + esc(p.well_no) : '') + '</a> ' +
+          (p.state === "permitted" ? '<span class="tag ex">OPEN</span>' : '<span class="tag sn">' + esc(String(p.state).toUpperCase()) + '</span>') +
+          (p.horizontal === "Y" ? ' <span class="tag">HORIZ</span>' : '') + '</div>' +
+          '<div class="mt">' + esc(p.operator_name || '—') + (p.total_depth ? ' · ' + fmt(p.total_depth) + ' ft' : '') +
+          (p.surface_here ? '' : ' · bottom hole here') + '</div></div>' +
+          '<div class="di">' + esc(p.issued || '—') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    if (d.water && d.water.length) {
+      var q = d.water_quality || {};
+      h += '<div class="sec">Water wells (' + d.water.length + (d.water.length >= 200 ? '+' : '') + ')</div>';
+      h += kv("By use", '<span style="font-family:var(--sans);font-size:12px">' + (d.water_by_use || []).map(function (u) {
+        return esc(useName(u.use_class)) + ' ' + fmt(u.n); }).join(' · ') + '</span>');
+      if (q.samples) h += kv("TDS, groundwater database", fmt(q.tds_avg) + ' mg/L avg · ' + fmt(q.tds_min) + '–' + fmt(q.tds_max));
+      if (q.depth_to_water_avg) h += kv("Depth to water (avg)", fmt(q.depth_to_water_avg) + ' ft' + (q.last_level ? ' · last read ' + esc(q.last_level) : ''));
+      h += '<div class="olist">';
+      d.water.slice(0, 8).forEach(function (w) {
+        h += '<div class="orow"><div><div class="nm"><a href="#" class="wwlink" data-r="' + esc(w.ref) + '">' + esc(w.ref) + '</a> <span class="tag wat">' + esc(useName(w.use_class).toUpperCase()) + '</span></div>' +
+          '<div class="mt">' + esc(w.owner || '—') + (w.depth_ft ? ' · ' + fmt(w.depth_ft) + ' ft' : '') + '</div></div>' +
+          '<div class="di">' + esc(w.completed || '—') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    box.innerHTML = h || '';
+    box.querySelectorAll(".pmlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openPermit(a.dataset.p, { kind: "tract", id: id, label: d.tract.abstract_label }); }); });
+    box.querySelectorAll(".wwlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openWater(a.dataset.r, { kind: "tract", id: id, label: d.tract.abstract_label }); }); });
+  }).catch(function (e) { box.innerHTML = '<div class="empty">Lease and permit detail unavailable: ' + esc(e) + '</div>'; });
+}
+function threeYearsAgo() { var d = new Date(); d.setFullYear(d.getFullYear() - 3); return d.toISOString().slice(0, 10); }
+
+function openPad(id) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/app/pad/" + id).then(function (p) {
+    var h = '<h2>Drilling pad</h2><div class="desc">' + esc(p.operators || '—') + ' · ' + esc(p.county_name || '') + ' County' +
+      (p.surface_tract ? ' · on <a href="#" class="trlink" data-i="' + p.surface_tract_id + '">' + esc(p.surface_tract) + '</a>' : '') + '</div>';
+    h += '<div class="btnrow" style="margin-top:0">' + (p.open_permits ? '<span class="tag ex">' + fmt(p.open_permits) + ' PERMITTED · NOT YET DRILLED</span> ' : '') +
+      '<span class="tag sn">' + fmt(p.drilled) + ' DRILLED</span>' + (p.approx ? ' <span class="tag">APPROX. LOCATION</span>' : '') + '</div>';
+    h += '<div class="sec">Laterals reach · well-equivalents</div><div class="olist">' + (p.tracts || []).map(function (t) {
+      return '<div class="orow"><div><div class="nm"><a href="#" class="trlink" data-i="' + t.id + '">' + esc(t.abstract_label) + '</a></div><div class="sub">Sec ' + esc(t.section || '—') + ' · Blk ' + esc(t.block || '—') + '</div></div><div class="v">' + Number(t.well_equiv).toFixed(2) + '</div></div>';
+    }).join("") + '</div>';
+    h += '<div class="sec">Permits · ' + fmt(p.permits) + '</div><div class="olist">' + (p.permits_list || []).map(function (q) {
+      return '<div class="orow"><div><div class="nm"><a href="#" class="pmlink" data-p="' + esc(q.permit_no) + '">' + esc(q.lease_name || '—') + (q.well_no ? ' #' + esc(q.well_no) : '') + '</a></div><div class="sub">' + esc(q.permit_no) + ' · issued ' + esc(q.issued || '—') + (q.spud ? ' · spud ' + esc(q.spud) : '') + '</div></div><div class="v">' + (q.state === "permitted" ? '<span class="tag ex">OPEN</span>' : '<span class="tag sn">' + esc(String(q.state).toUpperCase()) + '</span>') + '</div></div>';
+    }).join("") + '</div>';
+    h += '<div class="sec">Source</div><div class="empty" style="padding:0;font-size:12px">Clustered from RRC W-1 horizontal permit surface locations within ~230 ft. Permits without coordinates are placed from the RRC well layer, else from their survey calls.</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    el.querySelectorAll(".trlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); }); });
+    el.querySelectorAll(".pmlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openPermit(a.dataset.p); }); });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load pad</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+
+function openPermit(no, back) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/app/permit/" + encodeURIComponent(no)).then(function (p) {
+    var h = backLink(back);
+    h += '<h2>Permit ' + esc(p.permit_no) + '</h2><div class="desc">' + esc(p.lease_name || '—') + (p.well_no ? ' #' + esc(p.well_no) : '') +
+      ' · ' + esc(p.county_name || '') + ' County</div>';
+    h += '<div class="btnrow" style="margin-top:0">' + (p.state === "permitted" ? '<span class="tag ex">PERMITTED · NOT YET DRILLED</span>' : '<span class="tag sn">' + esc(String(p.state || '').toUpperCase()) + '</span>') +
+      (p.horizontal === "Y" ? ' <span class="tag">HORIZONTAL</span>' : '') + (p.directional === "Y" ? ' <span class="tag">DIRECTIONAL</span>' : '') + '</div>';
+    h += kv("Operator", esc(p.operator_name || '—') + (p.operator_no ? ' <span style="color:var(--ink2)">#' + esc(p.operator_no) + '</span>' : ''));
+    h += kv("Permitted depth", p.total_depth ? fmt(p.total_depth) + ' ft' : '—');
+    h += kv("Application type", esc(p.type_app || '—'));
+    h += kv("Issued", esc(p.issued || p.pmt_issued || '—'));
+    if (p.spud) h += kv("Spud", esc(p.spud));
+    if (p.expired) h += kv("Expires", esc(p.expired));
+    if (p.amended) h += kv("Amended", esc(p.amended));
+    if (p.cancelled) h += kv("Cancelled", esc(p.cancelled) + (p.cancel_reason ? ' · ' + esc(p.cancel_reason) : ''));
+    if (p.rule37_case) h += kv("Rule 37 case", esc(p.rule37_case));
+    h += '<div class="sec">Location</div>';
+    h += kv("Survey", esc([p.survey, p.block ? 'Blk ' + p.block : '', p.section ? 'Sec ' + p.section : '', p.abstract ? 'A-' + p.abstract : ''].filter(Boolean).join(' · ') || '—'));
+    if (p.abstract_label) h += kv("Surface tract", '<a href="#" class="trlink" data-i="' + p.tract_id + '">' + esc(p.abstract_label) + '</a>');
+    if (p.bhl_abstract && p.bhl_tract_id !== p.tract_id) h += kv("Bottom-hole tract", '<a href="#" class="trlink" data-i="' + p.bhl_tract_id + '">' + esc(p.bhl_abstract) + '</a>');
+    if (p.acres) h += kv("Lease acres", f2(p.acres));
+    if (p.lat) h += kv("Surface location", Number(p.lat).toFixed(5) + ', ' + Number(p.lon).toFixed(5));
+    if (p.api) h += kv("API (once drilled)", '42-' + esc(String(p.api).slice(0, 3)) + '-' + esc(String(p.api).slice(3)));
+    if (p.fields && p.fields.length) h += kv("Fields", esc(p.fields.map(function (f) { return f.field_no; }).join(', ')));
+    if (p.well_id) h += '<div class="btnrow"><button type="button" id="gowell">Open the well it became →</button></div>';
+    h += '<div class="sec">Source</div><div class="empty" style="padding:0;font-size:12px">RRC drilling permit master (Form W-1), monthly file ' + esc(p.month || '') + '.</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    wireBack(back);
+    var gw = $("#gowell"); if (gw) gw.addEventListener("click", function () { openWell(p.well_id); });
+    el.querySelectorAll(".trlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); }); });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load permit</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+
+/* water-well lithology log (schema/037) */
+var ROCK_COL = { soil: "#8b6b4a", caliche: "#e8dcc0", sand: "#f2d16b", gravel: "#d9a441", clay: "#b07a52", shale: "#6b7280",
+  sandstone: "#e3b25a", limestone: "#9fc3d9", "red beds": "#b4432f", "gypsum/anhydrite": "#ddd6f3", salt: "#f4f4f4", "hard rock": "#444444", other: "#cfcfcf" };
+var WQ_COL = { fresh: "#1f6fd1", brackish: "#d9a400", salt: "#c8102e", unknown: "#8a8a8a" };
+function lithSvg(w, opt) {
+  opt = opt || {};
+  var L = w.lithology || [], S = w.strata || [];
+  if (!L.length && !S.length) return '<div class="small muted">No lithology log on file for this well.</div>';
+  var maxd = Math.max.apply(null, L.map(function (x) { return +x.bot_ft; }).concat(S.map(function (x) { return +x.bot_ft; })).concat([10]));
+  var H = opt.h || Math.min(360, Math.max(160, maxd * 0.6)), W = opt.w || 300, x0 = 34, sw = 34, y0 = 8, sc = (H - 16) / maxd;
+  var Y = function (d) { return y0 + d * sc; };
+  var step = maxd > 1500 ? 500 : maxd > 600 ? 200 : maxd > 250 ? 100 : 50;
+  var g = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lithology log to ' + Math.round(maxd) + ' ft" style="display:block;font:10px var(--mono)">';
+  for (var d = 0; d <= maxd; d += step) g += '<line x1="' + (x0 - 4) + '" x2="' + x0 + '" y1="' + Y(d) + '" y2="' + Y(d) + '" stroke="#999"/><text x="' + (x0 - 6) + '" y="' + (Y(d) + 3) + '" text-anchor="end" fill="#777">' + d + '</text>';
+  L.forEach(function (x) {
+    var h = Math.max(0.8, (x.bot_ft - x.top_ft) * sc);
+    g += '<rect x="' + x0 + '" y="' + Y(x.top_ft) + '" width="' + sw + '" height="' + h + '" fill="' + (ROCK_COL[x.rock] || "#ccc") + '" stroke="#fff" stroke-width="0.4"><title>' + esc(x.top_ft + "–" + x.bot_ft + " ft: " + (x.descr || x.rock)) + '</title></rect>';
+    if (h >= 11 && !opt.nolabels) g += '<text x="' + (x0 + sw + 18) + '" y="' + (Y(x.top_ft) + h / 2 + 3) + '" fill="#333" style="font-family:var(--sans);font-size:10.5px">' + esc(String(x.descr || x.rock).slice(0, opt.chars || 34)) + '</text>';
+  });
+  g += '<rect x="' + x0 + '" y="' + y0 + '" width="' + sw + '" height="' + (maxd * sc) + '" fill="none" stroke="#888" stroke-width="0.8"/>';
+  S.forEach(function (x) {
+    var h = Math.max(2, (x.bot_ft - x.top_ft) * sc);
+    g += '<rect x="' + (x0 + sw + 4) + '" y="' + Y(x.top_ft) + '" width="8" height="' + h + '" rx="2" fill="' + WQ_COL[x.quality] + '"><title>' + esc(x.top_ft + "–" + x.bot_ft + " ft: water, " + (x.water_type || x.quality)) + '</title></rect>';
+  });
+  return g + '</svg>';
+}
+function lithKey(w) {
+  var seen = {}; (w.lithology || []).forEach(function (x) { seen[x.rock] = 1; });
+  var k = Object.keys(seen).map(function (r) { return '<span><i style="background:' + (ROCK_COL[r] || "#ccc") + '"></i>' + esc(r) + '</span>'; }).join("");
+  var q = {}; (w.strata || []).forEach(function (x) { q[x.quality] = 1; });
+  k += Object.keys(q).map(function (r) { return '<span><i style="background:' + WQ_COL[r] + ';width:6px;border-radius:2px"></i>' + esc(r) + ' water</span>'; }).join("");
+  return '<div class="lkey">' + k + '</div>';
+}
+
+function openWater(ref, back) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/app/water/" + encodeURIComponent(ref)).then(function (w) {
+    var h = backLink(back);
+    var sdr = /^SDR/.test(w.ref);
+    h += '<h2>Water well ' + esc(w.ref.replace(/^\w+ /, '')) + '</h2><div class="desc">' + esc(w.source) + ' · ' + esc(w.county_name || '') + ' County</div>';
+    h += '<div class="btnrow" style="margin-top:0"><span class="tag wat">' + esc((sdr ? useName(w.use_class) : (w.well_use || 'unknown use')).toUpperCase()) + '</span>' +
+      (sdr && w.plug_report_no ? ' <span class="tag sn">PLUGGING REPORT FILED</span>' : '') + '</div>';
+    h += kv("Owner", esc((sdr ? w.owner_name : w.owner) || '—'));
+    if (sdr) {
+      h += kv("Proposed use", esc(w.proposed_use || '—'));
+      h += kv("Type of work", esc(w.type_of_work || '—'));
+      h += kv("Drilled", esc(w.drill_start || '—') + ' to ' + esc(w.drill_end || '—'));
+      h += kv("Total depth", w.total_depth ? fmt(w.total_depth) + ' ft' : '—');
+      if (w.static_level) h += kv("Static water level", fmt(w.static_level) + ' ft' + (w.level_date ? ' · ' + esc(w.level_date) : ''));
+      if (w.injurious_water && w.injurious_water !== 'N') h += kv("Injurious water reported", esc(w.injurious_water));
+      h += kv("Driller", esc(w.company || w.driller || '—'));
+      if (w.location_desc) h += kv("Location as filed", '<span style="font-family:var(--sans);font-size:12px">' + esc(w.location_desc) + '</span>');
+    } else {
+      h += kv("Aquifer", esc(w.aquifer || w.aquifer_code_desc || '—'));
+      h += kv("Well depth", w.well_depth ? fmt(w.well_depth) + ' ft' : '—');
+      h += kv("Completed", esc(w.drill_end || w.drill_year || '—'));
+      if (w.last_depth_to_water != null) h += kv("Depth to water", fmt(w.last_depth_to_water) + ' ft · ' + esc(w.last_level_date || '') + ' (' + fmt(w.levels) + ' readings)');
+      if (w.tds != null) h += kv("Total dissolved solids", fmt(w.tds) + ' mg/L' + (w.tds_date ? ' · ' + esc(w.tds_date) : ''));
+      if (w.chloride != null) h += kv("Chloride · sulfate", fmt(w.chloride) + ' · ' + fmt(w.sulfate) + ' mg/L');
+      if (w.nitrate != null) h += kv("Nitrate", f2(w.nitrate) + ' mg/L');
+      h += kv("Driller", esc(w.driller || '—'));
+      if (w.levels_recent && w.levels_recent.length) {
+        h += '<div class="sec">Recent water levels</div><div class="olist">';
+        w.levels_recent.slice(0, 8).forEach(function (l) {
+          h += '<div class="orow"><div class="mt">' + esc(l.measured) + '</div><div class="di">' + f2(l.depth_lsd) + ' ft below surface</div></div>';
+        });
+        h += '</div>';
+      }
+    }
+    if ((w.lithology && w.lithology.length) || (w.strata && w.strata.length)) h += '<div class="sec">Lithology log</div>' + lithSvg(w, { w: 330, chars: 34 }) + lithKey(w);
+    if (w.abstract_label) h += kv("Survey tract", '<a href="#" class="trlink" data-i="' + w.tract_id + '">' + esc(w.abstract_label) + '</a>');
+    if (w.lat) h += kv("Location", Number(w.lat).toFixed(5) + ', ' + Number(w.lon).toFixed(5));
+    h += '<div class="sec">Source</div><div class="empty" style="padding:0;font-size:12px">Texas Water Development Board — ' +
+      (sdr ? 'Submitted Driller Reports. Locations are as the driller reported them.' : 'Groundwater Database (state well ' + esc(w.state_well_no) + ').') + '</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    wireBack(back);
+    el.querySelectorAll(".trlink").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); }); });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load water well</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+
+function openWell(id) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/well/" + id).then(function (w) {
+    var h = '<h2>42-' + esc(w.rrc) + '-' + esc(String(w.api8).slice(3)) + '</h2>' +
+      '<div class="desc">' + esc(w.lease_name || '—') + ' well ' + esc(w.well_number || '') +
+      (w.horizontal ? ' · horizontal' : '') + ' · ' + esc(w.county_name) + ' County</div>';
+    h += kv("Operator", esc(w.operator || '—'));
+    h += kv("Field", esc(w.field_name || '—'));
+    h += kv("Completed", esc(w.completion || '—'));
+    h += kv("Plugged", esc(w.plug_date || '—'));
+    h += kv("Total depth", w.total_depth ? fmt(w.total_depth) + ' ft' : '—');
+    h += kv("Oil / gas", w.oil_gas === 'G' || +w.prod_gaswell_12 > 0 ? '<span class="tag gas">GAS</span>' : w.oil_gas === 'O' ? '<span class="tag ab">OIL</span>' : '—');
+    h += kv("Legal", esc([w.block ? 'Blk ' + w.block : '', w.section ? 'Sec ' + w.section : '',
+      w.abstract ? 'A-' + w.abstract : ''].filter(Boolean).join(' · ') || '—'));
+    h += kv("Coordinates", Number(w.lat).toFixed(5) + ', ' + Number(w.lon).toFixed(5));
+    if (w.prod_kind) {
+      h += '<div class="sec">Production, last 12 months — RRC</div>';
+      if (+w.prod_oil_12) h += kv("Oil", fmt(w.prod_oil_12) + ' bbl');
+      if (+w.prod_cond_12) h += kv("Condensate", fmt(w.prod_cond_12) + ' bbl');
+      if (+w.prod_csgd_12) h += kv("Casinghead gas", fmt(w.prod_csgd_12) + ' mcf');
+      if (+w.prod_gaswell_12) h += kv("Gas-well gas", fmt(w.prod_gaswell_12) + ' mcf');
+      h += kv("BOE", fmt(w.prod_boe_12)) + kv("Last reported", esc(String(w.prod_last || '—').slice(0, 7)));
+      h += kv("Reports under", '<span class="mono" style="font-size:11px">' + esc((w.prod_leases || '').replace(/-O-/g, ' lease ').replace(/-G-/g, ' gas ID ')) + '</span>');
+      if (/O/.test(w.prod_kind)) h += '<div class="mt" style="font-size:11px">Oil lease volumes are shared equally by the lease\'s wells.</div>';
+    }
+    if (w.lateral_tracts && w.lateral_tracts.length) {
+      h += '<div class="sec">Lateral crosses</div>';
+      w.lateral_tracts.forEach(function (x) {
+        h += '<div class="kv"><span><a href="#" class="lt" data-t="' + x.tract_id + '">' + esc(x.abstract || ('tract ' + x.tract_id)) + '</a></span><b>' +
+          Math.round(100 * x.share) + '% · ' + fmt(x.feet) + ' ft</b></div>';
+      });
+    }
+    if (w.rrc_number) {
+      h += '<div class="sec">Appraised value — CAD lease sheet</div>';
+      h += kv("RRC lease", esc(w.rrc_number));
+      h += kv("Royalty interest value", usdx(w.ri_value));
+      h += kv("Working interest value", usdx(w.wi_value));
+      h += kv("Full RI decimal", f6(w.ri_decimal));
+      h += kv("Wells on lease · depth", fmt(w.well_count) + ' · ' + fmt(w.depth_ft) + ' ft');
+    }
+    h += '<div class="sec">Surface owner</div>';
+    if (w.surface_owner) {
+      h += '<div class="orow"><div><div class="nm">' + esc(w.surface_owner) + '</div>' +
+        (w.surface_care_of ? '<div class="mt">' + esc(w.surface_care_of) + '</div>' : '') +
+        '<div class="mt">' + esc(w.surface_mail || '—') + '</div></div></div>';
+      h += kv("Legal description", '<span style="font-size:11px">' + esc(w.surface_legal || '—') + '</span>');
+      h += kv("Parcel acres", f2(w.parcel_acres));
+      if (w.parcel_market_value) h += kv("Surface market value", usdx(w.parcel_market_value));
+      if (w.instrument) h += kv("Instrument", '<span class="mono" style="font-size:11px">' + esc(w.instrument) + '</span>');
+      else if (w.deed_volume) h += kv("Deed vol · page", '<span class="mono">' + esc(w.deed_volume) + ' · ' + esc(w.deed_page || '—') + '</span>');
+    } else h += '<div class="empty">This well is not inside a mapped parcel.</div>';
+    if (w.tract_id) {
+      h += '<div class="sec">Survey tract</div>' + kv("Abstract", esc(w.tract_abstract));
+      if (w.tract_owners) h += kv("Mineral owners", fmt(w.tract_owners));
+      h += '<div class="btnrow"><button id="gotract">Open tract ' + esc(w.tract_abstract) + ' →</button></div>';
+    }
+    el.innerHTML = h; el.scrollTop = 0;
+    var b = $("#gotract"); if (b) b.addEventListener("click", function () { openTract(w.tract_id); });
+    el.querySelectorAll("a.lt").forEach(function (a) { a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.t); }); });
+  });
+}
+
+function openParcel(id) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/parcel/" + id).then(function (p) {
+    var h = '<h2>' + esc(p.owner_name || '—') + '</h2><div class="desc">Surface parcel · ' +
+      esc(p.county_name) + ' County' + (p.prop_id ? ' · Prop ID ' + esc(p.prop_id) : '') + '</div>';
+    if (p.care_of) h += kv("In care of", esc(p.care_of));
+    h += kv("Mailing address", '<span style="font-size:11px">' + esc(p.mail_address || '—') + '</span>');
+    h += '<div class="sec">Appraised value</div>';
+    h += kv("Market value", usdx(p.market_value));
+    if (p.net_taxable) h += kv("Net taxable value", usdx(p.net_taxable));
+    h += kv("Land", usdx(p.land_value)) + kv("Improvements", usdx(p.imp_value));
+    h += '<div class="sec">Property</div>' + kv("Acres", f2(p.acres));
+    if (p.category) h += kv("Category", esc(p.category));
+    h += kv("Legal description", '<span style="font-size:11px">' + esc(p.legal_desc || '—') + '</span>');
+    if (p.situs_address) h += kv("Situs", '<span style="font-size:11px">' + esc(p.situs_address) + '</span>');
+    if (p.tax_agent) h += kv("Tax agent", esc(p.tax_agent));
+    if (p.deed_volume || p.deed_page || p.instrument) {
+      h += '<div class="sec">Recording</div>';
+      if (p.deed_volume || p.deed_page) h += kv("Deed volume · page", '<span class="mono">' + esc(p.deed_volume || '—') + ' · ' + esc(p.deed_page || '—') + '</span>');
+      if (p.deed_date) h += kv("Deed date", esc(p.deed_date));
+      if (p.instrument) h += kv("Instrument", '<span class="mono" style="font-size:11px">' + esc(p.instrument) + '</span>');
+    }
+    h += kv("Wells on parcel", fmt(p.wells));
+    h += '<div class="sec">Note</div><div class="empty">This is the <b>surface</b> owner. The minerals beneath are owned separately.</div>';
+    h += '<div class="sec">Recorded documents — county clerk</div><div id="docs"><div class="empty">Loading…</div></div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    loadDocs("/api/parcel/" + id + "/documents", $("#docs"), { kind: "parcel", id: id, label: p.owner_name });
+  });
+}
+
+/* ---------- county clerk records ---------- */
+var PRETTY = function (t) {
+  if (!t || t === "UNKNOWN") return "Instrument";
+  return t.toLowerCase().replace(/_/g, " ").replace(/^\w/, function (c) { return c.toUpperCase(); })
+    .replace(/\boil gas\b/, "oil & gas").replace(/\bmemo\b/, "Memo of");
+};
+var CATS = { CONVEYANCE: "Conveyances", LEASE: "Leases", ASSIGNMENT: "Assignments", POOLING: "Pooling",
+  PROBATE: "Probate & heirship", SURFACE: "Surface & easements", LIEN: "Liens", RELEASE: "Releases",
+  AFFIDAVIT: "Affidavits", OTHER: "Other" };
+function bookPage(d) { return esc(d.series) + ' ' + esc(d.volume) + '/' + esc(d.page); }
+function docRow(d, extra) {
+  return '<button class="drow" data-doc="' + d.id + '"><div>' +
+    '<div class="nm"><span class="cat ' + esc(d.category) + '">' + esc((d.category || "OTHER").slice(0, 4)) + '</span>' +
+    esc(PRETTY(d.inst_type)) + (d.inst_type === "UNKNOWN" && d.inst_type_raw ? ' <span class="mt">(' + esc(d.inst_type_raw) + ')</span>' : '') + '</div>' +
+    '<div class="mt">' + esc(d.grantors || '—') + ' → ' + esc(d.grantees || '—') + '</div>' +
+    '<div class="mt" style="color:var(--muted)">' + bookPage(d) + (extra ? ' · ' + extra : '') + '</div></div>' +
+    '<div class="dt">' + esc(d.recorded_date || '—') + '</div></button>';
+}
+function wireDocs(root, back) {
+  root.querySelectorAll("button[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { openInstrument(+b.dataset.doc, back); });
+  });
+}
+var DOC_PAGE = 60;
+function loadDocs(url, box, back, cat, offset) {
+  offset = offset || 0;
+  var q = url + "?limit=" + DOC_PAGE + "&offset=" + offset + (cat ? "&category=" + cat : "");
+  if (!offset) box.innerHTML = '<div class="empty">Loading…</div>';
+  get(q).then(function (d) {
+    var h = "";
+    if (!offset) {
+      if (d.tracts && d.tracts.length) {
+        h += '<div class="empty" style="padding:0 0 6px">Survey tracts under this parcel: ' + d.tracts.map(function (t) {
+          return '<a href="#" class="trlink" data-i="' + t.id + '">' + esc(t.abstract_label) + '</a>' +
+            (t.pct_of_parcel != null ? ' (' + t.pct_of_parcel + '%)' : '');
+        }).join(", ") + '</div>';
+      }
+      var cats = Object.keys(d.by_category || {});
+      var all = cats.reduce(function (a, k) { return a + d.by_category[k]; }, 0);
+      if (!all) {
+        h += '<div class="empty">No recorded instruments name this ' + back.kind + ' in the loaded clerk index.' +
+          (d.coverage ? ' ' + esc(d.coverage) : '') + '</div>';
+      } else {
+        h += '<div class="chips" role="group" aria-label="Filter by document type">' +
+          '<button data-cat="" aria-pressed="' + (!cat) + '">All ' + fmt(all) + '</button>' +
+          cats.map(function (k) {
+            return '<button data-cat="' + k + '" aria-pressed="' + (cat === k) + '">' + esc(CATS[k] || k) + ' ' + fmt(d.by_category[k]) + '</button>';
+          }).join("") + '</div>';
+        if (d.coverage) h += '<div class="empty" style="padding:0 0 6px;font-size:11.5px">' + esc(d.coverage) + '</div>';
+      }
+      h += '<div class="dlist"></div>';
+      box.innerHTML = h;
+      box.querySelectorAll(".chips button").forEach(function (b) {
+        b.addEventListener("click", function () { loadDocs(url, box, back, b.dataset.cat || null, 0); });
+      });
+      box.querySelectorAll(".trlink").forEach(function (a) {
+        a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); });
+      });
+    }
+    var list = box.querySelector(".dlist");
+    var old = box.querySelector(".more"); if (old) old.remove();
+    list.insertAdjacentHTML("beforeend", d.items.map(function (x) {
+      return docRow(x, (x.aliquot ? esc(x.aliquot) : '') + (x.match ? ' · matched by ' + esc(x.match) : ''));
+    }).join(""));
+    wireDocs(list, back);
+    if (offset + d.items.length < d.total) {
+      box.insertAdjacentHTML("beforeend", '<div class="btnrow more"><button type="button">Show more (' +
+        fmt(d.total - offset - d.items.length) + ' left)</button></div>');
+      box.querySelector(".more button").addEventListener("click", function () { loadDocs(url, box, back, cat, offset + DOC_PAGE); });
+    }
+    if (!offset && d.by_owner_name && d.by_owner_name.length) {
+      box.insertAdjacentHTML("beforeend", '<div class="sec">Instruments naming “' + esc(d.owner_name) +
+        '” — matched by name only</div><div class="empty" style="padding:0 0 6px;font-size:11.5px">' +
+        'Name matches can include other land this owner holds. Check the legal description.</div><div class="dlist2">' +
+        d.by_owner_name.slice(0, 40).map(function (x) { return docRow(x, 'name match'); }).join("") + '</div>');
+      wireDocs(box.querySelector(".dlist2"), back);
+    }
+  }).catch(function (e) { box.innerHTML = '<div class="empty">Clerk records unavailable: ' + esc(e) + '</div>'; });
+}
+function backLink(back) {
+  if (!back) return '';
+  return '<div class="btnrow" style="margin-top:0"><button type="button" id="goback">← ' +
+    esc(back.kind === "party" ? back.label : (back.kind === "tract" ? 'Tract ' : 'Parcel ') + (back.label || '')) + '</button></div>';
+}
+function wireBack(back) {
+  var b = $("#goback"); if (!b) return;
+  b.addEventListener("click", function () {
+    if (back.kind === "tract") openTract(back.id);
+    else if (back.kind === "parcel") openParcel(back.id);
+    else if (back.kind === "party") openParty(back.label);
+    else if (back.kind === "instrument") openInstrument(back.id, back.back);
+  });
+}
+function openInstrument(id, back) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/instrument/" + id).then(function (d) {
+    var h = backLink(back);
+    h += '<h2>' + esc(PRETTY(d.inst_type)) + '</h2><div class="desc">' + esc(d.county_name) + ' County · ' +
+      bookPage(d) + (d.inst_number ? ' · Instrument ' + esc(d.inst_number) : '') + '</div>';
+    var img = d.image;
+    h += '<div class="btnrow">' + (img && img.available
+      ? '<a class="pri" href="/api/instrument/' + d.id + '/document.pdf" target="_blank" rel="noopener">Open recorded pages (' + img.pages + ')</a>'
+      : '<a class="pri" aria-disabled="true">Page images not on this server</a>') + '</div>';
+    if (img) h += '<div class="empty" style="padding:0 0 4px;font-size:11.5px">' + esc(img.file) + ', PDF page ' + img.pdf_page +
+      (img.pages > 1 ? '–' + img.pdf_last : '') + (img.offset_verified ? '' : ' · page alignment not yet checked for this volume') + '</div>';
+    h += kv("Recorded", esc(d.recorded_date || '—'));
+    h += kv("Instrument date", esc(d.instrument_date || '—'));
+    h += kv("Type as indexed", '<span class="mono">' + esc(d.inst_type_raw || '—') + '</span>');
+    h += kv("Category", esc(CATS[d.category] || d.category || '—'));
+    ["grantor", "grantee"].forEach(function (role) {
+      var ps = (d.parties || []).filter(function (p) { return p.role === role; });
+      h += '<div class="sec">' + (role === "grantor" ? "Grantors" : "Grantees") + ' (' + ps.length + ')</div><div class="olist">';
+      ps.forEach(function (p) {
+        h += '<div class="orow"><div class="nm"><a href="#" class="ptylink" data-n="' + esc(p.name_norm) + '">' +
+          esc(p.name_raw) + '</a> <span class="tag' + (p.is_entity ? ' e' : '') + '">' + (p.is_entity ? 'ENT' : 'IND') + '</span></div></div>';
+      });
+      h += '</div>';
+    });
+    if (d.description) h += '<div class="sec">Description as indexed</div><div class="desc-txt">' + esc(d.description) + '</div>';
+    if (d.legals && d.legals.length) {
+      h += '<div class="sec">Tracts named</div><div class="olist">';
+      d.legals.forEach(function (l) {
+        h += '<div class="orow"><div><div class="nm">' + esc((l.aliquot ? l.aliquot + ' ' : '') +
+          (l.section ? 'Sec ' + l.section : '') + (l.block ? ' Blk ' + l.block : '') + (l.township ? ' ' + l.township : '')) + '</div>' +
+          '<div class="mt">' + (l.tract_id ? '<a href="#" class="trlink" data-i="' + l.tract_id + '">' + esc(l.abstract_label) + '</a> · matched by ' +
+            esc(l.match_method === 'abstract' ? 'abstract' : 'block & section') : 'Not matched to a survey tract') + '</div></div></div>';
+      });
+      h += '</div>';
+    }
+    if (d.cites && d.cites.length) {
+      h += '<div class="sec">Cites earlier recordings (' + d.cites.length + ')</div><div class="olist">';
+      d.cites.forEach(function (c) {
+        h += '<div class="orow"><div class="nm">' + (c.id ? '<a href="#" class="doclink" data-doc="' + c.id + '">' : '') +
+          esc(c.ref_series + ' ' + c.ref_volume + '/' + c.ref_page) + (c.id ? '</a>' : '') + '</div>' +
+          '<div class="di">' + (c.id ? esc(PRETTY(c.inst_type)) + ' · ' + esc(c.recorded_date) : '<span class="mt">before 1993 or not indexed</span>') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    if (d.cited_by && d.cited_by.length) {
+      h += '<div class="sec">Cited by later recordings (' + d.cited_by.length + ')</div><div class="olist">';
+      d.cited_by.forEach(function (c) {
+        h += '<div class="orow"><div class="nm"><a href="#" class="doclink" data-doc="' + c.id + '">' + bookPage(c) + '</a></div>' +
+          '<div class="di">' + esc(PRETTY(c.inst_type)) + ' · ' + esc(c.recorded_date) + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="sec">Source</div><div class="empty" style="padding:0;font-size:11.5px">County clerk index' +
+      (d.index_file ? ': ' + esc(d.index_file) + ', page ' + esc(d.source_page) : '') +
+      (d.flags ? ' · flags: ' + esc(d.flags) : '') + '</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    wireBack(back);
+    var self = { kind: "instrument", id: id, back: back };
+    el.querySelectorAll(".ptylink").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openParty(a.dataset.n); });
+    });
+    el.querySelectorAll(".trlink").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); });
+    });
+    el.querySelectorAll(".doclink").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openInstrument(+a.dataset.doc, self); });
+    });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load instrument</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+function openParty(name) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/records/party?name=" + encodeURIComponent(name)).then(function (d) {
+    var h = '<h2>' + esc(name) + '</h2><div class="desc">Every recorded instrument naming this party in the loaded clerk index</div>';
+    h += kv("Instruments", fmt(d.items.length) + (d.items.length >= 300 ? '+' : ''));
+    if (d.items.length) h += kv("Recorded", esc(d.items[d.items.length - 1].recorded_date) + ' to ' + esc(d.items[0].recorded_date));
+    if (d.probate && d.probate.length) {
+      h += '<div class="sec">Probate causes with a similar name</div><div class="olist">';
+      d.probate.forEach(function (p) {
+        h += '<div class="orow"><div><div class="nm">' + esc(p.name) + '</div><div class="mt">Cause ' + esc(p.cause_no) +
+          (p.case_type ? ' · ' + esc(p.case_type) : '') + (p.minutes_refs ? ' · minutes ' + esc(p.minutes_refs) : '') + '</div></div>' +
+          '<div class="di">' + esc(p.filed_date || '—') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="sec">Instruments</div><div class="dlist">' + d.items.map(function (x) {
+      return docRow(x, (x.as_role ? 'as ' + esc(x.as_role) : '') + (x.tracts ? ' · ' + esc(x.tracts) : ''));
+    }).join("") + '</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    wireDocs(el, { kind: "party", label: name });
+  }).catch(function (e) { el.innerHTML = '<h2>Could not load party</h2><div class="empty">' + esc(e) + '</div>'; });
+}
+function recordNames(q, box) {
+  if (q.length < 3) return;
+  get("/api/records/search?q=" + encodeURIComponent(q) + "&limit=8").then(function (rows) {
+    if ($("#owner-q").value !== q || !rows.length) return;
+    box.insertAdjacentHTML("beforeend", '<div class="grp-h">Names in recorded documents</div>' + rows.map(function (r) {
+      return '<button data-party="' + esc(r.name_norm) + '"><span class="di">' + fmt(r.instruments) + ' docs</span>' +
+        '<div class="nm">' + esc(r.example) + '</div><div class="mt">' + esc(r.first) + ' to ' + esc(r.last) + '</div></button>';
+    }).join(""));
+    box.hidden = false;
+    box.querySelectorAll("button[data-party]").forEach(function (b) {
+      b.addEventListener("click", function () { box.hidden = true; openParty(b.dataset.party); });
+    });
+  }).catch(function () {});
+}
+
+/* ---------- owner search ---------- */
+var oq = null;
+function ownerSearch(q) {
+  var box = $("#owner-results");
+  if (!q || q.length < 2) { box.hidden = true; return; }
+  get("/api/owners?q=" + encodeURIComponent(q) + "&limit=25").then(function (rows) {
+    if (!rows.length) {
+      box.innerHTML = '<button disabled style="cursor:default"><div class="mt">No mineral-roll owner matches “' + esc(q) + '”.</div></button>';
+      box.hidden = false; recordNames(q, box); return;
+    }
+    rows = rows.slice(0, 12);
+    box.innerHTML = rows.map(function (r) {
+      return '<button data-n="' + esc(r.name_norm) + '"><span class="di">' + usd(r.val_ri) + '</span>' +
+        '<div class="nm">' + esc(r.display_name) + '</div>' +
+        '<div class="mt">' + fmt(r.interests) + ' interests · ' + fmt(r.tracts) + ' tracts · ' +
+        esc((r.county_names || []).join(", ")) + '</div></button>';
+    }).join("");
+    box.hidden = false;
+    box.querySelectorAll("button[data-n]").forEach(function (b) {
+      b.addEventListener("click", function () { box.hidden = true; openOwner(b.dataset.n); });
+    });
+    recordNames(q, box);
+  }).catch(function (e) {
+    box.innerHTML = '<button disabled style="cursor:default"><div class="mt">' + esc(e) + '</div></button>';
+    box.hidden = false;
+  });
+}
+
+function openOwner(nameNorm) {
+  var el = $("#panel"); el.innerHTML = '<h2>Loading…</h2>';
+  get("/api/owners/" + encodeURIComponent(nameNorm)).then(function (o) {
+    ownerPin = o;
+    var ids = (o.positions || []).map(function (p) { return p.tract_id; }).filter(Boolean);
+    if (map.getLayer("tract-owner")) map.setFilter("tract-owner", ["in", ["get", "id"], ["literal", ids]]);
+    var pin = $("#pin");
+    pin.innerHTML = '<div><b>' + esc(o.display_name) + '</b> — ' + fmt(o.interests) +
+      ' interests across ' + fmt(o.tracts) + ' tracts in ' + esc((o.county_names || []).join(", ")) +
+      ', ' + usd(o.val_ri) + ' of appraised royalty value. Highlighted on the map.</div>' +
+      '<div style="display:flex;gap:9px;align-items:center">' +
+      '<a class="dl" href="' + API + '/api/export/owners.csv?q=' + encodeURIComponent(o.display_name) + '">Export CSV</a>' +
+      '<button id="pin-clear">Clear</button></div>';
+    pin.hidden = false;
+    $("#pin-clear").addEventListener("click", function () {
+      pin.hidden = true; ownerPin = null;
+      if (map.getLayer("tract-owner")) map.setFilter("tract-owner", ["in", ["get", "id"], ["literal", []]]);
+    });
+
+    var h = '<h2>' + esc(o.display_name) + '</h2><div class="desc">' +
+      (o.is_entity ? 'Entity' : 'Individual') + ' · ' + fmt(o.counties) + ' county' +
+      (o.counties === 1 ? '' : 'ies') + ' · ' + fmt(o.interests) + ' interest records</div>';
+    h += kv("Appraised royalty value", usdx(o.val_ri));
+    h += kv("Total decimal interest", f6(o.decimal_total));
+    h += kv("Tracts held", fmt(o.tracts));
+    if (o.mailing && o.mailing.length) {
+      h += '<div class="sec">Mailing address on the roll</div><div class="olist">';
+      o.mailing.forEach(function (m) {
+        h += '<div class="orow"><div>' +
+          '<div class="nm">' + esc(m.roll_name || o.display_name) + '</div>' +
+          (m.in_care_of ? '<div class="mt">c/o ' + esc(m.in_care_of) + '</div>' : '') +
+          '<div class="mt">' + esc(m.mail_line || '—') + '</div>' +
+          '<div class="mt" style="color:var(--muted)">' + esc(m.county) +
+          ' County · owner #' + esc(m.owner_number) + ' · ' + fmt(m.interests) +
+          ' interests</div></div>' +
+          '<div class="di">' + usd(m.val_ri) + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="sec">Positions (' + (o.positions || []).length + ')</div><div class="olist">';
+    (o.positions || []).slice(0, 200).forEach(function (p) {
+      h += '<div class="orow"><div><div class="nm"><a href="#" class="trlink" data-i="' + p.tract_id + '">' +
+        esc(p.abstract_label || '—') + '</a> <span class="tag">' + esc(p.county) + '</span></div>' +
+        '<div class="mt">' + esc(p.survey_name || '—') + ' · ' + fmt(p.acres) + ' ac · ' +
+        fmt(p.wells) + ' wells · ' + f6(p.decimal_interest) + ' decimal</div></div>' +
+        '<div class="di">' + usd(p.val_ri) + '</div></div>';
+    });
+    h += '</div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    el.querySelectorAll(".trlink").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openTract(+a.dataset.i); });
+    });
+  });
+}
+
+/* ---------- listing + strip ---------- */
+var COLS_ROLL = [["County", "county_name", "t"], ["Abstract", "abstract_label", "m"],
+  ["Survey", "survey_name", "t"], ["Acres", "acres", "n"], ["Owners", "owners", "n"],
+  ["Absentee", "absentee_pct", "pct"], ["Interests", "interests", "n"],
+  ["Wells", "wells", "n"], ["Royalty value", "val_ri", "usd"], ["$ / owner", "ri_per_owner", "usd"]];
+var COLS_BASE = [["County", "county_name", "t"], ["Abstract", "abstract_label", "m"],
+  ["Survey", "survey_name", "t"], ["Block", "block", "t"], ["Section", "section", "t"],
+  ["Acres", "acres", "n"], ["Wells", "wells", "n"], ["Plugged", "wells_plugged", "n"]];
+var COLS_HBP = [["County", "county_name", "t"], ["Abstract", "abstract_label", "m"],
+  ["Survey", "survey_name", "t"], ["Acres", "acres", "n"], ["Opportunity", "opp", "n"], ["Value / net acre", "val_mid", "n"], ["Well cond.", "wellcond_pts", "n"],
+  ["Held by production", "hbp_band", "hbp"], ["Leases", "lease_read", "lr"], ["Open acres", "open_acres", "n"],
+  ["Open permits", "permits_open", "n"], ["Water wells", "water_wells", "n"], ["Wells", "wells", "n"]];
+function cols() {
+  if (metricKind() !== "value") return COLS_HBP;
+  var roll = meta ? meta.has_mineral_roll : COUNTIES.some(function (c) { return c.has_mineral_roll; });
+  return roll ? COLS_ROLL : COLS_BASE;
+}
+function cell(r, c) {
+  var v = r[c[1]];
+  if (c[2] === "n") return fmt(v);
+  if (c[2] === "usd") return usd(v);
+  if (c[2] === "pct") return v == null ? "—" : f2(v) + "%";
+  if (c[2] === "hbp") return v == null ? "—" : '<span class="sq" style="width:10px;height:9px;margin-right:6px;vertical-align:-1px;background:var(' + HBP[v - 1][1] + ')"></span>' + esc(hbpLabel(v));
+  if (c[2] === "lr") return v ? esc(LEASE_READ[v] || v) : "—";
+  return esc(v || "—");
+}
+function loadList() {
+  var q = "/api/tracts?sort=" + metric + "&limit=300" +
+    (county ? "&county=" + encodeURIComponent(county)
+            : region ? "&district=" + encodeURIComponent(region) : "");
+  return get(q).then(function (rows) {
+    listRows = rows;
+    var vals = rows.map(function (r) { return +r[metric] || 0; })
+      .filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
+    breaks = [];
+    RAMP.forEach(function (_, i) {
+      var v = vals[Math.floor(vals.length * (i + 1) / RAMP.length) - 1] || 0;
+      if (!breaks.length || v > breaks[breaks.length - 1]) breaks.push(v);
+    });
+    legendLo = isMoney(metric) ? "$0" : "0";
+    legendHi = isMoney(metric) ? usd(vals[vals.length - 1]) : fmt(vals[vals.length - 1]);
+    var m = activeMetrics().filter(function (x) { return x.k === metric; })[0];
+    $("#lst-title").textContent = scopeLabel() +
+      " — tracts by " + (m ? m.n.toLowerCase() : metric);
+    $("#lst-desc").textContent = rows.length + " tracts, ranked by the shading metric. Click a row to open it." +
+      (metricKind() !== "value" ? " Held-by-production and opportunity are built for Martin County so far." : "");
+    var th = $("#lst-head"), tb = $("#lst tbody");
+    th.innerHTML = "<tr>" + cols().map(function (c) {
+      return '<th' + (c[2] === "t" || c[2] === "m" || c[2] === "hbp" || c[2] === "lr" ? "" : ' class="n"') + '>' + c[0] + '</th>';
+    }).join("") + "</tr>";
+    tb.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = cols().map(function (c) {
+        return '<td' + (c[2] === "m" ? ' class="mono"' : (c[2] === "t" || c[2] === "hbp" || c[2] === "lr" ? "" : ' class="n"')) + '>' +
+          cell(r, c) + '</td>';
+      }).join("");
+      tr.addEventListener("click", function () { openTract(r.id); });
+      tb.appendChild(tr);
+    });
+    refreshSources(); buildLegend();
+  });
+}
+
+function buildStrip() {
+  var s = $("#strip"); s.innerHTML = "";
+  var src = scopeCounties();
+  var sum = function (k) { return src.reduce(function (a, c) { return a + (+c[k] || 0); }, 0); };
+  var cells = [
+    ["Counties loaded", fmt(src.length), src.map(function (c) { return c.name; }).join(", ").slice(0, 46)],
+    ["Survey tracts", fmt(sum("tracts")), "from RRC survey polygons"],
+    ["Wells", fmt(sum("wells")), "surface locations"],
+    ["Surface parcels", fmt(sum("parcels")), usd(sum("parcel_market_value")) + " of value"],
+    ["Mineral owners", fmt(sum("mineral_owners")), fmt(sum("mineral_interests")) + " interests"],
+    ["Appraised royalty value", usd(sum("val_ri")), "placed on tracts"]
+  ];
+  cells.forEach(function (r) {
+    var d = document.createElement("div"); d.className = "cell";
+    d.innerHTML = '<div class="k">' + r[0] + '</div><div class="v">' + r[1] + '</div><div class="s">' + r[2] + '</div>';
+    s.appendChild(d);
+  });
+  var st = meta
+    ? '<b>' + esc(meta.name) + ' County</b> · FIPS ' + esc(meta.fips) + ' · RRC ' + esc(meta.rrc) +
+      '<br>wells in tract <b>' + (meta.well_in_tract_pct || '—') + '%</b> · in parcel <b>' +
+      (meta.well_in_parcel_pct || '—') + '%</b>' +
+      (meta.has_mineral_roll ? '<br>interests placed <b>' + (meta.mineral_placed_pct || '—') +
+        '%</b> · wells valued <b>' + (meta.wells_valued_pct || '—') + '%</b>' : '')
+    : '<b>' + fmt(src.length) + ' counties</b> · PostGIS vector tiles<br>pick a county to narrow the map';
+  $("#stamp").innerHTML = st;
+  $("#h1").textContent = meta ? meta.name + " County — Renovo" : "Renovo";
+}
+
+function buildMetrics() {
+  var mn = $("#metrics"); mn.innerHTML = "";
+  var list = activeMetrics();
+  if (!list.some(function (m) { return m.k === metric; })) metric = list[0].k;
+  list.forEach(function (m) {
+    var b = document.createElement("button"); b.textContent = m.n;
+    b.setAttribute("aria-pressed", m.k === metric ? "true" : "false");
+    b.addEventListener("click", function () {
+      metric = m.k;
+      [].forEach.call(mn.children, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      loadList();
+    });
+    mn.appendChild(b);
+  });
+}
+
+function bboxOf(m) {
+  if (m && m.min_lon != null) return [[m.min_lon, m.min_lat], [m.max_lon, m.max_lat]];
+  var lon = [], lat = [];
+  COUNTIES.forEach(function (c) {
+    if (c.min_lon == null) return;
+    lon.push(c.min_lon, c.max_lon); lat.push(c.min_lat, c.max_lat);
+  });
+  if (!lon.length) return null;
+  return [[Math.min.apply(null, lon), Math.min.apply(null, lat)],
+          [Math.max.apply(null, lon), Math.max.apply(null, lat)]];
+}
+/* maxZoom keeps a small county from slamming to street level, and the duration
+   makes the jump legible: you can see which way the map travelled, which is
+   most of what tells you where you have landed. */
+var FIT = { padding: 40, maxZoom: 11.5, duration: 700, essential: true };
+
+function fitTo(m) {
+  var b = bboxOf(m);
+  if (!b || !map) { pendingFit = b; return; }
+  /* isStyleLoaded, not loaded(): the camera can be moved as soon as the style
+     is parsed, well before every tile has arrived */
+  if (map.isStyleLoaded()) { map.resize(); map.fitBounds(b, FIT); }
+  else pendingFit = b;
+}
+
+/* The counties currently in scope: one, a whole district, or everything. */
+function scopeCounties() {
+  if (meta) return [meta];
+  if (region) return COUNTIES.filter(function (c) { return c.district === region; });
+  return COUNTIES;
+}
+
+/* A district has no geometry of its own, so its extent is the union of the
+   bounding boxes its counties already carry. */
+function regionBox(d) {
+  var cs = COUNTIES.filter(function (c) { return c.district === d; });
+  if (!cs.length) return null;
+  var n = function (k, f) {
+    return Math[f](null, cs.map(function (c) { return +c[k]; }).filter(Number.isFinite));
+  };
+  return { min_lon: n("min_lon", "min"), min_lat: n("min_lat", "min"),
+           max_lon: n("max_lon", "max"), max_lat: n("max_lat", "max") };
+}
+
+function scopeLabel() {
+  if (meta) return meta.name + " County";
+  if (region) return "District " + region;
+  return "All loaded counties";
+}
+
+function buildRegionSelect() {
+  var by = {};
+  COUNTIES.forEach(function (c) {
+    var d = c.district || "unassigned";
+    (by[d] = by[d] || []).push(c);
+  });
+  var ds = Object.keys(by).sort(function (a, b) {
+    var i = REGION_ORDER.indexOf(a), j = REGION_ORDER.indexOf(b);
+    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
+  });
+  $("#sel-region").innerHTML =
+    '<option value="">All regions · ' + COUNTIES.length + ' counties</option>' +
+    ds.map(function (d) {
+      var roll = by[d].filter(function (c) { return c.has_mineral_roll; }).length;
+      return '<option value="' + esc(d) + '">District ' + esc(d) + ' · ' +
+             by[d].length + (roll ? " · " + roll + " with roll" : "") + '</option>';
+    }).join("");
+}
+
+function buildCountySelect() {
+  var list = COUNTIES.filter(function (c) { return !region || c.district === region; })
+    .sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+  $("#sel-county").innerHTML =
+    '<option value="">' + (region ? "All of District " + esc(region) : "All loaded counties") +
+    ' · ' + list.length + '</option>' +
+    list.map(function (c) {
+      return '<option value="' + esc(c.fips) + '">' + esc(c.name) +
+             (c.has_mineral_roll ? "  ·  mineral roll" : "") + '</option>';
+    }).join("");
+}
+
+function applySelection() {
+  meta = county ? COUNTIES.filter(function (c) { return c.fips === county; })[0] || null : null;
+  buildCountySelect();
+  $("#sel-region").value = region;
+  $("#sel-county").value = county;
+  var roll = scopeCounties().filter(function (c) { return c.has_mineral_roll; }).length;
+  $("#cty-note").textContent = roll
+    ? roll + (roll === 1 ? " mineral roll loaded" : " mineral rolls loaded")
+    : "no mineral roll yet";
+  buildStrip(); buildMetrics();
+  /* county beats region: picking Midland should land on Midland, not on all
+     of District 08 */
+  fitTo(meta ? meta : (region ? regionBox(region) : null));
+  if (map && map.isStyleLoaded())
+    map.setFilter("region-line", ["==", ["get", "district"], region || "\u0000"]);
+  loadList();
+  try {
+    localStorage.setItem("permian.county", county);
+    localStorage.setItem("permian.region", region);
+  } catch (e) {}
+}
+
+function selectCounty(fips) {
+  county = fips || "";
+  /* Choosing a county from outside the current region moves the region to
+     match, rather than leaving the two boxes contradicting each other. */
+  if (county) {
+    var c = COUNTIES.filter(function (x) { return x.fips === county; })[0];
+    if (c && c.district) region = c.district;
+  }
+  applySelection();
+}
+
+function selectRegion(d) {
+  region = d || "";
+  if (county) {
+    var c = COUNTIES.filter(function (x) { return x.fips === county; })[0];
+    if (!c || (region && c.district !== region)) county = "";
+  }
+  applySelection();
+}
+
+/* ---------- boot ---------- */
+function tgl(id, key) {
+  var b = $(id); if (!b) return;
+  b.addEventListener("click", function () {
+    show[key] = !show[key];
+    b.setAttribute("aria-pressed", show[key] ? "true" : "false");
+    refreshSources();
+  });
+}
+tgl("#tg-well", "well"); tgl("#tg-lat", "lat"); tgl("#tg-gas", "gas");
+tgl("#tg-parc", "parc"); tgl("#tg-plug", "plug");
+tgl("#tg-permit", "permit"); tgl("#tg-water", "water"); tgl("#tg-pad", "pad");
+
+$("#owner-q").addEventListener("input", function (e) {
+  clearTimeout(oq);
+  var v = e.target.value.trim();
+  oq = setTimeout(function () { ownerSearch(v); }, 200);
+});
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".owner-wrap")) $("#owner-results").hidden = true;
+});
+
+busy(true, "loading");
+get("/api/counties").then(function (rows) {
+  COUNTIES = rows;
+  computeCountyBreaks();
+  if (!rows.length) {
+    busy(true, "database is empty — run the loaders");
+    return;
+  }
+  buildRegionSelect();
+  $("#sel-region").addEventListener("change", function (e) { selectRegion(e.target.value); });
+  $("#sel-county").addEventListener("change", function (e) { selectCounty(e.target.value); });
+
+  var lon = rows.reduce(function (a, c) { return a.concat([c.min_lon, c.max_lon]); }, []).filter(Number.isFinite);
+  var lat = rows.reduce(function (a, c) { return a.concat([c.min_lat, c.max_lat]); }, []).filter(Number.isFinite);
+  var bbox = lon.length
+    ? [[Math.min.apply(null, lon), Math.min.apply(null, lat)],
+       [Math.max.apply(null, lon), Math.max.apply(null, lat)]]
+    : [[-103.1, 31.6], [-101.4, 32.6]];
+  initMap(bbox);
+
+  var want = null, wantR = null;
+  try {
+    want = localStorage.getItem("permian.county");
+    wantR = localStorage.getItem("permian.region");
+  } catch (e) {}
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("county") != null) want = qs.get("county");
+  if (qs.get("district") != null) wantR = qs.get("district");
+  if (want && !rows.some(function (c) { return c.fips === want; })) want = null;
+  if (wantR && !rows.some(function (c) { return c.district === wantR; })) wantR = null;
+  region = wantR || "";
+  selectCounty(want || "");
+}).catch(function (e) {
+  busy(true, "API unreachable");
+  $("#panel").innerHTML = '<h2>Cannot reach the API</h2><div class="empty">' + esc(e) +
+    '<br><br>Start it from the <code>db</code> folder:<br>' +
+    '<code>uvicorn api.main:app --port 8000</code><br><br>' +
+    'then open <code>http://localhost:8000/</code>.</div>';
+});
+})();
+
+</script>
+</body>
+</html>

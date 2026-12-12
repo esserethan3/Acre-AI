@@ -1,0 +1,11 @@
+# Martin County. Paths are relative to the project folder unless absolute.
+fips: "48317"
+name: Martin
+clerk_name: martin                     # clerk/counties/martin.yaml
+clerk_root: data/raw/LGS               # the clerk's delivery
+mineral_flat: C:/permian_scratch/martin_mineral_flat.txt
+mineral_leases: ../data/processed/martin_cad/6_yr_x_yr_appraisals_leases.csv
+mineral_years: ../data/processed/martin_cad/6_yr_x_yr_appraisals_lease_years.csv
+ocr_pre1993: data/ocr_pre1993           # output of ocr_pre1993/start_ocr.bat
+lease_series: [OPR]                     # where 1993+ leases are recorded
+skip: [base, minerals, clerk]           # already loaded; run them only when a new delivery arrives

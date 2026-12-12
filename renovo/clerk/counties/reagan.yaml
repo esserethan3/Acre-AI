@@ -1,0 +1,11 @@
+# Reagan County (48383) clerk delivery, copied Nov 2026 to Jake's My Passport drive (E:\Reagan).
+# Book series (Oil & Gas, Deed Record, Deed of Trust, Release): tab-separated index per book + one TIFF per frame.
+# OPR Sep 1999-2026: IndexDocs.txt / IndexParties.txt per period + one PDF per document.
+# Neither index has legal descriptions. Read by clerk/reagan_idx.py; loaded by schema/_clerk_load_rg/load_reagan.sql.
+county_fips: "48383"
+name: Reagan
+root: E:/Reagan/Reagan County Bulk Data
+received: 2026-11
+adapters:
+- name: reagan_idx
+  files: ['*/index Book_Reel *.txt', 'OPR/*/IndexDocs.txt']

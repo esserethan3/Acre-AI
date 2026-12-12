@@ -1,0 +1,10 @@
+# Glasscock County. Paths are relative to the project folder unless absolute.
+fips: "48173"
+name: Glasscock
+clerk_name: glasscock                  # clerk/counties/glasscock.yaml
+clerk_root: E:/Glasscock               # one XML per document + TIFFs (per page to 2017; Recording\YYYY\Mon\DD from 2018)
+image_root: E:/Glasscock
+lease_series: [DR, OR, OPR]
+# base + minerals were loaded in the Sep 2026 build; the clerk index was loaded 7 Nov 2026 from
+# schema/_clerk_load_gc (clerk/kofile_xml.py, run on Jake's PC by extract_glasscock.bat).
+skip: [base, minerals, clerk, pre93_text]

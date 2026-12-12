@@ -1,0 +1,8 @@
+# Winkler County. Paths are relative to the project folder unless absolute.
+fips: "48495"
+name: Winkler
+clerk_name: winkler                    # clerk/counties/winkler.yaml
+clerk_root: E:/Winkler                 # clerk delivery on the My Passport drive (index CSVs + one TIFF per document)
+image_root: E:/Winkler
+lease_series: [DR, OR, OPR, RE]
+skip: [base, minerals, clerk, pre93_text]   # loaded already; Winkler's index covers 1883+, so no pre-1993 book OCR

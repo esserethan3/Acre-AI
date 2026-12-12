@@ -1,0 +1,11 @@
+Model comparison on 100 hand-read Martin leases (2026-10-28 16:24) [excerpt-low; excerpt=1 effort=low thinking=off]
+
+== claude-sonnet-5-5   40s   errors 0   tokens in 386079 out 35469   cost about $1.13   (per lease $0.0113)
+   pugh_clause          ok  98/100 ( 98%)   FP 1  unknown 1
+   depth_clause         ok  92/100 ( 92%)   FN 6  FP 1  unknown 1
+   shut_in_clause       ok  99/100 ( 99%)   unknown 1
+   pooling_allowed      ok  74/100 ( 74%)   FP 20  unknown 6
+   primary_term_years   ok  88/100 ( 88%)   bad 1  unknown 11
+   royalty              ok  65/100 ( 65%)   bad 3  unknown 32
+   cessation_days       ok  88/100 ( 88%)   bad 3  unknown 9
+   lease_date           ok  79/100 ( 79%)   bad 5  unknown 16

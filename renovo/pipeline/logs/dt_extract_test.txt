@@ -1,0 +1,14 @@
+
+== DT110_p0161 in 4073 out 21
+
+== DT110_p0165 in 4795 out 28
+
+== DT110_p0169 in 4802 out 133
+
+== DT110_p0173 in 4791 out 21
+
+== DT110_p0177 in 4018 out 21
+
+== DT110_p0181 in 3383 out 21
+
+10928 requests in DT 70-132: about $49 at batch rates

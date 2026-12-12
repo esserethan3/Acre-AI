@@ -1,0 +1,101 @@
+# Martin County (48317) clerk delivery.
+#
+# This file is what changes from county to county. Paths are relative to
+# `root`; adapters are the shared parsers in clerk/adapters/.
+
+county_fips: "48317"
+name: Martin
+root: "C:/Users/jacob/OneDrive/Desktop/Texas GLO Project/data/raw/LGS"
+received: 2026-09        # records through Aug 2026 (thumb drive from the clerk)
+
+# Folder -> record series. `volume` is a regex over the file name whose first
+# group is the volume number; files without a match are still inventoried.
+series:
+  DR:      {folder: "Deed Records",            kind: images,     volume: '(?i)DR\s*VOL\s*#?\s*(\d+[A-Z]?)'}
+  OPR:     {folder: "Official Public Records", kind: images,     volume: '(?i)OPR\s*VOL\s*#?\s*(\d+)'}
+  OGL:     {folder: "OGL Records",             kind: images,     volume: '(?i)OGL\s*VOL\s*#?\s*(\d+)'}
+  DT:      {folder: "Deed Trust",              kind: images,     volume: '(?i)DT\s*VOL\s*#?\s*(\d+)'}
+  PM:      {folder: "Probate Minutes",         kind: images,     volume: '(?i)PM\s*VOL\s*#?\s*(\d+)'}
+  DCM:     {folder: "District Court Minutes",  kind: images,     volume: '(?i)DCM\s*VOL\s*#?\s*(\d+)'}
+  FN:      {folder: "Field Notes",             kind: images,     volume: '(?i)FN\s*VOL\s*#?\s*(\d+)'}
+  PLAT:    {folder: "Plats Vol 1-5",           kind: images,     volume: '(?i)VOL\s*#?\s*(\d+)'}
+  ACL:     {folder: "ACL",                     kind: images,     volume: '(?i)ACL\s*VOL\s*#?\s*(\d+)'}
+  AJ:      {folder: "Abstract of Judgement",   kind: images,     volume: '(?i)VOL\s*#?\s*(\d+)'}
+  FTL:     {folder: "Federal Tax Lein",        kind: images,     volume: '(?i)VOL\s*#?\s*(\d+)'}
+  STL:     {folder: "State Tax Lein",          kind: images,     volume: '(?i)VOL\s*#?\s*(\d+)'}
+  MML:     {folder: "Mechanics Lein",          kind: images,     volume: '(?i)VOL\s*#?\s*(\d+)'}
+  IDX:     {folder: "Index Books",             kind: index_handwritten}
+  OPR_IDX: {folder: "Updated OPR Indexes",     kind: index_text}
+  OPR_MON: {folder: "OPR Index",               kind: index_text}
+  PRB_IDX: {folder: "Probate Index",           kind: structured}
+  DCM_IDX: {folder: "DCM Index",               kind: structured}
+
+# PDF page minus recorded (stamped) page, where it is not zero. Checked by eye
+# during the Blk 35 title work; every other volume is assumed 0 until checked.
+page_offsets:
+  DR:
+    "7":  {offset: 6, verified: true}
+    "52": {offset: 2, verified: true}
+    "74": {offset: 2, verified: true}
+verified_zero:
+  DR:  ["1", "24", "35", "51", "58", "99", "110", "142", "152", "156", "171",
+        "172", "177", "184", "237", "246", "247", "294"]
+  OPR: ["304", "316"]
+
+# Which adapter reads which files. Globs are relative to root.
+adapters:
+  - name: opr_text_index
+    series: OPR                       # where the indexed documents are recorded
+    files:
+      - "Updated OPR Indexes/*/* Grantor In*.pdf"    # 2019 is spelled "Inex"
+      - "Updated OPR Indexes/*/* Grantee In*.pdf"
+      - "OPR Index/202[3-9]/*/*NUMERIC.pdf"   # yearly files stop at 2022
+  - name: probate_xlsx
+    files: ["Probate Index/*.xlsx"]
+    newest_only: true                 # each export is cumulative
+  - name: dcm_xlsx
+    files: ["DCM Index/*.xlsx"]
+  # files below live in clerk/counties/martin/, not on the delivery
+  - name: index_book_reads           # letter-group tags for the handwritten Index Books
+    base: county
+    files: ["index_reads/*.csv"]
+  - name: page_class                 # typed / form / handwritten, sampled per volume
+    base: county
+    files: ["page_samples*.jsonl"]
+
+# Handwritten grantor (Direct) / grantee (Reverse) index books, 1883-1992.
+# Keys are the `book` values in martin/index_reads/*.csv. views: D, R or DR
+# (both bound in one book). names: false drops the tagged first/last surnames
+# where the tagger could only make out the letter group.
+index_books:
+  "1":    {book: "1",   views: DR, years: [1883, 1907], file: "Index Books/1 DIRECT-REVERSE (1883-1907).pdf"}
+  "2&3":  {book: "2&3", views: DR, years: [1907, 1921], file: "Index Books/2&3 DIRECT-REVERSE (1907-1921).pdf"}
+  "4&5":  {book: "4&5", views: DR, years: [1921, 1935], file: "Index Books/4&5 DIRECT-REVERSE (1921-1935).pdf", names: false}
+  "6 D":  {book: "6",  views: D, years: [1935, 1948], file: "Index Books/6 DIRECT (1935-1948).pdf"}
+  "6 R":  {book: "6",  views: R, years: [1935, 1948], file: "Index Books/6 REVERSE (1935-1948).pdf"}
+  "7 D":  {book: "7",  views: D, years: [1948, 1951], file: "Index Books/7 DIRECT (1948-1951).pdf"}
+  "7 R":  {book: "7",  views: R, years: [1948, 1951], file: "Index Books/7 REVERSE (1948-1951).pdf"}
+  "8 D":  {book: "8",  views: D, years: [1952, 1961], file: "Index Books/8 DIRECT (1952-1961).pdf"}
+  "8 R":  {book: "8",  views: R, years: [1952, 1961], file: "Index Books/8 REVERSE (1952-1961).pdf"}
+  "9 D":  {book: "9",  views: D, years: [1962, 1969], file: "Index Books/9 DIRECT (1962-1969).pdf"}
+  "9 R":  {book: "9",  views: R, years: [1962, 1969], file: "Index Books/9 REVERSE (1962-1969).pdf"}
+  "10 D": {book: "10", views: D, years: [1969, 1974], file: "Index Books/10 DIRECT (1969-1974).pdf"}
+  "10 R": {book: "10", views: R, years: [1969, 1974], file: "Index Books/10 REVERSE (1969-1974).pdf"}
+  "11 D": {book: "11", views: D, years: [1974, 1978], file: "Index Books/11 DIRECT (1974-1978).pdf"}
+  "11 R": {book: "11", views: R, years: [1974, 1978], file: "Index Books/11 REVERSE (1974-1978).pdf"}
+  "12 D": {book: "12", views: D, years: [1979, 1981], file: "Index Books/12 DIRECT (1979-1981).pdf"}
+  "12 R": {book: "12", views: R, years: [1979, 1981], file: "Index Books/12 REVERSE (1979-1981).pdf"}
+  "13 D": {book: "13", views: D, years: [1982, 1984], file: "Index Books/13 DIRECT (1982-1984).pdf"}
+  "13 R": {book: "13", views: R, years: [1982, 1984], file: "Index Books/13 REVERSE (1982-1984).pdf"}
+  "14 D": {book: "14", views: D, years: [1985, 1987], file: "Index Books/14 DIRECT (1985-1987).pdf"}
+  "14 R": {book: "14", views: R, years: [1985, 1987], file: "Index Books/14 REVERSE (1985-1987).pdf"}
+  "15 D": {book: "15", views: D, years: [1988, 1990], file: "Index Books/15 DIRECT (1988-1990).pdf"}
+  "15 R": {book: "15", views: R, years: [1988, 1990], file: "Index Books/15 REVERSE (1988-1990).pdf"}
+  "1A D": {book: "1A", views: D, years: [1991, 1992], file: "Index Books/(1A) DIRECT (1991-1992).pdf"}
+  "1A R": {book: "1A", views: R, years: [1991, 1992], file: "Index Books/(1A) REVERSE (1991-1992).pdf"}
+
+# Instrument-type spellings this county uses that the shared rules get wrong.
+# raw (uppercased, as indexed) -> [canonical, category]
+type_overrides:
+  "RELEASE ST": [LIEN_RELEASE, RELEASE]     # release of state tax lien
+  "MD":         [MEMORANDUM, OTHER]

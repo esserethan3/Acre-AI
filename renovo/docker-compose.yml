@@ -1,0 +1,72 @@
+# Permian mineral platform -- local stack.
+#
+#   docker compose up -d db          start Postgres + PostGIS
+#   docker compose logs -f db        watch it come up the first time
+#
+# The API runs on the host rather than in a container so you can edit and
+# reload it without a rebuild. Everything it needs is in .env.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: permian-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-permian}
+      POSTGRES_USER: ${PGUSER:-permian}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-permian}
+      # the loaders push large COPY streams; give them room
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    command: >
+      postgres
+      -c shared_buffers=1GB
+      -c work_mem=64MB
+      -c maintenance_work_mem=512MB
+      -c max_wal_size=4GB
+      -c random_page_cost=1.1
+      -c effective_cache_size=3GB
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - permian-data:/var/lib/postgresql/data
+      - ./schema:/schema:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-permian} -d ${PGDATABASE:-permian}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Query runner, so Claude can query the database from its own shell on this
+  # PC (which cannot reach localhost:5432). Drop a .sql file into db/_q/ and
+  # within a couple of seconds the result appears beside it as <name>.sql.out;
+  # the input is renamed .done. Stop it with: docker compose stop dbq
+  dbq:
+    image: postgis/postgis:16-3.4
+    container_name: permian-dbq
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      PGHOST: db
+      PGUSER: ${PGUSER:-permian}
+      PGPASSWORD: ${PGPASSWORD:-permian}
+      PGDATABASE: ${PGDATABASE:-permian}
+    volumes:
+      - ./_q:/q
+      - ./schema:/schema:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        mkdir -p /q
+        while true; do
+          for f in /q/*.sql; do
+            [ -e "$$f" ] || continue
+            psql -X -v ON_ERROR_STOP=1 -f "$$f" > "$$f.tmp" 2>&1
+            mv "$$f.tmp" "$$f.out"; mv "$$f" "$$f.done"
+          done
+          find /q -name '*.done' -mmin +1440 -delete 2>/dev/null
+          find /q -name '*.out' -mmin +1440 -delete 2>/dev/null
+          sleep 2
+        done
+
+volumes:
+  permian-data:

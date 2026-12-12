@@ -1,0 +1,11 @@
+# Howard County. Paths are relative to the project folder unless absolute.
+fips: "48227"
+name: Howard
+clerk_name: howard                    # clerk/counties/howard.yaml
+clerk_root: E:/Howard                 # clerk delivery on the My Passport drive (index CSVs + one TIFF per document)
+image_root: E:/Howard
+lease_series: [DR, OR, OPR]
+# base + minerals were loaded in the Sep 2026 six-county build; the clerk index was loaded 2 Nov 2026 from the
+# cloud workspace (schema/_clerk_load_*/load_howard.sql), since the Linux shell cannot mount E: drives.
+# The index covers the county's whole record (1877/1881 on), so no pre-1993 book OCR.
+skip: [base, minerals, clerk, pre93_text]

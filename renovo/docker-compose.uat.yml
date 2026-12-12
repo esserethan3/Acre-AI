@@ -1,0 +1,66 @@
+# UAT (test copy) database: a second Postgres + PostGIS beside production, refreshed from it with uat_refresh.sh.
+# Used from the UAT working copy (/mnt/data/landman/renovo-uat), whose .env sets
+#   COMPOSE_FILE=docker-compose.uat.yml  COMPOSE_PROJECT_NAME=renovo-uat  PGPORT=5433  PGPASSWORD=<its own>
+# Only reachable from this PC (127.0.0.1); the test app on port 8100 is what testers see, through the tunnel.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: permian-uat-db
+    restart: unless-stopped
+    shm_size: "8gb"
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-permian}
+      POSTGRES_USER: ${PGUSER:-permian}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?set PGPASSWORD in the UAT .env}
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    command: >
+      postgres
+      -c shared_buffers=1GB
+      -c work_mem=64MB
+      -c maintenance_work_mem=1GB
+      -c max_wal_size=4GB
+      -c random_page_cost=1.1
+      -c effective_cache_size=3GB
+    ports:
+      - "127.0.0.1:${PGPORT:-5433}:5432"
+    volumes:
+      - permian-uat-data:/var/lib/postgresql/data
+      - ./schema:/schema:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-permian} -d ${PGDATABASE:-permian}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # query runner for the UAT database (same as production's: drop a .sql in _q/, read <name>.sql.out)
+  dbq:
+    image: postgis/postgis:16-3.4
+    container_name: permian-uat-dbq
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      PGHOST: db
+      PGUSER: ${PGUSER:-permian}
+      PGPASSWORD: ${PGPASSWORD}
+      PGDATABASE: ${PGDATABASE:-permian}
+    volumes:
+      - ./_q:/q
+      - ./schema:/schema:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        mkdir -p /q
+        while true; do
+          for f in /q/*.sql; do
+            [ -e "$$f" ] || continue
+            psql -X -v ON_ERROR_STOP=1 -f "$$f" > "$$f.tmp" 2>&1
+            mv "$$f.tmp" "$$f.out"; mv "$$f" "$$f.done"
+          done
+          find /q -name '*.done' -mmin +1440 -delete 2>/dev/null
+          find /q -name '*.out' -mmin +1440 -delete 2>/dev/null
+          sleep 2
+        done
+
+volumes:
+  permian-uat-data:

@@ -1,0 +1,49 @@
+# Renovo / Texas Mineral Desk code repository: code and schema only.
+# Data, scans, load files and secrets stay on the machine.
+
+# secrets and per-machine settings (each working copy has its own .env)
+.env
+*.env.local
+check_api_key.bat
+
+# working folders and generated load files
+_q/
+_scratch/
+exports/
+schema/_*/
+schema/*.tsv
+clerk/counties/*/
+!clerk/counties/*.yaml
+__pycache__/
+*.pyc
+*.log
+
+# backups made by patch scripts
+*.bak
+*.bak_*
+*.pre-*
+*.orig
+*.v1
+*.v2
+
+# data files (they live under /mnt/data/landman, not in the code)
+*.pdf
+*.tif
+*.tiff
+*.zip
+*.7z
+*.gz
+*.dump
+*.jsonl
+*.tsv
+*.csv
+*.xlsx
+*.xls
+*.dbf
+*.shp
+*.shx
+*.gpkg
+*.geojson
+*.parquet
+*.sqlite
+.statewide_progress.json

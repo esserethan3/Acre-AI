@@ -1,0 +1,180 @@
+# Shared stage registry. Order matters. Each stage:
+#   kind: sql      run a schema file in the database container: psql -v county=<fips> -f /schema/<file>
+#         py       run a host command (python ... ); {placeholders} come from the county manifest
+#         docker   start a long Docker job and return (the job writes its own progress)
+#         check    nothing to run; only the check query is recorded
+#   needs: inputs that must be present (checked with SQL before running)
+#   check: SQL returning one number recorded after the stage (what it left behind)
+#   scope: county | all   ('all' stages rebuild every county with data; run them once per batch)
+stages:
+  - name: base
+    kind: check
+    about: Survey tracts, wells and parcels for the county (load/load_county.py from the RRC/TNRIS build).
+    check: SELECT count(*) FROM survey_tract WHERE county_fips = '{fips}'
+
+  - name: minerals
+    kind: py
+    about: Appraisal-district mineral roll, then link interests to tracts.
+    cmd:
+      - "{py} load/load_minerals.py {fips} --flat {mineral_flat} --leases {mineral_leases} --years {mineral_years}"
+      - "SQL 015_link_minerals.sql"
+    check: SELECT count(*) FROM mineral_interest WHERE county_fips = '{fips}'
+
+  - name: clerk
+    kind: py
+    about: County clerk index and images (inventory, extract, load) through the clerk package.
+    cmd:
+      - "{py} -m clerk {clerk_name} all"
+    check: SELECT count(*) FROM instrument WHERE county_fips = '{fips}'
+
+  - name: clerk_rematch
+    kind: sql
+    file: 044_instrument_rematch.sql
+    about: Quarter-section re-match where several abstracts share a section.
+    check: SELECT count(*) FROM instrument_tract_rematch r JOIN survey_tract t ON t.id = r.tract_id WHERE t.county_fips = '{fips}'
+
+  - name: hbp
+    kind: sql
+    file: 029_hbp.sql
+    about: Held-by-production screen per well and tract (needs statewide production and permits loaded).
+    needs: ["SELECT count(*) FROM pdq_month", "SELECT count(*) FROM instrument WHERE county_fips = '{fips}'"]
+    check: SELECT count(*) FROM hbp_tract WHERE county_fips = '{fips}'
+
+  - name: lease_targets
+    kind: sql
+    file: 048_lease_target.sql
+    about: List every lease, memorandum, amendment and ratification on the county's tracts that has not been read, with its page range.
+    check: SELECT count(*) FROM lease_target WHERE county_fips = '{fips}'
+
+  - name: lease_ocr
+    kind: docker
+    about: OCR the target lease pages (Docker job on this PC; resumable).
+    cmd:
+      - "{py} -m pipeline.lease_ocr_job {fips}"
+    check: SELECT count(*) FROM lease_target WHERE county_fips = '{fips}' AND ocr_done
+
+  - name: lease_rules
+    kind: py
+    about: Read lease terms from the OCR text with the rules engine; low-confidence leases are queued for the API.
+    cmd:
+      - "{py} -m pipeline.lease_rules {fips}"
+    check: SELECT count(*) FROM lease_terms l JOIN instrument i ON i.id = l.instrument_id WHERE i.county_fips = '{fips}'
+
+  - name: lease_api
+    kind: py
+    optional: true
+    about: Send queued low-confidence leases to the Claude API (needs ANTHROPIC_API_KEY).
+    cmd:
+      - "{py} -m pipeline.lease_api {fips}"
+    check: SELECT count(*) FROM lease_terms l JOIN instrument i ON i.id = l.instrument_id WHERE i.county_fips = '{fips}' AND l.source LIKE 'claude-api%'
+
+  - name: lease_verdict
+    kind: sql
+    file: 030b_lease_verdict.sql
+    about: Lease-by-lease verdicts (held, Pugh, depth, terminated ...) per tract.
+    check: SELECT count(*) FROM hbp_lease_read r JOIN survey_tract t ON t.id = r.tract_id WHERE t.county_fips = '{fips}'
+
+  - name: lease_rule
+    kind: py
+    about: Parse each lease's royalty and depth terms (granted depths, depth clause reference and footage) from its text into lease_rule.
+    cmd:
+      - "{py} -m pipeline.lease_rule_stage {fips}"
+    check: SELECT count(*) FROM lease_rule WHERE county_fips = '{fips}'
+
+  - name: lease_evidence
+    kind: sql
+    file: 062_lease_evidence.sql
+    about: Test each "held" lease against releases of record, later leases from the same lessor and the wells on its lands; link amendments.
+    check: SELECT count(*) FROM hbp_lease_read r JOIN survey_tract t ON t.id = r.tract_id WHERE t.county_fips = '{fips}' AND r.verdict IS DISTINCT FROM r.verdict_v1
+
+  - name: lease_royalty
+    kind: sql
+    scope: all
+    file: 061_tract_lease_royalty.sql
+    about: Royalty range and latest lease royalty per tract, from the recorded leases.
+    check: SELECT count(*) FROM tract_lease_royalty r JOIN survey_tract t ON t.id = r.tract_id WHERE t.county_fips = '{fips}'
+
+  - name: holders
+    kind: sql
+    file: 040_tract_holder_clerk.sql
+    about: Record holders from the clerk index where the appraisal roll has none.
+    check: SELECT count(DISTINCT tract_id) FROM tract_holder_clerk WHERE county_fips = '{fips}'
+
+  - name: pre93_text
+    kind: py
+    about: Load OCR text of pre-1993 deed, lease and trust books; tie pages to tracts by the legal descriptions they mention.
+    cmd:
+      - "{py} -m pipeline.pre93_text {fips}"
+    check: SELECT count(*) FROM pre93_page WHERE county_fips = '{fips}'
+
+  - name: glo_state
+    kind: py
+    about: GLO state leases, units and PSF lands for the county (GeoJSON pulled from the GLO ArcGIS services).
+    cmd:
+      - "{py} load/glo_state_load.py"
+      - "SQL _glo_load/glo_state_load.sql"
+    check: SELECT count(*) FROM glo_state_feature WHERE upper(county) LIKE upper('%{name}%')
+
+  - name: glo_grants
+    kind: py
+    optional: true
+    about: GLO Land Grant records (patents) for every abstract, from the harvest CSV.
+    cmd:
+      - "{py} -m pipeline.glo_grants {fips}"
+    check: SELECT count(*) FROM glo_land_grant WHERE county_fips = '{fips}'
+
+  - name: value
+    kind: sql
+    scope: all
+    file: 042_tract_value.sql
+    about: Royalty value per net mineral acre.
+    check: SELECT count(*) FROM tract_value WHERE county_fips = '{fips}'
+
+  - name: opportunity
+    kind: sql
+    scope: all
+    file: 034_opportunity.sql
+    about: Opportunity score v1 inputs (open acreage, activity, rock).
+    check: SELECT count(*) FROM tract_opportunity WHERE county_fips = '{fips}'
+
+  - name: opportunity_v2
+    kind: sql
+    scope: all
+    file: 043_opportunity_v2.sql
+    about: v2 parts (value, owners, well condition).
+    check: SELECT count(*) FROM tract_opportunity WHERE county_fips = '{fips}' AND model = 'v2'
+
+  - name: availability
+    kind: sql
+    scope: all
+    file: 046_tract_availability.sql
+    about: Availability status per tract and the live v3 score.
+    check: SELECT count(*) FROM tract_availability WHERE county_fips = '{fips}'
+
+  - name: coverage
+    kind: sql
+    scope: all
+    file: 047_tract_coverage.sql
+    about: Per-tract coverage of every data layer, so the app can show what is known about any abstract.
+    check: SELECT round(avg(completeness)) FROM tract_coverage WHERE county_fips = '{fips}'
+
+  - name: lease_gaps
+    kind: sql
+    scope: all
+    file: 067_lease_gap.sql
+    about: Lease gap finder v1 (depth, acreage, owner, time, expiring), ranked; rebuilt for all counties.
+    check: SELECT count(*) FROM lease_gap WHERE county_fips = '{fips}'
+
+  - name: legal_leads
+    kind: sql
+    scope: all
+    file: 069_legal_lead.sql
+    about: Legal review leads (producing with no live lease, Pugh-released land produced, ended but unreleased, unleased owners, pooling without a clause, royalty wording), ranked.
+    check: SELECT count(*) FROM legal_lead WHERE county_fips = '{fips}'
+
+  - name: legal_depth
+    kind: py
+    about: Legal review leads from depth clauses (production below the line set when the clause took effect), through the app's depth engine.
+    cmd:
+      - "{py} -m pipeline.legal_depth {fips}"
+    check: SELECT count(*) FROM legal_lead WHERE county_fips = '{fips}' AND lead_type = 'DEPTH_PRODUCED'

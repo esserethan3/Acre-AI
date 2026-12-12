@@ -1,0 +1,13 @@
+# Glasscock County (48173) clerk delivery: one XML index file per recorded document, beside its images.
+# Copied Nov 2026 from the county's drive to Jake's My Passport (E:\Glasscock): 825,586 files, 49 GB.
+#   flat       E:\Glasscock\<Number>.xml + one TIFF per page (<Number>-0001.tif ...): the converted back file to 2017
+#   Recording  E:\Glasscock\Recording\<YYYY>\<Mon>\<DD>\<Number>.xml + one multi-page <Number>.tif (2018 on)
+# Read by clerk/kofile_xml.py (python -m clerk.kofile_xml glasscock --out schema\_clerk_load_gc), loaded by
+# schema/_clerk_load_gc/load_glasscock.sql. Type mappings for the full-word types are applied in that SQL.
+county_fips: "48173"
+name: Glasscock
+root: E:/Glasscock
+received: 2026-11
+adapters:
+- name: kofile_xml
+  files: ['*.xml', 'Recording/*/*/*/*.xml']

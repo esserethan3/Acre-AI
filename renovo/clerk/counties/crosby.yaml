@@ -1,0 +1,12 @@
+# Crosby County (48107) clerk delivery: pipe-delimited instrument index (.txt) + one PDF per instrument, 1990-2026.
+# Most years arrive as zips (about 18 GB); 14_load_crosby.sh unpacks them under <root>/_unzipped/ first.
+# Monthly deliveries since Aug 2026 sit unzipped in "CROSBY <MONTH> 2026". Images are found by file name.
+# Load on the Linux PC:  python -m clerk.tools.load_doc_csv crosby
+county_fips: "48107"
+name: Crosby
+root: /mnt/data/landman/E_drive/Crosby
+received: 2026-11
+image_layout: find
+adapters:
+- name: crosby_pipe
+  files: ['*/*.txt', '*/*/*.txt', '_unzipped/*/*.txt', '_unzipped/*/*/*.txt', '_unzipped/*/*/*/*.txt']

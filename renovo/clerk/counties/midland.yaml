@@ -1,0 +1,87 @@
+# Midland County (48329) clerk delivery: VeraCrypt vault on jump drive USB2426 (copied 19 Nov 2026, 1,855,788 files,
+# 446 GB). Indexes/<year>.txt (pipe-delimited, 1800-2026; parties, structured or text legals, related documents)
+# and Images/<year>/<type>/<YYYYMMDD>/<document>.tif, which the index's NEWPATH column names exactly.
+# Load on the Linux PC:  python -m clerk.tools.load_doc_csv midland
+county_fips: '48329'
+name: Midland
+root: /mnt/data/landman/E_drive/Midland
+received: 2026-11
+extra_sql:
+- 066_type_map_fullword.sql
+adapters:
+- name: midland_pipe
+  files:
+  - Indexes/*.txt
+type_overrides:
+  TRANSFER:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  FINANCE STMT:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  CONTINUATION F/S:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  TERMINATION F/S:
+  - LIEN_RELEASE
+  - RELEASE
+  HOSPITAL LIEN:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  APPOINT SUB TTEE:
+  - DEED_OF_TRUST
+  - LIEN
+  REMV & APPT SUB TTEE:
+  - DEED_OF_TRUST
+  - LIEN
+  D/T TO SEC ASMPT:
+  - DEED_OF_TRUST
+  - LIEN
+  MODIFICATION AGR:
+  - DEED_OF_TRUST
+  - LIEN
+  PTL RELEASE OF LIEN:
+  - LIEN_RELEASE
+  - RELEASE
+  AMD OIL & GAS LEASE:
+  - LEASE_AMENDMENT
+  - LEASE
+  ORR ASGN:
+  - ORRI_ASSIGNMENT
+  - ASSIGNMENT
+  PTL ASG:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  STIP OF INTEREST:
+  - MINERAL_ROYALTY_DEED
+  - CONVEYANCE
+  ASSUMPTION W/D:
+  - WARRANTY_DEED
+  - CONVEYANCE
+  LETTER:
+  - PATENT
+  - CONVEYANCE
+  UNIT:
+  - POOLING_DESIGNATION
+  - POOLING
+  HOMESTEAD DESIGNATION:
+  - AFFIDAVIT
+  - AFFIDAVIT
+  BILL OF SALE:
+  - BILL_OF_SALE
+  - OTHER
+  REVOC POWER ATTY:
+  - POWER_OF_ATTORNEY
+  - OTHER
+  DIVORCE:
+  - DIVORCE_DECREE
+  - OTHER
+  CEMETERY DEED:
+  - DEED
+  - CONVEYANCE
+  ASSUMED NAME:
+  - MEMORANDUM
+  - OTHER
+  LIS PENDENS:
+  - LIS_PENDENS
+  - OTHER

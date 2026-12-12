@@ -1,0 +1,164 @@
+# Hockley County (48219) clerk delivery: a VeraCrypt vault holding hockley.zip, unpacked to
+# /mnt/data/landman/E_drive/Hockley/hockley/: IndexData.txt (pipe-delimited, one line per indexed field, 419,844
+# documents 1884-2026) and Images/ (TIFFs; viewer root CLERK_ROOT_48219 = .../hockley/Images).
+# Load on the Linux PC:  python -m clerk.tools.load_doc_csv hockley
+county_fips: '48219'
+name: Hockley
+root: /mnt/data/landman/E_drive/Hockley/hockley
+image_root: /mnt/data/landman/E_drive/Hockley/hockley/Images
+received: 2026-11
+adapters:
+- name: hockley_pipe
+  files:
+  - IndexData.txt
+type_overrides:
+  RLIEN:
+  - LIEN_RELEASE
+  - RELEASE
+  RLDT:
+  - LIEN_RELEASE
+  - RELEASE
+  RJDG:
+  - LIEN_RELEASE
+  - RELEASE
+  ROFTL:
+  - LIEN_RELEASE
+  - RELEASE
+  ROSTL:
+  - LIEN_RELEASE
+  - RELEASE
+  OAGL:
+  - OIL_GAS_LEASE
+  - LEASE
+  MOGL:
+  - MEMO_OIL_GAS_LEASE
+  - LEASE
+  ROGL:
+  - LEASE_RELEASE
+  - LEASE
+  RATL:
+  - RATIFICATION
+  - LEASE
+  RAT:
+  - RATIFICATION
+  - LEASE
+  RATA:
+  - RATIFICATION
+  - LEASE
+  MODL:
+  - LEASE_AMENDMENT
+  - LEASE
+  AOGL:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  AOL:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  AOLN:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  ASMT:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  ABOS:
+  - ASSIGNMENT
+  - ASSIGNMENT
+  AORI:
+  - ORRI_ASSIGNMENT
+  - ASSIGNMENT
+  MIND:
+  - MINERAL_ROYALTY_DEED
+  - CONVEYANCE
+  ROYD:
+  - MINERAL_ROYALTY_DEED
+  - CONVEYANCE
+  D:
+  - DEED
+  - CONVEYANCE
+  GD:
+  - GIFT_DEED
+  - CONVEYANCE
+  TD:
+  - FIDUCIARY_OR_CORRECTION_DEED
+  - CONVEYANCE
+  STD:
+  - FIDUCIARY_OR_CORRECTION_DEED
+  - CONVEYANCE
+  COD:
+  - FIDUCIARY_OR_CORRECTION_DEED
+  - CONVEYANCE
+  SD:
+  - FIDUCIARY_OR_CORRECTION_DEED
+  - CONVEYANCE
+  TLIEN:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  LNOT:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  AOJ:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  FS:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  HL:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  TXHE:
+  - LIEN_OR_JUDGMENT
+  - LIEN
+  MODI:
+  - DEED_OF_TRUST
+  - LIEN
+  PRDT:
+  - DEED_OF_TRUST
+  - LIEN
+  EA:
+  - EASEMENT_SURFACE
+  - SURFACE
+  ROWD:
+  - EASEMENT_SURFACE
+  - SURFACE
+  CCPR:
+  - PROBATE_RECORD
+  - PROBATE
+  PR:
+  - PROBATE_RECORD
+  - PROBATE
+  PROB:
+  - PROBATE_RECORD
+  - PROBATE
+  AFFH:
+  - AFFIDAVIT_OF_HEIRSHIP
+  - PROBATE
+  HD:
+  - AFFIDAVIT
+  - AFFIDAVIT
+  RENTDO:
+  - DIVISION_ORDER
+  - OTHER
+  DBA:
+  - MEMORANDUM
+  - OTHER
+  NMCC:
+  - MEMORANDUM
+  - OTHER
+  CCM:
+  - MEMORANDUM
+  - OTHER
+  SUBA:
+  - AGREEMENT
+  - OTHER
+  OPTI:
+  - AGREEMENT
+  - OTHER
+  CORR:
+  - FIDUCIARY_OR_CORRECTION_DEED
+  - CONVEYANCE
+  CONTR: [AGREEMENT, OTHER]
+  AMOL: [LEASE_AMENDMENT, LEASE]
+  PASL: [ASSIGNMENT, ASSIGNMENT]
+  RHLN: [LIEN_RELEASE, RELEASE]
+  BOS: [BILL_OF_SALE, OTHER]
+  MCHA: [LIEN_OR_JUDGMENT, LIEN]

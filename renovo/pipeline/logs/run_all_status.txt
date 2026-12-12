@@ -1,0 +1,141 @@
+2026-10-27 09:47:56  START run_all county=48317 workers=13 api_key_set=False log=C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\run_all_20261027_094756.log
+2026-10-27 09:47:57  PHASE 1 restart app
+2026-10-27 10:08:31  START run_all county=48317 workers=13 api_key_set=False log=C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\run_all_20261027_100831.log
+2026-10-27 10:08:31  PHASE 1 restart app
+2026-10-27 10:14:26  START run_all county=48317 workers=13 api_key_set=False log=C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\run_all_20261027_101426.log
+2026-10-27 10:14:34  PHASE 1 skipped: API restarted in the last 15 minutes
+2026-10-27 10:14:35  PHASE 2 priority-1 leases
+2026-10-27 10:14:35  lease OCR start (priority <= 1)
+2026-10-27 10:49:02  START run_all county=48317 workers=13 api_key_set=False log=C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\run_all_20261027_104902.log
+2026-10-27 10:49:06  PHASE 1 skipped: API already running the latest code
+2026-10-27 10:49:06  PHASE 2 priority-1 leases
+2026-10-27 10:49:06  lease OCR start (priority <= 1)
+2026-10-27 10:49:12  lease OCR finished (priority <= 1) exit=137
+2026-10-27 10:49:13  PHASE 2 pipeline --from lease_rules
+2026-10-27 10:49:29  PHASE 2 pipeline exit=1 coverage: 1036 tracts; completeness avg 75%; 270 at 80%+
+2026-10-27 10:49:29  PHASE 3 remaining lease queue
+2026-10-27 10:49:30  lease OCR start (priority <= 3)
+2026-10-27 10:49:57  lease OCR finished (priority <= 1) exit=137
+2026-10-27 10:49:57  PHASE 2 pipeline --from lease_rules
+2026-10-27 10:50:04  PHASE 2 pipeline exit=1 coverage: 1036 tracts; completeness avg 75%; 270 at 80%+
+2026-10-27 10:50:04  PHASE 3 remaining lease queue
+2026-10-27 10:50:04  lease OCR start (priority <= 3)
+2026-10-27 10:50:14  lease OCR finished (priority <= 3) exit=137
+2026-10-27 10:50:14  PHASE 3 pipeline --from lease_rules
+2026-10-27 10:50:22  PHASE 3 pipeline exit=1 coverage: 1036 tracts; completeness avg 75%; 270 at 80%+
+2026-10-27 10:50:22  PHASE 4 resume pre-1993 book OCR
+2026-10-27 10:50:32  DONE book OCR resumed; rerun 'python -m pipeline 48317 run --only pre93_text' then '--from value' as volumes finish
+2026-10-27 10:53:51  START run_all county=48317 workers=13 api_key_set=False log=C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\run_all_20261027_105351.log
+2026-10-27 10:53:56  PHASE 1 skipped: API already running the latest code
+2026-10-27 10:53:56  PHASE 2 priority-1 leases
+2026-10-27 10:53:57  lease OCR start (priority <= 1)
+2026-10-27 11:46:09  lease OCR finished (priority <= 1) exit=0
+2026-10-27 11:46:09  PHASE 2 pipeline --from lease_rules
+2026-10-27 11:49:06  PHASE 2 pipeline exit=0 coverage: 1036 tracts; completeness avg 82%; 624 at 80%+
+2026-10-27 11:49:06  PHASE 3 remaining lease queue
+2026-10-27 11:49:06  lease OCR start (priority <= 3)
+2026-10-27 18:46:13  BATCH test: 10 newest leases
+2026-10-27 19:04:24  BATCH waiting for run_all to finish lease OCR and rules for the whole queue
+2026-10-27 19:04:24  BATCH submitting the whole queue
+2026-10-27 19:04:36  BATCH submitted; waiting for results
+2026-10-27 19:09:57  BATCH results collected; re-scoring
+2026-10-27 19:11:27  BATCH test done; see C:\Users\<you>\OneDrive\Desktop\Texas GLO Project\db\pipeline\logs\lease_batch_20261027_184613.log
+2026-10-27 19:19:30  BATCH DONE re-score exit=0 coverage: 1036 tracts; completeness avg 82%; 624 at 80%+
+2026-10-27 19:39:44  BATCH waiting for run_all to finish lease OCR and rules for the whole queue
+2026-10-27 21:16:55  [48495] waiting for the Martin run (run_martin_all) to finish its lease OCR
+2026-10-28 01:30:27  lease OCR finished (priority <= 3) exit=0
+2026-10-28 01:30:27  PHASE 3 pipeline --from lease_rules
+2026-10-28 01:38:15  PHASE 3 pipeline exit=0 coverage: 1036 tracts; completeness avg 90%; 886 at 80%+
+2026-10-28 01:38:15  PHASE 4 resume pre-1993 book OCR
+2026-10-28 01:38:17  DONE book OCR resumed; rerun 'python -m pipeline 48317 run --only pre93_text' then '--from value' as volumes finish
+2026-10-28 01:39:46  BATCH submitting the whole queue
+2026-10-28 01:40:59  BATCH submitted; waiting for results
+2026-10-28 01:41:55  [48495] START run_county workers=13 images=E:\Winkler
+2026-10-28 01:41:56  [48495] lease OCR start (priority <= 1)
+2026-10-28 01:46:59  BATCH results collected; re-scoring
+2026-10-28 01:50:36  BATCH DONE re-score exit=0 coverage: 1036 tracts; completeness avg 90%; 889 at 80%+
+2026-10-28 02:37:11  [48495] lease OCR finished (priority <= 1) exit=0
+2026-10-28 02:37:11  [48495] PHASE A rules
+2026-10-28 02:37:54  [48495] PHASE A Claude batch (priority <= 1)
+2026-10-28 02:38:01  [48495] PHASE A re-score
+2026-10-28 02:39:49  [48495] PHASE A done exit=0 coverage: 1060 tracts; completeness avg 68%; 203 at 80%+
+2026-10-28 02:39:49  [48495] lease OCR start (priority <= 3)
+2026-10-28 11:08:58  BATCH submitting the whole queue
+2026-10-28 11:09:06  BATCH submitted; waiting for results
+2026-10-28 11:14:12  BATCH results collected; re-scoring
+2026-10-28 11:17:24  BATCH DONE re-score exit=0 coverage: 1060 tracts; completeness avg 68%; 213 at 80%+
+2026-10-28 11:55:06  INDEX START render + transcribe (direct view, books 12-15 and 1A)
+2026-10-28 11:55:06  INDEX render 12D
+2026-10-28 12:06:18  INDEX render 13D
+2026-10-28 12:19:48  INDEX render 14D
+2026-10-28 12:34:47  INDEX render 15D
+2026-10-28 12:50:58  INDEX render 1AD
+2026-10-28 13:03:50  INDEX rendered 2086 pages; submitting batches
+2026-10-28 13:10:16  INDEX submitted; waiting for results
+2026-10-28 13:25:45  INDEX DONE 2086 pages transcribed (results in C:\Users\<you>\Downloads\idx_pages\out)
+INDEX retry done
+2026-10-28 14:28:56  GAPS build OCR image
+2026-10-28 14:29:03  GAPS deed-page OCR started (container lgs-deed-ocr, 6 workers): docker logs -f lgs-deed-ocr
+2026-10-28 14:29:04  GAPS book OCR restarted with DT 70-132 and DR 184-325 first (container lgs-ocr, 5 workers)
+COSTTEST done
+2026-10-28 16:50:41  INDEX START render + transcribe (pre1979)
+2026-10-28 16:50:41  INDEX render B01
+EXCERPT14 test done
+2026-10-28 17:02:38  INDEX render B023
+2026-10-28 17:22:19  INDEX render B045
+2026-10-28 17:46:45  INDEX render 6D
+2026-10-28 18:02:55  INDEX render 7D
+2026-10-28 18:19:11  INDEX render 8D
+2026-10-28 18:41:13  INDEX render 9D
+2026-10-28 19:04:35  INDEX render 10D
+2026-10-28 19:29:31  INDEX render 11D
+2026-10-28 19:53:53  INDEX rendered 3742 pages; submitting batches
+2026-10-28 20:09:15  INDEX submitted; waiting for results
+2026-10-28 20:19:59  INDEX DONE 3742 pages transcribed (results in C:\Users\<you>\Downloads\idx_pages_pre1979\out)
+2026-10-29 10:39:44  [48495] waiting for the Martin run (run_martin_all) to finish its lease OCR
+2026-10-29 10:39:44  [48495] START run_county workers=13 images=E:\Winkler
+2026-10-29 10:39:44  [48495] lease OCR start (priority <= 1)
+2026-10-29 10:39:54  [48495] lease OCR finished (priority <= 1) exit=0
+2026-10-29 10:39:54  [48495] PHASE A rules
+EXCERPT16 test done
+2026-10-29 10:47:11  [48317 old leases] START lease OCR for pre-1993 leases (3 workers, alongside the other jobs)
+DT test done
+2026-10-29 10:52:08  [48495] PHASE A Claude batch (priority <= 1)
+2026-10-29 10:52:11  [48495] PHASE A re-score
+2026-10-29 10:58:29  [48495] PHASE A done exit=0 coverage: 1060 tracts; completeness avg 80%; 827 at 80%+
+2026-10-29 10:58:29  [48495] lease OCR start (priority <= 3)
+2026-10-30 09:45:58  [48495] lease OCR finished (priority <= 3) exit=0
+2026-10-30 09:45:58  [48495] PHASE B rules
+2026-10-30 09:47:29  [48495] PHASE B Claude batch (priority <= 3)
+2026-10-30 09:59:28  [48495] PHASE B re-score
+2026-10-30 10:05:30  [48495] PHASE B done exit=0 coverage: 1060 tracts; completeness avg 80%; 835 at 80%+
+2026-10-30 10:05:34  [48495] DONE run_county; pre-1993 book OCR resumed (priority: DT:70-132,DR:184-325)
+2026-10-30 14:15:36  [48317 old leases] lease OCR finished exit=0
+2026-10-30 14:15:36  [48317 old leases] rules engine
+2026-10-30 14:20:54  [48317 old leases] Claude batch (priority 4 only)
+2026-10-30 14:23:54  [48317 old leases] re-score
+2026-10-30 15:13:46  [48317 old leases] DONE exit=0 coverage: 1036 tracts; completeness avg 91%; 909 at 80%+
+2026-11-07 18:40:56  [48003] START run_county workers=13 images=E:\Andrews
+2026-11-07 18:40:56  [48003] lease OCR start (priority <= 1)
+2026-11-07 23:27:56  [48003] lease OCR finished (priority <= 1) exit=0
+2026-11-07 23:27:57  [48003] PHASE A rules
+2026-11-07 23:29:47  [48003] PHASE A re-score
+2026-11-07 23:29:57  [48003] PHASE A done exit=1 coverage: 1930 tracts; completeness avg 64%; 100 at 80%+
+2026-11-07 23:29:57  [48003] lease OCR start (priority <= 3)
+2026-11-08 21:09:45  [48003] lease OCR finished (priority <= 3) exit=0
+2026-11-08 21:09:45  [48003] PHASE B rules
+2026-11-08 21:25:48  [48003] PHASE B re-score
+2026-11-08 21:31:26  [48003] PHASE B done exit=0 coverage: 1930 tracts; completeness avg 82%; 1509 at 80%+
+2026-11-08 21:31:27  [48003] DONE run_county; pre-1993 book OCR resumed (priority: DT:70-132,DR:184-325)
+2026-11-08 21:31:28  [48227] START run_county workers=13 images=E:\Howard max_priority=3
+2026-11-08 21:31:28  [48227] lease OCR start (priority <= 1)
+2026-11-08 22:23:48  [48227] lease OCR finished (priority <= 1) exit=0
+2026-11-08 22:23:48  [48227] PHASE A rules
+2026-11-08 22:24:27  [48227] PHASE A re-score
+2026-11-08 22:28:06  [48227] PHASE A done exit=0 coverage: 1237 tracts; completeness avg 75%; 343 at 80%+
+2026-11-08 22:28:06  [48227] lease OCR start (priority <= 3)
+2026-11-10 02:09:30  [48227] lease OCR finished (priority <= 3) exit=0
+2026-11-10 02:09:30  [48227] PHASE B rules
+2026-11-10 02:30:55  [48227] PHASE B re-score
+2026-11-10 02:36:14  [48227] PHASE B done exit=0 coverage: 1237 tracts; completeness avg 89%; 1015 at 80%+
+2026-11-10 02:36:15  [48227] DONE run_county; pre-1993 book OCR resumed (priority: DT:70-132,DR:184-325)

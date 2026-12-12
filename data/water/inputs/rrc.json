@@ -1,8 +1,8 @@
 {
  "source": "rrc",
  "version": "refresh-inputs-1",
- "built": "2026-11-10",
- "commit": "f51b2a3661ba6777dc865b770a122ecbf7c98012",
+ "built": "2026-12-12",
+ "commit": "c1391f6efc010d62b8ad054c1a0d24fc6c76fcad",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,50 +10,50 @@
    "written_by": [
     "platform/bulk/build_uic.py"
    ],
-   "sha256": "d9a85beda1acdda2"
+   "sha256": "7913dc069a4ff27e"
   },
   "data/water/uic_tests.json": {
    "written_by": [
     "platform/bulk/build_uic_tests.py"
    ],
-   "sha256": "01788687e8a18ba6"
+   "sha256": "debc59490ea71a01"
   },
   "data/water/rrc_wellbores.json.gz": {
    "written_by": [
     "platform/bulk/build_rrc_wellbores.py"
    ],
-   "sha256": "c0049e6a56bdb794"
+   "sha256": "a5a80c6c3a875903"
   },
   "data/water/surface_casing.json.gz": {
    "written_by": [
     "platform/bulk/build_surface_casing.py"
    ],
-   "sha256": "99bc7de3a864bd8c"
+   "sha256": "cc220e7d00152a6d"
   },
   "data/water/disposal_wells.json": {
    "written_by": [
     "platform/bulk/build_disposal.py"
    ],
-   "sha256": "b3fa0abd6773860c"
+   "sha256": "4742bb09e7e876be"
   },
   "data/water/rrc_waste_sites.json": {
    "written_by": [
     "platform/bulk/build_rrc_waste_sites.py"
    ],
-   "sha256": "db387f8e783f888a"
+   "sha256": "61f9fe0545e32fec"
   },
   "data/water/orphan_wells.json.gz": {
    "written_by": [
     "platform/bulk/build_orphan_wells.py",
     "platform/bulk/build_orphan_wells.py --no-download"
    ],
-   "sha256": "4a3f1d5777552486"
+   "sha256": "526264b152240568"
   },
   "data/water/rrc_api_locations.json": {
    "written_by": [
     "platform/bulk/build_rrc_api_locations.py"
    ],
-   "sha256": "738a98bf6fd5053c"
+   "sha256": "31fcfdd596846079"
   }
  },
  "builders": {
@@ -63,7 +63,7 @@
     {
      "folder": "data/water/raw/rrc_disposal",
      "files": 49,
-     "sha256": "066b9d59a28551d3"
+     "sha256": "e9250a71bea60429"
     }
    ],
    "untracked": [],
@@ -76,7 +76,7 @@
     {
      "folder": "data/water/raw/rrc_disposal",
      "files": 49,
-     "sha256": "066b9d59a28551d3"
+     "sha256": "e9250a71bea60429"
     }
    ],
    "removed": []
@@ -90,8 +90,8 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-10-26.zip",
-     "sha256": "9ac78408f29f7caf"
+     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
+     "sha256": "288e8c4d35a5670e"
     }
    ],
    "untracked": [],
@@ -101,7 +101,7 @@
    "code_files_read": 4,
    "wrote": [
     "data/water/orphan_wells.json.gz",
-    "data/water/raw/rrc_orphan/orphanwells-10-26.zip",
+    "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
     "data/water/raw/rrc_orphan/source.json"
    ],
    "removed": []
@@ -115,12 +115,12 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-10-26.zip",
-     "sha256": "9ac78408f29f7caf"
+     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
+     "sha256": "288e8c4d35a5670e"
     },
     {
      "path": "data/water/raw/rrc_orphan/source.json",
-     "sha256": "9a8d4d8e02405430"
+     "sha256": "b3aed000927b0ff8"
     }
    ],
    "untracked": [],
@@ -141,12 +141,12 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-10-26.zip",
-     "sha256": "9ac78408f29f7caf"
+     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
+     "sha256": "288e8c4d35a5670e"
     },
     {
      "path": "data/water/raw/rrc_orphan/source.json",
-     "sha256": "9a8d4d8e02405430"
+     "sha256": "b3aed000927b0ff8"
     }
    ],
    "untracked": [],
@@ -349,7 +349,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "c6c954d37be1dacc"
+     "sha256": "671d577c1f688f0b"
     }
    ],
    "missing_optional": [],
@@ -368,8 +368,14 @@
     "data/gwdb/gwdb.meta.json",
     "data/mag/mag.meta.json",
     "data/market/glo_easement_rates.json",
+    "data/oil/benchmark_prices.json",
+    "data/oil/counties/meta.json",
     "data/oil/design_read.json",
+    "data/oil/dispositions/meta.json",
+    "data/oil/dossier_cases/317.json",
     "data/oil/glo_lease_bids.json",
+    "data/oil/operators.meta.json",
+    "data/oil/production/meta.json",
     "data/oil/university_lands_surface.json",
     "data/oil/wells.meta.json",
     "data/overlays/aquifer_exemptions.meta.json",
@@ -404,6 +410,7 @@
     "data/water/district_agol_probe.json",
     "data/water/district_aquifer_atlas.json",
     "data/water/district_drilling_permits.json",
+    "data/water/district_enabling_laws.json",
     "data/water/district_fee_docs.json",
     "data/water/district_fee_requests.json",
     "data/water/district_fee_schedules.json",
@@ -412,12 +419,28 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/blanco_pedernales_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
+    "data/water/district_permit_registers/lone_star_groundwater_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/menard_county_underground_water_district.json",
+    "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/prairielands_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/southwestern_travis_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
+    "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
+    "data/water/district_reply_production/lone_star_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/prairielands_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/southwestern_travis_county_groundwater_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",

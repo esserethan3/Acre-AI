@@ -44382,16 +44382,28 @@ _sp385.loader.exec_module(_lr385)
 with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8", newline="") as _fh385:
     _ar385 = list(_csv385.DictReader(_fh385))
 _inv385 = {"72b1c09402691d0282a23a0cc0ce5e659bb2d5532a3c7dd603ff506b48ecbd45": ("19", "43461", "replies/frac24_19"),
-           "6484edcf9ccfbbb3ad8d6c92760979ce2394210460e0b859ede02b5389d421bd": ("15", "131831", "replies/frac24_15/1a1b225b322d4a2e")}
+           "6484edcf9ccfbbb3ad8d6c92760979ce2394210460e0b859ede02b5389d421bd":
+               ("15", "131831", "replies/frac24_15/1a1b225b322d4a2e"),
+           # Jeff Davis County UWCD's invoice as its office sent it again on 2026-11-17 (read 2026-12-12)
+           "6a4c8ea9e2507648a33b5415f4b78063a16d99573597576a9f5a04309dcd2c97":
+               ("19", "116049", "replies/frac24_19/1a1eaa87bad0b2a4")}
+# The other files logged without a name, all read on 2026-12-12: Southwestern Travis County GCD's workbook, whose
+# file name names the requester, and one holder's three production reports from Blanco-Pedernales GCD.
+_nk385 = {"a9fb5c015ff6826f0ca21237f9fb05e8b5500f7ba58e7ae729d553ecfcb1b384",
+          "87e1ce6b6770ea5a0dc0892c80d5bca992d8998cda56ca76ccdd9453e7160f42",
+          "9a168c1766a0e68fb8a5742b2a6bfba0bd1184bd34f6dbca68ef4361cd17fac5",
+          "3480a1dae990e9acf2cdf2c7c5c989cd95cf253da36b275bdf4bd87c7086058f"}
 check(all(sum(1 for r in _ar385 if r["sha256"] == h and r["log"] == "frac24" and (r["n"], r["bytes"], r["saved_under"]) == v
               and r["attachment"] == _lr385.NAME_NOT_KEPT) == 1 for h, v in _inv385.items()),
-      "the two invoices, Jeff Davis County UWCD's (frac24 n=19) and Colorado County GCD's (n=15), are logged by their size, "
-      "sha256 and folder, and their file names, which name the requester, are not kept")
+      "the invoices, Jeff Davis County UWCD's (frac24 n=19, and the copy its office sent again on 11-17) and Colorado "
+      "County GCD's (n=15), are logged by their size, sha256 and folder, and their file names are not kept")
 check(not [r["n"] for r in _ar385 if _re385.search(r"invoice", r["attachment"], _re385.I)]
-      and _lr385.NAME_NOT_KEPT not in {r["attachment"] for r in _ar385 if r["sha256"] not in _inv385},
-      "  no attachment name in the record says invoice, and no other row lost its name: an invoice made out to the "
-      "requester goes in with --name-not-kept")
-del _ar385, _inv385
+      and _lr385.NAME_NOT_KEPT not in {r["attachment"] for r in _ar385 if r["sha256"] not in set(_inv385) | _nk385}
+      and all(sum(1 for r in _ar385 if r["sha256"] == h and r["attachment"] == _lr385.NAME_NOT_KEPT) == 1
+              for h in _nk385),
+      "  no attachment name in the record says invoice, and no other row lost its name but the four of 2026-12-12 (a "
+      "workbook named for the requester, one holder's three reports): an invoice goes in with --name-not-kept")
+del _ar385, _inv385, _nk385
 release_stores()
 # ---------------------------------------------------------------- the groundwater line reads two districts' own summary sheets (2026-11-15)
 print("\nthe groundwater line: Colorado County GCD's and San Patricio County GCD's own summary sheets, read cell by cell")
@@ -46435,6 +46447,71 @@ check(len(_sent430) >= 70 and not _bad430,
       f"  each of the {len(_sent430)} texts as sent names the account it went from as Ethan's Gmail, and its sign-off "
       f"reads [his Gmail address: not kept in the repository] where his address stood: {_bad430[:3]}")
 
+
+# ---------------------------------------------------------------- the mail check of 2026-12-12: seven replies
+print("\nthe water replies read on 2026-12-12: six districts' records and an invoice sent again, in their logs, the "
+      "attachments table and the queue; a follow-up noted on each request past due")
+import collections as _co1212                                              # noqa: E402
+import csv as _csv1212                                                     # noqa: E402
+
+_rq1212 = os.path.join(_REPO, "records_requests", "water")
+_lg1212: dict = {}
+for _f1212 in ("oil_set", "frac24", "registers"):
+    with open(os.path.join(_rq1212, _f1212 + "_reply_log.csv"), encoding="utf-8", newline="") as _fh1212:
+        _lg1212[_f1212] = {r["n"]: r for r in _csv1212.DictReader(_fh1212)}
+_rg1212, _jd1212 = _lg1212["registers"], _lg1212["frac24"]["19"]
+_got1212 = {n: (_rg1212[n]["reply_received"], _rg1212[n]["reply_kind"]) for n in ("69", "53", "44", "51", "47", "62")}
+_ar1212 = "acknowledged; records"
+check(_got1212["69"] == ("2026-11-18", _ar1212) and _got1212["53"] == ("2026-11-18", _ar1212)
+      and _got1212["44"][0] == "2026-11-20" and _got1212["44"][1].startswith(_ar1212)
+      and _rg1212["44"]["fee_quoted"].startswith("40.00")
+      and _got1212["51"] == ("2026-11-23", _ar1212) and _got1212["47"][0] == "2026-11-24"
+      and _got1212["47"][1].startswith("records") and _got1212["62"] == ("2026-12-09", _ar1212)
+      and "acknowledged 2026-11-04" in _rg1212["53"]["notes"],
+      "  Southwestern Travis County, Prairielands, Presidio County, Blanco-Pedernales, Saratoga and Lone Star are "
+      "logged with records on the days they wrote, Presidio County's $40.00 with it, and Prairielands' "
+      f"acknowledgement under its own date ({_got1212})")
+check(_jd1212["reply_received"] == "2026-11-04" and _jd1212["reply_kind"].startswith("records; estimate")
+      and _jd1212["fee_quoted"] == "36.00" and "reply 2026-11-17 (estimate)" in _jd1212["notes"],
+      "  Jeff Davis County UWCD's invoice, sent again on 11-17, is logged after its records with no second fee: the "
+      "$36.00 is one charge")
+with open(os.path.join(_rq1212, "reply_attachments.csv"), encoding="utf-8", newline="") as _fh1212:
+    _at1212 = [a for a in _csv1212.DictReader(_fh1212) if "2026-11-17" <= a["received"] <= "2026-12-09"]
+_by1212 = _co1212.Counter((a["log"], a["n"], a["saved_under"]) for a in _at1212)
+_nk1212 = _co1212.Counter((a["log"], a["n"]) for a in _at1212 if a["attachment"].startswith("(not kept"))
+check(_by1212 == {("frac24", "19", "replies/frac24_19/1a1eaa87bad0b2a4"): 1,
+                  ("registers", "69", "replies/registers_69/1a1f06b405fd5017"): 1,
+                  ("registers", "53", "replies/registers_53/1a1ef6d12dd78c79"): 2,
+                  ("registers", "51", "replies/registers_51/1a20a424ff30bcd5"): 5,
+                  ("registers", "47", "replies/registers_47/1a20feb938b67912"): 1,
+                  ("registers", "62", "replies/registers_62/1a25bb51ce667bc8"): 5}
+      and _nk1212 == {("frac24", "19"): 1, ("registers", "69"): 1, ("registers", "51"): 3}
+      and all(len(a["sha256"]) == 64 and int(a["bytes"]) > 0 for a in _at1212),
+      "  their 15 files are in the attachments table, each under its message's folder: the invoice, the workbook "
+      "named for the requester and one holder's three production reports without their names, and none for "
+      "Presidio County, "
+      f"whose records are a link ({sum(_by1212.values())})")
+_mk1212 = "follow-up drafted 2026-12-12"
+_fu1212 = {(lg, n) for lg, rows in _lg1212.items() for n, r in rows.items() if _mk1212 in r["notes"]}
+_want1212 = ({("oil_set", n) for n in "1 2 3 4 5 8".split()}
+             | {("frac24", n) for n in "11 14 16 20 21 22 24 25 27 30 34".split()}
+             | {("registers", n) for n in "36 37 38 40 41 43 45 49 50 54 55 58 59 61 67".split()})
+check(_fu1212 == _want1212 and len(_fu1212) == 32
+      and all("@" not in _lg1212[lg][n]["notes"].split(_mk1212)[-1] for lg, n in _fu1212)
+      and "did not bounce" in _lg1212["frac24"]["21"]["notes"].split(_mk1212)[-1]
+      and "follow-up drafted" not in _rg1212["56"]["notes"],
+      "  a follow-up is noted on each of the 32 requests past due, unanswered and delivered, Llano Estacado's to the "
+      "address that did not bounce, and none on Hudspeth County's, which was never delivered; no note holds an address")
+with open(os.path.join(_REPO, "data", "water", "district_request_queue.json"), encoding="utf-8") as _fh1212:
+    _qd1212 = json.load(_fh1212)
+_qr1212 = {r["district"]: r for r in _qd1212["requests"]}
+_ql1212 = _qr1212["Lone Star Groundwater Conservation District"]
+_qp1212 = _qr1212["Presidio County Underground Water Conservation District"]
+check(_ql1212["reply_received"] == "2026-12-09" and _ql1212["response"].startswith(_ar1212)
+      and _qp1212["reply_received"] == "2026-11-20" and str(_qp1212["fee_quoted"]).startswith("40.0")
+      and _qr1212["Saratoga Underground Water Conservation District"]["reply_received"] == "2026-11-24",
+      "  and the request queue carries the replies from the logs")
+del _lg1212, _at1212, _qd1212, _qr1212
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

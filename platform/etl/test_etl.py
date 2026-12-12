@@ -46874,6 +46874,8 @@ release_stores()
 
 # ---------------------------------------------------------------- the weekly merge's tools (2026-12-12)
 print("\nthe weekly merge: the merge script on a stand-in repository, the moved facts' rewrite, and two readers' rules")
+import datetime as _dt1212                                                   # noqa: E402
+import gzip as _gz1212                                                       # noqa: E402
 import subprocess as _sp1212                                                 # noqa: E402
 import tempfile as _tf1212                                                   # noqa: E402
 _qa1212 = os.path.join(_REPO, "platform", "qa")
@@ -47035,7 +47037,7 @@ _near1212 = [{"m": 536.8, "uic": "000000001", "api": "38900001", "type": 1, "plu
 _ph1212, _rd1212 = _du1212.phrases(_near1212, {"000000001": {"months": 12, "bbl": 533052.0}}, {"000000002": 1},
                                    *_w1212)
 _ph2_1212, _ = _du1212.phrases(_near1212[:1], {"000000001": {"months": 7, "bbl": 463390.0}}, {}, *_w1212)
-check(_w1212 == (datetime.date(2024, 9, 1), datetime.date(2025, 8, 1)) and _du1212.window("no window here") is None
+check(_w1212 == (_dt1212.date(2024, 9, 1), _dt1212.date(2025, 8, 1)) and _du1212.window("no window here") is None
       and _ph1212 == ["the Commission's UIC records hold 2 disposal wells within 5 mi (1 W-14 into a nonproductive "
                       "zone, 1 H-1 into a productive zone), 1 with an active permit, 1 marked commercial on at least "
                       "one H-10 report; 1 reported on Form H-10 for September 2024 to August 2025, 533,052 bbl in all",
@@ -47051,7 +47053,7 @@ check(_w1212 == (datetime.date(2024, 9, 1), datetime.date(2025, 8, 1)) and _du12
 with _tf1212.TemporaryDirectory() as _d1212:
     _p1212 = os.path.join(_d1212, "dbf900.txt.gz")
     _rec1212 = lambda code, body: (code + body).ljust(247).encode("ascii") + b"\n"      # noqa: E731
-    with gzip.open(_p1212, "wb") as _fh1212:
+    with _gz1212.open(_p1212, "wb") as _fh1212:
         _fh1212.write(_rec1212("01", "38900001" + "OPERATOR NEVER READ"))
         _fh1212.write(_rec1212("11", "001" + "20101123" + "N" + "0000" + "1000"))
         _fh1212.write(_rec1212("11", "002" + "20190514" + "Y" + "0000" + "0850"))

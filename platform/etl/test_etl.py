@@ -41981,13 +41981,16 @@ check(_v326 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit
       and _b326["rig_supply_exempt"]["rule"] == "Rule 2.3"
       and _b326["meter_or_report"]["rule"] == "Rule 2.3; Rule 7.1(a); Rule 3.8"
       and _b326["export_permit_required"]["rule"] == "Rule 13.1(a), (d); Rule 13.2(b)"
-      and _b326.get("source_sha256") == "f1e76c0c216f5c8178a24247f20d4020916e82e5a8eebadae9d22ad0c6cdb8ec"
-      and str(_b326.get("source_url", "")).startswith("https://ntgcd.com/wp-content/uploads/2025/11/")
-      and str(_b326.get("read_on")) == "2026-11-13" and "last amended November 19, 2025" in _b326.get("read_from", ""),
+      and _b326.get("source_sha256") == "601ecd64b5e379b3b9df643f98ffabb3f62ed7bfba3017b1e7dafc8b8b868e71"
+      and str(_b326.get("source_url", "")).startswith("https://ntgcd.com/wp-content/uploads/2026/10/")
+      and str(_b326.get("read_on")) == "2026-12-12"
+      and "last amended October 27, 2026" in _b326.get("read_from", ""),
       "  the rig-supply well free of production limits and fees but registered, metered and reporting (Rule 2.3), every "
       "non-exempt well metered and reporting, export inside the ordinary permit with a transportation fee, frac and "
-      "production water silent, read from the 2025 rules by their hash")
-_raw326 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "northern-trinity-groundwater-conservation-district--38d8ae7f.txt")
+      "production water silent, read from the rules as amended October 27, 2026 by their hash (the 2025 rules "
+      "until 2026-12-12)")
+_raw326 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "northern-trinity-groundwater-conservation-district--d6e1a96b.txt")
 _q326 = [a["quote"] for a in _b326.values() if isinstance(a, dict) and a.get("quote")]
 _t326 = " ".join(open(_raw326, encoding="utf-8").read().split()) if os.path.exists(_raw326) else None
 check(len(_q326) == 5 and (_t326 is None or all(" ".join(q.split()) in _t326 for q in _q326))
@@ -41996,8 +41999,8 @@ check(len(_q326) == 5 and (_t326 is None or all(" ".join(q.split()) in _t326 for
       f"({'checked' if _t326 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c326 = _dof326.clause("Northern Trinity GCD")
 check(_c326.startswith("Northern Trinity Groundwater Conservation District's own rules on oilfield water (Northern Trinity "
-                       "Groundwater Conservation District Rules, effective December 17, 2018, last amended November 19, 2025, "
-                       "read by hand 2026-11-13)")
+                       "Groundwater Conservation District Rules, effective December 17, 2018, last amended October "
+                       "27, 2026, read by hand 2026-12-12)")
       and "a well supplying a drilling rig is exempt on conditions (Rule 2.3)" in _c326
       and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
           "(Rule 13.1(a), (d); Rule 13.2(b))" in _c326
@@ -47080,6 +47083,50 @@ check(callable(_cc1212.wells_within) and callable(_gn1212.build)
 del _qa1212, _qasp1212, _old1212, _new1212, _f1212, _g1212, _n1212, _c1212, _m1212, _bad1212, _left1212, _g2_1212
 del _bad2_1212, _left2_1212, _bad3_1212, _w1212, _near1212, _ph1212, _rd1212, _ph2_1212, _iv1212, _n2_1212, _p1212
 del _d1212
+
+# ---------------------------------------------------------------- Northern Trinity GCD's 2026 rules (2026-12-12)
+print("\nNorthern Trinity GCD: the rules as amended October 27, 2026, read where the old address answered 404")
+import yaml as _y1213                                                        # noqa: E402
+_NT1213 = "Northern Trinity Groundwater Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh1213:
+    _nt1213 = ((_y1213.safe_load(_fh1213) or {}).get("districts") or {}).get(_NT1213) or {}
+_url1213 = "https://ntgcd.com/wp-content/uploads/2026/10/NTGCD-Rules-Adopted-October-27-2026.pdf"
+check(_nt1213.get("as_of") == "2026-10-27" and _nt1213.get("source_url") == _url1213
+      and "last amended October 27 2026" in _nt1213.get("source_title", "") and _nt1213.get("status") == "NO_CAP"
+      and _nt1213.get("exempt_gpd") == 25000 and (_nt1213.get("oilfield") or {}).get("source_url") == _url1213,
+      "  the entry names the rules as amended October 27, 2026 at their new address, the permit line and the status "
+      "as they were")
+_new1213 = ("spacing", "moratorium", "management_zones", "new_production_is_last_in_the_queue", "dewatering",
+            "subdivision_wells_wait_for_the_plat", "what_the_amendment_of_october_2026_added")
+_sp1213 = str(_nt1213.get("spacing") or "")
+check(all(str(_nt1213.get(k) or "").strip() for k in _new1213)
+      and all(f"{a} {b} feet" in _sp1213 for a, b in (("under 20 gallons per minute", "200"), ("20-39", "600"),
+                                                    ("40-59", "1,000"), ("60-79", "1,400"), ("80-99", "1,800"),
+                                                    ("100 or more", "2,500")))
+      and str(_nt1213.get("moratorium")).startswith("no moratorium")
+      and str(_nt1213.get("management_zones")).startswith("none is drawn in the rules")
+      and "a new applicant is last" in str(_nt1213.get("new_production_is_last_in_the_queue"))
+      and "two (2) years" in str(_nt1213.get("dewatering"))
+      and "thirty (30) calendar days" in str(_nt1213.get("dewatering"))
+      and "until the subdivision plat has been approved" in str(_nt1213.get("subdivision_wells_wait_for_the_plat")),
+      "  it holds what the amendment added, the dewatering exemption of Rule 2.4 and Rule 3.11's wait for the plat, "
+      "and four topics read for the first time: spacing by a well's capacity, 200 to 2,500 feet, no moratorium, no "
+      "management zone drawn, and the order of a proportional adjustment with a new applicant last")
+_raw1213 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "northern-trinity-groundwater-conservation-district--d6e1a96b.txt")
+_t1213 = " ".join(open(_raw1213, encoding="utf-8").read().split()) if os.path.exists(_raw1213) else None
+_fr1213 = [f for k in _new1213 for f in str(_nt1213.get(k) or "").split("'")[1::2]]
+check(all(str(_nt1213.get(k) or "").count("'") % 2 == 0 for k in _new1213) and len(_fr1213) == 24
+      and (_t1213 is None or all(" ".join(f.split()) in _t1213 for f in _fr1213)),
+      f"  each of the 24 phrases its new fields quote is the rules' own words, found in the held text "
+      f"({'checked' if _t1213 else 'the text is not on this machine'})")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fh1213:
+    _row1213 = next((ln for ln in _fh1213 if ln.startswith(f"| {_NT1213} |")), "")
+check(all(t in _row1213 for t in ("spacing / tract size", "permit threshold", "curtailment / moratorium", "export",
+                                  "management zones", "adopted / amended")) and _url1213 in _row1213,
+      "  and the districts table lists six of its seven topics as read, from the new document: the seventh, a "
+      "production limit, is the figure the rules do not set")
+del _nt1213, _sp1213, _fr1213, _t1213, _row1213, _raw1213, _fh1213
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

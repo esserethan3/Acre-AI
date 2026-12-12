@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-12-06T09:43Z",
- "zip_last_modified": "Sat, 05 Dec 2026 03:02:48 GMT",
- "zip_sha256": "34076ac9ff2ee41a3eead50d97afd0f328438aae5fc98ece228d90338e37c748",
- "zip_bytes": 83600505,
+ "retrieved": "2026-12-12T20:58Z",
+ "zip_last_modified": "Sat, 12 Dec 2026 03:02:48 GMT",
+ "zip_sha256": "74760f1ce582d18c8ea50672ceed1ef8383a801bded4c463720bf96bb197e88b",
+ "zip_bytes": 83604948,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -19,16 +19,16 @@
  ],
  "tables": {
   "wells": {
-   "rows": 143367,
-   "source_lines": 143367,
+   "rows": 143370,
+   "source_lines": 143370,
    "aquifers": {
-    "Gulf Coast": 25326,
-    "Ogallala": 21107,
+    "Gulf Coast": 25327,
+    "Ogallala": 21109,
     "Trinity": 14302,
-    "Other": 12924,
+    "Other": 12925,
     "Edwards-Trinity Plateau": 12587,
     "Carrizo-Wilcox": 10208,
-    "Unassigned": 9939,
+    "Unassigned": 9938,
     "Seymour": 4786,
     "Edwards (Balcones Fault Zone)": 4072,
     "Cross Timbers": 3574,
@@ -102,21 +102,21 @@
    }
   },
   "levels": {
-   "rows": 2412373,
-   "source_lines": 2412373,
+   "rows": 2412418,
+   "source_lines": 2412418,
    "date_min": "1895-01-01",
-   "date_max": "2026-11-30",
+   "date_max": "2026-12-04",
    "status": {
-    "Publishable": 2315036,
-    "No Measurement": 53350,
-    "Questionable": 43987
+    "Publishable": 2315065,
+    "No Measurement": 53357,
+    "Questionable": 43996
    },
    "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
   },
   "quality": {
-   "rows": 2911381,
-   "source_lines": 2911381,
+   "rows": 2911389,
+   "source_lines": 2911389,
    "date_min": "1896-03-14",
    "date_max": "2026-11-23",
    "parameters": 688,
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 56
+ "seconds": 52
 }

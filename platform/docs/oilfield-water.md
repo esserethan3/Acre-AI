@@ -3008,6 +3008,11 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     catch-up merge is recorded under "Weekly refresh merges".
   - *The tests workflow's nightly run* passed every night from 11-18 to 12-12 (runs 3554 to 3578, each started
     between 09:25 and 09:35), all on `480421dc`: `main` did not move during the stop.
+- *2026-12-12, after the stop:* the catch-up merge found run 111's rrc store (12-06) one count off RRC's viewer, so
+  the check-in dispatched rrc on `main` at 20:56 UTC as run 122 (id 49025300601, 20:56 to 21:10, on `c1391f6e`),
+  which passed and updated #220: its store was built the hour its rows were re-read (the catch-up merge, under
+  "Weekly refresh merges"). No tceq, pws, plan-reviews or tceq-quality run was dispatched: TCEQ's site answered its
+  temporary page when it was read that day.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -7450,6 +7455,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   The acceptances of Colorado County GCD's $50.00, TCEQ's $72.00 and Irion County WCD's $45.00 were not sent by
   their dates, so each request may have to be made again. Hemphill County UWCD's $15.00 and November's other
   drafts still wait, as does Hudspeth County UWCD No. 1's second address. (Step 55, above.)
+- **For Ethan from the catch-up merge of 2026-12-12:** #209 tceq, #214 epa and #216 tceq-quality stay open until
+  TCEQ's site returns and their rows can be read at it. RRC's UIC table now gives 78 wells it typed as brine mining
+  as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and no
+  longer counts them, and whether it should read type 4, and in what words, is his to say. Northern Trinity GCD's
+  rulebook address answered 404 on 11-18 and wants its new address found. TWDB's WellReports map service reset this
+  session's connections on 12-12, so the demand rows' count of rig and fracking supply reports was not re-read.
+  (Weekly refresh merges, below.)
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -7752,6 +7764,153 @@ rows' page and read dates; the 3 response-area rows' read date.
 gauge-conditions stores fall due; Friday's conditions run refreshes them.
 
 **Checks:** `checks.sh` passed before the push.
+
+### 2026-12-12: the catch-up merge (a Saturday, the first merge after the stop)
+
+**Merged (11):** #210 earthquakes, #211 rulebooks, #212 conditions, #213 texnet, #215 gwdb, #217 npdes, #218 pws,
+#219 levels, #222 twdb and #223 climate, oldest first, and #220 rrc last, once its store was rebuilt (below), each as
+a merge commit (`3adf25ea` to `72b3c28d`), into `main` through the session's branch and one pull request. They hold the
+runs of the stop (step 61's entry of 11-18 to 12-12): no Tuesday merge happened on 11-24, 12-01 or 12-08.
+- Each pull request's stores were held against `main`'s copy first, by counts and meta, and none had been built
+  without its inputs (round 5, step 41).
+- The merge script was written again, the one before it lost with the container. It takes `HEAD`'s copy of the four
+  generated files outright, and it refuses a merge unless what it stages is exactly the pull request's other files,
+  byte for byte, at the head its stores were compared at.
+- The four generated files were regenerated after the last merge: the county coverage, the gap inventory (carried
+  from the committed one), then the freshness page ("The derived files", below).
+
+What each brought:
+- *#210 earthquakes:* run 121's store, read 11:24:11 to 11:24:48 UTC on 12-12: 43,872 events (42,944), 42,405 of
+  them TexNet's (41,483), 1,459 of M3 or more (1,443). Re-read at ComCat as of that read, nothing updated after it,
+  all eight seismicity rows agree, with the six SWD-screen rows the same reader checks (14 of 14). Orla now counts
+  4,020 within 25 km (3,983), the latest us7000u5ru, M2.6 on 12-12, 23.79 km away; Gardendale 1,197 (1,177); Tilden
+  367 (274), 93 more in four weeks; and Stanton 2,448 (2,390), 36 of them of M3 or more (35), the newest
+  tx2026xyhlmf, M3.1 on 12-06, 13.78 km away.
+- *#211 rulebooks:* run 77's store (11-18), the first scheduled run of `source_check.py`: 92 rulebooks held to the
+  hashes on record (50 on 11-01, the rules file having grown since). 81 are the same. 7 were not fetched under their
+  host's robots.txt (Brazoria County GCD, Gateway GCD, Gonzales County UWCD, Live Oak UWCD, North Texas GCD, San
+  Patricio County GCD and South Plains UWCD), 2 sit on Google Drive and are left to a person (Guadalupe County GCD and
+  Mesa UWCD), Northern Trinity GCD's address answered 404, and TWDB's district shapefiles have no hash on record. No
+  rulebook changed, and the MAG and RRC documents are as they were. Its inputs record is new. No golden row reads it.
+- *#212 conditions:* run 120's stores (12-11): the drought map of 12-08 (11-10); 511 gauges classed on 12-11 (much
+  above normal 9, 42 before; above normal 40, 65; normal 297, 280; below normal 96, 78; much below normal 69, 45); and
+  124 reservoirs' conditions of 12-11 (122). No golden row reads them.
+- *#213 texnet:* run 81's store (11-20): 1,139 wells (1,097), 869 of them reporting in the window, August 2025 to
+  July 2026 (841), and 1,769,691,789 bbl there (1,729,395,545). `daily_injection_check.py` read TexNet's wells and
+  their daily rows as TexNet held them on the store's read date and agrees 8 of 8. Six rows' words moved, in
+  October's volumes and the read date.
+- *#215 gwdb:* run 109's store (12-06) on TWDB's zip of 12-05. TWDB has since posted the zip of 12-12 (03:02 UTC)
+  and no longer serves 12-05's, and the coverage counts the database's tables, which are not committed, so the tables
+  were built here from 12-12's zip, fetched once at 20:58 UTC (83,604,948 bytes, sha256 `74760f1c…`), and the salinity
+  trends after them, as the gwdb refresh runs them. The tables hold 143,370 wells (143,293 on 11-17's zip), 2,412,418
+  levels (2,404,665) and 2,911,389 quality rows (2,911,371), and the salinity store's 15,550 wells hold the same
+  records as #215's. `gwdb.meta.json` and `salinity_trends.json` carry that read.
+- *#217 npdes:* run 90's store (11-25): 6,447 permits (6,442), 3,622 with a design flow (3,618) and 1,900 POTWs
+  (1,901). No golden row reads it.
+- *#218 pws:* run 100's store (12-01): the same 183 systems, row for row, the read date new. No golden row reads it.
+- *#219 levels:* run 107's stores (12-04): 408 recorder wells (305 active, 306 before) with 34,176,074 readings
+  (33,938,539) through 12-04, and the reservoirs' history through 12-04, 2,191,795 readings (2,188,133). No golden row
+  reads them.
+- *#222 twdb:* run 116's stores (12-10): the pumpage and water use sources rebuilt from TWDB's reports. Seven rows'
+  words moved, in their build dates alone. `demand_check.py` exported TWDB's pumpage and survey reports a year at a
+  time and read the 2027 plan workbook, live, and its pumpage, survey and plan phrases agree at the seven parcels that
+  speak, with the silent one (8 of 8).
+  - One figure of the row was not read: the count of drillers' reports filed for rig or fracking supply, which the
+    row's first words give. TWDB's WellReports map service reset every connection from this session between 21:00
+    and 21:32 UTC, each tried again as the network rule allows. That count comes from the supply wells store, which no
+    pull request here touched, and the reader was run with it taken as the row states it.
+- *#223 climate:* run 118's stores (12-11): GHCN-Daily through 12-06 (11-07) at 2,806 stations (2,805), and
+  nClimDiv's county series through November (October), NCEI's files of 12-07. No golden row reads them.
+- *#220 rrc:* run 111's store (12-06) was merged first and its rows read. At Sandy Land the row gave 438 disposal
+  wells within 2 mi, and RRC's viewer gave 437 on 12-12. The rule wrote nothing: that merge was undone, with the two
+  after it, and rrc was dispatched on `main` at 20:56 UTC (run 122, id 49025300601, 20:56 to 21:10, on `c1391f6e`).
+  Its store was merged at 21:11 and its rows were read from 21:12, every one agreeing ("Golden rows", below).
+  - It holds 12,470 orphan wells (12,473) from RRC's November list (page updated 11-18), 1,001 API positions (1,005),
+    surface casing at 127,129 wells (126,462) from layer 9's 173,094 features (172,431), 48,614 disposal points
+    (48,637), 1,381,321 wellbores (1,380,544) and 126,837 UIC wells (126,780).
+  - The H-10 window moved a month on: September 2024 to August 2025.
+
+**RRC retyped 78 brine mining wells.** Between the stores of 11-10 and 12-12, RRC's UIC table moved 78 wells from type
+8, which the storage line reads as brine mining, to type 4 (miscellaneous types): 271 of type 8 now (349) and 88 of
+type 4 (10). 71 of the 78 carry a plugging date and 75 a cancelled permit; 4 are active with no plugging date.
+- Six lie within 5 mi of a golden parcel: one at Orla, one at Gardendale, three at Stanton and one at Sandy Land. So
+  those four storage rows count fewer brine mining wells, and Sandy Land's nearest, a brine well plugged in 2023, gave
+  way to a storage well 4.7 mi off.
+- `storage_check.py` reads the table live and agrees with each row as it now stands. Whether the line should read
+  type 4 is in "Still to do".
+
+**Held back (3), each for TCEQ's site,** which answers a temporary page (step 61's entry of 11-18 to 12-12):
+- *#209 tceq:* run 101's store (12-01): the same 7 applications of the 1,314 listed and 91 candidates, on TCEQ's page
+  as modified 11-16, the read date new. `pw_permits_check.py` re-reads its eight rows at that page, live, and the
+  page answers 404.
+- *#216 tceq-quality:* run 86's stores (11-22): the same contamination cases, and 4,652 outfalls (4,650) under 3,653
+  permits (3,652). `water_quality_check.py` re-reads the water-quality rows at TCEQ's contamination and outfalls map
+  layers, live. With TCEQ's site as it is, and its map host among the agencies' data hosts the question put to Ethan
+  covers, the reader was not run.
+- *#214 epa:* run 83's store (11-21): 6,531 permits' industry codes (6,526), 5 permits added and 4 changed, none of
+  the nine with an outfall TCEQ maps. The same water-quality rows read it and the same reader re-reads them, TCEQ's
+  layers beside ECHO's report, so it waits with #216. With TCEQ's stores as held the rows' findings do not move; their
+  words would move in the read date alone.
+
+The three stay open and merge once TCEQ's site returns and their rows can be read. Nothing was dispatched for them.
+
+**Golden rows:** 95 stale after the merges, all re-read at source, none different. The words of 78 moved.
+- *Read live, each reader's phrases held to the row:* the 8 seismicity rows with the SWD screen's earthquake clause
+  (14 of 14), the 8 SWD-screen rows (`swd_screen_check.py`, on the rebuilt RRC store), the 8 daily-injection rows,
+  the 8 wellbore rows, the 8 waste-site rows, the 8 storage-and-brine rows, the 8 enhanced-recovery rows (over the
+  rows' own window, September 2024 to August 2025), the 7 demand rows (above) and the 8 salinity rows
+  (`salinity_check.py` on 12-12's download read whole): 8 of 8 each.
+- *Read live and compared figure by figure, the readers printing what they measured:*
+  - the 8 disposal-well rows (`viewer_check.py`): every nearest point, distance and count within 1 and 2 mi; Sandy
+    Land's now 138 and 437;
+  - the 8 usable-water rows (`casing_check.py`): every well count, median, spread and nearest shoe; Orla's 60 wells
+    (59) and Sandy Land's 414 (410);
+  - the 8 orphan-well rows (`orphan_golden_check.py` on the November list, `orphanwells-11-26.zip`, 828,199 bytes,
+    sha256 `288e8c4d…`): every nearest well, distance, months and count, and the W-3s within 5 mi. Each nearest well
+    is a month longer inactive; Orla counts 19 within 5 mi (20) and Reeves County 163 (166); Pecos County 867 (846).
+- *The disposal rows' UIC clause,* which no reader in the folder covers and whose window had moved: read at the
+  Texas Open Data Portal apart from `build_uic.py` and `uic.py`, the UIC well table by named fields and the H-10
+  table summed by the portal over the rows' window. The disposal wells within 5 mi, their kinds, active permits and
+  commercial marks, those that reported and their barrels, and the nearest active well's permit, months and barrels
+  agree at the seven parcels with such a clause; Kendall's row has none and the table none within 5 mi.
+- *The usable-water rows' test of each cased well against its protection depth,* which moved at Orla and Sandy Land
+  with their casing sets: the casing reader's wells and shoes as read that day, joined by API number to the WBFRESH
+  intervals read apart from the builder from RRC's Full Wellbore file as listed 12-12 (`dbf900.txt.gz`, 388,061,369
+  bytes, sha256 `6f072148…`, fetched by the builder's own routine). Only the root's API number and segment 11's letter
+  date, field-rule code, top and bottom are sliced. The counts agree at all six parcels with such a clause, and the
+  662 wells of their casing sets that carry an interval give the same depth in that file as in the store read 11-08.
+- 69 hand-checked facts moved with their rows and were rewritten with dated notes of the re-read:
+  - 34 on the enhanced-recovery rows and 11 on the disposal rows, nearly all the H-10 window and the barrels in it;
+  - 7 on the storage rows (the retyped wells), 6 on the orphan rows and 4 on the seismicity rows;
+  - 4 on the usable-water rows, 2 on the wellbore rows (Tilden's nearest bottom spot is now 0.09 mi away, a bore with
+    no W-3 or casing record in the tables) and 1 on Sandy Land's SWD-screen row.
+- The readers of the kinds no refresh moved were not run this time: the files they read as held (FracFocus, the
+  H-8 workbooks, the permit master and the rest) are not in this container, rebuilt on 11-25, and their rows are
+  not stale.
+- `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**The derived files.**
+- *County coverage:* the GWDB rows count 12-12's tables (143,370 wells).
+- *Gap inventory:* carried from the committed one, with two gitignored files this container lacks carried beside
+  the three overlays: the drillers' reports index (`data/wells/wells.json`) and the GWDB well summary. Its
+  permit-register entry now says thirteen districts' answers are held (nine), after the import of 12-12.
+- *The order, held to a second pass:* the gap inventory takes each store's freshness from the freshness report, which
+  before the merges still called the conditions stores STALE. So the three builders were run in their order, the gap
+  inventory again on the new report, and then all three once more, which changed nothing.
+
+**Freshness:** nothing is STALE, and `water_freshness.py --check --as-of 2026-12-19` finds nothing STALE either.
+- *DUE today (11):* the EPA industry codes (waiting in #214); TCEQ's plan reviews, whose run of 12-03 hung on TCEQ's
+  site; and nine for a refresh by hand: FracFocus, TCEQ's water quality permits, general permits, LPST and APO sites
+  on the Texas Open Data Portal, the NFIP communities, the flash flood risk, the Class VI tracker and the ShakeMaps.
+- *Falling due by 12-19 (17 more):* the four conditions stores (Friday's run refreshes them), the PWS restrictions
+  (the slot of 12-15 reads TCEQ's site) and the produced-water permits (#209); and for a refresh by hand RRC's
+  violations, drilling permits, wells store, well tests and protection depths, the DMR flows, the entity pumpage,
+  evaporation, the SSOs, the drought history and USGS's groundwater levels.
+
+**Checks:** `checks.sh` passed before the push.
+
+**Main's suites before the merge.** The push that merged #226 (`c1391f6e`, 20:50 UTC) ran the full suites on `main`
+(run 3584, id 49024728979, 20:51 to 21:11), and every suite and Pyright passed.
 
 ## The easement schedule for fiscal year 2027 (2026-11-10)
 

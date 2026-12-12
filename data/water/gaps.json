@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-11-17",
+  "built": "2026-12-12",
   "datasets": 183,
   "by_state": {
    "NOT_APPLICABLE": 80,
@@ -37,7 +37,10 @@
   },
   "carried_from_a_full_build": {
    "inventory_built": "2026-09-22",
-   "stores": [],
+   "stores": [
+    "gwdb/well_summary.json",
+    "wells/wells.json"
+   ],
    "overlays": [
     "districts",
     "protected_areas",
@@ -58,7 +61,7 @@
    "label": "GWDB observation wells",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 143293,
+   "records": 143370,
    "state": "COMPLETE",
    "gap": null,
    "why": "TWDB assigns every inventoried well a county; all 254 carry some",
@@ -76,7 +79,7 @@
    "label": "GWDB wells with chemistry",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 58655,
+   "records": 58658,
    "state": "COMPLETE",
    "gap": null,
    "why": "sampled wells in all 254",
@@ -371,7 +374,7 @@
    "label": "gauges with a daily mean this water year set against the day-of-year percentiles of USGS's approved daily means (current conditions \u2014 the record is gauges.json, the climatology flow_stats.json)",
    "store": "gauge_conditions.json.gz",
    "counties": 173,
-   "records": 510,
+   "records": 511,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against the day-of-year percentiles of USGS's approved daily means for the date (computed since round 7, step 63); a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
@@ -522,7 +525,7 @@
    "records": 20035,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits (1950 to date, status and years, the position expected at application, no volume). The other districts' permit lists are the request queue's subject (district_permit_registers.json says which publish one as a document and which must be asked); a permit list read as a document enters through import_district_permit_register.py as aggregates, not through this store. The first answer came on 2026-11-02: Lost Pines GCD sent its producer sheets for 2021-2025, each producer's permit total beside its monthly production, imported as each year's totals (district_permit_registers/lost_pines_groundwater_conservation_district.json): 156,790 acre-feet a year permitted in 2025 and 34,445 acre-feet pumped by the sheet's own total, which adds 21 of its 25 producer rows. Nine districts' answers are held so far, and the groundwater line states each one's totals by aquifer and by use where the store states them (permitregisters.py).\n",
+   "why": "One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits (1950 to date, status and years, the position expected at application, no volume). The other districts' permit lists are the request queue's subject (district_permit_registers.json says which publish one as a document and which must be asked); a permit list read as a document enters through import_district_permit_register.py as aggregates, not through this store. The first answer came on 2026-11-02: Lost Pines GCD sent its producer sheets for 2021-2025, each producer's permit total beside its monthly production, imported as each year's totals (district_permit_registers/lost_pines_groundwater_conservation_district.json): 156,790 acre-feet a year permitted in 2025 and 34,445 acre-feet pumped by the sheet's own total, which adds 21 of its 25 producer rows. Thirteen districts' answers are held so far, and the groundwater line states each one's totals by aquifer and by use where the store states them (permitregisters.py).\n",
    "next": "Keep the request queue moving for the districts with no public register; read any district's permit layer the moment a public page loads it, dropping number, applicant and driller at the row.\n",
    "rendered_by": [
     "districtunits.py"
@@ -726,7 +729,7 @@
    "label": "outfalls with a design flow",
    "store": "npdes_permits.json via outfalls",
    "counties": 213,
-   "records": 3801,
+   "records": 3804,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a permitted flow limit exists on the outfalls that have one",
@@ -757,7 +760,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_permits_unmapped",
@@ -775,7 +778,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_permits_pending_unmapped",
@@ -793,7 +796,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_general_permits",
@@ -811,7 +814,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_general_cafo",
@@ -829,7 +832,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_general_concrete",
@@ -847,7 +850,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wq_general_unplaced",
@@ -865,7 +868,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "lpst_releases",
@@ -883,7 +886,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "lpst_open",
@@ -901,7 +904,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "lpst_unplaced",
@@ -919,7 +922,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "remediation_vcp",
@@ -1010,7 +1013,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "apo_unplaced",
@@ -1029,7 +1032,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "tri_water",
@@ -1379,7 +1382,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "flood_plan_projects",
@@ -1434,7 +1437,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "flood_fma",
@@ -1720,8 +1723,8 @@
    "key": "reservoirs",
    "label": "monitored reservoirs",
    "store": "reservoirs.json",
-   "counties": 84,
-   "records": 119,
+   "counties": 85,
+   "records": 121,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "Texas has 119 major reservoirs; a county without one has no row to hold, and 84 is the complete answer",
@@ -1832,7 +1835,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "mining_pumpage_aquifers",
@@ -1962,7 +1965,7 @@
    "label": "oil and gas wellbores the Railroad Commission maps (its GIS bottom spots), with or without an API number",
    "store": "rrc_wellbores.json.gz",
    "counties": 254,
-   "records": 1378212,
+   "records": 1378989,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "1,380,544 wellbores the Railroad Commission maps (its GIS bottom spots), 362,997 of them with no API number of their own; 1,378,212 fall in the 254 counties by the county code in their API number and 2,332 carry an offshore area code (600\u2013715). Wichita 47,132, Archer 40,123, Young 30,245, Andrews 27,710 and Ector 24,089 lead. Every county has some, so a count is context, not coverage. Rendered on the oil and gas wellbores line and in the disposal-site screen's half-mile and two-mile review (wellbores.py)",
@@ -1984,7 +1987,7 @@
    "label": "of those, with neither a W-3 plugging record nor casing on file in the digital tables",
    "store": "rrc_wellbores.json.gz",
    "counties": 253,
-   "records": 574046,
+   "records": 574177,
    "state": "MEASURE",
    "gap": null,
    "why": "574,046 of them, in 253 counties, have neither a W-3 plugging record nor casing on file in the Commission's digital tables \u2014 the 362,997 mapped with no API number among them, since nothing can join to those. The count is the finding: these are the wells the Permian review's two-mile ring looks for as unknown, and the absence of a digital record is not proof of an unplugged hole, since much of the paper predates the digital file",
@@ -2006,7 +2009,7 @@
    "label": "oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (the usable-water bound reads their shoes)",
    "store": "surface_casing.json.gz",
    "counties": 213,
-   "records": 126458,
+   "records": 127125,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "126,462 oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (75,355 from the RRC GIS viewer's horizontal and directional surface locations, 51,107 at a vertical well's bottom spot), in 213 counties by the county code in their API number and 4 offshore; Midland 9,038, Martin 7,791, Reeves 5,935, Howard 5,073 and Andrews 4,954 lead. Casing records follow drilling: a county with no well completed since 2014 has none, and the usable-water bound is silent there. Of the 139,783 wells read, 13,311 are left out because no surface string could be read from the record (one string only 5,390, shallowest string deeper than 5,000 ft 4,863, shallowest no wider than the next 2,010, cement reported topping out below the surface 1,017, at or below total depth 31), 2 because the completion date lies after the reading date and 8 because neither a surface point nor a bottom spot places them, so a county's count is the wells read, not the wells drilled. Closes the usable-water bound line (surfacecasing.py)",
@@ -2026,7 +2029,7 @@
    "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
    "store": "seismicity.json.gz",
    "counties": 110,
-   "records": 41843,
+   "records": 42717,
    "state": "MEASURE",
    "gap": null,
    "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
@@ -2047,7 +2050,7 @@
    "label": "of those, of magnitude 3 or more",
    "store": "seismicity.json.gz",
    "counties": 69,
-   "records": 1369,
+   "records": 1385,
    "state": "MEASURE",
    "gap": null,
    "why": "1,367 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating",
@@ -2068,7 +2071,7 @@
    "label": "disposal wells in the Commission's UIC records (type 1, W-14 into a nonproductive zone; type 2, H-1 into a productive zone)",
    "store": "uic_wells.json.gz",
    "counties": 215,
-   "records": 34996,
+   "records": 35023,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)",
@@ -2092,7 +2095,7 @@
    "label": "of those, reporting on Form H-10 in the store's twelve-month window",
    "store": "uic_wells.json.gz",
    "counties": 202,
-   "records": 10599,
+   "records": 10567,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero",
@@ -2136,7 +2139,7 @@
    "label": "disposal wells listed in TexNet's Injection Volume Reporting Tool, where the Railroad Commission's December 2023 notice has Permian disposal wells report daily volume and pressure",
    "store": "texnet_injection.json.gz",
    "counties": 37,
-   "records": 1097,
+   "records": 1139,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "1,097 disposal wells listed in TexNet's Injection Volume Reporting Tool, in 37 counties: 1,066 in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). Martin 218, Howard 124, Midland 118, Reeves 99 and Culberson 78 lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)",
@@ -2156,7 +2159,7 @@
    "label": "of those, reporting a day in the store's twelve-month window",
    "store": "texnet_injection.json.gz",
    "counties": 36,
-   "records": 841,
+   "records": 869,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "841 of them reported a day in the store's twelve-month window (August 2025 to July 2026, the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in 36 counties, 741 with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
@@ -2190,7 +2193,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "frac_jobs_with_water_sources",
@@ -2211,14 +2214,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "orphan_wells",
    "label": "wells on the Railroad Commission's monthly orphan list: inactive at least 12 months, the operator's Form P-5 delinquent more than 12",
    "store": "orphan_wells.json.gz",
-   "counties": 203,
-   "records": 12386,
+   "counties": 205,
+   "records": 12383,
    "state": "MEASURE",
    "gap": null,
    "why": "12,228 wells on the Railroad Commission's orphan list of 2026-10-01 (the workbook named for August), in 203 counties by the county the list names; 89 more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). Pecos 838, Milam 533, Frio 454, Hutchinson 365, Palo Pinto and Ward 347 each lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). 509 listed wells carry no position on the list: since round 5, 312 are placed at RRC's map position for their API number, and the other 197, which RRC's map does not place either, are counted here but never measured from. Closes the orphan wells line (orphanwells.py)",
@@ -2400,7 +2403,7 @@
    "label": "RRC disposal wells",
    "store": "disposal_wells.json",
    "counties": 207,
-   "records": 48636,
+   "records": 48613,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "injection wells follow oil and gas activity; a county without production has none",
@@ -3131,7 +3134,7 @@
    "label": "CoCoRaHS volunteer rain gauges read from GHCN-Daily (the US1 stations that still report and have spanned five years; the other volunteer gauges are inventoried, not read) \u2014 a volunteer's daily totals as the county's rainfall context, never rain at a parcel",
    "store": "ghcn_precip.json.gz",
    "counties": 197,
-   "records": 1878,
+   "records": 1879,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "CoCoRaHS gauges are where volunteers keep them: of the 5,092 Texas gauges in NCEI's PRCP inventory, the 1,875 that still report (a value in 2024 or later) and have spanned five years are read (197 counties, 4.75 million daily values 1998\u20132026); the rest are inventoried and not read. A volunteer's record has gaps a paid observer's does not \u2014 1,443 of the 1,875 hold no complete calendar year and 126 hold five (61 counties, five of them without a still-reporting NWS station) \u2014 so the rainfall line names a volunteer gauge only where no NWS station within 25 mi still reports with five complete years, and otherwise counts the gauges within 25 mi as context. A county without a volunteer gauge has nothing to record; the NWS stations (ghcn_precip_stations) reach all 254.\n",

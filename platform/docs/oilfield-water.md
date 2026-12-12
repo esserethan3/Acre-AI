@@ -7506,10 +7506,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **For Ethan from the catch-up merge of 2026-12-12:** #209 tceq, #214 epa and #216 tceq-quality stay open until
   TCEQ's site returns and their rows can be read at it. RRC's UIC table now gives 78 wells it typed as brine mining
   as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and no
-  longer counts them, and whether it should read type 4, and in what words, is his to say. Northern Trinity GCD's
-  rulebook address answered 404 on 11-18 and wants its new address found. TWDB's WellReports map service reset this
-  session's connections on 12-12, so the demand rows' count of rig and fracking supply reports was not re-read.
-  (Weekly refresh merges, below.)
+  longer counts them, and whether it should read type 4, and in what words, is his to say. TWDB's WellReports map
+  service reset this session's connections on 12-12, so the demand rows' count of rig and fracking supply reports
+  was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on 11-18, was read
+  the same day: the rules as amended 10-27 sit under a new name (its section at the end of this file).
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -12985,3 +12985,42 @@ container was rebuilt on 2026-11-25 and they were gone, so the catch-up merge of
   table to the folder.
 - **The order of the derived files** is in the README too: the freshness report before the gap inventory, which
   reads it, and again after it, then a second pass that must change nothing.
+
+## Northern Trinity GCD's rules as amended 27 October 2026 (read 2026-12-12)
+
+The first scheduled run of `source_check.py` (11-18, merged on 12-12) found the District's rulebook address answering
+404. The District had taken that file down. Its Forms and Documents page links
+`NTGCD-Rules-Adopted-October-27-2026.pdf` under the same "VIEW RULES": 85 pages, 628,266 bytes, sha256
+`601ecd64…8e71`, the server's date 2026-10-29. Its cover lists "Amended October 27, 2026" after the amendment of
+November 19, 2025 that the entry was read from. The site's robots.txt disallows nothing.
+
+- *What the amendment added.* Three rules are not in the 2025 text, by the passages held from it:
+  - Rule 2.4, a limited exemption for dewatering wells in the construction of a highway, road, bridge or underground
+    utility project;
+  - Rule 3.11, under which the District takes no well application for a subdivision that needs a Groundwater
+    Availability Certification until its plat is approved;
+  - Rule 3.12, the driller named on a registration.
+
+  The 2025 file is gone from the District's site, and the Internet Archive's copy could not be reached from this
+  session, so the two texts were not compared line by line: 85 pages against 77.
+- *The entry* in `district_rules.yaml` names the new document and its date, and gains the dewatering and plat rules
+  in the rules' own words. Everything it held is in the new text under the same rule numbers: the 17.36 gallons a
+  minute, the transport rules of Section 13 and the factors a permit's amount is weighed by.
+- *Four topics read for the first time,* from the same document, so the District's row in the districts table lacks
+  only the production figure the rules do not set:
+  - spacing by a well's capacity (Rule 4.2), 200 feet under 20 gallons a minute to 2,500 feet at 100 or more;
+  - no moratorium or drought stage in the rules;
+  - no management zone drawn, though Rule 14.1 lets the Board draw one by resolution;
+  - the order of a proportional adjustment (Rule 14.2), in which a new applicant comes last.
+- *Its oilfield block* is read again from the new document, by its hash, and every answer and rule number stands.
+  The registration quote is now the part of Rule 2.3's sentence that follows a page break, so that it can be held to
+  the text as extracted. Frac water and water used in producing a well stay SILENT: the rules name neither.
+- *Tests.* The block of 2026-11-13 names the new document. A new block of four checks holds the entry's new fields:
+  each of the 24 phrases they quote is in the held text, where that text is on the machine, and the districts table
+  lists the topics.
+- *The prepared question.* `prepare_district_requests.py` wrote the District's question on frac water again, unsent
+  as before, so that it names the rules it was read from and the day. The request queue's three fields for the
+  District moved with it, and the freshness report's size for the queue: nothing else in the derived files moved.
+- *Not changed here:* the rules crawler's stores still hold the 2025 document, and move with the crawler's next run.
+  No golden parcel lies in the District. The rows that trace the rules file were stale by its hash alone and are
+  written again, their words unchanged.

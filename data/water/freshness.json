@@ -1058,7 +1058,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/prepare_district_requests.py",
-   "bytes":150350,
+   "bytes":150344,
    "derived":false,
    "failures":{},
    "note":"One quote-first letter per authority under records_requests/water/districts/, with its readiness; nothing is sent by this project. Rebuilt whenever the locator or an acquisition changes what is already held.",

@@ -1,8 +1,8 @@
 {
  "source": "climate",
  "version": "refresh-inputs-1",
- "built": "2026-11-10",
- "commit": "c03d9ab271638fceb9135475e0db373fa9aaf57b",
+ "built": "2026-12-11",
+ "commit": "480421dc6c3242871b59ba499b6f57d6f5e6067f",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,25 +10,25 @@
    "written_by": [
     "platform/bulk/build_nclimdiv_county.py"
    ],
-   "sha256": "9144c520f9c9bc73"
+   "sha256": "5aec8de2ff3fc94a"
   },
   "data/water/nclimdiv_county_rows.json.gz": {
    "written_by": [
     "platform/bulk/build_nclimdiv_county.py"
    ],
-   "sha256": "4460fbc37b2c52df"
+   "sha256": "e9a431be93bbf300"
   },
   "data/water/ghcn_precip.json.gz": {
    "written_by": [
     "platform/bulk/build_ghcn_precip.py"
    ],
-   "sha256": "4b07fc2ce5504907"
+   "sha256": "2761586ad88c0a9a"
   },
   "data/water/ghcn_precip_rows.json.gz": {
    "written_by": [
     "platform/bulk/build_ghcn_precip.py"
    ],
-   "sha256": "72751b7ef5307d92"
+   "sha256": "de3357e06a1fb924"
   }
  },
  "builders": {
@@ -39,11 +39,11 @@
    "made": [
     {
      "path": "data/water/raw/ghcn/ghcnd-inventory.txt",
-     "sha256": "3d7378c3ecad6841"
+     "sha256": "6b86c4a22a70dfdb"
     },
     {
      "path": "data/water/raw/ghcn/ghcnd-stations.txt",
-     "sha256": "437ee87f0343bcad"
+     "sha256": "c0269123866a9363"
     },
     {
      "path": "data/water/raw/ghcn/readme.txt",
@@ -51,8 +51,8 @@
     },
     {
      "folder": "data/water/raw/ghcn/stations",
-     "files": 2805,
-     "sha256": "60da1061beb05f09"
+     "files": 2806,
+     "sha256": "1e53d551bbdea183"
     }
    ],
    "untracked": [],
@@ -68,8 +68,8 @@
     "data/water/raw/ghcn/readme.txt",
     {
      "folder": "data/water/raw/ghcn/stations",
-     "files": 2805,
-     "sha256": "60da1061beb05f09"
+     "files": 2806,
+     "sha256": "1e53d551bbdea183"
     }
    ],
    "removed": []
@@ -80,52 +80,52 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/nclimdiv/climdiv-pcpncy-v1.0.0-20261105.tx.txt",
-     "sha256": "246f9aa4b29a30c0"
+     "path": "data/water/raw/nclimdiv/climdiv-pcpncy-v1.0.0-20261207.tx.txt",
+     "sha256": "4f51387d42d46d37"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-pdsicy-v1.0.0-20261105.tx.txt",
-     "sha256": "38aec939515894b3"
+     "path": "data/water/raw/nclimdiv/climdiv-pdsicy-v1.0.0-20261207.tx.txt",
+     "sha256": "563aa02e97776a59"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-phdicy-v1.0.0-20261105.tx.txt",
-     "sha256": "ea3ae0598edfccfa"
+     "path": "data/water/raw/nclimdiv/climdiv-phdicy-v1.0.0-20261207.tx.txt",
+     "sha256": "965b67272031d02e"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-pmdicy-v1.0.0-20261105.tx.txt",
-     "sha256": "a20371c7b5b31a17"
+     "path": "data/water/raw/nclimdiv/climdiv-pmdicy-v1.0.0-20261207.tx.txt",
+     "sha256": "13038b0bce9495eb"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp01dv-v1.0.0-20261105.tx.txt",
-     "sha256": "58ff64ea87b26d2e"
+     "path": "data/water/raw/nclimdiv/climdiv-sp01dv-v1.0.0-20261207.tx.txt",
+     "sha256": "3723546401db9178"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp02dv-v1.0.0-20261105.tx.txt",
-     "sha256": "50651d84286906e3"
+     "path": "data/water/raw/nclimdiv/climdiv-sp02dv-v1.0.0-20261207.tx.txt",
+     "sha256": "3dd6cc362b75605b"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp03dv-v1.0.0-20261105.tx.txt",
-     "sha256": "43f93501efaaf1d1"
+     "path": "data/water/raw/nclimdiv/climdiv-sp03dv-v1.0.0-20261207.tx.txt",
+     "sha256": "b28c2f0e3302457b"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp06dv-v1.0.0-20261105.tx.txt",
-     "sha256": "d6d98938fd227ee2"
+     "path": "data/water/raw/nclimdiv/climdiv-sp06dv-v1.0.0-20261207.tx.txt",
+     "sha256": "2b9957ca0e922081"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp09dv-v1.0.0-20261105.tx.txt",
-     "sha256": "9c58418b136fb8ad"
+     "path": "data/water/raw/nclimdiv/climdiv-sp09dv-v1.0.0-20261207.tx.txt",
+     "sha256": "4a48e3f9344f2342"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp12dv-v1.0.0-20261105.tx.txt",
-     "sha256": "c66012d2f9d69c72"
+     "path": "data/water/raw/nclimdiv/climdiv-sp12dv-v1.0.0-20261207.tx.txt",
+     "sha256": "e300071c51d9f09f"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-sp24dv-v1.0.0-20261105.tx.txt",
-     "sha256": "3ab4c43b1999510b"
+     "path": "data/water/raw/nclimdiv/climdiv-sp24dv-v1.0.0-20261207.tx.txt",
+     "sha256": "218323cc0af00a72"
     },
     {
-     "path": "data/water/raw/nclimdiv/climdiv-zndxcy-v1.0.0-20261105.tx.txt",
-     "sha256": "08d3b5a7f3c5b642"
+     "path": "data/water/raw/nclimdiv/climdiv-zndxcy-v1.0.0-20261207.tx.txt",
+     "sha256": "96ac8f06a1de0b09"
     },
     {
      "path": "data/water/raw/nclimdiv/county-readme.txt",
@@ -141,11 +141,11 @@
     },
     {
      "path": "data/water/raw/nclimdiv/index.html",
-     "sha256": "27f10f3b03da65ba"
+     "sha256": "326a464dccca6c9e"
     },
     {
      "path": "data/water/raw/nclimdiv/texas_divisions.json",
-     "sha256": "eaf8d55e48322a8e"
+     "sha256": "b975cea83ad52743"
     }
    ],
    "untracked": [],
@@ -156,18 +156,18 @@
    "wrote": [
     "data/water/nclimdiv_county.json.gz",
     "data/water/nclimdiv_county_rows.json.gz",
-    "data/water/raw/nclimdiv/climdiv-pcpncy-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-pdsicy-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-phdicy-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-pmdicy-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp01dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp02dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp03dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp06dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp09dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp12dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-sp24dv-v1.0.0-20261105.tx.txt",
-    "data/water/raw/nclimdiv/climdiv-zndxcy-v1.0.0-20261105.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-pcpncy-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-pdsicy-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-phdicy-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-pmdicy-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp01dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp02dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp03dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp06dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp09dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp12dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-sp24dv-v1.0.0-20261207.tx.txt",
+    "data/water/raw/nclimdiv/climdiv-zndxcy-v1.0.0-20261207.tx.txt",
     "data/water/raw/nclimdiv/county-readme.txt",
     "data/water/raw/nclimdiv/county-to-climdivs.txt",
     "data/water/raw/nclimdiv/drought-readme.txt",
@@ -297,7 +297,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "c6c954d37be1dacc"
+     "sha256": "671d577c1f688f0b"
     }
    ],
    "missing_optional": [],
@@ -316,8 +316,14 @@
     "data/gwdb/gwdb.meta.json",
     "data/mag/mag.meta.json",
     "data/market/glo_easement_rates.json",
+    "data/oil/benchmark_prices.json",
+    "data/oil/counties/meta.json",
     "data/oil/design_read.json",
+    "data/oil/dispositions/meta.json",
+    "data/oil/dossier_cases/317.json",
     "data/oil/glo_lease_bids.json",
+    "data/oil/operators.meta.json",
+    "data/oil/production/meta.json",
     "data/oil/university_lands_surface.json",
     "data/oil/wells.meta.json",
     "data/overlays/aquifer_exemptions.meta.json",
@@ -352,6 +358,7 @@
     "data/water/district_agol_probe.json",
     "data/water/district_aquifer_atlas.json",
     "data/water/district_drilling_permits.json",
+    "data/water/district_enabling_laws.json",
     "data/water/district_fee_docs.json",
     "data/water/district_fee_requests.json",
     "data/water/district_fee_schedules.json",
@@ -360,12 +367,21 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/menard_county_underground_water_district.json",
+    "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
+    "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",

@@ -2,7 +2,7 @@
  "changed_on": {
   "mag": "2026-11-01",
   "rrc": "2026-10-30",
-  "rulebooks": "2026-11-01"
+  "rulebooks": "2026-11-18"
  },
  "mag": {
   "GMA 10: GMA10_MAGsbyCounty_2021.pdf": {
@@ -245,12 +245,26 @@
   }
  },
  "rulebooks": {
+  "Barton Springs/Edwards Aquifer Conservation District": {
+   "bytes": 3148114,
+   "read_on": "2026-11-14",
+   "sha256_now": "6d93ca72df643e1b2a3d84b2a84a2b08f3bf9500c208244c95b3210277b5efe6",
+   "status": "same",
+   "url": "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf"
+  },
   "Bee Groundwater Conservation District": {
    "bytes": 98259,
    "read_on": "2026-10-29",
    "sha256_now": "14743b39415d74c6810fbf2ec363f9f461efd0fffd3a65449ff89b2eae53d3d5",
    "status": "same",
    "url": "https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf?ver=1785771259703"
+  },
+  "Blanco-Pedernales Groundwater Conservation District": {
+   "bytes": 682855,
+   "read_on": "2026-11-14",
+   "sha256_now": "019078e72677b8d5bfd3ac206f3f7a4f60f6999cad806d72eca7e638bd0f7b13",
+   "status": "same",
+   "url": "https://www.blancogroundwatertx.gov/files/1343e7c61/ADOPTED+Rules+v20261019.pdf"
   },
   "Bluebonnet GCD": {
    "bytes": 506750,
@@ -260,10 +274,10 @@
    "url": "https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/07/APPROVED-Bluebonnet-GCD-Rules-revisions-2025-11-095.pdf"
   },
   "Brazoria County Groundwater Conservation District": {
-   "bytes": 495087,
+   "detail": "the site's robots.txt disallows this page to crawlers",
    "read_on": "2026-10-29",
-   "sha256_now": "3addc41b8afa510f29c89cc9407a33b41aae09224c0b28062e1d1d92e258f214",
-   "status": "same",
+   "sha256_last_seen": "3addc41b8afa510f29c89cc9407a33b41aae09224c0b28062e1d1d92e258f214",
+   "status": "not fetched: robots.txt",
    "url": "https://www.bcgroundwater.org/images/bcg/documents/2024/2023-BCGCD-Rules.pdf"
   },
   "Brazos Valley GCD": {
@@ -280,6 +294,34 @@
    "status": "same",
    "url": "https://www.brewstercountygcd.com/s/District-Rules-Dec-2025-final.pdf"
   },
+  "Calhoun County Groundwater Conservation District": {
+   "bytes": 606086,
+   "read_on": "2026-11-14",
+   "sha256_now": "ba3be66fb1329170da924703ac2450a8a179c3029f7c0532f443a66f45ff2297",
+   "status": "same",
+   "url": "https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf"
+  },
+  "Central Texas Groundwater Conservation District": {
+   "bytes": 878475,
+   "read_on": "2026-11-14",
+   "sha256_now": "ce0e7a04a26fb7ee383d205f26318e55c6243d3a89e58301388d76aa042c6d87",
+   "status": "same",
+   "url": "https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf"
+  },
+  "Clear Fork GCD": {
+   "bytes": 5272670,
+   "read_on": "2026-11-14",
+   "sha256_now": "3fecb4da5f3e6eefd336659d0baa3330a1e8914209bae7b1735e86a27e2cd455",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/cfgcd/cfgcd_mgmt_plan2022.pdf"
+  },
+  "Clearwater UWCD": {
+   "bytes": 1312354,
+   "read_on": "2026-11-14",
+   "sha256_now": "89c0dd72cc5aa1b8ce437d8ba4258fce672b4f0d5c19bb3c67eaa84e7795fbfb",
+   "status": "same",
+   "url": "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf"
+  },
   "Coastal Bend Groundwater Conservation District": {
    "bytes": 643647,
    "read_on": "2026-10-29",
@@ -294,12 +336,40 @@
    "status": "same",
    "url": "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
   },
+  "Coke County UWCD": {
+   "bytes": 4832016,
+   "read_on": "2026-11-14",
+   "sha256_now": "ca23a9decbe7c82a39efd4d12b21baf70f5dab7edb20762d676a4ad8d41594b8",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/ccuwcd/ccuwcd_mgmt_plan2019.pdf"
+  },
   "Colorado County Groundwater Conservation District": {
    "bytes": 1282977,
    "read_on": "2026-10-29",
    "sha256_now": "05a4beee82f68f575bf2cdc8027e248ae78241203c3dbcf0685682f8990da60c",
    "status": "same",
    "url": "https://ccgcd.net/documents/1278/District_Rules___Regulations_-_Amended_3-18-2026.pdf"
+  },
+  "Comal Trinity Groundwater Conservation District": {
+   "bytes": 105728,
+   "read_on": "2026-11-14",
+   "sha256_now": "3bbf4cd916a8d5ee19351a404ad7451463ce25ffa6bc9a0363f9759390cd8f23",
+   "status": "same",
+   "url": "https://www.comaltrinitygcd.com/_files/ugd/e62693_733c317dce614f349064baa832693def.pdf"
+  },
+  "Corpus Christi ASRCD": {
+   "bytes": 11382552,
+   "read_on": "2026-11-14",
+   "sha256_now": "7ae0ba7ec4fbc6ff3f549c29a4f93d3e6ab8a1459ab13576c4e89ba386f63f88",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf"
+  },
+  "Cow Creek Groundwater Conservation District": {
+   "bytes": 683947,
+   "read_on": "2026-11-14",
+   "sha256_now": "2af02e66d987649968e5da660c144795036816e79cbdaf53f426915bd09a396c",
+   "status": "same",
+   "url": "https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf"
   },
   "Crockett County GCD": {
    "bytes": 105822,
@@ -336,6 +406,19 @@
    "status": "same",
    "url": "https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_cae1a2430cf44f65b1199edceee49535.pdf"
   },
+  "Garza County UWCD": {
+   "bytes": 605333,
+   "read_on": "2026-11-13",
+   "sha256_now": "1c0a4a232f00cedb606a917450440ca1ca0dde84487a9415d49480f97b81b7ce",
+   "status": "same",
+   "url": "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
+  },
+  "Gateway GCD": {
+   "detail": "the site's robots.txt disallows this page to crawlers",
+   "read_on": "2026-11-13",
+   "status": "not fetched: robots.txt",
+   "url": "https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
+  },
   "Glasscock Groundwater Conservation District": {
    "bytes": 271820,
    "read_on": "2026-10-29",
@@ -351,11 +434,37 @@
    "url": "https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf?ver=1789593686450"
   },
   "Gonzales County UWCD": {
-   "bytes": 18364303,
+   "detail": "the site's robots.txt disallows this page to crawlers",
    "read_on": "2026-10-29",
-   "sha256_now": "818c5900ce0de718fd041f844228e07f3dbbe5301f19c1070e719d39cf10a41b",
-   "status": "same",
+   "sha256_last_seen": "818c5900ce0de718fd041f844228e07f3dbbe5301f19c1070e719d39cf10a41b",
+   "status": "not fetched: robots.txt",
    "url": "https://www.dropbox.com/scl/fi/yely9z1avaf05ihrqtwss/GCUWCD-Rules-Revision-13.0-Adopted-11-11-25-BOOKMARKS.pdf?rlkey=c9mwyqqn3plj5pq3i927b7ee7&st=07d8hjq7&dl=0"
+  },
+  "Guadalupe County Groundwater Conservation District": {
+   "read_on": "2026-11-13",
+   "status": "by hand: hosted on Google Drive, not fetched",
+   "url": "https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
+  },
+  "Headwaters Groundwater Conservation District": {
+   "bytes": 795130,
+   "read_on": "2026-11-14",
+   "sha256_now": "4a6b8ca848d32e5ebbe48fda2c4ca3184c1bd305449934710cbb3486d5d7a260",
+   "status": "same",
+   "url": "https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf"
+  },
+  "Hemphill County Underground Water Conservation District": {
+   "bytes": 585957,
+   "read_on": "2026-11-14",
+   "sha256_now": "e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe",
+   "status": "same",
+   "url": "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
+  },
+  "Hickory Underground Water Conservation District No. 1": {
+   "bytes": 317332,
+   "read_on": "2026-11-14",
+   "sha256_now": "cd7e69aa976d2a1c29e2a9dc319d12f31a2e9c4c89ef7742ad0be3dfe4be27cf",
+   "status": "same",
+   "url": "https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf"
   },
   "High Plains UWCD No.1": {
    "bytes": 261109,
@@ -363,6 +472,20 @@
    "sha256_now": "d7e2c3cdeba2593eaf4a83b20f5696b69c365425e9f7f249bdd47dcf4e3d060a",
    "status": "same",
    "url": "https://www.hpwd.org/files/5fa25ede6/Amended+Rules+by+HB+2443+-+Rules+-+11%7B2%7D15%7B2%7D2023+%28ID+49614%29.pdf"
+  },
+  "Hill Country UWCD": {
+   "bytes": 3708303,
+   "read_on": "2026-11-14",
+   "sha256_now": "bf642d8e39c02edc57938a70c28e55fcf712921321e1c86bff58e54c21613754",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf"
+  },
+  "Hudspeth County UWCD No. 1": {
+   "bytes": 717807,
+   "read_on": "2026-11-14",
+   "sha256_now": "eae5b610df65b40b7ea18bbf90b235db6dae8d13da07672965f63367e91f787e",
+   "status": "same",
+   "url": "https://hcuwcd1.org/wp-content/uploads/2024/09/HCUWCD1_Rules_2024-09-16.pdf"
   },
   "Irion County Water Conservation District": {
    "bytes": 786282,
@@ -378,6 +501,20 @@
    "status": "same",
    "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/jdcuwcd/jdcuwcd_mgmt_plan2024.pdf"
   },
+  "Kenedy County Groundwater Conservation District": {
+   "bytes": 349041,
+   "read_on": "2026-11-13",
+   "sha256_now": "28107c90c6de965ce5468ed8a3b96378699b0497bd48d630462b7671ae321b5e",
+   "status": "same",
+   "url": "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
+  },
+  "Kinney County Groundwater Conservation District": {
+   "bytes": 564767,
+   "read_on": "2026-11-14",
+   "sha256_now": "f27168a5f675a448ffffc386cd185869c1a41394e1475edb4d787be3d30a1dd6",
+   "status": "same",
+   "url": "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
+  },
   "Lipan-Kickapoo Water Conservation District": {
    "bytes": 312284,
    "read_on": "2026-10-29",
@@ -386,10 +523,10 @@
    "url": "http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf"
   },
   "Live Oak UWCD": {
-   "bytes": 352027,
+   "detail": "the site's robots.txt disallows this page to crawlers",
    "read_on": "2026-10-29",
-   "sha256_now": "520441a25a4a5fa40975f06249325679d38ca82d975b422c8f67ee9c6272198c",
-   "status": "same",
+   "sha256_last_seen": "520441a25a4a5fa40975f06249325679d38ca82d975b422c8f67ee9c6272198c",
+   "status": "not fetched: robots.txt",
    "url": "https://nebula.wsimg.com/ccb777c53b2d0a1093bec5bac81754c8?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
   },
   "Llano Estacado Underground Water Conservation District": {
@@ -427,10 +564,31 @@
    "status": "same",
    "url": "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf?ver=1781279586369"
   },
+  "Medina County Groundwater Conservation District": {
+   "bytes": 730361,
+   "read_on": "2026-11-14",
+   "sha256_now": "ebba1883409f8c4b11dd0e8c071971f596306e55370b3285a78978047d6798db",
+   "status": "same",
+   "url": "http://www.mcgcd.org/documents_storage/MedinaCountyGCDDistrictRules20250716.pdf"
+  },
+  "Menard County Underground Water District": {
+   "bytes": 12518154,
+   "read_on": "2026-11-14",
+   "sha256_now": "c54a61e910b38128f44896ba33f9601177c4a9f74a319b15cfab49b32cf67420",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2022.pdf"
+  },
   "Mesa Underground Water Conservation District": {
    "read_on": "2026-10-29",
    "status": "by hand: hosted on Google Drive, not fetched",
    "url": "https://drive.google.com/uc?export=download&id=0B3GS55KDh1EDcmtCSTc5Ty02a2s&resourcekey=0-juqBr2cFjkppE0Z8zZfAMw"
+  },
+  "Mesquite GCD": {
+   "bytes": 554719,
+   "read_on": "2026-11-14",
+   "sha256_now": "8a8fb98668fb821ac7f2c9f13c8b5eb57b58864404379eb791b9aa0e741b31db",
+   "status": "same",
+   "url": "https://mesquitegcd.gov/wp-content/uploads/2026/04/Adopted-Rules-04232026.pdf"
   },
   "Mid-East Texas Groundwater Conservation District": {
    "bytes": 847627,
@@ -446,12 +604,19 @@
    "status": "same",
    "url": "https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018"
   },
-  "Neches and Trinity Valleys Groundwater Conservation District": {
-   "bytes": 351781,
-   "read_on": "2026-10-29",
-   "sha256_now": "6cb430a68f02bf62b0788aa18da22cf40b528de57813418c7b90879e58aabb5a",
+  "Middle Trinity GCD": {
+   "bytes": 510906,
+   "read_on": "2026-11-14",
+   "sha256_now": "2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0",
    "status": "same",
-   "url": "https://www.ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf"
+   "url": "https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
+  },
+  "Neches and Trinity Valleys Groundwater Conservation District": {
+   "bytes": 572528,
+   "read_on": "2026-11-05",
+   "sha256_now": "6134c7b2d05a495bc79da7bb63e2aba45e5a60c595c5c21c36f6e881b69c62c4",
+   "status": "same",
+   "url": "https://www.ntvgcd.org/documents/1966/District_Rules__as_of_October_15__2026_.pdf"
   },
   "North Plains GCD": {
    "bytes": 1654876,
@@ -461,11 +626,16 @@
    "url": "https://northplainsgcd.org/wp-content/uploads/2026/02/Adopted-Rules-Aug-13-2025-effective-Sept-1_2025-.pdf"
   },
   "North Texas GCD": {
-   "bytes": 1094667,
+   "detail": "the site's robots.txt disallows this page to crawlers",
    "read_on": "2026-10-29",
-   "sha256_now": "ca4d9be765dba0d2ebb50c71608eaa7d1cd6fbd639d928d586b9dc03a53004b4",
-   "status": "same",
+   "sha256_last_seen": "ca4d9be765dba0d2ebb50c71608eaa7d1cd6fbd639d928d586b9dc03a53004b4",
+   "status": "not fetched: robots.txt",
    "url": "https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+  },
+  "Northern Trinity Groundwater Conservation District": {
+   "read_on": "2026-11-13",
+   "status": "refused (HTTP 404)",
+   "url": "https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf"
   },
   "Panhandle GCD": {
    "bytes": 797972,
@@ -488,12 +658,26 @@
    "status": "same",
    "url": "https://www.pvgcd.org/pdfs/Rules%20(rev%2011.21.23).pdf"
   },
+  "Permian Basin Underground Water Conservation District": {
+   "bytes": 454399,
+   "read_on": "2026-11-13",
+   "sha256_now": "8ee0d57517f8876dae8501dc263f3950120b0d5ec2214a081d529648d83581a1",
+   "status": "same",
+   "url": "https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf"
+  },
   "Pineywoods GCD": {
    "bytes": 912614,
    "read_on": "2026-10-29",
    "sha256_now": "534e67375a9cff472f632cb564d2fd59095796f1b9aa68f6c1bd11bdef84c029",
    "status": "same",
    "url": "https://www.pgcd.org/uploads/media/Pineywoods-GCD-Rules-Effective-03-23-26.pdf"
+  },
+  "Plateau Underground Water Conservation and Supply District": {
+   "bytes": 20744739,
+   "read_on": "2026-11-14",
+   "sha256_now": "388fb590abc245f0f60424c8823aa13f4dd2b7871e1b9a4901b76af1e9e3b3fd",
+   "status": "same",
+   "url": "https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf"
   },
   "Post Oak Savannah GCD": {
    "bytes": 1040897,
@@ -502,12 +686,47 @@
    "status": "same",
    "url": "https://www.posgcd.org/files/3b050846e/POSGCD+Rules+-+November+18+2025.pdf"
   },
+  "Prairielands GCD": {
+   "bytes": 1583680,
+   "read_on": "2026-11-13",
+   "sha256_now": "3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060",
+   "status": "same",
+   "url": "https://www.prairielandsgcd.org/wp-content/uploads/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf"
+  },
+  "Presidio County Underground Water Conservation District": {
+   "bytes": 323278,
+   "read_on": "2026-11-14",
+   "sha256_now": "c1626796cd47ecfad18e8350e511d429b2e226e6742295694d05d4254a77c1e7",
+   "status": "same",
+   "url": "https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf"
+  },
+  "Real-Edwards C and R District": {
+   "bytes": 642917,
+   "read_on": "2026-11-14",
+   "sha256_now": "5d4445447336bfa4627ea57d858d6f928a7f250af8717ad29cf65ad83092258d",
+   "status": "same",
+   "url": "https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf"
+  },
+  "Red River Groundwater Conservation District": {
+   "bytes": 28149215,
+   "read_on": "2026-11-14",
+   "sha256_now": "af708960d7fb527bd0a55cd9db65d0f11d7980224be3dd970cf9a8d6af2c923d",
+   "status": "same",
+   "url": "https://img1.wsimg.com/blobby/go/fbee1d66-691f-4b43-b797-a5747b73f26d/Rules.pdf"
+  },
   "Reeves County Groundwater Conservation District": {
    "bytes": 984825,
    "read_on": "2026-10-29",
    "sha256_now": "3ad715995281fb84bda7b4dc20c62270b1824d58ed1b493f04261383fa1520b8",
    "status": "same",
    "url": "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
+  },
+  "Refugio Groundwater Conservation District": {
+   "bytes": 517168,
+   "read_on": "2026-11-13",
+   "sha256_now": "8f83e2d43a4ffb7621d8ba796aeba109f07636d8d5593e7acd18fe2cc661310f",
+   "status": "same",
+   "url": "https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf"
   },
   "Rolling Plains GCD": {
    "bytes": 2271339,
@@ -523,6 +742,12 @@
    "status": "same",
    "url": "https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf"
   },
+  "San Patricio County GCD": {
+   "detail": "the site's robots.txt disallows this page to crawlers",
+   "read_on": "2026-11-13",
+   "status": "not fetched: robots.txt",
+   "url": "https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+  },
   "Sandy Land UWCD": {
    "bytes": 418534,
    "read_on": "2026-10-29",
@@ -537,9 +762,17 @@
    "status": "same",
    "url": "https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf"
   },
+  "Saratoga Underground Water Conservation District": {
+   "bytes": 466458,
+   "read_on": "2026-11-14",
+   "sha256_now": "27ac470d325cdf0fdf4836591d86fad7735774499d04acd6f5789f000c6911b2",
+   "status": "same",
+   "url": "https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf"
+  },
   "South Plains Underground Water Conservation District": {
+   "detail": "the site refused its robots.txt (HTTP 403), so nothing of the site was read at this look",
    "read_on": "2026-10-29",
-   "status": "refused (HTTP 403)",
+   "status": "not fetched: robots.txt",
    "url": "https://spuwcd.org/wp-content/uploads/2018/10/2009_Rules.pdf"
   },
   "Southeast Texas Groundwater Conservation District": {
@@ -549,12 +782,33 @@
    "status": "same",
    "url": "https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf"
   },
+  "Southern Trinity Groundwater Conservation District": {
+   "bytes": 16943538,
+   "read_on": "2026-11-14",
+   "sha256_now": "45ebe8e629b56d1b498afd10989e67d1ab08ac040e50cc3f988191eed849330f",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/stgcd/stgcd_mgmt_plan2021.pdf"
+  },
+  "Southwestern Travis County Groundwater Conservation District": {
+   "bytes": 740727,
+   "read_on": "2026-11-14",
+   "sha256_now": "2371892e62ca0eb79cebe47078ae5a5cd317d4d60e246e281860898e2a6b9c4d",
+   "status": "same",
+   "url": "https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144102000"
+  },
   "Starr County GCD": {
    "bytes": 5040427,
    "read_on": "2026-09-17",
    "sha256_now": "72c0a5e4ec1011a55dc328be0e5f3f81241827df8ea5b46155dc93e0cda89b93",
    "status": "same",
    "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/scgcd/scgcd_mgmt_plan2021.pdf"
+  },
+  "Sterling County Underground Water Conservation District": {
+   "bytes": 754876,
+   "read_on": "2026-11-14",
+   "sha256_now": "1c38cf3d7cdfd42698de16f70b68196fa0aa9cc6d9844557a1b09c25c4bbc6de",
+   "status": "same",
+   "url": "https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf"
   },
   "Sutton County Underground Water Conservation District": {
    "bytes": 437834,
@@ -577,12 +831,47 @@
    "status": "same",
    "url": "https://www.co.terrell.tx.us/upload/page/6319/TCGCD%20Rules%20as%20Amended%20September%203%202025%20STAMPED.pdf"
   },
+  "Texana Groundwater Conservation District": {
+   "bytes": 483221,
+   "read_on": "2026-11-13",
+   "sha256_now": "6db2ef84d942c5d865374fbb933d4aa5216dfe1c341230fa2c80f119eae3644d",
+   "status": "same",
+   "url": "https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
+  },
+  "Trinity Glen Rose Groundwater Conservation District": {
+   "bytes": 639021,
+   "read_on": "2026-11-14",
+   "sha256_now": "890ebaa83f4cb6613cf166e7038c62e51b6ca0623b0d02661349e1c1d77b0c3d",
+   "status": "same",
+   "url": "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
+  },
   "Upper Trinity GCD": {
    "bytes": 1799354,
    "read_on": "2026-10-29",
    "sha256_now": "878ad9607e753a0be458bd4da41b9f2e88ac6503ae2aa391687238876f9f1a2b",
    "status": "same",
    "url": "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
+  },
+  "Uvalde County UWCD": {
+   "bytes": 653992,
+   "read_on": "2026-11-14",
+   "sha256_now": "fd54163ee5f04a23e8d43313121c9e3e2b15abee7ce754767af0820c23eaaaaf",
+   "status": "same",
+   "url": "https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
+  },
+  "Victoria County Groundwater Conservation District": {
+   "bytes": 3125221,
+   "read_on": "2026-11-13",
+   "sha256_now": "bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b",
+   "status": "same",
+   "url": "https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf"
+  },
+  "Wes-Tex Groundwater Conservation District": {
+   "bytes": 473581,
+   "read_on": "2026-11-14",
+   "sha256_now": "882f8e09c4df58694576a22856f94a7adbdc64f1bfa173034349f22875dedf05",
+   "status": "same",
+   "url": "https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf"
   },
   "Wintergarden Groundwater Conservation District": {
    "bytes": 1144013,

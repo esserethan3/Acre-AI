@@ -1,8 +1,8 @@
 {
  "source": "twdb",
  "version": "refresh-inputs-1",
- "built": "2026-11-09",
- "commit": "e5d327f4d05d4dbaa9325818224715726d51ae86",
+ "built": "2026-12-10",
+ "commit": "480421dc6c3242871b59ba499b6f57d6f5e6067f",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,19 +10,19 @@
    "written_by": [
     "platform/bulk/build_gw_pumpage.py --build"
    ],
-   "sha256": "14129387b678feed"
+   "sha256": "5772eb69005aef5f"
   },
   "data/water/water_use_sources.json": {
    "written_by": [
     "platform/bulk/build_water_use_sources.py --build"
    ],
-   "sha256": "26469001721e8099"
+   "sha256": "278abdfa886d3e97"
   },
   "data/water/water_use.json": {
    "written_by": [
     "platform/bulk/build_water_use.py"
    ],
-   "sha256": "2fdb5730baa3a495"
+   "sha256": "34d4c025a09e7fff"
   }
  },
  "builders": {
@@ -34,7 +34,7 @@
     {
      "folder": "data/water/raw/gw_pumpage",
      "files": 43,
-     "sha256": "646df9e64a07f57c"
+     "sha256": "5d8f69e1d035bff1"
     }
    ],
    "untracked": [],
@@ -54,7 +54,7 @@
    "made": [
     {
      "path": "data/water/raw/gw_pumpage/manifest.json",
-     "sha256": "c510b2a9c2676de7"
+     "sha256": "9d29ca3ef53a0bea"
     }
    ],
    "untracked": [],
@@ -66,7 +66,7 @@
     {
      "folder": "data/water/raw/gw_pumpage",
      "files": 43,
-     "sha256": "646df9e64a07f57c"
+     "sha256": "5d8f69e1d035bff1"
     }
    ],
    "removed": []
@@ -76,6 +76,7 @@
     "data/boundaries/tx_counties.geojson",
     "data/overlays/capture_zones.geojson",
     "data/pws/facilities.json",
+    "data/water/apo_sites.json",
     "data/water/bracs.json",
     "data/water/bracs_geology.json",
     "data/water/desal_plants.json",
@@ -191,7 +192,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "c6c954d37be1dacc"
+     "sha256": "671d577c1f688f0b"
     }
    ],
    "missing_optional": [],
@@ -218,7 +219,7 @@
    "missing_optional": [],
    "missing_required": [],
    "programs": [],
-   "code_files_read": 1,
+   "code_files_read": 2,
    "wrote": [
     "data/water/water_use.json",
     "data/water/raw/twdb_dashboard/HistoricalUseAndProjections.xlsx"
@@ -233,7 +234,7 @@
     {
      "folder": "data/water/raw/water_use_sources",
      "files": 26,
-     "sha256": "81fc87169fbfc261"
+     "sha256": "9e960edacdd81c0b"
     }
    ],
    "untracked": [],
@@ -253,7 +254,7 @@
    "made": [
     {
      "path": "data/water/raw/water_use_sources/manifest.json",
-     "sha256": "081c799097433d95"
+     "sha256": "b7c6db33fe4eb2df"
     }
    ],
    "untracked": [],
@@ -265,7 +266,7 @@
     {
      "folder": "data/water/raw/water_use_sources",
      "files": 26,
-     "sha256": "81fc87169fbfc261"
+     "sha256": "9e960edacdd81c0b"
     }
    ],
    "removed": []
@@ -275,7 +276,16 @@
     "data/facilities/nfip_policies.json",
     "data/gwdb/gwdb.meta.json",
     "data/mag/mag.meta.json",
+    "data/market/glo_easement_rates.json",
+    "data/oil/benchmark_prices.json",
+    "data/oil/counties/meta.json",
     "data/oil/design_read.json",
+    "data/oil/dispositions/meta.json",
+    "data/oil/dossier_cases/317.json",
+    "data/oil/glo_lease_bids.json",
+    "data/oil/operators.meta.json",
+    "data/oil/production/meta.json",
+    "data/oil/university_lands_surface.json",
     "data/oil/wells.meta.json",
     "data/overlays/aquifer_exemptions.meta.json",
     "data/overlays/cbrs.meta.json",
@@ -287,13 +297,16 @@
     "data/overlays/permian_aus.meta.json",
     "data/overlays/sole_source_aquifers.meta.json",
     "data/overlays/tmdl_watersheds.meta.json",
+    "data/overlays/university_lands.meta.json",
     "data/overlays/water_districts.meta.json",
     "data/pws/facilities.json",
     "data/pws/pws.meta.json",
+    "data/water/apo_sites.json",
     "data/water/bgpz.json",
     "data/water/bracs.json",
     "data/water/bracs_geology.json",
     "data/water/ccn_release.json",
+    "data/water/class_vi.json",
     "data/water/county_coverage.json",
     "data/water/desal_plants.json",
     "data/water/desal_supply.json",
@@ -306,6 +319,7 @@
     "data/water/district_agol_probe.json",
     "data/water/district_aquifer_atlas.json",
     "data/water/district_drilling_permits.json",
+    "data/water/district_enabling_laws.json",
     "data/water/district_fee_docs.json",
     "data/water/district_fee_requests.json",
     "data/water/district_fee_schedules.json",
@@ -314,12 +328,21 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/menard_county_underground_water_district.json",
+    "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
+    "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",
@@ -413,6 +436,7 @@
     "data/water/salinity_trends.json",
     "data/water/sdr_tech.json",
     "data/water/seismicity.json.gz",
+    "data/water/shakemaps.json.gz",
     "data/water/soil_water.json",
     "data/water/source_checks.json",
     "data/water/spring_flow.json.gz",
@@ -434,6 +458,7 @@
     "data/water/uic_tests.json",
     "data/water/uic_wells.json.gz",
     "data/water/unique_sites.json",
+    "data/water/university_lands_water.json",
     "data/water/usgs_aquifer_codes.json",
     "data/water/usgs_doy_stats.json.gz",
     "data/water/usgs_gwlevels.json",
@@ -462,11 +487,11 @@
    "made": [
     {
      "path": "data/water/raw/gw_pumpage/manifest.json",
-     "sha256": "c510b2a9c2676de7"
+     "sha256": "9d29ca3ef53a0bea"
     },
     {
      "path": "data/water/raw/water_use_sources/manifest.json",
-     "sha256": "081c799097433d95"
+     "sha256": "b7c6db33fe4eb2df"
     }
    ],
    "untracked": [],

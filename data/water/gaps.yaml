@@ -164,7 +164,7 @@ datasets:
       2026-11-02: Lost Pines GCD sent its producer sheets for 2021-2025, each producer's permit total beside its
       monthly production, imported as each year's totals (district_permit_registers/lost_pines_groundwater_conservation_district.json):
       156,790 acre-feet a year permitted in 2025 and 34,445 acre-feet pumped by the sheet's own total, which adds
-      21 of its 25 producer rows. Nine districts' answers are held so far, and the groundwater line states each one's
+      21 of its 25 producer rows. Thirteen districts' answers are held so far, and the groundwater line states each one's
       totals by aquifer and by use where the store states them (permitregisters.py).
     next: >
       Keep the request queue moving for the districts with no public register; read any district's

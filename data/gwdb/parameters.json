@@ -44,9 +44,9 @@
  "00400": {
   "description": "PH (STANDARD UNITS), FIELD",
   "units": {
-   "SU": 100885
+   "SU": 100888
   },
-  "rows": 100885
+  "rows": 100888
  },
  "00931": {
   "description": "SODIUM ADSORPTION RATIO, CALCULATED (SAR)",
@@ -72,9 +72,9 @@
  "00094": {
   "description": "SPECIFIC CONDUCTANCE, FIELD (UMHOS/CM AT 25C)",
   "units": {
-   "MICR": 98223
+   "MICR": 98226
   },
-  "rows": 98223
+  "rows": 98226
  },
  "71851": {
   "description": "NITRATE NITROGEN, DISSOLVED, CALCULATED (MG/L AS NO3)",
@@ -135,9 +135,9 @@
  "00010": {
   "description": "TEMPERATURE, WATER (CELSIUS)",
   "units": {
-   "C": 59585
+   "C": 59589
   },
-  "rows": 59585
+  "rows": 59589
  },
  "00915": {
   "description": "CALCIUM, DISSOLVED (MG/L AS CA)",
@@ -744,9 +744,9 @@
  "48297": {
   "description": "STRONTIUM, ISOTOPE OF MASS 86 AND 87 RATIO",
   "units": {
-   "N/A": 822
+   "N/A": 830
   },
-  "rows": 822
+  "rows": 830
  },
  "39330": {
   "description": "ALDRIN, TOTAL, UG/L",

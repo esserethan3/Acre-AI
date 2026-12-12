@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-11-17T16:28Z",
- "zip_last_modified": "Tue, 17 Nov 2026 03:02:43 GMT",
- "zip_sha256": "5d27d4a14dd863427118dced906908bb00fd725a4eebd68f32cfe3c611424c63",
- "zip_bytes": 83498880,
+ "retrieved": "2026-12-12T20:58Z",
+ "zip_last_modified": "Sat, 12 Dec 2026 03:02:48 GMT",
+ "zip_sha256": "74760f1ce582d18c8ea50672ceed1ef8383a801bded4c463720bf96bb197e88b",
+ "zip_bytes": 83604948,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -19,33 +19,33 @@
  ],
  "tables": {
   "wells": {
-   "rows": 143293,
-   "source_lines": 143293,
+   "rows": 143370,
+   "source_lines": 143370,
    "aquifers": {
-    "Gulf Coast": 25324,
-    "Ogallala": 21095,
-    "Trinity": 14299,
-    "Other": 12922,
-    "Edwards-Trinity Plateau": 12582,
-    "Carrizo-Wilcox": 10201,
-    "Unassigned": 9932,
+    "Gulf Coast": 25327,
+    "Ogallala": 21109,
+    "Trinity": 14302,
+    "Other": 12925,
+    "Edwards-Trinity Plateau": 12587,
+    "Carrizo-Wilcox": 10208,
+    "Unassigned": 9938,
     "Seymour": 4786,
     "Edwards (Balcones Fault Zone)": 4072,
     "Cross Timbers": 3574,
-    "Dockum": 2352,
-    "Yegua-Jackson": 1799,
-    "Queen City": 1633,
-    "Pecos Valley": 1593,
+    "Dockum": 2354,
+    "Yegua-Jackson": 1808,
+    "Queen City": 1644,
+    "Pecos Valley": 1595,
     "Brazos River Alluvium": 1534,
     "Hickory": 1464,
     "Woodbine": 1412,
-    "Carrizo-Wilcox/Queen City": 1115,
+    "Carrizo-Wilcox/Queen City": 1116,
     "Hueco-Mesilla Bolson": 1107,
     "Blaine": 1060,
     "Ellenburger-San Saba": 1050,
-    "Sparta": 1018,
+    "Sparta": 1020,
     "Igneous": 850,
-    "Lipan": 838,
+    "Lipan": 840,
     "Ogallala/Dockum": 745,
     "West Texas Bolson": 684,
     "Nacatoch": 421,
@@ -55,7 +55,7 @@
     "Edwards-Trinity Plateau/Other": 244,
     "Blaine/Other": 201,
     "Capitan Reef Complex": 201,
-    "Edwards-Trinity (High Plains)": 171,
+    "Edwards-Trinity (High Plains)": 178,
     "Ogallala/Other": 166,
     "Blossom": 154,
     "Marathon": 148,
@@ -102,23 +102,23 @@
    }
   },
   "levels": {
-   "rows": 2404665,
-   "source_lines": 2404665,
+   "rows": 2412418,
+   "source_lines": 2412418,
    "date_min": "1895-01-01",
-   "date_max": "2026-12-08",
+   "date_max": "2026-12-04",
    "status": {
-    "Publishable": 2309170,
-    "No Measurement": 53301,
-    "Questionable": 42194
+    "Publishable": 2315065,
+    "No Measurement": 53357,
+    "Questionable": 43996
    },
    "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
   },
   "quality": {
-   "rows": 2911371,
-   "source_lines": 2911371,
+   "rows": 2911389,
+   "source_lines": 2911389,
    "date_min": "1896-03-14",
-   "date_max": "2026-10-21",
+   "date_max": "2026-11-23",
    "parameters": 688,
    "flags": {
     "<": 480269,
@@ -132,10 +132,10 @@
    "flag_meaning": "as published: < less than the value (a detection limit, not a concentration), > greater than, estimated, not detected, calculated"
   },
   "tests": {
-   "rows": 7863,
-   "source_lines": 7863,
+   "rows": 7864,
+   "source_lines": 7864,
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 68
+ "seconds": 52
 }

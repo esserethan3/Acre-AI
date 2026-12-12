@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "version": "district-production-readings-2",
+  "district": "Lone Star Groundwater Conservation District",
+  "received": "2026-12-09",
+  "retrieved": "2026-12-09",
+  "imported": "2026-12-12",
+  "request_ref": "registers n=62",
+  "source_file": "2021 production summary.xlsx",
+  "source_sha256": "a2e67faa816416c73a470dec6fb5a4362dc0019b4572d65f8785ae67fa4b6f7c",
+  "sheet": null,
+  "header_row": 2,
+  "columns_read": {
+   "well": "Permit Number",
+   "date": "Year",
+   "volume": "Total Produced (gal)"
+  },
+  "columns_passed_over_unread": [
+   "Status",
+   "Authorized Amount (gal/yr)",
+   "Owner Org./Last Name"
+  ],
+  "date_is": "the year the figure is for",
+  "unit_as_received": "gal",
+  "unit_from": "the volume column's header, Total Produced (gal)",
+  "rows_read": 6574,
+  "rows_without_a_volume": 0,
+  "rows_without_a_date": 0,
+  "rows_without_a_well": 0,
+  "well_dates_with_more_than_one_reading": 0,
+  "first_date": "2021",
+  "last_date": "2025",
+  "min_wells_for_a_sum": 3,
+  "what_is_not_here": "no well, permit or holder identifier and no reading; a year with fewer than three wells above zero keeps its counts and no sum; a reading that names no well is counted and in no sum; every column but the three read is passed over unread",
+  "is_not": "not what any permit allows, not every well in the District, and not any parcel's water",
+  "a_row_is": "permit",
+  "readings_below_zero": 4,
+  "source_files": [
+   {
+    "file": "2021 production summary.xlsx",
+    "sha256": "a2e67faa816416c73a470dec6fb5a4362dc0019b4572d65f8785ae67fa4b6f7c",
+    "header_row": 2,
+    "rows_read": 1263
+   },
+   {
+    "file": "2022 production summary.xlsx",
+    "sha256": "85e6286359b5ccf47728bfbefdda82d6be0123df56b3ff690bfb6146ddcad774",
+    "header_row": 2,
+    "rows_read": 1300
+   },
+   {
+    "file": "2023 production summary.xlsx",
+    "sha256": "68d4270f9c20ee4b5b59f0670516cfa0f6054da77dfe31dc4b260edd46389d92",
+    "header_row": 2,
+    "rows_read": 1318
+   },
+   {
+    "file": "2024 production summary.xlsx",
+    "sha256": "f99f10a95b02c743b97d39992a9110e21438f2f950a18896febc0329b3d57b37",
+    "header_row": 2,
+    "rows_read": 1348
+   },
+   {
+    "file": "2025 production summary.xlsx",
+    "sha256": "e92bf357cfb245e34b7108e3cdcb9efac409ec51723f23c8e5d2830436701d08",
+    "header_row": 2,
+    "rows_read": 1345
+   }
+  ]
+ },
+ "years": {
+  "2021": {
+   "readings": 1263,
+   "permits": 1263,
+   "permits_above_zero": 1139,
+   "readings_below_zero": 1,
+   "af": 72748.5
+  },
+  "2022": {
+   "readings": 1300,
+   "permits": 1300,
+   "permits_above_zero": 1178,
+   "readings_below_zero": 1,
+   "af": 94111.9
+  },
+  "2023": {
+   "readings": 1318,
+   "permits": 1318,
+   "permits_above_zero": 1206,
+   "readings_below_zero": 1,
+   "af": 97837.5
+  },
+  "2024": {
+   "readings": 1348,
+   "permits": 1348,
+   "permits_above_zero": 1228,
+   "af": 93591.4
+  },
+  "2025": {
+   "readings": 1345,
+   "permits": 1345,
+   "permits_above_zero": 1233,
+   "readings_below_zero": 1,
+   "af": 86046.0
+  }
+ }
+}

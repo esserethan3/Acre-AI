@@ -1280,7 +1280,7 @@ def groundwater_line(r: dict) -> str | None:
         # AND WHAT THE DISTRICT'S OWN OFFICE SAYS ITS PERMITTED WELLS USED, where it answered a records request with a
         # printed report (replyproduction.py over data/water/district_reply_production.yaml, read by a person): the
         # latest year's non-exempt total and its aquifers as printed, and the run of totals — never this parcel's water.
-        _rep = replyproduction.clause(gcd)
+        _rep = replyproduction.clause(gcd, r.get("parcel.county"))
         if _rep:
             bits.append(_rep)
         # AND THE UNIT THE ALLOWANCE ATTACHES TO, where the district publishes

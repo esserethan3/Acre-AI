@@ -147,32 +147,55 @@ def _chart_clause(d: dict) -> str:
                   "available to a buyer")
 
 
-def _readings_clause(d: dict) -> str:
-    """The latest full year's sum of the District's readings, and the run of full years: a part year is not said."""
+def _readings_clause(d: dict, county=None) -> str:
+    """The latest full year's sum of the District's readings, and the run of full years: a part year is not said.
+    Where the store splits a year (import_district_production_readings.py's second version), the parcel's county's
+    share and the oil and gas class's, each only where the store states its sum. A store whose rows are a permit's
+    yearly figure (a_row_is permit) is said as production figures by permit, not as meter readings."""
     m = d.get("meta") or {}
     full = {int(y): v for y, v in (d.get("years") or {}).items() if v.get("af") is not None and not v.get("partial")}
     if not full:
         return ""
     last = max(full)
     reported = str(m.get("date_is", "")).startswith("the date the reading was reported")
-    out = (f"the District's own meter readings, sent in answer to a records request on {m.get('received')}, add to "
-           f"{_af(full[last]['af'])} acre-feet {'reported' if reported else 'pumped'} in {last} from "
-           f"{full[last]['wells_above_zero']} wells read above zero")
+    permits = m.get("a_row_is") == "permit"
+    if permits:
+        out = (f"the District's own production figures by permit, sent in answer to a records request on "
+               f"{m.get('received')}, add to {_af(full[last]['af'])} acre-feet produced in {last} under "
+               f"{full[last]['permits_above_zero']:,} permits with a figure above zero")
+    else:
+        out = (f"the District's own meter readings, sent in answer to a records request on {m.get('received')}, add to "
+               f"{_af(full[last]['af'])} acre-feet {'reported' if reported else 'pumped'} in {last} from "
+               f"{full[last]['wells_above_zero']} wells read above zero")
+    who = "permits" if permits else "wells"
+    here = ((full[last].get("by_county") or {}).get(str(county)) or {}) if county else {}
+    if here.get("af") is not None:
+        out += f", {_af(here['af'])} of it in {county} County from {here['above_zero']:,} {who}"
+    og = (full[last].get("by_use") or {}).get("oil_and_gas") or {}
+    if og.get("af") is not None:
+        out += (f", and {_small(og['af'])} of it from the {og['above_zero']:,} {who} whose use the District gives as "
+                f"supplying oil and gas production")
+    elif og.get("above_zero"):
+        out += (f"; the {who} whose use the District gives as supplying oil and gas production are too few to state "
+                f"apart that year")
     if len(full) >= 3:
         lo, hi = min(full, key=lambda y: full[y]["af"]), max(full, key=lambda y: full[y]["af"])
-        out += (f"; over {min(full)}–{last} a year's readings ran from {_af(full[lo]['af'])} ({lo}) to "
-                f"{_af(full[hi]['af'])} ({hi}) acre-feet")
+        out += (f"; over {min(full)}–{last} a year's {'figures' if permits else 'readings'} ran from "
+                f"{_af(full[lo]['af'])} ({lo}) to {_af(full[hi]['af'])} ({hi}) acre-feet")
     if reported:
         out += ", each summed by the year it was reported, which is not always the year it was pumped"
+    if permits:
+        return out + " — the permits in the District's file, district-wide, and not this parcel's water"
     return out + " — the wells in the District's file, not every permit, and not this parcel's water"
 
 
-def clause(gcd) -> str:
-    """'' where no report or readings are held for the parcel's district."""
+def clause(gcd, county=None) -> str:
+    """'' where no report or readings are held for the parcel's district. county, the parcel's, picks its county's
+    share of a year where a readings store states one."""
     e = entry(gcd)
     if not e:
         r = readings(gcd)
-        return _readings_clause(r) if r else ""
+        return _readings_clause(r, county) if r else ""
     d = e[1]
     ys = d.get("years") or {}
     key = next((k for k in _REPORTS if any(v.get(k) is not None for v in ys.values())), None)

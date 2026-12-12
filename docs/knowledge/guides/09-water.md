@@ -137,11 +137,19 @@ in `records_requests/water/sent/`):
 answers, questions and estimates. Four charges are quoted, each Ethan's to pay: TCEQ's estimate of $72.00, Colorado
 County GCD's $50.00, Jeff Davis County UWCD's $36.00 and Hemphill County UWCD's $15.00.
 
+**What came back by 2026-12-12:** six more districts' records (Southwestern Travis County, Prairielands, Presidio
+County, Blanco-Pedernales, Saratoga and Lone Star), so 16 of the 34 and 20 of the 36 have answered. Presidio County
+UWCD's $40.00 is Ethan's to pay, and Jeff Davis County UWCD asked for its $36.00 again. A follow-up is drafted for
+each of the 32 requests past due and delivered. No check-in read the mail from 2026-11-18 to 12-11.
+
 **Where the records went** (`records_requests/water/REPLIES.md` names each route):
-- nine districts' permit registers, under `data/water/district_permit_registers/`, on the groundwater line under a
-  floor of three: no holder, permit number or per-permit volume is carried;
-- seven districts' own production records: printed reports a person reads into
-  `data/water/district_reply_production.yaml`, and Hemphill County UWCD's meter readings summed by year;
+- thirteen districts' permit registers, under `data/water/district_permit_registers/`, on the groundwater line under
+  a floor of three: no holder, permit number or per-permit volume is carried (four of them read on 2026-12-12:
+  Prairielands, Southwestern Travis County, Blanco-Pedernales and Lone Star);
+- ten districts' own production records: printed reports a person reads into
+  `data/water/district_reply_production.yaml`, and four districts' own figures summed by year under
+  `data/water/district_reply_production/` (Hemphill County UWCD's meter readings, Prairielands GCD's by well and
+  month, Lone Star GCD's and Southwestern Travis County GCD's by permit and year);
 - Lost Pines GCD's water levels, in the district water-level store (rebuilt for them on 2026-11-04);
 - the districts' answers on oilfield water, quoted under `responses:` in `district_rules.yaml`.
 

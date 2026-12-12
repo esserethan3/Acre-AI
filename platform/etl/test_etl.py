@@ -37322,7 +37322,7 @@ _s274 = _reg274(_r274)
 _j274 = json.dumps(_s274)
 _t274 = _s274["totals"]
 check(_t274["rows"] == 9 and _t274["permits"] == 9 and _t274["permitted_af_per_year"] == 7175.0 and _t274["mean_permit_af"] == 797.222
-      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-5"
+      and _t274["median_permit_bin_af"] == "100-500" and _s274["meta"]["version"] == "district-permit-register-6"
       and _s274["meta"]["min_permits_for_a_sum"] == 3 and _ip274.MIN_PERMITS == 3,
       "a register of nine permits states its total, its mean and the size bin its middle permit falls in")
 check(not any(k in _j274 for k in ("median_permit_af", "largest_permit_share", "largest_three"))
@@ -40861,7 +40861,7 @@ def _reg303(used):
 
 _s303 = _reg303([0, 0, 0, 40, 60])
 _a303, _b303, _c303 = _s303["reported"], _reg303([0, 10, 20, 30, 0])["reported"], _reg303([5, 10, 20, 30, 35])["reported"]
-check(_s303["meta"]["version"] == "district-permit-register-5" and _a303["rows_with_an_amount"] == 5
+check(_s303["meta"]["version"] == "district-permit-register-6" and _a303["rows_with_an_amount"] == 5
       and _a303["rows_with_an_amount_above_zero"] == 2 and "sum_as_written" not in _a303 and "reported_af" not in _a303
       and "permits_with_both" not in _a303 and "one or two permits" in _a303["why_no_sum"] and _a303["unit"] == "af"
       and 100.0 not in [v for v in _a303.values() if isinstance(v, float)],
@@ -40881,16 +40881,21 @@ for _f303 in sorted(os.listdir(_dir303)):
     with open(os.path.join(_dir303, _f303), encoding="utf-8") as _fh303:
         _all303[_f303[:-5]] = json.load(_fh303)
 check({k: v["meta"]["version"] for k, v in _all303.items()} == {
+    "blanco_pedernales_groundwater_conservation_district": "district-permit-register-6",
     "brewster_county_groundwater_conservation_district": "district-permit-register-5",
     "central_texas_groundwater_conservation_district": "district-permit-register-5",
     "hemphill_county_underground_water_conservation_district": "district-permit-register-5",
+    "lone_star_groundwater_conservation_district": "district-permit-register-6",
     "lost_pines_groundwater_conservation_district": "district-producer-sheets-1",
     "medina_county_groundwater_conservation_district": "district-permit-register-5",
     "menard_county_underground_water_district": "district-permit-register-5",
     "neches_and_trinity_valleys_groundwater_conservation_district": "district-permit-register-5",
     "plum_creek_conservation_district": "district-permit-register-5",
-    "san_patricio_county_groundwater_conservation_district": "district-permit-register-5"},
-      "  nine district stores: eight registers of the importer's fifth version and Lost Pines GCD's producer sheets")
+    "prairielands_groundwater_conservation_district": "district-permit-register-6",
+    "san_patricio_county_groundwater_conservation_district": "district-permit-register-5",
+    "southwestern_travis_county_groundwater_conservation_district": "district-permit-register-6"},
+      "  thirteen district stores: eight registers as the importer's fifth version read them in November, four of "
+      "its sixth, read on 2026-12-12, and Lost Pines GCD's producer sheets")
 
 
 def _sums303(d):
@@ -41710,7 +41715,7 @@ _r319 = [["A", "1", "Large Production", "Irrigation", "500", "Active", "2030-06-
 _k319 = _reg274(_r319, header=_h319, explicit_map={"kind": "Type"})
 _n319 = _reg274(_r319, header=_h319)
 _bk319 = _k319["by_kind"]
-check(_k319["meta"]["version"] == "district-permit-register-5" and _k319["meta"]["columns_read"]["kind"] == "Type"
+check(_k319["meta"]["version"] == "district-permit-register-6" and _k319["meta"]["columns_read"]["kind"] == "Type"
       and _bk319["Large Production"] == {"rows": 4, "permits": 4, "permitted_af_per_year": 1400.0}
       and _bk319["Construction/Drilling"] == {"rows": 1, "permits": 0}
       and _bk319["Export"] == {"rows": 1, "permits": 1} and "permitted_af_per_year" not in _bk319["Small Production"]
@@ -43995,7 +44000,7 @@ check(_s380["meta"]["columns_dropped_by_name"] == ["Permit Number", "Permitee"] 
 check(_s380["totals"]["permits"] == 5 and _s380["totals"]["rows"] == 5 and _s380["totals"]["permitted_af_per_year"] == 1500.0
       and _s380["meta"]["rows_below_the_sheet_total"] == 2 and _s380["meta"]["rows_without_a_readable_volume"] == 0
       and _s380["sheet_total"]["adds"] == "5 of 5 permits with a volume" and _s380["sheet_total"]["permitted_af_per_year"] == 1500.0
-      and _s380["meta"]["version"] == "district-permit-register-5",
+      and _s380["meta"]["version"] == "district-permit-register-6",
       "  a total whose formula adds the rows above it closes the list: the two rows of working below it, which carry no "
       "label, are counted apart and are not permits, and the five permits state their sum")
 _s6380 = _reg380(_p380 + _w380 + [["P-6", "F RANCH", 600.0, "Igneous", "Irrigation"]],
@@ -44186,8 +44191,9 @@ for _n383, _d383 in _dr383._stores().items():
     _said383 = {int(x.replace(",", "")) for x in _re383.findall(r"\d[\d,]*", _c383)}
     if _said383 - _have383:
         _bad383.append(f"{_n383}: {sorted(_said383 - _have383)[:4]}")
-check(not _bad383 and len(_dr383._stores()) == 9,
-      f"  each of the nine stores gives a clause, and every number it states is one its store states ({_bad383[:3]})")
+check(not _bad383 and len(_dr383._stores()) == 13,
+      f"  each of the thirteen stores gives a clause, and every number it states is one its store states "
+      f"({_bad383[:3]})")
 _gl383 = _sl383.groundwater_line({"parcel.gcd": "Medina County GCD", "parcel.county": "Medina", "parcel.major_aquifer": "EDWARDS (BFZ)"}) or ""
 check(_md383 in _gl383 and _gl383.index("Medina County GCD permits wells") < _gl383.index(_md383)
       < _gl383.index(" — TWDB and TCEQ boundaries"),
@@ -46512,6 +46518,359 @@ check(_ql1212["reply_received"] == "2026-12-09" and _ql1212["response"].startswi
       and _qr1212["Saratoga Underground Water Conservation District"]["reply_received"] == "2026-11-24",
       "  and the request queue carries the replies from the logs")
 del _lg1212, _at1212, _qd1212, _qr1212
+
+# ---------------------------------------------------------------- the register importer's sixth version (2026-12-12)
+print("\nimport_district_permit_register: class words read on 2026-12-12, a list in two sheets, gallons a year, "
+      "and the oil and gas class held back last; four more registers")
+import importlib as _il612                                                 # noqa: E402
+import tempfile as _tf612                                                  # noqa: E402
+
+_ip612 = _il612.import_module("import_district_permit_register")
+_NS612 = _ip612.NOT_SPELLED
+check(_ip612.VERSION == "district-permit-register-6"
+      and _ip612.label("use", "Supplying water for oil or gas production") != _NS612
+      and _ip612.label("use", "Filling a pond or other surface impoundment") != _NS612
+      and _ip612.label("use", "Commercial / Public Water System") != _NS612
+      and _ip612.label("status", "Active w/ Conditions") == "Active w/ Conditions"
+      and _ip612.label("status", "Denied, Voided, or Expired") != _NS612
+      and _ip612.label("status", "Waived") == "Waived" and _ip612.label("aquifer", "M. Trinity") == "M. Trinity"
+      and _ip612.label("kind", "General - Test Well") != _NS612
+      and _ip612.label("use", "Zyxwv Ranch") == _NS612 and _ip612.label("status", "Call Q. Zyxwv") == _NS612,
+      "the class words read on the terminal on 2026-12-12 keep their labels as the districts spell them, and a label "
+      "that names someone is still not kept")
+check(_ip612.unit_of("Permitted Volume (GPY)") == "gal" and _ip612.unit_of("Pump Rate (GPM)") == "rate"
+      and bool(_ip612.USED.search(_ip612._fold("ReportedProduction_gallons_2026")))
+      and bool(_ip612.USED.search(_ip612._fold("Total Produced (gal)")))
+      and not _ip612.USED.search(_ip612._fold("Permitted Production (gal)"))
+      and _ip612.volume_columns(["AnnualPermittedVolume_gallons", "ReportedProduction_gallons_2026"])
+      == ["AnnualPermittedVolume_gallons"],
+      "  a header that says GPY is gallons a year, and a column of what was reported or produced is never taken for "
+      "the permitted volume, joined into one word or not")
+_h612 = ["Permit No", "Use", "Acre-Feet Permitted"]
+
+
+def _reg612(rows):
+    return _ip612.build("Fixture GCD", _h612, [dict(zip(_h612, r)) for r in rows], "2026-12-12", "PIR-X", "r.csv",
+                        "0" * 64)
+
+
+_frac612 = [[f"F-{i}", "Frac supply", v] for i, v in enumerate((10.0, 20.0, 30.0))]
+_irr612 = [[f"I-{i}", "Irrigation", v] for i, v in enumerate((100.0, 200.0, 300.0, 400.0, 500.0))]
+_s612 = _reg612(_frac612 + _irr612 + [["L-1", "Livestock", 5.0]])
+check(_s612["by_use"]["oil_and_gas"] == {"rows": 3, "permits": 3, "permitted_af_per_year": 60.0}
+      and _s612["by_use"]["irrigation"] == {"rows": 5, "permits": 5}
+      and _s612["by_use"]["livestock"] == {"rows": 1, "permits": 1}
+      and _s612["sums_not_stated_apart"]["by_use"] == {"groups": 2, "permits": 6, "permitted_af_per_year": 1505.0}
+      and _s612["totals"]["permitted_af_per_year"] == 1565.0 and _s612["meta"]["sums_withheld_across_splits"] == 0,
+      "  one livestock permit needs a stated group held back with it: the oil and gas class, though it has the fewest "
+      "permits, keeps its sum, and the irrigation permits go with the one instead")
+_o612 = _reg612(_frac612 + [["L-1", "Livestock", 5.0]])
+check("permitted_af_per_year" not in _o612["by_use"]["oil_and_gas"]
+      and _o612["sums_not_stated_apart"]["by_use"] == {"groups": 2, "permits": 4, "permitted_af_per_year": 65.0},
+      "  ...and where the oil and gas class is the only stated group, it is the one held back: the floor comes first")
+try:
+    import openpyxl as _ox612
+except ImportError:
+    _ox612 = None
+if _ox612 is not None:
+    with _tf612.TemporaryDirectory() as _td612:
+        _wb612 = _ox612.Workbook()
+        _wa612 = _wb612.active
+        _wa612.title = "Operating"
+        for _r612 in (["Use", "County", "Permitted (gal)", "Reported 2025 (gal)"], ["Irrigation", "Travis", 325851, 10],
+                      ["Irrigation", "Travis", 651702, 20], ["Irrigation", "Travis", 977553, 30]):
+            _wa612.append(_r612)
+        _wg612 = _wb612.create_sheet("General")
+        for _r612 in [["Use", "County", "Permitted (gal)"]] + [["Domestic", "Travis", 325851]] * 3:
+            _wg612.append(_r612)
+        _wo612 = _wb612.create_sheet("Other names")
+        for _r612 in (["Use", "Parish", "Permitted (gal)"], ["Domestic", "Travis", 325851]):
+            _wo612.append(_r612)
+        _wt612 = _wb612.create_sheet("Totalled")
+        for _r612 in (["Use", "County", "Permitted (gal)"], ["Domestic", "Travis", 325851],
+                      ["Domestic", "Travis", "=C2"]):
+            _wt612.append(_r612)
+        _x612 = os.path.join(_td612, "two.xlsx")
+        _wb612.save(_x612)
+        _t612 = _ip612.read_tables(_x612, ["Operating", "General"])
+        _m612 = _ip612.build("Fixture GCD", _t612["header"], _t612["rows"], "2026-12-12", "PIR-X", _x612, "0" * 64,
+                             sheet=_t612)
+        _bad612 = []
+        for _sh612 in ("Other names", "Totalled"):
+            try:
+                _ip612.read_tables(_x612, ["Operating", _sh612])
+            except SystemExit as _e612:
+                _bad612.append(str(_e612))
+    check(_t612["sheets"] == {"Operating": 3, "General": 3} and len(set(_t612["row_numbers"])) == 6
+          and _m612["meta"]["sheets_read_as_one_list"] == {"Operating": 3, "General": 3}
+          and _m612["totals"]["permits"] == 6 and _m612["totals"]["permitted_af_per_year"] == 9.0
+          and _m612["by_use"]["domestic"] == {"rows": 3, "permits": 3, "permitted_af_per_year": 3.0}
+          and _m612["by_use"]["irrigation"] == {"rows": 3, "permits": 3, "permitted_af_per_year": 6.0}
+          and _m612["meta"]["columns_read"]["used"] == "Reported 2025 (gal)",
+          "  a list kept in two sheets under the same columns is one list, each row placed apart from the other "
+          "sheet's, and a used column one sheet alone carries is still read")
+    check(len(_bad612) == 2 and "does not carry the first sheet's columns" in _bad612[0] and "formulas" in _bad612[1],
+          "  ...and a sheet with other column names, or one whose volume cells are formulas, is refused there")
+
+# the four stores as imported on 2026-12-12 (the workbooks stay in the git-ignored replies folder)
+_d612 = os.path.join(_REPO, "data", "water", "district_permit_registers")
+_st612 = {}
+for _n612 in ("prairielands", "southwestern_travis_county", "blanco_pedernales", "lone_star"):
+    with open(os.path.join(_d612, _n612 + "_groundwater_conservation_district.json"), encoding="utf-8") as _fh612:
+        _st612[_n612] = json.load(_fh612)
+_pl612, _sw612, _bp612, _ls612 = (_st612[k] for k in ("prairielands", "southwestern_travis_county", "blanco_pedernales",
+                                                       "lone_star"))
+
+
+def _sums612(d):
+    """Every group of a store that states a permitted sum, wherever it sits."""
+    out = []
+    if isinstance(d, dict):
+        if d.get("permitted_af_per_year") is not None and "permits" in d:
+            out.append(d)
+        for v in d.values():
+            out += _sums612(v)
+    return out
+
+
+check(all(s["meta"]["version"] == "district-permit-register-6" and s["meta"]["sums_withheld_across_splits"] == 0
+          and all(g["permits"] >= 3 for g in _sums612(s))
+          and sum(s["size_distribution_af"].values()) == s["totals"]["permits"] for s in _st612.values())
+      and [s["meta"]["request_ref"] for s in (_pl612, _sw612, _bp612, _ls612)]
+      == ["registers n=53", "registers n=69", "registers n=51", "registers n=62"]
+      and [s["meta"]["received"] for s in (_pl612, _sw612, _bp612, _ls612)]
+      == ["2026-11-18", "2026-11-18", "2026-11-23", "2026-12-09"],
+      "four registers of the importer's sixth version, each under its letter's number and the day its office wrote, "
+      "and every sum any of them states is over three permits or more")
+check(_pl612["meta"]["columns_dropped_by_name"] == ["Permit Permit #"] and _pl612["meta"]["header_row"] == 3
+      and _pl612["totals"]["rows"] == 383 and _pl612["totals"]["permits"] == 247
+      and _pl612["totals"]["permitted_af_per_year"] == 30473.129
+      and _pl612["by_use"]["oil_and_gas"] == {"rows": 13, "permits": 8, "permitted_af_per_year": 496.605}
+      and _pl612["by_use"]["municipal"] == {"rows": 185, "permits": 166, "permitted_af_per_year": 24263.803}
+      and _pl612["sums_not_stated_apart"]["by_use"] == {"groups": 2, "permits": 10, "permitted_af_per_year": 516.956}
+      and _pl612["by_kind"] == {"Historic": {"rows": 261, "permits": 161, "permitted_af_per_year": 26720.61},
+                                "Operating": {"rows": 122, "permits": 86, "permitted_af_per_year": 3752.519}}
+      and _pl612["uses_as_spelled_by_the_district"]["Supplying water for oil or gas production"] == "oil_and_gas"
+      and _pl612["meta"]["end_dates_far_off"]["rows"] == 81 and _pl612["meta"]["labels_not_spelled"] == {}
+      and _pl612["by_county"] is None and _pl612["by_aquifer"] is None,
+      "Prairielands GCD's list: 247 permits allow 30,473 acre-feet a year, the 166 municipal 24,264 and the 8 that "
+      "supply oil or gas production 497, the one livestock permit held back with the 9 of other uses")
+check(_sw612["meta"]["sheets_read_as_one_list"] == {"Operating": 21, "General": 13}
+      and _sw612["meta"]["source_file"] == "swtcgcd_pia_response_20261104.xlsx"
+      and _sw612["totals"]["permits"] == 34 and _sw612["totals"]["permitted_af_per_year"] == 1074.203
+      and _sw612["by_use"]["municipal"] == {"rows": 11, "permits": 11, "permitted_af_per_year": 926.409}
+      and _sw612["by_aquifer"]["Lower Trinity"] == {"rows": 21, "permits": 21, "permitted_af_per_year": 491.948}
+      and _sw612["by_county"] == {"Travis": {"rows": 34, "permits": 34, "permitted_af_per_year": 1074.203}}
+      and _sw612["reported"]["column"] == "ReportedProduction-gallons_2025"
+      and _sw612["reported"]["reported_af"] == 534.984
+      and _sw612["reported"]["permits_with_both"] == 14 and "second_volume_column" not in _sw612["meta"]
+      and _sw612["meta"]["labels_not_spelled"] == {},
+      "Southwestern Travis County GCD's workbook: its 21 operating and 13 general permits as one list allow 1,074 "
+      "acre-feet a year, with 535 reported for 2025 by 14 of them; the store names the file as saved, not as sent")
+check(_bp612["meta"]["unit_from"] == "the volume column's header" and _bp612["meta"]["unit_as_received"] == "gal"
+      and _bp612["meta"]["columns_read"]["volume"] == "Permitted Volume (GPY)"
+      and _bp612["meta"]["columns_dropped_by_name"] == ["Name", "Latitude", "Longitude"]
+      and _bp612["totals"]["rows"] == 78 and _bp612["totals"]["permits"] == 69
+      and _bp612["totals"]["permitted_af_per_year"] == 2635.605
+      and _bp612["by_aquifer"]["M. Trinity"] == {"rows": 27, "permits": 27, "permitted_af_per_year": 924.328}
+      and _bp612["sums_not_stated_apart"] == {"by_aquifer": {"groups": 3, "permits": 20,
+                                                             "permitted_af_per_year": 833.146}}
+      and _bp612["by_use"]["municipal"] == {"rows": 8, "permits": 8, "permitted_af_per_year": 1114.648}
+      and _bp612["meta"]["labels_not_spelled"] == {"use": {"labels": 21, "rows": 27}},
+      "Blanco-Pedernales GCD's permit record: 69 permits allow 2,636 acre-feet a year, read from a column in gallons "
+      "per year, 924 of it in the Middle Trinity as the District writes it; its names and positions are dropped by "
+      "name")
+check(_ls612["meta"]["columns_dropped_by_name"] == ["Permit Number", "Owner Org./Last Name"]
+      and _ls612["meta"]["header_row"] == 3 and _ls612["totals"]["rows"] == 1345 and _ls612["totals"]["permits"] == 1324
+      and _ls612["totals"]["permitted_af_per_year"] == 141602.749
+      and sorted(_ls612["by_status"]) == ["Active", "Active w/ Conditions", "Denied, Voided, or Expired",
+                                          "Pending Approval", "Withdrawn"]
+      and _ls612["reported"]["column"] == "Total Produced (gal)" and _ls612["reported"]["reported_af"] == 86046.151
+      and _ls612["reported"]["rows_with_an_amount_above_zero"] == 1233
+      and _ls612["reported"]["permits_with_both"] == 1220
+      and _ls612["by_use"] is None and _ls612["by_county"] is None and _ls612["by_aquifer"] is None,
+      "Lone Star GCD's list for 2025: 1,324 permits authorize 141,603 acre-feet a year, and 1,233 produced 86,046; its "
+      "permit numbers and owners are dropped by name")
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8") as _fh612:
+    _att612 = _fh612.read()
+check(all(s["meta"]["source_sha256"] in _att612 for s in _st612.values()),
+      "  each store names the hash of an attachment logged in the replies' record")
+_pr612 = _il612.import_module("permitregisters")
+_pr612.reload()
+_pc612, _lc612 = _pr612.clause("Prairielands GCD"), _pr612.clause("Lone Star GCD")
+check("lists 247 permits with a volume allowing 30,473 acre-feet a year; by use, municipal 24,264 (166 permits), "
+      "industrial 4,110 (48 permits), irrigation 1,086 (15 permits), oil and gas 497 (8 permits), with 10 permits in 2 "
+      "smaller groups held back together" in _pc612 and "oil_and_gas" not in _pc612
+      and "lists 1,324 permits with a volume allowing 141,603 acre-feet a year" in _lc612
+      and bool(_pr612.clause("Southwestern Travis County GCD")) and bool(_pr612.clause("Blanco-Pedernales GCD")),
+      "  on the line: Prairielands GCD's oil and gas permits are said in words, and a count of a thousand or more "
+      "takes its comma")
+del _st612, _pl612, _sw612, _bp612, _ls612, _att612, _pc612, _lc612
+release_stores()
+# ---------------------------------------------------------------- the production importer's second version (2026-12-12)
+print("\nimport_district_production_readings: a figure a year, a column a year, and a year by use and by county; three "
+      "more districts' production on the groundwater line")
+_ib612 = _il612.import_module("import_district_production_readings")
+_rp612 = _il612.import_module("replyproduction")
+_sl612 = _il612.import_module("sitelines")
+_G612 = 325851.429
+
+
+def _ns612(**kw):
+    base = dict(district="Test District", received="2026-12-12", request_ref="test n=1", sheet=None, entity_col=None,
+                entity="well", date_col=None, date_is=None, volume_col=None, year_col=None, class_col=None,
+                part_year=None, unit="gal", unit_from="the column's label")
+    return _ib612.argparse.Namespace(**dict(base, **kw))
+
+
+with _tf612.TemporaryDirectory() as _td612:
+    _fy612 = []
+    for _y612, _rows612 in ((2024, [("p1", _G612), ("p2", _G612), ("p3", _G612), ("p4", -_G612)]),
+                            (2025, [("p1", 2 * _G612), ("p2", 0), ("p3", _G612)])):
+        _f612 = os.path.join(_td612, f"{_y612}.csv")
+        with open(_f612, "w", encoding="utf-8") as _fh612:
+            _fh612.write("Permit,Year,Produced (gal),Owner\n"
+                         + "".join(f"{p},{_y612},{g},someone\n" for p, g in _rows612))
+        _fy612.append(_f612)
+    _by612 = _ib612.build(_ns612(file=_fy612, entity_col="Permit", entity="permit", date_col="Year", date_is="year",
+                                 volume_col="Produced (gal)"))
+    _fw612 = os.path.join(_td612, "wide.csv")
+    with open(_fw612, "w", encoding="utf-8") as _fh612:
+        _fh612.write("Use,Gallons 2024,Gallons 2025\n" + "".join(f"Irrigation,{a},{b}\n" for a, b in (
+            (_G612, _G612), (_G612, 2 * _G612), (_G612, 0), (0, _G612))))
+    _bw612 = _ib612.build(_ns612(file=[_fw612], entity="permit", year_col=["Gallons 2024=2024", "Gallons 2025=2025"],
+                                 part_year=["2025=to the date of the reply"]))
+    _fc612 = os.path.join(_td612, "classes.csv")
+    _rc612 = ([(f"m{i}", "Public Water Supply", "Johnson", 10) for i in range(5)]
+              + [(f"o{i}", "Supplying water for oil or gas production", "Johnson", 1) for i in range(3)]
+              + [(f"i{i}", "Irrigation", "Ellis", 5) for i in range(4)] + [("d0", "Domestic Use (exempt)", "Ellis", 2)])
+    with open(_fc612, "w", encoding="utf-8") as _fh612:
+        _fh612.write("Well,Month,AF,Use,County,Owner\n"
+                     + "".join(f"{w},06/2025,{v},{u},{c},someone\n" for w, u, c, v in _rc612))
+    _bc612 = _ib612.build(_ns612(file=[_fc612], entity_col="Well", date_col="Month", date_is="measured",
+                                 volume_col="AF", unit="af", class_col=["use=Use", "county=County"]))
+    _fx612 = os.path.join(_td612, "cross.csv")
+    _rx612 = ([(f"a{i}", "Irrigation", "Hill", 5) for i in range(3)] + [("b0", "Public Water Supply", "Hill", 7)]
+              + [(f"c{i}", "Public Water Supply", "Ellis", 9) for i in range(3)])
+    with open(_fx612, "w", encoding="utf-8") as _fh612:
+        _fh612.write("Well,Month,AF,Use,County\n" + "".join(f"{w},06/2025,{v},{u},{c}\n" for w, u, c, v in _rx612))
+    _bx612 = _ib612.build(_ns612(file=[_fx612], entity_col="Well", date_col="Month", date_is="measured",
+                                 volume_col="AF", unit="af", class_col=["use=Use", "county=County"]))
+check(_by612["meta"]["version"] == "district-production-readings-2" and _by612["meta"]["a_row_is"] == "permit"
+      and _by612["meta"]["date_is"] == "the year the figure is for" and len(_by612["meta"]["source_files"]) == 2
+      and _by612["meta"]["readings_below_zero"] == 1 and _by612["meta"]["columns_passed_over_unread"] == ["Owner"]
+      and _by612["years"]["2024"] == {"readings": 4, "permits": 4, "permits_above_zero": 3, "readings_below_zero": 1,
+                                      "af": 3.0}
+      and _by612["years"]["2025"] == {"readings": 3, "permits": 3, "permits_above_zero": 2,
+                                      "why_no_sum": ("fewer than 3 permits read above zero: the sum would be one or "
+                                                     "two permits' own")}
+      and "someone" not in json.dumps(_by612),
+      "a file a year, a permit a row: the year is the cell's own, a figure below zero is counted and in no sum, and "
+      "two permits above zero give no sum")
+check(_bw612["years"]["2024"] == {"readings": 4, "permits": 4, "permits_above_zero": 3, "af": 3.0}
+      and _bw612["years"]["2025"] == {"readings": 4, "permits": 4, "permits_above_zero": 3,
+                                      "partial": "to the date of the reply", "af": 4.0}
+      and _bw612["meta"]["columns_read"] == {"a_column_a_year": {"Gallons 2024": 2024, "Gallons 2025": 2025}}
+      and _bw612["meta"]["columns_passed_over_unread"] == ["Use"] and "a_row_is_its_own_subject" in _bw612["meta"],
+      "  a column a year: each row is its own subject where the sheet names none, and a year the office calls part "
+      "of a year is marked so")
+_cu612, _cc612 = _bc612["years"]["2025"]["by_use"], _bc612["years"]["2025"]["by_county"]
+check(_bc612["years"]["2025"]["af"] == 75.0 and _cu612["municipal"] == {"above_zero": 5, "af": 50.0}
+      and _cu612["oil_and_gas"] == {"above_zero": 3, "af": 3.0} and "af" not in _cu612["irrigation"]
+      and "af" not in _cu612["domestic"] and _cc612 == {"Ellis": {"above_zero": 5, "af": 22.0},
+                                                        "Johnson": {"above_zero": 8, "af": 53.0}}
+      and _bc612["meta"]["sums_withheld_across_a_year"] == 0 and "someone" not in json.dumps(_bc612),
+      "  a year by use and by county: the one domestic well states no sum and the irrigation wells go with it, the "
+      "oil and gas class, though the smallest, keeping its own; both counties state theirs")
+_xu612, _xc612 = _bx612["years"]["2025"]["by_use"], _bx612["years"]["2025"]["by_county"]
+check(_bx612["meta"]["sums_withheld_across_a_year"] == 3 and _bx612["years"]["2025"]["af"] == 49.0
+      and _xu612["irrigation"] == {"above_zero": 3, "af": 15.0} and "af" not in _xu612["municipal"]
+      and "af" not in _xc612["Hill"] and "af" not in _xc612["Ellis"],
+      "  ...and where a county's sum less a use's would be one well's own reading (Hill County's four wells are its "
+      "three irrigation wells and one more), group sums are withheld until none gives it back, the year's total last")
+# the three stores as imported on 2026-12-12
+_dr612 = os.path.join(_REPO, "data", "water", "district_reply_production")
+_rs612 = {}
+for _n612 in ("prairielands", "lone_star", "southwestern_travis_county"):
+    _p612 = os.path.join(_dr612, _n612 + "_groundwater_conservation_district_readings.json")
+    with open(_p612, encoding="utf-8") as _fh612:
+        _rs612[_n612] = json.load(_fh612)
+_py612 = _rs612["prairielands"]["years"]
+check(all(s["meta"]["version"] == "district-production-readings-2" for s in _rs612.values())
+      and _rs612["prairielands"]["meta"]["rows_read"] == 29247 and sorted(_py612) == [str(y) for y in range(2021, 2027)]
+      and [_py612[y]["af"] for y in sorted(_py612)] == [19326.1, 22367.9, 21439.0, 20674.1, 20153.9, 18316.8]
+      and [y for y in sorted(_py612) if _py612[y].get("partial")] == ["2026"]
+      and _py612["2025"]["by_use"]["oil_and_gas"] == {"above_zero": 5, "af": 3.3}
+      and _py612["2024"]["by_use"]["oil_and_gas"].get("af") is None
+      and _py612["2024"]["by_use"]["oil_and_gas"]["above_zero"] == 2
+      and _py612["2025"]["by_county"] == {"Ellis": {"above_zero": 80, "af": 9241.9},
+                                          "Hill": {"above_zero": 64, "af": 4330.5},
+                                          "Johnson": {"above_zero": 190, "af": 5651.2},
+                                          "Somervell": {"above_zero": 33, "af": 930.2}}
+      and {"Well Owner Company", "Owner Company"} <= set(_rs612["prairielands"]["meta"]["columns_passed_over_unread"])
+      and _rs612["prairielands"]["meta"]["sums_withheld_across_a_year"] == 0,
+      "Prairielands GCD's production by well and month: six yearly sums, 2026 a part year, each year by use and by "
+      "county; the wells that supply oil or gas production reported 3.3 acre-feet in 2025 and are too few to state "
+      "in 2024; the owner columns are passed over unread")
+_ly612, _sy612 = _rs612["lone_star"]["years"], _rs612["southwestern_travis_county"]["years"]
+check(_rs612["lone_star"]["meta"]["a_row_is"] == "permit" and len(_rs612["lone_star"]["meta"]["source_files"]) == 5
+      and _rs612["lone_star"]["meta"]["rows_read"] == 6574 and _rs612["lone_star"]["meta"]["readings_below_zero"] == 4
+      and [_ly612[y]["af"] for y in sorted(_ly612)] == [72748.5, 94111.9, 97837.5, 93591.4, 86046.0]
+      and _ly612["2025"]["permits_above_zero"] == 1233
+      and [_sy612[y]["af"] for y in sorted(_sy612)] == [188.5, 403.5, 406.1, 427.9, 535.0, 475.2]
+      and [_sy612[y]["permits_above_zero"] for y in sorted(_sy612)] == [6, 8, 8, 12, 14, 18]
+      and _sy612["2026"]["partial"].endswith("2026-11-18")
+      and not any(v.get("partial") for y, v in _sy612.items() if y != "2026"),
+      "Lone Star GCD's five yearly workbooks, 72,748 to 97,838 acre-feet a year over more than 1,100 permits, and "
+      "Southwestern Travis County GCD's six columns, 188 to 535, 2026 to the date of its reply")
+
+
+def _leaves612(o, path=()):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _leaves612(v, path + (k,))
+    elif isinstance(o, list):
+        for v in o:
+            yield from _leaves612(v, path)
+    else:
+        yield path, o
+
+
+_nk612 = {p[-1] for s in _rs612.values() for p, v in _leaves612(s)
+          if isinstance(v, (int, float)) and not isinstance(v, bool)}
+check(_nk612 <= {"readings", "wells", "wells_above_zero", "permits", "permits_above_zero", "above_zero", "af",
+                 "header_row", "rows_read", "rows_without_a_volume", "rows_without_a_date", "rows_without_a_well",
+                 "readings_below_zero", "well_dates_with_more_than_one_reading", "min_wells_for_a_sum",
+                 "sums_withheld_across_a_year"}
+      | {c for s in _rs612.values() for c in (s["meta"]["columns_read"].get("a_column_a_year") or {})},
+      f"  every number the three stores keep is a count, a year or a sum over three or more ({sorted(_nk612)[:20]})")
+_rp612.reload()
+_cj612 = _rp612.clause("Prairielands GCD", "Johnson")
+check(_cj612 == ("the District's own meter readings, sent in answer to a records request on 2026-11-18, add to 20,154 "
+                 "acre-feet pumped in 2025 from 367 wells read above zero, 5,651 of it in Johnson County from 190 "
+                 "wells, and 3.3 of it from the 5 wells whose use the District gives as supplying oil and gas "
+                 "production; over 2021–2025 a year's readings ran from 19,326 (2021) to 22,368 (2022) acre-feet "
+                 "— the wells in the District's file, not every permit, and not this parcel's water")
+      and "Johnson County" not in _rp612.clause("Prairielands GCD") and "Ellis County from 80 wells" in
+      _rp612.clause("Prairielands GCD", "Ellis"),
+      "on the line: Prairielands GCD's latest full year, the parcel's own county's share, and what the wells that "
+      "supply oil and gas production reported")
+check(_rp612.clause("Lone Star GCD", "Montgomery")
+      == ("the District's own production figures by permit, sent in answer to a records request on 2026-12-09, add to "
+          "86,046 acre-feet produced in 2025 under 1,233 permits with a figure above zero; over 2021–2025 a year's "
+          "figures ran from 72,748 (2021) to 97,838 (2023) acre-feet — the permits in the District's file, "
+          "district-wide, and not this parcel's water")
+      and "add to 535 acre-feet produced in 2025 under 14 permits" in _rp612.clause("Southwestern Travis County GCD"),
+      "  a store whose rows are a permit's yearly figure is said as production figures by permit, not as meter "
+      "readings")
+_gl612 = _sl612.groundwater_line({"parcel.gcd": "Prairielands GCD", "parcel.county": "Johnson",
+                                  "parcel.major_aquifer": "TRINITY"}) or ""
+_rg612 = _pr612.clause("Prairielands GCD")
+check(bool(_rg612) and _rg612 in _gl612 and _cj612 in _gl612 and _gl612.index(_rg612) < _gl612.index(_cj612),
+      "  on a Johnson County parcel's groundwater line the District's production follows its register, with the "
+      "county's own share")
+del _rs612, _py612, _ly612, _sy612, _nk612, _cj612, _gl612, _rg612, _by612, _bw612, _bc612, _bx612
+release_stores()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

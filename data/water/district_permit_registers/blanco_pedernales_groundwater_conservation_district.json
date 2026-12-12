@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "version": "district-permit-register-6",
+  "district": "Blanco-Pedernales Groundwater Conservation District",
+  "received": "2026-11-23",
+  "retrieved": "2026-11-23",
+  "request_ref": "registers n=51",
+  "source_file": "Permit Record 2026.11.23.xlsx",
+  "source_sha256": "ff4cde5d03a6d71fe161f235b424754bda0bab085b7f8ced931ebb3ea8da7dbd",
+  "source_url": null,
+  "imported": "2026-12-12",
+  "unit_as_received": "gal",
+  "unit_from": "the volume column's header",
+  "columns_read": {
+   "volume": "Permitted Volume (GPY)",
+   "use": "Use",
+   "county": "County",
+   "aquifer": "Aquifer (if known)"
+  },
+  "columns_dropped_by_name": [
+   "Name",
+   "Latitude",
+   "Longitude"
+  ],
+  "columns_ignored": [
+   "BPGCD #",
+   "Letter Mailed/Date",
+   "Notes:"
+  ],
+  "header_row": 1,
+  "rows_above_the_header": 0,
+  "rows": 78,
+  "permits_counted": 69,
+  "rows_without_a_readable_volume": 7,
+  "rows_with_a_zero_volume": 2,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {
+   "use": {
+    "labels": 21,
+    "rows": 27
+   }
+  },
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "sums_withheld_across_splits": 0
+ },
+ "totals": {
+  "rows": 78,
+  "permits": 69,
+  "permitted_af_per_year": 2635.605,
+  "mean_permit_af": 38.197,
+  "median_permit_bin_af": "0-10",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": {
+  "domestic": {
+   "rows": 11,
+   "permits": 11,
+   "permitted_af_per_year": 4.741
+  },
+  "industrial": {
+   "rows": 4,
+   "permits": 4,
+   "permitted_af_per_year": 24.858
+  },
+  "irrigation": {
+   "rows": 13,
+   "permits": 13,
+   "permitted_af_per_year": 536.251
+  },
+  "municipal": {
+   "rows": 8,
+   "permits": 8,
+   "permitted_af_per_year": 1114.648
+  },
+  "other": {
+   "rows": 30,
+   "permits": 26,
+   "permitted_af_per_year": 851.188
+  },
+  "unstated": {
+   "rows": 12,
+   "permits": 7,
+   "permitted_af_per_year": 103.919
+  }
+ },
+ "uses_as_spelled_by_the_district": {
+  "Commercial": "industrial",
+  "Commercial Winery": "industrial",
+  "Domestic": "domestic",
+  "Fire": "other",
+  "Irrigation": "irrigation",
+  "Irrigation of": "irrigation",
+  "Irrigation, Domestic": "irrigation",
+  "PWS": "municipal",
+  "Pond": "other",
+  "irrigation": "irrigation"
+ },
+ "by_county": {
+  "Blanco": {
+   "rows": 78,
+   "permits": 69,
+   "permitted_af_per_year": 2635.605
+  }
+ },
+ "by_aquifer": {
+  "Ellen/San Saba": {
+   "rows": 21,
+   "permits": 18
+  },
+  "M. Trinity": {
+   "rows": 27,
+   "permits": 27,
+   "permitted_af_per_year": 924.328
+  },
+  "M.Trinity": {
+   "rows": 1,
+   "permits": 1
+  },
+  "Trinity": {
+   "rows": 1,
+   "permits": 1
+  },
+  "unstated": {
+   "rows": 28,
+   "permits": 22,
+   "permitted_af_per_year": 878.131
+  }
+ },
+ "by_status": null,
+ "by_kind": null,
+ "by_year_the_permit_ends": null,
+ "sums_not_stated_apart": {
+  "by_aquifer": {
+   "groups": 3,
+   "permits": 20,
+   "permitted_af_per_year": 833.146
+  }
+ },
+ "size_distribution_af": {
+  "0-10": 42,
+  "10-50": 20,
+  "50-100": 2,
+  "100-500": 3,
+  "500-1000": 2,
+  "1000-5000": 0,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

@@ -128,6 +128,24 @@ both:
     carries a use, a county, an aquifer, a status, an end date or a kind is
     still read as a permit.
 
+CLASS WORDS, A LIST IN TWO SHEETS, GALLONS A YEAR, AND THE OIL AND GAS CLASS KEPT
+(district-permit-register-6, 2026-12-12). Five lists read on 2026-12-12 showed four things:
+  * class labels the word lists did not hold: Prairielands GCD's uses ("Supplying water for oil or gas
+    production", "Filling a pond or other surface impoundment", "Commercial / Public Water System", "Livestock
+    Watering (exempt)") and statuses ("Saved", "Transferred", "Waived"), Lone Star GCD's statuses ("Active w/
+    Conditions", "Pending Approval", "Denied, Voided, or Expired") and Blanco-Pedernales GCD's aquifer "M.
+    Trinity". Their words are class words now, each added after its label was read on the terminal;
+  * a list kept in more than one sheet: Southwestern Travis County GCD's workbook holds its operating permits and
+    its general permits a sheet each, under the same column names. --sheet may be given more than once: each sheet
+    is read from its own header row, every column the store reads must be found in each (a used column in one
+    alone is allowed), and the rows are one list. A sheet whose volume cells are formulas is refused there, since
+    a total could not say which sheet's rows it adds;
+  * a header that states its unit as "GPY", gallons per year (Blanco-Pedernales GCD's), is read as gallons;
+  * where a split's small groups hold fewer than three permits between them, one stated group is held back with
+    them, the one with the fewest permits. In Prairielands GCD's list that was the oil and gas class, the one a
+    reader of oilfield water came for. The oil and gas class is now the last to be held back so: the smallest of
+    the other stated groups goes instead, and what is protected is the same.
+
 A DISTRICT'S PRODUCER SHEETS (--producer-sheets FILE ...). Some districts keep
 the permit totals and the reported production in one workbook a year: a block
 per producer, the producer's permit total beside its months, and the sheet's
@@ -158,6 +176,8 @@ HEADER_SEARCH = 25                 # a header is looked for in a sheet's first r
 NOT_SPELLED = "(not spelled here)"
 FAR_YEARS = 100                    # an end date more than this many years after the list was received is no end in view
 NO_END = "no end in view"
+VERSION = "district-permit-register-6"
+KEEP_LAST = "oil_and_gas"          # the use class held back last where a stated group must go with the small ones
 
 # Columns the importer will NOT read, matched on the folded header and on the header as written (so "Permit #" is
 # caught, which folds to "permit"). A header naming a holder in any of these ways is dropped before its values are
@@ -184,7 +204,9 @@ FIELDS = {
     "used": ("amount used", "metered", "reported production", "production reported", "reported use", "actual production",
              "actual use", "pumped", "pumpage", "water used"),
 }
-USED = re.compile(r"\b(?:used|metered|reported|actual|pumped|pumpage)\b")       # a column of what was produced
+# A column of what was produced. "ReportedProduction_gallons_2026" (Southwestern Travis County GCD's) folds to one
+# word, so the joined spelling is caught by itself; "Total Produced (gal)" is Lone Star GCD's.
+USED = re.compile(r"\b(?:used|metered|reported|actual|pumped|pumpage|produced)\b|\breportedproduction\b")
 PERMITTED = re.compile(r"permit|authori[sz]|approv|allocat|allow")              # a column of what may be
 UNIT_TO_AF = {"af": 1.0, "gal": 1.0 / 325851.0, "kgal": 1000.0 / 325851.0, "mg": 1000000.0 / 325851.0}
 _UNIT_RANK = {"af": 0, "kgal": 1, "gal": 2, "mg": 3}
@@ -209,17 +231,19 @@ USE_WORDS = frozenset("""irrigation irrigated agricultural agriculture ag farm f
     course park amenity landscape lawn pond lake fill wildlife aquaculture fish nursery orchard vineyard winery bottling
     bottled export transport wholesale retail institutional school monitoring monitor test observation dewatering
     remediation geothermal closed loop fire protection suppression construction dust control station other unknown unstated none
-    multiple mixed use uses well wells and or of for the non exempt historic new operating permit n a na""".split())
+    multiple mixed use uses well wells and or of for the non exempt historic new operating permit n a na
+    system systems filling surface impoundment watering supplying""".split())
 STATUS_WORDS = frozenset("""active inactive expired void voided pending approved denied issued renewed renewal cancelled
     canceled revoked suspended terminated withdrawn operational operating plugged capped abandoned unused open closed test
     well production permit backup standby emergency monitor monitoring confidential confidental temporary permanent new
     existing exempt non unknown unstated none other in use not drilled proposed complete completed current historic yes
-    no true false n a na""".split())
+    no true false n a na saved transferred waived w with conditions approval or""".split())
 KIND_WORDS = frozenset("""production producing operating operation historic historical existing validation regular
     small large drilling construction export exportation transport transfer temporary emergency permit permits well wells
-    general special conditional limited individual standard new renewal amendment use class""".split())
+    general special conditional limited individual standard new renewal amendment use class
+    non exempt domestic test""".split())
 _AQUIFER_BASE = frozenset("""aquifer aquifers formation group member unknown unstated other none upper middle lower north
-    south east west and of the undifferentiated alluvium alluvial n a na""".split())
+    south east west and of the undifferentiated alluvium alluvial n a na m""".split())
 _TOTAL_WORD = re.compile(r"^(?:grand |sub |district )?totals?"
                          r"(?: (?:permitted|permits|volume|amount|production|af|ac ft|acre feet|gallons))?$")
 _NUM = re.compile(r"^\$?\s*([0-9][0-9,]*(?:\.[0-9]*)?|\.[0-9]+)\s*"
@@ -255,7 +279,7 @@ def unit_of(header) -> str | None:
         return "rate"
     if re.search(r"\b(?:million gallons?|mg|mgy)\b", f):
         return "mg"
-    gal = re.search(r"\bgal(?:lon)?s?\b", f)
+    gal = re.search(r"\bgal(?:lon)?s?\b|\bgpy\b", f)          # GPY: gallons per year
     if re.search(r"\bkgal\b", f) or (gal and re.search(r"\b(?:1000|1 000|thousands?)\b", f)):
         return "kgal"
     if gal:
@@ -389,6 +413,36 @@ def read_table(path: str, sheet: str | None = None, header_row: int | None = Non
     return {"header": header, "rows": rows, "row_numbers": numbers, "formulas": formulas,
             "volume_letter": _letter(header.index(vol)) if vol is not None else None, "header_row": header_row,
             "rows_above_the_header": sum(1 for r in grid[:hi] if not all(_blank(c) for c in r))}
+
+
+def read_tables(path: str, sheets: list[str], explicit: dict | None = None) -> dict:
+    """A list kept in several sheets of one workbook, as one table of read_table's shape with "sheets" (each sheet's
+    rows) beside it. Each sheet is read from its own header row. Every column the store reads must be found under the
+    same name in each sheet, but a used column, which one sheet alone may carry; and no sheet's volume cells may be
+    formulas, since a total could not say which sheet's rows it adds."""
+    parts = [read_table(path, sh, None, explicit) for sh in sheets]
+    want = {f: c for f, c in map_columns(parts[0]["header"], explicit)[0].items() if f != "used"}
+    header = list(parts[0]["header"])
+    rows: list = []
+    numbers: list[int] = []
+    per_sheet: dict[str, int] = {}
+    for k, (sh, t) in enumerate(zip(sheets, parts)):
+        cols = map_columns(t["header"], explicit)[0]
+        differ = sorted(f for f, c in want.items() if cols.get(f) != c)
+        extra = sorted(f for f in cols if f != "used" and f not in want)
+        if differ or extra:
+            raise SystemExit(f"sheet {sh!r} does not carry the first sheet's columns under the same names "
+                             f"({', '.join(differ + extra)}): a list in several sheets is read only where they agree")
+        if t["formulas"]:
+            raise SystemExit(f"sheet {sh!r}: {len(t['formulas'])} volume cells are formulas; a list in several "
+                             "sheets is read only where no sheet totals its own rows")
+        header += [h for h in t["header"] if h not in header]
+        rows += t["rows"]
+        numbers += [k * 1_000_000 + n for n in t["row_numbers"]]      # a row's place, apart from every other sheet's
+        per_sheet[sh] = len(t["rows"])
+    return {"header": header, "rows": rows, "row_numbers": numbers, "formulas": {},
+            "volume_letter": parts[0]["volume_letter"], "header_row": parts[0]["header_row"],
+            "rows_above_the_header": sum(t["rows_above_the_header"] for t in parts), "sheets": per_sheet}
 
 
 def read_rows(path: str, sheet: str | None = None) -> tuple[list, list]:
@@ -536,7 +590,8 @@ def _across_splits(out: dict, dims: dict, keys: list[dict], rownos: list[int], u
         back = _given_back(sums())
         if not back:
             break
-        cands = sorted((g["permits"], i, dim, k) for i, dim in enumerate(dims) for k, g in (out.get(dim) or {}).items()
+        cands = sorted((k == KEEP_LAST, g["permits"], i, dim, k)
+                       for i, dim in enumerate(dims) for k, g in (out.get(dim) or {}).items()
                        if "permitted_af_per_year" in g and any(keys[j][dim] == k for j in back))
         if not cands:
             rep, stt = out.get("reported") or {}, out.get("sheet_total") or {}
@@ -551,17 +606,17 @@ def _across_splits(out: dict, dims: dict, keys: list[dict], rownos: list[int], u
                 out["totals"]["permitted_af_per_year"] = out["totals"]["mean_permit_af"] = None
                 out["totals"]["why_no_sum"] = why
             continue
-        _, _, dim, k = cands[0]
+        _, _, _, dim, k = cands[0]
         st = out[dim]
         st[k].pop("permitted_af_per_year")
         withheld += 1
         held = [kk for kk, g in st.items() if g["permits"] and "permitted_af_per_year" not in g]
         if len(held) == 1:                      # a group held back alone would be stated by what is held back together
-            rest = sorted((g["permits"], kk) for kk, g in st.items() if "permitted_af_per_year" in g)
+            rest = sorted((kk == KEEP_LAST, g["permits"], kk) for kk, g in st.items() if "permitted_af_per_year" in g)
             if rest:
-                st[rest[0][1]].pop("permitted_af_per_year")
+                st[rest[0][2]].pop("permitted_af_per_year")
                 withheld += 1
-                held.append(rest[0][1])
+                held.append(rest[0][2])
         ap = {"groups": len(held), "permits": sum(st[kk]["permits"] for kk in held)}
         if ap["permits"] >= MIN_PERMITS:
             ap["permitted_af_per_year"] = round(sum(dims[dim][kk]["af"] for kk in held), 3)
@@ -573,10 +628,12 @@ def _floor(groups: dict, own_sums: bool) -> tuple[dict, dict | None]:
     """One dimension's groups under the floor. groups: label → {"rows", "permits", "af"}. Returns (label → {"rows",
     "permits"} with "permitted_af_per_year" where it may be stated, what is not stated apart or None). A group of one
     or two permits states no sum; where such groups hold fewer than three permits between them, the stated group with
-    the fewest permits states none either, so that the total less the stated sums is never one or two permits'."""
+    the fewest permits states none either, so that the total less the stated sums is never one or two permits'. The
+    oil and gas class is the last to go so (KEEP_LAST): the smallest of the others is held back in its place."""
     held = {k for k, g in groups.items() if 0 < g["permits"] < MIN_PERMITS}
     if held and sum(groups[k]["permits"] for k in held) < MIN_PERMITS:
-        rest = sorted((k for k, g in groups.items() if g["permits"] >= MIN_PERMITS), key=lambda k: (groups[k]["permits"], k))
+        rest = sorted((k for k, g in groups.items() if g["permits"] >= MIN_PERMITS),
+                      key=lambda k: (k == KEEP_LAST, groups[k]["permits"], k))
         if rest:
             held.add(rest[0])
     out = {}
@@ -819,7 +876,7 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
         totals["why_no_sum"] = ("fewer than three permits carry a volume" if n < MIN_PERMITS
                                 else "the sheet's own total leaves out one or two permits")
     out = {"meta": {
-        "version": "district-permit-register-5", "district": district, "received": received, "retrieved": received,
+        "version": VERSION, "district": district, "received": received, "retrieved": received,
         "request_ref": request_ref, "source_file": os.path.basename(source_file), "source_sha256": sha,
         "source_url": source_url, "imported": _dt.date.today().isoformat(),
         "unit_as_received": unit, "unit_from": unit_from, "columns_read": cols, "columns_dropped_by_name": dropped,
@@ -846,6 +903,8 @@ def build(district: str, header: list, rows: list, received: str, request_ref: s
             "after_year": far_after, "rows": len(far_years),
             "years_as_written": f"{min(far_years)} to {max(far_years)}" if min(far_years) != max(far_years) else str(far_years[0]),
             "read_as": f"{NO_END}: a date more than {FAR_YEARS} years after the list was received is no schedule of renewals"}
+    if sheet.get("sheets"):
+        out["meta"]["sheets_read_as_one_list"] = sheet["sheets"]
     for f, v in for_all.items():
         if v:
             out["meta"][f"{f}_for_the_whole_list"] = {
@@ -1044,7 +1103,8 @@ def main(argv=None) -> int:
     ap.add_argument("--file", help="a permit register (CSV or XLSX)")
     ap.add_argument("--producer-sheets", nargs="+", metavar="FILE",
                     help="instead of --file: a district's producer sheets, one workbook a year (.xls or .xlsx)")
-    ap.add_argument("--sheet")
+    ap.add_argument("--sheet", action="append",
+                    help="the sheet to read; more than once for a list kept in several sheets under the same columns")
     ap.add_argument("--header-row", type=int,
                     help="the header's row on the sheet, where it is not the first row with a permitted-volume column")
     ap.add_argument("--received", required=True, help="YYYY-MM-DD the list was received or downloaded")
@@ -1081,7 +1141,13 @@ def main(argv=None) -> int:
     if not a.file:
         raise SystemExit("--file or --producer-sheets is needed")
     explicit = dict(kv.split("=", 1) for kv in a.map.split(",")) if a.map else {}
-    t = read_table(a.file, a.sheet, a.header_row, explicit)
+    sheets: list = a.sheet or [None]
+    if len(sheets) > 1 and (a.header_row is not None or not a.file.lower().endswith((".xlsx", ".xlsm"))):
+        raise SystemExit("--sheet more than once is for a workbook, each sheet read from the header row found in it")
+    if len(sheets) == 1:
+        t = read_table(a.file, sheets[0], a.header_row, explicit)
+    else:
+        t = read_tables(a.file, [str(sh) for sh in sheets], explicit)
     with open(a.file, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     d = build(a.district, t["header"], t["rows"], a.received, a.request_ref, a.file, sha, a.unit, explicit, a.source_url,

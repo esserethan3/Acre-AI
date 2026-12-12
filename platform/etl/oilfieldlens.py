@@ -433,7 +433,8 @@ def _record_facts(rec: dict, district: str | None, known_by: str) -> list[dict]:
             continue
         said = ((districtproduction.clause(name, rec.get("parcel.county")).lstrip("; "), PRODUCTION_STORE),
                 (permitregisters.clause(name), REGISTER_STORE),
-                (replyproduction.clause(name), REPLY_STORE if replyproduction.entry(name) else READINGS_STORE))
+                (replyproduction.clause(name, rec.get("parcel.county")),
+                 REPLY_STORE if replyproduction.entry(name) else READINGS_STORE))
         for text, store in said:
             if not text:
                 continue

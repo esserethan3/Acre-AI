@@ -94,50 +94,62 @@ def pct(xs, q):
     return xs[f] + (xs[c] - xs[f]) * (k - f)
 
 
+def wells_within(lat, lon):
+    """([(metres, shoe ft, completion year, API)] of the wells within 2 mi completed since 2014 with a readable surface
+    string, nearest first; how many wells the viewer locates within 2 mi). casing_depths_check.py joins the first to the
+    protection depths."""
+    # Layer 1 marks a horizontal well away from its surface hole (toward the lateral's end), and surface casing is set
+    # at the surface hole, so every well layer 9 places (its surface hole, searched 8 mi out, past any lateral) is
+    # placed there; layer 1 places the rest.
+    pos = layer_points(1, lat, lon, 2.4)
+    pos.update(layer_points(9, lat, lon, 8.0))
+    near = {a: hav(lat, lon, *xy) for a, xy in pos.items()}
+    near = {a: m for a, m in near.items() if m < 2 * MILE}
+    rows = []
+    apis = sorted(near)
+    for i in range(0, len(apis), 80):
+        chunk = ",".join(f"'{a}'" for a in apis[i:i + 80])
+        where = (f"api_no in ({chunk}) AND on_top_record = true AND completion_date >= '2014-01-01T00:00:00' "
+                 "AND csg_depth >= 100")
+        select = "api_no,csg_depth,csg_size,toc,completion_date,total_depth_g1w2"
+        rows += get(SODA + "?" + urllib.parse.urlencode({"$select": select, "$where": where, "$limit": 50000}))
+    by = {}
+    for r in rows:
+        by.setdefault("".join(ch for ch in r["api_no"] if ch.isdigit())[-8:], []).append(r)
+    wells = []
+    for a, strings in by.items():
+        year = max(int(str(r.get("completion_date") or "")[:4]) for r in strings
+                   if str(r.get("completion_date") or "")[:4].isdigit())
+        if year > datetime.date.today().year:
+            continue
+        shoe = surface(strings)
+        if shoe is not None:
+            wells.append((near[a], int(round(shoe)), year, a))
+    wells.sort()
+    return wells, len(near)
+
+
 def main():
     parcels = json.load(open(sys.argv[1]))["parcels"]
     res = {}
     for name, p in parcels.items():
         lat, lon = p["record"]["location.lat"], p["record"]["location.lon"]
-        # Layer 1 marks a horizontal well away from its surface hole (toward the lateral's end), and surface casing is set
-        # at the surface hole, so every well layer 9 places (its surface hole, searched 8 mi out, past any lateral) is
-        # placed there; layer 1 places the rest.
-        pos = layer_points(1, lat, lon, 2.4)
-        pos.update(layer_points(9, lat, lon, 8.0))
-        near = {a: hav(lat, lon, *xy) for a, xy in pos.items()}
-        near = {a: m for a, m in near.items() if m < 2 * MILE}
-        rows = []
-        apis = sorted(near)
-        for i in range(0, len(apis), 80):
-            chunk = ",".join(f"'{a}'" for a in apis[i:i + 80])
-            where = f"api_no in ({chunk}) AND on_top_record = true AND completion_date >= '2014-01-01T00:00:00' AND csg_depth >= 100"
-            rows += get(SODA + "?" + urllib.parse.urlencode({"$select": "api_no,csg_depth,csg_size,toc,completion_date,total_depth_g1w2",
-                                                             "$where": where, "$limit": 50000}))
-        by = {}
-        for r in rows:
-            by.setdefault("".join(ch for ch in r["api_no"] if ch.isdigit())[-8:], []).append(r)
-        wells = []
-        for a, strings in by.items():
-            year = max(int(str(r.get("completion_date") or "")[:4]) for r in strings if str(r.get("completion_date") or "")[:4].isdigit())
-            if year > datetime.date.today().year:
-                continue
-            shoe = surface(strings)
-            if shoe is not None:
-                wells.append((near[a], int(round(shoe)), year, a))
-        wells.sort()
+        wells, located = wells_within(lat, lon)
         if not wells:
-            res[name] = {"n": 0, "located_within_2mi": len(near)}
-            print(f"{name}: no well completed since 2014 with a readable surface string within 2 mi ({len(near)} located wells)")
+            res[name] = {"n": 0, "located_within_2mi": located}
+            print(f"{name}: no well completed since 2014 with a readable surface string within 2 mi "
+                  f"({located} located wells)")
             continue
         shoes = [w[1] for w in wells]
         r = {"n": len(wells), "years": [min(w[2] for w in wells), max(w[2] for w in wells)], "median": round(statistics.median(shoes)),
              "p10": round(pct(shoes, 10)), "p90": round(pct(shoes, 90)), "min": min(shoes), "max": max(shoes),
              "nearest": {"api": wells[0][3], "mi": round(wells[0][0] / MILE, 2), "shoe": wells[0][1]},
-             "edge": sorted(round(w[0] / MILE, 4) for w in wells if w[0] > 1.97 * MILE), "located_within_2mi": len(near)}
+             "edge": sorted(round(w[0] / MILE, 4) for w in wells if w[0] > 1.97 * MILE), "located_within_2mi": located}
         res[name] = r
         print(f"{name}: {r['n']} wells {r['years'][0]}-{r['years'][1]}, median {r['median']}, middle 80% {r['p10']}-{r['p90']}, "
               f"all {r['min']}-{r['max']}, nearest {r['nearest']}, near the ring {r['edge']}")
     json.dump(res, open(sys.argv[2], "w"), indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()

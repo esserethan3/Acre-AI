@@ -35,7 +35,9 @@ step 81).
 |---|---|---|---|
 | `oilfield_supply_wells` | `sdr_check.py` | TWDB's WellReports layer within 5 mi of each parcel; `WellLevels.txt` and `WellTest.txt` in TWDB's `SDRDownload.zip` (the table with names is never opened) | `python3 platform/qa/sdr_check.py platform/etl/golden/oilfield_parcels.json data/sdr/raw/SDRDownload.zip OUT.json` |
 | `usable_water_bound` | `casing_check.py` | RRC's GIS viewer surface points (layers 9, then 1) and RRC-Wellbore Casing (`u9m4-xnh6`), live | `python3 platform/qa/casing_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `usable_water_bound` (each cased well against its protection depth) | `casing_depths_check.py` | `casing_check.py`'s wells, live, and WBFRESH in RRC's Full Wellbore file, as held or downloaded that day (below) | below |
 | `disposal_wells` | `viewer_check.py` | RRC's GIS viewer, layers 4 (injection/disposal) and 3 (commercial disposal), by envelope | `python3 platform/qa/viewer_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `disposal_wells` (the UIC clause) | `disposal_uic_check.py` | RRC's UIC well location table (`givw-z9t4`) and H-10 reports (`qq2j-f2zm`), live, over the row's own window (below) | below |
 | `frac_activity` | `fracfocus_check.py` | FracFocus's `DisclosureList_1.csv` and `WaterSource_1.csv` in the zip; the county polygons; RRC's casing store, for the jobs placed by API number, and since round 5 RRC's GIS viewer (layers 9 and 1) and bottom locations (`uumf-5r4y`) read live for the wells that store lacks | `python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json` |
 | `frac_activity` (the jobs placed by API number) | `rrc_loc_check.py` | the jobs in `PLACED.json` against RRC's GIS viewer (layer 9) and RRC-Well Bottom Location (`uumf-5r4y`) | `python3 platform/qa/rrc_loc_check.py PLACED.json` |
 | `orphan_wells` | `orphan_golden_check.py` | RRC's orphan-list zip, read as sheet XML, the name columns never touched; RRC's bottom spots (`uumf-5r4y`) and W-3 records (`wfzn-9fje`); since round 5, RRC's GIS viewer (layers 9 and 1) read live for the wells the list gives no position, kept within a mile of a county they name | `python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json` |
@@ -102,6 +104,33 @@ the active ones within 5 and 10 mi, those that reported and their barrels, a day
 median permitted top of the intervals of those that reported a volume, the disposal wells' barrels over the same
 months, and the nearest active recovery well beside its reports, apart from `build_uic.py`, `uic.py` and
 `recovery.py`. Run: `python3 platform/qa/recovery_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The disposal rows' UIC reader** (`disposal_uic_check.py`, 2026-12-12). `viewer_check.py` reads the row's map points;
+this reads the records the map leaves out. It asks the Texas Open Data Portal for RRC-UIC well location (`givw-z9t4`)
+rows of types 1 and 2 in a box around each parcel, apart from `build_uic.py` and `uic.py`, by named fields only (the
+UIC and API numbers, the type, the activated flag, the W-3 plugging date, the permitted volume, pressure and interval
+and the NAD83 position, never the operator, lease, well or field), and has the portal sum RRC-UIC H10 Injection
+Monitoring (`qq2j-f2zm`) for those wells over the months the row names, so a window that has moved on since is not
+read as a difference. It writes the clause's two statements as the row words them: the disposal wells within 5 mi with
+their kinds, active permits and commercial marks, those that reported and their barrels; and the nearest active
+well's permit beside its months and barrels. A parcel whose row carries no such clause agrees when the table holds no
+disposal well within 5 mi. It was written when the H-10 window first moved under the rows' hand-checked facts (the
+catch-up merge of 2026-12-12). Run: `python3 platform/qa/disposal_uic_check.py
+platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The protection-depth reader** (`casing_depths_check.py`, 2026-12-12). The usable-water row tests each cased well
+against the protection depth on file for it. The wells and their shoes are `casing_check.py`'s own
+(`casing_check.wells_within`), read live. Their depths are read from RRC's Full Wellbore file (`dbf900.txt.gz`), apart
+from `build_protection_depths.py`, `protectiondepths.py` and `surfacecasing.py`: of each record the two-byte segment
+code, and then of a root record its API number (positions 3-10) and of a WBFRESH record (segment 11) positions 6-22,
+the letter's date, the field-rule code and the interval's top and bottom. No other segment and no other position is
+sliced. A well's depth is its latest dated letter's deepest bottom, the store's own rule, and the reader writes how
+many depths lie within the 200 ft above their shoe, below it and more than 200 ft above it, as the row words it. It
+also lists each well whose depth in the file differs from the store's: a file later than the store's can carry a
+letter the store lacks, a difference with a cause. Run: `python3 platform/qa/casing_depths_check.py
+platform/etl/golden/oilfield_parcels.json data/water/raw/rrc_wellbore/dbf900.txt.gz OUT.json`, on the file
+`build_protection_depths.py --fetch` keeps or one fetched that day (`build_protection_depths.fetch()` downloads it
+without building the store).
 
 **The carbon storage reader** (`class_vi_check.py`, 2026-11-16). It reads the Railroad Commission's Class VI
 Application Tracker and its notices' fact sheets as `build_class_vi.py` downloaded them, under
@@ -285,6 +314,49 @@ so their rows are held to the count each publishes.
 through `pointgrid.distance_m`, each reader through pyproj's `Geod` on its own. Until then both measured on a sphere of
 the mean radius, except the orphan reader, and in Texas the sphere is up to about 30 m out at 5 mi. So a reader checks
 the sources' data, not the distance model (round 6, step 54, and round 7, step 62, in `platform/docs/oilfield-water.md`).
+
+## The weekly merge, step by step
+
+The scheduled refreshes open one pull request each (`refresh/<source>`), and the weekly merge brings them into `main`
+once every hand-checked row they move has been re-read at its source. The batches are recorded at the end of
+`platform/docs/oilfield-water.md` under "Weekly refresh merges"; the tools are here, so a fresh session can repeat a
+merge (2026-12-12: the scratch helpers of the earlier merges had been lost with their container).
+
+1. **Compare first** (round 5, step 41). Hold each pull request's stores against `main`'s copy, by counts and meta,
+   and leave out one built without its inputs: a store that lost its rows, its marks or its dates on the runner.
+   Note each pull request's head commit.
+2. **Merge:** `sh platform/qa/merge_refresh.sh "LABEL" SOURCE:PR:HEAD ...`, oldest first, on the working branch with a
+   clean tree. Each branch becomes one merge commit. The four generated files stay the branch's own, and a merge is
+   refused unless what it stages is the pull request's files, byte for byte, at the head given. Nothing is pushed.
+3. **See what moved:** `python3 platform/qa/golden_now.py COPY.json REPORT.json` writes the golden file with its rows
+   as the merged stores render them, and lists each row that is stale, whose words moved, or that holds a hand-checked
+   fact its new words no longer carry.
+4. **Re-read every stale row at its source** with the table's reader, on `COPY.json` (above). A reader that prints
+   what it measured is compared figure by figure. A row whose figure differs holds its pull request back: undo that
+   merge, nothing having been pushed, and record both values. A store days old can differ only because its source
+   moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which.
+5. **Rewrite the facts that moved:** `python3 platform/qa/golden_moved.py candidates COPY.json CANDIDATES.json`
+   proposes each moved fact's new wording from the row; read each against the reader's result, give it a dated note
+   of what was read, and `python3 platform/qa/golden_moved.py apply MOVES.json COPY.json` writes them, refusing while
+   any checked fact is missing from its row.
+6. **Regenerate the derived files** after the last merge. The gap inventory takes each store's freshness from the
+   freshness report, so the report is built before it and again after it:
+
+       python3 platform/bulk/water_freshness.py
+       python3 platform/bulk/build_water_county_coverage.py
+       python3 platform/bulk/build_water_gaps.py --carry-absent-from COMMITTED_GAPS.json
+       python3 platform/bulk/water_freshness.py
+
+   `COMMITTED_GAPS.json` is a copy of `data/water/gaps.json` as committed. Run the last three once more: a second pass
+   must change nothing. The county coverage counts the GWDB tables, which are not committed: where a gwdb refresh is
+   in the batch and TWDB no longer serves its zip, build them from the zip TWDB serves (`build_gwdb.py`, then
+   `build_salinity_trends.py`) and re-read the salinity rows on that download.
+7. **Write and check:** `python3 platform/etl/goldenparcels.py --write`, then `--check`: every row as checked by hand,
+   none stale. Then `water_freshness.py --check --as-of` a week on, `platform/checks.sh`, one push, and the batch's
+   record.
+
+`merge_refresh.sh` is held to its cases on a stand-in repository by the ETL suite, and `golden_moved.py`'s alignment
+and refusals on made-up rows.
 
 ## Internal checks behind recorded results
 

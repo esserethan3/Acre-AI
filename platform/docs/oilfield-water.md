@@ -5237,6 +5237,54 @@ record cites by hash is on `main`.
   suite 11.5 against 11.3, the presentation suite 58 seconds against 54, the portal suite 147 against 119, the tenancy
   suite 45 against 38 and the type check 105 against 87. Of those six steps, only the checkout took less time than in
   run 3549, the other five longer. The job ended 7.7 minutes inside its 30-minute limit.
+- *2026-11-17, #208:* the Permian plays by USGS's assessment units, the wells outside the named plays named so, and
+  #207's CI record: `210640ad`, `a0773925` and `11942431`. `checks.sh` passed in full on `11942431`, 26 minutes (21:01
+  to 21:27 UTC); its runner-parity stage found the change reaching one source, `earthquakes`, through the derived step
+  (`oildesign.py` is a module of it), ran it on the runner's packages and passed, 1 of 1. Its smoke job, tests run 3552
+  (id 44180318088), passed every step from 21:29 to 21:35 UTC. #208 merged with a merge commit, `480421dc`, at 21:37
+  UTC. The push that merged it ran the full job, run 3553 (id 44181742983), from 21:37 to 21:58 UTC: every suite and
+  the type check passed, in 21.4 minutes, against run 3551's 22.3. The checkout took 1.2 minutes against 1.1, the ETL
+  suite 11.2 against 11.5, the presentation suite 54 seconds against 58, the portal suite 119 against 147, the tenancy
+  suite 41 against 45 and the type check 86 against 105. Of those six steps, only the checkout took longer than in run
+  3551, the other five less time. The job ended 8.6 minutes inside its 30-minute limit. Ethan stopped the work that
+  evening, and this record was written on 12-12.
+- *2026-12-12, #224:* Renovo's repository copied in under `renovo/`: `ff19dbd8`. `checks.sh` passed in full on it, 21
+  minutes (19:07 to 19:28 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3579 (id 49016764025), passed every step from 19:32 to
+  19:38 UTC. #224 merged with a merge commit, `3dc30988`, at 19:39 UTC. The push that merged it ran the full job, run
+  3580 (id 49017402310), from 19:39 to 20:00 UTC: every suite and the type check passed, in 21.5 minutes, against run
+  3553's 21.4. The checkout took 1.5 minutes against 1.2, the ETL suite 11.4 against 11.2, the presentation suite 55
+  seconds against 54, the portal suite 125 against 119, the tenancy suite 42 against 41 and the type check 94 against
+  86. All six steps took longer than in run 3553. The job ended 8.5 minutes inside its 30-minute limit.
+- *2026-12-12, #225:* the water mail read after the stop, seven replies logged and 32 follow-ups drafted, with the
+  refreshes' record: `d7c202be`. `checks.sh` passed in full on it, 19 minutes (19:42 to 20:01 UTC); its runner-parity
+  stage ran nothing, no builder having changed. Its smoke job, tests run 3581 (id 49019926861), passed every step from
+  20:03 to 20:10 UTC. #225 merged with a merge commit, `492889b3`, at 20:10 UTC. The push that merged it ran the full
+  job, run 3582 (id 49020651649), from 20:10 to 20:30 UTC: every suite and the type check passed, in 19.5 minutes,
+  against run 3580's 21.5. The checkout took 1.1 minutes against 1.5, the ETL suite, one block larger, 11.5 against
+  11.4, the presentation suite 47 seconds against 55, the portal suite 105 against 125, the tenancy suite 37 against 42
+  and the type check 64 against 94. Of those six steps, only the ETL suite took longer than in run 3580. The job ended
+  10.5 minutes inside its 30-minute limit.
+- *2026-12-12, #226:* four more districts' registers and three districts' production, with the importers that read
+  them: `6ff3635d`. `checks.sh` passed in full on it, 23 minutes (20:20 to 20:44 UTC); its runner-parity stage found
+  the change reaching one source, `earthquakes`, through the derived step (`sitelines.py`, `replyproduction.py` and
+  `permitregisters.py` are modules of it), ran it on the runner's packages and passed, 1 of 1. Its smoke job, tests
+  run 3583 (id 49024079925), passed every step from 20:44 to 20:50 UTC. #226 merged with a merge commit, `c1391f6e`,
+  at 20:51 UTC. The push that merged it ran the full job, run 3584 (id 49024728979), from 20:51 to 21:11 UTC: every
+  suite and the type check passed, in 20.2 minutes, against run 3582's 19.5. The checkout took 68 seconds against 64,
+  the ETL suite, two blocks larger, 11.2 minutes against 11.5, the presentation suite 49 seconds against 47, the
+  portal suite 117 against 105, the tenancy suite 39 against 37 and the type check 92 against 64. Of those six steps,
+  only the ETL suite took less time than in run 3582. The job ended 9.8 minutes inside its 30-minute limit.
+- *2026-12-12, #227:* the catch-up merge: eleven refresh merges, `3adf25ea` to `72b3c28d`, then the merge's own
+  commit, `0eeb2c83`. `checks.sh` passed in full on `0eeb2c83`, 21 minutes (21:56 to 22:17 UTC); its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3585 (id 49033421740), passed every step from 22:17 to 22:23 UTC. #227 merged with a merge commit, `94d825bf`,
+  at 22:24 UTC, and the eleven refresh pull requests closed as merged with it. The push that merged it ran the full
+  job, run 3586 (id 49034091772), from 22:24 to 22:43 UTC: every suite and the type check passed, in 18.8 minutes,
+  against run 3584's 20.2. The checkout took 86 seconds against 68, the ETL suite 9.8 minutes against 11.2, the
+  presentation suite 44 seconds against 49, the portal suite 100 against 117, the tenancy suite 35 against 39 and the
+  type check 75 against 92. Of those six steps, only the checkout took longer than in run 3584. The job ended 11.2
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7909,7 +7957,7 @@ The three stay open and merge once TCEQ's site returns and their rows can be rea
 
 **Checks:** `checks.sh` passed before the push.
 
-**Main's suites before the merge.** The push that merged #226 (`c1391f6e`, 20:50 UTC) ran the full suites on `main`
+**Main's suites before the merge.** The push that merged #226 (`c1391f6e`, 20:51 UTC) ran the full suites on `main`
 (run 3584, id 49024728979, 20:51 to 21:11), and every suite and Pyright passed.
 
 ## The easement schedule for fiscal year 2027 (2026-11-10)
@@ -12901,3 +12949,39 @@ for Ethan to download them.
 - **Not changed.** No golden parcel lies in one of the four districts, and no golden row moves. The gap inventory
   still counts nine register answers: it is rebuilt with the refreshes' merge, once the groundwater database's
   tables, which a full rebuild reads and this machine no longer holds, are built again.
+
+## The weekly merge's tools, kept in the repository (2026-12-12)
+
+The Tuesday merges had been run with helpers kept in a session's scratch folder: a merge script, a script that
+rendered the golden rows on the merged stores, and one that rewrote the hand-checked facts a refresh moved. The
+container was rebuilt on 2026-11-25 and they were gone, so the catch-up merge of 12-12 wrote them again. They are in
+`platform/qa/` now, with the two readers that merge wrote, and `platform/qa/README.md` has the merge step by step.
+
+- **`merge_refresh.sh`** merges each `refresh/<source>` branch as one merge commit, in the order given. It takes the
+  branch's own copy of the four generated files outright, and refuses a merge unless what it stages is the pull
+  request's files, byte for byte, at the head commit its stores were compared at. A branch that moved since, a
+  conflict in a store and a store git would merge cleanly from both sides are each refused, the merge aborted. It
+  pushes nothing.
+- **`golden_now.py`** writes the golden file with its rows as the stores render them now, the copy the readers are
+  run on, and reports each row that is stale, whose words moved, or that holds a hand-checked fact its words no
+  longer carry.
+- **`golden_moved.py`** proposes each moved fact's new wording by aligning the old row with the new one token by
+  token, and applies the rewrites a person settled, each with its dated note, refusing while any checked fact is
+  missing from its row.
+- **`disposal_uic_check.py`** reads the disposal rows' UIC clause at the Texas Open Data Portal: the wells within 5
+  mi, their kinds, permits and commercial marks, and what they reported on Form H-10 over the row's own window.
+  `viewer_check.py` covers the row's map points only, and the H-10 window first moved under the rows' checked facts
+  in this merge.
+- **`casing_depths_check.py`** tests each cased well against its protection depth, with `casing_check.py`'s wells and
+  WBFRESH read from RRC's Full Wellbore file by the root's API number and segment 11's four fields alone.
+  `casing_check.py` now gives its wells to another reader (`wells_within`) and runs only as a program; what it wrote
+  on 12-12 is the same before and after.
+- **Run on 12-12,** from the repository, on the rows as written: `disposal_uic_check.py` 8 of 8;
+  `casing_depths_check.py` 8 of 8 on the file listed 12-12, no well's depth differing from the store's; and
+  `golden_now.py` finds nothing stale.
+- **Tests.** Nine checks in a new block of the ETL suite: the merge script through its cases on a stand-in
+  repository, the alignment and the refusals of the rewrite on made-up rows, the UIC clause's wording with its two
+  averages, and the WBFRESH slices on a made-up file. The README's table names both readers, and the suite holds that
+  table to the folder.
+- **The order of the derived files** is in the README too: the freshness report before the gap inventory, which
+  reads it, and again after it, then a second pass that must change nothing.

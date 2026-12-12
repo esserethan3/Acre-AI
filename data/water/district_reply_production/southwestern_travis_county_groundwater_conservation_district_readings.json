@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "version": "district-production-readings-2",
+  "district": "Southwestern Travis County Groundwater Conservation District",
+  "received": "2026-11-18",
+  "retrieved": "2026-11-18",
+  "imported": "2026-12-12",
+  "request_ref": "registers n=69",
+  "source_file": "swtcgcd_pia_response_20261104.xlsx",
+  "source_sha256": "a9fb5c015ff6826f0ca21237f9fb05e8b5500f7ba58e7ae729d553ecfcb1b384",
+  "sheet": "Operating",
+  "header_row": 0,
+  "columns_read": {
+   "a_column_a_year": {
+    "ReportedProduction_gallons_2021": 2021,
+    "ReportedProduction_gallons_2022": 2022,
+    "ReportedProduction_gallons_2023": 2023,
+    "ReportedProduction_gallons_2024": 2024,
+    "ReportedProduction-gallons_2025": 2025,
+    "ReportedProduction_gallons_2026": 2026
+   }
+  },
+  "columns_passed_over_unread": [
+   "Permit_Type",
+   "Use_Types",
+   "County",
+   "Aquifer",
+   "AnnualPermittedVolume_gallons",
+   "Permit_Status",
+   "Expiration_Date"
+  ],
+  "date_is": "the year the figure is for",
+  "unit_as_received": "gal",
+  "unit_from": "the columns' headers, which say gallons",
+  "rows_read": 126,
+  "rows_without_a_volume": 0,
+  "rows_without_a_date": 0,
+  "rows_without_a_well": 0,
+  "well_dates_with_more_than_one_reading": 0,
+  "first_date": "2021",
+  "last_date": "2026",
+  "min_wells_for_a_sum": 3,
+  "what_is_not_here": "no well, permit or holder identifier and no reading; a year with fewer than three wells above zero keeps its counts and no sum; a reading that names no well is counted and in no sum; every column but those read is passed over unread",
+  "is_not": "not what any permit allows, not every well in the District, and not any parcel's water",
+  "a_row_is": "permit",
+  "readings_below_zero": 0,
+  "a_row_is_its_own_subject": "the sheet names no well or permit on a row: each row is one",
+  "part_years_as_the_office_says": {
+   "2026": "the production reported to the date of the District's reply, 2026-11-18"
+  }
+ },
+ "years": {
+  "2021": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 6,
+   "af": 188.5
+  },
+  "2022": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 8,
+   "af": 403.5
+  },
+  "2023": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 8,
+   "af": 406.1
+  },
+  "2024": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 12,
+   "af": 427.9
+  },
+  "2025": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 14,
+   "af": 535.0
+  },
+  "2026": {
+   "readings": 21,
+   "permits": 21,
+   "permits_above_zero": 18,
+   "partial": "the production reported to the date of the District's reply, 2026-11-18",
+   "af": 475.2
+  }
+ }
+}

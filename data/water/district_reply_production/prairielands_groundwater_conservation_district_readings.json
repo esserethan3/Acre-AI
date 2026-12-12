@@ -1,0 +1,380 @@
+{
+ "meta": {
+  "version": "district-production-readings-2",
+  "district": "Prairielands Groundwater Conservation District",
+  "received": "2026-11-18",
+  "retrieved": "2026-11-18",
+  "imported": "2026-12-12",
+  "request_ref": "registers n=53",
+  "source_file": "2021 - 2026 YTD Reported Production by Well_11.17.26.xlsx",
+  "source_sha256": "45b4e83d55d031fbec16b21ce63fdc4b34ba85defd93d081066ac0bfcd95e973",
+  "sheet": null,
+  "header_row": 2,
+  "columns_read": {
+   "well": "Well Well Id",
+   "date": "Report Date",
+   "volume": "Usage (gal)",
+   "use": "Well Primary Use",
+   "county": "Well County"
+  },
+  "columns_passed_over_unread": [
+   "Well Owner Company",
+   "Owner Company",
+   "Transported Out of District  (gal)",
+   "Well Aquifer"
+  ],
+  "date_is": "the month the reading measures",
+  "unit_as_received": "gal",
+  "unit_from": "the volume column's header, Usage (gal)",
+  "rows_read": 29247,
+  "rows_without_a_volume": 0,
+  "rows_without_a_date": 0,
+  "rows_without_a_well": 0,
+  "well_dates_with_more_than_one_reading": 6,
+  "first_date": "2021-01-01",
+  "last_date": "2026-11-01",
+  "min_wells_for_a_sum": 3,
+  "what_is_not_here": "no well, permit or holder identifier and no reading; a year with fewer than three wells above zero keeps its counts and no sum; a reading that names no well is counted and in no sum; every column but those read is passed over unread",
+  "is_not": "not what any permit allows, not every well in the District, and not any parcel's water",
+  "a_row_is": "well",
+  "readings_below_zero": 0,
+  "splits": {
+   "use": {
+    "column": "Well Primary Use",
+    "groups_are": "the register importer's use classes, folded from the cell as written"
+   },
+   "county": {
+    "column": "Well County",
+    "groups_are": "the 254 counties, as the platform spells them"
+   }
+  },
+  "sums_withheld_across_a_year": 0
+ },
+ "years": {
+  "2021": {
+   "readings": 5101,
+   "wells": 477,
+   "wells_above_zero": 354,
+   "af": 19326.1,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 28,
+     "af": 2022.2
+    },
+    "irrigation": {
+     "above_zero": 15,
+     "af": 158.0
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 295,
+     "af": 16902.8
+    },
+    "oil_and_gas": {
+     "above_zero": 4,
+     "af": 4.0
+    },
+    "other": {
+     "above_zero": 9,
+     "af": 229.6
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 78,
+     "af": 8803.4
+    },
+    "Hill": {
+     "above_zero": 64,
+     "af": 3887.8
+    },
+    "Johnson": {
+     "above_zero": 176,
+     "af": 5671.3
+    },
+    "Somervell": {
+     "above_zero": 36,
+     "af": 963.7
+    }
+   }
+  },
+  "2022": {
+   "readings": 4911,
+   "wells": 420,
+   "wells_above_zero": 348,
+   "af": 22367.9,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 27,
+     "af": 2608.9
+    },
+    "irrigation": {
+     "above_zero": 18,
+     "af": 334.3
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 285,
+     "af": 18993.1
+    },
+    "oil_and_gas": {
+     "above_zero": 4,
+     "af": 9.9
+    },
+    "other": {
+     "above_zero": 11,
+     "af": 411.0
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 74,
+     "af": 10312.0
+    },
+    "Hill": {
+     "above_zero": 61,
+     "af": 4335.4
+    },
+    "Johnson": {
+     "above_zero": 177,
+     "af": 6480.7
+    },
+    "Somervell": {
+     "above_zero": 36,
+     "af": 1239.7
+    }
+   }
+  },
+  "2023": {
+   "readings": 4936,
+   "wells": 416,
+   "wells_above_zero": 353,
+   "af": 21439.0,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 28,
+     "af": 2601.3
+    },
+    "irrigation": {
+     "above_zero": 16,
+     "af": 242.6
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 293,
+     "af": 18383.0
+    },
+    "oil_and_gas": {
+     "above_zero": 3,
+     "af": 6.1
+    },
+    "other": {
+     "above_zero": 10,
+     "af": 199.2
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 73,
+     "af": 9870.3
+    },
+    "Hill": {
+     "above_zero": 64,
+     "af": 4088.9
+    },
+    "Johnson": {
+     "above_zero": 181,
+     "af": 6240.5
+    },
+    "Somervell": {
+     "above_zero": 35,
+     "af": 1239.2
+    }
+   }
+  },
+  "2024": {
+   "readings": 4996,
+   "wells": 429,
+   "wells_above_zero": 356,
+   "af": 20674.1,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 35,
+     "af": 2214.8
+    },
+    "irrigation": {
+     "above_zero": 14,
+     "af": 187.6
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 292,
+     "af": 18101.6
+    },
+    "oil_and_gas": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "other": {
+     "above_zero": 10,
+     "af": 156.9
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 73,
+     "af": 9798.4
+    },
+    "Hill": {
+     "above_zero": 65,
+     "af": 4211.8
+    },
+    "Johnson": {
+     "above_zero": 184,
+     "af": 5589.4
+    },
+    "Somervell": {
+     "above_zero": 34,
+     "af": 1074.5
+    }
+   }
+  },
+  "2025": {
+   "readings": 5091,
+   "wells": 435,
+   "wells_above_zero": 367,
+   "af": 20153.9,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 40,
+     "af": 2024.8
+    },
+    "irrigation": {
+     "above_zero": 17,
+     "af": 143.2
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 292,
+     "af": 17848.0
+    },
+    "oil_and_gas": {
+     "above_zero": 5,
+     "af": 3.3
+    },
+    "other": {
+     "above_zero": 10,
+     "af": 127.3
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 80,
+     "af": 9241.9
+    },
+    "Hill": {
+     "above_zero": 64,
+     "af": 4330.5
+    },
+    "Johnson": {
+     "above_zero": 190,
+     "af": 5651.2
+    },
+    "Somervell": {
+     "above_zero": 33,
+     "af": 930.2
+    }
+   }
+  },
+  "2026": {
+   "readings": 4212,
+   "wells": 447,
+   "wells_above_zero": 373,
+   "partial": "the file's readings end in November 2026",
+   "af": 18316.8,
+   "by_use": {
+    "domestic": {
+     "above_zero": 1,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "industrial": {
+     "above_zero": 48,
+     "af": 2097.4
+    },
+    "irrigation": {
+     "above_zero": 16,
+     "af": 231.9
+    },
+    "livestock": {
+     "above_zero": 2,
+     "why_no_sum": "fewer than 3 above zero: the sum would be one or two subjects' own"
+    },
+    "municipal": {
+     "above_zero": 290,
+     "af": 15874.5
+    },
+    "oil_and_gas": {
+     "above_zero": 4,
+     "af": 3.5
+    },
+    "other": {
+     "above_zero": 12,
+     "af": 107.2
+    }
+   },
+   "by_county": {
+    "Ellis": {
+     "above_zero": 78,
+     "af": 8848.2
+    },
+    "Hill": {
+     "above_zero": 70,
+     "af": 3912.1
+    },
+    "Johnson": {
+     "above_zero": 195,
+     "af": 4846.2
+    },
+    "Somervell": {
+     "above_zero": 30,
+     "af": 710.4
+    }
+   }
+  }
+ }
+}

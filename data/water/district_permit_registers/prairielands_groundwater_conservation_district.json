@@ -1,0 +1,237 @@
+{
+ "meta": {
+  "version": "district-permit-register-6",
+  "district": "Prairielands Groundwater Conservation District",
+  "received": "2026-11-18",
+  "retrieved": "2026-11-18",
+  "request_ref": "registers n=53",
+  "source_file": "Permit Information_11.04.26.xlsx",
+  "source_sha256": "f1b99b5d85e614d56ad01e276b2fa1793039ed5e1bb7ad88135b66364c308474",
+  "source_url": null,
+  "imported": "2026-12-12",
+  "unit_as_received": "gal",
+  "unit_from": "the volume column's header",
+  "columns_read": {
+   "kind": "Permit Type",
+   "volume": "Permit Amount (gal/yr)",
+   "use": "Permit Permitted Use",
+   "status": "Permit Status",
+   "term_end": "Permit End Date"
+  },
+  "columns_dropped_by_name": [
+   "Permit Permit #"
+  ],
+  "columns_ignored": [
+   "(column 1)",
+   "Permit Start Date"
+  ],
+  "header_row": 3,
+  "rows_above_the_header": 1,
+  "rows": 383,
+  "permits_counted": 247,
+  "rows_without_a_readable_volume": 41,
+  "rows_with_a_zero_volume": 95,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {},
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "end_dates_far_off": {
+   "after_year": 2126,
+   "rows": 81,
+   "years_as_written": "9999",
+   "read_as": "no end in view: a date more than 100 years after the list was received is no schedule of renewals"
+  },
+  "sums_withheld_across_splits": 0
+ },
+ "totals": {
+  "rows": 383,
+  "permits": 247,
+  "permitted_af_per_year": 30473.129,
+  "mean_permit_af": 123.373,
+  "median_permit_bin_af": "10-50",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": {
+  "industrial": {
+   "rows": 56,
+   "permits": 48,
+   "permitted_af_per_year": 4110.245
+  },
+  "irrigation": {
+   "rows": 18,
+   "permits": 15,
+   "permitted_af_per_year": 1085.52
+  },
+  "livestock": {
+   "rows": 2,
+   "permits": 1
+  },
+  "municipal": {
+   "rows": 185,
+   "permits": 166,
+   "permitted_af_per_year": 24263.803
+  },
+  "oil_and_gas": {
+   "rows": 13,
+   "permits": 8,
+   "permitted_af_per_year": 496.605
+  },
+  "other": {
+   "rows": 109,
+   "permits": 9
+  }
+ },
+ "uses_as_spelled_by_the_district": {
+  "Commercial / Public Water System": "municipal",
+  "Commercial Use": "industrial",
+  "Filling a pond or other surface impoundment": "other",
+  "Industrial / Manufacturing": "industrial",
+  "Industrial / Public Water System": "municipal",
+  "Livestock Watering (exempt)": "livestock",
+  "Manufacturing / Mining": "industrial",
+  "Municipal / Public Water Supply": "municipal",
+  "Non-Agriculture Irrigation": "irrigation",
+  "Other": "other",
+  "Public Water Supply": "municipal",
+  "Recreational / Public Water System": "municipal",
+  "Supplying water for oil or gas production": "oil_and_gas",
+  "Unknown": "other"
+ },
+ "by_county": null,
+ "by_aquifer": null,
+ "by_status": {
+  "Approved": {
+   "rows": 252,
+   "permits": 246
+  },
+  "Cancelled": {
+   "rows": 11,
+   "permits": 0
+  },
+  "Denied": {
+   "rows": 1,
+   "permits": 0
+  },
+  "Expired": {
+   "rows": 5,
+   "permits": 0
+  },
+  "Pending": {
+   "rows": 4,
+   "permits": 1
+  },
+  "Saved": {
+   "rows": 4,
+   "permits": 0
+  },
+  "Transferred": {
+   "rows": 3,
+   "permits": 0
+  },
+  "VOIDED": {
+   "rows": 7,
+   "permits": 0
+  },
+  "Waived": {
+   "rows": 96,
+   "permits": 0
+  }
+ },
+ "by_kind": {
+  "Historic": {
+   "rows": 261,
+   "permits": 161,
+   "permitted_af_per_year": 26720.61
+  },
+  "Operating": {
+   "rows": 122,
+   "permits": 86,
+   "permitted_af_per_year": 3752.519
+  }
+ },
+ "by_year_the_permit_ends": {
+  "2021": {
+   "rows": 4,
+   "permits": 0
+  },
+  "2022": {
+   "rows": 2,
+   "permits": 0
+  },
+  "2024": {
+   "rows": 3,
+   "permits": 0
+  },
+  "2025": {
+   "rows": 11,
+   "permits": 0
+  },
+  "2026": {
+   "rows": 34,
+   "permits": 28,
+   "permitted_af_per_year": 4505.501
+  },
+  "2027": {
+   "rows": 182,
+   "permits": 176,
+   "permitted_af_per_year": 22452.094
+  },
+  "2028": {
+   "rows": 14,
+   "permits": 12
+  },
+  "2029": {
+   "rows": 14,
+   "permits": 14,
+   "permitted_af_per_year": 552.917
+  },
+  "2030": {
+   "rows": 15,
+   "permits": 15,
+   "permitted_af_per_year": 1161.751
+  },
+  "2031": {
+   "rows": 2,
+   "permits": 2
+  },
+  "no end in view": {
+   "rows": 81,
+   "permits": 0
+  },
+  "unstated": {
+   "rows": 21,
+   "permits": 0
+  }
+ },
+ "sums_not_stated_apart": {
+  "by_use": {
+   "groups": 2,
+   "permits": 10,
+   "permitted_af_per_year": 516.956
+  },
+  "by_status": {
+   "groups": 2,
+   "permits": 247,
+   "permitted_af_per_year": 30473.129
+  },
+  "by_year_the_permit_ends": {
+   "groups": 2,
+   "permits": 14,
+   "permitted_af_per_year": 1800.866
+  }
+ },
+ "size_distribution_af": {
+  "0-10": 65,
+  "10-50": 93,
+  "50-100": 27,
+  "100-500": 50,
+  "500-1000": 7,
+  "1000-5000": 5,
+  "5000-10000": 0,
+  "10000-": 0
+ }
+}

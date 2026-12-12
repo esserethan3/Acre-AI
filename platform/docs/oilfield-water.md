@@ -12593,3 +12593,152 @@ builder guesses no address.
 - **The fix.** `oildesign.water_phrase` names those wells as lying outside the named plays: "oil wells outside the
   named plays". No golden row has offsets of no named play, so none moves. One ETL suite check, on wells written here.
 - **Not changed.** The figures, and the words for every named play.
+
+## Four more registers and three districts' production, and the importers that read them (2026-12-12)
+
+The mail check of 2026-12-12 brought five districts' permit lists and production files (step 55's record). Four lists
+and three production files are imported here. Saratoga UWCD's list is not, and Presidio County UWCD's records wait
+for Ethan to download them.
+
+- **The register importer's sixth version** (`district-permit-register-6`).
+  - *Class words.* A label is kept as the district spells it only when every word of it is a class word, and a word
+    is added only after its label is read on the terminal. Added now: Prairielands GCD's uses ("Supplying water for
+    oil or gas production", "Filling a pond or other surface impoundment", "Commercial / Public Water System",
+    "Livestock Watering (exempt)") and statuses ("Saved", "Transferred", "Waived"); Lone Star GCD's statuses
+    ("Active w/ Conditions", "Pending Approval", "Denied, Voided, or Expired"); Blanco-Pedernales GCD's aquifer
+    "M. Trinity"; and Southwestern Travis County GCD's kinds of general permit.
+  - *A list in two sheets.* `--sheet` may be given more than once. Each sheet is read from its own header row, every
+    column the store reads must be found under the same name in each, and the rows are one list. A used column that
+    one sheet alone carries is allowed. A sheet whose volume cells are formulas is refused there, since a total could
+    not say which sheet's rows it adds.
+  - *Gallons a year.* A header that states its unit as "GPY" is read as gallons.
+  - *A column of what was produced.* "Total Produced (gal)" is read as a used column, and a header that joins its
+    words ("ReportedProduction_gallons_2026") is no longer offered as a second permitted-volume column.
+  - *The oil and gas class is held back last.* Where a split's small groups hold fewer than three permits between
+    them, one stated group is held back with them, so that the total less the stated sums is never one or two
+    permits' own. It was the stated group with the fewest permits. In Prairielands GCD's list that was the oil and
+    gas class, the one a reader of oilfield water came for. The smallest of the other stated groups now goes in its
+    place, and what is protected is the same. Where the oil and gas class is the only stated group, it still goes.
+  - *The nine registers held are not imported again.* Their workbooks left with the session's earlier machine and
+    stay in Gmail. Central Texas GCD's list and Hemphill County UWCD's, the two whose unkept labels the new class
+    words could have reached, were fetched again (the same sha256 each) and read under the sixth version: each store
+    came out as it is held, but for the version and the import date. The other seven cannot move: none has an unkept
+    label made of the new words, an oil and gas class, a GPY header or a produced column among the columns it did not
+    read. So the nine keep the version that read them, and the suite holds each store to its own.
+- **The production importer's second version** (`district-production-readings-2`). The first read a row a reading: a
+  well, a date and a volume. Three files needed more.
+  - *A figure a year, a file a year.* `--file` takes several files of one layout, a date cell that is a bare year is
+    that year (`--date-is year`), and `--entity permit` says a row's subject is a permit, so the store counts
+    permits.
+  - *A column a year.* `--year-col COLUMN=YEAR`, once a column. With no `--entity-col` each row is its own subject.
+    `--part-year YEAR=WHY` marks a year the office says is not whole.
+  - *A year by use and by county.* `--class-col use=COLUMN` and `--class-col county=COLUMN` split each year. A use
+    is folded to the register importer's classes, so a use that names oil and gas work is its own class; a county
+    must be one of the 254. Each group is under the floor of three, counted over the subjects above zero, with the
+    same rule for a stated group that must go with the small ones (the oil and gas class last).
+  - *No sum gives one subject's figure back.* A year's sums are checked together as a register's are: the year's
+    total and every stated group in every split. While one subject's own figure follows from them, the smallest
+    group sum that holds it is withheld; then, if the total less the others still gives it, the smallest stated
+    group of any; the year's total last.
+  - *A figure below zero* is a correction, not production: it is counted and in no sum.
+  - Hemphill County UWCD's readings, fetched again, sum to the years the store holds. The second version would add
+    one count to it, a reading below zero in 2026, and its store is left as the first version wrote it.
+- **Prairielands GCD** (`registers` n=53, received 2026-11-18). Two workbooks.
+  - *"Permit Information_11.04.26.xlsx"* holds a permit a row, 383 rows: the permit number (dropped by name), its type
+    (Historic or Operating, read as the kind), start and end dates, status, annual amount in gallons and permitted
+    use. It has no county or aquifer column. 247 permits carry an amount above zero and allow 30,473 acre-feet a
+    year; 95 rows carry a zero and 41 none.
+    - By use: the 166 municipal permits allow 24,264, the 48 industrial 4,110, the 15 irrigation 1,086, and the 8
+      that supply oil or gas production 497. The one livestock permit is held back with the 9 of other uses, 517
+      between the 10.
+    - By kind: the 161 historic-use permits allow 26,721 and the 86 operating permits 3,753.
+    - By status the list counts 252 approved, 96 waived, 11 cancelled, 7 voided, 5 expired, 4 saved, 4 pending, 3
+      transferred and one denied; all but one of the permits with an amount are approved, so no status states a sum.
+    - 81 end dates are written as the year 9999 and read as no end in view. The median permit is 10 to 50 acre-feet
+      a year, and 5 allow 1,000 to 5,000.
+  - *"2021 - 2026 YTD Reported Production by Well_11.17.26.xlsx"* holds a well and a month a row, 29,247 rows from
+    January 2021 to November 2026, with the well's county, primary use and aquifer. Two owner columns, the aquifer
+    and the gallons transported out of the District are passed over unread.
+    - By year: 19,326 acre-feet in 2021 (354 wells above zero), 22,368 in 2022, 21,439 in 2023, 20,674 in 2024 and
+      20,154 in 2025 (367 wells); 2026 is a part year.
+    - By county in 2025: Ellis 9,242 (80 wells), Johnson 5,651 (190), Hill 4,330 (64) and Somervell 930 (33).
+    - The wells whose use is supplying oil or gas production: 4.0 acre-feet in 2021 (4 wells), 9.9 in 2022 (4), 6.1 in
+      2023 (3), too few to state in 2024 (2), and 3.3 in 2025 (5). The District sits on the Barnett Shale, and its
+      own figures put that use at a few acre-feet a year.
+    - No sum was withheld across a year's splits.
+  - The office pointed to its published annual reports for 2021 to 2025 for use-class summaries. They are not read
+    here: a published report enters through `district_production.json`, and a plan round decides.
+- **Southwestern Travis County GCD** (`registers` n=69, received 2026-11-18). One workbook, two sheets under the
+  same columns: 21 operating permits and 13 general permits, each row with its permit type, use, county, aquifer,
+  permitted gallons a year, status and expiration, and no permit number or holder. The operating sheet adds a column
+  of reported production for each year from 2021 to 2026.
+  - *The register,* both sheets as one list: 34 permits allow 1,074 acre-feet a year, all in Travis County. By use,
+    the 11 municipal permits allow 926, the 9 irrigation 135 and the 7 domestic 11; the 5 industrial and 2 other are
+    held back together. By aquifer, the 21 in the Lower Trinity allow 492, and the other 13 are held back together.
+    The 15 temporary operating permits allow 999 of the total. Beside it, 14 permits reported 535 acre-feet for
+    2025, against 1,023 allowed to the same 14.
+  - *The production,* a column a year: 188 acre-feet in 2021 (6 permits above zero), 404 in 2022 (8), 406 in 2023
+    (8), 428 in 2024 (12) and 535 in 2025 (14); 2026, to the date of the reply, is a part year. A row names no
+    permit, so each row is its own subject.
+  - The workbook's own file name names the requester. It is saved under another name, and the store names that.
+- **Blanco-Pedernales GCD** (`registers` n=51, received 2026-11-23).
+  - *"Permit Record 2026.11.23.xlsx"* holds a permit a row, 78 rows: the District's number, the holder's name and
+    the position (all dropped by name or never read), the county, the permitted volume in gallons per year, the
+    aquifer where known, the use, and notes, which are not read. 69 permits carry a volume and allow 2,636 acre-feet
+    a year, all in Blanco County; 7 rows carry no readable volume and 2 a zero.
+    - By use, folded to classes since 21 of the District's use cells are notes: the 8 municipal permits allow 1,115,
+      the 26 of other uses 851, the 13 irrigation 536, the 7 that state no use 104, the 4 industrial 25 and the 11
+      domestic 5.
+    - By aquifer: the 27 written "M. Trinity" allow 924 and the 22 that state none 878; the 18 written "Ellen/San
+      Saba" are held back with two single permits, 833 between the 20.
+  - *"search_results_11_23_2026.csv"* is the export of the District's well database, a row a well, 5,042 rows: the
+    well's number and name and its owner's names (none read), county, position, depth, aquifer and use. It is the
+    database the District's public viewer draws from, which the reader could not reach. It has no route yet: the
+    district well registers are built from public layers, and a plan round decides how a list a district sent joins
+    them.
+  - Three one-page reports give one subdivision's production for 2024 to 2026. They are one holder's, and are not
+    read. The office wrote that its rules of April 2026 make annual reporting a requirement for every permit
+    holder, the first reports due in late January 2027: the District has no production record to send before then.
+- **Lone Star GCD** (`registers` n=62, received 2026-12-09). Five workbooks, one a year for 2021 to 2025, each a
+  permit a row: the permit number and the owner (dropped by name), the year, the status, the amount authorized and
+  the total produced, in gallons.
+  - *The register,* from 2025's workbook: 1,345 rows, 1,324 with an amount above zero, authorizing 141,603 acre-feet
+    a year. By status, the 1,214 active permits authorize 117,246, the 75 active with conditions 19,322, the 14
+    pending approval 2,696, the 18 withdrawn 1,871 and the 3 denied, voided or expired 468. The list names no use,
+    county or aquifer. The median permit is under 10 acre-feet a year; 23 authorize 1,000 to 5,000, one 5,000 to
+    10,000 and one more than 10,000. Beside it, 1,233 permits produced 86,046 acre-feet in 2025, against 138,591
+    authorized to the 1,220 with both figures.
+  - *The production,* a figure a permit and a year, 6,574 in the five workbooks: 72,748 acre-feet in 2021 (1,139
+    permits above zero), 94,112 in 2022, 97,838 in 2023, 93,591 in 2024 and 86,046 in 2025 (1,233). Four figures are
+    below zero and in no sum.
+- **Saratoga UWCD** (`registers` n=47, received 2026-11-24) is not imported. Its sheet lists four permitted well
+  registrations, all non-exempt and for domestic and livestock use. Their volumes are estimates the well owners
+  gave, written as text in two units, one of them a range, and the District says it has not verified them. Two of
+  the four read as a volume, so no sum could be stated, and a store that counted two permits would misstate the
+  four. The reply is in the log and here.
+- **On the line.** For a parcel in one of the four districts the groundwater line now gives the District's register
+  and, in three of them, its production.
+  - The register's clause says "oil and gas" where the importer's class is named with an underscore, and a count of
+    a thousand or more takes its comma. The nine registers held read as they did.
+  - The production clause takes the parcel's county. For Prairielands GCD it gives the county's share of the latest
+    full year and what the wells that supply oil and gas production reported, each only where the store states its
+    sum. A store whose rows are a permit's yearly figure is said as "production figures by permit", not as meter
+    readings.
+  - A Johnson County parcel's line reads: "the District's own meter readings, sent in answer to a records request
+    on 2026-11-18, add to 20,154 acre-feet pumped in 2025 from 367 wells read above zero, 5,651 of it in Johnson
+    County from 190 wells, and 3.3 of it from the 5 wells whose use the District gives as supplying oil and gas
+    production".
+- **Checked.**
+  - Each store was audited by the importer's own check: no sum any of the seven states gives a permit's, a well's
+    or a permit-year's figure back with the others, and none was withheld for it.
+  - The ETL suite holds the importers on made-up lists: the class words, a GPY header and a joined production
+    header; the oil and gas class kept where another group can go, and held where none can; two sheets read as one
+    list, and the two refusals; a figure a year over two files with one below zero; a column a year with a part
+    year; a year by use and by county; and a county's sum less a use's that would be one well's own. It holds the
+    seven stores to their counts and sums, their clauses, a Johnson County parcel's line, and each register's hash
+    to an attachment in the log.
+  - The four checks on made-up lists that named the fifth version name the sixth, and the two that counted nine
+    stores count thirteen, each store under the version that read it.
+- **Not changed.** No golden parcel lies in one of the four districts, and no golden row moves. The gap inventory
+  still counts nine register answers: it is rebuilt with the refreshes' merge, once the groundwater database's
+  tables, which a full rebuild reads and this machine no longer holds, are built again.

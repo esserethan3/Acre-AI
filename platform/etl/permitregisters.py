@@ -65,6 +65,10 @@ def _af(v) -> str:
     return f"{v:,.0f}"
 
 
+# A class the importer names with an underscore, as the line says it.
+_SAID = {"oil_and_gas": "oil and gas"}
+
+
 def _groups(groups: dict | None, apart: dict | None, word: str, unit: str = "permits", limit: int = 4) -> str:
     """The groups of one split that state a sum and carry a name, largest first, and what the store holds back."""
     if not groups:
@@ -73,11 +77,12 @@ def _groups(groups: dict | None, apart: dict | None, word: str, unit: str = "per
                    key=lambda kg: -kg[1]["permitted_af_per_year"])
     if not named:
         return ""
-    words = ", ".join(f"{k} {_af(g['permitted_af_per_year'])} ({g['permits']} {unit})" for k, g in named[:limit])
+    words = ", ".join(f"{_SAID.get(k, k)} {_af(g['permitted_af_per_year'])} ({g['permits']:,} {unit})"
+                      for k, g in named[:limit])
     more = len(named) - limit if len(named) > limit else 0
     out = f"by {word}, {words}" + (f" and {more} more" if more else "")
     if apart and apart.get("permits"):
-        out += f", with {apart['permits']} {unit} in {apart['groups']} smaller groups held back together"
+        out += f", with {apart['permits']:,} {unit} in {apart['groups']} smaller groups held back together"
     return out
 
 
@@ -87,7 +92,8 @@ def _register(d: dict) -> str:
     if not n:
         return ""
     rows, unit = ROWS_ARE.get(m.get("district"), ("permits", "permits"))
-    lead = f"the District's own permit register, sent in answer to a records request on {m.get('received')}, lists {n} {rows} with a volume"
+    lead = (f"the District's own permit register, sent in answer to a records request on {m.get('received')}, lists "
+            f"{n:,} {rows} with a volume")
     if t.get("permitted_af_per_year") is not None:
         lead += f" allowing {_af(t['permitted_af_per_year'])} acre-feet a year"
     elif st and st.get("carried") and st.get("permitted_af_per_year") is not None:

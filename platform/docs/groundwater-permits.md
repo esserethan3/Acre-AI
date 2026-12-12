@@ -288,6 +288,36 @@ registers held come out as they were but for the version.
 - `oilfield-water.md` has both in full (*Brewster County GCD's and Medina
   County GCD's registers, and what follows a list's total*).
 
+**Four more registers, and the importer's sixth version (2026-12-12).** Four
+districts' lists, sent between 11-18 and 12-09 and read on 12-12, showed what
+the fifth version could not read. The sixth (`district-permit-register-6`)
+adds the class words their labels are made of, reads a list kept in two
+sheets as one (`--sheet` more than once), reads a header that says "GPY" as
+gallons a year, and never takes a column of what was produced for the
+permitted volume. Where a stated group must be held back with a split's small
+ones, the oil and gas class is now the last to go. The nine registers held
+are not imported again and keep the version that read them: two were fetched
+again and came out as they are held, and nothing in the other seven can move.
+
+| District | Received | Rows | With a volume | Permitted, af/yr | What is withheld |
+|---|---|---|---|---|---|
+| Prairielands GCD | 2026-11-18 | 383 | 247 | 30,473 | the one livestock permit with the 9 of other uses |
+| Southwestern Travis County GCD | 2026-11-18 | 34, in two sheets | 34 | 1,074 | two uses; three aquifers |
+| Blanco-Pedernales GCD | 2026-11-23 | 78 | 69 | 2,636 | "Ellen/San Saba" (18) and two single permits |
+| Lone Star GCD | 2026-12-09 | 1,345 | 1,324 | 141,603 | nothing |
+
+- Prairielands' 8 permits that supply oil or gas production allow 497
+  acre-feet a year, of 30,473; its 166 municipal permits allow 24,264.
+- Three of the four sent production too, read by the production importer's
+  second version into `data/water/district_reply_production/`: Prairielands'
+  by well and month (20,154 acre-feet in 2025, by use and by county), Lone
+  Star's by permit and year (86,046 in 2025) and Southwestern Travis County's a
+  column a year (535 in 2025).
+- Saratoga UWCD's four permits are not imported: their volumes are text in two
+  units, one a range. Blanco-Pedernales' well database export has no route yet.
+- `oilfield-water.md` has all of it in full (*Four more registers and three
+  districts' production, and the importers that read them*).
+
 **The groundwater line reads them (2026-11-14).** For a parcel in one of the
 nine districts whose register is held, the groundwater line now says what the
 District has already permitted, after what its own reports say was pumped: the

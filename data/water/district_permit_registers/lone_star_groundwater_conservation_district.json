@@ -1,0 +1,106 @@
+{
+ "meta": {
+  "version": "district-permit-register-6",
+  "district": "Lone Star Groundwater Conservation District",
+  "received": "2026-12-09",
+  "retrieved": "2026-12-09",
+  "request_ref": "registers n=62",
+  "source_file": "2025 production summary.xlsx",
+  "source_sha256": "e92bf357cfb245e34b7108e3cdcb9efac409ec51723f23c8e5d2830436701d08",
+  "source_url": null,
+  "imported": "2026-12-12",
+  "unit_as_received": "gal",
+  "unit_from": "the volume column's header",
+  "columns_read": {
+   "used": "Total Produced (gal)",
+   "volume": "Authorized Amount (gal/yr)",
+   "status": "Status"
+  },
+  "columns_dropped_by_name": [
+   "Permit Number",
+   "Owner Org./Last Name"
+  ],
+  "columns_ignored": [
+   "(column 1)",
+   "Year"
+  ],
+  "header_row": 3,
+  "rows_above_the_header": 1,
+  "rows": 1345,
+  "permits_counted": 1324,
+  "rows_without_a_readable_volume": 0,
+  "rows_with_a_zero_volume": 21,
+  "rows_left_out_as_empty": 0,
+  "total_rows_kept_apart": 0,
+  "rows_below_the_sheet_total": 0,
+  "min_permits_for_a_sum": 3,
+  "labels_not_spelled": {},
+  "what_is_not_here": "no holder, permit number, well number, address, tract or per-permit volume \u2014 dropped at the row; no sum over fewer than three permits, no median volume and no largest permit's share, since each would be a permit's own figure; no sum that, with the store's others, gives one permit's volume back; no label that does not read as a class; and nothing about what was PUMPED beyond a used column's own sum, kept apart: a register states what may be produced",
+  "is_not": "not a statement that any tract holds a permit, not water available to a parcel, not actual production",
+  "sums_withheld_across_splits": 0
+ },
+ "totals": {
+  "rows": 1345,
+  "permits": 1324,
+  "permitted_af_per_year": 141602.749,
+  "mean_permit_af": 106.951,
+  "median_permit_bin_af": "0-10",
+  "no_share_of_the_largest": "no largest permit's share and no sum over permits picked by size: times the total, or beside a class's own sum, each could give one permit's volume"
+ },
+ "sheet_total": null,
+ "by_use": null,
+ "uses_as_spelled_by_the_district": {},
+ "by_county": null,
+ "by_aquifer": null,
+ "by_status": {
+  "Active": {
+   "rows": 1216,
+   "permits": 1214,
+   "permitted_af_per_year": 117245.777
+  },
+  "Active w/ Conditions": {
+   "rows": 75,
+   "permits": 75,
+   "permitted_af_per_year": 19322.132
+  },
+  "Denied, Voided, or Expired": {
+   "rows": 7,
+   "permits": 3,
+   "permitted_af_per_year": 467.8
+  },
+  "Pending Approval": {
+   "rows": 14,
+   "permits": 14,
+   "permitted_af_per_year": 2696.004
+  },
+  "Withdrawn": {
+   "rows": 33,
+   "permits": 18,
+   "permitted_af_per_year": 1871.037
+  }
+ },
+ "by_kind": null,
+ "by_year_the_permit_ends": null,
+ "sums_not_stated_apart": {},
+ "size_distribution_af": {
+  "0-10": 768,
+  "10-50": 289,
+  "50-100": 68,
+  "100-500": 133,
+  "500-1000": 41,
+  "1000-5000": 23,
+  "5000-10000": 1,
+  "10000-": 1
+ },
+ "reported": {
+  "column": "Total Produced (gal)",
+  "rows_with_an_amount": 1344,
+  "rows_with_an_amount_above_zero": 1233,
+  "unit": "gal",
+  "is": "what the sheet says was used, metered or reported, beside what its permits allow; not every permit carries one. Summed over the amounts above zero, and set beside the permitted volume of the permits with both: a zero adds nothing to a sum, so the floor counts the rows above it",
+  "sum_as_written": 28038224388.0,
+  "reported_af": 86046.151,
+  "permits_with_both": 1220,
+  "permitted_af_per_year_over_the_same_permits": 138591.301
+ }
+}

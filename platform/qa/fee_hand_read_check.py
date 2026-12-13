@@ -24,6 +24,11 @@ word is needed on the page as many times as the quote has it. The mark `[...]`, 
 needs nothing. So a figure that is on the page under another label passes: this holds a reading to its page, and
 which figure is charged on what stays the reader's account.
 
+A MARKED-UP PAGE. A text layer gives what a markup strikes and what it writes in as one run of characters, so a
+figure a draft changes is not in it as a reader sees it. A reading of such a line gives the words twice: as the
+page reads after the markup (as_printed), and as the text layer has them (text_layer_gives). The second is what is
+held to the file, and the figure as marked up rests on the reader's eye.
+
 A WORD FILE has no pages and was read from LibreOffice Writer's text of it. With `--word` that text is made again
 from the bytes held, as the fee reader makes it, and the reading is held to the whole of it. It needs LibreOffice
 with its Writer component and takes some seconds a file, so the suite does not ask for it.
@@ -93,11 +98,14 @@ def missing(quote: str, page: str) -> list:
 
 
 def items_of(reading: dict) -> list:
-    """What a reading quotes from its document: (kind, page, figure or None, words)."""
-    out = [("rate", r.get("page"), r.get("figure"), r.get("as_printed")) for r in reading.get("rates") or []]
-    out += [("not a rate", r.get("page"), None, r.get("as_printed")) for r in reading.get("not_a_rate") or []]
-    out += [("stated day", d.get("page"), None, d.get("as_printed")) for d in reading.get("stated_dates") or []
-            if d.get("as_printed")]
+    """What a reading quotes from its document: (kind, page, figure or None, words). Of a marked-up line the words
+    are the text layer's (text_layer_gives), and no figure is looked for apart from them."""
+    out = [("rate", r.get("page"), None if r.get("text_layer_gives") else r.get("figure"),
+            r.get("text_layer_gives") or r.get("as_printed")) for r in reading.get("rates") or []]
+    out += [("not a rate", r.get("page"), None, r.get("text_layer_gives") or r.get("as_printed"))
+            for r in reading.get("not_a_rate") or []]
+    out += [("stated day", d.get("page"), None, d.get("text_layer_gives") or d.get("as_printed"))
+            for d in reading.get("stated_dates") or [] if d.get("as_printed")]
     return out
 
 
@@ -294,6 +302,14 @@ def self_test(quiet: bool = False) -> int:
        == [("rate", 1, ["$0.20"]), ("rate", 2, ["Water", "Use", "Fee", "Rate", "$0.16", "per", "1,000", "gallons"])],
        "a reading is held item by item: a figure that is not on its page, and a page the document does not have; a "
        "quote with no page is looked for across the document, and a day read from elsewhere is not held to the page")
+    after = {"figure": "$0.21 per 1,000 gallons", "page": 1, "as_printed": "Transport $0.21 per 1,000 gallons"}
+    marked = {"rates": [dict(after, text_layer_gives="Transport $0.20 21 per 1,000 gallons"),
+                        dict(after, text_layer_gives="Transport $0.20 22 per 1,000 gallons")]}
+    got = hold(marked, ["Transport          $0.20 21 per 1,000 gallons\n"])
+    ok(hold({"rates": marked["rates"][:1]}, ["Transport $0.21 per 1,000 gallons"]) != []
+       and [(w["page"], w["missing"]) for w in got] == [(1, ["22"])],
+       "a marked-up line is held by the words the text layer has, struck figure and written-in figure together, and "
+       "not by the figure a reader sees")
     text = {"converted_by": "pdftotext -layout", "text_chars_per_page": 900.0}
     ok(why_not(None) != "" and why_not({"converted_by": "LibreOffice headless"}) == WORD
        and "not held" in why_not({"converted_by": "LibreOffice headless", "file": "no/such.doc"}, word=True)

@@ -5441,6 +5441,15 @@ record cites by hash is on `main`.
   larger, took 5.9 minutes against 7.8, the presentation suite 44 seconds against 58, the portal suite 100 against
   147, the tenancy suite 34 against 44 and the type check 80 against 104; the checkout took 51 seconds against 48.
   The job ended 15.4 minutes inside its 30-minute limit.
+- *2026-12-13, #246:* a tool that holds a person's fee readings to their documents' own text: `4b0b895a`.
+  `checks.sh` passed in full on it in 15.1 minutes (14:49 to 15:04 UTC), its ETL suite at 9,195 checks; its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3620 (id 49125372053), passed every step from 15:04 to 15:09 UTC. #246 merged with a merge
+  commit, `2817f975`, at 15:10 UTC. The push that merged it ran the full job, run 3621 (id 49125982665), from 15:10
+  to 15:27 UTC: every suite and the type check passed, in 17.5 minutes, against run 3619's 14.6, on a slower runner.
+  The ETL suite, one block larger, took 7.5 minutes against 5.9, the presentation suite 56 seconds against 44, the
+  portal suite 128 against 100, the tenancy suite 42 against 34 and the type check 101 against 80; the checkout took
+  64 seconds against 51. The job ended 12.5 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7664,14 +7673,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **What the rate pattern cannot see (from 2026-12-13):** a figure with no digit before its decimal point, "gal.",
   "gals.", "ac-ft", and a figure a table breaks from its unit. Read by a person where it surfaced (Brazos Valley,
   Post Oak Savannah, Northern Trinity). Left: Southwestern Travis County GCD's schedule for FY26, to read by hand
-  once a look reaches its site; and Bluebonnet GCD's schedule effective 10-01-2026, which its site still labels a
-  draft: its board's minutes would say whether it was adopted, and they are not read. Widening the pattern itself
-  means reading the 71 rulebooks' classification again, and is not done. Two fee lines still say the passage does
+  once a look reaches its site. Bluebonnet GCD's draft of its schedule effective 10-01-2026 was read on 12-13, once
+  its Board's minutes showed that schedule approved ("Bluebonnet GCD's next schedule: approved in April, posted only
+  as a draft", below). Widening the pattern itself means reading the 71 rulebooks' classification again, and is not
+  done. Two fee lines still say the passage does
   not separate production from export, Brazoria County GCD's and Southwestern Travis County GCD's, whose sites are
   not read ("Four fee lines say which figure is charged on what", below).
 - **The fee schedules for 2027 (from 2026-12-13):** look at every district again in January
   (`fetch_district_fee_docs.py --again`). The districts whose fee year is the calendar year adopt in November and
-  December: Brazos Valley GCD's is adopted and not posted, and Post Oak Savannah GCD's is a draft.
+  December: Brazos Valley GCD's is adopted and not posted, and Post Oak Savannah GCD's is a draft. Bluebonnet GCD's
+  schedule effective 10-01-2026 is approved and posted only as a draft: once its site posts it as approved, read it
+  and give the reading before it `replaced_by` in place of `adopted_since`, so the fee line prints its figures.
 - **The fee readings a tool cannot hold (from 2026-12-13):** `platform/qa/fee_hand_read_check.py` holds a reading to
   its document's text layer, or to a Word file's text, on a machine that has the file. Thirteen readings are of
   scans and rest on a person's eye, an OCR pass agreeing with 22 of their 25 figures. The three it did not give are
@@ -14313,3 +14325,80 @@ text `pdftotext -layout` gives of the file.
 `platform/RUN.md` has the command after the hand-reading step, and `platform/qa/README.md` lists it. The suite
 passed in full with the block's first three checks, 9,194 in all. The fourth was added after: the block passes
 alone with it, and `checks.sh` runs the whole before the push.
+
+## Bluebonnet GCD's next schedule: approved in April, posted only as a draft (2026-12-13)
+
+The District's fees page lists its schedule effective October 1, 2026 as a draft, and the store read it as a
+proposal. The fee line printed the schedule effective October 1, 2025 as though nothing had followed it, ten weeks
+into the year the later one covers.
+
+**The minutes.** The District's meetings page lists approved minutes of its Board's meeting of April 9, 2026: a text
+document of three pages, posted in October. It was fetched once, after the site's robots.txt, and read with every
+capitalized word masked that is not on a short list of words that name no one, minutes naming the people present.
+On its first two pages:
+- a "Public Hearing on proposed revisions to District transport fee and fee schedule", with "No public comment.";
+- item 8, a "resolution adopting export fee assessed by the District under Texas Water Code §§ 36.122(e)(3),
+  36.122(e-1), 36.122(e-2) and 36.122(e-3) and District Rule 9.1.B.", and "Motion carried.";
+- item 9, "Discussion and possible action to approve District Fee Schedule effective October 1, 2026", a motion
+  that "the Board approve District Fee Schedule", and "Motion carried."
+
+The minutes state no figure. Their last page says the Board approved them on September 10, 2026. The minutes of
+that meeting and of November's are not on the page.
+
+**The draft.** `Fee-Schedule-Effective-10-01-26-DRAFT.pdf`, the bytes the store had read: five pages under a
+"DRAFT" watermark, the file last changed on the site on March 20, 2026, before the hearing. It is the schedule
+before it, marked up. A text layer gives what a markup strikes and what it writes in as one run of characters
+("20252026", "$0.206 21218"), so the first page was rendered and read by eye:
+
+| On page 1 | The schedule effective October 1, 2025 | The draft |
+|---|---|---|
+| The year in the title | 2025 | "2025" struck, "2026" written in |
+| Transport fee, per 1000 gallons | $0.206 | "206" struck, "21218" written in: $0.21218 |
+| Production fee, per 1000 gallons | $0.07 | $0.07, unmarked |
+| Excess pumpage fee, and the cap on the two | $0.10 and $0.17 | unmarked |
+
+The other four pages are application, deposit and copy fees, none priced by volume.
+
+**What the store says now.**
+- *The reading of the schedule before it* carries `adopted_since`: what the Board did, in the minutes' word,
+  "approved"; the minutes by address and sha256, with the item and the motion quoted; and what the site posts of
+  that schedule, a draft, with what the draft changes. It says nothing read here says the Board approved the
+  schedule as the draft has it.
+- *The draft* has a person's reading and stays `PROPOSED_NOT_ADOPTED`, never first: $0.07 per 1000 gallons on
+  production and $0.21218 on transport. The text reading could not read the marked-up fee.
+- *The fee line* keeps "$0.07 per 1000 gallons on production; $0.206 per 1000 gallons on water taken out of the
+  district" and adds: "The district has since approved its fee schedule effective October 1, 2026 (a motion of its
+  Board, April 9, 2026); its site posts that schedule only as a draft, which changes the transport fee to $0.21218
+  per 1000 gallons and leaves the production fee as it is, and these are the ones before it". The oilfield supply
+  line's export clause says the same after "$0.206 per 1000 gallons on water taken out of the district".
+
+**Code.**
+- `districtfees._since` takes two more words from a reading's `adopted_since`: `word`, the minutes' word where it is
+  not "adopted", and `posted_only_as`, what the site posts of the later schedule where it posts something short of
+  it. With neither, the sentence is the one Brazos Valley GCD's line has.
+- `fee_hand_read_check.py` holds a marked-up line by the words its text layer has. A reading gives such a line
+  twice, as the page reads after the markup (`as_printed`) and as the text layer has it (`text_layer_gives`), and
+  the figure as marked up rests on the reader's eye. Its own cases are eleven.
+
+**What moved.** One district's record, and no count but the documents a person has read, 26 from 25.
+- *Golden rows:* the seven oilfield-supply-wells rows, stale only because `district_fee_schedules.json` changed, and
+  no golden parcel lies in Bluebonnet GCD's four counties. `golden_now.py`: stale 7, words moved 0, checked facts
+  moved 0. `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+- *The readings held to their documents:* with `--word`, 12 readings and 88 quoted figures, phrases and days, none
+  off its page, the draft's eight among them.
+
+**Tests.** Two checks that pinned what this moved now hold what is so: the sentence on a later schedule opens with
+"adopted" or with the minutes' own word, wherever a first document's reading names one; and one document is left
+with a figure the pattern could not take, Southwestern Travis County GCD's. A new block of five checks:
+- the sentence with the minutes' word and what the site posts, and unchanged with neither;
+- Bluebonnet GCD's fee line and export clause, the draft's figure told as a draft's and never among the rates;
+- the minutes named by address and sha256, the item and the motion quoted;
+- the draft a proposal, never first, read by a person with each figure on its own basis;
+- its two marked-up lines given both ways.
+
+The suite then passed in full: 9,200 checks.
+
+**Still open.** Whether the Board approved the schedule as the draft has it is in no document read here. The
+district is looked at again in January with the others; when its site posts the schedule as approved, it is read
+and the reading before it given `replaced_by`.

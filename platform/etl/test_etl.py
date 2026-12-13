@@ -48812,8 +48812,9 @@ check(_s1bv13 == (". The district has since adopted its fee schedule for 2027 (R
 _ltbv13 = {n: bool((r["documents"][0].get("read_by_hand") or {}).get("adopted_since"))
            for n, r in _fsbv13.items() if r["documents"]}
 _SNbv13 = "The district has since adopted"
-check(all((_SNbv13 in _dfbv13.clause(n)) == (later and bool(_dfbv13.clause(n)))
-          and (_SNbv13 in _osbv13.export_clause(n)) == (later and bool(_dfbv13.export_rates(n)))
+_SGbv13 = "The district has since "                    # "adopted", or the minutes' own word for it ("approved")
+check(all((_SGbv13 in _dfbv13.clause(n)) == (later and bool(_dfbv13.clause(n)))
+          and (_SGbv13 in _osbv13.export_clause(n)) == (later and bool(_dfbv13.export_rates(n)))
           for n, later in _ltbv13.items()),
       f"  across the store's {len(_ltbv13)} districts the sentence is in the fee line and in the export clause "
       f"exactly where the first document's reading names one ({sum(_ltbv13.values())})")
@@ -48842,7 +48843,7 @@ check(_clbvbv13.startswith("district fee schedule, approved November 13, 2025: $
       "  its fee line prints the 2026 schedule's production and export figures, the overproduction charge apart, "
       "and says a schedule for 2027 has been adopted whose figures are not read; the export clause says the same")
 del _clbv13, _iobv13, _shbv13, _tfbv13, _DLbv13, _PGbv13, _askbv13, _lookbv13, _PTbv13, _r1bv13, _a1bv13
-del _d1bv13, _UPbv13, _x1bv13, _SNbv13, _r2bv13, _a2bv13, _r3bv13, _a3bv13, _r4bv13, _a4bv13, _wnbv13, _mnbv13
+del _d1bv13, _UPbv13, _x1bv13, _SNbv13, _SGbv13, _r2bv13, _a2bv13, _r3bv13, _a3bv13, _r4bv13, _a4bv13, _wnbv13, _mnbv13
 del _tdbv13, _spbv13, _rtbv13, _w0bv13, _fhbv13, _lkbv13, _rlbv13, _m1bv13, _m2bv13, _rfsbv13, _afbv13
 del _fdbv13, _ldbv13, _ppbv13, _shabv13, _trbv13, _snbv13, _hrbv13, _hwbv13, _o1bv13, _o2bv13, _o3bv13
 del _fsbv13, _kpbv13, _s1bv13, _s2bv13, _ltbv13, _BVbv13, _bvbv13, _b0bv13, _clbvbv13
@@ -48867,12 +48868,11 @@ _VUwp13 = _re.compile(r"(?:\bper\b|/)\s*(?:(?:1,?000|thousand)\s*)?"
 _lfwp13 = sorted((n, d["url"].rsplit("/", 1)[-1].split("?")[0]) for n, r in _fswp13.items() for d in r["documents"]
                  if not d.get("read_by_hand")
                  and any(_VUwp13.search(x) for x in d.get("priced_figures_not_read_as_a_volume_rate") or []))
-check(_lfwp13 == [("Bluebonnet Groundwater Conservation District", "Fee-Schedule-Effective-10-01-26-DRAFT.pdf"),
-                  ("Southwestern Travis County Groundwater Conservation District",
+check(_lfwp13 == [("Southwestern Travis County Groundwater Conservation District",
                    "SWTCGCD-Fee-Schedule-FY26_Adopted.pdf")],
-      "  in the store a figure priced by volume that the pattern did not take is left in two documents no person has "
-      "read: a marked-up draft of Bluebonnet GCD's, and Southwestern Travis County GCD's schedule, whose site a later "
-      f"look did not reach. Any other is read by a person before its store lands ({_lfwp13})")
+      "  in the store a figure priced by volume that the pattern did not take is left in one document no person has "
+      "read: Southwestern Travis County GCD's schedule, whose site a later look did not reach. Any other is read by "
+      f"a person before its store lands, Bluebonnet GCD's marked-up draft among them since 2026-12-13 ({_lfwp13})")
 
 
 def _mkwp13(name, day, *bases):
@@ -49012,6 +49012,63 @@ check(all(w["among_them"] for w in _scfh13 if w["amounts_the_ocr_text_gave"] and
       f"of, {_gfh13['scans']['among_the_amounts_the_ocr_text_gave']} are amounts the OCR text gave too, and no reading "
       "of a scan shares no amount with an OCR text that gave any")
 del _qafh13, _spfh13, _fh13, _yfh13, _gfh13, _fhfh13, _nfh13, _scfh13
+
+# ------------------------- a schedule a board approved, posted only as a marked-up draft (2026-12-13)
+print("\ndistrict fees: Bluebonnet GCD's Board approved its next schedule, and its site posts a marked-up draft")
+import districtfees as _dfbb13                                               # noqa: E402
+import oilfieldsupply as _osbb13                                             # noqa: E402
+import yaml as _ybb13                                                        # noqa: E402
+
+_dfbb13.reload()
+_mdbb13 = {"what": "its fee schedule for 2027", "by": "Resolution No. 1", "adopted": "November 12, 2026"}
+_s1bb13 = _dfbb13._since({"read_by_hand": {"adopted_since": dict(_mdbb13, word="approved",
+                                                                  posted_only_as="a draft, which changes one fee")}})
+_s2bb13 = _dfbb13._since({"read_by_hand": {"adopted_since": _mdbb13}})
+check(_s1bb13 == (". The district has since approved its fee schedule for 2027 (Resolution No. 1, November 12, 2026); "
+                  "its site posts that schedule only as a draft, which changes one fee, and these are the ones before "
+                  "it")
+      and "has since adopted" in _s2bb13 and "that schedule's figures are not in a document read here" in _s2bb13,
+      "a reading gives the minutes' word for what a board did, and what the site posts of the later schedule where it "
+      "posts something short of it; with neither, the sentence is the one it was")
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fhbb13:
+    _bbbb13 = json.load(_fhbb13)["districts"]["Bluebonnet Groundwater Conservation District"]
+_SNbb13 = ("The district has since approved its fee schedule effective October 1, 2026 (a motion of its Board, "
+           "April 9, 2026); its site posts that schedule only as a draft, which changes the transport fee to $0.21218 "
+           "per 1000 gallons and leaves the production fee as it is, and these are the ones before it")
+_clbb13 = _dfbb13.clause("Bluebonnet GCD")
+check(_SNbb13 in _clbb13 and _SNbb13 in _osbb13.export_clause("Bluebonnet GCD")
+      and ": $0.07 per 1000 gallons on production; $0.206 per 1000 gallons on water taken out of the" in _clbb13
+      and "$0.21218" not in _clbb13.split("The district has since")[0],
+      "  Bluebonnet GCD's fee line and export clause keep the figures of the schedule effective October 1, 2025 and "
+      "say its Board has since approved the next, which its site posts only as a draft raising the transport fee: the "
+      "draft's figure is told as a draft's and never among the rates")
+_a0bb13 = _bbbb13["documents"][0]
+_asbb13 = _a0bb13["read_by_hand"]["adopted_since"]
+check(_a0bb13["url"].endswith("Fee-Schedule-Effective-10-01-25-APPROVED.pdf")
+      and _asbb13["minutes"].endswith("4-9-2026-Meeting-Minutes-APPROVED.pdf") and len(_asbb13["minutes_sha256"]) == 64
+      and "'the Board approve District Fee Schedule'" in _asbb13["known_from"]
+      and "'Motion carried.'" in _asbb13["known_from"] and "The minutes state no figure" in _asbb13["known_from"]
+      and "is not in a document read here" in _asbb13["its_text"],
+      "  the reading of the schedule before it names the approved minutes of April 9, 2026 by address and sha256, "
+      "quotes the item and the motion that carried, and says the minutes state no figure and that nothing read says "
+      "the Board approved the schedule as the draft has it")
+_drbb13 = next(d for d in _bbbb13["documents"] if d["url"].endswith("Fee-Schedule-Effective-10-01-26-DRAFT.pdf"))
+check(_drbb13["finding"] == "PROPOSED_NOT_ADOPTED" and bool(_drbb13.get("read_by_hand"))
+      and _bbbb13["documents"].index(_drbb13) > 0 and _bbbb13["finding"] == "SCHEDULE_STATES_RATES"
+      and [(x["figure"], x["basis"]) for x in _drbb13["rates"] if not x["is_a_ceiling"] and not x["is_a_penalty"]]
+      == [("$0.07 per 1000 gallons", "PRODUCTION_OR_WITHDRAWAL"), ("$0.21218 per 1000 gallons", "EXPORT_OR_TRANSPORT")],
+      "  the draft stays a proposal and never stands first: a person's reading of it gives the production fee and "
+      "the transport fee as marked up, $0.21218 per 1000 gallons, each on its own basis")
+with open(os.path.join(_REPO, "data", "water", "district_fee_hand_read.yaml"), encoding="utf-8") as _fhbb13:
+    _ydbb13 = _ybb13.safe_load(_fhbb13)["documents"][_drbb13["sha256"]]
+_mkbb13 = [x for k in ("rates", "stated_dates") for x in _ydbb13[k] if x.get("text_layer_gives")]
+check(len(_mkbb13) == 2 and all(x.get("marked_up") and x["text_layer_gives"] != x["as_printed"] for x in _mkbb13)
+      and any("$0.206 21218" in x["text_layer_gives"] for x in _mkbb13)
+      and any("20252026" in x["text_layer_gives"] for x in _mkbb13),
+      "  its two marked-up lines, the year and the transport fee, are given twice in the reading: as the page reads "
+      "after the markup, and as the text layer has them, struck and written-in characters in one run")
+del _dfbb13, _osbb13, _ybb13, _mdbb13, _s1bb13, _s2bb13, _fhbb13, _bbbb13, _SNbb13, _clbb13, _a0bb13, _asbb13, _drbb13
+del _ydbb13, _mkbb13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

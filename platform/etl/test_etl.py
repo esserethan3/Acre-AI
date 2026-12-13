@@ -38566,12 +38566,12 @@ _five278 = ["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT2
 _set278 = _sm278["districts_whose_published_schedule_settles_a_rate"]
 check(len(_sd278) >= 26 and _sm278["documents_read"] == sum(len(r["documents"]) for r in _sd278.values()) >= 46
       and sorted(_set278) == sorted(n for n, r in _sd278.items() if r["finding"] == "SCHEDULE_STATES_RATES")
-      and all(_sm278["read_again_since_the_build"].get(n, "").startswith("2026-11-11: ") for n in _five278)
+      and all(n in _sm278["read_again_since_the_build"] for n in _five278)
       and all(v[:10] >= "2026-11-11" and v[10:12] == ": " for v in _sm278["read_again_since_the_build"].values())
       and _sm278["built"] == "2026-09-18",
       f"the schedules read: {_sm278['documents_read']} documents across {len(_sd278)} districts, {len(_set278)} of "
-      "them settling a rate; the five districts read again on 2026-11-11 are named with that day, and a district read "
-      f"since with its own ({_sm278['by_finding']})")
+      "them settling a rate; the five districts read again on 2026-11-11 are named, each with the day it was last "
+      f"read again, and a district read since with its own ({_sm278['by_finding']})")
 check([d["url"].rsplit("/", 1)[-1] for d in _bp278] == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
       and _bp278[0]["finding"] == "SCHEDULE_STATES_RATES" and (_bp278[0]["bytes"], _bp278[0]["pages"]) == (108339, 2)
       and [(x["word"], x["date"]) for x in _bp278[0]["stated_dates"]] == [("adopted", "October 15, 2026"), ("effective", "November 1, 2026")]
@@ -38591,13 +38591,19 @@ check(_ex278.get("figures") == ["$0.206/1,000 gallons"] and _ex278.get("basis") 
       and "on production" not in _dfe278.clause(_BP278),
       "    and a reader is told it as a charge on water taken out of the district, never as a production fee")
 _ntd278, _pod278, _sad278 = _sd278[_NT278]["documents"], _sd278[_PO278]["documents"], _sd278[_SA278]["documents"]
-check([d["finding"] for d in _ntd278] == ["SCHEDULE_STATES_RATES", "NO_VOLUME_PRICED_FIGURE"] and _ntd278[1]["url"].endswith("/District-Fee-Schedule-2026.pdf")
-      and _sd278[_NT278]["from"].endswith("/2026-Fee-Rate-Letter.pdf")
-      and [(d["finding"], d["name_says_proposed"]) for d in _pod278] == [("NO_VOLUME_PRICED_FIGURE", False), ("PROPOSED_NOT_ADOPTED", True)]
-      and _sd278[_PO278]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _dfe278.clause(_PO278)
+# 2026-12-13: a person read both districts' documents, whose figures the text reading's pattern could not see.
+# Northern Trinity GCD's schedule for 2026 states its fees and stands before its rate letter, and Post Oak Savannah
+# GCD's schedule for 2026 states its two, where each had read as stating no figure priced by volume.
+_st278 = "SCHEDULE_STATES_RATES"
+check([(d["finding"], d["url"].rsplit("/", 1)[-1]) for d in _ntd278]
+      == [(_st278, "District-Fee-Schedule-2026.pdf"), (_st278, "2026-Fee-Rate-Letter.pdf")]
+      and _sd278[_NT278]["from"] == _ntd278[0]["url"]
+      and [(d["finding"], d["name_says_proposed"]) for d in _pod278]
+      == [("SCHEDULE_STATES_RATES", False), ("PROPOSED_NOT_ADOPTED", True)]
+      and _sd278[_PO278]["finding"] == "SCHEDULE_STATES_RATES" and "$.21218" not in _dfe278.clause(_PO278)
       and len(_sad278) == 1 and _sad278[0]["finding"] == "NO_VOLUME_PRICED_FIGURE" and not _sad278[0]["rates"] and _sd278[_SA278]["counties"] == ["Lampasas"],
-      "  Northern Trinity GCD's fee schedule for 2026 states no figure priced by volume, and its rate letter stays the document a "
-      "reader is given; Post Oak Savannah GCD's draft for 2027 is filed as proposed and gives a reader nothing; Saratoga UWCD's "
+      "  Northern Trinity GCD's fee schedule for 2026 is the document a reader is given, its rate letter behind it; "
+      "Post Oak Savannah GCD's draft for 2027 is filed as proposed and its figure reaches no reader; Saratoga UWCD's "
       "schedule, the first read of its district, states flat fees only")
 _bzs278 = _sd278[_BZ278]
 check(_bzs278["kept_from_an_earlier_reading"]["at_the_look_of"] == "2026-11-11" and "SITE_REFUSED" in _bzs278["kept_from_an_earlier_reading"]["why_not_read_now"]
@@ -38703,10 +38709,17 @@ check(len(_hd279) == len(_st279) >= 12
 _NT279, _CT279 = "Northern Trinity Groundwater Conservation District", "Comal Trinity Groundwater Conservation District"
 _TG279, _BB279 = "Trinity Glen Rose Groundwater Conservation District", "Bluebonnet Groundwater Conservation District"
 _SW279 = "Southwestern Travis County Groundwater Conservation District"
+# 2026-12-13: a person has read Northern Trinity GCD's two documents since. Each prints one day of the fee's own, and
+# the days its rules were adopted and amended, which the letter names first, are kept as the rules' and not the fee's.
+_nd279 = _fs279[_NT279]["documents"]
 check(_hd279[_NT279] == ", effective January 1, 2026" and _hd279[_SW279] == ", effective October 1, 2025"
-      and [x["date"] for x in _st279[_NT279]["stated_dates"] if x["word"] == "adopted"] == ["December 17, 2018"],
-      "  Northern Trinity GCD's rate letter, which names its rules' adoption in 2018 ahead of a rate effective January 1, 2026, and "
-      "Southwestern Travis County GCD's schedule, adopted three weeks before it took effect: each is dated by the day it takes effect")
+      and [x["word"] for d in _nd279 for x in d["stated_dates"]] == ["effective", "effective"]
+      and any("adopted on December 17, 2018" in x["as_printed"]
+              for d in _nd279 for x in (d.get("read_by_hand") or {}).get("not_a_rate") or []),
+      "  Northern Trinity GCD's schedule and its rate letter are dated by the day the fee takes effect, January 1, "
+      "2026: the letter names its rules' adoption in 2018 ahead of it, which a person's reading keeps as the rules' "
+      "day. Southwestern Travis County GCD's schedule, adopted three weeks before it took effect, is dated by the "
+      "day it takes effect")
 check(_hd279[_CT279] == ", effective October 19, 2020, the latest of the 3 effective dates it prints"
       and _hd279[_TG279] == ", effective January 1, 2024, the latest of the 2 effective dates it prints"
       and _hd279[_BB279] == ", effective October 1, 2025, the latest of the 2 effective dates it prints",
@@ -48824,6 +48837,84 @@ del _d1bv13, _UPbv13, _x1bv13, _SNbv13, _r2bv13, _a2bv13, _r3bv13, _a3bv13, _r4b
 del _tdbv13, _spbv13, _rtbv13, _w0bv13, _fhbv13, _lkbv13, _rlbv13, _m1bv13, _m2bv13, _rfsbv13, _afbv13
 del _fdbv13, _ldbv13, _ppbv13, _shabv13, _trbv13, _snbv13, _hrbv13, _hwbv13, _o1bv13, _o2bv13, _o3bv13
 del _fsbv13, _kpbv13, _s1bv13, _s2bv13, _ltbv13, _BVbv13, _bvbv13, _b0bv13, _clbvbv13
+
+# ---------------------------------------- what the rate pattern cannot see, read by a person (2026-12-13)
+print("\ndistrict fees: figures the text reading's pattern cannot see are read by a person")
+import build_district_fees as _bfwp13                                        # noqa: E402
+import districtfees as _dfwp13                                               # noqa: E402
+import oilfieldsupply as _oswp13                                             # noqa: E402
+import read_district_fee_docs as _rfwp13                                     # noqa: E402
+
+_trwp13 = ("$0.045 per 1,000 gallons", "$0.21/ acre-foot", "$2/af", "$.045/1000 gal.", "$0.04373/1000 gals.",
+           "$0.385/ac-ft", "$0.16 per 1,000")
+check([bool(_bfwp13.MONEY.search(x)) for x in _trwp13] == [True, True, True, False, False, False, False],
+      "the text reading's pattern takes a figure priced per gallon, per thousand gallons, per acre-foot or per af, "
+      "with a digit before its decimal point: not '$.045/1000 gal.', not '/1000 gals.' or '/ac-ft', and not a figure "
+      "a table breaks from its unit")
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fhwp13:
+    _fswp13 = json.load(_fhwp13)["districts"]
+_VUwp13 = _re.compile(r"(?:\bper\b|/)\s*(?:(?:1,?000|thousand)\s*)?"
+                      r"(?:gals?\b|gallons?\b|kgal|ac[- .]?ft|acre[- ]?f|af\b)|(?:\bper\b|/)\s*1,?000\b", _re.I)
+_lfwp13 = sorted((n, d["url"].rsplit("/", 1)[-1].split("?")[0]) for n, r in _fswp13.items() for d in r["documents"]
+                 if not d.get("read_by_hand")
+                 and any(_VUwp13.search(x) for x in d.get("priced_figures_not_read_as_a_volume_rate") or []))
+check(_lfwp13 == [("Bluebonnet Groundwater Conservation District", "Fee-Schedule-Effective-10-01-26-DRAFT.pdf"),
+                  ("Southwestern Travis County Groundwater Conservation District",
+                   "SWTCGCD-Fee-Schedule-FY26_Adopted.pdf")],
+      "  in the store a figure priced by volume that the pattern did not take is left in two documents no person has "
+      "read: a marked-up draft of Bluebonnet GCD's, and Southwestern Travis County GCD's schedule, whose site a later "
+      f"look did not reach. Any other is read by a person before its store lands ({_lfwp13})")
+
+
+def _mkwp13(name, day, *bases):
+    return {"url": name, "finding": "SCHEDULE_STATES_RATES", "stated_dates": [{"word": "effective", "date": day}],
+            "rates": [{"figure": "$1 per acre-foot", "basis": b, "is_a_ceiling": False, "is_a_penalty": False}
+                      for b in bases]}
+
+
+_P_wp13, _X_wp13 = "PRODUCTION_OR_WITHDRAWAL", "EXPORT_OR_TRANSPORT"
+_ltwp13 = _mkwp13("letter", "January 1, 2026", _P_wp13)
+_scwp13 = _mkwp13("schedule", "January 1, 2026", _P_wp13, _X_wp13)
+_l2wp13 = _mkwp13("later letter", "January 2, 2026", _P_wp13)
+_orwp13 = _rfwp13.document_order
+check(_orwp13(_ltwp13)[:4] == _orwp13(_scwp13)[:4]
+      and [d["url"] for d in sorted([_ltwp13, _scwp13], key=_orwp13)] == ["schedule", "letter"]
+      and [d["url"] for d in sorted([_scwp13, _ltwp13], key=_orwp13)] == ["schedule", "letter"]
+      and [d["url"] for d in sorted([_scwp13, _l2wp13], key=_orwp13)] == ["later letter", "schedule"]
+      and _orwp13(dict(_scwp13, rates=[dict(r, is_a_ceiling=True) for r in _scwp13["rates"]]))[4:] == (0, 0),
+      "two documents of one finding that state the same day stand by what they state, the one pricing more kinds of "
+      "charge first, whatever order they were found in. A later day still comes first, and a ceiling prices nothing")
+
+_dfwp13.reload()
+_powp13 = _fswp13["Post Oak Savannah Groundwater Conservation District"]["documents"]
+_pcwp13 = _dfwp13.clause("Post Oak Savannah GCD")
+check([d["read_by_hand"]["finding_before_this_reading"] for d in _powp13]
+      == ["NO_VOLUME_PRICED_FIGURE", "PROPOSED_NOT_ADOPTED"]
+      and [(d["finding"], d.get("what_the_reading_found")) for d in _powp13]
+      == [("SCHEDULE_STATES_RATES", None), ("PROPOSED_NOT_ADOPTED", "SCHEDULE_STATES_RATES")]
+      and _pcwp13.startswith("district fee schedule, effective January 1, 2026: $.045 per 1000 gal. on production; "
+                             "$.206 per 1000 gal. on water taken out of the district")
+      and "$.21218" not in _pcwp13
+      and "charges $.206/1000 gal. on water taken out of the district" in _oswp13.export_clause("Post Oak Savannah GCD")
+      and any("One year Hydraulic Frac $300.00" in x["as_printed"] for x in _powp13[0]["read_by_hand"]["not_a_rate"]),
+      "Post Oak Savannah GCD's schedule for 2026, from which the text reading took nothing: $.045 per 1,000 gallons on "
+      "production and $.206 on transport, as it prints them, with the $300.00 application for a one-year hydraulic "
+      "fracturing permit kept as a charge that is no rate. Its draft for 2027 is read too and stays a proposal, its "
+      "$.21218 given to no reader")
+_ntwp13 = _fswp13["Northern Trinity Groundwater Conservation District"]["documents"]
+_ncwp13 = _dfwp13.clause("Northern Trinity GCD")
+check([d["url"].rsplit("/", 1)[-1] for d in _ntwp13] == ["District-Fee-Schedule-2026.pdf", "2026-Fee-Rate-Letter.pdf"]
+      and _ncwp13.startswith("district fee schedule, effective January 1, 2026: $0.16 per 1,000 gallons on production; "
+                             "$0.16 per 1,000 gallons, plus a 50% export surcharge on water taken out of the district")
+      and "$0.155" not in _ncwp13
+      and "$0.155 per thousand gallons" in [x["figure"] for x in _ntwp13[1]["figures_the_text_reading_took"]]
+      and [x["figure"] for x in _ntwp13[1]["rates"]] == ["$0.16 per thousand gallons"]
+      and "50% export surcharge" in _oswp13.export_clause("Northern Trinity GCD"),
+      "Northern Trinity GCD's schedule for 2026 stands before its rate letter: $0.16 per 1,000 gallons on production, "
+      "and on transport that plus a 50% export surcharge. The letter's $0.155, the rate before January 1, 2026, which "
+      "the text reading had taken as a second rate, is printed no longer")
+del _trwp13, _fhwp13, _fswp13, _VUwp13, _lfwp13, _mkwp13, _P_wp13, _X_wp13, _ltwp13, _scwp13, _l2wp13, _orwp13
+del _powp13, _pcwp13, _ntwp13, _ncwp13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

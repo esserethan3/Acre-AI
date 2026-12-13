@@ -5414,6 +5414,15 @@ record cites by hash is on `main`.
   minutes, against run 3611's 18.8. The ETL suite took 7.7 minutes against 8.2, the checkout 47 seconds against 54,
   the presentation suite 57 as before, the portal suite 149 against 144, the tenancy suite 44 as before and the type
   check 101 against 109. The job ended 12.0 minutes inside its 30-minute limit.
+- *2026-12-13, #243:* Brazos Valley GCD's fee schedule, found in its file browser and read by a person: `f59085fc`.
+  `checks.sh` passed in full on it in 17.9 minutes (12:28 to 12:46 UTC). Its runner-parity stage found the change
+  reaching the derived step alone, through the fee modules, and ran the stage's probe source, earthquakes, which
+  passed in 138 seconds. Its smoke job, tests run 3614 (id 49111344434), passed every step from 12:46 to 12:52 UTC.
+  #243 merged with a merge commit, `c2cf7e2b`, at 12:53 UTC. The push that merged it ran the full job, run 3615 (id
+  49111965432), from 12:53 to 13:07 UTC: every suite and the type check passed, in 14.4 minutes, against run 3613's
+  18.0, on a faster runner. The ETL suite, one block larger, took 6.0 minutes against 7.7, the presentation suite 45
+  seconds against 57, the portal suite 104 against 149, the tenancy suite 34 against 44 and the type check 80
+  against 101; the checkout took 59 seconds against 47. The job ended 15.6 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7631,8 +7640,18 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a resolution's or a board packet's can run through a signature line or a table of names. A person's reading drops
   them; a document no person has read keeps them. A scan of the 49 documents' kept text on 12-13 found no signature
   line, and the suite now holds the store to that. It cannot see a name that stands without one: a new document's
-  passages are read, masked, before its store lands. The rules and register crawlers were not examined for a link
-  that may name a person, which the fee locator no longer follows.
+  passages are read, masked, before its store lands. The rules and register crawlers were examined the same day for
+  a link that may name a person: the fee locator's test cannot be copied to them ("What the rate pattern cannot
+  see", below).
+- **What the rate pattern cannot see (from 2026-12-13):** a figure with no digit before its decimal point, "gal.",
+  "gals.", "ac-ft", and a figure a table breaks from its unit. Read by a person where it surfaced (Brazos Valley,
+  Post Oak Savannah, Northern Trinity). Left: Southwestern Travis County GCD's schedule for FY26, to read by hand
+  once a look reaches its site; and Bluebonnet GCD's schedule effective 10-01-2026, which its site still labels a
+  draft: its board's minutes would say whether it was adopted, and they are not read. Widening the pattern itself
+  means reading the 71 rulebooks' classification again, and is not done.
+- **The fee schedules for 2027 (from 2026-12-13):** look at every district again in January
+  (`fetch_district_fee_docs.py --again`). The districts whose fee year is the calendar year adopt in November and
+  December: Brazos Valley GCD's is adopted and not posted, and Post Oak Savannah GCD's is a draft.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14045,3 +14064,103 @@ its message. A new block of 13 checks, on made-up pages and on the stores:
 - Brazos Valley GCD's three documents, their findings and its fee line.
 
 The suite then passed in full: 9,182 checks.
+
+## What the rate pattern cannot see: two districts' schedules read by a person (2026-12-13)
+
+Brazos Valley GCD's reading (the section before) showed the text reading passing over every figure priced
+"/1000 gals.". The store keeps, for each document, the priced figures its pattern did not take
+(`priced_figures_not_read_as_a_volume_rate`), "so the pattern's cost is visible". It was searched for a volume
+unit.
+
+**The pattern** (`MONEY`, in `build_district_fees.py`) takes a figure priced per gallon, per 1,000 gallons, per
+thousand gallons, per acre-foot or per af, with a digit before its decimal point. It does not take "$.045",
+"gal.", "gals." or "ac-ft", or a figure a table breaks from its unit.
+
+| District | Document | What the pattern did not take | What followed |
+|---|---|---|---|
+| Post Oak Savannah GCD | schedule for 2026 | "$.045/1000 gal.", "$.206/1000 gal." | no figure, so no fee line |
+| Post Oak Savannah GCD | draft for 2027 | "$.045/1000 gal.", "$.21218/1000 gal." | a proposal either way |
+| Northern Trinity GCD | schedule for 2026 | "$0.16 per 1,000" above "gallons", twice | its transport fee unread |
+| Southwestern Travis County GCD | schedule for FY26 | "$.04", "$.20" and "$0.212" "/1000 gal" | left (below) |
+| Bluebonnet GCD | a marked-up draft | "$0.206 21218 per 1000 gallons" | left: a draft |
+
+**Read by a person.** The locator looked at each of the two districts again (`--only`): the same documents linked.
+The reader fetched them again (`--refetch`): the bytes the store had read, by sha256. Each was read from its text
+layer, the lines that go with a name masked first: the schedules have none, and the letter's closing was not
+printed. Four readings, 21 in all.
+- *Post Oak Savannah GCD* (Burleson and Milam), "Schedule of Fees, Adopted and Effective 01-01-26": production
+  fees $.045/1000 gal. and transport fees $.206/1000 gal., each "assessed on permitted amounts". An application for
+  a one-year hydraulic fracturing permit, the permit of its Rule 7.18, is $300.00: kept in the reading as a charge
+  that is no rate. Its draft for 2027 proposes the transport fee at $.21218 and stays a proposal.
+- *Northern Trinity GCD* (Tarrant), "District Fee Schedule Effective January 1, 2026": a water use fee of $0.16 per
+  1,000 gallons and a groundwater transport fee of that "plus a 50% export surcharge". Its rate letter of September
+  29, 2025 prints $0.16 from January 1, 2026 and $0.155 for the second half of 2025. The text reading had taken
+  both, and the fee line printed "$0.155, $0.16". It had also kept the days the District's rules were adopted and
+  amended as the letter's own.
+
+The fee lines now:
+
+> district fee schedule, effective January 1, 2026: $.045 per 1000 gal. on production; $.206 per 1000 gal. on water
+> taken out of the district
+
+> district fee schedule, effective January 1, 2026: $0.16 per 1,000 gallons on production; $0.16 per 1,000 gallons,
+> plus a 50% export surcharge on water taken out of the district
+
+**Which document stands first.** Northern Trinity GCD's letter and schedule both take effect January 1, 2026, and
+the order between them had been the order they were found in. `document_order` now breaks such a tie by what a
+document states: the one pricing more kinds of charge first, then the one with more figures. The schedule, which
+states the transport fee, stands first. No other district's order changes: one other tie exists, between two Word
+files that could not be read.
+
+**What is left, and why the pattern is not widened.** `MONEY` is the rules classifier's pattern too, and widening it
+re-reads the classification of 71 rulebooks. So the figures it cannot see are read by a person as they surface, and
+the suite now holds the store to the two documents left: a third stops a land until it is read.
+- *Southwestern Travis County GCD's schedule:* its table's three figures are the three the pattern took from its
+  prose, where the passage does not separate production from export. Its site was not reached at the look of
+  2026-11-11, and it is not asked for.
+- *Bluebonnet GCD:* the locator looked again on 12-13. The site still labels the schedule effective 10-01-2026 a
+  draft, the file last changed on 20 March 2026, and the fee line stands on the schedule effective October 1, 2025.
+  If the draft was adopted as marked, its transport fee went from $0.206 to $0.21218 per 1,000 gallons on October 1,
+  2026. That is not established here.
+
+**What moved.**
+
+| | Before | After |
+|---|---|---|
+| Districts whose schedule states a rate priced by volume | 19 | 20 |
+| Such figures in their documents, and in the document a reader is given | 83, 56 | 87, 57 |
+| Districts whose schedule states no figure priced by volume | 7 | 6 |
+| Counties where a district's schedule states a rate | 28 | 30 |
+| Documents a person has read | 17 | 21 |
+
+- *Golden rows:* the seven oilfield-supply-wells rows again, stale only because `district_fee_schedules.json`
+  changed. Its changes are these two districts' records, and no golden parcel lies in either. `golden_now.py`: stale
+  7, words moved 0, checked facts moved 0. `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand,
+  none stale.
+- *The locator's store:* the three records looked at again (Post Oak Savannah, Northern Trinity, Bluebonnet), each
+  with the same documents, and no count.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+
+**The other crawlers, examined** (an entry of "Still to do" from the section before). The fee locator no longer
+follows a link that may name a person. The same test cannot be copied to the other two:
+- *The register crawler* keeps a page's label only where it reads as a section's, and 27 of its 251 candidates were
+  found on six pages whose label did not. The test calls "Monthly Pumpage Reports" and "Carrizo Wilcox Aquifer Data"
+  possible names, two capitalised words with no word for a section between them, and would stop the crawler
+  following such pages.
+- *The rules crawler* keeps no label at all.
+- *The stores' page addresses* were scanned instead, for a segment of two or three words none of which is a section
+  or a common word: none in the fee locator's 587 addresses, one site's "department-directory" in the register
+  crawler's 322, and that and "regulatory-compliance" in the rules crawler's 281. A surname that is also such a word
+  would not be seen. At Post Oak Savannah GCD's and Northern Trinity GCD's sites the fee locator followed the same
+  pages on 12-13 as on 2026-11-11.
+
+**Tests.** Three checks that pinned what these readings moved now hold what is so: the five districts read again
+on 2026-11-11 are named with the day each was last read again; Northern Trinity GCD's schedule is the document a
+reader is given and Post Oak Savannah GCD's states a rate; the letter's days are the fee's. A new block of five
+checks:
+- what the pattern takes and does not;
+- the two documents left with an unread figure priced by volume, and no other;
+- the tie-break, on made-up documents, whatever order they were found in;
+- each district's documents, findings and fee line.
+
+The suite then passed in full: 9,187 checks.

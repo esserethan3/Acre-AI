@@ -757,9 +757,13 @@ def document_order(d: dict) -> tuple:
     finding, then newest first by the date it states. The first is the one a reader is given, and a district that
     replaces its schedule each fiscal year keeps the old one at its old address. The order had followed the site's own,
     which put the newest first only where the district listed it so; and a replaced order that states a rate had stood
-    in front of the order that replaced it, as Hemphill County's would have (2026-11-14)."""
+    in front of the order that replaced it, as Hemphill County's would have (2026-11-14). Two that tie on all of that
+    stand by what they state, the one pricing more kinds of charge first and then the one with more figures
+    (2026-12-13): Northern Trinity GCD's rate letter and its fee schedule both take effect January 1, 2026, and the
+    schedule states the transport fee the letter does not."""
+    priced = [r for r in d.get("rates") or [] if not r.get("is_a_ceiling") and not r.get("is_a_penalty")]
     return (bool((d.get("read_by_hand") or {}).get("replaced_by")), RANK.get(str(d.get("finding") or ""), 9), -stated_ordinal(d),
-            -len(d.get("stated_dates") or []))
+            -len(d.get("stated_dates") or []), -len({r.get("basis") for r in priced}), -len(priced))
 
 
 def district_record(counties: list, docs: list) -> dict:

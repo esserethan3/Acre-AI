@@ -5368,6 +5368,16 @@ record cites by hash is on `main`.
   9.7, the presentation suite 49 seconds against 45, the portal suite 112 against 100, the tenancy suite 38 against
   34 and the type check 92 against 74. All six steps took longer than in run 3600, the five the change did not touch
   among them. The job ended 10.0 minutes inside its 30-minute limit.
+- *2026-12-13, #236:* the brackish and General Land Office rows counted, and readers that say whose document they
+  hold: `4736e3fb`. `checks.sh` passed in full on it, 19.5 minutes (06:36 to 06:55 UTC); its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run
+  3603 (id 49079145806), passed every step from 06:55 to 07:01 UTC. #236 merged with a merge commit, `07c573a3`, at
+  07:01 UTC. The push that merged it ran the full job, run 3604 (id 49079619062), from 07:01 to 07:20 UTC: every
+  suite and the type check passed, in 18.7 minutes, against run 3602's 20.0. The checkout took 53 seconds against
+  55, the ETL suite, two blocks larger, 11.1 minutes against 11.0, the presentation suite 43 seconds against 49, the
+  portal suite 98 against 112, the tenancy suite 37 against 38 and the type check 67 against 92. Five of the six
+  steps took less time than in run 3602; the ETL suite took two seconds more. The job ended 11.3 minutes inside its
+  30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7656,14 +7666,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
   drilling permits, the well tests and the production index read that file too and fall due on their 40-day
   rechecks from 2026-12-19. The protection depths are due on their 35-day recheck from 2026-12-14 and stale from
   2027-01-18.
-- **Count the other sixteen kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
-  readers read again in eighteen kinds of row ("What the readers read again" and the two sections after it, at the
-  end of this file). The other sixteen, 468 facts, wait for a download this machine no longer holds or a host that is
-  down, held or out of reach. Each is counted when its source is next read, and a fact its reader does not write is
-  given to the reader then. Three readers still print what they measure for a person to compare:
-  `fracfocus_check.py`, `rrc_loc_check.py` and `sdr_check.py`. A reader whose document can be fetched again says
-  whether it is the store's, as four do now; the others' readers are given the same when their sources are next
-  read.
+- **Count the other thirteen kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
+  readers read again in twenty-one kinds of row ("What the readers read again" and the three sections after it, at
+  the end of this file). The other thirteen, 380 facts: six wait for the wells store's rebuild and FracFocus's
+  download (drilling permits, frac water ahead, frac activity, offset design, oil wells, produced-water tests), two
+  for a download held back (unit water, produced-water chemistry) and five for a host that is down, held or out of
+  reach (the desalination plants, demand, supply wells, water quality and the produced-water permits). Each is
+  counted when its source is next read, and a fact its reader does not write is given to the reader then. Three
+  readers still print what they measure for a person to compare: `fracfocus_check.py`, `rrc_loc_check.py` and
+  `sdr_check.py`. A reader whose document can be fetched again says whether it is the store's, as six do now; the
+  others' readers are given the same when their sources are next read.
+- **The H-8 store names no dump (2026-12-13).** `build_h8_spills.py` places a lease's reports by the wells the
+  Production Data Query dump lists, and its meta does not say which dump. Its reader holds the dump to the one the
+  wells store names. At the store's next build the builder should record the dump's listing day, size and sha256.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13664,5 +13679,65 @@ next one against rows rendered from this one would differ row after row, and now
   replaced and no store;
 - a store's meta read from the head of a file, from the whole of one that does not open with it, and none where
   there is no store.
+
+No store and no golden row changed.
+
+## University Lands' two rows and the H-8 row counted: 88 of 88 checked facts (2026-12-13)
+
+Three more kinds of row, read again the same way: their documents fetched again by the builders' own routes, and no
+store built.
+
+- *University Lands' schedule.* Its site's robots.txt was read once: it disallows one page and its lease contracts,
+  and asks a second between requests. The builder's fetch brought the Rate and Damage Schedule in one request. It
+  is, by sha256 and size, the file the two stores read on 2026-11-10 (352,557 bytes, sha256 `96c76d0a…`); the
+  server now dates it 2026-12-04, where it said 2026-10-13. `ul_check.py` agrees on 16 of 16 rows.
+- *The first count:* 62 of the two rows' 68 checked facts. The six others, one in each row that speaks, begin
+  "charges $": the reader wrote "effective January 1, 2026, charges" and the first charge as two phrases.
+- *The reader now writes each row's statement whole,* from the place to the last figure of its charges: 68 of 68.
+  The water row says what the water is for, "drilling and completions, construction and road maintenance". The
+  reader had read XII.B's words as far as "construction," and the figure. It now reads that the item names road
+  maintenance too, and fails where it does not.
+- *The H-8 workbooks.* RRC's eighteen yearly workbooks, fetched again from its H-8 page, are by sha256 the eighteen
+  the store read on 2026-11-09. RRC's robots.txt is empty, read once after the fetch, which the builder makes
+  without asking it; the file-transfer host has none (404).
+- *The dump.* The reader places a lease's reports by the wells the Production Data Query dump lists for the lease.
+  The dump was fetched again by the wells builder's link, 3,734,056,883 bytes: RRC's of 2026-11-27, where the
+  stores read the one of 2026-10-27. `h8_check.py` agrees on 8 of 8 rows all the same, and the rows' 20 checked
+  facts lie inside what it wrote: a month's change in the dump moved no figure the eight rows state.
+
+| Row | Checked facts read again | Readers |
+|---|---|---|
+| `h8_spills` | 20 of 20 | `h8_check.py` |
+| `ul_surface` | 33 of 33 | `ul_check.py` |
+| `ul_water` | 35 of 35 | `ul_check.py` |
+
+That is twenty-one kinds of row counted: 492 of 492 checked facts in twenty of them, and 116 of 124 in the
+usable-water rows. Thirteen kinds, 380 checked facts, are not counted yet (Still to do).
+
+**Whose document, and whose dump.** Both readers now say before any row whether they hold what the store read:
+
+- `ul_check.py`, by the sha256 and size each of its two stores records: "it is the document the store read on
+  2026-11-10". Two stores built from different schedules would be said so.
+- `h8_check.py`, by the sha256 the store records for each workbook: "the workbooks held are the 18 documents the
+  store read on 2026-11-09". The store records no sizes, so `qa_common.same_documents` holds a document by its
+  sha256 alone where either side gives no size. The store is kept gzipped, and `qa_common.store_meta` reads such a
+  store's meta through gzip.
+- The H-8 store names its workbooks and not the dump. The dump held when it was built on 2026-11-16 is the one the
+  wells store, built the day after, names; so the reader holds its dump to the wells store's, by sha256 and size,
+  and said that day: "the dump held is RRC's of 2026-11-27: NOT the one the wells store names (2026-10-27). A
+  lease's wells, and so where a report is placed, may differ by the dump". Still to do has the builder recording
+  its dump.
+
+**Tests.** Two new blocks of the ETL suite, seven checks, none making a request:
+
+- the University Lands reader's self-test, with a schedule whose XII.B does not name road maintenance failing;
+- each row's charges whole, word for word the line's on the committed schedule;
+- each row's statement whole at three golden parcels, one inside a section and two beside one, and silence from
+  the reader and the line where none lies within 25 mi;
+- the schedule its two stores read, from their meta alone, and two stores built from different schedules;
+- a store that records no size, and sizes that differ where both give one;
+- the H-8 store's workbooks from its meta, a store kept gzipped;
+- the dump the wells store names, and the reader's words for the same dump, a later one, a dump with no note and
+  no store.
 
 No store and no golden row changed.

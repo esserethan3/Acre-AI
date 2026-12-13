@@ -25,7 +25,14 @@ line finds the nearest point on a plane about the centroid. A section drawn in p
 
 WRITES each row's phrases as the line phrases them: where the parcel lies against the sections (the one holding it, or
 the nearest and how far, with how many lie within 25 mi on the water row), the effective date, and every figure of each
-row's charges. No request is made.
+row's charges. Since 2026-12-13 it writes each row's statement whole as well, from its first word to the last figure
+of its charges, and for the water row's words on what the water is for it reads that XII.B names road maintenance
+beside drilling, completions and construction. No request is made.
+
+THE STORES' DOCUMENT. The download note is the fetch's own record, so a file fetched again agrees with its note
+whatever it holds. The reader therefore says, before any row, whether the schedule held is the one the two stores
+read, by the sha256 and size each store's meta records (it reads nothing else of a store): where it is not, a row
+that differs may differ by the document.
 """
 from __future__ import annotations
 
@@ -44,6 +51,10 @@ import qa_common as qa                                                     # noq
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "university_lands")
 OVERLAY = os.path.join(ROOT, "data", "overlays", "university_lands.geojson")
+STORES = (os.path.join(ROOT, "data", "water", "university_lands_water.json"),
+          os.path.join(ROOT, "data", "oil", "university_lands_surface.json"))
+HEAD = "University Lands' Rate and Damage Schedule, "
+USES = " — drilling and completions, construction and road maintenance — "
 FILE = "Rate_Damage_Schedule.pdf"
 FIRST, LAST = 2, 14                                    # the file's pages holding the schedule's pages 1 to 13
 SECTIONS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII")
@@ -214,6 +225,8 @@ def schedule(text_by_page: list[tuple[int, str]]) -> dict:
     xb = items(sub(s["XII"], "B"))
     sale = _one(r"Water produced from University Lands for oil or gas well development including drilling & "
                 r"completions, construction, \$([\d.]+)/bbl\.", _words(xb[1]), "XII.B.1")[0]
+    if len(re.findall(r"\broad maintenance, etc\.", _words(xb[1]))) != 1:
+        raise ValueError("XII.B.1 does not name road maintenance among the water's uses once")
     xa = items(sub(s["XIII"], "A"))
     swd = _one(r"Min\. Prepaid \$([\d,]+) for (\d+)-year term plus \$([\d.]+)/bbl\. for UL water and \$([\d.]+)/bbl\. "
                r"for non UL water injected into the disposal well, or \$([\d,]+) a month \(the greater of the two\)",
@@ -323,8 +336,8 @@ def surface_phrases(sch: dict) -> list[str]:
             else f"on terms of {ul['term']:.0f} and {other['term']:.0f} years at most")
     on, off = sch["caliche"]
     width, rod = sch["road"]
-    return [f"effective {_when(sch['effective'])}, charges",
-            f"{u(t1[1])} for a new well location below {t1[0]:,.0f} ft of measured depth, "
+    head = f"effective {_when(sch['effective'])}, charges"
+    part = [f"{u(t1[1])} for a new well location below {t1[0]:,.0f} ft of measured depth, "
             f"{u(t2[2])} to {t2[1]:,.0f} ft, "
             f"{u(t3[2])} to {t3[1]:,.0f} ft and {u(t4[1])} deeper, the horizontal section counted in the depth, and "
             f"{u(sch['added'])} for each more wellbore on the pad",
@@ -336,6 +349,8 @@ def surface_phrases(sch: dict) -> list[str]:
             f"on a {sch['pit_years']}-year contract, a negotiated {u(sch['fresh_pit'][0])} a square foot for a "
             f"fresh-water frac pit, at least {u(sch['fresh_pit'][1])}, and {u(sch['produced_pit'][0])} for a "
             f"produced-water one, at least {u(sch['produced_pit'][1])}"]
+    # The charges whole, as the row joins them (2026-12-13): the last phrase, which `phrases` joins to the place.
+    return [head] + part + [f"{HEAD}{head} " + "; ".join(part[:-1]) + f"; and, {part[-1]}"]
 
 
 def water_phrases(sch: dict) -> list[str]:
@@ -345,8 +360,8 @@ def water_phrases(sch: dict) -> list[str]:
     prepaid, years, ulw, other, month = sch["swd"]
     injected = (f"{u(ulw)} a barrel injected" if ulw == other
                 else f"{u(ulw)} a barrel of water from University leases and {u(other)} of other water injected")
-    return [f"effective {_when(sch['effective'])}, charges",
-            f"{u(s)} a barrel for water produced from its land for oil or gas well development",
+    head = f"effective {_when(sch['effective'])}, charges"
+    part = [f"{u(s)} a barrel for water produced from its land for oil or gas well development",
             f"about {u(round(s * GAL_PER_ACRE_FOOT / GAL_PER_BBL))} an acre-foot, or {u(s * 1000 / GAL_PER_BBL)} per "
             "1,000 gallons",
             "for water from an aquifer piped onto or off its land, a negotiated fee of at least "
@@ -354,12 +369,28 @@ def water_phrases(sch: dict) -> list[str]:
             f"{u(pi['produced'])} a barrel, on a pipeline term of {pi['term']:.0f} years at most",
             "and for a disposal well on a University lease, a negotiated charge of at least "
             f"{u(prepaid)} prepaid for a {years:.0f}-year term plus {injected}, or {u(month)} a month if that is more"]
+    # The charges whole, as the row joins them (2026-12-13): the uses are XII.B's own, which `schedule` read.
+    return [head] + part + [f"{HEAD}{head} {part[0]}{USES}{part[1]}; {part[2]}; {part[3]}"]
 
 
 def phrases(row: str, w: dict | None, sch: dict) -> list[str]:
+    """The row's phrases, the last of them its statement whole: the place, then the charges, as the row joins them."""
     if w is None:
         return []
-    return [where_phrase(w, row)] + (surface_phrases(sch) if row == "ul_surface" else water_phrases(sch))
+    where = where_phrase(w, row)
+    said = surface_phrases(sch) if row == "ul_surface" else water_phrases(sch)
+    return [where] + said[:-1] + [f"{where} {said[-1]}"]
+
+
+def stores_read(paths: tuple = STORES) -> tuple[list[dict], str | None]:
+    """The schedule each store says it read, by its sha256 and size, and the day: of a store, its meta alone."""
+    docs, days = [], set()
+    for path in paths:
+        meta = qa.store_meta(path)
+        if meta and meta.get("sha256"):
+            docs.append({"name": FILE, "sha256": meta["sha256"], "bytes": meta["bytes"]})
+            days.add(str(meta.get("retrieved")))
+    return docs, (" and ".join(sorted(days)) if days else None)
 
 
 def held(raw: str) -> tuple[str, dict]:
@@ -385,6 +416,7 @@ def main(argv: list[str]) -> int:
     print(f"the schedule of {note['last_modified']} as held ({note['bytes']} bytes, sha256 {note['sha256'][:16]}…), "
           f"read {note['retrieved']}: effective {sch['effective']}, its pages 1 to 13 read; {len(secs.props):,} "
           "sections in the overlay")
+    print("it is " + qa.same_documents([dict(note, name=FILE)], *stores_read())[1])
     results = []
     for name, p in qa.parcels(golden).items():
         r = p["record"]
@@ -541,7 +573,7 @@ def _self_checks(ok: Callable[..., None]) -> None:
     ok(surf[1].startswith("$16,000 for a new well location below 4,000 ft of measured depth, $24,000 to 7,999 ft, "
                           "$32,000 to 13,000 ft and $40,000 deeper")
        and "at least $6 a cubic yard for caliche used on its land and $8 off it" in surf
-       and surf[-1] == ("on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least "
+       and surf[-2] == ("on a 5-year contract, a negotiated $0.50 a square foot for a fresh-water frac pit, at least "
                         "$25,000, and $0.60 for a produced-water one, at least $50,000")
        and "and $90, $140, $235 and $415 for others, on a term of 10 years at most" in surf[2],
        "the surface row's phrases, its dollars bare where whole", surf)
@@ -549,6 +581,27 @@ def _self_checks(ok: Callable[..., None]) -> None:
     ok(wat[2] == "about $4,267 an acre-foot, or $13.10 per 1,000 gallons"
        and wat[4].endswith("at least $10,000 prepaid for a 5-year term plus $0.10 a barrel injected, or $1,000 a month "
                            "if that is more"), "the water row's phrases, its dollars to the cent under $100", wat)
+    ok(len(surf) == 7 and surf[-1].startswith("University Lands' Rate and Damage Schedule, effective January 1, 2026, "
+                                              "charges $16,000 for a new well location below 4,000 ft of measured ")
+       and "on the pad; for a new pipeline easement, at least $68 a rod (16.5 ft) below 6 inches" in surf[-1]
+       and "at most; at least $80 a rod for a road easement 40 ft wide at most; at least $6 a cubic yard" in surf[-1]
+       and surf[-1].endswith("$8 off it; and, on a 5-year contract, a negotiated $0.50 a square foot for a "
+                             "fresh-water frac pit, at least $25,000, and $0.60 for a produced-water one, at least "
+                             "$50,000")
+       and all(x in surf[-1] for x in surf[:-1]),
+       "the surface row's charges whole, each clause joined as the row joins them", surf[-1])
+    ok(len(wat) == 6 and wat[-1].startswith("University Lands' Rate and Damage Schedule, effective January 1, 2026, "
+                                            "charges $0.55 a barrel for water produced from its land for oil or gas "
+                                            "well development — drilling and completions, construction and road "
+                                            "maintenance — about $4,267 an acre-foot, or $13.10 per 1,000 gallons; "
+                                            "for water from an aquifer piped onto or off its land, ")
+       and wat[-1].endswith("on a pipeline term of 5 years at most; and for a disposal well on a University lease, a "
+                            "negotiated charge of at least $10,000 prepaid for a 5-year term plus $0.10 a barrel "
+                            "injected, or $1,000 a month if that is more")
+       and all(x in wat[-1] for x in wat[:-1]),
+       "the water row's charges whole, the water's uses as XII.B names them", wat[-1])
+    ok(_raises(lambda: schedule([pg[0], (pg[1][0], pg[1][1].replace("road maintenance, etc.", "and the like."))])),
+       "a schedule whose XII.B does not name road maintenance fails: the row's words on the uses are held to it")
     near = {"inside": None, "nearest": {"BLOCK": "1", "SECTION": "38", "COUNTY": "Andrews", "d": 15288.0},
             "within": 188}
     ok(where_phrase(near, "ul_water") == ("University Lands' nearest section, Block 1, Section 38, in Andrews County, "
@@ -563,6 +616,11 @@ def _self_checks(ok: Callable[..., None]) -> None:
        and where_phrase(ins, "ul_surface") == "The centroid lies in University Lands' Block 10, Section 2, in Reagan "
                                               "County;", "the section holding the centroid on each row")
     ok(phrases("ul_water", None, sch) == [], "beyond 25 mi of every section, no phrase")
+    for row, said in (("ul_water", wat), ("ul_surface", surf)):
+        got = phrases(row, ins, sch)
+        ok(len(got) == len(said) + 1 and got[0] == where_phrase(ins, row) and got[1:-1] == said[:-1]
+           and got[-1] == f"{where_phrase(ins, row)} {said[-1]}" and "; University Lands' Rate and Damage" in got[-1],
+           f"the {row} row's statement whole: the place, a semicolon, then the charges", got[-1])
     feats = [{"type": "Feature", "properties": {"BLOCK": "1", "SECTION": "1", "COUNTY": "Andrews"},
               "geometry": {"type": "Polygon", "coordinates": [[[-102.60, 32.30], [-102.59, 32.30], [-102.59, 32.31],
                                                                [-102.60, 32.31], [-102.60, 32.30]]]}},

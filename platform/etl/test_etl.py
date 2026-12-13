@@ -48212,6 +48212,155 @@ _shbr13.rmtree(_dbr13, ignore_errors=True)
 del _tfbr13, _zfbr13, _qabr13, _spbr13, _dbr13, _nbr13, _mbr13, _zbr13, _fbr13, _tbr13, _stbr13, _rsbr13, _mebr13
 del _m2br13, _dnbr13, _dsbr13, _p1br13, _p2br13, _fhbr13, _wholebr13, _shbr13
 
+# ------------------------------------------------ the University Lands reader in the rows' words (2026-12-13)
+print("\nthe University Lands reader writes both rows' statements whole, held to the lines' on the committed stores")
+import shutil as _shul13                                                     # noqa: E402
+import tempfile as _tful13                                                   # noqa: E402
+import ulsurface as _uls13                                                   # noqa: E402
+import ulwater as _ulw13                                                     # noqa: E402
+_qaul13 = os.path.join(_REPO, "platform", "qa")
+_spul13 = list(sys.path)
+sys.path.insert(0, _qaul13)
+import qa_common as _qcul13                                                  # noqa: E402
+import ul_check as _ulc13                                                    # noqa: E402
+sys.path[:] = _spul13
+check(_ulc13.self_test(quiet=True) == 0,
+      "the reader's own checks hold: each row's charges whole, the place joined to them, and a schedule whose XII.B "
+      "does not name road maintenance failing")
+with open(_ulc13.STORES[0], encoding="utf-8") as _fhul13:
+    _wul13 = json.load(_fhul13)
+with open(_ulc13.STORES[1], encoding="utf-8") as _fhul13:
+    _sul13 = json.load(_fhul13)
+_rwul13, _rsul13 = _wul13["rates"], _sul13["rates"]
+_tul13 = _rsul13["locations"]["tiers"]
+_fpul13, _piul13, _dpul13 = _rsul13["frac_pits"], _rwul13["pipeline_import_export"], _rwul13["disposal"]
+
+
+def _sizesul13(pl):
+    z = pl["sizes"]
+    return [(z[0]["under_in"], z[0]["min_usd_per_rod"]), (z[1]["from_in"], z[1]["under_in"], z[1]["min_usd_per_rod"]),
+            (z[2]["from_in"], z[2]["under_in"], z[2]["min_usd_per_rod"]), (z[3]["from_in"], z[3]["min_usd_per_rod"])]
+
+
+# The schedule as the reader holds it once it has read the pages, filled here from the committed stores' figures.
+_schul13 = {
+    "effective": _wul13["meta"].get("published") or _rwul13["effective"],
+    "tiers": [(_tul13[0]["md_ft_under"], _tul13[0]["usd"]),
+              (_tul13[1]["md_ft_from"], _tul13[1]["md_ft_to"], _tul13[1]["usd"]),
+              (_tul13[2]["md_ft_from"], _tul13[2]["md_ft_to"], _tul13[2]["usd"]),
+              (_tul13[3]["md_ft_over"], _tul13[3]["usd"])],
+    "added": _rsul13["locations"]["each_added_wellbore_usd"], "pit_years": _fpul13["contract_years"],
+    "fresh_pit": (_fpul13["fresh_water"]["usd_per_sqft"], _fpul13["fresh_water"]["min_usd"]),
+    "produced_pit": (_fpul13["produced_water"]["usd_per_sqft"], _fpul13["produced_water"]["min_usd"]),
+    "caliche": (_rsul13["caliche"]["on_ul_min_usd_per_yd3"], _rsul13["caliche"]["off_ul_min_usd_per_yd3"]),
+    "road": (_rsul13["roads"]["max_width_ft"], _rsul13["roads"]["easement_min_usd_per_rod"]),
+    "pipes": {sec: {"term": _rsul13["pipelines"][k]["max_term_years"], "sizes": _sizesul13(_rsul13["pipelines"][k])}
+              for sec, k in (("VI", "ul_lessee"), ("VII", "other"))},
+    "pipeline": {"fresh": _piul13["fresh_min_usd"], "produced": _piul13["produced_min_usd_per_bbl"],
+                 "term": _piul13["max_term_years"]},
+    "sale": _rwul13["water_for_oil_gas"]["usd_per_bbl"],
+    "swd": (_dpul13["prepaid_min_usd"], _dpul13["term_years"], _dpul13["usd_per_bbl_ul_water"],
+            _dpul13["usd_per_bbl_other_water"], _dpul13["or_usd_per_month"])}
+_wsul13, _ssul13 = _ulc13.water_phrases(_schul13), _ulc13.surface_phrases(_schul13)
+check(_wsul13[-1] == _ulw13.charges(_rwul13, _wul13["meta"].get("published"))
+      and _ssul13[-1] == _uls13.charges(_rsul13, _sul13["meta"].get("published"))
+      and all(x in _wsul13[-1] for x in _wsul13[:-1]) and all(x in _ssul13[-1] for x in _ssul13[:-1])
+      and "road maintenance" in _rwul13["water_for_oil_gas"]["words"],
+      "  ul_check.py writes each row's charges whole, word for word the line's on the committed schedule: "
+      f"{len(_wsul13[-1])} and {len(_ssul13[-1])} characters, every clause of its own inside them")
+with open(_ulc13.OVERLAY, encoding="utf-8") as _fhul13:
+    _secul13 = _ulc13.Sections(json.load(_fhul13)["features"])
+with open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8") as _fhul13:
+    _gpul13 = json.load(_fhul13)["parcels"]
+_seenul13 = []
+for _nul13 in ("reagan_midland_basin", "ector_gardendale", "pecos_fort_stockton", "kendall_hill_country"):
+    _laul13, _loul13 = (float(_gpul13[_nul13]["record"][k]) for k in ("location.lat", "location.lon"))
+    _nearul13 = _secul13.near(_laul13, _loul13)
+    for _rowul13, _modul13 in (("ul_water", _ulw13), ("ul_surface", _uls13)):
+        _gotul13 = _ulc13.phrases(_rowul13, _nearul13, _schul13)
+        _clul13 = _modul13.clause(_laul13, _loul13)
+        _seenul13.append((_nul13, _rowul13, bool(_nearul13 and _nearul13["inside"]),
+                          (_clul13 is None and _gotul13 == []) if _nearul13 is None else
+                          bool(_clul13 and _clul13.startswith(_gotul13[-1] + " — ")
+                               and all(x in _clul13 for x in _gotul13))))
+check(len(_seenul13) == 8 and all(s[3] for s in _seenul13)
+      and [s[2] for s in _seenul13] == [True, True, False, False, False, False, False, False]
+      and _secul13.near(*(float(_gpul13["kendall_hill_country"]["record"][k])
+                          for k in ("location.lat", "location.lon"))) is None,
+      "  and each row's statement whole, the place joined to the charges, opens the line's row at three golden "
+      "parcels: one inside a section, two beside one, with silence from both where none lies within 25 mi")
+_drul13, _dyul13 = _ulc13.stores_read()
+_tdul13 = _tful13.mkdtemp(prefix="ul_stores_")
+_paul13, _pbul13 = os.path.join(_tdul13, "a.json"), os.path.join(_tdul13, "b.json")
+for _pul13, _hul13, _yul13 in ((_paul13, "a" * 64, "2026-11-10"), (_pbul13, "b" * 64, "2026-12-13")):
+    with open(_pul13, "w", encoding="utf-8") as _fhul13:
+        json.dump({"meta": {"sha256": _hul13, "bytes": "7", "retrieved": _yul13}, "rates": {}}, _fhul13)
+_d2ul13, _y2ul13 = _ulc13.stores_read((_paul13, _pbul13, os.path.join(_tdul13, "none.json")))
+_sdul13 = _qcul13.same_documents
+check(len(_drul13) == 2 and len({(d["sha256"], int(d["bytes"])) for d in _drul13}) == 1
+      and _dyul13 == _wul13["meta"]["retrieved"] == _sul13["meta"]["retrieved"]
+      and _sdul13(_drul13[:1], _drul13, _dyul13) == (True, f"the document the store read on {_dyul13}")
+      and [d["sha256"][0] for d in _d2ul13] == ["a", "b"] and _y2ul13 == "2026-11-10 and 2026-12-13"
+      and _sdul13(_d2ul13[:1], _d2ul13, _y2ul13)
+      == (False, "NOT the documents the store read on 2026-11-10 and 2026-12-13: 1 the store read and not held "
+                 f"({_ulc13.FILE}). A row that differs may differ by the document"),
+      "  it takes the schedule its two stores read from their meta alone: one document on the committed stores, and "
+      "two stores built from different schedules said so, a store that is not there passed over")
+_shul13.rmtree(_tdul13, ignore_errors=True)
+del _shul13, _tful13, _qaul13, _spul13, _fhul13, _wul13, _sul13, _rwul13, _rsul13, _tul13, _fpul13, _piul13, _dpul13
+del _sizesul13, _schul13, _wsul13, _ssul13, _secul13, _gpul13, _seenul13, _nul13, _laul13, _loul13, _nearul13, _rowul13
+del _modul13, _gotul13, _clul13, _drul13, _dyul13, _tdul13, _paul13, _pbul13, _pul13, _hul13, _yul13, _d2ul13, _y2ul13
+del _sdul13
+
+# ---------------------------------------- the H-8 reader says whose workbooks and whose dump it holds (2026-12-13)
+print("\nthe H-8 reader says whether its workbooks are the store's and its dump the one the wells store names")
+_qah813 = os.path.join(_REPO, "platform", "qa")
+_sph813 = list(sys.path)
+sys.path.insert(0, _qah813)
+import h8_check as _h8c13                                                    # noqa: E402
+import qa_common as _qch813                                                  # noqa: E402
+sys.path[:] = _sph813
+_sdh813 = _qch813.same_documents
+_ah813 = {"name": "a.xlsx", "sha256": "a" * 64, "bytes": 10}
+_bh813 = {"name": "b.xlsx", "sha256": "b" * 64, "bytes": None}
+check(_sdh813([_ah813], [{"name": "a.xlsx", "sha256": "a" * 64}], "2026-11-09")
+      == (True, "the document the store read on 2026-11-09")
+      and _sdh813([_ah813, dict(_bh813, bytes=7)], [dict(_ah813, bytes=None), _bh813])[0]
+      and _sdh813([_ah813], [dict(_ah813, bytes="11")])
+      == (False, "NOT the document the store read: 1 held that the store did not read (a.xlsx); 1 the store read "
+                 "and not held (a.xlsx). A row that differs may differ by the document"),
+      "a store that records no size holds a document by its sha256 alone; where both give a size and the sizes "
+      "differ, it is not the same document")
+_wkh813, _dyh813 = _h8c13.store_read()
+_hexh813 = _re.compile(r"[0-9a-f]{64}")
+check(len(_wkh813) >= 18 and all(_hexh813.fullmatch(d["sha256"]) and d["name"].endswith(".xlsx") for d in _wkh813)
+      and len({d["sha256"] for d in _wkh813}) == len(_wkh813) and _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_dyh813))
+      and _sdh813([dict(d, bytes=1) for d in _wkh813], _wkh813, _dyh813)
+      == (True, f"the {len(_wkh813)} documents the store read on {_dyh813}")
+      and _h8c13.store_read(os.path.join(_REPO, "no", "such", "store.json.gz")) == ([], None),
+      f"  h8_check.py takes the workbooks its store read from the store's meta alone, a store kept gzipped: "
+      f"{len(_wkh813)} workbooks, each by its sha256, read on {_dyh813}")
+_drh813, _dlh813 = _h8c13.dump_read()
+_mineh813 = [dict(_drh813[0], listed=_dlh813)] if _drh813 else []
+_laterh813 = [{"name": "PDQ_DSV.zip", "sha256": "c" * 64, "bytes": 1, "listed": "2026-11-27"}]
+_dsh813 = _h8c13.dump_said
+check(len(_drh813) == 1 and _hexh813.fullmatch(_drh813[0]["sha256"]) and int(_drh813[0]["bytes"]) > 10 ** 9
+      and _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_dlh813))
+      and _dsh813(_mineh813, _drh813, _dlh813) == (True, f"the dump held is RRC's of {_dlh813}, the one the wells "
+                                                         "store names")
+      and _dsh813(_laterh813, _drh813, _dlh813)
+      == (False, f"the dump held is RRC's of 2026-11-27: NOT the one the wells store names ({_dlh813}). A lease's "
+                 "wells, and so where a report is placed, may differ by the dump")
+      and _dsh813([], _drh813, _dlh813)
+      == (False, "the dump held carries no note of its own, so it is held to no store's")
+      and _dsh813(_laterh813, [], None)
+      == (False, "the dump held is RRC's of 2026-11-27, held to no store: the wells store names none")
+      and _h8c13.dump_read(os.path.join(_REPO, "no", "such", "meta.json")) == ([], None),
+      "  and the dump its leases' wells come from is held to the one the wells store names, the H-8 store naming "
+      f"none: RRC's of {_dlh813}; a later dump, a dump with no note and no store are each said")
+del _qah813, _sph813, _sdh813, _ah813, _bh813, _wkh813, _dyh813, _hexh813, _drh813, _dlh813, _mineh813, _laterh813
+del _dsh813
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

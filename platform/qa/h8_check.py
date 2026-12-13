@@ -32,6 +32,12 @@ water reached, the nearest report's date, liquid, barrels, facility, cause, dist
 count with how many reached water and how many were of produced water. A difference is for a person to read: the
 viewer's positions are not the Full Wellbore file's, and a lease's centre can move with them.
 
+THE STORE'S DOCUMENTS (2026-12-13). The manifest is the fetch's own record, so workbooks fetched again agree with it
+whatever they hold. The reader therefore says, before any row, whether the workbooks held are the ones the store read,
+by the sha256 its meta records for each (it reads nothing else of the store). The store names no dump, so the dump
+held is compared with the one the wells store names (data/oil/wells.meta.json), by sha256 and size: RRC issues a new
+dump each month, and a lease's wells, and so the centre a report is placed at, can differ by the dump.
+
     python3 platform/qa/h8_check.py platform/etl/golden/oilfield_parcels.json OUT.json"""
 from __future__ import annotations
 
@@ -55,6 +61,8 @@ import qa_common as qc                                                    # noqa
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_h8")
 PDQ = os.path.join(ROOT, "data", "water", "raw", "rrc_pdq", "PDQ_DSV.zip")
+STORE = os.path.join(ROOT, "data", "water", "h8_spills.json.gz")
+WELLS_META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 VIEWER = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{}/query"
 WC = "OG_WELL_COMPLETION_DATA_TABLE.dsv"
@@ -187,6 +195,58 @@ def held_books() -> list[str]:
     if set(listed) != {os.path.basename(f) for f in files}:
         raise SystemExit("the workbooks held are not the ones manifest.json lists")
     return files
+
+
+def held_notes(raw: str = RAW) -> list[dict]:
+    """The workbooks held as their manifest records them: name, sha256 and size."""
+    with open(os.path.join(raw, "manifest.json"), encoding="utf-8") as fh:
+        return [{"name": x["name"], "sha256": x["sha256"], "bytes": x.get("bytes")} for x in json.load(fh)["files"]]
+
+
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The workbooks the store says it read, each by its sha256, and the day: of the store, its meta alone."""
+    meta = qc.store_meta(path)
+    if not meta:
+        return [], None
+    files = [{"name": f["name"], "sha256": f["sha256"], "bytes": f.get("bytes")} for f in meta["files"]]
+    return files, meta.get("retrieved")
+
+
+def dump_held(path: str = PDQ) -> list[dict]:
+    """The dump held as its download note records it: sha256 and size, and the day RRC listed it."""
+    if not os.path.exists(path + ".json"):
+        return []
+    with open(path + ".json", encoding="utf-8") as fh:
+        n = json.load(fh)
+    return [{"name": os.path.basename(path), "sha256": n.get("sha256"), "bytes": n.get("bytes"),
+             "listed": str(n.get("listed_modified") or "")[:10]}]
+
+
+def dump_read(path: str = WELLS_META) -> tuple[list[dict], str | None]:
+    """The dump the wells store says it read, by its sha256 and size, and the day RRC listed it."""
+    if not os.path.exists(path):
+        return [], None
+    with open(path, encoding="utf-8") as fh:
+        m = json.load(fh)
+    n = ((m.get("meta") or m).get("sources") or {}).get("pdq") or {}
+    if not n.get("sha256"):
+        return [], None
+    return ([{"name": n.get("name") or os.path.basename(PDQ), "sha256": n["sha256"], "bytes": n.get("bytes")}],
+            str(n.get("listed_modified") or "")[:10] or None)
+
+
+def dump_said(held: list[dict], read: list[dict], listed: str | None) -> tuple[bool, str]:
+    """Whether the dump held is the one the wells store names, and the words that say so."""
+    mine = held[0].get("listed") if held else None
+    if not held or not held[0].get("sha256"):
+        return False, "the dump held carries no note of its own, so it is held to no store's"
+    if not read:
+        return False, f"the dump held is RRC's of {mine}, held to no store: the wells store names none"
+    same = qc.same_documents(held, read)[0]
+    if same:
+        return True, f"the dump held is RRC's of {mine}, the one the wells store names"
+    return False, (f"the dump held is RRC's of {mine}: NOT the one the wells store names ({listed}). A lease's wells, "
+                   "and so where a report is placed, may differ by the dump")
 
 
 def reports(files: list[str], counts: Counter) -> list[dict]:
@@ -493,7 +553,10 @@ def phrases(parcel: dict, reps: list[dict], near: list[tuple[float, dict]]) -> l
 def main(argv: list[str]) -> int:
     golden, out_path = argv[1], argv[2]
     counts: Counter = Counter()
-    reps = reports(held_books(), counts)
+    books = held_books()
+    print("the workbooks held are " + qc.same_documents(held_notes(), *store_read())[1])
+    print(dump_said(dump_held(), *dump_read())[1])
+    reps = reports(books, counts)
     leases, dnames, lc = lease_table()
     by_api: dict = defaultdict(set)
     for k, apis in leases.items():

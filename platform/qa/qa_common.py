@@ -14,6 +14,7 @@ No reader reads or prints an operator, lease, well, supplier, trade, ingredient 
 from __future__ import annotations
 
 import functools
+import gzip
 import json
 import math
 import os
@@ -149,10 +150,11 @@ def compare(name: str, row: str, line: str | None, phrases: list[str], silent: b
 
 def store_meta(path: str) -> dict | None:
     """A store's meta and nothing else of it, or None where there is no store (2026-12-13). The builders write the
-    meta first, so it is read from the head of the file; a store that does not open with it is read whole."""
+    meta first, so it is read from the head of the file; a store that does not open with it is read whole. A store
+    kept gzipped (.gz) is read through gzip."""
     if not os.path.exists(path):
         return None
-    with open(path, encoding="utf-8") as fh:
+    with (gzip.open if path.endswith(".gz") else open)(path, "rt", encoding="utf-8") as fh:
         head = fh.read(1 << 18)
         m = re.match(r'\s*\{\s*"meta"\s*:\s*', head)
         if m:
@@ -165,23 +167,27 @@ def store_meta(path: str) -> dict | None:
 
 
 def same_documents(held: list[dict], recorded: list[dict], read_on: str | None = None) -> tuple[bool, str]:
-    """Whether the documents a reader holds are the ones its store records as read, each by its sha256 and size,
-    and the words that say so (2026-12-13). A reader run on a document fetched again prints them: where the document
-    is not the store's, a row that differs may differ by the document, and the reader says that before any row."""
-    def key(d: dict) -> tuple[str, int]:
-        return str(d["sha256"]), int(d["bytes"])
+    """Whether the documents a reader holds are the ones its store records as read, each by its sha256, and by its
+    size where both give one, and the words that say so (2026-12-13). A reader run on a document fetched again
+    prints them: where the document is not the store's, a row that differs may differ by the document, and the
+    reader says that before any row."""
+    def size(d: dict) -> int | None:
+        return int(d["bytes"]) if d.get("bytes") not in (None, "") else None
 
-    def names(ds: list[dict], other: set) -> list[str]:
-        return sorted(str(d.get("name") or "the document") for d in ds if key(d) not in other)
+    def same(a: dict, b: dict) -> bool:
+        return str(a["sha256"]) == str(b["sha256"]) and (size(a) is None or size(b) is None or size(a) == size(b))
+
+    def names(ds: list[dict], others: list[dict]) -> list[str]:
+        return sorted(str(d.get("name") or "the document") for d in ds if not any(same(d, o) for o in others))
 
     when = f" on {read_on}" if read_on else ""
     if not recorded:
         return False, "held to no store: none records a document"
-    h, r = {key(d) for d in held}, {key(d) for d in recorded}
-    if h == r:
+    r = {str(d["sha256"]) for d in recorded}
+    new, gone = names(held, recorded), names(recorded, held)
+    if not new and not gone:
         return True, (f"the document the store read{when}" if len(r) == 1 else
                       f"the {len(r)} documents the store read{when}")
-    new, gone = names(held, r), names(recorded, h)
     parts = ([f"{len(new)} held that the store did not read ({', '.join(new)})"] if new else []) + \
             ([f"{len(gone)} the store read and not held ({', '.join(gone)})"] if gone else [])
     return False, (f"NOT the document{'' if len(r) == 1 else 's'} the store read{when}: " + "; ".join(parts)

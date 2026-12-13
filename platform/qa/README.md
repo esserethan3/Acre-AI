@@ -24,12 +24,12 @@ the row. That does not say every hand-checked fact of the row was read again: th
 that agreed on all eight rows and wrote 18 of their 124 checked facts. `python3 platform/qa/golden_coverage.py
 GOLDEN.json OUT.json [OUT.json ...]` takes the readers' own results and lists each checked fact that lies inside no
 phrase a reader found in its row; a fact of several clauses is read where each clause is. So a reader writes a clause
-whole, in the row's words, and not a figure out of it. On 2026-12-13 twenty-two readers could reach their sources,
-or fetch again the very documents their stores had read, and were run on the golden file as committed. Nine of them
+whole, in the row's words, and not a figure out of it. On 2026-12-13 twenty-four readers could reach their sources,
+or fetch again the very documents their stores had read, and were run on the golden file as committed. Ten of them
 were given the row's words that day (`casing_check.py`, `viewer_check.py` and `orphan_golden_check.py`, which had
 printed what they measured for a person to compare, and `seismicity_check.py`, `sra_check.py`, `wellbores_check.py`,
-`disposal_uic_check.py`, `glo_rates_check.py` and `glo_bids_check.py`), two an ending or an aside they had left off
-(`swd_screen_check.py`, `daily_injection_check.py`). After that:
+`disposal_uic_check.py`, `glo_rates_check.py`, `glo_bids_check.py` and `ul_check.py`), two an ending or an aside
+they had left off (`swd_screen_check.py`, `daily_injection_check.py`). After that:
 
 | Row | Checked facts read again | Readers |
 |---|---|---|
@@ -39,6 +39,7 @@ printed what they measured for a person to compare, and `seismicity_check.py`, `
 | `daily_injection` | 18 of 18 | `daily_injection_check.py` |
 | `disposal_wells` | 25 of 25 | `viewer_check.py`, `disposal_uic_check.py` |
 | `enhanced_recovery` | 40 of 40 | `recovery_check.py` |
+| `h8_spills` | 20 of 20 | `h8_check.py` |
 | `oil_gas_wellbores` | 9 of 9 | `wellbores_check.py` |
 | `oilfield_violations` | 21 of 21 | `violations_check.py` |
 | `orphan_wells` | 8 of 8 | `orphan_golden_check.py` |
@@ -50,27 +51,36 @@ printed what they measured for a person to compare, and `seismicity_check.py`, `
 | `state_lease_bids` | 15 of 15 | `glo_bids_check.py` |
 | `storage_brine` | 18 of 18 | `storage_check.py` |
 | `swd_screen` | 7 of 7 | `swd_screen_check.py`, `seismicity_check.py` |
+| `ul_surface` | 33 of 33 | `ul_check.py` |
+| `ul_water` | 35 of 35 | `ul_check.py` |
 | `usable_water_bound` | 116 of 124 | `casing_check.py`, `casing_depths_check.py`, `usable_water_check.py` |
 
 The eight usable-water facts not read are the eight that RRC's file of 12-12 moves: the store is on the file of 11-07,
 and its rebuild is held ("A store rebuilt by hand", below); on the store's own file all 124 are read. The other
-sixteen kinds of row, 468 checked facts, were not asked that day: their readers need a download this machine no
-longer holds (FracFocus, the W-10 and G-10 files, the drilling permit master, the H-8 workbooks and the production
-dump their reader places leases by, University Lands' schedule and sections, USGS's fact sheets and unit outlines,
-the produced waters database, the drillers' reports) or a host that was down, held or out of reach (TCEQ, TWDB's
-services). Each is counted when its source is next read. Three readers still print what they measure for a person
-to compare: `fracfocus_check.py`, `rrc_loc_check.py` and `sdr_check.py`.
+thirteen kinds of row, 380 checked facts, were not asked that day. Six wait for the wells store's rebuild, which
+waits for FracFocus's download: their readers need FracFocus itself, or RRC files (the Full Wellbore file, the W-10
+and G-10 files, the drilling permit master) that are read again together when those stores are rebuilt. Two need a
+download held back (USGS's fact sheets and unit outlines, the produced waters database), and five a host that was
+down, held or out of reach (TCEQ, TWDB's services). Each is counted when its source is next read. Three readers
+still print what they measure for a person to compare: `fracfocus_check.py`, `rrc_loc_check.py` and `sdr_check.py`.
 
 A document a store read can be fetched again for its reader, by the builder's own route and building nothing, where
 the site's robots.txt allows the route. A download note is the fetch's own record, so a file fetched again agrees
 with its note whatever it holds: `glo_rates_check.py` and `glo_bids_check.py` therefore say, before any row, whether
 what they hold is what the store read, by the sha256 and size the store's meta records (`qa_common.same_documents`),
-and where it is not, that a row that differs may differ by the document. `brackish_check.py` and
-`brackish_zones_check.py` say the same of TWDB's releases, whose stores record no hash: by the date stamped on the
-shapefile inside each zip, as the builder takes it, and by the name TWDB gives each release of the database. So were
-read on 2026-12-13 the GLO's easement application and its ten Tabulations of Bids, each the file the store read on
-2026-11-10, and TWDB's BRACS downloads: the GIS release stamped 2026-10-28 and the Access database of 2025-01-27,
-the two the stores name.
+and where it is not, that a row that differs may differ by the document. `ul_check.py` says it of University Lands'
+schedule and its two stores, and `h8_check.py` of RRC's eighteen workbooks, by sha256 alone where a store records no
+size. `brackish_check.py` and `brackish_zones_check.py` say the same of TWDB's releases, whose stores record no
+hash: by the date stamped on the shapefile inside each zip, as the builder takes it, and by the name TWDB gives each
+release of the database. So were read on 2026-12-13 the GLO's easement application and its ten Tabulations of Bids
+and University Lands' schedule, each the file its store read on 2026-11-10; RRC's H-8 workbooks, the eighteen the
+store read on 2026-11-09; and TWDB's BRACS downloads, the GIS release stamped 2026-10-28 and the Access database of
+2025-01-27, the two the stores name.
+
+An input the store does not name is held to the store that does. The H-8 store names its workbooks and not the
+production dump it placed leases by, so `h8_check.py` holds its dump to the one the wells store names. On
+2026-12-13 it read RRC's dump of 2026-11-27 where the stores had read the one of 2026-10-27, said so before any
+row, and agreed on all eight rows.
 
 **Earthquakes, as of the read (round 10, step 85).** ComCat posts events minutes to hours after their origin and revises
 old ones, so a re-read hours after a build used to find events the store could not have held, and the merge rule held
@@ -304,8 +314,10 @@ the effective date must be the same on the first page's head and every page's fo
 own section and item by the item's own words. University Lands' own layer of its sections is on ArcGIS Online, which
 the program does not ask, so the sections are read from the overlay the builder wrote, and the reader finds the one
 holding the centroid, or the nearest outline and how many lie within 25 mi, its own way (shapely in EPSG:3083,
-measured on GRS80). It writes both rows' phrases. Its self-test runs in the ETL suite. Run: `python3
-platform/qa/ul_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
+measured on GRS80). It writes both rows' phrases, and since 2026-12-13 each row's statement whole, from the place
+to the last figure of its charges: for the water row's words on what the water is for, it reads that XII.B names
+road maintenance beside drilling, completions and construction, and fails where it does not. Its self-test runs in
+the ETL suite. Run: `python3 platform/qa/ul_check.py platform/etl/golden/oilfield_parcels.json OUT.json`.
 
 **The lease-bids reader** (`glo_bids_check.py`, 2026-11-17). It reads every Tabulation of Bids the builder downloaded,
 each held to the sha256 and size of its download note, as words with their boxes (`pdftotext -bbox`) where the builder
@@ -411,10 +423,10 @@ merge (2026-12-12: the scratch helpers of the earlier merges had been lost with 
    a reader found. Such a fact was not read again, whatever the reader says of the row: give it to its reader, in the
    row's own words, before the row is written over, and put the count in the batch's record. A row whose figure differs holds its pull request back: undo that
    merge, nothing having been pushed, and record both values. A store days old can differ only because its source
-   moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which. Five
+   moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which. Seven
    readers say so themselves before any row: `usable_water_check.py` where its file is not of the day the rows
-   state, and `glo_rates_check.py`, `glo_bids_check.py`, `brackish_check.py` and `brackish_zones_check.py` where the
-   document they hold is not the one the store read.
+   state, and `glo_rates_check.py`, `glo_bids_check.py`, `ul_check.py`, `h8_check.py`, `brackish_check.py` and
+   `brackish_zones_check.py` where a document they hold is not the one the store read.
 5. **Rewrite the facts that moved:** `python3 platform/qa/golden_moved.py candidates COPY.json CANDIDATES.json`
    proposes each moved fact's new wording from the row; read each against the reader's result, give it a dated note
    of what was read, and `python3 platform/qa/golden_moved.py apply MOVES.json COPY.json` writes them, refusing while

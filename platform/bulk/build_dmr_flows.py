@@ -31,6 +31,14 @@ Source (read 2026-09-16):
   https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary               (field and code definitions)
   https://echo.epa.gov/files/echodownloads/ref_tables/REF_STATISTICAL_BASE.csv   (statistical base codes)
 
+THE DOWNLOAD KEEPS THE NETWORK RULE, AND A BUILD READS THE FILE AS IT IS NOW (2026-12-12). Each fiscal year's file is
+streamed under netrule.download: a reset, a timeout, a rate limit or a server error is tried again, three times at
+most, a 403 or 407 never, and a body short of the length the server states is a cut download, never kept. Until that day
+the file was opened once with no second try, and a file or its extracted rows found under the raw folder were read in
+place of a download, however old: ECHO refreshes every file weekly, so a second build on the same machine would have
+dated the first build's rows as its own. A build now downloads each year again and writes its rows from that download;
+--no-download reads what is kept, as before. Each year's file is recorded in the store as the server dated it.
+
 Usage:
   python3 platform/bulk/build_dmr_flows.py [--fy 2025] [--no-download]
 """
@@ -44,9 +52,9 @@ import json
 import os
 import statistics
 import sys
-import urllib.request
 import zipfile
 
+import netrule
 import storeio
 
 VERSION = "dmr-flows-2"
@@ -81,24 +89,39 @@ def _d(s: str) -> str | None:
         return None
 
 
+def _side(raw_dir: str, fy: int) -> str:
+    return os.path.join(raw_dir, f"TX_FY{fy}_flow_rows.json")
+
+
+def source_file(fy: int, raw_dir: str = RAW_DIR) -> dict:
+    """What is recorded of the file a year's rows were written from ({} for rows kept from before 2026-12-12)."""
+    try:
+        with open(_side(raw_dir, fy), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
 def extract(fy: int, raw_dir: str = RAW_DIR, do_download: bool = True) -> str | None:
-    """The flow rows of the fiscal-year file as raw_dir/TX_FY<fy>_flow_rows.csv (written once from the zip)."""
+    """The flow rows of the fiscal-year file as raw_dir/TX_FY<fy>_flow_rows.csv.
+
+    A download fetches the year's file afresh under the network rule and writes the rows from it, in place of any kept
+    from an earlier build, with a record of the file beside them (source_file()). With no download the rows kept are
+    read as they are, or written from a zip kept there, and None is returned where neither is kept."""
     rows_path = os.path.join(raw_dir, f"TX_FY{fy}_flow_rows.csv")
-    if os.path.exists(rows_path):
-        return rows_path
     zpath = os.path.join(raw_dir, f"TX_FY{fy}_NPDES_DMRS_LIMITS.zip")
-    if not os.path.exists(zpath):
-        if not do_download:
-            return None
+    if do_download:
         os.makedirs(raw_dir, exist_ok=True)
-        req = urllib.request.Request(ZIP_URL.format(fy=fy), headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=900) as resp, open(zpath + ".part", "wb") as out:
-            while True:
-                chunk = resp.read(1 << 20)
-                if not chunk:
-                    break
-                out.write(chunk)
-        os.replace(zpath + ".part", zpath)
+        info = netrule.download(ZIP_URL.format(fy=fy), zpath, f"ECHO's FY{fy} discharge monitoring file",
+                                headers={"User-Agent": UA}, timeout=900)
+        record = {"url": ZIP_URL.format(fy=fy), "last_modified": info.get("Last-Modified"),
+                  "bytes": os.path.getsize(zpath), "downloaded": _dt.date.today().isoformat()}
+    elif os.path.exists(rows_path):
+        return rows_path
+    elif os.path.exists(zpath):
+        record = None
+    else:
+        return None
     z = zipfile.ZipFile(zpath)
     member = next(n for n in z.namelist() if n.endswith("_DMRS.csv"))
     with z.open(member) as fh, open(rows_path + ".part", "w", encoding="utf-8", newline="") as out:
@@ -110,6 +133,10 @@ def extract(fy: int, raw_dir: str = RAW_DIR, do_download: bool = True) -> str | 
                 continue
             wr.writerow({k: r.get(k) or "" for k in KEEP})
     os.replace(rows_path + ".part", rows_path)
+    if record is not None:
+        storeio.write_json(_side(raw_dir, fy), record, indent=1, sort_keys=True)
+    elif os.path.exists(_side(raw_dir, fy)):
+        os.remove(_side(raw_dir, fy))        # rows from a zip found there: another download's record is not theirs
     return rows_path
 
 
@@ -220,6 +247,7 @@ def build(fy, out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: boo
                                   "closed. A year still running holds fewer monitoring periods, so its mean is not "
                                   "comparable with a closed year's and is never the headline."),
             "source_urls": {str(y): ZIP_URL.format(fy=y) for y in fys},
+            "source_files": {str(y): source_file(y, raw_dir) for y in fys},
             "source_url": ZIP_URL.format(fy=head_y),
             "definitions": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
             "parameter": "50050 Flow, in conduit or thru treatment plant", "units": "million gallons per day (MGD)",

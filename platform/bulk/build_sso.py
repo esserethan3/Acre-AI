@@ -8,6 +8,30 @@ RN number, the county, the material, a reported amount and its unit, start, end
 and received dates, the source (manhole, line, lift station), the cause, the
 receiving water body, and the incident's status.
 
+WHAT IS READ OF IT, FROM 2026-12-12. Seven fields and no other (FIELDS, below):
+the incident's number, its county, cause, amount, unit and start date, and the
+entity's RN number. The entity's name is not asked for and no entity is named
+in the store: an entity is its RN number, TCEQ's own identifier, and nothing
+this store is read for needs more. The dataset's "source" field, free text that
+holds street addresses, is not asked for either. Until that day every field of
+every row was downloaded, and the store kept each entity's name.
+
+AN INCIDENT IS COUNTED ONCE. The portal repeats some incidents on two rows (89
+incident numbers on 2026-12-12, most of them from 2025). Rows that share an
+incident number and agree in every field read are one report and are kept once;
+rows that share a number and differ are kept apart, as the two reports they may
+be, and counted in the meta. Until that day a repeated row was a second
+incident, and its gallons were added twice.
+
+THE FETCH KEEPS THE NETWORK RULE. Each page is one query under the rule
+(netrule.py, through the portal client the permit builders use): a reset, a
+timeout, a rate limit or a server error is tried again, three times at most,
+and a 403 or 407 never. The pages are asked in the portal's own row order,
+which no change to a row reorders, and the rows read are held to the portal's
+own count, taken before the first page and after the last: the portal states
+no length, so a page it ended early would otherwise read as whole. A download
+replaces the rows kept from the one before; nothing kept is read in its place.
+
 WHY IT IS HERE, AND THE ONE THING IT CAN HONESTLY SAY ABOUT CAPACITY. A site
 that needs wastewater service is served by a collection system, and a
 collection system that surcharges in wet weather has a problem no site plan
@@ -54,18 +78,24 @@ import datetime as _dt
 import json
 import os
 import sys
-import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402
 from build_water_conservation import canonical_counties  # noqa: E402
+from build_wq_permits import soda  # noqa: E402  the same portal and client
 
-VERSION = "sso-1"
-SOURCE = "https://data.texas.gov/resource/8kc5-95uk.json"
+VERSION = "sso-2"
+DATASET_ID = "8kc5-95uk"
+SOURCE = f"https://data.texas.gov/resource/{DATASET_ID}.json"
 DATASET = "Texas Commission on Environmental Quality - Sanitary Sewer Overflows (SSO)"
 OUT = os.path.join(ROOT, "data", "water", "sso.json")
 RAW = os.path.join(ROOT, "data", "water", "raw", "sso")
+ROWS = os.path.join(RAW, "rows.json")
 PAGE = 20000
+# What is asked of a row, and nothing else is: the name of an entity and the free-text "source" field never leave the
+# portal (the module docstring).
+FIELDS = ("incident_number", "county", "cause", "amount", "amount_unit", "start_date", "regulated_entity_number")
 
 # The only unit that is a volume this store will add up. Everything else is kept
 # as the source wrote it and counted apart — see the module docstring.
@@ -104,26 +134,31 @@ CLASS_MEANING = {
 
 
 def fetch(download: bool = True) -> list[dict]:
-    """Every row, paged. Pages are cached so a re-run parses without refetching."""
-    os.makedirs(RAW, exist_ok=True)
-    rows, offset = [], 0
+    """Every row's read fields. A download asks the portal afresh, page by page in the portal's own row order, holds
+    the rows read to the portal's count before and after, and only then keeps them in place of the last download's.
+    With no download the rows kept last time are read, and none where nothing is kept."""
+    if not download:
+        if not os.path.exists(ROWS):
+            return []
+        with open(ROWS, encoding="utf-8") as fh:
+            return json.load(fh)
+    before = netrule.portal_count(soda, DATASET_ID, {})
+    rows: list[dict] = []
     while True:
-        path = os.path.join(RAW, f"page_{offset}.json")
-        if not os.path.exists(path):
-            if not download:
-                break
-            url = f"{SOURCE}?$limit={PAGE}&$offset={offset}&$order=incident_number"
-            with urllib.request.urlopen(url, timeout=180) as fh:
-                body = fh.read()
-            with open(path + ".part", "wb") as fh:
-                fh.write(body)
-            os.replace(path + ".part", path)
-        with open(path, encoding="utf-8") as fh:
-            page = json.load(fh)
+        page = soda(DATASET_ID, {"$select": ",".join(FIELDS), "$order": ":id", "$limit": PAGE,
+                                 "$offset": len(rows)})
         rows.extend(page)
         if len(page) < PAGE:
             break
-        offset += PAGE
+    after = netrule.portal_count(soda, DATASET_ID, {})
+    if before != after:
+        raise RuntimeError(f"{DATASET_ID}: the portal counted {before:,} rows before the read and {after:,} after it: "
+                           "the dataset changed while it was read; nothing is written")
+    netrule.counted(len(rows), after, DATASET_ID)
+    os.makedirs(RAW, exist_ok=True)
+    with open(ROWS + ".part", "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, separators=(",", ":"))
+    os.replace(ROWS + ".part", ROWS)
     return rows
 
 
@@ -138,8 +173,34 @@ def _amount(row: dict) -> tuple[float | None, str | None]:
     return val, unit
 
 
+def reports(rows: list[dict]) -> tuple[list[dict], int, int]:
+    """(the rows as reports, the rows left out as repeats, the incident numbers on reports that differ). Rows that share
+    an incident number and agree in every field read are one report, kept once. Rows that share a number and differ
+    are kept apart. A row with no incident number is kept as it is."""
+    kept: list[dict] = []
+    seen: set[tuple] = set()
+    count: dict[str, int] = {}
+    repeats = 0
+    for r in rows:
+        num = (r.get("incident_number") or "").strip()
+        if num:
+            val, unit = _amount(r)
+            key = (num, " ".join((r.get("county") or "").split()).lower(), (r.get("cause") or "").strip().upper(), val,
+                   unit, (r.get("start_date") or "")[:10], (r.get("regulated_entity_number") or "").strip())
+            if key in seen:
+                repeats += 1
+                continue
+            seen.add(key)
+            count[num] = count.get(num, 0) + 1
+        kept.append(r)
+    return kept, repeats, sum(1 for n in count.values() if n > 1)
+
+
 def build(download: bool = True, out_path: str = OUT) -> dict:
-    rows = fetch(download)
+    at_source = fetch(download)
+    if not at_source:
+        raise RuntimeError("no rows to build from: nothing was downloaded and nothing is kept; nothing is written")
+    rows, repeats, differing = reports(at_source)
     canon = canonical_counties()
     spelling = {"resolved_by_case": 0, "exact": 0, "unmatched": {}}
     counties: dict[str, dict] = {}
@@ -178,15 +239,14 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
         gallons = val if (unit == SUMMABLE_UNIT and val is not None) else None
         start = (r.get("start_date") or "")[:10] or None
 
-        for bucket, bkey, bname in ((counties, name, name),
-                                    (entities, r.get("regulated_entity_number"), r.get("regulated_entity_name"))):
+        for bucket, bkey in ((counties, name), (entities, r.get("regulated_entity_number"))):
             if not bkey:
                 continue
             rec = bucket.get(bkey)
             if rec is None:
-                rec = blank(bname)
+                rec = blank(bkey)
                 if bucket is entities:
-                    rec = {"rn": bkey, "name": bname, "counties": set(), "incidents": 0,
+                    rec = {"rn": bkey, "counties": set(), "incidents": 0,
                            "gallons_reported": 0.0, "incidents_reported_in_gallons": 0,
                            "incidents_without_a_gallons_amount": 0, "by_cause_class": {},
                            "first_incident": None, "last_incident": None}
@@ -221,6 +281,10 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
     meta = {
         "version": VERSION, "retrieved": _dt.date.today().isoformat(),
         "source": SOURCE, "dataset": DATASET,
+        "fields_read": list(FIELDS),
+        "rows_at_the_source": len(at_source),
+        "rows_repeating_a_report": repeats,
+        "incident_numbers_on_reports_that_differ": differing,
         "incidents": len(rows),
         "counties_with_a_reported_overflow": len(counties),
         "counties_in_texas": len(canon),
@@ -252,8 +316,12 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
             "THERE ARE NO COORDINATES. Every record is attached to a county and to the reporting entity's TCEQ RN "
             "number and to nothing finer. This is county and operator context and must not become a statement "
             "about any particular tract.",
-            "'NO WATER BODY PROVIDED' appears where the reporter named none. It records a blank field, not a "
-            "finding that no water body was affected.",
+            "A ROW IS NOT ALWAYS AN INCIDENT. The portal repeats some incidents on two rows. Rows that share an "
+            "incident number and agree in every field read here are one report and are counted once "
+            f"({repeats} rows were left out as repeats). Rows that share a number and differ are counted apart "
+            f"({differing} incident numbers), since nothing in the feed says which of the two stands.",
+            "NO ENTITY IS NAMED. An entity is its TCEQ RN number: its name is not read from the portal, and neither "
+            "is the feed's free-text source field, which holds street addresses.",
         ],
     }
     os.makedirs(os.path.dirname(out_path), exist_ok=True)

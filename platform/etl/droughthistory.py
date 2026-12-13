@@ -3,8 +3,8 @@ drought, read at render time from data/water/drought_history.json.
 
 The drought line says whether the county is dry THIS WEEK. That is the wrong
 time-scale for someone deciding whether to hold a tract for twenty years. This
-says how often it is dry here and how bad it gets — 1,394 weekly maps per
-county, 2000 to now.
+says how often it is dry here and how bad it gets — a weekly map per county
+from 2000 to the store's build (1,406 of them on 2026-12-12).
 
 THREE THINGS THIS CLAUSE HAS TO KEEP SAYING, because each is a way a reader
 would otherwise take more from it than it holds.

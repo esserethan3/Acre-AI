@@ -5285,6 +5285,17 @@ record cites by hash is on `main`.
   presentation suite 44 seconds against 49, the portal suite 100 against 117, the tenancy suite 35 against 39 and the
   type check 75 against 92. Of those six steps, only the checkout took longer than in run 3584. The job ended 11.2
   minutes inside its 30-minute limit.
+- *2026-12-12, #228:* the weekly merge's tools in the repository, with two new readers and the records above:
+  `08c074d2`, then `4922c31a`. `checks.sh` stopped on `08c074d2` in the ETL suite (22:43 to 22:55 UTC): the new test
+  block used two modules it had not imported, and nothing was pushed. It passed in full on `4922c31a`, 19 minutes
+  (22:56 to 23:15 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3587 (id 49039067595), passed every step from 23:15 to 23:20 UTC.
+  #228 merged with a merge commit, `791bd24f`, at 23:23 UTC. The push that merged it ran the full job, run 3588 (id
+  49039824525), from 23:23 to 23:52 UTC: every suite and the type check passed, in 29.6 minutes, against run 3586's
+  18.8. The checkout took 11.7 minutes against 86 seconds, the ETL suite 10.5 minutes against 9.8, the presentation
+  suite 47 seconds against 44, the portal suite 113 against 100, the tenancy suite 37 against 35 and the type check
+  77 against 75. All six steps took longer than in run 3586, the checkout by ten minutes. The job ended 23 seconds
+  inside its 30-minute limit (Still to do, "the 30-minute limit again").
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7510,6 +7521,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   service reset this session's connections on 12-12, so the demand rows' count of rig and fracking supply reports
   was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on 11-18, was read
   the same day: the rules as amended 10-27 sit under a new name (its section at the end of this file).
+- **For Ethan, 2026-12-12: the 30-minute limit again.** The full job on #228's merge (run 3588) took 11.7 minutes to
+  check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the type
+  check passed. Half a minute more and its last step, the type check, would have been cancelled, as on 2026-11-12.
+  The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is still his to
+  make.
+- **One hand-run builder still outside the network rule (2026-12-13):** `build_entity_pumpage.py`. It tries a
+  refusal again, with a new session each time, and goes on to the next county after a failure. Its store names the
+  entities of TWDB's water use survey, and whether it should is a change of its own, to be made with the rule. The
+  store falls due on 2026-12-15 ("Four hand-run builders under the network rule", at the end of this file).
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13024,3 +13044,88 @@ November 19, 2025 that the entry was read from. The site's robots.txt disallows 
 - *Not changed here:* the rules crawler's stores still hold the 2025 document, and move with the crawler's next run.
   No golden parcel lies in the District. The rows that trace the rules file were stale by its hash alone and are
   written again, their words unchanged.
+
+## Four hand-run builders under the network rule, and their stores read again (2026-12-12)
+
+Five water stores a person rebuilds fall due in the week of 2026-12-15, on 90-day rechecks: the sewer overflows, the
+Drought Monitor's history, the discharge flows, the evaporation quadrangles and the pumpage by entity. Their builders
+predate the network rule (round 6). Four are brought under it here, and their stores read again: three late on
+2026-12-12, the evaporation quadrangles minutes into 12-13. The fifth waits (Still to do). The flash flood grid's
+builder already keeps the rule, through `arcgis_pull.query`.
+
+Each of the four had the same two faults beside the rule. It held what it read to nothing: not to a count where its
+source states no length, and not to the length where it states one. And it read any file found under its raw folder
+in place of a download, however old, so a second build on the same machine would have dated the first build's data
+as its own.
+
+- **The Drought Monitor's history** (`build_drought_history.py`).
+  - *Before:* every failure was tried four times, a 403 among them.
+  - *Now:* each year is one request under `netrule.get`: a reset, a timeout, a rate limit or a server error is tried
+    again three times at most, a 403 or 407 never.
+  - *A year is held to its shape* (`held()`). The service sends a county at a time, newest map first, with no length,
+    so an answer cut short loses counties from some maps or from all. Every weekly map must name 254 counties, the
+    maps must be a week apart, the oldest must be the one in force on January 1, and the newest must fall in the
+    year's last week, or within two weeks of the build in a year still running. An answer that fails stops the build
+    with nothing written.
+  - *A year in progress is asked for again.* A year's file is read in place of a request only once its newest map
+    falls in the year's last week.
+  - *The store:* 254 counties and 1,406 weekly maps, of 2000-01-04 to 2026-12-08, where the build of 09-18 held
+    1,394. 97 counties have spent a quarter of those weeks or more at severe drought or worse, where 95 had.
+- **The sewer overflows** (`build_sso.py`, store version `sso-2`).
+  - *Before:* each page was opened once, with no second try, and every field of every row was downloaded. The store
+    kept each entity's name.
+  - *Seven fields are asked for:* the incident's number, county, cause, amount, unit and start date, and the entity's
+    RN number. An entity's name is not, and no entity is named in the store: an entity is its RN number. The feed's
+    free-text "source" field, which holds street addresses, is not asked for either.
+  - *The pages come in the portal's own row order,* under the portal client the permit builders use. The incident
+    number the builder ordered by is not unique, so a row could fall on either side of a page boundary.
+  - *The rows are held to the portal's count,* taken before the first page and after the last: a count that moved, or
+    rows short of it, stops the build and leaves the last download's rows as they were.
+  - *An incident is counted once.* The portal repeats 89 incident numbers on two rows each, 74 of them incidents of
+    2025. In 82 the two rows agree in every field read: they are one report, kept once. In 7 they differ in amount,
+    unit or cause, and are kept apart, since nothing in the feed says which stands. The first build counted every
+    repeat as a second incident and added its gallons twice.
+  - *The store:* 56,463 incidents from 56,545 rows, where the build of 09-17 held 55,164. 2,117 entities reported
+    them, in 216 counties: Mills County is new. 102 counties have an overflow from infiltration and inflow, where 99
+    had. Five counties hold fewer incidents than on 09-17, each by the number of its repeated rows: Kerr by three, and
+    Midland, Frio, Matagorda and Dallam by one.
+  - *Reconciled* with the portal's own counts for Harris County: 17,662 rows, 1,359 from infiltration and inflow and
+    113,142,449.24 gallons there. Less the county's 23 repeated rows and their 96,004 gallons, those are the store's
+    17,639, 1,359 and 113,046,445.2.
+- **The discharge flows** (`build_dmr_flows.py`).
+  - *Before:* the year's file was opened once, with no second try.
+  - *Now:* it is streamed under `netrule.download`, which keeps a file only when it is whole by the length the server
+    states.
+  - *A build reads the file as it is now.* ECHO refreshes every state-year file weekly. Each build downloads each
+    year again and writes its rows from that download; `--no-download` reads what is kept. The store records each
+    file as ECHO dated it (`source_files`): all three on 2026-12-06.
+  - *The store:* federal fiscal year 2026 closed on 2026-09-30 and is the headline year now, with 3,616 outfalls of
+    2,819 permits (FY2025, the headline before, had 3,641 of 2,810). 4,016 outfalls appear across the three years,
+    where 3,998 did. FY2027's file is not published yet: its address answers 404.
+- **The evaporation quadrangles** (`build_evaporation.py`), under both rules, since it reads a website's own routes.
+  - *Before:* it asked no robots.txt, tried every failure four times, a 403 among them, and after a failure went on
+    to the next quadrangle. A store could be written with quadrangles missing, and a server that refused would
+    have been asked again at every quadrangle after.
+  - *Now:* the site's robots.txt is asked first, once a run, and an address it does not allow is not requested. The
+    fetch is `netrule.get`. Any failure, or an answer that is not whole JSON, stops the build with nothing written.
+  - *What the site's rule says* (waterdatafortexas.org, read 2026-12-13): it disallows `*.csv`, any address with
+    `?output_format=`, and the routes under `/coastal/api/` and `/reservoirs/api/`, to every crawler, and states no
+    Crawl-delay. The four routes this builder reads, under `/lake-evaporation-rainfall/api/`, are none of those.
+    The site's CSV routes, which the scheduled reservoir history builder reads, are among those it disallows: that
+    is part of the question put to Ethan about the agencies' data hosts (2026-11-12), and nothing changes for them
+    here.
+  - *The store:* 91 quadrangles, every one as it was. TWDB's update of 2026-04-23, with data through December
+    2025, is still its latest. Only the date it was read moved.
+- **The derived files** follow the four stores: the county coverage, the gap inventory and the freshness report,
+  built twice, the second pass changing nothing. The gap inventory's note on the overflows says 38 counties reported
+  none, where it said 39. The hand-kept rows of `water-coverage.md` and the command notes of `RUN.md` give the new
+  figures and say what changed.
+- **Tests.** Eleven checks in a new block of the ETL suite, on made-up answers:
+  - a year of maps held to its shape, a year in progress, and which files are read in place of a request;
+  - a repeated incident kept once, the seven fields and the row order, a count that moved, and a store that names no
+    entity;
+  - a year's file downloaded again in place of rows kept;
+  - the evaporation builder's robots.txt asked once and first, the addresses it bars, a 403 asked once, an answer
+    that is not whole JSON, and a build that reads afresh;
+  - none of the four opens a URL outside the network rule.
+- **No golden row** traces any of the four stores: the golden check reads 272 rows as checked by hand, none stale.

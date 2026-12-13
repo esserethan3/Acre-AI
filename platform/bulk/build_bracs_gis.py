@@ -63,9 +63,13 @@ well file. The first is kept, the rest counted, and the count published.
 WHAT IS NOT EXTRACTED. OWNER, REMARKS, INITIALS and COMMENTS are dropped — the
 same rule the Access builder follows. Coordinates keep the decimals TWDB's files
 give, up to eight (round 9, step 80; five, from round 7's step 62, until then).
+A log's address is kept only where its file's name is numbers and codes for the
+kind of log; one filed under other words, a lease's name among them, is counted
+on the well and not kept (log_named, 2026-12-13).
 """
 from __future__ import annotations
-import argparse, json, os, sys, time, zipfile
+import argparse, json, os, re, sys, time, zipfile
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netrule  # noqa: E402
@@ -97,6 +101,24 @@ TEXAS = ("TX", "TEXAS")
 
 # The file TWDB links where a well has no log to show.
 NO_LOG_NOTICE = "TWDB_NoLogMessage.pdf"
+
+# A LOG'S ADDRESS, AND THE NAMES SOME CARRY (2026-12-13). TWDB files most logs under the well's API number or its own
+# Q number, with a code for the kind of log. About one in fifteen is filed under other words instead, a lease's name
+# among them, and a lease is often named for a person. OWNER is not extracted, and a file's name that says the same
+# is not kept either: an address is kept only where every run of letters in its path below the folder of logs is a
+# single letter or one of the codes here, each seen two hundred times or more in the release of 2026-10-28. Any
+# other address is counted on its well (logs_not_listed). The store had kept every address until this day.
+LOG_FOLDER = "/GeophysicalWellLogs/"
+LOG_CODES = frozenset(("log", "res", "spr", "dil", "gam", "in", "gr", "ind", "inddn", "son", "nd", "part"))
+LOG_EXT = re.compile(r"\.(?:tiff?|pdf|las|jpe?g|png|pds|wcl|pbmgz)$", re.I)
+
+
+def log_named(link: str) -> bool:
+    """True where a log's address carries a word that is no code for a kind of log: it is counted, not kept. A file
+    type outside the known ones is read as a word, so an address ending in one is counted too."""
+    path = urllib.parse.unquote(urllib.parse.urlparse(link or "").path)
+    tail = LOG_EXT.sub("", path.split(LOG_FOLDER, 1)[-1])
+    return any(len(run) > 1 and run.lower() not in LOG_CODES for run in re.findall(r"[A-Za-z]+", tail))
 
 # The order the columnar `wells` rows are written in, and the contract the
 # render-time reader rebuilds them with.
@@ -453,6 +475,7 @@ def build() -> dict:
     # them as wells with a log; the October release drops all but one.
     g = _read("BRACS_geophysical_logs", ["WELL_ID", "WEBLINK", "COUNTY", "DEPTHTOTAL"])
     logs, log_orphans, no_log_notices = {}, 0, 0
+    logs_named: dict = {}                       # well → addresses counted and not kept (log_named)
     for i in range(len(g["WELL_ID"])):
         if g["WELL_ID"][i] is None:
             log_orphans += 1
@@ -464,6 +487,8 @@ def build() -> dict:
         link = _txt(g["WEBLINK"][i])
         if link and NO_LOG_NOTICE in link:
             no_log_notices += 1
+        elif link and log_named(link):
+            logs_named[bid] = logs_named.get(bid, 0) + 1
         elif link:
             logs.setdefault(bid, []).append(link)
     ref.n["log_orphans"] = log_orphans
@@ -494,7 +519,11 @@ def build() -> dict:
             "litho_picks": len(litho), "wells_with_litho": with_litho,
             "calc_tds": len(calc), "wells_with_calc_tds": with_calc,
             "measured": len(measured), "wells_with_measured": with_meas,
-            "wells_with_logs": len(logs),
+            "wells_with_logs": len(set(logs) | set(logs_named)),
+            "log_addresses": {"kept": sum(len(v) for v in logs.values()),
+                              "counted_and_not_kept": sum(logs_named.values()),
+                              "wells_with_one_not_kept": len(logs_named),
+                              "wells_with_none_kept": len(set(logs_named) - set(logs))},
             "refused_sentinels": dict(sorted(ref.n.items())),
             "high_byte_values": dict(HIGH_BYTES),
             "sentinel_rule": f"any numeric at or below {SENTINEL:,.0f} is TWDB's no-value marker and is read as None",
@@ -504,7 +533,10 @@ def build() -> dict:
             "evidence_note": ("measured = a laboratory analysis of a water sample; calc_tds = a TDS "
                               "interpreted from a geophysical log by the stated method; neither is a "
                               "modelled surface and no modelled value is in this store"),
-            "withheld": "OWNER, REMARKS, INITIALS and COMMENTS are not extracted",
+            "withheld": ("OWNER, REMARKS, INITIALS and COMMENTS are not extracted. A log's address is kept only "
+                         "where its file's name is numbers and codes for the kind of log; an address filed under "
+                         "other words, a lease's name among them, is counted on the well under logs_not_listed and "
+                         "not kept (from 2026-12-13; the store kept every address before)"),
             "encoding_note": ("every .cpg in this release declares UTF-8 and every .dbf holds Latin-1; "
                               "read at the declared encoding the files raise UnicodeDecodeError, and read "
                               "with replacement they corrupt accented formation names such as "
@@ -524,6 +556,7 @@ def build() -> dict:
         "calc_tds": calc,
         "measured": measured,
         "logs": {str(k): v for k, v in logs.items()},
+        "logs_not_listed": {str(k): v for k, v in sorted(logs_named.items())},
     }
 
 

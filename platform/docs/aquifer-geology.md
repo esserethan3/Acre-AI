@@ -25,6 +25,12 @@ Both stores are kept. 6,767 of the 8,269 Access wells appear in the GIS
 release; **1,502 do not**, so discarding the older store would lose them. They
 are different exports of one database and neither is a superset.
 
+From 2026-12-13 a log's address is kept only where its file's name is numbers
+and codes for the kind of log: 61,932 of the 66,473 in the release of
+2026-10-28. One filed under other words, a lease's name among them, is counted
+on its well and not kept (`platform/docs/oilfield-water.md`, "A well log's
+address is kept only where its file's name names no one").
+
 Source: <https://www.twdb.texas.gov/groundwater/bracs/GISdata.asp>
 
 ## Three kinds of evidence, never mixed

@@ -5483,6 +5483,17 @@ record cites by hash is on `main`.
   34 and the type check 93 against 82; the checkout took 59 seconds against 49. The job ended 13.5 minutes inside
   its 30-minute limit. The merge commit was then pushed to the working branch, after `checks.sh` passed in full on
   it (17:42 to 17:57 UTC), so that the branch is main's.
+- *2026-12-13, #250:* the crawler stores keeping no link filed under a commenter's or a permit holder's name:
+  `099ab6b2`. `checks.sh` passed in full on it in 14.5 minutes (18:47 to 19:01 UTC), its ETL suite at 9,220 checks.
+  Its runner-parity stage found no builder of a refreshed source, builder module, refresh driver or requirements
+  change, and ran nothing: the four tools changed are run by hand. Its smoke job, tests run 3628 (id 49150599110),
+  passed every step from 19:02 to 19:07 UTC. #250 merged with a merge commit, `7f194379`, at 19:08 UTC. The push
+  that merged it ran the full job, run 3629 (id 49151243788), from 19:08 to 19:22 UTC: every suite and the type
+  check passed, in 14.0 minutes, against run 3627's 16.5, on a faster runner. The ETL suite, one block larger, took
+  5.9 minutes against 7.1, the presentation suite 44 seconds against 50, the portal suite 98 against 126, the
+  tenancy suite 33 against 39 and the type check 72 against 93; the checkout took 51 seconds against 59. The job
+  ended 16.0 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
+  `checks.sh` passed in full on it (19:08 to 19:23 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7747,11 +7758,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
   link, but every commit between those days still holds the earlier files. Taking them out means rewriting the
   repository's history, which is his to decide ("A commenter's name in the rules stores since September", below).
-- **Well-log file names in TWDB's BRACS store (from 2026-12-13):** `bracs_geology.json` keeps 66,473 addresses of
-  geophysical well-log files for 51,141 wells. 17,242 of the file names carry a word of three letters or more, and
-  one was seen to carry a lease's name. A lease is often named for a person, and the store's own meta says owner,
-  remarks, initials and comments are not extracted. Still to do: count the names that carry words, masked, see
-  what reads the addresses, and keep a form of each that names no one.
+- **Well-log addresses in TWDB's BRACS store (from 2026-12-13):** an address is kept only where its file's name is
+  numbers and codes for the kind of log, and is counted on its well otherwise: 4,541 of the October release's
+  66,473. The codes are that release's. A quarterly refresh that counts many more means TWDB files logs under a
+  new code: look at the runs of letters by how often each is seen, masked, and add the code ("A well log's address
+  is kept only where its file's name names no one", below).
 - **What the name test cannot see (from 2026-12-13):** a person's name written as two capitalised words with no
   initial and no title, in a link that is not a comment on a proposal, and a title outside its short list. A new
   crawl's link texts are read masked before its store lands, as the fee reader's passages are.
@@ -14718,3 +14729,64 @@ Calhoun County GCD's line was printed and searched: neither the address nor the 
 - no fee classification names a document that is not the rules where the rules are held, and the five are named.
 
 The suite then passed in full: 9,220 checks.
+
+## A well log's address is kept only where its file's name names no one (2026-12-13)
+
+The search for the commenter's surname in every tracked file found the same word in `bracs_geology.json`: a well
+log's file name, a lease's and not the commenter's. TWDB's table of geophysical logs gives each log's address, and
+the builder (`build_bracs_gis.py`) kept every one: 66,473 addresses for 51,141 wells. Its own header says OWNER,
+REMARKS, INITIALS and COMMENTS are not extracted. A lease is often named for its owner, and the stores read from
+RRC keep no lease's name.
+
+**What the addresses are.** They were read by shape and by count, no name printed.
+
+| File names | Addresses |
+|---|---:|
+| numbers alone, with at most one leading letter: an API number, or TWDB's own Q number | 43,711 |
+| those and a code for the kind of log | 18,221 |
+| other words | 4,541 |
+
+The codes are twelve runs of letters, each seen 200 times or more in the release of 2026-10-28: `log`, `res`,
+`spr`, `dil`, `gam`, `in`, `gr`, `ind`, `inddn`, `son`, `nd` and `part`. The other words are 1,400 or so distinct
+runs, most seen once or twice. What they are was not read: a lease's name is among them, and that is enough.
+
+**The rule** (`log_named`). An address is kept only where every run of letters in its path below TWDB's folder of
+logs is a single letter or one of the twelve codes, its file type taken off where it is a known one. Any other is
+counted on its well under `logs_not_listed` and not kept: a word in the file's name, in a folder below the logs',
+or in place of a file type. The store's meta says so under `withheld`, with the counts under `log_addresses`.
+
+**The store.** It was rebuilt from the six zips downloaded on 2026-12-13 for the count of the brackish rows, which
+are the release the store already named, stamped 2026-10-28. Every table of it is the committed store's, value for
+value: the wells, the stratigraphic and lithologic picks, the interpreted and the measured salinities and the five
+lookup tables.
+- *Logs:* 61,932 addresses kept on 49,028 wells, each a subsequence of what the well held. 4,541 are counted on
+  3,138 wells, 2,113 of which keep none. A well with a log is still one of 51,141.
+- *The day read:* 2026-12-13, where it said 2026-11-02.
+- *Nothing printed changes but that day.* No line reads the addresses, as the record of October's release says.
+
+`bracs.json`, from TWDB's Access database, holds three addresses of well reports, each under a number.
+
+**Golden rows**, by the steps for a store rebuilt by hand. `golden_now.py`: eight brackish rows stale, the words
+of five moved, checked facts moved 0. The words are the day alone: "BRACS GIS release read 2026-11-02" is "read
+2026-12-13". Both readers then read all eight rows at source on the copy:
+- `brackish_check.py`, against the zips: "the release held is stamped 2026-10-28, the release the store names", and
+  8 of 8 rows agree;
+- `brackish_zones_check.py`, against the Access database: 8 of 8 rows agree;
+- `golden_coverage.py`: 13 of 13 checked facts read again, in five rows.
+
+`goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**What is not done.** The store's earlier versions, with every address, are in the repository's history, as the
+crawler stores' are: the same question for Ethan. The addresses are TWDB's own public file names.
+
+**What moved.** `bracs_geology.json`, the builder, the golden file (five rows' day, eight rows' hash of the
+store), and the freshness page by the store's day. The other derived files did not change, and a second pass
+changed nothing.
+
+**Tests.** A new block of three checks:
+- what the rule keeps and counts, on made-up names: a number, a Q number, a code, a word in the file's name, in a
+  folder and in place of a file type;
+- every address the store keeps is in TWDB's folder of logs and carries no run of letters but a code;
+- the counts add up, a well with a log is still counted, and the store says what it withholds.
+
+The suite then passed in full: 9,223 checks.

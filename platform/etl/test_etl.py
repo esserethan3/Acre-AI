@@ -49375,6 +49375,42 @@ del _rpnk13, _HPnk13, _rcnk13, _rxnk13, _rtnk13, _dcnk13, _dpnk13, _fpnk13, _TXn
 del _fank13, _fmnk13, _odnk13, _sdnk13, _spnk13, _sgnk13, _sfnk13, _lknk13, _rgnk13, _cnnk13, _cfnk13, _hpnk, _twnk13
 del _ixnk13, _prnk, _FVnk13, _ragnk13, _tdnk13, _dsnk13, _psnk13, _gsnk13, _fsnk13, _NRnk13
 
+# ------------------------ a well log's address is kept only where its file's name names no one (2026-12-13)
+print("\nBRACS geology: a log's address filed under words is counted on its well and not kept")
+import re as _reln13                                                           # noqa: E402
+import urllib.parse as _upln13                                                 # noqa: E402
+import build_bracs_gis as _bgln13                                              # noqa: E402
+_LGln13 = "http://s3.amazonaws.com/bracs/GeophysicalWellLogs/42_505/"
+check(not any(_bgln13.log_named(_LGln13 + _f) for _f in (
+          "4250501908.tif", "Q123_456.tif", "Q123a_456_log1b.tif", "4250501908_res.pdf", "42505019080000.las",
+          "4250501908_inddn2.TIF", "12-345-67__8.tif", "4250501908_part2.jpg"))
+      and all(_bgln13.log_named(_LGln13 + _f) for _f in (
+          "4250501908_Example Ranch 256.tif", "4250501908_EXAMPLE%20256.tif", "Example_1.pdf", "4250501908_ab.tif",
+          "4250501908.Example", "4250501908_log.exmpl"))
+      and _bgln13.log_named(_LGln13 + "Example lease/4250501908.tif"),
+      "an address under the well's number, a Q number and a code for the kind of log is kept; one under other words, "
+      "in the file's name, its folder or an unknown file type, is counted")
+with open(os.path.join(_REPO, "data", "water", "bracs_geology.json"), encoding="utf-8") as _fh:
+    _bsln13 = json.load(_fh)
+_klln13 = [_u for _v in _bsln13["logs"].values() for _u in _v]
+_nlln13, _laln13 = _bsln13["logs_not_listed"], _bsln13["meta"]["log_addresses"]
+_tlln13 = [_bgln13.LOG_EXT.sub("", _upln13.unquote(_u).split(_bgln13.LOG_FOLDER, 1)[-1]) for _u in _klln13]
+_rnln13 = {_r.lower() for _t in _tlln13 for _r in _reln13.findall(r"[A-Za-z]+", _t) if len(_r) > 1}
+check(len(_klln13) == _laln13["kept"] > 50_000 and not [1 for _u in _klln13 if _bgln13.log_named(_u)]
+      and _rnln13 <= _bgln13.LOG_CODES and all(_bgln13.LOG_FOLDER in _u for _u in _klln13),
+      f"the store keeps {len(_klln13):,} log addresses, each in TWDB's folder of logs and none under a word that is no "
+      f"code for a kind of log (the runs of letters they carry: {sorted(_rnln13)})")
+check(sum(_nlln13.values()) == _laln13["counted_and_not_kept"] > 0
+      and len(_nlln13) == _laln13["wells_with_one_not_kept"]
+      and _laln13["wells_with_none_kept"] == len(set(_nlln13) - set(_bsln13["logs"]))
+      and _bsln13["meta"]["wells_with_logs"] == len(set(_bsln13["logs"]) | set(_nlln13))
+      and all(isinstance(_n, int) and _n > 0 for _n in _nlln13.values())
+      and "counted on the well" in _bsln13["meta"]["withheld"] and "OWNER" in _bsln13["meta"]["withheld"],
+      f"  and counts {_laln13['counted_and_not_kept']:,} on {len(_nlln13):,} wells, "
+      f"{_laln13['wells_with_none_kept']:,} of them with no address kept: a well with a log is still one of "
+      f"{_bsln13['meta']['wells_with_logs']:,}, and the store says what it withholds")
+del _reln13, _upln13, _bgln13, _LGln13, _bsln13, _klln13, _nlln13, _laln13, _rnln13, _tlln13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

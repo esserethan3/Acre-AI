@@ -5350,6 +5350,15 @@ record cites by hash is on `main`.
   seconds as before, the portal suite 123 against 125, the tenancy suite 41 as before and the type check 98 against
   86. Of those six steps, the checkout and the type check took longer than in run 3596. The job ended 9.0 minutes
   inside its 30-minute limit.
+- *2026-12-13, #234:* the count of checked facts read again, and eight readers given the rows' words: `a563df50`.
+  `checks.sh` passed in full on it, 20 minutes (05:03 to 05:23 UTC); its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3599 (id 49071370618),
+  passed every step from 05:23 to 05:28 UTC. #234 merged with a merge commit, `b9335614`, at 05:29 UTC. The push that
+  merged it ran the full job, run 3600 (id 49071837644), from 05:29 to 05:47 UTC: every suite and the type check
+  passed, in 17.9 minutes, against run 3598's 21.0. The checkout took 52 seconds against 79, the ETL suite, one block
+  larger, 9.7 minutes against 11.3, the presentation suite 45 seconds against 54, the portal suite 100 against 123,
+  the tenancy suite 34 against 41 and the type check 74 against 98. All six steps took less time than in run 3598.
+  The job ended 12.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7638,12 +7647,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   drilling permits, the well tests and the production index read that file too and fall due on their 40-day
   rechecks from 2026-12-19. The protection depths are due on their 35-day recheck from 2026-12-14 and stale from
   2027-01-18.
-- **Count the other twenty kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
-  readers read again in fourteen kinds of row ("What the readers read again", at the end of this file). The other
-  twenty, 608 facts, wait for a download this machine no longer holds or a host that is down, held or out of reach.
-  Each is counted when its source is next read, and a fact its reader does not write is given to the reader then.
-  Four readers still print what they measure for a person to compare: `fracfocus_check.py`, `rrc_loc_check.py`,
-  `sdr_check.py` and `orphan_golden_check.py`.
+- **Count the other nineteen kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
+  readers read again in fifteen kinds of row ("What the readers read again" and the section after it, at the end of
+  this file). The other nineteen, 600 facts, wait for a download this machine no longer holds or a host that is down,
+  held or out of reach. Each is counted when its source is next read, and a fact its reader does not write is given
+  to the reader then. Three readers still print what they measure for a person to compare: `fracfocus_check.py`,
+  `rrc_loc_check.py` and `sdr_check.py`.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13552,3 +13561,22 @@ or out of reach (TCEQ, TWDB's services). Still to do has them.
 whole inside its own row; and each changed reader's words against the line's, on made-up stores for the casing
 clause, the earthquake sentence and the map clause, on the committed rings for the response areas, and against the
 line's own functions for the pressure tests and the capped days. No store and no golden row changed.
+
+## The orphan-wells reader in the row's words (2026-12-13)
+
+One more reader printed what it measured for a person to compare, and its list was held: `orphan_golden_check.py`,
+on RRC's orphan list of 2026-11-18 (`orphanwells-11-26.zip`, the store's own download, sha256 `288e8c4d…`).
+
+- *It now writes the row's statement and holds it to the row:* the nearest listed well with its API number, the
+  county the list names where that is not the parcel's, its months inactive and whether it sits at RRC's map
+  position for its API number; a W-3 on file for it, by year; the counts within 1, 2 and 5 mi and those of the 5-mi
+  wells with a W-3; and what the list places in the parcel's county, how many of them by API number and how many
+  with no position. Where no listed well lies within 5 mi it says so, as the row does.
+- *Run live:* 8 of 8 rows agree, and the rows' 8 checked facts lie inside what it wrote. That makes fifteen kinds of
+  row counted: 272 of 272 checked facts in fourteen of them, and 116 of 124 in the usable-water rows (the section
+  before this one).
+- *It runs only when it is the program run.* Like `viewer_check.py` before that day, it ran its whole read when
+  another module imported it.
+- **Tests.** A new block of the ETL suite, two checks: the reader's statement against the line's on a made-up list,
+  for a well placed by its API number, one with no position, one listed in another county and a parcel with none
+  within 5 mi; and the wording of a W-3 on file. No store and no golden row changed.

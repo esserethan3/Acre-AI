@@ -47965,6 +47965,77 @@ del _stcv13, _saidcv13, _phcv13, _icv13, _lacv13, _locv13, _nearcv13, _srccv13, 
 del _cntycv13, _rngcv13, _prcv13, _gmcv13, _pgcv13, _Trcv13, _bkcv13, _sptcv13, _srscv13, _dwcv13, _bhcv13, _wbfcv13
 del _wbpcv13, _cpcv13
 
+# ------------------------------------------------------------ the orphan-wells reader in the row's words (2026-12-13)
+print("\nthe orphan-wells reader writes the row's statement, held to the line's on a made-up list")
+import gzip as _gzow13                                                       # noqa: E402
+import tempfile as _tfow13                                                   # noqa: E402
+import orphanwells as _owl13                                                 # noqa: E402
+_qaow13 = os.path.join(_REPO, "platform", "qa")
+_spow13 = list(sys.path)
+sys.path.insert(0, _qaow13)
+import orphan_golden_check as _ogc13                                         # noqa: E402
+import qa_common as _qcow13                                                  # noqa: E402
+sys.path[:] = _spow13
+_ptsow13 = ((31.80, -103.90, "Reeves"), (30.0, -95.0, "Harris"), (28.0, -98.0, "McMullen"))
+# (point, API number, degrees north of it or None for no position, months, the county the list names, placed by)
+_wow13 = [(0, "99900001", 0.012, 26, "REEVES", "rrc_api"), (0, "99900002", 0.02, 40, "REEVES", None),
+          (0, "99900003", 0.06, 12, "REEVES", None), (0, "99900004", None, 15, "REEVES", None),
+          (1, "99900005", 0.04, 0, "MONTGOMERY", None), (2, "99900006", 1.0, 30, "MCMULLEN", None)]
+with _tfow13.TemporaryDirectory() as _dow13:
+    _stow13 = os.path.join(_dow13, "orphan_wells.json.gz")
+    with _gzow13.open(_stow13, "wt", encoding="utf-8") as _fhow13:
+        json.dump({"meta": {"position_scale": 10 ** 8, "page_updated": "2026-11-18", "retrieved": "2026-12-12"},
+                   "api": [w[1] for w in _wow13],
+                   "lat": [None if w[2] is None else round((_ptsow13[w[0]][0] + w[2]) * 10 ** 8) for w in _wow13],
+                   "lon": [None if w[2] is None else round(_ptsow13[w[0]][1] * 10 ** 8) for w in _wow13],
+                   "months": [w[3] for w in _wow13], "county": [w[4] for w in _wow13],
+                   "district": ["08"] * len(_wow13), "placed_by": [w[5] for w in _wow13]}, _fhow13)
+    with pointed_at(_owl13, PATH=_stow13):
+        _saidow13 = [_owl13.clause(la, lo, c) for la, lo, c in _ptsow13]
+_phow13 = []
+for _iow13, (_laow13, _loow13, _cow13) in enumerate(_ptsow13):
+    _nrow13 = sorted((_qcow13.hav(_laow13, _loow13, _ptsow13[w[0]][0] + w[2], _ptsow13[w[0]][1]), w) for w in _wow13
+                     if w[2] is not None)
+    _nrow13 = [(d, w) for d, w in _nrow13 if d < 5 * _ogc13.MILE]
+    _inow13 = [w for w in _wow13 if w[4] == _cow13.upper()]
+    _phow13.append(_ogc13.phrases({
+        "within_1mi": sum(1 for d, _w in _nrow13 if d < _ogc13.MILE),
+        "within_2mi": sum(1 for d, _w in _nrow13 if d < 2 * _ogc13.MILE), "within_5mi": len(_nrow13),
+        "county_listed": len(_inow13), "county_placed_by_api": sum(1 for w in _inow13 if w[5] == "rrc_api"),
+        "county_unplaced": sum(1 for w in _inow13 if w[2] is None), "w3_within_5mi": 0,
+        "nearest": None if not _nrow13 else {"api": _nrow13[0][1][1], "m": _nrow13[0][0], "months": _nrow13[0][1][3],
+                                             "county": _nrow13[0][1][4], "w3": None,
+                                             "placed_by_api": _nrow13[0][1][5] == "rrc_api"}}, _cow13))
+check(all(_saidow13) and all(s.startswith(ph[-1]) for s, ph in zip(_saidow13, _phow13))
+      and "(API 42-999-00001, its operator's P-5 inactive 26 months by RRC's count, placed at RRC's map position for "
+      "its API number, the list giving none); 1 within 1 mi, 2 within 2 mi and 3 within 5 mi; the list places 4 in "
+      "Reeves County, 1 of them at RRC's map position for their API number, the list giving none, 1 more without a "
+      "position" in _phow13[0][0]
+      and _phow13[1][0].endswith("from the centroid in Harris County (API 42-999-00005, listed in Montgomery County); "
+                                 "none within 2 mi, 1 within 5 mi; the list places none in Harris County")
+      and _phow13[2][0] == ("none of the Railroad Commission's listed orphaned wells lies within 5 mi of the centroid "
+                            "in McMullen County; the list places 1 in McMullen County"),
+      "orphan_golden_check.py writes the row's statement as the line renders it from a store of the same list: a well "
+      "placed by its API number, one the list gives no position, one listed in another county, and a parcel with "
+      "none within 5 mi" + f" ({_phow13[1][0][:70]})")
+_w3ow13 = _ogc13.phrases({"within_1mi": 0, "within_2mi": 1, "within_5mi": 4, "county_listed": 9,
+                          "county_placed_by_api": 0, "county_unplaced": 2, "w3_within_5mi": 2,
+                          "nearest": {"api": "38931553", "m": 2890.0, "months": 26, "county": "REEVES",
+                                      "w3": "2019-05-06", "placed_by_api": False}}, "Reeves")[0]
+with open(os.path.join(_qaow13, "orphan_golden_check.py"), encoding="utf-8") as _fhow13:
+    _srcow13 = _fhow13.read()
+check(_w3ow13 == ("the nearest well on the Railroad Commission's orphan list lies 1.8 mi from the centroid in Reeves "
+                  "County (API 42-389-31553, its operator's P-5 inactive 26 months by RRC's count; a W-3 plugging "
+                  "report of 2019 is on file for its API number); none within 1 mi, 1 within 2 mi and 4 within 5 mi, "
+                  "2 of the 5-mi ones with a W-3 plugging report on file; the list places 9 in Reeves County, 2 of "
+                  "them without a position")
+      and "qa.compare(name, ROW, (p.get(\"lines\") or {}).get(ROW), ph)" in _srcow13
+      and _srcow13.rstrip().endswith('if __name__ == "__main__":\n    main()'),
+      "  a W-3 on file for the nearest is said by its year, and those of the 5-mi wells counted; the reader holds "
+      "its statement to the row and runs only when it is the program run")
+del _gzow13, _tfow13, _qaow13, _spow13, _ptsow13, _wow13, _dow13, _stow13, _saidow13, _phow13, _iow13, _laow13, _loow13
+del _cow13, _nrow13, _inow13, _w3ow13, _srcow13, _fhow13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

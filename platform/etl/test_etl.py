@@ -106,10 +106,37 @@ KEPT_READERS = frozenset({("protectiondepths", "_load"), ("protectiondepths", "_
                           ("drillingpermits", "_load"), ("oilfieldlens", "_units"), ("hazards", "_spc")})
 
 
+# The full collection is made only where the process has grown (2026-12-13). Timed that day with
+# platform/qa/suite_profile.py, release_stores() took 319 of the suite's 714 seconds: 146 calls, each ending in a full
+# collection that walks every object the suite holds, 1.1 to 2.9 seconds a call. The stores a call drops are freed as
+# their caches are cleared, by reference count: json builds no cycles. The collection is for what only it can free, and
+# 123 of the 146 calls left the process the size they found it, 268 of those seconds. So a call collects where the
+# process, its caches cleared, is more than RELEASE_GROWTH_MB larger than the last collection left it, and where its
+# size cannot be read; every call clears every cache as before, so what a check sees is unchanged. After the change
+# the suite ran alone in 482 seconds in place of 740, its peak 5.21 GB as before, with 12 collections in 147 calls.
+RELEASE_GROWTH_MB = 64
+_REL_STATE = {"left_at": None, "collected": 0, "skipped": 0}
+
+
+def _resident_mb():
+    """The process's resident memory in MB, from /proc/self/statm; None where that cannot be read."""
+    try:
+        with open("/proc/self/statm", encoding="ascii") as _fh:
+            return int(_fh.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 1048576
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def _collection_due(now, left_at, growth=RELEASE_GROWTH_MB) -> bool:
+    """Whether a release collects in full: the process's size unknown, no collection made yet, or the process more
+    than `growth` MB larger than the last collection left it."""
+    return now is None or left_at is None or now - left_at > growth
+
+
 def release_stores(*names: str) -> int:
     """Drop the suite's own names given (each past its last use, so nothing below reads it), clear the lru_cache of
-    every function the repository's own modules hold but the readers KEPT_READERS names, then collect; the count of
-    caches cleared."""
+    every function the repository's own modules hold but the readers KEPT_READERS names, then collect in full where
+    the process has grown since the last collection (above); the count of caches cleared."""
     for _nm in names:
         globals().pop(_nm, None)
     n = 0
@@ -121,7 +148,12 @@ def release_stores(*names: str) -> int:
                     and (getattr(_v, "__module__", None), getattr(_v, "__qualname__", None)) not in KEPT_READERS):
                 _v.cache_clear()
                 n += 1
-    _gc_rel.collect()
+    if _collection_due(_resident_mb(), _REL_STATE["left_at"]):
+        _gc_rel.collect()
+        _REL_STATE["left_at"] = _resident_mb()
+        _REL_STATE["collected"] += 1
+    else:
+        _REL_STATE["skipped"] += 1
     return n
 
 
@@ -1297,6 +1329,22 @@ check(len(_kept_fns) == 12 and all(callable(getattr(_kv, "cache_clear", None)) a
                                   and (_kv.__module__, _kv.__qualname__) in KEPT_READERS for _kv in _kept_fns),
       "each of the 12 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
       "reader renamed cannot drop out of the list unseen")
+# The full collection is made where the process has grown since the last one, and where its size cannot be read
+# (2026-12-13); the caches are cleared at every call, as the two checks above hold.
+_rel_before = dict(_REL_STATE)
+_rel_n2 = release_stores()
+check(_collection_due(None, 1000.0) and _collection_due(1000.0, None) and _collection_due(1064.1, 1000.0)
+      and not _collection_due(1064.0, 1000.0) and not _collection_due(900.0, 1000.0)
+      and _collection_due(1010.1, 1000.0, growth=10) and RELEASE_GROWTH_MB == 64,
+      "a release collects in full where the process's size is unknown, where none has been made, and where the "
+      "process is more than 64 MB larger than the last collection left it; not otherwise")
+check(_rel_n2 >= _rel_n and _REL_STATE["collected"] >= 1
+      and _REL_STATE["collected"] + _REL_STATE["skipped"] == _rel_before["collected"] + _rel_before["skipped"] + 1
+      and (_resident_mb() is None) == (_REL_STATE["left_at"] is None)
+      and _opr_kept.meta.cache_info().currsize == 0,
+      "...and a release made after another clears the caches again, the kept readers' modules' among them now, "
+      "whether it collects or not: "
+      f"{_REL_STATE['collected']} collections and {_REL_STATE['skipped']} releases without one so far")
 print("export_leads")
 from export_leads import (feature as lead_feature, manifest_entry as lead_manifest,
                           slug as lead_slug)
@@ -48436,11 +48484,33 @@ _shhf13.rmtree(_tdhf13, ignore_errors=True)
 del _hlhf13, _inhf13, _shhf13, _tfhf13, _qahf13, _sphf13, _tdhf13, _pfhf13, _fhhf13, _hfhf13, _sdhf13, _othf13
 del _hexhf13, _dayhf13, _rdhf13, _cjhf13, _shthf13, _pehf13, _pghf13
 
+# ---------------------------------------------------------------- the suite's own profiler (2026-12-13)
+print("\nthe suite's profiler marks only the headers a statement can follow, and runs a suite as itself")
+_qasp13 = os.path.join(_REPO, "platform", "qa")
+_spsp13 = list(sys.path)
+sys.path.insert(0, _qasp13)
+import suite_profile as _prsp13                                              # noqa: E402
+sys.path[:] = _spsp13
+check(_prsp13.self_test(quiet=True) == 0,
+      "suite_profile.py's own checks hold on a suite written there: a header is a comment at the left margin and the "
+      "top level, the suite prints under the marks what it prints alone, each block's seconds, the release and the "
+      "store read are recorded, and the summary is written though the suite ends in os._exit")
+with open(__file__, encoding="utf-8") as _fhsp13:
+    _srcsp13 = _fhsp13.read()
+_hdsp13 = _prsp13.headers(_srcsp13)
+_lgsp13 = [_i + 1 for _i, _l in enumerate(_srcsp13.split("\n")) if _re.match(r"^# -{20,} ", _l)]
+check(len(_lgsp13) > 300 and set(_lgsp13) <= {_n for _n, _t in _hdsp13}
+      and compile(_prsp13.marked(_srcsp13)[0], __file__, "exec") is not None,
+      f"  on this suite it takes every one of the {len(_lgsp13)} long headers, {len(_hdsp13)} headers in all, and the "
+      "marked source compiles: a block added under a header is timed without a word to the profiler")
+del _qasp13, _spsp13, _fhsp13, _srcsp13, _hdsp13, _lgsp13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)
 print("all ETL transform tests passed, to the end of the file")
+print(f"release_stores: {_REL_STATE['collected']} full collections, {_REL_STATE['skipped']} releases without one")
 # The process ends as soon as its exit handlers have run, the temporary folders' removal among them, and what they and
 # the suite printed is flushed. The interpreter's own teardown frees the suite's objects one at a time, 18 of the
 # suite's 952 seconds on 2026-11-16, and nothing the suite or a module it imports leaves behind needs it.

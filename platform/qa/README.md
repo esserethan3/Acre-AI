@@ -570,3 +570,23 @@ It exits 1 if any case comes out otherwise. Nothing touches the repository or Gi
 
 For the freshness statuses alone, `python3 platform/bulk/water_freshness.py --as-of DATE --check` says the same without a
 shim, and writes nothing.
+
+## The ETL suite's time
+
+`platform/etl/test_etl.py` is one long script, and the longest step of `checks.sh` and of the CI job. To see where its
+time goes, `suite_profile.py` (2026-12-13) runs it as itself with a mark after each header comment:
+
+    python3 platform/qa/suite_profile.py OUT.json
+    python3 platform/qa/suite_profile.py --self-test
+
+It records each block's seconds and the process's resident memory as the block begins, each `release_stores()` call
+with the memory before and after it, and `json.load`'s calls and seconds by file. `OUT.json` holds them, and the
+slowest blocks and the files read most are printed as the suite ends. A header is marked only where a statement can
+follow it: a comment at the left margin, outside every bracket and block, found with the tokenizer, so a line of a
+fixture string that looks like a header is left alone. It runs the whole suite, so never beside `checks.sh` or
+another run of the suite; a run takes the suite's own time.
+
+What it found that day, and what was changed, is in `platform/docs/oilfield-water.md` ("The ETL suite's store
+release"). Two figures to hold a later run against: 482 seconds for the suite alone on the session's machine, and a
+peak of 5.21 GB, under the 8 GB of the runner. A reader kept through the releases (`KEPT_READERS` in the suite) is
+paid for at that peak: measure what it holds in a fresh process before adding one.

@@ -35,6 +35,11 @@ WHAT THE CLAUSE SAYS, AND WHAT IT REFUSES TO SAY:
   rate part-way prints the old one with the day it stops, beside the new one with
   the day it starts. A rate whose own words end it before the latest day the
   schedule takes effect is left out, and the clause says so.
+
+  A LATER SCHEDULE THAT IS NOT POSTED IS SAID (2026-12-13). A district adopts a schedule each fiscal year, and its
+  site can show the adoption before it shows the schedule: Brazos Valley's minutes record the resolution adopting its
+  schedule for 2027, and the newest schedule posted is 2026's. A person's reading says so (adopted_since), and the
+  clause prints the figures it has as the schedule before the one adopted, not as the district's current charge.
 """
 from __future__ import annotations
 
@@ -190,11 +195,23 @@ def _ended(r: dict, doc: dict) -> str | None:
     return m.group(1) if eff and max(eff) > end else None
 
 
+def _since(doc: dict) -> str:
+    """A sentence on a later schedule the district has adopted whose figures are not in a document read here, from a
+    person's reading of this one (read_by_hand.adopted_since); "" where the reading names none."""
+    a = (doc.get("read_by_hand") or {}).get("adopted_since") or {}
+    if not (a.get("what") and a.get("adopted")):
+        return ""
+    by = f"{a['by']}, " if a.get("by") else ""
+    return (f". The district has since adopted {a['what']} ({by}{a['adopted']}); that schedule's figures are not in a "
+            "document read here, and these are the ones before it")
+
+
 def export_rates(district) -> dict | None:
     """What the published schedule charges on water taken OUT of the district — or, where none is stated on export
     alone, on production and export together, which the passage does not separate — as the schedule prints the
-    figures: {"district", "basis", "figures", "when"}, or None. Ceilings and penalties are never counted, as in clause().
-    Water sold off a tract for use elsewhere pays this one, which is why the oilfield supply line asks for it apart."""
+    figures: {"district", "basis", "figures", "when", "since"}, or None. Ceilings and penalties are never counted, as in
+    clause(); "since" is _since's sentence, "" for most. Water sold off a tract for use elsewhere pays this one, which
+    is why the oilfield supply line asks for it apart."""
     ds = _load().get("districts") or {}
     name = gcdnames.match(district, ds) if _norm(district) else None
     rec = ds.get(name) if name else None
@@ -206,7 +223,7 @@ def export_rates(district) -> dict | None:
     for basis in ("EXPORT_OR_TRANSPORT", "BOTH_APPEAR"):
         figs = sorted({r["figure"] for r in rates if r.get("basis") == basis}, key=lambda f: _sort_key(_amount(f)))
         if figs:
-            return {"district": name, "basis": basis, "figures": figs, "when": _when(doc)}
+            return {"district": name, "basis": basis, "figures": figs, "when": _when(doc), "since": _since(doc)}
     return None
 
 
@@ -268,7 +285,7 @@ def clause(district) -> str:
         pf = sorted({r["figure"] for r in pens})[:3]
         extra = (f". Separately, {', '.join(pf)} is charged on water produced beyond what the permit "
                  "authorises or on a late filing — a penalty, not the price of permitted water")
-    return (f"district fee schedule{when}: " + "; ".join(parts) + gone + extra +
+    return (f"district fee schedule{when}: " + "; ".join(parts) + gone + extra + _since(doc) +
             " — the figures as the schedule prints them, not converted between units. "
             "A rate is not a bill: what a well owes depends on its permit, its exemption and "
             "the volume actually produced")

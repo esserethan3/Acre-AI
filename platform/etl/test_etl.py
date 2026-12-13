@@ -22988,15 +22988,23 @@ check("investment policy" in _fdm["label_matching"] and "civil penalty schedule"
 # WHERE THE NAMING WORDS SIT. A link reading "View Document >>" names nothing;
 # what makes it a fee schedule is the file name. Both are the district's own
 # wording, but only one of them is a label, and the record must not confuse them.
-check(all(_d.get("matched_in") in ("link text", "file name in the URL") for _d in _alldocs),
-      "every document says whether its naming words sit in the link text or only in the URL")
+# 2026-12-13: or in a file's name given as the link text, where a file browser's address names no file.
+check(all(_d.get("matched_in") in ("link text", "file name in the URL", "a file's name given as the link text")
+          for _d in _alldocs),
+      "every document says whether its naming words sit in the link text, only in the URL, or in a file's name given "
+      "as the link text")
 # 2026-11-11: held to the locator's own words, where it had been held to "fee" or "rate" anywhere in the label. A link
 # reading "District Fees Schedule" or "SUWCD FEES" has the letters and not the pattern's words, which are in the file
 # name behind it, and the record says file name.
 import fetch_district_fee_docs as _ffd_lab                         # noqa: E402
 for _d in _alldocs:
     _inlab = _ffd_lab.FEE_DOC.search(_d.get("label") or "") is not None
-    check((_d["matched_in"] == "link text") == _inlab,
+    # 2026-12-13: a document taken by its link text, a file's name, says that, and the name carries the locator's
+    # words once its separators are read as spaces.
+    _byname = bool(_d.get("admitted_by"))
+    check((_d["matched_in"] == _ffd_lab.FILE_LABEL) == _byname
+          and (_d["matched_in"] == "link text") == (_inlab and not _byname)
+          and (not _byname or _ffd_lab.FEE_DOC.search(_ffd_lab._spaced(_d.get("label") or "")) is not None),
           "  and that claim matches the label actually captured")
 _byurl = [_d for _d in _alldocs if _d["matched_in"] == "file name in the URL"]
 check(_byurl, f"the case is real, not hypothetical: documents named only by their URL ({len(_byurl)})")
@@ -23064,8 +23072,11 @@ check(not any(_r.get("finding") == "SITE_REFUSED" and _r.get("attempts")
 # 2026-11-11: the pages an earlier look found a document on are read first and outside the budget, three at most.
 check(all((r.get("pages_followed") or 0) <= _fdm["page_budget_per_site"]
           + min(_ffd_lab.FIRST_PAGES, sum(1 for p in r.get("pages") or [] if p.get("role") == "where a document was found before"))
+          # 2026-12-13: and the pages a person pointed the locator at, read outside the budget too
+          + sum(1 for p in r.get("pages") or [] if p.get("role") == _ffd_lab.POINTED_ROLE)
           for r in _fdd.values() if r.get("pages_followed")),
-      "and no district was crawled past the budget, the pages a document was found on before apart")
+      "and no district was crawled past the budget, the pages a document was found on before and the pages a person "
+      "pointed the locator at apart")
 # A REACHED_NO_FEE_DOCUMENT is evidence, not proof.
 check("not proof that nothing is published" in " ".join(
       [_fdm["finding_meanings"]["REACHED_NO_FEE_DOCUMENT"]] + _fdm["limitations"]),
@@ -26401,14 +26412,19 @@ _fsd = _fs["districts"]
 # 2026-11-11: 42 since Barton Springs/EACD's schedule for fiscal year 2027 was read beside its FY25 schedule, then 46
 # across 26 districts since the locator looked at every district again: four more documents, Saratoga UWCD's the first
 # of its district.
-check(_fs["meta"]["documents_read"] == 46 and len(_fsd) == 26,
-      f"46 published fee documents across 26 districts were read "
-      f"({_fs['meta']['documents_read']}, {len(_fsd)})")
+# 2026-12-13: held to the store's own count, and to no fewer than the 46 across 26 of that look. Brazos Valley GCD's
+# three documents made it 49 across 27, and a figure pinned here stops the suite each time a district is read.
+check(_fs["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fsd.values()) >= 46 and len(_fsd) >= 26,
+      "the published fee documents read are counted as the store holds them, no fewer than the 46 across 26 "
+      f"districts of 2026-11-11 ({_fs['meta']['documents_read']}, {len(_fsd)})")
 _states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
 # 2026-11-11: 12 since Blanco-Pedernales GCD's schedule for fiscal year 2027 states one, where its FY26 schedule stated none.
 # 2026-11-14: 18 since a person read the scanned schedules and the Word documents (district_fee_hand_read.yaml): Calhoun
 # County's, Refugio's, Texana's, Victoria County's, Kinney County's and Fayette County's state one.
-check(len(_states) == 18, f"  18 districts' schedules state a rate priced by volume ({len(_states)})")
+# 2026-12-13: 19 with Brazos Valley GCD's schedule for 2026. Held to the store's own list, and to no fewer than 18.
+check(len(_states) >= 18 and sorted(_states) == _fs["meta"]["districts_whose_published_schedule_settles_a_rate"],
+      "  the districts whose schedules state a rate priced by volume are the ones the store lists, 18 or more "
+      f"({len(_states)})")
 _all = [x for v in _fsd.values() for d in v["documents"] for x in (d.get("rates") or [])]
 check(_all and all("is_a_ceiling" in x and "is_a_penalty" in x for x in _all),
       f"  every figure read carries both marks ({len(_all)} figures)")
@@ -26461,8 +26477,13 @@ _rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
 # 2026-11-11: 41 and 20 since the locator's second look: Lampasas under Saratoga UWCD, and Blanco with a rate.
 # 2026-11-14: 41 and 26 since a person read the scans and the Word documents: Calhoun, Fayette, Jackson, Kinney, Refugio
 # and Victoria with a rate.
-check(_pub == 41 and _rate == 26,
-      f"  41 counties under a district publishing a schedule, 26 where it states a rate ({_pub}, {_rate})")
+# 2026-12-13: 43 and 28 with Brazos and Robertson under Brazos Valley GCD. Held to the store: the counties its
+# districts name, and the counties of those whose schedule states a rate.
+_pubc = {c for v in _fsd.values() for c in v.get("counties") or []}
+_ratec = {c for n in _states for c in _fsd[n].get("counties") or []}
+check(_pub == len(_pubc) >= 41 and _rate == len(_ratec) >= 26,
+      "  the counties under a district publishing a schedule, and the counties where it states a rate, are the "
+      f"store's own ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
 # What a downloaded file IS, is decided by its own magic bytes.
@@ -38150,10 +38171,11 @@ check(sorted(_tr277) == [("$0.37 per 1,000 gallons", False), ("$0.51 per 1,000 g
       and any(x["figure"] == "$0.31 per 1,000 gallons" and x["basis"] == "BOTH_APPEAR" for x in _n277["rates"]),
       "  a Trinity Production Permit's fee is $0.51 per 1,000 gallons in the newer, mended from the \"$0. 51\" the schedule "
       "prints, and $0.37 in the older; the transport fee is $0.31 in both")
-check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) == 46
+# 2026-12-13: held to the store's own count and to the District's entry, no longer to 46 documents and five districts.
+check(_fs277["meta"]["documents_read"] == sum(len(v["documents"]) for v in _fs277["districts"].values()) >= 46
       and _D277 in _fs277["meta"]["read_again_since_the_build"] and "2026-11-11" in _fs277["meta"]["read_again_since_the_build"][_D277]
-      and len(_fs277["meta"]["read_again_since_the_build"]) == 5,
-      "  the store counts its 46 documents and says which districts were read again after its build, and when")
+      and len(_fs277["meta"]["read_again_since_the_build"]) >= 5,
+      "  the store counts its documents and says which districts were read again after its build, and when")
 with open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8") as _fh277:
     _fd277 = json.load(_fh277)
 _lr277 = _fd277["districts"][_D277]
@@ -38471,13 +38493,21 @@ _BP278, _SA278 = "Blanco-Pedernales Groundwater Conservation District", "Saratog
 _NT278, _PO278 = "Northern Trinity Groundwater Conservation District", "Post Oak Savannah Groundwater Conservation District"
 _asked278n = [r for r in _ld278.values() if r.get("robots")]
 _said278 = [v["says"] for r in _asked278n for v in r["robots"].values()]
-check(_lm278["retrieved"] == "2026-11-11" and _lm278["by_finding"] == {"REACHED_NO_FEE_DOCUMENT": 40, "FEE_DOCUMENT_PUBLISHED": 25, "SITE_REFUSED": 2}
-      and _lm278["documents_found"] == 43 and _lm278["notices_found"] == 2
-      and _lm278["robots"]["origins_asked"] == len(_said278) == 108 and _lm278["robots"]["districts_looked_at_since_robots_was_asked"] == len(_asked278n) == 64
-      and _lm278["robots"]["by_what_it_said"] == {k: _said278.count(k) for k in ("read", "none published", "refused", "not reached")}
-      == {"read": 98, "none published": 9, "refused": 1, "not reached": 0},
-      f"the locator's store after its second look: 40 districts' sites show no fee document, 25 publish one and 2 turned the crawler "
-      f"away; 43 documents and 2 notices; 108 sites' robots.txt asked for across the 64 districts looked at ({_lm278['by_finding']})")
+# 2026-12-13: held to the records the store holds, where it had been held to the second look's counts (40, 25 and 2
+# by finding, 43 documents): a look at one district since moves them, and the day of the last whole run stays.
+_bf278: dict = {}
+for _r278 in _ld278.values():
+    _bf278[_r278["finding"]] = _bf278.get(_r278["finding"], 0) + 1
+_by278 = {k: _said278.count(k) for k in ("read", "none published", "refused", "not reached")}
+check(_lm278["retrieved"] == "2026-11-11" and _lm278["by_finding"] == _bf278 and _bf278.get("SITE_REFUSED") == 2
+      and _lm278["documents_found"] == sum(len(r.get("documents") or []) for r in _ld278.values()) >= 43
+      and _lm278["notices_found"] == sum(len(r.get("notices") or []) for r in _ld278.values())
+      and _lm278["robots"]["origins_asked"] == len(_said278) >= 108
+      and _lm278["robots"]["districts_looked_at_since_robots_was_asked"] == len(_asked278n) >= 64
+      and _lm278["robots"]["by_what_it_said"] == _by278 and (_by278["refused"], _by278["not reached"]) == (1, 0),
+      f"the locator's store counts what it holds: {_bf278}, {_lm278['documents_found']} documents and "
+      f"{_lm278['notices_found']} notices, {len(_said278)} sites' robots.txt asked for across the {len(_asked278n)} "
+      "districts looked at since 2026-11-11, the day of its last whole run")
 _old278 = sorted(n for n, r in _ld278.items() if not r.get("robots"))
 check(_old278 == ["Bee Groundwater Conservation District", "Goliad County Groundwater Conservation District",
                   "Southwestern Travis County Groundwater Conservation District"]
@@ -38502,13 +38532,19 @@ check(not any(d.get("disallowed_by_robots") and "status" in d for r in _ld278.va
       and sorted({v["crawl_delay"] for r in _asked278n for v in r["robots"].values() if v["crawl_delay"]}) == [5.0, 10.0],
       "  no page and no document a robots.txt disallows was asked for, and the two Crawl-delays met, 5 and 10 seconds, were kept")
 _nt278 = {n: r["notices"] for n, r in _ld278.items() if r.get("notices")}
-check(sorted(_nt278) == [_BV278, _KC278] and all(len(v) == 1 and v[0]["name_says_notice"] is True for v in _nt278.values())
-      and _ld278[_BV278]["finding"] == _ld278[_KC278]["finding"] == "REACHED_NO_FEE_DOCUMENT"
-      and _ld278[_BV278]["documents"] == _ld278[_KC278]["documents"] == []
+# 2026-12-13: Brazos Valley GCD's notice is kept from the look of 2026-11-11, no longer linked since its hearing was
+# held, and the district publishes by the documents found since. Kimble County GCD's stands as it did.
+check(sorted(_nt278) == [_BV278, _KC278]
+      and all(len(v) == 1 and v[0]["name_says_notice"] is True for v in _nt278.values())
+      and _ld278[_KC278]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _ld278[_KC278]["documents"] == []
+      and _nt278[_BV278][0].get("last_seen_linked") == "2026-11-11"
+      and _nt278[_BV278][0].get("not_linked_at_the_look_of")
+      and not any(_ffd278.says_notice(d) for r in _ld278.values() for d in r.get("documents") or [])
       and "November-12-2026" in _nt278[_BV278][0]["url"] and "export-fee" in _nt278[_KC278][0]["url"]
       and "not a fee schedule" in _lm278["a_notice_is_not_a_schedule"],
-      "  the two notices found, Brazos Valley GCD's of a hearing on export fees and Kimble County GCD's of one on its water "
-      "export fee, are kept as notices: neither district reads as publishing a schedule")
+      "  the two notices found, Brazos Valley GCD's of a hearing on export fees and Kimble County GCD's of one on its "
+      "water export fee, are kept as notices, and no notice is among any district's documents. Kimble County's site "
+      "shows no schedule; Brazos Valley's notice is kept from the look of 2026-11-11, no longer linked")
 _bl278 = {d["url"].rsplit("/", 1)[-1]: d for d in _ld278[_BP278]["documents"]}
 check(list(_bl278) == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
       and _bl278["FY26+ADOPTED+FEE+SCHEDULE.pdf"]["not_linked_at_the_look_of"] == "2026-11-11"
@@ -38524,11 +38560,18 @@ check(list(_bl278) == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+AD
 _sm278, _sd278 = _fs278["meta"], _fs278["districts"]
 _bp278 = _sd278[_BP278]["documents"]
 # 2026-11-14: 18 settling a rate where 12 did, since a person read the scanned schedules and the Word documents.
-check(len(_sd278) == 26 and _sm278["documents_read"] == 46 and len(_sm278["districts_whose_published_schedule_settles_a_rate"]) == 18
-      and sorted(_sm278["read_again_since_the_build"]) == sorted(["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT278, _PO278, _SA278])
-      and all(v.startswith("2026-11-11: ") for v in _sm278["read_again_since_the_build"].values()) and _sm278["built"] == "2026-09-18",
-      f"the schedules read: 46 documents across 26 districts, 18 of them settling a rate; the five districts read again on "
-      f"2026-11-11 are named, the rest standing as read when the store was built ({_sm278['by_finding']})")
+# 2026-12-13: held to the store's own counts and to the five districts read again on 2026-11-11 by name, where it
+# had been held to 46 documents, 26 districts and those five alone: Brazos Valley GCD was read on 2026-12-13.
+_five278 = ["Barton Springs/Edwards Aquifer Conservation District", _BP278, _NT278, _PO278, _SA278]
+_set278 = _sm278["districts_whose_published_schedule_settles_a_rate"]
+check(len(_sd278) >= 26 and _sm278["documents_read"] == sum(len(r["documents"]) for r in _sd278.values()) >= 46
+      and sorted(_set278) == sorted(n for n, r in _sd278.items() if r["finding"] == "SCHEDULE_STATES_RATES")
+      and all(_sm278["read_again_since_the_build"].get(n, "").startswith("2026-11-11: ") for n in _five278)
+      and all(v[:10] >= "2026-11-11" and v[10:12] == ": " for v in _sm278["read_again_since_the_build"].values())
+      and _sm278["built"] == "2026-09-18",
+      f"the schedules read: {_sm278['documents_read']} documents across {len(_sd278)} districts, {len(_set278)} of "
+      "them settling a rate; the five districts read again on 2026-11-11 are named with that day, and a district read "
+      f"since with its own ({_sm278['by_finding']})")
 check([d["url"].rsplit("/", 1)[-1] for d in _bp278] == ["20261015+Fee+Schedule+FY27-Final+20261015.pdf", "FY26+ADOPTED+FEE+SCHEDULE.pdf"]
       and _bp278[0]["finding"] == "SCHEDULE_STATES_RATES" and (_bp278[0]["bytes"], _bp278[0]["pages"]) == (108339, 2)
       and [(x["word"], x["date"]) for x in _bp278[0]["stated_dates"]] == [("adopted", "October 15, 2026"), ("effective", "November 1, 2026")]
@@ -38569,33 +38612,48 @@ _qp278s, _qn278s, _qm278s = _fq278["prepared"], _fq278["not_needed"], _fq278["me
 _why278 = {}
 for _v in _qn278s.values():
     _why278[_v["reason"]] = _why278.get(_v["reason"], 0) + 1
-check((_qm278s["districts_prepared"], _qm278s["districts_not_needed"], _qm278s["prepared"]) == (len(_qp278s), len(_qn278s), "2026-11-11") == (40, 27, "2026-11-11")
-      and _why278 == {"PUBLISHES_A_FEE_DOCUMENT_ITSELF": 25, "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK": 1, "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED": 1}
+# 2026-12-13: held to the locator's records, where it had been held to 40 prepared and 27 not needed on 2026-11-11:
+# a district that publishes needs no request, and Brazos Valley GCD's left the prepared set that day.
+_pb278 = sum(1 for r in _ld278.values() if r["finding"] == "FEE_DOCUMENT_PUBLISHED")
+check((_qm278s["districts_prepared"], _qm278s["districts_not_needed"]) == (len(_qp278s), len(_qn278s))
+      and _qm278s["prepared"] >= "2026-11-11" and len(_qp278s) <= 40
+      and _why278 == {"PUBLISHES_A_FEE_DOCUMENT_ITSELF": _pb278, "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK": 1,
+                      "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED": 1}
       and set(_qp278s) | set(_qn278s) == set(_ld278) and not set(_qp278s) & set(_qn278s)
       and _qn278s[_BZ278]["reason"] == "PUBLISHED_A_FEE_DOCUMENT_AT_AN_EARLIER_LOOK" and len(_qn278s[_BZ278]["documents"]) == 3
       and _qn278s[_SP278]["an_earlier_look"]["finding"] == "REACHED_NO_FEE_DOCUMENT" and _qn278s[_SA278]["reason"] == "PUBLISHES_A_FEE_DOCUMENT_ITSELF",
-      f"the requests prepared, and not sent: 40, with 27 districts needing none. Saratoga UWCD publishes its schedule; Brazoria "
-      f"County GCD published one at the earlier look; South Plains UWCD's request is withdrawn until a person has looked ({_why278})")
+      f"the requests prepared, and not sent: {len(_qp278s)}, with {len(_qn278s)} districts needing none. Saratoga "
+      "UWCD publishes its schedule; Brazoria County GCD published one at the earlier look; South Plains UWCD's "
+      f"request is withdrawn until a person has looked ({_why278})")
 check(all(r["counties"] == _ld278[n]["counties"] for n, r in _qp278s.items())
-      and _qm278s["counties_covered"] == len({c for r in _qp278s.values() for c in r["counties"]}) == 104,
-      "  each request names the counties the locator's record names, 104 between them: the file had kept September's lists, "
-      "from before a district's counties were counted by one rule, and said 175")
+      # 2026-12-13: 102 with Brazos Valley GCD's request gone; held to the requests, and to no more than the 104
+      and _qm278s["counties_covered"] == len({c for r in _qp278s.values() for c in r["counties"]}) <= 104,
+      f"  each request names the counties the locator's record names, {_qm278s['counties_covered']} between them: "
+      "the file had kept September's lists, from before a district's counties were counted by one rule, and said 175")
 _qw278s = {n: r["why_the_rate_is_not_already_known"] for n, r in _qp278s.items()}
-check(sorted(n for n, w in _qw278s.items() if w.get("site_notices")) == [_BV278, _KC278]
+# 2026-12-13: held to the locator's records: Brazos Valley GCD's request left with its schedule found.
+check(sorted(n for n, w in _qw278s.items() if w.get("site_notices")) == sorted(n for n in _nt278 if n in _qp278s)
+      and _qw278s[_KC278].get("site_notices")
       and sorted(n for n, w in _qw278s.items() if w.get("not_reached_at_a_later_look")) == _old278[:2]
       and all(w["site_finding"] == "REACHED_NO_FEE_DOCUMENT" for w in _qw278s.values()),
-      "  the two requests whose district's site shows a notice name it and say to look again first, and the two whose site a "
-      "later look did not reach say so")
+      "  each request whose district's site shows a notice names it and says to look again first, Kimble County "
+      "GCD's among them, and the two whose site a later look did not reach say so")
 
 _cp278 = _cc278["meta"]["per_dataset"]
 _cn278 = _cc278["counties"]
 # 2026-11-14: 26 and 0 where 20 and 8 stood, since a person read the scanned schedules and the Word documents.
+# 2026-12-13: held to the store's own counties, and to no fewer than the 41 and 26 of 2026-11-14: 43 and 28 with
+# Brazos and Robertson under Brazos Valley GCD.
+_pc278 = {c for r in _sd278.values() for c in r.get("counties") or []}
+_rc278 = {c for r in _sd278.values() if r["finding"] == "SCHEDULE_STATES_RATES" for c in r.get("counties") or []}
 check((_cp278["district_fee_schedule_published"]["counties"], _cp278["district_fee_rate_in_schedule"]["counties"],
-       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (41, 26, 0)
+       _cp278["district_fee_schedule_seen_by_ocr"]["counties"]) == (len(_pc278), len(_rc278), 0)
+      and len(_pc278) >= 41 and len(_rc278) >= 26
       and _cn278["Lampasas"]["district_fee_schedule_published"] == 1 and _cn278["Lampasas"]["district_fee_rate_in_schedule"] == 0
       and _cn278["Blanco"]["district_fee_rate_in_schedule"] == 1 and _cn278["Brazoria"]["district_fee_schedule_published"] == 1,
-      "the county coverage: a district publishing a schedule in 41 counties, Lampasas new among them, and stating a rate priced "
-      "by volume in 20, Blanco new among them; Brazoria County is still counted, on September's reading")
+      f"the county coverage counts the store's own counties: a district publishing a schedule in {len(_pc278)}, "
+      f"Lampasas among them since 2026-11-11, and stating a rate priced by volume in {len(_rc278)}, Blanco among "
+      "them; Brazoria County is still counted, on September's reading")
 release_stores()
 # ---------------------------------------------------------------- the day a district's fee schedule takes effect (2026-11-11)
 print("\ndistrict fees: a schedule is dated by the day it takes effect, the latest it prints where it prints several, and by its adoption only where it prints none")
@@ -38631,11 +38689,17 @@ _st279 = {n: r["documents"][0] for n, r in _fs279.items() if r["finding"] == "SC
 _dfe279.reload()
 _cl279 = {n: _dfe279.clause(n) for n in _st279}
 _hd279 = {n: c[len("district fee schedule"):c.index(":")] for n, c in _cl279.items() if c}
+# 2026-12-13: held to the rule, where it had named Fayette County's alone: a clause is dated by an adoption or an
+# approval exactly where the schedule prints no effective day and prints one of those.
+_ad279 = sorted(n for n, d in _st279.items() if not any(x["word"] == "effective" for x in d.get("stated_dates") or [])
+                and any(x["word"] in ("adopted", "approved") for x in d.get("stated_dates") or []))
 check(len(_hd279) == len(_st279) >= 12
       and all(h.startswith(", effective ") for n, h in _hd279.items() if any(x["word"] == "effective" for x in _st279[n].get("stated_dates") or []))
-      and [n for n, h in _hd279.items() if "adopted" in h or "approved" in h] == ["Fayette County Groundwater Conservation District"],
-      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses): one is dated by an adoption, "
-      "Fayette County's 2014 schedule, which prints no other day (2026-11-14)")
+      and sorted(n for n, h in _hd279.items() if "adopted" in h or "approved" in h) == _ad279
+      and "Fayette County Groundwater Conservation District" in _ad279,
+      f"every district whose schedule prints an effective day is told by it ({len(_hd279)} clauses), and the "
+      f"{len(_ad279)} whose schedule prints none are dated by the day it was adopted or approved: Fayette County's "
+      "2014 schedule (2026-11-14) and Brazos Valley GCD's resolution of 2025 (2026-12-13)")
 _NT279, _CT279 = "Northern Trinity Groundwater Conservation District", "Comal Trinity Groundwater Conservation District"
 _TG279, _BB279 = "Trinity Glen Rose Groundwater Conservation District", "Bluebonnet Groundwater Conservation District"
 _SW279 = "Southwestern Travis County Groundwater Conservation District"
@@ -43954,19 +44018,26 @@ _fs369 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_sched
 _fd369 = _fs369["districts"]
 _byh369 = {d["sha256"]: (n, d) for n, r in _fd369.items() for d in r["documents"] if d.get("sha256") in _hr369}
 _txt369 = open(os.path.join(_REPO, "data", "water", "district_fee_hand_read.yaml"), encoding="utf-8").read()
-check(len(_hr369) == len(_byh369) == 14 and all(len(k) == 64 for k in _hr369)
+# 2026-12-13: seventeen with Brazos Valley GCD's three: two text documents the text reading got wrong and a scan no
+# OCR had read. Held to the readings held, and to no fewer than the fourteen of 2026-11-14.
+check(len(_hr369) == len(_byh369) >= 14 and all(len(k) == 64 for k in _hr369)
       and all(r["figure"] in " ".join(r["as_printed"].split()) for h in _hr369.values() for r in h.get("rates") or [])
       and all(r.get("page") for h in _hr369.values() if "rendered" in h["how"] for r in h.get("rates") or [])
       and not any(w in _txt369 for w in ("President", "Secretary", "Director", "General Counsel")),
-      "fourteen documents a person read, each matched by the sha256 of the bytes read, every figure found in the words it was "
-      "read from and every figure off a scan with its page, and no signature block's office named, so no name beside one")
-check(all(d.get("read_by_hand") and d["read_by_hand"]["finding_before_this_reading"] in ("SCHEDULE_SCAN_READ_BY_OCR", "NOT_CONVERTED")
-          and [x["figure"] for x in d["rates"]] == [r["figure"] for r in _hr369[k].get("rates") or []]
-          and all(x["read_by"] == "a person" for x in d["rates"]) for k, (n, d) in _byh369.items())
+      f"{len(_hr369)} documents a person read, each matched by the sha256 of the bytes read, every figure found in "
+      "the words it was read from and every figure off a scan with its page, and no signature block's office named, "
+      "so no name beside one")
+_nt369 = ("SCHEDULE_SCAN_READ_BY_OCR", "NOT_CONVERTED", "NEEDS_OCR")     # what a reading of no text layer found
+_bf369 = {k: d["read_by_hand"]["finding_before_this_reading"] for k, (n, d) in _byh369.items() if d.get("read_by_hand")}
+check(len(_bf369) == len(_byh369) and set(_bf369.values()) <= set(_rfd369.RANK)
+      and all([x["figure"] for x in d["rates"]] == [r["figure"] for r in _hr369[k].get("rates") or []]
+              and all(x["read_by"] == "a person" for x in d["rates"])
+              and ("figures_the_text_reading_took" in d) == (_bf369[k] not in _nt369) and "passages" not in d
+              for k, (n, d) in _byh369.items())
       and sum(len(d.get("rates_seen_in_the_ocr_text") or []) for _n, d in _byh369.values()) == 22
-      and _fs369["meta"]["read_by_a_person"]["documents"] == 14,
-      "  each is in the store with the person's figures and what the earlier reading found beside them, and the 22 figures OCR "
-      "saw are kept where they were")
+      and _fs369["meta"]["read_by_a_person"]["documents"] == len(_byh369),
+      "  each is in the store with the person's figures and what the earlier reading found beside them: the 22 "
+      "figures OCR saw are kept where they were, and a text reading's own figures bare, without its passages")
 _d369 = {n: _fd369[n] for n in ("Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
                                 "Refugio Groundwater Conservation District", "Victoria County Groundwater Conservation District")}
 check(all(r["finding"] == "SCHEDULE_STATES_RATES" and r["charged_on"] == "EXPORT_OR_TRANSPORT"
@@ -48513,6 +48584,246 @@ check(len(_lgsp13) > 300 and set(_lgsp13) <= {_n for _n, _t in _hdsp13}
       f"  on this suite it takes every one of the {len(_lgsp13)} long headers, {len(_hdsp13)} headers in all, and the "
       "marked source compiles: a block added under a header is timed without a word to the profiler")
 del _qasp13, _spsp13, _fhsp13, _srcsp13, _hdsp13, _lgsp13
+
+# -------------------------------- a file browser's fee documents, and a text document read by a person (2026-12-13)
+print("\ndistrict fees: a file browser's links on a page a person pointed at, and a text document a person read")
+import contextlib as _clbv13                                                 # noqa: E402
+import io as _iobv13                                                         # noqa: E402
+import shutil as _shbv13                                                     # noqa: E402
+import tempfile as _tfbv13                                                   # noqa: E402
+import districtfees as _dfbv13                                               # noqa: E402
+import fetch_district_fee_docs as _ffbv13                                    # noqa: E402
+import oilfieldsupply as _osbv13                                             # noqa: E402
+import read_district_fee_docs as _rfbv13                                     # noqa: E402
+
+# made-up pages and a made-up name: no request leaves the suite
+_DLbv13 = "https://d.example/files/?upf=dl&id="
+_PGbv13 = {
+    "https://d.example/": '<a href="/files/?catid=7">Board meeting files</a> '
+                          '<a href="/board/pat-placeholder/">Pat Placeholder</a> '
+                          '<a href="/files/?upf=dl&id=9">Item-9-Adoption-of-2025-Fee-Schedule.pdf</a>',
+    "https://d.example/files/?catid=9": '<a href="/files/?upf=dl&id=1">Item-4-Adoption-of-2027-Fee-Schedule.pdf</a> '
+                                        '<a href="/files/?upf=dl&id=2">Pat-Placeholder-proposed-2027-Fee-Schedule.pdf'
+                                        '</a> <a href="/files/?upf=dl&id=3">Item-5-Budget.pdf</a> '
+                                        '<a href="/up/Fee-Schedule-2026.pdf">Fee-Schedule-2026.pdf</a>',
+    "https://d.example/files/?catid=7": '<a href="/files/?upf=dl&id=4">Item-2-Adoption-of-2026-Fee-Schedule.pdf</a>',
+}
+_askbv13: list = []
+
+
+def _lookbv13(**kw):
+    _askbv13.clear()
+    real = (_ffbv13._get, _ffbv13._head, _ffbv13._robots_txt, _ffbv13.time.sleep)
+    try:
+        _ffbv13._get = lambda _s, url: (_askbv13.append(url) or (200, url, _PGbv13.get(url, "")))
+        _ffbv13._head = lambda _s, url: {"status": 200, "bytes": 10, "last_modified": "Sun, 13 Dec 2026 11:21:39 GMT"}
+        _ffbv13._robots_txt = lambda _s, origin: (404, "")
+        _ffbv13.time.sleep = lambda _n: None
+        return _ffbv13.discover("https://d.example/", pause=0.0, **kw), list(_askbv13)
+    finally:
+        _ffbv13._get, _ffbv13._head, _ffbv13._robots_txt, _ffbv13.time.sleep = real
+
+
+_PTbv13 = ("https://d.example/files/?catid=9",)
+_r1bv13, _a1bv13 = _lookbv13(pointed=_PTbv13)
+_d1bv13 = {d["url"]: d for d in _r1bv13["documents"]}
+_UPbv13 = "https://d.example/up/Fee-Schedule-2026.pdf"
+_x1bv13 = _d1bv13.get(_DLbv13 + "1") or {}
+check(set(_d1bv13) == {_DLbv13 + "1", _UPbv13}
+      and _x1bv13["matched_in"] == _ffbv13.FILE_LABEL and "link text" in _x1bv13["admitted_by"]
+      and _x1bv13["last_modified_is"] == _ffbv13.SCRIPT_DATED
+      and "which is the file's name" in _x1bv13["what_the_name_establishes"]
+      and _d1bv13[_UPbv13]["matched_in"] == "file name in the URL"
+      and not {"admitted_by", "last_modified_is"} & set(_d1bv13[_UPbv13]),
+      "on a page a person pointed at, a file browser's link is a candidate by its link text, a file's name: it says "
+      "so, and that the date a script gives is not the document's. A link whose address names the file reads as before")
+check([(p["url"][17:], p["role"], p.get("fee_file_names_not_admitted", 0)) for p in _r1bv13["pages"]]
+      == [("/", "home", 1), ("/files/?catid=9", _ffbv13.POINTED_ROLE, 1),
+          ("/files/?catid=7", "Board meeting files", 1)]
+      and all(p["why_not_admitted"] == _ffbv13.NOT_ADMITTED for p in _r1bv13["pages"])
+      and _a1bv13 == ["https://d.example/", "https://d.example/files/?catid=9", "https://d.example/files/?catid=7"]
+      and "Placeholder" not in json.dumps(_r1bv13) and _r1bv13["page_budget"] == _ffbv13.MAX_PAGES,
+      "  the pointed page is read straight after the home page, outside the budget. A file's name is passed over, "
+      "counted and not kept, on a page no person looked at and where a word of it may be a person's name. A link "
+      "that reads as a person's name is not followed, nor is a link to a file followed as a page")
+_r2bv13, _a2bv13 = _lookbv13()
+_r3bv13, _a3bv13 = _lookbv13(first=_PTbv13, pointed=_PTbv13)
+_r4bv13, _a4bv13 = _lookbv13(first=_PTbv13)
+check(_r2bv13["finding"] == "REACHED_NO_FEE_DOCUMENT" and not _r2bv13["documents"]
+      and [p.get("fee_file_names_not_admitted") for p in _r2bv13["pages"]] == [1, 1]
+      and _r3bv13["pages"][1]["role"] == "where a document was found before"
+      and set(_d1bv13) == {d["url"] for d in _r3bv13["documents"]}
+      and [d["url"] for d in _r4bv13["documents"]] == [_UPbv13]
+      and _r4bv13["pages"][1]["fee_file_names_not_admitted"] == 2,
+      "  with no page pointed at, no file's name is believed and the look says what it passed over. A pointed page "
+      "read as one a document was found on before keeps its standing, and without the pointer it loses it")
+check([_ffbv13.plain_file_name(x) for x in ("Item-4-Adoption-FY-2026-Fee-Structure-by-Resolution.pdf", "2026.pdf", "",
+                                            "Pat-Placeholder-proposed-2026-Fee-Schedule-11-11-25.pdf",
+                                            "Placeholder-comments-on-fee-schedule.pdf")]
+      == [True, True, False, False, False]
+      and [_ffbv13.names_someone(x) for x in ("Pat Placeholder", "Pat-Placeholder", "Director Placeholder",
+                                              "Board of Directors", "Fee-Schedule", "Committee Meetings", "")]
+      == [True, True, True, False, False, False, False],
+      "  a file's name is plain where every word is a word for a section of a site or a filler, numbers apart. A link "
+      "may name a person where two capitalised words stand together with no such word, joined by a hyphen or not")
+
+# a notice an earlier look found, and a look at one district alone
+_wnbv13 = {"finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "pages": [], "documents": [],
+           "notices": [{"url": "https://d.example/up/n.pdf"}, {"url": "https://d.example/up/m.pdf"}]}
+_mnbv13 = _ffbv13.merge_look({"finding": "FEE_DOCUMENT_PUBLISHED", "documents": [{"url": "https://d.example/x.pdf"}],
+                              "notices": [{"url": "https://d.example/up/m.pdf"}], "pages": []}, _wnbv13, "2026-12-13")
+check(_mnbv13["notices"] == [{"url": "https://d.example/up/m.pdf"},
+                             {"url": "https://d.example/up/n.pdf", "last_seen_linked": "2026-11-11",
+                              "not_linked_at_the_look_of": "2026-12-13"}],
+      "a notice an earlier look found and this one does not is kept, with the day it was last seen linked: a hearing's "
+      "notice leaves a site once the hearing is held")
+_tdbv13 = _tfbv13.mkdtemp()
+_spbv13 = os.path.join(_tdbv13, "docs.json")
+_rtbv13 = [{"district": "Beta District", "first": "SITE_UNREACHABLE", "second": "REACHED_NO_FEE_DOCUMENT"}]
+_w0bv13 = {n: {"district": n, "finding": "REACHED_NO_FEE_DOCUMENT", "looked_at": "2026-11-11", "website": u,
+               "counties": [], "documents": [], "pages": []}
+           for n, u in (("Alpha District", "https://a.example/"), ("Beta District", "https://b.example/"))}
+with open(_spbv13, "w", encoding="utf-8") as _fhbv13:
+    json.dump({"meta": {"retrieved": "2026-11-11", "unreachable_retried_once": _rtbv13}, "districts": _w0bv13},
+              _fhbv13)
+_lkbv13: list = []
+_rlbv13 = (_ffbv13.targets, _ffbv13.look)
+try:
+    _ffbv13.targets = lambda: [(n, r["website"], []) for n, r in _w0bv13.items()]
+    _ffbv13.look = lambda name, site, counties, was, pause=0.0, today=None: (_lkbv13.append(name) or {
+        "district": name, "finding": "FEE_DOCUMENT_PUBLISHED", "documents": [{"url": site + "f.pdf"}], "pages": [],
+        "looked_at": today, "website": site, "counties": counties})
+    with _clbv13.redirect_stdout(_iobv13.StringIO()):
+        _m1bv13 = _ffbv13.build(out_path=_spbv13, pause=0.0, only="alpha")
+        _m2bv13 = _ffbv13.build(out_path=_spbv13, pause=0.0, only="alpha")
+        try:
+            _ffbv13.build(out_path=_spbv13, pause=0.0, only="alpha", refresh=True)
+            _rfsbv13 = False
+        except SystemExit:
+            _rfsbv13 = True
+finally:
+    _ffbv13.targets, _ffbv13.look = _rlbv13
+with open(_spbv13, encoding="utf-8") as _fhbv13:
+    _afbv13 = json.load(_fhbv13)
+check(_lkbv13 == ["Alpha District"] and _afbv13["districts"]["Beta District"] == _w0bv13["Beta District"]
+      and _afbv13["districts"]["Alpha District"]["finding"] == "FEE_DOCUMENT_PUBLISHED"
+      and _afbv13["meta"]["retrieved"] == "2026-11-11" and _afbv13["meta"]["unreachable_retried_once"] == _rtbv13
+      and _m1bv13["by_finding"] == _m2bv13["by_finding"] == {"FEE_DOCUMENT_PUBLISHED": 1, "REACHED_NO_FEE_DOCUMENT": 1}
+      and _rfsbv13,
+      "a look narrowed to one district looks at it once and not twice in a day, and leaves every other record, the "
+      "day of the store's last whole run and that run's second tries as they were. It cannot be given with a refresh")
+_shbv13.rmtree(_tdbv13, ignore_errors=True)
+
+# the store as it stands: what a file browser gave, held to the rule
+with open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8") as _fhbv13:
+    _fdbv13 = json.load(_fhbv13)
+_ldbv13 = [(n, d) for n, r in _fdbv13["districts"].items() for d in r.get("documents") or []
+           if d.get("admitted_by")]
+_ppbv13 = [(n, p) for n, r in _fdbv13["districts"].items() for p in r.get("pages") or []]
+check(_ldbv13 and all(d["found_on"] in _ffbv13.POINTED.get(n, ()) and _ffbv13.plain_file_name(d["label"])
+                      and d["matched_in"] == _ffbv13.FILE_LABEL and not _ffbv13.DOC_EXT.search(d["url"])
+                      and (not d.get("last_modified") or d["last_modified_is"] == _ffbv13.SCRIPT_DATED)
+                      for n, d in _ldbv13)
+      and all(p["url"] in _ffbv13.POINTED.get(n, ()) for n, p in _ppbv13 if p.get("role") == _ffbv13.POINTED_ROLE)
+      and all(p.get("why_not_admitted") == _ffbv13.NOT_ADMITTED for n, p in _ppbv13
+              if p.get("fee_file_names_not_admitted"))
+      and any("file browser" in x and "POINTED" in x for x in _fdbv13["meta"]["limitations"]),
+      f"in the store, each of the {len(_ldbv13)} documents taken by its link text was found on a page a person "
+      "pointed at, has a plain file's name and an address that names no file, and reads its script's date as no "
+      "document's date. The store's own limitations say how a file browser is read")
+
+# a person's reading over a text reading
+_shabv13 = "f" * 64
+_trbv13 = {"url": "https://d.example/s.pdf", "sha256": _shabv13, "finding": "SCHEDULE_STATES_RATES", "why": "w",
+           "name_says_proposed": False, "passages": [{"quote": "q"}], "what_that_list_is": "x",
+           "priced_figures_not_read_as_a_volume_rate": ["$5/copy"], "stated_dates": [],
+           "rates": [{"figure": "$0.25/acre-foot", "basis": "PRODUCTION_OR_WITHDRAWAL", "is_a_ceiling": False,
+                      "is_a_penalty": False, "lead_in": "an initial production fee of",
+                      "applies_to": "for agricultural use"}]}
+_snbv13 = {"what": "its fee schedule for 2027", "by": "Resolution No. 1", "adopted": "November 12, 2026"}
+_hrbv13 = {_shabv13: {"district": "D", "url": "https://d.example/s.pdf", "read_on": "2026-12-13",
+                      "how": "page by page",
+                      "rates": [{"figure": "$0.04/1000 gals.", "basis": "PRODUCTION_OR_WITHDRAWAL", "page": 4,
+                                 "as_printed": "Production Fees $0.04/1000 gals. Authorized Production"}],
+                      "adopted_since": _snbv13}}
+_hwbv13 = dict(_rfbv13._HAND_READINGS)
+try:
+    _rfbv13._HAND_READINGS["documents"] = _hrbv13
+    _o1bv13 = _rfbv13.with_hand_reading(dict(_trbv13))
+    _o2bv13 = _rfbv13.with_hand_reading(json.loads(json.dumps(_o1bv13)))
+    _o3bv13 = _rfbv13.with_hand_reading({"url": "https://d.example/s.pdf", "sha256": _shabv13,
+                                         "finding": "NEEDS_OCR"})
+finally:
+    _rfbv13._HAND_READINGS.clear()
+    _rfbv13._HAND_READINGS.update(_hwbv13)
+check(not {"passages", "priced_figures_not_read_as_a_volume_rate", "what_that_list_is"} & set(_o1bv13)
+      and _o1bv13["figures_the_text_reading_took"] == [
+          {"figure": "$0.25/acre-foot", "basis": "PRODUCTION_OR_WITHDRAWAL", "is_a_ceiling": False,
+           "is_a_penalty": False}]
+      and _o1bv13["what_those_figures_are"] == _rfbv13.TEXT_TOOK
+      and [x["figure"] for x in _o1bv13["rates"]] == ["$0.04/1000 gals."]
+      and _o1bv13["read_by_hand"]["finding_before_this_reading"] == "SCHEDULE_STATES_RATES"
+      and _o1bv13["read_by_hand"]["adopted_since"] == _snbv13 and _o2bv13 == _o1bv13
+      and "figures_the_text_reading_took" not in _o3bv13,
+      "a person's reading of a text document replaces the text reading's figures and keeps them bare beside its own: "
+      "the passages around them, the document's running text, are not kept. Twice gives the same record, and a scan "
+      "that was never read as text has no such figures")
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fhbv13:
+    _fsbv13 = json.load(_fhbv13)["districts"]
+_kpbv13 = [(n, t) for n, r in _fsbv13.items() for d in r["documents"]
+           for t in [json.dumps([d.get("passages"), d.get("rates"), d.get("rates_seen_in_the_ocr_text"),
+                                 d.get("priced_figures_not_read_as_a_volume_rate"), d.get("stated_dates")])]]
+check(not [n for n, t in _kpbv13 if _re.search(r"_{8,}", t)]
+      and not [n for n, r in _fsbv13.items() for d in r["documents"] if d.get("read_by_hand") and "passages" in d],
+      "  in the store no kept passage, figure or date runs through a signature line, where officers are named, and "
+      f"no document a person read keeps the text reading's passages ({len(_kpbv13)} documents)")
+
+# a later schedule that is not posted
+_dfbv13.reload()
+_s1bv13 = _dfbv13._since({"read_by_hand": {"adopted_since": _snbv13}})
+_s2bv13 = _dfbv13._since({"read_by_hand": {"adopted_since": {k: v for k, v in _snbv13.items() if k != "by"}}})
+check(_s1bv13 == (". The district has since adopted its fee schedule for 2027 (Resolution No. 1, November 12, 2026); "
+                  "that schedule's figures are not in a document read here, and these are the ones before it")
+      and "(November 12, 2026)" in _s2bv13 and _dfbv13._since({}) == "" and _dfbv13._since({"read_by_hand": {}}) == "",
+      "where a person's reading names a later schedule the district has adopted, the fee line says the figures are "
+      "the schedule before it; a reading that names none adds nothing")
+_ltbv13 = {n: bool((r["documents"][0].get("read_by_hand") or {}).get("adopted_since"))
+           for n, r in _fsbv13.items() if r["documents"]}
+_SNbv13 = "The district has since adopted"
+check(all((_SNbv13 in _dfbv13.clause(n)) == (later and bool(_dfbv13.clause(n)))
+          and (_SNbv13 in _osbv13.export_clause(n)) == (later and bool(_dfbv13.export_rates(n)))
+          for n, later in _ltbv13.items()),
+      f"  across the store's {len(_ltbv13)} districts the sentence is in the fee line and in the export clause "
+      f"exactly where the first document's reading names one ({sum(_ltbv13.values())})")
+_BVbv13 = "Brazos Valley Groundwater Conservation District"
+_bvbv13 = _fsbv13[_BVbv13]
+_b0bv13 = _bvbv13["documents"][0]
+_clbvbv13 = _dfbv13.clause("Brazos Valley GCD")
+check(_bvbv13["finding"] == "SCHEDULE_STATES_RATES" and _b0bv13["sha256"].startswith("738abe5a3dd0")
+      and [d["finding"] for d in _bvbv13["documents"]]
+      == ["SCHEDULE_STATES_RATES", "CEILING_ONLY", "NO_VOLUME_PRICED_FIGURE"]
+      and [d["read_by_hand"]["finding_before_this_reading"] for d in _bvbv13["documents"]]
+      == ["SCHEDULE_STATES_RATES", "SCHEDULE_STATES_RATES", "NEEDS_OCR"]
+      and "$0.25/acre-foot" in [x["figure"] for x in _b0bv13["figures_the_text_reading_took"]]
+      and not [x for x in _b0bv13["figures_the_text_reading_took"] if "gals." in x["figure"]]
+      and all(x["is_a_ceiling"] for x in _bvbv13["documents"][1]["rates"]) and not _bvbv13["documents"][2]["rates"],
+      "Brazos Valley GCD: the item adopting its 2026 schedule stands first, the item on its 2027 schedule states "
+      "only the maximums its act allows, and the minutes that record the 2027 adoption state no figure. The text "
+      "reading had taken the act's initial $0.25 an acre-foot as a rate and none of the figures priced per 1000 gals.")
+check(_clbvbv13.startswith("district fee schedule, approved November 13, 2025: $0.04373 per 1000 gals.; $0.21, $0.35 "
+                           "per acre-foot on production; $0.21218 per 1000 gals. on water taken out of the district. "
+                           "Separately, $0.06545/1000 gals. is charged on water produced beyond")
+      and (_SNbv13 + " its fee schedule for fiscal year 2027 (Resolution No. 11-12-26.4, November 12, 2026)")
+      in _clbvbv13
+      and ("charges $0.21218/1000 gals. on water taken out of the district. " + _SNbv13)
+      in _osbv13.export_clause("Brazos Valley GCD"),
+      "  its fee line prints the 2026 schedule's production and export figures, the overproduction charge apart, "
+      "and says a schedule for 2027 has been adopted whose figures are not read; the export clause says the same")
+del _clbv13, _iobv13, _shbv13, _tfbv13, _DLbv13, _PGbv13, _askbv13, _lookbv13, _PTbv13, _r1bv13, _a1bv13
+del _d1bv13, _UPbv13, _x1bv13, _SNbv13, _r2bv13, _a2bv13, _r3bv13, _a3bv13, _r4bv13, _a4bv13, _wnbv13, _mnbv13
+del _tdbv13, _spbv13, _rtbv13, _w0bv13, _fhbv13, _lkbv13, _rlbv13, _m1bv13, _m2bv13, _rfsbv13, _afbv13
+del _fdbv13, _ldbv13, _ppbv13, _shabv13, _trbv13, _snbv13, _hrbv13, _hwbv13, _o1bv13, _o2bv13, _o3bv13
+del _fsbv13, _kpbv13, _s1bv13, _s2bv13, _ltbv13, _BVbv13, _bvbv13, _b0bv13, _clbvbv13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

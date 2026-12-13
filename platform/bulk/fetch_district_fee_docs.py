@@ -37,7 +37,7 @@ WHAT A FINDING MEANS, and the limit on each:
   NO_WEBSITE               no site is recorded for the district.
 
 Usage:
-  python3 platform/bulk/fetch_district_fee_docs.py [--limit N] [--pause 1.0]
+  python3 platform/bulk/fetch_district_fee_docs.py [--limit N] [--pause 1.0] [--again] [--only NAME]
 """
 from __future__ import annotations
 
@@ -54,6 +54,7 @@ import robotsrule  # noqa: E402
 
 import refusalrecord  # noqa: E402
 from build_district_rule_docs import (  # noqa: E402
+    _NAME_PAIR, _ROLE_WORDS, _TITLED,
     PAUSE_S, TIMEOUT, UA, _abs, _embeds, _get, _head, _links, _same_site, page_role,
 )
 
@@ -95,6 +96,26 @@ NOTICE = re.compile(r"\b(public\s+hearing|hearing\s+notice|notice\s+of\s+(?:a\s+
 NOTICE_IS = ("a notice announces a hearing or a rulemaking. It is not a fee schedule, nothing in it is read as a fee, and it does not "
              "make the district one that publishes its schedule. It is kept because a fee in the making is worth a second look "
              "after the day it names")
+
+
+def names_someone(label: str | None) -> bool:
+    """Whether a link's text may be a person's name: a run of capitalised words, or a title and a word, with none of
+    the words for a section of a site, by the test page_role keeps for a followed page's label. A site's page for a
+    director or a member of staff is linked by the person's name and carries it in its address (2026-12-13: a look at
+    Brazos Valley GCD's site followed one, for "board" in its address). Such a link is not followed: no fee schedule
+    is listed there, and a page that is not read leaves no address on the record. The text is read as written and with
+    a file name's separators as spaces, so a name joined by hyphens is seen too."""
+    for s in dict.fromkeys((" ".join((label or "").split()), " ".join(_spaced(label or "").split()))):
+        if any(not _ROLE_WORDS.search(m.group(1)) for m in (*_NAME_PAIR.finditer(s), *_TITLED.finditer(s))):
+            return True
+    return False
+
+
+def plain_file_name(label: str | None) -> bool:
+    """Whether every word of a file's name is a word for a section of a site or one of FILE_WORDS, numbers apart: the
+    test a file's name passes before it is kept as a document's label where the address names no file."""
+    words = re.findall(r"[A-Za-z][A-Za-z']*", _spaced(label or ""))
+    return bool(words) and all(w.lower() in FILE_WORDS or _ROLE_WORDS.fullmatch(w) for w in words)
 
 
 def says_notice(doc: dict) -> bool:
@@ -167,15 +188,47 @@ class Robots(refusalrecord.Held):
 
 
 FIRST_PAGES = 3                    # of the pages a document was found on before, how many are read ahead of the crawl
+# Pages a person found a district's fee documents listed on, which the crawl from the home page does not reach. They
+# are read after the pages a document was found on before, outside the page budget, and what they link is judged by
+# FEE_DOC as any other page's is: the person points at a page and admits no document. An entry stays once a document
+# is found there: a file's name given as link text is believed only on a page listed here (harvest).
+#   Brazos Valley GCD (2026-12-13): its file browser lists each board meeting's packet under the meeting, some
+#   hundreds of pages deep. Its fee schedule is adopted by resolution each November: the packet of 13 November 2025
+#   holds the resolution adopting the 2026 schedule, with the schedule; that of 12 November 2026 the item on the 2027
+#   one. The page of its 2026 export-fee hearing is left out: it lists the public's comments beside the notice.
+POINTED = {
+    "Brazos Valley Groundwater Conservation District": ("https://brazosvalleygcd.org/files/?catid=386",
+                                                        "https://brazosvalleygcd.org/files/?catid=424"),
+}
+POINTED_ROLE = "where a person found a fee document listed"
+# The words a file's name may hold, beside numbers and the words for a section of a site (_ROLE_WORDS), where the name
+# is what goes on the record. Any other word may be a person's name: the page of a fee hearing lists the public's
+# letters beside the district's own files, each under its writer's name ("…-proposed-2026-Fee-Schedule-11-11-25.pdf").
+FILE_WORDS = frozenset("item adoption adopting adopt of the by for and to on a an in fy structure final signed "
+                       "executed revised updated effective new copy no number exhibit attachment appendix memo "
+                       "staff summary table tier year pdf doc docx xls xlsx".split())
+NOT_ADMITTED = ("file names on this page that name a fee document, each at an address that carries no file name, "
+                "and are not taken as candidates: the page is not one a person has looked at (POINTED), or the name "
+                "holds a word outside the plain ones, which may be a person's name. The names are not kept; a person "
+                "who looks at the page can point the locator at it")
+FILE_LABEL = "a file's name given as the link text"          # matched_in, beside "link text" and "file name in the URL"
+# What a script answers in Last-Modified is the script's to choose. Brazos Valley's file browser dates each answer by
+# the request (2026-12-13: a download's Last-Modified was its own Date, to the second, and a cache gave a later HEAD
+# the same moment back). So where a document is admitted by its link text, the header is kept with these words.
+SCRIPT_DATED = ("the answer of a script that hands the file over, at an address that names no file. A script may "
+                "date its answer by the request, this one's or an earlier one a cache kept, so this is not read as "
+                "the day the document was made or changed")
 
 
-def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, first: tuple = (), session=None, robots=None) -> dict:
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, first: tuple = (), session=None,
+             robots=None, pointed: tuple = ()) -> dict:
     """Fee-document candidates on one district's site, with where each was found. `first` names pages of the same
     site to read straight after the home page and outside the page budget: the pages an earlier look found a
     document on. A crawl from the home page follows whatever six links rank highest that day, and on 2026-11-11 that
     was six pages of Barton Springs' site and not the one its fee schedule has always been linked from. A caller that
     goes on to ask the site something more (whether a document it no longer links is still served) passes its own
-    `session` and `robots`, so the site's robots.txt is asked for once."""
+    `session` and `robots`, so the site's robots.txt is asked for once. `pointed` names pages of the same site a person
+    found a document listed on (POINTED): they are read after `first`, outside the page budget too."""
     import time
 
     s = session
@@ -208,11 +261,22 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
     pages = [{"url": final, "role": "home", "status": status}]
     seen_pages, docs, seen_docs = {final}, [], set()
 
-    def harvest(page_url: str, page_text: str) -> None:
+    def harvest(page_url: str, page_text: str, pointed_at: bool = False) -> int:
+        """The page's fee-document candidates into `docs`; returns how many file names it passed over (NOT_ADMITTED)."""
+        passed = 0
         for url, label in _links(page_text, page_url) + _embeds(page_text, page_url):
             if url in seen_docs:
                 continue
-            named = FEE_DOC.search(f"{label} {url} {_spaced(url.rsplit('/', 1)[-1])}")
+            # A file browser links each file by its own name, from an address that carries none
+            # ("?upf=dl&id=30459" behind "Item-4-Adoption-of-2027-Fee-Schedule.pdf", Brazos Valley's, found
+            # 2026-12-13). The link's text is then the file's name: it is read with its separators as spaces, as a
+            # name in the address is, and its extension says a document is served there. Such a name is believed only
+            # on a page a person has looked at, and only where every word of it is a plain one: the name is what goes
+            # on the record, and a file browser lists a hearing's letters from the public the same way.
+            by_address = bool(DOC_EXT.search(url) or "drive.google.com" in url.lower())
+            file_label = not by_address and bool(DOC_EXT.search(label.strip()))
+            named = FEE_DOC.search(f"{label} {url} {_spaced(url.rsplit('/', 1)[-1])}"
+                                   + (f" {_spaced(label)}" if file_label else ""))
             if not named:
                 continue
             # WHERE the naming words sit decides what this record may claim. Some
@@ -221,27 +285,39 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
             # only words naming it as a fee schedule are in the file name. That
             # is still the district's own wording, but it is not a label, and a
             # record that says "the label is the only evidence" would be false.
-            in_label = bool(FEE_DOC.search(label))
-            if not (DOC_EXT.search(url) or "drive.google.com" in url.lower()):
-                continue
+            in_label = bool(FEE_DOC.search(label) or (file_label and FEE_DOC.search(_spaced(label))))
+            if not by_address:
+                if not (file_label and in_label):
+                    continue
+                if not (pointed_at and plain_file_name(label)):
+                    passed += 1
+                    continue
             seen_docs.add(url)
             t = f"{label} {url.rsplit('/', 1)[-1]}"
             yrs = sorted({m.group(0) for m in YEAR.finditer(t)})
             docs.append({"url": url, "label": label, "found_on": page_url,
+                         **({"admitted_by": "its link text, a file's name with a document's extension: the address "
+                                            "itself carries none"} if file_label else {}),
                          "matched_on": named.group(0)[:60],
-                         "matched_in": "link text" if in_label else "file name in the URL",
+                         "matched_in": (FILE_LABEL if file_label else
+                                        "link text" if in_label else "file name in the URL"),
                          "name_says_proposed": bool(PROPOSED.search(t)),
                          "name_says_form": bool(FORMLIKE.search(t)),
                          "years_in_name": yrs,
                          "what_the_name_establishes": (
                              "that a document named this way is published at this URL, the naming words appearing in "
-                             + ("the link's own text" if in_label else
+                             + ("the link's own text, which is the file's name" if file_label else
+                                "the link's own text" if in_label else
                                 "the file name in the URL and not in the link text, which names it no further") +
                              ". Nothing here is downloaded or read, so that naming is the only evidence: naming a "
                              "document 'Proposed' is not an adopted fee, naming it 'Form' is not a schedule of rates, "
                              "and a year in a name is the name's year, not a verified effective date")})
+        return passed
 
-    harvest(final, text)
+    def noted(page: dict, passed: int) -> dict:
+        return dict(page, fee_file_names_not_admitted=passed, why_not_admitted=NOT_ADMITTED) if passed else page
+
+    pages[0] = noted(pages[0], harvest(final, text, final in pointed))
     for url in [u for u in dict.fromkeys(first) if _same_site(final, u)][:FIRST_PAGES]:
         if url in seen_pages:
             continue
@@ -260,13 +336,35 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
             continue
         pages.append({"url": fin, "role": "where a document was found before", "status": st})
         if st == 200 and body:
-            harvest(fin, body)
-    budget = max_pages + sum(1 for p in pages if p["role"] == "where a document was found before")
+            pages[-1] = noted(pages[-1], harvest(fin, body, url in pointed or fin in pointed))
+    for url in [u for u in dict.fromkeys(pointed) if _same_site(final, u)]:
+        if url in seen_pages:
+            continue
+        seen_pages.add(url)
+        if not rb.allows(url):
+            pages.append({"url": url, "role": POINTED_ROLE, "status": None, "disallowed_by_robots": True})
+            continue
+        time.sleep(rb.wait(url, pause))
+        st, fin, body = _get(s, url)
+        seen_pages.add(fin)
+        if body.startswith("__error__"):
+            pages.append({"url": url, "role": POINTED_ROLE, "status": st, "refused": body[len("__error__"):]})
+            continue
+        if fin != url and not rb.allows(fin):
+            pages.append({"url": fin, "role": POINTED_ROLE, "status": None, "disallowed_by_robots": True})
+            continue
+        pages.append({"url": fin, "role": POINTED_ROLE, "status": st})
+        if st == 200 and body:
+            pages[-1] = noted(pages[-1], harvest(fin, body, True))
+    budget = max_pages + sum(1 for p in pages if p["role"] in ("where a document was found before", POINTED_ROLE))
+    # A link whose text is a file's name leads to the file, whatever its address looks like: it is harvest's to judge,
+    # and is not followed as a page (a file browser's download links carry no extension in their addresses).
     cands = sorted({(u, l) for u, l in _links(text, final)
-                    if _same_site(final, u) and FEE_PAGE.search(f"{l} {u}") and not DOC_EXT.search(u)},
+                    if _same_site(final, u) and FEE_PAGE.search(f"{l} {u}") and not DOC_EXT.search(u)
+                    and not DOC_EXT.search(l.strip())},
                    key=lambda t: _rank(t[0], t[1]))
     for url, label in cands:
-        if len(pages) >= budget or url in seen_pages:
+        if len(pages) >= budget or url in seen_pages or names_someone(label):
             continue
         seen_pages.add(url)
         if not rb.allows(url):
@@ -283,13 +381,15 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, firs
             continue
         pages.append({"url": fin, "role": page_role(label), "status": st})
         if st == 200 and body:
-            harvest(fin, body)
+            pages[-1] = noted(pages[-1], harvest(fin, body))
     for d in docs:
         if not rb.allows(d["url"]):
             d["disallowed_by_robots"] = True                          # named on a page that may be read; not asked for itself
             continue
         time.sleep(rb.wait(d["url"], pause))
         d.update({k: v for k, v in _head(s, d["url"]).items() if k in ("status", "bytes", "last_modified")})
+        if d.get("admitted_by") and d.get("last_modified"):
+            d["last_modified_is"] = SCRIPT_DATED
     return split_notices({"finding": "FEE_DOCUMENT_PUBLISHED" if docs else "REACHED_NO_FEE_DOCUMENT",
                           "reason": None, "status": status, "pages": pages, "documents": docs,
                           "pages_followed": len(pages), "page_budget": max_pages, "robots": rb.record()})
@@ -350,6 +450,14 @@ def merge_look(rec: dict, was: dict | None, when: str, served=None) -> dict:
         k["why_it_is_kept"] = KEPT_BECAUSE
         kept.append(k)
     out: dict = dict(rec, documents=list(rec.get("documents") or []) + kept)
+    # A notice an earlier look found is kept the same way (2026-12-13): a hearing's notice leaves a site's pages once
+    # the hearing is held, and the record that it was posted is how a later look knows a schedule was due.
+    seen_now = {n["url"] for n in rec.get("notices") or []} | now
+    old_notices = [dict(n, **{"last_seen_linked": n.get("last_seen_linked") or was.get("looked_at"),
+                              "not_linked_at_the_look_of": when})
+                   for n in was.get("notices") or [] if n["url"] not in seen_now]
+    if old_notices:
+        out["notices"] = list(rec.get("notices") or []) + old_notices
     if kept and rec.get("finding") == "REACHED_NO_FEE_DOCUMENT" and any((k.get("at_its_address") or {}).get("status") == 200 for k in kept):
         out["finding"] = "FEE_DOCUMENT_PUBLISHED"
         out["finding_note"] = ("no fee document is linked on the pages this look followed; the documents an earlier look found are still "
@@ -429,7 +537,7 @@ def look(name: str, site: str, counties: list, was: dict | None, pause: float = 
     robotsrule.guard(s, rb, time.sleep)                               # a redirect into a disallowed page is not followed
     seen = _seen_before(was)
     first = tuple(dict.fromkeys(d["found_on"] for d in (seen or {}).get("documents") or [] if d.get("found_on")))
-    rec = discover(site, pause=pause, first=first, session=s, robots=rb)
+    rec = discover(site, pause=pause, first=first, session=s, robots=rb, pointed=POINTED.get(name, ()))
     rec.update({"district": name, "counties": counties, "website": site, "looked_at": today})
     if rec["finding"] in ("SITE_UNREACHABLE", "SITE_REFUSED"):
         return _keep_what_was_seen(rec, was)
@@ -493,6 +601,12 @@ def meta_of(held: dict, targeted: int, dropped: list, retried: list, today: str)
             "URL. Some districts link a fee schedule from text reading only 'View Document', or from an icon with no "
             "text at all; the file name is still the district's own wording, but a record naming the link text as its "
             "evidence when the link text is empty would be false.",
+            "A file browser lists each file by its own name, at an address that names none. Such a link is taken as a "
+            "candidate only on a page a person has looked at and listed in the locator (POINTED), and only where "
+            "every word of the file's name is a plain one; the document then says it was admitted by its link text. "
+            "Anywhere else such names are counted on the page's record (fee_file_names_not_admitted) and not kept: "
+            "the page of a hearing lists the public's letters beside the district's own files, each under its "
+            "writer's name. A link whose text may be a person's name is not followed as a page.",
             "REACHED_NO_FEE_DOCUMENT is bounded by the page budget and by the district's own labelling. It is a reason "
             "to consider a request, not proof that nothing is published.",
             "A refusal is recorded and the district is left alone. Nothing here retries a refusal differently, changes "
@@ -529,7 +643,7 @@ def meta_of(held: dict, targeted: int, dropped: list, retried: list, today: str)
 
 
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
-          refresh: bool = False, again: bool = False) -> dict:
+          refresh: bool = False, again: bool = False, only: str = "") -> dict:
     # Resuming is the default: a settled finding is kept and only a refusal or an
     # unreachable site is tried again, so a re-run costs a handful of requests
     # instead of 38 sites' worth. That thrift has one sharp edge — a record
@@ -537,10 +651,18 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     # store can end up half one shape and half another. --refresh discards what
     # is held and crawls every district again; it is what any change to the
     # shape of a record requires.
-    prior = {}
+    # `only` looks once more at the districts whose name holds it, and at no other (2026-12-13): a person found a
+    # district's schedule on a page the crawl does not reach, and one district's look is no reason to ask every
+    # other district's site again. Every other record stays as it is, and the store keeps the day of its last whole
+    # run, since each record carries its own.
+    prior, prior_meta, prior_day = {}, {}, None
     if os.path.exists(out_path):
         with open(out_path, encoding="utf-8") as fh:
-            prior = json.load(fh).get("districts") or {}
+            _held = json.load(fh)
+        prior, prior_meta = _held.get("districts") or {}, _held.get("meta") or {}
+        prior_day = prior_meta.get("retrieved")
+    if only and refresh:
+        raise SystemExit("--only looks at the districts it names and keeps the rest: it cannot be given with --refresh")
     held = {} if refresh else dict(prior)
     todo = targets()
     # A DISTRICT THAT NO LONGER NEEDS SEARCHING LEAVES. Guadalupe was crawled
@@ -559,8 +681,10 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     for name, site, counties in todo:
         # --again looks at every district once more, and not twice in a day: a district replaces its schedule each
         # fiscal year, and a settled finding kept for ever is how Barton Springs' FY25 schedule outlived its successor.
+        if only and only.lower() not in name.lower():
+            continue
         settled = name in held and held[name].get("finding") not in (None, "SITE_REFUSED", "SITE_UNREACHABLE")
-        if settled and not (again and held[name].get("looked_at") != today):
+        if settled and not ((again or only) and held[name].get("looked_at") != today):
             continue
         if limit is not None and done >= limit:
             break
@@ -584,6 +708,8 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     # SITE_REFUSED district has made a decision and is left alone.
     retried = []
     for name in list(dict.fromkeys(missed + [n for n, r in held.items() if r.get("finding") == "SITE_UNREACHABLE"])):
+        if only and only.lower() not in name.lower():
+            continue
         site = held[name].get("website")
         if not site:
             continue
@@ -595,7 +721,9 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
             held[name] = rec                                         # reached at the second attempt, or never seen before
         print(f"  retry {rec['finding']:<24} {name[:46]:<46} {len(rec.get('documents') or [])} doc(s)", flush=True)
 
-    meta = meta_of(held, len(todo), dropped, retried, today)
+    meta = meta_of(held, len(todo), dropped, retried, (prior_day or today) if only else today)
+    if only:                                           # the sites the last whole run tried twice stay on its record
+        meta["unreachable_retried_once"] = list(prior_meta.get("unreachable_retried_once") or []) + retried
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"meta": meta, "districts": held}, fh, separators=(",", ":"))
@@ -613,9 +741,12 @@ def main(argv=None) -> int:
     ap.add_argument("--again", action="store_true",
                     help="look once more at every district not looked at today, the pages its documents were found on "
                          "first, and keep what an earlier look found beside what this one finds")
+    ap.add_argument("--only", default="",
+                    help="look once more at the districts whose name holds this, and at no other; every other record, "
+                         "and the day of the store's last whole run, stay as they are")
     a = ap.parse_args(argv)
     refusalrecord.keep()                  # what this run is refused goes on record as it ends
-    m = build(limit=a.limit, pause=a.pause, refresh=a.refresh, again=a.again)
+    m = build(limit=a.limit, pause=a.pause, refresh=a.refresh, again=a.again, only=a.only)
     print(f"{m['districts_looked_at']} of {m['districts_targeted']} districts looked at: {m['by_finding']} → {OUT}")
     return 0
 

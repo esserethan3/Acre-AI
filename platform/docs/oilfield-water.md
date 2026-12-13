@@ -5406,6 +5406,14 @@ record cites by hash is on `main`.
   against 53, the presentation suite 57 against 51, the portal suite 144 against 126, the tenancy suite 44 against
   41 and the type check 109 against 89, each longer than in run 3608, and the suite still took 3.4 minutes less. The
   job ended 11.2 minutes inside its 30-minute limit.
+- *2026-12-13, #241:* the production index kept through the suite's releases: `6acf80db`. `checks.sh` passed in full
+  on it in 14.8 minutes (10:52 to 11:07 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3612 (id 49102003792), passed every step
+  from 11:07 to 11:13 UTC. #241 merged with a merge commit, `2bc43360`, at 11:15 UTC. The push that merged it ran the
+  full job, run 3613 (id 49102719665), from 11:15 to 11:33 UTC: every suite and the type check passed, in 18.0
+  minutes, against run 3611's 18.8. The ETL suite took 7.7 minutes against 8.2, the checkout 47 seconds against 54,
+  the presentation suite 57 as before, the portal suite 149 against 144, the tenancy suite 44 as before and the type
+  check 101 against 109. The job ended 12.0 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7606,15 +7614,25 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Barton Springs/EACD after its amendments (from the re-read of 2026-11-11):** Volume 2 of its Rules, the Well
   Construction Standards, is not read. No other district's site was searched for a board order. Its fee schedule for
   fiscal year 2027 was read later that day.
-- **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's hearing on export fees for fiscal
-  year 2027 was on 2026-11-12. The locator's own look at its site on 11-13, narrowed to that district and written to
-  scratch, not to the store, found no fee document on the six pages it followed, and the hearing's notice is no longer
-  linked from them: look again in December. Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30,
+- **After the fee-document locator's second look (2026-11-11):** Brazos Valley GCD's schedule was found and read on
+  2026-12-13 (its section, below), and what is left of it is the next entry.
+  Kimble County GCD's hearing, on its water export fee rule, is on 2026-11-30,
   and its site's robots.txt answered HTTP 403 on 2026-11-15, so the site is not asked again: what the hearing decides
   must come another way. Bee GCD's, Goliad County GCD's and Southwestern Travis County GCD's sites were
   not reached. Brazoria County GCD's site bars crawlers and South Plains UWCD's refused: a person can look at either.
   The scheduled change check, and the crawlers a person runs for district rules, management plans, permit registers,
   production reports and fee documents, ask each host for its robots.txt since 2026-11-12.
+- **Brazos Valley GCD's schedule for 2027 (from 2026-12-13):** adopted on 2026-11-12 by Resolution No. 11-12-26.4, its
+  text not on the site on 2026-12-13. Look again from January: `fetch_district_fee_docs.py --only "Brazos Valley"`,
+  with the page of the meeting whose packet holds it added to `POINTED` if it is on neither page listed. Read it by
+  hand and give the 2026 reading `replaced_by` in place of `adopted_since`: the fee line then prints the 2027
+  figures. The District adopts the next year's schedule the same way each November.
+- **The fee reader's kept passages (from 2026-12-13):** a text reading keeps the running text around each figure, and
+  a resolution's or a board packet's can run through a signature line or a table of names. A person's reading drops
+  them; a document no person has read keeps them. A scan of the 49 documents' kept text on 12-13 found no signature
+  line, and the suite now holds the store to that. It cannot see a name that stands without one: a new document's
+  passages are read, masked, before its store lands. The rules and register crawlers were not examined for a link
+  that may name a person, which the fee locator no longer follows.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -13906,3 +13924,124 @@ runner).
 **Tests.** The check that holds each kept reader to a cached reader of its module, under the name the list gives,
 now counts fifteen. The suite passed in full with the readers kept: 9,160 checks. No store and no golden row
 changed.
+
+## Brazos Valley GCD's fee schedule, found in its file browser and read by a person (2026-12-13)
+
+"Still to do" had this district down as "look again in December": its hearing on export fees for fiscal year 2027
+was on 2026-11-12, and the locator had seen only the hearing's notice.
+
+**What the district posts, and where.**
+- *Its approved minutes of that meeting,* four scanned pages, read by eye: the Board adopted Resolution No.
+  11-12-26.4 for the FY 2027 fee schedule, unanimously. They state no figure, and the resolution's own text is not
+  on the site.
+- *Each board meeting's packet* is in the site's file browser, under the meeting. The item of 13 November 2025 holds
+  Resolution No. 11-13-25.4, adopting the 2026 fee schedule, with the schedule. The item of 12 November 2026 holds the
+  2026 schedule restated, the maximum rates the District's act allows for 2027, and the recommendation put to the
+  Board: the production fees and the Tier 1 export fee as in 2026, the Tier 2 export fee raised 3.00 percent, to
+  its maximum.
+- *Its rules as amended 15 July 2026* are the rules already read, on 2026-10-29.
+
+**The schedule for 2026,** as it prints its figures:
+
+| Charge | As printed | Charged on |
+|---|---|---|
+| Public, municipal and rural water supply, non-exempt | $0.04373/1000 gals. | authorized production |
+| All other non-exempt | $0.04373/1000 gals. | authorized production |
+| Agricultural use | $0.21/ acre-foot | authorized production |
+| Steam electric generation | $0.35/acre-foot | authorized production |
+| Overproduction | $0.06545/1000 gals. overproduced | a penalty, kept apart |
+| Export, Tier 2 | $0.21218/1000 gals. exported | water produced, metered and transported |
+| Export, Tier 1 | a rule, not a figure (below) | permitted water not transported |
+
+Tier 1 is printed as "The difference of $0.17/1000 gallons authorized and the adopted production fee or a fee
+negotiated between the District and the transporter": a rule for working a fee out, and none is worked out here.
+The year before, the item's memorandum says, the non-exempt fee was $0.01465 per 1,000 gallons, a third of 2026's.
+The maximums the act allows are kept as ceilings: for 2026, $0.385 an acre-foot and $0.06545 per 1,000 gallons; for
+2027, $0.3925 and $0.066725, and $0.21855 per 1,000 gallons on Tier 2 export.
+
+**Why the locator had not found it, and what changed in it** (`fetch_district_fee_docs.py`).
+- *A file browser's links.* It links each file by the file's own name, from an address that names none
+  (`?upf=dl&id=…`), and the locator took a document only where the address ended in a document's extension. A link
+  whose text is a file's name is now a candidate too, on two conditions: the page is one a person has looked at
+  and listed in the module (`POINTED`, the two meetings' pages), and every word of the name is a plain one. The
+  reason is on the same site. The page of the 2026 fee hearing lists the public's letters beside the District's own
+  files, each under its writer's name, and a file's name is what goes on the record. Anywhere else such names are
+  counted on the page's record and not kept.
+- *A link that may name a person is not followed.* A scratch look had followed a director's page, linked by the
+  director's name, for "board" in its address. The fix of 2026-11-13 kept such a label out of a page's role; the
+  page was still read and its address kept. A link to a file is no longer followed as a page either.
+- *`--only NAME`* looks once more at the districts whose name holds NAME: one district's news is no reason to ask
+  66 other sites again. Every other record, the day of the store's last whole run and that run's second tries
+  stay as they were.
+- *A notice an earlier look found is kept,* as a document is. The first run narrowed to the district dropped the
+  hearing's notice from its record.
+- *A script's date is not a document's.* The file browser dates each answer by the request: a download's
+  Last-Modified was its own Date to the second, and a cache gave a later HEAD the same moment back. Where a
+  document is taken by its link text, the header is kept with words that say so.
+- *The look of 12-13* followed the regular board meetings page among its six and found the approved minutes there,
+  linked as the minutes of the export fee hearing: three documents in all.
+
+**Why a person read them, and what changed in the reader** (`read_district_fee_docs.py`).
+- *The text reading got both items wrong.* It took the act's initial fee, $0.25 an acre-foot, recited in the
+  resolution, as a rate, and passed over every figure priced "/1000 gals.", a unit its pattern does not know.
+- *Its passages are the document's running text.* Before anything was written to the store they were printed with
+  every capitalised word outside a short list masked. One ran through the resolution's signature lines, where two
+  officers are named. The 2027 item has a statement of an account and a table of estimated revenue by permit
+  holder on the pages beside its figures.
+- *So a person's reading replaces a text reading,* as it replaces OCR's. The figures the text reading took are kept
+  bare (`figures_the_text_reading_took`), so the two can be compared, and its passages are not kept. No record
+  already in the store changed: the fourteen documents a person had read were scans and Word files, with no
+  passages.
+- *Three readings* were added to `district_fee_hand_read.yaml`: the 2026 item, every page, from its text layer; the
+  2027 item, pages 2 and 4, with the account statement and the table by permit holder left unread; and the
+  minutes, each page rendered and read by eye, with who moved and who seconded left out at a mark.
+- *A slip in the reading:* to print the 2027 item's text the wrong page was masked, the text layer having been taken
+  to start a page later than it does, and the table by permit holder was printed to the session unmasked. None of
+  it was written to a file, a store, a note or this page. A page is now printed only once what is on it is known.
+
+**A schedule adopted and not yet posted** (`districtfees.py`). The 2026 schedule is the newest whose figures are
+posted, and one for 2027 has been adopted. A reading can now say so (`adopted_since`: what, by which resolution,
+when, and how it is known), and the fee line and the oilfield supply line's export clause print the figures as the
+schedule before it:
+
+> district fee schedule, approved November 13, 2025: $0.04373 per 1000 gals.; $0.21, $0.35 per acre-foot on
+> production; $0.21218 per 1000 gals. on water taken out of the district. Separately, $0.06545/1000 gals. is
+> charged on water produced beyond what the permit authorises or on a late filing — a penalty, not the price of
+> permitted water. The district has since adopted its fee schedule for fiscal year 2027 (Resolution No. 11-12-26.4,
+> November 12, 2026); that schedule's figures are not in a document read here, and these are the ones before it
+
+The 2027 item is filed as stating ceilings only and the minutes as stating no figure, so neither stands in front
+of the 2026 schedule.
+
+**What moved.**
+
+| Store | Before | After |
+|---|---|---|
+| `district_fee_docs.json`: districts publishing, with no fee document, documents | 25, 40, 43 | 26, 39, 46 |
+| `district_fee_schedules.json`: documents, districts, districts settling a rate | 46, 26, 18 | 49, 27, 19 |
+| `district_fee_requests.json`: requests prepared and not sent, their counties | 40, 104 | 39, 102 |
+| County coverage: counties under a district publishing a schedule, stating a rate | 41, 26 | 43, 28 |
+
+- In each store Brazos Valley GCD's record is the one that changed, with the counts and, in the locator's, a
+  limitation on file browsers. The locator's day stays 2026-11-11, the day of its last whole run.
+- *Golden rows:* seven oilfield-supply-wells rows, stale only because `district_fee_schedules.json` changed. Its
+  one change is Brazos Valley GCD's record, and no golden parcel lies in that district. `golden_now.py`: stale 7,
+  words moved 0, checked facts moved 0. `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand,
+  none stale. The golden file changed in that store's hash under those seven rows and nowhere else.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+- *The site* was asked about sixty times in half an hour, each a GET or a HEAD its robots.txt allows: three looks
+  where one would have done, had the locator been right the first time.
+
+**Tests.** The suite was run once before the land, as a store rebuilt by hand requires: 17 checks failed, each
+pinning a count the new record moved (documents, districts, counties, requests, readings). Each now holds the rule
+(the store's own count, the locator's records, the counties of the store's districts), with the day's figure in
+its message. A new block of 13 checks, on made-up pages and on the stores:
+- a file browser's link is a candidate on a pointed page and nowhere else, and never under a name that is not
+  plain; a link that may name a person is not followed, nor a file's link followed as a page;
+- a notice is kept across looks, and a look narrowed to one district leaves the rest of the store alone;
+- a person's reading drops a text reading's passages, keeps its figures bare, and twice gives the same record;
+- no kept text in the store runs through a signature line, and no document a person read keeps passages;
+- the sentence on a later schedule is in the fee line and the export clause exactly where a reading names one;
+- Brazos Valley GCD's three documents, their findings and its fee line.
+
+The suite then passed in full: 9,182 checks.

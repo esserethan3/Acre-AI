@@ -141,9 +141,10 @@ _ROLE_WORDS = re.compile(
     r"october|november|december)\b", re.I)
 # every pair of adjacent capitalised words, overlapping, so a word of a section cannot shelter the name beside it
 _NAME_PAIR = re.compile(r"(?=\b([A-Z][a-z'\-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'\-]+)\b)")
-# a title before a capitalised word outside the sections' words is a person's title and name ("Director Smith")
-_TITLED = re.compile(r"\b(?:Director|President|Vice|Secretary|Treasurer|Chair\w*|Member|Manager|Mr|Mrs|Ms|Dr|Hon)\.?\s+"
-                     r"([A-Z][a-z'\-]+)")
+# a title before a capitalised word outside the sections' words is a person's title and name ("Director Smith"),
+# and so is the word in parentheses after one ("General Manager (Smith)")
+_TITLED = re.compile(r"\b(?:Director|President|Vice|Secretary|Treasurer|Chair\w*|Member|Manager|Mr|Mrs|Ms|Dr|Hon)"
+                     r"(?:\.?\s+|\s*\(\s*)([A-Z][a-z'\-]+)")
 
 
 def page_role(label: str | None) -> str:
@@ -162,7 +163,8 @@ def page_role(label: str | None) -> str:
 # the draft itself and files each under its writer's name: the name is in the link's text and in the file's address.
 # The crawl of 2026-09-16 kept such links for three months. A comment is not the rules and is never read, so a link
 # to one is counted on the district's record and neither kept nor followed; so is any other link whose words may be
-# a person's name, an initial or a title before a capitalised word. No person's name is stored.
+# a person's name: an initial or a title before a capitalised word, or a common given name before a word that is no
+# word for a document or a place (the given-name test, below). No person's name is stored.
 _COMMENT = re.compile(_L + r"(comments?|suggestions?|suggested|recommendations)" + _R, re.I)
 _ON_A_PROPOSAL = re.compile(_L + r"(propos\w+|drafts?|revisions?|rulemaking|amendments?)" + _R, re.I)
 # a lone letter after one of these labels a part of a document ("Appendix B", "Zone A", "Rev C"), not a person
@@ -175,8 +177,8 @@ NOT_KEPT = {
     "comments_on_a_proposal": ("a link whose own words say it is comments, suggestions or recommendations on a "
                                "proposal, a draft, revisions or a rulemaking: the public's comments are filed under "
                                "their writers' names, and a comment is not the rules"),
-    "may_name_a_person": ("a link whose text or file name holds an initial or a title before a capitalised word, as a "
-                          "person's name is written"),
+    "may_name_a_person": ("a link whose text or file name holds an initial, a title or a common given name before a "
+                          "word that is no word for a document or a place, as a person's name is written"),
     "a_page_about_one_permit_holder": ("a page that reports on one permit holder, linked by the holder's name and "
                                        "carrying it in its address"),
 }
@@ -206,8 +208,69 @@ def _initialed(text: str) -> bool:
 
 
 def _titled(text: str) -> bool:
-    """A person's title before a capitalised word that is no word for a section of a site ("Director Smith")."""
-    return any(not _ROLE_WORDS.fullmatch(m.group(1)) for m in _TITLED.finditer(text or ""))
+    """A person's title before a capitalised word that is no word for a section of a site ("Director Smith"), the
+    word in parentheses too ("General Manager (Smith)") unless it is a word for a version of a document."""
+    return any(not _ROLE_WORDS.fullmatch(m.group(1)) and m.group(1).lower() not in _A_VERSION
+               for m in _TITLED.finditer(text or ""))
+
+
+# THE GIVEN-NAME TEST (2026-12-13). The two tests above see a name written with an initial or a title. A look at
+# Refugio GCD's rules page that day kept a link to alternate rule revisions filed under a first name and a surname,
+# two plain words, which neither sees. A given name alone proves little, half the county names of Texas are one, so
+# the test wants the word after it to be no word for a document, a body or a place.
+_GIVEN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "given_names.txt")
+_given_names: frozenset | None = None
+# a given name after one of these is a place ("San Antonio", "Santa Rita", "Fort Stockton", "Lake Travis")
+_PLACE_BEFORE = frozenset("san santa st saint fort port mount mt lake point camp cape el la las los de del".split())
+# places whose first word is a given name
+_PLACE_PAIRS = frozenset({("jeff", "davis"), ("jim", "hogg"), ("jim", "wells"), ("tom", "green"), ("george", "west"),
+                          ("rita", "blanca"), ("glenn", "heights")})
+# the word after a given name that makes it no person: geography, an institution, or a word for a document
+_AFTER_A_GIVEN_NAME = frozenset(
+    "county counties creek river springs spring lake lakes valley ranch road street avenue park city bend hills hill "
+    "mountains mountain peak chalk group formation aquifer sand sands shale limestone basin bay island pass draw "
+    "branch fork canyon dam reservoir field unit lease pool school isd college university hospital church cemetery "
+    "foundation trust estate estates subdivision addition tract survey up down analysis text summary number status "
+    "act law code".split())
+# words for a version of a document, which follow a title in parentheses ("General Manager (Version 20261015)")
+_A_VERSION = frozenset("version ver rev revised revision revisions draft final alternate recommended updated dated "
+                       "signed clean redline marked".split())
+_SURNAME_FIRST = re.compile(r"\b([A-Z][A-Za-z'’\-]+),\s+([A-Z][A-Za-z]+)\b")
+
+
+def given_names() -> frozenset:
+    """Common given names, lower-case, from given_names.txt beside this file: a list of words, naming no one."""
+    global _given_names
+    if _given_names is None:
+        with open(_GIVEN_PATH, encoding="utf-8") as fh:
+            _given_names = frozenset(ln.strip() for ln in fh if ln.strip() and not ln.startswith("#"))
+    return _given_names
+
+
+def _no_surname(word: str) -> bool:
+    """True where the word after a given name is a word for a document, a body or a place, or too short to tell."""
+    w = word.lower()
+    w = w[:-2] if w.endswith(("'s", "’s")) else w
+    return len(w) < 3 or w in _AFTER_A_GIVEN_NAME or bool(_ROLE_WORDS.fullmatch(w))
+
+
+def _given_named(text: str, lower_too: bool = False) -> bool:
+    """A common given name before a word that is no word for a document or a place ("Jane Example Revisions"), or
+    after a surname and a comma ("Example, Jane"). `lower_too` reads a name written all in small letters, as a file's
+    name often is ("jane-example-revisions"); in a link's own text the two words want capitals."""
+    given = given_names()
+    cased = lambda w: w[:1].isupper() or (lower_too and w.islower())                    # noqa: E731
+    toks = _TOKEN.findall(text or "")
+    for i in range(len(toks) - 1):
+        name, nxt = toks[i].rstrip("."), toks[i + 1].rstrip(".")
+        if name.lower() not in given or not cased(name) or not cased(nxt):
+            continue
+        prev = toks[i - 1].rstrip(".").lower() if i else ""
+        if prev in _PLACE_BEFORE or (name.lower(), nxt.lower()) in _PLACE_PAIRS or _no_surname(nxt):
+            continue
+        return True
+    return any(m.group(2).lower() in given and not _no_surname(m.group(1))
+               for m in _SURNAME_FIRST.finditer(text or ""))
 
 
 def not_kept(label: str | None, url: str | None) -> str | None:
@@ -219,6 +282,8 @@ def not_kept(label: str | None, url: str | None) -> str | None:
     if _COMMENT.search(both) and _ON_A_PROPOSAL.search(both):
         return "comments_on_a_proposal"
     if any(_initialed(t) or _titled(t) for t in (label or "", words)):
+        return "may_name_a_person"
+    if _given_named(label or "") or _given_named(words, lower_too=True):
         return "may_name_a_person"
     return None
 

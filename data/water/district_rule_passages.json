@@ -9348,40 +9348,39 @@
     "Refugio"
    ],
    "document_url":"https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf",
-   "download":"517,168 bytes",
+   "download":"already on disk",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.rgcd.org/rules-of-the-district",
    "link_text":"Rules of the District",
    "looks_like_a_draft":false,
+   "not_kept":{
+    "may_name_a_person":1
+   },
    "other_documents_named_rules":[
     {
-     "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
-     "url":"https://www.rgcd.org/files/f112d4547/RGCD+-+Rules+of+the+District+-+Management+Recommended+Revisions+-+20260827.pdf"
+     "link_text":"Comparison of 2024 Adopted Rules to Alternate Rule Revisions - RGCD General Manager (Version 20261015)",
+     "url":"https://www.rgcd.org/files/b14f83459/RGCD+-+Rule+Comparison+of+2024+Adopted+to+GM+Alternate+20261015.pdf"
     },
     {
-     "link_text":"2026 Proposed Rules of the District - Version 20260720",
-     "url":"https://www.rgcd.org/files/61490cb9a/RGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260720.pdf"
+     "link_text":"Comparison of Alternate Rule Revisions - General Manager Version 20261015 to Version 20261029",
+     "url":"https://www.rgcd.org/files/7673b88b5/RGCD+-+Rule+Comparison+of+GM+Alternate+20261015+to+GM+Alternate+20261029.pdf"
     },
     {
-     "link_text":"2026 Proposed Rules of the District",
-     "url":"https://www.rgcd.org/files/fd8af5a7e/RGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
+     "link_text":"Alternate Rule Revisions - RGCD General Manager (Version 20261029)",
+     "url":"https://www.rgcd.org/files/5a29054e4/RGCD+-+2026+Proposed+Rules+-+GM+Alternate+Revisions+-+Ver+20261029.pdf"
     },
     {
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
-     "url":"https://www.rgcd.org/files/3704f5066/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf"
+     "link_text":"2026 Proposed Rules of the District (Version 20261019)",
+     "url":"https://www.rgcd.org/files/ae082cbe8/RGCD+-+Rules+of+the+District+-+2026+Proposed+Rules+of+the+District+-+20261019.pdf"
     },
     {
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Version 20260720",
-     "url":"https://www.rgcd.org/files/a4e519708/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed+Ver+20260720.pdf"
+     "link_text":"Alternate Rule Revisions - RGCD General Manager (Version 20261015)",
+     "url":"https://www.rgcd.org/files/ccc71af83/RGCD+-+2026+Proposed+Rules+-+GM+Alternate+Revisions+-+Ver+20261015.pdf"
     },
     {
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
-     "url":"https://www.rgcd.org/files/3f7d56c7a/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf"
-    },
-    {
-     "link_text":"Comparison of 2026 Proposed Rules - Version 20260720 to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
-     "url":"https://www.rgcd.org/files/85015e3e0/RGCD+-+Rule+Comparison+2026+Proposed+Rev+20260720+to+2026+GM+Proposed+Rev+20260827.pdf"
+     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules of the District (Version 20261019)",
+     "url":"https://www.rgcd.org/files/1deec1cfc/RGCD+-+Rule+Comparison+of+2024+Adopted+to+2026+Proposed+20261019.pdf"
     }
    ],
    "pages":99,
@@ -12694,7 +12693,8 @@
   "looks_like_a_draft":[],
   "method":"one download at a time with a pause, into data/water/raw/district_rules/ which is not in git; pdftotext -layout; then a regex per question collects up to four candidate passages with the page and the nearest numbered heading above them.",
   "not_kept":{
-   "comments_on_a_proposal":5
+   "comments_on_a_proposal":5,
+   "may_name_a_person":1
   },
   "nothing_is_encoded_here":"data/water/district_rules.yaml takes a value only with its quoted rule number, chosen by someone who read around it. No value moves from this file to that one automatically.",
   "other_documents_named_rules":"the rules-named documents on the same site that were not read, in rank order after the one that was. A district that later adopts the proposal listed there will need this file re-run. The public's comments on a proposal are not listed, nor any link that may name a person: a comment is filed under its writer's name, and no person's name is stored (not_kept counts them, from 2026-12-13).",
@@ -12709,7 +12709,7 @@
   },
   "version":"district-rule-passages-4",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
-  "what_is_not_kept":"comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial or a title before a capitalised word, as a person's name is written",
+  "what_is_not_kept":"comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial, a title or a common given name before a word that is no word for a document or a place, as a person's name is written",
   "with_a_per_acre_quantity":35,
   "with_a_production_passage":70
  }

@@ -49732,6 +49732,46 @@ del _o4tp13, _n6tp13, _vctp13, _txtp13
 del _thtp13, _tdtp13, _dptp13, _optp13, _e1tp13, _dytp, _dctp, _s1tp13, _s2tp13, _todaytp13, _x1tp13, _x2tp13
 del _pptp13, _oftp13, _pstp, _fttp, _o1tp13, _o2tp13
 
+# ------------------------ the crawlers' name test sees a given name before a surname (2026-12-13)
+print("\nthe crawlers' name test: a given name before a word that is no word for a document or a place")
+import build_district_rule_docs as _rdgn13                                     # noqa: E402
+import fetch_district_permit_registers as _prgn13                              # noqa: E402
+_gngn13 = _rdgn13.given_names()
+check(len(_gngn13) >= 400 and all(n.isalpha() and n.islower() for n in _gngn13)
+      and {"jane", "john", "mary", "robert", "maria", "jose"} <= _gngn13
+      and not _gngn13 & {"may", "june", "april", "august", "will", "grant", "rose", "page", "austin",
+                         "houston", "victoria", "martin", "travis", "taylor", "jackson", "lee", "mason", "jack"},
+      f"the list beside the crawler holds {len(_gngn13)} common given names, words only, and leaves out the names "
+      "that are also months, common words of a rules title or Texas counties")
+_nkgn13 = _rdgn13.not_kept
+_Ugn13 = "https://x.org/files/ab/"
+check(_nkgn13("Example Alternate Rule Revisions with Other Provisions (Version 20261029)",
+              _Ugn13 + "XGCD+-+Jane+Example+Revisions+w+Other+Provisions+-+Ver+20261029.pdf") == "may_name_a_person"
+      and _nkgn13("Rules", _Ugn13 + "jane-example-alternate-revisions.pdf") == "may_name_a_person"
+      and _nkgn13("Rules as proposed by Jane Example", _Ugn13 + "r.pdf") == "may_name_a_person"
+      and _nkgn13("Rules proposed by Example, Jane", _Ugn13 + "r.pdf") == "may_name_a_person"
+      and _nkgn13("JANE EXAMPLE RULES", _Ugn13 + "r.pdf") == "may_name_a_person"
+      and _prgn13.left_out("Permit Rules - Jane Example", _Ugn13 + "r.pdf") == "may_name_a_person",
+      "a link filed under a given name and a surname is counted and not kept, by its text or by its file's name "
+      "alone, in capitals or in a file name's small letters, and surname first: the form Refugio GCD's page showed")
+check(_nkgn13("Comparison of 2024 Adopted Rules to Alternate Rule Revisions - XGCD General Manager (Example)",
+              _Ugn13 + "c.pdf") == "may_name_a_person"
+      and _nkgn13("Alternate Rule Revisions - XGCD General Manager (Version 20261015)", _Ugn13 + "a.pdf") is None
+      and _nkgn13("Comparison of Alternate Rule Revisions - General Manager Version 20261015 to Version 20261029",
+                  _Ugn13 + "XGCD+-+Rule+Comparison+of+GM+Alternate+20261015+to+GM+Alternate+20261029.pdf") is None,
+      "  a name in parentheses after a title is counted, and a version after a title is not: 'General Manager "
+      "Version' had been counted as a person, which lost a district's own comparison")
+check(not [t for t in ("Rules of the Victoria County Groundwater Conservation District",
+                       "Jeff Davis County UWCD Rules", "Jim Wells County Rules", "Tom Green County Rules",
+                       "George West Rules", "San Antonio Pool Rules", "Santa Rita UWCD Rules", "Lake Travis Rules",
+                       "Rita Blanca Aquifer Rules", "Mark Up of the Draft Rules", "Bill Analysis of the Rules",
+                       "Rules of the District - Adopted October 21, 2024", "District Rules revised 11282023")
+           if _nkgn13(t, _Ugn13 + "r.pdf")]
+      and _nkgn13("Rules", "https://x.org/files/jeff-davis-county-uwcd-rules.pdf") is None
+      and _nkgn13("will serve letter rules", _Ugn13 + "r.pdf") is None,
+      "  a county, a town or a lake named for a person is no person, nor a given name before a word for a document")
+del _rdgn13, _prgn13, _gngn13, _nkgn13, _Ugn13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

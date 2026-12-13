@@ -5517,6 +5517,16 @@ record cites by hash is on `main`.
   the type check 70 against 74; the checkout took 53 seconds against 51. The job ended 16.2 minutes inside its
   30-minute limit. The merge commit was pushed to the working branch after `checks.sh` passed in full on it
   (21:43 to 21:57 UTC).
+- *2026-12-13, #253:* Victoria County and Texana GCDs' rules of December 2026 read into their entries: `b515a531`.
+  `checks.sh` passed in full on it in 14.1 minutes (22:46 to 23:00 UTC), its ETL suite at 9,242 checks. Its
+  runner-parity stage found no builder of a refreshed source, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3634 (id 49176027796), passed every step from 23:01 to 23:07
+  UTC. #253 merged with a merge commit, `2ec2d1b8`, at 23:07 UTC. The push that merged it ran the full job, run
+  3635 (id 49176781140), from 23:08 to 23:23 UTC: every suite and the type check passed, in 15.9 minutes, against
+  run 3633's 13.8, on a slower runner. The ETL suite took 7.1 minutes against 6.0, the presentation suite 51
+  seconds against 45, the portal suite 119 against 99, the tenancy suite 39 against 34 and the type check 94
+  against 70; the checkout took 57 seconds against 53. The job ended 14.1 minutes inside its 30-minute limit. The
+  merge commit was pushed to the working branch after `checks.sh` passed in full on it (23:08 to 23:21 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7762,9 +7772,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   says so. Reading the scan wants OCR, which this machine has not. Victoria County and Texana GCDs' revised rules
   were read the same day ("Victoria County and Texana GCDs' rules of December 2026, read into their entries",
   below).
-- **Refugio GCD's rules page (from 2026-12-13):** looked at on 2026-12-13, it lists no adopted revision: the rules
-  of October 21, 2024 stand, beside proposed rules of 2026-10-19 and alternate revisions of 10-15 and 10-29. Look
-  again once the crawlers' name test is stronger (next bullet), and by 2027-01-31.
+- **Refugio GCD's rules page (from 2026-12-13):** looked at twice on 2026-12-13, it lists no adopted revision: the
+  rules of October 21, 2024 stand, beside proposed rules of 2026-10-19 and the general manager's alternate
+  revisions of 10-15 and 10-29. Look again by 2027-01-31, the moratorium's outside date
+  (`build_district_rule_docs.py --build --only Refugio`), and read the entry again when a revision is adopted.
 - **District orders (from 2026-12-13):** Refugio GCD's moratorium is recorded in force as read. Look again at once
   if its rules page shows amended rules, and by 2027-01-31, its outside date. **For Ethan:** Bee GCD lists a
   "Moratorium Resolution" on beegcd.com/application-forms, and its site resets connections from here: the
@@ -7790,13 +7801,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   66,473. The codes are that release's. A quarterly refresh that counts many more means TWDB files logs under a
   new code: look at the runs of letters by how often each is seen, masked, and add the code ("A well log's address
   is kept only where its file's name names no one", below).
-- **What the name test cannot see (from 2026-12-13):** a person's name written as two capitalised words with no
-  initial and no title, in a link that is not a comment on a proposal, and a title outside its short list. It
-  happened the same day: a look at Refugio GCD's rules page kept a link to alternate rule revisions filed under a
-  first name and surname. The record was read masked, the link seen, and the committed record put back before
-  anything landed. **Do not crawl Refugio GCD's site again until the test sees such a link.** Any rule is to be
-  measured over the whole held index first, masked, so that no real rules document is dropped. A new crawl's link
-  texts are read masked before its store lands, as the fee reader's passages are.
+- **What the name test cannot see (from 2026-12-13):** a given name that is not on its list, or one left out
+  because it is also a county, a month or a common word. A surname alone in a link's text. Two capitalised words
+  neither of which is a given name. A title outside its short list. A new crawl's link texts and file names are
+  read masked before its store lands, as the fee reader's passages are: that reading caught a first name and
+  surname at Refugio GCD's page on 2026-12-13, which the test now sees ("The crawlers' name test sees a first
+  name and a surname", below).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14675,6 +14685,9 @@ locator import). A link is counted on the district's record, under `not_kept`, a
 - its text or its file's name holds an initial or a title before a capitalised word (`may_name_a_person`);
 - for the register locator, it is a page that reports on one permit holder (`a_page_about_one_permit_holder`).
 
+(From later the same day the test also sees a given name before a surname: "The crawlers' name test sees a first
+name and a surname", below.)
+
 What the test cannot see: a name written as two capitalised words with no initial and no title. The fee locator's
 stricter test, every word a plain one, cannot be copied to these crawlers, as the section on the other crawlers
 says. A commenter's name on a rulemaking page is caught by the first rule, whatever its form. The titles the test
@@ -15096,3 +15109,71 @@ full: 9,242 checks.
 - Refugio GCD's revision is not adopted, or not posted. Its page is to be looked at again once the name test is
   stronger, and by January 31, 2027, the moratorium's outside date.
 - How much of each District's deep-saline ceiling is already permitted is not read.
+
+## The crawlers' name test sees a first name and a surname (2026-12-13)
+
+**Why.** A look at Refugio GCD's rules page kept a link to alternate rule revisions filed under a person's first
+name and surname ("Victoria County and Texana GCDs' rules of December 2026", above). The test saw an initial or a
+title before a capitalised word, and this was two plain words. The record was put back before anything landed.
+
+**The test now** (`build_district_rule_docs.not_kept`, which the reader, the fee classifier and the register
+locator import). A link is also counted as `may_name_a_person`, and neither kept nor followed, where its text or
+its file's name holds:
+
+- *a common given name before a word that is no word for a document, a body or a place.* In a link's own text
+  both words want capitals. In a file's name small letters count too, as file names are often written. A surname
+  before a comma and a given name is read the same.
+- *a title before a word in parentheses*, as "General Manager (Example)".
+
+A given name alone proves little: half the county names of Texas are one. So the name is no person after "San",
+"Santa", "Fort" or "Lake", in a place the test knows by both words (Jeff Davis, Jim Hogg, Jim Wells, Tom Green,
+George West, Rita Blanca), or before a word for geography, an institution or a document ("County", "Creek",
+"Analysis").
+
+**The list.** `platform/bulk/given_names.txt` holds 473 common given names in small letters. It is a list of
+words and names no one. Names that are also months, common words of a rules title or Texas counties are left out
+on purpose, and its header lists them: each is a name the test cannot see.
+
+**A false alarm removed with it.** The old title test read "General Manager Version 20261015" as a title before
+a name. At Refugio's page that counted the District's own comparison of its general manager's two versions, and
+lost it. A word for a version after a title is now no name.
+
+**Measured before it was trusted.** The test was run over the links the stores hold, with nothing fetched:
+
+| Store | Links | Newly counted |
+|---|---:|---:|
+| rules index, reader's store and fee classification | 588 | 0 |
+| register locator | 569 | 0 |
+| fee-document locator | 641 | 0 |
+| production-report locator | 158 | 0 |
+| fee schedules | 49 | 0 |
+
+So no document held is dropped, and none of these stores holds a given name before a surname as the test reads
+one. Across all 6,005 links under `data/water/` the pair is found once, in the name of a water district in TCEQ's
+registry, which is no crawler's store.
+
+**Refugio GCD's page, looked at again with it.** The index keeps seven documents that call themselves rules: the
+rules adopted October 21, 2024, which the reading order still puts first, the proposed rules of 2026-10-19 with
+their comparison, the general manager's alternate revisions of 10-15 and 10-29, and two comparisons of those. One
+link is counted as `may_name_a_person` and not kept. No revision is adopted, or none is posted. The reader's
+record holds the same document and passages, and its lists of other documents follow the index. The index holds
+352 documents where it held 353.
+
+**How it was read.** Every print of a new record's link texts and file names goes through a masker that shows a
+word outside the repository's own vocabulary as its shape. That is what caught the name. The masker also showed a
+given name the repository happens to use as a word. It now shows every given name on the list as its shape, and
+the word after one too. The masker is a working tool outside the repository so far. It comes in next, as a tool
+under `platform/qa/` with tests of its own, so that a later reading does not depend on a tool rebuilt from memory.
+
+**What the test still cannot see.**
+
+- A given name that is not on the list, or one left out because it is also a county, a month or a common word.
+- A surname alone in a link's text. Refugio's was caught by its file's name, which held both words.
+- Two capitalised words neither of which is a given name.
+
+A new crawl's link texts and file names are still read masked before its store lands.
+
+**Tests.** A new block of four checks on made-up names: the list, the forms counted, the title in parentheses
+with the version that is no name, and the counties, towns and lakes named for a person that are kept. The suite's
+standing check that no link held would be counted by a new crawl covers the stores. The suite then passed in
+full: 9,246 checks, in 6.5 minutes (23:40 to 23:47 UTC).

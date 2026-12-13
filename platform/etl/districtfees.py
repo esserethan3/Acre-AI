@@ -40,6 +40,9 @@ WHAT THE CLAUSE SAYS, AND WHAT IT REFUSES TO SAY:
   site can show the adoption before it shows the schedule: Brazos Valley's minutes record the resolution adopting its
   schedule for 2027, and the newest schedule posted is 2026's. A person's reading says so (adopted_since), and the
   clause prints the figures it has as the schedule before the one adopted, not as the district's current charge.
+  Bluebonnet's minutes record a motion approving its schedule effective October 1, 2026, and its site posts that
+  schedule only as a marked-up draft: the reading gives the minutes' word and what the draft changes, and the
+  clause says both, a draft's figure as a draft's.
 """
 from __future__ import annotations
 
@@ -196,14 +199,19 @@ def _ended(r: dict, doc: dict) -> str | None:
 
 
 def _since(doc: dict) -> str:
-    """A sentence on a later schedule the district has adopted whose figures are not in a document read here, from a
-    person's reading of this one (read_by_hand.adopted_since); "" where the reading names none."""
+    """A sentence on a later schedule the district has adopted whose own text is not in a document read here, from a
+    person's reading of this one (read_by_hand.adopted_since); "" where the reading names none. The reading gives the
+    minutes' word for what the board did where it is not "adopted" (word), and what the district's site posts of
+    that schedule where it posts something short of it (posted_only_as), which is then said in place of there being
+    no figures."""
     a = (doc.get("read_by_hand") or {}).get("adopted_since") or {}
     if not (a.get("what") and a.get("adopted")):
         return ""
     by = f"{a['by']}, " if a.get("by") else ""
-    return (f". The district has since adopted {a['what']} ({by}{a['adopted']}); that schedule's figures are not in a "
-            "document read here, and these are the ones before it")
+    held = (f"its site posts that schedule only as {a['posted_only_as']}" if a.get("posted_only_as")
+            else "that schedule's figures are not in a document read here")
+    return (f". The district has since {a.get('word') or 'adopted'} {a['what']} ({by}{a['adopted']}); {held}, and "
+            "these are the ones before it")
 
 
 def export_rates(district) -> dict | None:

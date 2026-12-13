@@ -19,11 +19,19 @@
 # without being able to say which is charged on production and which on export (Bluebonnet, Brewster County,
 # Southeast Texas and Trinity Glen Rose GCDs): in a table the next row's label sits beside a figure.
 #
+# Bluebonnet GCD's draft of its schedule effective October 1, 2026 was read that day too, once its Board's approved
+# minutes of April 9, 2026 showed that schedule approved: the District's site posts it only as the draft, a markup
+# of the schedule before it. A text layer gives what a markup strikes and what it writes in as one run of characters,
+# so a reading of a marked-up line gives the words twice: as the page reads after the markup (as_printed), by eye,
+# and as the text layer has them (text_layer_gives), which is what fee_hand_read_check.py holds to the file.
+#
 # rates          figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
 # not_a_rate     what was read and is not a price for water by volume, with why
 # replaced_by    the district's own later order that took the document's place
 # adopted_since  a later schedule the district has adopted whose own text is not posted: what, by which resolution,
-#                when and how that is known. districtfees.py says so beside the figures of the schedule before it
+#                when and how that is known. districtfees.py says so beside the figures of the schedule before it.
+#                `word` is the minutes' word for what the board did where it is not "adopted", and `posted_only_as`
+#                what the district's site posts of that schedule where it posts something short of it (a draft)
 
 read_on: '2026-11-14'
 documents:
@@ -1131,6 +1139,27 @@ documents:
     - page: 1
       as_printed: Permit Review & Analysis $10.00 per well permit per month
       why: a monthly charge on each permit issued for a 30-year term, not priced by volume
+    adopted_since:
+      what: its fee schedule effective October 1, 2026
+      word: approved
+      by: a motion of its Board
+      adopted: April 9, 2026
+      known_from: the approved minutes of the Board's meeting of April 9, 2026, three pages read from the file's
+        own text layer (pages 1 and 2). A 'Public Hearing on proposed revisions to District transport fee and
+        fee schedule' drew 'No public comment.' Under 'Discussion and possible action to approve District Fee
+        Schedule effective October 1, 2026' a motion that 'the Board approve District Fee Schedule' is recorded,
+        and 'Motion carried.' The item before it is a 'resolution adopting export fee assessed by the District
+        under Texas Water Code §§ 36.122(e)(3), 36.122(e-1), 36.122(e-2) and 36.122(e-3) and District Rule 9.1.B.',
+        carried the same way. The minutes state no figure
+      minutes: https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/10/4-9-2026-Meeting-Minutes-APPROVED.pdf
+      minutes_sha256: 0476e4e95564271c9183dbbe46bdb0cd0cac5671b18b32a1a361593f21ff4784
+      posted_only_as: a draft, which changes the transport fee to $0.21218 per 1000 gallons and leaves the production
+        fee as it is
+      its_text: 'on the District''s fees page on 2026-12-13 only as ''DRAFT FEE SCHEDULE EFFECTIVE 10-01-2026''
+        (read here under sha256 9e0942b4d88e), a markup of this schedule under a ''DRAFT'' watermark, the file
+        last changed on the site on March 20, 2026, before the hearing. On its first page it strikes two things
+        and writes two in: the year, 2025 to 2026, and the transport fee, $0.206 to $0.21218 per 1000 gallons.
+        Whether the Board approved the schedule as the draft has it is not in a document read here'
   8ceda384a3a242fa3ad75168a68823def209f7998106c903a4bdfa5247630ca7:
     district: Brewster County Groundwater Conservation District
     url: https://www.brewstercountygcd.com/s/BCGCD-Fee-Schedule-adopted-04232026.pdf
@@ -1274,3 +1303,70 @@ documents:
       as_printed: Application Fees Transfer of Groundwater out of District $1,000
       why: 'the application fee for a transfer out of the District, among the schedule''s application fees: a
         charge for an application'
+  9e0942b4d88e21b43cbb333cceeb9a065f471d2b38657726399d974a64ca4837:
+    district: Bluebonnet Groundwater Conservation District
+    url: https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/03/Fee-Schedule-Effective-10-01-26-DRAFT.pdf
+    read_on: '2026-12-13'
+    how: 'page by page from the file''s own text layer (pdftotext -layout), its first page also rendered at 110
+      dpi and read by eye for the markup: a text layer gives what is struck and what is written in as one run
+      of characters'
+    pages_read:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    what_it_is: 'the District''s draft of its Fee Schedule effective October 1, 2026, five pages under a ''DRAFT''
+      watermark: the schedule effective October 1, 2025 marked up. On its first page two things are struck and
+      two written in: the year, 2025 to 2026, and the transport fee, $0.206 to $0.21218 per 1000 gallons. The
+      production fee of $0.07, the excess pumpage fee of $0.10 and their cap of $0.17 per 1000 gallons stand unmarked,
+      and the other pages are application, deposit and copy fees. The Board approved its fee schedule effective
+      October 1, 2026 on April 9, 2026 (its approved minutes, noted under the reading of the schedule before this
+      one), and the District''s site posts no other copy of it. The text reading could not read the marked-up
+      transport fee, and could not say which figure is charged on what'
+    stated_dates:
+    - word: effective
+      date: October 1, 2026
+      page: 1
+      as_printed: Fee Schedule (effective October 1, 2026)
+      text_layer_gives: Fee Schedule (effective October 1, 20252026)
+      marked_up: '''2025'' is struck through and ''2026'' written in'
+    - word: effective
+      date: December 1, 2010
+      page: 1
+      as_printed: The excess pumpage fee is effective for water pumpage after December 1, 2010.
+    rates:
+    - figure: $0.07 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production & Permit Fees Production Fee $0.07 per 1000 gallons (Monthly charge for production
+        from a non-exempt well)
+    - figure: $0.21218 per 1000 gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: Transport Fee $0.21218 per 1000 gallons
+      text_layer_gives: Transport Fee $0.206 21218 per 1000 gallons
+      marked_up: '''206'' is struck through and ''21218'' written in after ''$0.'''
+    - figure: $0.10 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      is_a_penalty: true
+      penalty_words:
+      - excess pumpage
+      as_printed: Excess Pumpage Fee $0.10 per 1000 gallons
+    - figure: $0.17 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      is_a_ceiling: true
+      ceiling_words:
+      - shall not exceed
+      as_printed: The total of the production fee and excess pumpage fee shall not exceed $0.17 per 1000 gallons.
+    not_a_rate:
+    - page: 1
+      as_printed: Minimum Fee $3.50 per well per month (Monthly administrative fee charged to all non-exempt wells
+        regardless of the amount of water produced from the well. This fee is also charged monthly to non-exempt
+        wells with zero pumpage.)
+      why: a monthly charge on each non-exempt well whatever it produces, not priced by volume
+    - page: 1
+      as_printed: Permit Review & Analysis $10.00 per well permit per month
+      why: a monthly charge on each permit issued for a 30-year term, not priced by volume

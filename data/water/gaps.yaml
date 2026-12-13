@@ -1597,10 +1597,9 @@ datasets:
       01-01-26", prints "$.045/1000 gal." on production and "$.206/1000 gal." on transport, and the district had read
       as stating no figure. Northern Trinity GCD's schedule prints "$0.16 per 1,000" above "gallons", with a transport
       fee of that "plus a 50% export surcharge", and its rate letter's earlier $0.155 had been printed as a second
-      current rate. Both districts' documents were fetched again, found the bytes the store had read, and read. Two
-      documents with such a figure are still read by the pattern alone: Southwestern Travis County GCD's schedule,
-      whose site a later look did not reach, and a marked-up draft of Bluebonnet GCD's. The suite holds the store to
-      those two.
+      current rate. Both districts' documents were fetched again, found the bytes the store had read, and read. One
+      document with such a figure is still read by the pattern alone: Southwestern Travis County GCD's schedule,
+      whose site a later look did not reach. The suite holds the store to that one.
       FOUR SCHEDULES' FIGURES WERE GIVEN THEIR BASES BY A PERSON (2026-12-13). The text reading had taken Bluebonnet
       GCD's, Brewster County GCD's, Southeast Texas GCD's and Trinity Glen Rose GCD's figures and could not say which
       is charged on production and which on export: it reads the words on either side of a figure, and in a table the
@@ -1608,6 +1607,14 @@ datasets:
       Three fee lines still leave the basis unsaid, each from a text reading: Barton Springs/EACD's, in whose place a
       reader is given its verified figures, and Brazoria County GCD's and Southwestern Travis County GCD's, whose
       sites are not read.
+      BLUEBONNET GCD'S NEXT SCHEDULE IS APPROVED, AND POSTED ONLY AS A DRAFT (2026-12-13). The District's approved
+      minutes of April 9, 2026 record a public hearing on its transport fee and fee schedule, with no public comment,
+      and a motion, carried, approving its fee schedule effective October 1, 2026. The minutes state no figure. Its
+      site still posts that schedule only as a draft, a markup of the schedule before it that changes the transport
+      fee from $0.206 to $0.21218 per 1000 gallons and leaves the production fee at $0.07. A person read the draft,
+      which stays a proposal in the store. The fee line prints the figures of the schedule effective October 1, 2025
+      and says the Board has since approved the next, and what the posted draft changes. The district is to be
+      looked at again once it posts the schedule as approved.
 
 stores_without_a_coverage_row:
   desal_supply.json:

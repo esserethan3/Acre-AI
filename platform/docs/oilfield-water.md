@@ -5494,6 +5494,18 @@ record cites by hash is on `main`.
   tenancy suite 33 against 39 and the type check 72 against 93; the checkout took 51 seconds against 59. The job
   ended 16.0 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
   `checks.sh` passed in full on it (19:08 to 19:23 UTC).
+- *2026-12-13, #251:* a well log's address kept only where its file's name names no one: `9a8cd816`. A first run
+  of `checks.sh` on it, begun at 19:42 UTC, was cut off at 19:53 by a restart of the container, in its
+  runner-parity stage. Nothing was lost: the commit and the files stood, and the stage's leftover worktree was
+  removed. The second run passed in full in 18.6 minutes (19:53 to 20:12 UTC), its ETL suite at 9,223 checks. Its
+  runner-parity stage found the builder of a refreshed source changed and ran that source, bracs, which passed in
+  224 seconds. Its smoke job, tests run 3630 (id 49158124278), passed every step from 20:12 to 20:18 UTC. #251
+  merged with a merge commit, `3aa9ba5d`, at 20:19 UTC. The push that merged it ran the full job, run 3631 (id
+  49158812560), from 20:19 to 20:33 UTC: every suite and the type check passed, in 14.5 minutes, against run
+  3629's 14.0. The ETL suite, one block larger, took 6.7 minutes against 5.9, the presentation suite 45 seconds
+  against 44, the portal suite 102 against 98, the tenancy suite 39 against 33 and the type check 74 against 72;
+  the checkout took 51 seconds, as before. The job ended 15.5 minutes inside its 30-minute limit. The merge
+  commit went to the working branch with the next change's push, under that push's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7747,12 +7759,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   if its rules page shows amended rules, and by 2027-01-31, its outside date. **For Ethan:** Bee GCD lists a
   "Moratorium Resolution" on beegcd.com/application-forms, and its site resets connections from here: the
   resolution is unread. No district's site has been searched for orders as such.
-- **Mid-East Texas GCD's current rules, unread (from 2026-12-13):** effective 2026-01-29, a text document of 86
-  pages. The entry and its oilfield block were read from the rules its site lists as previous, and the clause now
-  says so. Read the current rules into the entry. And give the rules reader a tie-break: of equally ranked documents
-  on a page, the one whose title states the later day. Bluebonnet and Brazos Valley GCDs' oilfield blocks were read
-  by hand from their later rules. Their base entries are dated 2023-04-13 and 2014-08-14 as amended: check them
-  against the later rules too ("Mid-East Texas GCD's entry was read from its previous rules", below).
+- **Brazos Valley GCD's acreage formula (from 2026-12-13):** Rule 7.1(c) sizes the acreage a new well needs by
+  the District's "spacing requirement between wells", and Rule 6.1(b) states two spacing figures, one foot and two
+  feet per gallon a minute. The entry holds the formula and both readings and computes neither for a parcel. Which
+  the District applies is a question for the District. Nothing was drafted to it ("The rules reader tries a site's
+  latest rulebook first", below).
+- **The readers' page count (from 2026-12-13):** `fetch_district_rules.py` and `read_oilfield_rules.py` record one
+  page more than a PDF has, because `pdftotext` ends the last page with a form feed too. The page a passage is
+  cited on is right. Correct the count, and regenerate both stores with their pinned figures, in one change.
+- **A light look between the sweeps (from 2026-12-13):** `build_district_rule_docs.py --build --only NAME` now
+  looks again at one district's site. It was tested on made-up sites and has not been run on a real one. Run it
+  first for Victoria County and Texana GCDs, whose revised rules postdate the sweep, when their entries are read.
 - **A name in the repository's history (from 2026-12-13). For Ethan:** the rules index and the reader's store held
   a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
@@ -14595,7 +14612,8 @@ rules by address and sha256.
 **What is not.** The entry's limits and its oilfield answers are still the previous rules'. The current rules are
 not read, and nothing is said here of what they change. Reading them, and the reader's tie-break, are in the list
 of what is still to do, with Bluebonnet and Brazos Valley GCDs' base entries, which are dated earlier than the
-rules their oilfield blocks were read from.
+rules their oilfield blocks were read from. (All of it was done later the same day: "The rules reader tries a
+site's latest rulebook first, and four districts are read from it", below.)
 
 **What moved.** `district_rules.yaml` gains `superseded` in a fourth block, and no value of any entry changes.
 - *Golden rows:* the seven oilfield-supply-wells rows once more, stale only because the rules file changed, and no
@@ -14790,3 +14808,158 @@ changed nothing.
 - the counts add up, a well with a log is still counted, and the store says what it withholds.
 
 The suite then passed in full: 9,223 checks.
+
+## The rules reader tries a site's latest rulebook first, and four districts are read from it (2026-12-13)
+
+**What was wrong.** A district's site that keeps every version of its rules lists them together, and the versions
+rank the same: each says "adopted" or "effective". The reader took the first on the page. At Mid-East Texas GCD
+that was the rules its page calls previous ("Mid-East Texas GCD's entry was read from its previous rules", above).
+
+**The order now** (`fetch_district_rules.py`):
+
+- `stated_day` reads the day a title states, from the link's text and the file's name alone, in the forms the
+  districts write: 20260129, 2026-01-29, 1-29-2026, 8-8-24, "July 15, 2026", 011409. Of several days it takes the
+  latest. A year alone is its first day, taken only where no whole day is stated. The folder a site filed an
+  upload under is not read: `uploads/2026/08/` is when a file was posted, not when rules were adopted.
+- `in_reading_order` keeps the rank first. Within a rank, the documents whose titles state a day take their own
+  places latest first, and a document that states no day keeps the place the site gave it. A page that lists its
+  current rules first, undated, above dated older ones is read as before. A proposal dated later than the adopted
+  rules still comes after them, because it ranks behind them.
+- A title that calls itself previous, prior, superseded, former, old, archived, repealed, historical, expired or
+  outdated ranks 25 behind one that does not (`PREVIOUS`, `says_previous`).
+- "Approved" is a board's word for adopted. Clearwater UWCD files its rules of 2026-08-26 as "rules approved" and
+  Bluebonnet GCD its rules of 2025-09-11 as "APPROVED", and each had lost its place to an older file that says
+  "final" or "ADOPTED".
+- `repick_needed` judges by that order, so `--build --repick` reads again a district held from a document that
+  is no longer first.
+
+**Four districts moved.** Tried over the index the sweep of September holds, with nothing fetched, the pick
+changes for four of the 75 districts read: the three found earlier today, and Clearwater UWCD once "approved"
+counts. Each was then read again with `--build --only`, by the reader's own route, its site's robots.txt first.
+
+| District | Was held from | Is held from | Pages | sha256 begins |
+|---|---|---|---:|---|
+| Mid-East Texas GCD | rules effective 10-24-2023, listed as previous | rules effective 1-29-2026 | 86 | `81cb0afb` |
+| Clearwater UWCD | final revisions of 10-11-2023 | rules approved 8-26-2026 | 77 | `89c0dd72` |
+| Bluebonnet GCD | rules adopted 10-17-2018 | rules approved 9-11-2025 | 85 | `92d195b0` |
+| Brazos Valley GCD | a final draft for a hearing of 8-8-24 | rules amended through 7-15-2026 | 80 | `86bbaa65` |
+
+The last three are the files the districts' oilfield blocks were read from by hand in October and November, by
+their hashes. Only the reader's store and the fee records had stayed on the older files. No district held is
+left waiting under the new order, and a check holds the store to that.
+
+**The fee records** (`build_district_fees.py --only`, each with a note under `read_again_since_the_build`):
+
+| District | Finding | Charged on, before | Charged on, now |
+|---|---|---|---|
+| Mid-East Texas GCD | CEILING_ONLY | BOTH_APPEAR | production, read by hand from Rule 9.1 (page 36) |
+| Bluebonnet GCD | CEILING_ONLY | BOTH_APPEAR | production, read by hand from Rule 9.1 (page 50) |
+| Brazos Valley GCD | CEILING_ONLY | BOTH_APPEAR | production, read by hand from Rule 9.1 (page 43) |
+| Clearwater UWCD | FEE_ADDRESSED_NO_AMOUNT | no figure | no figure, from the rules of 2026 |
+
+The store's count by basis moves from production 11, both 4 to production 14, both 1. Two things in the builder
+serve it. A district's record is made from the document that may be its rules now: one whose title says previous
+goes after every other, even where it would read as the firmer finding (`in_order`). And a hand reading may
+carry an export figure apart from the record's own finding (`export_read_by_hand`).
+
+**Mid-East Texas GCD's Rule 9.1.C, as amended.** It had read "a combined production and export fee of $0.17 per
+thousand gallons of water used". It now reads "a maximum production fee of $0.17 per thousand gallons of water
+used and an export fee of $0.212 per thousand gallons of water exported", one of two methods the District may
+use. The ceiling is on production, and the export figure is printed, not adopted. The export clause for a parcel
+in the District said its rules "cap a fee at" a figure "on production and on export". It now says the rules
+"print $0.212 per thousand gallons on water transported out of the district", that the district MAY assess it,
+and that whether it is in force is not stated: "a rule, not a bill".
+
+**The entries, read by hand from the same documents.** Every quote was held to its document's text, page by page.
+
+- *Mid-East Texas GCD.* The current rules were compared section by section with the previous ones, fetched again
+  for it. The seven oilfield answers stand word for word under the same rule numbers, the block names the current
+  rules and their hash, and the clause no longer says later rules are unread. In the base entry one figure was
+  wrong whichever rules are read: the exemption is 35 gallons a minute (Rule 8.9.A), which is 50,400 gallons a
+  day, and the entry said 25,000. New in January 2026 and now in the entry: a mitigation plan for an application
+  over 1,500 acre-feet a year (Rule 8.3), and historic use status for wells operating by January 1, 2026 (Rule
+  8.2.C). The three acre-feet per acre of Rule 6.3 is unchanged.
+- *Bluebonnet GCD.* The base entry was dated April 2023. Its rule numbers are corrected to the 2025 rules: the
+  methods of limiting production are Rule 6.1.A and the transport permit is Rule 8.4 with Section 10. The rules
+  exempt a well by what its water is for (Rule 8.3.B) and state no gallons a day, so the entry's 25,000 is gone
+  and the entry says why. Spacing is the state driller rules', with any distance of the District's own set
+  permit by permit on a hydrogeological report (Rule 5.1). It stays NO_CAP.
+- *Brazos Valley GCD.* The base entry was dated 2014. It said the rules set no cap, and named a 3,300 gallon a
+  minute limit on Simsboro wells and a one-foot spacing rule. The rules as amended through July 15, 2026 say more:
+  - *Production is tied to acreage by a formula* (Rule 7.1(c)): a new non-exempt well's production "is limited by
+    the number of contiguous acres that are legally assigned to the well site", a circle. The formula is printed
+    as an image, which is why a reading of the text never saw it. Read from the page image: the rate in gallons a
+    minute, times the District's spacing requirement between wells, squared, times pi, over 43,560. The rate is
+    the permitted acre-feet a year times 0.62. So the acreage grows with the square of the volume, and no figure
+    per acre is true. The entry is now PARTIAL with the formula. Rule 6.1(b) states two spacing figures, one foot
+    per gallon a minute to the assigned property's perimeter and two between wells, and the formula's label names
+    no number. The entry gives both readings for a permit of 1,000 acre-feet a year, about 27.7 and 110.9 acres,
+    and computes neither for a parcel.
+  - *Two exemption thresholds by use* (Rule 8.1): 50,000 gallons a day for a domestic, livestock or poultry well
+    and 25,000 for any other use, and since October 9, 2025 a new exempt well only on ten acres or more.
+  - *Small tracts* (Rule 7.1(f)-(g)): two acres to drill on a tract of a subdivision platted after October 9,
+    2025, and on a tract under ten acres one well of at most twelve gallons a minute.
+  - *Curtailment* (Rule 7.2): three levels, at 65, 80 and 90 percent of an aquifer's desired-future-condition
+    drawdown. New-use permits issued after July 15, 2026 are cut first and deepest, and at Level 1 keep a floor
+    of "one acre-foot/acre/year of the contiguous acreage associated with the permit(s)".
+  - *Large permits:* one monitoring well for every 800 acre-feet a year where a hydrogeologic study is required.
+  - *Export* (Rule 10.2): the amendment no longer excuses a property that straddles the boundary or a utility's
+    contiguous service area. A holder who relied on either gets a limited permit only if it asks by February 1,
+    2027.
+- *Clearwater UWCD.* Its entry and block were already read from the rules approved August 26, 2026. Nothing moved.
+
+**What a parcel reads.** For a parcel in Brazos or Robertson County the readiness detail said the District's
+rules "set no per-acre production cap". It now lists, to confirm with the District, that it "caps production per
+contiguous controlled acre", with Rule 7.1(c) in the District's words. Each of the three entries' `export` is now
+one sentence, with its exceptions and fees in `export_exceptions` and `export_fee`: readiness prints `export`
+whole, and a paragraph there is not a thing to confirm.
+
+**The districts table.** PARTIAL 10 (was 9), NO_CAP 39 (40). Topics held: production limit 54 (53), spacing or
+tract size 49 (46), permit threshold 92 (90), curtailment 37 (36). Two of the permit thresholds are not new
+readings. Kenedy County GCD and Mesa UWCD exempt by use and state no volume, so their `exempt_gpd` is null, and
+the table showed the topic open, "a rule nobody here has read", of rules read line by line. The field that says
+so in words now counts (`PERMIT_THRESHOLD_FIELDS`). The Edwards Aquifer Authority's stays open: its note says its
+exemptions were not read.
+
+**Two tools.**
+
+- `build_district_rule_docs.py --build --only NAME` looks again at one authority's site, held or not and whatever
+  its rules' status. A district that adopts new rules posts them between the crawls. The day of the last whole
+  crawl and every other record stay, and a look that cannot reach the site keeps what the earlier look found. It
+  is tested on made-up sites and was not run on a real one today.
+- `read_oilfield_rules.py --only` stamped the whole store with today's date for one district read again, and the
+  freshness page then showed 75 districts' passages as today's. It keeps the store's day now, and the row names
+  the day its rules were read.
+
+**What moved.**
+
+- *Stores:* `district_rule_passages.json` (four records), `district_oilfield_passages.json` (the same four),
+  `district_fees.json` (four records and the counts by basis), `district_rules.yaml` (three entries, two notes),
+  `gcd_directory.json` (one status), `district_fee_requests.json` and `district_request_queue.json` (Mid-East
+  Texas GCD's rules document and the day it was read).
+- *One prepared letter:* the draft of Mid-East Texas GCD's oilfield-water question names the rules of January
+  2026 in place of those of 2023. The letter went on 2026-10-31 and the text as sent is kept beside it,
+  unchanged. Its premise holds under the current rules: they are silent on a well supplying hydraulic fracturing.
+  Nothing was sent or drafted in Gmail.
+- *Golden rows:* the seven oilfield-supply-wells rows, stale only because the rules and fee files changed. No
+  golden parcel lies in any of the four districts. `golden_now.py`: stale 7, words moved 0, checked facts moved
+  0. `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+
+**Tests.** A new block of fifteen checks: the day a title states, in each form and where there is none. The
+reading order on made-up pages. The fee builder's order and the export figure read by hand. The four districts'
+picks, with no district left waiting. The three entries' facts, with the formula's arithmetic computed and not
+copied. The table's count of a threshold by use. Both tools' `--only` on made-up stores, nothing fetched. Three
+older checks were restated. The check that a cap on export reads as a cap now uses a made-up record, since no
+district's rules held here cap an export fee. The list of blocks marked superseded holds three districts. And the
+readiness check of a district with no cap uses Bluebonnet GCD, with one more beside it for Brazos Valley GCD's
+formula. The suite then passed in full: 9,239 checks.
+
+**What is not done.**
+
+- Which spacing figure Brazos Valley GCD's formula uses is not settled from the rules, and the District was not
+  asked.
+- Victoria County and Texana GCDs' revised rules are still unread, Calhoun County GCD's are a scan, and Refugio
+  GCD's rules page has not been looked at since its hearing of December 10.
+- The readers count one page more than a PDF has, in both passages stores: `pdftotext` ends the last page with a
+  form feed too. The page a passage is cited on is right, and the documents' page counts above are the files' own.

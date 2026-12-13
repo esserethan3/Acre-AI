@@ -6177,8 +6177,16 @@ check(any("634 acre-ft/yr on this tract's 423 acres" in f and "VERIFIED" in f fo
 check(any("district cap short of the target" in p_ for p_ in _w["penalties"]), "a cap below the target volume is a penalty naming the shortfall")
 _w2 = _rd.readiness(dict(_hp, **{"parcel.gross_acres": 1200.0}), "data_center")["detail"]["water"]
 check(_w2["score"] > _w["score"] and any("supports 1,500 acre-ft/yr on this acreage alone" in e for e in _w2["estimates"]), "enough acreage under the same cap scores higher and says the rule supports the target")
-_w3 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Brazos Valley GCD"}), "data_center")["detail"]["water"]
+# 2026-12-13: Bluebonnet GCD where Brazos Valley GCD stood. Brazos Valley's rules as amended July 15, 2026 tie a new
+# well's production to the acreage assigned to it, by a formula (Rule 7.1(c)): PARTIAL, and a thing to confirm.
+_w3 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Bluebonnet GCD"}), "data_center")["detail"]["water"]
 check(any("no per-acre production cap" in f for f in _w3["facts"]), "a district read with no cap says so rather than inventing one")
+_w3b = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Brazos Valley GCD"}), "data_center")["detail"]["water"]
+check(not any("no per-acre production cap" in f for f in _w3b["facts"])
+      and any("caps production per contiguous controlled acre (Rule 7.1(c), Production Based Acreage" in c_
+              for c_ in _w3b["confirm"]),
+      "  and a district whose limit is a formula on acreage is a thing to confirm, named with its rule, not a "
+      "district with no cap")
 _w4 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Hays Trinity GCD"}), "data_center")["detail"]["water"]
 check(any("halt on new production permits" in c_ for c_ in _w4["confirm"]) or any("no new production permits" in p_ for p_ in _w4["penalties"]), "a permit moratorium is a penalty while fresh and a confirmation once past its check window")
 _w5 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Some New GCD"}), "data_center")["detail"]["water"]
@@ -30290,7 +30298,18 @@ check("published fee schedule (effective" in _ofx("Panola County GCD") and "$0.2
       "  a published schedule's export rate comes first, with its effective date")
 # 2026-11-14: Mid-East Texas GCD's cap where Kinney County's stood: Kinney's ceiling is on its water use fee, read by hand
 # from Rule 7.01(E), and its export clause is silent.
-check(_ofx("Mid-East Texas GCD").startswith("Mid-East Texas Groundwater Conservation District's rules cap a fee at") and "a rule, not a bill" not in _ofx("Mid-East Texas GCD")
+# 2026-12-13: a made-up record where Mid-East Texas GCD's stood. Its rules as amended January 29, 2026 put the ceiling
+# on the production fee and print an export figure beside it, so no district's rules held here cap a fee on export.
+_rl1213 = _ofs._rules
+_ofs._rules = lambda: {"meta": {"finding_meanings": {"CEILING_ONLY": "the rules state only a maximum"}},
+                       "districts": {"Example Groundwater Conservation District": {
+                           "finding": "CEILING_ONLY", "charged_on": "EXPORT_OR_TRANSPORT",
+                           "passages": [{"ceiling_words": ["may not exceed"],
+                                         "money": ["$0.17 per thousand gallons"]}]}}}
+_cap1213 = _ofx("Example GCD")
+_ofs._rules = _rl1213
+check(_cap1213 == ("Example Groundwater Conservation District's rules cap a fee at $0.17 per thousand gallons on water "
+                   "transported out of the district — the rules state only a maximum")
       and _ofx("Kinney County GCD") == ""
       and "read as neither a rate nor a cap" in _ofx("Live Oak UWCD") and "$" not in _ofx("Live Oak UWCD"),
       "  a cap is a cap, a cap on a use fee is no export charge, and an unclassified figure is not printed at all")
@@ -49128,12 +49147,10 @@ _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(day) in _dfmr13.clause(n).split("):")[0] for n, day in _wtmr13.items())
       and "superseded these" not in _dfmr13.clause("Refugio GCD")
-      and _snmr13 == ["Calhoun County Groundwater Conservation District",
-                      "Mid-East Texas Groundwater Conservation District", "Texana Groundwater Conservation District",
+      and _snmr13 == ["Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
                       "Victoria County Groundwater Conservation District"]
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
-              and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
-                   or "'Previous District Rules (Effective 10-24-2023)'" in _bkmr13[n]["superseded"]["known_from"])
+              and "have been superseded." in _bkmr13[n]["superseded"]["known_from"]
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clauses of Victoria County, Texana and Calhoun County GCDs say, before any answer, that the "
       "District adopted revised rules this December which are not yet read here: each block quotes the District's own "
@@ -49143,14 +49160,15 @@ check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon
           "X's own rules on oilfield water (r, read by hand d): silent on"),
       "  a block whose note of later rules names no day adds nothing")
 _memr13 = _dfmr13.clause("Mid-East Texas GCD")
+# Later the same day the rules effective January 29, 2026 were read, and the block's seven answers held word for word:
+# the clause names them and carries no note of later rules.
 check(_memr13.startswith(
           "Mid-East Texas Groundwater Conservation District's own rules on oilfield water (Mid-East Texas GCD Rules, "
-          "effective October 24, 2023, read by hand 2026-10-29. The District put revised rules into effect on January "
-          "29, 2026, which superseded these and are not yet read here, so what follows is what the earlier rules "
-          "said): "),
-      "Mid-East Texas GCD's clause says its rules read are the ones its site lists as previous, the current rules "
-      "having taken effect on January 29, 2026 and being not yet read here: the reader had taken the first of two "
-      "links on the District's page")
+          "effective January 29, 2026, read by hand 2026-12-13): ")
+      and "superseded" not in _memr13 and "October 24, 2023" not in _memr13
+      and "effective October 24, 2023" in _bkmr13["Mid-East Texas Groundwater Conservation District"]["read_before"],
+      "Mid-East Texas GCD's clause names the rules in effect since January 29, 2026, read the day the reader's pick "
+      "was put right, and the block keeps what it was read from before")
 del _domr13, _dfmr13, _slmr13, _fhmr13, _odmr13, _rgmr13, _tsmr13, _hwmr13, _clmr13, _ldmr13, _n2mr13, _glmr13, _g2mr13
 del _SUmr13, _wtmr13, _bkmr13, _snmr13, _memr13
 
@@ -49410,6 +49428,234 @@ check(sum(_nlln13.values()) == _laln13["counted_and_not_kept"] > 0
       f"{_laln13['wells_with_none_kept']:,} of them with no address kept: a well with a log is still one of "
       f"{_bsln13['meta']['wells_with_logs']:,}, and the store says what it withholds")
 del _reln13, _upln13, _bgln13, _LGln13, _bsln13, _klln13, _nlln13, _laln13, _rnln13, _tlln13
+
+# ------------------------ the rules reader tries the latest of a site's dated rulebooks first (2026-12-13)
+print("\nthe rules reader: the latest day a title states, a title that says previous, and the four districts moved")
+import contextlib as _cxtp13                                                   # noqa: E402
+import datetime as _dytp13                                                     # noqa: E402
+import io as _iotp13                                                           # noqa: E402
+import math as _mttp13                                                         # noqa: E402
+import shutil as _shtp13                                                       # noqa: E402
+import tempfile as _tftp13                                                     # noqa: E402
+import yaml as _ymtp13                                                         # noqa: E402
+import build_district_fees as _bftp13                                          # noqa: E402
+import build_district_rule_docs as _rdtp13                                     # noqa: E402
+import district_table as _tbtp13                                               # noqa: E402
+import districtoilfield as _dftp13                                             # noqa: E402
+import fetch_district_rules as _frtp13                                         # noqa: E402
+import oilfieldsupply as _ostp13                                               # noqa: E402
+import read_oilfield_rules as _rotp13                                          # noqa: E402
+_Dtp13 = lambda t, n="r": {"link_text": t, "url": f"https://x.org/files/{n}.pdf"}                  # noqa: E731
+_sdtp13 = lambda t, n="r": _frtp13.stated_day(_Dtp13(t, n))                                         # noqa: E731
+check(_sdtp13("Rules", "ab/20260129+Rules+%28FINAL%29") == "2026-01-29"
+      and _sdtp13("Current District Rules (Effective 1-29-2026)") == "2026-01-29"
+      and _sdtp13("Rules last amended July 15, 2026") == "2026-07-15"
+      and _sdtp13("Rules", "2026-01-29-rules") == "2026-01-29"
+      and _sdtp13("Final Draft Rules for 8-8-24 Public Hearing") == "2024-08-08"
+      and _sdtp13("Rules", "RULES_011409") == "2009-01-14"
+      and _sdtp13("Rules adopted Sept. 3, 2019 and amended October 11, 2023") == "2023-10-11",
+      "the day a title states is read in the forms the districts write, from the link's text or the file's name, "
+      "and the latest of several is taken")
+check(_sdtp13("District Rules 2023") == "2023-01-01" and _sdtp13("Rules effective 13-45-2026") == "2026-01-01"
+      and _sdtp13("District Rules") is None and _sdtp13("Rule 36.117, page 2031") is None
+      and _sdtp13("Rules 1975") is None
+      and _frtp13.stated_day({"link_text": "Rules", "url": "https://x.org/wp-content/uploads/2026/08/rules.pdf"})
+      is None,
+      "  a year alone is its first day, a day that is no day falls back to its year, a number outside 1985 to 2029 "
+      "is a number, and the month a site filed an upload under is not a day the title states")
+_rktp13 = lambda t: _frtp13.doc_rank(_Dtp13(t))                                                    # noqa: E731
+check(_rktp13("rules approved") == _rktp13("Rules adopted October 11, 2023") == -5 and _rktp13("District Rules") == 0
+      and _rktp13("Previous District Rules (Effective 10-24-2023)") == 20
+      and _frtp13.says_previous(_Dtp13("Previous District Rules (Effective 10-24-2023)"))
+      and _frtp13.says_previous(_Dtp13("Rules", "old_rules_2019"))
+      and not _frtp13.says_previous(_Dtp13("Current District Rules (Effective 1-29-2026)")),
+      "  'approved' is a board's word for adopted, and a title that calls itself previous ranks behind one that "
+      "does not, though both say 'effective'")
+_ortp13 = lambda docs: [d["url"][-5] for d in _frtp13.in_reading_order(docs)]                      # noqa: E731
+_twtp13 = [_Dtp13("Rules adopted October 11, 2023", "a"), _Dtp13("Rules approved August 26, 2026", "b")]
+check(_ortp13([_Dtp13("Previous District Rules (Effective 10-24-2023)", "a"),
+               _Dtp13("Current District Rules (Effective 1-29-2026)", "b")]) == ["b", "a"]
+      and _ortp13(_twtp13) == ["b", "a"]
+      and _ortp13([_Dtp13("District Rules", "u"), _Dtp13("District Rules 2019", "a"),
+                   _Dtp13("District Rules 2023", "b")]) == ["u", "b", "a"]
+      and _ortp13([_Dtp13("District Rules 2019", "a"), _Dtp13("District Rules", "u"),
+                   _Dtp13("District Rules 2023", "b")]) == ["b", "u", "a"]
+      and _ortp13([_Dtp13("Rules adopted October 11, 2023", "a"), _Dtp13("Proposed Rules July 1, 2026", "p")])
+      == ["a", "p"],
+      "the reading order: of a rank's dated rulebooks the latest is tried first, an undated one keeps the place the "
+      "site gave it, and a proposal dated later than the adopted rules still comes after them")
+_rotp = _frtp13.in_reading_order(_twtp13)
+check(_frtp13.repick_needed({"document_url": _twtp13[0]["url"]}, _rotp)
+      and not _frtp13.repick_needed({"document_url": _twtp13[1]["url"]}, _rotp)
+      and not _frtp13.repick_needed({"document_url": _twtp13[0]["url"],
+                                     "passed_over": [{"url": _twtp13[1]["url"]}]}, _rotp),
+      "  a district held from the older rulebook is read again, one held from the latest is not, and a later "
+      "document already tried and passed over is not tried again")
+_pvtp13 = {"doc": _Dtp13("Previous District Rules (Effective 10-24-2023)", "a"), "finding": "ADOPTED_IN_RULES",
+           "flat": "x" * 90}
+_cutp13 = {"doc": _Dtp13("Current District Rules (Effective 1-29-2026)", "b"), "finding": "CEILING_ONLY",
+           "flat": "x" * 10}
+check(_bftp13.in_order([_pvtp13, _cutp13])[0] is _cutp13
+      and _bftp13.in_order([dict(_pvtp13, doc=_Dtp13("District Rules 2019", "a")), _cutp13])[0] is not _cutp13,
+      "the fee record is made from the current rules though a previous version reads as the firmer finding, and "
+      "between two that may both be the rules the firmer finding still leads")
+with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fhtp13:
+    _pstp13 = json.load(_fhtp13)
+with open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encoding="utf-8") as _fhtp13:
+    _ixtp13 = json.load(_fhtp13)["districts"]
+_PKtp13 = {"Mid-East Texas Groundwater Conservation District": ("20260129+METGCD+Rules", "2026-01-29"),
+           "Clearwater Underground Water Conservation District": ("20260826_rules_approved.pdf", "2026-08-26"),
+           "Bluebonnet Groundwater Conservation District": ("APPROVED-Bluebonnet-GCD-Rules", None),
+           "Brazos Valley Groundwater Conservation District": ("files/?upf=dl&id=28594", None)}
+_nmtp13 = lambda n: [d for d in _ixtp13[n]["documents"] if d.get("names_itself_rules")]             # noqa: E731
+check(all(_pstp13["districts"][n]["document_url"] == _frtp13.in_reading_order(_nmtp13(n))[0]["url"]
+          and part in _pstp13["districts"][n]["document_url"] and _pstp13["districts"][n]["readable"]
+          and (day is None or _frtp13.stated_day(_frtp13.in_reading_order(_nmtp13(n))[0]) == day)
+          for n, (part, day) in _PKtp13.items())
+      and not [n for n, r in _pstp13["districts"].items() if r.get("document_url") and n in _ixtp13
+               and _frtp13.repick_needed(r, _frtp13.in_reading_order(_nmtp13(n)))],
+      "the passages store holds Mid-East Texas, Clearwater, Bluebonnet and Brazos Valley from the first document of "
+      "the reading order, and no district held is waiting to be read again under it")
+_fetp13 = _ostp13._rules()["districts"]
+_metp13 = _fetp13["Mid-East Texas Groundwater Conservation District"]
+check(_metp13["finding"] == "CEILING_ONLY" and _metp13["charged_on"] == "PRODUCTION_OR_WITHDRAWAL"
+      and _metp13["hand_read_page"] == 36 and _metp13["documents_held_and_read"] == 2
+      and _metp13["export_read_by_hand"]["finding"] == "DISCRETIONARY_RATE_IN_RULES"
+      and _metp13["export_read_by_hand"]["figures"] == ["$0.212 per thousand gallons"]
+      and _ostp13.export_clause("Mid-East Texas GCD").startswith(
+          "Mid-East Texas Groundwater Conservation District's rules print $0.212 per thousand gallons on water "
+          "transported out of the district — ")
+      and "MAY assess it" in _ostp13.export_clause("Mid-East Texas GCD")
+      and _ostp13.export_clause("Mid-East Texas GCD").endswith("; a rule, not a bill")
+      and all(_fetp13[n]["charged_on"] == "PRODUCTION_OR_WITHDRAWAL" and _fetp13[n]["charged_on_read_by_hand"]
+              and _fetp13[n]["hand_read_page"] == pg
+              for n, pg in (("Bluebonnet Groundwater Conservation District", 50),
+                            ("Brazos Valley Groundwater Conservation District", 43))),
+      "Mid-East Texas GCD's fee record is a ceiling on production read by hand from Rule 9.1 as amended, with the "
+      "export figure the rule prints beside it carried apart and worded with the rule's own MAY, and Bluebonnet's "
+      "and Brazos Valley's ceilings are read by hand as ceilings on the water use fee")
+_rltp13 = _ostp13._rules
+_ostp13._rules = lambda: {"meta": {"finding_meanings": {"DISCRETIONARY_RATE_IN_RULES": "the rules print it"}},
+                          "districts": {"Example Groundwater Conservation District": {
+                              "finding": "CEILING_ONLY", "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+                              "source_url": "https://x.org/r.pdf",
+                              "export_read_by_hand": {"finding": "DISCRETIONARY_RATE_IN_RULES",
+                                                      "figures": ["$0.20 per thousand gallons"]}},
+                              "Other Groundwater Conservation District": {
+                                  "finding": "CEILING_ONLY", "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+                                  "export_read_by_hand": {"finding": "DISCRETIONARY_RATE_IN_RULES", "figures": []}}}}
+_extp13, _oxtp13 = _ostp13.rules_export("Example GCD"), _ostp13.rules_export("Other GCD")
+_ostp13._rules = _rltp13
+check(_extp13 == {"district": "Example Groundwater Conservation District", "finding": "DISCRETIONARY_RATE_IN_RULES",
+                  "charged_on": "EXPORT_OR_TRANSPORT", "figures": ["$0.20 per thousand gallons"],
+                  "meaning": "the rules print it", "source_url": "https://x.org/r.pdf"}
+      and _oxtp13 is None,
+      "  an export figure read by hand is given under its own finding, as charged on export, and a hand reading "
+      "that holds no figure adds nothing to a record whose ceiling is on production")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhtp13:
+    _rytp13 = _ymtp13.safe_load(_fhtp13)["districts"]
+_mytp13 = _rytp13["Mid-East Texas Groundwater Conservation District"]
+check(_mytp13["exempt_gpd"] == 50400 == 35 * 60 * 24
+      and "35 gallons of groundwater per minute" in _mytp13["exempt_note"]
+      and _mytp13["as_of"] == "2026-01-29" and _mytp13["production_limit_afy_per_acre"] == 3.0
+      and _mytp13["source_url"] == _mytp13["oilfield"]["source_url"]
+      == _pstp13["districts"]["Mid-East Texas Groundwater Conservation District"]["document_url"]
+      and "superseded" not in _mytp13["oilfield"] and _mytp13["oilfield"]["read_on"] == "2026-12-13"
+      and "1,500 acre-feet" in _mytp13["mitigation_plan"] and "$0.212" in _mytp13["export_fee"],
+      "Mid-East Texas GCD's entry is read from the rules in effect since January 29, 2026, the document the reader "
+      "picks: the exemption is 35 gallons a minute, 50,400 gallons a day and not the 25,000 the entry had carried")
+_bbtp13, _bvtp13 = _rytp13["Bluebonnet GCD"], _rytp13["Brazos Valley GCD"]
+check(_bbtp13["exempt_gpd"] is None and _bbtp13["status"] == "NO_CAP" and _bbtp13["as_of"] == "2025-09-11"
+      and "no gallons-a-day threshold" in _bbtp13["the_exemptions_are_use_based_with_no_volume_threshold"]
+      and "Rule 6.1.A" in _bbtp13["basis"] and "Rule 8.4.A" in _bbtp13["export"]
+      and _bbtp13["source_url"] == _bbtp13["oilfield"]["source_url"]
+      == _pstp13["districts"]["Bluebonnet Groundwater Conservation District"]["document_url"],
+      "Bluebonnet GCD's entry is read from the rules adopted September 11, 2025, which exempt a well by its use and "
+      "state no gallons a day, the same document its oilfield block was read from")
+_af13, _gp13 = 1000, 0.62 * 1000
+_ac13 = [round(_mttp13.pi * (_gp13 * ft) ** 2 / 43560, 1) for ft in (1, 2)]
+check(_bvtp13["status"] == "PARTIAL" and _bvtp13["production_limit_afy_per_acre"] is None
+      and "SQUARE" in _bvtp13["why_no_scalar"] and "page image" in _bvtp13["why_no_scalar"]
+      and "43,560" in _bvtp13["formula"] and _ac13 == [27.7, 110.9]
+      and all(f"about {a} acres" in _bvtp13["formula"] for a in _ac13) and "620 gallons a minute" in _bvtp13["formula"]
+      and _bvtp13["exempt_gpd"] == 25000 and _bvtp13["domestic_and_livestock_exempt_gpd"] == 50000
+      and _bvtp13["min_tract_acres"] == 2 and _bvtp13["simsboro_well_limit_gpm"] == 3300
+      and "one acre-foot/acre/year" in _bvtp13["moratorium"] and _bvtp13["as_of"] == "2026-07-15"
+      and _bvtp13["source_url"] == _bvtp13["oilfield"]["source_url"]
+      == _pstp13["districts"]["Brazos Valley Groundwater Conservation District"]["document_url"],
+      "Brazos Valley GCD's entry is read from the rules amended through July 15, 2026: the acreage a new well needs "
+      "is a formula on its rate, held as PARTIAL with the formula's own arithmetic, two exemption thresholds by use, "
+      "and the floor a new permit keeps under curtailment")
+_trtp13 = {r["name"]: r for r in _tbtp13.rows()[0]}
+_thtp13 = lambda n: _trtp13[n]["topics"]["permit threshold"]                                       # noqa: E731
+check(_thtp13("Kenedy County Groundwater Conservation District")
+      and _thtp13("Bluebonnet Groundwater Conservation District")
+      and _thtp13("Mesa Underground Water Conservation District") and not _thtp13("Edwards Aquifer Authority")
+      and _trtp13["Brazos Valley Groundwater Conservation District"]["status"] == "PARTIAL"
+      and _trtp13["Brazos Valley Groundwater Conservation District"]["topics"]["production limit"]
+      and "no single per-acre figure is true" in _trtp13["Brazos Valley Groundwater Conservation District"]["next"],
+      "the districts table counts a permit threshold read and found to be by use, with no volume, as read, leaves "
+      "the Edwards Aquifer Authority's open, and shows Brazos Valley GCD's production limit as held by formula")
+_tdtp13 = _tftp13.mkdtemp()
+_dptp13, _optp13 = os.path.join(_tdtp13, "directory.json"), os.path.join(_tdtp13, "docs.json")
+_e1tp13 = {"kind": "k", "rules_status": "VERIFIED", "website": "https://x.org", "contact_list": None,
+           "counties": ["Example"], "looked_at": "2026-09-16", "reachable": True, "pages": [],
+           "documents": [_Dtp13("Rules adopted 2023", "a")]}
+with open(_dptp13, "w", encoding="utf-8") as _fhtp13:
+    json.dump({"districts": [{"name": n, "kind": "k", "rules_status": "VERIFIED", "website": "https://x.org",
+                              "contact_list": None, "overlay": {"counties": ["Example"]}}
+                             for n in ("Example GCD", "Other GCD")]}, _fhtp13)
+with open(_optp13, "w", encoding="utf-8") as _fhtp13:
+    json.dump({"meta": {"built": "2026-09-17"}, "districts": {"Example GCD": _e1tp13, "Other GCD": dict(_e1tp13)}},
+              _fhtp13)
+_dytp, _dctp = _rdtp13.DIRECTORY, _rdtp13.discover
+_rdtp13.DIRECTORY = _dptp13
+_rdtp13.discover = lambda site, pause: {"reachable": True, "pages": [],
+                                        "documents": [_Dtp13("Rules adopted 2026", "b")]}
+with _cxtp13.redirect_stdout(_iotp13.StringIO()):
+    _rdtp13.build(pause=0, out_path=_optp13, only="example")
+with open(_optp13, encoding="utf-8") as _fhtp13:
+    _s1tp13 = json.load(_fhtp13)
+_rdtp13.discover = lambda site, pause: {"reachable": False, "reason": "timed out", "pages": [], "documents": []}
+with _cxtp13.redirect_stdout(_iotp13.StringIO()):
+    _rdtp13.build(pause=0, out_path=_optp13, only="example")
+with open(_optp13, encoding="utf-8") as _fhtp13:
+    _s2tp13 = json.load(_fhtp13)
+_rdtp13.DIRECTORY, _rdtp13.discover = _dytp, _dctp
+_todaytp13 = _dytp13.date.today().isoformat()
+_x1tp13, _x2tp13 = _s1tp13["districts"]["Example GCD"], _s2tp13["districts"]["Example GCD"]
+check(_s1tp13["meta"]["built"] == _s2tp13["meta"]["built"] == "2026-09-17"
+      and _x1tp13["documents"][0]["url"].endswith("b.pdf") and _x1tp13["looked_at_before"] == "2026-09-16"
+      and _x1tp13["looked_at"] == _todaytp13 and _s1tp13["districts"]["Other GCD"] == _e1tp13
+      and _x2tp13["documents"] == _x1tp13["documents"] and _x2tp13["looked_at"] == _todaytp13
+      and _x2tp13["looked_at_again"] == {"on": _todaytp13, "why_not_read": "timed out"},
+      "the sweep's --only looks again at the one authority named, held or not, keeps the day of the last whole "
+      "crawl and every other record, and a look that cannot reach the site keeps what the earlier look found")
+_pptp13, _oftp13 = os.path.join(_tdtp13, "passages.json"), os.path.join(_tdtp13, "oilfield.json")
+with open(_pptp13, "w", encoding="utf-8") as _fhtp13:
+    json.dump({"districts": {"Example GCD": {"document_url": "https://x.org/files/b.pdf", "read_on": "2026-12-13"}}},
+              _fhtp13)
+with open(_oftp13, "w", encoding="utf-8") as _fhtp13:
+    json.dump({"meta": {"built": "2026-10-29"}, "districts": {"Other GCD": {"readable": False}}}, _fhtp13)
+_pstp, _fttp = _rotp13.PASSAGES, _rotp13.fdr.fetch
+_rotp13.PASSAGES = _pptp13
+_rotp13.fdr.fetch = lambda url, path, pause: (False, "fixture: nothing is fetched")
+with _cxtp13.redirect_stdout(_iotp13.StringIO()):
+    _o1tp13 = _rotp13.build(only="Example GCD", pause=0, out_path=_oftp13)
+    _o2tp13 = _rotp13.build(pause=0, out_path=_oftp13)
+_rotp13.PASSAGES, _rotp13.fdr.fetch = _pstp, _fttp
+check(_o1tp13["meta"]["built"] == "2026-10-29" and sorted(_o1tp13["districts"]) == ["Example GCD", "Other GCD"]
+      and _o1tp13["districts"]["Example GCD"]["rules_read_on"] == "2026-12-13"
+      and _o2tp13["meta"]["built"] == _todaytp13 and sorted(_o2tp13["districts"]) == ["Example GCD"],
+      "the oilfield passages of one district read again leave the store's build day and its other rows as they "
+      "were, the row naming the day its rules were read, and only a whole pass dates the store today")
+_shtp13.rmtree(_tdtp13, ignore_errors=True)
+del _cxtp13, _dytp13, _iotp13, _mttp13, _shtp13, _tftp13, _ymtp13, _bftp13, _rdtp13, _tbtp13, _dftp13, _frtp13
+del _ostp13, _rotp13
+del _Dtp13, _sdtp13, _rktp13, _ortp13, _twtp13, _rotp, _pvtp13, _cutp13, _fhtp13, _pstp13, _ixtp13, _PKtp13, _nmtp13
+del _fetp13, _metp13, _rltp13, _extp13, _oxtp13, _rytp13, _mytp13, _bbtp13, _bvtp13, _af13, _gp13, _ac13, _trtp13
+del _thtp13, _tdtp13, _dptp13, _optp13, _e1tp13, _dytp, _dctp, _s1tp13, _s2tp13, _todaytp13, _x1tp13, _x2tp13
+del _pptp13, _oftp13, _pstp, _fttp, _o1tp13, _o2tp13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

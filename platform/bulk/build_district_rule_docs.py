@@ -660,13 +660,18 @@ def recrawl_needed(rec: dict | None) -> bool:
 
 
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
-          only_unresearched: bool = True, recrawl: bool = False) -> dict:
+          only_unresearched: bool = True, recrawl: bool = False, only: str | None = None) -> dict:
+    """Look at each authority's site. `only` looks again at the authorities whose name holds it, held or not and
+    whatever their rules' status, and leaves every other record and the day of the store's last whole crawl as they
+    were: a district that adopts new rules posts them between the crawls, and its site alone is asked (2026-12-13)."""
     with open(DIRECTORY, encoding="utf-8") as fh:
         directory = json.load(fh)["districts"]
-    held = {}
+    held, built = {}, None
     if os.path.exists(out_path):
         with open(out_path, encoding="utf-8") as fh:
-            held = (json.load(fh).get("districts") or {})
+            was_doc = json.load(fh)
+        held = was_doc.get("districts") or {}
+        built = (was_doc.get("meta") or {}).get("built") if only else None
 
     want = [d for d in directory
             if (not only_unresearched or d["rules_status"] == "NOT_RESEARCHED")]
@@ -675,6 +680,8 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     if recrawl:
         again = [d for d in want if d["name"] in held and recrawl_needed(held[d["name"]])]
         todo = todo + again
+    if only:
+        todo, again = [d for d in directory if only.lower() in d["name"].lower()], []
     print(f"{len(want)} authorities in scope, {len(held)} already looked at, {len(todo)} to go"
           + (f" ({len(again)} of them a re-crawl of a record that found no rules-named document)"
              if again else ""), flush=True)
@@ -682,15 +689,21 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     for d in todo:
         if limit is not None and n >= limit:
             break
-        rec = {"kind": d["kind"], "rules_status": d["rules_status"], "website": d["website"],
-               "contact_list": d["contact_list"],
-               "counties": (d.get("overlay") or {}).get("counties") or [],
-               "looked_at": _dt.date.today().isoformat()}
+        rec: dict = {"kind": d["kind"], "rules_status": d["rules_status"], "website": d["website"],
+                     "contact_list": d["contact_list"],
+                     "counties": (d.get("overlay") or {}).get("counties") or [],
+                     "looked_at": _dt.date.today().isoformat()}
         if not d["website"]:
             rec.update({"reachable": False, "reason": "TWDB's directory lists no website for this authority",
                         "pages": [], "documents": []})
         else:
             rec.update(discover(d["website"], pause))
+        was = held.get(d["name"])
+        if only and was and was.get("reachable") and not rec.get("reachable"):
+            # a look at one district that could not reach its site does not undo what an earlier look found
+            rec = dict(was, looked_at_again={"on": rec["looked_at"], "why_not_read": rec.get("reason")})
+        elif only and was:
+            rec["looked_at_before"] = was.get("looked_at")
         held[d["name"]] = rec
         n += 1
         docs = rec.get("documents") or []
@@ -698,9 +711,9 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         print(f"  {d['name'][:52]:54} {'ok ' if rec.get('reachable') else 'no '}"
               f"{len(docs):2} candidate(s), {named} calling itself rules"
               + ("" if rec.get("reachable") else f" — {rec.get('reason', '')[:60]}"), flush=True)
-        _write(held, out_path)
+        _write(held, out_path, built=built)
         time.sleep(pause)
-    return _write(held, out_path)
+    return _write(held, out_path, built=built)
 
 
 def _write(held: dict, out_path: str, built: str | None = None) -> dict:
@@ -765,6 +778,7 @@ def main(argv=None) -> int:
     ap.add_argument("--recrawl", action="store_true",
                     help="also crawl again any authority already in the store whose last crawl found "
                          "no document naming itself rules — what makes a page-filter fix reach the store")
+    ap.add_argument("--only", help="look again at the authorities whose name holds this, and no other")
     ap.add_argument("--scrub", action="store_true",
                     help="take out of the held store what a crawl would now count and not keep (a comment on a "
                          "proposal, a link that may name a person); asks no site and keeps the store's date")
@@ -779,7 +793,7 @@ def main(argv=None) -> int:
         return 0
     refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if a.build:
-        build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl)
+        build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl, only=a.only)
     else:
         ap.print_help()
     return 0

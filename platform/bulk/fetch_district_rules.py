@@ -50,7 +50,7 @@ import robotsrule
 
 import refusalrecord
 import storeio
-from build_district_rule_docs import NOT_KEPT, count_not_kept, not_kept
+from build_district_rule_docs import NOT_KEPT, count_not_kept, file_words, not_kept
 
 VERSION = "district-rule-passages-4"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
@@ -164,7 +164,16 @@ def draft_marks(text: str, link_text: str, url: str, limit: int = 6) -> list[str
 # Saying a document is current is not the same as being named rules; both are
 # only the title's claim, and the title is all there is to go on before the
 # download. These rank candidates, they do not certify one.
-ADOPTED = re.compile(r"\b(adopted|as\s+amended|amended|final|effective|currently\s+in\s+effect|stamped)\b", re.I)
+# "Approved" is a board's word for adopted (2026-12-13): Clearwater UWCD files its rules of 2026-08-26 as "rules
+# approved" and Bluebonnet GCD its rules of 2025-09-11 as "APPROVED", and each lost its place to an older file that
+# says "final" or "ADOPTED".
+ADOPTED = re.compile(r"\b(adopted|approved|as\s+amended|amended|final|effective|currently\s+in\s+effect|stamped)\b",
+                     re.I)
+# A title that says the document is no longer the rules. Mid-East Texas GCD lists "Previous District Rules (Effective
+# 10-24-2023)" above "Current District Rules (Effective 1-29-2026)", both "effective", and the first on the page was
+# read (2026-12-13).
+PREVIOUS = re.compile(r"\b(previous|prior|superseded|former|old|archived?|repealed|historical|expired|outdated)\b",
+                      re.I)
 # A document ABOUT the rules is not the rules. Four districts share a
 # consultant who posts, beside the rules themselves, a clause-by-clause
 # comparison of the adopted set to a proposed one, a question-and-answer
@@ -207,6 +216,11 @@ COMPLETE = re.compile(r"\b(complete|full\s+text|consolidated|compiled|"
 _SEP = re.compile(r"[^0-9A-Za-z&]+")
 
 
+def says_previous(doc: dict) -> bool:
+    """True where the link's text or the file's address says the document is a previous version of the rules."""
+    return bool(PREVIOUS.search(_SEP.sub(" ", f"{doc.get('link_text') or ''} {doc.get('url') or ''}")))
+
+
 def doc_rank(doc: dict) -> int:
     """Lower sorts first. Title and URL only — this runs before the download."""
     # Underscores and plus signs are word characters, so a filename like
@@ -226,7 +240,78 @@ def doc_rank(doc: dict) -> int:
         score += 15                     # the sections that changed, not the rulebook
     if ADOPTED.search(hay):
         score -= 5                      # the title says this one is in force
+    if PREVIOUS.search(hay):
+        score += 25                     # the title says it no longer is
     return score
+
+
+# THE DAY A TITLE STATES (2026-12-13). A site that keeps every version of its rules lists them together, each under the
+# day it was adopted, and the versions rank the same: the first on the page was read, which at four districts was not
+# the latest. The day is read from the link's text and the file's name alone, in the forms the districts write.
+_MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"), 1)}
+_MONTHS.update({m[:3]: i for m, i in list(_MONTHS.items())})
+_MONTHS["sept"] = 9
+_MON = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_DS = r"[\s._/\-]"
+_YY = lambda y: 2000 + y if y < 70 else 1900 + y                                   # noqa: E731
+_DAY_FORMS = (
+    (re.compile(r"(?<!\d)(20\d\d)(0[1-9]|1[0-2])([0-2]\d|3[01])(?!\d)"),                # 20260129
+     lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r"(?<!\d)(20\d\d)" + _DS + r"(\d{1,2})" + _DS + r"(\d{1,2})(?!\d)"),    # 2026-01-29
+     lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r"(?<!\d)(\d{1,2})" + _DS + r"(\d{1,2})" + _DS + r"((?:19|20)\d\d)(?!\d)"),   # 1-29-2026
+     lambda m: (int(m[3]), int(m[1]), int(m[2]))),
+    (re.compile(r"(?<!\d)(\d{1,2})" + _DS + r"(\d{1,2})" + _DS + r"(\d\d)(?!\d)"),       # 8-8-24
+     lambda m: (_YY(int(m[3])), int(m[1]), int(m[2]))),
+    (re.compile(r"(?<![A-Za-z])(" + _MON + r")[a-z]*\.?" + _DS + r"*(\d{1,2})(?:st|nd|rd|th)?,?" + _DS
+                + r"*((?:19|20)\d\d)(?!\d)", re.I),                                 # July 15, 2026
+     lambda m: (int(m[3]), _MONTHS[m[1].lower()], int(m[2]))),
+    (re.compile(r"(?<!\d)(0[1-9]|1[0-2])([0-2]\d|3[01])(\d\d)(?!\d)"),                  # 011409
+     lambda m: (_YY(int(m[3])), int(m[1]), int(m[2]))),
+)
+_YEAR = re.compile(r"(?<![\d.])((?:19[89]|20[0-2])\d)(?![\d.])")
+_FIRST_DAY, _LAST_DAY = _dt.date(1985, 1, 1), _dt.date(2029, 12, 31)
+
+
+def stated_day(doc: dict) -> str | None:
+    """The latest day the link's text or the file's name states, as YYYY-MM-DD, or None. A year alone is its first
+    day, the coarsest answer, taken only where no whole day is stated. A day outside 1985 to 2029 is a number."""
+    hay = f"{doc.get('link_text') or ''} {file_words(doc.get('url'))}"
+    best = None
+    for form, parts in _DAY_FORMS:
+        for m in form.finditer(hay):
+            try:
+                day = _dt.date(*parts(m))
+            except ValueError:
+                continue
+            if _FIRST_DAY <= day <= _LAST_DAY and (best is None or day > best):
+                best = day
+    if best is None:
+        years = [int(m.group(1)) for m in _YEAR.finditer(hay)]
+        years = [y for y in years if _FIRST_DAY.year <= y <= _LAST_DAY.year]
+        best = _dt.date(max(years), 1, 1) if years else None
+    return best.isoformat() if best else None
+
+
+def in_reading_order(named: list[dict]) -> list[dict]:
+    """A site's rules-named documents in the order they are tried: by rank, a site's own order kept within a rank,
+    but for the documents of a rank that state a day, which take their own places latest first. A document that
+    states no day keeps its place: a page that lists its current rules first, undated, above dated older ones is
+    read as before."""
+    by_rank = sorted(((doc_rank(d), i, d) for i, d in enumerate(named)), key=lambda t: t[:2])
+    out: list[dict] = []
+    k = 0
+    while k < len(by_rank):
+        j = k
+        while j < len(by_rank) and by_rank[j][0] == by_rank[k][0]:
+            j += 1
+        group = [t[2] for t in by_rank[k:j]]
+        days = {id(d): stated_day(d) for d in group}
+        dated = iter(sorted((d for d in group if days[id(d)]), key=lambda d: days[id(d)] or "", reverse=True))
+        out += [next(dated) if days[id(d)] else d for d in group]
+        k = j
+    return out
 
 
 # A county website files its groundwater district's rules beside the
@@ -485,10 +570,12 @@ def repick_needed(held_rec: dict | None, ranked: list) -> bool:
     if not pick:
         return False
     rejected = {o.get("url") for o in ((held_rec or {}).get("passed_over") or [])}
-    ranks = {d["url"]: doc_rank(d) for d in ranked}
-    if pick not in ranks:
+    order = [d["url"] for d in ranked]
+    if pick not in order:
         return False        # the site no longer lists what we hold; that is the crawler's question
-    return any(r < ranks[pick] and u not in rejected for u, r in ranks.items())
+    # `ranked` is the reading order (in_reading_order): anything tried before the pick now outranks it, by its rank
+    # or, within the pick's rank, by the later day its title states
+    return any(u not in rejected for u in order[:order.index(pick)])
 
 
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
@@ -513,10 +600,9 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         # (build_district_rule_docs.not_kept, 2026-12-13): it is neither read nor listed among the others.
         named = [d for d in (rec.get("documents") or [])
                  if d["names_itself_rules"] and not not_kept(d.get("link_text"), d.get("url"))]
-        # Stable within a rank, so a site that posts one rules document is
-        # read exactly as before; ranking only decides between several.
-        ranked = [d for _, _, d in sorted(((doc_rank(d), i, d) for i, d in enumerate(named)),
-                                          key=lambda t: t[:2])]
+        # Stable within a rank but for the day a title states, so a site that posts one rules document is read
+        # exactly as before; ranking only decides between several.
+        ranked = in_reading_order(named)
         if not ranked:
             continue
         if rescan or only or name not in held:
@@ -661,8 +747,12 @@ def _write(held: dict, out_path: str, built: str | None = None) -> dict:
             "URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a "
             "clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an "
             "amendment, which carries the sections that changed and not the ones that did not; a title "
-            "saying the document is adopted, amended or in effect sorts first. Ties keep the order the site "
-            "listed. What is read is then checked for the word groundwater, because a county website files "
+            "saying the document is adopted, approved, amended or in effect sorts first, and one saying it is a "
+            "previous version sorts after those. Of the documents that tie, those whose titles state a day are "
+            "taken latest first, in their own places on the page; the rest keep the order the site listed (the "
+            "day and the word approved from 2026-12-13, when four districts' later rules were found unread "
+            "beside the ones read). What is read is then checked for the word groundwater, because a county "
+            "website files "
             "its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails "
             "that check is recorded under passed_over and the next candidate is opened."),
         "other_documents_named_rules": (

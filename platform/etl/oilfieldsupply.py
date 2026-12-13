@@ -203,6 +203,13 @@ def rules_export(district) -> dict | None:
     ds = d.get("districts") or {}
     name = gcdnames.match(district, ds)
     rec = ds.get(name) if name else None
+    hand = (rec or {}).get("export_read_by_hand") or {}
+    if hand.get("figures") and hand.get("finding"):
+        # read by hand where the record's own finding is about production and the rule prints an export figure too
+        return {"district": name, "finding": hand["finding"], "charged_on": "EXPORT_OR_TRANSPORT",
+                "figures": list(hand["figures"]),
+                "meaning": ((d.get("meta") or {}).get("finding_meanings") or {}).get(hand["finding"]) or "",
+                "source_url": (rec or {}).get("source_url")}
     if not rec or rec.get("charged_on") not in _ON:
         return None
     figs = []

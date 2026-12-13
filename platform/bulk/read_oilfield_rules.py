@@ -94,10 +94,14 @@ def passages(text: str) -> tuple[dict, dict]:
 def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> dict:
     with open(PASSAGES, encoding="utf-8") as fh:
         held = (json.load(fh) or {}).get("districts") or {}
-    prior = {}
+    prior, built = {}, None
     if os.path.exists(out_path):
         with open(out_path, encoding="utf-8") as fh:
-            prior = (json.load(fh) or {}).get("districts") or {}
+            was = json.load(fh) or {}
+        prior = was.get("districts") or {}
+        # one district read again does not make the other rows today's: the store keeps the day it was built, and
+        # the district's own row says when its rules were read (rules_read_on)
+        built = (was.get("meta") or {}).get("built") if only else None
     rows = dict(prior) if only else {}
     for name, rec in sorted(held.items()):
         if only and name != only:
@@ -121,7 +125,7 @@ def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> d
     readable = {k: v for k, v in rows.items() if v.get("readable")}
     meta = {
         "version": VERSION,
-        "built": _dt.date.today().isoformat(),
+        "built": built or _dt.date.today().isoformat(),
         "source": "each district's own rules document, as chosen by fetch_district_rules.py (district_rule_passages.json)",
         "topics": {t: p.pattern for t, p in TOPICS.items()},
         "districts": len(rows),

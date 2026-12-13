@@ -600,30 +600,28 @@
    }
   },
   "Bluebonnet Groundwater Conservation District": {
-   "document_url": "https://www.bluebonnetgroundwater.org/wp-content/uploads/2023/08/ADOPTED-Bluebonnet-GCD-Rules-10-17-2018.pdf",
-   "download": "653,862 bytes",
-   "rules_read_on": "2026-09-17",
+   "document_url": "https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/07/APPROVED-Bluebonnet-GCD-Rules-revisions-2025-11-095.pdf",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 79,
-   "characters": 212002,
+   "pages": 86,
+   "characters": 220973,
    "text_from": "read",
    "matches": {
-    "rig_supply": 3,
-    "frac_water": 4,
-    "oil_gas_water": 14,
-    "registration": 36,
-    "meter_report": 9,
-    "export": 44,
-    "term_permit": 0
+    "rig_supply": 4,
+    "frac_water": 5,
+    "oil_gas_water": 13,
+    "registration": 34,
+    "meter_report": 12,
+    "export": 42,
+    "term_permit": 1
    },
-   "silent_topics": [
-    "term_permit"
-   ],
+   "silent_topics": [],
    "passages": {
     "rig_supply": [
      {
-      "page": 25,
+      "page": 29,
       "rule_number_above": "3",
       "matched": "rig that is actively engaged in drilling or exploration",
       "in_contents": false,
@@ -631,26 +629,42 @@
       "passage": "t from the District: 1. A well or wells used for domestic use on a single tract of land. 2. Agricultural wells. 3. A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the"
      },
      {
-      "page": 25,
+      "page": 29,
       "rule_number_above": "3",
       "matched": "rig that is actively engaged in drilling or exploration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the water well and the well is located on the same lease or field associated with the drilling rig. Note, if the sole purpose of the well is no longer to supply water for a rig that is actively engaged in drilling or exploration operations, the well is no longer exempt and must be permitted by the District. 4. The drilling of a w"
+      "passage": "the water well and the well is located on the same lease or field associated with the drilling rig. Note, if the sole purpose of the well is no longer to supply water for a rig that is actively engaged in drilling or exploration operations, the well is no longer exempt and must be permitted by the District (i.e. hydraulic fracturing"
+     },
+     {
+      "page": 30,
+      "rule_number_above": "7",
+      "matched": "rig that is actively engaged in drilling",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "well recovers more than authorized by the TCEQ, which then requires a permit from the District) and managed aquifer recharge projects. 7. A well for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption for such a well may not exceed 180 days without an extension"
      }
     ],
     "frac_water": [
      {
-      "page": 46,
+      "page": 29,
+      "rule_number_above": "3",
+      "matched": "hydraulic fracturing",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "no longer to supply water for a rig that is actively engaged in drilling or exploration operations, the well is no longer exempt and must be permitted by the District (i.e. hydraulic fracturing process/methods). 4. The drilling of a water well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134,"
+     },
+     {
+      "page": 49,
       "rule_number_above": "5",
       "matched": "Hydraulic Fracturing",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Rule are subject to the Rules, regulations, Orders, special provisions, and other requirements of the Board, and laws of the State of Texas. B. Water Well for Hydraulic Fracturing of an Oil or Gas Well. 1. Conditions and Requirements. A general permit is authorized for a well used in connection with hydraulic fracturing. The wate"
+      "passage": "orized pursuant to this Rule are subject to the Rules, regulations, Orders, special provisions, and other requirements of the Board, and laws of the State of Texas. B. Water Well for Hydraulic Fracturing of an Oil or Gas Well. 1. Conditions and Requirements. A general permit is authorized for a well used in connection with hydraulic fracturing. The water well must be"
      },
      {
       "page": 11,
-      "rule_number_above": "8",
+      "rule_number_above": "4",
       "matched": "Hydraulic Fracturing",
       "in_contents": false,
       "in_definitions": true,
@@ -659,7 +673,15 @@
     ],
     "oil_gas_water": [
      {
-      "page": 25,
+      "page": 10,
+      "rule_number_above": "3",
+      "matched": "production of oil",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "of the United States Department of Agriculture or any successor program. “Groundwater” – means water located beneath the earth’s surface within the District but does not include water produced with oil in the production of oil and gas. 4 “Groundwater Reservoir” – a specific subsurface water-bearing reservoir having ascertainable boundaries and containing groundwater."
+     },
+     {
+      "page": 29,
       "rule_number_above": "3",
       "matched": "oil or gas well",
       "in_contents": false,
@@ -667,36 +689,28 @@
       "passage": "act of land. 2. Agricultural wells. 3. A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the permit is responsible for drilling and operating the water well and the we"
      },
      {
-      "page": 25,
+      "page": 29,
       "rule_number_above": "4",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "drilling or exploration operations, the well is no longer exempt and must be permitted by the District. 4. The drilling of a water well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, or for production from any such well to the extent the withdrawals are required for"
+      "passage": "exempt and must be permitted by the District (i.e. hydraulic fracturing process/methods). 4. The drilling of a water well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, or for production from any such well to the extent the withdrawals are required for"
      },
      {
-      "page": 25,
+      "page": 29,
       "rule_number_above": "4",
       "matched": "mining activities",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "water well shall report monthly to the District: a. The total amount of water withdrawn during the month; b. The quantity of water necessary for mining activities; and, c. The quantity of water withdrawn for other purposes. Note, if the withdrawals from the well are no longer necessary for mining"
+      "passage": "ater well shall report monthly to the District: a. The total amount of water withdrawn during the month; b. The quantity of water necessary for mining activities; and, c. The quantity of water withdrawn for other purposes. Note, if the withdrawals from the well are no longer necessary for mining"
      },
      {
-      "page": 26,
+      "page": 30,
       "rule_number_above": "2",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "pply to production or injection wells drilled for oil, gas, sulphur, uranium, or brine, or for core tests, or for injection of gas, saltwater, or other fluids, under permits issued by the Railroad Commission of Texas. RULE 8.4 TRANSFER OF GROUNDWATER OUT OF THE DISTRICT A. Transport Permit Required 24 1. Before any person tra"
-     },
-     {
-      "page": 46,
-      "rule_number_above": "5",
-      "matched": "Oil or Gas Well",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "es, regulations, Orders, special provisions, and other requirements of the Board, and laws of the State of Texas. B. Water Well for Hydraulic Fracturing of an Oil or Gas Well. 1. Conditions and Requirements. A general permit is authorized for a well used in connection with hydraulic fracturing. The water well must be"
+      "passage": "le does not apply to production or injection wells drilled for oil, gas, sulfur, uranium, or brine, or for core tests, or for injection of gas, saltwater, or other fluids, under permits issued by the Railroad Commission of Texas. 24 RULE 8.4 TRANSFER OF GROUNDWATER OUT OF THE DISTRICT A. Transport Permit Required 1. Before any person transpor"
      }
     ],
     "registration": [
@@ -714,79 +728,79 @@
       "matched": "well has been granted under a registration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "s granted by the Texas Department of Licensing and Regulation and a copy of the variance is forwarded to the District by the applicant or registrant. C. After authorization to drill a well has been granted under a registration or a permit, the well, if drilled, must be drilled within ten (10) yards (30 feet) of the location specified in the permit, and not elsewhe"
+      "passage": "anted by the Texas Department of Licensing and Regulation and a copy of the variance is forwarded to the District by the applicant or registrant. C. After authorization to drill a well has been granted under a registration or a permit, the well, if drilled, must be drilled within ten (10) yards (30 feet) of the location specified in the permit, and not els"
      },
      {
-      "page": 22,
-      "rule_number_above": "8.1",
-      "matched": "wells within the District are required to be registered",
+      "page": 24,
+      "rule_number_above": "8",
+      "matched": "REGISTRATION OF EXEMPT WELLS",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ements of joint planning are governed by Texas Water Code Section 36.108. SECTION 8. REGISTRATION AND PERMITTING RULE 8.1 REGISTRATION, AUTHORIZATION AND PERMITS A. All wells within the District are required to be registered with or permitted by the District on Forms approved by the General Manager. B. All water wells exempt under these Rules from the requi"
+      "passage": "development, review, or assessment of subdivision plats and groundwater availability certification rules as requested. SECTION 8. REGISTRATION AND PERMITTING RULE 8.1 REGISTRATION OF EXEMPT WELLS A. All exempt wells within the District are required to be registered with the District on forms approved by the General Manager. The wells that are exempt are"
      },
      {
-      "page": 22,
+      "page": 24,
       "rule_number_above": "8.1",
-      "matched": "Registration forms for exempt wells",
+      "matched": "Registration of Exempt Wells",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ormation on the registration form shall include the owner’s name, mailing address, well location, well size, use and any other information the General Manager may determine to be of need. Registration forms for exempt wells need not be sworn. D. If the exempt well is in existence before July 1, 2004, the well owner or operator shall file with the District on form(s"
+      "passage": "a permit must be registered with the District by either the well owner or the well operator or TDLR-licensed water well driller on the well owner’s or well operator’s behalf. C. Registration of Exempt Wells 1. Owners of wells exempted under the Rules from obtaining a permit must submit a District-approved form for District well registration and well"
      },
      {
-      "page": 22,
-      "rule_number_above": "8.1",
+      "page": 25,
+      "rule_number_above": "18",
       "matched": "well be registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "with the District on or before July 1, 2005. E. For all new exempt wells (not in existence before July 1, 2004) the owner shall apply for a drilling authorization and request that the well be registered. The General Manager shall review the drilling application and make a preliminary determination on whether the well meets the exemptions provided in these Rules."
+      "passage": "h the District on or before July 1, 2005. E. For all new exempt wells (not in existence before July 1, 2004), the owner shall apply for a drilling authorization and request that the well be registered. The General Manager shall review the drilling application and make a preliminary determination on whether the well meets the exemptions provided in these Rules."
      }
     ],
     "meter_report": [
      {
-      "page": 42,
-      "rule_number_above": "39",
+      "page": 35,
+      "rule_number_above": "3",
+      "matched": "reports for annual production",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "drogeologic Reports in Support of Applications for the Permitted Use Of Groundwater, originally adopted April 13, 2023, as amended. 3. Phase I reports are classified as either (a) Phase I-a reports for annual production rates equal to or less than 200 million gallons per year, or (b) 29 Phase I-b reports for annual production rates gre"
+     },
+     {
+      "page": 45,
+      "rule_number_above": "38",
       "matched": "meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ch well its prorated share or estimated production. 39 RULE 8.15 REPORTS A. Pumpage and Transport Reports. Permittees shall submit monthly records of meter readings and information on transporting groundwater outside the District, including all information recorded as required by Rule 8.12(D), to the District on forms appr"
+      "passage": "ch well its prorated share or estimated production. 38 RULE 8.15 REPORTS A. Pumpage and Transport Reports. Permittees shall submit monthly records of meter readings and information on transporting groundwater outside the District, including all information recorded as required by Rule 8.12(D), to the District on forms appr"
      },
      {
-      "page": 46,
+      "page": 49,
       "rule_number_above": "1",
       "matched": "meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "at the surface or allow water zones of different chemical quality to commingle; b. The well permittee shall keep accurate records and meter readings, on a monthly basis of the amount of groundwater withdrawn, the purpose of the withdrawal, and such records shall be submitted to"
+      "passage": "shall not be open at the surface or allow water zones of different chemical quality to commingle; b. The well permittee shall keep accurate records and meter readings, on a monthly basis of the amount of groundwater withdrawn, the purpose of the withdrawal, and such records shall be submitted to the D"
      },
      {
-      "page": 48,
-      "rule_number_above": "9.6",
+      "page": 52,
+      "rule_number_above": "45",
       "matched": "meters",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "IMUM WATER USE FEES The Board may, by resolution, establish a minimum water use fee. RULE 9.6 INSPECTION AND PLAN REVIEW FEES The Board may, by resolution, establish fees for: the inspection of wells, meters, or other inspection activities; plan reviews; special inspection services requested by other entities; or other 46 similar services that require signific"
+      "passage": "stablish a minimum water use fee. RULE 9.6 INSPECTION AND PLAN REVIEW FEES 45 The Board may, by resolution, establish fees for: the inspection of wells, meters, or other inspection activities; plan reviews; special inspection services requested by other entities; or other similar services that require significant involvement of District personnel or its agents."
      },
      {
-      "page": 73,
+      "page": 78,
       "rule_number_above": "15.7",
       "matched": "REPORT PUMPAGE AND/OR TRANSPORTED VOLUMES",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "torney’s fees, costs for expert witnesses, and other costs incurred by the District before the court in accordance with Section 36.066 Texas Water Code. RULE 15.7 FAILURE TO REPORT PUMPAGE AND/OR TRANSPORTED VOLUMES The accurate reporting and timely submission of pumpage and/or transported volumes is necessary for the proper management of water resources. Failure of the permittee"
-     },
-     {
-      "page": 77,
-      "rule_number_above": "3",
-      "matched": "report to the District the volume",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "n aquifer storage and recovery project recovers an amount of groundwater that exceeds the volume authorized by the TCEQ to be recovered under the project, the project operator shall report to the District the volume of groundwater recovered that exceeds the volume authorized to be recovered in addition to providing the report required by Subsection A.2. 17.3. P"
+      "passage": "torney’s fees, costs for expert witnesses, and other costs incurred by the District before the court in accordance with Section 36.066 Texas Water Code. RULE 15.7 FAILURE TO REPORT PUMPAGE AND/OR TRANSPORTED VOLUMES The accurate reporting and timely submission of pumpage and/or transported volumes are necessary for the proper management of water resources. Failure of the permittee"
      }
     ],
     "export": [
      {
       "page": 12,
-      "rule_number_above": "9",
+      "rule_number_above": "5",
       "matched": "outside the District",
       "in_contents": false,
       "in_definitions": false,
@@ -794,7 +808,7 @@
      },
      {
       "page": 12,
-      "rule_number_above": "9",
+      "rule_number_above": "5",
       "matched": "outside the District",
       "in_contents": false,
       "in_definitions": false,
@@ -802,27 +816,37 @@
      },
      {
       "page": 13,
-      "rule_number_above": "10",
+      "rule_number_above": "6",
       "matched": "outside the District",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "interchangeably within Chapter 36, Texas Water Code and these Rules. “Transport Permit” – means an authorization issued by the District allowing the transfer or transport of a specific quantity of groundwater outside the District for a designated time period. All applicable permit rules apply to transport permits. “Uncontested Application” – means an application for which a contested hearing is not held before the"
-     },
-     {
-      "page": 23,
-      "rule_number_above": "20",
-      "matched": "transport groundwater",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "ore, re-boring the existing hole, or performing other modification activities. A person who requests authorization to construct, drill, or modify a well that will be used for nonexempt purposes or to transport groundwater out of the District must also obtain a production permit or a transport permit. No drilling or modification activities authorized by the District shall commence until the Distric"
+      "passage": "interchangeably within Chapter 36, Texas Water Code and these Rules. “Transport Permit” – means an authorization issued by the District allowing the transfer or transport of a specific quantity of groundwater outside the District for a designated time period. All applicable permit rules apply to transport permits. 7 “Uncontested Application” – means an application fo"
      },
      {
       "page": 26,
+      "rule_number_above": "1",
+      "matched": "transport groundwater",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "ole, or performing other modification activities. A person who requests authorization to construct, drill, or modify a well that will be used for nonexempt purposes or to transport groundwater out of the District must obtain a operating permit or a transport permit. No drilling or modification activities authorized by the District shall commence until the Dis"
+     },
+     {
+      "page": 30,
       "rule_number_above": "2",
       "matched": "outside the boundaries of the District",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ter 232, Local Government Code, is not exempted under Subsection C. H. Groundwater withdrawn from a well exempt from permitting or regulation under this section and subsequently transported outside the boundaries of the District is subject to any applicable District production and export fees. When groundwater is transported outside the District from an exempt well, the owner"
+      "passage": "rs 212 and 232, Local Government Code, is not exempted under Subsection C. H. Groundwater withdrawn from a well exempt from permitting or regulation under this section and subsequently transported outside the boundaries of the District is subject to any applicable District production and export fees. When groundwater is transported outside the District from an exempt well, the owner is responsi"
+     }
+    ],
+    "term_permit": [
+     {
+      "page": 30,
+      "rule_number_above": "7",
+      "matched": "temporary use",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "overy wells (unless the well recovers more than authorized by the TCEQ, which then requires a permit from the District) and managed aquifer recharge projects. 7. A well for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption for such a well may not exceed 180 da"
      }
     ]
    }
@@ -1096,237 +1120,237 @@
    }
   },
   "Brazos Valley Groundwater Conservation District": {
-   "document_url": "https://brazosvalleygcd.org/wp-content/uploads/2024/07/BVGCD-Rules-final-draft-8-8-24.pdf",
-   "download": "1,221,280 bytes",
-   "rules_read_on": "2026-09-17",
-   "looks_like_a_draft": true,
+   "document_url": "https://brazosvalleygcd.org/files/?upf=dl&id=28594",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
+   "looks_like_a_draft": false,
    "readable": true,
-   "pages": 82,
-   "characters": 244135,
+   "pages": 81,
+   "characters": 242583,
    "text_from": "read",
    "matches": {
     "rig_supply": 2,
     "frac_water": 1,
-    "oil_gas_water": 18,
-    "registration": 30,
-    "meter_report": 44,
-    "export": 32,
+    "oil_gas_water": 16,
+    "registration": 36,
+    "meter_report": 46,
+    "export": 36,
     "term_permit": 2
    },
    "silent_topics": [],
    "passages": {
     "rig_supply": [
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "rig that is actively engaged in drilling",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ed by the District under this subsection may not exceed the fee imposed on other groundwater producers in the District. (d) A groundwater well drilled for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. (1) The District may cancel a previously granted exemption and may require an op"
+      "passage": "osed by the District under this subsection may not exceed the fee imposed on other groundwater producers in the District. (d) A groundwater well drilled for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. (1) The District may cancel a previously granted exemption and may require an opera"
      },
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "rig that is actively engaged in drilling",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "rict production from a well and assess any appropriate fees if the groundwater withdrawals that were exempted under Subsection (b)(4) are no longer used solely to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the district. (2) An exemption for a well described by (c) may not exceed 180 days. The District"
+      "passage": "strict production from a well and assess any appropriate fees if the groundwater withdrawals that were exempted under Subsection (b)(4) are no longer used solely to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the district. (2) An exemption for a well described by (c) may not exceed 180 days. The District"
      }
     ],
     "frac_water": [
      {
-      "page": 27,
+      "page": 25,
       "rule_number_above": "8.3",
       "matched": "hydraulic fracturing",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "required for drilling all groundwater wells that are not exempt, including but not limited to: agricultural irrigation, industrial, public water supply, and oil and gas production, including hydraulic fracturing wells. An application for a drilling permit shall accompany an operating permit application for the same well(s), and must be completed in accordance with Rule 8.4. Remov"
+      "passage": "mit is required for drilling all groundwater wells that are not exempt, including but not limited to: agricultural irrigation, industrial, public water supply, and oil and gas production, including hydraulic fracturing wells. An application for a drilling permit shall accompany an operating permit application for the same well(s), and must be completed in accordance with Rule 8.4. Remove"
      }
     ],
     "oil_gas_water": [
      {
-      "page": 4,
+      "page": 8,
       "rule_number_above": "3",
       "matched": "production of oil",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "sonably prudent persons in the conduct of their affairs. (18) “Groundwater” means water located beneath the earth's surface within the District but does not include water produced with oil in the production of oil and gas. (19) “Hearing Body” means the Board, any committee of the Board, or a Hearing Examiner at any hearing held under the authority of the District Act. (20) “Hearing Exami"
+      "passage": "by reasonably prudent persons in the conduct of their affairs. (18) “Groundwater” means water located beneath the earth's surface within the District but does not include water produced with oil in the production of oil and gas. (19) “Hearing Body” means the Board, any committee of the Board, or a Hearing Examiner at any hearing held under the authority of the District Act. (20) “Hearing Exami"
      },
      {
-      "page": 17,
-      "rule_number_above": "6.1",
+      "page": 15,
+      "rule_number_above": "10",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ts do not apply to: wells drilled in the Brazos River Alluvium formation; domestic and livestock wells that are exempt under Rule 8.1(a); and mining related water wells under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code.; and other water well permits issued by the Railroad Commission of Texas. (b) Spacing in Wells, Except in the Brazos River"
+      "passage": "rilled less than fifty (50) feet from the adjacent property lines. (e) Spacing for Mining Wells District spacing requirements do not apply to mining related water wells under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code. RULE 6.2. EXCEPTIONS TO SPACING REQUIREMENTS Well spacing of new non-exempt wells completed in the District are exempted from"
      },
      {
-      "page": 18,
-      "rule_number_above": "17",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ss than fifty (50) feet from the adjacent property lines. (e) Spacing for Mining Wells District spacing requirements do not apply to mining related water wells under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code. RULE 6.2. EXCEPTIONS TO SPACING REQUIREMENTS (a) If the applicant presents waivers signed by the landowners and/or registra"
+      "passage": "a tract of land that is ten (10) acres are larger, with only one exempt well for every ten (10) acres. (c) A groundwater well drilled or operated within the District under a permit issued by the Railroad Commission of Texas is under the exclusive jurisdiction of the Railroad Commission and is exempt from regulation by the District. (1) Groundwater produced in an amount authorized by a"
      },
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "quipped so that they are incapable of producing more than 25,000 gallons of groundwater per day: (c) A groundwater well drilled or operated within the District under a permit issued by the Railroad Commission of Texas is under the exclusive jurisdiction of the Railroad Commission and is exempt from regulation by the District. (1) Groundwater produced in an amount authorized by"
+      "passage": "exported from the District without a permit from the District. (2) To the extent groundwater is produced in excess of Railroad Commission authorization, the holder of the Railroad Commission permit must apply to the District for the appropriate permit for the excess production and is subject to the applicable regulatory fees. (3) Groundwater"
      },
      {
-      "page": 26,
-      "rule_number_above": "25",
-      "matched": "Railroad Commission",
+      "page": 25,
+      "rule_number_above": "8.3",
+      "matched": "oil and gas production",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "a Railroad Commission permit may be used within or exported from the District without a permit from the District. (2) To the extent groundwater is produced in excess of Railroad Commission authorization, the holder of the Railroad Commission permit must apply to the District for the appropriate permit for the excess production and is subject to th"
+      "passage": "obtaining a drilling permit. A permit is required for drilling all groundwater wells that are not exempt, including but not limited to: agricultural irrigation, industrial, public water supply, and oil and gas production, including hydraulic fracturing wells. An application for a drilling permit shall accompany an operating permit application for the same well(s), and must be completed in acco"
      }
     ],
     "registration": [
      {
-      "page": 17,
+      "page": 14,
       "rule_number_above": "6.1",
       "matched": "wells in the District for which the registration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "sian pressure, to control subsidence, to prevent interference between wells, to prevent degradation of water quality, and to prevent waste, the District will enforce spacing requirements on all new wells in the District for which the registration or permit was approved by the District after September 14, 2023. Wells permitted or registered on or before September 14, 2023, are regulated by the"
+      "passage": "an pressure, to control subsidence, to prevent interference between wells, to prevent degradation of water quality, and to prevent waste, the District will enforce spacing requirements on all new wells in the District for which the registration or permit was approved by the District after September 14, 2023. Wells permitted or registered on or before September 14, 2023, are regulated by th"
      },
      {
-      "page": 17,
-      "rule_number_above": "6.1",
+      "page": 15,
+      "rule_number_above": "10",
       "matched": "wells and wells registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Railroad Commission of Texas. (b) Spacing in Wells, Except in the Brazos River Alluvium As stated below, there are two types of spacing requirements, both of which apply to all new non-exempt wells and wells registered to provide water for oil and gas drilling, completion, or production in the District, other than those in the Brazos River Alluvium Aquifer. The first spacing rule is the"
+      "passage": "Last Amended July 15, 2026 (b) Spacing in Wells, Except in the Brazos River Alluvium As stated below, there are two types of spacing requirements, both of which apply to all new non-exempt wells and wells registered to provide water for oil and gas drilling, completion, or production in the District, other than those in the Brazos River Alluvium Aquifer. The first spacing rule is the"
      },
      {
-      "page": 17,
-      "rule_number_above": "6.1",
+      "page": 15,
+      "rule_number_above": "10",
       "matched": "wells and all registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "must be from the perimeter of the real property that is assigned to that well under Rule 7.1. The second spacing rule is the distance that the well site must be from all permitted non-exempt wells and all registered exempt wells. (1) Spacing of new non-exempt wells completed in the Simsboro Formation shall be one-half foot per gallon per minute (½ ft / gpm) of a v e r a g e a n n"
+      "passage": "the well site must be from the perimeter of the property legally assigned to a well under Rule 7 .1. The second spacing rule is the distance that the well site must be from all permitted nonexempt wells and all registered exempt wells. (1) Spacing of all new non-exempt wells completed in the District, other than the Brazos River Alluvium Aquifer, shall be one foot per gallon per mi"
      },
      {
-      "page": 18,
-      "rule_number_above": "17",
+      "page": 15,
+      "rule_number_above": "10",
       "matched": "registered well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "exempt wells completed in the Simsboro Formation in the District shall be one foot per gallon per minute (1 ft / gpm) of av erag e an n u al production rat e or capacity from a permitted or registered well in the Simsboro Formation that is in the District. (4 2) Spacing of all new non-exempt wells completed in the District, other than the Brazos River Alluvium and Simsbor"
+      "passage": "leted in the District, other than the Brazos River Alluvium Aquifer, shall be two feet per gallon per minute (2 ft / gpm) of av erag e annual production rate or capacity from a permitted or registered well in the same aquifer formation that is in the District or is being applied for to the District by the applicant. (c) Spacing for New Non-Exempt Wells in the Brazos River All"
      },
      {
-      "page": 20,
-      "rule_number_above": "19",
+      "page": 17,
+      "rule_number_above": "12",
       "matched": "well registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ount in acre-feet multiplied by 0.62 to equal gallons per minute of production on an average annual basis. The assigned contiguous acreage circle footprints under this formula for a new well registered or permitted by the District after September 14, 2023, shallmay not overlap between wells in the same aquifer. (2) More than one well may be assigned to the prod"
+      "passage": "ount in acre-feet multiplied by 0.62 to equal gallons per minute of production on an average annual basis. The assigned contiguous acreage circle footprints under this formula for a new well registered or permitted by the District after September 14, 2023, shall not overlap between wells in the same aquifer. (2) The maximum well pumping capacity denoted in gallons per minu"
      }
     ],
     "meter_report": [
      {
-      "page": 7,
+      "page": 11,
       "rule_number_above": "6",
       "matched": "Meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Draft Rules for Public Hearing on 8-8-24 (g) for water produced from an artesian well, \"waste\" also has the meaning assigned by Section 11.205, Texas Water Code. (47) “Water Meter” means a water flow measuring device that can accurately record the amount of water produced during a measured time. (48) “Well” means any facility, device, or method used to withdraw groundwate"
+      "passage": "occupant of the land receiving the discharge; or (g) for water produced from an artesian well, \"waste\" also has the meaning assigned by Section 11.205, Texas Water Code. (47) “Water Meter” means a water flow measuring device that can accurately record the amount of water produced during a measured time. (48) “Well” means any facility, device, or method used to withdraw groundwate"
      },
      {
-      "page": 21,
-      "rule_number_above": "20",
+      "page": 18,
+      "rule_number_above": "13",
       "matched": "meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "based on evidence of beneficial use submitted in Operating Permit applications. The District shall verify the actual use of permitted wells by operating a well water level monitoring and well meter verification program at intervals that the District deems appropriate. RULE 7.2. ACTIONS BASED ON AQUIFER RESPONSE TO PUMPING (a) The District shall use its well monitoring program, co"
+      "passage": "licant will require evidence of legal obligation to provide water to end users. The District shall verify the actual use of permitted wells by operating a well water level monitoring and well meter verification program at intervals that the District deems appropriate. (f) Minimum Tract Size for Platted Tracts For a permit application submitted after October 9, 2025, the minimum"
      },
      {
-      "page": 22,
-      "rule_number_above": "21",
+      "page": 18,
+      "rule_number_above": "13",
+      "matched": "metered",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "ell with a pump capability not to exceed twelve (12) gallons per minute (GPM). The capability of the pump installed on the well shall be verified by the District. The well is not required to be metered. RULE 7.2. ACTIONS BASED ON AQUIFER RESPONSE TO PUMPING (a) The District shall use its well monitoring program, commencing on November 1, 2015, to assess aquifer levels in the District"
+     },
+     {
+      "page": 18,
+      "rule_number_above": "7.2",
       "matched": "meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "monitor aquifer levels; regulate, educate, and promote water conservation; and enforce the Desired Future Conditions of the aquifers: (1) monitor groundwater production reports, with random meter checks; (2) permit and register wells according to District Rules; (3) Monitor groundwater production in adjoining GCDs coordinating responses as needed; (4) Promote and require conserva"
+      "passage": "onitor aquifer levels; regulate, educate, and promote water conservation; and enforce the Desired Future Conditions of the aquifers: (1) monitor groundwater production reports, with random meter checks; (2) permit and register wells according to District Rules; (3) Monitor groundwater production in adjoining GCDs coordinating responses as needed; (4) Promote and require conse"
      },
      {
-      "page": 23,
-      "rule_number_above": "22",
+      "page": 19,
+      "rule_number_above": "14",
       "matched": "report on groundwater production",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "22 Draft Rules for Public Hearing on 8-8-24 (C) Monitor groundwater production in adjoining GCDs. (D) Prepare an annual report on groundwater production and aquifer water-level and drawdown changes. (E) Monitor groundwater production reports, with mandatory, if judged necessary by the District, meter checks on a"
-     },
-     {
-      "page": 23,
-      "rule_number_above": "22",
-      "matched": "meter",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": ") Monitor aquifer water levels. (C) Promote/require conservation and administer conservation credit program, once developed and approved. (D) Monitor groundwater production reports, with mandatory meter checks on all permitted wells in management zone. (E) Monitor groundwater production in adjoining GCDs. (F) Prepare annual report on groundwater production and rate of aquifer water-level"
+      "passage": "developed and approved; 14 Last Amended July 15, 2026 (5) prepare an annual report on groundwater production and aquifer water-level trends and changes; and (6) develop and implement a scientifically valid procedure to determine and monitor long term aquifer d"
      }
     ],
     "export": [
      {
-      "page": 6,
+      "page": 10,
       "rule_number_above": "5",
-      "matched": "outside the District",
+      "matched": "exporting",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ficer acting under the Texas Rules of Civil Procedure or the Texas Rules of Evidence are the same as a court acting under those Rules. (43) “Transport” means transferring or moving groundwater outside the District. (44) “Transport Permit” means an authorization issued by the District allowing the transport of a specific quantity of groundwater outside the District’s boundaries for a"
+      "passage": "bilities of the presiding officer acting under the Texas Rules of Civil Procedure or the Texas Rules of Evidence are the same as a court acting under those Rules. (43) “Transport” means transferring, exporting, or moving groundwater outside the District’s boundaries. (44) “Transport Permit” means an authorization issued by the District allowing the transport of a specific quantity of ground"
      },
      {
-      "page": 24,
-      "rule_number_above": "23",
+      "page": 21,
+      "rule_number_above": "16",
       "matched": "outside the district",
       "in_contents": false,
       "in_definitions": false,
-      "passage": ", pumping inventory and response of the aquifers to pumping, both 23 Draft Rules for Public Hearing on 8-8-24 inside and outside the district. Revisions to the DFCs could be considered as part of the Joint Planning Process of the Groundwater Management Area 12. The District shall conduct a public hearing to discus"
+      "passage": "ng to exceed DFC. (H) If Threshold Level 2 is exceeded, the district shall reevaluate the monitoring program, pumping inventory and response of the aquifers to pumping, both inside and outside the district. Revisions to the DFCs could be considered as part of the Joint Planning Process of the Groundwater Management Area 12. The District shall conduct a public hearing to disc"
      },
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "exported",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the Railroad Commission and is exempt from regulation by the District. (1) Groundwater produced in an amount authorized by a Railroad Commission permit may be used within or exported from the District without a permit from the District. (2) To the extent groundwater is produced in excess of Railroad Commission authorization, the holder of th"
+      "passage": "n of the Railroad Commission and is exempt from regulation by the District. (1) Groundwater produced in an amount authorized by a Railroad Commission permit may be used within or exported from the District without a permit from the District. (2) To the extent groundwater is produced in excess of Railroad Commission authorization, the holder of the R"
      },
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "undwater produced from a well under the jurisdiction of the Railroad Commission is generally exempt from District fees. However, the District may impose either a pumping fee or an export fee on groundwater produced from an otherwise exempt mine well that is used for municipal purposes or by a public utility. Any fee imposed by the District under this subsect"
+      "passage": "roundwater produced from a well under the jurisdiction of the Railroad Commission is generally exempt from District fees. However, the District may impose either a pumping fee or an export fee on groundwater produced from an otherwise exempt mine well that is used for municipal purposes or by a public utility. Any fee imposed by the District under this subsecti"
      },
      {
-      "page": 44,
-      "rule_number_above": "43",
+      "page": 42,
+      "rule_number_above": "37",
       "matched": "export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "perator complies with the applicable requirements of the District as described by this section. (g) Fees and Surcharges (1) The District may not assess a production fee or a transportation or export fee or surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater recovered under the aquifer storage and recov"
+      "passage": "perator complies with the applicable requirements of the District as described by this section. (g) Fees and Surcharges (1) The District may not assess a production fee or a transportation or export fee or surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater recovered under the aquifer storage and recovery"
      }
     ],
     "term_permit": [
      {
-      "page": 26,
-      "rule_number_above": "25",
+      "page": 24,
+      "rule_number_above": "19",
       "matched": "temporary use",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "public utility. Any fee imposed by the District under this subsection may not exceed the fee imposed on other groundwater producers in the District. (d) A groundwater well drilled for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. (1) The District may cancel a previously granted exemption"
+      "passage": "utility. Any fee imposed by the District under this subsection may not exceed the fee imposed on other groundwater producers in the District. (d) A groundwater well drilled for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District. (1) The District may cancel a previously granted exemption a"
      },
      {
-      "page": 58,
-      "rule_number_above": "57",
+      "page": 57,
+      "rule_number_above": "14.3.5",
       "matched": "temporary permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Examiner will declare the case to be contested and convene a pre-hearing conference as set forth in Rule 14.4 and 14.5. The Board or Hearing Examiner may also recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the Board or Hearing Examiner deems necessary, for the purpose of completing the contested case process. Any c"
+      "passage": "Hearing Examiner will declare the case to be contested and convene a pre-hearing conference as set forth in Rule 14.4 and 14.5. The Board or Hearing Examiner may also recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the Board or Hearing Examiner deems necessary, for the purpose of completing the contested case process. Any case no"
      }
     ]
    }
@@ -1917,21 +1941,21 @@
    }
   },
   "Clearwater Underground Water Conservation District": {
-   "document_url": "https://cuwcd.org/wp-content/uploads/2025/03/20231011_CUWCD-Final-Revisions-Rules-.pdf",
-   "download": "1,283,185 bytes",
-   "rules_read_on": "2026-09-17",
+   "document_url": "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 82,
-   "characters": 237252,
+   "pages": 78,
+   "characters": 241992,
    "text_from": "read",
    "matches": {
     "rig_supply": 4,
     "frac_water": 0,
     "oil_gas_water": 15,
-    "registration": 14,
-    "meter_report": 33,
-    "export": 27,
+    "registration": 15,
+    "meter_report": 38,
+    "export": 42,
     "term_permit": 1
    },
    "silent_topics": [
@@ -1940,70 +1964,70 @@
    "passages": {
     "rig_supply": [
      {
-      "page": 23,
-      "rule_number_above": "17",
+      "page": 22,
+      "rule_number_above": "16",
       "matched": "rig that is actively engaged in Drilling or exploration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "water or other fluid is re-circulated inside a sealed system for heating and/or cooling purposes and no water is produced from the well. g) Drilling a Water Well used solely to supply water for a rig that is actively engaged in Drilling or exploration Operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for"
+      "passage": "water or other fluid is re-circulated inside a sealed system for heating and/or cooling purposes and no water is produced from the well. g) Drilling a Water Well used solely to supply water for a rig that is actively engaged in Drilling or exploration Operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for D"
      },
      {
-      "page": 23,
+      "page": 22,
       "rule_number_above": "1",
       "matched": "rig that is actively engaged in Drilling or exploration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "(j) above must be permitted and comply with all District Rules if: 1) the groundwater withdrawals that were exempted under Subsection (g) are no longer used solely to supply water for a rig that is actively engaged in Drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas; or 2) the groundwater withdrawals that were"
+      "passage": "above must be permitted and comply with all District Rules if: 1) the groundwater withdrawals that were exempted under Subsection (g) are no longer used solely to supply water for a rig that is actively engaged in Drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas; or 2) the groundwater withdrawals that were exempt"
      },
      {
       "page": 24,
-      "rule_number_above": "3",
+      "rule_number_above": "18",
       "matched": "rig that is actively engaged in drilling",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "tanding this notice requirement, a Well Owner or Operator must immediately comply with Subsection (r) if the Well loses its exempt status. t) A Water Well drilled for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption may not exceed 180 days. The District may grant an extension of the exemption until the w"
+      "passage": "ust immediately comply 18 with Subsection (r) if the Well loses its exempt status. t) A Water Well drilled for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption may not exceed 180 days. The District may grant an extension of the exemption until"
      }
     ],
     "oil_gas_water": [
      {
-      "page": 19,
+      "page": 18,
       "rule_number_above": "5.5.2",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "mount of groundwater withdrawn and the purpose of the withdrawal, and such records shall be available for inspection by the District or its representatives. An entity holding a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorizes the Drilling of a Water Well shall report monthly to the district: a) the total amount of water withdra"
+      "passage": "of groundwater withdrawn and the purpose of the withdrawal, and such records shall be available for inspection by the District or its representatives. An entity holding a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorizes the Drilling of a Water Well shall report monthly to the district: a) the total amount of water withd"
      },
      {
-      "page": 23,
-      "rule_number_above": "17",
+      "page": 22,
+      "rule_number_above": "16",
       "matched": "oil or gas well",
       "in_contents": false,
       "in_definitions": false,
       "passage": "and/or cooling purposes and no water is produced from the well. g) Drilling a Water Well used solely to supply water for a rig that is actively engaged in Drilling or exploration Operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for Drilling and Operating the Water Well and the Well is located on the same l"
      },
      {
-      "page": 23,
-      "rule_number_above": "17",
+      "page": 22,
+      "rule_number_above": "16",
       "matched": "mining activities",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ter Well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, or for production from the Well to the extent the withdrawals are required for mining activities regardless of any subsequent use of the water. i) An injection water source well permitted by the Railroad Commission of Texas for secondary or enhanced oil or gas recovery. j)"
+      "passage": "ter Well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, or for production from the Well to the extent the withdrawals are required for mining activities regardless of any subsequent use of the water. i) An injection water source well permitted by the Railroad Commission of Texas for secondary or enhanced oil or gas recovery. j) A we"
      },
      {
-      "page": 23,
+      "page": 22,
       "rule_number_above": "1",
       "matched": "oil or gas well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "e groundwater withdrawals that were exempted under Subsection (g) are no longer used solely to supply water for a rig that is actively engaged in Drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas; or 2) the groundwater withdrawals that were exempted under Subsection (h) are no longer necessary for mining activiti"
+      "passage": "oundwater withdrawals that were exempted under Subsection (g) are no longer used solely to supply water for a rig that is actively engaged in Drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas; or 2) the groundwater withdrawals that were exempted under Subsection (h) are no longer necessary for mining activities or a"
      },
      {
       "page": 23,
-      "rule_number_above": "2",
+      "rule_number_above": "17",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ater withdrawals that were exempted under Subsection (i) are no longer used solely to supply water for secondary or enhanced oil recovery pursuant to the terms of the permit issued by the Railroad Commission of Texas; (4) the groundwater withdrawals that were exempted under Subsection (j) exceed the amount specified in the ASR permit issued by TCEQ. l) An entity holding a pe"
+      "passage": "er withdrawals that were exempted under Subsection (i) are no longer used solely to supply water for secondary or enhanced oil recovery pursuant to the terms of the permit issued by the Railroad Commission of Texas; (4) the groundwater withdrawals that were exempted under Subsection (j) exceed the amount specified in the ASR permit issued by TCEQ. l) An entity holding a"
      }
     ],
     "registration": [
@@ -2013,7 +2037,7 @@
       "matched": "registering a well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "t; and (6) raising or keeping equine animals. f) “Applicant” means a Person who has filed an Application with the District for any reason authorized by these Rules, including but not limited to registering a well, or obtaining a Drilling Permit, Operating Permit, Combined Drilling and Operating Permit, Permit Amendment, Permit Renewal, or authorization to convert a Permit to Historic and Exi"
+      "passage": "1 f) “Applicant” means a Person who has filed an Application with the District for any reason authorized by these Rules, including but not limited to registering a well, or obtaining a Drilling Permit, Operating Permit, Combined Drilling and Operating Permit, Permit Amendment, Permit Renewal, or authorization to convert a Permit to Historic and Exi"
      },
      {
       "page": 7,
@@ -2024,28 +2048,28 @@
       "passage": "Rules, including any required forms, in support of an Applicant’s intent to obtain the General Manager or Board of Director’s authorization where required by these rules, including but not limited to registering a well, or obtaining a Drilling Permit, Operating Permit, Combined Drilling and Operating Permit, Permit Amendment, Permit Renewal, or authorization to convert a Permit to Historic and Exi"
      },
      {
-      "page": 16,
+      "page": 12,
+      "rule_number_above": "6",
+      "matched": "Well properly registered",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "Development Board. uuu) “Test Well” shall mean a Well Drilled for the purposes of assessing or otherwise measuring groundwater quality and/or the quantity of groundwater that could be produced from a Well properly registered or permitted in accordance with the District’s Rules. vvv) “Waste” has the meaning the prescribed Rule 10.1 and Texas Water Code, section 36.001(8). www) “Well” or “Water Wel"
+     },
+     {
+      "page": 15,
       "rule_number_above": "4",
       "matched": "WELL REGISTRATION",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ted at hearing, a new plan will be adopted. A plan, once adopted, remains in effect until amended, or until the 10 adoption of a new plan. SECTION 4. WATER WELL REGISTRATION RULE 4.1 REGISTRATION All Water Wells, existing and new, must be registered with the District and are required to comply with the District’s registration requirements in these Rules. RULE 4"
+      "passage": "ew plan necessary or desirable, based on evidence presented at hearing, a new plan will be adopted. A plan, once adopted, remains in effect until amended, or until the adoption of a new plan. SECTION 4. WATER WELL REGISTRATION RULE 4.1 REGISTRATION All Water Wells, existing and new, must be registered with the District and are required to comply with the District’s registration requirements in these Rules. RULE 4"
      },
      {
-      "page": 16,
+      "page": 15,
       "rule_number_above": "4.2.1",
-      "matched": "well registration",
+      "matched": "registering the well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "even though the well may be exempt from the requirement of a permit under District Rule 6.3. For a Non-exempt Well, the appropriate permit Application may be submitted to the District in lieu of a well registration. 4.2.2 The District staff will review the Application for registration and make a preliminary determination on whether the well meets the exclusions or exemptions provided in Rule"
-     },
-     {
-      "page": 16,
-      "rule_number_above": "4.2.3",
-      "matched": "Well may be reworked prior to registration",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "that the well is excluded or exempt, the registrant may begin Drilling immediately upon receiving the approved registration. 4.2.3 In the event of an emergency, as defined by the Well Driller, an Exempt Well may be reworked prior to registration. The registration requirement will be waived for a 48-hour period. 4.2.4 The Driller of a well shall file the well log with the District at the time the l"
+      "passage": "GENERAL REGISTRATION POLICIES AND PROCEDURES 4.2.1 No Person shall Drill, modify, complete, Operate, change type of use, plug, abandon, or alter the size of a well within the District without first registering the well with the District on a form approved by the District, even though the well may be exempt from the requirement of a permit under District Rule 6.3. For a Non-exempt Well, the"
      }
     ],
     "meter_report": [
@@ -2058,12 +2082,12 @@
       "passage": "ute resolution process in which an impartial Person, the mediator, facilitates communication between or among the parties to promote reconciliation, settlement, or understanding among them. ss) “Meter” means a water flow measuring device that can accurately record the amount of groundwater produced during a measured time. tt) “Modeled Available Groundwater” means the amount of water that the E"
      },
      {
-      "page": 18,
-      "rule_number_above": "12",
+      "page": 17,
+      "rule_number_above": "5.4",
       "matched": "metering",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ell and initiate a transfer of the permit as provided by Rule 6.1.3(4), prior to Operation by the new permittee. (d) The permit is granted subject to the appropriate column pipe size, metering, observation tube, maximum gallons per minute, setbacks from adjacent properties, and minimum spacing from other Wells completed in the same layer of the Trinity"
+      "passage": "ell and initiate a transfer of the permit as provided by Rule 6.1.3(4), prior to Operation by the new permittee. (d) The permit is granted subject to the appropriate column pipe size, metering, observation tube, maximum gallons per minute, setbacks from adjacent properties, and minimum spacing from other Wells completed in the same layer of the Trinity Aquifer"
      },
      {
       "page": 18,
@@ -2071,7 +2095,7 @@
       "matched": "metered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Rules. (e) The Operation of the well for the authorized withdrawal must be conducted in a non-wasteful manner. (f) Withdrawals from all Non-exempt Wells must be accurately metered or measured through a District-approved alternative measuring method. All permitted Wells must report their pumpage to the District monthly. If a Meter is installed, the Me"
+      "passage": "uthorized withdrawal must be conducted in a non- 12 wasteful manner. (f) Withdrawals from all Non-exempt Wells must be accurately metered or measured through a District-approved alternative measuring method. All permitted Wells must report their pumpage to the District monthly. If a Meter is installed, the Me"
      },
      {
       "page": 18,
@@ -2079,15 +2103,15 @@
       "matched": "METERING",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "penalties as provided by the District’s Rules. (j) The permit may also contain provisions relating to the means and methods of export of water produced within the district. RULE 5.5 METERING AND REPORTING 13 5.5.1 A Meter must be installed and Operated on all permitted Non-exempt Wells. Wells in existence prior to February 1, 2002,"
+      "passage": "penalties as provided by the District’s Rules. (j) The permit may also contain provisions relating to the means and methods of export of water produced within the district. RULE 5.5 METERING AND REPORTING 5.5.1 A Meter must be installed and Operated on all permitted Non-exempt Wells. Wells in existence prior to February 1, 2002, may use an alternative measuring method approved b"
      },
      {
-      "page": 19,
+      "page": 18,
       "rule_number_above": "5.5.3",
       "matched": "Meters",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "quantity of water withdrawn for other purposes. Immediate written notice shall be given to the District in the event a withdrawal exceeds the quantity authorized by this permit. 5.5.3 Approved Meters: Meters must be mechanically driven, totalizing Meters. The digital totalizer must not be resettable by the permit holder, and must be capable of a maximum reading greater than the maximum ex"
+      "passage": "ntity of water withdrawn for other purposes. Immediate written notice shall be given to the District in the event a withdrawal exceeds the quantity authorized by this permit. 5.5.3 Approved Meters: Meters must be mechanically driven, totalizing Meters. The digital totalizer must not be resettable by the permit holder, and must be capable of a maximum reading greater than the maximu"
      }
     ],
     "export": [
@@ -2097,15 +2121,23 @@
       "matched": "export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "Special Provisions is punishable by civil penalties as provided by the District’s Rules. (j) The permit may also contain provisions relating to the means and methods of export of water produced within the district. RULE 5.5 METERING AND REPORTING 13 5.5.1 A Meter must be installed and Operated on all permitted Non-exempt We"
+      "passage": "Special Provisions is punishable by civil penalties as provided by the District’s Rules. (j) The permit may also contain provisions relating to the means and methods of export of water produced within the district. RULE 5.5 METERING AND REPORTING 5.5.1 A Meter must be installed and Operated on all permitted Non-exempt Wells. Wells in existence prior to February 1,"
      },
      {
       "page": 20,
-      "rule_number_above": "6.1.4",
+      "rule_number_above": "1",
       "matched": "export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "(2) Increases in permit allotment of 20% or less for permit holders permitted for more than 1 Acre-feet annually, but less than 5 acre-feet annually; (3) Increases in export of groundwater as follows: 15 (i) Permit holders exporting less than 1 Acre-feet /year—up to 1 ac-ft; (ii"
+      "passage": "(2) Increases in permit allotment of 20% or less for permit holders permitted for more than 1 Acre-feet annually, but less than 5 acre-feet annually; (3) Increases in export of groundwater as follows: (i) Permit holders exporting less than 1 Acre-feet /year—up to 1 ac-ft; (ii) Permit holders exporting 1 Acre-feet /year or more"
+     },
+     {
+      "page": 26,
+      "rule_number_above": "20",
+      "matched": "exported",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "At the time of submitting documentation in support of annual permit renewal, a permit holder that is a public water systems shall also report system water loss, conjunctive use, total volume of exported water and the number of metered customers, if applicable. Any Applicant may appeal the General Manager’s ruling by filing, within 10 business days of notice of the General Mana"
      },
      {
       "page": 27,
@@ -2113,33 +2145,25 @@
       "matched": "exported",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "e time of submitting documentation in support of annual permit renewal, a permit holder that is a public water systems shall also report system water loss, conjunctive use, total volume of exported water and the number of metered customers, if applicable. Any Applicant may appeal the General Manager’s ruling by filing, within 10 business days of notice of the General Manager’s ruli"
+      "passage": "21 (d) has not submitted to the District an annual system water loss report, annual conjunctive use report and a report of the volume of water exported for the calendar year. 6.8.5 If the District is not required to renew a permit under District Rule 6.8.5, the permit remains in effect until the final settlement or adjudication on the matte"
      },
      {
       "page": 28,
-      "rule_number_above": "22",
-      "matched": "exported",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "22 or (d) has not submitted to the District an annual system water loss report, annual conjunctive use report and a report of the volume of water exported for the calendar year. 6.8.5 If the District is not required to renew a permit under District Rule 6.8.5, the permit remains in effect until the final settlement or adjudication o"
-     },
-     {
-      "page": 29,
       "rule_number_above": "12",
       "matched": "exported",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "declaration that a Groundwater Certification Statement will be presented to the District prior to Bell County’s platting of the Rural Tract; 12) if groundwater is proposed to be exported out of the District, the Applicant shall describe the following issues and provide documents relevant to these issues: i) the availability of water in the Dist"
+      "passage": "laration that a Groundwater Availability Certification will be presented to the District prior to Bell County’s platting of the Rural Tract; 12) if groundwater is proposed to be exported out of the District, the Applicant shall describe the following issues and provide documents relevant to these issues: i) the availability of water in the Dist"
      }
     ],
     "term_permit": [
      {
       "page": 24,
-      "rule_number_above": "3",
+      "rule_number_above": "18",
       "matched": "temporary use",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ry 15th of each year. Notwithstanding this notice requirement, a Well Owner or Operator must immediately comply with Subsection (r) if the Well loses its exempt status. t) A Water Well drilled for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption may not exceed 180 days. The District may grant an ext"
+      "passage": "irement, a Well Owner or Operator must immediately comply 18 with Subsection (r) if the Well loses its exempt status. t) A Water Well drilled for temporary use to supply water to a rig that is actively engaged in drilling a groundwater production well permitted by the District. An exemption may not exceed 180 days. The District may grant"
      }
     ]
    }
@@ -7537,181 +7561,180 @@
    }
   },
   "Mid-East Texas Groundwater Conservation District": {
-   "document_url": "https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf",
-   "download": "847,627 bytes",
-   "rules_read_on": "2026-09-17",
+   "document_url": "https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 76,
-   "characters": 223929,
+   "pages": 87,
+   "characters": 227704,
    "text_from": "read",
    "matches": {
-    "rig_supply": 14,
+    "rig_supply": 15,
     "frac_water": 0,
     "oil_gas_water": 27,
-    "registration": 11,
+    "registration": 18,
     "meter_report": 11,
-    "export": 70,
-    "term_permit": 0
+    "export": 71,
+    "term_permit": 1
    },
    "silent_topics": [
-    "frac_water",
-    "term_permit"
+    "frac_water"
    ],
    "passages": {
     "rig_supply": [
      {
-      "page": 20,
+      "page": 21,
       "rule_number_above": "4.3",
       "matched": "Rig Supply",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "12 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24, 2023 4.3 Water Wells Associated With Oil and Gas Activities A. Rig Supply Wells (1) No permit is required for the drilling of a water well used solely to supply water for a rig that is actively engaged in drilling or exploration"
+      "passage": "Amended April 24, 2012 by Board Order; effective May 8, 2012. Amended January 23, 2018 by Board Order; effective January 23, 2018. 4.3 Water Wells Associated With Oil and Gas Activities A. Rig Supply Wells (1) No permit is required for the drilling of a water well used solely to supply water for a rig that is actively engaged in drilling or"
      },
      {
-      "page": 20,
+      "page": 21,
       "rule_number_above": "4.3",
       "matched": "drilling rig",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "for drilling and operating the water well. (g) The water well is located on the same lease or field associated with the drilling rig. (2) In this Rule 4.3, a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission"
+      "passage": "responsible for drilling and operating the water well. (g) The water well is located on the same lease or field associated with the drilling rig. (2) In this Rule 4.3, a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad"
      },
      {
-      "page": 20,
-      "rule_number_above": "4.3",
+      "page": 21,
+      "rule_number_above": "8.1",
       "matched": "rig supply",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "operations” include well completion and workover operations. (3) A rig supply well must register with the District as provided in Rule 8.1. (4) A rig supply well must comply with the well construction standards as provided in Rule 12. (5) The driller of a rig supply well must submit to the District the drilling"
+      "passage": "” include well completion and workover operations. (3) A rig supply well must register with the District as provided in Rule 8.1. (4) A rig supply well must comply with the well construction standards as provided in Rule 12. (5) The driller of a rig supply well must submit to the District the"
      },
      {
-      "page": 20,
-      "rule_number_above": "4.3",
+      "page": 22,
+      "rule_number_above": "14",
       "matched": "rig supply",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ll be plugged in accordance with Rule 7.1. B. Other Water Wells Associated with Oil and Gas Activities (1) A well that does not fall or no longer falls under the definition of a rig supply well in this Rule 4.3.A, must comply with all District Rules and must obtain an operating permit under Rule 8. (2) An injection water"
+      "passage": "B. Other Water Wells Associated with Oil and Gas Activities (1) A well that does not fall or no longer falls under the definition of a rig supply well in this Rule 4.3.A, must comply with all District Rules and must obtain an operating permit under Rule 8. (2) An injection water supply w"
      },
      {
-      "page": 30,
-      "rule_number_above": "8.9",
+      "page": 35,
+      "rule_number_above": "27",
       "matched": "rig that is actively engaged in drilling or exploration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "used to supply water for a subdivision of land for which a plat approval is required by Chapter 232, Local Government Code. B. A well used solely to supply water for a rig that is actively engaged in drilling or exploration operations permitted by the Railroad Commission of Texas: (1) Provided that the person holding the permit is respons"
+      "passage": "well will be used to supply water for a subdivision of land for which a plat approval is required by Chapter 232, Local Government Code. B. A well used solely to supply water for a rig that is actively engaged in drilling or exploration operations permitted by the Railroad Commission of Texas: (1) Provided that the person holding the permi"
      }
     ],
     "oil_gas_water": [
      {
-      "page": 14,
-      "rule_number_above": "6",
+      "page": 15,
+      "rule_number_above": "7",
       "matched": "production of oil",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "he surface of the ground. Included within this definition are piezometer wells, observation wells, and recovery wells. The term shall not include any well that is used in conjunction with the production of oil, gas, coal, lignite, or other minerals. 7 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24,"
+      "passage": "eath the surface of the ground. Included within this definition are piezometer wells, observation wells, and recovery wells. The term shall not include any well that is used in conjunction with the production of oil, gas, coal, lignite, or other minerals. Non-exempt Well - all wells that are not exempt under Rule 8.9 from obtaining an operating permit. The owner of a non-exempt well is requir"
      },
      {
-      "page": 19,
+      "page": 20,
       "rule_number_above": "4",
       "matched": "MINING ACTIVITIES",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "d April 24, 2012 by Board Order; effective May 8, 2012. 3.6 Repealed August 27, 2019 by Board Order; effective August 27, 2019. Rule 4: WATER WELLS ASSOCIATED WITH OIL, GAS, AND MINING ACTIVITIES 4.1 District Jurisdiction Over Water Wells Associated with Oil, Gas, and Mining Activities The District has authority over water wells used to supply water for acti"
-     },
-     {
-      "page": 19,
-      "rule_number_above": "4.2",
-      "matched": "Railroad Commission",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "r production of hydrocarbons or minerals. Adopted August 28, 2008 by Board Order; effective September 23, 2008. 4.2 District Jurisdiction Over Water Wells Permitted by the Railroad Commission of Texas A. A water well drilled or operated under a permit issued by the Railroad Commission of Texas is under the exclusive jurisdiction of the Rail"
-     },
-     {
-      "page": 19,
-      "rule_number_above": "4.2",
-      "matched": "Railroad Commission",
-      "in_contents": false,
-      "in_definitions": false,
-      "passage": "may be used within or exported from the District without obtaining an operating permit or an export permit. C. To the extent groundwater is produced in excess of Railroad Commission authorization, the holder of the Railroad Commission permit must apply to the District for the appropriate permit for the excess production and is s"
+      "passage": ", 2012 by Board Order; effective May 8, 2012. 3.6 Repealed August 27, 2019 by Board Order; effective August 27, 2019. Rule 4: WATER WELLS ASSOCIATED WITH OIL, GAS, AND MINING ACTIVITIES 4.1 District Jurisdiction Over Water Wells Associated with Oil, Gas, and Mining Activities The District has authority over water wells used to supply"
      },
      {
       "page": 20,
-      "rule_number_above": "4.3",
-      "matched": "Oil and Gas Activities",
+      "rule_number_above": "4.2",
+      "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "uary 23, 2018. 12 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24, 2023 4.3 Water Wells Associated With Oil and Gas Activities A. Rig Supply Wells (1) No permit is required for the drilling of a water well used solely to supply water for a rig that is activel"
+      "passage": "n of hydrocarbons or minerals. Adopted August 28, 2008 by Board Order; effective September 23, 2008. 4.2 District Jurisdiction Over Water Wells Permitted by the Railroad Commission of Texas A. A water well drilled or operated under a permit issued by the Railroad Commission of Texas is under the exclusive jurisdiction of"
+     },
+     {
+      "page": 20,
+      "rule_number_above": "4.2",
+      "matched": "Railroad Commission",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "Commission and is exempt from regulation by the district, except as provided by this rule. B. Groundwater produced in an amount authorized by a Railroad Commission permit may be used within or exported from the District without obtaining an operating permit or an export permit. C."
+     },
+     {
+      "page": 21,
+      "rule_number_above": "13",
+      "matched": "Railroad Commission",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "regulatory fees. 13 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES D. Groundwater produced from a well under the jurisdiction of the Railroad Commission is generally exempt from District fees. However, the District may impose either a production fee or an export fee on groundwater produced from an other"
      }
     ],
     "registration": [
      {
       "page": 12,
-      "rule_number_above": "4",
+      "rule_number_above": "10",
       "matched": "well has been registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "fiber-reinforced epoxy, or various stainless steel alloys. Certificate of Registration - the certificate issued under Rules 8.1 and 8.2 by the District to show that an existing exempt well has been registered and is authorized to operate or to authorize the drilling and operation of a new exempt well. Chapter 36 - means Chapter 36 of the Texas Water Code, as amended. Closed Loop Ge"
+      "passage": "glass-fiber-reinforced epoxy, or various stainless steel alloys. Certificate of Registration - the certificate issued under Rules 8.1 and 8.2 by the District to show that an existing exempt well has been registered and is authorized to operate or to authorize the drilling and operation of a new exempt well. Chapter 36 - means Chapter 36 of the Texas Water Code, as amended. Closed Loop Geo"
      },
      {
-      "page": 20,
+      "page": 21,
       "rule_number_above": "4.3",
       "matched": "well must register",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "d Commission includes a drilling or workover rig and “exploration operations” include well completion and workover operations. (3) A rig supply well must register with the District as provided in Rule 8.1. (4) A rig supply well must comply with the well construction standards as provided in Rule 12."
+      "passage": "Railroad Commission includes a drilling or workover rig and “exploration operations” include well completion and workover operations. (3) A rig supply well must register with the District as provided in Rule 8.1. (4) A rig supply well must comply with the well construction standards as provided in Rule"
      },
      {
-      "page": 21,
+      "page": 22,
       "rule_number_above": "5.3",
       "matched": "Well Location After a certificate of registration",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ore stringent than those required by 16 Texas Administrative Code Section 76.1000, as amended. Adopted August 28, 2008 by Board Order; effective September 23, 2008. 5.3 Authorized Well Location After a certificate of registration or an operating permit has been issued, the well must be drilled within 10 yards (30 feet) of the location specified in the certificate of registratio"
+      "passage": ", as amended. Adopted August 28, 2008 by Board Order; effective September 23, 2008. Amended January 29, 2026 by Board Order; effective January 29, 2026. 5.3 Authorized Well Location After a certificate of registration or an operating permit has been issued, the well must be drilled within 10 yards (30 feet) of the location specified in the certificate of registrat"
      },
      {
-      "page": 26,
+      "page": 28,
       "rule_number_above": "8",
       "matched": "Registration of Exempt Wells",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "18 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24, 2023 Rule 8: REGISTRATION AND PERMITTING 8.1 Registration of Exempt Wells A. Historic Wells (1) An historic well is a well located within the District that was drilled and properly"
+      "passage": "Adopted August 28, 2008 by Board Order; effective September 23, 2008. Amended January 23, 2018 by Board Order; effective January 23, 2018. Rule 8: REGISTRATION AND PERMITTING 8.1 Registration of Exempt Wells A. Existing Wells (1) An existing well is a well located within the District that was drilled and properly comple"
      },
      {
       "page": 30,
       "rule_number_above": "22",
-      "matched": "well owner shall apply for a certificate of registration",
+      "matched": "registered water well, permitted non-exempt water well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "22 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24, 2023 Within 90 days of issuance of an emergency authorization, the well owner shall apply for a certificate of registration or operating permit. Such application will be processed according to Rule 8.1 or 8.2, as applicable. If no registration application (exempt well) or oper"
+      "passage": "ent practicable. (1) Designation of Historic Use Status Authorization issued by the District for groundwater withdrawals for a specified amount and type of use from a registered water well, permitted non-exempt water well, or registered exempt use water well existing and operational prior to or on January 1, 2026, may be designate"
      }
     ],
     "meter_report": [
      {
-      "page": 14,
-      "rule_number_above": "6",
+      "page": 15,
+      "rule_number_above": "7",
       "matched": "Meter",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "vestock-type animals kept as pets or in a pet-like environment are not considered livestock although providing water to such pets may be considered domestic use when associated with a residence. Meter - a water flow measuring device that can accurately record the amount of water produced during a measured time. Modeled Available Groundwater - the maximum amount of groundwater available from a"
+      "passage": "vestock-type animals kept as pets or in a pet-like environment are not considered livestock although providing water to such pets may be considered domestic use when associated with a residence. Meter - a water flow measuring device that can accurately record the amount of water produced during a measured time. Modeled Available Groundwater - the maximum amount of groundwater available from"
      },
      {
-      "page": 18,
+      "page": 19,
       "rule_number_above": "3.2",
       "matched": "Report The production",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ffective May 8, 2012. 10 MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT RULES Effective October 24, 2023 3.2 Annual Water Use Report The production from all wells required under Rule 8.2 to obtain an operating permit must be metered using a device or an approved method that is within plus or minus 5% of accuracy, installed at the well"
+      "passage": "ble for compliance with this Rule 3.1 Adopted August 28, 2008 by Board Order; effective September 23, 2008. Amended April 24, 2012 by Board Order; effective May 8, 2012. 3.2 Annual Water Use Report The production from all wells required under Rule 8.2 to obtain an operating permit must be metered using a device or an approved method that is within plus or minus 5% of accuracy, installed at the well"
      },
      {
-      "page": 29,
-      "rule_number_above": "8.7",
+      "page": 34,
+      "rule_number_above": "26",
       "matched": "metered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "as the District Rules. B. The operation of the well for the authorized withdrawal must be conducted in a non-wasteful manner. C. Withdrawals must be metered by the owner using a device or an approved method that is within plus or minus 5% of accuracy. An annual water use report shall be submitted as required by District Rule"
+      "passage": "S GROUNDWATER CONSERVATION DISTRICT RULES B. The operation of the well for the authorized withdrawal must be conducted in a non-wasteful manner. C. Withdrawals must be metered by the owner using a device or an approved method that is within plus or minus 5% of accuracy. An annual water use report shall be submitted as required by District Rule 3."
      },
      {
-      "page": 32,
+      "page": 38,
       "rule_number_above": "9.4",
       "matched": "meters",
       "in_contents": false,
@@ -7719,18 +7742,18 @@
       "passage": "Amended January 23, 2018 by Board Order; effective January 23, 2018. 9.4 Inspection and Plan Review Fees The Board may establish fees for: inspection activities including the inspection of wells and meters; plan reviews; special inspection services requested by other entities; or other similar services that require significant involvement of District personnel or its agents. Fees may be based on the amount"
      },
      {
-      "page": 33,
+      "page": 39,
       "rule_number_above": "9.9",
       "matched": "reports, production",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "d Order; effective September 23, 2008. Amended April 24, 2012 by Board Order; effective May 8, 2012. 9.9 Accounting Fee The Board may establish a fee for permittee-requested accounting of pumpage reports, production fee payments, or other accounting matters pertaining to the permittee's account that the District does not routinely maintain in its records. Should a District error be discovered, the accou"
+      "passage": "e September 23, 2008. Amended April 24, 2012 by Board Order; effective May 8, 2012. 9.9 Accounting Fee The Board may establish a fee for permittee-requested accounting of pumpage reports, production fee payments, or other accounting matters pertaining to the permittee's account that the District does not routinely maintain in its records. Should a District error be dis"
      }
     ],
     "export": [
      {
-      "page": 13,
-      "rule_number_above": "5",
+      "page": 14,
+      "rule_number_above": "6",
       "matched": "Export",
       "in_contents": false,
       "in_definitions": false,
@@ -7742,31 +7765,41 @@
       "matched": "Export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "a product or goods, or to wash, cleanse, cool, or heat such goods or products. Incidental Use - a minor beneficial use of water incident to but not the primary purpose of the overall water use. Export of water outside the District by a permittee that totals 5% or less, but in no case more than 5,000,000 gallons, of the permittee’s annual permitted pumpage is considered incidental use (15"
+      "passage": "f a product or goods, or to wash, cleanse, cool, or heat such goods or products. Incidental Use - a minor beneficial use of water incident to but not the primary purpose of the overall water use. Export of water outside the District by a permittee that totals 5% or less, but in no case more than 5,000,000 gallons, of the permittee’s annual permitted pumpage is considered incidental use (15"
      },
      {
-      "page": 18,
+      "page": 19,
       "rule_number_above": "3.3",
       "matched": "Exported",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ements in the operating permit for the well. Adopted August 28, 2008 by Board Order; effective September 23, 2008. Amended April 24, 2012 by Board Order; effective May 8, 2012. 3.3 Water Exported Out of the District When water produced from a well inside the boundaries of the District is being exported out of the District under an export permit, the annual water use report required by Rule 3.2"
+      "passage": "quirements in the operating permit for the well. Adopted August 28, 2008 by Board Order; effective September 23, 2008. Amended April 24, 2012 by Board Order; effective May 8, 2012. 3.3 Water Exported Out of the District When water produced from a well inside the boundaries of the District is being exported out of the District under an export permit, the annual water use report required by Rule 3.2"
      },
      {
-      "page": 19,
+      "page": 20,
       "rule_number_above": "4.2",
       "matched": "exported",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "t from regulation by the district, except as provided by this rule. B. Groundwater produced in an amount authorized by a Railroad Commission permit may be used within or exported from the District without obtaining an operating permit or an export permit. C. To the extent groundwater is produced in excess of Railroad Commission"
+      "passage": ", except as provided by this rule. B. Groundwater produced in an amount authorized by a Railroad Commission permit may be used within or exported from the District without obtaining an operating permit or an export permit. C. To the extent groundwater is produced in excess of Railroad Commission"
      },
      {
-      "page": 19,
-      "rule_number_above": "4.2",
+      "page": 21,
+      "rule_number_above": "13",
       "matched": "export",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ed from a well under the jurisdiction of the Railroad Commission is generally exempt from District fees. However, the District may impose either a production fee or an export fee on groundwater produced from an otherwise exempt mine well that is used for municipal purposes or by a public utility. Any fee imposed by the District under"
+      "passage": "oundwater produced from a well under the jurisdiction of the Railroad Commission is generally exempt from District fees. However, the District may impose either a production fee or an export fee on groundwater produced from an otherwise exempt mine well that is used for municipal purposes or by a public utility. Any fee imposed by the District under this"
+     }
+    ],
+    "term_permit": [
+     {
+      "page": 35,
+      "rule_number_above": "27",
+      "matched": "temporary use",
+      "in_contents": false,
+      "in_definitions": false,
+      "passage": "(2) The well is located on the same lease or field on which the drilling rig is located or is in close proximity to the drilling rig. C. A water well drilled for temporary use to supply water for a rig actively engaged in drilling a groundwater production well permitted by the district. D. A well authorized under a permit issued by the Railro"
      }
     ]
    }

@@ -5359,6 +5359,15 @@ record cites by hash is on `main`.
   larger, 9.7 minutes against 11.3, the presentation suite 45 seconds against 54, the portal suite 100 against 123,
   the tenancy suite 34 against 41 and the type check 74 against 98. All six steps took less time than in run 3598.
   The job ended 12.1 minutes inside its 30-minute limit.
+- *2026-12-13, #235:* the orphan-wells reader in the row's words: `107bea13`. `checks.sh` passed in full on it, 19
+  minutes (05:48 to 06:07 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3601 (id 49075080005), passed every step from 06:07
+  to 06:13 UTC. #235 merged with a merge commit, `fc65e726`, at 06:13 UTC. The push that merged it ran the full job,
+  run 3602 (id 49075556923), from 06:13 to 06:33 UTC: every suite and the type check passed, in 20.0 minutes, against
+  run 3600's 17.9. The checkout took 55 seconds against 52, the ETL suite, one block larger, 11.0 minutes against
+  9.7, the presentation suite 49 seconds against 45, the portal suite 112 against 100, the tenancy suite 38 against
+  34 and the type check 92 against 74. All six steps took longer than in run 3600, the five the change did not touch
+  among them. The job ended 10.0 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7647,12 +7656,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   drilling permits, the well tests and the production index read that file too and fall due on their 40-day
   rechecks from 2026-12-19. The protection depths are due on their 35-day recheck from 2026-12-14 and stale from
   2027-01-18.
-- **Count the other nineteen kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
-  readers read again in fifteen kinds of row ("What the readers read again" and the section after it, at the end of
-  this file). The other nineteen, 600 facts, wait for a download this machine no longer holds or a host that is down,
-  held or out of reach. Each is counted when its source is next read, and a fact its reader does not write is given
-  to the reader then. Three readers still print what they measure for a person to compare: `fracfocus_check.py`,
-  `rrc_loc_check.py` and `sdr_check.py`.
+- **Count the other sixteen kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
+  readers read again in eighteen kinds of row ("What the readers read again" and the two sections after it, at the
+  end of this file). The other sixteen, 468 facts, wait for a download this machine no longer holds or a host that is
+  down, held or out of reach. Each is counted when its source is next read, and a fact its reader does not write is
+  given to the reader then. Three readers still print what they measure for a person to compare:
+  `fracfocus_check.py`, `rrc_loc_check.py` and `sdr_check.py`. A reader whose document can be fetched again says
+  whether it is the store's, as four do now; the others' readers are given the same when their sources are next
+  read.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13580,3 +13591,78 @@ on RRC's orphan list of 2026-11-18 (`orphanwells-11-26.zip`, the store's own dow
 - **Tests.** A new block of the ETL suite, two checks: the reader's statement against the line's on a made-up list,
   for a well placed by its API number, one with no position, one listed in another county and a parcel with none
   within 5 mi; and the wording of a W-3 on file. No store and no golden row changed.
+
+## The brackish and General Land Office rows counted, and a reader says whose document it holds (2026-12-13)
+
+Three more kinds of row were read again at source and counted. Their documents had gone with an earlier machine, so
+they were fetched again as the stores' builders fetch them, and no store was built.
+
+- *The route.* Each site's robots.txt was read once that day. www.twdb.texas.gov's disallows its calendar alone.
+  www.glo.texas.gov's is the stock list of a Drupal site (its core, admin, search and user pages) and sets no crawl
+  delay. Neither disallows a page or a file the builders ask for. The builders' own fetches brought TWDB's six BRACS
+  GIS zips and its Access database (126,941,515 bytes), the GLO's easement application and its ten Tabulations of
+  Bids.
+- *The same documents.* The application (284,117 bytes, sha256 `e322520e…`) and each of the ten tabulations are, by
+  sha256 and size, the files the stores read on 2026-11-10. The GIS zips are stamped 2026-10-28, the release the
+  geology store names. The database is the file of 2025-01-27 the other store names, and its two tables hold the
+  94,493 and 547,636 rows their reader first counted (round 7, step 64).
+- *Run live:* `brackish_check.py`, `brackish_zones_check.py` (through mdbtools, installed again by apt for it),
+  `glo_rates_check.py` and `glo_bids_check.py`: 8 of 8 rows agree for each.
+- *The first count:* all 13 checked facts of the brackish rows, 64 of the easement rows' 104 and 11 of the lease
+  rows' 15.
+
+**The two GLO readers were given the rows' words,** each run again live after it, 8 of 8:
+
+- `glo_rates_check.py` wrote each clause of the schedule by itself. Five checked facts in each row lay inside no
+  phrase of it: the two that open the sentence, the pipeline's rates joined to their damages, the power line's
+  likewise, and the closing notes. It now writes the sentence whole as well, from "The General Land Office's
+  schedule" to its last note. For that it reads two notes of the page it had not read: that all charges are per
+  line, per crossing, and that the base rates may rise each September 1 with the CPI-U. Each must stand once in its
+  table's notes, or the reader fails. The line says both in fixed words, and until now no reader held them to the
+  page.
+- `glo_bids_check.py` began its statement at "sealed-bid lease sales". The row begins "The General Land Office's",
+  and a checked fact in each of the four rows that speak holds those words. It begins there now.
+
+After that: 104 of 104 and 15 of 15. With the brackish rows that is 132 of 132, and eighteen kinds of row counted:
+404 of 404 checked facts in seventeen of them, and 116 of 124 in the usable-water rows, which wait for the wells
+store. Sixteen kinds, 468 checked facts, are not counted yet (Still to do).
+
+| Row | Checked facts read again | Readers |
+|---|---|---|
+| `brackish_band` | 13 of 13 | `brackish_check.py`, `brackish_zones_check.py` |
+| `state_easement_rates` | 104 of 104 | `glo_rates_check.py` |
+| `state_lease_bids` | 15 of 15 | `glo_bids_check.py` |
+
+**Whose document a reader holds.** Each of the two GLO readers held its file to the download note beside it. The
+note is the fetch's own record, so a file fetched again agrees with its note whatever it holds: the check says the
+file was not damaged since, and nothing of whether it is the document the store read. That comparison was made by
+hand that morning. The readers now make it and say it before any row:
+
+- `glo_rates_check.py` and `glo_bids_check.py`, by the sha256 and size the store's meta records for each document
+  (`qa_common.same_documents`): "it is the document the store read on 2026-11-10" and "they are the 10 documents the
+  store read on 2026-11-10". A document replaced, missing or new is named, with the words that a row that differs
+  may differ by the document.
+- `brackish_check.py`, by the date TWDB stamped on the shapefile inside each zip, which is how the builder takes the
+  release, and `brackish_zones_check.py`, by the name TWDB gives each release of the database. The BRACS stores
+  record no hash of their downloads.
+- Of a store they read the meta alone (`qa_common.store_meta`, from the head of the file).
+
+The application changes each September with the fiscal year, and the GIS release each quarter. A reader run on the
+next one against rows rendered from this one would differ row after row, and now says why first.
+
+**Tests.** Two new blocks of the ETL suite, eleven checks, none making a request:
+
+- both GLO readers' self-tests, a page whose notes do not say so failing;
+- the easement sentence whole against the line's, for a Region 3 county and a Region 2 one on the committed
+  schedule, and no sentence whole where the notes were not read;
+- the lease statement against the line's, for the county of most tracts and a county of one, and silence where no
+  tract drew a bid;
+- the comparison of documents: the same one, the same several in any order, one replaced under its name, one
+  missing, one new, and a store that records none;
+- each GLO reader's documents as its store's meta gives them;
+- the release of a made-up zip by its shapefile's stamp, and the brackish readers' words for the same release, one
+  replaced and no store;
+- a store's meta read from the head of a file, from the whole of one that does not open with it, and none where
+  there is no store.
+
+No store and no golden row changed.

@@ -25,8 +25,15 @@ among them is in Region 2 and any other in Region 3; Region 1 is the Gulf, where
 WRITES each row's phrases as the line phrases them: the region, the fiscal year and its months (the state's fiscal year
 runs September 1 to August 31), a pipeline's rates a rod for 10 and 20 years by size in the parcel's region, the damages
 a rod by size (the same in both terms, or the reader fails) and the 10-year minimum, a power line's 10-year rates by
-capacity with the range of its damages and its minimum, and that a rod is 16.5 ft. No request is made: the application
-is read as held.
+capacity with the range of its damages and its minimum, and that a rod is 16.5 ft. Since 2026-12-13 it reads the
+page's notes too, that all charges are per line, per crossing, and that the base rates may rise each September 1 with
+the CPI-U (each once, or the reader fails), and writes the row's sentence whole to that last note. No request is made:
+the application is read as held.
+
+THE STORE'S DOCUMENT. The download note is the fetch's own record, so a file fetched again agrees with its note
+whatever it holds. The reader therefore says, before any row, whether the application held is the one the store read,
+by the sha256 and size the store's meta records (it reads nothing else of the store): where it is not, a row that
+differs may differ by the document.
 """
 from __future__ import annotations
 
@@ -43,6 +50,7 @@ import qa_common as qa                                                     # noq
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "glo_easements")
+STORE = os.path.join(ROOT, "data", "market", "glo_easement_rates.json")
 REGIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glo_regions_check.py")
 PAGE = 2
 WIDTH, HEIGHT = 612, 792                                                   # letter, in points
@@ -89,6 +97,28 @@ def _paragraph(lines: list[str]) -> str:
     return " ".join(" ".join(out).split())
 
 
+def _notes(lines: list[str]) -> str:
+    """The table's notes, from PLEASE NOTE on, their words joined by single spaces."""
+    for i, ln in enumerate(lines):
+        if ln.strip().startswith("PLEASE NOTE"):
+            return " ".join(" ".join(x.strip() for x in lines[i:]).split())
+    return ""
+
+
+def _said(pattern: str, text: str, what: str) -> bool:
+    """True where the notes hold the one sentence the pattern names; a failure otherwise."""
+    n = len(re.findall(pattern, text))
+    if n != 1:
+        raise ValueError(f"{what}: {n} sentences, not one")
+    return True
+
+
+PER_LINE = r"All charges are per line, per crossing\."
+RISE = (r"Base rates may increase annually \(but not decrease\) on September 1 each year by the Consumer Price Index "
+        r"for all Urban Consumers \(CPI-U\)\.")
+RISE_POWER = r"Base rate may increase annually \(but not decrease\) September 1 of each year by the CPI-U\."
+
+
 def pipelines(text: str) -> dict:
     """The left half: the two terms' rows by size, and the minimums and fees."""
     lines = text.split("\n")
@@ -113,7 +143,10 @@ def pipelines(text: str) -> dict:
     para = _paragraph(lines[last + 1:])
     m10, m20 = _one(r"Minimum consideration for a 10-year pipeline contract is \$([\d,]+) and \$([\d,]+) for a "
                     r"20-year pipeline contract\.", para, "the pipeline minimums")
+    notes = _notes(lines[last + 1:])
     return {"terms": terms, "minimum_10": m10, "minimum_20": m20,
+            "per_line_per_crossing": _said(PER_LINE, notes, "the charges per line, per crossing"),
+            "may_rise_with_cpi_u": _said(RISE, notes, "the pipeline rates' yearly rise"),
             "minimum_damages": _one(r"Minimum fee for damages on new easements is \$([\d,]+)\.", para, "damages")[0],
             "fee_per_event": _one(r"Fees are \$([\d,]+) per event of application, renewal, or amendment\.", para,
                                   "the fee")[0],
@@ -135,6 +168,7 @@ def power_lines(text: str) -> dict:
         raise ValueError(f"the power line rows are {[lab for lab, _f in rows]}, not {list(CAPACITIES)}")
     para = _paragraph(lines[last + 1:])
     return {"capacities": {lab: f for lab, f in rows},
+            "may_rise_with_cpi_u": _said(RISE_POWER, _notes(lines[last + 1:]), "the power line rates' yearly rise"),
             "minimum_10": _one(r"Minimum consideration for a 10-year electric easement is \$([\d,]+)\.", para,
                                "the power line minimum")[0],
             "minimum_damages": _one(r"Minimum fee for damages on new easements is \$([\d,]+)\.", para, "damages")[0]}
@@ -175,6 +209,14 @@ def held(raw: str) -> tuple[str, dict]:
     return path, note
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The document the store says it read, by its sha256 and size, and the day: of the store, its meta alone."""
+    meta = qa.store_meta(path)
+    if not meta:
+        return [], None
+    return [{"name": "application.pdf", "sha256": meta["sha256"], "bytes": meta["bytes"]}], meta.get("retrieved")
+
+
 def page_text(pdf: str, x: int = 0, w: int = WIDTH) -> str:
     size = subprocess.run(["pdfinfo", "-f", str(PAGE), "-l", str(PAGE), pdf], capture_output=True, text=True,
                           check=True).stdout
@@ -209,17 +251,23 @@ def phrases(county: str | None, sch: dict, reg2: set[str]) -> list[str]:
         raise ValueError("the two terms print different damages for a size")
     rates = [w["capacities"][c][col] for c in CAPACITIES]
     dmg = sorted(w["capacities"][c][3] for c in CAPACITIES)
-    return [f"in {where}",
-            f"for fiscal year {fy} (September {fy - 1} to August {fy})",
-            f"an oil or gas pipeline up to 13 inches, ${t10[small][col]:,} a rod for a 10-year term or "
+    pipe = [f"an oil or gas pipeline up to 13 inches, ${t10[small][col]:,} a rod for a 10-year term or "
             f"${t20[small][col]:,} for 20 years, and over 13 inches ${t10[big][col]:,} or ${t20[big][col]:,}",
             f"with damages of ${t10[small][3]:,} a rod (${t10[big][3]:,} over 13 inches) on a new easement",
-            f"and at least ${p['minimum_10']:,} for a 10-year contract",
-            f"a power line, ${rates[0]:,} a rod {CAPACITY_WORDS[0]} for a 10-year term, "
-            + ", ".join(f"${r:,} {wd}" for r, wd in zip(rates[1:-1], CAPACITY_WORDS[1:-1]))
-            + f" and ${rates[-1]:,} {CAPACITY_WORDS[-1]}",
-            f"with damages of ${dmg[0]:,} to ${dmg[-1]:,} a rod on a new easement, and at least ${w['minimum_10']:,}",
-            "A rod is 16.5 ft"]
+            f"and at least ${p['minimum_10']:,} for a 10-year contract"]
+    power = [f"a power line, ${rates[0]:,} a rod {CAPACITY_WORDS[0]} for a 10-year term, "
+             + ", ".join(f"${r:,} {wd}" for r, wd in zip(rates[1:-1], CAPACITY_WORDS[1:-1]))
+             + f" and ${rates[-1]:,} {CAPACITY_WORDS[-1]}",
+             f"with damages of ${dmg[0]:,} to ${dmg[-1]:,} a rod on a new easement, and at least ${w['minimum_10']:,}"]
+    out = [f"in {where}", f"for fiscal year {fy} (September {fy - 1} to August {fy})"] + pipe + power
+    out.append("A rod is 16.5 ft")
+    # The sentence whole, to its last note, where the page's own notes were read for it (2026-12-13).
+    if p.get("per_line_per_crossing") and p.get("may_rise_with_cpi_u") and w.get("may_rise_with_cpi_u"):
+        out.append(f"The General Land Office's schedule for a right-of-way across state land in {where}, as its "
+                   f"easement application prints it for fiscal year {fy} (September {fy - 1} to August {fy}): "
+                   f"{', '.join(pipe)}; {', '.join(power)}. A rod is 16.5 ft, the charges are per line, per crossing, "
+                   "and the base rates may rise each September 1 with the CPI-U")
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -235,6 +283,7 @@ def main(argv: list[str]) -> int:
     print(f"the application of {note['last_modified']} as held ({note['bytes']} bytes, "
           f"sha256 {note['sha256'][:16]}…), read {note['retrieved']}: fiscal year {sch['fiscal_year']}; "
           f"Region 2 on its map, {len(reg2)} counties wholly inside ({fit})")
+    print("it is " + qa.same_documents([dict(note, name="application.pdf")], *store_read())[1])
     results = []
     for name, p in qa.parcels(golden).items():
         got = phrases(p["record"].get("parcel.county"), sch, reg2)
@@ -261,6 +310,8 @@ easements is $200. Fees are $350 per event of application, renewal, or
 amendment. Assignment fees are $350 per assignment. See notes below.
 PLEASE NOTE:
 1. All charges are per line, per crossing.
+5. Base rates may increase annually (but not decrease) on September 1 each year
+   by the Consumer Price Index for all Urban Consumers (CPI-U).
 '''
 _RIGHT = '''         General Land Office Rates for Electric Power Lines
             All rates based on price per rod (1 rod = 16.5 feet)
@@ -275,6 +326,8 @@ _RIGHT = '''         General Land Office Rates for Electric Power Lines
   event of application, renewal, or amendment. Assignment fees are $350
   per easement. See notes below.
   PLEASE NOTE:
+  4. Base rate may increase annually (but not decrease) September 1 of
+     each year by the CPI-U.
 '''
 _REGIONS = ("fit: 97.1% of the state's outline falls on a dark pixel of the map\n  Aransas        1.000\n"
             "  Kenedy         1.000\n  Nueces         1.000\n"
@@ -348,7 +401,20 @@ def _self_checks(ok: Callable[..., None]) -> None:
             "138 kV",
             "with damages of $14 to $28 a rod on a new easement, and at least $1,350",
             "A rod is 16.5 ft"]
-    ok(got == want, "a Region 3 parcel's phrases, Region 3's column", got)
+    ok(got[:8] == want, "a Region 3 parcel's phrases, Region 3's column", got)
+    ok(len(got) == 9 and got[8].startswith("The General Land Office's schedule for a right-of-way across state land in "
+                                           "Region 3, all of Texas but the Gulf and Region 2's bays and 3 coastal "
+                                           "counties, as its easement application prints it for fiscal year 2027 "
+                                           "(September 2026 to August 2027): an oil or gas pipeline up to 13 inches, ")
+       and got[8].endswith(", and at least $1,350. A rod is 16.5 ft, the charges are per line, per crossing, and the "
+                           "base rates may rise each September 1 with the CPI-U")
+       and all(x in got[8] for x in want[2:]),
+       "the sentence whole, to its last note, where the page's notes say the charges are per line and may rise",
+       got[-1])
+    ok(_raises(lambda: pipelines(_LEFT.replace("per line, per crossing", "per crossing")))
+       and _raises(lambda: pipelines(_LEFT.replace("(CPI-U)", "(CPI)")))
+       and _raises(lambda: power_lines(_RIGHT.replace("by the CPI-U", "by an index"))),
+       "a page whose notes do not say so fails")
     got2 = phrases("Nueces", sch, reg)
     ok(got2[0] == "in Region 2, the bays and the 3 coastal counties, Nueces among them"
        and "$35 a rod for a 10-year term or $47 for 20 years, and over 13 inches $82 or $111" in got2[2]

@@ -48036,6 +48036,182 @@ check(_w3ow13 == ("the nearest well on the Railroad Commission's orphan list lie
 del _gzow13, _tfow13, _qaow13, _spow13, _ptsow13, _wow13, _dow13, _stow13, _saidow13, _phow13, _iow13, _laow13, _loow13
 del _cow13, _nrow13, _inow13, _w3ow13, _srcow13, _fhow13
 
+# ------------------------------------------------ the General Land Office's two readers in the rows' words (2026-12-13)
+print("\nthe easement-rates and lease-bids readers write their rows' sentences from the first word, held to the lines'")
+import gloeasement as _gle13                                                 # noqa: E402
+import glolease as _gll13                                                    # noqa: E402
+_qagl13 = os.path.join(_REPO, "platform", "qa")
+_spgl13 = list(sys.path)
+sys.path.insert(0, _qagl13)
+import glo_bids_check as _gbc13                                              # noqa: E402
+import glo_rates_check as _grc13                                             # noqa: E402
+import qa_common as _qcgl13                                                  # noqa: E402
+sys.path[:] = _spgl13
+check(_grc13.self_test(quiet=True) == 0 and _gbc13.self_test(quiet=True) == 0,
+      "the two readers' own checks hold: the easement page's notes read for the charges per line and the yearly rise, "
+      "a page without them failing, and the lease sales' statement from the row's first words")
+with open(os.path.join(_REPO, "data", "market", "glo_easement_rates.json"), encoding="utf-8") as _fhgl13:
+    _stgl13 = json.load(_fhgl13)
+_pgl13, _wgl13 = _stgl13["pipelines"], _stgl13["power_lines"]
+
+
+def _rowgl13(r, last):
+    return [r["region"]["1"], r["region"]["2"], r["region"]["3"], r["damages"]] + ([r[last]] if last else [])
+
+
+# The schedule as the reader holds it once it has read the page, filled here from the committed store's figures.
+_schgl13 = {"fiscal_year": int(_stgl13["meta"]["fiscal_year"]),
+            "pipelines": {"terms": {t: {lab: _rowgl13(_pgl13["terms"][t][k], "non_state_oil_gas")
+                                        for lab, k in zip(_grc13.SIZES, ("up_to_13", "over_13"))}
+                                    for t in ("10", "20")},
+                          "minimum_10": _pgl13["minimum_consideration"]["10"], "per_line_per_crossing": True,
+                          "may_rise_with_cpi_u": True},
+            "power_lines": {"capacities": {lab: _rowgl13(_wgl13["capacities"][k], None)
+                                           for lab, (k, _wd) in zip(_grc13.CAPACITIES, _gle13.CAPACITY_WORDS)},
+                            "minimum_10": _wgl13["minimum_consideration"]["10"], "may_rise_with_cpi_u": True}}
+_r2gl13 = {c for c, r in _stgl13["county_region"].items() if r == "2"}
+_cgl13 = ("Reeves", sorted(_r2gl13)[0])
+_ergl13 = [(_gle13.clause(c), _grc13.phrases(c, _schgl13, _r2gl13)) for c in _cgl13]
+check(all(cl and len(ph) == 9 and cl.startswith(ph[-1]) and all(x in cl for x in ph) for cl, ph in _ergl13)
+      and "in Region 3, all of Texas but the Gulf" in _ergl13[0][1][0] and f"{_cgl13[1]} among them" in _ergl13[1][1][0]
+      and _ergl13[0][1][-1].endswith("A rod is 16.5 ft, the charges are per line, per crossing, and the base rates "
+                                     "may rise each September 1 with the CPI-U"),
+      "  glo_rates_check.py writes the easement sentence whole, to its last note, as the line renders it from the "
+      "committed schedule: a Region 3 county and a Region 2 one, each in its own column"
+      + f" ({len(_r2gl13)} counties in Region 2)")
+_noflgl13 = {**_schgl13, "pipelines": {**_schgl13["pipelines"], "per_line_per_crossing": False}}
+check(len(_grc13.phrases("Reeves", _noflgl13, _r2gl13)) == 8,
+      "  and writes no sentence whole where the page's notes were not read for it")
+with open(os.path.join(_REPO, "data", "oil", "glo_lease_bids.json"), encoding="utf-8") as _fhgl13:
+    _lbgl13 = json.load(_fhgl13)
+_slgl13 = [{"sale": s["date"], "tracts": [{"counties": t["counties"], "sale": t["sale"], "acres": t.get("acres"),
+                                           "usd_per_acre": t.get("usd_per_acre"), "water": bool(t.get("water")),
+                                           "depth_limited": bool(t.get("depth_limited"))}
+                                          for t in _lbgl13["tracts"] if t["sale"] == s["date"]]}
+           for s in _lbgl13["sales"]]
+_bygl13 = {}
+for _tgl13 in _lbgl13["tracts"]:
+    for _ngl13 in _tgl13["counties"]:
+        _bygl13[_ngl13] = _bygl13.get(_ngl13, 0) + 1
+_manygl13 = max(_bygl13, key=lambda c: (_bygl13[c], c))
+_onegl13 = sorted(c for c, n in _bygl13.items() if n == 1)[0]
+_lrgl13 = [(_gll13.clause(c), _gbc13.phrases(c, _slgl13)) for c in (_manygl13, _onegl13)]
+check(all(cl and len(ph) == 1 and cl.startswith(ph[0]) for cl, ph in _lrgl13)
+      and _lrgl13[0][1][0].startswith("The General Land Office's sealed-bid lease sales of state minerals, "
+                                      f"{len(_slgl13)} from ")
+      and f"in {_onegl13} County one tract drew a bid, on " in _lrgl13[1][1][0]
+      and _gbc13.phrases("Kendall", _slgl13) == [] and _gll13.clause("Kendall") is None,
+      "  glo_bids_check.py writes the lease sales' statement from the row's first words, as the line renders it from "
+      "the committed tabulations: a county of many tracts, a county of one, and silence where no tract drew a bid"
+      + f" ({_manygl13} {_bygl13[_manygl13]}, {_onegl13} 1)")
+# A document fetched again agrees with its own download note whatever it holds, so each reader says whether what it
+# holds is what the store read.
+_dagl13 = {"name": "a.pdf", "sha256": "a" * 64, "bytes": "10"}
+_dbgl13 = {"name": "b.pdf", "sha256": "b" * 64, "bytes": 20}
+_dcgl13 = {"name": "a.pdf", "sha256": "c" * 64, "bytes": 10}
+_sdgl13 = _qcgl13.same_documents
+check(_sdgl13([dict(_dagl13, bytes=10)], [_dagl13], "2026-11-10") == (True, "the document the store read on 2026-11-10")
+      and _sdgl13([_dbgl13, _dagl13], [_dagl13, _dbgl13]) == (True, "the 2 documents the store read")
+      and _sdgl13([_dcgl13], [_dagl13], "2026-11-10")
+      == (False, "NOT the document the store read on 2026-11-10: 1 held that the store did not read (a.pdf); 1 the "
+                 "store read and not held (a.pdf). A row that differs may differ by the document")
+      and _sdgl13([_dagl13], [_dagl13, _dbgl13])
+      == (False, "NOT the documents the store read: 1 the store read and not held (b.pdf). A row that differs may "
+                 "differ by the document")
+      and _sdgl13([_dagl13, _dbgl13], [_dagl13])[1].startswith("NOT the document the store read: 1 held that the "
+                                                               "store did not read (b.pdf)")
+      and _sdgl13([_dagl13], []) == (False, "held to no store: none records a document"),
+      "  a reader says whether the documents it holds are the ones its store read, by sha256 and size: the same one, "
+      "the same several in any order, one replaced under the same name, one missing, one new, and a store that "
+      "records none")
+_srgl13, _sbgl13 = _grc13.store_read(), _gbc13.store_read()
+_hexgl13 = _re.compile(r"[0-9a-f]{64}")
+_megl13, _mbgl13 = _stgl13["meta"], _lbgl13["meta"]
+check(len(_srgl13[0]) == 1 and _srgl13[0][0]["sha256"] == _megl13["sha256"]
+      and int(_srgl13[0][0]["bytes"]) == int(_megl13["bytes"]) > 0 and _srgl13[1] == _megl13["retrieved"]
+      and len(_sbgl13[0]) == len(_mbgl13["files"]) == len(_slgl13) and _sbgl13[1] == _mbgl13["retrieved"]
+      and all(_hexgl13.fullmatch(d["sha256"]) and int(d["bytes"]) > 0 for d in _srgl13[0] + _sbgl13[0])
+      and len({d["sha256"] for d in _sbgl13[0]}) == len(_sbgl13[0])
+      and _grc13.store_read(os.path.join(_REPO, "no", "such", "store.json")) == ([], None)
+      and _sdgl13(*_srgl13[:1], *_srgl13[:1], _srgl13[1])[0] and _sdgl13(_sbgl13[0], _sbgl13[0], _sbgl13[1])[0],
+      "  each reader takes its store's documents from the store's meta alone: the application, and the "
+      f"{len(_sbgl13[0])} tabulations, each by its sha256 and size, read on {_srgl13[1]} and {_sbgl13[1]}")
+del _qagl13, _spgl13, _stgl13, _pgl13, _wgl13, _schgl13, _r2gl13, _cgl13, _ergl13, _noflgl13, _lbgl13, _slgl13, _bygl13
+del _tgl13, _ngl13, _manygl13, _onegl13, _lrgl13, _fhgl13, _dagl13, _dbgl13, _dcgl13, _sdgl13, _srgl13, _sbgl13
+del _hexgl13, _megl13, _mbgl13
+
+# ------------------------------------------------ the brackish readers say which release they hold (2026-12-13)
+print("\na reader of a document fetched again says whether it is the store's: the two brackish readers, and a store's "
+      "meta read alone")
+import shutil as _shbr13                                                     # noqa: E402
+import tempfile as _tfbr13                                                   # noqa: E402
+import zipfile as _zfbr13                                                    # noqa: E402
+_qabr13 = os.path.join(_REPO, "platform", "qa")
+_spbr13 = list(sys.path)
+sys.path.insert(0, _qabr13)
+import brackish_check as _bkc13                                              # noqa: E402
+import brackish_zones_check as _bzc13                                        # noqa: E402
+import qa_common as _qcbr13                                                  # noqa: E402
+sys.path[:] = _spbr13
+_dbr13 = _tfbr13.mkdtemp(prefix="brackish_release_")
+# (zip, the dates stamped on its members: the shapefile's is the release, whatever the other members carry)
+for _nbr13, _mbr13 in (("a", (("a.shp", (2026, 10, 28)), ("a.dbf", (2026, 11, 2)))),
+                       ("b", (("b.SHP", (2026, 7, 29)), ("older.shp", (2026, 4, 1)))),
+                       ("c", (("c.dbf", (2026, 10, 28)),))):
+    with _zfbr13.ZipFile(os.path.join(_dbr13, _nbr13 + ".zip"), "w") as _zbr13:
+        for _fbr13, _tbr13 in _mbr13:
+            _zbr13.writestr(_zfbr13.ZipInfo(_fbr13, date_time=_tbr13 + (0, 0, 0)), b"x")
+_stbr13 = _bkc13.stamps(_dbr13, ("a", "b", "c"))
+check(_stbr13 == {"a": "2026-10-28", "b": "2026-07-29", "c": None},
+      "the release of a zip is the latest date stamped on a shapefile inside it, as the builder takes it, and none "
+      "where it holds no shapefile")
+_rsbr13 = _bkc13.release_said
+check(_rsbr13({"a": "2026-10-28", "b": "2026-10-28"}, {"a": "2026-10-28", "b": "2026-10-28", "z": "2026-10-28"})
+      == (True, "the release held is stamped 2026-10-28, the release the store names")
+      and _rsbr13({"a": "2027-01-27", "b": "2026-10-28"}, {"a": "2026-10-28", "b": "2026-10-28"})
+      == (False, "the release held is stamped 2026-10-28 and 2027-01-27: NOT the release the store names for a "
+                 "(2026-10-28). A row that differs may differ by the release")
+      and _rsbr13({"a": "2026-10-28"}, None)
+      == (False, "the release held is stamped 2026-10-28, held to no store: none names a release")
+      and not _rsbr13({"a": "2026-10-28"}, {"b": "2026-10-28"})[0],
+      "  brackish_check.py says whether the zips it reads are of the release the store names for each: the same, "
+      "one replaced, no store, and a set the store does not name")
+_mebr13 = _qcbr13.store_meta(_bkc13.STORE)
+_m2br13 = _qcbr13.store_meta(_bzc13.STORE)
+check(isinstance(_mebr13, dict) and set(_bkc13.SETS) <= set(_mebr13["release"])
+      and all(_re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(_mebr13["release"][n])) for n in _bkc13.SETS)
+      and _rsbr13({n: _mebr13["release"][n] for n in _bkc13.SETS}, _mebr13["release"])[0],
+      "  the committed geology store names a release for each of the three sets the reader reads: "
+      + ", ".join(sorted({str(_mebr13["release"][n]) for n in _bkc13.SETS})))
+_dnbr13 = str(_m2br13["source_url"]).rsplit("/", 1)[-1]
+_dsbr13 = _bzc13.database_said
+check(_dnbr13.endswith(".zip")
+      and _dsbr13(os.path.join("any", "folder", _dnbr13), _m2br13)
+      == (True, f"the database held is {_dnbr13}, the file the store names (TWDB's release of {_m2br13['release']})")
+      and _dsbr13("dbBracs_Public_01012030.zip", _m2br13)
+      == (False, f"the database held is dbBracs_Public_01012030.zip: NOT the file the store names ({_dnbr13}). A row "
+                 "that differs may differ by the release")
+      and _dsbr13(_dnbr13, None)
+      == (False, f"the database held is {_dnbr13}, held to no store: none names a database"),
+      "  brackish_zones_check.py says whether the database it reads is the file the store names, by the name TWDB "
+      f"gives each release: {_dnbr13}")
+# A store's meta alone: from the head of the file where the meta comes first, the whole file where it does not.
+_p1br13, _p2br13 = os.path.join(_dbr13, "first.json"), os.path.join(_dbr13, "last.json")
+with open(_p1br13, "w", encoding="utf-8") as _fhbr13:
+    _fhbr13.write('{"meta": {"release": "r", "files": [{"sha256": "s"}]}, "rows": [' + "1, " * 200000 + "1]}")
+with open(_p2br13, "w", encoding="utf-8") as _fhbr13:
+    _fhbr13.write('{"rows": [1, 2], "meta": {"release": "q"}}')
+with open(os.path.join(_REPO, "data", "water", "bracs.json"), encoding="utf-8") as _fhbr13:
+    _wholebr13 = json.load(_fhbr13)["meta"]
+check(_qcbr13.store_meta(_p1br13) == {"release": "r", "files": [{"sha256": "s"}]}
+      and _qcbr13.store_meta(_p2br13) == {"release": "q"}
+      and _qcbr13.store_meta(os.path.join(_dbr13, "none.json")) is None and _m2br13 == _wholebr13,
+      "  a store's meta is read alone: from the head of a file that opens with it, from the whole of one that does "
+      "not, none where there is no store, and the committed store's as the whole file gives it")
+_shbr13.rmtree(_dbr13, ignore_errors=True)
+del _tfbr13, _zfbr13, _qabr13, _spbr13, _dbr13, _nbr13, _mbr13, _zbr13, _fbr13, _tbr13, _stbr13, _rsbr13, _mebr13
+del _m2br13, _dnbr13, _dsbr13, _p1br13, _p2br13, _fhbr13, _wholebr13, _shbr13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

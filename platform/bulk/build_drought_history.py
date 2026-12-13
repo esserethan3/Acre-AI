@@ -36,6 +36,14 @@ Source (same service as build_drought.py):
   https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent
     ?aoi=TX&startdate=M/D/YYYY&enddate=M/D/YYYY&statisticsType=1
 
+THE FETCH KEEPS THE NETWORK RULE, AND A YEAR IS HELD TO ITS OWN SHAPE (2026-12-12). Each year is one request under
+netrule.get: a reset, a timeout, a rate limit or a server error is tried again, three times at most, and a 403 or 407
+never. Until that day every failure was tried four times, a refusal among them. The service states no length, so an
+answer that ends early and cleanly would read as whole: each year's answer is held to what a year of weekly maps is
+(held(), below), and one that is cut or uneven stops the build with nothing written. A year's file is kept and read
+again only once its last map falls in the year's last week; a year in progress is asked for again, where any file
+found used to be read as the year.
+
 Usage:
   python3 platform/bulk/build_drought_history.py [--no-download] [--from YEAR]
 """
@@ -48,8 +56,9 @@ import io
 import json
 import os
 import sys
-import time
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule                                                     # noqa: E402
 
 VERSION = "drought-history-1"
 UA = "Mozilla/5.0 (ACRE AI; drought history)"
@@ -66,33 +75,81 @@ HALF = 50.0                # "at this level" means this level or worse over at l
 RECENT_Y = 10              # the second window, for comparison against the whole record
 
 
-def _get(url: str, tries: int = 4) -> str:
-    delay = 2.0
-    for attempt in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as resp:
-                return resp.read().decode("utf-8", "replace")
-        except (OSError, ValueError):
-            if attempt == tries - 1:
-                raise
-            time.sleep(delay)
-            delay *= 2
-    return ""
+COUNTIES = 254             # every weekly map names each Texas county once
+LAST_WEEK = "1225"         # a year whose newest map is dated on or after December 25 is whole: the maps are weekly
+FIRST_WEEK = "0107"        # and its oldest is dated January 7 or before (the map in force on January 1)
+LATE_DAYS = 14             # a year in progress: its newest map is no older than this
 
 
-def year_csv(year: int, do_download: bool) -> str:
-    """One calendar year of weekly county statistics, cached so a rerun resumes."""
+def _get(url: str) -> str:
+    """One year's body under the network rule (netrule.get): a refused connection is tried again, a 403 or 407 never."""
+    return netrule.get(url, "the Drought Monitor's county statistics", headers={"User-Agent": UA},
+                       timeout=180).decode("utf-8", "replace")
+
+
+def maps(text: str) -> dict[str, int]:
+    """{map date (YYYYMMDD): the counties it names} in one answer."""
+    out: dict[str, int] = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        date = (row.get("MapDate") or "").strip()
+        if date and (row.get("FIPS") or "").strip():
+            out[date] = out.get(date, 0) + 1
+    return out
+
+
+def whole(text: str, year: int) -> bool:
+    """True where the answer's newest map falls in the year's last week: the year has ended in it."""
+    got = maps(text)
+    return bool(got) and max(got) >= f"{year}{LAST_WEEK}"
+
+
+def held(text: str, year: int, today: _dt.date) -> None:
+    """Hold one year's answer to what a year of weekly maps is; RuntimeError names the first thing that fails.
+
+    The service sends no Content-Length, so a stream it ends early and cleanly raises nothing. Its rows come a county
+    at a time, newest map first, so an answer cut short loses counties from some maps or all of them: every map must
+    name each of the 254 counties once, the maps must be a week apart with none missing, the oldest must be the one in
+    force on January 1, and the newest must reach the year's last week, or within two weeks of today in a year still
+    running."""
+    got = maps(text)
+    if not got:
+        raise RuntimeError(f"{year}: the service answered no county statistics")
+    uneven = sorted(d for d, n in got.items() if n != COUNTIES)
+    if uneven:
+        raise RuntimeError(f"{year}: the map of {uneven[0]} names {got[uneven[0]]} counties, not {COUNTIES} "
+                           f"({len(uneven)} of {len(got)} maps do): the answer is cut or changed")
+    days = [_dt.date(int(d[:4]), int(d[4:6]), int(d[6:8])) for d in sorted(got)]
+    gap = next((b for a, b in zip(days, days[1:]) if (b - a).days != 7), None)
+    if gap is not None:
+        raise RuntimeError(f"{year}: the maps are not a week apart at {gap.isoformat()}: one is missing or added")
+    if days[0] > _dt.date(year, int(FIRST_WEEK[:2]), int(FIRST_WEEK[2:])):
+        raise RuntimeError(f"{year}: the oldest map is {days[0].isoformat()}, after the year's first week")
+    if year < today.year:
+        if days[-1] < _dt.date(year, int(LAST_WEEK[:2]), int(LAST_WEEK[2:])):
+            raise RuntimeError(f"{year}: the newest map is {days[-1].isoformat()}, short of the year's last week")
+    elif (today - days[-1]).days > LATE_DAYS:
+        raise RuntimeError(f"{year}: the newest map is {days[-1].isoformat()}, more than {LATE_DAYS} days before "
+                           f"{today.isoformat()}")
+
+
+def year_csv(year: int, do_download: bool, today: _dt.date | None = None) -> str:
+    """One calendar year of weekly county statistics. A year's file is kept, and read again in place of a request, once
+    it is whole (whole()). A year in progress, or a file written before its year ended, is asked for again. With no
+    download, whatever file is there is read as it is."""
     os.makedirs(RAW_DIR, exist_ok=True)
     path = os.path.join(RAW_DIR, f"tx_cumulative_{year}.csv")
     if os.path.exists(path) and os.path.getsize(path) > 0:
         with open(path, encoding="utf-8") as fh:
-            return fh.read()
+            text = fh.read()
+        if not do_download or whole(text, year):
+            return text
     if not do_download:
         return ""
     text = _get(API.format(start=f"1/1/{year}", end=f"12/31/{year}"))
-    with open(path, "w", encoding="utf-8") as fh:
+    held(text, year, today or _dt.date.today())
+    with open(path + ".part", "w", encoding="utf-8") as fh:
         fh.write(text)
+    os.replace(path + ".part", path)
     return text
 
 
@@ -144,7 +201,7 @@ def build(out_path: str = OUT_PATH, do_download: bool = True, first_year: int = 
     by_fips: dict[str, dict] = {}
     years_read = []
     for year in range(first_year, today.year + 1):
-        text = year_csv(year, do_download)
+        text = year_csv(year, do_download, today)
         if not text.strip():
             continue
         rdr = csv.DictReader(io.StringIO(text))

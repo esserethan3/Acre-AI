@@ -28101,12 +28101,30 @@ check(_ww._gate(1.0, 10.0) == (10.0, None) and _ww._gate(1.0, 10.001)[0] is None
 check(_ww._gate(None, 5.0) == (5.0, None) and _ww._gate(2.0, None) == (None, None) and _ww._gate(0, 5.0) == (5.0, None),
       "wwcapacity: with no design flow to compare against, the gate passes the value through rather than inventing a bound")
 
-# The real defect this read found, as the stores stand.
+# The real defect this read found, as the stores stand. In the store of 2026-09-16 it was one works, Brazos ISD's, whose
+# FY2025 mean read 25,267.791 MGD against a 0.025 MGD permit. The headline year is the newest closed one, so the works
+# the gate refuses move with each rebuild (FY2026 from 2026-12-12, where that works reports 0.034 MGD and four others
+# are refused): the checks take them from the stores as they stand, and hold each to what was held of the one.
+_wwcty = {c: r for c, r in _ww._by_county().items() if r["reported_refused"]}
+_wwby: dict = {}
+for _wwp in (_ww.outfalls._load()[1] or []):                              # noqa: SLF001 - the module's own loader
+    _wwc, _wwn = (_wwp.get("county") or "").strip(), _ww.npdes_id(_wwp.get("npdes"))
+    if _wwc in _wwcty and _wwn and _wwn not in _wwby.setdefault(_wwc, {}):
+        _wwby[_wwc][_wwn] = _ww.plant(_wwn)
+_wwref = [p for ps in _wwby.values() for p in ps.values() if p and p["reported_unreconciled_mgd"] is not None]
+check(_wwref and all(p["reported_flow_mgd"] is None and p["screening_headroom_mgd"] is None
+                     and "not rescaled" in (p["reported_refused_because"] or "") and p["design_capacity_mgd"]
+                     and p["reported_unreconciled_mgd"] > _ww.REPORTED_MAX_RATIO * p["design_capacity_mgd"]
+                     for p in _wwref),
+      f"wwcapacity: each of the {len(_wwref)} works whose reported mean is past ten times its design flow is withheld "
+      "as an unreconciled unit, with the reason and the raw value kept, and no headroom is worked from it")
 _bz = _ww.plant("TX0068713")
-check(_bz is not None and _bz["reported_flow_mgd"] is None and _bz["reported_unreconciled_mgd"] == 25267.791
-      and "not rescaled" in (_bz["reported_refused_because"] or "")
-      and _bz["design_capacity_mgd"] == 0.025,
-      "wwcapacity: Brazos ISD's 25,267.791 against a 0.025 MGD permit is withheld as an unreconciled unit, with the reason and the raw value kept")
+_bzy = ((_ww.dmrflow._load().get("outfalls") or {}).get("TX0068713/001") or {}).get("years") or {}     # noqa: SLF001
+check(_bz is not None and (_bz["reported_flow_mgd"] is None) != (_bz["reported_unreconciled_mgd"] is None)
+      and ("2025" not in _bzy or ((_bzy["2025"].get("avg") or {}).get("mean_mgd") == 25267.791
+                                  and _ww._gate(_bz["design_capacity_mgd"], 25267.791)[0] is None)),
+      "  the works the read of 2026-09 found, Brazos ISD's, carries one of the two and never both: its FY2025 mean of "
+      "25,267.791 MGD is kept under its year for as long as the store holds the year, and would be refused again")
 
 # A permit that is not a POTW is never read as municipal treatment capacity.
 check(_ww.plant("TX0000027") is None or (_npdes_p := __import__("npdes").permit("TX0000027")) is None or _npdes_p.get("potw"),
@@ -28129,9 +28147,17 @@ check(_bu and _bu["with_reported"] == 0 and _bu["reported_flow_mgd"] is None and
       "wwcapacity: a county whose POTWs filed no flow reports an UNKNOWN total, never 0.0 MGD")
 check(_ww.county_capacity("Loving") is None and _ww.county_capacity(None) is None and _ww.county_capacity("") is None,
       "wwcapacity: a county with no mapped POTW outfall yields no roll-up rather than an empty one")
-_au = _ww.county_capacity("Austin")
-check(_au and _au["reported_refused"] == 1 and _au["reported_flow_mgd"] == 1.023,
-      "wwcapacity: the refused figure is counted and left out of the county total")
+_wwoff = []
+for _wwc, _wwr in _wwcty.items():
+    _wwps = [p for p in _wwby.get(_wwc, {}).values() if p]
+    _wwsum = sum(p["reported_flow_mgd"] for p in _wwps if p["reported_flow_mgd"] is not None)
+    if (_ww.county_capacity(_wwc) or {}).get("reported_refused") != sum(
+            1 for p in _wwps if p["reported_unreconciled_mgd"] is not None) \
+            or abs((_wwr["reported_flow_mgd"] or 0.0) - _wwsum) > 0.002:
+        _wwoff.append(_wwc)
+check(_wwcty and not _wwoff and len(_wwref) == sum(r["reported_refused"] for r in _wwcty.values()),
+      f"wwcapacity: the refused figure is counted and left out of the county total, in each of the {len(_wwcty)} "
+      f"counties that hold one ({sorted(_wwcty)}; off: {_wwoff})")
 
 # Statewide the totals have to reconcile: reported flow cannot exceed permitted
 # design across a whole state, and before the gate it did, by 5.6x.
@@ -47127,6 +47153,300 @@ check(all(t in _row1213 for t in ("spacing / tract size", "permit threshold", "c
       "  and the districts table lists six of its seven topics as read, from the new document: the seventh, a "
       "production limit, is the figure the rules do not set")
 del _nt1213, _sp1213, _fr1213, _t1213, _row1213, _raw1213, _fh1213
+
+# ----------------------------------------------------- four hand-run builders under the network rule (2026-12-12)
+print("\nthe network rule: the drought history, sewer overflow, discharge flow and evaporation builders, and what "
+      "each holds an answer to")
+import datetime as _dt1214                                                   # noqa: E402
+import tempfile as _tf1214                                                   # noqa: E402
+import zipfile as _zf1214                                                    # noqa: E402
+import netrule as _nr1214                                                    # noqa: E402
+import build_drought_history as _dh1214                                      # noqa: E402
+import build_sso as _so1214                                                  # noqa: E402
+import build_dmr_flows as _df1214                                            # noqa: E402
+import build_evaporation as _ev1214                                          # noqa: E402
+import urllib.error as _ue1214                                               # noqa: E402
+
+_D1214 = _dt1214.date
+
+
+def _usdm1214(first, last, counties=254, skip=()):
+    """A made-up answer of the Drought Monitor's service: a county at a time, its weekly maps newest first."""
+    days, d = [], last
+    while d >= first:
+        if d not in skip:
+            days.append(d)
+        d -= _dt1214.timedelta(days=7)
+    out = ["MapDate,FIPS,County,State,None,D0,D1,D2,D3,D4,ValidStart,ValidEnd,StatisticFormatID"]
+    out += [f"{d:%Y%m%d},{48001 + 2 * c},County {c} County,TX,10,90,60,0,0,0,{d},{d},1"
+            for c in range(counties) for d in days]
+    return "\n".join(out) + "\n"
+
+
+def _held1214(text, year, today):
+    try:
+        _dh1214.held(text, year, today)
+        return ""
+    except RuntimeError as e:
+        return str(e)
+
+
+_y25_1214 = _usdm1214(_D1214(2024, 12, 31), _D1214(2025, 12, 30))
+_y26_1214 = _usdm1214(_D1214(2025, 12, 30), _D1214(2026, 12, 8))
+_now1214 = _D1214(2026, 12, 12)
+_a1214, _z1214 = _D1214(2024, 12, 31), _D1214(2025, 12, 30)
+check(_held1214(_y25_1214, 2025, _now1214) == "" and _dh1214.whole(_y25_1214, 2025)
+      and len(_dh1214.maps(_y25_1214)) == 53
+      and "names 200 counties, not 254" in _held1214(_usdm1214(_a1214, _z1214, 200), 2025, _now1214)
+      and "not a week apart at 2025-06-24" in _held1214(
+          _usdm1214(_a1214, _z1214, skip=(_D1214(2025, 6, 17),)), 2025, _now1214)
+      and "short of the year's last week" in _held1214(_usdm1214(_a1214, _D1214(2025, 12, 16)), 2025, _now1214)
+      and "after the year's first week" in _held1214(_usdm1214(_D1214(2025, 1, 14), _z1214), 2025, _now1214)
+      and "answered no county statistics" in _held1214("MapDate,FIPS\n", 2025, _now1214),
+      "a year of the Drought Monitor's maps is held to its shape, the service stating no length: each weekly map "
+      "names 254 counties, the maps are a week apart, the oldest is the one in force on January 1 and the newest "
+      "falls in the year's last week; an answer cut short, a week missing or a year that stops early is refused")
+check(_held1214(_y26_1214, 2026, _now1214) == "" and not _dh1214.whole(_y26_1214, 2026)
+      and "more than 14 days before 2027-01-20" not in _held1214(_y26_1214, 2026, _D1214(2027, 1, 20))
+      and "short of the year's last week" in _held1214(_y26_1214, 2026, _D1214(2027, 1, 20))
+      and "more than 14 days before 2026-12-30" in _held1214(_y26_1214, 2026, _D1214(2026, 12, 30)),
+      "  a year still running is held to a newest map no more than two weeks old, and is not whole; once the year has "
+      "ended the same answer is short of its last week")
+_raw1214 = _tf1214.mkdtemp()
+_asked1214: list = []
+_ans1214 = {"1/1/2025": _y25_1214, "1/1/2026": _y26_1214}
+
+
+def _get1214(url):
+    _asked1214.append(url.split("startdate=")[1].split("&")[0])
+    return _ans1214[_asked1214[-1]]
+
+
+_was1214 = (_dh1214._get, _dh1214.RAW_DIR)
+try:
+    _dh1214._get, _dh1214.RAW_DIR = _get1214, _raw1214
+    _t1214 = [_dh1214.year_csv(2025, True, _now1214) == _y25_1214, _dh1214.year_csv(2025, True, _now1214) == _y25_1214,
+              _dh1214.year_csv(2026, True, _now1214) == _y26_1214, _dh1214.year_csv(2026, True, _now1214) == _y26_1214,
+              _dh1214.year_csv(2026, False, _now1214) == _y26_1214, _dh1214.year_csv(2024, False, _now1214) == ""]
+    _ans1214["1/1/2026"] = _usdm1214(_D1214(2025, 12, 30), _D1214(2026, 12, 8), 100)
+    try:
+        _dh1214.year_csv(2026, True, _now1214)
+        _cut1214 = ""
+    except RuntimeError as _e1214:
+        _cut1214 = str(_e1214)
+    _kept1214 = open(os.path.join(_raw1214, "tx_cumulative_2026.csv"), encoding="utf-8").read() == _y26_1214
+finally:
+    _dh1214._get, _dh1214.RAW_DIR = _was1214
+check(all(_t1214) and _asked1214 == ["1/1/2025", "1/1/2026", "1/1/2026", "1/1/2026"]
+      and "names 100 counties" in _cut1214 and _kept1214,
+      "  a whole year's file is kept and read in place of a request; a year in progress is asked for again at each "
+      "build, where any file found used to be read as the year; with no download what is kept is read; and an answer "
+      "that is refused leaves the file kept before it as it was")
+
+
+# The sewer overflows: an incident once, no name asked for, and the rows held to the portal's count.
+def _sso1214(n, **kw):
+    return dict({"incident_number": n, "county": "HARRIS", "cause": "GREASE BLOCKAGE", "amount": "100",
+                 "amount_unit": "GALLONS", "start_date": "2025-12-27T00:00:00.000",
+                 "regulated_entity_number": "RN100000001"}, **kw)
+
+
+_rows1214 = [_sso1214("1"), _sso1214("1", amount="100.00"), _sso1214("2"), _sso1214("2", cause="LINE BREAK"),
+             _sso1214("", county="Travis", regulated_entity_number="RN100000002"),
+             _sso1214("", county="Travis", regulated_entity_number="RN100000002")]
+_k1214, _rep1214, _dif1214 = _so1214.reports(_rows1214)
+check(len(_k1214) == 5 and _rep1214 == 1 and _dif1214 == 1
+      and [r["incident_number"] for r in _k1214] == ["1", "2", "2", "", ""],
+      "a sewer overflow the portal repeats on two rows is one report, kept once, whatever the spelling of its amount; "
+      "rows that share an incident number and differ are kept apart and counted; a row with no number is kept as it is")
+_soraw1214 = _tf1214.mkdtemp()
+_q1214: list = []
+_counts1214: list = []
+
+
+def _soda1214(dataset, params):
+    _q1214.append(dict(params))
+    if str(params.get("$select", "")).startswith("count(*)"):
+        return [{"n": str(_counts1214.pop(0))}]
+    return _rows1214[int(params["$offset"]):int(params["$offset"]) + int(params["$limit"])]
+
+
+def _fetch1214(counts):
+    _q1214.clear()
+    _counts1214[:] = counts
+    try:
+        return _so1214.fetch(True), ""
+    except RuntimeError as e:
+        return None, str(e)
+
+
+_wasso1214 = (_so1214.soda, _so1214.RAW, _so1214.ROWS, _so1214.PAGE)
+try:
+    _so1214.soda, _so1214.RAW, _so1214.PAGE = _soda1214, _soraw1214, 4
+    _so1214.ROWS = os.path.join(_soraw1214, "rows.json")
+    _f1_1214 = _fetch1214([6, 6])
+    _pages1214 = [q for q in _q1214 if not str(q.get("$select", "")).startswith("count(*)")]
+    _f2_1214 = _fetch1214([6, 7])
+    _f3_1214 = _fetch1214([7, 7])
+    _keptso1214 = json.load(open(_so1214.ROWS, encoding="utf-8"))
+    _f4_1214 = _so1214.fetch(False)
+    _n4_1214 = len(_q1214)
+    _som1214 = _so1214.build(download=False, out_path=os.path.join(_soraw1214, "sso.json"))
+    _sod1214 = json.load(open(os.path.join(_soraw1214, "sso.json"), encoding="utf-8"))
+finally:
+    _so1214.soda, _so1214.RAW, _so1214.ROWS, _so1214.PAGE = _wasso1214
+check(_f1_1214 == (_rows1214, "") and [q["$offset"] for q in _pages1214] == [0, 4]
+      and all(q["$select"] == ",".join(_so1214.FIELDS) and q["$order"] == ":id" for q in _pages1214)
+      and not {"regulated_entity_name", "source", "customer_number"} & set(_so1214.FIELDS)
+      and "changed while it was read" in _f2_1214[1] and "6 rows read against the 7" in _f3_1214[1]
+      and _keptso1214 == _rows1214 and _f4_1214 == _rows1214 and _n4_1214 == 4,
+      "  the overflow builder asks the portal for seven fields in the portal's own row order, an entity's name and the "
+      "feed's free-text source field never among them, and holds the rows read to the portal's count before and after: "
+      "a count that moved, or rows short of it, is refused with the last download's rows left as they were")
+check(_som1214["rows_at_the_source"] == 6 and _som1214["rows_repeating_a_report"] == 1 and _som1214["incidents"] == 5
+      and _som1214["incident_numbers_on_reports_that_differ"] == 1
+      and set(_sod1214["counties"]) == {"Harris", "Travis"}
+      and set(_sod1214["entities"]) == {"RN100000001", "RN100000002"}
+      and all("name" not in e and e["rn"] == k for k, e in _sod1214["entities"].items())
+      and _sod1214["counties"]["Harris"]["gallons_reported"] == 300.0,
+      "  and the store counts the repeated report once, its gallons once, and names no entity: an entity is its RN "
+      "number")
+with open(os.path.join(_REPO, "data", "water", "sso.json"), encoding="utf-8") as _fh1214:
+    _sos1214 = json.load(_fh1214)
+_som2_1214 = _sos1214["meta"]
+_at1214, _rp1214 = _som2_1214.get("rows_at_the_source", 0), _som2_1214.get("rows_repeating_a_report", 0)
+check(_som2_1214["version"] == "sso-2" and _som2_1214.get("fields_read") == list(_so1214.FIELDS)
+      and _som2_1214["incidents"] == _at1214 - _rp1214 and _rp1214 > 0
+      and all("name" not in e for e in _sos1214["entities"].values())
+      and "NO ENTITY IS NAMED" in " ".join(_som2_1214["limitations"]),
+      f"  the store held is the second version's: {_at1214:,} rows at the source, {_rp1214} of them repeats left "
+      f"out, {len(_sos1214['entities']):,} entities by RN number and none by name")
+
+# The discharge flows: a build reads the file as it is now, under the network rule's download.
+_dfraw1214 = _tf1214.mkdtemp()
+_dl1214: list = []
+_DFHEAD1214 = ",".join(_df1214.KEEP)
+
+
+def _dfrow1214(**kw):
+    r = dict.fromkeys(_df1214.KEEP, "")
+    r.update({"EXTERNAL_PERMIT_NMBR": "TX0000001", "PERM_FEATURE_NMBR": "001", "PARAMETER_CODE": "50050"}, **kw)
+    return ",".join(r[k] for k in _df1214.KEEP)
+
+
+def _download1214(url, dest, what, **_kw):
+    _dl1214.append(url)
+    with _zf1214.ZipFile(dest, "w") as z:
+        z.writestr("TX_FY2025_NPDES_DMRS.csv", "\n".join([_DFHEAD1214, _dfrow1214(), _dfrow1214(PARAMETER_CODE="00310"),
+                                                           _dfrow1214(PERM_FEATURE_NMBR="002")]) + "\n")
+    return {"Last-Modified": "Sun, 06 Dec 2026 05:02:17 GMT", "Content-Length": None, "bytes": os.path.getsize(dest)}
+
+
+with open(os.path.join(_dfraw1214, "TX_FY2025_flow_rows.csv"), "w", encoding="utf-8") as _fh1214:
+    _fh1214.write(_DFHEAD1214 + "\n" + _dfrow1214(EXTERNAL_PERMIT_NMBR="KEPT_BEFORE") + "\n")
+_wasdl1214 = _nr1214.download
+try:
+    _nr1214.download = _download1214
+    _p1_1214 = _df1214.extract(2025, _dfraw1214, False)
+    _old1214 = open(_p1_1214, encoding="utf-8").read()
+    _n0_1214 = len(_dl1214)
+    _p2_1214 = _df1214.extract(2025, _dfraw1214, True)
+    _new1214 = open(_p2_1214, encoding="utf-8").read()
+    _none1214 = _df1214.extract(2024, _dfraw1214, False)
+finally:
+    _nr1214.download = _wasdl1214
+_sf1214 = _df1214.source_file(2025, _dfraw1214)
+check("KEPT_BEFORE" in _old1214 and _n0_1214 == 0 and _p1_1214 == _p2_1214 and _none1214 is None
+      and _dl1214 == [_df1214.ZIP_URL.format(fy=2025)] and "KEPT_BEFORE" not in _new1214
+      and _new1214.count("TX0000001") == 2 and "00310" not in _new1214
+      and _sf1214.get("last_modified") == "Sun, 06 Dec 2026 05:02:17 GMT" and _sf1214.get("url") == _dl1214[0]
+      and _df1214.source_file(2024, _dfraw1214) == {},
+      "the discharge flow builder downloads a fiscal year's file again at each build and writes the year's flow rows "
+      "from that download, in place of rows kept from an earlier one, with the file's own date beside them; with no "
+      "download it reads what is kept, and a year it holds nothing of is None")
+
+# The evaporation quadrangles: the site's robots.txt first, the network rule's fetch, a failure that stops the build.
+_evnet1214: list = []
+_evslept1214: list = []
+_EVROBOTS1214 = b"User-agent: *\nDisallow: *.csv\nDisallow: /reservoirs/api/*\nCrawl-delay: 2\n"
+
+
+def _evget1214(url, what, **_kw):
+    _evnet1214.append(url)
+    if url == "https://ok.example/robots.txt":
+        return _EVROBOTS1214
+    if url in ("https://shut.example/robots.txt", "https://ok.example/evap/api/refuses"):
+        raise _nr1214.Refused(f"{what}: 403 made up (not retried)") from _ue1214.HTTPError(url, 403, "made up", None,
+                                                                                            None)
+    if url == "https://ok.example/evap/api/cut":
+        return b'{"quads": [1, 2'
+    if url.endswith("/quad-list"):
+        return b'["104", "105"]'
+    if url.endswith("/quad_polygons"):
+        return (b'{"features": [{"properties": {"TX_QUAD_ID": "104"}, "geometry": {"type": "Polygon", '
+                b'"coordinates": [[[-104, 36], [-103, 36], [-103, 37], [-104, 37], [-104, 36]]]}}]}')
+    if url.endswith("/yearly"):
+        return (b'[{"period": "1954-01-01T06:00:00.000", "gross_evaporation": 60.0, "precipitation": 20.0, '
+                b'"net_evaporation": 40.0}]')
+    return b'{"data_through_date": "made up"}'
+
+
+def _evask1214(url):
+    try:
+        return _ev1214._get(url, 0.3)
+    except SystemExit as e:
+        return str(e)
+
+
+_evraw1214 = _tf1214.mkdtemp()
+with open(os.path.join(_evraw1214, "quad_104_yearly.json"), "w", encoding="utf-8") as _fh1214:
+    _fh1214.write('[{"period": "1954-01-01T06:00:00.000", "gross_evaporation": 1.0, "precipitation": 1.0, '
+                  '"net_evaporation": 0.0}]')
+_wasev1214 = (_nr1214.get, _ev1214._RULE, _ev1214.time.sleep, _ev1214.API)
+try:
+    _nr1214.get, _ev1214._RULE, _ev1214.time.sleep = _evget1214, None, _evslept1214.append
+    _eva1214 = {u: _evask1214(u) for u in (
+        "https://ok.example/evap/api/constants", "https://ok.example/reservoirs/api/x",
+        "https://ok.example/evap/x.csv", "https://shut.example/evap/api/constants",
+        "https://ok.example/evap/api/refuses", "https://ok.example/evap/api/cut")}
+    _evorder1214 = list(_evnet1214)
+    _evwaits1214 = list(_evslept1214)
+    _ev1214.API = "https://ok.example/evap/api"
+    _evnet1214.clear()
+    _evm1214 = _ev1214.build(os.path.join(_evraw1214, "evaporation.json"), _evraw1214, True, 0.3)
+    _evbuilt1214 = json.load(open(os.path.join(_evraw1214, "evaporation.json"), encoding="utf-8"))
+    _evn1214 = len(_evnet1214)
+    _evm2_1214 = _ev1214.build(os.path.join(_evraw1214, "evaporation2.json"), _evraw1214, False, 0.3)
+    _evn2_1214 = len(_evnet1214)
+finally:
+    _nr1214.get, _ev1214._RULE, _ev1214.time.sleep, _ev1214.API = _wasev1214
+check(_eva1214["https://ok.example/evap/api/constants"] == {"data_through_date": "made up"}
+      and "not fetched: the site's robots.txt disallows this page" in _eva1214["https://ok.example/reservoirs/api/x"]
+      and "not fetched: the site's robots.txt disallows this page" in _eva1214["https://ok.example/evap/x.csv"]
+      and "not fetched: the site refused its robots.txt (HTTP 403)"
+          in _eva1214["https://shut.example/evap/api/constants"]
+      and "(not retried)" in _eva1214["https://ok.example/evap/api/refuses"]
+      and _eva1214["https://ok.example/evap/api/cut"].startswith("https://ok.example/evap/api/cut: ")
+      and _evorder1214 == ["https://ok.example/robots.txt", "https://ok.example/evap/api/constants",
+                           "https://shut.example/robots.txt", "https://ok.example/evap/api/refuses",
+                           "https://ok.example/evap/api/cut"]
+      and _evwaits1214 == [2.0, 2.0, 2.0],
+      "the evaporation builder asks the site's robots.txt once, before any address of it: an address the rule bars, "
+      "or any address of a host that refuses the file, is not requested; the site's Crawl-delay is kept in place of "
+      "the builder's shorter pause; a 403 is asked once; and an answer that is not whole JSON ends the run")
+check(_evm1214["quads_listed"] == 2 and _evm1214["quads_written"] == 1 and _evn1214 == 5
+      and _evbuilt1214["quads"][0]["mean"]["gross_evaporation"] == 60.0
+      and _evm2_1214["quads_written"] == 1 and _evn2_1214 == 5,
+      "  a build asks every route afresh, and writes a quadrangle's series from this build's answer in place of the "
+      "one kept from the build before; with no download it reads what is kept and asks nothing")
+_src1214 = {m: open(os.path.join(_REPO, "platform", "bulk", m + ".py"), encoding="utf-8").read()
+            for m in ("build_drought_history", "build_sso", "build_dmr_flows", "build_evaporation")}
+check(all("urlopen(" not in s and "import urllib.request" not in s for s in _src1214.values())
+      and "netrule.get(" in _src1214["build_drought_history"] and "netrule.counted(" in _src1214["build_sso"]
+      and "netrule.download(" in _src1214["build_dmr_flows"]
+      and "netrule.get(" in _src1214["build_evaporation"] and "robotsrule.Robots(" in _src1214["build_evaporation"],
+      "  and none of the four opens a URL outside the network rule: a refusal is asked once, never again")
+del _y25_1214, _y26_1214, _rows1214, _sod1214, _sos1214, _old1214, _new1214, _src1214, _keptso1214, _k1214
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

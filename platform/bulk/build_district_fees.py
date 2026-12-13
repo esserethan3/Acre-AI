@@ -71,6 +71,7 @@ data/water/raw/district_rules/ (gitignored). Nothing is fetched here.
 
 Usage:
   python3 platform/bulk/build_district_fees.py
+  python3 platform/bulk/build_district_fees.py --only NAME   # classify again the districts whose name holds NAME
 """
 from __future__ import annotations
 
@@ -84,7 +85,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fetch_district_rules import raw_path  # noqa: E402
+from build_district_rule_docs import not_kept  # noqa: E402
+from fetch_district_rules import doc_rank, raw_path  # noqa: E402
 
 VERSION = "district-fees-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -388,21 +390,50 @@ def classify(flat: str) -> tuple[str, str]:
             "it is not classified here and must be read before use" + by_figure)
 
 
-def build(out_path: str = OUT_PATH) -> dict:
+# A PROPOSAL, A COMPARISON OR A COMMENT IS NOT THE RULES (2026-12-13). Every document held for a district is read, and
+# the longer text used to win where two gave the same finding. Beside four districts' adopted rules the longer text
+# was a comparison of them with a proposal, and beside a fifth's it was a commenter's revisions of the proposal: each
+# record named that document as its source and kept its passages, under the finding the adopted rules also gave. Such
+# a document (the rules reader ranks it 50 or more: fetch_district_rules.doc_rank) is now read only where nothing else
+# is held, and a tie goes to the document that reader ranks first. A comment on a proposal is not read at all.
+NOT_THE_RULES = 50
+# The document that says the most about fees wins: one stating the rate over one stating a ceiling over one silent.
+FINDING_RANK = {"ADOPTED_IN_RULES": 0, "DISCRETIONARY_RATE_IN_RULES": 1, "CEILING_ONLY": 2,
+                "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED": 3, "FEE_ADDRESSED_NO_AMOUNT": 4, "NOT_ADDRESSED": 5}
+
+
+def in_order(read: list[dict]) -> list[dict]:
+    """The documents read for one district, the one its record is made from first: a document that is not the rules
+    after every one that may be, then by what the finding says about fees, then as the rules reader ranks them, then
+    the longer text."""
+    return sorted(read, key=lambda r: (doc_rank(r["doc"]) >= NOT_THE_RULES, FINDING_RANK.get(r["finding"], 9),
+                                       doc_rank(r["doc"]), -len(r["flat"])))
+
+
+def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = None) -> dict:
+    """Classify each district's rules. `only` classifies again the districts whose name holds it, from the documents
+    on disk, and keeps every other record, the day of the last whole pass and whatever else the store's meta holds as
+    they were; the store names each such district under read_again_since_the_build, with the day and `note`."""
     with open(DOCS, encoding="utf-8") as fh:
         docs = json.load(fh)["districts"]
+    was = None
+    if only:
+        with open(out_path, encoding="utf-8") as fh:
+            was = json.load(fh)
     findings, no_doc, multi = {}, [], []
     # EVERY document held for the district is read, not the first one that
     # happens to be on disk. Neches and Trinity Valleys holds two: the larger
     # one names no figure and the smaller one says "the Board adopts a
     # production Fee of $0.03 per 1,000 gallons". Reading only the first
     # reported that district as naming no amount, which was false.
-    RANK = {"ADOPTED_IN_RULES": 0, "DISCRETIONARY_RATE_IN_RULES": 1, "CEILING_ONLY": 2,
-            "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED": 3, "FEE_ADDRESSED_NO_AMOUNT": 4, "NOT_ADDRESSED": 5}
     for name, rec in sorted(docs.items()):
+        if only and only.lower() not in name.lower():
+            continue
         read = []
         for d in (rec.get("documents") or []):
             if not d.get("url") or not os.path.exists(raw_path(name, d["url"])):
+                continue
+            if not_kept(d.get("link_text"), d["url"]):
                 continue
             t = text_for(name, d["url"])
             if not t or len(t) < 2000:
@@ -413,7 +444,7 @@ def build(out_path: str = OUT_PATH) -> dict:
         if not read:
             no_doc.append(name)
             continue
-        read.sort(key=lambda r: (RANK.get(r["finding"], 9), -len(r["flat"])))
+        read = in_order(read)
         best = read[0]
         if len(read) > 1 and len({r["finding"] for r in read}) > 1:
             multi.append({"district": name, "documents_read": len(read),
@@ -474,12 +505,26 @@ def build(out_path: str = OUT_PATH) -> dict:
                 "resolution or fee schedule not held here. A ceiling is not a fee, and a fee is not a limit on "
                 "production and not an entitlement to produce."),
         }
+    today = _dt.date.today().isoformat()
+    retrieved, wm = today, {}
+    if was is not None:
+        # one district classified again: the others' records, and the day of the last whole pass, stay as held; so
+        # does the record of a district named here with no document on disk now, which is not classified from nothing
+        redone = set(findings)
+        wm = dict(was.get("meta") or {})
+        findings = dict(sorted({**{k: v for k, v in was["districts"].items() if k not in redone}, **findings}.items()))
+        no_doc = sorted(n for n in docs if n not in findings)
+        multi = [m for m in (wm.get("districts_whose_documents_disagreed") or [])
+                 if m["district"] not in redone] + multi
+        retrieved = wm.get("retrieved") or today
+        said = f"{today}: " + (note or "classified again from the rules documents held on that day")
+        wm["read_again_since_the_build"] = {**(wm.get("read_again_since_the_build") or {}),
+                                            **{n: said for n in sorted(redone)}}
     by = {}
     for r in findings.values():
         by[r["finding"]] = by.get(r["finding"], 0) + 1
-    today = _dt.date.today().isoformat()
     meta = {
-        "version": VERSION, "retrieved": today,
+        "version": VERSION, "retrieved": retrieved,
         "source": ("the rules documents already downloaded by fetch_district_rules.py; nothing is fetched here and no "
                    "figure is taken from anywhere but a district's own rules text"),
         "districts_with_a_readable_rules_document": len(findings),
@@ -523,7 +568,10 @@ def build(out_path: str = OUT_PATH) -> dict:
             "every rules document held for a district is read and classified, and the one that says the most about "
             "fees is kept — a document stating the rate over one stating a ceiling over one silent on fees. Where the "
             "documents disagreed, every finding is recorded in districts_whose_documents_disagreed so the choice is "
-            "visible and can be overturned."),
+            "visible and can be overturned. A proposal, a comparison of the rules with one, or another document "
+            "about the rules is read only where nothing else is held, a tie goes to the document the rules reader "
+            "ranks first, and a comment on a proposal is not read (from 2026-12-13; read_again_since_the_build "
+            "names the districts whose records were made again under it)."),
         "limitations": [
             "This is a classification of what each district's RULES say about fees. It is not a price list and no "
             "district's current fee should be quoted from it unless that district's finding is ADOPTED_IN_RULES.",
@@ -562,6 +610,7 @@ def build(out_path: str = OUT_PATH) -> dict:
             "it, which is not held here.",
         ],
     }
+    meta.update({k: v for k, v in wm.items() if k not in meta})     # what a pass on one district does not make again
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"meta": meta, "districts": findings}, fh, separators=(",", ":"))
@@ -571,8 +620,10 @@ def build(out_path: str = OUT_PATH) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    ap.parse_args(argv)
-    m = build()
+    ap.add_argument("--only", help="classify again the districts whose name holds this, and no other")
+    ap.add_argument("--note", help="with --only: why, kept beside the day under read_again_since_the_build")
+    a = ap.parse_args(argv)
+    m = build(only=a.only, note=a.note)
     print(f"{m['districts_with_a_readable_rules_document']} districts with a readable rules document "
           f"({m['districts_without_one']} without): {m['by_finding']} → {OUT_PATH}")
     return 0

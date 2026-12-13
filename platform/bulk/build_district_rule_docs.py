@@ -158,6 +158,77 @@ def page_role(label: str | None) -> str:
     return s
 
 
+# WHAT IS COUNTED AND NOT KEPT (2026-12-13). A district in rulemaking posts the public's comments on its draft beside
+# the draft itself and files each under its writer's name: the name is in the link's text and in the file's address.
+# The crawl of 2026-09-16 kept such links for three months. A comment is not the rules and is never read, so a link
+# to one is counted on the district's record and neither kept nor followed; so is any other link whose words may be
+# a person's name, an initial or a title before a capitalised word. No person's name is stored.
+_COMMENT = re.compile(_L + r"(comments?|suggestions?|suggested|recommendations)" + _R, re.I)
+_ON_A_PROPOSAL = re.compile(_L + r"(propos\w+|drafts?|revisions?|rulemaking|amendments?)" + _R, re.I)
+# a lone letter after one of these labels a part of a document ("Appendix B", "Zone A", "Rev C"), not a person
+_LETTERED = frozenset(
+    "appendix app annex exhibit attachment addendum schedule table figure fig form section sec part chapter subchapter "
+    "article art title rule item tab option phase volume vol book zone area unit block tract class type group series "
+    "plan rev revision version ver draft amendment no number category well lot".split())
+_TOKEN = re.compile(r"[A-Za-z][A-Za-z'’]*\.?")
+NOT_KEPT = {
+    "comments_on_a_proposal": ("a link whose own words say it is comments, suggestions or recommendations on a "
+                               "proposal, a draft, revisions or a rulemaking: the public's comments are filed under "
+                               "their writers' names, and a comment is not the rules"),
+    "may_name_a_person": ("a link whose text or file name holds an initial or a title before a capitalised word, as a "
+                          "person's name is written"),
+    "a_page_about_one_permit_holder": ("a page that reports on one permit holder, linked by the holder's name and "
+                                       "carrying it in its address"),
+}
+
+
+def file_words(url: str | None) -> str:
+    """The words of the file's name in an address, its separators as spaces and its extension left off."""
+    tail = _up.unquote_plus(_up.urlparse(url or "").path.rsplit("/", 1)[-1])
+    return re.sub(r"[_+\-.]+", " ", re.sub(r"\.(pdf|docx?|rtf|xlsx?|csv)$", "", tail, flags=re.I)).strip()
+
+
+def _initialed(text: str) -> bool:
+    """An initial before a capitalised word, as a person signs ("J Smith", "J. Smith", "J. R. Smith"). A letter that
+    labels a part of a document is not one ("Appendix B Rules"), nor the S of "U.S.", nor the article A or the pronoun
+    I without a full stop, nor a letter before a word for a section of a site ("B Permits")."""
+    toks = _TOKEN.findall(text or "")
+    for i in range(len(toks) - 1):
+        letter, nxt = toks[i].rstrip("."), toks[i + 1].rstrip(".")
+        if len(letter) != 1 or not letter.isupper() or (letter in "AI" and not toks[i].endswith(".")):
+            continue
+        prev = toks[i - 1].rstrip(".") if i else ""
+        if prev.lower() in _LETTERED or (prev, letter) == ("U", "S"):
+            continue
+        if len(nxt) >= 3 and nxt[0].isupper() and not _ROLE_WORDS.fullmatch(nxt):
+            return True
+    return False
+
+
+def _titled(text: str) -> bool:
+    """A person's title before a capitalised word that is no word for a section of a site ("Director Smith")."""
+    return any(not _ROLE_WORDS.fullmatch(m.group(1)) for m in _TITLED.finditer(text or ""))
+
+
+def not_kept(label: str | None, url: str | None) -> str | None:
+    """Why a link is counted and neither kept nor followed, a key of NOT_KEPT, or None where it may be kept. Only the
+    link's own text and the file's name in its address are read; the test errs toward counting, and what it counts a
+    person can still open on the district's site."""
+    words = file_words(url)
+    both = f"{label or ''} {words}"
+    if _COMMENT.search(both) and _ON_A_PROPOSAL.search(both):
+        return "comments_on_a_proposal"
+    if any(_initialed(t) or _titled(t) for t in (label or "", words)):
+        return "may_name_a_person"
+    return None
+
+
+def count_not_kept(rec: dict, why: str) -> None:
+    """One more link counted on a record under the reason it is not kept."""
+    left = rec.setdefault("not_kept", {})
+    left[why] = left.get(why, 0) + 1
+
+
 def _same_site(a: str, b: str) -> bool:
     ha, hb = _up.urlparse(a).netloc.lower(), _up.urlparse(b).netloc.lower()
     ha, hb = ha[4:] if ha.startswith("www.") else ha, hb[4:] if hb.startswith("www.") else hb
@@ -401,6 +472,16 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
 
     pages = [{"url": final, "status": status, "role": "home"}]
     seen_pages, docs, seen_docs = {final}, [], set()
+    left: dict = {"not_kept": {}}                                   # what is counted and not kept, by reason
+    seen_left: set = set()
+
+    def counted(label: str, url: str) -> bool:
+        """True where a link that passed the label filters is counted and not kept (not_kept), once per address."""
+        why = not_kept(label, url)
+        if why and url not in seen_left:
+            seen_left.add(url)
+            count_not_kept(left, why)
+        return bool(why)
 
     def harvest(page_url: str, page_text: str) -> None:
         # Linked files first, then embedded ones. An embed carries no file
@@ -414,6 +495,8 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
             if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
                 continue
             if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
+            if counted(label, url):                                 # a comment on a proposal, or a person's name
                 continue
             # A Drive viewer link carries no file extension, so requiring one
             # here silently dropped a whole class of rulebook: Guadalupe County
@@ -462,6 +545,8 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
                 continue
             if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
                 continue
+            if counted(label, url):
+                continue
             seen_docs.add(url)
             docs.append({"url": url, "link_text": label or None, "found_on": page_url,
                          "embedded": True,
@@ -472,7 +557,8 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
     cand = [(u, label) for u, label in _links(text, final)
             if _same_site(u, final) and u not in seen_pages and not DOC_EXT.search(u)
             and (RULES_PAGE.search(label) or RULES_PAGE.search(u))
-            and not (SKIP_PAGE.search(label) or SKIP_PAGE.search(u))]
+            and not (SKIP_PAGE.search(label) or SKIP_PAGE.search(u))
+            and not not_kept(label, u)]                             # nor is a page linked under a person's name
     # The page budget is small and a site's nav is wide, so spend it on the
     # strongest names first: a link that says "rules" outranks one that says
     # "documents". Ties keep the page's own order.
@@ -507,7 +593,31 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
         time.sleep(rb.wait(d["url"], pause))
         d.update(_head(s, d["url"]))
     docs.sort(key=lambda d: (not d["names_itself_rules"], -(d.get("bytes") or 0)))
-    return {"reachable": True, "status": status, "pages": pages, "documents": docs, "robots": rb.record()}
+    return {"reachable": True, "status": status, "pages": pages, "documents": docs, "robots": rb.record(),
+            **({"not_kept": left["not_kept"]} if left["not_kept"] else {})}
+
+
+def scrub(held: dict) -> dict:
+    """Take out of the held records what a crawl would now count and not keep, asking no site: {reason: links taken
+    out}. A record gains the count, as a crawl's would carry it. Running it again takes nothing more out.
+
+    A filter in this module reaches a new crawl only, and a district is crawled again when its last crawl found no
+    document naming itself rules; the districts whose rulemaking pages listed the public's comments are not those. So
+    the store is brought under the rule here, where it stands."""
+    took: dict = {}
+    for rec in held.values():
+        for key, text_of in (("documents", lambda d: d.get("link_text")), ("pages", lambda p: None)):
+            keep = []
+            for item in rec.get(key) or []:
+                why = not_kept(text_of(item), item.get("url"))
+                if why:
+                    count_not_kept(rec, why)
+                    took[why] = took.get(why, 0) + 1
+                else:
+                    keep.append(item)
+            if key in rec:
+                rec[key] = keep
+    return took
 
 
 def recrawl_needed(rec: dict | None) -> bool:
@@ -593,13 +703,19 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     return _write(held, out_path)
 
 
-def _write(held: dict, out_path: str) -> dict:
+def _write(held: dict, out_path: str, built: str | None = None) -> dict:
+    """Write the store. `built` is the day of its last crawl: today, unless a pass that asked no site gives the day
+    the store already carries (a scrub is not a look)."""
     vals = list(held.values())
     with_named = [k for k, v in held.items() if any(d.get("names_itself_rules") for d in (v.get("documents") or []))]
     with_any = [k for k, v in held.items() if (v.get("documents") or [])]
     unreachable = {k: v.get("reason") for k, v in held.items() if not v.get("reachable")}
+    left: dict = {}
+    for v in vals:
+        for why, n in (v.get("not_kept") or {}).items():
+            left[why] = left.get(why, 0) + n
     meta = {
-        "version": VERSION, "built": _dt.date.today().isoformat(),
+        "version": VERSION, "built": built or _dt.date.today().isoformat(),
         "source": "each groundwater authority's own website, entered from the URL TWDB publishes for it",
         "directory": "data/water/gcd_directory.json",
         "authorities_looked_at": len(held),
@@ -623,6 +739,11 @@ def _write(held: dict, out_path: str) -> dict:
                    "one followed; the crawls before that day asked no site."),
         "refused_by_robots": sorted(k for k, v in held.items() if v.get("refused_by_robots")),
         "refused_on_record": sorted(k for k, v in held.items() if v.get("refused_on_record")),
+        "not_kept": dict(sorted(left.items())),
+        "what_is_not_kept": ("links counted on a district's record and neither kept nor followed, by reason: "
+                             + "; ".join(f"{k}: {NOT_KEPT[k]}" for k in ("comments_on_a_proposal", "may_name_a_person"))
+                             + ". No person's name is stored. From 2026-12-13; the records of the crawls before that "
+                             "day were brought under it the same day without a new crawl (--scrub)."),
         "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "
                                     "label. That is a lead, not a verified rule source: the file may be an old "
                                     "vintage, a summary, or a management plan rather than the adopted rules. "
@@ -644,7 +765,18 @@ def main(argv=None) -> int:
     ap.add_argument("--recrawl", action="store_true",
                     help="also crawl again any authority already in the store whose last crawl found "
                          "no document naming itself rules — what makes a page-filter fix reach the store")
+    ap.add_argument("--scrub", action="store_true",
+                    help="take out of the held store what a crawl would now count and not keep (a comment on a "
+                         "proposal, a link that may name a person); asks no site and keeps the store's date")
     a = ap.parse_args(argv)
+    if a.scrub:
+        with open(OUT, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        held = doc.get("districts") or {}
+        took = scrub(held)
+        _write(held, OUT, built=(doc.get("meta") or {}).get("built"))
+        print("taken out: " + (", ".join(f"{n} {k}" for k, n in sorted(took.items())) or "nothing"))
+        return 0
     refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if a.build:
         build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl)

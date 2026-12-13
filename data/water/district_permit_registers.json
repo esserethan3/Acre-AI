@@ -7,28 +7,32 @@
   "page_budget_per_site": 8,
   "districts": 101,
   "findings": {
-   "BOTH_PUBLISHED": 7,
+   "BOTH_PUBLISHED": 5,
    "DATABASE_APP_ONLY": 6,
    "NO_WEBSITE": 7,
    "PERMIT_LIST_PUBLISHED": 2,
-   "PRODUCTION_REPORT_PUBLISHED": 28,
+   "PRODUCTION_REPORT_PUBLISHED": 30,
    "REACHED_NO_PERMIT_RECORD": 32,
    "SITE_REFUSED": 12,
    "SITE_UNREACHABLE": 7
   },
   "counties_by_finding": {
-   "BOTH_PUBLISHED": 35,
-   "DATABASE_APP_ONLY": 51,
-   "NO_WEBSITE": 26,
-   "PERMIT_LIST_PUBLISHED": 7,
-   "PRODUCTION_REPORT_PUBLISHED": 112,
-   "REACHED_NO_PERMIT_RECORD": 127,
-   "SITE_REFUSED": 53,
-   "SITE_UNREACHABLE": 29
+   "BOTH_PUBLISHED": 15,
+   "DATABASE_APP_ONLY": 29,
+   "NO_WEBSITE": 7,
+   "PERMIT_LIST_PUBLISHED": 4,
+   "PRODUCTION_REPORT_PUBLISHED": 64,
+   "REACHED_NO_PERMIT_RECORD": 56,
+   "SITE_REFUSED": 20,
+   "SITE_UNREACHABLE": 12
   },
   "what_a_finding_is_not": "a candidate named at a URL is not a record read: a permit list may carry no volumes, an annual report may carry no production, and REACHED_NO_PERMIT_RECORD is bounded by the page budget and the district's labels",
   "retention": "holder names, permit numbers and per-permit volumes are never carried into any store; an imported register becomes counts, sums and a size distribution per district, use and county (platform/docs/groundwater-permits.md)",
-  "nothing_was_asked": "no form submitted, no message sent, no access control worked around"
+  "nothing_was_asked": "no form submitted, no message sent, no access control worked around",
+  "not_kept": {
+   "a_page_about_one_permit_holder": 2
+  },
+  "what_is_not_kept": "links counted on a district's record and neither kept nor followed, by reason: a_page_about_one_permit_holder: a page that reports on one permit holder, linked by the holder's name and carrying it in its address; comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial or a title before a capitalised word, as a person's name is written. From 2026-12-13; the records of the look of 2026-09-22 were brought under it the same day without a new look (--reclassify)."
  },
  "districts": {
   "Bandera County River Authority and Groundwater District": {
@@ -178,7 +182,7 @@
     "Travis"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Bee Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -270,7 +274,7 @@
     "Blanco"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Bluebonnet Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -331,7 +335,7 @@
     "Waller"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Brazoria County Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -385,7 +389,7 @@
     "Brazoria"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Brazos Valley Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -458,7 +462,7 @@
     "Robertson"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Brewster County Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -485,7 +489,7 @@
     "Brewster"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Brush Country Groundwater Conservation District": {
    "finding": "SITE_REFUSED",
@@ -503,7 +507,7 @@
    "read_on": "2026-09-22"
   },
   "Calhoun County Groundwater Conservation District": {
-   "finding": "BOTH_PUBLISHED",
+   "finding": "PRODUCTION_REPORT_PUBLISHED",
    "reason": null,
    "status": 200,
    "pages": [
@@ -515,11 +519,6 @@
     {
      "url": "https://www.calhouncountygcd.org/permitting-forms",
      "role": "​Permitting Forms",
-     "status": 200
-    },
-    {
-     "url": "https://www.calhouncountygcd.org/permit-reporting-port-o-connor-improvement-district",
-     "role": "linked",
      "status": 200
     },
     {
@@ -572,17 +571,6 @@
      "what_the_name_establishes": "that something named this way is published at this URL, in the district's own words. Nothing here is downloaded or read: a permit list may or may not carry volumes, an annual report may or may not carry production, and an application is a thing to be operated, not a record this crawl has seen"
     },
     {
-     "kind": "page",
-     "says": "permits",
-     "matched_on": "Permit Report",
-     "matched_in": "link text",
-     "years_in_name": [],
-     "url": "https://www.calhouncountygcd.org/permit-reporting-port-o-connor-improvement-district",
-     "label": "Permit Reporting - Port O'Connor Improvement District",
-     "found_on": "https://www.calhouncountygcd.org/",
-     "what_the_name_establishes": "that something named this way is published at this URL, in the district's own words. Nothing here is downloaded or read: a permit list may or may not carry volumes, an annual report may or may not carry production, and an application is a thing to be operated, not a record this crawl has seen"
-    },
-    {
      "kind": "document",
      "says": "production",
      "matched_on": "Groundwater Production Report",
@@ -622,7 +610,11 @@
     "Refugio"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13",
+   "not_kept": {
+    "a_page_about_one_permit_holder": 1
+   },
+   "finding_before_reclassify": "BOTH_PUBLISHED"
   },
   "Central Texas Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -679,7 +671,7 @@
     "Burnet"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Clear Fork Groundwater Conservation District": {
    "website": null,
@@ -1137,7 +1129,7 @@
     "Bell"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Coastal Bend Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -1171,7 +1163,7 @@
     "Wharton"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Coastal Plains Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -1499,7 +1491,7 @@
     "Matagorda"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Coke County Underground Water Conservation District": {
    "website": null,
@@ -1531,7 +1523,7 @@
     "Colorado"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Comal Trinity Groundwater Conservation District": {
    "finding": "DATABASE_APP_ONLY",
@@ -1575,7 +1567,7 @@
     "Comal"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Corpus Christi Aquifer Storage and Recovery Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -1755,7 +1747,7 @@
     "San Patricio"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Cow Creek Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -1805,7 +1797,7 @@
     "Kendall"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Crockett County Groundwater Conservation District": {
    "website": null,
@@ -1848,7 +1840,7 @@
     "Hudspeth"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Duval County Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -1875,7 +1867,7 @@
     "Duval"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Edwards Aquifer Authority": {
    "finding": "BOTH_PUBLISHED",
@@ -2033,7 +2025,7 @@
     "Zavala"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Evergreen Underground Water Conservation District": {
    "finding": "BOTH_PUBLISHED",
@@ -2224,7 +2216,7 @@
     "Wilson"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Fayette County Groundwater Conservation District": {
    "finding": "BOTH_PUBLISHED",
@@ -2310,7 +2302,7 @@
     "Fayette"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Fort Bend Subsidence District": {
    "finding": "SITE_REFUSED",
@@ -2349,7 +2341,7 @@
     "Garza"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Gateway Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -2381,7 +2373,7 @@
     "Motley"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Glasscock Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -2419,7 +2411,7 @@
     "Reagan"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Goliad County Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -2454,7 +2446,7 @@
     "Gonzales"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Guadalupe County Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -2491,7 +2483,7 @@
     "Guadalupe"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Harris-Galveston Subsidence District": {
    "finding": "SITE_REFUSED",
@@ -2587,7 +2579,7 @@
     "Kerr"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Hemphill County Underground Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -2644,7 +2636,7 @@
     "Hemphill"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Hickory Underground Water Conservation District No. 1": {
    "finding": "DATABASE_APP_ONLY",
@@ -2750,7 +2742,7 @@
     "San Saba"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "High Plains Underground Water Conservation District No. 1": {
    "finding": "DATABASE_APP_ONLY",
@@ -2845,7 +2837,7 @@
     "Swisher"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Hill Country Underground Water Conservation District": {
    "finding": "SITE_REFUSED",
@@ -2905,7 +2897,7 @@
     "Tom Green"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Jeff Davis County Underground Water Conservation District": {
    "website": null,
@@ -2943,7 +2935,7 @@
     "Willacy"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Kimble County Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -2998,7 +2990,7 @@
     "Kimble"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Kinney County Groundwater Conservation District": {
    "finding": "PERMIT_LIST_PUBLISHED",
@@ -3068,7 +3060,7 @@
     "Kinney"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Lipan-Kickapoo Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -3092,7 +3084,7 @@
     "Tom Green"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Live Oak Underground Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -3114,7 +3106,7 @@
     "Live Oak"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Llano Estacado Underground Water Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -3217,7 +3209,7 @@
     "Gaines"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Lone Star Groundwater Conservation District": {
    "finding": "SITE_REFUSED",
@@ -3251,7 +3243,7 @@
     "Mitchell"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Lost Pines Groundwater Conservation District": {
    "finding": "SITE_REFUSED",
@@ -3323,7 +3315,7 @@
    ],
    "read_on": "2026-09-22",
    "finding_before_reclassify": "PRODUCTION_REPORT_PUBLISHED",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "McMullen Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -3358,7 +3350,7 @@
     "Medina"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Menard County Underground Water District": {
    "website": null,
@@ -3405,7 +3397,7 @@
     "Dawson"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Mesquite Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -3498,7 +3490,7 @@
     "Madison"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Middle Pecos Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -3633,7 +3625,7 @@
     "Pecos"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Middle Trinity Groundwater Conservation District": {
    "finding": "DATABASE_APP_ONLY",
@@ -3700,7 +3692,7 @@
     "Erath"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Neches and Trinity Valleys Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -3734,7 +3726,7 @@
     "Henderson"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "North Plains Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -3832,7 +3824,7 @@
     "Sherman"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "North Texas Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -3876,7 +3868,7 @@
     "Denton"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Northern Trinity Groundwater Conservation District": {
    "finding": "BOTH_PUBLISHED",
@@ -4110,7 +4102,7 @@
     "Tarrant"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Panhandle Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -4425,7 +4417,7 @@
     "Wheeler"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Panola County Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -4740,7 +4732,7 @@
     "Panola"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Pecan Valley Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -4762,7 +4754,7 @@
     "DeWitt"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Permian Basin Underground Water Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -4916,7 +4908,7 @@
     "Martin"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Pineywoods Groundwater Conservation District": {
    "finding": "SITE_REFUSED",
@@ -4966,7 +4958,7 @@
     "Schleicher"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Plum Creek Conservation District": {
    "finding": "SITE_REFUSED",
@@ -5312,7 +5304,7 @@
     "Milam"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Prairielands Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -5467,7 +5459,7 @@
     "Somervell"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Presidio County Underground Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -5494,7 +5486,7 @@
     "Presidio"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Real-Edwards Conservation and Reclamation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -5523,7 +5515,7 @@
     "Real"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Red River Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -5608,7 +5600,7 @@
     "Reeves"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Refugio Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -5718,7 +5710,7 @@
     "Refugio"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Rolling Plains Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -5754,7 +5746,7 @@
     "Rusk"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "San Patricio County Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -5781,7 +5773,7 @@
     "San Patricio"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Sandy Land Underground Water Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -5846,7 +5838,7 @@
     "Yoakum"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Santa Rita Underground Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -5893,7 +5885,7 @@
     "Reagan"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Saratoga Underground Water Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -5930,7 +5922,7 @@
     "Lampasas"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "South Plains Underground Water Conservation District": {
    "finding": "DATABASE_APP_ONLY",
@@ -5970,7 +5962,7 @@
     "Terry"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Southeast Texas Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -6113,7 +6105,7 @@
     "Tyler"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Southern Trinity Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -6145,7 +6137,7 @@
     "McLennan"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Southwestern Travis County Groundwater Conservation District": {
    "finding": "SITE_UNREACHABLE",
@@ -6205,7 +6197,7 @@
     "Tom Green"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Sutton County Underground Water Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -6392,7 +6384,7 @@
     "Sutton"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Terrell County Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -6424,10 +6416,10 @@
     "Terrell"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Texana Groundwater Conservation District": {
-   "finding": "BOTH_PUBLISHED",
+   "finding": "PRODUCTION_REPORT_PUBLISHED",
    "reason": null,
    "status": 200,
    "pages": [
@@ -6457,11 +6449,6 @@
      "status": 200
     },
     {
-     "url": "https://www.texanagcd.org/permit-reporting-bower-and-saha-fish-farm",
-     "role": "linked",
-     "status": 200
-    },
-    {
      "url": "https://www.texanagcd.org/permitting-forms",
      "role": "Permitting Forms",
      "status": 200
@@ -6481,17 +6468,6 @@
      "years_in_name": [],
      "url": "https://www.texanagcd.org/groundwater-production-permitting",
      "label": "Groundwater Production Permitting",
-     "found_on": "https://www.texanagcd.org/",
-     "what_the_name_establishes": "that something named this way is published at this URL, in the district's own words. Nothing here is downloaded or read: a permit list may or may not carry volumes, an annual report may or may not carry production, and an application is a thing to be operated, not a record this crawl has seen"
-    },
-    {
-     "kind": "page",
-     "says": "permits",
-     "matched_on": "Permit Report",
-     "matched_in": "link text",
-     "years_in_name": [],
-     "url": "https://www.texanagcd.org/permit-reporting-bower-and-saha-fish-farm",
-     "label": "Permit Reporting - Bower Saha Fish Farm",
      "found_on": "https://www.texanagcd.org/",
      "what_the_name_establishes": "that something named this way is published at this URL, in the district's own words. Nothing here is downloaded or read: a permit list may or may not carry volumes, an annual report may or may not carry production, and an application is a thing to be operated, not a record this crawl has seen"
     },
@@ -6545,7 +6521,11 @@
     "Jackson"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13",
+   "not_kept": {
+    "a_page_about_one_permit_holder": 1
+   },
+   "finding_before_reclassify": "BOTH_PUBLISHED"
   },
   "Trinity Glen Rose Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -6638,7 +6618,7 @@
     "Kendall"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Upper Trinity Groundwater Conservation District": {
    "finding": "SITE_REFUSED",
@@ -6691,7 +6671,7 @@
     "Zavala"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Victoria County Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -6801,7 +6781,7 @@
     "Victoria"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Wes-Tex Groundwater Conservation District": {
    "finding": "REACHED_NO_PERMIT_RECORD",
@@ -6833,7 +6813,7 @@
     "Nolan"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   },
   "Wintergarden Groundwater Conservation District": {
    "finding": "PRODUCTION_REPORT_PUBLISHED",
@@ -6948,7 +6928,7 @@
     "Zavala"
    ],
    "read_on": "2026-09-22",
-   "reclassified_on": "2026-09-22"
+   "reclassified_on": "2026-12-13"
   }
  }
 }

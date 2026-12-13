@@ -1161,15 +1161,10 @@
    "found_on":"https://www.calhouncountygcd.org/rules-of-the-district",
    "link_text":"Rules of the District",
    "looks_like_a_draft":false,
+   "not_kept":{
+    "comments_on_a_proposal":4
+   },
    "other_documents_named_rules":[
-    {
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations - M McCabe - 20260827",
-     "url":"https://www.calhouncountygcd.org/files/64621a838/CCGCD+-+2026+Proposed+Rules+of+the+District+-+M+McCabe+Suggested+Revisions+-+20260827.pdf"
-    },
-    {
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations 2 - Synergen Green Energy - 20260823",
-     "url":"https://www.calhouncountygcd.org/files/6899ae8ff/CCGCD+-+2026+Proposed+Rule+Revisions+-+Synergen+Comments+2+-+20260823.pdf"
-    },
     {
      "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
      "url":"https://www.calhouncountygcd.org/files/0481c915e/CCGCD+-+Rules+of+the+District+-+Management+Recommended+Revisions+-++Rev+20260827.pdf"
@@ -1181,14 +1176,6 @@
     {
      "link_text":"2026 Proposed Rules of the District",
      "url":"https://www.calhouncountygcd.org/files/0b07c8301/CCGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations - Synergen Green Energy - 20260823",
-     "url":"https://www.calhouncountygcd.org/files/d4f940a45/CCGCD+-+2026+Proposed+Rule+Revisions+-+Synergen+Comments+-+20260823.pdf"
-    },
-    {
-     "link_text":"2026 Proposed Rules for the District - Comments - M McCabe - 20260722",
-     "url":"https://www.calhouncountygcd.org/files/ea83d4c0c/CCGCD+-+2026+Proposed+Rules+of+the+District+-+M+McCabe+Comments+20260722.pdf"
     },
     {
      "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
@@ -1356,7 +1343,7 @@
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-13",
    "readable":true
   },
   "Central Texas Groundwater Conservation District":{
@@ -3679,14 +3666,13 @@
    "downloaded":true,
    "found_on":"https://www.gcuwcd.org/rules-regulation-and-contracts",
    "link_text":"District Rules",
+   "not_kept":{
+    "comments_on_a_proposal":1
+   },
    "other_documents_named_rules":[
     {
      "link_text":"Draft Rules V2",
      "url":"https://www.dropbox.com/scl/fi/czsfmbu3iwf5qobfp76wx/GCUWCD-Rules-DRAFT-REDLINE-V2.pdf?rlkey=rsk8ohy5e3ouhbcf6nk10vdvx&st=n3insb7p&dl=0"
-    },
-    {
-     "link_text":"Public Comments",
-     "url":"https://www.dropbox.com/scl/fi/hbjq6tdnbs83dq2i60cbl/2026-Draft-Rules-All-Public-Comments-to-June-05-2026.pdf?rlkey=glrpzmpjjvxdvjymw7duawk3v&st=ruoa930r&dl=0"
     },
     {
      "link_text":"Draft Rules V2",
@@ -4738,7 +4724,7 @@
     "Willacy"
    ],
    "document_url":"http://www.kenedygcd.com/forms/RULES_011409.pdf",
-   "download":"already on disk",
+   "download":"203,308 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"http://www.kenedygcd.com/forms-rules.aspx",
@@ -4900,7 +4886,7 @@
      "why":"no text layer: 0 characters extracted from 14 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
     }
    ],
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-13",
    "readable":true
   },
   "Kimble County Groundwater Conservation District":{
@@ -9322,7 +9308,7 @@
     "Refugio"
    ],
    "document_url":"https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf",
-   "download":"already on disk",
+   "download":"517,168 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.rgcd.org/rules-of-the-district",
@@ -9507,7 +9493,7 @@
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-13",
    "readable":true
   },
   "Rusk County Groundwater Conservation District":{
@@ -11388,6 +11374,9 @@
    "found_on":"https://www.texanagcd.org/rules-of-the-district",
    "link_text":"Rules of the District",
    "looks_like_a_draft":false,
+   "not_kept":{
+    "comments_on_a_proposal":1
+   },
    "other_documents_named_rules":[
     {
      "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
@@ -11400,10 +11389,6 @@
     {
      "link_text":"2026 Proposed Rules of the District",
      "url":"https://www.texanagcd.org/files/b2a1a2e1a/TGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
-     "link_text":"2026 Proposed Rules of the District - Comments and Recommendations - Lavaca-Navidad River Authority - 20260821",
-     "url":"https://www.texanagcd.org/files/2ee2d570e/TGCD+-+LNRA+Rules+Suggestion+-+20240821.pdf"
     },
     {
      "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
@@ -11571,7 +11556,7 @@
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-13",
    "readable":true
   },
   "Trinity Glen Rose Groundwater Conservation District":{
@@ -12146,11 +12131,10 @@
    "found_on":"https://www.vcgcd.org/rules-of-the-district",
    "link_text":"Rules of the District",
    "looks_like_a_draft":false,
+   "not_kept":{
+    "comments_on_a_proposal":2
+   },
    "other_documents_named_rules":[
-    {
-     "link_text":"2026 Proposed Rules of the District - version 20260903 - Port of Victoria",
-     "url":"https://www.vcgcd.org/files/da5ae395a/VCGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260710+-+POV+Recommendations+20260824.pdf"
-    },
     {
      "link_text":"2026 Proposed Rules of the District - Version 20260710",
      "url":"https://www.vcgcd.org/files/092700fd8/VCGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260710.pdf"
@@ -12162,10 +12146,6 @@
     {
      "link_text":"2026 Proposed Rules of the District",
      "url":"https://www.vcgcd.org/files/2287b78ce/VCGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
-     "link_text":"2026 Proposed Rules of the District - Comments and Recommendations - Port of Victoria - 20260824",
-     "url":"https://www.vcgcd.org/files/74370d25b/VCGCD+-+AGS_VCGCD+Rule+Revisions+Comments+2026-08-24.pdf"
     },
     {
      "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
@@ -12333,7 +12313,7 @@
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-13",
    "readable":true
   },
   "Wes-Tex Groundwater Conservation District":{
@@ -12721,8 +12701,11 @@
    "Brazos Valley Groundwater Conservation District"
   ],
   "method":"one download at a time with a pause, into data/water/raw/district_rules/ which is not in git; pdftotext -layout; then a regex per question collects up to four candidate passages with the page and the nearest numbered heading above them.",
+  "not_kept":{
+   "comments_on_a_proposal":8
+  },
   "nothing_is_encoded_here":"data/water/district_rules.yaml takes a value only with its quoted rule number, chosen by someone who read around it. No value moves from this file to that one automatically.",
-  "other_documents_named_rules":"the rules-named documents on the same site that were not read, in rank order after the one that was. A district that later adopts the proposal listed there will need this file re-run.",
+  "other_documents_named_rules":"the rules-named documents on the same site that were not read, in rank order after the one that was. A district that later adopts the proposal listed there will need this file re-run. The public's comments on a proposal are not listed, nor any link that may name a person: a comment is filed under its writer's name, and no person's name is stored (not_kept counts them, from 2026-12-13).",
   "source":"each district's own rules document, at the URL its own site links",
   "unreadable":{
    "Garza County Underground Water Conservation District":"Garza County UWCD Rules.pdf: no text layer: 0 characters extracted from 19 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here",
@@ -12734,6 +12717,7 @@
   },
   "version":"district-rule-passages-4",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
+  "what_is_not_kept":"comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial or a title before a capitalised word, as a person's name is written",
   "with_a_per_acre_quantity":35,
   "with_a_production_passage":70
  }

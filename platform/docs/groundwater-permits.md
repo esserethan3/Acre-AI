@@ -73,14 +73,23 @@ own words. Nothing was downloaded, opened, parsed or asked for.
 
 | finding | districts | counties | meaning |
 |---|---:|---:|---|
-| PERMIT_LIST_PUBLISHED | 2 | 7 | a link named as a permit list, holders, permittees or permitted wells |
-| BOTH_PUBLISHED | 7 | 35 | that and a production or annual report |
-| PRODUCTION_REPORT_PUBLISHED | 28 | 115 | a production, pumpage, water-use or annual report — 158 documents across 30 districts |
-| DATABASE_APP_ONLY | 6 | 51 | only a well/permit database or map viewer, which this crawl cannot read |
-| REACHED_NO_PERMIT_RECORD | 32 | 119 | read within the budget; nothing named this way seen |
-| SITE_REFUSED | 12 | 53 | the site declined this crawler (HGSD and Fort Bend among them — both serve a browser) |
-| SITE_UNREACHABLE | 7 | 29 | this crawler could not reach it; not evidence about the district |
-| NO_WEBSITE | 7 | 26 | no site on record |
+| PERMIT_LIST_PUBLISHED | 2 | 4 | a link named as a permit list, holders, permittees or permitted wells |
+| BOTH_PUBLISHED | 5 | 15 | that and a production or annual report |
+| PRODUCTION_REPORT_PUBLISHED | 30 | 64 | a production, pumpage, water-use or annual report: 158 documents |
+| DATABASE_APP_ONLY | 6 | 29 | only a well/permit database or map viewer, which this crawl cannot read |
+| REACHED_NO_PERMIT_RECORD | 32 | 56 | read within the budget; nothing named this way seen |
+| SITE_REFUSED | 12 | 20 | the site declined this crawler (HGSD and Fort Bend among them, which both serve a browser) |
+| SITE_UNREACHABLE | 7 | 12 | this crawler could not reach it; not evidence about the district |
+| NO_WEBSITE | 7 | 7 | no site on record |
+
+The 158 documents are those of 30 districts, three of the BOTH_PUBLISHED ones among them. The table is the
+store's as re-judged on 2026-12-13. Two things moved it from the look's first count. Calhoun
+County GCD and Texana GCD were BOTH_PUBLISHED on one link each, a page of one permit holder's reporting linked by
+the holder's name. A holder's name is never carried and one holder's page is no list of permits, so such a link is
+now counted on the district's record and not kept, and both districts are PRODUCTION_REPORT_PUBLISHED. And the
+counties are each record's as restamped from TCEQ's boundary layer on 2026-11-10, which the store's own count had
+not followed: 440 county entries are 207 (`platform/docs/oilfield-water.md`, "A commenter's name in the rules
+stores since September").
 
 The vocabulary was widened once after the sweep — "Blank Groundwater Production
 Report" and a "Monthly Well Production Report" template are the district

@@ -15,7 +15,9 @@
 # schedules were read the same day: the text reading's pattern wants a digit before a decimal point and does not know
 # "gal.", so it took nothing from "$.045/1000 gal." and the district read as stating no figure. Northern Trinity
 # GCD's two were read with them: its schedule's table breaks "$0.16 per 1,000" from "gallons", and its rate letter's
-# earlier rate had been taken as a second current one.
+# earlier rate had been taken as a second current one. Four more followed, whose figures the text reading had taken
+# without being able to say which is charged on production and which on export (Bluebonnet, Brewster County,
+# Southeast Texas and Trinity Glen Rose GCDs): in a table the next row's label sits beside a figure.
 #
 # rates          figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
 # not_a_rate     what was read and is not a price for water by volume, with why
@@ -1070,3 +1072,205 @@ documents:
         adopted on December 17, 2018, and most recently amended on September 21, 2023.
       why: 'the days the District''s rules were adopted and amended, which the text reading had kept as the letter''s
         own: they date the rule the fee is charged under, not the fee'
+  1890b3318ff0ecd118457cdf72b0ca041d3636d86aa18d56634e4e713b9932e6:
+    district: Bluebonnet Groundwater Conservation District
+    url: https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/03/Fee-Schedule-Effective-10-01-25-APPROVED.pdf
+    read_on: '2026-12-13'
+    how: page by page from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    what_it_is: 'the District''s Fee Schedule ''(effective October 1, 2025)'', five pages. Its first page states
+      the fees on water: a production fee of $0.07 per 1000 gallons, a transport fee of $0.206 and an excess pumpage
+      fee of $0.10, the production and excess pumpage fees together capped at $0.17. The other pages are application,
+      deposit and copy fees. The text reading took the same figures and could not say which is charged on what:
+      it reads the words on either side of a figure, and in a table the next row''s label is among them'
+    stated_dates:
+    - word: effective
+      date: October 1, 2025
+      page: 1
+      as_printed: Fee Schedule (effective October 1, 2025)
+    - word: effective
+      date: December 1, 2010
+      page: 1
+      as_printed: The excess pumpage fee is effective for water pumpage after December 1, 2010.
+    rates:
+    - figure: $0.07 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production & Permit Fees Production Fee $0.07 per 1000 gallons (Monthly charge for production
+        from a non-exempt well)
+    - figure: $0.206 per 1000 gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: Transport Fee $0.206 per 1000 gallons
+    - figure: $0.10 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      is_a_penalty: true
+      penalty_words:
+      - excess pumpage
+      as_printed: Excess Pumpage Fee $0.10 per 1000 gallons
+    - figure: $0.17 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      is_a_ceiling: true
+      ceiling_words:
+      - shall not exceed
+      as_printed: The total of the production fee and excess pumpage fee shall not exceed $0.17 per 1000 gallons.
+    not_a_rate:
+    - page: 1
+      as_printed: Minimum Fee $3.50 per well per month (Monthly administrative fee charged to all non-exempt wells
+        regardless of the amount of water produced from the well. This fee is also charged monthly to non-exempt
+        wells with zero pumpage.)
+      why: a monthly charge on each non-exempt well whatever it produces, not priced by volume
+    - page: 1
+      as_printed: Permit Review & Analysis $10.00 per well permit per month
+      why: a monthly charge on each permit issued for a 30-year term, not priced by volume
+  8ceda384a3a242fa3ad75168a68823def209f7998106c903a4bdfa5247630ca7:
+    district: Brewster County Groundwater Conservation District
+    url: https://www.brewstercountygcd.com/s/BCGCD-Fee-Schedule-adopted-04232026.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: 'the District''s ''Permit and Groundwater Production Fee Schedule'', one page, ''April 2026''
+      at its foot. It prices production by the acre-foot produced in a calendar year, with the same charge per
+      1000 gallons in brackets: $1 ($0.003) for irrigation and $10 ($0.03) for industrial and municipal use, and
+      an export fee of $65 ($0.20) for industrial and municipal use. A yearly administrative fee of $50 is charged
+      in place of production fees that come to less. The text reading took the same figures and could not say
+      which is charged on what: it reads the words on either side of a figure, and in a table the next row''s
+      label is among them'
+    stated_dates:
+    - word: adopted
+      date: April 23, 2026
+      page: 1
+      read_from: the file's own name, 'BCGCD-Fee-Schedule-adopted-04232026.pdf', and the District's link to it,
+        'Fee Schedule (Adopted April 23, 2026)'. The page prints 'April 2026' at its foot and no other day
+    rates:
+    - figure: $0.003 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Groundwater Production Fees Production Fee for Irrigation Use (per produced acre foot per calendar
+        year) $1 ($0.003 per 1000 gallons produced) (325,851 gallons per acre foot)
+    - figure: $0.03 per 1000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production Fee for Industrial & Municipal Use (per produced acre foot per calendar year) $10
+        ($0.03 per 1000 gallons produced) (325,851 gallons per acre foot)
+    - figure: $0.20 per 1000 gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: Export Fee for Industrial & Municipal Use (per produced acre foot per calendar year) $65 ($0.20
+        per 1000 gallons produced) (325,851 gallons per acre foot)
+    not_a_rate:
+    - page: 1
+      as_printed: Administrative Fees For all Non-Exempt Wells Yearly Administrative Fee (assessed in lieu of
+        groundwater production fees if production fees total less than administrative fee) $50
+      why: a flat yearly charge that stands in for production fees smaller than itself, not priced by volume
+    - page: 1
+      as_printed: Application for Production Permit (with no contest to the application) $2,500 Exportation Permit
+        Application (with no contest to the application) $2,500
+      why: 'deposits on an application, among the schedule''s drilling, registration and permit fees: none is
+        a price for water by volume'
+  9e6bc8016d9fa3f86233426a4d014b819bdd00d6b9dc8680096616998ff1bea7:
+    district: Southeast Texas Groundwater Conservation District
+    url: https://setgcd.org/wp-content/uploads/2026/05/Fee-Schedule.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: 'the District''s Fee Schedule, one page with no day printed on it. A non-exempt well pays a production
+      fee of $0.015 per thousand gallons. Water exported pays $0.01 per thousand gallons on volumes up to 120
+      million gallons and $0.20 on volumes above. An exempt well registers at no charge, and the schedule says
+      a water well for oil and gas exploration is exempt while it is used for that. The text reading took the
+      same figures and could not say which is charged on what: it reads the words on either side of a figure,
+      and in a table the next row''s label is among them'
+    stated_dates: []
+    rates:
+    - figure: $0.015 Per thousand gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Non Exempt Well Production Fees PRODUCTION FEE $0.015 Per thousand gallons
+    - figure: $0.01 Per thousand gallons For volumes 0 – 120 million gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: EXPORT FEE $0.01 Per thousand gallons For volumes 0 – 120 million gallons
+    - figure: $0.20 Per thousand gallons For volumes >120 million gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: EXPORT FEE $0.20 Per thousand gallons For volumes >120 million gallons
+    not_a_rate:
+    - page: 1
+      as_printed: Exempt Well Registration REGISTRATION FEE NO CHARGE If less than 100,000 gallons a day, for
+        domestic, church related, livestock or agricultural well. Water wells for hydrocarbon production (oil/gas)
+        are also exempt while the water well is being used for exploration.
+      why: which wells register without charge, not a price for water
+    - page: 1
+      as_printed: Non-Exempt Well Permit Fees DRILLING PERMT < 6 inches $100.00 ≥ 6 to 10 inches $200.00 ≥ 10
+        inches $400.00 OPERATING PERMIT < 6 inches $100.00 ≥ 6 to 10 inches $200.00 ≥ 10 inches $400.00 TEST WELL
+        $200.00
+      why: permit fees by the well's casing diameter, not priced by volume. The spelling is the schedule's
+  2eaf06e6e391ebef9cefedc3ee8ab447be30c8c3ff24da4747c1b34b932d999f:
+    district: Trinity Glen Rose Groundwater Conservation District
+    url: https://www.trinityglenrose.com/_files/ugd/4383d6_a5168cdffbd8462bbc1e011e6b6bd336.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: 'the District''s Fee Schedule, ''ADOPTED NOVEMBER 16, 2023 EFFECTIVE DECEMBER 14, 2023'', one
+      page. Non-agricultural use pays $0.00012276 a gallon produced from January 1, 2024, the $0.00009207 beside
+      it having run through December 31, 2023. Agricultural use pays $0.0000030689 a gallon produced, and the
+      export fee is $0.20 per 1,000 gallons. The text reading took the same figures and could not say which is
+      charged on what: it reads the words on either side of a figure, and in a table the next row''s label is
+      among them'
+    stated_dates:
+    - word: adopted
+      date: NOVEMBER 16, 2023
+      page: 1
+      as_printed: ADOPTED NOVEMBER 16, 2023
+    - word: effective
+      date: DECEMBER 14, 2023
+      page: 1
+      as_printed: EFFECTIVE DECEMBER 14, 2023
+    - word: effective
+      date: January 1, 2024
+      page: 1
+      as_printed: Non-Agricultural Use $0.00012276/gallon produced *Effective January 1, 2024*
+    rates:
+    - figure: $0.00009207/gallon
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production Fees Non-Agricultural Use $0.00009207/gallon produced *through December 31, 2023*
+    - figure: $0.00012276/gallon
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production Fees Non-Agricultural Use $0.00012276/gallon produced *Effective January 1, 2024*
+        (Does not apply to domestic & livestock production or to wells producing under 17.36gpm/25,000gpd capacity)
+    - figure: $0.0000030689/gallon
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: Production Fees Agricultural Use $0.0000030689/gallon produced
+    - figure: $0.20/1,000 gallons
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: Production Fees Export Fee $0.20/1,000 gallons
+    not_a_rate:
+    - page: 1
+      as_printed: Non-Agricultural Use annual fee of 11acre-foot producers $440 (*This fee expires December 31,
+        2024 and user must come in compliance with District Rule 8)
+      why: a flat annual fee on one class of producer, which the schedule ends on December 31, 2024
+    - page: 1
+      as_printed: Production Late fee 20% of total due, accrued monthly
+      why: a late fee, a share of what is owed
+    - page: 1
+      as_printed: Application Fees Transfer of Groundwater out of District $1,000
+      why: 'the application fee for a transfer out of the District, among the schedule''s application fees: a
+        charge for an application'

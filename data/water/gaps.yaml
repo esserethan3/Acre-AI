@@ -1601,6 +1601,13 @@ datasets:
       documents with such a figure are still read by the pattern alone: Southwestern Travis County GCD's schedule,
       whose site a later look did not reach, and a marked-up draft of Bluebonnet GCD's. The suite holds the store to
       those two.
+      FOUR SCHEDULES' FIGURES WERE GIVEN THEIR BASES BY A PERSON (2026-12-13). The text reading had taken Bluebonnet
+      GCD's, Brewster County GCD's, Southeast Texas GCD's and Trinity Glen Rose GCD's figures and could not say which
+      is charged on production and which on export: it reads the words on either side of a figure, and in a table the
+      next row's label is among them. Each schedule was fetched again, found the bytes the store had read, and read.
+      Three fee lines still leave the basis unsaid, each from a text reading: Barton Springs/EACD's, in whose place a
+      reader is given its verified figures, and Brazoria County GCD's and Southwestern Travis County GCD's, whose
+      sites are not read.
 
 stores_without_a_coverage_row:
   desal_supply.json:

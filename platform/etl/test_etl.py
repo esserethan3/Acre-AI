@@ -38726,10 +38726,15 @@ check(_hd279[_CT279] == ", effective October 19, 2020, the latest of the 3 effec
       "  Comal Trinity GCD's, revised in place; Trinity Glen Rose GCD's, with a rate that starts later than the schedule; and "
       "Bluebonnet GCD's, with an older day beside its excess pumpage fee: each is dated by the latest day it prints, and says so")
 # 2026-11-14: 4 since Kinney County's schedule, which prints only the day it was revised, states a rate.
-check(sum(1 for h in _hd279.values() if h == " with no effective date printed on it") == 4
+# 2026-12-13: 3 since Brewster County GCD's schedule is told by the day of adoption its file's name and the District's
+# link give. Held to the schedules: a line says so exactly where the document states no day of the three kinds.
+_un279 = sorted(n for n, d in _st279.items()
+                if not any(x["word"] in ("effective", "adopted", "approved") for x in d.get("stated_dates") or []))
+check(sorted(n for n, h in _hd279.items() if h == " with no effective date printed on it") == _un279 and _un279
       and "published fee schedule (effective October 1, 2025, the latest of the 2 effective dates it prints) charges" in _ofs279.export_clause("Bluebonnet GCD")
       and "published fee schedule (effective December 28, 2010) charges" in _ofs279.export_clause("Panola County GCD"),
-      "  four schedules print no day it takes effect and are told so; and the oilfield supply line's export clause carries the same words")
+      f"  the {len(_un279)} schedules that print no day they take effect, were adopted or approved are told so; and "
+      "the oilfield supply line's export clause carries the same words")
 release_stores()
 # ---------------------------------------------------------------- one robots.txt rule for every crawler, and the scheduled change check asks first (2026-11-12)
 print("\nrobots.txt: one rule kept by the fee locator and by the scheduled change check, which asks each host before any document of it")
@@ -39210,8 +39215,12 @@ check([_df283._ended(r, _doc283) for r in _doc283["rates"]] == [None, "08/31/202
 _all283 = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))["districts"]
 _left283 = sorted(n for n, r in _all283.items() if r.get("finding") == "SCHEDULE_STATES_RATES"
                   and any(_df283._ended(x, (r.get("documents") or [{}])[0]) for x in ((r.get("documents") or [{}])[0].get("rates") or [])))
-check(_left283 == [_TG283] and _df283.export_rates(_TG283)["figures"] == ["$0.0000030689/gallon", "$0.20/1,000 gallons"],
-      "  of the schedules held, Trinity Glen Rose GCD's is the one with a rate it ends; its export figures are as they were")
+# 2026-12-13: a person has read the schedule since, and its export figure is the export fee alone. The agricultural
+# rate had stood beside it: the text reading could not separate the two, the export fee's row being the next one.
+check(_left283 == [_TG283] and _df283.export_rates(_TG283)["figures"] == ["$0.20/1,000 gallons"]
+      and _df283.export_rates(_TG283)["basis"] == "EXPORT_OR_TRANSPORT",
+      "  of the schedules held, Trinity Glen Rose GCD's is the one with a rate it ends; its export figure is its "
+      "export fee, $0.20 per 1,000 gallons, and no production rate with it")
 release_stores()
 # ---------------------------------------------------------------- the district rainfall and DFC tracking builders under both rules (2026-11-12)
 print("\nrobots.txt and the network rule: the two builders that read a district's own website by fixed address keep both")
@@ -48915,6 +48924,57 @@ check([d["url"].rsplit("/", 1)[-1] for d in _ntwp13] == ["District-Fee-Schedule-
       "the text reading had taken as a second rate, is printed no longer")
 del _trwp13, _fhwp13, _fswp13, _VUwp13, _lfwp13, _mkwp13, _P_wp13, _X_wp13, _ltwp13, _scwp13, _l2wp13, _orwp13
 del _powp13, _pcwp13, _ntwp13, _ncwp13
+
+# ---------------------------------------- a fee line says which figure is charged on what (2026-12-13)
+print("\ndistrict fees: a schedule a person has read says which figure is charged on production and which on export")
+import districtfees as _dfsb13                                               # noqa: E402
+import oilfieldsupply as _ossb13                                             # noqa: E402
+
+_dfsb13.reload()
+with open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8") as _fhsb13:
+    _fssb13 = json.load(_fhsb13)["districts"]
+_UNsb13 = ("which the passage does not separate", "on a basis the passage does not state")
+_lnsb13 = {n: _dfsb13.clause(n) for n, r in _fssb13.items() if r["finding"] == "SCHEDULE_STATES_RATES"}
+_unsb13 = sorted(n for n, c in _lnsb13.items() if any(u in c for u in _UNsb13))
+_rdsb13 = {n: r["documents"][0] for n, r in _fssb13.items() if r["documents"] and r["documents"][0].get("read_by_hand")}
+check(not [n for n in _unsb13 if n in _rdsb13]
+      and all(x["basis"] in ("PRODUCTION_OR_WITHDRAWAL", "EXPORT_OR_TRANSPORT")
+              for d in _rdsb13.values() for x in d["rates"] if not x["is_a_ceiling"] and not x["is_a_penalty"]),
+      f"of the {len(_rdsb13)} districts whose first document a person has read, no fee line leaves a figure's basis "
+      "unsaid: each priced figure is charged on production or on export")
+check(_unsb13 == ["Barton Springs/Edwards Aquifer Conservation District",
+                  "Brazoria County Groundwater Conservation District",
+                  "Southwestern Travis County Groundwater Conservation District"],
+      "  three lines still say the passage does not separate production from export, each from a text reading: Barton "
+      "Springs/EACD's, in whose place a reader is given its verified figures; Brazoria County GCD's, whose site bars "
+      f"crawlers; and Southwestern Travis County GCD's, whose site a later look did not reach ({_unsb13})")
+_TKsb13 = " on water taken out of the district"
+_wtsb13 = {
+    "Bluebonnet GCD": (": $0.07 per 1000 gallons on production; $0.206 per 1000 gallons" + _TKsb13
+                       + ". Separately, $0.10 per 1000 gallons is charged", "charges $0.206 per 1000 gallons on water"),
+    "Brewster County GCD": ("adopted April 23, 2026: $0.003, $0.03 per 1000 gallons on production; $0.20 per 1000 "
+                            "gallons" + _TKsb13, "charges $0.20 per 1000 gallons on water taken"),
+    "Southeast Texas GCD": (": $0.015 per thousand gallons on production; $0.01 per thousand gallons for volumes 0 – "
+                            "120 million gallons; $0.20 per thousand gallons for volumes >120 million gallons"
+                            + _TKsb13, "For volumes >120 million gallons on water taken out"),
+    "Trinity Glen Rose GCD": (": $0.0000030689, $0.00012276 per gallon on production; $0.20 per 1,000 gallons"
+                              + _TKsb13 + ". A rate the schedule prints as charged through December 31, 2023 is "
+                              "left out", "charges $0.20/1,000 gallons on water taken"),
+}
+_gtsb13 = {n: (_dfsb13.clause(n), _ossb13.export_clause(n)) for n in _wtsb13}
+check(all(a in _gtsb13[n][0] and b in _gtsb13[n][1] for n, (a, b) in _wtsb13.items()),
+      "Bluebonnet GCD's transport fee, Brewster County GCD's export fee, Southeast Texas GCD's export fee in its two "
+      "bands of volume and Trinity Glen Rose GCD's export fee are each told as a charge on water taken out of the "
+      "district, apart from the production fees, in the fee line and in the oilfield supply line's export clause")
+_sesb13 = _fssb13["Southeast Texas Groundwater Conservation District"]["documents"][0]["read_by_hand"]["not_a_rate"]
+_bwsb13 = _fssb13["Brewster County Groundwater Conservation District"]["documents"][0]
+check(any("Water wells for hydrocarbon production (oil/gas) are also exempt" in x["as_printed"] for x in _sesb13)
+      and "BCGCD-Fee-Schedule-adopted-04232026.pdf" in _bwsb13["stated_dates"][0]["read_from"]
+      and "April 2026" in _bwsb13["stated_dates"][0]["read_from"],
+      "  Southeast Texas GCD's schedule exempts a water well for oil and gas exploration from registration fees, kept "
+      "as it prints it; and Brewster County GCD's day of adoption is said to come from the file's name and the "
+      "District's link, the page printing the month alone")
+del _fhsb13, _fssb13, _UNsb13, _lnsb13, _unsb13, _rdsb13, _TKsb13, _wtsb13, _gtsb13, _sesb13, _bwsb13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import functools
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -166,6 +167,15 @@ def store_meta(path: str) -> dict | None:
         return json.load(fh).get("meta")
 
 
+def held_file(path: str, name: str | None = None) -> dict:
+    """A held file as `same_documents` takes one: its name, its sha256 and its size, the file read through once."""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return {"name": name or os.path.basename(path), "sha256": h.hexdigest(), "bytes": os.path.getsize(path)}
+
+
 def same_documents(held: list[dict], recorded: list[dict], read_on: str | None = None) -> tuple[bool, str]:
     """Whether the documents a reader holds are the ones its store records as read, each by its sha256, and by its
     size where both give one, and the words that say so (2026-12-13). A reader run on a document fetched again
@@ -188,6 +198,9 @@ def same_documents(held: list[dict], recorded: list[dict], read_on: str | None =
     if not new and not gone:
         return True, (f"the document the store read{when}" if len(r) == 1 else
                       f"the {len(r)} documents the store read{when}")
+    if len(held) == 1 and len(recorded) == 1 and str(held[0]["sha256"]) != str(recorded[0]["sha256"]):
+        return False, (f"NOT the document the store read{when}: sha256 {str(held[0]['sha256'])[:16]}… held, "
+                       f"{str(recorded[0]['sha256'])[:16]}… read. A row that differs may differ by the document")
     parts = ([f"{len(new)} held that the store did not read ({', '.join(new)})"] if new else []) + \
             ([f"{len(gone)} the store read and not held ({', '.join(gone)})"] if gone else [])
     return False, (f"NOT the document{'' if len(r) == 1 else 's'} the store read{when}: " + "; ".join(parts)

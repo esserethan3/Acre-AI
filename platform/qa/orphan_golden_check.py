@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qa_common as qa  # noqa: E402
 
 ROW = "orphan_wells"
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water",
+                     "orphan_wells.json.gz")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 COLS = {"A": "DISTRICT_NAME", "B": "API", "I": "COUNTY_NAME", "J": "CALC_MONTHS_P5_INACT", "K": "latitude", "L": "longitude"}
 MILE = 1609.344
@@ -168,7 +170,18 @@ def phrases(res, county):
     return [said, f"orphan wells: {said} (RRC's list of orphaned wells, page updated"]
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The list the store says it read, by its sha256 and size, and the day: of the store, its meta alone."""
+    meta = qa.store_meta(path) or {}
+    if not meta.get("download_sha256"):
+        return [], None
+    name = str(meta.get("download_url") or "the list").rsplit("/", 1)[-1]
+    return ([{"name": name, "sha256": meta["download_sha256"], "bytes": meta.get("download_bytes")}],
+            meta.get("retrieved"))
+
+
 def main():
+    print("the list held is " + qa.same_documents([qa.held_file(sys.argv[1])], *store_read())[1])
     rows = read_list(sys.argv[1])
     parcels = qa.parcels(sys.argv[2])
     pts = []

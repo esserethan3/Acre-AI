@@ -74,6 +74,8 @@ import qa_common as qc                                                    # noqa
 import well_tests_check as wtc                                            # noqa: E402
 
 ROW = "usable_water_bound"
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water",
+                     "protection_depths.json.gz")
 REC = 247
 RADIUS_MI, OWN_REACH_MI = 2.0, 5.0
 EARLIEST_LETTER, EARLIEST = "1919-01-01", "0001-01-01"
@@ -645,6 +647,16 @@ def read_parcel(name: str, line: str | None, found: list[tuple[float, str, dict]
     return {**r, "read": read}
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The Full Wellbore file the store says it read, by its sha256 and size, and the day: of the store, its meta
+    alone."""
+    f = (qc.store_meta(path) or {}).get("file") or {}
+    if not f.get("sha256"):
+        return [], None
+    return ([{"name": f.get("name") or "the file", "sha256": f["sha256"], "bytes": f.get("bytes")}],
+            str(f.get("downloaded") or "")[:10] or None)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[1] == "--self-test":
         return self_test()
@@ -652,6 +664,7 @@ def main(argv: list[str]) -> int:
         raise SystemExit((__doc__ or "").split("\n\n")[1])
     golden, path, out_path = qc.parcels(argv[1]), argv[2], argv[3]
     asof, got = wtc.file_dates(path)
+    print("the file held is " + qc.same_documents([qc.held_file(path)], *store_read())[1])
     points = {name: (float(g["record"]["location.lat"]), float(g["record"]["location.lon"]))
               for name, g in golden.items()}
     wanted: set[str] = set()

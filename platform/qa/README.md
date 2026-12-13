@@ -82,6 +82,22 @@ production dump it placed leases by, so `h8_check.py` holds its dump to the one 
 2026-12-13 it read RRC's dump of 2026-11-27 where the stores had read the one of 2026-10-27, said so before any
 row, and agreed on all eight rows.
 
+The readers of files that were never lost say it too, since 2026-12-13, each from its store's own record of what
+it read (`store_read()` in each, the held file taken by `qa_common.held_file`):
+
+| Reader | What it holds | The store's record |
+|---|---|---|
+| `usable_water_check.py`, `casing_depths_check.py` | RRC's Full Wellbore file | the protection depths' `file` |
+| `violations_check.py` | the violations file and the Full Wellbore file | its store's `file` and `wellbore` |
+| `orphan_golden_check.py` | RRC's orphan-list zip | the orphan store's `download_sha256` and `download_bytes` |
+| `class_vi_check.py` | the Class VI tracker and each fact sheet | the store's `tracker`, each project's `fact_sheet` |
+| `salinity_check.py` | TWDB's GWDB download | the salinity store's `gwdb`, a sha256 with no size |
+
+The violations reader joins its wells to their positions through the Full Wellbore file, and each fact sheet is a
+noticed project's. One file held where the store read another is said by the two hashes. On 2026-12-13 the two
+readers of the protection depths said it: they hold RRC's file of 12-12, and the store read the file of 11-07 ("A
+store rebuilt by hand", below). The other four held what their stores read.
+
 **Earthquakes, as of the read (round 10, step 85).** ComCat posts events minutes to hours after their origin and revises
 old ones, so a re-read hours after a build used to find events the store could not have held, and the merge rule held
 the pull request back (Orla on 2026-11-02, Stanton on 2026-11-03). The store now records when it was read, and
@@ -423,10 +439,10 @@ merge (2026-12-12: the scratch helpers of the earlier merges had been lost with 
    a reader found. Such a fact was not read again, whatever the reader says of the row: give it to its reader, in the
    row's own words, before the row is written over, and put the count in the batch's record. A row whose figure differs holds its pull request back: undo that
    merge, nothing having been pushed, and record both values. A store days old can differ only because its source
-   moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which. Seven
-   readers say so themselves before any row: `usable_water_check.py` where its file is not of the day the rows
-   state, and `glo_rates_check.py`, `glo_bids_check.py`, `ul_check.py`, `h8_check.py`, `brackish_check.py` and
-   `brackish_zones_check.py` where a document they hold is not the one the store read.
+   moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which. Every
+   reader of a held file says so itself before any row, twelve of them ("What the readers read again", above): where
+   a file it holds is not the one the store read, a difference in its rows may be the file's, and the store is
+   rebuilt from that file before the row is judged.
 5. **Rewrite the facts that moved:** `python3 platform/qa/golden_moved.py candidates COPY.json CANDIDATES.json`
    proposes each moved fact's new wording from the row; read each against the reader's result, give it a dated note
    of what was read, and `python3 platform/qa/golden_moved.py apply MOVES.json COPY.json` writes them, refusing while

@@ -35,6 +35,8 @@ from typing import Iterator
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qa_common as qa  # noqa: E402
 
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water",
+                     "salinity_trends.json")
 CODES = {"00940": "chloride", "00941": "chloride", "70301": "tds", "70300": "tds"}
 LABEL = {"chloride": "chloride", "tds": "dissolved solids"}
 SPLITS = ("WaterQualityMajor", "WaterQualityMinor", "WaterQualityCombination", "WaterQualityOtherUnassigned")
@@ -173,11 +175,23 @@ def phrases(wells: list, ser: dict) -> list[str]:
     return out
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The GWDB download the store says its tables came from, by its sha256, and the day: of the store, its meta
+    alone. The store gives no size, so the download is held by its sha256."""
+    g = (qa.store_meta(path) or {}).get("gwdb") or {}
+    if not g.get("zip_sha256"):
+        return [], None
+    name = str(g.get("source_url") or "the download").rsplit("/", 1)[-1]
+    return [{"name": name, "sha256": g["zip_sha256"], "bytes": None}], str(g.get("retrieved") or "")[:10] or None
+
+
 def main() -> int:
     golden, zpath, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
     with open(zpath, "rb") as fh:
         sha = hashlib.file_digest(fh, "sha256").hexdigest()
     print(f"{os.path.basename(zpath)}: {os.path.getsize(zpath):,} bytes, sha256 {sha[:16]}")
+    mine = [{"name": os.path.basename(zpath), "sha256": sha, "bytes": os.path.getsize(zpath)}]
+    print("the download held is " + qa.same_documents(mine, *store_read())[1])
     ps = qa.parcels(golden)
     points = {k: (p["record"]["location.lat"], p["record"]["location.lon"]) for k, p in ps.items()}
     with zipfile.ZipFile(zpath) as z:

@@ -5506,6 +5506,17 @@ record cites by hash is on `main`.
   against 44, the portal suite 102 against 98, the tenancy suite 39 against 33 and the type check 74 against 72;
   the checkout took 51 seconds, as before. The job ended 15.5 minutes inside its 30-minute limit. The merge
   commit went to the working branch with the next change's push, under that push's `checks.sh`.
+- *2026-12-13, #252:* the rules reader trying a site's latest rulebook first, and four districts read from it:
+  `99a9c432`. `checks.sh` passed in full on it in 16.4 minutes (21:20 to 21:37 UTC), its ETL suite at 9,239
+  checks. Its runner-parity stage found the change reaching the derived step alone and ran the stage's probe
+  source, earthquakes, which passed in 131 seconds. Its smoke job, tests run 3632 (id 49167197640), passed every
+  step from 21:37 to 21:42 UTC. #252 merged with a merge commit, `558b72fd`, at 21:43 UTC. The push that merged it
+  ran the full job, run 3633 (id 49167806575), from 21:43 to 21:56 UTC: every suite and the type check passed, in
+  13.8 minutes, against run 3631's 14.5. The ETL suite, one block larger, took 6.0 minutes against 6.7, the
+  presentation suite 45 seconds, as before, the portal suite 99 against 102, the tenancy suite 34 against 39 and
+  the type check 70 against 74; the checkout took 53 seconds against 51. The job ended 16.2 minutes inside its
+  30-minute limit. The merge commit was pushed to the working branch after `checks.sh` passed in full on it
+  (21:43 to 21:57 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7746,15 +7757,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Hemphill County UWCD's, printed in cents: those three pages want a second look by eye. Fayette County GCD's Word
   schedule and the twelve scans' files are not on the machine of 12-13. January's look brings the files back, and
   `--word` then holds Fayette's reading ("A person's fee readings held to their documents by a tool", below).
-- **Three districts' revised rules, unread (from 2026-12-13):** Victoria County GCD (adopted 2026-12-01, a text
-  document of 101 pages), Texana GCD (2026-12-08, the same) and Calhoun County GCD (2026-12-09, posted only inside
-  its resolution, a scan of 105 pages) superseded the rules of October 2024 that `district_rules.yaml` holds. Their
-  oilfield clauses say so. Still to do: read the revised rules into the three entries and quote their words (a
-  first look finds the entries' limits still in Victoria County's and Texana's, reworded, with a new limit on a
-  tract's permits together and new protective limits and curtailment for high-capacity and deep-saline permits),
-  and read the oilfield answers again. Refugio GCD's revision was set for hearing on 2026-12-10: look at its rules
-  page again
-  ("Refugio GCD's moratorium, and three districts' rules superseded since they were read", below).
+- **Calhoun County GCD's revised rules, unread (from 2026-12-13):** adopted 2026-12-09 and posted only inside its
+  resolution, a scan of 105 pages. Its entry and oilfield block hold the rules of October 2024, and its clause
+  says so. Reading the scan wants OCR, which this machine has not. Victoria County and Texana GCDs' revised rules
+  were read the same day ("Victoria County and Texana GCDs' rules of December 2026, read into their entries",
+  below).
+- **Refugio GCD's rules page (from 2026-12-13):** looked at on 2026-12-13, it lists no adopted revision: the rules
+  of October 21, 2024 stand, beside proposed rules of 2026-10-19 and alternate revisions of 10-15 and 10-29. Look
+  again once the crawlers' name test is stronger (next bullet), and by 2027-01-31.
 - **District orders (from 2026-12-13):** Refugio GCD's moratorium is recorded in force as read. Look again at once
   if its rules page shows amended rules, and by 2027-01-31, its outside date. **For Ethan:** Bee GCD lists a
   "Moratorium Resolution" on beegcd.com/application-forms, and its site resets connections from here: the
@@ -7767,9 +7777,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **The readers' page count (from 2026-12-13):** `fetch_district_rules.py` and `read_oilfield_rules.py` record one
   page more than a PDF has, because `pdftotext` ends the last page with a form feed too. The page a passage is
   cited on is right. Correct the count, and regenerate both stores with their pinned figures, in one change.
-- **A light look between the sweeps (from 2026-12-13):** `build_district_rule_docs.py --build --only NAME` now
-  looks again at one district's site. It was tested on made-up sites and has not been run on a real one. Run it
-  first for Victoria County and Texana GCDs, whose revised rules postdate the sweep, when their entries are read.
+- **A light look between the sweeps (from 2026-12-13):** `build_district_rule_docs.py --build --only NAME` looks
+  again at one district's site. It was run that day on Victoria County, Texana and Refugio GCDs' pages. Read the
+  new record's link texts and file names masked before going on: Refugio's held a person's name.
 - **A name in the repository's history (from 2026-12-13). For Ethan:** the rules index and the reader's store held
   a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
@@ -7781,8 +7791,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   new code: look at the runs of letters by how often each is seen, masked, and add the code ("A well log's address
   is kept only where its file's name names no one", below).
 - **What the name test cannot see (from 2026-12-13):** a person's name written as two capitalised words with no
-  initial and no title, in a link that is not a comment on a proposal, and a title outside its short list. A new
-  crawl's link texts are read masked before its store lands, as the fee reader's passages are.
+  initial and no title, in a link that is not a comment on a proposal, and a title outside its short list. It
+  happened the same day: a look at Refugio GCD's rules page kept a link to alternate rule revisions filed under a
+  first name and surname. The record was read masked, the link seen, and the committed record put back before
+  anything landed. **Do not crawl Refugio GCD's site again until the test sees such a link.** Any rule is to be
+  measured over the whole held index first, masked, so that no real rules document is dropped. A new crawl's link
+  texts are read masked before its store lands, as the fee reader's passages are.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14498,6 +14512,9 @@ and the reading before it given `replaced_by`.
 
 ## Refugio GCD's moratorium, and three districts' rules superseded since they were read (2026-12-13)
 
+(Later the same day Victoria County and Texana GCDs' revised rules were read into their entries: "Victoria County
+and Texana GCDs' rules of December 2026, read into their entries", below. Calhoun County GCD's are still unread.)
+
 Looking for other fee lines that might be out of date, the fee locator's record of the pages it had followed
 showed a page named "Temporary Moratorium" on four districts' sites: Calhoun County, Refugio, Texana and Victoria
 County GCDs. Nobody had read them as orders. Each site was asked for its robots.txt first and its pages read once.
@@ -14963,3 +14980,119 @@ formula. The suite then passed in full: 9,239 checks.
   GCD's rules page has not been looked at since its hearing of December 10.
 - The readers count one page more than a PDF has, in both passages stores: `pdftotext` ends the last page with a
   form feed too. The page a passage is cited on is right, and the documents' page counts above are the files' own.
+
+## Victoria County and Texana GCDs' rules of December 2026, read into their entries (2026-12-13)
+
+**The look.** `build_district_rule_docs.py --build --only` was run on a real site for the first time, on each
+District's rules page, its robots.txt first. Each page now lists three documents that call themselves rules: the
+resolution that adopted the revision, the rules adopted in October 2024 and the rules adopted in December 2026.
+The proposals, comparisons and comments of the summer are gone from both pages. The index holds 353 documents
+where it held 363, and keeps the day of its last whole crawl.
+
+The reading order picks the 2026 rules at both. At Victoria County's page the 2024 rules are listed above them,
+so the reader's old rule, the first of a rank, would have picked the superseded rules again.
+
+| District | Read from | Pages | Bytes | sha256 begins |
+|---|---|---:|---:|---|
+| Victoria County GCD | Rules of the District, adopted December 1, 2026 | 101 | 496,493 | `5b25e24c` |
+| Texana GCD | Rules of the District, adopted December 8, 2026 | 101 | 495,624 | `445b1c30` |
+
+Both hashes are the ones the oilfield blocks' notes of later rules had recorded this morning.
+
+**What stands.** Each revision was compared rule by rule with the rules it replaced. Nearly every rule is
+reworded, "district" to "District" and items renumbered, and the limits the entries carried are all still there:
+
+- the half acre-foot per contiguous acre a year for a non-historic permit (Rules 6.1.1(2), 6.1.2(2), 6.1.3(2));
+- one hundred gallons a minute per contiguous acre (6.1.1(1)), which never binds;
+- one gallon a minute per foot of separation from the tract's boundary (6.1.1(3));
+- three-quarters of an acre-foot per well of a well system, on the acreage round the well (6.1.3(4));
+- the transfer permit and its exceptions (4.1(27), 7.1(1)).
+
+**What is new, and now in the entries.**
+
+- *The half acre-foot is counted across a tract's permits together* (Rule 6.1(2)), where it had been a limit on
+  each permit.
+- *Spacing* (Rule 2.2): a new well is set back a foot from its tract's boundary for each gallon a minute of
+  capacity, and a deep-saline well half a foot.
+- *High-capacity permits* (Rule 1.1 and Rule 6.3): a request over five gallons a minute per acre and at least
+  500 gallons a minute, or over a quarter acre-foot per acre and at least 250 acre-feet a year. Such a permit is
+  conditioned on protective limits measured at dedicated monitoring wells. The fresh-water drawdown limit is
+  twenty feet at Victoria County and five at Texana.
+- *Curtailment* (Rule 9.1): where a protective limit of drawdown is exceeded, the District names the wells that
+  contributed and sets curtailment each year, by order of the Board, for each well responsible for over 5%.
+- *Deep-saline production* (Rule 6.4.1), which the entries had said was not read:
+
+  | | Victoria County GCD | Texana GCD |
+  |---|---|---|
+  | A deep-saline zone begins | 1,300 feet down, over 1,500 mg/L | 2,000 feet down, over 3,000 mg/L |
+  | All such permits in the District | 22,000 acre-feet a year | 12,000 acre-feet a year |
+  | On a tract, in all | 10 acre-feet per acre a year | 10 acre-feet per acre a year |
+  | From a slightly saline zone | 6 | no such zone |
+  | From a moderately saline zone | 8 | 8, and 7,000 acre-feet a year in all |
+  | From an extremely saline zone | 10 | printed two ways, and 5,000 acre-feet a year in all |
+
+  Texana's Rule 6.4.1(7) reads "eight acre-feet (10 acre-feet) per acre per year". The words say eight and the
+  figure ten. The entry takes neither and says so. Its 6.4.1(1) limits fresh-water permits over a deep-saline
+  area "by five percent (5%)" without saying of what, and no figure is drawn from it. Victoria County's 2024
+  rules had set a deep-saline permit's ceiling by formation, depth and salinity, from four to sixteen acre-feet
+  per acre, under District ceilings of 20,000 and 15,000 acre-feet by salinity class.
+
+**The exemption threshold, corrected in four entries.** None of the four sister districts' rules, in either
+version, states 25,000 gallons a day. Each exempts a well by what its water is for: domestic use, livestock or
+poultry, firefighting, monitoring up to 5,000 gallons a year, or a well "otherwise exempt under Section 36.117,
+Water Code." The four entries had carried the statutory 25,000. They now hold no figure and say why, as Kenedy
+County's, Mesa's and Bluebonnet's do. Refugio's and Calhoun County's were corrected against their rules of
+October 2024, which hold the same definition word for word.
+
+**The oilfield answers.** All seven stand at both districts, each read again in the revised rules' words. The
+blocks name the rules of December 2026 and their hashes, keep what they were read from before, and no longer
+carry a note of later rules. Two things moved inside the answers. The monthly report asked of a well under a
+Railroad Commission permit, which is for surface coal mining, is Rule 4.2(10), where it was 4.2(14). And the
+wells excused from a production permit are now the "original exempt-use" wells that Rule 1.1 defines, where the
+2024 rules named the rules of an earlier year. Neither text has the word "fracturing". The clause for a parcel in
+either district opens with the rules of December 2026, read by hand on 2026-12-13.
+
+**The fee records** were classified again from the revised rules: the same finding at both, a fee the Board sets
+by resolution with no figure in the rules, now from the 2026 documents. Each District's record held two versions
+of its rules, both "adopted" and neither "previous", and the builder told them apart by the longer text alone,
+which happened to be the later. `in_order` now puts a document whose title states an earlier day after another
+of its rank. No fee record held would move under it: seven are made from more than one document, and none from
+an earlier-dated version.
+
+**Refugio GCD's page, and a name.** The same look at Refugio GCD's rules page found no adopted revision. It
+lists the rules of October 21, 2024 as the District's rules, proposed rules dated 2026-10-19, and alternate
+revisions by its general manager dated 10-15 and 10-29. The reader's hold stands, and the moratorium is in force
+as read. The look also brought in a link to alternate revisions filed under a person's first name and surname.
+The name test did not catch it: it sees an initial or a title before a capitalised word, and this was two plain
+words. It was seen because the new record was read masked before anything was saved further, and Refugio's
+record was put back to the committed one. The name is in no file. Refugio's site is not to be crawled again
+until the test sees such a link. That is the next piece of work.
+
+**What moved.**
+
+- *Stores:* `district_rule_docs.json` (two records), `district_rule_passages.json` and
+  `district_oilfield_passages.json` (the same two), `district_fees.json` (two records' source documents),
+  `district_rules.yaml` (two entries rewritten, one field corrected in two more), `district_request_queue.json`.
+- *Two prepared letters,* both unsent drafts: the oilfield-water questions for the two districts name the rules
+  of December 2026. Nothing was sent or drafted in Gmail.
+- *The districts table:* spacing or tract size held 51 (was 49), curtailment 39 (37).
+- *Golden rows:* the seven oilfield-supply-wells rows, stale only because the rules and fee files changed. No
+  golden parcel lies in either district. `golden_now.py`: stale 7, words moved 0, checked facts moved 0.
+  `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+
+**Tests.** Sixteen checks that held the two districts to their rules of 2024 were restated. The four sister
+districts' shared checks now hold each entry to the rulebook it is read from. Refugio's and Calhoun County's
+blocks are held to each other, where each had been held to Texana's. The list of blocks marked superseded holds
+Calhoun County alone. The count of comment links the index does not keep has no floor: a later look replaces a
+record, and five are counted where eight were. Two checks were added to the reader's block, which has
+seventeen: the fee builder's order on two adopted versions, and the two entries' facts. The suite then passed in
+full: 9,242 checks.
+
+**What is not done.**
+
+- Calhoun County GCD's revised rules are a scan of 105 pages, and this machine has no OCR. Its entry and block
+  still hold the rules of October 2024, and its clause says so.
+- Refugio GCD's revision is not adopted, or not posted. Its page is to be looked at again once the name test is
+  stronger, and by January 31, 2027, the moratorium's outside date.
+- How much of each District's deep-saline ceiling is already permitted is not read.

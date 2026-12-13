@@ -86,7 +86,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_district_rule_docs import not_kept  # noqa: E402
-from fetch_district_rules import doc_rank, raw_path, says_previous  # noqa: E402
+from fetch_district_rules import doc_rank, raw_path, says_previous, stated_day  # noqa: E402
 
 VERSION = "district-fees-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -441,9 +441,25 @@ FINDING_RANK = {"ADOPTED_IN_RULES": 0, "DISCRETIONARY_RATE_IN_RULES": 1, "CEILIN
 
 def in_order(read: list[dict]) -> list[dict]:
     """The documents read for one district, the one its record is made from first: a document that is not the rules,
-    or that its own title calls a previous version, after every one that may be the rules now, then by what the
-    finding says about fees, then as the rules reader ranks them, then the longer text."""
-    return sorted(read, key=lambda r: (doc_rank(r["doc"]) >= NOT_THE_RULES or says_previous(r["doc"]),
+    that its own title calls a previous version, or whose title states an earlier day than another of its rank
+    held, after every one that may be the rules now, then by what the finding says about fees, then as the rules
+    reader ranks them, then the longer text.
+
+    The earlier day (2026-12-13): Victoria County and Texana GCDs each list the rules of October 2024 beside the
+    rules of December 2026 that superseded them, both "adopted", neither "previous". The two were told apart by the
+    longer text alone, which happened to be the later one."""
+    latest: dict[int, str] = {}
+    for r in read:
+        day = stated_day(r["doc"])
+        if day:
+            rank = doc_rank(r["doc"])
+            latest[rank] = max(latest.get(rank, day), day)
+
+    def earlier(r: dict) -> bool:
+        day = stated_day(r["doc"])
+        return bool(day) and day < latest.get(doc_rank(r["doc"]), day)
+
+    return sorted(read, key=lambda r: (doc_rank(r["doc"]) >= NOT_THE_RULES or says_previous(r["doc"]) or earlier(r),
                                        FINDING_RANK.get(r["finding"], 9), doc_rank(r["doc"]), -len(r["flat"])))
 
 

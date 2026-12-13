@@ -24,11 +24,11 @@ the row. That does not say every hand-checked fact of the row was read again: th
 that agreed on all eight rows and wrote 18 of their 124 checked facts. `python3 platform/qa/golden_coverage.py
 GOLDEN.json OUT.json [OUT.json ...]` takes the readers' own results and lists each checked fact that lies inside no
 phrase a reader found in its row; a fact of several clauses is read where each clause is. So a reader writes a clause
-whole, in the row's words, and not a figure out of it. On 2026-12-13 seventeen readers could reach their sources and
-were run on the golden file as committed. Six of them were given the row's words that day (`casing_check.py` and
-`viewer_check.py`, which had printed what they measured for a person to compare, and `seismicity_check.py`,
-`sra_check.py`, `wellbores_check.py` and `disposal_uic_check.py`), two an ending or an aside they had left off
-(`swd_screen_check.py`, `daily_injection_check.py`). After that:
+whole, in the row's words, and not a figure out of it. On 2026-12-13 eighteen readers could reach their sources and
+were run on the golden file as committed. Seven of them were given the row's words that day (`casing_check.py`,
+`viewer_check.py` and `orphan_golden_check.py`, which had printed what they measured for a person to compare, and
+`seismicity_check.py`, `sra_check.py`, `wellbores_check.py` and `disposal_uic_check.py`), two an ending or an aside
+they had left off (`swd_screen_check.py`, `daily_injection_check.py`). After that:
 
 | Row | Checked facts read again | Readers |
 |---|---|---|
@@ -39,6 +39,7 @@ were run on the golden file as committed. Six of them were given the row's words
 | `enhanced_recovery` | 40 of 40 | `recovery_check.py` |
 | `oil_gas_wellbores` | 9 of 9 | `wellbores_check.py` |
 | `oilfield_violations` | 21 of 21 | `violations_check.py` |
+| `orphan_wells` | 8 of 8 | `orphan_golden_check.py` |
 | `salinity_trend` | 12 of 12 | `salinity_check.py` |
 | `seismic_response_area` | 3 of 3 | `sra_check.py` |
 | `seismicity` | 12 of 12 | `seismicity_check.py` |
@@ -48,11 +49,13 @@ were run on the golden file as committed. Six of them were given the row's words
 | `usable_water_bound` | 116 of 124 | `casing_check.py`, `casing_depths_check.py`, `usable_water_check.py` |
 
 The eight usable-water facts not read are the eight that RRC's file of 12-12 moves: the store is on the file of 11-07,
-and its rebuild is held ("A store rebuilt by hand", below); on the store's own file all 124 are read. The other twenty
-kinds of row, 608 checked facts, were not asked that day: their readers need a download this machine no longer holds
-(FracFocus, the W-10 and G-10 files, the drilling permit master, the H-8 workbooks, the GLO and University Lands
-documents, BRACS, the produced waters database, the drillers' reports) or a host that was down, held or out of reach
-(TCEQ, TWDB's services). Each is counted when its source is next read.
+and its rebuild is held ("A store rebuilt by hand", below); on the store's own file all 124 are read. The other
+nineteen kinds of row, 600 checked facts, were not asked that day: their readers need a download this machine no
+longer holds (FracFocus, the W-10 and G-10 files, the drilling permit master, the H-8 workbooks and the production
+dump their reader places leases by, the GLO and University Lands documents, BRACS, the produced waters database, the
+drillers' reports) or a host that was down, held or out of reach (TCEQ, TWDB's services). Each is counted when its
+source is next read. Three readers still print what they measure for a person to compare: `fracfocus_check.py`,
+`rrc_loc_check.py` and `sdr_check.py`.
 
 **Earthquakes, as of the read (round 10, step 85).** ComCat posts events minutes to hours after their origin and revises
 old ones, so a re-read hours after a build used to find events the store could not have held, and the merge rule held

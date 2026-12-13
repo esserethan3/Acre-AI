@@ -12,14 +12,23 @@ GIS viewer by API number, live (Horiz/Dir Surface Locations, layer 9, then Well 
 NAD83 position only), else the Commission's bottom spot (uumf-5r4y), kept only within a mile of the county the list names
 or the one its API number codes (data/boundaries/tx_counties.geojson, measured in Texas Centric Albers, EPSG:3083).
 
+Since 2026-12-13 the row's statement is written as the row gives it and held to the row text the golden file keeps
+(qa_common): the nearest listed well with its API number, its months inactive and how it was placed, the counts within
+1, 2 and 5 mi, those of the 5-mi ones with a W-3 on file, and what the list places in the parcel's county. Before, the
+reader printed what it measured and a person compared it.
+
     python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json"""
-import json, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from typing import Any, cast
 from pyproj import Geod, Transformer
 from shapely.geometry import Point, shape
 from shapely.ops import transform as reproject
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qa_common as qa  # noqa: E402
+
+ROW = "orphan_wells"
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 COLS = {"A": "DISTRICT_NAME", "B": "API", "I": "COUNTY_NAME", "J": "CALC_MONTHS_P5_INACT", "K": "latitude", "L": "longitude"}
 MILE = 1609.344
@@ -117,9 +126,51 @@ def read_list(zpath):
     return rows[1:]
 
 
+def _api(a):
+    return f"42-{a[:3]}-{a[3:]}" if len(a) == 8 and a.isdigit() else (a or "not given")
+
+
+def phrases(res, county):
+    """The row's statement as the list gives it (a parcel's figures as main gathers them), then the statement from
+    the row's first word to its source note."""
+    cty = str(county).strip() if county and str(county).strip() else None
+    where = f" in {cty} County" if cty else ""
+    in_cty = ""
+    if cty:
+        n, by_api, unplaced = res["county_listed"], res["county_placed_by_api"], res["county_unplaced"]
+        in_cty = f"; the list places none in {cty} County"
+        if n:
+            in_cty = (f"; the list places {n:,} in {cty} County"
+                      + (f", {by_api:,} of them at RRC's map position for their API number, the list giving none"
+                         if by_api else "")
+                      + (f", {unplaced:,} {'more ' if by_api else 'of them '}without a position" if unplaced else ""))
+    nb = res.get("nearest")
+    if not nb:
+        said = ("none of the Railroad Commission's listed orphaned wells lies within 5 mi of the "
+                f"centroid{where}{in_cty}")
+        return [said, f"orphan wells: {said} (RRC's list of orphaned wells, page updated"]
+    listed_in = " ".join(w.capitalize() for w in str(nb.get("county") or "").split())
+    own = f", listed in {listed_in} County" if listed_in and (not cty or listed_in.upper() != cty.upper()) else ""
+    months = f", its operator's P-5 inactive {nb['months']:,} months by RRC's count" if nb.get("months") else ""
+    if nb.get("placed_by_api"):
+        months += ", placed at RRC's map position for its API number, the list giving none"
+    plug = f"; a W-3 plugging report of {nb['w3'][:4]} is on file for its API number" if nb.get("w3") else ""
+    n1, n2, n5 = res["within_1mi"], res["within_2mi"], res["within_5mi"]
+    counts = (f"{n1:,} within 1 mi, {n2:,} within 2 mi and {n5:,} within 5 mi" if n1 else
+              f"none within 1 mi, {n2:,} within 2 mi and {n5:,} within 5 mi" if n2 else
+              f"none within 2 mi, {n5:,} within 5 mi")
+    if res.get("w3_within_5mi"):
+        counts += f", {res['w3_within_5mi']:,} of the 5-mi ones with a W-3 plugging report on file"
+    d = nb["m"]
+    dist = f"{d:,.0f} m" if d < 1000 else f"{d / MILE:,.1f} mi"
+    said = (f"the nearest well on the Railroad Commission's orphan list lies {dist} from the centroid{where} "
+            f"(API {_api(nb['api'])}{own}{months}{plug}); {counts}{in_cty}")
+    return [said, f"orphan wells: {said} (RRC's list of orphaned wells, page updated"]
+
+
 def main():
     rows = read_list(sys.argv[1])
-    parcels = json.load(open(sys.argv[2]))["parcels"]
+    parcels = qa.parcels(sys.argv[2])
     pts = []
     for r in rows:
         try:
@@ -138,7 +189,7 @@ def main():
     by_api = place_unlisted(rows, pts, counties)
     pts = [q if q is not None else by_api.get(r["API"]) for r, q in zip(rows, pts)]
     print(f"{len(by_api)} wells the list gives no position placed at RRC's position for their API number")
-    out = {}
+    results = []
     for name, p in parcels.items():
         lat, lon, cty = p["record"]["location.lat"], p["record"]["location.lon"], (p["record"].get("parcel.county") or "").upper()
         near = []
@@ -168,9 +219,11 @@ def main():
                               "bottom_spot_m": round(bd, 1) if bd is not None else None, "w3": w3.get(api), "placed_by_api": nby}
             res["w3_within_5mi"] = len(w3)
             res["w3_dates"] = sorted(w3.items())
-        out[name] = res
+        ph = phrases(res, p["record"].get("parcel.county"))
+        results.append({**qa.compare(name, ROW, (p.get("lines") or {}).get(ROW), ph), "read": res})
         print(name, json.dumps(res))
-    json.dump(out, open(sys.argv[3], "w"), indent=1)
+    qa.report(results, sys.argv[3])
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -104,9 +104,11 @@ def clause(district) -> str:
             out.append(_ended(o))
             continue
         term = o.get("terminates_automatically_on_the_earliest_of") or []
+        # A district that posts an order on a page of its own publishes no dated notice of it: nothing is said of
+        # a notice then, where "noticed None" had been waiting for the first such order (2026-12-13).
+        noticed = f", noticed {o['notice_published']}" if o.get("notice_published") else ""
         bits = [f"**{o.get('district')} board order {o.get('order_no')}** "
-                f"(adopted {o.get('adopted')}, effective {o.get('effective')}, "
-                f"noticed {o.get('notice_published')}): {o.get('what_it_does')}"]
+                f"(adopted {o.get('adopted')}, effective {o.get('effective')}{noticed}): {o.get('what_it_does')}"]
         cov = o.get("covered_applications") or []
         if cov:
             # Parenthesised deliberately: written without them the conditional
@@ -123,8 +125,8 @@ def clause(district) -> str:
         if o.get("exception"):
             bits.append("Exception: " + o["exception"])
         if term:
-            bits.append("It terminates automatically on the earliest of: " + "; ".join(term)
-                        + ". " + (o.get("no_automatic_renewal") or ""))
+            bits.append(("It terminates automatically on the earliest of: " + "; ".join(term)
+                         + ". " + (o.get("no_automatic_renewal") or "")).strip())
         if o.get("what_the_pending_amendments_would_add"):
             bits.append("The rulemaking behind it: " + o["what_the_pending_amendments_would_add"])
         bits.append(f"This is a TEMPORARY BOARD ORDER, not a rule — {o.get('is_a_new_rule_basis')} — and it "

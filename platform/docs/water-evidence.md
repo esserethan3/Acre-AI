@@ -3741,6 +3741,86 @@ which the order's second test turned on and its first made moot. And no other
 district's site was searched for an order: this store holds the orders found,
 and a board's order between rulemakings has no feed.
 
+### A second order, found in another crawler's record (2026-12-13)
+
+**How it was found.** Not by a search for orders. The fee-document locator
+keeps the link text of each page it follows, and at its look of 2026-11-11 four
+districts' sites each had a page named "Temporary Moratorium": Calhoun County,
+Refugio, Texana and Victoria County GCDs, whose sites are built alike and
+whose fee schedules of October 2024 are word for word the same.
+Nobody had read the pages as orders. A search of the fee locator's, the rules
+crawler's and the management-plan stores for "moratorium", "suspension",
+"interim" and "emergency order" finds these four and Bee GCD, and no other.
+That is a search of what three crawlers happened to see, not of every
+district's site.
+
+**Refugio GCD's order.** Resolution and Order No. RES-20260615-01, "declaring
+a temporary moratorium on processing applications for and consideration of
+high-capacity and deep-saline production permits", passed, approved and
+effective on 15 June 2026. The Board directs the District, through its general
+manager, "to cease all activities related to accepting and processing new
+applications for any high-capacity or deep-saline production permits" and "to
+suspend and postpone all deadlines and requirements related to applications
+for new high-capacity or deep-saline production permits during this temporary
+moratorium". It says the moratorium "only applies to new applications for
+high-capacity and deep-saline production permits".
+
+**The two classes are the District's own.** Its Rules adopted 21 October 2024
+define them (Rule 1.1): high-capacity non-historic use is production for
+non-exempt use whose cumulative authorized rate is 500 gallons per minute or
+more, or whose cumulative authorized amount is 250 acre-feet a year or more;
+deep-saline non-historic use produces from a zone of saline groundwater at
+least 1,300 feet below ground surface. The definitions were read from the
+rules' own text, the bytes `district_rules.yaml` was read from.
+
+**Its expiry.** In force from adoption through 31 January 2027, "or until
+final adoption of amendments to the Rules are approved by the Board, whichever
+occurs earlier". On 19 October 2026 the Board closed its rulemaking hearings
+and had notice posted of a hearing for 10 December 2026 to consider adopting
+the 2026 Proposed Rules. As read on 2026-12-13 the District's site still posts
+the order and lists no rules later than those of October 2024, so the store
+records it IN FORCE AS READ, with both tests and the outside date. Whether the
+Board adopted the amendments on 10 December is not on its site.
+
+**How the document was read.** A 2-page scan with no text layer, and no OCR
+engine on the machine. Page 1 and the part of page 2 above the signatures were
+rendered at 120 dpi and read by eye. The signature block was not rendered: an
+order's signatures name people, and nothing of them is kept.
+
+**The three sister districts.** Their rules pages say each Board adopted
+revised Rules this December: Victoria County GCD on the 1st, Texana GCD on the
+8th and Calhoun County GCD on the 9th, each page saying the rules adopted in
+October 2024 "have been superseded". By the test Refugio's order carries, that
+adoption would have ended a moratorium of the same kind, and Calhoun County's
+moratorium page answers 404. Their orders were never read and are not
+recorded: an order is recorded from its document.
+
+**What that means for the rules store.** The three districts' entries in
+`district_rules.yaml` were read from the superseded rules. Their oilfield
+clauses now say so before any answer, with the day the revised rules were
+adopted, and that the revised rules are not yet read here. The entries are
+NOT yet re-read against the revised rules. A first look at Victoria County's
+and Texana's, which are text, finds each limit the entries hold still in them,
+reworded: half an acre-foot a year per contiguous acre (Rule 6.1.1(2), and now
+also a limit on all of a tract's permits together), three-quarters for each
+well of a well system, 100 gallons per minute per contiguous acre and one
+gallon per minute per foot of separation. A comparison of Victoria County's
+rules of 2024 and 2026, word by word without regard to capital letters, finds
+a little under a fifth of the words changed, most of it in the special
+policies for high-capacity and deep-saline permits: conditions on drawdown at
+a tract's boundary are taken out, and protective limits of drawdown and of
+salinity change are put in, with curtailment by order of the Board. A first
+search for the words "one-half acre-foot" had missed them, the revised rules
+writing "one-half acre-feet" across a line break, and the record was corrected
+before it was pushed. Reading the revised rules into the entries is the next
+work on this store.
+
+**Bee GCD.** The fee locator's look of 2026-09-17 followed a link named
+"Moratorium Resolution" on the District's application-forms page. The
+District's site reset the connection on 2026-11-11 and again on 2026-12-13, so
+the resolution is unread and nothing of it is recorded. A person with a
+browser can read it there.
+
 ## Drought exposure — how often it is dry here, not whether it is dry now
 
 **Source.** The same US Drought Monitor county-statistics service that already

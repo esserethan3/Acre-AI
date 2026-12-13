@@ -3,8 +3,8 @@
   "an_order_that_has_ended_says_so": "an entry carries ended and ended_by once a later document shows that one of its termination tests was met, with that document's address and hash and how it was read. The clause then speaks of the order in the past tense. An ended order stays in the store: a reader who met it while it ran should learn that it is over, and on what day.",
   "built": "2026-11-11",
   "every_order_carries_its_own_expiry": "an order without a termination condition is not recorded as in force. Each entry carries adopted, effective, the termination test in the district's own terms, and an outside date where the order names one, so a reader can tell whether it still binds without re-reading the document.",
-  "orders": 1,
-  "read": "2026-09-18, when the order was first read; 2026-11-11, when the District's notices since then were read and the order found to have ended on 2026-10-16",
+  "orders": 2,
+  "read": "2026-09-18, when the order was first read; 2026-11-11, when the District's notices since then were read and the order found to have ended on 2026-10-16; 2026-12-13, when Refugio GCD's order of 2026-06-15 was read from the District's site, where it had stood since June",
   "status_is_as_read_not_as_of_today": "status_as_read is what the document said on the date it was read. It is not a live check. An order whose termination depends on a condition \u2014 a drought stage lifting, a rulemaking completing \u2014 can end without any further publication, so the clause always names the test and the read date rather than asserting a present state.",
   "three_quantities_stay_apart": "authorized production (what a permit allows), reported pumping (what was withdrawn), and modeled planning quantities (MAG, DFC) are different numbers from different processes. An order that suspends the ISSUING of authorizations changes none of the three; it changes whether a new one can be obtained.",
   "version": "district-orders-1",
@@ -89,6 +89,53 @@
    "what_it_does": "The Board DELAYS the District's acceptance and processing of covered applications. The General Manager may not accept for filing, file, docket, review for administrative completeness or otherwise process one; only the Board may accept one. A covered application submitted during the term is not deemed filed or administratively complete for any purpose.",
    "what_the_pending_amendments_would_add": "ADOPTED on 2026-10-16 by Resolution No. 101626 and in force from that day; encoded in district_rules.yaml from the amended Rules, not from this order. As the order described them while they were pending: Historical Trinity Production Permits for wells permitted before a date certain, and Conditional Trinity Production Permits subject to a production allowable per acre of contiguous controlled acreage, plus conforming changes for HB 1633 (consider unreasonable effects on registered exempt wells), HB 2078 (interim DFC values, joint-planning review) and HB 5560 (civil penalties).",
    "why_the_board_acted": "the District is in a Stage 3 Exceptional Drought; the Board has published Pending Amendments it intends to adopt, which would establish Historical Trinity Production Permits and Conditional Trinity Production Permits limited by a production allowable per acre of contiguous controlled acreage; and the Board found that publication is reasonably likely to prompt an accelerated volume of applications filed in anticipation of those more restrictive limits, which would commit groundwater under rules the Board has formally proposed to replace"
+  },
+  {
+   "adopted": "2026-06-15",
+   "counties": [
+    "Refugio"
+   ],
+   "covered_applications": [
+    "a new application for a high-capacity production permit",
+    "a new application for a deep-saline production permit"
+   ],
+   "covered_where": "as the District's Rules adopted October 21, 2024 (Rule 1.1, the definitions) define the two: high-capacity non-historic use is production for non-exempt use whose cumulative authorized rate is 500 gallons per minute or more, or whose cumulative authorized amount is 250 acre-feet a year or more, historic and deep-saline use left out of the count, and deep-saline non-historic use produces from a zone of saline groundwater at least 1,300 feet below ground surface",
+   "district": "Refugio Groundwater Conservation District",
+   "document_bytes": 122139,
+   "document_is_a_scan": true,
+   "document_pages": 2,
+   "document_sha256": "9927c5b2a84004ef48df35f5aac5ab46837c321aac1c173c8c462c7e194bc4b4",
+   "effective": "2026-06-15",
+   "effective_basis": "'effective immediately upon adoption of this resolution', and passed, approved and effective on June 15, 2026, the day written in by hand",
+   "how_the_text_was_read": "the PDF is a 2-page scan with no text layer. Page 1 and the part of page 2 above the signatures were rendered at 120 dpi and read by eye on 2026-12-13. The signature block was not rendered, and no OCR engine was on the machine",
+   "is_a_new_rule": false,
+   "is_a_new_rule_basis": "it directs the District's general manager for a stated term while amendments to the Rules are evaluated and proposed, and amends no rule itself",
+   "kind": "temporary moratorium \u2014 accepting and processing new applications for two classes of production permit",
+   "not_covered": [
+    "anything that is not a new application for a high-capacity or deep-saline production permit: 'it is the intention of the Board that this temporary moratorium only applies to new applications for high-capacity and deep-saline production permits'."
+   ],
+   "order_no": "RES-20260615-01",
+   "outside_date": "2027-01-31",
+   "rules_the_classes_are_defined_in": {
+    "title": "Refugio Groundwater Conservation District Rules of the District, adopted October 21, 2024",
+    "url": "https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf",
+    "sha256": "8f83e2d43a4ffb7621d8ba796aeba109f07636d8d5593e7acd18fe2cc661310f",
+    "pages": "12 (high-capacity non-historic use) and 9 (deep-saline non-historic use and its zone)",
+    "read": "from the file's own text layer on 2026-12-13, the bytes district_rules.yaml was read from"
+   },
+   "source_document_url": "https://www.rgcd.org/files/a1819c06d/RGCD+-+Resolution+RES-20260615-01+-+Temporary+Moratorium.pdf",
+   "source_notice_url": "https://www.rgcd.org/temporary-moratorium",
+   "status_as_read": "IN FORCE as read on 2026-12-13: the District's site posts the order on its Temporary Moratorium page and lists no Rules later than those adopted October 21, 2024. On October 19, 2026 the Board had its general manager post notice of a rulemaking hearing for December 10, 2026 to consider adopting amended Rules, and adoption ends the order: nothing on the site on 2026-12-13 says whether the Board adopted them",
+   "status_read_on": "2026-12-13",
+   "terminates_automatically_on_the_earliest_of": [
+    "final adoption of amendments to the Rules, approved by the Board",
+    "2027-01-31"
+   ],
+   "terminates_in_the_orders_words": "in force from adoption through January 31, 2027, 'or until final adoption of amendments to the Rules are approved by the Board, whichever occurs earlier'",
+   "title": "Resolution and Order No. RES-20260615-01 of the Refugio Groundwater Conservation District declaring a temporary moratorium on processing applications for and consideration of high-capacity and deep-saline production permits",
+   "what_it_does": "The Board directs the District, through its general manager, 'to cease all activities related to accepting and processing new applications for any high-capacity or deep-saline production permits', and 'to suspend and postpone all deadlines and requirements related to applications for new high-capacity or deep-saline production permits during this temporary moratorium'.",
+   "what_the_pending_amendments_would_add": "the order's recitals say 'newly developed information and studies concerning the potential effects of high-capacity pumping and the use of saline groundwater require amendments to the Rules'. On October 19, 2026 the Board closed its rulemaking hearings, designated a set of 2026 Proposed Rules and had notice posted of a hearing for December 10, 2026 to consider adopting them (the District's notice, read 2026-12-13). Its three sister districts, each of which posted a temporary moratorium of its own in June 2026, adopted revised Rules on December 1 (Victoria County GCD), December 8 (Texana GCD) and December 9, 2026 (Calhoun County GCD).",
+   "why_the_board_acted": "the recitals: 'newly developed information and studies concerning the potential effects of high-capacity pumping and the use of saline groundwater require amendments to the Rules', and 'the Board seeks a reasonable timeframe to allow the District to evaluate the Rules and propose amendments to the Rules'"
   }
  ]
 }

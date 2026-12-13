@@ -161,7 +161,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-12-04 | 9 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-12-11 | 2 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-12-12 | 1 | 45 |
-| `rrc_violations.json.gz` | FRESH | weekly: 'Weekly on Mondays' | source states | 2026-11-07 | 2026-11-08 | 35 | 35 |
+| `rrc_violations.json.gz` | FRESH | weekly: 'Weekly on Mondays' | source states | 2026-12-12 | 2026-12-13 | 0 | 35 |
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-12-12 | 1 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-12-12 | 1 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 42 | 90 |

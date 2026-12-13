@@ -5317,6 +5317,16 @@ record cites by hash is on `main`.
   minutes against 11.7, the presentation suite 46 seconds against 51, the portal suite 100 against 123, the tenancy
   suite 37 against 40 and the type check 66 against 98. All six steps took less time than in run 3590. The job ended
   11.1 minutes inside its 30-minute limit.
+- *2026-12-13, #231:* five stores read again, the Class VI tracker of 7 December, the pumpage-by-entity builder and
+  December's parity run: `8c6de802`. `checks.sh` passed in full on it, 19 minutes (01:30 to 01:49 UTC); its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3593 (id 49053181989), passed every step from 01:50 to 01:55 UTC. #231 merged with a merge
+  commit, `4c893ecb`, at 01:55 UTC. The push that merged it ran the full job, run 3594 (id 49053647188), from 01:55 to
+  02:13 UTC: every suite and the type check passed, in 18.0 minutes, against run 3592's 18.9. The checkout took 66
+  seconds against 53, the ETL suite, three blocks larger, 9.6 minutes against 11.1, the presentation suite 44 seconds
+  against 46, the portal suite 99 against 100, the tenancy suite 33 against 37 and the type check 75 against 66. Of
+  those six steps, the checkout and the type check took longer than in run 3592. The job ended 12.0 minutes inside
+  its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7595,6 +7605,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is his to make in a browser, the
   click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a new
   `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read.
+- **A reader for the usable-water rows' letter, plug and H-15 figures (2026-12-13).** The repository's two readers
+  for those rows cover the surface casing and each cased well against its depth. The rows' other figures were checked
+  by hand in November with readers written in the session and never kept: the wells carrying protection letters, the
+  plugs across the depth, the W-3s' usable-water zones and the H-15 tests. Until one is in `platform/qa`, a rebuild of
+  `protection_depths.json.gz` cannot be re-read and is not landed ("RRC's violations file of 12 December", at the end
+  of this file). The store has been past its 35-day recheck since 2026-12-13 and is stale from 2027-01-17.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13308,3 +13324,42 @@ word boxes: the three-line status and the line still refused, the withdrawn prot
 - `fracfocus_tx.json.gz`: its download is Ethan's to make, in a browser, since the click accepts FracFocus's terms
   and the file host refuses this environment (round 3). The copy held was downloaded on 2026-10-29. The store is
   stale from 2026-12-28 (Still to do).
+
+## RRC's violations file of 12 December read again, and the protection depths held back (2026-12-13)
+
+Two stores built by hand from the Railroad Commission's weekly files passed their 35-day rechecks on 2026-12-13.
+
+**The violations** (`rrc_violations.json.gz`), from the Oil/ICE violations file RRC listed on 2026-12-12 (74,298,583
+bytes, sha256 `1aac8729…c4e1`, downloaded 12-13 through the Data Sets page's public link), with the Full Wellbore file
+of 12-12 for the gas well IDs:
+
+- 407,708 violations in the file, 294,905 of them kept at 111,932 wells, found from 2015-08-03 to 2026-12-03. The file
+  of 11-07 gave 405,049, of which 292,793 were kept at 111,394 wells.
+- *The golden rows:* the eight violations rows were stale. `violations_check.py` agrees on 8 of 8, reading the file
+  by position apart from the builder and placing each well live.
+- *Thirteen checked facts are rewritten,* each as the reader found it at source, with a dated note. At Tilden the
+  5-mile ring holds 180 violations at 64 wells, where it held 172 at 61. At Sandy Land it holds 402 at 290, where it
+  held 397 at 286. At Stanton one more violation was found not corrected on a backcheck, 6 where there were 5. At
+  Gardendale one more violation at one more well. Two 5-year counts fell by one as the window moved with the file's
+  date.
+- `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**The protection depths** (`protection_depths.json.gz`) were rebuilt and are not landed.
+
+- *The rebuild* read the Full Wellbore file of 2026-12-12: 30,066,337 records, 1,214,822 well bores and 819,150
+  protection-letter records, where the file of 11-07 held 30,010,580, 1,214,063 and 817,947.
+- *What moved:* the usable-water rows of two parcels. At Sandy Land 669 wells within 2 miles carry protection
+  depths, where 666 did, and six other figures move with them: the plugs across the depth, the well bores whose W-3
+  gives it, the plugged bores with a letter, the H-15s, those with no letter and those whose report gives the top of
+  fluid. At Orla 121 wells carry protection depths, where 117 did.
+- *What could be re-read:* the two readers the repository holds agree on the rebuilt store. `casing_check.py`'s
+  measurements match each row's surface casing clause, figure by figure, at all eight parcels.
+  `casing_depths_check.py` agrees on 8 of 8, on the same file: 662 of the 746 cased wells carry an interval.
+- *What could not:* the rows' other figures. They were checked by hand from 2026-11-08 with readers
+  written in the session, apart from the builder, and those readers were never put in the repository: they went with
+  the container on 11-25, as the merge tools did. Each fact's own `source` says what its reader read, position by
+  position, so the reader can be written again, but it is not written yet.
+- *So the store stays as committed,* built from the file of 11-07. A row whose figures cannot be re-read at source is
+  not written over. The rebuild takes four minutes and is made again when the reader is there (Still to do).
+
+**The derived files** follow the violations store: the freshness report alone moved.

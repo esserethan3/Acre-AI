@@ -17,6 +17,7 @@ import functools
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -144,6 +145,47 @@ def compare(name: str, row: str, line: str | None, phrases: list[str], silent: b
     found = [p for p in phrases if line and p in line]
     return {"parcel": name, "row": row, "found": found, "not_found": [p for p in phrases if p not in found],
             "agrees": len(found) == len(phrases)}
+
+
+def store_meta(path: str) -> dict | None:
+    """A store's meta and nothing else of it, or None where there is no store (2026-12-13). The builders write the
+    meta first, so it is read from the head of the file; a store that does not open with it is read whole."""
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        head = fh.read(1 << 18)
+        m = re.match(r'\s*\{\s*"meta"\s*:\s*', head)
+        if m:
+            try:
+                return json.JSONDecoder().raw_decode(head, m.end())[0]
+            except ValueError:
+                pass
+        fh.seek(0)
+        return json.load(fh).get("meta")
+
+
+def same_documents(held: list[dict], recorded: list[dict], read_on: str | None = None) -> tuple[bool, str]:
+    """Whether the documents a reader holds are the ones its store records as read, each by its sha256 and size,
+    and the words that say so (2026-12-13). A reader run on a document fetched again prints them: where the document
+    is not the store's, a row that differs may differ by the document, and the reader says that before any row."""
+    def key(d: dict) -> tuple[str, int]:
+        return str(d["sha256"]), int(d["bytes"])
+
+    def names(ds: list[dict], other: set) -> list[str]:
+        return sorted(str(d.get("name") or "the document") for d in ds if key(d) not in other)
+
+    when = f" on {read_on}" if read_on else ""
+    if not recorded:
+        return False, "held to no store: none records a document"
+    h, r = {key(d) for d in held}, {key(d) for d in recorded}
+    if h == r:
+        return True, (f"the document the store read{when}" if len(r) == 1 else
+                      f"the {len(r)} documents the store read{when}")
+    new, gone = names(held, r), names(recorded, h)
+    parts = ([f"{len(new)} held that the store did not read ({', '.join(new)})"] if new else []) + \
+            ([f"{len(gone)} the store read and not held ({', '.join(gone)})"] if gone else [])
+    return False, (f"NOT the document{'' if len(r) == 1 else 's'} the store read{when}: " + "; ".join(parts)
+                   + ". A row that differs may differ by the document")
 
 
 def report(results: list[dict], out_path: str) -> int:

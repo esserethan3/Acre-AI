@@ -35,6 +35,8 @@ from typing import cast
 
 import qa_common as qa
 
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water",
+                     "bracs.json")
 CLASSES = ("Fresh", "Slightly Saline", "Moderately Saline", "Very Saline", "Brine")
 BAND = ("Slightly Saline", "Moderately Saline")
 SEP = "\x1f"                    # a delimiter no name or class holds
@@ -133,8 +135,23 @@ def phrases(near: list, county: str | None) -> list[str]:
     return out
 
 
+def database_said(zpath: str, meta: dict | None) -> tuple[bool, str]:
+    """Whether the database held is the file the store names, and the words that say so (2026-12-13). TWDB names
+    each release of the database for its day, so the name tells one release from the next; the store's meta records
+    no hash of it, and nothing else of the store is read."""
+    name = os.path.basename(zpath)
+    if not meta or not meta.get("source_url"):
+        return False, f"the database held is {name}, held to no store: none names a database"
+    named = str(meta["source_url"]).rsplit("/", 1)[-1]
+    if name == named:
+        return True, f"the database held is {name}, the file the store names (TWDB's release of {meta.get('release')})"
+    return False, (f"the database held is {name}: NOT the file the store names ({named}). A row that differs may "
+                   "differ by the release")
+
+
 def main() -> int:
     golden, zpath, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+    print(database_said(zpath, qa.store_meta(STORE))[1])
     work = tempfile.mkdtemp(prefix="bracs_zones_")
     try:
         with zipfile.ZipFile(zpath) as z:

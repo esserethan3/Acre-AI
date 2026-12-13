@@ -10,6 +10,11 @@ in TWDB's 1,000–9,999 mg/L band, and the nearest in the band. The row's other 
 from the BRACS Access database's tblWell_Geology, which brackish_zones_check.py reads through mdbtools (round 7, step 64).
 
     python3 platform/qa/brackish_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs_gis OUT.json
+
+THE STORE'S RELEASE (2026-12-13). The zips may be downloaded again for this reader, and TWDB replaces them each
+quarter. So it says, before any row, whether the three it reads are of the release the store names for each: the date
+TWDB stamped on the shapefile inside the zip, as the builder takes it, against the store's meta (it reads nothing
+else of the store). Where they are not, a row that differs may differ by the release.
 """
 import io
 import os
@@ -22,6 +27,33 @@ import shapefile
 import qa_common as qa
 
 LOW, HIGH = 1000, 9999
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water",
+                     "bracs_geology.json")
+SETS = ("BRACS_well_locations", "BRACS_measured_water_quality", "BRACS_water_quality_calculations")
+
+
+def stamps(folder: str, names: tuple = SETS) -> dict:
+    """The date TWDB stamped on the shapefile inside each zip read here: the release, as the builder takes it."""
+    out = {}
+    for n in names:
+        with zipfile.ZipFile(os.path.join(folder, f"{n}.zip")) as z:
+            dates = sorted("%04d-%02d-%02d" % i.date_time[:3] for i in z.infolist()
+                           if i.filename.lower().endswith(".shp"))
+        out[n] = dates[-1] if dates else None
+    return out
+
+
+def release_said(held: dict, named: dict | None) -> tuple[bool, str]:
+    """Whether the zips held are of the release the store names for each, and the words that say so."""
+    stamped = "stamped " + " and ".join(sorted({str(d) for d in held.values()}))
+    if not named:
+        return False, f"the release held is {stamped}, held to no store: none names a release"
+    off = sorted(n for n, d in held.items() if named.get(n) != d)
+    if not off:
+        return True, f"the release held is {stamped}, the release the store names"
+    was = " and ".join(sorted({str(named.get(n)) for n in off}))
+    return False, (f"the release held is {stamped}: NOT the release the store names for {', '.join(off)} ({was}). "
+                   "A row that differs may differ by the release")
 
 
 def layer(folder: str, name: str, cols: tuple) -> list[dict]:
@@ -54,6 +86,7 @@ def none(n: int, one: str, many: str) -> str:
 
 def main() -> int:
     folder = sys.argv[2]
+    print(release_said(stamps(folder), (qa.store_meta(STORE) or {}).get("release"))[1])
     wells = {r["BRACS_ID"]: (num(r["LATDD"]), num(r["LONGDD"])) for r in layer(folder, "BRACS_well_locations", ("BRACS_ID", "LATDD", "LONGDD"))}
     meas, calc = {}, {}
     for r in layer(folder, "BRACS_measured_water_quality", ("BRACS_ID", "yy_date", "mm_date", "dd_date", "SCREEN_TOP", "SCREEN_BOT", "TDS_mgL")):

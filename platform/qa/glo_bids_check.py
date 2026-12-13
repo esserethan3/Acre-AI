@@ -24,6 +24,11 @@ numbers and the legal descriptions are never printed or kept: the words are read
 WRITES each row's phrases as the line phrases them: the sales and their span, the tracts in the parcel's county and
 their high bids an acre (the median and the range, over the tracts whose acres the tabulation prints), the water and
 depth-limited tracts, and the latest sale with a tract there. No request is made.
+
+THE STORE'S DOCUMENTS. A download note is the fetch's own record, so a file fetched again agrees with its note
+whatever it holds. The reader therefore says, before any row, whether the tabulations held are the ones the store
+read, by the sha256 and size the store's meta records for each (it reads nothing else of the store): where one is
+not, or one is missing or new, a row that differs may differ by the documents.
 """
 from __future__ import annotations
 
@@ -43,6 +48,7 @@ import qa_common as qa                                                     # noq
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "glo_lease_bids")
+STORE = os.path.join(ROOT, "data", "oil", "glo_lease_bids.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 _WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>')
 _MONEY = re.compile(r"\$\s*([\d,]+\.\d\d)")
@@ -238,8 +244,9 @@ def phrases(county: str | None, sales: list[dict]) -> list[str]:
     ts = [t for s in sales for t in s["tracts"] if name in t["counties"]]
     if not ts:
         return []
-    head = (f"sealed-bid lease sales of state minerals, {len(days)} from {_dt.date.fromisoformat(days[0]):%B %Y} to "
-            f"{_day(days[-1])} (its Tabulations of Bids): in {name} County ")
+    # from the row's first words, the office whose tabulations these are (2026-12-13)
+    head = (f"The General Land Office's sealed-bid lease sales of state minerals, {len(days)} from "
+            f"{_dt.date.fromisoformat(days[0]):%B %Y} to {_day(days[-1])} (its Tabulations of Bids): in {name} County ")
     per = sorted(t["usd_per_acre"] for t in ts if t["usd_per_acre"] is not None)
     if len(ts) == 1:
         t = ts[0]
@@ -291,6 +298,16 @@ def held(raw: str) -> list[tuple[str, dict]]:
     return out
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The tabulations the store says it read, each by its sha256 and size, and the day: of the store, its meta
+    alone."""
+    meta = qa.store_meta(path)
+    if not meta:
+        return [], None
+    files = [{"name": f["name"], "sha256": f["sha256"], "bytes": f["bytes"]} for f in meta["files"]]
+    return files, meta.get("retrieved")
+
+
 def county_names() -> list[str]:
     with open(COUNTIES, encoding="utf-8") as fh:
         return sorted({f["properties"]["name"] for f in json.load(fh)["features"]})
@@ -303,9 +320,11 @@ def main(argv: list[str]) -> int:
     raw = argv[3] if len(argv) > 3 else RAW
     names = county_names()
     sales = []
-    for path, _note in held(raw):
+    notes = []
+    for path, note in held(raw):
         bb = subprocess.run(["pdftotext", "-bbox", path, "-"], capture_output=True, text=True, check=True).stdout
         sales.append(tabulation(bb, names))
+        notes.append(dict(note, name=os.path.basename(path)))
     n = sum(len(s["tracts"]) for s in sales)
     by: dict[str, int] = {}
     for s in sales:
@@ -314,6 +333,7 @@ def main(argv: list[str]) -> int:
                 by[c] = by.get(c, 0) + 1
     print(f"{len(sales)} tabulations as held, {sales and min(s['sale'] for s in sales)} to "
           f"{sales and max(s['sale'] for s in sales)}: {n} tracts, in {len(by)} counties")
+    print("they are " + qa.same_documents(notes, *store_read())[1])
     results = []
     for name, p in qa.parcels(golden).items():
         got = phrases(p["record"].get("parcel.county"), sales)
@@ -419,14 +439,16 @@ def _self_checks(ok: Callable[..., None]) -> None:
     sales = [tab, {"sale": "2019-10-08", "tracts": [dict(ts[22], sale="2019-10-08", usd_per_acre=1000.0,
                                                          depth_limited=False)]}]
     got = phrases("Reeves County", sales)
-    ok(got == ["sealed-bid lease sales of state minerals, 2 from October 2019 to October 20, 2026 (its Tabulations of "
-               "Bids): in Reeves County 2 tracts drew bids, the high bid a median $1,800 an acre, from $1,000 to "
-               "$2,600; 1 limited to depths below a well already drilled; the latest here, on October 20, 2026: one "
-               "tract, the high bid $2,600 an acre — "], "the row's phrase for a county of two tracts", got)
+    ok(got == ["The General Land Office's sealed-bid lease sales of state minerals, 2 from October 2019 to October "
+               "20, 2026 (its Tabulations of Bids): in Reeves County 2 tracts drew bids, the high bid a median "
+               "$1,800 an acre, from $1,000 to $2,600; 1 limited to depths below a well already drilled; the latest "
+               "here, on October 20, 2026: one tract, the high bid $2,600 an acre — "],
+       "the row's phrase for a county of two tracts, from the row's first words", got)
     one = phrases("Galveston", sales)
-    ok(one == ["sealed-bid lease sales of state minerals, 2 from October 2019 to October 20, 2026 (its Tabulations of "
-               "Bids): in Galveston County one tract drew a bid, on October 20, 2026: 40 acres, the high bid $300 an "
-               "acre, under a river, a bay or a lake and limited to depths below a well already drilled — "],
+    ok(one == ["The General Land Office's sealed-bid lease sales of state minerals, 2 from October 2019 to October "
+               "20, 2026 (its Tabulations of Bids): in Galveston County one tract drew a bid, on October 20, 2026: 40 "
+               "acres, the high bid $300 an acre, under a river, a bay or a lake and limited to depths below a well "
+               "already drilled — "],
        "a county of one tract, its notes", one)
     ok(phrases("Ector", sales) == [] and phrases(None, sales) == [], "a county with no tract, and none, are silent")
 

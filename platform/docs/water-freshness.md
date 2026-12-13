@@ -108,7 +108,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 41 | 180 |
 | `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 86 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-12-09 | 2026-12-10 | 3 | 45 |
-| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-12-12 | 1 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-12-13 | 0 | 90 |
 | `gwdb_chemistry.json` | FRESH | nightly | source states | — | 2026-09-18 | 86 | 180 |
 | `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 88 | 180 |
 | `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 86 | 180 |
@@ -240,7 +240,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 34 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 74 | — |
 | `pws_source_wells.json` | DERIVED | — | not a source — rebuild it whenever pws_sources.json or the GWDB tables move; it fetches nothing of its own | — | — | — | — |
-| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-12-12 | 1 | — |
+| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-12-13 | 0 | — |
 | `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them

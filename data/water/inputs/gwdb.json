@@ -1,8 +1,8 @@
 {
  "source": "gwdb",
  "version": "refresh-inputs-1",
- "built": "2026-12-06",
- "commit": "480421dc6c3242871b59ba499b6f57d6f5e6067f",
+ "built": "2026-12-13",
+ "commit": "6dec50b5ea2ce6c4f74270b08ad2611438c89963",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,19 +10,19 @@
    "written_by": [
     "platform/bulk/build_gwdb.py"
    ],
-   "sha256": "9a324159f6a40bef"
+   "sha256": "691402e68ecb11e7"
   },
   "data/gwdb/parameters.json": {
    "written_by": [
     "platform/bulk/build_gwdb.py"
    ],
-   "sha256": "e27e2d1d7112bb33"
+   "sha256": "11822b5e00c0c3c7"
   },
   "data/water/salinity_trends.json": {
    "written_by": [
     "platform/bulk/build_salinity_trends.py"
    ],
-   "sha256": "25e0aece2fcfc785"
+   "sha256": "c34d2df56387a099"
   }
  },
  "builders": {
@@ -31,7 +31,7 @@
    "made": [
     {
      "path": "data/gwdb/raw/GWDBDownload.zip",
-     "sha256": "34076ac9ff2ee41a"
+     "sha256": "74760f1ce582d18c"
     }
    ],
    "untracked": [],
@@ -57,11 +57,11 @@
    "made": [
     {
      "path": "data/gwdb/quality.parquet",
-     "sha256": "a2da496bb5995b99"
+     "sha256": "15dd331a18833808"
     },
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "671d577c1f688f0b"
+     "sha256": "77b0c1c382b81c2e"
     }
    ],
    "untracked": [],
@@ -194,7 +194,7 @@
    "made": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "671d577c1f688f0b"
+     "sha256": "77b0c1c382b81c2e"
     }
    ],
    "untracked": [],
@@ -265,21 +265,28 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/blanco_pedernales_groundwater_conservation_district.json",
     "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
     "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
+    "data/water/district_permit_registers/lone_star_groundwater_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
     "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/menard_county_underground_water_district.json",
     "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
     "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/prairielands_groundwater_conservation_district.json",
     "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/southwestern_travis_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
     "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
+    "data/water/district_reply_production/lone_star_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/prairielands_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/southwestern_travis_county_groundwater_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",

@@ -1936,7 +1936,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1956,8 +1956,8 @@
    "present":true,
    "published":"",
    "recheck_days":90,
-   "refreshed":"2026-12-12",
-   "retrieved":"2026-12-12",
+   "refreshed":"2026-12-13",
+   "retrieved":"2026-12-13",
    "source":"TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)",
    "source_cadence":"nightly",
    "status":"FRESH",
@@ -5012,7 +5012,7 @@
    "version":"pws-source-wells-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"not a source \u2014 the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing",
    "basis_note":"",
@@ -5025,8 +5025,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-12-12",
-   "retrieved":"2026-12-12",
+   "refreshed":"2026-12-13",
+   "retrieved":"2026-12-13",
    "source":"derived here from the TWDB groundwater database tables under data/gwdb/ (each well's and spring's chloride and dissolved-solids results)",
    "source_cadence":"",
    "status":"DERIVED",

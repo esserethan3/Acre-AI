@@ -5387,6 +5387,15 @@ record cites by hash is on `main`.
   against run 3604's 18.7. The checkout took 57 seconds against 53, the ETL suite, two blocks larger, 11.2 minutes
   against 11.1, the presentation suite 45 seconds against 43, the portal suite 98 as before, the tenancy suite 36
   against 37 and the type check 72 against 67. The job ended 11.2 minutes inside its 30-minute limit.
+- *2026-12-13, #238:* every reader of a held file says whether it is the store's: `c5534648`. `checks.sh` passed in
+  full on it, 20 minutes (08:08 to 08:28 UTC); its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3607 (id 49087223834), passed every step
+  from 08:28 to 08:34 UTC. #238 merged with a merge commit, `6dec50b5`, at 08:34 UTC. The push that merged it ran the
+  full job, run 3608 (id 49087787826), from 08:34 to 08:55 UTC: every suite and the type check passed, in 20.7
+  minutes, against run 3606's 18.8. The checkout took 53 seconds against 57, the ETL suite, one block larger, 11.6
+  minutes against 11.2, the presentation suite 51 seconds against 45, the portal suite 126 against 98, the tenancy
+  suite 41 against 36 and the type check 89 against 72. Five of the six steps took longer than in run 3606. The job
+  ended 9.3 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7653,7 +7662,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the type
   check passed. Half a minute more and its last step, the type check, would have been cancelled, as on 2026-11-12.
   The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is still his to
-  make.
+  make. Since 2026-12-13 the ETL suite takes about a third less time ("The ETL suite's store release", at the end of
+  this file), which leaves a slow checkout some four minutes more; it does not cover one of 11.7 minutes.
 - **For Ethan, 2026-12-13: the names in the pumpage-by-entity store.** `entity_pumpage.json` (built 2026-09-16) names
   the 6,292 entities of TWDB's water use survey as TWDB's public report gives them, and the pumpage line names each
   county's largest reporter. Most are cities, districts and companies. 252 names carry no word that marks an
@@ -7687,6 +7697,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   held file", at the end of this file). The readers that cannot be run now are given the same when their sources
   are next read: `well_tests_check.py`, `drilling_permits_check.py`, `oil_wells_check.py`, `offset_design_check.py`,
   `fracfocus_check.py`, `unit_water_check.py`, `pw_chemistry_check.py` and `sdr_check.py`.
+- **The stores the ETL suite reads again (2026-12-13).** `json.load` takes about 200 of the suite's seconds, and
+  some 120 of them are second and later readings of a store a release had cleared: the production index 18 times,
+  the recent production months 16, a big county's wells 13 to 17, the districts' well registers 11. Keeping a reader
+  through the releases is paid for in memory at the suite's peak (5.2 GB, under the runner's 8): the production
+  index holds 312 MB, 434 with its index by API number, the recent months 340, a county's wells 108 to 135 each and
+  up to eight counties at once, the registers 366. None was added to the kept readers. Two ways are open: keep the
+  two or three that cost least beside what they save, measured on the runner; or clear the caches only where the
+  process is above a budget, as the collection now is. Either is measured with `platform/qa/suite_profile.py` first.
 - **The H-8 store names no dump (2026-12-13).** `build_h8_spills.py` places a lease's reports by the wells the
   Production Data Query dump lists, and its meta does not say which dump. Its reader holds the dump to the one the
   wells store names. At the store's next build the builder should record the dump's listing day, size and sha256.
@@ -13797,3 +13815,52 @@ it (Still to do).
 - the statement in each reader's run.
 
 One expectation of #236's block moved with the wording. No store and no golden row changed.
+
+## The ETL suite's store release collects only where the process has grown (2026-12-13)
+
+The ETL suite is the longest step of every check: about 11 of the full job's 18 to 21 minutes that day, in a job
+limited to 30. It was timed block by block, for the first time since 2026-11-16.
+
+**The profile** (`platform/qa/suite_profile.py`, new). It runs the suite as itself with a mark after each header
+comment, and records each block's seconds and the process's memory, each `release_stores()` call, and `json.load`'s
+calls and seconds by file. On the suite as it stood, 9,156 checks under 332 long headers:
+
+- *The run:* 740 seconds alone on the session's machine, 5.21 GB at its peak.
+- *The blocks:* a long tail. The golden parcels took 53 seconds. The part before the first long header took 114:
+  the lead export 18, the site memo 16, the source-text pages 13, the industrial sites export 13. No other block
+  took 20, and the forty slowest were 62% of the run.
+- *Reading stores:* `json.load` took 204 seconds in 4,203 calls. A store is read again after each release that
+  cleared it: the production index 18 times (19 seconds), Midland County's wells 13 times (16), the recent
+  production months 16 times (15), the districts' well registers 11 times (13).
+- *The release itself:* `release_stores()` took 319 seconds in 146 calls, 1.1 to 2.9 seconds each, 44% of the run.
+  Each call ended in a full collection, which walks every object the suite holds. 123 of the 146 calls left the
+  process the size they found it, and they took 268 of those seconds; from about line 41,500 on, 67 calls in a row
+  found it at 3,437 MB and left it there.
+
+**The change.** The stores a release drops are freed as their caches are cleared, by reference count: json builds no
+cycles. A full collection frees only what reference counts cannot. It is now made where the process, its caches
+cleared, is more than 64 MB larger than the last collection left it, and where its size cannot be read (off Linux).
+Every call clears every cache as before, so a later check reads its store again exactly as it did, and the names a
+call is given are dropped as before.
+
+| | Before | After |
+|---|---|---|
+| The suite alone | 740 s | 482 s |
+| Its peak | 5.21 GB | 5.21 GB |
+| `release_stores()` | 319 s in 146 calls | 36 s in 147 calls |
+| Full collections | 146 | 12 |
+| Checks | 9,156 | 9,158, with the two new ones |
+
+The suite takes 35% less time, at the same peak. The second figure of the third row is from a run under the
+profiler, which took 455 seconds in all.
+
+**Left alone:** the stores read again, about 120 of the 204 seconds. Keeping a reader through the releases is paid
+for at the peak, and the runner has 8 GB. Still to do has what each candidate holds and the two ways open.
+
+**Tests.** Two new checks beside the two that hold `release_stores()`: the rule itself, case by case (size unknown,
+no collection yet, 64.1 MB of growth, 64.0, a process that shrank); and a release made after another, which clears
+the caches again whether it collects or not. A new block runs the profiler's own checks on a suite written there (a
+header is a comment at the left margin and the top level, not a line of a string, not inside a bracket or a block,
+not before an `else`; the suite prints under the marks what it prints alone; a suite that fails leaves with its
+failure), and holds that the profiler takes every long header of the suite itself and that the marked source
+compiles. The suite's last line now counts its collections. No store and no golden row changed.

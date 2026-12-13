@@ -70,9 +70,17 @@ PRODUCTION_LIMIT_FIELDS = ("production_limit_afy_per_acre", "by_aquifer_afy_per_
                            "production_limit_by_aquifer_afy_per_acre",
                            "production_limit_by_use_afy_per_acre",
                            "by_aquifer", "by_use", "formula", "why_no_scalar")
+# A PERMIT THRESHOLD READ AND FOUND TO BE NO VOLUME AT ALL IS STILL READ. Kenedy
+# County, Mesa and Bluebonnet exempt a well by what its water is for and state no
+# gallons a day, so their exempt_gpd is null, and on exempt_gpd alone the table
+# showed the topic open: "a rule nobody here has read", of rules read line by
+# line. The field that says so in words counts as the topic held. The Edwards
+# Aquifer Authority's null stays open, as it should: its exempt_note says its
+# exemptions were not read.
+PERMIT_THRESHOLD_FIELDS = ("exempt_gpd", "the_exemptions_are_use_based_with_no_volume_threshold")
 TOPICS = (("production limit", PRODUCTION_LIMIT_FIELDS),
           ("spacing / tract size", ("spacing", "min_tract_acres")),
-          ("permit threshold", ("exempt_gpd",)),
+          ("permit threshold", PERMIT_THRESHOLD_FIELDS),
           ("curtailment / moratorium", ("moratorium",)),
           ("export", ("export",)),
           ("management zones", ("management_zones",)),

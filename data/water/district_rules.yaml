@@ -1051,18 +1051,36 @@ districts:
           says: "Apart from the LPGCD Rules, there are no other documents referring to Oil/Gas wells, to my knowledge."
   "Brazos Valley GCD":
     production_limit_afy_per_acre: null
-    basis: "no district-wide per-acre cap in the rules read; Rule (d): new Simsboro wells may not exceed 3,300 gpm; historic-use irrigation permits are not granted above 2 acre-feet per irrigated acre without production evidence; spacing of new non-exempt wells is one foot per gpm of average annual production rate from the property perimeter"
-    applies_to: "non-exempt wells; permits by need and historic use"
+    basis: "Rule 7.1(c), Production Based Acreage: the production of a new non-exempt well 'is limited by the number of contiguous acres that are legally assigned to the well site', a circle sized by a formula on the production rate, in every aquifer but the Brazos River Alluvium"
+    why_no_scalar: "THE LIMIT IS A FORMULA ON THE PRODUCTION RATE, not a figure per acre. Rule 7.1(c): 'The assigned contiguous acreage will be a circle based on the amount of groundwater production determined by the following formula', which the rules print as an image the text layer does not carry. Read from the page image on 2026-12-13, it is the average annual production rate in gallons a minute, times the 'District Spacing Requirement Between Wells', squared, times pi, divided by 43,560, giving the 'Total number of contiguous acres required to be assigned to the well site'. The rate is 'the permitted annual production amount in acre-feet multiplied by 0.62'. The acreage a permit needs therefore grows with the SQUARE of the volume asked for: twice the water takes four times the acres, so the acre-feet an acre carries falls as a permit grows, and no single per-acre figure is true"
+    formula: "contiguous acres assigned = pi x (0.62 x permitted acre-feet a year x the spacing requirement in feet per gallon a minute) squared / 43,560. Rule 6.1(b) states two spacing figures, and the label in the formula names the one between wells without a number: one foot per gallon a minute from the perimeter of the assigned property (6.1(b)(1)), and two feet per gallon a minute from a permitted or registered well in the same aquifer formation (6.1(b)(2)). A permit of 1,000 acre-feet a year is 620 gallons a minute: at one foot that is a circle of 620 feet radius, about 27.7 acres, and at two feet about 110.9 acres. Which figure the District applies is to be confirmed with it, and neither is computed for a parcel here"
+    applies_to: "new non-exempt wells in every aquifer but the Brazos River Alluvium: Simsboro wells 'that did not meet the definition of an existing well as of December 2, 2004' (7.1(c)(4)), and applications 'for new wells to be drilled in the Queen City, Sparta, Yegua-Jackson, Calvert Bluff, Carrizo and Hooper aquifers that are deemed to be administratively complete after May 9, 2013' (7.1(c)(5)). An amendment that raises the annual amount of a permit brings the whole permit under the acreage rule then in effect (7.1(c)(6)). The circles of wells registered or permitted after September 14, 2023 'shall not overlap between wells in the same aquifer' (7.1(c)(1))"
+    not_an_entitlement: "Rule 7.1(e): 'Production limits on wells will be based on evidence of beneficial use submitted in Operating Permit applications.' Rule 7.1(a) lets production on new applications 'be limited in accordance with the availability goal', and under 7.1(b) 'The District shall make a reasonable effort to not grant permit applications for more water production than is actually needed for beneficial use.' The acreage is a ceiling on what may be asked, not a grant"
+    simsboro_well_limit_gpm: 3300
+    simsboro_well_limit: "Rule 7.1(d): 'All new wells within the District that are drilled in the Simsboro Formation, must be designed and equipped to not exceed a maximum production limit of 3300 gpm under normal operating conditions.'"
+    historic_use: "Rule 8.3(g): 'For agricultural irrigation wells, the District shall not grant over 2 acre-feet per irrigated acre as historic use absent actual evidence of production'. Historic use is preserved only 'for the actual use of the water from a particular aquifer, and cannot be transferred to a different use and may not be withdrawn from a different aquifer'. Applications for a historic use operating permit were due by December 31, 2006"
     exempt_gpd: 25000
-    export: "transport permit required (Definitions 41-42)"
-    source_title: "Rules of the Brazos Valley GCD, adopted 14 August 2014 (as amended)"
-    source_url: "https://brazosvalleygcd.org/"
-    as_of: "2014-08-14"
-    status: NO_CAP
+    domestic_and_livestock_exempt_gpd: 50000
+    exempt_note: "Rule 8.1 sets two thresholds by use. (a): wells 'used solely for domestic use or for providing water for livestock or poultry that are either drilled, completed, or equipped so that they are incapable of producing more than 50,000 gallons of groundwater per day (35 gallons per minute)'. (b): wells 'used for a beneficial use other than domestic use or providing water for livestock or poultry' that are 'incapable of producing more than 25,000 gallons of groundwater per day (17 gallons per minute)'. exempt_gpd holds the 25,000 of limb (b), the one a commercial or industrial well meets. Both limbs add that 'after October 9, 2025, a new exempt well may only be allowed on a tract of land that is ten (10) acres' or larger, 'with only one exempt well for every ten (10) acres'. A well supplying a platted subdivision is not exempt (8.1(e)). Until 2026-12-13 this entry stated 25,000 alone"
+    min_tract_acres: 2
+    min_tract_note: "Rule 7.1(f): 'the minimum tract size of two (2) acres is required in order to be able to drill a water well on a tract of land within a subdivision for which a required plat under Chapter 232, Local Government Code, was approved after October 9, 2025'. It is a rule for newly platted subdivision tracts, not for every tract. Rule 7.1(g): on an application after October 9, 2025 for 'a tract of land that is less than ten (10) acres', the applicant 'is limited to one well with a pump capability not to exceed twelve (12) gallons per minute (GPM)', a well that need not be metered. A new exempt well needs ten acres (Rule 8.1)"
+    spacing: "Rule 6.1(b), for new non-exempt wells and wells registered to supply oil and gas drilling, completion or production, outside the Brazos River Alluvium: 'one foot per gallon per minute (1 ft/gpm) of average annual production rate or capacity from the perimeter of the property that is legally assigned to that well under Rule 7.1', never within 50 feet of that perimeter, and 'two feet per gallon per minute (2 ft / gpm)' of the same rate 'from a permitted or registered well in the same aquifer formation'. In the Brazos River Alluvium, and for exempt domestic and livestock wells, the spacing of the Department of Licensing and Regulation applies, and 'no well may be drilled less than fifty (50) feet from the adjacent property lines' (6.1(c)-(d)). These distances govern wells registered or permitted after September 14, 2023 (6.1(a))"
+    moratorium: "no moratorium appears in the rules. Rule 7.2 ties curtailment to the District-wide average drawdown of an aquifer, on a three-year average, against the drawdown adopted as its desired future condition, at three levels: over 65 percent (Level 1), over 80 percent (Level 2) and over 90 percent (Level 3). At Level 3 'Groundwater production shall be reduced based on a pro rata formula to be determined by the Board', historic permits least, non-historic permits issued on or before July 15, 2026 more, and 'All new use production permits issued after July 15, 2026' most. Those new permits also carry a condition that curtails them at Level 1, under which 'The permittee shall not be curtailed below one acre-foot/acre/year of the contiguous acreage associated with the permit(s) while in DFC Threshold Level 1.' Whether any aquifer stands at a threshold today was not read here"
+    monitoring_wells_for_large_permits: "Rule 7.2(c)(7), as of July 15, 2026: a new application, or an amendment raising production, that must bring a hydrogeologic study 'shall install one (1) monitoring well for every 800 acre-feet/year of permitted groundwater', at the expense of the permittee, a number the Board may reduce"
+    permit_term: "Rule 8.5(b): 'All operating permits and permit renewals are effective for a term of five (5) years from the date a permit is granted', and a permit 'will automatically expire three years from its issuance if the permitted well(s) has not been completed', unless its holder pays fees on the highest authorized amount to keep it for the rest of that first term"
+    export: "Rule 10.1: 'Groundwater produced from a well within the District may not be transported outside the District's boundaries unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules.'"
+    export_exceptions: "Rule 10.2(a): 'A District-issued transport permit is required for all water that is transported out of the District.' No permit is needed for 'groundwater that is part of a manufactured product' (10.2(c)), nor for water produced within the authorization of a Railroad Commission permit (8.1(c)(1)). The rules as amended July 15, 2026 no longer excuse a property that straddles the boundary or the contiguous service area of a retail public utility: a holder who moved water out 'without a transport permit under a prior exception' is granted a Limited Prior Use Transport Permit for its highest year of 2015 to 2025, free of export fees, only if it asks by February 1, 2027"
+    export_fee: "Rule 9.1(c) lets the District charge an export fee by negotiation or at 'a rate not to exceed 20 cents for each thousand gallons, in addition to the District's production fee', a ceiling that rises three percent a year"
+    next_step: "confirm with the District which of its two spacing figures the acreage formula of Rule 7.1(c) uses — the limit is held as that formula, and no single per-acre figure is true here (see why_no_scalar)"
+    source_title: "Rules of the Brazos Valley GCD, adopted December 4, 2004, as amended through July 15, 2026"
+    source_url: "https://brazosvalleygcd.org/files/?upf=dl&id=28594"
+    read_before: "until 2026-12-13 this entry was read from rules it dated August 14, 2014, as amended, and stood at NO_CAP. It named the 3,300 gallon-a-minute limit, the two acre-feet of historic irrigation use and the one-foot spacing, and missed the acreage formula of Rule 7.1(c), which is an image a reading of the text does not see. Its oilfield block has been read from the rules amended through July 15, 2026 since 2026-10-29"
+    as_of: "2026-07-15"
+    status: PARTIAL
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
     oilfield:
       read_from: Rules of the Brazos Valley GCD, adopted December 4, 2004, as amended through July 15, 2026
-      date_note: the adopted rules the district's file browser lists as approved and amended July 15, 2026, read in place of the draft for the 8-8-24 public hearing that the passages store holds
+      date_note: the adopted rules the district's file browser lists as approved and amended July 15, 2026, read in place of the draft for the 8-8-24 public hearing that the passages store held until 2026-12-13, when the reader's pick was put right and the store read this document
       source_url: https://brazosvalleygcd.org/files/?upf=dl&id=28594
       source_sha256: 86bbaa65672a763d1bf274545eaccb9e35bf006b3db790cfbc6373b36f99984e
       read_on: '2026-10-29'
@@ -1099,18 +1117,23 @@ districts:
         quote: may also recommend issuance of a temporary permit for a period not to exceed 4 months
   "Bluebonnet GCD":
     production_limit_afy_per_acre: null
-    basis: "the rules give the Board authority to limit production by acreage, tract size, acre-feet per acre or gpm per well site per acre (Rule 8, methods 2-4) but set no numeric district-wide cap"
-    applies_to: "non-exempt wells; permit conditions set case by case"
-    exempt_gpd: 25000
-    export: "transport permit (Rule 9.4)"
-    source_title: "Rules of the Bluebonnet GCD, approved 13 April 2023"
-    source_url: "https://www.bluebonnetgroundwater.org/regulations/"
-    as_of: "2023-04-13"
+    basis: "Rule 6.1.A: 'Before granting or denying a permit for a new well, the District shall consider whether to regulate the production of groundwater by' six listed methods or any combination of them, among them 'Limiting the amount of water produced based on acreage or tract size' and 'Limiting the maximum amount of water that may be produced on the basis of acre-feet per acre or gallons per minute per well site per acre'. The rules set a figure for none of them, so there is no district-wide per-acre cap and a limit is a condition of the permit"
+    applies_to: "non-exempt wells, permit by permit. Rule 6.1.D: 'To the extent possible, the District shall issue permits up to the point that the total volume of exempt and permitted groundwater production will achieve an applicable desired future condition.'"
+    exempt_gpd: null
+    the_exemptions_are_use_based_with_no_volume_threshold: "Rule 8.3.B exempts by what the water is for, not by how much. Registered and approved for drilling, but needing no operating or transport permit, are 'A well or wells used for domestic use on a single tract of land', 'Agricultural wells', a rig-supply well on the terms of the statute, a Chapter 134 mining well, monitoring wells, aquifer storage and recovery wells, and a well supplying for up to 180 days a rig that is drilling a well the District has permitted. A well supplying a subdivision that needs plat approval is not exempted (8.3.G). The rules state no gallons-a-day threshold, and the only 25,000 gallons in them is the yearly ceiling in the definition of a monitoring well. Until 2026-12-13 this entry carried the statutory 25,000 gallons a day, which these rules do not use"
+    export: "Rule 8.4.A: 'Before any person transports any water out of the District from a well that is located within the District, the person must obtain a transport permit from the District.' Section 10 governs it"
+    export_exceptions: "Rule 10.2 asks no permit for 'groundwater that is part of a manufactured product', for water 'used on property that straddles the District boundary line', or for water used within the service area of an existing retail public utility contiguous to the District"
+    export_fee: "Rule 8.3.H: water from an exempt well that leaves the District pays 'production and transport fees under Rule 9'. The figures are in the fee stores, read from Rule 9.1 and the District's schedule"
+    spacing: "Rule 5.1.B: 'All new wells must comply with the spacing and location requirements set forth under the Texas Water Well Drillers and Pump Installers Administration Rules, Title 16, Part 4, Chapter 76, Texas Administrative Code', unless the Department of Licensing and Regulation grants a variance. The District sets no distance of its own. Under 5.1.D the spacing of a nonexempt well 'shall be determined based on a hydrogeological report required under Rule 8.5F', and the Board 'may, among other things, require wells to be spaced a certain distance from property lines or adjoining wells'. A well is drilled within thirty feet of its permitted location (5.1.C)"
+    source_title: "Rules of the Bluebonnet GCD, adopted and effective September 11, 2025"
+    source_url: "https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/07/APPROVED-Bluebonnet-GCD-Rules-revisions-2025-11-095.pdf"
+    read_before: "until 2026-12-13 this entry was read from the rules approved April 13, 2023. It cited a Rule 8 for the methods of limiting production and a Rule 9.4 for the transport permit, which in the rules adopted September 11, 2025 are Rule 6.1.A and Rule 8.4 with Section 10. Its oilfield block has been read from the 2025 rules since 2026-10-29"
+    as_of: "2025-09-11"
     status: NO_CAP
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
     oilfield:
       read_from: Rules of the Bluebonnet GCD, adopted and effective September 11, 2025
-      date_note: the rules the district's regulations page lists as effective, read in place of the October 17, 2018 rules the passages store holds
+      date_note: the rules the district's regulations page lists as effective, read in place of the October 17, 2018 rules the passages store held until 2026-12-13, when the reader's pick was put right and the store read this document
       source_url: https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/07/APPROVED-Bluebonnet-GCD-Rules-revisions-2025-11-095.pdf
       source_sha256: 92d195b0445d35e8218e6530f583a5cdd0031329bdb54667a0f33748ec7986e0
       read_on: '2026-10-29'
@@ -1952,28 +1975,28 @@ districts:
     production_limit_afy_per_acre: 3.00
     basis: "Rule 6.3 Setting Production Limits, C: 'In no event may the annual production amount exceed three acre feet per year per acre of surface area designated in the application as production area for the well.' The designated production area 'must be owned by the applicant or must be area in which the applicant has acquired groundwater' rights"
     not_an_entitlement: "Rule 6.3.B: the production limit for a well requiring an operating permit 'shall be set at an annual amount that the District determines does not unreasonably affect existing groundwater and surface water resources or existing permit holders' — three acre-feet per acre is the ceiling on that determination, not the amount granted"
-    applies_to: "wells requiring an operating permit, against the production area designated in the application"
-    exempt_gpd: 25000
-    export: "not read in this pass"
-    source_title: "Mid-East Texas GCD Rules, effective October 24, 2023"
-    source_url: "https://metgcd.org/"
-    as_of: "2023-10-24"
+    applies_to: "wells requiring an operating permit, against the production area designated in the application, 'all of which must be contiguous to the property where the producing well is located' (6.3.C(1)), in 'applications for new wells and applications to increase production from historic wells' (6.3.D)"
+    cap_needs_a_desired_future_condition: "Rule 6.3.C(3): 'This section does not apply to groundwater production from any groundwater reservoir or subdivision of a groundwater reservoir that does not have a designated Desired Future Condition.' Which of the District's aquifers have one was not read here"
+    exempt_gpd: 50400
+    exempt_note: "Rule 8.9.A exempts from an operating permit a well 'used solely for domestic use, for providing water to livestock, poultry, or wildlife if the well is drilled, completed, or equipped so that it is incapable of producing more than 35 gallons of groundwater per minute', 'unless the well will be used to supply water for a subdivision of land for which a plat approval is required by Chapter 232, Local Government Code'. The District writes the exemption as a rate and sets no tract size: 35 gallons a minute is 50,400 gallons a day, about twice the statutory 25,000. This entry said 25,000 until 2026-12-13, a figure neither these rules nor those effective October 24, 2023 state. An exempt well is still registered (Rule 8.1)"
+    export: "Rule 10.1: 'Groundwater produced from within the District may not be exported outside the District's boundaries unless the Board has issued the well owner an export permit', however the water is moved"
+    export_exceptions: "Rule 10.1 does not count as export 'incidental use', 'an agricultural operation that overlaps or is adjacent to the District boundary', or distribution 'within a single, aggregate system of a retail public water system that overlaps the District boundary'"
+    export_fee: "Rule 9.1.C lets the District charge an exporter a negotiated fee, or 'an export fee of $0.212 per thousand gallons of water exported'"
+    spacing: "Rule 5.6.B: a new well is 'No closer than 50 feet from the property line of any adjoining landowner'. A non-exempt well completed in the Carrizo-Wilcox, Queen City-Sparta or Yegua-Jackson sands is spaced from any other well in the same sands by what it can produce: up to and including 500 gallons per minute 'a minimum of 1,000 feet', above that 'a minimum of 1,500 feet'. Other aquifers are 'considered on a case-by-case basis'. Signed waivers from the adjoining landowners lift the requirement (5.7.C), and it does 'not apply to wells drilled on the same property by the same well owner' (5.7.E)"
+    mitigation_plan: "Rule 8.3, adopted January 29, 2026: 'the District shall require a mitigation plan, acceptable to the District, to be included in the application', saying what the permit holder does if its pumping drops the water level in a registered or permitted well, spoils its water or damages its casing or equipment, with 'a specifically enumerated time schedule'. 'Subsection A. only applies to an application to withdraw in excess of 1,500 acre-feet of groundwater annually.'"
+    historic_use: "Rule 8.2.C, added January 29, 2026: a registered or permitted well 'existing and operational prior to or on January 1, 2026, may be designated under a historic use status certification', for 'the maximum amount of groundwater withdrawn and put to a beneficial use in any one calendar year' of 'the period between January 1, 2010, and December 31, 2025'. 'Historic use status is not a vested right of the permittee or well owner.' It passes with a change of ownership only by a permit amendment that 'does not increase the amount of withdrawal or change the purpose of use, the place of use, or the point of withdrawal'"
+    what_the_amendment_of_january_2026_changed: "the Rule Revision Record of these rules lists, for January 29, 2026, Rules 5.2, 5.5, 5.6, 5.7, 8.1, 8.2, 8.3, 8.9, 9.1, 10.2, 10.3, 14.4, 14.6, 14.7, 14.10, 15.7 and 16.5. Compared section by section on 2026-12-13 with the rules effective October 24, 2023, fetched again for it: Rule 8.2 was rewritten around four kinds of permit and historic use status. Rule 8.3 on mitigation plans is new. Rule 8.9 gains an exemption for 'A water well drilled for temporary use to supply water for a rig actively engaged in drilling a groundwater production well permitted by the district.' Rule 9.1.C separates 'a maximum production fee of $0.17 per thousand gallons of water used' from 'an export fee of $0.212 per thousand gallons of water exported', where it had read 'a combined production and export fee', and no longer waives production fees of $50 or less. Rules 3, 4, 6.3, 8.8 and 10.1, which this entry and its oilfield block quote, differ only in the page headers"
+    source_title: "Mid-East Texas GCD Rules, effective January 29, 2026"
+    source_url: "https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf"
+    as_of: "2026-01-29"
     status: VERIFIED
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
     oilfield:
-      read_from: Mid-East Texas GCD Rules, effective October 24, 2023
-      source_url: https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf
-      source_sha256: f32ca03a6cef2cd269b594f3eb62a81f2fd57dc9b6ca271af0dd5ad793de5bb0
-      read_on: '2026-10-29'
-      superseded:
-        "on": "January 29, 2026"
-        did: "put revised rules into effect on"
-        by: "the rules the District's site lists as 'Current District Rules (Effective 1-29-2026)'"
-        known_from: "the District's rules page (https://www.metgcd.org/rules), read 2026-12-13, which lists the rules read here as 'Previous District Rules (Effective 10-24-2023)'. The sweep of 2026-09-16 had recorded both links, and the reader took the first on the page"
-        revised_rules_url: "https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf"
-        revised_rules_sha256: "81cb0afbec6f5eebbc3b36ed5462e7341397c323b3cbe7108f25297cf1ee8f71"
-        revised_rules_are: "a text document of 86 pages"
-        read_here: "not yet"
+      read_from: Mid-East Texas GCD Rules, effective January 29, 2026
+      source_url: https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf
+      source_sha256: 81cb0afbec6f5eebbc3b36ed5462e7341397c323b3cbe7108f25297cf1ee8f71
+      read_on: '2026-12-13'
+      read_before: "from the rules effective October 24, 2023 (sha256 f32ca03a6cef2cd269b594f3eb62a81f2fd57dc9b6ca271af0dd5ad793de5bb0), on 2026-10-29. Every quote below is in both texts word for word, under the same rule numbers"
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 4.3.A

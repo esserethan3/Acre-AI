@@ -16,8 +16,8 @@ district is written to twice.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Status: SENT 2026-10-31; this is the draft, and the text as sent is records_requests/water/sent/2026-10-31/25_mid_east_texas_groundwater_conservation_district.txt
-Why this district: its rules (Mid-East Texas GCD Rules, effective October 24, 2023, read by hand 2026-10-29) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'Mid-East Texas Groundwater Conservation District' in data/water/district_rules.yaml)
-Rules read from: https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf
+Why this district: its rules (Mid-East Texas GCD Rules, effective January 29, 2026, read by hand 2026-12-13) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'Mid-East Texas Groundwater Conservation District' in data/water/district_rules.yaml)
+Rules read from: https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf
 Website on record: http://www.metgcd.org
 Locator finding: PRODUCTION_REPORT_PUBLISHED — not one the permit-register letter is prepared for, so this is the only letter prepared for the District
 Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; sent 2026-10-31
@@ -36,8 +36,8 @@ or registration form that applies to such a well, including any such record
 that applies, or declines to apply, the exemption in Water Code § 36.117(b)(2)
 for a well supplying a rig drilling an oil or gas well.
 
-The District's rules (Mid-East Texas GCD Rules, effective October 24, 2023,
-read by hand 2026-10-29) were read and no provision on such a well was found in
+The District's rules (Mid-East Texas GCD Rules, effective January 29, 2026,
+read by hand 2026-12-13) were read and no provision on such a well was found in
 them. I am requesting EXISTING RECORDS. I am not asking the District to answer
 a question, create a new document, give an opinion, or decide any application.
 If the District has no such record, saying so is a complete response. If the

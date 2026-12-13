@@ -610,7 +610,7 @@
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=430386092002008&rn=RN101252054"
    },
    "rules_key":"Brazos Valley GCD",
-   "rules_status":"NO_CAP",
+   "rules_status":"PARTIAL",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://www.brazosvalleygcd.org"
@@ -8697,7 +8697,7 @@
   "overlay_unmatched":[],
   "rules_held":95,
   "rules_matching_no_authority":[],
-  "rules_restamped":"2026-11-11",
+  "rules_restamped":"2026-12-13",
   "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{

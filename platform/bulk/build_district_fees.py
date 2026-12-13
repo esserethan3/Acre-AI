@@ -86,7 +86,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_district_rule_docs import not_kept  # noqa: E402
-from fetch_district_rules import doc_rank, raw_path  # noqa: E402
+from fetch_district_rules import doc_rank, raw_path, says_previous  # noqa: E402
 
 VERSION = "district-fees-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -194,16 +194,53 @@ HAND_READ = {
                  "be negotiated'. Until 2026-11-14 this note read the ceiling as one on export, and the store carried "
                  "the language's basis")},
     "Mid-East Texas Groundwater Conservation District": {
+        "page": 36,
         "finding": "CEILING_ONLY",
-        "charged_on": "BOTH_APPEAR",
-        "note": ("read; Rule B states a ceiling in two different units for two use classes ($0.25 per acre-foot "
-                 "for irrigation, $0.17 per thousand gallons for any other purpose) and sends the rate itself to "
-                 "the Board: 'The production fee rate shall be established by the Board.' Rule C is NOT a second, "
-                 "adopted rate — it offers two methods the District MAY impose for an export fee, 'a fee "
-                 "negotiated between the District and the exporter' OR 'a combined production and export fee of "
-                 "$0.17 per thousand gallons'. A figure offered as one of two options a district may choose is "
-                 "not a rate in force, and this finding is pinned here because the permissive verb sits about "
-                 "200 characters ahead of the figure, out of reach of any lead window this file can safely use")},
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read against the rules effective January 29, 2026; Rule 9.1.B states a ceiling in two different "
+                 "units for two use classes ($0.25 per acre-foot for irrigating agricultural crops, $0.17 per "
+                 "thousand gallons for any other purpose) and Rule 9.1.A sends the rate itself to the Board: 'The "
+                 "production fee rate shall be established by the Board.' Rule 9.1.C is NOT a second, adopted rate "
+                 "— it offers two methods the District MAY use for an export fee, 'a fee negotiated between the "
+                 "District and the exporter' OR 'a maximum production fee of $0.17 per thousand gallons of water "
+                 "used and an export fee of $0.212 per thousand gallons of water exported'. A figure offered as one "
+                 "of two options a district may choose is not a rate in force, and this finding is pinned here "
+                 "because the permissive verb sits about 200 characters ahead of the figure, out of reach of any "
+                 "lead window this file can safely use. Until the amendment of January 29, 2026 the second method "
+                 "read 'a combined production and export fee of $0.17 per thousand gallons of water used', and this "
+                 "store called the basis BOTH_APPEAR. The ceiling is on the production fee. The export figure is "
+                 "carried apart (export)"),
+        # what the rules say of a fee on water leaving the District, where that is not the record's own finding
+        "export": {"finding": "DISCRETIONARY_RATE_IN_RULES", "rule": "Rule 9.1.C(2)",
+                   "figures": ["$0.212 per thousand gallons"],
+                   "quote": "an export fee of $0.212 per thousand gallons of water exported",
+                   "note": ("one of two methods the District may use, the other 'a fee negotiated between the "
+                            "District and the exporter'")}},
+    # Two more whose current rules the rules reader first picked on 2026-12-13, read against their pages that day:
+    # each caps its WATER USE fee, and the language found no word for production beside the figures.
+    "Bluebonnet Groundwater Conservation District": {
+        "page": 50,
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read against page 50 (printed 44), Rule 9.1 of the rules approved September 11, 2025: 'Pursuant to "
+                 "the District Act, the initial water use fee may not exceed' $1.00 per acre-foot for agricultural "
+                 "use or $0.17 per thousand gallons for any other purpose, the fee being paid 'for water developed "
+                 "from non-exempt wells and exempt wells used to transport water outside the District' at a rate "
+                 "'established by Board resolution'. The export fee is Rule 9.1.B, which follows the figures: a "
+                 "negotiated fee, or 'a rate not to exceed the greater of 20 cents for each thousand gallons or a 50 "
+                 "percent surcharge, in addition to the district's production fee', a ceiling in words the figure "
+                 "pattern does not read. The language gave the basis as export, for the word in the next sentence")},
+    "Brazos Valley Groundwater Conservation District": {
+        "page": 43,
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read against page 43 (printed 39), Rule 9.1 of the rules last amended July 15, 2026: '(a) Pursuant "
+                 "to the District Act, the water use fee may not exceed' $0.25 per acre-foot for irrigating "
+                 "agricultural crops or operating existing steam electric stations and $0.0425 per thousand gallons "
+                 "for any other purpose, on 'water that may be withdrawn from non-exempt wells', which '(b)' lets "
+                 "rise 'at a cumulative rate of up to three percent per year'. The export fee is 9.1(c): a "
+                 "negotiated fee, or 'a rate not to exceed 20 cents for each thousand gallons, in addition to the "
+                 "District's production fee', in words the figure pattern does not read. '(d) The fees listed herein "
+                 "reflect the fees allowed by state law. Actual fees are reflected in the district schedule of "
+                 "fees.' The language found no basis beside the figures")},
     # The four the charge-basis test surfaced, read here against their pages.
     # Three of them turned out to be the same fee, and not the one this store
     # is named for.
@@ -403,11 +440,11 @@ FINDING_RANK = {"ADOPTED_IN_RULES": 0, "DISCRETIONARY_RATE_IN_RULES": 1, "CEILIN
 
 
 def in_order(read: list[dict]) -> list[dict]:
-    """The documents read for one district, the one its record is made from first: a document that is not the rules
-    after every one that may be, then by what the finding says about fees, then as the rules reader ranks them, then
-    the longer text."""
-    return sorted(read, key=lambda r: (doc_rank(r["doc"]) >= NOT_THE_RULES, FINDING_RANK.get(r["finding"], 9),
-                                       doc_rank(r["doc"]), -len(r["flat"])))
+    """The documents read for one district, the one its record is made from first: a document that is not the rules,
+    or that its own title calls a previous version, after every one that may be the rules now, then by what the
+    finding says about fees, then as the rules reader ranks them, then the longer text."""
+    return sorted(read, key=lambda r: (doc_rank(r["doc"]) >= NOT_THE_RULES or says_previous(r["doc"]),
+                                       FINDING_RANK.get(r["finding"], 9), doc_rank(r["doc"]), -len(r["flat"])))
 
 
 def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = None) -> dict:
@@ -475,6 +512,10 @@ def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = 
             "charged_on": basis,
             "charged_on_from_language": basis_from_language if basis_from_language != basis else None,
             "charged_on_read_by_hand": bool(hand.get("charged_on")),
+            # A fee on water leaving the district, read by hand, where the record's own finding answers the
+            # production question and the same rule also prints an export figure (Mid-East Texas GCD's Rule 9.1.C
+            # as amended January 29, 2026): the export line reads this and not the record's figures.
+            "export_read_by_hand": hand.get("export"),
             # A rate that covers one use class does NOT settle the district's
             # production rate, and this field is what stops the fee-document
             # search and the prepared requests dropping such a district. The

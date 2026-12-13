@@ -13343,6 +13343,12 @@ of 12-12 for the gas well IDs:
   Gardendale one more violation at one more well. Two 5-year counts fell by one as the window moved with the file's
   date.
 - `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The amendment of 11-17 is gone from the store, and its effect is not.* The store of 11-08 was amended in place on
+  2026-11-17: its 16 violations citing Chapter 4 alone moved to the waste and pit rules, with a record of the
+  amendment in its meta. The builder has given them that group since, so a store built now carries no such record,
+  and the same 16 are with the waste and pit rules. A check of the ETL suite held the record itself, and stopped the
+  first run of `checks.sh` on this change; nothing was pushed. It holds the group now, and the record where a store
+  still carries one.
 
 **The protection depths** (`protection_depths.json.gz`) were rebuilt and are not landed.
 

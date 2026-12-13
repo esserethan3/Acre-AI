@@ -100,10 +100,19 @@ _REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file_
 # seconds and 28 MB, 12 times; and the Storm Prediction Center's reports (hazards._spc), 0.4 seconds and 31 MB, 4
 # times. A check that points one of them at another file calls its module's own reload(), itself or through
 # pointed_at(), so what a check sees is unchanged.
+# Three more since 2026-12-13, and these are not small: RRC's production index (oilproduction._index, and _by_api
+# built from it) takes 1.4 seconds to build and holds 434 MB, and the suite read it 18 times; the recent months
+# (oilproduction._recent) take 0.9 seconds and hold 340 MB, read 16 times. They are kept because the suite's memory is
+# the same with them kept, measured along the whole run with platform/qa/suite_profile.py: 5,154 MB at its peak, which
+# comes before any block reads them; 4,840 MB at the highest point after it and 3,492 MB at the end, in blocks that
+# read them anyway. The suite read the index 6 times and the months 7 with them kept, each after a check's reload(),
+# and ran 29 seconds shorter. The wells of a county (oilwells.county, eight counties held at once) were tried with
+# them and left out: 16 seconds more, and the highest point after the peak 290 MB higher, within 25 MB of the peak.
 KEPT_READERS = frozenset({("protectiondepths", "_load"), ("protectiondepths", "_plugged"), ("protectiondepths", "_h15"),
                           ("protectiondepths", "_meta"), ("districtoilfield", "_load"), ("gcdnames", "_rows"),
                           ("gcdnames", "_pairs"), ("wellbores", "_load"), ("oilfieldsupply", "_load"),
-                          ("drillingpermits", "_load"), ("oilfieldlens", "_units"), ("hazards", "_spc")})
+                          ("drillingpermits", "_load"), ("oilfieldlens", "_units"), ("hazards", "_spc"),
+                          ("oilproduction", "_index"), ("oilproduction", "_by_api"), ("oilproduction", "_recent")})
 
 
 # The full collection is made only where the process has grown (2026-12-13). Timed that day with
@@ -1325,9 +1334,9 @@ check(_gcn_kept._rows.cache_info().currsize == 1 and _gcn_kept._pairs.cache_info
       "...and keeps built the readers KEPT_READERS names (the names of TWDB's district layer here), while it clears "
       "the rest (the production index's metadata here)")
 _kept_fns = [getattr(__import__(_km), _kf, None) for _km, _kf in sorted(KEPT_READERS)]
-check(len(_kept_fns) == 12 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
+check(len(_kept_fns) == 15 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
                                   and (_kv.__module__, _kv.__qualname__) in KEPT_READERS for _kv in _kept_fns),
-      "each of the 12 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
+      "each of the 15 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
       "reader renamed cannot drop out of the list unseen")
 # The full collection is made where the process has grown since the last one, and where its size cannot be read
 # (2026-12-13); the caches are cleared at every call, as the two checks above hold.

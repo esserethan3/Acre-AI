@@ -5396,6 +5396,16 @@ record cites by hash is on `main`.
   minutes against 11.2, the presentation suite 51 seconds against 45, the portal suite 126 against 98, the tenancy
   suite 41 against 36 and the type check 89 against 72. Five of the six steps took longer than in run 3606. The job
   ended 9.3 minutes inside its 30-minute limit.
+- *2026-12-13, #240:* the ETL suite's store release collecting only where the process has grown, and the suite's
+  profiler: `9a146f61`. `checks.sh` passed in full on it in 15.9 minutes (10:02 to 10:18 UTC), where the five changes
+  before it took 19 to 20; its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3610 (id 49097520648), passed every step from 10:19 to 10:25
+  UTC. #240 merged with a merge commit, `1b167014`, at 10:25 UTC. The push that merged it ran the full job, run 3611
+  (id 49098122247), from 10:25 to 10:44 UTC: every suite and the type check passed, in 18.8 minutes, against run
+  3608's 20.7. The ETL suite took 8.2 minutes against 11.6. The runner was a slow one: the checkout took 54 seconds
+  against 53, the presentation suite 57 against 51, the portal suite 144 against 126, the tenancy suite 44 against
+  41 and the type check 109 against 89, each longer than in run 3608, and the suite still took 3.4 minutes less. The
+  job ended 11.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7697,14 +7707,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   held file", at the end of this file). The readers that cannot be run now are given the same when their sources
   are next read: `well_tests_check.py`, `drilling_permits_check.py`, `oil_wells_check.py`, `offset_design_check.py`,
   `fracfocus_check.py`, `unit_water_check.py`, `pw_chemistry_check.py` and `sdr_check.py`.
-- **The stores the ETL suite reads again (2026-12-13).** `json.load` takes about 200 of the suite's seconds, and
-  some 120 of them are second and later readings of a store a release had cleared: the production index 18 times,
-  the recent production months 16, a big county's wells 13 to 17, the districts' well registers 11. Keeping a reader
-  through the releases is paid for in memory at the suite's peak (5.2 GB, under the runner's 8): the production
-  index holds 312 MB, 434 with its index by API number, the recent months 340, a county's wells 108 to 135 each and
-  up to eight counties at once, the registers 366. None was added to the kept readers. Two ways are open: keep the
-  two or three that cost least beside what they save, measured on the runner; or clear the caches only where the
-  process is above a budget, as the collection now is. Either is measured with `platform/qa/suite_profile.py` first.
+- **The stores the ETL suite reads again (2026-12-13).** `json.load` took about 200 of the suite's seconds, some
+  120 of them second and later readings of a store a release had cleared. The production index and the recent
+  months are kept through the releases since that day ("The production index kept", at the end of this file), which
+  left about 170. Still read again: a big county's wells 13 to 17 times, tried and left out for their memory; the
+  districts' well registers 11 times (366 MB); TWDB's recorder wells and the BRACS geology 9 each (158 and 387 MB);
+  the flood elevations 6 (350 MB). Each would be tried as the production index was, with
+  `platform/qa/suite_profile.py`: kept only where the suite's memory is the same at its peak, after it and at its
+  end.
 - **The H-8 store names no dump (2026-12-13).** `build_h8_spills.py` places a lease's reports by the wells the
   Production Data Query dump lists, and its meta does not say which dump. Its reader holds the dump to the one the
   wells store names. At the store's next build the builder should record the dump's listing day, size and sha256.
@@ -13864,3 +13874,35 @@ header is a comment at the left margin and the top level, not a line of a string
 not before an `else`; the suite prints under the marks what it prints alone; a suite that fails leaves with its
 failure), and holds that the profiler takes every long header of the suite itself and that the marked source
 compiles. The suite's last line now counts its collections. No store and no golden row changed.
+
+## The production index kept through the suite's releases (2026-12-13)
+
+The second thing the profile showed (the section before this one): the suite read RRC's production index 18 times
+and the recent production months 16, once after each release that had cleared them, 35 seconds of `json.load`.
+
+- *What they hold,* each built in a fresh process: the index 312 MB, 434 with its index by API number, in 1.4
+  seconds; the recent months 340 MB in 0.9.
+- *Tried in memory only,* the suite's source changed as it was run and not on disk: with the three readers kept
+  (`oilproduction._index`, `_by_api` and `_recent`), the suite's memory was the same at the three points that
+  matter. Its peak, 5,154 MB, comes before any block reads them. The highest point after it, 4,840 MB, and the end,
+  3,492 MB, are in blocks that read them anyway. The suite read the index 6 times and the months 7, each after a
+  check's own `reload()`, and ran 29 seconds shorter under the profiler.
+- *The wells of a county* (`oilwells.county`, eight counties held at once) were tried with them: 16 seconds more
+  saved, and the highest point after the peak 290 MB higher, within 25 MB of the peak. They were left out.
+- *Kept:* the three production readers, fifteen kept readers in all, with the measurement written beside the list
+  in the suite. A check that points the production store elsewhere calls the module's `reload()` before and after,
+  as every such check already did, so what a check sees is unchanged.
+
+| The suite alone, on the session's machine | Seconds | Peak |
+|---|---|---|
+| As it stood | 740 | 5.21 GB |
+| The collection made only where the process has grown (#240) | 482 | 5.21 GB |
+| The production index and recent months kept | 419 | 5.21 GB |
+
+The last step is larger than the 29 seconds measured under the profiler: two runs of the suite differ by some 20
+seconds by themselves. On the runner, #240's change alone took the suite from 11.6 minutes to 8.2 (run 3611, a slow
+runner).
+
+**Tests.** The check that holds each kept reader to a cached reader of its module, under the name the list gives,
+now counts fifteen. The suite passed in full with the readers kept: 9,160 checks. No store and no golden row
+changed.

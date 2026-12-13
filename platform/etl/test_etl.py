@@ -48113,8 +48113,8 @@ _sdgl13 = _qcgl13.same_documents
 check(_sdgl13([dict(_dagl13, bytes=10)], [_dagl13], "2026-11-10") == (True, "the document the store read on 2026-11-10")
       and _sdgl13([_dbgl13, _dagl13], [_dagl13, _dbgl13]) == (True, "the 2 documents the store read")
       and _sdgl13([_dcgl13], [_dagl13], "2026-11-10")
-      == (False, "NOT the document the store read on 2026-11-10: 1 held that the store did not read (a.pdf); 1 the "
-                 "store read and not held (a.pdf). A row that differs may differ by the document")
+      == (False, "NOT the document the store read on 2026-11-10: sha256 cccccccccccccccc… held, aaaaaaaaaaaaaaaa… "
+                 "read. A row that differs may differ by the document")
       and _sdgl13([_dagl13], [_dagl13, _dbgl13])
       == (False, "NOT the documents the store read: 1 the store read and not held (b.pdf). A row that differs may "
                  "differ by the document")
@@ -48360,6 +48360,81 @@ check(len(_drh813) == 1 and _hexh813.fullmatch(_drh813[0]["sha256"]) and int(_dr
       f"none: RRC's of {_dlh813}; a later dump, a dump with no note and no store are each said")
 del _qah813, _sph813, _sdh813, _ah813, _bh813, _wkh813, _dyh813, _hexh813, _drh813, _dlh813, _mineh813, _laterh813
 del _dsh813
+
+# ---------------------------------------- every reader of a held file says whether it is the store's (2026-12-13)
+print("\nsix more readers of held files say, before any row, whether the file is the one their store read")
+import hashlib as _hlhf13                                                    # noqa: E402
+import inspect as _inhf13                                                    # noqa: E402
+import shutil as _shhf13                                                     # noqa: E402
+import tempfile as _tfhf13                                                   # noqa: E402
+_qahf13 = os.path.join(_REPO, "platform", "qa")
+_sphf13 = list(sys.path)
+sys.path.insert(0, _qahf13)
+import casing_depths_check as _cdhf13                                        # noqa: E402
+import class_vi_check as _cvhf13                                             # noqa: E402
+import orphan_golden_check as _oghf13                                        # noqa: E402
+import qa_common as _qchf13                                                  # noqa: E402
+import salinity_check as _slhf13                                             # noqa: E402
+import usable_water_check as _uwhf13                                         # noqa: E402
+import violations_check as _vihf13                                           # noqa: E402
+sys.path[:] = _sphf13
+_tdhf13 = _tfhf13.mkdtemp(prefix="held_file_")
+_pfhf13 = os.path.join(_tdhf13, "a file.txt")
+with open(_pfhf13, "wb") as _fhhf13:
+    _fhhf13.write(b"held" * 300000)
+_hfhf13 = _qchf13.held_file(_pfhf13)
+_sdhf13 = _qchf13.same_documents
+_othf13 = {"name": "a file.txt", "sha256": "f" * 64, "bytes": 1200000}
+check(_hfhf13 == {"name": "a file.txt", "sha256": _hlhf13.sha256(b"held" * 300000).hexdigest(), "bytes": 1200000}
+      and _qchf13.held_file(_pfhf13, "as named")["name"] == "as named"
+      and _sdhf13([_hfhf13], [dict(_hfhf13, bytes=None)], "2026-12-13")
+      == (True, "the document the store read on 2026-12-13")
+      and _sdhf13([_hfhf13], [_othf13], "2026-11-08")
+      == (False, f"NOT the document the store read on 2026-11-08: sha256 {_hfhf13['sha256'][:16]}… held, "
+                 "ffffffffffffffff… read. A row that differs may differ by the document"),
+      "a held file is taken by its name, sha256 and size, read through once; one file held where the store read "
+      "another is said by the two hashes")
+_hexhf13 = _re.compile(r"[0-9a-f]{64}")
+_dayhf13 = _re.compile(r"\d{4}-\d{2}-\d{2}")
+_rdhf13 = {"usable_water_check": _uwhf13.store_read(), "casing_depths_check": _cdhf13.store_read(),
+           "violations_check": _vihf13.store_read(), "orphan_golden_check": _oghf13.store_read(),
+           "class_vi_check": _cvhf13.store_read(), "salinity_check": _slhf13.store_read()}
+check(all(docs and _dayhf13.fullmatch(str(day)) and all(_hexhf13.fullmatch(str(d["sha256"])) and d["name"]
+                                                        for d in docs)
+          and len({d["sha256"] for d in docs}) == len(docs) and _sdhf13(docs, docs, day)[0]
+          for docs, day in _rdhf13.values()),
+      "  each takes what its store read from the store's own record of it: "
+      + ", ".join(f"{k} {len(v[0])} read {v[1]}" for k, v in sorted(_rdhf13.items())))
+with open(_cvhf13.STORE, encoding="utf-8") as _fhhf13:
+    _cjhf13 = json.load(_fhhf13)
+_shthf13 = [p["fact_sheet"] for p in _cjhf13["projects"] if isinstance(p.get("fact_sheet"), dict)]
+check(_rdhf13["usable_water_check"] == _rdhf13["casing_depths_check"]
+      and len(_rdhf13["usable_water_check"][0]) == 1 and int(_rdhf13["usable_water_check"][0][0]["bytes"]) > 10 ** 8
+      and [d["name"] for d in _rdhf13["violations_check"][0]] == ["VIOLATIONS.txt", "dbf900.txt.gz"]
+      and _rdhf13["violations_check"][0][1]["bytes"] is None
+      and _rdhf13["orphan_golden_check"][0][0]["name"].endswith(".zip")
+      and int(_rdhf13["orphan_golden_check"][0][0]["bytes"]) > 0
+      and [d["name"] for d in _rdhf13["class_vi_check"][0]] == ["tracker.pdf"] + [s["file"] for s in _shthf13]
+      and len(_shthf13) >= 1
+      and _rdhf13["salinity_check"][0] == [{"name": "GWDBDownload.zip", "bytes": None,
+                                            "sha256": _rdhf13["salinity_check"][0][0]["sha256"]}],
+      "  the two readers of the protection depths take the one Full Wellbore file; the violations reader its file "
+      "and the wellbore file its wells were joined through; the orphan reader the list's zip; the carbon storage "
+      f"reader the tracker and {len(_shthf13)} fact sheets; the salinity reader the GWDB download, by sha256 alone")
+_pehf13 = os.path.join(_tdhf13, "empty.json")
+with open(_pehf13, "w", encoding="utf-8") as _fhhf13:
+    json.dump({"meta": {"version": "x"}, "projects": []}, _fhhf13)
+_pghf13 = os.path.join(_tdhf13, "none.json.gz")
+check(all(m.store_read(p) == ([], None) for m in (_uwhf13, _cdhf13, _vihf13, _oghf13, _cvhf13, _slhf13)
+          for p in (_pehf13, _pghf13)),
+      "  a store that records no file, and a store that is not there, give none: the reader then says it is held "
+      "to no store")
+check(all("same_documents(" in _inhf13.getsource(m.main) and "store_read()" in _inhf13.getsource(m.main)
+          for m in (_uwhf13, _cdhf13, _vihf13, _oghf13, _cvhf13, _slhf13)),
+      "  and each reader's run says it before any row")
+_shhf13.rmtree(_tdhf13, ignore_errors=True)
+del _hlhf13, _inhf13, _shhf13, _tfhf13, _qahf13, _sphf13, _tdhf13, _pfhf13, _fhhf13, _hfhf13, _sdhf13, _othf13
+del _hexhf13, _dayhf13, _rdhf13, _cjhf13, _shthf13, _pehf13, _pghf13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

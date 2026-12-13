@@ -5378,6 +5378,15 @@ record cites by hash is on `main`.
   portal suite 98 against 112, the tenancy suite 37 against 38 and the type check 67 against 92. Five of the six
   steps took less time than in run 3602; the ETL suite took two seconds more. The job ended 11.3 minutes inside its
   30-minute limit.
+- *2026-12-13, #237:* University Lands' two rows and the H-8 row counted: `3bf876ef`. `checks.sh` was a minute in
+  when the session's machine restarted (07:22 UTC); nothing had been pushed. Run again from the start, it passed in
+  full, 19 minutes (07:23 to 07:42 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3605 (id 49083201574), passed every step from 07:42
+  to 07:47 UTC. #237 merged with a merge commit, `d74c66b8`, at 07:47 UTC. The push that merged it ran the full job,
+  run 3606 (id 49083662815), from 07:47 to 08:06 UTC: every suite and the type check passed, in 18.8 minutes,
+  against run 3604's 18.7. The checkout took 57 seconds against 53, the ETL suite, two blocks larger, 11.2 minutes
+  against 11.1, the presentation suite 45 seconds against 43, the portal suite 98 as before, the tenancy suite 36
+  against 37 and the type check 72 against 67. The job ended 11.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7674,8 +7683,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reach (the desalination plants, demand, supply wells, water quality and the produced-water permits). Each is
   counted when its source is next read, and a fact its reader does not write is given to the reader then. Three
   readers still print what they measure for a person to compare: `fracfocus_check.py`, `rrc_loc_check.py` and
-  `sdr_check.py`. A reader whose document can be fetched again says whether it is the store's, as six do now; the
-  others' readers are given the same when their sources are next read.
+  `sdr_check.py`. Twelve readers say whether the file they hold is the one their store read ("Every reader of a
+  held file", at the end of this file). The readers that cannot be run now are given the same when their sources
+  are next read: `well_tests_check.py`, `drilling_permits_check.py`, `oil_wells_check.py`, `offset_design_check.py`,
+  `fracfocus_check.py`, `unit_water_check.py`, `pw_chemistry_check.py` and `sdr_check.py`.
 - **The H-8 store names no dump (2026-12-13).** `build_h8_spills.py` places a lease's reports by the wells the
   Production Data Query dump lists, and its meta does not say which dump. Its reader holds the dump to the one the
   wells store names. At the store's next build the builder should record the dump's listing day, size and sha256.
@@ -13741,3 +13752,48 @@ usable-water rows. Thirteen kinds, 380 checked facts, are not counted yet (Still
   no store.
 
 No store and no golden row changed.
+
+## Every reader of a held file says whether it is the store's (2026-12-13)
+
+Six readers said that day whether the document they held was the one their store read (the two sections before
+this one). The readers of files that had never been lost said nothing of it: each held its file to the download
+note beside it, or to nothing. They say it now, each from its store's own record of what it read.
+
+| Reader | What it holds | Said on 2026-12-13 |
+|---|---|---|
+| `class_vi_check.py` | the tracker and seven fact sheets | the 8 documents the store read on 2026-12-13 |
+| `salinity_check.py` | TWDB's GWDB download | the document the store read on 2026-12-12 |
+| `orphan_golden_check.py` | RRC's orphan-list zip | the document the store read on 2026-12-12 |
+| `violations_check.py` | the violations and Full Wellbore files | the 2 documents the store read on 2026-12-13 |
+| `casing_depths_check.py` | the Full Wellbore file | NOT the document the store read on 2026-11-08 |
+| `usable_water_check.py` | the Full Wellbore file | NOT the document the store read on 2026-11-08 |
+
+- *Each was run again live* on the golden file as committed, after the change. The first five agree on 8 of 8
+  rows. The usable-water reader agrees on 1 of 8, as before, by the eight figures RRC's file of 12-12 moves: its
+  first line now gives the reason by the two files' hashes (`6f072148…` held, `5a317427…` read), and the note at its
+  end still gives the two dates. `casing_depths_check.py` reads the same later file and agrees all the same: no
+  depth it writes moved.
+- *The counts did not move:* 17 of 17, 12 of 12, 8 of 8 and 21 of 21, and 116 of 124 for the usable-water rows.
+- *Where the record is.* The protection depths and the violations store keep a `file` record (name, size and
+  sha256), and the violations store a `wellbore` record too, a sha256 with no size. The orphan store keeps
+  `download_sha256` and `download_bytes`. The Class VI store keeps its tracker's record in its meta and each fact
+  sheet's with its project. The salinity store keeps the GWDB download's sha256. A reader takes only those records
+  from its store.
+- *One file for another* is now said by the two hashes, not as one document held and one not held under the same
+  name (`qa_common.same_documents`). `qa_common.held_file` gives a held file's name, sha256 and size, the file read
+  through once.
+
+That makes twelve readers that say whose file they hold. The readers that cannot be run today have not been given
+it (Still to do).
+
+**Tests.** A new block of the ETL suite, five checks, none making a request:
+
+- a held file's record, and the two-hash wording;
+- each of the six readers' store records on the committed stores, each a sha256 of 64 hex digits with a day;
+- what each record is: the one wellbore file for the two readers of the protection depths, two files for the
+  violations reader, the tracker and each fact sheet for the carbon storage reader, a sha256 alone for the salinity
+  reader;
+- a store with no record, and no store at all;
+- the statement in each reader's run.
+
+One expectation of #236's block moved with the wording. No store and no golden row changed.

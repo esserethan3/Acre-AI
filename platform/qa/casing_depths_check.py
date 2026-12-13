@@ -75,8 +75,18 @@ def store_depths() -> dict:
     return {f"{int(a):08d}": depth_of(iv) for a, iv in zip(d.get("api") or [], d.get("intervals") or []) if iv}
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The Full Wellbore file the store says it read, by its sha256 and size, and the day: of the store's meta."""
+    f = (qa.store_meta(path) or {}).get("file") or {}
+    if not f.get("sha256"):
+        return [], None
+    return ([{"name": f.get("name") or "the file", "sha256": f["sha256"], "bytes": f.get("bytes")}],
+            str(f.get("downloaded") or "")[:10] or None)
+
+
 def main() -> int:
     golden = qa.parcels(sys.argv[1])
+    print("the file held is " + qa.same_documents([qa.held_file(sys.argv[2])], *store_read())[1])
     wells = {}
     for name, p in golden.items():
         lat, lon = p["record"]["location.lat"], p["record"]["location.lon"]

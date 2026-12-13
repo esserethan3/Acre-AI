@@ -39,6 +39,7 @@ import qa_common as qa
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "rrc_class_vi")
+STORE = os.path.join(ROOT, "data", "water", "class_vi.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 REACH = 50
 TOUCH_M = 100.0
@@ -61,6 +62,19 @@ def held(raw: str) -> dict:
         if len(b) != f["bytes"] or hashlib.sha256(b).hexdigest() != f["sha256"]:
             raise SystemExit(f"{f['file']}: not the file the manifest records")
     return man
+
+
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The documents the store says it read, the tracker and each noticed project's fact sheet, each by its sha256
+    and size, and the day. Of the store, only those records are read: no application and no project figure."""
+    if not os.path.exists(path):
+        return [], None
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    recs = [d.get("meta", {}).get("tracker")] + [p.get("fact_sheet") for p in d.get("projects") or []]
+    docs = [{"name": r.get("file") or "a document", "sha256": r["sha256"], "bytes": r.get("bytes")}
+            for r in recs if isinstance(r, dict) and r.get("sha256")]
+    return docs, (d.get("meta", {}).get("retrieved") if docs else None)
 
 
 def pdf_words(path: str) -> list[dict]:
@@ -312,6 +326,8 @@ def main() -> int:
     golden, out_path = sys.argv[1], sys.argv[2]
     raw = sys.argv[3] if len(sys.argv) > 3 else RAW
     man = held(raw)
+    print("the documents held are " + qa.same_documents(
+        [{"name": f["file"], "sha256": f["sha256"], "bytes": f["bytes"]} for f in man["files"]], *store_read())[1])
     files = {f["file"] for f in man["files"]}
     if "tracker.pdf" not in files:
         raise SystemExit("the manifest holds no tracker")

@@ -50,6 +50,7 @@ import well_tests_check as wtc                                            # noqa
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 FILE = os.path.join(ROOT, "data", "water", "raw", "rrc_ice", "VIOLATIONS.txt")
+STORE = os.path.join(ROOT, "data", "water", "rrc_violations.json.gz")
 FIELDS = ("OPERATOR_NAME", "P5_OPERATOR_NO", "DISTRICT", "OIL_LEASE_GAS_WELL_ID", "LEASE_FAC_NAME", "API_NO", "COUNTY",
           "WELL_NO", "DRILLING_PERMIT_NO", "FIELD_NAME", "VIOLATED_RULE", "VIOLATED_RULE_DESC", "MAJOR_VIOL_IND",
           "COMPLIANT_ON_REINSP", "LAST_ENF_ACTION", "LAST_ENF_ACTION_DATE", "VIOLATION_DISC_DATE")
@@ -199,6 +200,15 @@ def near(lat: float, lon: float, placed: dict[str, list[dict]], counts: Counter)
     return out
 
 
+def store_read(path: str = STORE) -> tuple[list[dict], str | None]:
+    """The two files the store says it read, the violations file and the Full Wellbore file its wells were joined
+    through, each by its sha256 (and its size, where the store gives it), and the day: of the store, its meta alone."""
+    meta = qc.store_meta(path) or {}
+    docs = [{"name": f.get("name") or key, "sha256": f["sha256"], "bytes": f.get("bytes")}
+            for key in ("file", "wellbore") for f in [meta.get(key) or {}] if f.get("sha256")]
+    return docs, (meta.get("retrieved") if docs else None)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[1] == "--self-test":
         return self_test()
@@ -207,6 +217,8 @@ def main(argv: list[str]) -> int:
     golden, out_path = argv[1], argv[2]
     counts: Counter = Counter()
     asof, got = wtc.file_dates(FILE)
+    print("the two files held are " + qc.same_documents([qc.held_file(FILE), qc.held_file(wtc.WELLBORE)],
+                                                        *store_read())[1])
     with open(FILE, encoding="latin-1", newline="") as fh:
         rows = list(violations(fh, got, counts))
     if not counts["records"] or counts["records_not_17_fields"] > 0.01 * counts["records"]:

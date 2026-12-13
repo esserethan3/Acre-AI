@@ -49,7 +49,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `apo_sites.json` | FRESH | daily | source states | — | 2026-12-13 | 0 | 30 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-11-02 | 41 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-11-02 | 41 | 365 |
-| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-11-02 | 41 | 90 |
+| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-12-13 | 0 | 90 |
 | `class_vi.json` | FRESH | as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready | observed | 2026-12-07 | 2026-12-13 | 0 | 30 |
 | `desal_plants.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 41 | 180 |
 | `desal_supply.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 41 | 180 |

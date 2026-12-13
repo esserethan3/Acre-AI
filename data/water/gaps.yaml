@@ -488,7 +488,14 @@ datasets:
       County GCDs adopted revised rules on December 1, 8 and 9, 2026, and their blocks, read from the rules of
       October 2024, now say so before any answer. The revised rules are to be read: Victoria County's and Texana's
       are text documents of 101 pages, and Calhoun County's is posted only inside its resolution, a scan of 105
-      pages. Refugio GCD's revision was set for hearing on December 10, 2026, and its site shows no later rules
+      pages. Refugio GCD's revision was set for hearing on December 10, 2026, and its site shows no later rules.
+      A FOURTH WAS READ FROM ITS PREVIOUS RULES (2026-12-13). Mid-East Texas GCD's site lists the rules read here
+      as "Previous District Rules (Effective 10-24-2023)" and beside them "Current District Rules (Effective
+      1-29-2026)". The rules reader takes the first of equally ranked documents on a page, and that was the earlier
+      one. The block says so before any answer, and the current rules, a text document of 86 pages, are to be read.
+      A title that states a later day should outrank an earlier one. Tried on the documents the sweep of September
+      holds, that changes the pick for this district and for two whose blocks were already read from the later
+      rules (Bluebonnet and Brazos Valley GCDs)
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

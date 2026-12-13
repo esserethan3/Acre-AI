@@ -5460,6 +5460,18 @@ record cites by hash is on `main`.
   against 7.5, the presentation suite 58 seconds against 56, the portal suite 147 against 128, the tenancy suite 44
   against 42 and the type check 107 against 101; the checkout took 46 seconds against 64. The job ended 11.9 minutes
   inside its 30-minute limit.
+- *2026-12-13, #248:* Refugio GCD's temporary moratorium recorded, and three districts' superseded rules said to be:
+  `fae5e464`. `checks.sh` passed in full on it in 17.5 minutes (16:17 to 16:35 UTC), its ETL suite at 9,207 checks.
+  Its runner-parity stage found the change reaching the derived step alone, through the two clause modules, and ran
+  the stage's probe source, earthquakes, which passed in 139 seconds. Its smoke job, tests run 3624 (id
+  49135022739), passed every step from 16:35 to 16:41 UTC. #248 merged with a merge commit, `ce550cd0`, at 16:41
+  UTC. The push that merged it ran the full job, run 3625 (id 49135688135), from 16:41 to 16:56 UTC: every suite and
+  the type check passed, in 14.5 minutes, against run 3623's 18.1, on a faster runner. The ETL suite, one block
+  larger, took 6.0 minutes against 7.8, the presentation suite 44 seconds against 58, the portal suite 102 against
+  147, the tenancy suite 34 against 44 and the type check 82 against 107; the checkout took 49 seconds against 46.
+  The job ended 15.5 minutes inside its 30-minute limit. A first commit of the same change, `59e0befd`, was undone
+  before any push: its message said the half acre-foot cap's words were gone from Victoria County's revised rules,
+  and they are not.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7713,6 +7725,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   if its rules page shows amended rules, and by 2027-01-31, its outside date. **For Ethan:** Bee GCD lists a
   "Moratorium Resolution" on beegcd.com/application-forms, and its site resets connections from here: the
   resolution is unread. No district's site has been searched for orders as such.
+- **Mid-East Texas GCD's current rules, unread (from 2026-12-13):** effective 2026-01-29, a text document of 86
+  pages. The entry and its oilfield block were read from the rules its site lists as previous, and the clause now
+  says so. Read the current rules into the entry. And give the rules reader a tie-break: of equally ranked documents
+  on a page, the one whose title states the later day. Bluebonnet and Brazos Valley GCDs' oilfield blocks were read
+  by hand from their later rules. Their base entries are dated 2023-04-13 and 2014-08-14 as amended: check them
+  against the later rules too ("Mid-East Texas GCD's entry was read from its previous rules", below).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14513,3 +14531,41 @@ sentence on the revised rules. A new block of seven checks:
 
 The suite ran in full before those three were restated: 9,204 checks passed and the three failed. Restated, their
 blocks pass alone, and `checks.sh` runs the whole before the push.
+
+## Mid-East Texas GCD's entry was read from its previous rules (2026-12-13)
+
+The three sister districts' pages each list their revised rules above the old ones. The rules reader, given
+equally ranked documents on a page, takes the first. To see where else that had gone wrong, its ranking was tried
+again with one more rule, a title's later day first, over the documents the sweep of September holds for the 75
+districts whose rules are read. Nothing was fetched for that. The pick changes for three.
+
+| District | The reader's pick | Later on the same page | The entry |
+|---|---|---|---|
+| Mid-East Texas GCD | rules effective 10-24-2023 | rules effective 1-29-2026 | read from the earlier rules |
+| Bluebonnet GCD | rules adopted 10-17-2018 | rules of 2023 and of 2025 | its oilfield block is from those of 2025 |
+| Brazos Valley GCD | a final draft of 8-8-24 | rules amended July 15, 2026 | its oilfield block is from those |
+
+**Mid-East Texas GCD.** Its rules page was read again today, after its robots.txt. It lists "Current District Rules
+(Effective 1-29-2026)" and "Previous District Rules (Effective 10-24-2023)". The entry and its oilfield block were
+read on 2026-10-29 from the second, by its hash: rules nine months superseded when they were read. The current
+rules are a text document of 86 pages, fetched once and not read.
+
+**What is done.** The oilfield clause for a parcel in Freestone, Leon or Madison County now says, before any
+answer: "The District put revised rules into effect on January 29, 2026, which superseded these and are not yet
+read here, so what follows is what the earlier rules said". The block's `superseded` says what the District did
+(`did`), the page giving the day the rules took effect and not the day they were adopted, and names the current
+rules by address and sha256.
+
+**What is not.** The entry's limits and its oilfield answers are still the previous rules'. The current rules are
+not read, and nothing is said here of what they change. Reading them, and the reader's tie-break, are in the list
+of what is still to do, with Bluebonnet and Brazos Valley GCDs' base entries, which are dated earlier than the
+rules their oilfield blocks were read from.
+
+**What moved.** `district_rules.yaml` gains `superseded` in a fourth block, and no value of any entry changes.
+- *Golden rows:* the seven oilfield-supply-wells rows once more, stale only because the rules file changed, and no
+  golden parcel lies in the District. `golden_now.py`: stale 7, words moved 0, checked facts moved 0.
+  `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+
+**Tests.** The block on rules superseded since they were read holds four districts, and gains a check of Mid-East
+Texas GCD's clause: eight checks. The suite then passed in full: 9,208 checks.

@@ -1965,6 +1965,15 @@ districts:
       source_url: https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf
       source_sha256: f32ca03a6cef2cd269b594f3eb62a81f2fd57dc9b6ca271af0dd5ad793de5bb0
       read_on: '2026-10-29'
+      superseded:
+        "on": "January 29, 2026"
+        did: "put revised rules into effect on"
+        by: "the rules the District's site lists as 'Current District Rules (Effective 1-29-2026)'"
+        known_from: "the District's rules page (https://www.metgcd.org/rules), read 2026-12-13, which lists the rules read here as 'Previous District Rules (Effective 10-24-2023)'. The sweep of 2026-09-16 had recorded both links, and the reader took the first on the page"
+        revised_rules_url: "https://www.metgcd.org/files/26efb626b/20260129+METGCD+Rules+%28FINAL%2C+BOOKMARKED%29.pdf"
+        revised_rules_sha256: "81cb0afbec6f5eebbc3b36ed5462e7341397c323b3cbe7108f25297cf1ee8f71"
+        revised_rules_are: "a text document of 86 pages"
+        read_here: "not yet"
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 4.3.A

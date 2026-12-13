@@ -47,22 +47,31 @@ def rings() -> dict[str, list[tuple[float, Polygon]]]:
 
 
 def phrases(lat: float, lon: float, areas: dict) -> list[str]:
+    """The row's statements as the rings give them: each area the point lies inside, with its rings; each within
+    25 km that it lies outside, nearest first; and, outside every area, the clause whole up to its source note
+    (2026-12-13)."""
     x, y = pyproj.Transformer.from_crs(4326, ALBERS, always_xy=True).transform(lon, lat)
     pt = Point(x, y)
-    inside, outside = [], []
+    inside, rings_of, outside = [], [], []
     for area, rs in areas.items():
         holding = [km for km, poly in rs if poly.contains(pt)]
         if holding:
             inside.append(f"inside the Railroad Commission's {area} Seismic Response Area, inside its {min(holding):g} km ring")
+            rings_of.append(f"the area's rings are {', '.join(f'{km:g}' for km in sorted({k for k, _ in rs}))} km")
         else:
             km, poly = rs[-1]
             d = poly.exterior.distance(pt)
             if d <= NEAR_M:
                 outside.append((d, area, km))
-    out = list(inside)
+    said = []
     for i, (d, area, km) in enumerate(sorted(outside)):
-        out.append(f"{d / 1000:.1f} km outside {'the Railroad Commission' if i == 0 else 'its'}{'' if i else chr(39) + 's'} {area} Seismic Response Area "
-                   f"(its outermost, {km:g} km ring)")
+        # the Commission is named once: by the first area outside, or before it by an area the point is inside
+        whose = "its" if i else "the" if inside else "the Railroad Commission's"
+        said.append(f"{d / 1000:.1f} km outside {whose} {area} Seismic Response Area (its outermost, {km:g} km ring)")
+    out = inside + rings_of + said
+    if said and not inside:
+        joined = said[0] if len(said) == 1 else ", ".join(said[:-1]) + ", and " + said[-1]
+        out.append(f"seismic response area: the centroid lies {joined} (RRC Seismicity Response page shapefiles")
     return out
 
 

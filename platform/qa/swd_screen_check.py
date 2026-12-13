@@ -37,6 +37,14 @@ def window(line: str) -> tuple[str, str] | None:
     return a, b
 
 
+def pressure_phrase(grads: list[float]) -> str:
+    """The row's statement of the reservoir pressure measured at the disposal wells near, whole (2026-12-13)."""
+    lo, hi, k = min(grads), max(grads), len(grads)
+    span = f"{lo:.2f} psi/ft" if round(lo, 2) == round(hi, 2) else f"{lo:.2f}–{hi:.2f} psi/ft"
+    return (f"{k:,} of the disposal wells within 5 mi {'has measured it' if k == 1 else 'have measured theirs'}, "
+            f"the latest at {span} — at {'that well' if k == 1 else 'those wells'}, not here")
+
+
 def disposal(lat: float, lon: float, line: str) -> list[str]:
     s, w, n, e = qa.box(lat, lon, 5.0)
     wells = qa.soda("givw-z9t4", {"$select": "uic_number,uic_type_injection,latitude_nad83,longitude_nad83",
@@ -61,10 +69,7 @@ def disposal(lat: float, lon: float, line: str) -> list[str]:
                     latest[r["uic_no"]] = (d, g)
         grads += [g for _, g in latest.values()]
     if grads:
-        lo, hi = min(grads), max(grads)
-        span = f"{lo:.2f} psi/ft" if round(lo, 2) == round(hi, 2) else f"{lo:.2f}–{hi:.2f} psi/ft"
-        k = len(grads)
-        out.append(f"{k} of the disposal wells within 5 mi {'has measured it' if k == 1 else 'have measured theirs'}, the latest at {span}")
+        out.append(pressure_phrase(grads))
     win = window(line)
     if near and win:
         rep, bbl = 0, 0.0

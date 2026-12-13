@@ -63,6 +63,7 @@ import gzip
 import io
 import json
 import os
+import re
 import statistics
 import sys
 from collections import Counter
@@ -581,6 +582,7 @@ def plugs_clause(near: list[tuple[float, str, dict]], got: str) -> tuple[list[st
             if lb:
                 parts.append(f"the nearest with none across it is {at}")
             lt = head + "each bore's from its latest dated letter: against that depth, " + "; ".join(parts)
+            parts = ["against that depth, " + parts[0]] + parts[1:]
         bits += [head.rstrip(", ")] + parts
         lt = "; " + lt
     flagged = "".join("; " + f for f in flags)
@@ -667,16 +669,23 @@ def main(argv: list[str]) -> int:
           f"{len(bores):,} bores near the parcels carry a letter, an H-15 with a base or a W-3 read, {len(l9):,} of "
           f"them at a surface hole on layer 9")
     results = []
+    said = set()
     for name, g in golden.items():
         pc: Counter = Counter()
         found = near(points[name][0], points[name][1], bores, own, l9, spots, pc)
-        r = read_parcel(name, (g.get("lines") or {}).get(ROW), found, got)
+        line = (g.get("lines") or {}).get(ROW)
+        said |= set(re.findall(r"(?:WBFRESH segment|segment 23|segments 14 and 16), read (\d{4}-\d{2}-\d{2})\)",
+                               line or ""))
+        r = read_parcel(name, line, found, got)
         results.append({**r, "placed": dict(pc)})
         rd = r["read"]
         print(f"  {name}: {rd['letters']['n']:,} with a letter, {rd['h15']['n']:,} with an H-15, "
               f"{rd['plugs']['bores']:,} plugged ({pc['surface_hole']:,} at a surface hole, {pc['own_position']:,} at "
               f"the file's own position, {pc['bottom_location']:,} at a bottom location; "
               f"{pc['within_0.03_mi_of_the_ring']:,} within 0.03 mi of the ring)")
+    if said - {got}:
+        print(f"the rows say their store read the file on {', '.join(sorted(said - {got}))}; this file was downloaded "
+              f"{got}. No clause whole can agree across two files: the figures one by one show what moved.")
     return qc.report(results, out_path)
 
 

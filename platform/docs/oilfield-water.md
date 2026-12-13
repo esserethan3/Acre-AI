@@ -5338,6 +5338,18 @@ record cites by hash is on `main`.
   11.3 minutes against 9.6, the presentation suite 54 seconds against 44, the portal suite 125 against 99, the
   tenancy suite 41 against 33 and the type check 86 against 75. Of those six steps, only the checkout took less time
   than in run 3594. The job ended 9.2 minutes inside its 30-minute limit.
+- *2026-12-13, #233:* a reader for the usable-water rows, the protection depths waiting for the wells store:
+  `5b331015`. The ETL suite was run once before the commit, on the tree with the rebuilt store (03:29 to 03:41 UTC),
+  and stopped on the check that holds the store's plugged bores in Martin County to the wells store's marks. The
+  store was put back and nothing of it was committed. `checks.sh` passed in full on `5b331015`, 20 minutes (03:59 to
+  04:19 UTC); its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3597 (id 49066061576), passed every step from 04:20 to 04:24 UTC. #233 merged with
+  a merge commit, `c37d2833`, at 04:24 UTC. The push that merged it ran the full job, run 3598 (id 49066480649), from
+  04:25 to 04:46 UTC: every suite and the type check passed, in 21.0 minutes, against run 3596's 20.8. The checkout
+  took 79 seconds against 62, the ETL suite, one block larger, 11.3 minutes as before, the presentation suite 54
+  seconds as before, the portal suite 123 against 125, the tenancy suite 41 as before and the type check 98 against
+  86. Of those six steps, the checkout and the type check took longer than in run 3596. The job ended 9.0 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7626,6 +7638,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   drilling permits, the well tests and the production index read that file too and fall due on their 40-day
   rechecks from 2026-12-19. The protection depths are due on their 35-day recheck from 2026-12-14 and stale from
   2027-01-18.
+- **Count the other twenty kinds of row (2026-12-13).** `golden_coverage.py` counted the hand-checked facts the
+  readers read again in fourteen kinds of row ("What the readers read again", at the end of this file). The other
+  twenty, 608 facts, wait for a download this machine no longer holds or a host that is down, held or out of reach.
+  Each is counted when its source is next read, and a fact its reader does not write is given to the reader then.
+  Four readers still print what they measure for a person to compare: `fracfocus_check.py`, `rrc_loc_check.py`,
+  `sdr_check.py` and `orphan_golden_check.py`.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13457,3 +13475,80 @@ store marks plugged.
 **The readers' README** has the reader's row and paragraph, and a short procedure, "A store rebuilt by hand": keep
 the committed copy first; a row with no reader waits for one; run the ETL suite once before the land; and rebuild
 together two stores that a check holds to each other.
+
+## What the readers read again, counted: 380 of 388 checked facts in fourteen kinds of row (2026-12-13)
+
+A reader agrees where every phrase it wrote is in the row. It says nothing of a hand-checked fact it did not write.
+The usable-water rows showed the gap: two readers, agreeing on all eight rows, wrote 18 of the rows' 124 checked
+facts (the section before this one). So the facts read again are now counted, and the readers that could be run were
+run.
+
+**The count** (`platform/qa/golden_coverage.py`). It takes the golden file and the readers' own results and lists
+each checked fact that lies inside no phrase a reader found in its row. A fact of several clauses is read where each
+clause is, a row joining its clauses with a semicolon. It reads no source. The weekly merge runs it after the
+readers (the readers' README, step 4).
+
+**The run.** Seventeen readers could reach their sources on 2026-12-13, and were run on the golden file as
+committed: the three of the usable-water rows, and those of the earthquakes, shaking, enhanced recovery, storage and
+brine, daily injection, the disposal wells' map points and UIC records, the disposal screen, the wellbores, carbon
+storage, violations, commercial waste sites, the seismic response areas and the salinity trend.
+
+- *Every row agreed with its source* for each reader: 8 of 8, and 14 of 14 for the earthquake reader, which holds
+  the disposal screen's earthquake clause too. The one exception is the usable-water reader on the later file
+  (below). That is thirteen kinds of row re-read at source on a day none of them was stale.
+- *The first count,* before any reader was touched: of the 264 checked facts in those thirteen kinds, 247 lay inside
+  a phrase a reader had found. The 17 others were written in part, compared by a person, or not read.
+- *After the readers were given the rows' words:* 264 of 264.
+
+**The readers changed,** each run again live after its change, 8 of 8, and each held to the line's own words by a
+check of the ETL suite that makes no request:
+
+- `casing_check.py` and `viewer_check.py` printed what they measured, and a person compared it with the row, figure
+  by figure. Each now writes its clause as the row gives it and holds it to the row. The comparison by hand had
+  slipped once that morning: a distance of 0.1538 mi printed to two places and read as 0.1.
+- `seismicity_check.py` writes the sentence whole. It did not name the county, as the row does. Its wording for
+  exactly one earthquake within 25 km was not the row's, so a parcel with one would have differed; none of the eight
+  has one. It now leaves out the nearest earthquake of M3 or more by the line's rule, where that one is the largest
+  already said.
+- `sra_check.py` writes the area's rings, and two areas outside joined as the row joins them. For a point inside one
+  area and outside another it named the Commission twice, where the row names it once: a parcel there would have
+  differed.
+- `wellbores_check.py` writes its clause whole, the spots mapped with no API number beside the count. Where no
+  bottom spot lies within a mile it wrote a count of none, and the row is silent: it is silent now too.
+- `disposal_uic_check.py` reads the bottom-hole pressure tests the disposal wells have filed (`qxfy-wcfs`): how many
+  wells, the span of their latest gradients and the years measured. No reader had written that sentence.
+- `swd_screen_check.py` and `daily_injection_check.py` each left off the end of a statement: where the pressure was
+  measured, and the aside on days reported at the edge of a 16-bit field's range, which now lists every such value.
+- `usable_water_check.py` writes one figure it had written only inside a whole clause, and says so plainly when its
+  file is later than the one the rows were rendered from.
+
+| Row | Checked facts read again |
+|---|---|
+| `carbon_storage` | 17 of 17 |
+| `commercial_waste_sites` | 32 of 32 |
+| `daily_injection` | 18 of 18 |
+| `disposal_wells` | 25 of 25 |
+| `enhanced_recovery` | 40 of 40 |
+| `oil_gas_wellbores` | 9 of 9 |
+| `oilfield_violations` | 21 of 21 |
+| `salinity_trend` | 12 of 12 |
+| `seismic_response_area` | 3 of 3 |
+| `seismicity` | 12 of 12 |
+| `shaking` | 50 of 50 |
+| `storage_brine` | 18 of 18 |
+| `swd_screen` | 7 of 7 |
+| `usable_water_bound` | 116 of 124 |
+
+**The eight not read** are the usable-water facts that RRC's file of 12-12 moves. The store is on the file of 11-07,
+its rebuild held for the wells store, and the reader read the later file: it differs on the seven rows that carry a
+clause, by those eight figures and by the day the file was read. On the store's own file it reads all 124.
+
+**Not counted yet:** the other twenty kinds of row, 608 checked facts. Their readers need a download this machine no
+longer holds (FracFocus, the W-10 and G-10 files, the drilling permit master, the H-8 workbooks, the GLO and
+University Lands documents, BRACS, the produced waters database, the drillers' reports) or a host that was down, held
+or out of reach (TCEQ, TWDB's services). Still to do has them.
+
+**Tests.** A new block of the ETL suite, ten checks: the count's own cases; the golden file's 996 checked facts, each
+whole inside its own row; and each changed reader's words against the line's, on made-up stores for the casing
+clause, the earthquake sentence and the map clause, on the committed rings for the response areas, and against the
+line's own functions for the pressure tests and the capped days. No store and no golden row changed.

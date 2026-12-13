@@ -7,12 +7,15 @@ Texas Open Data Portal, apart from build_uic.py and uic.py (the catch-up merge o
     qq2j-f2zm  RRC-UIC H10 Injection Monitoring, summed by the portal for those wells over the window the row names
                (so a window that has moved on since is not read as a difference), and whether any H-10 a well has
                filed marks it commercial
+    qxfy-wcfs  the bottom-hole pressure tests those wells have filed: each well's latest that gives a gradient, by
+               its date and then the later report of a day (since 2026-12-13)
 
-It writes the clause's two statements as the row words them: the wells within 5 mi with their kinds, active permits and
-commercial marks, those that reported in the window and their barrels; and the nearest active well's permit beside its
-months and barrels. A well is active where its permit is active and no plugging date is given. `viewer_check.py` reads
-the row's map points; this reads the records the map leaves out. A parcel whose row carries no such clause agrees when
-the table holds no disposal well within 5 mi.
+It writes the clause's statements as the row words them: the wells within 5 mi with their kinds, active permits and
+commercial marks, those that reported in the window and their barrels; the nearest active well's permit beside its
+months and barrels; and how many have filed a bottom-hole pressure test, with the span of their latest gradients and
+the years they were measured. A well is active where its permit is active and no plugging date is given.
+`viewer_check.py` reads the row's map points; this reads the records the map leaves out. A parcel whose row carries
+no such clause agrees when the table holds no disposal well within 5 mi.
 
     python3 platform/qa/disposal_uic_check.py platform/etl/golden/oilfield_parcels.json OUT.json
 """
@@ -26,7 +29,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qa_common as qa  # noqa: E402
 
-WELLS, H10 = "givw-z9t4", "qq2j-f2zm"
+WELLS, H10, BHP = "givw-z9t4", "qq2j-f2zm", "qxfy-wcfs"
+FRESH_PSI_FT = 0.433                  # a column of fresh water, which the row sets the gradients against
 FIELDS = ("uic_number", "api_no", "uic_type_injection", "activated_flag", "w3_plugged_date", "bbl_vol_inj",
           "max_liq_inj_pressure", "top_inj_zone", "bot_inj_zone", "latitude_nad83", "longitude_nad83")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -99,6 +103,38 @@ def reports(uics: list[str], a: dt.date, b: dt.date) -> tuple[dict, dict]:
     return h, com
 
 
+def gradients(uics: list[str]) -> list[tuple[float, str]]:
+    """[(gradient psi/ft, the day it was measured)]: each well's latest bottom-hole pressure test that gives one."""
+    out = []
+    for i in range(0, len(uics), 100):
+        part = ",".join(f"'{u}'" for u in uics[i:i + 100])
+        latest: dict = {}
+        for r in qa.soda(BHP, {"$select": "uic_no,report_id,report_conducted_date,gradient_psi_ft",
+                               "$where": f"uic_no in ({part})"}):
+            g = num(r.get("gradient_psi_ft"))
+            if not g:
+                continue
+            report = int(re.sub(r"\D", "", str(r.get("report_id") or "")) or 0)
+            d = (str(r.get("report_conducted_date") or "")[:10], report)
+            if r["uic_no"] not in latest or d >= latest[r["uic_no"]][0]:
+                latest[r["uic_no"]] = (d, g)
+        out += [(g, d[0]) for d, g in latest.values()]
+    return out
+
+
+def tests_phrase(grads: list[tuple[float, str]]) -> list[str]:
+    """The row's statement of the bottom-hole pressure tests filed; [] with none."""
+    if not grads:
+        return []
+    n, lo, hi = len(grads), min(g for g, _d in grads), max(g for g, _d in grads)
+    span = f"{lo:.2f} psi/ft" if round(lo, 2) == round(hi, 2) else f"{lo:.2f}–{hi:.2f} psi/ft"
+    ys = sorted({d[:4] for _g, d in grads if d})
+    yrs = "" if not ys else f" (measured {ys[0]})" if ys[0] == ys[-1] else f" (measured {ys[0]}–{ys[-1]})"
+    latest = f"its latest pressure gradient {span}" if n == 1 else f"the latest pressure gradient of each {span}"
+    return [f"{n:,} {'has' if n == 1 else 'have'} filed a bottom-hole pressure test, {latest}{yrs}, against "
+            f"{FRESH_PSI_FT} psi/ft for a column of fresh water"]
+
+
 def days(months: int, a: dt.date, b: dt.date) -> float:
     """The window's own days for a well that reported every month of it, else the average month's for each."""
     if months != (b.year - a.year) * 12 + b.month - a.month + 1:
@@ -106,7 +142,8 @@ def days(months: int, a: dt.date, b: dt.date) -> float:
     return ((b.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - a).days
 
 
-def phrases(near: list[dict], h: dict, com: dict, a: dt.date, b: dt.date) -> tuple[list[str], dict]:
+def phrases(near: list[dict], h: dict, com: dict, a: dt.date, b: dt.date,
+            grads: list[tuple[float, str]] | None = None) -> tuple[list[str], dict]:
     wtxt = f"{MONTHS[a.month - 1]} {a.year} to {MONTHS[b.month - 1]} {b.year}"
     w14, h1 = sum(1 for x in near if x["type"] == 1), sum(1 for x in near if x["type"] == 2)
     active, ncom = sum(1 for x in near if x["active"]), sum(1 for x in near if com.get(x["uic"]))
@@ -147,8 +184,9 @@ def phrases(near: list[dict], h: dict, com: dict, a: dt.date, b: dt.date) -> tup
     else:
         s += f"; no H-10 month reported for {wtxt}"
     read = {"wells": len(near), "w14": w14, "h1": h1, "active": active, "commercial": ncom, "reporting": len(rep),
-            "bbl": bbl, "window": wtxt, "nearest": {**x, **hx, "average_bbl_a_day": avg}}
-    return [held, s], read
+            "bbl": bbl, "window": wtxt, "nearest": {**x, **hx, "average_bbl_a_day": avg},
+            "bottom_hole_pressure_tests": len(grads or [])}
+    return [held, s] + tests_phrase(grads or []), read
 
 
 def main() -> int:
@@ -165,7 +203,7 @@ def main() -> int:
                             "read": {"wells": len(near)}})
             continue
         h, com = reports([x["uic"] for x in near], *win)
-        ph, read = phrases(near, h, com, *win)
+        ph, read = phrases(near, h, com, *win, grads=gradients([x["uic"] for x in near]))
         results.append({**qa.compare(name, "disposal_wells", line, ph), "read": read})
     return qa.report(results, sys.argv[2])
 

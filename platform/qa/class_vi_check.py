@@ -82,6 +82,40 @@ def _day(s: str) -> str | None:
     return datetime.date(int(m[3]), int(m[1]), int(m[2])).isoformat() if m else None
 
 
+CENTRED = 2.0          # a cell's lines lie this near, on average, to its row's tracking number (points)
+
+
+def _cell(ws: list[dict]) -> dict:
+    x0, x1 = min(w["left"] for w in ws), max(w["left"] + w["width"] for w in ws)
+    return {"x": (x0 + x1) / 2, "y": sum(w["top"] + w["height"] / 2 for w in ws) / len(ws), "words": ws}
+
+
+def split_cell(c: dict, rows: list[float]) -> list[dict]:
+    """A paragraph of words as the cells it holds. The tracker centres a wrapped cell on its row, and where two rows'
+    wrapped cells stand one over the other with no more room between them than between a cell's own lines, pdftotext
+    gives the two as one paragraph (the tracker of 2026-12-07: two statuses of three lines, and two of two). A
+    paragraph centred on a row is that row's cell. One that is not is cut between two of its lines, at the first cut
+    that leaves what is above it centred on a row, and what is below is read the same way; where no cut does, the
+    paragraph stays whole, as every paragraph did before 2026-12-13."""
+    def off(ws: list[dict]) -> float:
+        y = sum(w["top"] + w["height"] / 2 for w in ws) / len(ws)
+        return min(abs(y - r) for r in rows)
+    if not rows or off(c["words"]) <= CENTRED:
+        return [c]
+    lines: dict = {}
+    for w in c["words"]:
+        lines.setdefault(round(w["top"] + w["height"] / 2, 1), []).append(w)
+    ys = sorted(lines)
+    for i in range(1, len(ys)):
+        above = [w for y in ys[:i] for w in lines[y]]
+        below = [w for y in ys[i:] for w in lines[y]]
+        if off(above) <= CENTRED:
+            rest = split_cell(dict(_cell(below), col=c.get("col")), rows)
+            if all(off(r["words"]) <= CENTRED for r in rest):
+                return [dict(_cell(above), col=c.get("col"))] + rest
+    return [c]
+
+
 def tracker(path: str) -> tuple[str, list[dict]]:
     """(the tracker's own last-updated date, [one dict an application])."""
     words = pdf_words(path)
@@ -95,11 +129,7 @@ def tracker(path: str) -> tuple[str, list[dict]]:
     pars: dict = {}
     for w in words:
         pars.setdefault((w["page_num"], w["block_num"], w["par_num"]), []).append(w)
-    cells = []
-    for ws in pars.values():
-        x0, x1 = min(w["left"] for w in ws), max(w["left"] + w["width"] for w in ws)
-        y = sum(w["top"] + w["height"] / 2 for w in ws) / len(ws)
-        cells.append({"x": (x0 + x1) / 2, "y": y, "words": ws})
+    cells = [_cell(ws) for ws in pars.values()]
     top_row = min(c["y"] for c in cells if re.fullmatch(r"\d{5}", c["words"][0]["text"]) and len(c["words"]) == 1)
     band = [c for c in cells if upd[0]["top"] + upd[0]["height"] < c["y"] < top_row - 5]
     centre = {}
@@ -114,7 +144,8 @@ def tracker(path: str) -> tuple[str, list[dict]]:
     heads = [c for c in body if c["col"] == "tracking" and len(c["words"]) == 1
              and re.fullmatch(r"\d{5}", c["words"][0]["text"])]
     apps = {h["words"][0]["text"]: {"_y": h["y"]} for h in heads}
-    for c in body:
+    rows = [h["y"] for h in heads]
+    for c in (part for c in body for part in split_cell(c, rows)):
         if c["col"] in NEVER or c["col"] == "tracking":
             continue
         h = min(heads, key=lambda h: abs(h["y"] - c["y"]))

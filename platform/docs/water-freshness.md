@@ -14,9 +14,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| DUE | 11 | past its recheck interval, under twice it |
+| DUE | 6 | past its recheck interval, under twice it |
 | UNDECLARED | 14 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 169 | rechecked inside its interval |
+| FRESH | 174 | rechecked inside its interval |
 | ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 8 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -26,17 +26,12 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ's records come: the request sent 2026-10-31 (PIR 122177) was estimated at $72.00 on 2026-11-13, and the records follow within ten business days of a written acceptance; MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
-| `apo_sites.json` | DUE | daily | source states | — | 2026-11-10 | 33 | 30 |
-| `class_vi.json` | DUE | as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready | observed | 2026-11-05 | 2026-11-10 | 33 | 30 |
 | `flash_flood_risk.json` | DUE | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | 2026-11-06 | 37 | 30 |
 | `fracfocus_tx.json.gz` | DUE | five days a week | source states | 2026-10-29 | 2026-10-29 | 45 | 30 |
 | `lpst_sites.json` | DUE | daily | source states | — | 2026-11-07 | 36 | 30 |
 | `nfip_communities.json` | DUE | OpenFEMA's dataset record carries a refresh of 2026-11-05 and its Texas rows were last changed between 2026-08-25 and 2026-09-18; FEMA states no schedule | observed | 2026-09-18 | 2026-11-05 | 38 | 30 |
 | `npdes_sics.json` | DUE | weekly | source states | — | 2026-11-01 | 42 | 30 |
 | `plan_reviews.json` | DUE | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-02 | 41 | 30 |
-| `shakemaps.json.gz` | DUE | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-11-10 | 33 | 30 |
-| `wq_general_permits.json` | DUE | daily | source states | — | 2026-11-07 | 36 | 30 |
-| `wq_permits.json` | DUE | daily | source states | — | 2026-11-07 | 36 | 30 |
 | `ccn_release.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 89 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 82 | 400 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 82 | 180 |
@@ -51,9 +46,11 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-10-31 | 43 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-02 | 41 | 180 |
 | `water_conservation.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 87 | 180 |
+| `apo_sites.json` | FRESH | daily | source states | — | 2026-12-13 | 0 | 30 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-11-02 | 41 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-11-02 | 41 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-11-02 | 41 | 90 |
+| `class_vi.json` | FRESH | as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready | observed | 2026-12-07 | 2026-12-13 | 0 | 30 |
 | `desal_plants.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 41 | 180 |
 | `desal_supply.json` | FRESH | every four to five years: built in 2005, updated in 2010, 2015, 2020 and 2024 | source states | — | 2026-11-02 | 41 | 180 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 88 | 365 |
@@ -169,6 +166,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-12-12 | 1 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 42 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-12-12 | 1 | 30 |
+| `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-12-13 | 0 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 86 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 43 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-12-12 | 1 | 90 |
@@ -218,6 +216,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wave_action.json.gz` | FRESH | a line changes when a coastal map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 36 | 90 |
 | `well_tests.json.gz` | FRESH | monthly: 'Available by the 27th' | source states | 2026-10-24 | 2026-11-08 | 35 | 40 |
 | `wells/wells.meta.json` | FRESH | continuous: reports are added as drillers file them | observed | — | 2026-11-01 | 42 | 120 |
+| `wq_general_permits.json` | FRESH | daily | source states | — | 2026-12-13 | 0 | 30 |
+| `wq_permits.json` | FRESH | daily | source states | — | 2026-12-13 | 0 | 30 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 88 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 88 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 88 | — |
@@ -292,17 +292,12 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | Store | Command |
 |---|---|
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
-| `apo_sites.json` | `python3 platform/bulk/build_apo_sites.py` |
-| `class_vi.json` | `python3 platform/bulk/build_class_vi.py` |
 | `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `fracfocus_tx.json.gz` | `python3 platform/bulk/build_fracfocus.py` |
 | `lpst_sites.json` | `python3 platform/bulk/build_lpst.py` |
 | `nfip_communities.json` | `python3 platform/bulk/build_nfip_communities.py` |
 | `npdes_sics.json` | `python3 platform/bulk/build_npdes_sics.py` |
 | `plan_reviews.json` | `python3 platform/bulk/build_plan_reviews.py` |
-| `shakemaps.json.gz` | `python3 platform/bulk/build_shakemaps.py` |
-| `wq_general_permits.json` | `python3 platform/bulk/build_wq_general_permits.py` |
-| `wq_permits.json` | `python3 platform/bulk/build_wq_permits.py` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `dfc_district_tracking.json` | `python3 platform/bulk/build_dfc_district_tracking.py` |
 | `district_agol_probe.json` | `python3 platform/bulk/probe_district_agol.py` |
@@ -317,9 +312,11 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `springs.json` | `python3 platform/bulk/build_springs.py` |
 | `swqm_stations.json` | `python3 platform/bulk/build_swqm_stations.py` |
 | `water_conservation.json` | `python3 platform/bulk/build_water_conservation.py` |
+| `apo_sites.json` | `python3 platform/bulk/build_apo_sites.py` |
 | `bgpz.json` | `python3 platform/bulk/build_bgpz.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
 | `bracs_geology.json` | `python3 platform/bulk/build_bracs_gis.py --fetch` |
+| `class_vi.json` | `python3 platform/bulk/build_class_vi.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `desal_supply.json` | `python3 platform/bulk/build_desal_supply.py` |
 | `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |
@@ -435,6 +432,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `rrc_wellbores.json.gz` | `python3 platform/bulk/build_rrc_wellbores.py` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
 | `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
+| `shakemaps.json.gz` | `python3 platform/bulk/build_shakemaps.py` |
 | `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
 | `spring_flow.json.gz` | `python3 platform/bulk/build_spring_flow.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |
@@ -484,6 +482,8 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `wave_action.json.gz` | `python3 platform/bulk/build_wave_action.py` |
 | `well_tests.json.gz` | `python3 platform/bulk/build_well_tests.py --fetch` |
 | `wells/wells.meta.json` | `python3 platform/bulk/build_wells.py` |
+| `wq_general_permits.json` | `python3 platform/bulk/build_wq_general_permits.py` |
+| `wq_permits.json` | `python3 platform/bulk/build_wq_permits.py` |
 | `wqp_results.json` | `python3 platform/bulk/build_wqp_results.py` |
 | `wqp_stations.json` | `python3 platform/bulk/build_wqp_stations.py` |
 | `dfc_2021.json` | `python3 platform/bulk/build_dfc.py` |

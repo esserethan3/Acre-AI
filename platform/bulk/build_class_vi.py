@@ -185,14 +185,18 @@ def _header(lines: list) -> tuple[int, list]:
             break
     else:
         raise RuntimeError("the tracker has no header naming 'Operator Name' and 'Application Status'")
-    centers, taken = [], set()
+    centers, taken = [], []
     for name, labels in COLUMNS:
         xs = []
         for lab in labels:
             for k, ln in enumerate(block):
-                pos = [m.start() for m in re.finditer(re.escape(lab), ln) if (k, m.start()) not in taken]
-                if pos:                              # a repeated label ("Date") goes to the next column naming it
-                    taken.add((k, pos[0]))
+                # A repeated label ("Date") goes to the next column naming it, and never to a "Date" that is part of
+                # a label already found: until 2026-12-13 the approval column took the one inside "Hearing Date", which
+                # put its centre a character and a half from the docket column's.
+                pos = [m.start() for m in re.finditer(re.escape(lab), ln)
+                       if not any(k == tk and a <= m.start() < z for tk, a, z in taken)]
+                if pos:
+                    taken.append((k, pos[0], pos[0] + len(lab)))
                     xs.append(pos[0] + len(lab) / 2)
                     break
         if not xs:
@@ -205,7 +209,14 @@ def _header(lines: list) -> tuple[int, list]:
 
 def tracker_cells(text: str) -> list:
     """Each tracker row as {column: text}: a row is the line holding its tracking number, and a wrapped cell's other
-    lines, printed just above or below it, go to the nearest such line; a line as near to two rows is refused."""
+    lines, printed just above or below it, go to the nearest such line.
+
+    A LINE AS NEAR TO TWO ROWS (2026-12-13). The tracker centres a wrapped cell on its row's line, so a cell of three
+    lines has one as far above the row as another is below. Such a line goes to the row that has the other: the row
+    for which every cell on the line has a cell of the same column on the line mirrored through the row. Where both
+    rows have it, or neither, the line is refused, as every such line was before that day. The tracker of 2026-12-07
+    was the first to need it: a status of three lines, "Public Comment / Period (will expire on / 01/25/27)", begins
+    two lines under the row above it."""
     lines = text.splitlines()
     end, centers = _header(lines)
     bounds = [(centers[j][1] + centers[j + 1][1]) / 2 for j in range(len(centers) - 1)]
@@ -234,8 +245,14 @@ def tracker_cells(text: str) -> list:
                 raise RuntimeError(f"a tracking-column entry that is not a tracking number: {ln.strip()[:80]!r}")
             d = sorted((abs(k - t), t) for t in keyed)
             if len(d) > 1 and d[0][0] == d[1][0]:
-                raise RuntimeError(f"a line as near to two of the tracker's rows: {ln.strip()[:80]!r}")
-            groups[d[0][1]].append(k)
+                mine = {col((s + e) / 2) for s, e, _t in _tokens(ln)}
+                own = [t for _far, t in d[:2] if 0 <= 2 * t - k < len(body) and 2 * t - k not in groups
+                       and mine <= {col((s + e) / 2) for s, e, _t in _tokens(body[2 * t - k])}]
+                if len(own) != 1:
+                    raise RuntimeError(f"a line as near to two of the tracker's rows: {ln.strip()[:80]!r}")
+                groups[own[0]].append(k)
+            else:
+                groups[d[0][1]].append(k)
         else:
             groups[k].append(k)
     out = []
@@ -288,8 +305,10 @@ def application(cells: dict, known: set) -> dict:
     top, bottom = (int(x.replace(",", "")) for x in iv.groups())
     if not 1000 <= top < bottom <= 30000:
         raise RuntimeError(f"{tr}: interval {top}-{bottom} ft")
-    prot = (cells.get("protested") or "").strip()
-    if prot not in ("Yes", "No", "-", ""):
+    # "Yes (withdrawn)", on two lines, from the tracker of 2026-12-07: a protest made and then withdrawn. It is kept as
+    # a protest, with the withdrawal beside it, since the application was protested and "No" would say it never was.
+    prot = " ".join((cells.get("protested") or "").split())
+    if prot not in ("Yes", "No", "-", "", "Yes (withdrawn)"):
         raise RuntimeError(f"{tr}: protested {prot!r}")
     status = " ".join((cells.get("status") or "").split())
     if not status:
@@ -297,7 +316,8 @@ def application(cells: dict, known: set) -> dict:
     return {"tracking": tr, "counties": names, "offshore": offshore, "districts": dists,
             "formation": " ".join((cells.get("formation") or "").split()) or None, "wells": int(wells),
             "interval_ft": [top, bottom], "submitted": _date(cells.get("submitted")), "status": status,
-            "protested": {"Yes": True, "No": False}.get(prot), "hearing_referred": _date(cells.get("hearing")),
+            "protested": {"Yes": True, "No": False, "Yes (withdrawn)": True}.get(prot),
+            "protest_withdrawn": prot == "Yes (withdrawn)", "hearing_referred": _date(cells.get("hearing")),
             "approved": _date(cells.get("approved")), "amends": None, "neighbours": []}
 
 

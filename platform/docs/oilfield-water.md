@@ -5296,6 +5296,27 @@ record cites by hash is on `main`.
   suite 47 seconds against 44, the portal suite 113 against 100, the tenancy suite 37 against 35 and the type check
   77 against 75. All six steps took longer than in run 3586, the checkout by ten minutes. The job ended 23 seconds
   inside its 30-minute limit (Still to do, "the 30-minute limit again").
+- *2026-12-12, #229:* Northern Trinity GCD's rules as amended 27 October 2026: `c84562ff`. `checks.sh` passed in full
+  on it, 20 minutes (23:30 to 23:50 UTC); its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3589 (id 49042410369), passed every step from 23:51
+  to 23:55 UTC. #229 merged with a merge commit, `32ee733d`, at 23:56 UTC. The push that merged it ran the full job,
+  run 3590 (id 49042864324), from 23:56 UTC to 00:17 UTC on 12-13: every suite and the type check passed, in 21.2
+  minutes, against run 3588's 29.6. The checkout took 63 seconds against 11.7 minutes, the ETL suite, one block
+  larger, 11.7 minutes against 10.5, the presentation suite 51 seconds against 47, the portal suite 123 against 113,
+  the tenancy suite 40 against 37 and the type check 98 against 77. Of those six steps, only the checkout took less
+  time than in run 3588. The job ended 8.8 minutes inside its 30-minute limit.
+- *2026-12-13, #230:* four hand-run builders under the network rule and their stores read again: `1b5e182b`, then
+  `61bfa96c`. `checks.sh` stopped on `1b5e182b` at the end of the ETL suite (00:07 to 00:18 UTC): two checks of the
+  wastewater capacity read named one works of the discharge store's FY2025, and the store's headline year had moved.
+  Nothing was pushed. It passed in full on `61bfa96c`, 21 minutes (00:20 to 00:41 UTC); its runner-parity stage found
+  the change reaching one source, `earthquakes`, through the derived step (`droughthistory.py` is a module of it), ran
+  it on the runner's packages and passed, 1 of 1. Its smoke job, tests run 3591 (id 49047048888), passed every step
+  from 00:41 to 00:46 UTC. #230 merged with a merge commit, `ea6b74b0`, at 00:47 UTC. The push that merged it ran the
+  full job, run 3592 (id 49047536598), from 00:47 to 01:06 UTC: every suite and the type check passed, in 18.9
+  minutes, against run 3590's 21.2. The checkout took 53 seconds against 63, the ETL suite, one block larger, 11.1
+  minutes against 11.7, the presentation suite 46 seconds against 51, the portal suite 100 against 123, the tenancy
+  suite 37 against 40 and the type check 66 against 98. All six steps took less time than in run 3590. The job ended
+  11.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -5508,6 +5529,43 @@ No source started a program the runner lacks, and strace found nothing read that
 first bracs run failed where the ETL suite had: the BRACS builder names a local `keep` (the wells it keeps), so its call
 of the position helper read that name before it was set. It imports the helper as `keep_place` now, and the second run
 passed. The six passes are kept, so `checks.sh` before this round's push ran none of them again.
+
+**The monthly run of December, for nine sources (2026-12-13).** The run of the 1st fell in the stop. It was made on
+12-13, from 00:45 to 01:27 UTC, for the nine sources whose hosts could be asked, each as the runner runs it (a sparse
+cone-mode worktree, a virtualenv of `requirements.txt` alone, strace), on the branch as pushed at `61bfa96c`:
+
+| Source | Result | Minutes |
+|---|---|---:|
+| bracs | pass | 3.6 |
+| earthquakes | pass | 2.2 |
+| epa | pass | 1.6 |
+| gwdb | pass | 2.6 |
+| npdes | pass | 1.9 |
+| rrc | pass | 13.3 |
+| sra | pass | 1.7 |
+| texnet | pass | 2.5 |
+| twdb | pass | 11.7 |
+
+Nine of nine passed, 41.2 minutes in all. No source started a program the runner lacks, no required input was
+missing, nothing untracked was read, and strace found nothing read that the inputs record doesn't name. The nine passes
+are kept.
+
+- *Run from a clone.* The run was made in a clone of the pushed branch, so the working checkout was free while it
+  ran: a clone holds no git-ignored file, as a runner holds none, so the table has no column of inputs held here. The
+  five stores read again that hour were built in the working checkout meanwhile, which shared the machine's cores:
+  the minutes are no measure of the builders.
+- *The sources named.* `parity_changed.py --all --only a,b,c` runs the monthly run for the sources named
+  (`platform/qa/README.md`). This run was made by a wrapper of the same calls, kept in the session; the option is in
+  the repository for the next.
+- *Ten sources were not run,* each for its host:
+  - `tceq` and `pws`: TCEQ's site serves a temporary homepage, and its deeper addresses answer 404.
+  - `plan-reviews`: its host answers 401 to its robots.txt, and is not asked again.
+  - `tceq-quality`, `conditions`, `levels` and `climate`: each reads a host held under the question put to Ethan
+    about the agencies' data hosts (2026-11-12), which the parity stage is not to fetch.
+  - `rulebooks`: the source check asks every district's site again, two of which refused its name; a change to it
+    waits on Ethan's word.
+  - `sdr` and `swp`: TWDB's map service host reset every connection from this session on 12-12, at the catch-up
+    merge and on one more try late that day.
 
 ## Round 10: the plan's decisions (approved 2026-11-02, run from 2026-11-04)
 
@@ -7526,10 +7584,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   check passed. Half a minute more and its last step, the type check, would have been cancelled, as on 2026-11-12.
   The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is still his to
   make.
-- **One hand-run builder still outside the network rule (2026-12-13):** `build_entity_pumpage.py`. It tries a
-  refusal again, with a new session each time, and goes on to the next county after a failure. Its store names the
-  entities of TWDB's water use survey, and whether it should is a change of its own, to be made with the rule. The
-  store falls due on 2026-12-15 ("Four hand-run builders under the network rule", at the end of this file).
+- **For Ethan, 2026-12-13: the names in the pumpage-by-entity store.** `entity_pumpage.json` (built 2026-09-16) names
+  the 6,292 entities of TWDB's water use survey as TWDB's public report gives them, and the pumpage line names each
+  county's largest reporter. Most are cities, districts and companies. 252 names carry no word that marks an
+  organization, and 154 of those are two or three plain words, so some may be a person's. Whether a rebuild keeps
+  every name, keeps a name only where it reads as an organization's, or keeps none, is his to say. Until then the
+  store is not rebuilt: it falls due on 2026-12-15 and is not stale before 2027-03-15. Its builder is under the
+  network rule ("The pumpage-by-entity builder asks no refusal again", at the end of this file).
+- **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from his download of 2026-10-29,
+  passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is his to make in a browser, the
+  click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a new
+  `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13138,3 +13203,108 @@ as its own.
     that is not whole JSON, and a build that reads afresh;
   - none of the four opens a URL outside the network rule.
 - **No golden row** traces any of the four stores: the golden check reads 272 rows as checked by hand, none stale.
+
+## The pumpage-by-entity builder asks no refusal again (2026-12-13)
+
+`build_entity_pumpage.py` reads TWDB's per-entity pumpage report county by county, through the report viewer the
+scheduled county pumpage builder uses. A person runs it. It was the last of the five hand-run builders outside the
+network rule ("Four hand-run builders under the network rule", above).
+
+- **What was wrong.** A county's export that failed was tried again, four tries in all, each with a new session,
+  whatever the failure. After the fourth the county was recorded as failed and the run went on to the next. A 403 or
+  407 was a failure like any other, so a server that refused would have been asked again at every one of the 254
+  counties, four times each.
+- **Now.** A refusal ends the run where it is: on a county's export, or on opening a session. What was fetched before
+  is kept, and the county is not recorded as failed, since a rerun must not take the refusal for a flaky answer.
+  A server error is still tried again with a new session, four tries in all, which is the network rule's count, and
+  a county that fails them is still recorded and passed over.
+- **Tests.** Four checks in a new block of the ETL suite, on a stand-in for the viewer: a 403 on a county asked
+  once, with no new session and no county after it; a server error tried again; a county that fails four times; and
+  a refused session asked for once.
+- **No robots.txt is asked,** as none is by the scheduled builder that shares the viewer: the report is one of the
+  agencies' data routes the question put to Ethan covers (2026-11-12).
+- **The store is not read again here.** It names the entities of TWDB's water use survey as the report publishes
+  them, 6,292 of them, and the pumpage line names each county's largest reporter. Whether a rebuild should keep the
+  names is Ethan's to say (Still to do, with the counts). The store falls due on 2026-12-15 on its 90-day recheck,
+  and is not stale before 2027-03-15.
+
+## Five stores read again by hand, and the Class VI tracker of 7 December (2026-12-13)
+
+Eleven stores were past their 30-day rechecks on 2026-12-13. Five have builders a person runs, under the network
+rule, on hosts that can be asked: they are read again here. The other six wait, each for its own reason (below).
+
+- **Water quality permits** (`wq_permits.json`): 4,115 individual permits, where 4,107 were held; 4,097 placed.
+- **General permit authorizations** (`wq_general_permits.json`): 15,992 authorizations from 16,145 rows, where
+  15,800 from 15,954 were held; 14,816 placed.
+- **Aggregate production operations** (`apo_sites.json`): 1,077 active registrations, where 1,064 were held, in 191
+  counties. The portal dates its rows 2026-11-27.
+- **ShakeMaps** (`shakemaps.json.gz`): the same 177 earthquakes of M4 or more whose map reaches Texas. Only the
+  read moved, to 00:49 UTC on 12-13.
+- **Class VI carbon storage** (`class_vi.json`), from the Railroad Commission's tracker of 2026-12-07, where the
+  tracker of 11-05 was held:
+  - 21 applications, one of them new: Hale County, one well into the Upper Wolfcamp at 5,775 to 6,025 feet,
+    submitted 2026-11-03.
+  - Three approvals since: Upton County's on 2026-11-12, Chambers and Liberty counties' on 11-18 and Jefferson
+    County's on 11-24. Five applications are approved now.
+  - Kleberg County's project is noticed with a draft permit: six wells placed, 210 million metric tons of CO2 planned
+    over 25 years, an area of review of 34 square miles. Seven noticed projects place 27 wells.
+  - On the page: the rows of the Stanton, Reagan County and Gardendale parcels said the Upton County project, 34
+    to 37 miles off, had a draft permit noticed and was drafting its response to comments. They say now that it
+    was approved on 2026-11-12.
+
+**The tracker the builder could not read.** `build_class_vi.py` stopped on the tracker of 12-07 with nothing
+written, as it is built to: "a line as near to two of the tracker's rows". Three things in that tracker were new.
+
+- *A status of three lines.* "Public Comment / Period (will expire on / 01/25/27)" is centred on its row, so its
+  first line stands two lines under the row above and two over its own. The tracker centres every wrapped cell on
+  its row's line. A line as near to two rows now goes to the row that has the mirrored line: the one for which
+  every cell on the line has a cell of the same column as far on the row's other side. Where both rows have it, or
+  neither, the line is refused as before.
+- *A protest withdrawn.* The protested column reads "Yes (withdrawn)" on two rows. It is kept as a protest, with
+  `protest_withdrawn` beside it: the application was protested, and "No" would say it never was. No line says
+  either.
+- *The approval column's centre.* The header's labels are found by their words, and the approval column's "Date"
+  was taken from inside "Hearing Date", which put that column's centre a character and a half from the docket
+  column's. A label is no longer found inside one already found. Every row reads as it did.
+
+**The reader had its own trouble with the same tracker.** `class_vi_check.py` reads the tracker apart from the
+builder, from pdftotext's word boxes, a cell being one paragraph of words.
+
+- Its first run agreed on 6 of the 8 rows. On the Stanton and Sandy Land rows it read the Gaines County
+  application's status twice over, "pending operator response pending operator response".
+- The cause was the reader's. Where two rows' wrapped cells stand one over the other, with no more room between
+  them than between a cell's own lines, pdftotext gives the two as one paragraph: twice in this tracker, two
+  statuses of three lines and two of two. The reader gave such a paragraph to one row and left the other without a
+  status.
+- It now cuts a paragraph that is not centred on a row between two of its lines, at the first cut that leaves what
+  is above centred on a row and what is below centred too, measured in the PDF's own coordinates. A paragraph no cut
+  centres stays whole.
+- Its second run agreed on 8 of 8. The two readings are still made apart: the builder's from the text's lines, the
+  reader's from the boxes' positions.
+
+**The golden rows.** Sixteen were stale, the carbon storage and shaking rows of the eight parcels.
+
+- *Carbon storage:* 8 of 8 agree with the tracker and fact sheets as downloaded, each file held to its manifest.
+- *Shaking:* 8 of 8 agree with ComCat as of the store's read: 177 events, 76 grids read, none revised after the read.
+  Seven rows' words moved by their read date alone.
+- *Eight checked facts are rewritten,* each as its row words it now and as the reader found it at source, with a
+  dated note: the Upton County project's approval in three rows, the tracker's date in four, and Yoakum County's
+  "no application" under the new tracker.
+- `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**The derived files** follow, built twice, the second pass changing nothing.
+
+**Tests.** Four checks in a new block of the ETL suite, on a made-up tracker under the real header and on made-up
+word boxes: the three-line status and the line still refused, the withdrawn protest, and the reader's cut.
+
+**Not read again here:**
+- `nfip_communities.json`: two other stores read it at their own build (`flood_map_status.json`,
+  `floodplain_practices.json`), and their builders read FEMA's map service. The three move together, in a change of
+  their own.
+- `lpst_sites.json` and `flash_flood_risk.json`: each is built from an agency's map service, which waits on the
+  question put to Ethan (2026-11-12).
+- `plan_reviews.json`: TCEQ's site is down.
+- `npdes_sics.json`: its refresh is #214, held open with the other two that wait on TCEQ's site.
+- `fracfocus_tx.json.gz`: its download is Ethan's to make, in a browser, since the click accepts FracFocus's terms
+  and the file host refuses this environment (round 3). The copy held was downloaded on 2026-10-29. The store is
+  stale from 2026-12-28 (Still to do).

@@ -36,6 +36,7 @@ step 81).
 | `oilfield_supply_wells` | `sdr_check.py` | TWDB's WellReports layer within 5 mi of each parcel; `WellLevels.txt` and `WellTest.txt` in TWDB's `SDRDownload.zip` (the table with names is never opened) | `python3 platform/qa/sdr_check.py platform/etl/golden/oilfield_parcels.json data/sdr/raw/SDRDownload.zip OUT.json` |
 | `usable_water_bound` | `casing_check.py` | RRC's GIS viewer surface points (layers 9, then 1) and RRC-Wellbore Casing (`u9m4-xnh6`), live | `python3 platform/qa/casing_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `usable_water_bound` (each cased well against its protection depth) | `casing_depths_check.py` | `casing_check.py`'s wells, live, and WBFRESH in RRC's Full Wellbore file, as held or downloaded that day (below) | below |
+| `usable_water_bound` (the protection letters, the H-15 reports and the plugging records) | `usable_water_check.py` | RRC's Full Wellbore file, as held or downloaded that day, and where RRC maps each bore, live: layer 9 of its GIS viewer and its bottom locations (`uumf-5r4y`) (below) | below |
 | `disposal_wells` | `viewer_check.py` | RRC's GIS viewer, layers 4 (injection/disposal) and 3 (commercial disposal), by envelope | `python3 platform/qa/viewer_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
 | `disposal_wells` (the UIC clause) | `disposal_uic_check.py` | RRC's UIC well location table (`givw-z9t4`) and H-10 reports (`qq2j-f2zm`), live, over the row's own window (below) | below |
 | `frac_activity` | `fracfocus_check.py` | FracFocus's `DisclosureList_1.csv` and `WaterSource_1.csv` in the zip; the county polygons; RRC's casing store, for the jobs placed by API number, and since round 5 RRC's GIS viewer (layers 9 and 1) and bottom locations (`uumf-5r4y`) read live for the wells that store lacks | `python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json` |
@@ -131,6 +132,24 @@ letter the store lacks, a difference with a cause. Run: `python3 platform/qa/cas
 platform/etl/golden/oilfield_parcels.json data/water/raw/rrc_wellbore/dbf900.txt.gz OUT.json`, on the file
 `build_protection_depths.py --fetch` keeps or one fetched that day (`build_protection_depths.fetch()` downloads it
 without building the store).
+
+**The usable-water reader** (`usable_water_check.py`, 2026-12-13). The rest of the usable-water row: the wells within
+2 mi that carry a protection letter, the H-15 reports that give a base of usable water, and the plugged bores' W-3s
+read against the depths they give, the zones they list and the letters' depths. Those figures were checked by hand
+on 2026-11-08 to 2026-11-13 with readers kept in a scratch directory, which a rebuilt container took with it, so on
+2026-12-13 a store rebuilt on a later file could not be read again and was held back; this reader is those checks,
+kept. It reads RRC's Full Wellbore file apart from `build_protection_depths.py` and `protectiondepths.py`, held to
+the size its download note gives: of each record the segment code, and then only the columns its docstring lists,
+of the root (01), a completion filing's three dates (03), WBFRESH (11), the bore's own position (13), a W-3 (14) and
+its plugs (16), and an H-15 (23). It reads no operator, lease, well or field, and the state-funded plugging number
+only for whether one is given. It places a bore as the store's rule says, from sources of its own: layer 9's surface
+hole by API number, else the file's own position where no bottom location on the portal lies more than 5 mi from it,
+else that bottom location. It writes each of the three clauses whole, as the row gives it, beside its figures one by
+one, so a row that says more than was read differs too, and a clause it reads nothing for must be absent from the
+row. A file later than the store's can carry a letter, a test or a W-3 the store lacks, a difference with a cause.
+The ETL suite builds a store from the reader's made-up file with the builder and holds the reader's clauses to the
+line's, word for word. Run: `python3 platform/qa/usable_water_check.py platform/etl/golden/oilfield_parcels.json
+data/water/raw/rrc_wellbore/dbf900.txt.gz OUT.json`; `--self-test` asks nothing of the network.
 
 **The carbon storage reader** (`class_vi_check.py`, 2026-11-16). It reads the Railroad Commission's Class VI
 Application Tracker and its notices' fact sheets as `build_class_vi.py` downloaded them, under
@@ -357,6 +376,27 @@ merge (2026-12-12: the scratch helpers of the earlier merges had been lost with 
 
 `merge_refresh.sh` is held to its cases on a stand-in repository by the ETL suite, and `golden_moved.py`'s alignment
 and refusals on made-up rows.
+
+## A store rebuilt by hand
+
+A store whose scheduled refresh cannot land in time, or that has none, is rebuilt by hand and lands by the same
+steps as a merge, from step 3 on. Four things differ (2026-12-13).
+
+1. **Keep what is committed first:** a copy of the store, and of `data/water/gaps.json` for the derived files. A row
+   whose figure differs from its reader's puts the committed store back, nothing having landed, with both values
+   recorded.
+2. **A row with no reader is not re-read by eye.** Where a stale row carries a hand-checked fact that no reader in
+   the table re-derives, the store waits for one: write the reader, give it a self-test and a row in the table, and
+   then read the row. The protection depths waited for `usable_water_check.py` this way.
+3. **Run the ETL suite once before the land:** `python3 platform/etl/test_etl.py`. A new store passes its own block
+   and can still stop an older one, which reads the committed store, or reads it through another module, and pins
+   what the rebuild moved: a figure, a headline year, a record the builder no longer writes. Twice on 2026-12-13
+   `platform/checks.sh` stopped on such a check after the commit was made. Where a check pins a figure, it is
+   rewritten to hold the rule and not the figure.
+4. **Two stores a check holds to each other are rebuilt together.** Such a check is not rewritten. Every plugged
+   bore the protection depths keep in Martin County must be one the wells store marks plugged: rebuilt alone on a
+   later Full Wellbore file, the protection depths kept 906 bores plugged since, 32 of them in that county, and were
+   put back. The two are rebuilt from one download of the file, or the one that cannot follow is held.
 
 ## Internal checks behind recorded results
 

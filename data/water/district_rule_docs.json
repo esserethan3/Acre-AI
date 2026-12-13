@@ -6300,111 +6300,69 @@
    ],
    "documents":[
     {
-     "bytes":8957089,
+     "admitted_by":"the file extension in the URL",
+     "bytes":8330395,
      "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 14:15:55 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
+     "found_on":"https://www.texanagcd.org/rules-of-the-district",
+     "last_modified":"Thu, 10 Dec 2026 17:46:41 GMT",
+     "link_text":"Resolution RES-20261208-01 - Adoption of the Rules of the District",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.texanagcd.org/files/fc68826f4/TGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf"
+     "url":"https://www.texanagcd.org/files/7b04b809b/TGCD+-+RES-20261208-01+-+Adoption+of+the+Rules+of+the+District.pdf"
     },
     {
-     "bytes":8946582,
+     "admitted_by":"the file extension in the URL",
+     "bytes":495624,
      "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Wed, 26 Aug 2026 13:49:16 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Version 20260716",
+     "found_on":"https://www.texanagcd.org/rules-of-the-district",
+     "last_modified":"Thu, 10 Dec 2026 17:45:59 GMT",
+     "link_text":"Rules of the District - Adopted December 8, 2026",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.texanagcd.org/files/9ce800109/TGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed+Rev+20260716.pdf"
+     "url":"https://www.texanagcd.org/files/e18f4cb2f/TGCD+-+Rules+of+the+District+-+Adopted+20261208.pdf"
     },
     {
-     "bytes":8925293,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 14:16:07 GMT",
-     "link_text":"Comparison of 2026 Proposed Rules - Version 20260710 to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/a56ad54cd/TGCD+-+Rule+Comparison+2026+Proposed+Rev+20260716+to+2026+GM+Proposed+Rev+20260827.pdf"
-    },
-    {
-     "bytes":8898339,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 14:15:36 GMT",
-     "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/587cb8cc3/TGCD+-+Rules+of+the+District+-+Management+Recommended+Revisions+-+20260827.pdf"
-    },
-    {
-     "bytes":8898236,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Mon, 20 Jul 2026 19:01:01 GMT",
-     "link_text":"2026 Proposed Rules of the District - Version 20260716",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/fd064a655/TGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260716.pdf"
-    },
-    {
-     "bytes":7668998,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Wed, 26 Aug 2026 13:30:39 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/49b967f56/TGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf"
-    },
-    {
-     "bytes":7613197,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 23 Jun 2026 22:23:36 GMT",
-     "link_text":"2026 Proposed Rules of the District",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/b2a1a2e1a/TGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":483221,
      "content_type":"application/pdf",
      "found_on":"https://www.texanagcd.org/rules-of-the-district",
      "last_modified":"Fri, 01 Nov 2024 19:13:02 GMT",
-     "link_text":"Rules of the District",
+     "link_text":"Rules of the District - Adopted October 17, 2024",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":3626083,
      "content_type":"application/pdf",
      "found_on":"https://www.texanagcd.org/management-plan-of-the-district",
      "last_modified":"Thu, 17 Aug 2023 20:49:43 GMT",
      "link_text":"Management Plan of the District",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.texanagcd.org/files/bc568db94/TGCD+-+Management+Plan+-+FY2023+-+Adopted+-+Optimized.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":143759,
      "content_type":"application/pdf",
      "found_on":"https://www.texanagcd.org/management-plan-of-the-district",
      "last_modified":"Thu, 17 Aug 2023 20:50:49 GMT",
      "link_text":"TWDB - Designation of Management Plan Administratively Complete",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.texanagcd.org/files/6df9fbb15/TGCD+-+TWDB+Management+Plan+Certificate+-+20230717.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "not_kept":{
-    "comments_on_a_proposal":1
-   },
+   "looked_at":"2026-12-13",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6419,26 +6377,48 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.texanagcd.org/rulemaking-notices"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.texanagcd.org/water-well-plugging-and-capping-assistance"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
      "url":"https://www.texanagcd.org/management-plan-of-the-district"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.texanagcd.org/permitting-notices"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.texanagcd.org/groundwater-conservation"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.texanagcd.org/groundwater-conservation-sponsorship"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.texanagcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.texanagcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.texanagcd.org/"
   },
@@ -6701,111 +6681,69 @@
    ],
    "documents":[
     {
-     "bytes":10571702,
+     "admitted_by":"the file extension in the URL",
+     "bytes":29494243,
      "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 12 Jun 2026 20:53:25 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
+     "found_on":"https://www.vcgcd.org/rules-of-the-district",
+     "last_modified":"Tue, 01 Dec 2026 21:13:21 GMT",
+     "link_text":"Resolution RES-20261201-01 - Adoption of the Rules of the District",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.vcgcd.org/files/c38d6a99b/VCGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf"
+     "url":"https://www.vcgcd.org/files/ffc002a14/VCGCD+-+RES-20261201-01+-+Adoption+of+the+Rules+of+the+District.pdf"
     },
     {
-     "bytes":10485108,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Mon, 31 Aug 2026 13:04:04 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/20df771ad/VCGCD+-+Rule+Comparison+2024+Adopted+to+GM+Rec+20260827.pdf"
-    },
-    {
-     "bytes":9236833,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Mon, 31 Aug 2026 13:03:23 GMT",
-     "link_text":"Comparison of 2026 Proposed Rules - Version 20260710 to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/f09759046/VCGCD+-+Rule+Comparison+2026+Proposed+Ver+20260710+to+GM+Rec+20260827.pdf"
-    },
-    {
-     "bytes":9212823,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Thu, 06 Aug 2026 16:31:26 GMT",
-     "link_text":"2026 Proposed Rules of the District - Version 20260710",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/092700fd8/VCGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260710.pdf"
-    },
-    {
-     "bytes":9211853,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Mon, 31 Aug 2026 13:02:59 GMT",
-     "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/78025548f/VCGCD+-+Rules+of+the+District+-+Management+Recommended+Revisions+-+20260827.pdf"
-    },
-    {
-     "bytes":7873065,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 12 Jun 2026 20:40:04 GMT",
-     "link_text":"2026 Proposed Rules of the District",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/2287b78ce/VCGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
-     "bytes":6415114,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Thu, 06 Aug 2026 20:07:24 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Version 20260710",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/8ae0de80b/VCGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed+Ver+20260710.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":3125221,
      "content_type":"application/pdf",
      "found_on":"https://www.vcgcd.org/rules-of-the-district",
      "last_modified":"Sun, 24 Aug 2025 00:01:26 GMT",
-     "link_text":"Rules of the District",
+     "link_text":"Rules of the District - Adopted October 18, 2024",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":496493,
+     "content_type":"application/pdf",
+     "found_on":"https://www.vcgcd.org/rules-of-the-district",
+     "last_modified":"Tue, 01 Dec 2026 21:10:35 GMT",
+     "link_text":"Rules of the District - Adopted December 1, 2026",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.vcgcd.org/files/c64bcb475/VCGCD+-+Rules+of+the+District+-+Adopted+20261201.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":3474489,
      "content_type":"application/pdf",
      "found_on":"https://www.vcgcd.org/management-plan-of-the-district",
      "last_modified":"Wed, 16 Aug 2023 21:27:23 GMT",
      "link_text":"Management Plan of the District",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.vcgcd.org/files/cda633d54/VCGCD+-+Management+Plan+-+FY2023+-+Adopted+-+Optimized.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":518974,
      "content_type":"application/pdf",
      "found_on":"https://www.vcgcd.org/management-plan-of-the-district",
      "last_modified":"Wed, 16 Aug 2023 21:28:35 GMT",
      "link_text":"TWDB - Designation of Management Plan Administratively Complete",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.vcgcd.org/files/e61db39a5/VCGCD+-+TWDB+-+Management+Plan+Certificate+-+20230714.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "not_kept":{
-    "comments_on_a_proposal":2
-   },
+   "looked_at":"2026-12-13",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6820,11 +6758,6 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
      "url":"https://www.vcgcd.org/management-plan-of-the-district"
     },
     {
@@ -6835,11 +6768,33 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.vcgcd.org/groundwater-production-permitting"
+     "url":"https://www.vcgcd.org/groundwater-conservation"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.vcgcd.org/groundwater-conservation-sponsorship"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.vcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://www.vcgcd.org/"
   },
@@ -6976,10 +6931,10 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":363,
+  "documents":353,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "not_kept":{
-   "comments_on_a_proposal":8
+   "comments_on_a_proposal":5
   },
   "refused_by_robots":[],
   "refused_on_record":[],

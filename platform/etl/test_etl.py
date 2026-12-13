@@ -20423,10 +20423,16 @@ for _n in _have:
           "and the store says in terms that the larger figure is not an entitlement")
     check("deep-saline" in _r.get("excluded_from_the_cap", "").lower(),
           "the deep-saline exclusion in the rule's own words is recorded")
-    check("not read" in _r.get("excluded_from_the_cap", ""),
-          "and nothing is claimed about what a deep-saline permit may produce")
-    check(_r.get("status") == "VERIFIED" and _r.get("as_of", "").startswith("2024-10"),
-          f"{_n.split()[0]} is VERIFIED against a rulebook adopted in October 2024")
+    # 2026-12-13: Victoria County and Texana GCDs are read from the rules they adopted in December 2026, deep-saline
+    # limits and all. Calhoun County's revision is a scan and Refugio's is not adopted: theirs stand as read.
+    _rev = _r.get("as_of", "").startswith("2026-12")
+    check(("not read" in _r.get("excluded_from_the_cap", "")) is not _rev
+          and bool(_r.get("deep_saline_limits_afy_per_acre")) is _rev
+          and (not _rev or ("Rule 6.4.1" in _r.get("deep_saline_limits", "")
+                            and _r["deep_saline_limits_afy_per_acre"].get("moderately saline") == 8)),
+          "and what a deep-saline permit may produce is said only where that rule was read, with its rule")
+    check(_r.get("status") == "VERIFIED" and _r.get("as_of", "")[:7] in ("2024-10", "2026-12"),
+          f"{_n.split()[0]} is VERIFIED against a rulebook adopted in October 2024 or, read since, December 2026")
 # A rate per foot of separation is not a rate per acre, and must not be
 # converted into one: it depends on where the well is placed.
 _sep = [n for n in _have if _ruls[n].get("rate_limit_gpm_per_foot_of_separation")]
@@ -20444,8 +20450,17 @@ for _n in _have:
           f"its {_ruls[_n]['production_limit_afy_per_acre']} af/ac volume cap, so the volume is what binds")
 # An adopted rulebook whose footer still says "proposed" is recorded as adopted,
 # with the discrepancy named — the cover page and prologue carry the adoption.
-check(all("ADOPTED" in _ruls[n].get("footer_says_proposed", "") for n in _have),
-      "and each names the footer that still calls the adopted rulebook a proposed revision")
+# 2026-12-13: the rulebooks of December 2026 are footed with the day they were adopted, so the two entries read from
+# them carry no such note, and say in read_before that the note went with the document.
+check(all(("ADOPTED" in _ruls[n].get("footer_says_proposed", "")) is not _ruls[n]["as_of"].startswith("2026-12")
+          and ("footed as a proposed revision" in _ruls[n].get("read_before", ""))
+          is _ruls[n]["as_of"].startswith("2026-12") for n in _have),
+      "and each read from a 2024 rulebook names the footer that still calls it a proposed revision")
+check(sorted(n.split()[0] for n in _have if _ruls[n]["as_of"].startswith("2026-12")) == ["Texana", "Victoria"]
+      and all(_ruls[n].get("exempt_gpd") is None
+              and "no gallons-a-day threshold" in _ruls[n]["the_exemptions_are_use_based_with_no_volume_threshold"]
+              for n in _have),
+      "none of the four states a gallons-a-day threshold: each exempts a well by what its water is for, and says so")
 
 # ---- the directory's rules status agrees with the rules file
 #
@@ -42033,13 +42048,18 @@ check(_v322 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit
       and _b322["production_water_requires_permit"]["rule"] == "Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule 4.1(18)"
       and _b322["export_permit_required"]["rule"] == "Rule 4.1(27); Rule 7.1(1)"
       and _b322["meter_or_report"]["rule"] == "Rule 4.2(2)-(5)"
-      and _b322.get("source_sha256") == "6db2ef84d942c5d865374fbb933d4aa5216dfe1c341230fa2c80f119eae3644d"
-      and str(_b322.get("source_url", "")).startswith("https://www.texanagcd.org/files/a291276f5/")
-      and str(_b322.get("read_on")) == "2026-11-13" and "adopted October 17, 2024" in _b322.get("read_from", ""),
+      # 2026-12-13: read again from the rules adopted December 8, 2026, each answer standing in their words
+      and _b322.get("source_sha256") == "445b1c30629bdf27696746b7448cd528e3aed351eb3c2d16b104b8323351a75b"
+      and str(_b322.get("source_url", "")).startswith("https://www.texanagcd.org/files/e18f4cb2f/")
+      and str(_b322.get("read_on")) == "2026-12-13" and "adopted December 8, 2026" in _b322.get("read_from", "")
+      and "6db2ef84d942c5d865374fbb933d4aa5216dfe1c341230fa2c80f119eae3644d" in _b322.get("read_before", "")
+      and "superseded" not in _b322
+      and "an original exempt-use well as Rule 1.1 defines one" in _b322["production_water_requires_permit"]["note"],
       "  the rig-supply well exempt through the statute by reference, water for oil, gas and minerals use under a "
       "production permit, every new well registered, a non-exempt well's production measured and reported, a transfer "
-      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash")
-_raw322 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "texana-groundwater-conservation-district--f3cf5349.txt")
+      "permit outside the cases the rules except, frac water silent, read from the 2026 rules by their hash")
+_raw322 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "texana-groundwater-conservation-district--63d7bcf6.txt")
 _q322 = [a["quote"] for a in _b322.values() if isinstance(a, dict) and a.get("quote")]
 _t322 = " ".join(open(_raw322, encoding="utf-8").read().split()) if os.path.exists(_raw322) else None
 check(len(_q322) == 6 and (_t322 is None or all(" ".join(q.split()) in _t322 for q in _q322))
@@ -42048,8 +42068,9 @@ check(len(_q322) == 6 and (_t322 is None or all(" ".join(q.split()) in _t322 for
       f"({'checked' if _t322 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c322 = _dof322.clause("Texana GCD")
 check(_c322.startswith("Texana Groundwater Conservation District's own rules on oilfield water (Texana Groundwater "
-                       "Conservation District, Rules of the District, adopted October 17, 2024, read by hand "
-                       "2026-11-13. The District adopted revised rules on December 8, 2026, which superseded these")
+                       "Conservation District, Rules of the District, adopted December 8, 2026, read by hand "
+                       "2026-12-13): ")
+      and "superseded" not in _c322
       and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c322
       and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
           "7.1(1))" in _c322
@@ -42083,14 +42104,19 @@ check(_v325 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit
       and _b325["production_water_requires_permit"]["rule"] == "Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule 4.1(18)"
       and _b325["export_permit_required"]["rule"] == "Rule 4.1(27); Rule 7.1(1)"
       and _b325["meter_or_report"]["rule"] == "Rule 4.2(2)-(5)"
-      and _b325.get("source_sha256") == "bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b"
-      and str(_b325.get("source_url", "")).startswith("https://www.vcgcd.org/files/877fb8ed0/")
-      and str(_b325.get("read_on")) == "2026-11-13" and "adopted October 18, 2024" in _b325.get("read_from", "")
-      and "rules adopted April 26, 2019" in _b325["production_water_requires_permit"]["note"],
+      # 2026-12-13: read again from the rules adopted December 1, 2026, each answer standing in their words
+      and _b325.get("source_sha256") == "5b25e24cac8d8c13f1b461a77fc6b83e7cccd8cd1a54959c115a30c23471e8cd"
+      and str(_b325.get("source_url", "")).startswith("https://www.vcgcd.org/files/c64bcb475/")
+      and str(_b325.get("read_on")) == "2026-12-13" and "adopted December 1, 2026" in _b325.get("read_from", "")
+      and "bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b" in _b325.get("read_before", "")
+      and "superseded" not in _b325
+      and "an original exempt-use well as Rule 1.1 defines one" in _b325["production_water_requires_permit"]["note"],
       "  the rig-supply well exempt through the statute by reference, water for oil, gas and minerals use under a "
       "production permit, every new well registered, a non-exempt well's production measured and reported, a transfer "
-      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash, its exception tied to the rules of 2019")
-_raw325 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "victoria-county-groundwater-conservation-district--bbd1ef29.txt")
+      "permit outside the cases the rules except, frac water silent, read from the 2026 rules by their hash, its "
+      "exception tied to the original exempt-use wells those rules define")
+_raw325 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "victoria-county-groundwater-conservation-district--59950d4a.txt")
 _q325 = [a["quote"] for a in _b325.values() if isinstance(a, dict) and a.get("quote")]
 _t325 = " ".join(open(_raw325, encoding="utf-8").read().split()) if os.path.exists(_raw325) else None
 check(len(_q325) == 6 and (_t325 is None or all(" ".join(q.split()) in _t325 for q in _q325))
@@ -42099,8 +42125,9 @@ check(len(_q325) == 6 and (_t325 is None or all(" ".join(q.split()) in _t325 for
       f"({'checked' if _t325 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c325 = _dof325.clause("Victoria County GCD")
 check(_c325.startswith("Victoria County Groundwater Conservation District's own rules on oilfield water (Victoria County "
-                       "Groundwater Conservation District, Rules of the District, adopted October 18, 2024, read by hand "
-                       "2026-11-13. The District adopted revised rules on December 1, 2026, which superseded these")
+                       "Groundwater Conservation District, Rules of the District, adopted December 1, 2026, read by "
+                       "hand 2026-12-13): ")
+      and "superseded" not in _c325
       and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c325
       and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
           "7.1(1))" in _c325
@@ -42304,24 +42331,30 @@ check("; San Patricio County GCD's own rules on oilfield water (" in _qn329
       "  at Sinton the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Refugio GCD's rules on oilfield water (2026-11-13)
-print("\nRefugio GCD's own rules on oilfield water, next by wellbores and disposal wells, Texana's text word for word")
+print("\nRefugio GCD's own rules on oilfield water, next by wellbores and disposal wells, the 2024 text word for word")
 import districtoilfield as _dof330                                            # noqa: E402
 import sitelines as _slg330                                                   # noqa: E402
 _b330 = _dof330.blocks().get("Refugio Groundwater Conservation District") or {}
-_bt330 = _dof330.blocks().get("Texana Groundwater Conservation District") or {}
+# 2026-12-13: held to Calhoun County GCD's block, the other read from the rules of October 2024, where it was held
+# to Texana GCD's: Texana's is read from its rules of December 2026 since that day, in their words.
+_bt330 = _dof330.blocks().get("Calhoun County Groundwater Conservation District") or {}
+_pw330 = lambda b: {k: v for k, v in (b.get("production_water_requires_permit") or {}).items()  # noqa: E731
+                    if k != "note"}
 _v330 = {q: str((_b330.get(q) or {}).get("value")) for q in _dof330.VALUES}
 check(_v330 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
                 "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
                 "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL",
                 "term_or_temporary_permit": "a temporary permit of up to four months while a contested permit hearing is "
                                             "completed"}
-      and all(_b330[q] == _bt330.get(q) for q in _dof330.VALUES)
+      and all(_b330[q] == _bt330.get(q) for q in _dof330.VALUES if q != "production_water_requires_permit")
+      and _pw330(_b330) == _pw330(_bt330)
       and _b330.get("source_sha256") == "8f83e2d43a4ffb7621d8ba796aeba109f07636d8d5593e7acd18fe2cc661310f"
       and str(_b330.get("source_url", "")).startswith("https://www.rgcd.org/files/665f25f8c/")
       and str(_b330.get("read_on")) == "2026-11-13" and "adopted October 21, 2024" in _b330.get("read_from", ""),
-      "  every answer, rule, quote and note Texana's, the same text: the rig-supply well exempt through the statute by "
-      "reference, water for oil, gas and minerals use under a production permit, every new well registered, a transfer "
-      "permit outside the cases the rules except, frac water silent, read from the 2024 rules by their hash")
+      "  every answer, rule and quote Calhoun County's, the same 2024 text, and every note but production water's: the "
+      "rig-supply well exempt through the statute by reference, water for oil, gas and minerals use under a production "
+      "permit, every new well registered, a transfer permit outside the cases the rules except, frac water silent, "
+      "read from the 2024 rules by their hash")
 _raw330 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "refugio-groundwater-conservation-district--d6461958.txt")
 _q330 = [a["quote"] for a in _b330.values() if isinstance(a, dict) and a.get("quote")]
 _t330 = " ".join(open(_raw330, encoding="utf-8").read().split()) if os.path.exists(_raw330) else None
@@ -43011,12 +43044,13 @@ check("; Corpus Christi ASRCD's own rules on oilfield water (" in _qn346
       "  in Corpus Christi the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Calhoun County GCD's rules on oilfield water (2026-11-14)
-print("\nCalhoun County GCD's own rules on oilfield water, Texana's text but for the date of its first rules")
+print("\nCalhoun County GCD's own rules on oilfield water, Refugio's text but for the date of its first rules")
 import districtoilfield as _dof347                                            # noqa: E402
 import sitelines as _sl347                                                    # noqa: E402
 import yaml as _yml347                                                        # noqa: E402
 _b347 = _dof347.blocks().get("Calhoun County Groundwater Conservation District") or {}
-_bt347 = _dof347.blocks().get("Texana Groundwater Conservation District") or {}
+# 2026-12-13: held to Refugio GCD's block where it was held to Texana GCD's, which is read from the rules of 2026.
+_bt347 = _dof347.blocks().get("Refugio Groundwater Conservation District") or {}
 _v347 = {q: str((_b347.get(q) or {}).get("value")) for q in _dof347.VALUES}
 _pw347, _ptw347 = _b347.get("production_water_requires_permit") or {}, _bt347.get("production_water_requires_permit") or {}
 _cut347 = "unless the well met the definition of an exempt-use well in the "
@@ -43033,7 +43067,7 @@ check(_v347 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit
       and _b347.get("source_sha256") == "ba3be66fb1329170da924703ac2450a8a179c3029f7c0532f443a66f45ff2297"
       and str(_b347.get("source_url", "")).startswith("https://www.calhouncountygcd.org/files/03b09a3aa/")
       and str(_b347.get("read_on")) == "2026-11-14" and "adopted October 28, 2024" in _b347.get("read_from", ""),
-      "  every answer, rule and quote Texana's, the same text, and every note but production water's, which names the "
+      "  every answer, rule and quote Refugio's, the same text, and every note but production water's, which names the "
       "first rules its exception dates October 1, 2017: frac water silent, read from the 2024 rules by their hash")
 _raw347 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "calhoun-county-groundwater-conservation-district--335fbe67.txt")
 _q347 = [a["quote"] for a in _b347.values() if isinstance(a, dict) and a.get("quote")]
@@ -43047,10 +43081,15 @@ check(len(_q347) == 6 and (_t347 is None or all(" ".join(q.split()) in _t347 for
       f"and no frac ({'checked' if _t347 else 'the text is not on this machine'}), and no note carries a semicolon")
 _e347 = (_yml347.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {}).get("districts") or {}
 check(all(_e347[n]["export"].startswith("Rule 4.1(27): no produced groundwater may be transferred out of the District")
-          for n in ("Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
-                    "Victoria County Groundwater Conservation District", "Refugio Groundwater Conservation District"))
+          for n in ("Calhoun County Groundwater Conservation District", "Refugio Groundwater Conservation District"))
+      and all(_e347[n]["export"].startswith("Rule 4.1(27): 'No person shall transfer produced groundwater out of the "
+                                            "District prior to obtaining a transfer permit")
+              and "ten acre-feet a year" in _e347[n]["export_exceptions"]
+              for n in ("Texana Groundwater Conservation District",
+                        "Victoria County Groundwater Conservation District"))
       and "(Rule 10.3). Read on 2026-11-14" in _e347["Calhoun County Groundwater Conservation District"]["export"],
-      "  the four entries that share the text say what Rule 4.1(27) reaches in its own words, produced groundwater")
+      "  the four entries that share the text say what Rule 4.1(27) reaches in its own words, produced groundwater, "
+      "the two read from the 2026 rules in the rule's quoted sentence")
 _c347 = _dof347.clause("Calhoun County GCD")
 check(_c347.startswith("Calhoun County Groundwater Conservation District's own rules on oilfield water (Calhoun County "
                        "Groundwater Conservation District, Rules of the District, adopted October 28, 2024, read by hand "
@@ -49091,7 +49130,7 @@ del _dfbb13, _osbb13, _ybb13, _mdbb13, _s1bb13, _s2bb13, _fhbb13, _bbbb13, _SNbb
 del _ydbb13, _mkbb13
 
 # ------------------------ an order on a page of its own, and rules superseded since read (2026-12-13)
-print("\ndistrict orders: Refugio GCD's temporary moratorium, and three sister districts' rules superseded since read")
+print("\ndistrict orders: Refugio GCD's temporary moratorium, and a sister district's rules superseded since read")
 import districtorders as _domr13                                             # noqa: E402
 import districtoilfield as _dfmr13                                           # noqa: E402
 import sitelines as _slmr13                                                  # noqa: E402
@@ -49141,20 +49180,21 @@ check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
       "  the groundwater line of a parcel in Refugio GCD carries the order, and a sister district's does not")
 _SUmr13 = (". The District adopted revised rules on {}, which superseded these and are not yet read here, so what "
            "follows")
-_wtmr13 = {"Victoria County GCD": "December 1, 2026", "Texana GCD": "December 8, 2026",
-           "Calhoun County GCD": "December 9, 2026"}
+# Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stand alone.
+_wtmr13 = {"Calhoun County GCD": "December 9, 2026"}
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(day) in _dfmr13.clause(n).split("):")[0] for n, day in _wtmr13.items())
-      and "superseded these" not in _dfmr13.clause("Refugio GCD")
-      and _snmr13 == ["Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
-                      "Victoria County Groundwater Conservation District"]
+      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD")
+               if "superseded these" in _dfmr13.clause(n)]
+      and _snmr13 == ["Calhoun County Groundwater Conservation District"]
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
               and "have been superseded." in _bkmr13[n]["superseded"]["known_from"]
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
-      "the oilfield clauses of Victoria County, Texana and Calhoun County GCDs say, before any answer, that the "
-      "District adopted revised rules this December which are not yet read here: each block quotes the District's own "
-      "page and names the revised rules by sha256, and Refugio GCD's, whose rules stand, says no such thing")
+      "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
+      "this December which are not yet read here: its block quotes the District's own page and names the revised "
+      "rules by sha256. Refugio GCD's, whose rules stand, and Victoria County's and Texana's, whose revised rules "
+      "are read, say no such thing")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -49349,8 +49389,9 @@ def _cnnk13(_recs):
     return _out
 
 
+# 2026-12-13: no floor on the count. A later look at a district replaces its record, and a link its site no longer
+# lists is no longer counted: the index held eight comment links, and five after two districts were looked at again.
 check(_sdnk13["meta"]["not_kept"] == _cnnk13(_dsnk13)
-      and _sdnk13["meta"]["not_kept"].get("comments_on_a_proposal", 0) >= 8
       and _spnk13["meta"]["not_kept"] == _cnnk13(_psnk13) and _sgnk13["meta"]["not_kept"] == _cnnk13(_gsnk13)
       and _sdnk13["meta"]["documents"] == sum(len(_r.get("documents") or []) for _r in _dsnk13)
       and "No person's name is stored" in _sdnk13["meta"]["what_is_not_kept"]
@@ -49499,6 +49540,16 @@ check(_bftp13.in_order([_pvtp13, _cutp13])[0] is _cutp13
       and _bftp13.in_order([dict(_pvtp13, doc=_Dtp13("District Rules 2019", "a")), _cutp13])[0] is not _cutp13,
       "the fee record is made from the current rules though a previous version reads as the firmer finding, and "
       "between two that may both be the rules the firmer finding still leads")
+# Two versions of one rulebook, both "adopted" and neither "previous" (Victoria County and Texana GCDs' pages after
+# their revisions of December 2026): the later day leads, where the longer text had.
+_o4tp13 = {"doc": _Dtp13("Rules of the District - Adopted October 18, 2024", "a"), "finding": "ADOPTED_IN_RULES",
+           "flat": "x" * 90}
+_n6tp13 = {"doc": _Dtp13("Rules of the District - Adopted December 1, 2026", "b"), "finding": "CEILING_ONLY",
+           "flat": "x" * 10}
+check(_bftp13.in_order([_o4tp13, _n6tp13])[0] is _n6tp13 and _bftp13.in_order([_n6tp13, _o4tp13])[0] is _n6tp13
+      and _ortp13([_o4tp13["doc"], _n6tp13["doc"]]) == ["b", "a"],
+      "  and of two versions that both say adopted, the reader tries the later first and the fee record is made from "
+      "it, though the earlier is the longer text and reads as the firmer finding")
 with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fhtp13:
     _pstp13 = json.load(_fhtp13)
 with open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encoding="utf-8") as _fhtp13:
@@ -49506,7 +49557,9 @@ with open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encod
 _PKtp13 = {"Mid-East Texas Groundwater Conservation District": ("20260129+METGCD+Rules", "2026-01-29"),
            "Clearwater Underground Water Conservation District": ("20260826_rules_approved.pdf", "2026-08-26"),
            "Bluebonnet Groundwater Conservation District": ("APPROVED-Bluebonnet-GCD-Rules", None),
-           "Brazos Valley Groundwater Conservation District": ("files/?upf=dl&id=28594", None)}
+           "Brazos Valley Groundwater Conservation District": ("files/?upf=dl&id=28594", None),
+           "Victoria County Groundwater Conservation District": ("Adopted+20261201.pdf", "2026-12-01"),
+           "Texana Groundwater Conservation District": ("Adopted+20261208.pdf", "2026-12-08")}
 _nmtp13 = lambda n: [d for d in _ixtp13[n]["documents"] if d.get("names_itself_rules")]             # noqa: E731
 check(all(_pstp13["districts"][n]["document_url"] == _frtp13.in_reading_order(_nmtp13(n))[0]["url"]
           and part in _pstp13["districts"][n]["document_url"] and _pstp13["districts"][n]["readable"]
@@ -49515,7 +49568,8 @@ check(all(_pstp13["districts"][n]["document_url"] == _frtp13.in_reading_order(_n
       and not [n for n, r in _pstp13["districts"].items() if r.get("document_url") and n in _ixtp13
                and _frtp13.repick_needed(r, _frtp13.in_reading_order(_nmtp13(n)))],
       "the passages store holds Mid-East Texas, Clearwater, Bluebonnet and Brazos Valley from the first document of "
-      "the reading order, and no district held is waiting to be read again under it")
+      "the reading order, Victoria County and Texana from the rules they adopted in December 2026, and no district "
+      "held is waiting to be read again under it")
 _fetp13 = _ostp13._rules()["districts"]
 _metp13 = _fetp13["Mid-East Texas Groundwater Conservation District"]
 check(_metp13["finding"] == "CEILING_ONLY" and _metp13["charged_on"] == "PRODUCTION_OR_WITHDRAWAL"
@@ -49586,6 +49640,26 @@ check(_bvtp13["status"] == "PARTIAL" and _bvtp13["production_limit_afy_per_acre"
       "Brazos Valley GCD's entry is read from the rules amended through July 15, 2026: the acreage a new well needs "
       "is a formula on its rate, held as PARTIAL with the formula's own arithmetic, two exemption thresholds by use, "
       "and the floor a new permit keeps under curtailment")
+_vctp13 = _rytp13["Victoria County Groundwater Conservation District"]
+_txtp13 = _rytp13["Texana Groundwater Conservation District"]
+check(_vctp13["deep_saline_limits_afy_per_acre"] == {"slightly saline": 6, "moderately saline": 8,
+                                                     "extremely saline": 10}
+      and "(22,000 acre-feet) per year" in _vctp13["deep_saline_limits"]
+      and "'twenty feet (20 feet) of drawdown'" in _vctp13["high_capacity_permits"]
+      and _txtp13["deep_saline_limits_afy_per_acre"] == {"moderately saline": 8}
+      and "(12,000 acre-feet) per year" in _txtp13["deep_saline_limits"]
+      and "'five feet (5 feet) of drawdown'" in _txtp13["high_capacity_permits"]
+      and "the words say eight and the figure ten" in _txtp13["the_extremely_saline_figure_disagrees_with_itself"]
+      and "five percent of what" in _txtp13["fresh_permits_over_a_deep_saline_area"]
+      and all(e["production_limit_afy_per_acre"] == 0.5 and e["oilfield"]["read_on"] == "2026-12-13"
+              and "Rule 6.1(2), new in the rules of December" in e["the_cap_is_on_a_tracts_permits_together"]
+              and "exceeds 5%" in e["moratorium"] and "one foot (1 foot)" in e["spacing"]
+              and e["source_url"] == e["oilfield"]["source_url"]
+              == _pstp13["districts"][n + " Groundwater Conservation District"]["document_url"]
+              for n, e in (("Victoria County", _vctp13), ("Texana", _txtp13))),
+      "Victoria County and Texana GCDs' entries are read from the rules they adopted in December 2026, the documents "
+      "the reader picks: the half acre-foot now counted across a tract's permits, each District's own deep-saline "
+      "and drawdown figures, and a figure Texana's rule prints two ways taken neither way")
 _trtp13 = {r["name"]: r for r in _tbtp13.rows()[0]}
 _thtp13 = lambda n: _trtp13[n]["topics"]["permit threshold"]                                       # noqa: E731
 check(_thtp13("Kenedy County Groundwater Conservation District")
@@ -49654,6 +49728,7 @@ del _cxtp13, _dytp13, _iotp13, _mttp13, _shtp13, _tftp13, _ymtp13, _bftp13, _rdt
 del _ostp13, _rotp13
 del _Dtp13, _sdtp13, _rktp13, _ortp13, _twtp13, _rotp, _pvtp13, _cutp13, _fhtp13, _pstp13, _ixtp13, _PKtp13, _nmtp13
 del _fetp13, _metp13, _rltp13, _extp13, _oxtp13, _rytp13, _mytp13, _bbtp13, _bvtp13, _af13, _gp13, _ac13, _trtp13
+del _o4tp13, _n6tp13, _vctp13, _txtp13
 del _thtp13, _tdtp13, _dptp13, _optp13, _e1tp13, _dytp, _dctp, _s1tp13, _s2tp13, _todaytp13, _x1tp13, _x2tp13
 del _pptp13, _oftp13, _pstp, _fttp, _o1tp13, _o2tp13
 

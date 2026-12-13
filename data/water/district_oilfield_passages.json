@@ -13184,20 +13184,20 @@
    }
   },
   "Texana Groundwater Conservation District": {
-   "document_url": "https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf",
-   "download": "483,221 bytes",
-   "rules_read_on": "2026-09-17",
+   "document_url": "https://www.texanagcd.org/files/e18f4cb2f/TGCD+-+Rules+of+the+District+-+Adopted+20261208.pdf",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 99,
-   "characters": 293812,
+   "pages": 102,
+   "characters": 304757,
    "text_from": "read",
    "matches": {
     "rig_supply": 0,
     "frac_water": 0,
     "oil_gas_water": 2,
-    "registration": 52,
-    "meter_report": 23,
+    "registration": 50,
+    "meter_report": 20,
     "export": 51,
     "term_permit": 1
    },
@@ -13208,96 +13208,96 @@
    "passages": {
     "oil_gas_water": [
      {
-      "page": 36,
-      "rule_number_above": "14",
+      "page": 38,
+      "rule_number_above": "10",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "r of the non-exempt-use well may request the renewal of the designation as a well with historically low production. 14. A person producing groundwater resources from a well under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorized the production of groundwater resources from a well shall report monthly to the district the following: 14.1."
+      "passage": "re than twelve months (12 months) until such time as the well no longer satisfies the definition of a dormant well. 10. A person producing groundwater resources from a well under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorized the production of groundwater resources from a well shall report monthly to the District the following: 10.1."
      }
     ],
     "registration": [
      {
-      "page": 13,
-      "rule_number_above": "1.2",
+      "page": 14,
+      "rule_number_above": "2",
       "matched": "WELL DRILLER means a person licensed or registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "g plan, approved by the district, before groundwater is produced under a production permit. LANDOWNER means the person who has legal title to the land surface of a tract of land within the district. LICENSED WELL DRILLER means a person licensed or registered by the Texas Department of Licensing and Regulation under Title 16, Texas Administrative Code, Chapter 76, Water Well Drillers and Pump Installers Rules to per"
+      "passage": "before groundwater is produced under a production permit. LANDOWNER means the person who has legal title to the land surface of a tract of land within the jurisdictional boundaries of the District. LICENSED WELL DRILLER means a person licensed or registered by the Texas Department of Licensing and Regulation under Title 16, Texas Administrative Code, Chapter 76, Water Well Drillers and Pump Installers Rules to per"
      },
      {
-      "page": 14,
-      "rule_number_above": "1.2",
+      "page": 15,
+      "rule_number_above": "2",
       "matched": "register the well or well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "district were adopted, 2) satisfied the definition of an exempt use well as defined in the version of the rules of the district adopted on December 14, 2015, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the district prior to the date the version of the rules of the district adopted on December 14, 2015, were superseded. ORIGINAL EXEMPT-USE NON"
+      "passage": "es that does not consume more than 5,000 gallons of water per year, or g) was otherwise exempt under the provisions of Section 36.117 of the Texas Water Code, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the District before January 20, 2023. ORIGINAL EXEMPT-USE NON-GRANDFATHERED WELL means a well that 1) was drilled after October 3, 2008, 2) wa"
      },
      {
-      "page": 14,
-      "rule_number_above": "1.2",
+      "page": 15,
+      "rule_number_above": "2",
       "matched": "register the well or well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "district were adopted, 2) satisfied the definition of an exempt use well as defined in the version of the rules of the district adopted on December 14, 2015, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the district prior to the date the version of the rules of the district adopted on December 14, 2015, were superseded. OWNER OF GROUNDWATER RE"
+      "passage": "es that does not consume more than 5,000 gallons of water per year, or g) was otherwise exempt under the provisions of Section 36.117 of the Texas Water Code, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the District before January 20, 2023. Texana GCD – Rules of the District – Adopted December 8, 2026 | Page 15 of 101 OWN"
      },
      {
-      "page": 17,
+      "page": 20,
       "rule_number_above": "9",
       "matched": "REGISTERED WELL means a well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "s such as precipitation, streams, rivers, and reservoirs. REGISTRATION means the process through which the district assigns an identification number, grandfathered status, and use exemption status to a well. REGISTERED WELL means a well registered by the district in accordance with the rules of the district. REPLACEMENT WELL means a well drilled for the purposes of replacing a registered well that is deteriorated"
+      "passage": "s such as precipitation, streams, rivers, and reservoirs. REGISTRATION means the process through which the District assigns an identification number, grandfathered status, and use exemption status to a well. REGISTERED WELL means a well registered by the District in accordance with the Rules of the District. REPLACEMENT WELL means a well drilled for the purposes of replacing a registered well that is deteriorated"
      },
      {
-      "page": 23,
+      "page": 25,
       "rule_number_above": "3.5.2",
       "matched": "registration of non-grandfathered and replacement wells",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "he of the existence of regulations established by the district related to: 3.5.1. well spacing; 3.5.2. limitations for producing groundwater for non-exempt-use purposes; 3.5.3. registration of non-grandfathered and replacement wells; and 3.5.4. permitting of groundwater production for non-exempt-use purposes; 3.6. the dated signature of the person drilling the well. 4. A p"
+      "passage": "he of the existence of regulations established by the District related to: 3.5.1. well spacing; 3.5.2. limitations for producing groundwater for non-exempt-use purposes; 3.5.3. registration of non-grandfathered and replacement wells; and 3.5.4. permitting of groundwater production for non-exempt-use purposes; 3.6. the dated signature of the person drilling the well. 4. A p"
      }
     ],
     "meter_report": [
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "2",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "days) of the close of the relevant reporting period unless specified otherwise within the rules of the district or the permit. 2. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well for the preceding calendar year to the district. 3. The well owner, authorized agent, or the authorized operator of a production perm"
+      "passage": "unless specified otherwise within the Rules of the District or the permit. 2. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well for the preceding calendar year to the District. 3. The owner of the groundwater resources produced from a well operated to produce g"
      },
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "4",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "each of the subject wells using a device or method that is accurate within ten percent (10%) of the actual volume produced. 4. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well that is accurate within ten percent (10%) of the actual volume of groundwater produced by the non- exempt use during the calendar"
+      "passage": "d that is accurate within ten percent (10%) of the actual volume produced. 4. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well that is accurate within ten percent (10%) of the actual volume of groundwater produced by the non-exempt use during the calendar year"
      },
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "6",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the non-exempt-use well for the previous calendar year (January 1 to December 31) during January of the current calendar year. 6. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well using a form provided by the district. 7. The owner of groundwater resources produced from a non-exempt-use well shall include the"
+      "passage": "ar (January 1 to December 31) during January of the current calendar year. 6. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well using a form provided by the District. Texana GCD – Rules of the District – Adopted December 8, 2026 | Page 37 o"
      },
      {
-      "page": 36,
+      "page": 38,
       "rule_number_above": "9",
       "matched": "reporting the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "a non-exempt-use well may request that the district designate the non- exempt-use well as a dormant well. 9. The owner of groundwater resources produced from a non-exempt-use well shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well is designated as a dormant well by the district for more than twelve months (12 months) until such time"
+      "passage": "rict designate the non-exempt-use well as a dormant well. 9. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well is designated as a dormant well by the District for more than twelve months (12 months) until such"
      },
      {
-      "page": 36,
-      "rule_number_above": "11",
-      "matched": "reporting the volume",
+      "page": 60,
+      "rule_number_above": "4.2",
+      "matched": "report production volumes",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "request that the district designate the non- exempt-use well as a well with historically low production. 11. The owner of groundwater resources produced from a non-exempt-use well shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well has been designated as a well with historically low production by the district for more than twelve mon"
+      "passage": "ollowing: 4.1. a description of the production area with a map depicting all non-exempt-use wells and dedicated aquifer monitoring wells within the production area; 4.2. provisions to monitor and report production volumes, as monthly totals, from the subject wells associated with the HCPP; 4.3. provisions to monitor, evaluate, and report aquifer conditions and performance criteria est"
      }
     ],
     "export": [
@@ -13307,7 +13307,7 @@
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "20240919 | Page 7 of 98 AUTHORIZED GROUNDWATER TRANSFER AMOUNT means the quantity of groundwater in units of acre-foot per year, that the district has authorized to be transferred out of the district under a transfer permit. AUTHORIZED GROUNDWATER TRANSFER LOCATION means location that the district has authorized to groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PERIOD means the period of"
+      "passage": "der a production permit. AUTHORIZED GROUNDWATER TRANSFER AMOUNT means the quantity of groundwater in units of acre-feet per year, that the District has authorized to be transferred out of the District under a transfer permit. AUTHORIZED GROUNDWATER TRANSFER LOCATION means a location that the District has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PERIOD means the period of"
      },
      {
       "page": 8,
@@ -13315,41 +13315,41 @@
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "time that the district has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PURPOSE means the beneficial use to which groundwater transferred outside of the district under a transfer permit issued by the district is authorized to be put. AUTHORIZED OPERATOR means any person authorized by the district by permit to operate a well, well field, well system, or groundwater transfer fac"
+      "passage": "time that the District has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PURPOSE means the beneficial use to which groundwater transferred outside of the District under a transfer permit issued by the District is authorized to be put. AUTHORIZED OPERATOR means any person authorized by the District by permit to operate a well, well field, well system, or groundwater transfer fac"
      },
      {
-      "page": 19,
-      "rule_number_above": "1.2",
+      "page": 22,
+      "rule_number_above": "2",
       "matched": "transporting of groundwater",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ct. TEXAS RULES OF CIVIL PROCEDURE AND TEXAS RULES OF EVIDENCE means the civil procedure and evidence rules as amended and in effect at the time of the action or proceeding. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the district. TRANSFER PERMIT means an authorization issued by the district allowing the transfer of groundwater produced under a production permit out of the district to a l"
+      "passage": "owners of groundwater resources associated with a particular application, a particular permit issued by the District, or a particular district waiver issued by the District. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the District. TRANSFER PERMIT means an authorization issued by the District allowing the transfer of groundwater produced under a production permit out of the District to a l"
      },
      {
-      "page": 34,
+      "page": 36,
       "rule_number_above": "25",
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the non-exempt-use well, the non-exempt-use well field, or the non- exempt-use well system for any purpose of use other than the authorized groundwater production purpose. 25. The district shall grant transfer permits for the sole purpose of conferring the authority to transfer produced groundwater under production permits issued by the district under the provisions of the rules of the district. 26."
+      "passage": "the non-exempt-use well, the non-exempt-use well field, or the non- exempt-use well system for any purpose of use other than the authorized groundwater production purpose. 25. The District shall grant transfer permits for the sole purpose of conferring the authority to transfer produced groundwater under production permits issued by the District under the provisions of the Rules of the District. 26."
      },
      {
-      "page": 34,
+      "page": 36,
       "rule_number_above": "27",
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ount in order to conserve, preserve and protect the groundwater resources within the boundary of the district. 27. No person shall transfer produced groundwater out of the district prior to obtaining a transfer permit from the district if a permit is required according to the rules of the district. TGCD - Rules of the District - Management Proposed Revision - 20240919 | Page 34 of 98 28."
+      "passage": "unt in order to conserve, preserve, and protect the groundwater resources within the boundary of the District. 27. No person shall transfer produced groundwater out of the District prior to obtaining a transfer permit from the District if a permit is required according to the Rules of the District. Texana GCD – Rules of the District – Adopted December 8, 2026 | Page 36 of 101 28. T"
      }
     ],
     "term_permit": [
      {
-      "page": 92,
+      "page": 95,
       "rule_number_above": "2",
       "matched": "temporary permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "odified by the rules of the district, as a court acting under those rules. 2. The presiding officer of a permitting hearing or other proceeding associated with a contested matter may recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the presiding officer deems necessary, for the purpose of completing the contested case process. 3. The presiding officer"
+      "passage": "odified by the Rules of the District, as a court acting under those rules. 2. The presiding officer of a permitting hearing or other proceeding associated with a contested matter may recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the presiding officer deems necessary, for the purpose of completing the contested case process. 3. The presiding officer"
      }
     ]
    }
@@ -13998,20 +13998,20 @@
    }
   },
   "Victoria County Groundwater Conservation District": {
-   "document_url": "https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf",
-   "download": "3,125,221 bytes",
-   "rules_read_on": "2026-09-17",
+   "document_url": "https://www.vcgcd.org/files/c64bcb475/VCGCD+-+Rules+of+the+District+-+Adopted+20261201.pdf",
+   "download": "already on disk",
+   "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 106,
-   "characters": 303195,
+   "pages": 102,
+   "characters": 303476,
    "text_from": "read",
    "matches": {
     "rig_supply": 0,
     "frac_water": 0,
     "oil_gas_water": 2,
-    "registration": 52,
-    "meter_report": 23,
+    "registration": 50,
+    "meter_report": 20,
     "export": 51,
     "term_permit": 1
    },
@@ -14022,96 +14022,96 @@
    "passages": {
     "oil_gas_water": [
      {
-      "page": 36,
-      "rule_number_above": "14",
+      "page": 38,
+      "rule_number_above": "10",
       "matched": "Railroad Commission",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "r of the non-exempt-use well may request the renewal of the designation as a well with historically low production. 14. A person producing groundwater resources from a well under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorized the production of groundwater resources from a well shall report monthly to the district the following: 14.1."
+      "passage": "re than twelve months (12 months) until such time as the well no longer satisfies the definition of a dormant well. 10. A person producing groundwater resources from a well under a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code, that authorized the production of groundwater resources from a well shall report monthly to the District the following: 10.1."
      }
     ],
     "registration": [
      {
-      "page": 13,
-      "rule_number_above": "1.2",
+      "page": 14,
+      "rule_number_above": "2",
       "matched": "WELL DRILLER means a person licensed or registered",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "g plan, approved by the district, before groundwater is produced under a production permit. LANDOWNER means the person who has legal title to the land surface of a tract of land within the district. LICENSED WELL DRILLER means a person licensed or registered by the Texas Department of Licensing and Regulation under Title 16, Texas Administrative Code, Chapter 76, Water Well Drillers and Pump Installers Rules to per"
+      "passage": "before groundwater is produced under a production permit. LANDOWNER means the person who has legal title to the land surface of a tract of land within the jurisdictional boundaries of the District. LICENSED WELL DRILLER means a person licensed or registered by the Texas Department of Licensing and Regulation under Title 16, Texas Administrative Code, Chapter 76, Water Well Drillers and Pump Installers Rules to per"
      },
      {
-      "page": 14,
-      "rule_number_above": "3",
+      "page": 15,
+      "rule_number_above": "2",
       "matched": "register the well or well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the district were adopted, 2) satisfied the definition of an exempt use well as defined in the version of the rules of the district adopted on April 26, 2019, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the district prior to the date the version of the rules of the district adopted on April 26, 2019, were superseded. ORIGINAL EXEMPT-USE NON-GR"
+      "passage": "es that does not consume more than 5,000 gallons of water per year, or g) was otherwise exempt under the provisions of Section 36.117 of the Texas Water Code, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the District before January 20, 2023. ORIGINAL EXEMPT-USE NON-GRANDFATHERED WELL means a well that 1) was drilled after October 3, 2008, 2) wa"
      },
      {
-      "page": 14,
-      "rule_number_above": "3",
+      "page": 16,
+      "rule_number_above": "2",
       "matched": "register the well or well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the district were adopted, 2) satisfied the definition of an exempt use well as defined in the version of the rules of the district adopted on April 26, 2019, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the district prior to the date the version of the rules of the district adopted on April 26, 2019, were superseded. OWNER OF GROUNDWATER RESOU"
+      "passage": "es that does not consume more than 5,000 gallons of water per year, or g) was otherwise exempt under the provisions of Section 36.117 of the Texas Water Code, and 3) an administratively complete application to register the well or well log had been submitted to or obtained by the District before January 20, 2023. OWNER OF GROUNDWATER RESOURCES means the person or set of persons who owns and controls a defined unit o"
      },
      {
-      "page": 17,
+      "page": 20,
       "rule_number_above": "9",
       "matched": "REGISTERED WELL means a well",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "s such as precipitation, streams, rivers, and reservoirs. REGISTRATION means the process through which the district assigns an identification number, grandfathered status, and use exemption status to a well. REGISTERED WELL means a well registered by the district in accordance with the rules of the district. VCGCD - Rules of the District - Proposed Revision - 20240910 | Page 17 of 105 REP"
+      "passage": "s such as precipitation, streams, rivers, and reservoirs. REGISTRATION means the process through which the District assigns an identification number, grandfathered status, and use exemption status to a well. REGISTERED WELL means a well registered by the District in accordance with the Rules of the District. REPLACEMENT WELL means a well drilled for the purposes of replacing a registered well that is deteriorated"
      },
      {
-      "page": 23,
+      "page": 25,
       "rule_number_above": "3.5.2",
       "matched": "registration of non-grandfathered and replacement wells",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "he of the existence of regulations established by the district related to: 3.5.1. well spacing; 3.5.2. limitations for producing groundwater for non-exempt-use purposes; 3.5.3. registration of non-grandfathered and replacement wells; and 3.5.4. permitting of groundwater production for non-exempt-use purposes; 3.6. the dated signature of the person drilling the well. 4. A p"
+      "passage": "he of the existence of regulations established by the District related to: 3.5.1. well spacing; 3.5.2. limitations for producing groundwater for non-exempt-use purposes; 3.5.3. registration of non-grandfathered and replacement wells; and 3.5.4. permitting of groundwater production for non-exempt-use purposes; 3.6. the dated signature of the person drilling the well. 4. A p"
      }
     ],
     "meter_report": [
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "2",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "days) of the close of the relevant reporting period unless specified otherwise within the rules of the district or the permit. 2. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well for the preceding calendar year to the district. 3. The well owner, authorized agent, or the authorized operator of a production perm"
+      "passage": "unless specified otherwise within the Rules of the District or the permit. 2. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well for the preceding calendar year to the District. 3. The owner of the groundwater resources produced from a well operated to produce g"
      },
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "4",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "each of the subject wells using a device or method that is accurate within ten percent (10%) of the actual volume produced. 4. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well that is accurate within ten percent (10%) of the actual volume of groundwater produced by the non- exempt use during the calendar"
+      "passage": "d that is accurate within ten percent (10%) of the actual volume produced. 4. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well that is accurate within ten percent (10%) of the actual volume of groundwater produced by the non-exempt use during the calendar year"
      },
      {
-      "page": 35,
+      "page": 37,
       "rule_number_above": "6",
       "matched": "report the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the non-exempt-use well for the previous calendar year (January 1 to December 31) during January of the current calendar year. 6. The owner of groundwater resources produced from a non-exempt-use well shall report the volume of groundwater produced from the non-exempt-use well using a form provided by the district. 7. The owner of groundwater resources produced from a non-exempt-use well shall include the"
+      "passage": "ar (January 1 to December 31) during January of the current calendar year. 6. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall report the volume of groundwater produced from the non-exempt-use well using a form provided by the District. Victoria County GCD – Rules of the District – Adopted December 1, 2026 | Page 37"
      },
      {
-      "page": 36,
+      "page": 38,
       "rule_number_above": "9",
       "matched": "reporting the volume",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "a non-exempt-use well may request that the district designate the non- exempt-use well as a dormant well. 9. The owner of groundwater resources produced from a non-exempt-use well shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well is designated as a dormant well by the district for more than twelve months (12 months) until such time"
+      "passage": "rict designate the non-exempt-use well as a dormant well. 9. The owner of the groundwater resources produced from a well operated to produce groundwater for non-exempt-use purposes shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well is designated as a dormant well by the District for more than twelve months (12 months) until such"
      },
      {
-      "page": 36,
-      "rule_number_above": "11",
-      "matched": "reporting the volume",
+      "page": 60,
+      "rule_number_above": "4.2",
+      "matched": "report production volumes",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "request that the district designate the non- exempt-use well as a well with historically low production. 11. The owner of groundwater resources produced from a non-exempt-use well shall be exempt from reporting the volume of groundwater produced from a non-exempt-use well if the non-exempt-use well has been designated as a well with historically low production by the district for more than twelve mon"
+      "passage": "ollowing: 4.1. a description of the production area with a map depicting all non-exempt-use wells and dedicated aquifer monitoring wells within the production area; 4.2. provisions to monitor and report production volumes, as monthly totals, from the subject wells associated with the HCPP; 4.3. provisions to monitor, evaluate, and report aquifer conditions and performance criteria est"
      }
     ],
     "export": [
@@ -14121,7 +14121,7 @@
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "20240910 | Page 7 of 105 AUTHORIZED GROUNDWATER TRANSFER AMOUNT means the quantity of groundwater in units of acre-foot per year, that the district has authorized to be transferred out of the district under a transfer permit. AUTHORIZED GROUNDWATER TRANSFER LOCATION means location that the district has authorized to groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PERIOD means the period of"
+      "passage": "der a production permit. AUTHORIZED GROUNDWATER TRANSFER AMOUNT means the quantity of groundwater in units of acre-feet per year, that the District has authorized to be transferred out of the District under a transfer permit. AUTHORIZED GROUNDWATER TRANSFER LOCATION means a location that the District has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PERIOD means the period of"
      },
      {
       "page": 8,
@@ -14129,41 +14129,41 @@
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "time that the district has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PURPOSE means the beneficial use to which groundwater transferred outside of the district under a transfer permit issued by the district is authorized to be put. AUTHORIZED OPERATOR means any person authorized by the district by permit to operate a well, well field, well system, or groundwater transfer fac"
+      "passage": "time that the District has authorized groundwater to be transferred by permit. AUTHORIZED GROUNDWATER TRANSFER PURPOSE means the beneficial use to which groundwater transferred outside of the District under a transfer permit issued by the District is authorized to be put. AUTHORIZED OPERATOR means any person authorized by the District by permit to operate a well, well field, well system, or groundwater transfer fac"
      },
      {
-      "page": 19,
-      "rule_number_above": "1.2",
+      "page": 22,
+      "rule_number_above": "2",
       "matched": "transporting of groundwater",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ct. TEXAS RULES OF CIVIL PROCEDURE AND TEXAS RULES OF EVIDENCE means the civil procedure and evidence rules as amended and in effect at the time of the action or proceeding. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the district. TRANSFER PERMIT means an authorization issued by the district allowing the transfer of groundwater produced under a production permit out of the district to a l"
+      "passage": "owners of groundwater resources associated with a particular application, a particular permit issued by the District, or a particular district waiver issued by the District. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the District. TRANSFER PERMIT means an authorization issued by the District allowing the transfer of groundwater produced under a production permit out of the District to a l"
      },
      {
-      "page": 34,
+      "page": 36,
       "rule_number_above": "25",
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "the non-exempt-use well, the non-exempt-use well field, or the non- exempt-use well system for any purpose of use other than the authorized groundwater production purpose. 25. The district shall grant transfer permits for the sole purpose of conferring the authority to transfer produced groundwater under production permits issued by the district under the provisions of the rules of the district. 26."
+      "passage": "the non-exempt-use well, the non-exempt-use well field, or the non- exempt-use well system for any purpose of use other than the authorized groundwater production purpose. 25. The District shall grant transfer permits for the sole purpose of conferring the authority to transfer produced groundwater under production permits issued by the District under the provisions of the Rules of the District. 26."
      },
      {
-      "page": 34,
+      "page": 36,
       "rule_number_above": "27",
       "matched": "transfer permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "ount in order to conserve, preserve and protect the groundwater resources within the boundary of the district. 27. No person shall transfer produced groundwater out of the district prior to obtaining a transfer permit from the district if a permit is required according to the rules of the district. VCGCD - Rules of the District - Proposed Revision - 20240910 | Page 34 of 105 28."
+      "passage": "unt in order to conserve, preserve, and protect the groundwater resources within the boundary of the District. 27. No person shall transfer produced groundwater out of the District prior to obtaining a transfer permit from the District if a permit is required according to the Rules of the District. Victoria County GCD – Rules of the District – Adopted December 1, 2026 | Page 36 of 101 28."
      }
     ],
     "term_permit": [
      {
-      "page": 94,
+      "page": 95,
       "rule_number_above": "2",
       "matched": "temporary permit",
       "in_contents": false,
       "in_definitions": false,
-      "passage": "odified by the rules of the district, as a court acting under those rules. 2. The presiding officer of a permitting hearing or other proceeding associated with a contested matter may recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the presiding officer deems necessary, for the purpose of completing the contested case process. 3. The presiding officer"
+      "passage": "odified by the Rules of the District, as a court acting under those rules. 2. The presiding officer of a permitting hearing or other proceeding associated with a contested matter may recommend issuance of a temporary permit for a period not to exceed 4 months, with any special provisions the presiding officer deems necessary, for the purpose of completing the contested case process. 3. The presiding officer"
      }
     ]
    }

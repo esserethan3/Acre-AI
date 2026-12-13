@@ -8,9 +8,16 @@
 # and the words it was read from. A reading holds only for the bytes it was made from: a document whose sha256 has
 # changed is not matched, and is read as the reader reads any other.
 #
-# rates        figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
-# not_a_rate   what was read and is not a price for water by volume, with why
-# replaced_by  the district's own later order that took the document's place
+# On 2026-12-13 two text documents were read by a person too: Brazos Valley GCD's fee schedule for 2026 and the item
+# on its schedule for 2027, each an item of a board packet that the text reading got wrong (it took the act's initial
+# fee, recited in the resolution, as a rate, and passed over every figure priced "/1000 gals."). For such a document
+# the store keeps the person's reading and, of the text reading, its figures alone.
+#
+# rates          figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
+# not_a_rate     what was read and is not a price for water by volume, with why
+# replaced_by    the district's own later order that took the document's place
+# adopted_since  a later schedule the district has adopted whose own text is not posted: what, by which resolution,
+#                when and how that is known. districtfees.py says so beside the figures of the schedule before it
 
 read_on: '2026-11-14'
 documents:
@@ -640,3 +647,251 @@ documents:
     not_a_rate:
     - as_printed: Minimum Fee $3.50 per well per month
       why: a monthly charge on each non-exempt well whatever it produces, not priced by volume
+  738abe5a3dd0b7541a01bd97db6d3f955fb36c579f9f19c8347b384bd9d0a6bb:
+    district: Brazos Valley Groundwater Conservation District
+    url: https://brazosvalleygcd.org/files/?upf=dl&id=24436
+    read_on: '2026-12-13'
+    how: page by page from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    - 2
+    - 3
+    - 4
+    what_it_is: 'item 4 of the Board''s packet for its meeting of November 13, 2025. A memorandum on the fee rates
+      for fiscal year 2026 (pages 1 and 2), Resolution No. 11-13-25.4, ''A Resolution of the Brazos Valley Groundwater
+      Conservation District Adopting its 2026 Fee Schedule'' (page 3), and the 2026 Fee Schedule it attaches (page
+      4). Production fees are charged on what a permit authorizes: $0.04373 per 1,000 gallons on non-exempt use
+      other than agriculture and steam electric generation, which pay $0.21 and $0.35 an acre-foot. Water exported
+      pays $0.21218 per 1,000 gallons metered (Tier 2). Water permitted for export and not transported pays the
+      difference between $0.17 per 1,000 gallons and the production fee, or a negotiated fee (Tier 1), which the
+      schedule states in words and not as a figure. The file is the packet''s copy, made for the meeting. That
+      the Board adopted the schedule as printed is borne out by the item it was given a year later, which restates
+      its production and export rates figure for figure as the ''FY 2026 Fee Schedule'' (read here under sha256
+      7b650363b235)'
+    stated_dates:
+    - word: approved
+      date: November 13, 2025
+      page: 3
+      read_from: '''The District adopts the attached Fee Schedule for 2026. PASSED AND APPROVED this the 13th
+        day of November 2025.'''
+    rates:
+    - figure: $0.04373/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 4
+      as_printed: Production Fees Public/Municipal/RWPS Non-Exempt $0.04373/1000 gals. Authorized Production
+    - figure: $0.04373/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 4
+      as_printed: Production Fees All Other Non-Exempt $0.04373/1000 gals. Authorized Production
+    - figure: $0.21/ acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 4
+      as_printed: Production Fees Agricultural Use $0.21/ acre-foot Authorized Production
+    - figure: $0.35/acre-foot
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 4
+      as_printed: Production Fees Steam Electric Generation $0.35/acre-foot Authorized Production
+    - figure: $0.06545/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 4
+      as_printed: Production Fees Overproduction *** $0.06545/1000 gals. overproduced
+      is_a_penalty: true
+      penalty_words:
+      - overproduction
+      - overproduced
+    - figure: $0.21218/1000 gals.
+      basis: EXPORT_OR_TRANSPORT
+      page: 4
+      as_printed: Export Fee Tier 2 Rate** Metered Production ** Tier 2 - $0.21218/1000 gals. exported. Applies
+        to water produced, metered and transported
+    - figure: $0.385/ac-ft
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: FY 2026 Maximum Rate Allowable Agricultural - Max. Rate $0.385/ac-ft authorized
+      is_a_ceiling: true
+      ceiling_words: &id001
+      - maximum rate allowable
+      - max. rate
+    - figure: $0.385/ac-ft
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: FY 2026 Maximum Rate Allowable Steam Electric - Max. Rate $0.385/ac-ft authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.06545/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: FY 2026 Maximum Rate Allowable Mun./RPWS - Max. Rate $0.06545/1000 gals. ($21.3269/ac-ft) authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.06545/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: FY 2026 Maximum Rate Allowable Ind./Comm. - Max. Rate $0.06545/1000 gals. ($21.3269/ac-ft) authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.21218/1000 gals.
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: FY 2026 Maximum Rate Allowable Export (Tier 2) - Max. Rate $0.21218/1000 gals. ($69.14/ac-ft)
+        transported - Rule 9.1(c)(2)
+      is_a_ceiling: true
+      ceiling_words: *id001
+    not_a_rate:
+    - page: 4
+      as_printed: Export Fee Tier 1 Rate* Authorized Production * Tier 1 - The difference of $0.17/1000 gallons
+        authorized and the adopted production fee or a fee negotiated between the District and the transporter.
+        Applies to permitted water not transported
+      why: 'a rule for working the fee out, not a figure: $0.17 per 1,000 gallons authorized less the production
+        fee the water already pays, or whatever is negotiated. The schedule prints no figure for it and none is
+        worked out here'
+    - page: 3
+      as_printed: WHEREAS, the District's Enabling Act authorized an initial production fee of $0.25/acre-foot
+        for agricultural use or steam electric stations, and $0.0425 for each thousand gallons for all other water
+        uses. The initial fee is authorized to be increased at a cumulative rate not to exceed three percent for
+        each year, allowing for a maximum 2026 rate of $0.385/acre-foot for agricultural and steam electric uses,
+        $0.06545 for each thousand gallons for all other water uses, and an export fee rate of $0.17/1000 gallons
+        authorized minus the applicable water production fee (water not transported) or $0.21218/1000 gallons
+        exported.
+      why: 'the resolution''s recital of what the District''s act allowed at first and allows for 2026: limits
+        on the fee, and the maximums are kept as ceilings from the table on page 1. The text reading took the
+        act''s initial $0.25 an acre-foot as a rate'
+    - page: 1
+      as_printed: FY 2025 Fee Schedule Agricultural $0.1975/ac-ft Steam Electric $0.31/ac-ft Municipal/RPWS $0.01465/1000
+        gals. ($4.7737/ac-ft) authorized Industrial/Comm. $0.01465/1000 gals. ($4.7737/ac-ft) authorized Export
+        (Tier 1) $0.15535/1000 gals. ($50.621/ac-ft) authorized Export (Tier 2) $0.206/1000 gals. ($67.125/ac-ft)
+        exported
+      why: 'the schedule of the year before, which the memorandum restates as ''the current FY 2025 fee rates'':
+        what was charged in 2025, not in 2026. For 2026 the fee on non-exempt use other than agriculture and steam
+        electric generation went from $0.01465 to $0.04373 per 1,000 gallons authorized'
+    - page: 2
+      as_printed: Municipal/RPWS $14.25/ac-ft authorized ($0.043716/1000 gals.) Industrial/Comm. $14.25/ac-ft
+        authorized ($0.043716/1000 gals.)
+      why: the committee's recommendation, which prints the rate as $14.25 an acre-foot and $0.043716 per 1,000
+        gallons. The schedule the resolution attaches prints $0.04373, and the schedule's figure is the one kept
+        as the rate
+    - page: 4
+      as_printed: Application Fees Operating $100.00 Per Application Drilling/Operating $100.00 Per Application
+        Amendment $100.00 Per Application Transport $100.00 Per Application Other Fees Staff Time $50.00 Per Hour
+        Returned Check Fee $25.00 Copies $.10/copy Mailings Postage Recording of Board Meeting on CD $5.00 Per
+        CD
+      why: 'charges for an application, an hour of staff time, a copy: real charges, and none is a price for water
+        by volume'
+    - page: 4
+      as_printed: '*** If compliance is not achieved and over production occurs in any subsequent year(s), then
+        the Board may set reasonable civil penalties against any person for breach of any rule of the District
+        not to exceed $25,000 per day per violation, and each day of a continuing violation constitutes a separate
+        violation. § 36.102, Texas Water Code and District Rule 15.4.'
+      why: 'a civil penalty by the day, behind the overproduction charge: not a price by volume'
+    adopted_since:
+      what: its fee schedule for fiscal year 2027
+      by: Resolution No. 11-12-26.4
+      adopted: November 12, 2026
+      known_from: the approved minutes of the Board's meeting of November 12, 2026, a scan of four pages read
+        by eye (page 2). Under 'Discussion and possible action on the adoption by resolution of FY 2027 production
+        permit, export, and administrative fee schedules following a public hearing' a motion 'for approval and
+        adoption of Resolution No.11-12-26.4 for FY 2027 Fee Schedule' is recorded, and 'The motion passed unanimously.'
+        The minutes state no figure
+      minutes: https://brazosvalleygcd.org/wp-content/uploads/2026/12/Approved-Minutes-Export-Fee-Hearing-Permit-Hearing-Regular-Board-Meeting-November-12-2026.pdf
+      minutes_sha256: e4278deab38296bafc468c063ddfa9ab21d6d0a11dfb96ba34a2ed11eeb17a58
+      its_text: not found on the District's site on 2026-12-13. The item the Board was given (read here under
+        sha256 7b650363b235) recommends leaving the production fees and the Tier 1 export fee as they were for
+        2026 and raising the Tier 2 export fee by 3.00%, to the $0.21855 per 1,000 gallons it prints as the maximum.
+        Whether the Board adopted the schedule as recommended is not in a document read here
+  7b650363b2356e2a436fc5d7656e7b05a566d10eb63e8045ba3a3ba6eef2bd44:
+    district: Brazos Valley Groundwater Conservation District
+    url: https://brazosvalleygcd.org/files/?upf=dl&id=30459
+    read_on: '2026-12-13'
+    how: pages 2 and 4 from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it; page 1, a picture with no text layer, was rendered and looked at, and
+      page 3 is a table of permit holders, and nothing is read into this from either
+    pages_read:
+    - 2
+    - 4
+    what_it_is: 'item 4 of the Board''s packet for its meeting of November 12, 2026, on the adoption of the fee
+      schedule for fiscal year 2027. The fiscal 2026 schedule restated and the maximum rates the District''s act
+      allows for fiscal 2027 (page 2), and the assumptions and the recommendation put to the Board (page 4). It
+      is the item and not the resolution: the schedule the Board adopted that day, by Resolution No. 11-12-26.4,
+      is not in it. Page 1 is a statement of an account and page 3 a table of estimated revenue, permit holder
+      by permit holder, and nothing is kept from either'
+    stated_dates: []
+    rates:
+    - figure: $0.3925/ac-ft
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: FY 2027 Maximum Rate Allowable Agricultural - Max. Rate $0.3925/ac-ft authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.3925/ac-ft
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: FY 2027 Maximum Rate Allowable Steam Electric - Max. Rate $0.3925/ac-ft authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.066725/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: FY 2027 Maximum Rate Allowable Mun./RPWS - Max. Rate $0.066725/1000 gals. ($21.7424/ac-ft) authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.066725/1000 gals.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 2
+      as_printed: FY 2027 Maximum Rate Allowable Ind./Comm. - Max. Rate $0.066725/1000 gals. ($21.7424/ac-ft)
+        authorized
+      is_a_ceiling: true
+      ceiling_words: *id001
+    - figure: $0.21855/1000 gals.
+      basis: EXPORT_OR_TRANSPORT
+      page: 2
+      as_printed: FY 2027 Maximum Rate Allowable Export (Tier 2) - Max. Rate $0.21855/1000 gals. ($71.215/ac-ft)
+        transported (Rule 9.1(c)(2))
+      is_a_ceiling: true
+      ceiling_words: *id001
+    not_a_rate:
+    - page: 2
+      as_printed: FY 2026 Fee Schedule Agricultural $0.21/ac-ft Steam Electric $0.35/ac-ft Municipal/RPWS $0.04373/1000
+        gals. ($14.25/ac-ft) authorized Industrial/Comm. $0.04373/1000 gals. ($14.25/ac-ft) authorized Export
+        (Tier 1) Export (Tier 1) - Max. Rate - The difference of $0.17/1000 gallons authorized and the adopted
+        production fee or a fee negotiated between the District and the transporter (Enabling Act) Export (Tier
+        2) $0.21218/1000 gallons ($69.14/ac-ft) exported
+      why: the schedule then in force, restated beside the maximums. Its figures are read as rates from the resolution
+        that adopted them (read here under sha256 738abe5a3dd0) and are not counted twice
+    - page: 2
+      as_printed: Export (Tier 1) - Max. Rate - The difference of $0.17/1000 gallons authorized and the adopted
+        production fee or a fee negotiated between the District and the transporter (Enabling Act)
+      why: the Tier 1 maximum is a rule for working the fee out, not a figure
+    - page: 4
+      as_printed: accept the recommended fee rates offered by the committee leaving production permit fees and
+        Tier 1 Export fees the same as FY 2026 and increase Tier 2 Export fees by the statutory limit of 3.00%
+      why: a recommendation to the Board. The minutes of the meeting record that the Board adopted Resolution
+        No. 11-12-26.4 for the fiscal 2027 fee schedule and state no figure, so whether it adopted the rates as
+        recommended is not in a document read here
+    - page: 4
+      as_printed: Reduction in permit fee rates for FY 2027 cannot be corrected until January 2028
+      why: 'the item''s own account of the fee year: a rate set for fiscal 2027 stands until January 2028, so
+        the District''s fiscal year is the calendar year'
+  e4278deab38296bafc468c063ddfa9ab21d6d0a11dfb96ba34a2ed11eeb17a58:
+    district: Brazos Valley Groundwater Conservation District
+    url: https://brazosvalleygcd.org/wp-content/uploads/2026/12/Approved-Minutes-Export-Fee-Hearing-Permit-Hearing-Regular-Board-Meeting-November-12-2026.pdf
+    read_on: '2026-12-13'
+    how: each page rendered at 110 dpi and read by eye
+    pages_read:
+    - 1
+    - 2
+    - 3
+    - 4
+    what_it_is: the approved minutes of the Board's export fee hearing, permit hearing and regular meeting of
+      November 12, 2026, a scan of four pages. At the regular meeting the Board adopted Resolution No. 11-12-26.4
+      for the fiscal 2027 fee schedule, unanimously (page 2). The minutes state no fee figure, and the schedule
+      adopted is not in them. They are kept as the record that a schedule for 2027 was adopted
+    stated_dates: []
+    rates: []
+    not_a_rate:
+    - page: 2
+      as_printed: 4. Discussion and possible action on the adoption by resolution of FY 2027 production permit,
+        export, and administrative fee schedules following a public hearing. A motion was made [...] for approval
+        and adoption of Resolution No.11-12-26.4 for FY 2027 Fee Schedule. The motion passed unanimously.
+      why: the record that the schedule for fiscal 2027 was adopted, with who moved and who seconded left out
+        at the mark. No figure is stated

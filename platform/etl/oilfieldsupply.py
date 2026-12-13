@@ -224,7 +224,8 @@ def export_clause(district) -> str:
     if s:
         on = ("on water taken out of the district" if s["basis"] == "EXPORT_OR_TRANSPORT"
               else "on production and on export, which the passage does not separate")
-        return (f"{s['district']}'s published fee schedule ({s['when'].lstrip(', ').strip()}) charges {', '.join(s['figures'])} {on} — "
+        when, figs = s["when"].lstrip(", ").strip(), ", ".join(s["figures"])
+        return (f"{s['district']}'s published fee schedule ({when}) charges {figs} {on}{s.get('since') or ''} — "
                 "the figures as the schedule prints them; a rate, not a bill")
     r = rules_export(district)
     if not r:

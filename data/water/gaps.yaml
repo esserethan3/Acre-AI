@@ -1521,20 +1521,22 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      41 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
+      43 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
       site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by
-      read_district_fee_docs.py — 46 documents across 26 districts since the locator's second look on
-      2026-11-11. Counting 41 as a deficiency against 254 would imply the other 213 counties are missing
-      something: 77 of them have no groundwater district at all and therefore no district fee, and the rest
-      sit under a district that publishes no such document, which is the district's choice and not a gap in
-      this work. Records requests are prepared for 40 of those districts in
+      read_district_fee_docs.py — 49 documents across 27 districts since the locator's second look on
+      2026-11-11 and its look at Brazos Valley GCD on 2026-12-13, where a person had found the schedule in
+      the district's file browser. Counting 43 as a deficiency against 254 would imply the other 211 counties
+      are missing something: 77 of them have no groundwater district at all and therefore no district fee,
+      and the rest sit under a district that publishes no such document, which is the district's choice and
+      not a gap in this work. Records requests are prepared for 39 of those districts in
       data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.
     note: >
       A located document is not a read one and this column counts the reading, not the locating. Twelve of
-      the 46 are scans with no text layer, read by OCR and counted in their own column, and four could not be
-      converted; those are counted under their own findings rather than as districts without a fee. One
-      district is counted on September's reading: Brazoria County GCD's site has since barred crawlers by its
-      robots.txt, and what was read from it before is kept, marked, and not fetched again.
+      the 49 are scans with no text layer, read by OCR and counted in their own column, and four could not be
+      converted; those are counted under their own findings rather than as districts without a fee. A
+      thirteenth scan, the minutes of a Brazos Valley GCD meeting, was read by a person and states no figure.
+      One district is counted on September's reading: Brazoria County GCD's site has since barred crawlers by
+      its robots.txt, and what was read from it before is kept, marked, and not fetched again.
   district_fee_schedule_seen_by_ocr:
     state: MEASURE
     gap: parsing
@@ -1555,9 +1557,9 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      26 counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 18
-      districts, whose documents state 78 such figures (51 of them in the document a reader is given), each kept with
-      the clause it applies to and the words leading into it. Six of the 18 state their figure on exported water
+      28 counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 19
+      districts, whose documents state 83 such figures (56 of them in the document a reader is given), each kept with
+      the clause it applies to and the words leading into it. Six of the 19 state their figure on exported water
       alone: Panola County GCD, Blanco-Pedernales GCD since its schedule for fiscal year 2027, and Calhoun County,
       Refugio, Texana and Victoria County GCDs, whose resolutions of October 2024 charge $67.12 an acre-foot on water
       transferred out of the district and $0.00 on water produced within a permit. Only a figure priced per acre-foot,
@@ -1580,6 +1582,15 @@ datasets:
       leaves the rate a blank line, so the district states no current figure. Brazoria County's two Word files are not
       read: its site's robots.txt now disallows them. Seven districts' schedules carry no volume-priced figure at all,
       which may be correct, since a district can charge only flat permit fees.
+      BRAZOS VALLEY GCD'S SCHEDULE WAS FOUND IN ITS FILE BROWSER AND READ BY A PERSON (2026-12-13). The district lists
+      each board meeting's packet in a file browser whose links carry no file name, so the locator had seen only a
+      hearing notice. Pointed at the two meetings' pages, it found the item adopting the 2026 schedule (Resolution No.
+      11-13-25.4) and the item on the 2027 one. The text reading got both wrong, taking the act's initial fee as a rate
+      and passing over every figure priced "/1000 gals.", so a person read them: $0.04373 per 1,000 gallons authorized
+      on non-exempt use other than agriculture ($0.21 an acre-foot) and steam electric generation ($0.35), and
+      $0.21218 per 1,000 gallons on water exported. The schedule for 2027 was adopted on November 12, 2026 by
+      Resolution No. 11-12-26.4 and its text is not posted: the fee line says so beside the 2026 figures, and the
+      district is to be looked at again once it is.
 
 stores_without_a_coverage_row:
   desal_supply.json:

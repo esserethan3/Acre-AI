@@ -82,6 +82,14 @@ penalty is not a price, only a figure priced by volume is a rate), and keeps the
 were. A document whose bytes have changed is not matched, and is read as any other. A district's order that its own
 later order replaced (Hemphill County's export fee orders, one a fiscal year) is kept and never stands first.
 
+A TEXT DOCUMENT IS READ BY A PERSON TOO, WHERE THE TEXT READING GETS IT WRONG (2026-12-13). Brazos Valley GCD's fee
+schedule comes in a board packet's item: a memorandum, a resolution, the schedule. The text reading took the act's
+initial fee, recited in the resolution, as a rate, and passed over every figure the schedule prices "/1000 gals.". A
+person's reading replaces its figures as it replaces OCR's, and of the text reading it keeps the figures alone
+(figures_the_text_reading_took): the passages around them are the document's running text, and a packet's runs through
+signature lines and a table of permit holders. Where a district has adopted a later schedule whose own text is not
+posted, the reading says so (adopted_since) and districtfees.py prints it beside the figures.
+
 Usage:
   python3 platform/bulk/read_district_fee_docs.py --build [--limit N]
                           [--pause 1.0] [--only NAME] [--refetch] [--ocr]
@@ -475,7 +483,13 @@ def hand_readings() -> dict:
 # file, the converter, the OCR and the figures OCR saw.
 _HAND_REPLACES = ("rates", "rates_stated", "penalty_rates_stated", "stated_dates", "charged_on", "bases_stated",
                   "finding", "why", "what_the_reading_found", "how_the_finding_is_made", "read_by_hand",
-                  "stated_dates_seen_in_the_ocr_text")
+                  "stated_dates_seen_in_the_ocr_text", "passages", "priced_figures_not_read_as_a_volume_rate",
+                  "what_that_list_is", "figures_the_text_reading_took", "what_those_figures_are")
+# What a person's reading leaves of a text reading it replaces: the figures that reading took and how it marked each,
+# bare. Its passages are the document's running text around each figure, and are not kept (the module's head says why).
+TEXT_TOOK = ("the volume-priced figures the text reading took from this document before a person read it, and how it "
+             "marked each. They are kept bare, so the two readings can be compared; the passages that reading kept "
+             "around them are not kept, and a person's reading quotes the words each figure was read from")
 
 
 def with_hand_reading(rec: dict) -> dict:
@@ -493,6 +507,9 @@ def with_hand_reading(rec: dict) -> dict:
     why_before = had.get("why_before_this_reading") or rec.get("why") or ""
     ocr_dates = (rec.get("stated_dates_seen_in_the_ocr_text") if had
                  else rec.get("stated_dates") if before == "SCHEDULE_SCAN_READ_BY_OCR" else None)
+    took = (rec.get("figures_the_text_reading_took") if had else
+            [{k: r.get(k) for k in ("figure", "basis", "is_a_ceiling", "is_a_penalty")} for r in rec.get("rates") or []]
+            if "passages" in rec else None)
     rates = []
     for r in h.get("rates") or []:
         words = " ".join(str(r["as_printed"]).split())
@@ -514,6 +531,9 @@ def with_hand_reading(rec: dict) -> dict:
     out["stated_dates"] = [dict(d) for d in h.get("stated_dates") or []]
     if ocr_dates is not None:
         out["stated_dates_seen_in_the_ocr_text"] = ocr_dates
+    if took is not None:
+        out["figures_the_text_reading_took"] = took
+        out["what_those_figures_are"] = TEXT_TOOK
     out["charged_on"] = (bases[0] if len(bases) == 1 else "BOTH_APPEAR") if priced else "NO_FIGURE_TO_CHARGE"
     if priced:
         out["bases_stated"] = bases
@@ -531,7 +551,8 @@ def with_hand_reading(rec: dict) -> dict:
         "by a person reading the document (read_by_hand), each figure then held to finding_of, the rule a text reading "
         "is held to: a ceiling is not a rate, a penalty is not a price, and only a figure priced by volume is a rate")
     out["read_by_hand"] = {k: h[k] for k in ("read_on", "how", "pages_read", "what_it_is", "basis_read_from_the_rules",
-                                             "statute_recited", "not_a_rate", "replaced_by") if h.get(k)}
+                                             "statute_recited", "not_a_rate", "replaced_by", "adopted_since")
+                           if h.get(k)}
     out["read_by_hand"].update(finding_before_this_reading=before, why_before_this_reading=why_before,
                                kept_in="data/water/district_fee_hand_read.yaml, under this document's sha256")
     return out
@@ -770,9 +791,10 @@ def _read_by_a_person(districts: dict) -> dict:
             "districts": sorted({n for n, _u in read}),
             "matched_by": ("the sha256 of the bytes a person read. A document whose bytes have changed is not matched, "
                            "and is read as any other"),
-            "what_it_is": ("each scanned schedule's pages rendered and read by eye, and each Word document read from "
-                           "LibreOffice Writer's text of it; every figure is kept with its page and the words it was "
-                           "read from, and held to the same rule as a figure read from a text layer")}
+            "what_it_is": ("each scanned schedule's pages rendered and read by eye, each Word document read from "
+                           "LibreOffice Writer's text of it, and a text document the text reading got wrong read page "
+                           "by page; every figure is kept with its page and the words it was read from, and held to "
+                           "the same rule as a figure read from a text layer")}
 
 
 def apply_hand_readings() -> int:

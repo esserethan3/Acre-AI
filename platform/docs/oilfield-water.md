@@ -5423,6 +5423,15 @@ record cites by hash is on `main`.
   18.0, on a faster runner. The ETL suite, one block larger, took 6.0 minutes against 7.7, the presentation suite 45
   seconds against 57, the portal suite 104 against 149, the tenancy suite 34 against 44 and the type check 80
   against 101; the checkout took 59 seconds against 47. The job ended 15.6 minutes inside its 30-minute limit.
+- *2026-12-13, #244:* two districts' fee schedules read by a person for what the rate pattern cannot see:
+  `cc95d8bd`. `checks.sh` passed in full on it in 14.5 minutes (13:24 to 13:38 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3616
+  (id 49116574924), passed every step from 13:39 to 13:44 UTC. #244 merged with a merge commit, `9f5d615d`, at 13:45
+  UTC. The push that merged it ran the full job, run 3617 (id 49117147212), from 13:45 to 14:02 UTC: every suite and
+  the type check passed, in 17.9 minutes, against run 3615's 14.4, on a slower runner. The ETL suite, one block
+  larger, took 7.8 minutes against 6.0, the presentation suite 58 seconds against 45, the portal suite 147 against
+  104, the tenancy suite 44 against 34 and the type check 104 against 80; the checkout took 48 seconds against 59.
+  The job ended 12.1 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7648,7 +7657,9 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Post Oak Savannah, Northern Trinity). Left: Southwestern Travis County GCD's schedule for FY26, to read by hand
   once a look reaches its site; and Bluebonnet GCD's schedule effective 10-01-2026, which its site still labels a
   draft: its board's minutes would say whether it was adopted, and they are not read. Widening the pattern itself
-  means reading the 71 rulebooks' classification again, and is not done.
+  means reading the 71 rulebooks' classification again, and is not done. Two fee lines still say the passage does
+  not separate production from export, Brazoria County GCD's and Southwestern Travis County GCD's, whose sites are
+  not read ("Four fee lines say which figure is charged on what", below).
 - **The fee schedules for 2027 (from 2026-12-13):** look at every district again in January
   (`fetch_district_fee_docs.py --again`). The districts whose fee year is the calendar year adopt in November and
   December: Brazos Valley GCD's is adopted and not posted, and Post Oak Savannah GCD's is a draft.
@@ -14164,3 +14175,60 @@ checks:
 - each district's documents, findings and fee line.
 
 The suite then passed in full: 9,187 checks.
+
+## Four fee lines say which figure is charged on what (2026-12-13)
+
+Seven of the twenty fee lines said their figures were charged "on production and on export, which the passage does
+not separate". The schedules themselves label each figure. The text reading takes a figure's basis from the words
+on either side of it, and in a table the next row's label is among them: after "Production Fee $0.07 per 1000
+gallons" come "Excess Pumpage Fee" and "Transport Fee".
+
+**Read by a person,** four of them. The locator looked at each district again and the reader fetched each schedule
+again: the same documents, the same bytes.
+
+| District | The line had said, unseparated | The line says |
+|---|---|---|
+| Bluebonnet GCD | $0.07, $0.206 per 1000 gallons | $0.07 on production; $0.206 on export |
+| Brewster County GCD | $0.003, $0.03, $0.20 per 1000 gallons | $0.003, $0.03 on production; $0.20 on export |
+| Southeast Texas GCD | $0.01, $0.015, $0.20 per thousand gallons | $0.015 on production; two bands on export |
+| Trinity Glen Rose GCD | $0.0000030689/gallon, $0.20/1,000 gallons | the first on production; $0.20 on export |
+
+The four reach twelve counties: Austin, Grimes, Walker and Waller; Brewster; Hardin, Jasper, Newton and Tyler; and
+Bexar, Comal and Kendall.
+
+- *Southeast Texas GCD's export fee* has two bands, and the line prints them: $0.01 per thousand gallons for volumes
+  0 – 120 million gallons, and $0.20 for volumes above. Its schedule also says a water well for oil and gas
+  exploration is exempt from registration fees while it is used for that, kept in the reading as it prints it.
+- *Brewster County GCD's schedule* prices by the acre-foot produced in a calendar year, $1, $10 and $65, with the
+  charge per 1000 gallons in brackets, which is the figure kept. It prints "April 2026" and no day. The line's
+  "adopted April 23, 2026" is from the file's own name and the District's link to it, and the reading says so.
+- *Trinity Glen Rose GCD's agricultural rate* had been listed among its export figures. The export clause of the
+  oilfield supply line now gives the export fee alone.
+
+**Three lines still say it,** each from a text reading: Barton Springs/EACD's, in whose place a reader is given the
+District's verified figures; Brazoria County GCD's, whose site bars crawlers; and Southwestern Travis County GCD's,
+whose site a later look did not reach.
+
+**What moved.** No count: twenty districts' schedules state a rate, with 87 priced figures, 57 in the document a
+reader is given. A person has read 25 documents (21), and the first document of 15 districts.
+- *Golden rows:* the seven oilfield-supply-wells rows once more, stale only because `district_fee_schedules.json`
+  changed. Its changes are these four districts' records, and no golden parcel lies in any of them (Kendall County's
+  is under Cow Creek GCD). `golden_now.py`: stale 7, words moved 0, checked facts moved 0. `goldenparcels.py
+  --write`, then `--check`: 272 rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing.
+
+**Tests.** Two checks that pinned what these readings moved now hold what is so: Trinity Glen Rose GCD's export
+figure is its export fee alone, and a line says "no effective date printed" exactly where the schedule states no
+day it takes effect, was adopted or approved (three now, Brewster County GCD's being told by its adoption). A new
+block of four checks:
+- no fee line from a document a person has read leaves a figure's basis unsaid;
+- the three lines that still do, and no other;
+- each of the four districts' lines and export clauses;
+- Southeast Texas GCD's exemption and where Brewster County GCD's day comes from.
+
+The suite then passed in full: 9,191 checks.
+
+**The day's readings held to their documents.** Before the land a script held the ten text readings made on 12-13
+(Brazos Valley's two, Post Oak Savannah's two, Northern Trinity's two and these four) to the text layers of the
+files held: each of their 73 quoted figures, phrases and printed days is on the page the reading names. It compares
+word by word and not in order, since a table's cells come out of a text layer in the layer's order.

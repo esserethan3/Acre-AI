@@ -156,30 +156,53 @@ def _canon() -> dict:
 TRIES = 4
 
 
+def refused(exc: BaseException) -> bool:
+    """True where the report server refused the request: a 403 or 407, which the network rule never asks again."""
+    return getattr(getattr(exc, "response", None), "status_code", None) in (403, 407)
+
+
+def _viewer() -> "Viewer":
+    """A fresh session on the report. A refusal ends the run where it is: asked once, never again (2026-12-13)."""
+    try:
+        return Viewer()
+    except Exception as exc:                                        # noqa: BLE001
+        if refused(exc):
+            raise SystemExit(f"the report server refused the session ({str(exc)[:120]}); a refusal is not asked "
+                             "again, and the run stops with what it has kept") from exc
+        raise
+
+
 def _export(v: "Viewer", county: str) -> tuple["Viewer", bytes]:
-    """One county's CSV, retrying a flaky report server with capped backoff.
+    """One county's CSV, retrying a flaky report server with capped backoff: four tries, the network rule's count.
 
     The viewer carries a viewstate that a failed postback leaves stale, so a
     retry starts a fresh session rather than reusing the broken one. Returns
     the viewer to keep using — the caller's may have been replaced.
+
+    A REFUSAL IS NOT A FLAKY SERVER (2026-12-13). A 403 or 407 ends the run at once. Until that day it was tried
+    again like any failure, four times with a new session each, and after giving up the run went on to the next
+    county, so a server that refused would have been asked again at every county after, four times each.
     """
     for attempt in range(1, TRIES + 1):
         try:
             return v, v.export_csv(county)
         except Exception as exc:                                    # noqa: BLE001 — the report server fails in several ways
+            if refused(exc):
+                raise SystemExit(f"{county}: the report server refused the request ({str(exc)[:120]}); a refusal is "
+                                 "not asked again, and the run stops with what it has kept") from exc
             if attempt == TRIES:
                 raise
             wait = min(60.0, 5.0 * 2 ** (attempt - 1))
             print(f"  {county}: {type(exc).__name__} {str(exc)[:90]} — new session in {wait:.0f}s "
                   f"(attempt {attempt + 1} of {TRIES})", flush=True)
             time.sleep(wait)
-            v = Viewer()
+            v = _viewer()
     raise RuntimeError("unreachable")
 
 
 def fetch(counties=None, limit=None, pause=PAUSE_S) -> dict:
     m = _manifest()
-    v = Viewer()
+    v = _viewer()
     want = [c for c in sorted(counties or v.counties) if c in v.counties]
     missing = [c for c in want if c not in m["counties"] and c not in (m.get("empty") or {})]
     print(f"report offers {len(v.counties)} Texas counties; {len(m['counties'])} cached; {len(missing)} to fetch", flush=True)
@@ -194,7 +217,7 @@ def fetch(counties=None, limit=None, pause=PAUSE_S) -> dict:
                                              "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
             _save_manifest(m)
             print(f"  {c}: gave up after {TRIES} attempts — recorded, nothing stored, rerun to try again", flush=True)
-            v = Viewer()
+            v = _viewer()
             time.sleep(pause)
             continue
         rows = parse_csv(b)

@@ -749,7 +749,7 @@
    "label": "TCEQ water quality individual permits, active or pending",
    "store": "wq_permits.json",
    "counties": 251,
-   "records": 4107,
+   "records": 4115,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a water quality permit exists where somebody holds or seeks one; a county without one has no individually permitted discharger, plant or feeding operation",
@@ -760,17 +760,17 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_permits_unmapped",
    "label": "of those, on no mapped outfall (MS4s apart)",
    "store": "wq_permits.json via outfalls",
    "counties": 184,
-   "records": 617,
+   "records": 625,
    "state": "MEASURE",
    "gap": null,
-   "why": "the permits TCEQ's outfall map cannot show, matched by TCEQ's permit number (617 of the 4,107 on 2026-11-07, the 23 Phase I MS4 permits apart): a plant that applies its effluent to land has no outfall, and an application none yet. The count is the finding, not a gap: the outfalls line now names them",
+   "why": "the permits TCEQ's outfall map cannot show, matched by TCEQ's permit number (625 of the 4,115 on 2026-12-13, the 23 Phase I MS4 permits apart): a plant that applies its effluent to land has no outfall, and an application none yet. The count is the finding, not a gap: the outfalls line now names them",
    "next": null,
    "rendered_by": [
     "wqpermits.py"
@@ -778,14 +778,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_permits_pending_unmapped",
    "label": "of those, pending applications",
    "store": "wq_permits.json via outfalls",
-   "counties": 36,
-   "records": 61,
+   "counties": 41,
+   "records": 69,
    "state": "MEASURE",
    "gap": null,
    "why": "pending applications with no mapped outfall (61 on 2026-11-07): a new plant, an amendment or a renewal TCEQ has not yet acted on; rendered on the outfalls line",
@@ -796,14 +796,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_general_permits",
    "label": "TCEQ water quality general permit authorizations, active or pending",
    "store": "wq_general_permits.json",
    "counties": 245,
-   "records": 15800,
+   "records": 15992,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a general permit authorization exists where a facility of a covered class operates or a city's stormwater program is covered; a county without one has none on TCEQ's list",
@@ -814,14 +814,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_general_cafo",
    "label": "of those, concentrated animal feeding operations",
    "store": "wq_general_permits.json",
    "counties": 92,
-   "records": 484,
+   "records": 483,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a feeding operation holds coverage where one operates: 484 under the general permit on 2026-11-07, in 92 counties, most of them in the Panhandle and Erath County; the 50 TCEQ permits individually are in wq_permits and the general permits line names both",
@@ -832,14 +832,14 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_general_concrete",
    "label": "of those, concrete production facilities",
    "store": "wq_general_permits.json",
-   "counties": 177,
-   "records": 1035,
+   "counties": 178,
+   "records": 1048,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a concrete production facility holds coverage where one operates: 1,035 on 2026-11-07, in 177 counties",
@@ -850,17 +850,17 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "wq_general_unplaced",
    "label": "of those, over a mile outside their own record's county",
    "store": "wq_general_permits.json",
    "counties": 141,
-   "records": 954,
+   "records": 962,
    "state": "MEASURE",
    "gap": null,
-   "why": "954 of the 15,800 authorizations on 2026-11-07 (841 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "why": "962 of the 15,992 authorizations on 2026-12-13 (848 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
    "next": null,
    "rendered_by": [
     "wqgeneral.py"
@@ -868,7 +868,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "lpst_releases",
@@ -1000,11 +1000,11 @@
    "key": "apo_active",
    "label": "TCEQ aggregate production operations (quarries and pits), active registrations",
    "store": "apo_sites.json",
-   "counties": 190,
-   "records": 1064,
+   "counties": 191,
+   "records": 1077,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "a registration is on TCEQ's register where a quarry or pit extracts stone, sand, gravel, caliche, dirt or soil for sale: 1,064 active on 2026-11-10, in 190 counties by the county each record names. A county with none has no operation registered, which is the finding; a pit whose material is used on site or next door, only in public works, or not sold need not register",
+   "why": "a registration is on TCEQ's register where a quarry or pit extracts stone, sand, gravel, caliche, dirt or soil for sale: 1,077 active on 2026-12-13, in 191 counties by the county each record names. A county with none has no operation registered, which is the finding; a pit whose material is used on site or next door, only in public works, or not sold need not register",
    "next": null,
    "rendered_by": [
     "aggregates.py",
@@ -1013,17 +1013,17 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "apo_unplaced",
    "label": "of those, over a mile outside their own record's county",
    "store": "apo_sites.json",
-   "counties": 45,
-   "records": 61,
+   "counties": 46,
+   "records": 62,
    "state": "MEASURE",
    "gap": null,
-   "why": "of the 1,064 active registrations on 2026-11-10, 61 lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
+   "why": "of the 1,077 active registrations on 2026-12-13, 62 lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
    "next": null,
    "rendered_by": [
     "aggregates.py",
@@ -1032,7 +1032,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "tri_water",

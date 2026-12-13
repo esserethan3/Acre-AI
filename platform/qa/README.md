@@ -393,9 +393,17 @@ reach every source. It makes the virtualenv itself (`~/.cache/acre-parity-venv`,
 runs on a commit of the working tree made in a scratch index, and keeps each pass with a hash of the files the source's
 run depends on (`~/.cache/acre-parity-passes.json`), so a source whose files are unchanged since it passed is skipped.
 
-    python3 platform/qa/parity_changed.py [--list] [--all] [--out FILE] [--seed RESULTS] [--self-test]
+    python3 platform/qa/parity_changed.py [--list] [--all [--only SOURCES]] [--out FILE] [--seed RESULTS] [--self-test]
 
 `--all` runs every source whatever is kept (the monthly run); `--seed` keeps the passes in an earlier run's results.
+`--all --only a,b,c` runs the sources named and no other: the monthly run in a month when some sources' hosts are not
+to be asked. The run's record names each source left out, and why.
+
+The monthly run takes one to two hours, and nothing else may write to the checkout or its `.git` while it runs. To
+keep working meanwhile, run it from a clone of the pushed branch: `git clone` the repository to a scratch folder and
+run that clone's `platform/qa/parity_changed.py`. It takes its root from where its file is, a clone holds no
+git-ignored file, as a runner holds none, and a pass is kept by the hash of the files it ran, so `checks.sh` in the
+working checkout honours it. Don't run `checks.sh` while it runs: the two share the machine's cores.
 
 ## The refresh driver's cases
 

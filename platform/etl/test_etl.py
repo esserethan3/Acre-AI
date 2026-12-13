@@ -47448,6 +47448,225 @@ check(all("urlopen(" not in s and "import urllib.request" not in s for s in _src
       "  and none of the four opens a URL outside the network rule: a refusal is asked once, never again")
 del _y25_1214, _y26_1214, _rows1214, _sod1214, _sos1214, _old1214, _new1214, _src1214, _keptso1214, _k1214
 
+# ------------------------------------------------- the pumpage-by-entity builder asks no refusal again (2026-12-13)
+print("\nthe pumpage-by-entity builder: a refusal ends the run, and a flaky answer is tried again")
+import contextlib as _cl1215                                                 # noqa: E402
+import io as _io1215                                                         # noqa: E402
+import tempfile as _tf1215                                                   # noqa: E402
+import build_entity_pumpage as _ep1215                                       # noqa: E402
+
+_epasked1215: list = []
+_epslept1215: list = []
+_epplan1215: dict = {}
+
+
+class _EpResp1215:
+    status_code = 403
+
+
+class _EpRefusal1215(Exception):
+    def __init__(self):
+        super().__init__("403 Client Error: made up")
+        self.response = _EpResp1215()
+
+
+class _EpViewer1215:
+    made = 0
+
+    def __init__(self):
+        _EpViewer1215.made += 1
+        if _epplan1215.get("session") == "refuses":
+            raise _EpRefusal1215()
+        self.counties = {"ANDERSON": "1", "ANDREWS": "2", "ANGELINA": "3"}
+
+    def export_csv(self, county):
+        _epasked1215.append(county)
+        todo = _epplan1215.get(county) or []
+        if todo:
+            what = todo.pop(0)
+            if what == "refuse":
+                raise _EpRefusal1215()
+            raise RuntimeError("a made-up server error")
+        head = ",".join(_ep1215.COLS)
+        row = ",".join({"ReportingYear": "2024", "County": county, "SurveyNo": "0000001", "Pumpage": "1000"}.get(c, "x")
+                       for c in _ep1215.COLS)
+        return (head + "\n" + row + "\n").encode()
+
+
+def _eprun1215(plan):
+    _epasked1215.clear()
+    _epslept1215.clear()
+    _epplan1215.clear()
+    _epplan1215.update(plan)
+    _EpViewer1215.made = 0
+    raw = _tf1215.mkdtemp()
+    _ep1215.RAW, _ep1215.MANIFEST = raw, os.path.join(raw, "manifest.json")
+    try:
+        with _cl1215.redirect_stdout(_io1215.StringIO()):
+            m, stop = _ep1215.fetch(None, None, 0.0), ""
+    except SystemExit as e:
+        m, stop = _ep1215._manifest(), str(e)
+    return {"kept": sorted(m["counties"]), "failed": sorted(m.get("failed") or {}), "stop": stop,
+            "asked": list(_epasked1215), "sessions": _EpViewer1215.made, "slept": list(_epslept1215)}
+
+
+_wasep1215 = (_ep1215.Viewer, _ep1215.RAW, _ep1215.MANIFEST, _ep1215.time.sleep)
+try:
+    _ep1215.Viewer, _ep1215.time.sleep = _EpViewer1215, _epslept1215.append
+    _ep1_1215 = _eprun1215({"ANDREWS": ["refuse"]})
+    _ep2_1215 = _eprun1215({"ANDREWS": ["error", "error"]})
+    _ep3_1215 = _eprun1215({"ANDREWS": ["error"] * 4})
+    _ep4_1215 = _eprun1215({"session": "refuses"})
+finally:
+    _ep1215.Viewer, _ep1215.RAW, _ep1215.MANIFEST, _ep1215.time.sleep = _wasep1215
+check(_ep1_1215["asked"] == ["ANDERSON", "ANDREWS"] and _ep1_1215["kept"] == ["ANDERSON"] and not _ep1_1215["failed"]
+      and "refused the request" in _ep1_1215["stop"] and "not asked again" in _ep1_1215["stop"]
+      and _ep1_1215["sessions"] == 1 and _ep1_1215["slept"] == [0.0],
+      "a 403 on a county's export ends the pumpage-by-entity run there: the county is asked once, no new session is "
+      "opened, the counties after it are not asked, and what was fetched before is kept")
+check(_ep2_1215["asked"] == ["ANDERSON", "ANDREWS", "ANDREWS", "ANDREWS", "ANGELINA"] and _ep2_1215["stop"] == ""
+      and _ep2_1215["kept"] == ["ANDERSON", "ANDREWS", "ANGELINA"] and _ep2_1215["sessions"] == 3
+      and _ep3_1215["asked"].count("ANDREWS") == 4 and _ep3_1215["failed"] == ["ANDREWS"]
+      and _ep3_1215["kept"] == ["ANDERSON", "ANGELINA"] and _ep3_1215["stop"] == "",
+      "  a server error is tried again with a new session, four tries in all, and a county that fails them is "
+      "recorded and passed over as before")
+check(_ep4_1215["sessions"] == 1 and _ep4_1215["asked"] == [] and "refused the session" in _ep4_1215["stop"],
+      "  and a session the server refuses is asked for once")
+_epsrc1215 = open(os.path.join(_REPO, "platform", "bulk", "build_entity_pumpage.py"), encoding="utf-8").read()
+check("v = Viewer()" not in _epsrc1215 and _epsrc1215.count("_viewer()") >= 4 and "if refused(exc):" in _epsrc1215,
+      "  every session the builder opens goes through the one place that ends the run on a refusal")
+del _epsrc1215
+
+# ----------------------------------------------- the Class VI tracker of 2026-12-07, and its two readers (2026-12-13)
+print("\ncarbon storage: a wrapped cell centred on its row, a withdrawn protest, and two rows' cells in one paragraph")
+import build_class_vi as _cv1216                                             # noqa: E402
+
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import class_vi_check as _cq1216                                             # noqa: E402
+
+# The header as the tracker of 2026-12-07 prints it under pdftotext -layout: its labels, and no row.
+_cvh1216 = [
+    ('   RRC                                                                                      '
+     '                                                              No. of      Inj. Interval    S'
+     'ubmittal                                            Referred to               Approval'),
+    ('                      Operator Name                             Project Name                '
+     '         County           District        Formation                                         '
+     '             Application Status       Protested                   Docket #'),
+    ('Tracking #                                                                                  '
+     '                                                            Inj. Wells        (TVD)         '
+     ' Date                                              Hearing Date                 Date'),
+]
+_cvx1216 = dict(_cv1216._header(_cvh1216)[1])
+
+
+def _cvrow1216(**cells):
+    """A tracker line as pdftotext prints it: each cell centred under its column's label."""
+    s = ""
+    for name, _labels in _cv1216.COLUMNS:
+        t = cells.get(name, "")
+        if t:
+            s = s.ljust(max(len(s) + 2, round(_cvx1216[name] - len(t) / 2))) + t
+    return s
+
+
+def _cvfull1216(tr, county, status, **more):
+    return _cvrow1216(**dict({"tracking": tr, "operator": "Operator", "project": "Project", "county": county,
+                              "district": "03", "formation": "Frio", "wells": "3", "interval": "7,200'-7,500'",
+                              "submitted": "11/13/2024", "status": status, "protested": "-", "hearing": "-",
+                              "docket": "-", "approved": "-"}, **more))
+
+
+_cvt1216 = _cvh1216 + [
+    "",
+    _cvfull1216("58219", "Jefferson", "On Hold by Operator"),
+    "",
+    _cvrow1216(status="Public Comment"),                       # as near to the row above as to its own
+    _cvrow1216(operator="Operator B,"),
+    _cvfull1216("58220", "Kleberg", "Period (will expire on", operator=""),
+    _cvrow1216(operator="LLC"),
+    _cvrow1216(status="01/25/27)"),
+    _cvrow1216(operator="Operator C,", protested="Yes"),
+    _cvfull1216("57099", "Upton", "Approved", operator="", protested="", approved="11/12/2026"),
+    _cvrow1216(operator="LLC", protested="(withdrawn)"),
+]
+_cvc1216 = {c["tracking"]: c for c in _cv1216.tracker_cells("\n".join(_cvt1216))}
+_cvk1216 = {_cv1216.countyplace._key(n) for n in ("Jefferson", "Kleberg", "Upton")}
+_cva1216 = {t: _cv1216.application(c, _cvk1216) for t, c in _cvc1216.items()}
+check(_cvx1216["approved"] - _cvx1216["docket"] > 8
+      and _cvc1216["58219"]["status"] == "On Hold by Operator"
+      and _cvc1216["58220"]["status"] == "Public Comment Period (will expire on 01/25/27)"
+      and _cva1216["58220"]["status"] == "Public Comment Period (will expire on 01/25/27)",
+      "the Class VI tracker's wrapped cell is centred on its row: a status of three lines whose first is as near to "
+      "the row above goes to the row that has its third, and the approval column's centre is its own label's, not "
+      "the \"Date\" inside \"Hearing Date\"")
+check(_cvc1216["57099"]["protested"] == "Yes (withdrawn)" and _cva1216["57099"]["protested"] is True
+      and _cva1216["57099"]["protest_withdrawn"] is True and _cva1216["57099"]["approved"] == "2026-11-12"
+      and _cva1216["58219"]["protested"] is None and _cva1216["58219"]["protest_withdrawn"] is False,
+      "  a protest made and withdrawn is kept as a protest, with its withdrawal beside it")
+_cvtie1216 = []
+for _cvbody1216 in (
+        # both rows have the mirrored line: the row above two lines over itself, the row below two lines under
+        [_cvrow1216(status="Above"), "", _cvfull1216("58219", "Jefferson", "A"), "", _cvrow1216(status="Between"), "",
+         _cvfull1216("58220", "Kleberg", "B"), "", _cvrow1216(status="Below")],
+        # neither has it
+        [_cvfull1216("58219", "Jefferson", "A"), "", _cvrow1216(county="Between"), "",
+         _cvfull1216("58220", "Kleberg", "B")]):
+    try:
+        _cv1216.tracker_cells("\n".join(_cvh1216 + [""] + _cvbody1216))
+        _cvtie1216.append(False)
+    except RuntimeError as _cve1216:
+        _cvtie1216.append("as near to two of the tracker's rows" in str(_cve1216))
+check(_cvtie1216 == [True, True],
+      "  a line as near to two rows is still refused where both rows have the mirrored line, or neither has")
+
+
+# The independent reader takes its cells from word boxes: two rows' wrapped cells that pdftotext gives as one paragraph.
+def _cvw1216(y, text):
+    return {"left": 580.0, "top": y - 3.0, "width": 40.0, "height": 6.0, "text": text}
+
+
+_cvrows1216 = [410.6, 428.8, 291.4]
+_cvs1216 = _cq1216.split_cell(_cq1216._cell([_cvw1216(406.4, "Pending"), _cvw1216(414.9, "Response"),
+                                             _cvw1216(424.5, "Pending"), _cvw1216(433.0, "Response")]), _cvrows1216)
+_cvs3_1216 = _cq1216.split_cell(_cq1216._cell([_cvw1216(282.9, "Public"), _cvw1216(291.4, "Period"),
+                                               _cvw1216(300.0, "01/25/27)")]), _cvrows1216)
+_cvs0_1216 = _cq1216.split_cell(_cq1216._cell([_cvw1216(300.0, "a"), _cvw1216(308.5, "b")]), _cvrows1216)
+check([[w["text"] for w in c["words"]] for c in _cvs1216] == [["Pending", "Response"], ["Pending", "Response"]]
+      and [round(c["y"], 1) for c in _cvs1216] == [410.6, 428.8]
+      and len(_cvs3_1216) == 1 and round(_cvs3_1216[0]["y"], 1) == 291.4 and len(_cvs0_1216) == 1,
+      "  the reader cuts a paragraph that holds two rows' cells where what is above the cut is centred on a row and "
+      "what is below is too; a cell of three lines centred on its row stays whole, and so does a paragraph no cut "
+      "centres")
+del _cvt1216, _cvc1216, _cva1216, _cvs1216, _cvs3_1216, _cvs0_1216
+
+# --------------------------------------------------- the monthly parity run for the sources named (2026-12-13)
+print("\nrunner parity: the monthly run for the sources named, and no other")
+import contextlib as _cl1217                                                 # noqa: E402
+import io as _io1217                                                         # noqa: E402
+
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import parity_changed as _pc1217                                             # noqa: E402
+
+
+def _pcrun1217(*argv):
+    out = _io1217.StringIO()
+    with _cl1217.redirect_stdout(out):
+        rc = _pc1217.main(list(argv))
+    return rc, out.getvalue()
+
+
+_pcn1217 = sum(1 for s in _pc1217.cases() if s)
+_pc1_1217 = _pcrun1217("--all", "--only", "earthquakes, rrc", "--list")
+_pc2_1217 = _pcrun1217("--all", "--only", "earthquakes,nosuch", "--list")
+_pc3_1217 = _pcrun1217("--only", "rrc", "--list")
+_pc4_1217 = _pcrun1217("--all", "--list")
+check(_pc1_1217[0] == 0 and "2 source(s) reached since (all, of those named): earthquakes, rrc" in _pc1_1217[1]
+      and _pc2_1217[0] == 2 and "names no source" in _pc2_1217[1] and "nosuch" in _pc2_1217[1]
+      and _pc3_1217[0] == 2 and "with --all" in _pc3_1217[1]
+      and _pc4_1217[0] == 0 and f"{_pcn1217} source(s) reached since (all)" in _pc4_1217[1] and _pcn1217 >= 19,
+      "the monthly parity run takes the sources named and no other; a name that is no source of the refresh driver, "
+      "or --only without --all, is refused; and --all alone is still every source")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

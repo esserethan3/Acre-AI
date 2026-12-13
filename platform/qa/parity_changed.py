@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runner parity for the refresh sources a change reaches (oilfield-water round 9, step 82).
 
-    python3 platform/qa/parity_changed.py [--base REF] [--list] [--all] [--out FILE] [--self-test]
+    python3 platform/qa/parity_changed.py [--base REF] [--list] [--all [--only SOURCES]] [--out FILE] [--self-test]
 
 WHY. Round 8, step 75 found that a builder could work on this machine and fail on GitHub's runner (a git-ignored input,
 a program or a package the runner lacks). Its parity test (platform/qa/runner_parity.py) catches that, but only when
@@ -18,6 +18,9 @@ THE RUN: runner_parity.run() for each source reached, on a commit of the working
 branch, its index and the working tree are untouched), with a virtualenv of requirements.txt alone kept in
 ~/.cache/acre-parity-venv (remade when requirements.txt changes), and strace when it is installed.
 --list prints the sources reached and exits; --all runs every source (the monthly run).
+--all --only a,b,c runs those sources and no other, whatever is kept: the monthly run in a month when some sources'
+hosts are not to be asked (a hold, a site that is down, a host that does not answer from this machine). The record of
+the run names each source left out and why (2026-12-13).
 PASSES ARE KEPT: a source that passes is recorded in ~/.cache/acre-parity-passes.json with a hash of every file its run
 depends on (its builders and the modules they import, the derived step's, requirements.txt, the driver and its audit),
 and a later run skips a source whose files hash the same, saying so: checks.sh before each push need not repeat a
@@ -255,6 +258,7 @@ def main(argv=None) -> int:
     ap.add_argument("--base")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--only", metavar="SOURCES", help="with --all: these sources and no other, comma-separated")
     ap.add_argument("--out", default=os.path.join(tempfile.gettempdir(), "parity_changed.json"))
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--seed", metavar="RESULTS", help="keep the passes in an earlier run's results file")
@@ -263,8 +267,18 @@ def main(argv=None) -> int:
         return self_test()
     if a.seed:
         return seed(a.seed)
+    if a.only and not a.all:
+        print("runner parity: --only is for the monthly run, with --all")
+        return 2
     if a.all:
         base, sources = "(all)", sorted(s for s in cases() if s)
+        if a.only:
+            want = [s.strip() for s in a.only.split(",") if s.strip()]
+            unknown = sorted(set(want) - set(sources))
+            if unknown or not want:
+                print(f"runner parity: --only names no source of platform/refresh.sh: {unknown or a.only!r}")
+                return 2
+            base, sources = "(all, of those named)", [s for s in sources if s in want]
     else:
         base, files = changed_files(a.base)
         sources = reach(files)

@@ -587,6 +587,8 @@ fixture string that looks like a header is left alone. It runs the whole suite, 
 another run of the suite; a run takes the suite's own time.
 
 What it found that day, and what was changed, is in `platform/docs/oilfield-water.md` ("The ETL suite's store
-release"). Two figures to hold a later run against: 482 seconds for the suite alone on the session's machine, and a
-peak of 5.21 GB, under the 8 GB of the runner. A reader kept through the releases (`KEPT_READERS` in the suite) is
-paid for at that peak: measure what it holds in a fresh process before adding one.
+release" and the section after it). Two figures to hold a later run against: 419 seconds for the suite alone on the
+session's machine, and a peak of 5.21 GB, under the 8 GB of the runner. A reader kept through the releases
+(`KEPT_READERS` in the suite) can cost memory at that peak. Before adding one, run the profiler with it kept and
+compare three points with a run without it: the peak, the highest point after the peak, and the end. The production
+index was added that way, 434 MB that raised none of the three; a county's wells were tried and left out.

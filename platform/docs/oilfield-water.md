@@ -13102,6 +13102,15 @@ as its own.
   - *The store:* federal fiscal year 2026 closed on 2026-09-30 and is the headline year now, with 3,616 outfalls of
     2,819 permits (FY2025, the headline before, had 3,641 of 2,810). 4,016 outfalls appear across the three years,
     where 3,998 did. FY2027's file is not published yet: its address answers 404.
+- **The wastewater capacity read follows the headline year** (`wwcapacity.py`: a works' reported flow is the
+  discharge store's headline-year mean, refused where it is past ten times the permit's design flow).
+  - In FY2025 the gate refused one works, Brazos ISD's, whose mean read 25,267.791 MGD against a 0.025 MGD permit. In
+    FY2026 that works reports 0.034 MGD and passes. Four others are refused now, one each in Harris, Atascosa, Hunt
+    and Bell counties, at 9.7 to 188 MGD against design flows of 0.3 to 4.
+  - Two checks of the ETL suite named the one works and its county's total. They take the works the gate refuses
+    from the stores as they stand now, and hold each to what was held of the one: no reported flow and no headroom
+    from a refused figure, the raw value and the reason kept, and each county's total and count as its works make
+    them. The first run of `checks.sh` on this change stopped on those two, and nothing was pushed.
 - **The evaporation quadrangles** (`build_evaporation.py`), under both rules, since it reads a website's own routes.
   - *Before:* it asked no robots.txt, tried every failure four times, a 403 among them, and after a failure went on
     to the next quadrangle. A store could be written with quadrangles missing, and a server that refused would

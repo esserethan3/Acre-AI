@@ -28101,12 +28101,30 @@ check(_ww._gate(1.0, 10.0) == (10.0, None) and _ww._gate(1.0, 10.001)[0] is None
 check(_ww._gate(None, 5.0) == (5.0, None) and _ww._gate(2.0, None) == (None, None) and _ww._gate(0, 5.0) == (5.0, None),
       "wwcapacity: with no design flow to compare against, the gate passes the value through rather than inventing a bound")
 
-# The real defect this read found, as the stores stand.
+# The real defect this read found, as the stores stand. In the store of 2026-09-16 it was one works, Brazos ISD's, whose
+# FY2025 mean read 25,267.791 MGD against a 0.025 MGD permit. The headline year is the newest closed one, so the works
+# the gate refuses move with each rebuild (FY2026 from 2026-12-12, where that works reports 0.034 MGD and four others
+# are refused): the checks take them from the stores as they stand, and hold each to what was held of the one.
+_wwcty = {c: r for c, r in _ww._by_county().items() if r["reported_refused"]}
+_wwby: dict = {}
+for _wwp in (_ww.outfalls._load()[1] or []):                              # noqa: SLF001 - the module's own loader
+    _wwc, _wwn = (_wwp.get("county") or "").strip(), _ww.npdes_id(_wwp.get("npdes"))
+    if _wwc in _wwcty and _wwn and _wwn not in _wwby.setdefault(_wwc, {}):
+        _wwby[_wwc][_wwn] = _ww.plant(_wwn)
+_wwref = [p for ps in _wwby.values() for p in ps.values() if p and p["reported_unreconciled_mgd"] is not None]
+check(_wwref and all(p["reported_flow_mgd"] is None and p["screening_headroom_mgd"] is None
+                     and "not rescaled" in (p["reported_refused_because"] or "") and p["design_capacity_mgd"]
+                     and p["reported_unreconciled_mgd"] > _ww.REPORTED_MAX_RATIO * p["design_capacity_mgd"]
+                     for p in _wwref),
+      f"wwcapacity: each of the {len(_wwref)} works whose reported mean is past ten times its design flow is withheld "
+      "as an unreconciled unit, with the reason and the raw value kept, and no headroom is worked from it")
 _bz = _ww.plant("TX0068713")
-check(_bz is not None and _bz["reported_flow_mgd"] is None and _bz["reported_unreconciled_mgd"] == 25267.791
-      and "not rescaled" in (_bz["reported_refused_because"] or "")
-      and _bz["design_capacity_mgd"] == 0.025,
-      "wwcapacity: Brazos ISD's 25,267.791 against a 0.025 MGD permit is withheld as an unreconciled unit, with the reason and the raw value kept")
+_bzy = ((_ww.dmrflow._load().get("outfalls") or {}).get("TX0068713/001") or {}).get("years") or {}     # noqa: SLF001
+check(_bz is not None and (_bz["reported_flow_mgd"] is None) != (_bz["reported_unreconciled_mgd"] is None)
+      and ("2025" not in _bzy or ((_bzy["2025"].get("avg") or {}).get("mean_mgd") == 25267.791
+                                  and _ww._gate(_bz["design_capacity_mgd"], 25267.791)[0] is None)),
+      "  the works the read of 2026-09 found, Brazos ISD's, carries one of the two and never both: its FY2025 mean of "
+      "25,267.791 MGD is kept under its year for as long as the store holds the year, and would be refused again")
 
 # A permit that is not a POTW is never read as municipal treatment capacity.
 check(_ww.plant("TX0000027") is None or (_npdes_p := __import__("npdes").permit("TX0000027")) is None or _npdes_p.get("potw"),
@@ -28129,9 +28147,17 @@ check(_bu and _bu["with_reported"] == 0 and _bu["reported_flow_mgd"] is None and
       "wwcapacity: a county whose POTWs filed no flow reports an UNKNOWN total, never 0.0 MGD")
 check(_ww.county_capacity("Loving") is None and _ww.county_capacity(None) is None and _ww.county_capacity("") is None,
       "wwcapacity: a county with no mapped POTW outfall yields no roll-up rather than an empty one")
-_au = _ww.county_capacity("Austin")
-check(_au and _au["reported_refused"] == 1 and _au["reported_flow_mgd"] == 1.023,
-      "wwcapacity: the refused figure is counted and left out of the county total")
+_wwoff = []
+for _wwc, _wwr in _wwcty.items():
+    _wwps = [p for p in _wwby.get(_wwc, {}).values() if p]
+    _wwsum = sum(p["reported_flow_mgd"] for p in _wwps if p["reported_flow_mgd"] is not None)
+    if (_ww.county_capacity(_wwc) or {}).get("reported_refused") != sum(
+            1 for p in _wwps if p["reported_unreconciled_mgd"] is not None) \
+            or abs((_wwr["reported_flow_mgd"] or 0.0) - _wwsum) > 0.002:
+        _wwoff.append(_wwc)
+check(_wwcty and not _wwoff and len(_wwref) == sum(r["reported_refused"] for r in _wwcty.values()),
+      f"wwcapacity: the refused figure is counted and left out of the county total, in each of the {len(_wwcty)} "
+      f"counties that hold one ({sorted(_wwcty)}; off: {_wwoff})")
 
 # Statewide the totals have to reconcile: reported flow cannot exceed permitted
 # design across a whole state, and before the gate it did, by 5.6x.

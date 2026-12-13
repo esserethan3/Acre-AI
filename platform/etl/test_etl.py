@@ -48976,6 +48976,43 @@ check(any("Water wells for hydrocarbon production (oil/gas) are also exempt" in 
       "District's link, the page printing the month alone")
 del _fhsb13, _fssb13, _UNsb13, _lnsb13, _unsb13, _rdsb13, _TKsb13, _wtsb13, _gtsb13, _sesb13, _bwsb13
 
+# ------------------------------------ a person's fee readings, held to their documents' own text (2026-12-13)
+print("\na person's reading of a fee document is held to the document's own text, where its file is held here")
+_qafh13 = os.path.join(_REPO, "platform", "qa")
+_spfh13 = list(sys.path)
+sys.path.insert(0, _qafh13)
+import fee_hand_read_check as _fh13                                          # noqa: E402
+import yaml as _yfh13                                                        # noqa: E402
+sys.path[:] = _spfh13
+check(_fh13.self_test(quiet=True) == 0,
+      "fee_hand_read_check.py's own checks hold on made-up pages: a table's cells in any order, leader dots, a word "
+      "a line break hyphenates, a figure mistyped, a word needed as often as the quote has it, a page the document "
+      "does not have, a scan, a Word file and bytes that are not the reading's said to be not checked, and a scan's "
+      "figures set beside the amounts an OCR pass gave")
+_gfh13 = _fh13.check_all()
+with open(os.path.join(_REPO, "data", "water", "district_fee_hand_read.yaml"), encoding="utf-8") as _fhfh13:
+    _nfh13 = len(_yfh13.safe_load(_fhfh13)["documents"])
+check(len(_gfh13["readings"]) == _nfh13 == _gfh13["held"] + sum(_gfh13["not_checked"].values())
+      and all(r["checked"] or r["why_not"] for r in _gfh13["readings"]),
+      f"  each of the {_nfh13} readings is either held to its document's text or said to be not checked, with why: "
+      "none is passed over, and none is reported as agreeing unread")
+if _gfh13["held"]:
+    check(_gfh13["not_borne_out"] == 0,
+          f"  the {_gfh13['held']} readings whose text documents are held here: each of their {_gfh13['quoted']} "
+          "quoted figures, phrases and printed days is on the page the reading names")
+else:
+    check(True, "  no reading's text document is held here (data/water/raw is out of git), so none is compared")
+# A scan has no text layer to be held to. The store keeps the figures an OCR pass of it gave, and they are a second
+# witness: a reading that shares no amount with an OCR text that gave some is of another document, or misread
+# throughout. One figure OCR passed over is no failure, since that is why a person read the page.
+_scfh13 = [r["ocr_witness"] for r in _gfh13["readings"] if r.get("ocr_witness")]
+check(all(w["among_them"] for w in _scfh13 if w["amounts_the_ocr_text_gave"] and w["figures"])
+      and _gfh13["scans"]["figures"] == sum(w["figures"] for w in _scfh13) > 0,
+      f"  of the {_gfh13['scans']['figures']} figures a person read from the {len(_scfh13)} scans an OCR pass was made "
+      f"of, {_gfh13['scans']['among_the_amounts_the_ocr_text_gave']} are amounts the OCR text gave too, and no reading "
+      "of a scan shares no amount with an OCR text that gave any")
+del _qafh13, _spfh13, _fh13, _yfh13, _gfh13, _fhfh13, _nfh13, _scfh13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -5432,6 +5432,15 @@ record cites by hash is on `main`.
   larger, took 7.8 minutes against 6.0, the presentation suite 58 seconds against 45, the portal suite 147 against
   104, the tenancy suite 44 against 34 and the type check 104 against 80; the checkout took 48 seconds against 59.
   The job ended 12.1 minutes inside its 30-minute limit.
+- *2026-12-13, #245:* four fee lines saying which figure is charged on production and which on export:
+  `580a1ff1`. `checks.sh` passed in full on it in 15.9 minutes (14:11 to 14:27 UTC); its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3618
+  (id 49121585210), passed every step from 14:28 to 14:33 UTC. #245 merged with a merge commit, `6552d499`, at 14:33
+  UTC. The push that merged it ran the full job, run 3619 (id 49122170783), from 14:33 to 14:48 UTC: every suite and
+  the type check passed, in 14.6 minutes, against run 3617's 17.9, on a faster runner. The ETL suite, one block
+  larger, took 5.9 minutes against 7.8, the presentation suite 44 seconds against 58, the portal suite 100 against
+  147, the tenancy suite 34 against 44 and the type check 80 against 104; the checkout took 51 seconds against 48.
+  The job ended 15.4 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7663,6 +7672,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **The fee schedules for 2027 (from 2026-12-13):** look at every district again in January
   (`fetch_district_fee_docs.py --again`). The districts whose fee year is the calendar year adopt in November and
   December: Brazos Valley GCD's is adopted and not posted, and Post Oak Savannah GCD's is a draft.
+- **The fee readings a tool cannot hold (from 2026-12-13):** `platform/qa/fee_hand_read_check.py` holds a reading to
+  its document's text layer, or to a Word file's text, on a machine that has the file. Thirteen readings are of
+  scans and rest on a person's eye, an OCR pass agreeing with 22 of their 25 figures. The three it did not give are
+  Hemphill County UWCD's, printed in cents: those three pages want a second look by eye. Fayette County GCD's Word
+  schedule and the twelve scans' files are not on the machine of 12-13. January's look brings the files back, and
+  `--word` then holds Fayette's reading ("A person's fee readings held to their documents by a tool", below).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14232,3 +14247,69 @@ The suite then passed in full: 9,191 checks.
 (Brazos Valley's two, Post Oak Savannah's two, Northern Trinity's two and these four) to the text layers of the
 files held: each of their 73 quoted figures, phrases and printed days is on the page the reading names. It compares
 word by word and not in order, since a table's cells come out of a text layer in the layer's order.
+
+## A person's fee readings held to their documents by a tool (2026-12-13)
+
+A reading a person makes of a fee document is typed into `data/water/district_fee_hand_read.yaml`: each figure, its
+page and the words it was read from. The suite held a reading's form, a figure being among its own words, and
+nothing held those words to the document. A figure mistyped there is a wrong price for water under a district's
+name. The script that checked the day's ten readings ("Four fee lines say which figure is charged on what", above)
+is now `platform/qa/fee_hand_read_check.py`, and the suite runs it.
+
+**What it holds.** For a reading whose document has a text layer, and whose file is held under
+`data/water/raw/district_fee_docs/` with the reading's own sha256: every figure, and every word of the words a
+rate, a charge that is no rate or a printed day was read from, is looked for on the page the reading names, in the
+text `pdftotext -layout` gives of the file.
+- *Word by word and not in order.* A table's cells come out of a text layer in the layer's order, and a figure a
+  table breaks from its unit is two lines there. Leader dots are dropped, a word a line break hyphenates is taken
+  with its hyphen and without, and the punctuation around a word is not held. A word is needed on the page as many
+  times as the quote has it.
+- *A Word file,* with `--word`: its text is made again from the bytes through LibreOffice Writer, as the fee reader
+  makes it, and the reading is held to the whole of it, a Word file having no pages. The suite does not ask for
+  that.
+- *A scan* has no text layer. Where an OCR pass was made of it the store keeps the figures its text gave, and the
+  tool sets the person's figures beside them by amount: a second witness and no hold, since OCR passes over
+  figures and misreads digits.
+- Nothing is fetched, and nothing of a document is printed: only a reading's own words that a page does not hold.
+
+**What it found, on the 25 readings as they stand.**
+
+| Readings | How | What |
+|---|---|---|
+| 10 of text documents | held to the text layer | 73 quoted figures, phrases and days, each on its page |
+| 1 of a Word file held here | held to Writer's text, `--word` | 7 quoted, each in the text |
+| 12 of scans with an OCR pass | figures beside the OCR text's | 22 of 25 figures are amounts OCR gave too |
+| 1 of a scan with none | not checked | Brazos Valley GCD's approved minutes, which state no rate |
+| 1 of a Word file not held here | not checked | Fayette County GCD's schedule |
+
+- *The three figures OCR did not give* are Hemphill County UWCD's, one in each of three documents. They print the
+  fee in cents a thousand gallons, the rate pattern reads a dollar amount before its unit, and their OCR text gave
+  no figure at all. They rest on one reading by eye.
+- *The files not held.* The machine of 12-13 holds the files of 19 of the store's 49 documents: those fetched since
+  the container was replaced on 11-25. The twelve scans an OCR pass was made of and Fayette County GCD's Word file
+  are not among them. A look that fetches them again brings them back.
+
+**Tried against mistakes,** on scratch copies of the readings, with the store and the files as they are:
+- a figure's digits swapped, $.045 typed $.054: reported for both of Post Oak Savannah GCD's schedules, which
+  quote it;
+- the pages of Brewster County GCD's three rates moved by one: each reported;
+- a figure of the Word reading changed, with `--word`: reported;
+- nothing changed: nothing reported.
+
+**What it does not do.**
+- It holds a reading to its page, not a figure to its label. A figure that is on the page under another label
+  passes: which figure is charged on what stays the reader's account, and the suite's fee blocks hold those lines.
+- A day's own form (`date`) is not held, only the words it was read from. A day read from something other than the
+  page (`read_from`) is the reader's account of where it comes from.
+- It compares where the files are. On a runner the raw files are out of git, and the suite says there that none is
+  compared. A reading is made on a machine that holds its file, and `checks.sh` runs there before the push.
+
+**In the suite.** A block of four checks:
+- the tool's own ten cases, on made-up pages and records;
+- every reading either held or said to be not checked, with why;
+- where files are held, no quoted item off its page: ten readings and 73 items on the machine of 12-13;
+- no reading of a scan sharing no amount with an OCR text that gave any.
+
+`platform/RUN.md` has the command after the hand-reading step, and `platform/qa/README.md` lists it. The suite
+passed in full with the block's first three checks, 9,194 in all. The fourth was added after: the block passes
+alone with it, and `checks.sh` runs the whole before the push.

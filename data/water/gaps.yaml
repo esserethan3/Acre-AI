@@ -1557,9 +1557,9 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      28 counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 19
-      districts, whose documents state 83 such figures (56 of them in the document a reader is given), each kept with
-      the clause it applies to and the words leading into it. Six of the 19 state their figure on exported water
+      30 counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 20
+      districts, whose documents state 87 such figures (57 of them in the document a reader is given), each kept with
+      the clause it applies to and the words leading into it. Six of the 20 state their figure on exported water
       alone: Panola County GCD, Blanco-Pedernales GCD since its schedule for fiscal year 2027, and Calhoun County,
       Refugio, Texana and Victoria County GCDs, whose resolutions of October 2024 charge $67.12 an acre-foot on water
       transferred out of the district and $0.00 on water produced within a permit. Only a figure priced per acre-foot,
@@ -1580,7 +1580,7 @@ datasets:
       at the statute's maximum with no figure. Hemphill County's export fee orders charge 2.605 cents, "$0.20 cents"
       and 20.6 cents per thousand gallons for the fiscal years 2022-2023 to 2024-2025, and its order for 2025-2026
       leaves the rate a blank line, so the district states no current figure. Brazoria County's two Word files are not
-      read: its site's robots.txt now disallows them. Seven districts' schedules carry no volume-priced figure at all,
+      read: its site's robots.txt now disallows them. Six districts' schedules carry no volume-priced figure at all,
       which may be correct, since a district can charge only flat permit fees.
       BRAZOS VALLEY GCD'S SCHEDULE WAS FOUND IN ITS FILE BROWSER AND READ BY A PERSON (2026-12-13). The district lists
       each board meeting's packet in a file browser whose links carry no file name, so the locator had seen only a
@@ -1591,6 +1591,16 @@ datasets:
       $0.21218 per 1,000 gallons on water exported. The schedule for 2027 was adopted on November 12, 2026 by
       Resolution No. 11-12-26.4 and its text is not posted: the fee line says so beside the 2026 figures, and the
       district is to be looked at again once it is.
+      WHAT THE TEXT READING'S PATTERN CANNOT SEE WAS READ BY A PERSON (2026-12-13). Its pattern for a rate wants a
+      digit before the decimal point and knows gallons, thousand gallons, acre-feet and af: not "gal.", "gals." or
+      "ac-ft", and not a figure a table breaks from its unit. Post Oak Savannah GCD's schedule, "Adopted and Effective
+      01-01-26", prints "$.045/1000 gal." on production and "$.206/1000 gal." on transport, and the district had read
+      as stating no figure. Northern Trinity GCD's schedule prints "$0.16 per 1,000" above "gallons", with a transport
+      fee of that "plus a 50% export surcharge", and its rate letter's earlier $0.155 had been printed as a second
+      current rate. Both districts' documents were fetched again, found the bytes the store had read, and read. Two
+      documents with such a figure are still read by the pattern alone: Southwestern Travis County GCD's schedule,
+      whose site a later look did not reach, and a marked-up draft of Bluebonnet GCD's. The suite holds the store to
+      those two.
 
 stores_without_a_coverage_row:
   desal_supply.json:

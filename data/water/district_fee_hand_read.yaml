@@ -11,7 +11,11 @@
 # On 2026-12-13 two text documents were read by a person too: Brazos Valley GCD's fee schedule for 2026 and the item
 # on its schedule for 2027, each an item of a board packet that the text reading got wrong (it took the act's initial
 # fee, recited in the resolution, as a rate, and passed over every figure priced "/1000 gals."). For such a document
-# the store keeps the person's reading and, of the text reading, its figures alone.
+# the store keeps the person's reading and, of the text reading, its figures alone. Post Oak Savannah GCD's two
+# schedules were read the same day: the text reading's pattern wants a digit before a decimal point and does not know
+# "gal.", so it took nothing from "$.045/1000 gal." and the district read as stating no figure. Northern Trinity
+# GCD's two were read with them: its schedule's table breaks "$0.16 per 1,000" from "gallons", and its rate letter's
+# earlier rate had been taken as a second current one.
 #
 # rates          figures priced by volume, marked as the schedule reading marks them (a ceiling, a penalty)
 # not_a_rate     what was read and is not a price for water by volume, with why
@@ -895,3 +899,174 @@ documents:
         and adoption of Resolution No.11-12-26.4 for FY 2027 Fee Schedule. The motion passed unanimously.
       why: the record that the schedule for fiscal 2027 was adopted, with who moved and who seconded left out
         at the mark. No figure is stated
+  0e4eaba462400527bd483de66aa58e6eb48160ba37efab0b1c3f7e5952cf0b06:
+    district: Post Oak Savannah Groundwater Conservation District
+    url: https://www.posgcd.org/files/282ed390b/2026+Fee+Schedule.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: 'the District''s Schedule of Fees, ''Adopted and Effective 01-01-26'', one page. Production fees
+      are $.045 per 1,000 gallons and transport fees $.206 per 1,000 gallons, each ''assessed on permitted amounts''.
+      A limited production well pays $10.00 a year. An application is $100.00, and $300.00 for a one-year hydraulic
+      fracturing permit, each ''plus any additional staff time &/or necessary professional services''. The text
+      reading took no figure from it: its pattern wants a digit before the decimal point and does not know ''gal.'''
+    stated_dates:
+    - word: effective
+      date: January 1, 2026
+      page: 1
+      read_from: '''Adopted and Effective 01-01-26'', beside the schedule''s title'
+    rates:
+    - figure: $.045/1000 gal.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Production and Transport: Production Fees $.045/1000 gal. assessed on permitted amounts'
+    - figure: $.206/1000 gal.
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: 'Production and Transport: Transport Fees $.206/1000 gal. assessed on permitted amounts'
+    not_a_rate:
+    - page: 1
+      as_printed: 'Production and Transport: Limited Production Well $10.00 Produciton fee assessed annually'
+      why: a flat fee a year on a limited production well, not priced by volume. The spelling is the schedule's
+    - page: 1
+      as_printed: Operating One year Hydraulic Frac $300.00 plus any additional staff time &/or necessary professional
+        services
+      why: 'the application fee for a one-year hydraulic fracturing permit, printed again under Drilling & Operating,
+        Altering and Amendment: a charge for an application, not a price for water by volume'
+    - page: 1
+      as_printed: Operating Exempt $0.00 Non Exempt $100.00 plus any additional staff time &/or necessary professional
+        services Limited Production $100.00 plus any additional staff time &/or necessary professional services
+      why: 'application fees, printed the same under each kind of application but Drilling & Operating, where
+        an exempt well''s is $100.00 ''(With $100 Refundable according to District Rules)'': charges for an application'
+    - page: 1
+      as_printed: Groundwater Certification Review $1,500.00 Staff Time $50.00 per hour Returned Check Fee $25.00
+        Copies $0.10 plus costs
+      why: 'charges for a review, an hour of staff time, a check or a copy: none is a price for water by volume'
+  9411d958b049d3d305c4aa7bc0f09ff8da993a3ba2249b1054943cabb07c0914:
+    district: Post Oak Savannah Groundwater Conservation District
+    url: https://www.posgcd.org/files/c252d3c53/Draft+2027+POSGCD+Fee+Schedule.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: the District's draft Schedule of Fees for 2027, linked from its board meetings page as 'Draft
+      2027 POSGCD Fee Schedule.pdf' and printed 'Adopted and Effective 01-01-27' ahead of any adoption. It proposes
+      the production fee unchanged, $.045 per 1,000 gallons, and the transport fee at $.21218 per 1,000 gallons,
+      where the schedule for 2026 has $.206. It is a draft, and no figure in it is the District's adopted rate.
+      On 2026-12-13 the District's site linked no schedule for 2027 but this one
+    stated_dates:
+    - word: effective
+      date: January 1, 2027
+      page: 1
+      read_from: '''Adopted and Effective 01-01-27'', printed on the draft beside its title'
+    rates:
+    - figure: $.045/1000 gal.
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Production and Transport: Production Fees $.045/1000 gal. assessed on permitted amounts'
+    - figure: $.21218/1000 gal.
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: 'Production and Transport: Transport Fees $.21218/1000 gal. assessed on permitted amounts'
+    not_a_rate:
+    - page: 1
+      as_printed: 'Production and Transport: Limited Production Well $10.00 Produciton fee assessed annually'
+      why: a flat fee a year on a limited production well, not priced by volume. The spelling is the schedule's
+    - page: 1
+      as_printed: Operating One year Hydraulic Frac $300.00 plus any additional staff time &/or necessary professional
+        services
+      why: 'the application fee for a one-year hydraulic fracturing permit, printed again under Drilling & Operating,
+        Altering and Amendment: a charge for an application, not a price for water by volume'
+    - page: 1
+      as_printed: Operating Exempt $0.00 Non Exempt $100.00 plus any additional staff time &/or necessary professional
+        services Limited Production $100.00 plus any additional staff time &/or necessary professional services
+      why: 'application fees, printed the same under each kind of application but Drilling & Operating, where
+        an exempt well''s is $100.00 ''(With $100 Refundable according to District Rules)'': charges for an application,
+        as in the schedule for 2026'
+    - page: 1
+      as_printed: Groundwater Certification Review $1,500.00 Staff Time $50.00 per hour Returned Check Fee $25.00
+        Copies $0.10 plus costs
+      why: 'charges for a review, an hour of staff time, a check or a copy: none is a price for water by volume'
+  23fd2395434569404a254969a077ba11a5f9504294a2898f6eb4e1bbeabf8ace:
+    district: Northern Trinity Groundwater Conservation District
+    url: https://ntgcd.com/wp-content/uploads/2026/10/District-Fee-Schedule-2026.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: 'the ''District Fee Schedule Effective January 1, 2026'', one page. The water use fee is $0.16
+      per 1,000 gallons on non-exempt wells, and the groundwater transport fee is that rate ''plus a 50% export
+      surcharge''. The text reading took no figure from it: the table breaks each figure across lines, ''$0.16
+      per 1,000'' above ''gallons'', and its pattern wants the unit on the figure''s line'
+    stated_dates:
+    - word: effective
+      date: January 1, 2026
+      page: 1
+      read_from: '''District Fee Schedule Effective January 1, 2026'', the page''s heading'
+    rates:
+    - figure: $0.16 per 1,000 gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: 'Water Use and Transport Fees Water Use Fee Rate Non-exempt wells only $0.16 per 1,000 gallons
+        Reported semi-annually: January–June reports are due July 31, and July–December reports are due January
+        31 of the next calendar year.'
+    - figure: $0.16 per 1,000 gallons, plus a 50% export surcharge
+      basis: EXPORT_OR_TRANSPORT
+      page: 1
+      as_printed: 'Water Use and Transport Fees Groundwater Transport Fee Non-exempt wells only $0.16 per 1,000
+        gallons, plus a 50% export surcharge Reported semi-annually: January–June reports are due July 31, and
+        July–December reports are due January 31 of the next calendar year.'
+    not_a_rate:
+    - page: 1
+      as_printed: New Well Registration Fee $500 per well Non-refundable. This fee must be submitted for each
+        new well. Well Report Deposit $200 Operating Permit $1,000 Initial operating permit fee. Permit Renewal
+        $150 Permit Amendment $500 Permit Amendment with report $1,000
+      why: 'charges for a registration, a deposit or a permit, by the well or the permit: none is a price for
+        water by volume'
+    - page: 1
+      as_printed: Groundwater Availability Certification Review Fee $2,000 per review Exception to Spacing Application
+        Fee $250 Returned Check Fee $25 Processing Fee 5%
+      why: charges for a review, an application, a check or a way of paying
+  78a27f0e7b739dafa1d2fef837dce7e07d992ed2a4be4717b95ac3ee5bffc83b:
+    district: Northern Trinity Groundwater Conservation District
+    url: https://ntgcd.com/wp-content/uploads/2025/09/2026-Fee-Rate-Letter.pdf
+    read_on: '2026-12-13'
+    how: its one page, from the file's own text layer (pdftotext -layout), where the characters come out of the
+      file and not out of a picture of it
+    pages_read:
+    - 1
+    what_it_is: the District's letter of September 29, 2025 to well owners and operators, 'Notice of Water Use
+      Fee Rate and Deadlines for Production Report and Fee Submission'. The Board raised the groundwater use fee
+      to $0.16 per thousand gallons from January 1, 2026. The $0.155 it also prints is the rate before, for water
+      produced in the second half of 2025. The text reading had taken both as rates, and the fee line printed
+      $0.155 beside $0.16. The letter's closing, which names its signer, is not kept
+    stated_dates:
+    - word: effective
+      date: January 1, 2026
+      page: 1
+      read_from: '''voted to increase the groundwater use fee rate to $0.16 (16 cents) per thousand gallons, effective
+        January 1, 2026'''
+    rates:
+    - figure: $0.16 per thousand gallons
+      basis: PRODUCTION_OR_WITHDRAWAL
+      page: 1
+      as_printed: voted to increase the groundwater use fee rate to $0.16 (16 cents) per thousand gallons, effective
+        January 1, 2026. This fee applies only to non-exempt groundwater production occurring on or after that
+        date. Unless modified by the Board in the future, the rate will remain $0.16 per thousand gallons of groundwater
+        produced.
+    not_a_rate:
+    - page: 1
+      as_printed: 'Production occurring July 1, 2025 – December 31, 2025 (2025 Semi-Annual 2): Reports, meter
+        logs, and fees, calculated at the rate of $0.155 per thousand gallons, must be submitted no later than
+        January 31, 2026.'
+      why: 'the rate before the change, for water produced in the second half of 2025: what was charged then and
+        not what is charged from January 1, 2026'
+    - page: 1
+      as_printed: These rates are established in accordance with Rule 6.1(c) of the District’s Rules, originally
+        adopted on December 17, 2018, and most recently amended on September 21, 2023.
+      why: 'the days the District''s rules were adopted and amended, which the text reading had kept as the letter''s
+        own: they date the rule the fee is charged under, not the fee'

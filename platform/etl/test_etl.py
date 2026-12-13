@@ -31764,11 +31764,18 @@ if os.path.exists(_vlpath0):
         _vlraw = json.load(fh)
     _vlrr = _vlraw["meta"]["rules"]
     _vlbad = sum(1 for _r, _g in zip(_vlraw["rule"], _vlraw["group"]) if _vlb.group(_vlrr[_r][0]) != _g)
+    # The store of 2026-11-08 was amended in place on 2026-11-17, its 16 violations citing Chapter 4 alone moved to the
+    # waste and pit rules, and carried a record of it. A store built since (2026-12-13 on) carries none: its builder
+    # gives them that group from the start. Either way every such violation is with the waste and pit rules.
     _vlam = _vlraw["meta"].get("amended") or {}
     _vl4 = sum(1 for _r in _vlraw["rule"] if _vlrr[_r][0].strip() == "SWR 4")
-    check(not _vlbad and _vlam.get("rows") == _vl4 == 16 and _vlam.get("on") == "2026-11-17",
-          f"  every committed violation's group is its rule's: the {_vl4} at a well citing Chapter 4 alone moved to "
-          f"the waste and pit rules by the store's amendment of {_vlam.get('on')} ({_vlbad} not)")
+    _vl4g = {_g for _r, _g in zip(_vlraw["rule"], _vlraw["group"]) if _vlrr[_r][0].strip() == "SWR 4"}
+    check(not _vlbad and _vl4 > 0 and _vl4g == {_vlb.group("SWR 4")} == {0}
+          and (not _vlam or (_vlam.get("rows") == _vl4 and _vlam.get("on") == "2026-11-17")),
+          f"  every committed violation's group is its rule's: the {_vl4} at a well citing Chapter 4 alone are with "
+          "the waste and pit rules, "
+          + (f"moved there by the store's amendment of {_vlam.get('on')}" if _vlam
+             else "by the builder's own rule in a store built since the amendment of 2026-11-17") + f" ({_vlbad} not)")
     del _vlraw, _vlrr
 # The violations reader (platform/qa/violations_check.py, 2026-11-17) reads the block's file apart from the builder, by
 # position alone: each violation at its API number or its gas well ID's well, each rule in its group.

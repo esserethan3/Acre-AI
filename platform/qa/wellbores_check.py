@@ -12,22 +12,29 @@ import qa_wells as qw
 
 
 def phrases(found: list, recs: dict) -> list[str]:
+    """The row's three statements as the tables give them, then the clause whole up to its source note; [] with no
+    bottom spot within 1 mi, where the row is silent (2026-12-13: the count takes the spots mapped with no API number
+    as the row does)."""
+    if not found:
+        return []
     half = [x for x in found if x[0] <= 0.5 * qa.MILE]
     t = qw.tally(found, recs)
-    out = [f"{qw.num(len(half))} of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and {qw.num(t['n'])} within 1 mi"]
+    count = (f"{qw.num(len(half))} of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid "
+             f"and {qw.num(t['n'])} within 1 mi")
     if t["no_api"]:
-        out.append(f"({t['no_api']:,} mapped with no API number)")
+        count += f" ({t['no_api']:,} mapped with no API number)"
     toc = f" ({qw.num(t['toc'])} with a top of cement)" if t["casing"] else ""
-    out.append(f"of the 1-mi ones, {qw.num(t['w3'])} with a W-3 plugging record, {qw.num(t['casing'])} with casing on file{toc}, {qw.num(t['neither'])} with neither")
-    if found:
-        d, k = found[0]
-        if k.startswith("-"):
-            out.append(f"the nearest {d / qa.MILE:.2f} mi away, mapped with no API number")
-        else:
-            r = recs.get(k, {})
-            bits = ([f"total depth {r['td']:,} ft"] if r.get("td") else []) + (["with a W-3"] if r.get("w3") else []) + (["with casing on file"] if r.get("casing") else [])
-            out.append(f"the nearest {d / qa.MILE:.2f} mi away" + (", " + ", ".join(bits) if bits else ""))
-    return out
+    held = (f"of the 1-mi ones, {qw.num(t['w3'])} with a W-3 plugging record, {qw.num(t['casing'])} with casing on "
+            f"file{toc}, {qw.num(t['neither'])} with neither")
+    d, k = found[0]
+    if k.startswith("-"):
+        nearest = f"the nearest {d / qa.MILE:.2f} mi away, mapped with no API number"
+    else:
+        r = recs.get(k, {})
+        bits = ([f"total depth {r['td']:,} ft"] if r.get("td") else []) + (["with a W-3"] if r.get("w3") else []) \
+            + (["with casing on file"] if r.get("casing") else [])
+        nearest = "the nearest " + f"{d / qa.MILE:.2f} mi away" + (", " + ", ".join(bits) if bits else "")
+    return [count, held, nearest, f"oil and gas wellbores: {count}; {held}; {nearest} (RRC well bottom locations"]
 
 
 def main() -> int:
@@ -36,7 +43,9 @@ def main() -> int:
         lat, lon = p["record"]["location.lat"], p["record"]["location.lon"]
         found = qw.spots(lat, lon, 1.0)
         recs = qw.records([k for _, k in found])
-        results.append({**qa.compare(name, "oil_gas_wellbores", p["lines"].get("oil_gas_wellbores"), phrases(found, recs)), "spots_within_1_mi": len(found)})
+        line = p["lines"].get("oil_gas_wellbores")
+        results.append({**qa.compare(name, "oil_gas_wellbores", line, phrases(found, recs)),
+                        "spots_within_1_mi": len(found)})
     return qa.report(results, sys.argv[2])
 
 

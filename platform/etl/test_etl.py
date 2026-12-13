@@ -47772,6 +47772,199 @@ del _gzuw13, _iouw13, _tfuw13, _Cuw13, _qauw13, _spuw13, _ptsuw13, _clsuw13, _fu
 del _saiduw13, _rowuw13, _blobuw13, _gotuw13, _p1uw13, _p2uw13, _lateruw13, _lgotuw13, _srcuw13, _duw13, _fhuw13
 del _slcuw13, _cntuw13
 
+# ---------------------------------------------------------------- the checked facts the readers read again (2026-12-13)
+print("\nthe golden rows' checked facts: which the readers read again, and the casing reader's clause")
+import gzip as _gzcv13                                                       # noqa: E402
+import tempfile as _tfcv13                                                   # noqa: E402
+import surfacecasing as _sccv13                                              # noqa: E402
+_qacv13 = os.path.join(_REPO, "platform", "qa")
+_spcv13 = list(sys.path)
+sys.path.insert(0, _qacv13)
+import casing_check as _cccv13                                               # noqa: E402
+import daily_injection_check as _dicv13                                      # noqa: E402
+import disposal_uic_check as _ducv13                                         # noqa: E402
+import golden_coverage as _gccv13                                            # noqa: E402
+import qa_common as _qccv13                                                  # noqa: E402
+import seismicity_check as _sqcv13                                           # noqa: E402
+import sra_check as _srcv13                                                  # noqa: E402
+import swd_screen_check as _swcv13                                           # noqa: E402
+import viewer_check as _vwcv13                                               # noqa: E402
+import wellbores_check as _wbcv13                                            # noqa: E402
+sys.path[:] = _spcv13
+import disposal as _dspcv13                                                  # noqa: E402
+import seismicity as _seicv13                                                # noqa: E402
+import sitelines as _slgcv13                                                 # noqa: E402
+import texnetinjection as _tnicv13                                           # noqa: E402
+import uic as _uiccv13                                                       # noqa: E402
+check(_gccv13.self_test(quiet=True) == 0,
+      "golden_coverage.py's own checks hold: a fact is read where it lies whole inside a phrase a reader found in its "
+      "row, two readers share a row's facts, a row read as silent or not asked reads none, and a result with no rows "
+      "is passed over")
+with open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8") as _fhcv13:
+    _gcv13 = json.load(_fhcv13)
+_rowscv13 = {(n, k): [p["lines"][k]] for n, p in _gcv13["parcels"].items() for k, f in p["checked"].items()
+             if f and p["lines"].get(k)}
+_allcv13 = _gccv13.coverage(_gcv13, _rowscv13)
+_nonecv13 = _gccv13.coverage(_gcv13, {k: [] for k in _rowscv13})
+_ncv13 = sum(len(f) for p in _gcv13["parcels"].values() for f in p["checked"].values())
+check(_ncv13 > 900 and sum(v["read"] for v in _allcv13["kinds"].values()) == _ncv13 and not _allcv13["not_read"]
+      and len(_nonecv13["not_read"]) == _ncv13 and len(_allcv13["kinds"]) == 34,
+      f"  on the golden file as committed: each of its {_ncv13:,} checked facts lies whole inside its own row, so a "
+      "reader that wrote every row whole would read them all, and one that found nothing reads none")
+# The casing reader writes its clause as the line renders it from a store of the same wells: twelve wells, three, one.
+_ptscv13 = ((31.80, -103.90), (30.0, -95.0), (28.0, -98.0))
+_wcv13 = [(0, 0.0015 * (i + 1), 300 + 137 * i, 2014 + i % 9) for i in range(12)]                 # point, degrees north
+_wcv13 += [(0, 0.05, 9000, 2020), (1, 0.004, 610, 2016), (1, 0.008, 620, 2016), (1, 0.012, 640, 2016),
+           (2, 0.006, 150, 2019)]
+with _tfcv13.TemporaryDirectory() as _dcv13:
+    _stcv13 = os.path.join(_dcv13, "surface_casing.json.gz")
+    with _gzcv13.open(_stcv13, "wt", encoding="utf-8") as _fhcv13:
+        json.dump({"meta": {"position_scale": 10 ** 8, "retrieved": "2026-12-12"},
+                   "api": [38900001 + i for i in range(len(_wcv13))],
+                   "lat": [round((_ptscv13[p][0] + d) * 10 ** 8) for p, d, _s, _y in _wcv13],
+                   "lon": [round(_ptscv13[p][1] * 10 ** 8) for p, _d, _s, _y in _wcv13],
+                   "shoe": [s for _p, _d, s, _y in _wcv13], "year": [y for _p, _d, _s, y in _wcv13],
+                   "surface_point": [1] * len(_wcv13)}, _fhcv13)
+    with pointed_at(_sccv13, PATH=_stcv13):
+        _saidcv13 = [_sccv13.clause(la, lo) for la, lo in _ptscv13]
+_phcv13 = []
+for _icv13, (_lacv13, _locv13) in enumerate(_ptscv13):
+    _nearcv13 = sorted((_qccv13.hav(_lacv13, _locv13, _lacv13 + d, _locv13), s, y, f"{38900001 + j:08d}")
+                       for j, (p, d, s, y) in enumerate(_wcv13) if p == _icv13)
+    _phcv13.append(_cccv13.phrases([w for w in _nearcv13 if w[0] < 2 * _cccv13.MILE]))
+check(all(_saidcv13) and all(s.startswith(ph[-1]) and all(b in s for b in ph) for s, ph in zip(_saidcv13, _phcv13))
+      and [len(ph) for ph in _phcv13] == [4, 4, 3]
+      and "12 wells completed 2014–2022" in _phcv13[0][0] and "for the middle 80%" in _phcv13[0][0]
+      and "for the middle 80%" not in _phcv13[1][0] and _phcv13[1][0].endswith("(610–640 ft in all)")
+      and "the middle 80% spans more than the rule's 200 ft" in _phcv13[0][2]
+      and "spans more" not in _phcv13[1][2] and "span more" not in _phcv13[1][2]
+      and _phcv13[2][0] == ("1 well completed in 2019 within 2 mi of the centroid set surface casing at 150 ft, "
+                            "0.4 mi away")
+      and _phcv13[2][1] == "the surface to about 150 ft where that well stands"
+      and _cccv13.phrases([]) == [],
+      "  casing_check.py writes the casing clause whole, up to its citation, as the line renders it from a store of "
+      "the same wells: twelve wells with their middle 80%, three with their range alone, one said as one, a well "
+      "beyond the ring left out" + f" ({_phcv13[1][0][:70]})")
+with open(os.path.join(_qacv13, "casing_check.py"), encoding="utf-8") as _fhcv13:
+    _srccv13 = _fhcv13.read()
+check("qa.compare(name, ROW, line, phrases(wells))" in _srccv13 and "qa.report(results, sys.argv[2])" in _srccv13
+      and _srccv13.rstrip().endswith('if __name__ == "__main__":\n    main()') and callable(_cccv13.wells_within),
+      "  and holds it to the row text the golden file keeps, its result a list of rows with their phrases, which "
+      "golden_coverage.py counts; wells_within still gives its wells to the protection-depth reader")
+# Six more readers were given the row's own words that day. Each is held here to the line's, with no request made.
+_evcv13 = [("a", "2016-05-01T10:00:00", 0.09), ("b", "2021-03-02T04:00:00", 0.108), ("c", "2026-11-30T23:00:00", 0.18)]
+_magcv13 = {"a": 2.0, "b": 3.4, "c": 1.5, "w": 3.1, "s": 2.2, "x": 3.0}
+_eqcv13 = [(0, i, t, d) for i, t, d in _evcv13] + [(0, "w", "2019-07-07T07:00:00", 0.54),
+                                                   (1, "s", "2020-01-05T05:00:00", 0.045),
+                                                   (2, "x", "1982-03-28T09:00:00", 0.36)]
+_cntycv13 = ("Reeves", None, "McMullen")
+with _tfcv13.TemporaryDirectory() as _dcv13:
+    _stcv13 = os.path.join(_dcv13, "seismicity.json.gz")
+    with _gzcv13.open(_stcv13, "wt", encoding="utf-8") as _fhcv13:
+        json.dump({"meta": {"retrieved": "2026-12-12"},
+                   "events": [[i, t, _ptscv13[p][0] + d, _ptscv13[p][1], 5.0, _magcv13[i], "ml", "tx", "reviewed"]
+                              for p, i, t, d in _eqcv13]}, _fhcv13)
+    with pointed_at(_seicv13, EVENTS=_stcv13):
+        _saidcv13 = [_seicv13.clause(la, lo, c) for (la, lo), c in zip(_ptscv13, _cntycv13)]
+_phcv13 = []
+for _icv13, (_lacv13, _locv13) in enumerate(_ptscv13):
+    _nearcv13 = sorted((_qccv13.hav(_lacv13, _locv13, _lacv13 + d, _locv13) / 1000, _magcv13[i], t[:10], t)
+                       for p, i, t, d in _eqcv13 if p == _icv13)
+    _phcv13.append(_sqcv13.phrases([e for e in _nearcv13 if e[0] <= 26], [e for e in _nearcv13 if e[1] >= 3.0],
+                                   _cntycv13[_icv13]))
+check(all(_saidcv13) and all(s.startswith(ph[-1]) for s, ph in zip(_saidcv13, _phcv13))
+      and _phcv13[0][0] == ("3 earthquakes located within 25 km of the centroid in Reeves County (2 since 2017, when "
+                            "TexNet's dense network began)")
+      and "the nearest of M3 or more" not in _phcv13[0][-1] and _phcv13[0][-2] == "1 of M3 or more"
+      and _phcv13[1][0].startswith("one earthquake located within 25 km of the centroid: M2.2 on 2020-01-05, ")
+      and _phcv13[1][-2] == "none of M3 or more within 100 km"
+      and _phcv13[2][0] == "no earthquake located within 25 km of the centroid in McMullen County"
+      and _phcv13[2][1].endswith("km away (M3.0, 1982-03-28)"),
+      "  seismicity_check.py writes the sentence whole, as the line renders it from a store of the same events: the "
+      "county the row names, one earthquake in its own words, the largest not said twice as the nearest of M3 or "
+      "more, and none within 100 km said so" + f" ({_phcv13[1][0][:60]})")
+_rngcv13 = {}
+for _prcv13, _gmcv13, _pgcv13 in _seicv13._sra()[1]:
+    _rngcv13.setdefault(_prcv13["area"], []).append((_prcv13["ring_km"], _gmcv13))
+_rngcv13 = {a: sorted(v, key=lambda t: t[0]) for a, v in _rngcv13.items()}
+from pyproj import Transformer as _Trcv13                                    # noqa: E402
+_bkcv13 = _Trcv13.from_crs(3083, 4326, always_xy=True)
+_sptcv13 = [_bkcv13.transform(v[0][1].centroid.x, v[0][1].centroid.y)[::-1] for _a, v in sorted(_rngcv13.items())]
+_sptcv13 += [(32.13, -101.79), (29.95, -98.85)]
+_srscv13 = [(_seicv13.sra_clause(la, lo), _srcv13.phrases(la, lo, _rngcv13)) for la, lo in _sptcv13]
+check(len(_rngcv13) == 3 and all(ph and all(q in (cl or "") for q in ph) for cl, ph in _srscv13[:4])
+      and _srscv13[4] == (None, []) and any("; it lies " in (cl or "") for cl, _ph in _srscv13)
+      and (_srscv13[3][0] or "").startswith(_srscv13[3][1][-1]) and ", and " in _srscv13[3][1][-1]
+      and all(any(q.startswith("the area's rings are ") for q in ph) for _cl, ph in _srscv13[:3]),
+      "  sra_check.py's statements are the line's on the committed rings: inside an area with its rings, outside two "
+      "joined as the row joins them, and inside one while outside another, where the Commission is named once")
+with _tfcv13.TemporaryDirectory() as _dcv13:
+    _stcv13 = os.path.join(_dcv13, "disposal_wells.json")
+    _dwcv13 = [(0, "38900001", "injection", 0.0022, 0.0), (0, "38900002", "injection", 0.008, 0.0),
+               (0, "38900003", "commercial", 0.027, 0.0), (0, "38900004", "injection", 0.024, 0.0),
+               (0, "38900004", "commercial", 0.024, 0.0), (0, "38900001", "injection", 0.0030, 0.0),
+               (1, "00100005", "injection", 0.02, 0.0), (1, "00100005", "commercial", 0.02, 0.0),
+               (1, "00100006", "injection", 0.05, 0.0)]
+    with open(_stcv13, "w", encoding="utf-8") as _fhcv13:
+        json.dump({"meta": {"retrieved": "2026-12-12"},
+                   "wells": [{"api": a, "kind": k, "lat": _ptscv13[p][0] + dla, "lon": _ptscv13[p][1] + dlo}
+                             for p, a, k, dla, dlo in _dwcv13]}, _fhcv13)
+    with pointed_at(_dspcv13, PATH=_stcv13):
+        _saidcv13 = [_slgcv13.LINES["disposal_wells"]({"location.lat": la, "location.lon": lo, "parcel.county": c})
+                     for (la, lo), c in zip(_ptscv13, ("Reeves", "Harris", "McMullen"))]
+_phcv13 = []
+for _icv13, (_lacv13, _locv13) in enumerate(_ptscv13):
+    _nearcv13 = [sorted((_vwcv13.hav(_lacv13, _locv13, _lacv13 + dla, _locv13 + dlo), a)
+                        for p, a, k, dla, dlo in _dwcv13 if p == _icv13 and (k == "commercial") == com)
+                 for com in (False, True)]
+    _phcv13.append(_vwcv13.phrases(_nearcv13[0], _nearcv13[1], ("Reeves", "Harris", "McMullen")[_icv13]))
+check(all(_saidcv13) and all(s.startswith(ph[-1]) for s, ph in zip(_saidcv13, _phcv13))
+      and ("(API 42-389-00001; 2 wells within 1 mi, 4 within 2 mi); nearest commercial disposal facility point"
+           in _phcv13[0][0])
+      and _phcv13[1][0].startswith("nearest RRC-mapped commercial disposal facility point ")
+      and "; 1 well within 2 mi, none within 1 mi)" in _phcv13[1][0] and "; nearest commercial" not in _phcv13[1][0]
+      and _phcv13[2][0] == ("no RRC-mapped injection or disposal well point within 5 mi of the centroid in McMullen "
+                            "County"),
+      "  viewer_check.py writes the map clause as the line renders it from a store of the same points: a well mapped "
+      "at two spots counted once, one on both layers at one spot the commercial facility it is, the nearest "
+      "commercial point named only where it is not the nearest, and no point within 5 mi said so"
+      + f" ({_phcv13[0][0][:80]})")
+_bhcv13 = [(0.481, "2015-06-01")], [(0.44, "2023-02-01"), (0.68, "2025-09-09"), (0.5, "2024-01-01")]
+check(all(_ducv13.tests_phrase(list(g)) == [_uiccv13.tests_text({"bhp_wells": len(g), "bhp": list(g), "srt_wells": 0,
+                                                                 "srt": []})] for g in _bhcv13)
+      and _ducv13.tests_phrase([]) == []
+      and _ducv13.tests_phrase(list(_bhcv13[0]))[0].startswith("1 has filed a bottom-hole pressure test, its latest "
+                                                               "pressure gradient 0.48 psi/ft (measured 2015), against")
+      and _swcv13.pressure_phrase([0.481]) == ("1 of the disposal wells within 5 mi has measured it, the latest at "
+                                               "0.48 psi/ft — at that well, not here")
+      and _swcv13.pressure_phrase([0.44, 0.68, 0.5]).endswith("have measured theirs, the latest at 0.44–0.68 psi/ft "
+                                                              "— at those wells, not here"),
+      "  disposal_uic_check.py's sentence on the bottom-hole pressure tests filed is uic.py's own, for one well and "
+      "for several, and swd_screen_check.py's ends as the screen's does: at that well, not here")
+_cpcv13 = {"days_at_capped_values": 1, "capped_values_seen": [[32768, 1]]}
+check(_dicv13.capped_aside([32768]) == _tnicv13._capped(_cpcv13)
+      and _dicv13.capped_aside([65535, 32767, 65535]) == _tnicv13._capped(
+          {"days_at_capped_values": 3, "capped_values_seen": [[32767, 1], [65535, 2]]})
+      and _dicv13.capped_aside([]) == "",
+      "  daily_injection_check.py's aside on days reported at the edge of a 16-bit field's range is the line's own, "
+      "whole, for one day and for several at two values")
+_wbfcv13 = [(100.0, "-1"), (500.0, "38900001"), (1500.0, "38900002")]
+_wbpcv13 = _wbcv13.phrases(_wbfcv13, {"38900001": {"td": 9298, "w3": True, "casing": True, "toc": True},
+                                      "38900002": {"casing": True}})
+check(_wbpcv13[0] == ("2 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 3 "
+                      "within 1 mi (1 mapped with no API number)")
+      and _wbpcv13[1] == ("of the 1-mi ones, 1 with a W-3 plugging record, 2 with casing on file (1 with a top of "
+                          "cement), 1 with neither")
+      and _wbpcv13[2] == "the nearest 0.06 mi away, mapped with no API number"
+      and _wbpcv13[3] == "oil and gas wellbores: " + "; ".join(_wbpcv13[:3]) + " (RRC well bottom locations"
+      and _wbcv13.phrases([], {}) == [],
+      "  wellbores_check.py writes its clause whole: the spots mapped with no API number beside the count, as the row "
+      "puts them, and nothing where no spot lies within a mile")
+del _gzcv13, _tfcv13, _qacv13, _spcv13, _gcv13, _rowscv13, _allcv13, _nonecv13, _ncv13, _ptscv13, _wcv13, _dcv13
+del _stcv13, _saidcv13, _phcv13, _icv13, _lacv13, _locv13, _nearcv13, _srccv13, _fhcv13, _evcv13, _magcv13, _eqcv13
+del _cntycv13, _rngcv13, _prcv13, _gmcv13, _pgcv13, _Trcv13, _bkcv13, _sptcv13, _srscv13, _dwcv13, _bhcv13, _wbfcv13
+del _wbpcv13, _cpcv13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

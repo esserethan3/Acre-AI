@@ -119,6 +119,20 @@ def so_far(line: str, near: list, b: dt.date, ctx) -> str | None:
     return "for the months since, reported so far, not complete and in no total: " + ", ".join(parts)
 
 
+def capped_aside(capped: list) -> str:
+    """The row's aside on the days a well reported at the edge of a 16-bit field's range, whole (2026-12-13); '' with
+    none."""
+    if not capped:
+        return ""
+    seen = [hu(q) for q in sorted(set(capped))]
+    at = seen[0] if len(seen) == 1 else ", ".join(seen[:-1]) + " or " + seen[-1]
+    one = len(capped) == 1
+    what = ("a possible capped entry, counted apart and never as a day" if one else
+            "possible capped entries, counted apart and never as days")
+    return (f" (leaving out {len(capped):,} day{'' if one else 's'} reported at {at} bbl, at the edge of a 16-bit "
+            f"field's range: {what} over the permit)")
+
+
 def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
     global ADDED_BEFORE
     a, b, wtext = window(line)
@@ -156,8 +170,7 @@ def phrases(lat: float, lon: float, line: str, ctx) -> list[str]:
         s0 += ", every one a zero volume"
     else:
         s0 += f", {len(v)} with a volume: {hu(sum(v))} bbl in all, a median {hu(statistics.median(v))} bbl a day on those days and at most {hu(max(uncapped))}"
-        if capped:
-            s0 += f" (leaving out {len(capped)} day{'s' if len(capped) != 1 else ''} reported at {hu(capped[0])} bbl"
+        s0 += capped_aside(capped)
     out.append(s0)
     p = [q[2] for q in r if q[2] > 0]
     mid, t1, t2 = half_text(a, b)

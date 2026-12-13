@@ -19,6 +19,41 @@ source gives it, at a ring's edge, is written as the row gives it with the diffe
 note (three such, each under a metre). Each reader takes the golden file (`platform/etl/golden/oilfield_parcels.json`) for
 the parcel records, and writes what it read to `OUT.json`.
 
+**What the readers read again** (`golden_coverage.py`, 2026-12-13). A reader agrees where every phrase it wrote is in
+the row. That does not say every hand-checked fact of the row was read again: the usable-water rows had two readers
+that agreed on all eight rows and wrote 18 of their 124 checked facts. `python3 platform/qa/golden_coverage.py
+GOLDEN.json OUT.json [OUT.json ...]` takes the readers' own results and lists each checked fact that lies inside no
+phrase a reader found in its row; a fact of several clauses is read where each clause is. So a reader writes a clause
+whole, in the row's words, and not a figure out of it. On 2026-12-13 seventeen readers could reach their sources and
+were run on the golden file as committed. Six of them were given the row's words that day (`casing_check.py` and
+`viewer_check.py`, which had printed what they measured for a person to compare, and `seismicity_check.py`,
+`sra_check.py`, `wellbores_check.py` and `disposal_uic_check.py`), two an ending or an aside they had left off
+(`swd_screen_check.py`, `daily_injection_check.py`). After that:
+
+| Row | Checked facts read again | Readers |
+|---|---|---|
+| `carbon_storage` | 17 of 17 | `class_vi_check.py` |
+| `commercial_waste_sites` | 32 of 32 | `waste_sites_check.py` |
+| `daily_injection` | 18 of 18 | `daily_injection_check.py` |
+| `disposal_wells` | 25 of 25 | `viewer_check.py`, `disposal_uic_check.py` |
+| `enhanced_recovery` | 40 of 40 | `recovery_check.py` |
+| `oil_gas_wellbores` | 9 of 9 | `wellbores_check.py` |
+| `oilfield_violations` | 21 of 21 | `violations_check.py` |
+| `salinity_trend` | 12 of 12 | `salinity_check.py` |
+| `seismic_response_area` | 3 of 3 | `sra_check.py` |
+| `seismicity` | 12 of 12 | `seismicity_check.py` |
+| `shaking` | 50 of 50 | `shakemap_check.py` |
+| `storage_brine` | 18 of 18 | `storage_check.py` |
+| `swd_screen` | 7 of 7 | `swd_screen_check.py`, `seismicity_check.py` |
+| `usable_water_bound` | 116 of 124 | `casing_check.py`, `casing_depths_check.py`, `usable_water_check.py` |
+
+The eight usable-water facts not read are the eight that RRC's file of 12-12 moves: the store is on the file of 11-07,
+and its rebuild is held ("A store rebuilt by hand", below); on the store's own file all 124 are read. The other twenty
+kinds of row, 608 checked facts, were not asked that day: their readers need a download this machine no longer holds
+(FracFocus, the W-10 and G-10 files, the drilling permit master, the H-8 workbooks, the GLO and University Lands
+documents, BRACS, the produced waters database, the drillers' reports) or a host that was down, held or out of reach
+(TCEQ, TWDB's services). Each is counted when its source is next read.
+
 **Earthquakes, as of the read (round 10, step 85).** ComCat posts events minutes to hours after their origin and revises
 old ones, so a re-read hours after a build used to find events the store could not have held, and the merge rule held
 the pull request back (Orla on 2026-11-02, Stanton on 2026-11-03). The store now records when it was read, and
@@ -351,7 +386,10 @@ merge (2026-12-12: the scratch helpers of the earlier merges had been lost with 
    as the merged stores render them, and lists each row that is stale, whose words moved, or that holds a hand-checked
    fact its new words no longer carry.
 4. **Re-read every stale row at its source** with the table's reader, on `COPY.json` (above). A reader that prints
-   what it measured is compared figure by figure. A row whose figure differs holds its pull request back: undo that
+   what it measured is compared figure by figure. Then count what was read: `python3 platform/qa/golden_coverage.py
+   COPY.json OUT.json ...` over those results lists each hand-checked fact of the rows read that lies inside no phrase
+   a reader found. Such a fact was not read again, whatever the reader says of the row: give it to its reader, in the
+   row's own words, before the row is written over, and put the count in the batch's record. A row whose figure differs holds its pull request back: undo that
    merge, nothing having been pushed, and record both values. A store days old can differ only because its source
    moved on; dispatching that source's refresh on `main` and reading its rows the same hour settles which.
 5. **Rewrite the facts that moved:** `python3 platform/qa/golden_moved.py candidates COPY.json CANDIDATES.json`

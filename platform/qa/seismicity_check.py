@@ -146,29 +146,44 @@ def _tuples(evs: list[dict]) -> list[tuple]:
     return [(e["km"], e["mag"], e["time"][:10], e["time"][:19]) for e in evs if e.get("km") is not None]
 
 
-def phrases(near: list[tuple], wide3: list[tuple]) -> list[str]:
+def phrases(near: list[tuple], wide3: list[tuple], county: str | None = None) -> list[str]:
+    """The row's sentence as the events give it: its clauses one by one, then the sentence whole up to its source
+    note (since 2026-12-13, when the count took the county the row names and one earthquake its own wording)."""
+    named = county and str(county).upper() != "NONE"
+    where = " of the centroid" + (f" in {str(county).strip()} County" if named else "")
     inside = [e for e in near if e[0] <= NEAR_KM]
-    out = []
+
+    def mag(e: tuple) -> str:
+        return f"M{e[1]:.1f}" if e[1] is not None else "magnitude not stated"
+
+    bits = []
+    big, n3 = None, 0
     if not inside:
-        out.append("no earthquake located within 25 km of the centroid")
+        bits.append(f"no earthquake located within 25 km{where}")
     else:
         n, since = len(inside), sum(1 for e in inside if e[2] >= "2017-01-01")
-        out.append(f"{n:,} earthquake{'s' if n != 1 else ''} located within 25 km of the centroid")
-        out.append("all since 2017" if since == n else f"({since:,} since 2017")
         mags = [e for e in inside if e[1] is not None]
-        big = max(mags, key=lambda e: (e[1], e[3]))                      # the largest, the latest of equals (as the row says it)
-        out.append(f"the largest M{big[1]:.1f} on {big[2]}, {big[0]:.1f} km away")
+        big = max(mags, key=lambda e: (e[1], e[3])) if mags else None   # the largest, the latest of equals
         late = max(inside, key=lambda e: e[3])
-        if late is not big and late[1] is not None:
-            out.append(f"the latest M{late[1]:.1f} on {late[2]}")
+        if n == 1:
+            bits.append(f"one earthquake located within 25 km{where}: {mag(late)} on {late[2]}, {late[0]:.1f} km away")
+        else:
+            bits.append(f"{n:,} earthquakes located within 25 km{where}" + (
+                ", all since 2017" if since == n else f" ({since:,} since 2017, when TexNet's dense network began)"))
+            if big is not None:
+                bits.append(f"the largest {mag(big)} on {big[2]}, {big[0]:.1f} km away")
+            if late is not big:
+                bits.append(f"the latest {mag(late)} on {late[2]}")
         n3 = sum(1 for e in mags if e[1] >= 3.0)
-        out.append(f"{n3:,} of M3 or more" if n3 else "none of M3 or more within 25 km")
+        bits.append(f"{n3:,} of M3 or more" if n3 else "none of M3 or more within 25 km")
     m3 = [e for e in wide3 if e[1] is not None and e[1] >= 3.0]
-    if m3 and not (inside and len([e for e in inside if e[1] is not None and e[1] >= 3.0]) == 1 and min(m3)[0] <= 25.0
-                   and max(inside, key=lambda e: (e[1] or -9))[1] >= 3.0 and len(inside) <= 3):
+    if m3:
         c = min(m3)
-        out.append(f"the nearest of M3 or more {c[0]:.1f} km away (M{c[1]:.1f}, {c[2]})")
-    return out
+        if not (n3 and big is not None and (c[1], c[3]) == (big[1], big[3])):   # the largest, said already
+            bits.append(f"the nearest of M3 or more {c[0]:.1f} km away (M{c[1]:.1f}, {c[2]})")
+    else:
+        bits.append("none of M3 or more within 100 km")
+    return bits + ["earthquakes: " + "; ".join(bits) + " (USGS ComCat"]
 
 
 def swd_phrases(near: list[tuple]) -> list[str]:
@@ -185,7 +200,7 @@ def swd_phrases(near: list[tuple]) -> list[str]:
 
 
 def read_rows(name: str, lat: float, lon: float, line: str | None, swd_line: str | None, near_now: list[dict],
-              wide_now: list[dict], after: dict | None, held: dict) -> list[dict]:
+              wide_now: list[dict], after: dict | None, held: dict, county: str | None = None) -> list[dict]:
     """The seismicity row, and the screen's clause where the screen speaks, compared as of the read (`after` None: as now)."""
     if after is not None:
         for e in near_now + wide_now:                                 # an update between the queries is after the read too
@@ -195,7 +210,7 @@ def read_rows(name: str, lat: float, lon: float, line: str | None, swd_line: str
         wide3 = as_of_read(wide_now, after, held, lat, lon, WIDE_KM, 3.0)
     else:
         near, wide3 = near_now, wide_now
-    out = [qa.compare(name, "seismicity", line, phrases(_tuples(near), _tuples(wide3)))]
+    out = [qa.compare(name, "seismicity", line, phrases(_tuples(near), _tuples(wide3), county))]
     if swd_line and "earthquake" in swd_line:
         out.append(qa.compare(name, "swd_screen", swd_line, swd_phrases(_tuples(near))))
     return out
@@ -229,7 +244,8 @@ def main(argv=None) -> int:
             after = {e["id"]: e for e in events(lat, lon, AFTER_KM, until, updated_after=read_at)}
             for e in near_now + wide_now:
                 e["after_read"] = bool(e["updated"]) and when(e["updated"]) >= t
-        rows = read_rows(name, lat, lon, line, swd_line, near_now, wide_now, after, held)
+        rows = read_rows(name, lat, lon, line, swd_line, near_now, wide_now, after, held,
+                         p["record"].get("parcel.county"))
         listed = listing(after, held, lat, lon) if after is not None else []      # after read_rows, which adds to `after`
         for r in rows:
             results.append({**r, "until": until, "read_at": read_at,
@@ -275,7 +291,7 @@ def self_test() -> int:
 
     store_near = [placed(e) for e in store if placed(e)["km"] <= ASK_KM]
     store_wide = [placed(e) for e in store if (e["mag"] or 0) >= 3.0]
-    line = "; ".join(phrases(_tuples(store_near), _tuples(store_wide))) + " (USGS ComCat, read 2026-11-03)"
+    line = phrases(_tuples(store_near), _tuples(store_wide))[-1] + ", TexNet among its contributors, read 2026-11-03)"
     swd = "screen: " + swd_phrases(_tuples(store_near))[0] + " — the guidelines send applications to review"
     checks = []
     got = read_rows("test", lat, lon, line, swd, [dict(e) for e in near_now], [dict(e) for e in wide_now], dict(after), held)

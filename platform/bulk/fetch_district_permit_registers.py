@@ -63,7 +63,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_district_rule_docs import (  # noqa: E402
-    PAUSE_S, UA, _embeds, _get, _head, _links, _same_site, page_role, session_and_rule,
+    NOT_KEPT, PAUSE_S, UA, _embeds, _get, _head, _links, _same_site, count_not_kept, not_kept, page_role,
+    session_and_rule,
 )
 import refusalrecord  # noqa: E402
 
@@ -101,6 +102,20 @@ REC_PAGE = re.compile(r"(permit|well|production|pumpage|report|data|document|rec
 DOC_EXT = re.compile(r"\.(pdf|docx?|xlsx?|csv)(?:$|\?)", re.I)
 YEAR = re.compile(r"\b(19[89]\d|20[0-4]\d)\b")
 MAX_PAGES = 8
+# A PAGE ABOUT ONE PERMIT HOLDER (2026-12-13). Four districts built by one consultant link, from the home page, a page
+# of one holder's reporting: "Permit Reporting - " and the holder's name, which the page's address carries too. The
+# look of 2026-09-22 took two such links for a published permit record, kept the holder's name in the label and the
+# address, and called the district's finding BOTH_PUBLISHED on that alone. A holder's name is never carried (the
+# store's own retention), and one holder's page is no list of permits: the link is counted on the district's record
+# and neither kept nor followed. So is a link that may name a person (build_district_rule_docs.not_kept).
+ONE_HOLDER = re.compile(r"\bpermit\s+report(?:ing|s)?\s*[-\u2013\u2014:]\s*\S", re.I)
+
+
+def left_out(label: str | None, url: str | None) -> str | None:
+    """Why a link is counted and neither kept nor followed, a key of NOT_KEPT, or None where it may be kept."""
+    if ONE_HOLDER.search(label or ""):
+        return "a_page_about_one_permit_holder"
+    return not_kept(label, url)
 
 
 def _rank(url: str, label: str) -> int:
@@ -157,6 +172,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, sess
                 "status": status, "pages": [], "candidates": [], "robots": rb.record()}
     pages = [{"url": final, "role": "home", "status": status}]
     seen_pages, cands, seen = {final}, [], set()
+    left: dict = {}                                                 # what is counted and not kept, by reason
 
     def harvest(page_url: str, page_text: str) -> None:
         for url, label in _links(page_text, page_url) + _embeds(page_text, page_url):
@@ -166,6 +182,10 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, sess
             if not c:
                 continue
             seen.add(url)
+            why = left_out(label, url)
+            if why:                                                 # one holder's page, or a person's name: counted
+                count_not_kept(left, why)
+                continue
             c.update({"url": url, "label": (label or "")[:120], "found_on": page_url,
                       "what_the_name_establishes": (
                           "that something named this way is published at this URL, in the district's own words. "
@@ -176,7 +196,8 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, sess
 
     harvest(final, text)
     follow = sorted({(u, l) for u, l in _links(text, final)
-                     if _same_site(final, u) and REC_PAGE.search(f"{l} {u}") and not DOC_EXT.search(u)},
+                     if _same_site(final, u) and REC_PAGE.search(f"{l} {u}") and not DOC_EXT.search(u)
+                     and not left_out(l, u)},
                     key=lambda t: _rank(t[0], t[1]))
     for url, label in follow:
         if len(pages) >= max_pages or url in seen_pages:
@@ -207,7 +228,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = MAX_PAGES, sess
                       if k in ("status", "bytes", "last_modified", "redirects_to", "disallowed_by_robots")})
     return {"finding": _finding(cands), "reason": None, "status": status, "pages": pages, "candidates": cands,
             "applications": sum(1 for c in cands if c["kind"] == "application"),
-            "pages_followed": len(pages), "page_budget": max_pages, "robots": rb.record()}
+            "pages_followed": len(pages), "page_budget": max_pages, "robots": rb.record(), **left}
 
 
 def _finding(cands: list) -> str:
@@ -227,13 +248,20 @@ def reclassify(out_path: str = OUT) -> dict:
     site was refused or unreachable keeps that finding; only reached sites are
     re-judged."""
     with open(out_path, encoding="utf-8") as fh:
-        held = (json.load(fh) or {}).get("districts") or {}
-    changed = 0
+        doc = json.load(fh) or {}
+    held = doc.get("districts") or {}
+    changed, took = 0, 0
     for name, rec in held.items():
         if rec["finding"] in ("SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE"):
             continue
-        kept = []
+        kept, gone = [], set()
         for c in rec.get("candidates") or []:
+            why = left_out(c.get("label"), c["url"])
+            if why:                               # counted, and its address taken off the pages followed as well
+                count_not_kept(rec, why)
+                gone.add(c["url"])
+                took += 1
+                continue
             c2 = classify(c.get("label") or "", c["url"])
             if not c2:
                 changed += 1
@@ -241,14 +269,17 @@ def reclassify(out_path: str = OUT) -> dict:
             c.update({k: c2[k] for k in ("kind", "says", "matched_on", "matched_in", "years_in_name")})
             kept.append(c)
         rec["candidates"] = kept
+        if gone:
+            rec["pages"] = [p for p in rec.get("pages") or [] if p.get("url") not in gone]
         rec["applications"] = sum(1 for c in kept if c["kind"] == "application")
         new = _finding(kept)
         if new != rec["finding"]:
             rec["finding_before_reclassify"] = rec["finding"]
             rec["finding"] = new
         rec["reclassified_on"] = _dt.date.today().isoformat()
-    print(f"reclassified: {changed} candidates dropped as forms/templates under the current vocabulary")
-    return _write(held, out_path)
+    print(f"reclassified: {changed} candidates dropped as forms/templates under the current vocabulary, {took} counted "
+          "and not kept (one holder's page, or a link that may name a person)")
+    return _write(held, out_path, built=(doc.get("meta") or {}).get("built"))      # a re-judging is not a new look
 
 
 def targets() -> list[tuple[str, str | None, list]]:
@@ -289,15 +320,20 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     return _write(held, out_path)
 
 
-def _write(held: dict, out_path: str) -> dict:
+def _write(held: dict, out_path: str, built: str | None = None) -> dict:
+    """Write the store. `built` is the day of its last look: today, unless a pass that asked no site gives the day the
+    store already carries."""
     from collections import Counter
     findings = Counter(r["finding"] for r in held.values())
     counties: dict[str, set] = {}
+    left: dict = {}
     for r in held.values():
         for c in r.get("counties") or []:
             counties.setdefault(r["finding"], set()).add(c)
+        for why, n in (r.get("not_kept") or {}).items():
+            left[why] = left.get(why, 0) + n
     doc = {"meta": {
-        "version": VERSION, "built": _dt.date.today().isoformat(),
+        "version": VERSION, "built": built or _dt.date.today().isoformat(),
         "question": "does the authority PUBLISH a permit list or a production report on its own site",
         "method": "each district's site read from its home page, following up to MAX_PAGES same-site pages whose "
                   "link text names permits, wells, production, reports or documents; every link and embed on those "
@@ -312,6 +348,11 @@ def _write(held: dict, out_path: str) -> dict:
                      "an imported register becomes counts, sums and a size distribution per district, use and "
                      "county (platform/docs/groundwater-permits.md)",
         "nothing_was_asked": "no form submitted, no message sent, no access control worked around",
+        "not_kept": dict(sorted(left.items())),
+        "what_is_not_kept": ("links counted on a district's record and neither kept nor followed, by reason: "
+                             + "; ".join(f"{k}: {v}" for k, v in sorted(NOT_KEPT.items()))
+                             + ". From 2026-12-13; the records of the look of 2026-09-22 were brought under it the "
+                             "same day without a new look (--reclassify)."),
     }, "districts": dict(sorted(held.items()))}
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:

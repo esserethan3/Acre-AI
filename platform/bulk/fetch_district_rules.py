@@ -30,6 +30,7 @@ it was tried and why it was not read again.
 
 Usage:
   python3 platform/bulk/fetch_district_rules.py --build [--limit N] [--pause 1.0]
+  python3 platform/bulk/fetch_district_rules.py --build --only NAME   # read again the districts whose name holds NAME
 """
 from __future__ import annotations
 
@@ -49,6 +50,7 @@ import robotsrule
 
 import refusalrecord
 import storeio
+from build_district_rule_docs import NOT_KEPT, count_not_kept, not_kept
 
 VERSION = "district-rule-passages-4"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
@@ -490,24 +492,34 @@ def repick_needed(held_rec: dict | None, ranked: list) -> bool:
 
 
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
-          rescan: bool = False, repick: bool = False) -> dict:
+          rescan: bool = False, repick: bool = False, only: str | None = None) -> dict:
+    """Read each district's rules document. `only` reads again the districts whose name holds it, held or not, and
+    leaves every other record and the day of the store's last whole pass as they were: one district's news is no
+    reason to ask seventy other sites again (2026-12-13)."""
     with open(DOCS, encoding="utf-8") as fh:
         docs = json.load(fh)["districts"]
-    held = {}
+    held, built = {}, None
     if os.path.exists(out_path):
         with open(out_path, encoding="utf-8") as fh:
-            held = (json.load(fh).get("districts") or {})
+            was_doc = json.load(fh)
+        held = was_doc.get("districts") or {}
+        built = (was_doc.get("meta") or {}).get("built") if only else None
 
     todo, repicked = [], []
     for name, rec in sorted(docs.items()):
-        named = [d for d in (rec.get("documents") or []) if d["names_itself_rules"]]
+        if only and only.lower() not in name.lower():
+            continue
+        # A comment on a proposal, or a link that may name a person, is no candidate, whatever the index holds
+        # (build_district_rule_docs.not_kept, 2026-12-13): it is neither read nor listed among the others.
+        named = [d for d in (rec.get("documents") or [])
+                 if d["names_itself_rules"] and not not_kept(d.get("link_text"), d.get("url"))]
         # Stable within a rank, so a site that posts one rules document is
         # read exactly as before; ranking only decides between several.
         ranked = [d for _, _, d in sorted(((doc_rank(d), i, d) for i, d in enumerate(named)),
                                           key=lambda t: t[:2])]
         if not ranked:
             continue
-        if rescan or name not in held:
+        if rescan or only or name not in held:
             todo.append((name, rec, ranked))
         elif repick and repick_needed(held.get(name), ranked):
             todo.append((name, rec, ranked))
@@ -571,6 +583,8 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
                   for d in ranked if d["url"] != entry.get("document_url")]
         if others:
             entry["other_documents_named_rules"] = others[:12]
+        if rec.get("not_kept"):                 # the index's count of the links it does not keep, so not listed here
+            entry["not_kept"] = dict(rec["not_kept"])
         was = held.get(name)
         if not fetched_any and not entry.get("readable") and was and was.get("readable"):
             # A LATER PASS DOES NOT UNDO AN EARLIER READING (2026-11-12). Where nothing could be fetched this pass —
@@ -585,15 +599,51 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
               f"{entry.get('pages', 0):4} pages, topics: {','.join(sorted(p)) or '-'}"
               + ("" if entry.get("readable") else f" — {entry.get('reason') or entry.get('download')}"[:70]),
               flush=True)
-        _write(held, out_path)
-    return _write(held, out_path)
+        _write(held, out_path, built=built)
+    return _write(held, out_path, built=built)
 
 
-def _write(held: dict, out_path: str) -> dict:
+def scrub(held: dict) -> dict:
+    """Take out of the held records' lists of other documents what the index would now count and not keep, asking no
+    site: {reason: links taken out}. A record gains the count. Running it again takes nothing more out.
+
+    The lists are copies of the index's link texts and addresses, made when the district was read; a filter on the
+    index reaches them only when the district is read again, and a district read once is not."""
+    took: dict = {}
+    for rec in held.values():
+        for key in ("other_documents_named_rules", "passed_over"):
+            keep = []
+            for o in rec.get(key) or []:
+                why = not_kept(o.get("link_text"), o.get("url"))
+                if why:
+                    count_not_kept(rec, why)
+                    took[why] = took.get(why, 0) + 1
+                else:
+                    keep.append(o)
+            if key not in rec or len(keep) == len(rec[key]):
+                continue
+            if keep:
+                rec[key] = keep
+            else:
+                del rec[key]
+            if key == "passed_over" and not rec.get("readable") and "reason" in rec:
+                # the reason was written from the passed-over links' own texts: say it again from those left
+                rec["reason"] = ("; ".join(f"{o['link_text']}: {o['why']}" for o in keep)
+                                 or "no candidate document on this site could be read as the district's rules")
+    return took
+
+
+def _write(held: dict, out_path: str, built: str | None = None) -> dict:
+    """Write the store. `built` is the day of its last read: today, unless a pass that asked no site gives the day
+    the store already carries (a scrub is not a read)."""
     read = [k for k, v in held.items() if v.get("readable")]
+    left: dict = {}
+    for v in held.values():
+        for why, n in (v.get("not_kept") or {}).items():
+            left[why] = left.get(why, 0) + n
     withcap = [k for k in read if "production_limit" in (held[k].get("passages") or {})]
     meta = {
-        "version": VERSION, "built": _dt.date.today().isoformat(),
+        "version": VERSION, "built": built or _dt.date.today().isoformat(),
         "source": "each district's own rules document, at the URL its own site links",
         "index": "data/water/district_rule_docs.json",
         "documents_read": len(read), "districts": len(held),
@@ -617,7 +667,12 @@ def _write(held: dict, out_path: str) -> dict:
             "that check is recorded under passed_over and the next candidate is opened."),
         "other_documents_named_rules": (
             "the rules-named documents on the same site that were not read, in rank order after the one that "
-            "was. A district that later adopts the proposal listed there will need this file re-run."),
+            "was. A district that later adopts the proposal listed there will need this file re-run. The "
+            "public's comments on a proposal are not listed, nor any link that may name a person: a comment is "
+            "filed under its writer's name, and no person's name is stored (not_kept counts them, from "
+            "2026-12-13)."),
+        "not_kept": dict(sorted(left.items())),
+        "what_is_not_kept": "; ".join(f"{k}: {NOT_KEPT[k]}" for k in ("comments_on_a_proposal", "may_name_a_person")),
         "a_per_acre_quantity_is_not_a_cap": (
             "the count above is of documents that state some quantity per acre anywhere in the text. Several of "
             "those are not production caps: an application threshold, a historic-use allocation, an irrigation "
@@ -652,12 +707,25 @@ def main(argv=None) -> int:
     ap.add_argument("--repick", action="store_true",
                     help="also redo a district already read when a better-ranked document now exists "
                          "— what makes a doc_rank correction reach the store")
+    ap.add_argument("--only", help="read again the districts whose name holds this, and no other")
+    ap.add_argument("--scrub", action="store_true",
+                    help="take out of the held lists of other documents what the index would now count and not "
+                         "keep (a comment on a proposal, a link that may name a person); asks no site and keeps "
+                         "the store's date")
     a = ap.parse_args(argv)
+    if a.scrub:
+        with open(OUT, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        held = doc.get("districts") or {}
+        took = scrub(held)
+        _write(held, OUT, built=(doc.get("meta") or {}).get("built"))
+        print("taken out: " + (", ".join(f"{n} {k}" for k, n in sorted(took.items())) or "nothing"))
+        return 0
     refusalrecord.keep()                  # what this run is refused goes on record as it ends
     if not a.build:
         ap.print_help()
         return 0
-    build(a.limit, a.pause, rescan=a.rescan, repick=a.repick)
+    build(a.limit, a.pause, rescan=a.rescan, repick=a.repick, only=a.only)
     return 0
 
 

@@ -5472,6 +5472,17 @@ record cites by hash is on `main`.
   The job ended 15.5 minutes inside its 30-minute limit. A first commit of the same change, `59e0befd`, was undone
   before any push: its message said the half acre-foot cap's words were gone from Victoria County's revised rules,
   and they are not.
+- *2026-12-13, #249:* Mid-East Texas GCD's oilfield clause saying its rules read are the District's previous ones:
+  `10207fbf`. `checks.sh` passed in full on it in 17.2 minutes (17:16 to 17:33 UTC), its ETL suite at 9,208 checks.
+  Its runner-parity stage found the change reaching the derived step alone, through the clause module, and ran the
+  stage's probe source, earthquakes, which passed in 132 seconds. Its smoke job, tests run 3626 (id 49141254046),
+  passed every step from 17:34 to 17:40 UTC. #249 merged with a merge commit, `2e9ec4b2`, at 17:40 UTC. The push
+  that merged it ran the full job, run 3627 (id 49141948098), from 17:40 to 17:57 UTC: every suite and the type
+  check passed, in 16.5 minutes, against run 3625's 14.5, on a slower runner. The ETL suite took 7.1 minutes against
+  6.0, the presentation suite 50 seconds against 44, the portal suite 126 against 102, the tenancy suite 39 against
+  34 and the type check 93 against 82; the checkout took 59 seconds against 49. The job ended 13.5 minutes inside
+  its 30-minute limit. The merge commit was then pushed to the working branch, after `checks.sh` passed in full on
+  it (17:42 to 17:57 UTC), so that the branch is main's.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7731,6 +7742,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on a page, the one whose title states the later day. Bluebonnet and Brazos Valley GCDs' oilfield blocks were read
   by hand from their later rules. Their base entries are dated 2023-04-13 and 2014-08-14 as amended: check them
   against the later rules too ("Mid-East Texas GCD's entry was read from its previous rules", below).
+- **A name in the repository's history (from 2026-12-13). For Ethan:** the rules index and the reader's store held
+  a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
+  classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
+  link, but every commit between those days still holds the earlier files. Taking them out means rewriting the
+  repository's history, which is his to decide ("A commenter's name in the rules stores since September", below).
+- **Well-log file names in TWDB's BRACS store (from 2026-12-13):** `bracs_geology.json` keeps 66,473 addresses of
+  geophysical well-log files for 51,141 wells. 17,242 of the file names carry a word of three letters or more, and
+  one was seen to carry a lease's name. A lease is often named for a person, and the store's own meta says owner,
+  remarks, initials and comments are not extracted. Still to do: count the names that carry words, masked, see
+  what reads the addresses, and keep a form of each that names no one.
+- **What the name test cannot see (from 2026-12-13):** a person's name written as two capitalised words with no
+  initial and no title, in a link that is not a comment on a proposal, and a title outside its short list. A new
+  crawl's link texts are read masked before its store lands, as the fee reader's passages are.
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -14508,7 +14532,8 @@ is unread and nothing of it is recorded. It is put to Ethan, who can open the pa
 session with a commenter's initial and surname in it: a rulemaking page lists comments under their writers' names,
 and the script's name test looks for a first name with a surname. Nothing of it was written to a file, a store or
 a note. The script was replaced by one that masks every capitalized word not on a list of words that name no one,
-in a link's text and in a file's name, and the rest was read with that.
+in a link's text and in a file's name, and the rest was read with that. What this look did not see: the stores
+themselves had held that name since September ("A commenter's name in the rules stores since September", below).
 
 **What moved.**
 - *Stores:* `district_orders.json` holds two orders. `district_rules.yaml` gains `superseded` in three blocks, and
@@ -14569,3 +14594,127 @@ rules their oilfield blocks were read from.
 
 **Tests.** The block on rules superseded since they were read holds four districts, and gains a check of Mid-East
 Texas GCD's clause: eight checks. The suite then passed in full: 9,208 checks.
+
+## A commenter's name in the rules stores since September, and what the fix found beside it (2026-12-13)
+
+Planning the re-read of the sister districts' rules, a listing of what the rules index holds for them printed two
+link texts of Calhoun County GCD's rulemaking page with a commenter's initial and surname in them. The links'
+addresses carry the same name. Both had been in the index, and in the reader's store, since the crawl of
+2026-09-16. The section before last says of that page that a scratch script printed such a label and that nothing
+of it was stored. That was true of the script. The stores already held it. No name is repeated here.
+
+**What the stores held.** Every store with a link's text, a label or a file's address was read with each word
+outside the repository's own vocabulary masked to its shape, 7,628 strings in twelve stores, and searched for an
+initial before a capitalised word, a title before one, and two unknown capitalised words together.
+
+| Store | What it held | Since |
+|---|---|---|
+| `district_rule_docs.json` | 8 links to the public's comments on a proposal, in four districts' records | 09-16 |
+| `district_rule_passages.json` | the same 8, in the lists of other documents named rules | 09-17 |
+| `district_fees.json` | one of them as the source of Calhoun County GCD's record | 09-17 |
+| `district_permit_registers.json` | 2 pages of one permit holder's reporting, by the holder's name | 09-22 |
+
+Of the 8 links, two carry the person's name, in Calhoun County GCD's record. The other six are a company's, a
+port's, a river authority's and a consultant's comments, and one district's file of all public comments. The two
+pages of the register locator are linked from Calhoun County GCD's and Texana GCD's home pages as "Permit
+Reporting - " and the holder's name: an improvement district, and a fish farm named with two words that may be
+persons' names. Each page's address carries the name too. The other eight stores held nothing of the kind.
+
+**The rule now** (`build_district_rule_docs.not_kept`, which the reader, the fee classifier and the register
+locator import). A link is counted on the district's record, under `not_kept`, and neither kept nor followed where:
+- its own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a
+  rulemaking (`comments_on_a_proposal`). The public's comments are filed under their writers' names, and a comment
+  is not the rules. A district's own "Management Recommended Revisions", a comparison and rules on public comment
+  are kept;
+- its text or its file's name holds an initial or a title before a capitalised word (`may_name_a_person`);
+- for the register locator, it is a page that reports on one permit holder (`a_page_about_one_permit_holder`).
+
+What the test cannot see: a name written as two capitalised words with no initial and no title. The fee locator's
+stricter test, every word a plain one, cannot be copied to these crawlers, as the section on the other crawlers
+says. A commenter's name on a rulemaking page is caught by the first rule, whatever its form. The titles the test
+knows are a short list. It errs toward counting, and what it counts a person can still open on the district's
+site.
+
+**The stores brought under it, with no new crawl.** A filter reaches a new crawl only, and none of the four
+districts would have been crawled again by `--recrawl`. So each tool gained a pass that asks no site and keeps the
+day of the store's last crawl:
+- `build_district_rule_docs.py --scrub` took 8 links out of the index: 371 documents are 363.
+- `fetch_district_rules.py --scrub` took the same 8 out of four records' lists.
+- `fetch_district_permit_registers.py --reclassify` counts a holder's page before judging it a form, takes its
+  address off the pages followed too, and keeps the day of the look, which it used to set to the day it ran.
+
+**The register locator's findings.** Calhoun County GCD and Texana GCD were BOTH_PUBLISHED on the holder's page
+alone: nothing else on either site was taken for a permit list. Both are PRODUCTION_REPORT_PUBLISHED now, as
+Victoria County and Refugio GCDs are, with `finding_before_reclassify` kept. Five districts are BOTH_PUBLISHED and
+30 PRODUCTION_REPORT_PUBLISHED. Neither finding is one a permit-register letter is prepared for, so the request
+queue is the same 64, and two unsent drafts' header lines name the new finding. The store's count of counties by
+finding was still the September look's: the county restamp of 2026-11-10 rewrites each record's counties and
+nothing else. Written again from the records, 440 county entries are 207.
+
+**The fee classification rested on documents that are not the rules.** Looking for the name in every tracked file
+found it once more, in `district_fees.json`: the source of Calhoun County GCD's record was the commenter's
+revisions of the 2026 proposal. `build_district_fees.py` reads every document on disk for a district, and where two
+gave the same finding the longer text won. Four other records had the same fault.
+
+| District | The record's source was | The rules it is made from now |
+|---|---|---|
+| Calhoun County GCD | a comment on the 2026 proposal | adopted October 28, 2024 |
+| Refugio GCD | a comparison of the rules with the 2026 proposal | adopted October 21, 2024 |
+| Texana GCD | the same kind of comparison | adopted October 17, 2024 |
+| Victoria County GCD | the same kind of comparison | adopted October 18, 2024 |
+| Kenedy County GCD | the amendments of 2012 | the rulebook, with the amendments read beside it |
+
+In each the adopted rules had been read too and gave the same finding, so no finding was wrong: the source, its
+size and the passage kept were another document's. The classifier now orders what it read (`in_order`): a document
+the rules reader ranks as a proposal, a comparison or another document about the rules comes after every document
+that may be the rules, whatever it says, then the finding, then the reader's rank, then the longer text. A comment
+on a proposal is not read.
+
+*One district at a time.* The documents of September are not on this machine, and a whole pass would have dropped
+66 districts. `fetch_district_rules.py --build --only NAME` reads again the districts whose name holds NAME, and
+`build_district_fees.py --only NAME --note WHY` classifies them again. Every other record, the day of the last
+whole pass and whatever else the store's meta holds stay as they were, and a district named with no document on
+disk keeps its record. Each site's robots.txt was asked first. The five rulebooks came back with the bytes the
+index recorded in September and the same pages, and the reader's passages came out as September's: only the day
+read and the download's note moved. Kenedy County GCD's amendments were fetched by the reader's own route, so its
+record still says two documents were read. The five fee records keep their findings (four FEE_ADDRESSED_NO_AMOUNT,
+one NOT_ADDRESSED). Two passages differ by the page number on a contents line. The store names the five under
+`read_again_since_the_build`, beside the district read again in November.
+
+*Nothing printed for a parcel carried the name.* The fee line reads the schedule store, not this store's source.
+Calhoun County GCD's line was printed and searched: neither the address nor the word is in it.
+
+**What is not done.**
+- *The repository's history.* The stores' earlier versions, with the two links, are in every commit from
+  2026-09-17 to this one. Taking them out means rewriting the history of the repository. That is for Ethan to
+  decide, and is put to him.
+- *The same word elsewhere.* The search of 16,324 tracked files for the surname as a word finds it in no water
+  store but one: a well log's file name in TWDB's BRACS store, a lease's name and not the commenter. It is also in
+  25 pages of Martin County's deed index, other people's deeds, which are not touched. The log's name raises its
+  own question, in the list of what is still to do.
+- *The titles and the two-word name,* as said above.
+
+**What moved.**
+- *Stores:* the four above, `district_fee_requests.json` (Kenedy County's rules document is its rulebook) and
+  `district_request_queue.json` (its date). No value of any rule, fee or schedule changes.
+- *Golden rows:* the seven oilfield-supply-wells rows once more, stale because a store they read by hash changed.
+  `golden_now.py`: stale 7, words moved 0, checked facts moved 0. `goldenparcels.py --write`, then `--check`: 272
+  rows as checked by hand, none stale.
+- *The derived files* were regenerated in the weekly order, and a second pass changed nothing: the freshness page
+  moves by the request queue's date alone, since the three crawler stores keep theirs.
+- *The districts table* was regenerated and did not change.
+
+**Tests.** A new block of twelve checks:
+- what the test counts, on made-up names, and what it keeps;
+- the index's scrub and the reader's, each run twice;
+- a holder's page against a list of permit holders and the page of production reporting;
+- a re-judging of a held register record: the page out of candidates and pages, the finding moved, the day kept;
+- the fee classifier on one district, from made-up documents: the adopted rules over the longer comparison, the
+  other records, the meta and the day kept, a district with nothing on disk left alone;
+- the order of documents: a rate before a ceiling, a tie to the reader's first, a proposal last;
+- no link the four stores hold is one a crawl would now count: 886 links, and the register locator's 569;
+- each store's counts, on the records and in its meta;
+- the register locator's counties by finding are its records', and no finding rests on a holder's page;
+- no fee classification names a document that is not the rules where the rules are held, and the five are named.
+
+The suite then passed in full: 9,220 checks.

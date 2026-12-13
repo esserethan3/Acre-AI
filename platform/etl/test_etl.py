@@ -49154,6 +49154,227 @@ check(_memr13.startswith(
 del _domr13, _dfmr13, _slmr13, _fhmr13, _odmr13, _rgmr13, _tsmr13, _hwmr13, _clmr13, _ldmr13, _n2mr13, _glmr13, _g2mr13
 del _SUmr13, _wtmr13, _bkmr13, _snmr13, _memr13
 
+# ------------------------ a commenter's or a permit holder's name is not kept by the crawlers (2026-12-13)
+print("\nthe crawler stores keep no link filed under a commenter's or a permit holder's name")
+import hashlib as _hlnk13                                                      # noqa: E402
+import tempfile as _tfnk13                                                     # noqa: E402
+import build_district_fees as _bfnk13                                          # noqa: E402
+import build_district_rule_docs as _rdnk13                                     # noqa: E402
+import fetch_district_permit_registers as _prnk13                              # noqa: E402
+import fetch_district_rules as _frnk13                                         # noqa: E402
+_nknk13 = _rdnk13.not_kept
+_CMnk13 = ("2026 Proposed Rules for the District - Comments - J Example - 20260722",
+           "https://x.org/files/ab/D+-+2026+Proposed+Rules+-+J+Example+Comments+20260722.pdf")
+check(_nknk13(*_CMnk13) == "comments_on_a_proposal"
+      and _nknk13("Public Comments", "https://x.org/2026-Draft-Rules-All-Public-Comments.pdf")
+      == "comments_on_a_proposal"
+      and _nknk13("Letter", "https://x.org/files/J_Example_letter.pdf") == "may_name_a_person"
+      and _nknk13("Rules of J. R. Example", "https://x.org/r.pdf") == "may_name_a_person"
+      and _nknk13("Statement of Director Example", "https://x.org/s.pdf") == "may_name_a_person",
+      "a comment on a proposal is counted and not kept, and so is a link with an initial or a title before a "
+      "capitalised word in its text or in its file's name")
+_OKnk13 = (("Rules of the District", "https://x.org/files/D+-+Rules+of+the+District+-+Adopted+20241028.pdf"),
+           ("2026 Proposed Rules of the District - Management Recommended Revisions",
+            "https://x.org/files/D+-+Management+Recommended+Revisions+-+20260827.pdf"),
+           ("Comparison of 2024 Adopted Rules to 2026 Proposed Rules", "https://x.org/c.pdf"),
+           ("Appendix B Rules", "https://x.org/Appendix_B_Rules.pdf"),
+           ("District Rules Rev C Final", "https://x.org/Rules_Rev_C_Final.pdf"),
+           ("U.S. Geological Survey Rules", "https://x.org/u.pdf"),
+           ("Public Comment Rules", "https://x.org/public-comment-rules.pdf"),
+           ("A Guide to the Rules", "https://x.org/guide.pdf"),
+           ("Rules", "https://x.org/files/4E57B1C67F8A2F5076C9F74.pdf"))
+check(all(_nknk13(_l, _u) is None for _l, _u in _OKnk13),
+      "  the rules, a proposal, the management's revisions, a comparison, a lettered part, a revision's letter, U.S., "
+      "rules on public comment and a file named by a hash are kept")
+_hdnk13 = {"X GCD": {"documents": [{"url": _CMnk13[1], "link_text": _CMnk13[0], "names_itself_rules": True},
+                                   {"url": "https://x.org/rules.pdf", "link_text": "Rules",
+                                    "names_itself_rules": True}],
+                     "pages": [{"url": "https://x.org/", "role": "home"}]}}
+_tknk13 = _rdnk13.scrub(_hdnk13)
+check(_tknk13 == {"comments_on_a_proposal": 1}
+      and [_d["link_text"] for _d in _hdnk13["X GCD"]["documents"]] == ["Rules"]
+      and _hdnk13["X GCD"]["not_kept"] == {"comments_on_a_proposal": 1} and len(_hdnk13["X GCD"]["pages"]) == 1
+      and _rdnk13.scrub(_hdnk13) == {} and "Example" not in json.dumps(_hdnk13),
+      "  the index's scrub takes such a link out of a held record, leaves its count, and takes nothing more out when "
+      "run again")
+_hpnk13 = {"X GCD": {"readable": False, "reason": f"{_CMnk13[0]}: off topic; Old Rules: a scan",
+                     "passed_over": [{"link_text": _CMnk13[0], "url": _CMnk13[1], "why": "off topic"},
+                                     {"link_text": "Old Rules", "url": "https://x.org/old.pdf", "why": "a scan"}],
+                     "other_documents_named_rules": [{"link_text": _CMnk13[0], "url": _CMnk13[1]}]}}
+_tpnk13 = _frnk13.scrub(_hpnk13)
+check(_tpnk13 == {"comments_on_a_proposal": 2} and "other_documents_named_rules" not in _hpnk13["X GCD"]
+      and _hpnk13["X GCD"]["reason"] == "Old Rules: a scan" and _hpnk13["X GCD"]["not_kept"] == _tpnk13
+      and _frnk13.scrub(_hpnk13) == {} and "Example" not in json.dumps(_hpnk13),
+      "  the reader's scrub takes it out of the lists of other and passed-over documents, and says the record's "
+      "reason again from those left")
+check(_prnk13.left_out("Permit Reporting - Alpha Beta Farm", "https://x.org/permit-reporting-alpha-beta-farm")
+      == "a_page_about_one_permit_holder"
+      and _prnk13.left_out("Permit Holders List", "https://x.org/docs/permit_holders_2025.pdf") is None
+      and _prnk13.left_out("Groundwater Production Reporting",
+                           "https://x.org/groundwater-production-reporting") is None,
+      "a page of one permit holder's reporting, linked by the holder's name, is counted and not kept; a list of permit "
+      "holders and the page of production reporting are kept")
+with _tfnk13.TemporaryDirectory() as _tdnk13:
+    _rpnk13 = os.path.join(_tdnk13, "registers.json")
+    _HPnk13 = "https://x.org/permit-reporting-alpha-beta-farm"
+    with open(_rpnk13, "w", encoding="utf-8") as _fh:
+        json.dump({"meta": {"built": "2026-09-22"}, "districts": {"X GCD": {
+            "finding": "BOTH_PUBLISHED", "counties": ["Alpha"], "read_on": "2026-09-22", "pages_followed": 2,
+            "candidates": [{"url": _HPnk13, "label": "Permit Reporting - Alpha Beta Farm", "kind": "page",
+                            "says": "permits"},
+                           {"url": "https://x.org/gpr.pdf", "label": "Groundwater Production Report",
+                            "kind": "document", "says": "production"}],
+            "pages": [{"url": "https://x.org/", "role": "home"}, {"url": _HPnk13, "role": "linked"}]}}}, _fh)
+    _rcnk13 = _prnk13.reclassify(_rpnk13)
+    _rxnk13 = _rcnk13["districts"]["X GCD"]
+    with open(_rpnk13, encoding="utf-8") as _fh:
+        _rtnk13 = _fh.read()
+    check((_rxnk13["finding"], _rxnk13["finding_before_reclassify"])
+          == ("PRODUCTION_REPORT_PUBLISHED", "BOTH_PUBLISHED")
+          and _rxnk13["not_kept"] == {"a_page_about_one_permit_holder": 1} == _rcnk13["meta"]["not_kept"]
+          and [_p["role"] for _p in _rxnk13["pages"]] == ["home"] and len(_rxnk13["candidates"]) == 1
+          and _rcnk13["meta"]["built"] == "2026-09-22" and "Beta" not in _rtnk13 and "beta" not in _rtnk13
+          and _rcnk13["meta"]["counties_by_finding"] == {"PRODUCTION_REPORT_PUBLISHED": 1},
+          "  a re-judging of a held record takes the page out of its candidates and its pages, moves a finding that "
+          "rested on it, counts it, and keeps the day of the look")
+    # the fee classifier on one district: the adopted rules beside a longer comparison; a district with none on disk
+    _dcnk13 = {"Alpha GCD": {"counties": ["Alpha"], "documents": [
+        {"url": "https://a.org/cmp.pdf", "link_text": "Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
+         "names_itself_rules": True, "bytes": 9},
+        {"url": "https://a.org/rules.pdf", "link_text": "Rules of the District - Adopted", "names_itself_rules": True,
+         "bytes": 5}]},
+        "Beta GCD": {"counties": ["Beta"], "documents": [{"url": "https://b.org/rules.pdf", "link_text": "Rules",
+                                                          "names_itself_rules": True}]}}
+    _dpnk13, _fpnk13 = os.path.join(_tdnk13, "docs.json"), os.path.join(_tdnk13, "fees.json")
+    with open(_dpnk13, "w", encoding="utf-8") as _fh:
+        json.dump({"districts": _dcnk13}, _fh)
+    _TXnk13 = "RULES OF THE DISTRICT. Rule 10.1 Production fee. The Board shall set the production fee by resolution. "
+    for _u, _n in (("https://a.org/cmp.pdf", 60), ("https://a.org/rules.pdf", 40)):
+        _rw = os.path.join(_tdnk13, _hlnk13.sha1(_u.encode()).hexdigest()[:8] + ".pdf")
+        open(_rw, "wb").close()
+        with open(_rw[:-4] + ".txt", "w", encoding="utf-8") as _fh:
+            _fh.write(_TXnk13 * _n)
+    _HELDnk13 = {"meta": {"retrieved": "2026-09-17", "kept_by_hand": 1, "districts_whose_documents_disagreed": [],
+                          "read_again_since_the_build": {"Gamma GCD": "2026-11-14: read by hand"}},
+                 "districts": {"Alpha GCD": {"district": "Alpha GCD", "finding": "FEE_ADDRESSED_NO_AMOUNT",
+                                             "source_url": "https://a.org/cmp.pdf", "charged_on": "NO_FIGURE_TO_CHARGE",
+                                             "settles_a_production_rate": False},
+                               "Beta GCD": {"district": "Beta GCD", "finding": "NOT_ADDRESSED", "source_url": "b",
+                                            "charged_on": "NO_FIGURE_TO_CHARGE", "settles_a_production_rate": False},
+                               "Gamma GCD": {"district": "Gamma GCD", "finding": "CEILING_ONLY", "source_url": "g",
+                                             "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+                                             "settles_a_production_rate": False}}}
+    with open(_fpnk13, "w", encoding="utf-8") as _fh:
+        json.dump(_HELDnk13, _fh)
+    _wasnk13 = (_bfnk13.DOCS, _bfnk13.raw_path, _bfnk13.TEXT_CACHE)
+    _bfnk13.DOCS, _bfnk13.TEXT_CACHE = _dpnk13, _tdnk13
+    _bfnk13.raw_path = lambda _name, _url: os.path.join(                       # type: ignore[assignment]
+        _tdnk13, _hlnk13.sha1(_url.encode()).hexdigest()[:8] + ".pdf")
+    try:
+        _bfnk13.build(_fpnk13, only="Alpha", note="why it was read again")
+        _bfnk13.build(_fpnk13, only="Beta")
+        with open(_fpnk13, encoding="utf-8") as _fh:
+            _fnnk13 = json.load(_fh)
+    finally:
+        _bfnk13.DOCS, _bfnk13.raw_path, _bfnk13.TEXT_CACHE = _wasnk13
+    _fank13, _fmnk13 = _fnnk13["districts"]["Alpha GCD"], _fnnk13["meta"]
+    check(_fank13["source_url"] == "https://a.org/rules.pdf" and _fank13["documents_held_and_read"] == 2
+          and [_o["url"] for _o in _fank13["other_documents_read"]] == ["https://a.org/cmp.pdf"]
+          and _fnnk13["districts"]["Beta GCD"] == _HELDnk13["districts"]["Beta GCD"]
+          and _fnnk13["districts"]["Gamma GCD"] == _HELDnk13["districts"]["Gamma GCD"]
+          and _fmnk13["retrieved"] == "2026-09-17" and _fmnk13["kept_by_hand"] == 1
+          and sorted(_fmnk13["read_again_since_the_build"]) == ["Alpha GCD", "Gamma GCD"]
+          and _fmnk13["read_again_since_the_build"]["Alpha GCD"][10:] == ": why it was read again"
+          and _fmnk13["districts_with_a_readable_rules_document"] == 3 and _fmnk13["districts_without_one"] == 0,
+          "the fee classifier, asked for one district, makes its record from the adopted rules and not from the longer "
+          "comparison read beside them, keeps the other districts' records, the day of the last whole pass and what "
+          "else the store's meta held, names the district with the day and the reason, and leaves alone a district "
+          "with no document on disk")
+_odnk13 = _bfnk13.in_order([
+    {"doc": {"link_text": "2026 Proposed Rules of the District", "url": "u1"}, "finding": "ADOPTED_IN_RULES",
+     "flat": "x" * 9},
+    {"doc": {"link_text": "Rules of the District - Adopted", "url": "u2"}, "finding": "CEILING_ONLY", "flat": "x"},
+    {"doc": {"link_text": "Rule Amendments", "url": "u3"}, "finding": "CEILING_ONLY", "flat": "x" * 5},
+    {"doc": {"link_text": "District Rules", "url": "u4"}, "finding": "ADOPTED_IN_RULES", "flat": "x"}])
+check([_r["doc"]["url"] for _r in _odnk13] == ["u4", "u2", "u3", "u1"],
+      "  a document stating the rate still comes before one stating a ceiling, a tie goes to the document the rules "
+      "reader ranks first, and a proposal comes last whatever it says")
+_W = os.path.join(_REPO, "data", "water")
+with open(os.path.join(_W, "district_rule_docs.json"), encoding="utf-8") as _fh:
+    _sdnk13 = json.load(_fh)
+with open(os.path.join(_W, "district_rule_passages.json"), encoding="utf-8") as _fh:
+    _spnk13 = json.load(_fh)
+with open(os.path.join(_W, "district_permit_registers.json"), encoding="utf-8") as _fh:
+    _sgnk13 = json.load(_fh)
+with open(os.path.join(_W, "district_fees.json"), encoding="utf-8") as _fh:
+    _sfnk13 = json.load(_fh)
+_dsnk13, _psnk13 = list(_sdnk13["districts"].values()), list(_spnk13["districts"].values())
+_gsnk13, _fsnk13 = list(_sgnk13["districts"].values()), list(_sfnk13["districts"].values())
+_lknk13 = ([(_d.get("link_text"), _d.get("url")) for _r in _dsnk13 for _d in _r.get("documents") or []]
+           + [(None, _p.get("url")) for _r in _dsnk13 for _p in _r.get("pages") or []]
+           + [(_r.get("link_text"), _r.get("document_url")) for _r in _psnk13]
+           + [(_o.get("link_text"), _o.get("url")) for _r in _psnk13
+              for _k in ("other_documents_named_rules", "passed_over") for _o in _r.get(_k) or []]
+           + [(None, _r.get("source_url")) for _r in _fsnk13]
+           + [(None, _o.get("url")) for _r in _fsnk13 for _o in _r.get("other_documents_read") or []])
+_rgnk13 = ([(_c.get("label"), _c.get("url")) for _r in _gsnk13 for _c in _r.get("candidates") or []]
+           + [(_p.get("role"), _p.get("url")) for _r in _gsnk13 for _p in _r.get("pages") or []])
+check(len(_lknk13) > 800 and not [1 for _l, _u in _lknk13 if _nknk13(_l, _u)]
+      and len(_rgnk13) > 500 and not [1 for _l, _u in _rgnk13 if _prnk13.left_out(_l, _u)],
+      f"no link the rules index, the reader's store or the fee classification holds ({len(_lknk13)}) is one a crawl "
+      f"would now count and not keep, and none of the register locator's ({len(_rgnk13)})")
+def _cnnk13(_recs):
+    _out: dict = {}
+    for _r in _recs:
+        for _w, _n in (_r.get("not_kept") or {}).items():
+            _out[_w] = _out.get(_w, 0) + _n
+    return _out
+
+
+check(_sdnk13["meta"]["not_kept"] == _cnnk13(_dsnk13)
+      and _sdnk13["meta"]["not_kept"].get("comments_on_a_proposal", 0) >= 8
+      and _spnk13["meta"]["not_kept"] == _cnnk13(_psnk13) and _sgnk13["meta"]["not_kept"] == _cnnk13(_gsnk13)
+      and _sdnk13["meta"]["documents"] == sum(len(_r.get("documents") or []) for _r in _dsnk13)
+      and "No person's name is stored" in _sdnk13["meta"]["what_is_not_kept"]
+      and "a_page_about_one_permit_holder" in _sgnk13["meta"]["what_is_not_kept"],
+      f"each store counts what it does not keep, by reason, on the district's record and in its meta "
+      f"({_sdnk13['meta']['not_kept']}; {_sgnk13['meta']['not_kept']})")
+_cfnk13: dict = {}
+for _r in _sgnk13["districts"].values():
+    for _c in _r.get("counties") or []:
+        _cfnk13.setdefault(_r["finding"], set()).add(_c)
+_hpnk = [_n for _n, _r in _sgnk13["districts"].items() if _r["finding"] in ("PERMIT_LIST_PUBLISHED", "BOTH_PUBLISHED")
+         and not any(_c["says"] in ("permits", "both") and _c["kind"] != "application" for _c in _r["candidates"])]
+_twnk13 = [_sgnk13["districts"][_n] for _n in ("Calhoun County Groundwater Conservation District",
+                                               "Texana Groundwater Conservation District")]
+check(_sgnk13["meta"]["counties_by_finding"] == {_k: len(_v) for _k, _v in sorted(_cfnk13.items())} and not _hpnk
+      and all(_r["read_on"] != "2026-09-22" or (_r["finding"], _r.get("finding_before_reclassify"), _r.get("not_kept"))
+              == ("PRODUCTION_REPORT_PUBLISHED", "BOTH_PUBLISHED", {"a_page_about_one_permit_holder": 1})
+              for _r in _twnk13),
+      "the register locator's count of counties by finding is its records', no district is called a publisher of a "
+      "permit list on one holder's page, and the two districts so called in September are called publishers of a "
+      "production report")
+_ixnk13 = {_n: {_d["url"]: _d for _d in _r.get("documents") or []} for _n, _r in _sdnk13["districts"].items()}
+_NRnk13 = _bfnk13.NOT_THE_RULES
+_prnk = [_n for _n, _r in _sfnk13["districts"].items()
+         if _r["source_url"] in _ixnk13.get(_n, {}) and _frnk13.doc_rank(_ixnk13[_n][_r["source_url"]]) >= _NRnk13
+         and any(_frnk13.doc_rank(_d) < _NRnk13 for _d in _ixnk13[_n].values() if _d.get("names_itself_rules"))]
+_FVnk13 = ("Calhoun County Groundwater Conservation District", "Refugio Groundwater Conservation District",
+           "Texana Groundwater Conservation District", "Victoria County Groundwater Conservation District",
+           "Kenedy County Groundwater Conservation District")
+_ragnk13 = _sfnk13["meta"]["read_again_since_the_build"]
+check(not _prnk and all(_n in _ragnk13 and ": classified again from the rule" in _ragnk13[_n] for _n in _FVnk13)
+      and "Kinney County Groundwater Conservation District" in _ragnk13
+      and all(_sfnk13["districts"][_n]["finding"]
+              == ("NOT_ADDRESSED" if _n.startswith("Kenedy") else "FEE_ADDRESSED_NO_AMOUNT") for _n in _FVnk13),
+      "no fee classification names a proposal, a comparison or a comment as its source where the district's rules are "
+      "held: the five that did are classified again from the rules, each under the finding it had, and the store "
+      "names them beside the district read again in November")
+del _hlnk13, _tfnk13, _bfnk13, _rdnk13, _prnk13, _frnk13, _nknk13, _CMnk13, _OKnk13, _hdnk13, _tknk13, _hpnk13, _tpnk13
+del _rpnk13, _HPnk13, _rcnk13, _rxnk13, _rtnk13, _dcnk13, _dpnk13, _fpnk13, _TXnk13, _HELDnk13, _wasnk13, _fnnk13
+del _fank13, _fmnk13, _odnk13, _sdnk13, _spnk13, _sgnk13, _sfnk13, _lknk13, _rgnk13, _cnnk13, _cfnk13, _hpnk, _twnk13
+del _ixnk13, _prnk, _FVnk13, _ragnk13, _tdnk13, _dsnk13, _psnk13, _gsnk13, _fsnk13, _NRnk13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

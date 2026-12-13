@@ -863,26 +863,6 @@
    ],
    "documents":[
     {
-     "bytes":11122306,
-     "content_type":"application/pdf",
-     "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 28 Aug 2026 15:56:05 GMT",
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations - M McCabe - 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.calhouncountygcd.org/files/64621a838/CCGCD+-+2026+Proposed+Rules+of+the+District+-+M+McCabe+Suggested+Revisions+-+20260827.pdf"
-    },
-    {
-     "bytes":8656958,
-     "content_type":"application/pdf",
-     "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 28 Aug 2026 15:47:52 GMT",
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations 2 - Synergen Green Energy - 20260823",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.calhouncountygcd.org/files/6899ae8ff/CCGCD+-+2026+Proposed+Rule+Revisions+-+Synergen+Comments+2+-+20260823.pdf"
-    },
-    {
      "bytes":8606859,
      "content_type":"application/pdf",
      "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
@@ -963,26 +943,6 @@
      "url":"https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf"
     },
     {
-     "bytes":600508,
-     "content_type":"application/pdf",
-     "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 28 Aug 2026 15:47:36 GMT",
-     "link_text":"2026 Proposed Rules for the District - Comments and Recommendations - Synergen Green Energy - 20260823",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.calhouncountygcd.org/files/d4f940a45/CCGCD+-+2026+Proposed+Rule+Revisions+-+Synergen+Comments+-+20260823.pdf"
-    },
-    {
-     "bytes":153584,
-     "content_type":"application/pdf",
-     "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Mon, 14 Sep 2026 13:14:05 GMT",
-     "link_text":"2026 Proposed Rules for the District - Comments - M McCabe - 20260722",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.calhouncountygcd.org/files/ea83d4c0c/CCGCD+-+2026+Proposed+Rules+of+the+District+-+M+McCabe+Comments+20260722.pdf"
-    },
-    {
      "bytes":3240696,
      "content_type":"application/pdf",
      "found_on":"https://www.calhouncountygcd.org/management-plan-of-the-district-5e390e5",
@@ -1005,6 +965,9 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "not_kept":{
+    "comments_on_a_proposal":4
+   },
    "pages":[
     {
      "role":"home",
@@ -2461,18 +2424,6 @@
      "content_type":"text/html",
      "found_on":"https://www.gcuwcd.org/rules-regulation-and-contracts",
      "last_modified":null,
-     "link_text":"Public Comments",
-     "names_itself_rules":true,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://www.dropbox.com/scl/fi/hbjq6tdnbs83dq2i60cbl/2026-Draft-Rules-All-Public-Comments-to-June-05-2026.pdf?rlkey=glrpzmpjjvxdvjymw7duawk3v&st=ruoa930r&dl=0"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
-     "bytes":null,
-     "content_type":"text/html",
-     "found_on":"https://www.gcuwcd.org/rules-regulation-and-contracts",
-     "last_modified":null,
      "link_text":"Draft Rules V2",
      "names_itself_rules":true,
      "served_content_type":null,
@@ -2530,6 +2481,9 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "not_kept":{
+    "comments_on_a_proposal":1
+   },
    "pages":[
     {
      "role":"home",
@@ -6426,16 +6380,6 @@
      "url":"https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
     },
     {
-     "bytes":66950,
-     "content_type":"application/pdf",
-     "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Wed, 26 Aug 2026 13:33:42 GMT",
-     "link_text":"2026 Proposed Rules of the District - Comments and Recommendations - Lavaca-Navidad River Authority - 20260821",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.texanagcd.org/files/2ee2d570e/TGCD+-+LNRA+Rules+Suggestion+-+20240821.pdf"
-    },
-    {
      "bytes":3626083,
      "content_type":"application/pdf",
      "found_on":"https://www.texanagcd.org/management-plan-of-the-district",
@@ -6458,6 +6402,9 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "not_kept":{
+    "comments_on_a_proposal":1
+   },
    "pages":[
     {
      "role":"home",
@@ -6774,16 +6721,6 @@
      "url":"https://www.vcgcd.org/files/20df771ad/VCGCD+-+Rule+Comparison+2024+Adopted+to+GM+Rec+20260827.pdf"
     },
     {
-     "bytes":9261331,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Fri, 11 Sep 2026 20:06:14 GMT",
-     "link_text":"2026 Proposed Rules of the District - version 20260903 - Port of Victoria",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/da5ae395a/VCGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260710+-+POV+Recommendations+20260824.pdf"
-    },
-    {
      "bytes":9236833,
      "content_type":"application/pdf",
      "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
@@ -6844,16 +6781,6 @@
      "url":"https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf"
     },
     {
-     "bytes":339521,
-     "content_type":"application/pdf",
-     "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Wed, 26 Aug 2026 12:46:09 GMT",
-     "link_text":"2026 Proposed Rules of the District - Comments and Recommendations - Port of Victoria - 20260824",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.vcgcd.org/files/74370d25b/VCGCD+-+AGS_VCGCD+Rule+Revisions+Comments+2026-08-24.pdf"
-    },
-    {
      "bytes":3474489,
      "content_type":"application/pdf",
      "found_on":"https://www.vcgcd.org/management-plan-of-the-district",
@@ -6876,6 +6803,9 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "not_kept":{
+    "comments_on_a_proposal":2
+   },
    "pages":[
     {
      "role":"home",
@@ -7042,12 +6972,17 @@
   }
  },
  "meta":{
-  "access":"a site that refuses is recorded with its status and left alone. No challenge is solved, no login is attempted, no refusal is retried past.",
+  "access":"a site that refuses is recorded with its status and left alone. No challenge is solved, no login is attempted, no refusal is retried past. From 2026-11-12 each site's robots.txt is asked for first and kept: a page or document it does not allow is not requested, nor a redirect into one followed; the crawls before that day asked no site.",
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":371,
+  "documents":363,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
+  "not_kept":{
+   "comments_on_a_proposal":8
+  },
+  "refused_by_robots":[],
+  "refused_on_record":[],
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
    "Bandera County River Authority and Groundwater District":"the site answered HTTP 403 without a readable page",
@@ -7073,6 +7008,7 @@
   },
   "version":"district-rule-docs-9",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
+  "what_is_not_kept":"links counted on a district's record and neither kept nor followed, by reason: comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial or a title before a capitalised word, as a person's name is written. No person's name is stored. From 2026-12-13; the records of the crawls before that day were brought under it the same day without a new crawl (--scrub).",
   "with_a_document_naming_itself_rules":79,
   "with_any_candidate":80,
   "with_no_candidate":21,

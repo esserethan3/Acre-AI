@@ -5327,6 +5327,17 @@ record cites by hash is on `main`.
   against 46, the portal suite 99 against 100, the tenancy suite 33 against 37 and the type check 75 against 66. Of
   those six steps, the checkout and the type check took longer than in run 3592. The job ended 12.0 minutes inside
   its 30-minute limit.
+- *2026-12-13, #232:* RRC's violations file of 12 December read again, the protection depths held back: `eaa666cd`,
+  then `ea128767`. `checks.sh` stopped on `eaa666cd` at the end of the ETL suite (02:17 to 02:29 UTC): a check held
+  the record of the violations store's amendment of 11-17, which a store built now does not carry. Nothing was
+  pushed. It passed in full on `ea128767`, 20 minutes (02:30 to 02:50 UTC); its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3595 (id
+  49058454809), passed every step from 02:50 to 02:56 UTC. #232 merged with a merge commit, `ee7c304e`, at 02:57 UTC.
+  The push that merged it ran the full job, run 3596 (id 49058988456), from 02:57 to 03:18 UTC: every suite and the
+  type check passed, in 20.8 minutes, against run 3594's 18.0. The checkout took 62 seconds against 66, the ETL suite
+  11.3 minutes against 9.6, the presentation suite 54 seconds against 44, the portal suite 125 against 99, the
+  tenancy suite 41 against 33 and the type check 86 against 75. Of those six steps, only the checkout took less time
+  than in run 3594. The job ended 9.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7604,13 +7615,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from his download of 2026-10-29,
   passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is his to make in a browser, the
   click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a new
-  `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read.
-- **A reader for the usable-water rows' letter, plug and H-15 figures (2026-12-13).** The repository's two readers
-  for those rows cover the surface casing and each cased well against its depth. The rows' other figures were checked
-  by hand in November with readers written in the session and never kept: the wells carrying protection letters, the
-  plugs across the depth, the W-3s' usable-water zones and the H-15 tests. Until one is in `platform/qa`, a rebuild of
-  `protection_depths.json.gz` cannot be re-read and is not landed ("RRC's violations file of 12 December", at the end
-  of this file). The store has been past its 35-day recheck since 2026-12-13 and is stale from 2027-01-17.
+  `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells store's
+  builder reads the same download and refuses to build without it, and the protection depths wait for the wells
+  store (next), so this one download now holds back three refreshes.
+- **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
+  Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
+  wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
+  holds the two stores to each other ("A reader for the usable-water rows", at the end of this file). The two are
+  rebuilt from one download of the Full Wellbore file, and the wells store needs FracFocus's download (above). The
+  drilling permits, the well tests and the production index read that file too and fall due on their 40-day
+  rechecks from 2026-12-19. The protection depths are due on their 35-day recheck from 2026-12-14 and stale from
+  2027-01-18.
 - **Read, from the check-in of 2026-11-05:** Neches and Trinity Valleys GCD's District Rules of 2026-10-15 (the office
   wrote 10-19), on 2026-11-05: its entry and its oilfield block ("Neches and Trinity Valleys GCD's rules of 15 October
   2026", above), and Henderson County's `county_rules.yaml` record on 2026-11-15 ("Henderson County's record follows
@@ -13366,6 +13381,79 @@ of 12-12 for the gas well IDs:
   the container on 11-25, as the merge tools did. Each fact's own `source` says what its reader read, position by
   position, so the reader can be written again, but it is not written yet.
 - *So the store stays as committed,* built from the file of 11-07. A row whose figures cannot be re-read at source is
-  not written over. The rebuild takes four minutes and is made again when the reader is there (Still to do).
+  not written over. The rebuild takes four minutes and is made again when the reader is there (the reader was written
+  the same day: the next section).
 
 **The derived files** follow the violations store: the freshness report alone moved.
+
+## A reader for the usable-water rows; the protection depths wait for the wells store (2026-12-13)
+
+The store held back earlier in the day ("RRC's violations file of 12 December", above) waited on a reader. The reader
+is written and agrees with every row. The store is still not landed, for another reason, found before any commit.
+
+**The reader** (`platform/qa/usable_water_check.py`), apart from `build_protection_depths.py` and
+`protectiondepths.py`:
+
+- *What it reads.* RRC's Full Wellbore file as held, to the size its download note gives. Of each record the segment
+  code, and then only the columns its docstring lists: the root's API number and plug flag; a completion filing's
+  three dates; a protection letter's date, field-rule code, top and bottom; the bore's own WGS84 position; a W-3's
+  two dates, total depth, usable-water depth, four zones and non-drillable-material flag, and its state-funded
+  plugging number only for whether one is given; a plug's measured top, bottom and calculated top; and an H-15's
+  test date, base of usable water, test type, top of fluid and fluid test kind. No operator, lease, well or field is
+  read, no cementing company and no remarks.
+- *Where a bore sits.* By the store's rule, from sources of the reader's own: layer 9's surface hole, asked by API
+  number, else the file's own position where no bottom location on the Texas Open Data Portal lies more than 5 mi
+  from it, else that bottom location. The candidates are the API numbers layer 9 and the portal map in the box round
+  a parcel, and every bore whose own position lies in it.
+- *What it writes.* Each of the row's three clauses whole, as the row gives it, and its figures one by one: the wells
+  that carry a protection letter; the H-15 reports that give a base; and the plugged bores' W-3s against the depth
+  each gives, the zones each lists and the letters' depth. A row that says more than was read differs, and a clause
+  the reader finds nothing for must be absent from the row.
+- *What holds it.* Its self-test, on records written there, asks nothing of the network. A new block of the ETL
+  suite, six checks, builds a store from the same made-up file with the builder itself and holds the reader's three
+  clauses to the line's, word for word: at a point with several bores, and at one where each clause speaks of one.
+  It shows that a file later than the store's differs by the figures that moved and no others, and it pins the
+  columns the reader slices.
+
+**Its first read** took 54 seconds on the file of 2026-12-12: 1,214,822 well bores and 819,150 protection-letter
+records, the deepest bottom any letter gives 9,951 ft. 2,228 bores near the eight parcels carry a letter, an H-15 with
+a base or a W-3 that is read: 774 of them sit at a surface hole on layer 9, the rest at the file's own position and
+none at a bottom location. It agreed on 8 of 8 rows as the rebuilt store renders them, each clause whole.
+
+**The rebuilt store, taken through the README's steps** (built 2026-12-13 on the file of 12-12: 457,490 wells with a
+letter placed, where the store of 11-13 placed 456,987; 431,973 plugged bores, where it had 431,070; 165,879 bores
+with an H-15 base, where it had 165,485):
+
+- *The golden rows:* the eight usable-water rows were stale on it, and the row's three readers agreed on the rows as
+  it renders them. `casing_check.py`'s measurements matched the casing clause figure by figure at all eight parcels.
+  `casing_depths_check.py` agreed on 8 of 8: 662 of the 746 cased wells carry an interval. `usable_water_check.py`
+  agreed on 8 of 8.
+- *Eight checked facts would move.* At Orla 121 wells carry protection depths, where 117 did. At Sandy Land 669 do,
+  where 666 did. There 212 of 251 plugged bores report a plug across the depth their W-3 gives, where 211 of 247
+  did, and the letters give 66 plugged bores a depth, where they gave 64. 92 bores carry an H-15 with a base, where
+  87 did: 51 of them have no letter, where 48 had none, and 8 give the top of fluid, where 7 did.
+- *Every checked fact of these rows now has a kept reader.* Of the 124, 106 lie inside a phrase
+  `usable_water_check.py` found, 6 inside `casing_depths_check.py`'s and 12 in `casing_check.py`'s measurements.
+- With the eight facts rewritten, `goldenparcels.py --write` and `--check` read 272 rows as checked by hand, none
+  stale, and the derived files moved by the freshness report alone.
+
+**What stopped it.** The ETL suite was then run once before the commit, as the day's two stopped pushes had taught,
+and an older check failed: every plugged bore the protection depths keep in Martin County must be one the wells
+store marks plugged.
+
+- The wells store reads the Full Wellbore file of 2026-11-07. The rebuilt protection depths read the file of 12-12
+  and keep 906 plugged bores that the store of 11-13 does not, 32 of them in Martin County. Their W-3s are dated
+  from July to December 2026 for 876 of the 906: pluggings that reached RRC's file in the five weeks between.
+- *The check is right, and is not rewritten.* The two stores read one file by one rule for a bore that is gone. With
+  the protection depths alone on the later file, a parcel's plugs clause would count a bore that its well list
+  still shows unplugged.
+- *So the committed store, the golden file and the freshness report are put back as they were,* and nothing of the
+  rebuild is landed. This change is the reader, its block and the two documents.
+- *What the store waits for:* the wells store on the same file. Its builder reads FracFocus's download beside RRC's
+  files and refuses to build without it; the copy of 2026-10-29 went with the container on 11-25, and a new one is
+  Ethan's to download (Still to do). Then the two stores are rebuilt from one download of the Full Wellbore file,
+  and each row is read again by its reader.
+
+**The readers' README** has the reader's row and paragraph, and a short procedure, "A store rebuilt by hand": keep
+the committed copy first; a row with no reader waits for one; run the ETL suite once before the land; and rebuild
+together two stores that a check holds to each other.

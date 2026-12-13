@@ -47674,6 +47674,104 @@ check(_pc1_1217[0] == 0 and "2 source(s) reached since (all, of those named): ea
       "the monthly parity run takes the sources named and no other; a name that is no source of the refresh driver, "
       "or --only without --all, is refused; and --all alone is still every source")
 
+# ---------------------------------------------------------------- the usable-water rows' reader (2026-12-13)
+print("\nthe usable-water reader: the letters, the H-15s and the plugging records, apart from the builder and the line")
+import gzip as _gzuw13                                                       # noqa: E402
+import io as _iouw13                                                         # noqa: E402
+import tempfile as _tfuw13                                                   # noqa: E402
+from collections import Counter as _Cuw13                                    # noqa: E402
+import build_protection_depths as _bpduw13                                   # noqa: E402
+import protectiondepths as _pdruw13                                          # noqa: E402
+import sitelines as _slguw13                                                 # noqa: E402
+_qauw13 = os.path.join(_REPO, "platform", "qa")
+_spuw13 = list(sys.path)
+sys.path.insert(0, _qauw13)
+import qa_common as _qcuw13                                                  # noqa: E402
+import usable_water_check as _uw13                                           # noqa: E402
+sys.path[:] = _spuw13
+check(_uw13.self_test(quiet=True) == 0,
+      "the reader's own checks hold: the fields by column, the rules for a letter, an H-15, a W-3 and a plug, where a "
+      "bore sits, and the row's three clauses on records written there")
+_ptsuw13 = (_uw13.SELF_POINT, _uw13.SELF_POINT_2)
+_clsuw13 = (_uw13.letters_clause, _uw13.h15_clause, _uw13.plugs_clause)
+
+
+def _readuw13(blob, row_of):
+    """{point: (the reader's three clauses whole, its result against the row given for the point)} from a file's
+    bytes, the surface holes the reader's own made-up layer 9."""
+    with _gzuw13.open(_iouw13.BytesIO(blob), "rb") as fh:
+        kept, own, cap = _uw13.scan(fh, set(_uw13.SELF_HOLES), [_qcuw13.box(la, lo, _uw13.RADIUS_MI)
+                                                              for la, lo in _ptsuw13], _Cuw13())
+    bores = {a: _uw13.bore_of(b, _uw13.SELF_GOT, cap) for a, b in kept.items()}
+    out = {}
+    for pt in _ptsuw13:
+        found = _uw13.near(pt[0], pt[1], bores, own, _uw13.SELF_HOLES, {}, _Cuw13())
+        out[pt] = ([(c(found, _uw13.SELF_GOT)[0] or [None])[-1] for c in _clsuw13],
+                   _uw13.read_parcel("a parcel", row_of[pt], found, _uw13.SELF_GOT))
+    return out
+
+
+with _tfuw13.TemporaryDirectory() as _duw13:
+    _fuw13 = os.path.join(_duw13, "dbf900.txt.gz")
+    with _gzuw13.open(_fuw13, "wb") as _fhuw13:
+        _fhuw13.write(_uw13.self_file())
+    _keepuw13 = _bpduw13.CASING, _bpduw13.WELLBORES
+    _bpduw13.CASING, _bpduw13.WELLBORES = os.path.join(_duw13, "no-casing"), os.path.join(_duw13, "no-bottoms")
+    try:
+        _stuw13 = _bpduw13.build(_fuw13, _uw13.SELF_GOT, surface_holes=(
+            dict(_uw13.SELF_HOLES), {"url": "layer 9 (a fixture)", "features": 1, "wells": 1}))
+    finally:
+        _bpduw13.CASING, _bpduw13.WELLBORES = _keepuw13
+    _outuw13 = os.path.join(_duw13, "protection_depths.json.gz")
+    with _gzuw13.open(_outuw13, "wt", encoding="utf-8") as _fhuw13:
+        json.dump(_stuw13, _fhuw13, separators=(",", ":"))
+    with pointed_at(_pdruw13, PATH=_outuw13):
+        _saiduw13 = {pt: [_pdruw13.clause(*pt), _pdruw13.h15_clause(*pt), _pdruw13.plugs_clause(*pt)]
+                     for pt in _ptsuw13}
+        _rowuw13 = {pt: _slguw13.LINES["usable_water_bound"]({"location.lat": pt[0], "location.lon": pt[1]})
+                    for pt in _ptsuw13}
+    with open(_fuw13, "rb") as _fhuw13:
+        _blobuw13 = _fhuw13.read()
+_gotuw13 = _readuw13(_blobuw13, _rowuw13)
+_p1uw13, _p2uw13 = _ptsuw13
+check(all(_saiduw13[_p1uw13]) and _gotuw13[_p1uw13][0] == _saiduw13[_p1uw13],
+      "the reader shares no code with the builder or the line, and writes each of the three clauses, whole, as the "
+      "line renders it from the builder's store of the same file: three wells with a letter, two H-15s, three plugged "
+      "bores with a depth, a zone and a letter among them, and a bore whose surface hole lies beyond the ring left out"
+      + f" ({[(a or '')[:40] for a in _gotuw13[_p1uw13][0]]})")
+check(all(_saiduw13[_p2uw13]) and _gotuw13[_p2uw13][0] == _saiduw13[_p2uw13],
+      "  and the same where one well, one H-15 and one plugged bore are each said as one: a W-3 dated by the day it "
+      "reached RRC, a plug with only its top, an H-15 with no test date")
+check(all(_gotuw13[pt][1]["agrees"] and not _gotuw13[pt][1]["not_found"] and len(_gotuw13[pt][1]["found"]) >= 8
+          for pt in _ptsuw13),
+      "  every phrase the reader writes is in the row the platform renders at each point, the casing bound beside "
+      "them or not" + f" ({[len(_gotuw13[pt][1]['found']) for pt in _ptsuw13]} phrases)")
+_lateruw13 = _gzuw13.compress(_uw13.self_file() + _uw13._root("38900010") + _uw13._fresh("20260101", 2000)
+                              + _uw13._at("0318014000", "1039000000"))
+_lgotuw13 = _readuw13(_lateruw13, _rowuw13)[_p1uw13][1]
+_cntuw13 = "4 wells within 2 mi of the centroid carry the Railroad Commission's protection depths"
+check(not _lgotuw13["agrees"] and _cntuw13 in _lgotuw13["not_found"]
+      and "field rules apply at 1 of them" in _lgotuw13["found"],
+      "  a file later than the store's, with one more letter near the point, differs from the row by the figures that "
+      "moved and no others" + f" ({len(_lgotuw13['not_found'])} not found)")
+with open(os.path.join(_qauw13, "usable_water_check.py"), encoding="utf-8") as _fhuw13:
+    _srcuw13 = _fhuw13.read()
+_slcuw13 = {":2", "2:10", "90:91",                           # the code; the root's API number and its plug flag
+            "31:39", "39:47", "47:55",                       # 03: a filing's three dates
+            "5:13", "13:14", "14:18", "18:22",               # 11: the letter's date, rule, top and bottom
+            "132:142", "142:152",                            # 13: the WGS84 latitude and longitude
+            "10:18", "18:23", "131:136", "176:177", "219:226",                   # 14: dates, depths, two flags
+            "136 + 5 * i:141 + 5 * i", "156 + 5 * i:161 + 5 * i",                # 14: the zones' tops and bottoms
+            "10:15", "15:20", "20:25",                       # 16: a plug's measured top, bottom and calculated top
+            "61:69", "69:75", "75:76", "76:82", "82:83"}     # 23: the H-15's five fields
+check(set(_re.findall(r"\b(?:r|raw)\[([^\]\"]*:[^\]\"]*)\]", _srcuw13)) == _slcuw13,
+      "  the reader slices a record only at the columns its docstring names: the root's API number and plug flag, a "
+      "filing's dates, a letter's four fields, the bore's own position, a W-3's dates, depths, zones and two flags, a "
+      "plug's three depths and an H-15's five fields")
+del _gzuw13, _iouw13, _tfuw13, _Cuw13, _qauw13, _spuw13, _ptsuw13, _clsuw13, _fuw13, _keepuw13, _stuw13, _outuw13
+del _saiduw13, _rowuw13, _blobuw13, _gotuw13, _p1uw13, _p2uw13, _lateruw13, _lgotuw13, _srcuw13, _duw13, _fhuw13
+del _slcuw13, _cntuw13
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

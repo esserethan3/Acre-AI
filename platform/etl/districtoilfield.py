@@ -40,7 +40,9 @@ RULES SUPERSEDED SINCE THEY WERE READ (2026-12-13). A district adopts revised ru
 the block still holds what the earlier rules said. A block then carries `superseded`: the day the revised rules were
 adopted, by what, where the district says so and where the revised rules are. The clause says it before any answer:
 the answers are the earlier rules', and the revised rules are not yet read here. Victoria County, Texana and Calhoun
-County GCDs adopted revised rules on December 1, 8 and 9, 2026.
+County GCDs adopted revised rules on December 1, 8 and 9, 2026. Mid-East Texas GCD's block was read from rules its
+site lists as its previous ones, its current rules having taken effect on January 29, 2026: where what is known is
+the day rules took effect and not the day they were adopted, the block says what the District did (`did`).
 
 A DISSOLVED DISTRICT'S BLOCK. Starr County GCD's block is kept (its rules as amended 2020-12-17, read 2026-09-17), but
 HB 5320 (2025) dissolved the district, and TCEQ's district layer carries its successor, the Starr County Drainage and
@@ -148,8 +150,9 @@ def render(name: str, o: dict) -> str:
         return ""
     sup = o.get("superseded")
     on = sup.get("on") if isinstance(sup, dict) else None
-    later = (f". The District adopted revised rules on {on}, which superseded these and are not yet read here, so what "
-             "follows is what the earlier rules said") if on else ""
+    did = (sup.get("did") if isinstance(sup, dict) else None) or "adopted revised rules on"
+    later = (f". The District {did} {on}, which superseded these and are not yet read here, so what follows is what "
+             "the earlier rules said") if on else ""
     s = (f"{name}'s own rules on oilfield water ({o.get('read_from') or 'the district rules'}, read by hand "
          f"{o.get('read_on') or 'undated'}{later}): " + "; ".join(said))
     if silent:

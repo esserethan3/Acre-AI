@@ -49128,10 +49128,12 @@ _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(day) in _dfmr13.clause(n).split("):")[0] for n, day in _wtmr13.items())
       and "superseded these" not in _dfmr13.clause("Refugio GCD")
-      and _snmr13 == ["Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
+      and _snmr13 == ["Calhoun County Groundwater Conservation District",
+                      "Mid-East Texas Groundwater Conservation District", "Texana Groundwater Conservation District",
                       "Victoria County Groundwater Conservation District"]
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
-              and "have been superseded." in _bkmr13[n]["superseded"]["known_from"]
+              and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
+                   or "'Previous District Rules (Effective 10-24-2023)'" in _bkmr13[n]["superseded"]["known_from"])
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clauses of Victoria County, Texana and Calhoun County GCDs say, before any answer, that the "
       "District adopted revised rules this December which are not yet read here: each block quotes the District's own "
@@ -49140,8 +49142,17 @@ check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
       "  a block whose note of later rules names no day adds nothing")
+_memr13 = _dfmr13.clause("Mid-East Texas GCD")
+check(_memr13.startswith(
+          "Mid-East Texas Groundwater Conservation District's own rules on oilfield water (Mid-East Texas GCD Rules, "
+          "effective October 24, 2023, read by hand 2026-10-29. The District put revised rules into effect on January "
+          "29, 2026, which superseded these and are not yet read here, so what follows is what the earlier rules "
+          "said): "),
+      "Mid-East Texas GCD's clause says its rules read are the ones its site lists as previous, the current rules "
+      "having taken effect on January 29, 2026 and being not yet read here: the reader had taken the first of two "
+      "links on the District's page")
 del _domr13, _dfmr13, _slmr13, _fhmr13, _odmr13, _rgmr13, _tsmr13, _hwmr13, _clmr13, _ldmr13, _n2mr13, _glmr13, _g2mr13
-del _SUmr13, _wtmr13, _bkmr13, _snmr13
+del _SUmr13, _wtmr13, _bkmr13, _snmr13, _memr13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

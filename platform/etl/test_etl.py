@@ -42029,7 +42029,8 @@ check(len(_q322) == 6 and (_t322 is None or all(" ".join(q.split()) in _t322 for
       f"({'checked' if _t322 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c322 = _dof322.clause("Texana GCD")
 check(_c322.startswith("Texana Groundwater Conservation District's own rules on oilfield water (Texana Groundwater "
-                       "Conservation District, Rules of the District, adopted October 17, 2024, read by hand 2026-11-13)")
+                       "Conservation District, Rules of the District, adopted October 17, 2024, read by hand "
+                       "2026-11-13. The District adopted revised rules on December 8, 2026, which superseded these")
       and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c322
       and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
           "7.1(1))" in _c322
@@ -42080,7 +42081,7 @@ check(len(_q325) == 6 and (_t325 is None or all(" ".join(q.split()) in _t325 for
 _c325 = _dof325.clause("Victoria County GCD")
 check(_c325.startswith("Victoria County Groundwater Conservation District's own rules on oilfield water (Victoria County "
                        "Groundwater Conservation District, Rules of the District, adopted October 18, 2024, read by hand "
-                       "2026-11-13)")
+                       "2026-11-13. The District adopted revised rules on December 1, 2026, which superseded these")
       and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c325
       and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 4.1(27); Rule "
           "7.1(1))" in _c325
@@ -43034,7 +43035,7 @@ check(all(_e347[n]["export"].startswith("Rule 4.1(27): no produced groundwater m
 _c347 = _dof347.clause("Calhoun County GCD")
 check(_c347.startswith("Calhoun County Groundwater Conservation District's own rules on oilfield water (Calhoun County "
                        "Groundwater Conservation District, Rules of the District, adopted October 28, 2024, read by hand "
-                       "2026-11-14)")
+                       "2026-11-14. The District adopted revised rules on December 9, 2026, which superseded these")
       and "a well supplying a drilling rig is exempt on conditions (Rule 1.1, EXEMPT-USE PURPOSES (5))" in _c347
       and "water used in producing an oil or gas well needs a permit (Rule 1.1, PURPOSE OF BENEFICIAL USE TYPES (8); Rule "
           "4.1(18)) — a purpose of use the rules name and not an exempt-use purpose" in _c347
@@ -49069,6 +49070,78 @@ check(len(_mkbb13) == 2 and all(x.get("marked_up") and x["text_layer_gives"] != 
       "after the markup, and as the text layer has them, struck and written-in characters in one run")
 del _dfbb13, _osbb13, _ybb13, _mdbb13, _s1bb13, _s2bb13, _fhbb13, _bbbb13, _SNbb13, _clbb13, _a0bb13, _asbb13, _drbb13
 del _ydbb13, _mkbb13
+
+# ------------------------ an order on a page of its own, and rules superseded since read (2026-12-13)
+print("\ndistrict orders: Refugio GCD's temporary moratorium, and three sister districts' rules superseded since read")
+import districtorders as _domr13                                             # noqa: E402
+import districtoilfield as _dfmr13                                           # noqa: E402
+import sitelines as _slmr13                                                  # noqa: E402
+
+_domr13.reload()
+with open(os.path.join(_REPO, "data", "water", "district_orders.json"), encoding="utf-8") as _fhmr13:
+    _odmr13 = json.load(_fhmr13)
+_rgmr13 = next(o for o in _odmr13["orders"] if o["order_no"] == "RES-20260615-01")
+_tsmr13 = _rgmr13["terminates_automatically_on_the_earliest_of"]
+check(_odmr13["meta"]["orders"] == len(_odmr13["orders"]) == 2
+      and _rgmr13["district"] == "Refugio Groundwater Conservation District" and _rgmr13["counties"] == ["Refugio"]
+      and _rgmr13["adopted"] == _rgmr13["effective"] == "2026-06-15" and _rgmr13["outside_date"] == "2027-01-31"
+      and len(_tsmr13) == 2 and _tsmr13[-1] == "2027-01-31" and "final adoption of amendments" in _tsmr13[0]
+      and not _rgmr13.get("ended") and not _rgmr13.get("notice_published"),
+      "Refugio GCD's order of June 15, 2026 is recorded with both of its termination tests, final adoption of rule "
+      "amendments and January 31, 2027, and is not said to have ended")
+_hwmr13 = _rgmr13["how_the_text_was_read"]
+check(_rgmr13["document_is_a_scan"] is True and len(_rgmr13["document_sha256"]) == 64
+      and "read by eye" in _hwmr13 and "signature block was not rendered" in _hwmr13
+      and len(_rgmr13["rules_the_classes_are_defined_in"]["sha256"]) == 64,
+      "  the record says the document is a scan read by eye, its signature block left unrendered, and names by sha256 "
+      "the rules in which its two classes of permit are defined")
+_clmr13 = _domr13.clause("Refugio GCD")
+check("board order RES-20260615-01** (adopted 2026-06-15, effective 2026-06-15): The Board directs" in _clmr13
+      and "None" not in _clmr13 and "  " not in _clmr13
+      and "500 gallons per minute or more" in _clmr13 and "250 acre-feet a year or more" in _clmr13
+      and "at least 1,300 feet below ground surface" in _clmr13
+      and "only applies to new applications for high-capacity and deep-saline production permits'. It terminates"
+      in _clmr13
+      and "Status IN FORCE as read on 2026-12-13, which is not a live check" in _clmr13
+      and "its outside date is 2027-01-31" in _clmr13 and "December 10, 2026" in _clmr13,
+      "  its clause says what the Board stopped, what the two classes are by the District's own definitions, the "
+      "tests that end it with the outside date, and the hearing of December 10: no notice date is invented for an "
+      "order a district posts on a page of its own")
+_ldmr13 = _domr13._load
+_domr13._load = lambda: {"orders": [dict(_rgmr13, notice_published="2026-06-23")]}           # type: ignore[assignment]
+_n2mr13 = _domr13.clause("Refugio GCD")
+_domr13._load = _ldmr13
+check("(adopted 2026-06-15, effective 2026-06-15, noticed 2026-06-23): The Board directs" in _n2mr13
+      and _domr13.clause("Refugio GCD") == _clmr13,
+      "  and an order that has a dated notice still says so")
+_glmr13 = _slmr13.LINES["groundwater"]({"parcel.county": "Refugio", "parcel.major_aquifer": "Gulf Coast",
+                                        "parcel.gcd": "Refugio Groundwater Conservation District"}) or ""
+_g2mr13 = _slmr13.LINES["groundwater"]({"parcel.county": "Victoria", "parcel.major_aquifer": "Gulf Coast",
+                                        "parcel.gcd": "Victoria County Groundwater Conservation District"}) or ""
+check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
+      "  the groundwater line of a parcel in Refugio GCD carries the order, and a sister district's does not")
+_SUmr13 = (". The District adopted revised rules on {}, which superseded these and are not yet read here, so what "
+           "follows")
+_wtmr13 = {"Victoria County GCD": "December 1, 2026", "Texana GCD": "December 8, 2026",
+           "Calhoun County GCD": "December 9, 2026"}
+_bkmr13 = _dfmr13.blocks()
+_snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
+check(all(_SUmr13.format(day) in _dfmr13.clause(n).split("):")[0] for n, day in _wtmr13.items())
+      and "superseded these" not in _dfmr13.clause("Refugio GCD")
+      and _snmr13 == ["Calhoun County Groundwater Conservation District", "Texana Groundwater Conservation District",
+                      "Victoria County Groundwater Conservation District"]
+      and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
+              and "have been superseded." in _bkmr13[n]["superseded"]["known_from"]
+              and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
+      "the oilfield clauses of Victoria County, Texana and Calhoun County GCDs say, before any answer, that the "
+      "District adopted revised rules this December which are not yet read here: each block quotes the District's own "
+      "page and names the revised rules by sha256, and Refugio GCD's, whose rules stand, says no such thing")
+check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
+                           "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
+          "X's own rules on oilfield water (r, read by hand d): silent on"),
+      "  a block whose note of later rules names no day adds nothing")
+del _domr13, _dfmr13, _slmr13, _fhmr13, _odmr13, _rgmr13, _tsmr13, _hwmr13, _clmr13, _ldmr13, _n2mr13, _glmr13, _g2mr13
+del _SUmr13, _wtmr13, _bkmr13, _snmr13
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -483,7 +483,12 @@ datasets:
       are not held, and Hays Trinity, whose entry was read from its drought management page and whose rules are not
       held. The management plans TWDB holds for Brush Country (2022), Plum Creek (2023) and Bandera County (2023),
       fetched once on 2026-11-14, bind no rules: each points to the District's own site for them. Every other
-      district with an entry has been read
+      district with an entry has been read.
+      THREE DISTRICTS' RULES WERE SUPERSEDED AFTER THEY WERE READ (2026-12-13). Victoria County, Texana and Calhoun
+      County GCDs adopted revised rules on December 1, 8 and 9, 2026, and their blocks, read from the rules of
+      October 2024, now say so before any answer. The revised rules are to be read: Victoria County's and Texana's
+      are text documents of 101 pages, and Calhoun County's is posted only inside its resolution, a scan of 105
+      pages. Refugio GCD's revision was set for hearing on December 10, 2026, and its site shows no later rules
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence

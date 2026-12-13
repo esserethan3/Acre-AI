@@ -2073,6 +2073,14 @@ districts:
       source_url: https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf
       source_sha256: bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b
       read_on: '2026-11-13'
+      superseded:
+        "on": "December 1, 2026"
+        by: "revised Rules of the District, adopted by the Board that day (Resolution RES-20261201-01)"
+        known_from: "the District's rules page (https://www.vcgcd.org/rules-of-the-district), read 2026-12-13, which says 'With the adoption of revised rules on December 1, 2026, the Rules of the District previously adopted on October 18, 2024 have been superseded.'"
+        revised_rules_url: "https://www.vcgcd.org/files/c64bcb475/VCGCD+-+Rules+of+the+District+-+Adopted+20261201.pdf"
+        revised_rules_sha256: "5b25e24cac8d8c13f1b461a77fc6b83e7cccd8cd1a54959c115a30c23471e8cd"
+        revised_rules_are: "a text document of 101 pages"
+        read_here: "not yet"
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 1.1, EXEMPT-USE PURPOSES (5)
@@ -2129,6 +2137,14 @@ districts:
       source_url: https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf
       source_sha256: ba3be66fb1329170da924703ac2450a8a179c3029f7c0532f443a66f45ff2297
       read_on: '2026-11-14'
+      superseded:
+        "on": "December 9, 2026"
+        by: "revised Rules of the District, adopted by the Board that day (Resolution RES-20261209-01)"
+        known_from: "the District's rules page (https://www.calhouncountygcd.org/rules-of-the-district), read 2026-12-13, which says 'With the adoption of revised rules on December 9, 2026, the Rules of the District previously adopted on October 28, 2024 have been superseded.'"
+        revised_rules_url: "https://www.calhouncountygcd.org/files/073bad2a0/CCGCD+-+RES-20261209-01+-+Adoption+of+the+Rules+of+the+District.pdf"
+        revised_rules_sha256: "59fa5ab354ee25964fcac12cf20fe4b3b2e91f974f600e50c7cb5fba69115f51"
+        revised_rules_are: "the resolution itself, a scan of 105 pages, the District's page listing no other copy of the revised rules"
+        read_here: "not yet"
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 1.1, EXEMPT-USE PURPOSES (5)
@@ -2241,6 +2257,14 @@ districts:
       source_url: https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf
       source_sha256: 6db2ef84d942c5d865374fbb933d4aa5216dfe1c341230fa2c80f119eae3644d
       read_on: '2026-11-13'
+      superseded:
+        "on": "December 8, 2026"
+        by: "revised Rules of the District, adopted by the Board that day (Resolution RES-20261208-01)"
+        known_from: "the District's rules page (https://www.texanagcd.org/rules-of-the-district), read 2026-12-13, which says 'With the adoption of revised rules on December 8, 2026, the Rules of the District previously adopted on October 17, 2024 have been superseded.'"
+        revised_rules_url: "https://www.texanagcd.org/files/e18f4cb2f/TGCD+-+Rules+of+the+District+-+Adopted+20261208.pdf"
+        revised_rules_sha256: "445b1c30629bdf27696746b7448cd528e3aed351eb3c2d16b104b8323351a75b"
+        revised_rules_are: "a text document of 101 pages"
+        read_here: "not yet"
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 1.1, EXEMPT-USE PURPOSES (5)

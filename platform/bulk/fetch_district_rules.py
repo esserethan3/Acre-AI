@@ -31,6 +31,7 @@ it was tried and why it was not read again.
 Usage:
   python3 platform/bulk/fetch_district_rules.py --build [--limit N] [--pause 1.0]
   python3 platform/bulk/fetch_district_rules.py --build --only NAME   # read again the districts whose name holds NAME
+  python3 platform/bulk/fetch_district_rules.py --repage   # the page counts made before 2026-12-14, restated once
 """
 from __future__ import annotations
 
@@ -328,7 +329,49 @@ GROUNDWATER = re.compile(r"groundwater|ground\s+water", re.I)
 TEXT_FLOOR = 500
 
 
-def about_groundwater(text: str, pages: int = 1, floor: int = 5) -> tuple[bool, str]:
+# HOW A DOCUMENT'S PAGES ARE COUNTED (2026-12-14). pdftotext ends every page with a form feed, the last one too. The
+# readers counted the form feeds and one more, so every PDF's count was one page more than the PDF holds: 102 for a
+# rulebook whose own footer says "Page 40 of 101". The form feeds are the pages.
+HOW_PAGES_ARE_COUNTED = (
+    "a document's pages are the form feeds pdftotext writes, one at the end of every page. Until 2026-12-14 the "
+    "readers counted one more than a PDF holds. Every count was restated that day: recounted from the text where "
+    "it was on the machine, and one taken off elsewhere, which is what a recount gives for any text pdftotext "
+    "wrote. A .docx read as text is not laid out in pages, and its count is null")
+_PAGES_SAID = re.compile(r"(characters extracted from )(\d+) pages")
+
+
+def pages_of(text: str | None) -> int | None:
+    """The pages of a text as pdftotext wrote it: its form feeds, and one more only where text follows the last of
+    them. A text with no form feed was not laid out in pages (a .docx read as text) and has no count."""
+    n = (text or "").count("\f")
+    if not n:
+        return None
+    return n + (1 if (text or "").rsplit("\f", 1)[1].strip() else 0)
+
+
+def restated_pages(was, text: str | None) -> int | None:
+    """A count made before 2026-12-14, restated: recounted from `text` where the document's text is held, else one
+    taken off. A count of one was a text with no form feed, which has no pages."""
+    if text is not None:
+        return pages_of(text)
+    return was - 1 if isinstance(was, int) and was > 1 else None
+
+
+def restated_sentence(said: str) -> tuple[str, int]:
+    """A reason that states a scan's pages ("0 characters extracted from 19 pages"), with one page taken off, and how
+    many figures were restated in it."""
+    done = 0
+
+    def one(m) -> str:
+        nonlocal done
+        done += 1
+        k = int(m.group(2)) - 1
+        return f"{m.group(1)}{k} page{'' if k == 1 else 's'}"
+
+    return _PAGES_SAID.sub(one, said), done
+
+
+def about_groundwater(text: str, pages: int | None = None, floor: int = 5) -> tuple[bool, str]:
     """Whether what was read is a groundwater district's rulebook at all.
 
     Returns (usable, why). A scan and an off-topic document both fail, and are
@@ -336,9 +379,9 @@ def about_groundwater(text: str, pages: int = 1, floor: int = 5) -> tuple[bool, 
     OCR or a call to the district, the other needs a different document.
     """
     body = (text or "").strip()
-    if len(body) < TEXT_FLOOR and pages > 1:
-        return False, (f"no text layer: {len(body)} characters extracted from {pages} pages, so the PDF is "
-                       f"a scan — this may still be the rules, but they cannot be read here")
+    if len(body) < TEXT_FLOOR and pages:            # laid out in pages, so a PDF: a .docx has no page count
+        return False, (f"no text layer: {len(body)} characters extracted from {pages} page{'' if pages == 1 else 's'}"
+                       f", so the PDF is a scan — this may still be the rules, but they cannot be read here")
     n = len(GROUNDWATER.findall(body))
     if n < floor:
         return False, f"not about groundwater: says groundwater {n} time{'' if n == 1 else 's'} in {len(body):,} characters"
@@ -646,14 +689,14 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
                 if text is None:
                     cand.update({"readable": False, "reason": why, "passages": {}})
                 else:
-                    ok, why_water = about_groundwater(text, text.count("\f") + 1)
+                    ok, why_water = about_groundwater(text, pages_of(text))
                     if not ok:
                         passed_over.append({"link_text": doc.get("link_text"), "url": doc["url"],
                                             "why": why_water})
                         continue
                     marks = draft_marks(text, doc.get("link_text") or "", doc["url"])
                     cand.update({"readable": True, "characters": len(text),
-                                 "pages": text.count("\f") + 1, "passages": passages(text),
+                                 "pages": pages_of(text), "passages": passages(text),
                                  "about_groundwater": why_water,
                                  "looks_like_a_draft": bool(marks), "draft_marks": marks})
             entry = cand
@@ -719,6 +762,40 @@ def scrub(held: dict) -> dict:
     return took
 
 
+def held_text(name: str, url: str | None) -> str | None:
+    """A document's text as it is cached beside its download, or None where it is not on this machine."""
+    if not url:
+        return None
+    txt = raw_path(name, url).rsplit(".", 1)[0] + ".txt"
+    if not os.path.exists(txt):
+        return None
+    with open(txt, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
+def repage(held: dict) -> dict:
+    """Restate the page counts made before 2026-12-14, asking no site: {what was done: how many}. A record's count
+    is recounted from its text where that is on this machine, else one is taken off; a reason that states a scan's
+    pages has one taken off. It is to run once: a second run would take a second page off, so main() refuses where
+    the store's meta already says how pages are counted."""
+    did = {"recounted_from_the_text_on_this_machine": 0, "one_taken_off": 0, "no_pages_a_docx": 0,
+           "reasons_restated": 0}
+    for name, rec in held.items():
+        if isinstance(rec.get("pages"), int):
+            text = held_text(name, rec.get("document_url"))
+            rec["pages"] = restated_pages(rec["pages"], text)
+            did["no_pages_a_docx" if rec["pages"] is None else
+                "recounted_from_the_text_on_this_machine" if text is not None else "one_taken_off"] += 1
+        for o in rec.get("passed_over") or []:
+            if isinstance(o.get("why"), str):
+                o["why"], n = restated_sentence(o["why"])
+                did["reasons_restated"] += n
+        if isinstance(rec.get("reason"), str):
+            rec["reason"], n = restated_sentence(rec["reason"])
+            did["reasons_restated"] += n
+    return did
+
+
 def _write(held: dict, out_path: str, built: str | None = None) -> dict:
     """Write the store. `built` is the day of its last read: today, unless a pass that asked no site gives the day
     the store already carries (a scrub is not a read)."""
@@ -769,6 +846,7 @@ def _write(held: dict, out_path: str, built: str | None = None) -> dict:
             "entitlement attached to existing rights. Which one a district's figure is has to be read."),
         "unreadable": {k: (v.get("reason") or v.get("download")) for k, v in held.items()
                        if not v.get("readable")},
+        "how_pages_are_counted": HOW_PAGES_ARE_COUNTED,
         "method": ("one download at a time with a pause, into data/water/raw/district_rules/ which is not in "
                    "git; pdftotext -layout; then a regex per question collects up to four candidate passages "
                    "with the page and the nearest numbered heading above them."),
@@ -802,7 +880,21 @@ def main(argv=None) -> int:
                     help="take out of the held lists of other documents what the index would now count and not "
                          "keep (a comment on a proposal, a link that may name a person); asks no site and keeps "
                          "the store's date")
+    ap.add_argument("--repage", action="store_true",
+                    help="restate the page counts made before 2026-12-14, which were one more than a PDF holds; "
+                         "asks no site, keeps the store's date, and runs once")
     a = ap.parse_args(argv)
+    if a.repage:
+        with open(OUT, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if "how_pages_are_counted" in (doc.get("meta") or {}):
+            print("the store's page counts are restated already: nothing done")
+            return 0
+        held = doc.get("districts") or {}
+        did = repage(held)
+        _write(held, OUT, built=(doc.get("meta") or {}).get("built"))
+        print("restated: " + ", ".join(f"{n} {k}" for k, n in did.items()))
+        return 0
     if a.scrub:
         with open(OUT, encoding="utf-8") as fh:
             doc = json.load(fh)

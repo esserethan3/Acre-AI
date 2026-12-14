@@ -49861,7 +49861,7 @@ def _runmk14(args, stdin=""):
     return rc, out.getvalue()
 
 
-check(_runmk14([_fmk14, "2"]) == (0, "===== page 2 of 3\nRule 1. Definitions\nXxxx Xxxxxxx signs here\n")
+check(_runmk14([_fmk14, "2"]) == (0, "===== page 2 of 2\nRule 1. Definitions\nXxxx Xxxxxxx signs here\n")
       and _runmk14([_fmk14, "--grep", "example"]) == (0, "p.1: Adopted by Director Xxxxxxx\n"
                                                              "p.2: Xxxx Xxxxxxx signs here\n")
       and _runmk14(["--show", _u1mk14], f"{_U1mk14} and Jane Example\n") == (0, f"{_U1mk14} and Xxxx Xxxxxxx\n"),
@@ -49871,6 +49871,96 @@ import shutil as _shmk14                                                       #
 _shmk14.rmtree(_dmk14, ignore_errors=True)
 del _iomk14, _clmk14, _mk14, _m14, _vmk14, _dmk14, _fmk14, _fh, _runmk14, _shmk14, _u1mk14, _u2mk14
 del _U1mk14, _U2mk14
+
+# ------------------------ a document's pages are the form feeds pdftotext writes (2026-12-14)
+print("\na document's pages: the form feeds, one to a page, and the counts made before that restated")
+import fetch_district_rules as _frpg14                                         # noqa: E402
+import read_oilfield_rules as _ropg14                                          # noqa: E402
+import yaml as _ypg14                                                          # noqa: E402
+_ff = "\f"
+check([_frpg14.pages_of(t) for t in ("a" + _ff + "b" + _ff, "a" + _ff + "b", _ff, _ff * 18, "abc", "", None)]
+      == [2, 2, 1, 18, None, None, None],
+      "a text's pages are its form feeds, and one more only where text follows the last: pdftotext ends the last "
+      "page with one too. A text with none was not laid out in pages and has no count")
+_sc1pg14, _sc2pg14 = _frpg14.about_groundwater(_ff * 18, 18), _frpg14.about_groundwater(_ff, 1)
+check(_sc1pg14[0] is False and "0 characters extracted from 18 pages, so the PDF is a scan" in _sc1pg14[1]
+      and _sc2pg14[0] is False and "extracted from 1 page, so the PDF is a scan" in _sc2pg14[1]
+      and _frpg14.about_groundwater("a short note", None)[1].startswith("not about groundwater")
+      and _frpg14.about_groundwater("a short note")[1].startswith("not about groundwater"),
+      "  a PDF with no text layer is a scan of the pages it holds, one page too, and a text with no page count is "
+      "judged by its words alone")
+check([_frpg14.restated_pages(w, t) for w, t in ((87, None), (2, None), (1, None), (None, None), (87, "x" + _ff),
+                                                  (1, "a docx's text"))] == [86, 1, None, None, 1, None]
+      and _frpg14.restated_sentence("no text layer: 0 characters extracted from 19 pages, so the PDF is a scan")
+      == ("no text layer: 0 characters extracted from 18 pages, so the PDF is a scan", 1)
+      and _frpg14.restated_sentence("0 characters extracted from 2 pages; 0 characters extracted from 37 pages")
+      == ("0 characters extracted from 1 page; 0 characters extracted from 36 pages", 2)
+      and _frpg14.restated_sentence("the file downloaded is neither a PDF nor a .docx") ==
+      ("the file downloaded is neither a PDF nor a .docx", 0),
+      "  a count made the old way is restated by a recount where the text is held and by taking one off where it is "
+      "not; a count of one was a text with no form feed; and a reason that states a scan's pages loses one")
+_hpg14 = {"X GCD": {"pages": 12, "document_url": "https://x.example/r.pdf", "reason": "kept",
+                    "passed_over": [{"why": "no text layer: 0 characters extracted from 19 pages, so"}]},
+          "Y GCD": {"pages": 1, "document_url": "https://y.example/r.pdf"}, "Z GCD": {"readable": False}}
+_dpg14 = _frpg14.repage(_hpg14)
+check(_dpg14 == {"recounted_from_the_text_on_this_machine": 0, "one_taken_off": 1, "no_pages_a_docx": 1,
+                 "reasons_restated": 1}
+      and (_hpg14["X GCD"]["pages"], _hpg14["Y GCD"]["pages"]) == (11, None) and "pages" not in _hpg14["Z GCD"]
+      and _hpg14["X GCD"]["passed_over"][0]["why"].endswith("extracted from 18 pages, so"),
+      "  the restating pass on a made-up store takes one off a count, leaves a .docx with none, restates a reason, "
+      "and says what it did")
+_tdpg14 = tempfile.mkdtemp(prefix="repage-")
+_tspg14 = os.path.join(_tdpg14, "o.json")
+with open(_tspg14, "w", encoding="utf-8") as _fh:
+    json.dump({"meta": {"version": "v"},
+               "districts": {"X GCD": {"pages": 12, "document_url": "https://x.example/r.pdf"}, "Y GCD": {"pages": 1}}},
+              _fh)
+_d1pg14, _d2pg14 = _ropg14.repage(_tspg14), _ropg14.repage(_tspg14)
+with open(_tspg14, encoding="utf-8") as _fh:
+    _aftpg14 = json.load(_fh)
+check(_d1pg14 == {"recounted_from_the_text_on_this_machine": 0, "one_taken_off": 1, "no_pages_a_docx": 1}
+      and _d2pg14 is None and (_aftpg14["districts"]["X GCD"]["pages"], _aftpg14["districts"]["Y GCD"]["pages"])
+      == (11, None) and _aftpg14["meta"]["how_pages_are_counted"] == _frpg14.HOW_PAGES_ARE_COUNTED,
+      "  the oilfield reader's pass does the same to its store and runs once: a second run finds the meta's word on "
+      "how pages are counted and does nothing")
+with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fh:
+    _rspg14 = json.load(_fh)
+with open(os.path.join(_REPO, "data", "water", "district_oilfield_passages.json"), encoding="utf-8") as _fh:
+    _ospg14 = json.load(_fh)
+_rdpg14, _odpg14 = _rspg14["districts"], _ospg14["districts"]
+_docxpg14 = sorted(n for n, r in _odpg14.items() if r.get("text_from") == "read as .docx")
+_pinpg14 = {"Victoria County Groundwater Conservation District": 101, "Texana Groundwater Conservation District": 101,
+            "Mid-East Texas Groundwater Conservation District": 86, "Bluebonnet Groundwater Conservation District": 85,
+            "Clearwater Underground Water Conservation District": 77,
+            "Brazos Valley Groundwater Conservation District": 80, "Refugio Groundwater Conservation District": 98,
+            "Calhoun County Groundwater Conservation District": 99,
+            "Kenedy County Groundwater Conservation District": 68}
+check(_rspg14["meta"].get("how_pages_are_counted") == _frpg14.HOW_PAGES_ARE_COUNTED
+      == _ospg14["meta"].get("how_pages_are_counted")
+      and all(r["pages"] is None or (isinstance(r["pages"], int) and r["pages"] >= 1)
+              for d in (_rdpg14, _odpg14) for r in d.values() if "pages" in r)
+      and sorted(n for n, r in _rdpg14.items() if "pages" in r and r["pages"] is None) == _docxpg14
+      and sorted(n for n, r in _odpg14.items() if "pages" in r and r["pages"] is None) == _docxpg14
+      and len(_docxpg14) == 2
+      and not [n for n in _odpg14 if n in _rdpg14 and "pages" in _odpg14[n]
+               and _odpg14[n]["pages"] != _rdpg14[n].get("pages")]
+      and all(_rdpg14[n]["pages"] == p == _odpg14[n]["pages"] for n, p in _pinpg14.items()),
+      "both passages stores say how pages are counted and hold each document's own count: the nine documents whose "
+      "PDFs were counted on 2026-12-14 at their own figures (Victoria County and Texana GCDs' rules 101 pages, as "
+      "their footers say), the two .docx with none, and the same count in both stores")
+_saidpg14 = _re.findall(r"characters extracted from (\d+) (pages?)", json.dumps(_rspg14))
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh:
+    _gzpg14 = _ypg14.safe_load(_fh)["districts"]["Garza County UWCD"]
+check(len(_saidpg14) == 13 and all((w == "page") == (n == "1") for n, w in _saidpg14)
+      and "0 characters extracted from 18 pages" in _rspg14["meta"]["unreadable"][
+          "Garza County Underground Water Conservation District"]
+      and _gzpg14["source_is_a_scan"].startswith("18 pages"),
+      "  and a scan's reason states the pages the PDF holds: Garza County UWCD's is 18, the figure its entry was "
+      "read at by a person, where the store said 19")
+import shutil as _shpg14                                                       # noqa: E402
+_shpg14.rmtree(_tdpg14, ignore_errors=True)
+del _frpg14, _ropg14, _ypg14, _gzpg14, _ff, _sc1pg14, _sc2pg14, _hpg14, _dpg14, _tdpg14, _tspg14, _fh, _d1pg14, _d2pg14
+del _aftpg14, _rspg14, _ospg14, _rdpg14, _odpg14, _docxpg14, _pinpg14, _saidpg14, _shpg14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

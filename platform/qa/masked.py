@@ -368,6 +368,8 @@ def main(argv: list[str]) -> int:
         return 0
     with open(args[0], encoding="utf-8", errors="replace") as fh:
         pages = fh.read().split("\f")
+    if len(pages) > 1 and not pages[-1].strip():
+        pages.pop()                              # pdftotext ends the last page with a form feed too
     want: list[int] = []
     for a in args[1:]:
         lo, _, hi = a.partition("-")

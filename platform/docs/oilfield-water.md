@@ -5537,6 +5537,16 @@ record cites by hash is on `main`.
   119, the tenancy suite 34 against 39 and the type check 78 against 94; the checkout took 58 seconds against 57.
   The job ended 15.6 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
   `checks.sh` passed in full on it (00:08 to 00:21 UTC).
+- *2026-12-14, #255:* a masker in the repository: `8dfc826f`. `checks.sh` passed in full on it in 13.6 minutes
+  (00:34 to 00:48 UTC), its ETL suite at 9,254 checks. Its runner-parity stage found no builder of a refreshed
+  source, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3638 (id
+  49187459287), passed every step from 00:48 to 00:58 UTC, in 10.0 minutes on a slow runner: the checkout alone
+  took 2 minutes 16 seconds. #255 merged with a merge commit, `e23bcabf`, at 00:58 UTC. The push that merged it ran
+  the full job, run 3639 (id 49188572220), from 00:58 to 01:14 UTC: every suite and the type check passed, in 15.3
+  minutes, against run 3637's 14.4. The ETL suite took 6.8 minutes against 6.0, the presentation suite 49 seconds
+  against 44, the portal suite 117 against 100, the tenancy suite 37 against 34 and the type check 82 against 78;
+  the checkout took 55 seconds against 58. The job ended 14.7 minutes inside its 30-minute limit. The merge commit
+  was pushed to the working branch after `checks.sh` passed in full on it (00:58 to 01:12 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7795,9 +7805,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   feet per gallon a minute. The entry holds the formula and both readings and computes neither for a parcel. Which
   the District applies is a question for the District. Nothing was drafted to it ("The rules reader tries a site's
   latest rulebook first", below).
-- **The readers' page count (from 2026-12-13):** `fetch_district_rules.py` and `read_oilfield_rules.py` record one
-  page more than a PDF has, because `pdftotext` ends the last page with a form feed too. The page a passage is
-  cited on is right. Correct the count, and regenerate both stores with their pinned figures, in one change.
+- **Lipan-Kickapoo WCD's site (from 2026-12-14):** it answered the rules reader's one request for its rules with a
+  page that asks a browser to wait. The page was not kept and the site was not asked again. Its rules stand as
+  read on 2026-09-17 ("A document's pages are its form feeds", below). The quarterly check of the rulebooks will
+  say whether the address still serves the document.
 - **A light look between the sweeps (from 2026-12-13):** `build_district_rule_docs.py --build --only NAME` looks
   again at one district's site. It was run that day on Victoria County, Texana and Refugio GCDs' pages. Read the
   new record's link texts and file names masked before going on: Refugio's held a person's name.
@@ -15265,3 +15276,66 @@ closing, a signature block and a letterhead are still not printed at all.
 initial and the suffix, the county's name as a county's and as a shape, a rule's prose shown as written, a word the
 repository does not use, and the tool's three ways of printing. One check is added to the crawlers' block for the
 possessive. The suite then passed in full: 9,254 checks, in 6.4 minutes (00:27 to 00:34 UTC).
+
+## A document's pages are its form feeds: the readers' counts restated (2026-12-14)
+
+**What was wrong.** `pdftotext` ends every page with a form feed, the last one too. The rules reader and the
+oilfield reader counted the form feeds and one more. So every PDF's count in the two passages stores was one page
+more than the PDF holds: 102 for Victoria County GCD's rules, whose own footer reads "Page 40 of 101". The page a
+passage is cited on was right throughout, because it is found another way.
+
+**The fix.** `fetch_district_rules.pages_of` counts the form feeds, and one more only where text follows the last
+of them. A text with no form feed is a .docx read as text: it is not laid out in pages and has no count. Both
+readers use it. The reader's test for a scan asked for more than one page by the old count, which is any page at
+all by the new one. So no verdict moves, and a one-page scan is still called a scan.
+
+**The stores, restated once.** `--repage` on each reader restates its store without asking any site and keeps the
+store's date. It runs once: the store's meta now says how pages are counted, and the pass does nothing where it
+finds that.
+
+| Store | Recounted from the text on the machine | One taken off | No pages, a .docx | Reasons restated |
+|---|---:|---:|---:|---:|
+| `district_rule_passages.json` | 9 | 62 | 2 | 9 |
+| `district_oilfield_passages.json` | 9 | 61 | 2 | none held |
+
+- *Nine documents' texts were on the machine.* Each recount is the old count less one, and `pdfinfo` counts the
+  same pages in each PDF: Victoria County and Texana GCDs' rules 101, Calhoun County GCD's 99, Refugio GCD's 98,
+  Mid-East Texas GCD's 86, Bluebonnet GCD's 85, Brazos Valley GCD's 80, Clearwater UWCD's 77 and Kenedy County
+  GCD's 68.
+- *For the rest one page was taken off*, which is what a recount gives for any text `pdftotext` wrote.
+- *Glasscock GCD's and Mesa UWCD's rules are .docx files.* They were held with a count of 1 and now hold none.
+- *Nine reasons that state a scan's pages lose one too.* Garza County UWCD's read "0 characters extracted from 19
+  pages" and now reads 18, the figure its entry in the rules store was read at by a person.
+
+Nothing else moved in either store: no passage, no page a passage is cited on, no verdict.
+
+**Four counts written by hand had come from the reader.** `district_rules.yaml` states a document's pages in four
+entries where the figure was the reader's old count for the same address. Each document was asked for once more on
+2026-12-14, by the reader's own route, which asks the site's robots.txt first:
+
+| Entry | Was | Is | How it is known |
+|---|---:|---:|---|
+| Middle Trinity GCD, its title | 54 | 53 | fetched: the same document by its sha256, and `pdfinfo` counts 53 |
+| Upper Trinity GCD, its title | 147 | 146 | the same, and `pdfinfo` counts 146 |
+| North Texas GCD, a note | 68 | 67 | by the rule: the District's robots.txt does not allow the reader its document |
+| Lipan-Kickapoo WCD, its basis | 41 | 40 | by the rule: its site answered with a page that asks a browser to wait |
+
+The seven golden rows that read the rules store by its hash were stale. No word and no checked fact of them moved,
+and they were stamped again.
+
+**The masker** counts a text's pages the same way from this change: it printed "page 2 of 3" for a text of two
+pages.
+
+**What is not done.**
+
+- Lipan-Kickapoo WCD's site answered the reader's one request with a page that asks a browser to wait. It was not
+  asked again, and its rules stand as read on 2026-09-17.
+- The other page counts written by hand in the rules store are of documents the passages stores do not hold: scans
+  read by OCR, management plans, rules read from a file a person fetched. They were counted by a person or by
+  another tool and were not examined.
+
+**Tests.** A block of seven checks: the count on made-up texts, the scan verdict at one page and at eighteen, the
+restating rule and a reason restated, both passes on made-up stores with the second run doing nothing, and the two
+stores as held, with the nine documents at their own counts, the two .docx with none, the same count in both
+stores, and Garza County UWCD's reason against its entry. The masker's block expects two pages of two. The suite
+then passed in full: 9,261 checks, in 6.3 minutes (01:23 to 01:29 UTC).

@@ -7225,7 +7225,7 @@
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=678763132002008&rn=RN101266112"
    },
    "rules_key":"Saratoga Underground Water Conservation District",
-   "rules_status":"NO_CAP",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://www.saratogauwcd.org/"

@@ -21137,15 +21137,22 @@ check("May 24, 2016" in _2d and "November 28, 2023" in _2d and _sr.get("as_of") 
 check("confirming which governs needs the District" in _2d,
       "and the discrepancy is left open rather than resolved by assumption")
 
-# Saratoga's production limits exist only inside a Critical Groundwater Depletion Area the Board
-# may or may not have declared, and inside one they are assigned from a well's own history — which
-# a new project does not have. Both facts are easy to lose and both change what a site can expect.
+# Saratoga stated no standing production limit until its rules as amended September 28, 2026, which set one per
+# acre by aquifer subdivision (Rule 6.4(f)(4), read 2026-12-14). Its Critical Groundwater Depletion Area regime
+# stands beside that, still contingent on a declaration, and inside one the limits are assigned from a well's own
+# history — which a new project does not have. Both facts are easy to lose and both change what a site can expect.
 _sa = _ruls.get("Saratoga Underground Water Conservation District") or {}
-check(_sa.get("status") == "NO_CAP" and _sa.get("production_limit_afy_per_acre") is None,
-      "Saratoga states no standing production limit")
+check(_sa.get("status") == "VERIFIED" and _sa.get("production_limit_afy_per_acre") == 0.5
+      and _sa.get("production_limit_by_aquifer_afy_per_acre")
+      == {"Trinity, Marble Falls or Ellenburger-San Saba subdivision": 0.5, "Hickory subdivision": 0.1}
+      and "Rule 6.4(f)(4)" in _sa.get("basis", "")
+      and "govern until the Board establishes a different value for that area" in _sa["basis"],
+      "Saratoga's rules as amended September 28, 2026 state a standing production limit: half an acre-foot an acre a "
+      "year over three aquifer subdivisions and a tenth over the Hickory")
 _cg = _sa.get("contingent_not_standing", "")
-check("MAY declare" in _cg and "Outside a declared CGDA the rules state no ceiling" in _sa.get("basis", ""),
-      "and its limits are recorded as contingent on a CGDA declaration, not as rules in force")
+check("the District may declare the area a Critical Groundwater Depletion Area" in _cg
+      and "what it adds is still contingent" in _cg and "by rule adopted by the Board" in _cg,
+      "and the limits of a CGDA are recorded as contingent on its declaration, by rule now, beside the standing ones")
 check("Whether any CGDA has in fact been declared is not answerable from the rules" in _cg,
       "with whether one exists left as a question for the District rather than assumed either way")
 _hist = _sa.get("limits_inside_a_cgda_come_from_history", "")
@@ -21158,22 +21165,28 @@ check("Recommended limits are not enforceable ceilings" in _sa.get("a_recommenda
       "the recommended limits on exempt wells are kept apart from enforceable ones")
 # The small-tract exemption door has already shut; a date in the past is easy to read as prospective.
 check("was drilled and completed prior to November 14, 2024" in _sa.get("exempt_note", "")
-      and "does not qualify, however modest it is" in _sa["exempt_note"],
-      "Saratoga's ten-acre exemption is recorded as already closed to wells drilled after 2024-11-14")
+      and "does not qualify, however modest it is" in _sa["exempt_note"]
+      and "Limited Production Permit of Rule 3.14(a)" in _sa["exempt_note"],
+      "Saratoga's ten-acre exemption is recorded as already closed to wells drilled after 2024-11-14, with the "
+      "general permit of 5,000 gallons a day that the amendments of September 2026 open to such a well")
 # Aggregation is barred for transport — a consolidated permit cannot feed an export.
 check("Transport wells may not include aggregated wells" in _sa.get("aggregation", ""),
       "the bar on aggregating wells for transport is recorded")
-# The fee runs the opposite way to every other district encoded: the greater, not the lesser.
+# The fee ran the opposite way to every other district encoded, the greater and not the lesser, until the amendments
+# of September 28, 2026 made the statute a ceiling.
 _ex = _sa.get("export", "")
-check("WHICHEVER IS GREATER" in _ex and "takes the higher of its own schedule and the statute" in _ex,
-      "and the export fee is recorded as the greater of the Board's schedule and the statutory figure, "
-      "not a ceiling")
+check("no export production fee shall exceed the maximum rate authorized by Texas Water Code § 36.122(e)" in _ex
+      and "Until then the rule took the greater of the schedule and the statute" in _ex,
+      "and the export fee is recorded as capped at the statute's adjusted maximum since September 28, 2026, where the "
+      "rule had taken the greater of the Board's schedule and the statute")
 _capped = [n for n, r in _ruls.items()
            if "not to exceed 20 cents" in (r.get("export") or "")]
 check(len(_capped) >= 2 and "Saratoga Underground Water Conservation District" not in _capped,
-      f"{len(_capped)} districts cap themselves at the statutory 20 cents; Saratoga is not among them")
+      f"{len(_capped)} districts cap themselves at the statutory 20 cents in those words; Saratoga's rule names the "
+      "statute's adjusted maximum and no figure")
 # The difference from Rusk is the shape of the trigger, and it matters for what a site can plan around.
-check("declared by resolution, not triggered by a stated threshold" in _sa.get("moratorium", ""),
+check("declared by rule after notice and hearing" in _sa.get("moratorium", "")
+      and "not triggered by a stated threshold" in _sa["moratorium"],
       "Saratoga's discretionary trigger is contrasted with Rusk's numbered ladder")
 check(isinstance((_ruls.get("Rusk County Groundwater Conservation District") or {})
                  .get("curtailment_thresholds_pct_of_dfc"), list),
@@ -43396,49 +43409,66 @@ check("; Southern Trinity Groundwater Conservation District's own rules on oilfi
       "district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Saratoga UWCD's rules on oilfield water (2026-11-14)
-print("\nSaratoga UWCD's own rules on oilfield water, from its rules as amended through November 14, 2024")
+# Restated 2026-12-14: the block is read from the rules as amended September 28, 2026. The metering answer and the
+# short-term answer were read again, and the export answer's fee is capped by the statute now.
+print("\nSaratoga UWCD's own rules on oilfield water, from its rules as amended through September 28, 2026")
 import districtoilfield as _dof354                                            # noqa: E402
 import sitelines as _sl354                                                    # noqa: E402
 _b354 = _dof354.blocks().get("Saratoga Underground Water Conservation District") or {}
+_o354 = "27ac470d325cdf0fdf4836591d86fad7735774499d04acd6f5789f000c6911b2"       # the rules amended November 14, 2024
 _v354 = {q: str((_b354.get(q) or {}).get("value")) for q in _dof354.VALUES}
 check({k: v for k, v in _v354.items() if k != "term_or_temporary_permit"}
       == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
           "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
           "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
-      and _v354["term_or_temporary_permit"].startswith("only an Emergency Permit of no more than 60 days")
-      and _b354["meter_or_report"]["rule"] == "Rule 3.7(a); Rule 5.6"
+      and _v354["term_or_temporary_permit"].startswith("a general permit by rule for a temporary well of up to 180 "
+                                                       "days")
+      and "an Emergency Permit of no more than 60 days" in _v354["term_or_temporary_permit"]
+      and _b354["rig_supply_exempt"]["rule"] == "Rule 3.2(b); Rule 2.2(a)"
+      and _b354["meter_or_report"]["rule"] == "Rule 3.7(a); Rule 3.5(2); Rule 5.6(b)"
       and _b354["export_permit_required"]["rule"] == "Rule 5.1; Rule 5.2; Rule 5.4"
-      and _b354.get("source_sha256") == "27ac470d325cdf0fdf4836591d86fad7735774499d04acd6f5789f000c6911b2"
-      and _b354.get("source_url") == "https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf"
-      and str(_b354.get("read_on")) == "2026-11-14" and "November 14, 2024" in _b354.get("read_from", ""),
-      "  the statute's rig-supply well exempt by reference while § 36.117(d) leaves it so, every new well registered, a "
-      "non-exempt well read monthly, a transport permit outside the exempt wells, a 60-day Emergency Permit, frac and "
-      "production water silent, read by the rules' hash")
+      and _b354["term_or_temporary_permit"]["rule"] == "Rule 3.14(d); Rule 3.13(a)-(c)"
+      and _b354.get("source_sha256") == "c04676aec1f4d03aa77595d7e5efcb94f63c2cdedf29b9314398146324d4474c"
+      and _b354.get("source_url") == ("https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/"
+                                      "final_20260930_suwcd_rules_revised.pdf")
+      and str(_b354.get("read_on")) == "2026-12-14" and "superseded" not in _b354
+      and _b354.get("read_from", "").endswith("amended last on September 28, 2026")
+      and _b354.get("read_before", "").startswith(f"from the rules amended through November 14, 2024 (sha256 {_o354}), "
+                                                  "on 2026-11-14."),
+      "  the statute's rig-supply well exempt by reference while § 36.117(d) leaves it so, every new well registered, "
+      "a non-exempt well's production measured and reported as the District sets, a transport permit outside the "
+      "exempt wells, a general permit by rule for a temporary well of up to 180 days beside the 60-day Emergency "
+      "Permit, frac and production water silent, read by the hash of the rules as amended September 28, 2026")
 _raw354 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
-                       "saratoga-underground-water-conservation-district--2dd21aad.txt")
+                       "saratoga-underground-water-conservation-district--11a219fc.txt")
 _q354 = [a["quote"] for a in _b354.values() if isinstance(a, dict) and a.get("quote")]
 _t354 = " ".join(open(_raw354, encoding="utf-8").read().split()) if os.path.exists(_raw354) else None
 check(len(_q354) == 5 and (_t354 is None or all(" ".join(q.split()) in _t354 for q in _q354))
       and (_t354 is None or ("frac" not in _t354.lower() and "hydraulic" not in _t354.lower()))
       and all(";" not in str(a.get("note") or "") for a in _b354.values() if isinstance(a, dict)),
-      f"  its five quotes are the rules' own words, found in the held text, which never says frac or hydraulic "
+      f"  its five quotes are the later rules' own words, found in the held text, which never says frac or hydraulic "
       f"({'checked' if _t354 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c354 = _dof354.clause("Saratoga UWCD")
 check(_c354.startswith("Saratoga Underground Water Conservation District's own rules on oilfield water (Rules of the "
-                       "Saratoga Underground Water Conservation District, published August 13, 2007, amended June 13, "
-                       "2022, December 1, 2023 and November 14, 2024, read by hand 2026-11-14. The District amended "
-                       "its rules on September 28, 2026, which superseded these and are not yet read here, so what "
-                       "follows is what the earlier rules said)")
-      and "metering or reporting for such a well is required in the cases the rules name (Rule 3.7(a); Rule 5.6)" in _c354
-      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 5.1; Rule 5.2; "
-          "Rule 5.4)" in _c354
-      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
-          "either way, which is not an exemption" in _c354
+                       "Saratoga Underground Water Conservation District, published August 13, 2007 and amended last "
+                       "on September 28, 2026, read by hand 2026-12-14): a well supplying a drilling rig is exempt on "
+                       "conditions (Rule 3.2(b); Rule 2.2(a))")
+      and "superseded these" not in _c354
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 3.7(a); Rule 3.5(2); "
+          "Rule 5.6(b))" in _c354
+      and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 5.1; Rule "
+          "5.2; Rule 5.4)" in _c354
+      and "short-term permits: a general permit by rule for a temporary well of up to 180 days, a temporary water "
+          "supply for drilling among its uses, and an Emergency Permit of no more than 60 days (Rule 3.14(d); Rule "
+          "3.13(a)-(c))" in _c354
+      and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say "
+          "nothing either way, which is not an exemption" in _c354
       and _c354.endswith("the board decides each application"),
-      "  the GCD layer's name for the District reaches the block, and the clause names the monthly reading, the "
-      "transport permit's exceptions and the two silent questions")
-_qn354 = _sl354.LINES["oilfield_supply_wells"]({"location.lat": 31.1100, "location.lon": -97.9600, "parcel.county": "Lampasas",
-                                               "parcel.gcd": "Saratoga UWCD"}) or ""
+      "  the GCD layer's name for the District reaches the block, and the clause names how production is measured, the "
+      "transport permit's exceptions, the temporary well's general permit and the two silent questions, with no word "
+      "of rules not yet read")
+_qn354 = _sl354.LINES["oilfield_supply_wells"]({"location.lat": 31.1100, "location.lon": -97.9600,
+                                               "parcel.county": "Lampasas", "parcel.gcd": "Saratoga UWCD"}) or ""
 check("; Saratoga Underground Water Conservation District's own rules on oilfield water (" in _qn354
       and _qn354.index("own rules on oilfield water") < _qn354.index("(TWDB Submitted Drillers' Reports"),
       "  in Lampasas County, under two miles from a rig-supply report over the Coryell line, the oilfield supply wells "
@@ -49240,16 +49270,15 @@ check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
 _SUmr13 = ". The District {} {}, which superseded these and are not yet read here, so what follows"
 # Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stood alone.
 # The looks of 2026-12-14 found five more districts' rules replaced since their blocks were read: each is taken off
-# this list when its rules are read, as Hemphill County UWCD's and Middle Trinity GCD's were that day.
+# this list when its rules are read, as Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga
+# UWCD's were that day.
 _wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"),
-           "Lower Trinity GCD": ("adopted revised rules on", "October 22, 2026"),
-           "Prairielands GCD": ("amended its rules effective", "August 17, 2026"),
-           "Saratoga UWCD": ("amended its rules on", "September 28, 2026")}
+           "Prairielands GCD": ("amended its rules effective", "August 17, 2026")}
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said in _wtmr13.items())
-      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD",
-                           "Middle Trinity GCD") if "superseded these" in _dfmr13.clause(n)]
+      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD", "Saratoga UWCD",
+                           "Middle Trinity GCD", "Lower Trinity GCD") if "superseded these" in _dfmr13.clause(n)]
       and len(_snmr13) == len(_wtmr13) and "Calhoun County Groundwater Conservation District" in _snmr13
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
               and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
@@ -49257,9 +49286,10 @@ check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said 
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
       "this December which are not yet read here: its block quotes the District's own page and names the revised "
-      "rules by sha256. So do the clauses of the three districts whose sites listed later rules at the looks of "
-      "2026-12-14 and whose later rules are not yet read. Refugio GCD's, whose rules stand, and Victoria County's, "
-      "Texana's, Hemphill County UWCD's and Middle Trinity GCD's, whose later rules are read, say no such thing")
+      "rules by sha256. So does the clause of Prairielands GCD, the one district whose site listed later rules at "
+      "the looks of 2026-12-14 and whose later rules are not yet read. Refugio GCD's, whose rules stand, and Victoria "
+      "County's, Texana's, Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga UWCD's, "
+      "whose later rules are read, say no such thing")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -50348,6 +50378,148 @@ check(_xmz14["MCLENNAN COUNTY"] == (_Xmz14.format(0.25, 25) + ", the figure of M
       "figure leaves the general figure standing")
 del _ymz14, _rdmz14, _fhmz14, _emz14, _zmz14, _SINCEmz14, _rawmz14, _tmz14, _NEWmz14, _qmz14, _wmz14, _fbmz14, _fcmz14
 del _femz14, _fnmz14, _CAPmz14, _ONmz14, _RXmz14, _sbmz14, _semz14, _fgmz14, _dcmz14, _xmz14, _Xmz14
+
+# ---------------------------------------- Lower Trinity GCD's rules as amended October 22, 2026 (2026-12-14)
+# The amendments add no per-acre figure. They add how the Board sets a volume: Rule 5.6A has it determine a production
+# limit for an application it must act on, and Rule 5.13 prices production above a permit. Rule 3.6 is rewritten, so the
+# entry's words on which wells need a permit are read again from it.
+print("\nLower Trinity GCD's rules as amended October 22, 2026: the Board's production limit, and the block read again")
+import districtoilfield as _doflt14                                           # noqa: E402
+import readiness as _rdlt14                                                   # noqa: E402
+import yaml as _ymllt14                                                       # noqa: E402
+_nlt14 = "Lower Trinity Groundwater Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhlt14:
+    _elt14 = ((_ymllt14.safe_load(_fhlt14) or {}).get("districts") or {}).get(_nlt14) or {}
+_blt14 = _doflt14.blocks().get(_nlt14) or {}
+_NEWlt14 = "1363d256d5359672d4115b3814a97f2f36882d3f962004c84c183ce3f29c0c68"
+_OLDlt14 = "29cd2ecaf85edb7c246221fd83d9bf34177419f37dd154707af83ea3cd05ab57"
+_URLlt14 = "https://www.waterwells.info/_files/ugd/125bf6_d2e8c3be673c48389eb6c5dfe4812740.pdf"
+check(_elt14.get("production_limit_afy_per_acre") is None and _elt14.get("status") == "NO_CAP"
+      and "the Board shall determine the production limit" in _elt14.get("basis", "")
+      and "as established by the Board pursuant to Rule 5.6A" in _elt14["basis"]
+      and "for every well unless the well is used solely for an exempt use" in _elt14.get("not_unlimited", "")
+      and "regardless of whether the well is currently capable" not in _elt14["not_unlimited"]
+      and "$100 per 1,000 gallons of excess production" in _elt14["not_unlimited"]
+      and "Trigger Levels" in _elt14.get("what_the_board_weighs", "")
+      and "is located within 15 feet of the failed well" in _elt14.get("replacement_well", "")
+      and "is a Major Production Application (Rule 5.6A(d))" in _elt14.get("hydrogeological_report_trigger", "")
+      and "not a district-wide stage" in _elt14.get("moratorium", "")
+      and str(_elt14.get("as_of")) == "2026-10-22" and str(_elt14.get("read_on")) == "2026-12-14"
+      and _elt14.get("source_url") == _URLlt14 and "later_rules_not_yet_read" not in _elt14
+      and "16 places differ" in _elt14.get("what_the_amendments_of_october_2026_changed", ""),
+      "Lower Trinity GCD's entry is read from the rules as amended October 22, 2026: still no per-acre figure, the "
+      "Board's production limit under Rule 5.6A, Rule 3.6 as rewritten, the penalty of Rule 5.13, the replacement "
+      "well and the Trigger Level, and it no longer says later rules wait to be read")
+_rawlt14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "lower-trinity-groundwater-conservation-district--3fa68adf.txt")
+_tlt14 = None
+if os.path.exists(_rawlt14):
+    with open(_rawlt14, encoding="utf-8") as _fhlt14:
+        _tlt14 = " ".join(_fhlt14.read().split())
+_qlt14 = [q for v in _elt14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+_bqlt14 = [a["quote"] for a in _blt14.values() if isinstance(a, dict) and a.get("quote")]
+check(len(_qlt14) == 19 and len(_bqlt14) == 5
+      and (_tlt14 is None or all(" ".join(q.split()) in _tlt14 for q in _qlt14 + _bqlt14))
+      and "may impose an export Fee or surcharge in accordance with Section 36.122(e-2, Water Code" in _qlt14,
+      f"  the nineteen passages its fields quote and the block's five are the later rules' own words, the export "
+      f"citation as the rule prints it ({'checked' if _tlt14 else 'the text is not on this machine'})")
+check({q: str((_blt14.get(q) or {}).get("value")) for q in _doflt14.VALUES if q != "term_or_temporary_permit"}
+      == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT",
+          "production_water_requires_permit": "SILENT", "oilfield_well_registration": "REQUIRED",
+          "meter_or_report": "REQUIRED", "export_permit_required": "YES"}
+      and _blt14.get("source_sha256") == _NEWlt14 and _blt14.get("source_url") == _URLlt14
+      and str(_blt14.get("read_on")) == "2026-12-14" and "superseded" not in _blt14
+      and _blt14.get("read_from", "").endswith("District Rules, as amended and approved October 22, 2026")
+      and _blt14.get("read_before", "").startswith(f"from the rules adopted January 23, 2026 (sha256 {_OLDlt14}), on "
+                                                   "2026-10-29."),
+      "  the block's seven answers stand and it names the later rules by their hash, the earlier ones kept beside it")
+_clt14 = _doflt14.clause("Lower Trinity GCD")
+check(_clt14.startswith("Lower Trinity Groundwater Conservation District's own rules on oilfield water (Lower Trinity "
+                        "Groundwater Conservation District, District Rules, as amended and approved October 22, 2026, "
+                        "read by hand 2026-12-14): a well supplying a drilling rig is exempt on conditions (Rule "
+                        "3.3(b); Rule 3.7; Rule 3.8(a))")
+      and "superseded these" not in _clt14 and "moving the water out of the district needs a permit (Rule 14.1-14.2)"
+      in _clt14 and _clt14.endswith("the board decides each application"),
+      "  the clause opens on the later rules and no longer says they are unread")
+_wlt14 = _rdlt14.water_readiness({"parcel.gcd": "Lower Trinity GCD", "parcel.gross_acres": 200.0,
+                                  "parcel.county": "Polk"}, {"water_afy": 500.0})
+check(any("Lower Trinity Groundwater Conservation District's rules set no per-acre production cap" in f
+          and "as of 2026-10-22; NO_CAP" in f for f in _wlt14["facts"])
+      and any("a separate export permit is required" in c and c.endswith("only if water leaves the district")
+              for c in _wlt14["confirm"])
+      and not any("cap short of the target" in p for p in _wlt14["penalties"]),
+      "  the water read of a tract in the District says its rules set no per-acre cap, by the later rules' date, and "
+      "keeps the export permit as a thing to confirm")
+del _doflt14, _rdlt14, _ymllt14, _nlt14, _fhlt14, _elt14, _blt14, _NEWlt14, _OLDlt14, _URLlt14, _rawlt14, _tlt14
+del _qlt14, _bqlt14, _clt14, _wlt14
+
+# ---------------------------------------- Saratoga UWCD's rules as amended September 28, 2026 (2026-12-14)
+# The amendments state production limits for the first time: half an acre-foot an acre a year over three aquifer
+# subdivisions and a tenth over the Hickory (Rule 6.4(f)(4)), in force until the Board sets another value
+# (6.4(h)(2)). A Lampasas County tract's water read had said the rules set no per-acre cap.
+print("\nSaratoga UWCD's rules as amended September 28, 2026: a per-acre limit by aquifer subdivision")
+import readiness as _rdsa14                                                   # noqa: E402
+import yaml as _ymlsa14                                                       # noqa: E402
+_nsa14 = "Saratoga Underground Water Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhsa14:
+    _esa14 = ((_ymlsa14.safe_load(_fhsa14) or {}).get("districts") or {}).get(_nsa14) or {}
+check(_esa14.get("status") == "VERIFIED" and _esa14.get("production_limit_afy_per_acre") == 0.5
+      and _esa14.get("capped_permit") == "the annual production of a non-exempt well"
+      and "Ellenburger–San Saba subdivision, and 0.1 for each" in _esa14.get("limit_as_the_rule_states_it", "")
+      and "a maximum, and a permit may be for less" in _esa14.get("not_an_entitlement", "")
+      and "Only the fourth carries figures" in _esa14.get("other_methods_the_rule_names", "")
+      and "may not change a figure" in _esa14.get("how_the_figures_change", "")
+      and "an exempt well is outside the limits" in _esa14.get("where_the_cap_does_not_reach", "")
+      and "a temporary water supply for drilling, for a period not to exceed 180 days"
+      in _esa14.get("general_permits_by_rule", "")
+      and "3,000 and 1,000 feet" in _esa14.get("spacing", "")
+      and "up to five (5) years" in _esa14.get("permit_term", "")
+      and "$25,000.00 per day for each violation" in _esa14.get("enforcement", "")
+      and str(_esa14.get("as_of")) == "2026-09-28" and str(_esa14.get("read_on")) == "2026-12-14"
+      and _esa14.get("source_url", "").endswith("/final_20260930_suwcd_rules_revised.pdf")
+      and "later_rules_not_yet_read" not in _esa14
+      and "54 places differ" in _esa14.get("what_the_amendments_of_september_2026_changed", ""),
+      "Saratoga UWCD's entry is read from the rules as amended September 28, 2026: the per-acre figures as a maximum a "
+      "permit may fall under, the other methods the rule names, how a figure may change, the exempt well outside the "
+      "limits, the general permits by rule, spacing, the five-year permit and the penalty, and it no longer says "
+      "later rules wait to be read")
+_rawsa14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "saratoga-underground-water-conservation-district--11a219fc.txt")
+_tsa14 = None
+if os.path.exists(_rawsa14):
+    with open(_rawsa14, encoding="utf-8") as _fhsa14:
+        _tsa14 = " ".join(_fhsa14.read().split())
+_qsa14 = [q for v in _esa14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+check(len(_qsa14) == 28 and (_tsa14 is None or all(" ".join(q.split()) in _tsa14 for q in _qsa14))
+      and any(q.startswith("The maximum annual production authorized for a non-exempt well is (A) 0.5 acre-foot per "
+                           "year for each contiguous acre") and q.endswith("the producing Hickory subdivision")
+              for q in _qsa14)
+      and ("The spacing distances stated in Subsection(e) and the production limits stated in Subsection(f) govern "
+           "until the Board establishes a different value for that area.") in _qsa14,
+      f"  the twenty-eight passages its fields quote are the later rules' own words, the two figures and the sentence "
+      f"that puts them in force among them ({'checked' if _tsa14 else 'the text is not on this machine'})")
+_wsa14 = _rdsa14.water_readiness({"parcel.gcd": "Saratoga UWCD", "parcel.gross_acres": 200.0,
+                                  "parcel.county": "Lampasas"}, {"water_afy": 500.0})
+_fsa14 = " | ".join(_wsa14["facts"])
+check("rules cap the annual production of a non-exempt well at the lesser of the board's own determination and 0.5 "
+      "acre-ft per contiguous controlled acre a year for a well in the Trinity, Marble Falls or Ellenburger-San Saba "
+      "subdivision, 0.1 acre-ft per contiguous controlled acre a year for a well in the Hickory subdivision; the rule "
+      "states it as 0.5 acre-foot per year for each contiguous acre owned or controlled by the applicant" in _fsa14
+      and "— a ceiling on a permit, not a grant (" in _fsa14 and "an exempt well is outside the limits" in _fsa14
+      and "as of 2026-09-28; VERIFIED)" in _fsa14 and "no per-acre production cap" not in _fsa14,
+      "the water read of a Lampasas County tract states each subdivision's figure, and the rule's own words for it, as "
+      "a ceiling on a permit, and says an exempt well is outside it: it had said the rules set no per-acre cap")
+check(any("district cap short of the target: 100 acre-ft/yr allowed on 200 acres against 500 needed" in p
+          for p in _wsa14["penalties"])
+      and any("Until then the rule took the greater of the schedule and the statute" in c
+              and c.endswith("only if water leaves the district") for c in _wsa14["confirm"]),
+      "  200 acres carry at most 100 acre-feet a year at the larger figure, short of a need of 500, and the transport "
+      "permit with its capped fee is a thing to confirm")
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhsa14:
+    _dirsa14 = {d.get("name"): d for d in json.load(_fhsa14)["districts"]}
+check((_dirsa14.get(_nsa14) or {}).get("rules_status") == "VERIFIED",
+      "  the directory carries Saratoga UWCD as VERIFIED, where it had been read with no per-acre cap")
+del _rdsa14, _ymlsa14, _nsa14, _fhsa14, _esa14, _rawsa14, _tsa14, _qsa14, _wsa14, _fsa14, _dirsa14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

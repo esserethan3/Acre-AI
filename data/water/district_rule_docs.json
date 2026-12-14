@@ -5242,108 +5242,120 @@
    ],
    "documents":[
     {
-     "bytes":9138907,
+     "admitted_by":"the file extension in the URL",
+     "bytes":9115616,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 15:35:23 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
+     "last_modified":"Thu, 29 Oct 2026 22:31:22 GMT",
+     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules of the District (Version 20261019)",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.rgcd.org/files/3704f5066/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf"
+     "url":"https://www.rgcd.org/files/1deec1cfc/RGCD+-+Rule+Comparison+of+2024+Adopted+to+2026+Proposed+20261019.pdf"
     },
     {
-     "bytes":9127201,
+     "admitted_by":"the file extension in the URL",
+     "bytes":9077146,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Sun, 16 Aug 2026 20:38:25 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Version 20260720",
+     "last_modified":"Thu, 29 Oct 2026 22:26:26 GMT",
+     "link_text":"2026 Proposed Rules of the District (Version 20261019)",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.rgcd.org/files/a4e519708/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed+Ver+20260720.pdf"
+     "url":"https://www.rgcd.org/files/ae082cbe8/RGCD+-+Rules+of+the+District+-+2026+Proposed+Rules+of+the+District+-+20261019.pdf"
     },
     {
-     "bytes":9108645,
+     "admitted_by":"the file extension in the URL",
+     "bytes":586367,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 15:35:44 GMT",
-     "link_text":"Comparison of 2026 Proposed Rules - Version 20260720 to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
+     "last_modified":"Thu, 15 Oct 2026 21:08:41 GMT",
+     "link_text":"Comparison of 2024 Adopted Rules to Alternate Rule Revisions - RGCD General Manager (Version 20261015)",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.rgcd.org/files/85015e3e0/RGCD+-+Rule+Comparison+2026+Proposed+Rev+20260720+to+2026+GM+Proposed+Rev+20260827.pdf"
+     "url":"https://www.rgcd.org/files/b14f83459/RGCD+-+Rule+Comparison+of+2024+Adopted+to+GM+Alternate+20261015.pdf"
     },
     {
-     "bytes":9080812,
-     "content_type":"application/pdf",
-     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 01 Sep 2026 15:35:03 GMT",
-     "link_text":"2026 Proposed Rules of the District - Management Recommended Revisions - Version 20260827",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.rgcd.org/files/f112d4547/RGCD+-+Rules+of+the+District+-+Management+Recommended+Revisions+-+20260827.pdf"
-    },
-    {
-     "bytes":9070817,
-     "content_type":"application/pdf",
-     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Sun, 16 Aug 2026 20:37:28 GMT",
-     "link_text":"2026 Proposed Rules of the District - Version 20260720",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.rgcd.org/files/61490cb9a/RGCD+-+Rules+of+the+District+-+2026+Proposed+-+Rev+20260720.pdf"
-    },
-    {
-     "bytes":7691627,
-     "content_type":"application/pdf",
-     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 23 Jun 2026 20:48:37 GMT",
-     "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.rgcd.org/files/3f7d56c7a/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf"
-    },
-    {
-     "bytes":7636407,
-     "content_type":"application/pdf",
-     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
-     "last_modified":"Tue, 23 Jun 2026 20:45:43 GMT",
-     "link_text":"2026 Proposed Rules of the District",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.rgcd.org/files/fd8af5a7e/RGCD+-+Rules+of+the+District+-+2026+Proposed.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":517168,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/rules-of-the-district",
      "last_modified":"Fri, 01 Nov 2024 14:49:19 GMT",
      "link_text":"Rules of the District",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":498625,
+     "content_type":"application/pdf",
+     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
+     "last_modified":"Thu, 29 Oct 2026 22:33:25 GMT",
+     "link_text":"Comparison of Alternate Rule Revisions - General Manager Version 20261015 to Version 20261029",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.rgcd.org/files/7673b88b5/RGCD+-+Rule+Comparison+of+GM+Alternate+20261015+to+GM+Alternate+20261029.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":495500,
+     "content_type":"application/pdf",
+     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
+     "last_modified":"Thu, 15 Oct 2026 21:08:26 GMT",
+     "link_text":"Alternate Rule Revisions - RGCD General Manager (Version 20261015)",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.rgcd.org/files/ccc71af83/RGCD+-+2026+Proposed+Rules+-+GM+Alternate+Revisions+-+Ver+20261015.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":495428,
+     "content_type":"application/pdf",
+     "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
+     "last_modified":"Thu, 29 Oct 2026 22:32:45 GMT",
+     "link_text":"Alternate Rule Revisions - RGCD General Manager (Version 20261029)",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.rgcd.org/files/5a29054e4/RGCD+-+2026+Proposed+Rules+-+GM+Alternate+Revisions+-+Ver+20261029.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":3619959,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/management-plan-of-the-district",
      "last_modified":"Wed, 16 Aug 2023 20:51:19 GMT",
      "link_text":"Management Plan of the District",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.rgcd.org/files/02e2fe433/RGCD+-+Management+Plan+-+FY2023+-+Adopted+-+Optimized.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":512833,
      "content_type":"application/pdf",
      "found_on":"https://www.rgcd.org/management-plan-of-the-district",
      "last_modified":"Wed, 16 Aug 2023 20:51:58 GMT",
      "link_text":"TWDB - Designation of Management Plan Administratively Complete",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.rgcd.org/files/6c9937447/RGCD+-+TWDB+-+Management+Plan+Certificate+-+20230815.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-13",
+   "looked_at_before":"2026-09-16",
+   "not_kept":{
+    "may_name_a_person":1
+   },
    "pages":[
     {
      "role":"home",
@@ -5377,7 +5389,29 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.rgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.rgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.rgcd.org"
   },
@@ -6931,10 +6965,11 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":353,
+  "documents":352,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "not_kept":{
-   "comments_on_a_proposal":5
+   "comments_on_a_proposal":5,
+   "may_name_a_person":1
   },
   "refused_by_robots":[],
   "refused_on_record":[],
@@ -6963,7 +6998,7 @@
   },
   "version":"district-rule-docs-9",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "what_is_not_kept":"links counted on a district's record and neither kept nor followed, by reason: comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial or a title before a capitalised word, as a person's name is written. No person's name is stored. From 2026-12-13; the records of the crawls before that day were brought under it the same day without a new crawl (--scrub).",
+  "what_is_not_kept":"links counted on a district's record and neither kept nor followed, by reason: comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial, a title or a common given name before a word that is no word for a document or a place, as a person's name is written. No person's name is stored. From 2026-12-13; the records of the crawls before that day were brought under it the same day without a new crawl (--scrub).",
   "with_a_document_naming_itself_rules":79,
   "with_any_candidate":80,
   "with_no_candidate":21,

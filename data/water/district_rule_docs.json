@@ -24,98 +24,105 @@
    ],
    "documents":[
     {
-     "bytes":1812786,
+     "admitted_by":"the file extension in the URL",
+     "bytes":3234886,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/governingdocuments/",
-     "last_modified":"Tue, 26 Aug 2025 15:50:14 GMT",
+     "last_modified":"Thu, 05 Nov 2026 19:30:13 GMT",
      "link_text":"View Document >>",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
+     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-2-10.16.2026_FINAL.pdf"
     },
     {
-     "bytes":1778764,
+     "admitted_by":"the file extension in the URL",
+     "bytes":3148114,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/governingdocuments/",
-     "last_modified":"Tue, 19 Dec 2023 21:34:49 GMT",
+     "last_modified":"Thu, 05 Nov 2026 19:30:05 GMT",
      "link_text":"View Document >>",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-2-Rule-5-Well-Construction-Standards.pdf"
+     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":6363485,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/governingdocuments/",
      "last_modified":"Fri, 11 Oct 2024 19:45:07 GMT",
      "link_text":"View Management Plan>>",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://bseacd.org/uploads/bseacd_mgmt_plan2022_amended_081524b.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":581527,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/governingdocuments/",
      "last_modified":"Tue, 25 Nov 2025 18:41:38 GMT",
      "link_text":"View Document >>",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://bseacd.org/uploads/Enforcement-Plan.FINAL_.APPROVED_20241114-1.pdf"
     },
     {
-     "bytes":446728,
-     "content_type":"application/pdf",
-     "found_on":"https://bseacd.org/permittee-drought-compliance/",
-     "last_modified":"Mon, 27 Jun 2022 16:13:20 GMT",
-     "link_text":"Example UCP for Limited Production Permit >>",
-     "names_itself_rules":false,
-     "status":200,
-     "url":"https://bseacd.org/uploads/UCP_LPP.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":255400,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/types-of-well-permits/",
      "last_modified":"Tue, 10 Dec 2024 15:13:26 GMT",
      "link_text":"Obtain a Production Permit for an Existing Well",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://bseacd.org/uploads/App-for-Production-Permit-1.pdf"
     },
     {
-     "bytes":241294,
-     "content_type":"application/pdf",
-     "found_on":"https://bseacd.org/governingdocuments/",
-     "last_modified":"Fri, 20 Jun 2025 20:31:27 GMT",
-     "link_text":"View Document >>",
-     "names_itself_rules":false,
-     "status":200,
-     "url":"https://bseacd.org/uploads/BSEACD-FY25-fee-schedule_ADOPTED_20241114-1.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":205468,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/types-of-well-permits/",
      "last_modified":"Tue, 06 Dec 2022 14:33:34 GMT",
      "link_text":"Permit to Plug/Cap a Handdug/Shallow Well",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://bseacd.org/uploads/App-for-Plug-Cap-Well-handdug-shallow.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":205263,
      "content_type":"application/pdf",
      "found_on":"https://bseacd.org/types-of-well-permits/",
      "last_modified":"Tue, 06 Dec 2022 14:33:37 GMT",
      "link_text":"Permit to Plug/Cap a Well",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://bseacd.org/uploads/App-for-Plug-Cap-Well-1.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":201175,
+     "content_type":"application/pdf",
+     "found_on":"https://bseacd.org/governingdocuments/",
+     "last_modified":"Thu, 05 Nov 2026 19:33:15 GMT",
+     "link_text":"View Document >>",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://bseacd.org/uploads/BSEACD-FY27-fee-schedule_FINAL.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -139,17 +146,56 @@
     },
     {
      "role":"rules-page",
-     "status":404,
-     "url":"https://bseacd.org/?page_id=2768"
+     "status":200,
+     "url":"https://bseacd.org/well-owners/"
     },
     {
      "role":"rules-page",
-     "status":200,
-     "url":"https://bseacd.org/permittee-drought-compliance/"
+     "status":404,
+     "url":"https://bseacd.org/?page_id=2768"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.bseacd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://bseacd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://haysgroundwater.com":{
+     "asked":false,
+     "crawl_delay":null,
+     "on_record":"haysgroundwater.com",
+     "says":"refused",
+     "status":null
+    },
+    "https://statutes.capitol.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://swtcgcd.com":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    },
+    "https://wellowner.org":{
+     "crawl_delay":null,
+     "says":"refused",
+     "status":403
+    },
+    "https://www.bseacd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.bseacd.org"
   },
@@ -211,68 +257,81 @@
    ],
    "documents":[
     {
-     "bytes":527611,
+     "admitted_by":"the file extension in the URL",
+     "bytes":682855,
      "content_type":"application/pdf",
      "found_on":"https://www.blancogroundwatertx.gov/rules",
-     "last_modified":"Thu, 03 Sep 2026 19:39:09 GMT",
-     "link_text":"PROPOSED RULE CHANGE 4.3.B.pdf",
+     "last_modified":"Sat, 31 Oct 2026 23:20:36 GMT",
+     "link_text":"ADOPTED RULES 2026-10-15",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.blancogroundwatertx.gov/files/5b35cdad0/PROPOSED+RULE+CHANGE+4.3.B.pdf"
+     "url":"https://www.blancogroundwatertx.gov/files/1343e7c61/ADOPTED+Rules+v20261019.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":520350,
      "content_type":"application/pdf",
      "found_on":"https://www.blancogroundwatertx.gov/documents",
      "last_modified":"Wed, 02 Jul 2025 19:00:05 GMT",
      "link_text":"District Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf"
     },
     {
-     "bytes":63513,
-     "content_type":"application/pdf",
-     "found_on":"https://www.blancogroundwatertx.gov/rules",
-     "last_modified":"Thu, 23 Jul 2026 21:54:37 GMT",
-     "link_text":"PROPOSED RULE AMENDMENTS 20260716.pdf",
+     "admitted_by":"the file extension in the URL",
+     "bytes":13596,
+     "content_type":"text/html",
+     "found_on":"https://www.blancogroundwatertx.gov/external-resources",
+     "last_modified":null,
+     "link_text":"Blanco County Development Rules and Regulations",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.blancogroundwatertx.gov/files/7a797bb78/PROPOSED+RULE+AMENDMENTS+20260716.pdf"
+     "url":"https://www.co.blanco.tx.us/upload/page/3972/1-23-24%20Blanco%20County%20Development%20Rules%20and%20Regulations%20approved%20by%20CC.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":16183076,
      "content_type":"application/pdf",
      "found_on":"https://www.blancogroundwatertx.gov/documents",
      "last_modified":"Wed, 06 Aug 2025 18:56:14 GMT",
      "link_text":"Groundwater Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.blancogroundwatertx.gov/files/0672b815f/GROUNDWATER-MANAGEMENT-PLAN-FINAL-WITH-ACHIEVEMENT-APPROVAL-LETTER-2025.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":4564983,
      "content_type":"application/pdf",
      "found_on":"https://www.blancogroundwatertx.gov/documents",
      "last_modified":"Wed, 02 Jul 2025 19:00:05 GMT",
      "link_text":"Groundwater Management Plan Appendices",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.blancogroundwatertx.gov/files/b9f98352e/Appendices-2023-BPGCD-GMP-revised-March-2024.pdf"
     },
     {
-     "bytes":490399,
+     "admitted_by":"the file extension in the URL",
+     "bytes":261108,
      "content_type":"application/pdf",
      "found_on":"https://www.blancogroundwatertx.gov/documents",
-     "last_modified":"Wed, 17 Sep 2025 21:47:26 GMT",
-     "link_text":"Bylaws",
+     "last_modified":"Wed, 25 Nov 2026 20:45:30 GMT",
+     "link_text":"By-Laws",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.blancogroundwatertx.gov/files/076ea8757/Bylaws+Adopted+20240815.pdf"
+     "url":"https://www.blancogroundwatertx.gov/files/0efcaca71/Bylaws+Adopted+20261119.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -287,21 +346,73 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.blancogroundwatertx.gov/why-groundwater-conservation-districts-regulate-water-quality"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.blancogroundwatertx.gov/documents"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.blancogroundwatertx.gov/forms-permits"
+     "url":"https://www.blancogroundwatertx.gov/external-resources"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.blancogroundwatertx.gov/privacy-policy"
+     "url":"https://www.blancogroundwatertx.gov/forms-permits"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://twri.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://bpgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.blancocountytexas.gov":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.blancogroundwatertx.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.co.blanco.tx.us":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://bpgcd.org/"
   },
@@ -647,6 +758,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site's robots.txt disallows this page to crawlers"
+   },
    "pages":[
     {
      "role":"home",
@@ -783,38 +898,49 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":610574,
      "content_type":"application/pdf",
      "found_on":"https://www.brewstercountygcd.com/",
      "last_modified":null,
      "link_text":"Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.brewstercountygcd.com/s/District-Rules-Dec-2025-final.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9400440,
      "content_type":"application/pdf",
      "found_on":"https://www.brewstercountygcd.com/managementplan",
      "last_modified":null,
      "link_text":"BCGCD Management Plan (Adopted November 18, 2021",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.brewstercountygcd.com/s/BCGCD_GWMGMTPlan_2021_Adopted_111821_complete-c8mk.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":402071,
      "content_type":"application/pdf",
      "found_on":"https://www.brewstercountygcd.com/rulesfeescheduleandbylaws",
      "last_modified":null,
      "link_text":"Bylaws (Adopted June 19, 2025)",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.brewstercountygcd.com/s/Bylaws-June-19-2025.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
+   "not_kept":{
+    "may_name_a_person":2,
+    "one_permit":15
+   },
    "pages":[
     {
      "role":"home",
@@ -830,10 +956,37 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.brewstercountygcd.com/managementplan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/application-packages"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.westtexasgroundwater.com":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":400
+    },
+    "https://brewstercountygcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://static1.squarespace.com":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.brewstercountygcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.westtexasgroundwater.com/"
   },
@@ -1012,28 +1165,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":878475,
      "content_type":"application/pdf",
      "found_on":"https://centraltexasgcd.org/about/district-rules/",
      "last_modified":"Thu, 27 Aug 2026 14:08:02 GMT",
      "link_text":"Open in new tab",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":8294162,
      "content_type":"application/pdf",
      "found_on":"https://centraltexasgcd.org/groundwater-management/management-plan/",
      "last_modified":"Mon, 20 Jan 2025 18:05:19 GMT",
      "link_text":"Download Current Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.centraltexasgcd.org/wp-content/uploads/2023/10/Adopted-October-25-2023-CTGCD-Management-Plan-Draft.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":260598,
+     "content_type":"application/pdf",
+     "found_on":"https://centraltexasgcd.org/district-adopts-new-rules-for-the-northeast-burnet-county-trinity-aquifer-management-zone/",
+     "last_modified":"Wed, 28 Jan 2026 20:02:12 GMT",
+     "link_text":"Download PDF [254.49 KB]",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/01/NBCTAMZ-Press-Release-1-28-26-1.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1067,7 +1237,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://centraltexasgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.centraltexasgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://www.centraltexasgcd.org/"
   },
@@ -1195,48 +1382,57 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":643647,
      "content_type":"application/pdf",
      "found_on":"https://cbgcd.com/rulesmanagement-plan/",
      "last_modified":"Tue, 26 Mar 2024 16:18:27 GMT",
      "link_text":"View the PDF rules here",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9370443,
      "content_type":"application/pdf",
      "found_on":"https://cbgcd.com/management-plan/",
      "last_modified":"Thu, 15 May 2025 17:48:23 GMT",
      "link_text":"View the PDF management plan here",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://cbgcd.com/wp-content/uploads/2025/05/CBGCD-Management-Plan.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":6595846,
      "content_type":"application/pdf",
      "found_on":"https://cbgcd.com/management-plan/",
      "last_modified":"Wed, 10 Apr 2019 18:57:45 GMT",
      "link_text":"View the PDF management plan here",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://cbgcd.com/wp-content/uploads/pdf/DOC052.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1225783,
      "content_type":"application/pdf",
      "found_on":"https://cbgcd.com/management-plan/",
      "last_modified":"Wed, 11 Mar 2020 14:53:50 GMT",
      "link_text":"View the PDF management plan here",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://cbgcd.com/wp-content/uploads/pdf/2019-CBGCD-Management-Plan-Approved.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1255,7 +1451,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://cbgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.cbgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.cbgcd.com/"
   },
@@ -1266,198 +1474,237 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":665874,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 15:39:56 GMT",
      "link_text":"CPGCD Rules and Bylaws",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9846,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:43:46 GMT",
      "link_text":"September 15, 2022 - Rule Amendment Hearing",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/Rule-Amendment-ph-hearing-09152022.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":21209440,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Thu, 23 Jul 2026 16:42:25 GMT",
      "link_text":"CPGCD Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2026/07/2025-CPGCD-ApprovedMgmtPlan.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":190973,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:52:38 GMT",
      "link_text":"April 20, 2023 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-04202023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":116709,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:43:37 GMT",
      "link_text":"July 28, 2022 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-7-28-2022.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":76311,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Thu, 03 Aug 2017 20:17:10 GMT",
      "link_text":"June 26, 2014 - PH Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/pdf/PublicHearing-6-26-2014-ManagementPlan.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":75829,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Thu, 03 Aug 2017 20:17:10 GMT",
      "link_text":"November 20, 2014 - PH Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/pdf/PH-MangementPlan-11-20-2014.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":69776,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Wed, 09 May 2018 15:36:18 GMT",
      "link_text":"April 13, 2017 - Permit Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2018/05/permit-ph-hearing-4-13-2017.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":25094,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Wed, 09 May 2018 15:36:25 GMT",
      "link_text":"March 29, 2018 - Permit Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2018/05/permit-ph-hearing3-29-2018.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":25094,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Wed, 09 May 2018 15:36:22 GMT",
      "link_text":"November 9, 2017- Permit Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2018/05/permit-ph-hearing-11-9-2017.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":23291,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Wed, 09 May 2018 15:36:20 GMT",
      "link_text":"July 20, 2017 - Permit Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2018/05/permit-ph-hearing-7-20-2017.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":10339,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:35:42 GMT",
      "link_text":"December 2, 2021 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-12-2-2021.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":10220,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:43:35 GMT",
      "link_text":"May 19, 2022 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-5-19-2022.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":10038,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:52:45 GMT",
      "link_text":"December 5, 2023 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-12052023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9988,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:52:40 GMT",
      "link_text":"May 25, 2023 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-05252023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9661,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:52:43 GMT",
      "link_text":"August 17, 2023 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-08172023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9661,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:52:37 GMT",
      "link_text":"September 7, 2023 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-9-7-2023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9640,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 14:48:27 GMT",
      "link_text":"December 1, 2022 - Permit Public Hearing",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/permit-ph-hearing-12-1-2022.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":9242,
      "content_type":"application/pdf",
      "found_on":"https://coastalplainsgcd.com/regulatory-info/",
      "last_modified":"Tue, 08 Apr 2025 15:52:12 GMT",
      "link_text":"December 5, 2023 - Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/Management-PH-12-5-2023.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1471,7 +1718,14 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://coastalplainsgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://coastalplainsgcd.com/"
   },
@@ -1528,6 +1782,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site was reached and no document naming itself rules, other than a proposal, was found on the pages read, where the earlier look had found one: the earlier record is kept"
+   },
    "pages":[
     {
      "role":"home",
@@ -1562,38 +1820,69 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":202717,
      "content_type":"application/pdf",
      "found_on":"https://www.comaltrinitygcd.com/rules-f4x40",
      "last_modified":"Mon, 04 Jan 2016 20:16:42 GMT",
      "link_text":"Chapter 1 Authority of District, Purpose of Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf"
     },
     {
-     "bytes":111871,
+     "admitted_by":"the file extension in the URL",
+     "bytes":201669,
      "content_type":"application/pdf",
      "found_on":"https://www.comaltrinitygcd.com/rules-f4x40",
-     "last_modified":"Tue, 05 Jun 2018 21:04:55 GMT",
+     "last_modified":"Fri, 13 Nov 2026 19:07:43 GMT",
      "link_text":"Chapter 8. Procedural Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_1f4d43ad2e0c448da1da946eafd18ce5.pdf"
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_b11c8cb255f84eeb999e94b682cc3839.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":20229688,
      "content_type":"application/pdf",
      "found_on":"https://www.comaltrinitygcd.com/management-plan",
      "last_modified":"Mon, 14 Aug 2023 15:33:54 GMT",
      "link_text":"CTGCD Management Plan (TWDB Approval May 5, 2023)",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_f1874ee9bfd0449ea18f331f5e1f4110.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":155732,
+     "content_type":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "found_on":"https://www.comaltrinitygcd.com/district",
+     "last_modified":"Fri, 28 Aug 2015 00:05:36 GMT",
+     "link_text":"Word Document",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_3c6e56ff219445d08412a82a472315d7.docx?dn=Chapter%2036%20Water%20Code.docx"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":25176,
+     "content_type":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "found_on":"https://www.comaltrinitygcd.com/district",
+     "last_modified":"Fri, 28 Aug 2015 00:13:55 GMT",
+     "link_text":"Word Document",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_66279cca3f344592834afebbde549fdb.docx?dn=HB%20No.%202407.docx"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1609,10 +1898,32 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.comaltrinitygcd.com/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/district"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.statutes.legis.state.tx.us":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://statutes.capitol.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.comaltrinitygcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.comaltrinitygcd.com/"
   },
@@ -1629,31 +1940,19 @@
      "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/",
-     "last_modified":"Mon, 17 Aug 2026 06:49:10 GMT",
-     "link_text":"Draft Permit",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/communications-and-government-affairs/",
+     "last_modified":"Thu, 17 Sep 2026 21:54:25 GMT",
+     "link_text":"Annexation Ordinance History",
      "names_itself_rules":false,
      "served_content_type":null,
      "status":200,
-     "url":"https://www.corpuschristitx.gov/media/wenpnsoh/inner-harbor-desalination-plant-draft-permit.pdf"
+     "url":"https://www.corpuschristitx.gov/media/jt5ks3cl/annexation-ordinance-history.pdf"
     },
     {
      "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/",
-     "last_modified":"Mon, 17 Aug 2026 06:49:03 GMT",
-     "link_text":"Draft Permit",
-     "names_itself_rules":false,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://www.corpuschristitx.gov/media/rovbazg0/inner-harbor-seawater-desalination-project-tpdes-draft-permit-wq000528900.pdf"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
-     "bytes":null,
-     "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/communications-and-government-affairs/",
      "last_modified":"Mon, 17 Aug 2026 06:48:57 GMT",
      "link_text":"Police Academy Roster - July 2026",
      "names_itself_rules":false,
@@ -1665,29 +1964,21 @@
      "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/communications-and-government-affairs/",
      "last_modified":"Mon, 17 Aug 2026 06:49:12 GMT",
      "link_text":"North Beach Development Plan Overview (2011)",
      "names_itself_rules":false,
      "served_content_type":null,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/xolacvre/north-beach-development-project-overview.pdf"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
-     "bytes":null,
-     "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
-     "last_modified":"Mon, 17 Aug 2026 06:48:54 GMT",
-     "link_text":"Annexation Ordinance History",
-     "names_itself_rules":false,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://www.corpuschristitx.gov/media/jt5ks3cl/annexation-ordinance-history.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
+   "not_kept":{
+    "one_permit":2
+   },
    "pages":[
     {
      "role":"home",
@@ -1712,15 +2003,52 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/"
+     "url":"https://www.corpuschristitx.gov/department-directory/communications-and-government-affairs/"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/"
+     "url":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.ccparkandrec.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.txcourts.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://careers.ccpolice.com":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://library.municode.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://texascourthelp.gov":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.corpuschristitx.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.txcourts.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index"
@@ -1732,108 +2060,153 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":683947,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/rules/",
      "last_modified":"Tue, 04 Aug 2026 21:11:21 GMT",
      "link_text":"CCGCD RULES effective July 13, 2026",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":21995967,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Tue, 14 Jan 2025 16:37:31 GMT",
      "link_text":"CCGCD Management Plan 2025",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2025/01/CCGCD_Management-Plan_2025_01_13_FINAL.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":7028619,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Tue, 12 Nov 2024 20:43:47 GMT",
      "link_text":"CCGCD Management Plan 2024",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2024/11/CCGCD-Management-Plan_2024-01-09.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":4215678,
+     "content_type":"application/pdf",
+     "found_on":"https://ccgcd.org/education/resources/",
+     "last_modified":"Thu, 17 Mar 2016 18:25:04 GMT",
+     "link_text":"Water Conservation An Overview for Hill Country Residents",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://ccgcd.org/wp-content/uploads/2016/03/Water-Conservation-PPT-Draft-2.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":4162833,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 16 Jan 2020 19:33:47 GMT",
      "link_text":"CCGCD Management Plan 2020",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"http://ccgcd.org/wp-content/uploads/2020/01/CCGCD-Management-Plan_2020-1-13.pdf"
+     "url":"https://ccgcd.org/wp-content/uploads/2020/01/CCGCD-Management-Plan_2020-1-13.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1434095,
+     "content_type":"application/pdf",
+     "found_on":"https://ccgcd.org/education/resources/",
+     "last_modified":"Thu, 17 Mar 2016 18:24:55 GMT",
+     "link_text":"Rainwater Harvesting An Overview for Hill Country Residents",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://ccgcd.org/wp-content/uploads/2016/03/Rainwater-Harvesting-PPT-Draft-1.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":932969,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 17 Mar 2016 16:59:36 GMT",
      "link_text":"CCGCD Management Plan 2004",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"http://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2004-06-30.pdf"
+     "url":"https://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2004-06-30.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":915970,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 17 Mar 2016 16:59:40 GMT",
      "link_text":"CCGCD Management Plan 2015",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"http://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2015-01-20.pdf"
+     "url":"https://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2015-01-20.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":801296,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 17 Mar 2016 16:59:38 GMT",
      "link_text":"CCGCD Management Plan 2009",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"http://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2009-12-14.pdf"
+     "url":"https://ccgcd.org/wp-content/uploads/2016/03/CCGCD-Management-Plan-2009-12-14.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":791308,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 11 Sep 2025 17:56:23 GMT",
      "link_text":"Tier 2 Regulatory Exempt Well Construction Standard",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2025/09/Well-Construction-Diagram-T2-1.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":787792,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Thu, 11 Sep 2025 17:56:31 GMT",
      "link_text":"Tiew 4 Permitted Non-Exempt Well Construction Standard",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2025/09/Well-Construction-Diagram-T4.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":123797,
      "content_type":"application/pdf",
      "found_on":"https://ccgcd.org/",
      "last_modified":"Tue, 05 May 2026 20:02:18 GMT",
      "link_text":"Tier 3 Permitted Low Production Well Construction Standard",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ccgcd.org/wp-content/uploads/2026/05/Well-Construction-Diagram-T3.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1844,10 +2217,27 @@
      "role":"rules-page",
      "status":200,
      "url":"https://ccgcd.org/rules/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://ccgcd.org/education/resources/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://ccgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://get.adobe.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://ccgcd.org/"
   },
@@ -1873,7 +2263,8 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -1887,7 +2278,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.co.culberson.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.co.culberson.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"PARTIAL",
    "status":200,
    "website":"http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict"
   },
@@ -1898,38 +2301,105 @@
    ],
    "documents":[
     {
-     "bytes":517634,
+     "admitted_by":"the file extension in the URL",
+     "bytes":685252,
      "content_type":"application/pdf",
      "found_on":"http://www.duvalgcd.com/",
-     "last_modified":"Fri, 15 Jun 2018 06:00:00 GMT",
-     "link_text":"2018 District Rules here",
+     "last_modified":"Sat, 05 Dec 2026 00:25:25 GMT",
+     "link_text":"2026 District Rules here",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"http://www.duvalgcd.com/docs/2018rules.pdf"
+     "url":"http://www.duvalgcd.com/docs/2026Rules.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":584477,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Sat, 15 Aug 2026 20:10:35 GMT",
+     "link_text":"Download Here (PDF)",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/2026ProposedRules.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":538794,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Tue, 01 Dec 2026 06:31:13 GMT",
+     "link_text":"Download Here (PDF)",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/122026CeiloVistaandURIPublicHearingforPermitApplications.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":316913,
      "content_type":"application/pdf",
      "found_on":"http://www.duvalgcd.com/",
      "last_modified":"Thu, 08 Feb 2018 06:00:00 GMT",
      "link_text":"2018 Texas Water Development Board Approval Letter for Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.duvalgcd.com/docs/2018 management plan approval letter.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":160358,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Tue, 03 Nov 2026 16:50:19 GMT",
+     "link_text":"Groundwater Policy: Simple Analogies, Difficult Decisions",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/GroundwaterPolicySimpleAnalogiesDifficultDecisions.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":82304,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Wed, 02 Dec 2026 01:52:15 GMT",
+     "link_text":"Download Here (PDF)",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.duvalgcd.com/agendas/20261215-decemberagenda.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":74703,
      "content_type":"application/pdf",
      "found_on":"http://www.duvalgcd.com/",
      "last_modified":"Tue, 19 May 2026 11:40:00 GMT",
      "link_text":"Well Operation and Production Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.duvalgcd.com/docs/2026-03OperatingPermitApplication.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":42324,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Mon, 06 Jul 2026 05:49:17 GMT",
+     "link_text":"Download Here (PDF)",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/2026balletapplication.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1938,7 +2408,14 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.duvalgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.duvalgcd.com/"
   },
@@ -1958,18 +2435,21 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1986712,
      "content_type":"application/pdf",
      "found_on":"https://www.edwardsaquifer.org/aquifer-protection/management-of-regulated-substance-storage/",
      "last_modified":"Mon, 21 Apr 2025 21:32:35 GMT",
      "link_text":"EAA-Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Rules.pdf"
     }
    ],
    "kind":"other groundwater authority",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -1980,11 +2460,6 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.edwardsaquifer.org/aquifer-science/maps-gis/regulatory-zone-maps/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.edwardsaquifer.org/aquifer-protection/management-of-regulated-substance-storage/login/"
     },
     {
      "role":"rules-page",
@@ -2000,10 +2475,32 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.edwardsaquifer.org/aquifer-protection/management-of-regulated-substance-storage/#advgb-tabs-tab2"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.edwardsaquifer.org/divisions/external-regulatory-affairs/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://user-qzm76pf.cld.bz":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.eahcprenewal.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.edwardsaquifer.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.edwardsaquifer.org/"
   },
@@ -2066,7 +2563,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2087,9 +2585,31 @@
      "role":"rules-page",
      "status":200,
      "url":"https://evergreenuwcd.org/district-information/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://evergreenuwcd.org/resources/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://evergreenuwcd.org/resources/"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.evergreenuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://evergreenuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.evergreenuwcd.org"
@@ -2101,38 +2621,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":130030,
      "content_type":"application/pdf",
      "found_on":"https://www.fayettecountygroundwater.com/district-rules",
      "last_modified":"Thu, 07 May 2026 13:49:41 GMT",
      "link_text":"SUMMARY OF DISTRICT RULES REVISIONS APPROVED ON MAY 4, 2026",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_ac212fd2e220488d8e9687d5a740ad66.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":18286566,
      "content_type":"application/pdf",
      "found_on":"https://www.fayettecountygroundwater.com/district-rules",
      "last_modified":"Tue, 06 Feb 2024 18:53:34 GMT",
      "link_text":"FCGCD Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_d440114b8a1c4357964b346ff2975b7a.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":271586,
      "content_type":"application/pdf",
      "found_on":"https://www.fayettecountygroundwater.com/district-rules",
      "last_modified":"Fri, 17 Jul 2026 13:43:02 GMT",
      "link_text":"District By-Laws - Adopted by the District on November 5, 2002 and amended on June 7, 2004, May 2, 2005, June 6, 2005 and March 5, 2012.",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_d06f714f79044eb0bef2327a3ad4c462.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -2143,10 +2670,27 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.fayettecountygroundwater.com/district-rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/fayette-county-gcd-registered-wells"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.fayettecountygroundwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.fayettecountygroundwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"REPORTED",
    "status":200,
    "website":"http://www.fayettecountygroundwater.com/"
   },
@@ -2197,7 +2741,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2221,7 +2766,29 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://wtcmhmr.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.garzacounty.gov":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.garzacounty.net":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.wtcmhmr.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.garzacounty.net/"
   },
@@ -2237,75 +2804,59 @@
    ],
    "documents":[
     {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":716938,
-     "content_type":"application/pdf",
-     "found_on":"http://gatewaygroundwater.com/rules.html",
-     "last_modified":"Thu, 09 Apr 2026 20:37:53 GMT",
+     "admitted_by":"its label alone: the host's robots.txt does not let this crawler ask what the URL serves",
+     "disallowed_by_robots":true,
+     "found_on":"http://www.gatewaygroundwater.com/rules.html",
      "link_text":"Rules (Adopted Sep 4, 2025)",
      "names_itself_rules":true,
-     "served_content_type":"application/pdf",
-     "status":200,
+     "served_content_type":null,
      "url":"https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":4009434,
-     "content_type":"application/pdf",
-     "found_on":"http://gatewaygroundwater.com/rules.html",
-     "last_modified":"Tue, 23 Nov 2021 18:41:23 GMT",
-     "link_text":"Management Plan",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/4ebdd9c9cb5a16081062535712f22248?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":79678,
-     "content_type":"application/pdf",
-     "found_on":"http://gatewaygroundwater.com/legal-documents.html",
-     "last_modified":"Fri, 11 Mar 2022 22:34:11 GMT",
-     "link_text":"Test Hole Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/a97e4a77cd93c0fa17079826d01dced3?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":76722,
-     "content_type":"application/pdf",
-     "found_on":"http://gatewaygroundwater.com/legal-documents.html",
-     "last_modified":"Wed, 05 Jan 2022 16:45:29 GMT",
-     "link_text":"Drilling Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/5ca31afd88b74938227416a5bab6bbb9?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
-     "url":"http://gatewaygroundwater.com/"
+     "url":"http://www.gatewaygroundwater.com/"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://gatewaygroundwater.com/rules.html"
+     "url":"http://www.gatewaygroundwater.com/rules.html"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://gatewaygroundwater.com/legal-documents.html"
+     "url":"http://www.gatewaygroundwater.com/legal-documents.html"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://gatewaygroundwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.gatewaygroundwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://nebula.wsimg.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://gatewaygroundwater.com/"
   },
@@ -2317,18 +2868,21 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":271820,
      "content_type":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
      "found_on":"https://www.glasscock-groundwater.org/rules-by-laws",
      "last_modified":"Tue, 09 Jan 2024 21:16:22 GMT",
      "link_text":"DOWNLOAD RULES & BY-LAWS",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -2347,7 +2901,34 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://glasscock-groundwater.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.glasscock-groundwater.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://glasscock-groundwater.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.glasscock-groundwater.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.thryv.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://glasscock-groundwater.org/"
   },
@@ -2370,6 +2951,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site's robots.txt could not be reached, so nothing of the site was read at this look"
+   },
    "pages":[
     {
      "role":"home",
@@ -2481,6 +3066,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site was reached and no document naming itself rules, other than a proposal, was found on the pages read, where the earlier look had found one: the earlier record is kept"
+   },
    "not_kept":{
     "comments_on_a_proposal":1
    },
@@ -2528,38 +3117,27 @@
    ],
    "documents":[
     {
-     "bytes":3071053,
-     "content_type":"application/octet-stream",
+     "admitted_by":"the file extension in the URL",
+     "disallowed_by_robots":true,
      "found_on":"https://www.gcgcd.org/",
-     "last_modified":"Tue, 24 Jun 2025 13:45:12 GMT",
      "link_text":"GCGCD Rules",
      "names_itself_rules":true,
-     "status":200,
-     "url":"https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
+     "served_content_type":null,
+     "url":"https://drive.google.com/uc?export=download&id=1BaxbhoQPmrJlWyYUl-f26NNqrEpl_a0V"
     },
     {
-     "bytes":148469,
-     "content_type":"application/octet-stream",
+     "admitted_by":"the file extension in the URL",
+     "disallowed_by_robots":true,
      "found_on":"https://www.gcgcd.org/",
-     "last_modified":"Fri, 11 Sep 2026 13:47:28 GMT",
-     "link_text":"Proposed Rule Change",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://drive.google.com/uc?export=download&id=1RKfsPHwIp-5ZsqcREYf0lXkgFSwnqX5s"
-    },
-    {
-     "bytes":14677634,
-     "content_type":"application/octet-stream",
-     "found_on":"https://www.gcgcd.org/",
-     "last_modified":"Fri, 06 Sep 2024 18:24:51 GMT",
      "link_text":"Management Plan",
      "names_itself_rules":false,
-     "status":200,
+     "served_content_type":null,
      "url":"https://drive.google.com/uc?export=download&id=1CLR-RwWbKRO3HdpDlwXVNGjhqyYA2Src"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2573,7 +3151,29 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://gcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.gcgcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://drive.google.com":{
+     "crawl_delay":1.0,
+     "says":"read",
+     "status":200
+    },
+    "https://www.gcgcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"PARTIAL",
    "status":200,
    "website":"http://gcgcd.org"
   },
@@ -2615,48 +3215,57 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":795130,
      "content_type":"application/pdf",
      "found_on":"https://www.hgcd.org/rules-plans-reports",
      "last_modified":"Fri, 16 May 2025 14:10:14 GMT",
      "link_text":"HGCD District Rules - Revised May 14, 2025",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf"
     },
     {
-     "bytes":44844270,
+     "admitted_by":"the file extension in the URL",
+     "bytes":8740699,
      "content_type":"application/pdf",
      "found_on":"https://www.hgcd.org/rules-plans-reports",
-     "last_modified":"Wed, 03 Apr 2024 14:48:14 GMT",
-     "link_text":"HGCD Management Plan (",
+     "last_modified":"Mon, 07 Dec 2026 18:06:07 GMT",
+     "link_text":"HGCD Management Plan - Revised November 17, 2026",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.hgcd.org/_files/ugd/ca3ad2_c241b8b476514332b3c5692f5fa47dc2.pdf"
+     "url":"https://www.hgcd.org/_files/ugd/dadc16_7b1222750cf648fa81c0e3f251352914.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":333528,
      "content_type":"application/pdf",
      "found_on":"https://www.hgcd.org/rules-plans-reports",
      "last_modified":"Thu, 14 Nov 2024 19:50:03 GMT",
      "link_text":"HGCD District By-Laws",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hgcd.org/_files/ugd/dadc16_cc5d1e47b7f34057859cc1a1e7701795.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":281918,
      "content_type":"application/pdf",
      "found_on":"https://www.hgcd.org/rules-plans-reports",
      "last_modified":"Thu, 09 Apr 2026 14:29:39 GMT",
      "link_text":"HGCD Management Plan Tracking Report - YE 2025",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hgcd.org/_files/ugd/dadc16_9c479df8d9804e12bdadb05f1c259fdb.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -2667,10 +3276,27 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.hgcd.org/rules-plans-reports"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.hgcd.org/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://hgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://hgcd.org/"
   },
@@ -2681,58 +3307,141 @@
    ],
    "documents":[
     {
-     "bytes":585957,
+     "admitted_by":"the file extension in the URL",
+     "bytes":657437,
      "content_type":"application/pdf",
      "found_on":"https://www.hemphilluwcd.org/documents/rules/",
-     "last_modified":"Tue, 23 Dec 2025 17:36:42 GMT",
-     "link_text":"Hemphill Co UWCD Rules- December 2025",
+     "last_modified":"Fri, 30 Oct 2026 15:07:32 GMT",
+     "link_text":"Hemphill Co UWCD Rules \u2013 January 2026",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":48092,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/meetings/",
+     "last_modified":"Tue, 05 Nov 2024 20:35:36 GMT",
+     "link_text":"12-3-2024 Proposed Rule Change Hearing",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2024/11/Proposed-Rule-Change-Hearing.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":11405817,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/documents/",
+     "last_modified":"Thu, 19 Feb 2026 13:09:00 GMT",
+     "link_text":"Hemphill County Underground Water Conservation District Annual Financial Report- September 30, 2025",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2026/02/Hemphill-County-Underground-Water-Conservation-District-Annual-Financial-Report-September-30-2025.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":7289051,
      "content_type":"application/pdf",
      "found_on":"https://www.hemphilluwcd.org/documents/management-plan/",
      "last_modified":"Mon, 10 Jul 2023 21:43:35 GMT",
      "link_text":"Hemphill Co UWCD 2022 Management Plan with exhibits",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hemphilluwcd.org/wp-content/uploads/2023/07/Hemphill-Co-UWCD-2022-Mgmt-Plan-with-exhibits-FINAL.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":3655518,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/meetings/",
+     "last_modified":"Mon, 10 Jul 2023 21:50:34 GMT",
+     "link_text":"Proposed Management Plan July 2023",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2023/07/Proposed-Management-Plan-July-2023.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":325529,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/documents/",
+     "last_modified":"Tue, 21 May 2024 23:52:03 GMT",
+     "link_text":"Hemphill County Underground Water Conservation DIstrict Annual Financial Report \u2013 September 30, 2023",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2024/05/Hemphill-County-Underground-Water-Conservation-DIstrict-Annual-Financial-Report-September-30-2023.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":321080,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/documents/",
+     "last_modified":"Wed, 02 Apr 2025 16:29:16 GMT",
+     "link_text":"Hemphill County Underground Water Conservation District Annual Financial Report \u2013 September 30, 2024",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/04/Hemphill-County-Underground-Water-Conservation-District-Annual-Financial-Report-September-30-2024-Copy.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":292726,
      "content_type":"application/pdf",
      "found_on":"https://www.hemphilluwcd.org/documents/",
      "last_modified":"Sat, 25 Apr 2026 19:23:48 GMT",
      "link_text":"Investment Policy 2025",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hemphilluwcd.org/wp-content/uploads/2026/04/Investment_Policy-2025.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":281217,
+     "content_type":"application/pdf",
+     "found_on":"https://www.hemphilluwcd.org/documents/",
+     "last_modified":"Fri, 27 Jan 2023 16:07:27 GMT",
+     "link_text":"Hemphill County Underground Water Conservation DIstrict Annual Financial Report \u2013 September 30, 2022",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.hemphilluwcd.org/wp-content/uploads/2023/01/Hemphill-County-Underground-Water-Conservation-DIstrict-Annual-Financial-Report-September-30-2022.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":182000,
      "content_type":"application/pdf",
      "found_on":"https://www.hemphilluwcd.org/documents/",
      "last_modified":"Thu, 14 Dec 2023 02:02:32 GMT",
      "link_text":"Adopted By Laws February 16, 2023",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hemphilluwcd.org/wp-content/uploads/2023/12/Adopted-By-Laws-Feb-16-2023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":133143,
      "content_type":"application/pdf",
      "found_on":"https://www.hemphilluwcd.org/documents/",
      "last_modified":"Thu, 10 Apr 2025 13:41:48 GMT",
      "link_text":"2024 Resolution to Adopt Investment Policy",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/04/2024-Resolution-to-Adopt-Investment-Policy.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -2752,21 +3461,33 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.hemphilluwcd.org/about/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.hemphilluwcd.org/meetings/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.hemphilluwcd.org/documents/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.hemphilluwcd.org/documents/application-forms/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.hemphilluwcd.org/documents/financial/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.hemphilluwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hemphilluwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.hemphilluwcd.org/"
   },
@@ -2782,18 +3503,21 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":317332,
      "content_type":"application/pdf",
      "found_on":"https://www.hickoryuwcd.org/district-rules-adopted-march-26-2026",
      "last_modified":"Tue, 14 Apr 2026 18:56:08 GMT",
      "link_text":"Final Rules Adopted March 26 2026.pdf",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -2818,11 +3542,38 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.hickoryuwcd.org/privacy-policy"
+     "url":"https://www.hickoryuwcd.org/about-hickory-uwcd-no-1"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.hickoryuwcd.org/your-well-your-water-our-groundwater"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://hickoryuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hickoryuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://hickoryuwcd.org"
   },
@@ -2873,7 +3624,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2888,10 +3640,47 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.hpwd.org/resources-for-water-well-owners"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.hpwd.org/well-permitting"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.hpwd.org/is-there-enough-water-for-my-home"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.hpwd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hcaptcha.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.hpwd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "mailto://":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.hpwd.org/"
@@ -2933,28 +3722,33 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.irionwcd.org/rules",
      "last_modified":"Fri, 22 May 2026 15:27:41 GMT",
      "link_text":"Read the Complete Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.irionwcd.org/storage/UserFileFolder/IC_Rules_Final_03.2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.irionwcd.org/management-plan",
      "last_modified":"Thu, 15 Jun 2023 20:23:40 GMT",
      "link_text":"Read the Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.irionwcd.org/storage/UserFileFolder/FINAL_ICWCD_MP_2023-2028.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2973,7 +3767,29 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.irionwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.sterlinguwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.irionwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.sterlinguwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.irionwcd.org/"
   },
@@ -3111,28 +3927,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":564767,
      "content_type":"application/pdf",
      "found_on":"https://www.kinneycountygcd.org/documents-forms",
      "last_modified":"Fri, 27 Mar 2026 20:05:28 GMT",
      "link_text":"KCGCD Rules 12.16.2025.pdf",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":25138690,
      "content_type":"application/pdf",
      "found_on":"https://www.kinneycountygcd.org/documents-forms",
      "last_modified":"Fri, 17 May 2024 23:16:21 GMT",
      "link_text":"2023 Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.kinneycountygcd.org/files/7ded538a9/kcgcd_2023_management_plan.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":36815,
+     "content_type":"application/pdf",
+     "found_on":"https://www.kinneycountygcd.org/documents-forms",
+     "last_modified":"Thu, 10 Sep 2026 15:38:00 GMT",
+     "link_text":"Kinney County Groundwater Conservation Fee Schedule",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.kinneycountygcd.org/files/e9cc76fee/Fees.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -3142,21 +3975,33 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.kinneycountygcd.org/district-information"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.kinneycountygcd.org/documents-forms"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.kinneycountygcd.org/permitted-production-af"
+     "url":"https://www.kinneycountygcd.org/about"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.kinneycountygcd.org/privacy-policy"
+     "url":"https://www.kinneycountygcd.org/permitted-production-af"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://www.kinneycountygcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.kinneycountygcd.org/"
   },
@@ -3250,68 +4095,18 @@
    ],
    "documents":[
     {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":352027,
-     "content_type":"application/pdf",
+     "admitted_by":"its label alone: the host's robots.txt does not let this crawler ask what the URL serves",
+     "disallowed_by_robots":true,
      "found_on":"http://louwcd.org/",
-     "last_modified":"Sat, 27 Apr 2019 22:01:35 GMT",
      "link_text":"Approved Rules",
      "names_itself_rules":true,
-     "served_content_type":"application/pdf",
-     "status":200,
+     "served_content_type":null,
      "url":"https://nebula.wsimg.com/ccb777c53b2d0a1093bec5bac81754c8?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":90414,
-     "content_type":"application/pdf",
-     "found_on":"http://louwcd.org/",
-     "last_modified":"Tue, 12 Dec 2023 20:31:45 GMT",
-     "link_text":"Policy Statements",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/67c92c30d55f916d7ab74fea04a11dbc?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":78046,
-     "content_type":"application/pdf",
-     "found_on":"http://louwcd.org/",
-     "last_modified":"Thu, 15 Dec 2022 19:00:01 GMT",
-     "link_text":"Production Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/20fe0b3fc4c240a0a8aa5ebacd0e9829?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":77395,
-     "content_type":"application/pdf",
-     "found_on":"http://louwcd.org/",
-     "last_modified":"Thu, 15 Dec 2022 19:00:20 GMT",
-     "link_text":"Drilling Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/24a1b092ddcd5bea0f8b0b8364f0433f?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":16751,
-     "content_type":"application/pdf",
-     "found_on":"http://louwcd.org/",
-     "last_modified":"Sat, 27 Apr 2019 22:01:33 GMT",
-     "link_text":"Transportation Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/7c898d7a00ad8ab85f5fc4b8a274bd9b?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -3330,7 +4125,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://louwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://nebula.wsimg.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://louwcd.org/"
   },
@@ -3341,18 +4148,21 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":131378,
      "content_type":"application/pdf",
      "found_on":"http://www.llanoestacadouwcd.org/rules.html",
      "last_modified":"Wed, 26 May 2021 16:01:09 GMT",
      "link_text":"Click Here to View the LEUWCD Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.llanoestacadouwcd.org/LEUWCD Rules.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -3371,7 +4181,14 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.llanoestacadouwcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.llanoestacadouwcd.org/index.html"
   },
@@ -3422,7 +4239,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -3436,7 +4254,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.lonewolfgwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://lonewolfgwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.lonewolfgwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.lonewolfgwcd.org/"
   },
@@ -3464,58 +4299,69 @@
    ],
    "documents":[
     {
-     "bytes":983125,
+     "admitted_by":"the file extension in the URL",
+     "bytes":5614065,
      "content_type":"application/pdf",
      "found_on":"https://www.waterwells.info/copy-of-rules-bylaws",
-     "last_modified":"Fri, 08 May 2026 10:37:42 GMT",
+     "last_modified":"Wed, 28 Oct 2026 16:11:07 GMT",
      "link_text":"District Rules and Regulations",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf"
+     "url":"https://www.waterwells.info/_files/ugd/125bf6_d2e8c3be673c48389eb6c5dfe4812740.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":6301604,
      "content_type":"application/pdf",
      "found_on":"https://www.waterwells.info/copy-of-rules-bylaws",
      "last_modified":"Wed, 12 Mar 2025 18:02:05 GMT",
      "link_text":"Groundwater Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.waterwells.info/_files/ugd/125bf6_9424ecab88e04a6aa86b1ade03bdf715.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":820281,
      "content_type":"application/pdf",
      "found_on":"https://www.waterwells.info/copy-of-rules-bylaws-1",
      "last_modified":"Fri, 06 Mar 2026 16:23:10 GMT",
      "link_text":"Small Business Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.waterwells.info/_files/ugd/125bf6_8cc40cf050894818ac29b680147ecd2b.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":548630,
      "content_type":"application/pdf",
      "found_on":"https://www.waterwells.info/copy-of-rules-bylaws-1",
      "last_modified":"Mon, 03 Aug 2026 13:18:53 GMT",
      "link_text":"Commercial Drilling Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.waterwells.info/_files/ugd/125bf6_934681579ea54b3bb01e696587d91ae1.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":278678,
      "content_type":"application/pdf",
      "found_on":"https://www.waterwells.info/copy-of-rules-bylaws-1",
      "last_modified":"Fri, 06 Mar 2026 16:26:21 GMT",
      "link_text":"Monitoring Well Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.waterwells.info/_files/ugd/125bf6_776f3a1d7f594fea8f65b2ba1953b7e8.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -3531,10 +4377,22 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.waterwells.info/copy-of-rules-bylaws-1"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.waterwells.info/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://www.waterwells.info":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.waterwells.info/"
   },
@@ -3567,6 +4425,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site's robots.txt could not be reached, so nothing of the site was read at this look"
+   },
    "pages":[
     {
      "role":"home",
@@ -3597,58 +4459,69 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":730361,
      "content_type":"application/pdf",
      "found_on":"https://mcgcd.org/documents/",
      "last_modified":"Mon, 05 Jan 2026 18:08:19 GMT",
      "link_text":"Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.mcgcd.org/documents_storage/MedinaCountyGCDDistrictRules20250716.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":65534263,
      "content_type":"application/pdf",
      "found_on":"https://mcgcd.org/documents/",
      "last_modified":"Fri, 19 Sep 2025 19:59:06 GMT",
      "link_text":"Management plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.mcgcd.org/documents_storage/Medina%20County%20GCD%20Management%20Plan%2020220330%20-%20Complete.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1740223,
      "content_type":"application/pdf",
      "found_on":"https://mcgcd.org/documents/",
      "last_modified":"Fri, 19 Sep 2025 19:47:49 GMT",
      "link_text":"Management plan (minus appendices)",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.mcgcd.org/documents_storage/MCGCD%20-%20Management%20Plan%202022%20-%20minus%20appendices.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":158910,
      "content_type":"application/pdf",
      "found_on":"https://mcgcd.org/documents/",
      "last_modified":"Fri, 19 Sep 2025 20:10:04 GMT",
      "link_text":"Bylaws",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.mcgcd.org/documents_storage/MCGCD%20Bylaws%2020130220.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":155855,
      "content_type":"application/pdf",
      "found_on":"https://mcgcd.org/",
      "last_modified":"Fri, 19 Sep 2025 20:19:39 GMT",
      "link_text":"non-exempt wells and their operating permit faq",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"http://www.mcgcd.org/documents_storage/Operating%20Permit%20FAQ%20-%2020211015.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -3664,10 +4537,52 @@
      "role":"rules-page",
      "status":200,
      "url":"https://mcgcd.org/documents/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://mcgcd.org/postings-gcd/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://mcgcd.org/gcd-specific/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://mcgcd.org/gcd-specific/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.mcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://mcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://medinagwcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.mcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://medinagwcd.org/"
   },
@@ -3692,19 +4607,25 @@
    ],
    "documents":[
     {
-     "bytes":108844,
-     "content_type":"application/octet-stream",
+     "disallowed_by_robots":true,
      "embedded":true,
      "found_on":"https://www.mesauwcd.org/",
-     "last_modified":"Wed, 20 Nov 2024 03:44:01 GMT",
      "link_text":"Drive, Microsoft Word - Mesa Rules 2014 (final).docx.pdf",
      "names_itself_rules":true,
-     "status":200,
      "url":"https://drive.google.com/uc?export=download&id=0B3GS55KDh1EDcmtCSTc5Ty02a2s&resourcekey=0-juqBr2cFjkppE0Z8zZfAMw"
+    },
+    {
+     "disallowed_by_robots":true,
+     "embedded":true,
+     "found_on":"https://www.mesauwcd.org/",
+     "link_text":"Drive, Mesa UWCD Final 2024 10-23.docx",
+     "names_itself_rules":false,
+     "url":"https://drive.google.com/uc?export=download&id=1BwxNNTjgrurSTXTWPTCKJyP6aIALssWn"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -3719,6 +4640,11 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.mesauwcd.org/resources-links"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.mesauwcd.org/transport-permits"
     },
     {
@@ -3728,7 +4654,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://drive.google.com":{
+     "crawl_delay":1.0,
+     "says":"read",
+     "status":200
+    },
+    "https://www.google.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.mesauwcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://www.mesauwcd.org/"
   },
@@ -3951,27 +4894,15 @@
     },
     {
      "admitted_by":"the file extension in the URL",
-     "bytes":808755,
+     "bytes":324883,
      "content_type":"application/pdf",
      "found_on":"https://www.middletrinitygcd.org/",
      "last_modified":null,
-     "link_text":"PROPOSED AMENDMENTS TO DISTRICT RULES AND ESTABLISHMENT OF MANAGEMENT ZONES IN BOSQUE AND CORYELL COUNTIES (RULES REDLINE)",
+     "link_text":"DISTRICT RULES AMENDED AND ADOPTED 11/05/2026",
      "names_itself_rules":true,
      "served_content_type":null,
      "status":200,
-     "url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-2026-Proposed-Rule-Changes-redline.pdf"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
-     "bytes":510906,
-     "content_type":"application/pdf",
-     "found_on":"https://www.middletrinitygcd.org/rules",
-     "last_modified":null,
-     "link_text":"District Rules",
-     "names_itself_rules":true,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
+     "url":"https://www.middletrinitygcd.org/s/Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf"
     },
     {
      "admitted_by":"the file extension in the URL",
@@ -4023,7 +4954,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4052,6 +4984,28 @@
     }
    ],
    "reachable":true,
+   "robots":{
+    "https://static1.squarespace.com":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.exploretheditch.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.middletrinitygcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tceq.texas.gov":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"https://www.middletrinitygcd.org/"
@@ -4167,6 +5121,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"ProxyError: HTTPSConnectionPool(host='www.ntvgcd.org', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to "
+   },
    "pages":[
     {
      "role":"home",
@@ -4241,6 +5199,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"not asked: northplainsgcd.org answered HTTP 403 at its robots.txt to the scheduled change check's trial run (source_check.py, under a generic client name) on 2026-11-12, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget northplainsgcd.org)"
+   },
    "pages":[
     {
      "role":"home",
@@ -4287,53 +5249,58 @@
    ],
    "documents":[
     {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":1094667,
-     "content_type":"application/pdf",
+     "admitted_by":"its label alone: the host's robots.txt does not let this crawler ask what the URL serves",
+     "disallowed_by_robots":true,
      "found_on":"http://northtexasgcd.org/",
-     "last_modified":"Wed, 15 Jul 2026 15:32:46 GMT",
      "link_text":"\u200bRules Amendment- Updated 2026",
      "names_itself_rules":true,
-     "served_content_type":"application/pdf",
-     "status":200,
+     "served_content_type":null,
      "url":"https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
     },
     {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":7547031,
-     "content_type":"application/pdf",
-     "found_on":"http://northtexasgcd.org/",
-     "last_modified":"Wed, 07 Sep 2022 16:35:54 GMT",
-     "link_text":"Management Plan",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/6b47bc799b1e87fb70add305789eb09d?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":846872,
-     "content_type":"application/pdf",
-     "found_on":"http://northtexasgcd.org/",
-     "last_modified":"Thu, 03 Sep 2026 19:39:19 GMT",
-     "link_text":"Permit Hearing",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/840277623ac2f6a55518ce6dac4c60de?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+     "admitted_by":"its label alone: the host's robots.txt does not let this crawler ask what the URL serves",
+     "disallowed_by_robots":true,
+     "found_on":"http://northtexasgcd.org/district-information.html",
+     "link_text":"District Rules",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "url":"https://nebula.wsimg.com/35b1de2061520846dbd9c912be746247?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
      "url":"http://northtexasgcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://northtexasgcd.org/district-information.html"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://northtexasgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.northtexasgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://nebula.wsimg.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://northtexasgcd.org/"
   },
@@ -4344,28 +5311,33 @@
    ],
    "documents":[
     {
-     "bytes":550635,
+     "admitted_by":"the file extension in the URL",
+     "bytes":628266,
      "content_type":"application/pdf",
      "found_on":"https://ntgcd.com/forms-documents/",
-     "last_modified":"Thu, 20 Nov 2025 22:03:08 GMT",
+     "last_modified":"Thu, 29 Oct 2026 19:12:31 GMT",
      "link_text":"VIEW RULES",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf"
+     "url":"https://ntgcd.com/wp-content/uploads/2026/10/NTGCD-Rules-Adopted-October-27-2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":13857797,
      "content_type":"application/pdf",
      "found_on":"https://ntgcd.com/forms-documents/",
      "last_modified":"Fri, 16 Jan 2026 17:46:11 GMT",
      "link_text":"2025 Management Plan Adopted and Approved by TWDB",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://ntgcd.com/wp-content/uploads/2026/01/NorthernTrinityGCD-2025-FinalPlan-Complete.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -4379,7 +5351,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.ntgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://ntgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.ntgcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.ntgcd.com/"
   },
@@ -4398,18 +5387,6 @@
    "documents":[
     {
      "admitted_by":"the file extension in the URL",
-     "bytes":797972,
-     "content_type":"application/pdf",
-     "found_on":"https://www.pgcd.us/rules",
-     "last_modified":"Tue, 14 Jul 2026 19:27:33 GMT",
-     "link_text":"Current Rules as of July 9, 2026",
-     "names_itself_rules":true,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://www.pgcd.us/_files/ugd/038525_7264668440f548f2a7d498e6be551bc6.pdf"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"text/html",
      "found_on":"https://www.pgcd.us/permitting-and-regulations",
@@ -4419,6 +5396,20 @@
      "served_content_type":null,
      "status":404,
      "url":"https://www.pgcd.us/Resources/SPECIFICATIONS%20FOR%20NEW%20WELL%20CONFIGURATION%20PER%20PGCD%20RULES%20DATED.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":null,
+     "content_type":null,
+     "disallowed_by_robots":true,
+     "found_on":"https://www.pgcd.us/rules",
+     "last_modified":null,
+     "link_text":"Current Rules as of July 9, 2026",
+     "names_itself_rules":true,
+     "redirects_to":"https://e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com/ugd/038525_7264668440f548f2a7d498e6be551bc6.pdf",
+     "served_content_type":null,
+     "status":301,
+     "url":"https://www.pgcd.us/_files/ugd/038525_7264668440f548f2a7d498e6be551bc6.pdf"
     },
     {
      "admitted_by":"the file extension in the URL",
@@ -4434,7 +5425,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4453,6 +5445,33 @@
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.license.state.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "http://www.pgcd.us":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com":{
+     "crawl_delay":null,
+     "says":"refused",
+     "status":403
+    },
+    "https://www.pgcd.us":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.pgcd.us"
@@ -4464,58 +5483,69 @@
    ],
    "documents":[
     {
-     "bytes":682807,
-     "content_type":"application/pdf",
-     "found_on":"https://www.pcgcd.org/documents/",
-     "last_modified":"Mon, 03 Aug 2026 13:11:56 GMT",
-     "link_text":"Panola County GCD Rules - Approved July 28, 2026",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf"
-    },
-    {
+     "admitted_by":"the file extension in the URL",
      "bytes":172687,
      "content_type":"application/pdf",
      "found_on":"https://www.pcgcd.org/documents/",
      "last_modified":"Tue, 14 Apr 2026 02:52:33 GMT",
      "link_text":"Petition to Adopt or Modify a District Rule",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pcgcd.org/pdfs/dd/Petition-to-Adopt-or-Modify-a-District-Rule.pdf"
     },
     {
-     "bytes":17435411,
-     "content_type":"application/pdf",
+     "admitted_by":"the file extension in the URL",
+     "bytes":null,
+     "content_type":"text/html",
      "found_on":"https://www.pcgcd.org/documents/",
-     "last_modified":"Tue, 14 Apr 2026 02:52:33 GMT",
-     "link_text":"Management Plan",
-     "names_itself_rules":false,
+     "last_modified":null,
+     "link_text":"Panola County GCD Rules - Approved July 28, 2026",
+     "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.pcgcd.org/pdfs/dd/Management-Plan.pdf"
+     "url":"https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":255864,
      "content_type":"application/pdf",
      "found_on":"https://www.pcgcd.org/documents/",
      "last_modified":"Tue, 14 Apr 2026 02:52:32 GMT",
      "link_text":"PCGCD Bylaws",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pcgcd.org/pdfs/dd/District-Bylaws-March-2016.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":148667,
      "content_type":"application/pdf",
      "found_on":"https://www.pcgcd.org/documents/",
      "last_modified":"Wed, 29 Jul 2026 20:54:48 GMT",
      "link_text":"PCGCD Civil Penalty Schedule and Compliance Policy - July 2026",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pcgcd.org/uploads/cms/nav-12-6a6a68980d7e8.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":null,
+     "content_type":"text/html",
+     "found_on":"https://www.pcgcd.org/documents/",
+     "last_modified":null,
+     "link_text":"Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.pcgcd.org/pdfs/dd/Management-Plan.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -4526,10 +5556,37 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.pcgcd.org/documents/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.pcgcd.org/resources/links-resources/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.pcgcd.org/resources/maps/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://pcgcd.org":{
+     "crawl_delay":10.0,
+     "says":"read",
+     "status":200
+    },
+    "https://www.pcgcd.org":{
+     "crawl_delay":10.0,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://pcgcd.org/"
   },
@@ -4540,48 +5597,93 @@
    ],
    "documents":[
     {
-     "bytes":462782,
+     "admitted_by":"the file extension in the URL",
+     "bytes":1165907,
      "content_type":"application/pdf",
      "found_on":"https://www.pvgcd.org/",
-     "last_modified":"Wed, 22 Nov 2023 13:01:22 GMT",
-     "link_text":"\u2756 PVGCD Rules",
+     "last_modified":"Mon, 30 Nov 2026 01:59:28 GMT",
+     "link_text":"PVGCD Rules District rules \u00c2\u00b7 PDF",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pvgcd.org/pdfs/Rules (rev 11.21.23).pdf"
     },
     {
-     "bytes":4264488,
+     "admitted_by":"the file extension in the URL",
+     "bytes":8901256,
      "content_type":"application/pdf",
      "found_on":"https://www.pvgcd.org/",
-     "last_modified":"Mon, 26 Feb 2024 21:07:56 GMT",
-     "link_text":"\u2756 Management Plan",
+     "last_modified":"Mon, 30 Nov 2026 13:27:04 GMT",
+     "link_text":"Management Plan District management plan \u00c2\u00b7 PDF",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pvgcd.org/pdfs/Management Plan.pdf"
     },
     {
-     "bytes":319776,
+     "admitted_by":"the file extension in the URL",
+     "bytes":1885686,
      "content_type":"application/pdf",
      "found_on":"https://www.pvgcd.org/",
-     "last_modified":"Wed, 18 Sep 2024 12:50:50 GMT",
-     "link_text":"\u2756 District By-Laws",
+     "last_modified":"Mon, 30 Nov 2026 13:28:59 GMT",
+     "link_text":"Download worksheet",
      "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.pvgcd.org/pdfs/2026/2026 Tax Rate Calculation Worksheet.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1028386,
+     "content_type":"application/pdf",
+     "found_on":"https://www.pvgcd.org/",
+     "last_modified":"Mon, 30 Nov 2026 01:59:21 GMT",
+     "link_text":"Investment Policy District investment policy \u00c2\u00b7 PDF",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.pvgcd.org/pdfs/2023InvestmentPolicy.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":900005,
+     "content_type":"application/pdf",
+     "found_on":"https://www.pvgcd.org/",
+     "last_modified":"Mon, 30 Nov 2026 01:59:23 GMT",
+     "link_text":"District By-Laws District governance \u00c2\u00b7 PDF",
+     "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pvgcd.org/pdfs/2024 BY-LAWS (rev Sept 2024).pdf"
     },
     {
-     "bytes":294238,
+     "admitted_by":"the file extension in the URL",
+     "bytes":193516,
      "content_type":"application/pdf",
      "found_on":"https://www.pvgcd.org/",
-     "last_modified":"Mon, 26 Aug 2024 14:48:17 GMT",
-     "link_text":"\u2756 Investment Policy",
+     "last_modified":"Mon, 30 Nov 2026 13:26:50 GMT",
+     "link_text":"Download",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
-     "url":"https://www.pvgcd.org/pdfs/2023InvestmentPolicy.pdf"
+     "url":"https://www.pvgcd.org/pdfs/2026/TAXPAYER IMPACT STATEMENT - 2026.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":58119,
+     "content_type":"application/pdf",
+     "found_on":"https://www.pvgcd.org/",
+     "last_modified":"Tue, 01 Dec 2026 16:22:20 GMT",
+     "link_text":"Legal Notices 12-15-2026 \u00c2\u00b7 2026",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.pvgcd.org/pdfs/legal-notices/2026/2026-12-15 (CH, Website, Office).pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -4591,16 +5693,58 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.pvgcd.org/governing-administration/"
+     "url":"https://www.pvgcd.org/links/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.pvgcd.org/faqs/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.pvgcd.org/meetings/"
     },
     {
      "role":"rules-page",
      "status":200,
      "url":"https://www.pvgcd.org/legal-notices/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.pvgcd.org/gma-15-public-notices/"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://aggie-horticulture.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://texaswater.tamu.edu":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    },
+    "http://www.nrcs.usda.gov":{
+     "crawl_delay":null,
+     "says":"refused",
+     "status":403
+    },
+    "https://aggie-horticulture.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.pvgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.pvgcd.org/"
   },
@@ -4612,28 +5756,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":454399,
      "content_type":"application/pdf",
      "found_on":"https://www.pbuwcd.com/rules-management-plan",
      "last_modified":"Wed, 20 Nov 2024 15:17:27 GMT",
      "link_text":"2025 PBUWCD Rules.pdf",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":164297,
+     "content_type":"application/pdf",
+     "found_on":"https://www.pbuwcd.com/public-hearing-on-proposed-rules-changes",
+     "last_modified":"Mon, 09 Nov 2026 14:38:32 GMT",
+     "link_text":"PBUWCD Rules Excerpt for December 2026 Amendment.pdf",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.pbuwcd.com/files/1bf4f1fea/PBUWCD+Rules+Excerpt+for+December+2026+Amendment.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":457529,
      "content_type":"application/pdf",
      "found_on":"https://www.pbuwcd.com/rules-management-plan",
      "last_modified":"Thu, 21 Sep 2023 15:01:47 GMT",
      "link_text":"Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://pbuwcd.specialdistrict.org/files/7dee6e8d7/PBUWCD+Management+Plan+2022.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -4648,26 +5809,43 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.pbuwcd.com/public-hearing-on-proposed-rules-changes"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.pbuwcd.com/district-rules-effective-january-1-2025"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.pbuwcd.com/privacy-policy"
+     "url":"https://www.pbuwcd.com/resources"
     },
     {
      "role":"rules-page",
      "status":200,
      "url":"https://www.pbuwcd.com/well-permitting-completion"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.pbuwcd.com/sample-permit-registration-application"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.pbuwcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://pbuwcd.specialdistrict.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.pbuwcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.pbuwcd.com/"
   },
@@ -4694,88 +5872,96 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":20744739,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/rules",
      "last_modified":"Thu, 07 Mar 2024 21:00:43 GMT",
      "link_text":"2025 Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":13167114,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/management-plan",
      "last_modified":"Fri, 26 Jul 2024 15:06:35 GMT",
      "link_text":"2024-2029 Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/Plateau_Approval_Draft_1_(5).pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":12756261,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/management-plan",
      "last_modified":"Fri, 26 Jul 2024 15:18:11 GMT",
      "link_text":"2019-2024 Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/puwcsd_mgmt_plan2019.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1271524,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/",
      "last_modified":"Wed, 11 Mar 2026 15:53:38 GMT",
      "link_text":"Permit Hearing 3 25",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/Permit_Hearing_3_25_2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":956644,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/",
      "last_modified":"Thu, 09 Oct 2025 19:07:44 GMT",
      "link_text":"Permit Hearing 10 22 2025",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/permit_hearing_10_22_2025.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":733135,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/",
      "last_modified":"Fri, 23 Jan 2026 17:35:46 GMT",
      "link_text":"Permit Hearing January 27, 2026",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/Permit_Hearing_1_27_2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":666945,
      "content_type":"application/pdf",
      "found_on":"https://www.plateauuwcsd.com/",
      "last_modified":"Thu, 07 Mar 2024 20:44:14 GMT",
      "link_text":"Small Tract Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/Small_Tract_Permit.pdf"
-    },
-    {
-     "bytes":418419,
-     "content_type":"application/pdf",
-     "found_on":"https://www.plateauuwcsd.com/",
-     "last_modified":"Thu, 07 Mar 2024 20:44:14 GMT",
-     "link_text":"Export Permit",
-     "names_itself_rules":false,
-     "status":200,
-     "url":"https://www.plateauuwcsd.com/storage/UserFileFolder/Export_Permit2.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
+   "not_kept":{
+    "one_permit":1
+   },
    "pages":[
     {
      "role":"home",
@@ -4799,7 +5985,34 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://plateauuwcsd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.plateauuwcsd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://plateauuwcsd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.plateauuwcsd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.thryv.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://plateauuwcsd.com/"
   },
@@ -4852,6 +6065,18 @@
     },
     {
      "admitted_by":"the file extension in the URL",
+     "bytes":1551551,
+     "content_type":"application/pdf",
+     "found_on":"https://www.posgcd.org/driller-s-resources",
+     "last_modified":"Wed, 13 May 2026 16:21:15 GMT",
+     "link_text":"Drillers Guidance Document",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.posgcd.org/files/79a16c745/2022-12-30+Drillers+Guidance+Document.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":1213175,
      "content_type":"application/pdf",
      "found_on":"https://www.posgcd.org/governing-documents",
@@ -4888,7 +6113,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4904,9 +6130,26 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.posgcd.org/well-applications-forms"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.posgcd.org/driller-s-resources"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.posgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.posgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"REPORTED",
    "status":200,
    "website":"http://www.posgcd.org/"
@@ -4922,15 +6165,39 @@
    "documents":[
     {
      "admitted_by":"the file extension in the URL",
-     "bytes":1583680,
+     "bytes":1799671,
      "content_type":"application/pdf",
-     "found_on":"https://www.prairielandsgcd.org/well-registration/permitting/",
-     "last_modified":"Fri, 09 May 2025 17:51:30 GMT",
-     "link_text":"District Rules",
+     "found_on":"https://www.prairielandsgcd.org/about/rules-and-bylaws/",
+     "last_modified":"Wed, 04 Nov 2026 19:58:08 GMT",
+     "link_text":"District Rules Amended August 17, 2026",
      "names_itself_rules":true,
      "served_content_type":null,
      "status":200,
-     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf"
+     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":1799671,
+     "content_type":"application/pdf",
+     "found_on":"https://www.prairielandsgcd.org/well-registration/permitting/",
+     "last_modified":"Wed, 04 Nov 2026 19:58:08 GMT",
+     "link_text":"District Rule 3.18 \u2014 High-Volume Applications",
+     "names_itself_rules":true,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf#page=67"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":310572,
+     "content_type":"application/pdf",
+     "found_on":"https://www.prairielandsgcd.org/about/rules-and-bylaws/",
+     "last_modified":"Wed, 04 Nov 2026 19:58:52 GMT",
+     "link_text":"Summary of District Rules Amended August 17, 2026",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Summary_Prairielands-GCD-Rules-as-Adopted-August-17-2026.pdf"
     },
     {
      "admitted_by":"the file extension in the URL",
@@ -4970,7 +6237,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4990,10 +6258,32 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.prairielandsgcd.org/about/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.prairielandsgcd.org/well-owner-resources/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.prairielandsgcd.org/well-registration/permitting/"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://www.prairielandsgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.prairielandsgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.prairielandsgcd.org/"
@@ -5005,38 +6295,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":323278,
      "content_type":"application/pdf",
      "found_on":"https://pcuwcd.org/district-documents",
      "last_modified":null,
      "link_text":"District Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":6330074,
      "content_type":"application/pdf",
      "found_on":"https://pcuwcd.org/district-documents",
      "last_modified":null,
      "link_text":"2025-2030 Groundwater Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://pcuwcd.org/s/PCUWCD-Groundwater-Management-Plan-2025-2030_approved_for-website.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1998187,
      "content_type":"application/pdf",
      "found_on":"https://pcuwcd.org/district-documents",
      "last_modified":null,
      "link_text":"District Investment Policy",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://pcuwcd.org/s/Resolution-23-01_PCUWD-Investment-Policy-and-Strategy_-signed.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -5050,7 +6347,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://pcuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://static1.squarespace.com":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://pcuwcd.org/"
   },
@@ -5091,6 +6400,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site's robots.txt could not be reached, so nothing of the site was read at this look"
+   },
    "pages":[
     {
      "role":"home",
@@ -5471,6 +6784,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-16",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site was reached and no document naming itself rules, other than a proposal, was found on the pages read, where the earlier look had found one: the earlier record is kept"
+   },
    "pages":[
     {
      "role":"home",
@@ -5500,68 +6817,18 @@
    ],
    "documents":[
     {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":294184,
-     "content_type":"application/pdf",
+     "admitted_by":"its label alone: the host's robots.txt does not let this crawler ask what the URL serves",
+     "disallowed_by_robots":true,
      "found_on":"http://www.spcgcd.org/",
-     "last_modified":"Tue, 23 Jun 2026 16:18:44 GMT",
      "link_text":"Approved Rules",
      "names_itself_rules":true,
-     "served_content_type":"application/pdf",
-     "status":200,
+     "served_content_type":null,
      "url":"https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":2071069,
-     "content_type":"application/pdf",
-     "found_on":"http://www.spcgcd.org/",
-     "last_modified":"Mon, 06 May 2019 20:04:36 GMT",
-     "link_text":"District Management Plan",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/db58b43631eebd54aa27ef07755654e7?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":88924,
-     "content_type":"application/pdf",
-     "found_on":"http://www.spcgcd.org/",
-     "last_modified":"Tue, 12 Dec 2023 19:14:27 GMT",
-     "link_text":"Policy Statements",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/3704471bc9486fa974c88fa419cd8291?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":87735,
-     "content_type":"application/pdf",
-     "found_on":"http://www.spcgcd.org/",
-     "last_modified":"Wed, 24 Jul 2019 15:38:00 GMT",
-     "link_text":"Production Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/0940a50470bef07594877e22139132da?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
-    },
-    {
-     "admitted_by":"the server answering application/pdf for a URL with no extension",
-     "bytes":72305,
-     "content_type":"application/pdf",
-     "found_on":"http://www.spcgcd.org/",
-     "last_modified":"Wed, 26 Nov 2025 18:44:23 GMT",
-     "link_text":"Drilling Permit",
-     "names_itself_rules":false,
-     "served_content_type":"application/pdf",
-     "status":200,
-     "url":"https://nebula.wsimg.com/296bfecab9772b23e4cf8cb26ad33fbc?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -5572,10 +6839,32 @@
      "role":"rules-page",
      "status":200,
      "url":"http://www.spcgcd.org/rules.html"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.spcgcd.org/home.html"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://home":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    },
+    "http://www.spcgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://nebula.wsimg.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.spcgcd.org/"
   },
@@ -5589,53 +6878,73 @@
      "admitted_by":"the file extension in the URL",
      "bytes":418534,
      "content_type":"application/pdf",
-     "found_on":"http://www.sandylandwater.com/resources/",
-     "last_modified":"Thu, 29 Dec 2022 16:33:48 GMT",
+     "found_on":"https://www.sandylandwater.com/resources",
+     "last_modified":"Tue, 27 Oct 2026 21:23:53 GMT",
      "link_text":"District Rules-effective January 1, 2023",
      "names_itself_rules":true,
      "served_content_type":null,
      "status":200,
-     "url":"http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf"
+     "url":"https://www.sandylandwater.com/hubfs/sandy-land-migration/files/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf?hsLang=en"
     },
     {
      "admitted_by":"the file extension in the URL",
      "bytes":3555968,
      "content_type":"application/pdf",
-     "found_on":"http://www.sandylandwater.com/resources/",
-     "last_modified":"Wed, 28 Aug 2024 14:00:02 GMT",
+     "found_on":"https://www.sandylandwater.com/resources",
+     "last_modified":"Tue, 27 Oct 2026 21:24:05 GMT",
      "link_text":"2024 District Management Plan",
      "names_itself_rules":false,
      "served_content_type":null,
      "status":200,
-     "url":"http://www.sandylandwater.com/wp-content/uploads/2024/08/2024-SLUWCD-Management-Plan-with-APP.pdf"
+     "url":"https://www.sandylandwater.com/hubfs/sandy-land-migration/files/2024/08/2024-SLUWCD-Management-Plan-with-APP.pdf?hsLang=en"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
-     "url":"http://www.sandylandwater.com/"
+     "url":"https://www.sandylandwater.com/"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://www.sandylandwater.com/resources/"
+     "url":"https://www.sandylandwater.com/resources"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://www.sandylandwater.com/resources/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"http://www.sandylandwater.com/services/?services=Well_Permitting"
+     "url":"https://www.sandylandwater.com/services?services=Well_Permitting"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.llanoestacadouwcd.org":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "http://www.sandylandwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.spuwcd.org":{
+     "asked":false,
+     "crawl_delay":null,
+     "on_record":"www.spuwcd.org",
+     "says":"refused",
+     "status":null
+    },
+    "https://www.sandylandwater.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.sandylandwater.com/"
   },
@@ -5646,38 +6955,26 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":527453,
      "content_type":"application/pdf",
      "found_on":"https://www.santaritauwcd.org/",
      "last_modified":"Mon, 06 Jan 2025 21:44:06 GMT",
      "link_text":"District Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf"
-    },
-    {
-     "bytes":35174,
-     "content_type":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-     "found_on":"https://www.santaritauwcd.org/hearing-for-proposed-amendments-to-district-rules",
-     "last_modified":"Mon, 22 Jun 2026 19:46:16 GMT",
-     "link_text":"Santa Rita UWCD's Proposed Rule Amendments for July 2026 Hearing.docx",
-     "names_itself_rules":true,
-     "status":200,
-     "url":"https://www.santaritauwcd.org/files/e285506a6/Santa+Rita+UWCD%27s+Proposed+Rule+Amendments+for+July+2026+Hearing.docx"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
      "status":200,
      "url":"https://www.santaritauwcd.org/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.santaritauwcd.org/hearing-for-proposed-amendments-to-district-rules"
     },
     {
      "role":"rules-page",
@@ -5692,7 +6989,12 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.santaritauwcd.org/privacy-policy"
+     "url":"https://www.santaritauwcd.org/district-information"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.santaritauwcd.org/affiliated-organizations-and-information"
     },
     {
      "role":"rules-page",
@@ -5701,7 +7003,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.santaritauwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.santaritauwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.santaritauwcd.org/"
   },
@@ -5713,15 +7027,15 @@
    "documents":[
     {
      "admitted_by":"the file extension in the URL",
-     "bytes":466458,
+     "bytes":432380,
      "content_type":"application/pdf",
      "found_on":"https://www.saratogauwcd.org/rules--meetings.html",
-     "last_modified":"Mon, 20 Jan 2025 20:33:42 GMT",
+     "last_modified":"Fri, 13 Nov 2026 01:13:24 GMT",
      "link_text":"SUWCD RULES",
      "names_itself_rules":true,
      "served_content_type":null,
      "status":200,
-     "url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf"
+     "url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/final_20260930_suwcd_rules_revised.pdf"
     },
     {
      "admitted_by":"the file extension in the URL",
@@ -5761,7 +7075,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -5772,9 +7087,41 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.saratogauwcd.org/rules--meetings.html"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.saratogauwcd.org/resources.html"
     }
    ],
    "reachable":true,
+   "robots":{
+    "http://twri.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.youtube.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://centraltexasgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.saratogauwcd.org":{
+     "crawl_delay":10.0,
+     "says":"read",
+     "status":200
+    },
+    "https://www.youtube.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"NO_CAP",
    "status":200,
    "website":"https://www.saratogauwcd.org/"
@@ -5871,38 +7218,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":397606,
      "content_type":"application/pdf",
      "found_on":"https://setgcd.org/rules/",
      "last_modified":"Tue, 14 Nov 2023 13:58:05 GMT",
      "link_text":"District Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":309282,
      "content_type":"application/pdf",
      "found_on":"https://setgcd.org/rules/",
      "last_modified":"Tue, 19 Apr 2022 18:10:23 GMT",
      "link_text":"Rules for Hearings",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://setgcd.org/wp-content/uploads/2022/04/Rules-for-Hearing-Amended-April-14-2022docx.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":4235356,
      "content_type":"application/pdf",
      "found_on":"https://setgcd.org/rules/",
      "last_modified":"Tue, 02 May 2023 12:29:07 GMT",
      "link_text":"Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://setgcd.org/wp-content/uploads/2023/05/Mgt-Plan-2022-Amended-March-2023.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -5916,7 +7270,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://setgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://setgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.tdlr.texas.gov":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://setgcd.org/"
   },
@@ -5940,7 +7311,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -5954,7 +7326,14 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://southerntrinitygcd.org":{
+     "crawl_delay":10.0,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"PARTIAL",
    "status":200,
    "website":"https://southerntrinitygcd.org/"
   },
@@ -6007,6 +7386,10 @@
    ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
+   "looked_at_again":{
+    "on":"2026-12-14",
+    "why_not_read":"the site's robots.txt could not be reached, so nothing of the site was read at this look"
+   },
    "pages":[
     {
      "role":"home",
@@ -6056,28 +7439,33 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.sterlinguwcd.org/rules",
      "last_modified":"Fri, 22 May 2026 15:38:31 GMT",
      "link_text":"Read the Entire Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.sterlinguwcd.org/management-plan",
      "last_modified":"Mon, 17 Jul 2023 18:01:47 GMT",
      "link_text":"Read the Entire Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.sterlinguwcd.org/storage/UserFileFolder/Final_Adopted_SCUWCD_MP_2023.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6096,7 +7484,19 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.sterlinguwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.sterlinguwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.sterlinguwcd.org/"
   },
@@ -6107,38 +7507,45 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.suttoncountyuwcd.org/sutton-county-uwcd-rules",
      "last_modified":"Fri, 07 Feb 2025 20:56:17 GMT",
      "link_text":"SUTUWCD RULES",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023_District_Rules_-_Amended_11.14.2023.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.suttoncountyuwcd.org/management-plan",
      "last_modified":"Thu, 07 Mar 2024 15:08:05 GMT",
      "link_text":"2023-2028 Management Plan Click Here",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023-2028_Management_Plan_-_Sutton_County_Underground_Water_District.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.suttoncountyuwcd.org/management-plan",
      "last_modified":"Wed, 13 Feb 2019 20:47:19 GMT",
      "link_text":"For the 2019-2023 Management Plan Click Here",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/Sutton_Co._UWCD_Management_Plan_2019-2024_Complete_Package.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6157,7 +7564,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://suttoncountyuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://suttoncountyuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.suttoncountyuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://suttoncountyuwcd.org/"
   },
@@ -6168,148 +7592,177 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1621674,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Thu, 25 Jul 2024 12:53:21 GMT",
      "link_text":"Terrell County Commissioners Court Proposed Rules of Decorum 7.18.2024.pdf",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Terrell%20County%20Commissioners%20Court%20Proposed%20Rules%20of%20Decorum%207.18.2024.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":537496,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Fri, 11 Sep 2026 23:27:19 GMT",
      "link_text":"TCGCD Rules as Amended September 3 2025 STAMPED.pdf",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":310771,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Fri, 08 Mar 2024 14:55:58 GMT",
      "link_text":"NEW PET REGULATIONS AT COURTHOUSE AND PARKS",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.co.terrell.tx.us/upload/page/6319/pet ordinance.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":92804,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Thu, 19 Sep 2013 23:57:30 GMT",
      "link_text":"Guidelines for Terrell County Website",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.co.terrell.tx.us/upload/page/6319/docs/rules.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":521438,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Mon, 15 May 2023 18:08:31 GMT",
      "link_text":"Governors Proclamation Renewal for Border Crisis 051223.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Governors%20Proclamation%20Renewal%20for%20Border%20Crisis%20051223.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":460398,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Mon, 08 Jun 2026 19:00:08 GMT",
      "link_text":"Animal Control Policies and Procedures",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.co.terrell.tx.us/upload/page/6319/Animal Control Polices and Procedures.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":279307,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Tue, 19 Apr 2022 14:18:26 GMT",
      "link_text":"Resolution Adopting Community Policies.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Resolution%20Adopting%20Community%20Policies.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":274545,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Tue, 19 Apr 2022 14:12:26 GMT",
      "link_text":"Code of Conduct Policy.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Code%20of%20Conduct%20Policy.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":250295,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Tue, 19 Apr 2022 14:21:18 GMT",
      "link_text":"Section 504 Policy Non Discrimination Policy.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Section%20504%20Policy%20Non%20Discrimination%20Policy.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":167649,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Wed, 05 Mar 2014 20:44:00 GMT",
      "link_text":"Help with Government Assistance forms",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.co.terrell.tx.us/upload/page/6319/docs/PCCAP.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":77471,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Thu, 25 Aug 2022 15:38:12 GMT",
      "link_text":"ADDENDUM No. 2 TERRELL COUNTY AMBULANCE BID DOCUMENT.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/ADDENDUM%20No.%202%20TERRELL%20COUNTY%20AMBULANCE%20BID%20DOCUMENT.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":75823,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Mon, 22 Aug 2022 13:19:34 GMT",
      "link_text":"ADDENDUM No 1 AMBULANCE BID DOCUMENT .pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/ADDENDUM%20No%201%20AMBULANCE%20BID%20DOCUMENT%20.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":74864,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Tue, 19 Apr 2022 14:14:05 GMT",
      "link_text":"Excessive Force Policy.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Excessive%20Force%20Policy.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":68084,
      "content_type":"application/pdf",
      "found_on":"https://www.co.terrell.tx.us/",
      "last_modified":"Tue, 19 Apr 2022 14:15:31 GMT",
      "link_text":"Fair Housing Policy.pdf",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://newtools.cira.state.tx.us/upload/page/6319/Fair%20Housing%20Policy.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6323,7 +7776,24 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.co.terrell.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://newtools.cira.state.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    },
+    "https://www.co.terrell.tx.us":{
+     "crawl_delay":null,
+     "says":"none published",
+     "status":404
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.co.terrell.tx.us/"
   },
@@ -6465,48 +7935,69 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
+     "bytes":975516,
+     "content_type":"application/pdf",
+     "found_on":"https://www.trinityglenrose.com/rulesandforms",
+     "last_modified":"Tue, 10 Nov 2026 20:06:07 GMT",
+     "link_text":"***Proposed District Rules (Public Hearing December 17, 2026)***",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.trinityglenrose.com/_files/ugd/4383d6_5bb804e152f04dd0b8424bce036a5049.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
      "bytes":639021,
      "content_type":"application/pdf",
      "found_on":"https://www.trinityglenrose.com/rulesandforms",
      "last_modified":"Tue, 21 Oct 2025 21:42:45 GMT",
      "link_text":"District Rules (adopted October 16, 2025)",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":3656967,
      "content_type":"application/pdf",
      "found_on":"https://www.trinityglenrose.com/reports",
      "last_modified":"Mon, 24 Nov 2025 21:25:43 GMT",
      "link_text":"TGR District Management Plan 2025 adopted 11-6-2025",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.trinityglenrose.com/_files/ugd/4383d6_6c5df845dcfd46c99a5ecfc230055b24.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":300700,
      "content_type":"application/pdf",
      "found_on":"https://www.trinityglenrose.com/rulesandforms",
      "last_modified":"Thu, 25 Jul 2024 16:39:54 GMT",
      "link_text":"Operating Permit Renewal, Amendment, Or Transfer",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.trinityglenrose.com/_files/ugd/4383d6_57595fbb8adc470dbf454167914cd9fc.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":210630,
      "content_type":"application/pdf",
      "found_on":"https://www.trinityglenrose.com/drought",
      "last_modified":"Fri, 22 Nov 2024 17:07:14 GMT",
      "link_text":"TGR Drought and Conservation Management Plan",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.trinityglenrose.com/_files/ugd/4383d6_96c24b51b9e74d8eb93a24ad15eaa165.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6526,11 +8017,38 @@
     {
      "role":"rules-page",
      "status":200,
+     "url":"https://www.trinityglenrose.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
      "url":"https://www.trinityglenrose.com/reports"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.trinityglenrose.com/photo-downloads"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://waterdatafortexas.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.expressnews.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.trinityglenrose.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://www.trinityglenrose.com/"
   },
@@ -6543,18 +8061,6 @@
     "Wise"
    ],
    "documents":[
-    {
-     "admitted_by":"the file extension in the URL",
-     "bytes":1976147,
-     "content_type":"application/pdf",
-     "found_on":"https://uppertrinitygcd.com/resources/",
-     "last_modified":"Tue, 04 Aug 2026 13:30:35 GMT",
-     "link_text":"Proposed UTGCD Rules Amendments for August 27 2026 Public Hearing",
-     "names_itself_rules":true,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://uppertrinitygcd.com/wp-content/uploads/2026/08/Proposed-UTGCD-Rules-Amendments-for-August-27-2026-Public-Hearing.pdf"
-    },
     {
      "admitted_by":"the file extension in the URL",
      "bytes":1799354,
@@ -6593,18 +8099,6 @@
     },
     {
      "admitted_by":"the file extension in the URL",
-     "bytes":283220,
-     "content_type":"application/pdf",
-     "found_on":"https://uppertrinitygcd.com/resources/",
-     "last_modified":"Thu, 18 Jan 2024 22:40:05 GMT",
-     "link_text":"Water Trust Loan Resource Document",
-     "names_itself_rules":false,
-     "served_content_type":null,
-     "status":200,
-     "url":"https://uppertrinitygcd.com/wp-content/uploads/2024/01/Water-Trust-Loan-Resource-Document.pdf"
-    },
-    {
-     "admitted_by":"the file extension in the URL",
      "bytes":173977,
      "content_type":"application/pdf",
      "found_on":"https://uppertrinitygcd.com/rules/",
@@ -6629,7 +8123,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -6653,6 +8148,13 @@
     }
    ],
    "reachable":true,
+   "robots":{
+    "https://uppertrinitygcd.com":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
    "rules_status":"PARTIAL",
    "status":200,
    "website":"https://uppertrinitygcd.com/"
@@ -6690,7 +8192,8 @@
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-17",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -6701,10 +8204,27 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.uvaldecountyuwcd.org/downloads"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.uvaldecountyuwcd.org/district-mission"
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://www.uvaldecountyuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://www.uvaldecountyuwcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"PARTIAL",
    "status":200,
    "website":"http://www.uvaldecountyuwcd.org/"
   },
@@ -6839,46 +8359,54 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":473581,
      "content_type":"application/pdf",
      "found_on":"https://westexgcd.org/rules-of-the-district/",
      "last_modified":"Thu, 16 Feb 2023 21:23:55 GMT",
      "link_text":"Revised Rules 2019 of the District",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":8457,
      "content_type":"application/pdf",
      "found_on":"https://westexgcd.org/download-forms/",
      "last_modified":"Thu, 26 Jan 2023 22:14:05 GMT",
      "link_text":"Exemption to Spacing Rules",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://westexgcd.org/wp-content/uploads/2023/01/ExemptionToSpacing.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":11585,
      "content_type":"application/pdf",
      "found_on":"https://westexgcd.org/download-forms/",
      "last_modified":"Thu, 26 Jan 2023 22:13:50 GMT",
      "link_text":"Additional Information Needed for Drilling Permits",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://westexgcd.org/wp-content/uploads/2023/01/PermitInfo.pdf"
     },
     {
-     "error":"ConnectionError: HTTPConnectionPool(host='groundwater_management_plan_2020-2025.pdf_1_.pdf', port=80): Max retries ex",
+     "admitted_by":"the file extension in the URL",
+     "disallowed_by_robots":true,
      "found_on":"https://westexgcd.org/rules-of-the-district/",
      "link_text":"Management Plan 2020",
      "names_itself_rules":false,
-     "status":0,
+     "served_content_type":null,
      "url":"http://Groundwater_Management_Plan_2020-2025.pdf_1_.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
    "pages":[
     {
      "role":"home",
@@ -6897,7 +8425,39 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "http://groundwater_management_plan_2020-2025.pdf_1_.pdf":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    },
+    "http://texaswater.tamu.edu":{
+     "crawl_delay":null,
+     "says":"not reached",
+     "status":0
+    },
+    "http://twri.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "http://www.westexgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://twri.tamu.edu":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    },
+    "https://westexgcd.org":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"NO_CAP",
    "status":200,
    "website":"http://www.westexgcd.org/"
   },
@@ -6910,38 +8470,48 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":1144013,
      "content_type":"application/pdf",
      "found_on":"https://wgcd.net/forms-documents/",
      "last_modified":"Tue, 19 May 2026 18:32:54 GMT",
-     "link_text":"View Official District Rules and Regulations",
+     "link_text":"View Official District Rules and Regulations (opens in a new tab)",
      "names_itself_rules":true,
+     "served_content_type":null,
      "status":200,
      "url":"https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":6016754,
      "content_type":"application/pdf",
      "found_on":"https://wgcd.net/forms-documents/",
      "last_modified":"Tue, 25 Aug 2026 16:51:07 GMT",
-     "link_text":"View Management Plan",
+     "link_text":"View Management Plan (opens in a new tab)",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://wgcd.net/wp-content/uploads/2026/08/20260804_WGCD_MgmtPlan.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":172919,
      "content_type":"application/pdf",
      "found_on":"https://wgcd.net/forms-documents/",
      "last_modified":"Fri, 22 Nov 2024 14:54:38 GMT",
-     "link_text":"Wintergarden Policy for Preventing Use of Prohibited Technology and Covered Applications (10 27 2024)",
+     "link_text":"Wintergarden Policy for Preventing Use of Prohibited Technology and Covered Applications (10 27 2024) (opens in a new tab)",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://wgcd.net/wp-content/uploads/2024/11/Wintergarden-Policy-for-Preventing-Use-of-Prohibited-Technology-and-Covered-Applications-10-27-2024.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-12-14",
+   "looked_at_before":"2026-09-16",
+   "not_kept":{
+    "may_name_a_person":1
+   },
    "pages":[
     {
      "role":"home",
@@ -6955,7 +8525,14 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "robots":{
+    "https://wgcd.net":{
+     "crawl_delay":null,
+     "says":"read",
+     "status":200
+    }
+   },
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"https://wgcd.net/"
   }
@@ -6965,11 +8542,12 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":352,
+  "documents":357,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "not_kept":{
    "comments_on_a_proposal":5,
-   "may_name_a_person":1
+   "may_name_a_person":4,
+   "one_permit":18
   },
   "refused_by_robots":[],
   "refused_on_record":[],

@@ -70,7 +70,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 75 | 90 |
 | `district_request_queue.json` | FRESH | derived | derived | — | 2026-12-14 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 88 | 180 |
-| `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 88 | 180 |
+| `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-12-14 | 0 | 180 |
 | `district_water_quality.json` | FRESH | a two-year sampling round (Panhandle; the 2025–2026 round was in progress at the first pull, 35 wells not yet sampled); a table in each annual report (Evergreen; the 2025 report prints its study as figures) | observed | — | 2026-09-22 | 83 | 180 |
 | `district_well_registers.json.gz` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 83 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-12-12 | 2 | 90 |

@@ -181,13 +181,40 @@ NOT_KEPT = {
                           "word that is no word for a document or a place, as a person's name is written"),
     "a_page_about_one_permit_holder": ("a page that reports on one permit holder, linked by the holder's name and "
                                        "carrying it in its address"),
+    "one_permit": ("a link to one permit, to an order issuing one or to a draft of one: a permit is issued to a holder "
+                   "and filed under the holder's name, and it is no rule"),
 }
+# A PERMIT IS FILED UNDER ITS HOLDER'S NAME (2026-12-14). Brewster County GCD's site posts each production permit it
+# has issued. The link reads "Production Permit" and the file is named for the permit's number and its holder. A
+# link to a document whose text is a permit and nothing else is counted and not kept. Text that ends in another word
+# (a permit application, the permit rules, permits) is not one permit.
+_ONE_PERMIT = re.compile(
+    r"(?:(?:an?|the|order|issuing|signed|filed|recorded|final|draft|proposed|amended|temporary|emergency|production|"
+    r"operating|drilling|export|transport|historic|use|well|groundwater)\s+)*permit(?:\s+(?:no\s+)?[a-z]{0,4}\s*\d+)?",
+    re.I)
+
+
+# WORDS RUN TOGETHER (2026-12-14). Duval County GCD files its documents as "2026ProposedRules.pdf" and
+# "...PublicHearingPermitApplications.pdf". No separator stands between the words, so no test saw one of them: the
+# proposal was no proposal, the notice no notice, and a name written that way would have been no name. A capital
+# after a small letter begins a word, and so does a capitalised word after a digit.
+_RUN_TOGETHER = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z]{2})(?=[A-Z][a-z])|(?<=\d)(?=[A-Z][a-z])")
+_WORD_THEN_DIGIT = re.compile(r"([A-Z][a-z]{2,})(?=\d)")
+
+
+def apart(text: str | None) -> str:
+    """Text with the words it runs together set apart: "2026ProposedRules" as "2026 Proposed Rules", "Rules2024" as
+    "Rules 2024", "GCDRules" as "GCD Rules". A word begins at a capital, so a file named by a hash in small letters
+    or in capitals stays whole and "15th" keeps its ending. One capital before a capitalised word is left joined:
+    "DIstrict" and "FInal" are slips of the shift key, and set apart they would read as an initial and a name."""
+    return _WORD_THEN_DIGIT.sub(r"\1 ", _RUN_TOGETHER.sub(" ", text or ""))
 
 
 def file_words(url: str | None) -> str:
-    """The words of the file's name in an address, its separators as spaces and its extension left off."""
+    """The words of the file's name in an address: its separators as spaces, its extension left off, and the words it
+    runs together set apart."""
     tail = _up.unquote_plus(_up.urlparse(url or "").path.rsplit("/", 1)[-1])
-    return re.sub(r"[_+\-.]+", " ", re.sub(r"\.(pdf|docx?|rtf|xlsx?|csv)$", "", tail, flags=re.I)).strip()
+    return apart(re.sub(r"[_+\-.]+", " ", re.sub(r"\.(pdf|docx?|rtf|xlsx?|csv)$", "", tail, flags=re.I))).strip()
 
 
 def _initialed(text: str) -> bool:
@@ -287,6 +314,9 @@ def not_kept(label: str | None, url: str | None) -> str | None:
         return "may_name_a_person"
     if _given_named(label or "") or _given_named(words, lower_too=True):
         return "may_name_a_person"
+    if (DOC_EXT.search(url or "") or "drive.google.com" in (url or "")) and _ONE_PERMIT.fullmatch(
+            re.sub(r"[^A-Za-z0-9]+", " ", label or "").strip()):
+        return "one_permit"
     return None
 
 
@@ -559,9 +589,10 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
             # THE CHEAP TESTS RUN FIRST, and that ordering is what makes the
             # expensive one affordable. What the link CALLS the document costs
             # nothing to read; asking the server what it serves costs a request.
-            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+            named = apart(_up.unquote(url))                         # the address with its run-together words apart
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(named.rsplit("/", 1)[-1]):
                 continue
-            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+            if not (STRONG.search(label) or STRONG.search(named) or RULES_PAGE.search(label)):
                 continue
             if counted(label, url):                                 # a comment on a proposal, or a person's name
                 continue
@@ -584,7 +615,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
                 # not asked, so the record shows a rulebook a person may read;
                 # any other is dropped unasked.
                 if not rb.allows(url):
-                    if not (STRONG.search(label) or STRONG.search(url)):
+                    if not (STRONG.search(label) or STRONG.search(named)):
                         continue
                     barred = True
                 else:
@@ -602,7 +633,7 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6, session=None
                                          "the file extension in the URL" if not served else
                                          f"the server answering {served} for a URL with no extension"),
                          "served_content_type": served,
-                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(named))})
             if barred:
                 docs[-1]["disallowed_by_robots"] = True
         for url, label in _embeds(page_text, page_url):
@@ -726,6 +757,18 @@ def recrawl_needed(rec: dict | None) -> bool:
                for d in (rec.get("documents") or []))
 
 
+NO_RULES_FOUND_AGAIN = ("the site was reached and no document naming itself rules, other than a proposal, was found on "
+                        "the pages read, where the earlier look had found one: the earlier record is kept")
+_A_PROPOSAL = re.compile(_L + r"(propos\w+|drafts?|redlines?)" + _R, re.I)
+
+
+def _names_rules(rec: dict | None) -> bool:
+    """True where a record holds a document that names itself rules and is no proposal, draft or redline."""
+    return any(d.get("names_itself_rules")
+               and not _A_PROPOSAL.search(f"{d.get('link_text') or ''} {file_words(d.get('url'))}")
+               for d in (rec or {}).get("documents") or [])
+
+
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
           only_unresearched: bool = True, recrawl: bool = False, only: str | None = None) -> dict:
     """Look at each authority's site. `only` looks again at the authorities whose name holds it, held or not and
@@ -769,6 +812,13 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         if only and was and was.get("reachable") and not rec.get("reachable"):
             # a look at one district that could not reach its site does not undo what an earlier look found
             rec = dict(was, looked_at_again={"on": rec["looked_at"], "why_not_read": rec.get("reason")})
+        elif only and was and _names_rules(was) and not _names_rules(rec):
+            # nor does one that reached the site and found no rules there, where the earlier look held some
+            # (2026-12-14): Colorado County GCD's regulatory page came back once without its links, and Gonzales
+            # County UWCD's with a draft alone, and each look had put that in place of the District's rules. A page
+            # that loads another way on the day is not a district that took its rules down; the reader says so
+            # itself if the document is gone.
+            rec = dict(was, looked_at_again={"on": rec["looked_at"], "why_not_read": NO_RULES_FOUND_AGAIN})
         elif only and was:
             rec["looked_at_before"] = was.get("looked_at")
         held[d["name"]] = rec

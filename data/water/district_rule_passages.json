@@ -1,15 +1,15 @@
 {
  "districts":{
   "Barton Springs/Edwards Aquifer Conservation District":{
-   "about_groundwater":"says groundwater 309 times",
-   "characters":478356,
+   "about_groundwater":"says groundwater 356 times",
+   "characters":537864,
    "counties":[
     "Caldwell",
     "Hays",
     "Travis"
    ],
-   "document_url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf",
-   "download":"already on disk",
+   "document_url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf",
+   "download":"3,148,114 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://bseacd.org/governingdocuments/",
@@ -18,19 +18,19 @@
    "other_documents_named_rules":[
     {
      "link_text":"View Document >>",
-     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-2-Rule-5-Well-Construction-Standards.pdf"
+     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-2-10.16.2026_FINAL.pdf"
     }
    ],
-   "pages":177,
+   "pages":196,
    "passages":{
     "adopted":[
      {
       "in_contents":false,
-      "in_definitions":false,
+      "in_definitions":true,
       "matched":"effective June 19, 2015",
-      "page":22,
-      "passage":"its authority to regulate certain wells for the production of groundwater and imposing a cap on certain fees passed by the 84th Texas Legislature effective June 19, 2015. 14 \u201cHistoric Use Status\u201d - a status applied to authorized groundwater withdrawals of",
-      "rule_number_above":"13"
+      "page":24,
+      "passage":"its authority to regulate certain wells for the production of groundwater and imposing a cap on certain fees passed by the 84th Texas Legislature effective June 19, 2015. \u201cHistoric Use Status\u201d - a status applied to authorized groundwater withdrawals of a specified amount and for a designated use fr",
+      "rule_number_above":"15"
      }
     ],
     "exempt_well":[
@@ -38,33 +38,33 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":23,
-      "passage":"\u201cHistoric Use Status\u201d - a status applied to authorized groundwater withdrawals of a specified amount and for a designated use from (1) all registered nonexempt wells in the Saline Edwards, Upper, Middle and Lower Trinity Management Zones, and from (2) those registered nonexempt wells in the Eastern o",
-      "rule_number_above":"14"
+      "page":15,
+      "passage":"Groundwater\u201d or \u201cAll-Conditions MAG\u201d - the maximum modeled amount of average groundwater withdrawals, including withdrawals from both exempt and nonexempt wells, determined by the Texas Water Development Board to be projected to achieve the All-Conditions DFC. The All-Conditions MAG represents a",
+      "rule_number_above":"7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":19,
+      "passage":"tional Trinity Production Permit\u201d - an authorization issued by the District allowing the withdrawal of a specific amount of Trinity groundwater from a nonexempt well for a designated period of time, generally in the form of a specific number of gallons per District fiscal year, which is subject to tem",
+      "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
       "page":23,
-      "passage":"Historic Use Status issued by the District for a designated period of time allowing the withdrawal of a specific amount of groundwater from a nonexempt well, generally in the form of a specific number of gallons per District fiscal year. \u201cHydrogeological Report\u201d - a report, prepared by a Texas li",
+      "passage":"\u201cExtreme Drought MAG\u201d \u2013 the maximum average annual amount of total aggregate groundwater withdrawals, including withdrawals from both exempt and nonexempt wells, determined by the TWDB that is projected to achieve the Extreme Drought DFC for the Eastern and Western Freshwater Edwards Management",
       "rule_number_above":"14"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":26,
-      "passage":"the surface of the ground. Included within this definition are environmental soil borings, piezometer wells, observation wells, and recovery wells (nonexempt wells). The term shall not include any well that is used in conjunction with the production of oil, gas, coal, lignite, or other minerals. \u201c",
-      "rule_number_above":"17"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"exempt well",
-      "page":29,
-      "passage":"C Conditional, Class D Conditional Production Permits) issued by the District allowing the withdrawal of a specific amount of groundwater from a nonexempt well for a designated period of time, generally in the form of a specific number of gallons per District fiscal year. \u201cProportional Adjustment\u201d -",
-      "rule_number_above":"20"
+      "page":24,
+      "passage":"\u201cHistoric Use Status\u201d - a status applied to authorized groundwater withdrawals of a specified amount and for a designated use from (1) all registered nonexempt wells in the Saline Edwards; (2) those registered nonexempt wells in the Eastern or Western Freshwater Edwards Management Zone approved by th",
+      "rule_number_above":"15"
      }
     ],
     "export":[
@@ -72,67 +72,77 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the boundaries of the District",
-      "page":45,
-      "passage":"under Subsection (B). J. Groundwater withdrawn from a well exempt from permitting or regulation under Subsection (B) and subsequently transported outside the boundaries of the District is subject to any applicable District production and export fees. K. This Section applies to water wells, includi",
-      "rule_number_above":"2"
+      "page":49,
+      "passage":"40 J. Groundwater withdrawn from a well exempt from permitting or regulation under Subsection (B) and subsequently transported outside the boundaries of the District is subject to any applicable District production and export fees. K. This Section applies to wa",
+      "rule_number_above":"40"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"transporting of groundwater",
-      "page":46,
+      "page":49,
       "passage":"ng whether to grant or deny the permit or permit amendment. B. Exceptions. A Transport Permit and transport fees are not required for transporting of groundwater from the District in the following cases: 1. Transporting of groundwater from the District pursuant",
-      "rule_number_above":"37"
+      "rule_number_above":"4.6"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Transporting of groundwater",
-      "page":46,
-      "passage":"nt previously transported prior to March 2, 1997 under the terms of the continuing arrangement. 2. Transporting of groundwater from the District for Incidental Use (see definition) or that takes place only sporadically. 3.",
+      "page":49,
+      "passage":"nt previously transported prior to March 2, 1997 under the terms of the continuing arrangement. 2. Transporting of groundwater from the District for Incidental Use (see definition) or that takes place only sporadically.",
       "rule_number_above":"1"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":46,
-      "passage":"ch a boundary change, groundwater from an existing well or wells on property added to the District may be transported outside the District for use on the portion of the same property outside the District when, at the time of the boundary change, the propert",
-      "rule_number_above":"3"
+      "page":50,
+      "passage":"District. After such a boundary change, groundwater from an existing well or wells on property added to the District may be transported outside the District for use on the portion of the same property outside the District when, at the time of the boundary change, the property",
+      "rule_number_above":"41"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"10,000 gallons per acre",
+      "page":125,
+      "passage":"he same management zone. C. The initial annual production allowable per acre for the Middle Trinity and Lower Trinity Management Zones is 10,000 gallons per acre per year per zone, and for the Upper Trinity Management Zone is 5,000 gallons per acre per year. The initial pro",
+      "rule_number_above":"2"
      }
     ],
     "production_limit":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"production limit",
-      "page":88,
-      "passage":"79 1. Eastern and Western Freshwater Edwards Management Zones. The District may set groundwater spacing and production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer test and Hydrogeologic Report",
-      "rule_number_above":"79"
+      "matched":"maximum production",
+      "page":64,
+      "passage":"age and identification of all permitted and registered exempt wells on the acreage sufficient to enable the District to determine the maximum production limit available to the applicant under District Rule 3- 1.24.2. n. Other facts and considerations deemed",
+      "rule_number_above":"55"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":88,
-      "passage":"d in accordance with 3- 1.4(D). 2. Upper Trinity, Middle Trinity, and Lower Trinity Management Zones. The District may set spacing and groundwater production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer test and Hydrogeologic Report",
-      "rule_number_above":"2"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"production limit",
-      "page":88,
-      "passage":"wells that are permitted to produce more than 2,000,000 gallons per year. c. The District may require greater spacing or production limits on wells completed in this management zone based on the District\u2019s analysis of the approved aquifer test and Hydro",
+      "page":93,
+      "passage":"re permitted to produce more than 2,000,000 gallons per year. 3. The District may require greater spacing or lower production limits on wells completed in this management zone based on the District\u2019s analysis of the approved aquifer test",
       "rule_number_above":"3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":89,
-      "passage":"mile or more away. 4. Austin Chalk and Alluvial Management Zones. The District may set spacing and groundwater production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer",
-      "rule_number_above":"4"
+      "page":94,
+      "passage":"\uf0b7 Boundary interface - 1 mile or more away. H. Austin Chalk and Alluvial Management Zones. The District may set spacing and groundwater production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer test and Hydrogeologic Report",
+      "rule_number_above":"85"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"production limit",
+      "page":94,
+      "passage":"equired in accordance with 3-1.4(D). I. Upper Trinity, Middle Trinity, and Lower Trinity Management Zones. The District may set spacing and groundwater production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer test and Hydrogeologic Report",
+      "rule_number_above":"85"
      }
     ],
     "spacing_and_tract":[
@@ -140,7 +150,15 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":45,
+      "page":37,
+      "passage":"ell already existing at that time that is greater than the available drawdown percentage impacts described under the minimum well spacing distances Rule 3-1.12(I); 2. well interference related to a significant decrease in well yields that results in one or more",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"spacing",
+      "page":48,
       "passage":"thdrawn for other purposes. E. Notwithstanding Subsection (D), the District may not require a well exempted under Subsection (B)(10) to comply with the spacing requirements of the District. F. The District may not deny an application for a permit to drill and produce water for hydrocarbon production act",
       "rule_number_above":"3"
      },
@@ -148,29 +166,21 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"SPACING",
-      "page":87,
-      "passage":"replacement. The responsibilities of each contractor, District and permittee must be specified. 3-1.12. REGULATION OF SPACING AND PRODUCTION. A. In order to avoid unreasonable impacts or to prevent waste, provided that agricultural, municipal, and natural",
+      "page":91,
+      "passage":"replacement. The responsibilities of each contractor, District and permittee must be specified. 3-1.12. REGULATION OF WELL SPACING AND PRODUCTION. A. In order to minimize interference between wells and impacts to existing neighboring wells completed in the same",
       "rule_number_above":"3-1.12"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":88,
-      "passage":"C 36.116): 79 1. Eastern and Western Freshwater Edwards Management Zones. The District may set groundwater spacing and production limits on wells completed in these management zones based on the District\u2019s analysis of the approved aquifer test and Hydrogeol",
-      "rule_number_above":"79"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"spacing",
-      "page":88,
-      "passage":"dwards Management Zone. All nonexempt wells to be completed in the Saline Edwards Management Zone may be issued production permits with the following spacing provisions (see Figure 4): a. No new wells may be drilled within a 3-mile radius of Barton Springs. b. Except for are",
-      "rule_number_above":"3"
+      "page":91,
+      "passage":"d waste, all wells drilled or modified on or after October 16, 2026, shall comply with the management zone-specific provisions for well spacing set forth in this Section (following the authorization of specific actions referenced in TWC 36.116). Compliance with these well spacing",
+      "rule_number_above":"3-1.12"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Bee Groundwater Conservation District":{
@@ -305,62 +315,96 @@
    "readable":true
   },
   "Blanco-Pedernales Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 162 times",
-   "characters":166155,
+   "about_groundwater":"says groundwater 200 times",
+   "characters":200170,
    "counties":[
     "Blanco"
    ],
-   "document_url":"https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf",
-   "download":"already on disk",
+   "document_url":"https://www.blancogroundwatertx.gov/files/1343e7c61/ADOPTED+Rules+v20261019.pdf",
+   "download":"682,855 bytes",
    "downloaded":true,
    "draft_marks":[],
-   "found_on":"https://www.blancogroundwatertx.gov/documents",
-   "link_text":"District Rules",
+   "found_on":"https://www.blancogroundwatertx.gov/rules",
+   "link_text":"ADOPTED RULES 2026-10-15",
    "looks_like_a_draft":false,
    "other_documents_named_rules":[
     {
-     "link_text":"PROPOSED RULE CHANGE 4.3.B.pdf",
-     "url":"https://www.blancogroundwatertx.gov/files/5b35cdad0/PROPOSED+RULE+CHANGE+4.3.B.pdf"
+     "link_text":"Blanco County Development Rules and Regulations",
+     "url":"https://www.co.blanco.tx.us/upload/page/3972/1-23-24%20Blanco%20County%20Development%20Rules%20and%20Regulations%20approved%20by%20CC.pdf"
     },
     {
-     "link_text":"PROPOSED RULE AMENDMENTS 20260716.pdf",
-     "url":"https://www.blancogroundwatertx.gov/files/7a797bb78/PROPOSED+RULE+AMENDMENTS+20260716.pdf"
+     "link_text":"District Rules",
+     "url":"https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf"
     }
    ],
-   "pages":53,
+   "pages":90,
    "passages":{
     "exempt_well":[
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":12,
-      "passage":"from a well. \u201cOperating Permit\u201d \u2013 the authorization issued by the District under which an owner of the property may operate and produce water from a nonexempt well within the District in compliance with approved District Rules, and may specify the amount of groundwater authorized to be withdrawn ann",
-      "rule_number_above":"2"
+      "page":20,
+      "passage":"ce water from a well. Operating Permit \u2013 the authorization issued by the District under which an owner of the property may operate and produce water from a nonexempt well within the District in compliance with approved District Rules, and may specify the amount of groundwater authorized to be withdrawn annually, the r",
+      "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"25,000 gallons",
-      "page":15,
-      "passage":"g Permit A well, regardless of the type of use of the water, that is equipped with a pump that is capable of producing more than 25,000 gallons per day (17.36 gallons per minute), shall obtain an Operating Permit. B. Wells Exempt from Obtaining an Operating Per",
-      "rule_number_above":"3.1"
+      "page":25,
+      "passage":"quirement to Obtain an Operating Permit A well, regardless of the type of use of the water, that is equipped with a pump that is capable of producing more than 25,000 gallons per day (17.36 gallons per minute), shall obtain an Operating Permit. A well flow rate must be measured as the water leaves the production pipe a",
+      "rule_number_above":"15"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"25,000 gallons",
-      "page":16,
-      "passage":"livestock, poultry, or wildlife) if the well is drilled, completed, or equipped so that the well or aggregate wells are incapable of producing more than 25,000 gallons per day (17.36 gallons per minute) in aggregate, are exempt from the requirement to obtain an operating permit, but may be subject to othe",
-      "rule_number_above":"3.1"
+      "page":25,
+      "passage":"stock, poultry, or wildlife, if the well is drilled, completed, or equipped so that the well or aggregate wells are incapable of producing more than 25,000 gallons per day (17.36 gallons per minute) in aggregate, are exempt from the requirement to obtain an operating or export permit, b",
+      "rule_number_above":"15"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":18,
-      "passage":"to be effective 9/21/17 by Board Order on 9/21/17. A. Application (1) An application for an Operating Permit for a non-exempt well must be submitted to the District in writing and be sworn to by the well owner. The BPGCD Rules",
+      "page":29,
+      "passage":"17 BY BOARD ORDER ON 9/21/17. A. Operating Permit Application Requirements and Documentation (1) An application for an Operating Permit for a non-exempt well must be submitted to the District in writing and be sworn to by the well owner. The application must be submitted on for",
       "rule_number_above":"3.4"
+     }
+    ],
+    "export":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Export",
+      "page":18,
+      "passage":"e water runoff occurs or aquifer discharge exceeds recharge. Existing Well \u2013 any well in the District that was drilled or dug on or before February 11, 2002. Export Permit - a permit issued by the District authorizing transfer of groundwater outside the District\u2019s boundaries. Fees \u2013 charges imposed by the District p",
+      "rule_number_above":"8"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"export",
+      "page":25,
+      "passage":"ucing more than 25,000 gallons per day (17.36 gallons per minute) in aggregate, are exempt from the requirement to obtain an operating or export permit, but may be subject to other rules of the District. (2) A well used solely to supply water for a rig that is actively engaged i",
+      "rule_number_above":"15"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Export",
+      "page":38,
+      "passage":"Y BOARD RESOLUTION 052008-01 ON 5/20/08. AMENDED TO BE EFFECTIVE 9/21/17 BY BOARD ORDER ON 9/21/17. 28 3.6 Export Permits A. Export Permit Requirements and Application Completeness Procedures Under Texas Water Code Chapter 36.122 In accordance with Chapter 3",
+      "rule_number_above":"28"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"export",
+      "page":38,
+      "passage":"exas Water Code, if the proposed use of a water well or wells is for exportation of water outside the District additional information shall be required, and an export permit must be obtained before exporting any groundwater. Such applications shall be on forms provided by the District and shall be in accordance with an",
+      "rule_number_above":"28"
      }
     ],
     "production_limit":[
@@ -368,33 +412,33 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":22,
-      "passage":"n aggregate withdrawal shall allow groundwater to be produced from any well of the aggregate system up to the permitted production limit. The aggregate wells shall be listed on the permit. (3) Operating Permit Term Unless",
-      "rule_number_above":"3.4"
+      "page":34,
+      "passage":"n Operating Permit for an aggregate withdrawal shall allow groundwater to be produced from any well of the aggregate system up to the permitted production limit. The aggregate wells shall be listed on the permit. (3) Operating Permit Term Unless otherwise specified by the District as a speci",
+      "rule_number_above":"24"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":29,
-      "passage":"apply for an Operating Permit prior to drilling a nonexempt well; (2) operating a nonexempt well without an Operating Permit; (3) exceeding the production limits when the well is located within a Critical Groundwater Depletion Area (CGDA); or (4) when the Board has denied,",
+      "page":55,
+      "passage":"(1) failure to apply for an Operating Permit prior to drilling a nonexempt well; (2) operating a nonexempt well without an Operating Permit; (3) exceeding the production limits when the well is located within a Critical Groundwater Depletion Area (CGDA); or (4) when the Board has denied, cancelled, or revoked an Opera",
       "rule_number_above":"4.4"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":33,
-      "passage":"nonexempt, must not exceed the maximum annual total production volume set by the Board. (6) The Board may set or allocate production limits on all permitted wells within the CGDA in order to help bring the total pumping volume within acceptab",
-      "rule_number_above":"5.2"
+      "page":61,
+      "passage":"om all wells, both exempt and nonexempt, must not exceed the maximum annual total production volume set by the Board. (6) The Board may set or allocate production limits on all permitted wells within the CGDA in order to help bring the total pumping volume within acceptable production limits to redu",
+      "rule_number_above":"51"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":25,
-      "passage":"reduction of the permitted annual production amount, the General Manager shall modify the permit to reflect the changed production limit. (b) If the change results in an increase of the permitted annual",
-      "rule_number_above":"3.5"
+      "page":61,
+      "passage":"water quality, local geology and hydrology, alternative water sources, or any other criteria authorized by law. Exceeding the Board- (7) authorized production limit of a permitted well located within a CGDA shall be a violation and may subject the well owner to enforcement action under District",
+      "rule_number_above":"51"
      }
     ],
     "spacing_and_tract":[
@@ -402,37 +446,37 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":5,
-      "passage":"ider all groundwater uses and needs. The Board is authorized to make and enforce rules limiting groundwater production based on tract size or the spacing of wells. Adopted to be effective 2/11/02 by Board Resolution 020502-1-01 on 02/05/02. Amended to be effective 8/15/06 by Board Resolutio",
-      "rule_number_above":"1.2"
+      "page":11,
+      "passage":"nd shall consider all groundwater uses and needs. The Board is authorized to make and enforce rules limiting groundwater production based on tract size or the spacing of wells. A MENDED TO BE EFFECTIVE 2/11/02 BY B OARD R ESOLUTION 020502-1-01 ON 02/05/02. A MENDED TO BE EFFECTIVE 8/15/06 BY B OARD R ESOLUTION 081506-",
+      "rule_number_above":"1"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":16,
-      "passage":"an application for a permit for any well used to supply water for hydrocarbon production activities if the application is in compliance with the spacing, density, and production Rules applicable to all permitted water wells of the District. The District shall require such a well, if converted to a",
-      "rule_number_above":"3.1"
+      "page":25,
+      "passage":"ication for a permit for any well used to supply water for hydrocarbon production activities if the application is in compliance with the spacing, density, and production Rules applicable to all permitted water wells of the District. The District shall require such a well, if converted",
+      "rule_number_above":"15"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":16,
-      "passage":"withdrawals are required for mining purposes regardless of any subsequent use of the water. These water wells are not required to comply with the spacing requirements of the District. The District shall require a well to be permitted and comply with District Rules if the withdrawals from the well a",
-      "rule_number_above":"3.1"
+      "page":26,
+      "passage":"s are required for mining purposes regardless of any subsequent use of the water. These water wells are not required to comply with the spacing requirements of the District. The District shall require a well to be permitted and comply with District Rules if the withdrawals from the w",
+      "rule_number_above":"16"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":18,
-      "passage":"strict determines that the information is complete, the registration fee has been paid, the location of the proposed well complies with Rule 4.2 spacing requirements, and the registrant is in compliance with all District Rules, the District will issue a well drilling authori",
+      "page":28,
+      "passage":"ments If the District determines that the information is complete, the registration fee has been paid, the location of the proposed well complies with Rule 4.2 spacing requirements, and 19 the registrant is in compliance with all District Rules, the District will iss",
       "rule_number_above":"3.3"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Bluebonnet Groundwater Conservation District":{
@@ -2528,35 +2572,27 @@
    "readable":true
   },
   "Duval County Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 266 times",
-   "characters":241427,
+   "about_groundwater":"says groundwater 332 times",
+   "characters":258314,
    "counties":[
     "Duval"
    ],
-   "document_url":"http://www.duvalgcd.com/docs/2018rules.pdf",
-   "download":"already on disk",
+   "document_url":"http://www.duvalgcd.com/docs/2026Rules.pdf",
+   "download":"685,252 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"http://www.duvalgcd.com/",
-   "link_text":"2018 District Rules here",
+   "link_text":"2026 District Rules here",
    "looks_like_a_draft":false,
-   "pages":101,
+   "pages":95,
    "passages":{
     "adopted":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Effective February 28, 2018",
-      "page":1,
-      "passage":"RULES OF THE DUVAL COUNTY GROUNDWATER CONSERVATION DISTRICT Effective February 28, 2018 Duval County Groundwater Conservation District Rules February 28, 2018 RU",
-      "rule_number_above":null
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
       "matched":"Adopted October 25, 2016",
       "page":6,
-      "passage":"he District is located within Groundwater Management Area 16. The District is located in the Coastal Bend Regional Water Planning Area (N). Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.2 District Boundaries The District includes all territory located within Du",
+      "passage":"e. C. The District is located within Groundwater Management Area 16. The District is located in the Coastal Bend Regional Water Planning Area (N). Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.2 District Boundaries The District includes all territory located with",
       "rule_number_above":"1.1"
      },
      {
@@ -2564,16 +2600,24 @@
       "in_definitions":false,
       "matched":"Adopted October 25, 2016",
       "page":7,
-      "passage":"any power, duty, or jurisdiction conferred by the District\u2019s Enabling Legislation, Texas Water Code Chapter 36, or any other applicable law or statute. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.4 Effective Date These Rules and any amendment are effective on the effective",
-      "rule_number_above":"5"
+      "passage":"er, duty, or jurisdiction conferred by the District\u2019s Enabling Legislation, Texas Water Code Chapter 36, or any other applicable law or statute. Adopted October 25, 2016, by Board Order; effective October 25, 2016. Amendments Adopted July 29, 2026 by Board Order; effective August 3, 2026. 1.4",
+      "rule_number_above":"36"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Adopted October 25, 2016",
       "page":8,
-      "passage":"ndwater to meet the needs of this state, and use the best available science in the Conservation and development of groundwater. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.6 Regulatory Compliance All Wells located within the District, Owners and Ope",
-      "rule_number_above":"8.2"
+      "passage":"August 3, 2026 These Rules and any amendment are effective on the effective dates indicated following each subsection. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.5 Action on Rules A. The Board may from time to time, following notice a",
+      "rule_number_above":"1.4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Adopted October 25, 2016",
+      "page":8,
+      "passage":"roundwater to meet the needs of this state, and use the best available science in the Conservation and development of groundwater. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.6 Regulatory Compliance All Wells located within the District, Owner",
+      "rule_number_above":"1.5"
      }
     ],
     "exempt_well":[
@@ -2581,33 +2625,33 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Exempt Well",
-      "page":11,
-      "passage":"nvironmental Quality. Alter a Well - The process of changing the original design or intent of a Completed Well. Annual Water Production Report for Non-Exempt Wells - a District form regarding production from a Non-Exempt Well required to be completed and submitted under Rule 5.2.",
-      "rule_number_above":"9"
+      "page":3,
+      "passage":"n Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 3.4 Required Operating Permit for Non-Exempt Wells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26 3.5 Information Required in an Operating Permit Application. . . . . . . . . . .",
+      "rule_number_above":"3.4"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Exempt Well",
-      "page":14,
-      "passage":"ls authorized under the UIC program to be used for the extraction of minerals, including solution mining of uranium. Class A Production Well \u2013 Non-Exempt Well or Wells operated under a single Operating Permit capable of producing not more than 35 gallons per minute. Class B Production Well \u2013 N",
-      "rule_number_above":"12"
+      "page":3,
+      "passage":". . . . . . . 32 3.8 Change in Well Conditions or Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34 3.9 Change in Non-Exempt Well Conditions or Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35 3.10 Change in Well Ownership, Transfer of Well Registration Cer",
+      "rule_number_above":"3.9"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Exempt Well",
-      "page":14,
-      "passage":"ls operated under a single Operating Permit capable of producing between 35 and not more than 60 gallons per minute. Class C Production Well \u2013 Non-Exempt Well or Wells operated under a single Operating Permit capable of producing more than 60 gallons per minute. Commercial Use or Purpose - the use o",
-      "rule_number_above":"12"
+      "page":3,
+      "passage":"5.1 Well Drilling, Completion, and Water Data Reporting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40 5.2 Annual Water Production Report for Non-Exempt Wells . . . . . . . . . . . . . . . . . . . . . . . . . . . 41 5.3 Plugging Report . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "rule_number_above":"5.2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"25,000 gallons",
-      "page":17,
-      "passage":"r any other minerals. Exempt Oil and Gas Water Supply Well - a Water Well associated with Oil and Gas Activities that is Incapable of producing more than 25,000 gallons per day, including an Injection Water Supply Well drilled for hydrocarbon activities associated with an Oil or Gas Well that does not p",
-      "rule_number_above":"15"
+      "matched":"Exempt Well",
+      "page":5,
+      "passage":"August 3, 2026 RULE 11: PRODUCTION LIMITS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73 11.1 Existing Non-Exempt Wells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73 11.2 New Non-Exempt Wells . . . . . . . . . .",
+      "rule_number_above":"11.1"
      }
     ],
     "export":[
@@ -2615,115 +2659,105 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Export",
-      "page":17,
-      "passage":"ium Exploration Permittee pursuant to Texas Natural Resources Code Section 131.357 and 16 Texas Administrative Code Section 11.141 and Rule 9.1.C. Export of Groundwater \u2013 see definition of Transport of Groundwater. Fee \u2013 a monetary charge imposed by the District pursuant to Texas Water Code Chapter",
-      "rule_number_above":"15"
+      "page":16,
+      "passage":"cted or obtained by a Uranium Exploration Permittee pursuant to Texas Natural Resources Code \u00a7131.357 and 16 Texas Administrative Code \u00a711.141 and Rule 9.1.C. Export of Groundwater \u2013 see definition of Transport of Groundwater. Fee \u2013 a monetary charge imposed by the District pursuant to Texas Water Code Chapter 36. G",
+      "rule_number_above":"27"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Transport of Groundwater",
-      "page":24,
-      "passage":"Water Code Chapter 36 and District Rules 8.7 and 8.9. Test Well \u2013 A Well drilled to explore for Groundwater. Transfer of Groundwater \u2013 see definition of Transport of Groundwater. Transport of Groundwater - Transferring or moving Groundwater produced inside the District to be used outside the District rega",
-      "rule_number_above":"22"
+      "page":23,
+      "passage":"exas Water Code Chapter 36 and District Rules 8.7 and 8.9. Test Well \u2013 A Well drilled to explore for Groundwater. Transfer of Groundwater \u2013 see definition of Transport of Groundwater. Transport of Groundwater - Transferring or moving Groundwater produced inside the District to be used outside the District regardless",
+      "rule_number_above":"3.12"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":24,
-      "passage":"watercourse or other natural or artificial facilities, or any combination used to move Groundwater from a Well located within the District for use outside the District. Transport Fee \u2013 the money assessed under District Rule 14.6 based on the Volume of Groundwater being Transported. Transport Permit",
-      "rule_number_above":"22"
+      "page":23,
+      "passage":"nnel, ditch, watercourse or other natural or artificial facilities, or any combination used to move Groundwater from a Well located within the District for use outside the District. Transport Fee \u2013 the money assessed under District Rule 14.6 based on the Volume of Groundwater being Transported. Transport Permit \u2013 an",
+      "rule_number_above":"3.12"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":24,
-      "passage":"of Groundwater to be Transferred at a specified maximum Rate of Production from an authorized Non-Exempt Well or Well system to a place of use outside the District boundaries. Transport Permit Application Fee \u2013 the non-refundable Fee required to be submitted with a Transport Permit Application a",
-      "rule_number_above":"22"
-     }
-    ],
-    "per_acre_quantity":[
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"2 acre-feet/acre",
-      "page":85,
-      "passage":"he applicable Production Limits for the permit. C. The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be 2 acre-feet/acre/year, effective October 25, 2016. (1) For an Operating Permit with a Production Limit based on a number of contiguous ac",
-      "rule_number_above":"11.2"
+      "page":23,
+      "passage":"d maximum Volume of Groundwater to be Transferred at a specified maximum Rate of Production from an authorized Non-Exempt Well or Well system to a place of use outside the District boundaries. Transport Permit Application Fee \u2013 the non-refundable Fee required to be submitted with a Transport Permit Application and a T",
+      "rule_number_above":"3.12"
      }
     ],
     "production_limit":[
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"PRODUCTION LIMIT",
+      "page":5,
+      "passage":"iii Duval County Groundwater Conservation District Rules August 3, 2026 RULE 11: PRODUCTION LIMITS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73 11.1 Existing Non-Exempt Wells . . . . . . .",
+      "rule_number_above":"10.7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"Production Limit",
-      "page":22,
-      "passage":"of District Rule 11. A Production Limit may also include a Production Rate. Production - Limit \u2013 Acreage \u2013 the amount of land required to support a Production Limit as provided in Rule 11.2.C. Production Rate \u2013 a type of Production Limit whereby the Rate of Groundwater withdrawal is regulated. Propos",
-      "rule_number_above":"20"
+      "page":5,
+      "passage":"11.2 New Non-Exempt Wells . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76 11.3 Effect of Drought on Production Limits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77 RULE 12: PROHIBITION AGAINST WASTE AND POLLUTION . . . . .",
+      "rule_number_above":"11.3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Production Limit",
+      "page":21,
+      "passage":"uction Rate. Production - Limit \u2013 Acreage \u2013 the amount of land required to support a Production Limit as provided in Rule 11.2.C. Production Rate \u2013 a type of Production Limit whereby the Rate of Groundwater withdrawal is regulated. Proposed Well \u2013 Same as a New Well. Public Hearing - a District Board Meeting that,",
+      "rule_number_above":"3.12"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Production Limit",
       "page":31,
-      "passage":"uired by Texas Water Code Section 36.113(b). Generally, a separate Application is required for each Well, unless more than one Well will be covered by the same Production Limit. B. An Application for Operating Permit for a New Well shall include all of the information listed in this Rule 3.5. An Application for an",
+      "passage":"required by Texas Water Code \u00a736.113(b). A separate Application is required for each Well, unless more than one Well will be covered by the same Production Limit. B. An Application for Operating Permit for a New Well shall include all of the information listed in this Rule 3.5. An Application",
       "rule_number_above":"3.5"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"Production Limit",
-      "page":32,
-      "passage":"must include the location of each Well to be permitted and provide GPS co-ordinate location of the Well or Wells (WGS 84 preferred). (5) If the Production Limit is based on Rule 11.1.B(3) or 11.2.C , the legal description of Production-Limit-Acreage and documentation that the Applicant has t",
-      "rule_number_above":"30"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"maximum production",
-      "page":32,
-      "passage":"d the aquifer(s) being tapped. The initial determination may be made using information from an Existing State-Approved GAM model. (9) The annual maximum production requested (in gallons per year or acre-feet per year). For an Existing Well, include documentation showing the annual production",
-      "rule_number_above":"30"
      }
     ],
     "spacing_and_tract":[
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"SPACING",
+      "page":4,
+      "passage":". 69 9.4 Confidential Information under this Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69 RULE 10: WELL LOCATION AND SPACING . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69 10.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "rule_number_above":"10"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Spacing",
+      "page":4,
+      "passage":". . . . . . . . . . . . . 70 10.3 Well Location Requested in Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70 10.4 Spacing from Potential Sources of Pollution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70 10.5 Spacing from Property Lines . . . .",
+      "rule_number_above":"10.3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"spacing",
       "page":7,
-      "passage":"e the authority to adopt and enforce Rules: (1) to limit or prohibit the drilling of a Well if the location does not comply with minimum spacing or tract size requirements adopted by the District; (2) to regulate Groundwater production as authorized under Texas",
-      "rule_number_above":"5"
+      "passage":"he authority to adopt and enforce Rules: (1) to limit or prohibit the drilling of a Well if the location does not comply with minimum spacing or tract size requirements adopted by the District; (2) to regulate Groundwater production as authorized under Texas Water Code Chapter",
+      "rule_number_above":"1.3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Spacing",
       "page":9,
-      "passage":"ce from any requirements contained in an Operating Permit requires an Application for an Amendment pursuant to Rule 3.9. C. A request for a Variance from the Spacing requirements of Rule 10 must comply with Rule 10.6. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.8 Administr",
+      "passage":"y requirements contained in an Operating Permit requires an Application for an Amendment pursuant to Rule 3.9. C. A request for a Variance from the Spacing requirements of Rule 10 must comply with Rule 10.6. Adopted October 25, 2016, by Board Order; effective October 25, 2016. 1.8 Admini",
       "rule_number_above":"1.7"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"spacing",
-      "page":29,
-      "passage":"ell location in WGS 84 Decimal Degrees co-ordinate system and a signed statement by the Applicant that the location complies with the spacing requirements of District Rules 10.4 and 10.5, or that a Variance under Rule 10.6 has been granted for the location of the Well",
-      "rule_number_above":"27"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"spacing",
-      "page":29,
-      "passage":"Registration Application is complete; (2) the Application shows that the location of the Proposed Well complies with Rule 10.4 and 10.5 spacing requirements, or that a 28 Duval County Groundwater",
-      "rule_number_above":"27"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Edwards Aquifer Authority":{
@@ -3735,6 +3769,13 @@
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.gcgcd.org/",
+   "kept_from_an_earlier_reading":{
+    "addresses_tried":[
+     "https://drive.google.com/uc?export=download&id=1BaxbhoQPmrJlWyYUl-f26NNqrEpl_a0V"
+    ],
+    "tried":"2026-12-14",
+    "why_not_read_now":"GCGCD Rules: not fetched: the site's robots.txt disallows this page to crawlers"
+   },
    "link_text":"GCGCD Rules",
    "looks_like_a_draft":false,
    "other_documents_named_rules":[
@@ -4095,19 +4136,25 @@
    "readable":true
   },
   "Hemphill County Underground Water Conservation District":{
-   "about_groundwater":"says groundwater 323 times",
-   "characters":330842,
+   "about_groundwater":"says groundwater 322 times",
+   "characters":329801,
    "counties":[
     "Hemphill"
    ],
-   "document_url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf",
-   "download":"already on disk",
+   "document_url":"https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf",
+   "download":"657,437 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.hemphilluwcd.org/documents/rules/",
-   "link_text":"Hemphill Co UWCD Rules- December 2025",
+   "link_text":"Hemphill Co UWCD Rules \u2013 January 2026",
    "looks_like_a_draft":false,
-   "pages":145,
+   "other_documents_named_rules":[
+    {
+     "link_text":"12-3-2024 Proposed Rule Change Hearing",
+     "url":"https://www.hemphilluwcd.org/wp-content/uploads/2024/11/Proposed-Rule-Change-Hearing.pdf"
+    }
+   ],
+   "pages":146,
    "passages":{
     "exempt_well":[
      {
@@ -4115,7 +4162,7 @@
       "in_definitions":false,
       "matched":"25,000 gallons",
       "page":14,
-      "passage":"(A) on a tract of land larger than 10 acres; (B) drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater a day (17.4 gpm) from the aquifer. (32) monitoring well - a well, or an exploratory hole, installed to measure some prope",
+      "passage":"(A) on a tract of land larger than 10 acres; (B) drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater a day (17.4 gpm) from the aquifer. (36) monitoring well - a well, or an exploratory hole, installed to measure some prope",
       "rule_number_above":null
      }
     ],
@@ -4125,14 +4172,14 @@
       "in_definitions":false,
       "matched":"export",
       "page":14,
-      "passage":"(26) groundwater - water percolating below the surface of the earth. page 4 of 136 (27) groundwater exportation permit - a permit issued by the District authorizing the exportation of groundwater produced from a well within the District\u2019s boundaries to a place",
+      "passage":"ons per day. (29) gpm - gallons per minute. (30) groundwater - water percolating below the surface of the earth. (31) groundwater exportation permit - a permit issued by the District authorizing the exportation of groundwater produced from a well within the District\u2019s boundaries to a place",
       "rule_number_above":null
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Export",
-      "page":19,
+      "page":20,
       "passage":"Log Deposits 4.007 Application Fees; Well Log Deposits; Additional Application Fee Deposit 4.009 Well Log Deposit Return and Forfeiture 4.011 Groundwater Export Fees 4.001 Purpose The purpose of this chapter is to establish fees and deposits for the: (1) processing of registrations and appl",
       "rule_number_above":null
      },
@@ -4140,8 +4187,8 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"export",
-      "page":19,
-      "passage":"4.003 Applicability This chapter applies to all persons: (1) filing registrations or applications with the District; or (2) exporting from the District, water produced from the aquifer from a well located within the District\u2019s boundaries. 4.005 Registration Fees; Well Log Deposits",
+      "page":20,
+      "passage":"4.003 Applicability This chapter applies to all persons: (1) filing registrations or applications with the District; or (2) exporting from the District, water produced from the aquifer from a well located within the District\u2019s boundaries. 4.005 Registration Fees (a) Th",
       "rule_number_above":null
      },
      {
@@ -4149,7 +4196,7 @@
       "in_definitions":false,
       "matched":"export",
       "page":20,
-      "passage":"(1) a new or amended large production permit; or page 10 of 136 (2) a new or amended exportation permit. (b) The general manager shall assess a $30.00 non-refundable fee to file any other application with the District. (c)",
+      "passage":"le fee per well for the following applications: (1) a new or amended large production permit; or (2) a new or amended exportation permit. (b) The general manager shall assess a $30.00 non-refundable fee to file any other application with the District.",
       "rule_number_above":null
      }
     ],
@@ -4158,15 +4205,15 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Production Limit",
-      "page":23,
-      "passage":"s or Amendments Subchapter C Wells Exempt from Production Permits 5.201 Purpose 5.203 Applicability 5.205 Registration Required 5.207 Production Limitations 5.209 Loss of Exemptions; Notice of Changed Circumstances 5.211 Well Conversions page 14",
+      "page":24,
+      "passage":"s or Amendments Subchapter C Wells Exempt from Production Permits 5.201 Purpose 5.203 Applicability 5.205 Registration Required 5.207 Production Limitations 5.209 Loss of Exemptions; Notice of Changed Circumstances 5.211 Well Conversions page 15",
       "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Maximum Production",
-      "page":28,
+      "page":29,
       "passage":"(2) Spacing Requirements. The amount of groundwater that can be produced from the well based on the spacing requirements in \u00a7 5.407. (3) Maximum Production Allowance. The maximum production allowance for a well is 2,000 gpm. (4) Acceptable Decline Rate. The amount of groundwat",
       "rule_number_above":"10"
      },
@@ -4174,16 +4221,16 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":31,
-      "passage":"tion order, state that the well is no longer subject to SCDA production page 21 of 136 reporting, the authorized production limit for the remainder of the term of the production permit and the effective date of the cancellation order. 5.111 Changes in SCDA Production Allo",
+      "page":32,
+      "passage":"tion order, state that the well is no longer subject to SCDA production page 22 of 137 reporting, the authorized production limit for the remainder of the term of the production permit and the effective date of the cancellation order. 5.111 Changes in SCDA Production Allo",
       "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Production Limit",
-      "page":38,
-      "passage":"age 28 of 136 Subchapter C Wells Exempt from Production Permits 5.201 Purpose 5.203 Applicability 5.205 Registration Required 5.207 Production Limitations 5.209 Loss of Exemptions; Notice of Changed Circumstances 5.211 Well Conversions 5.201 Purpose The purpose of this subchapte",
+      "page":39,
+      "passage":"age 29 of 137 Subchapter C Wells Exempt from Production Permits 5.201 Purpose 5.203 Applicability 5.205 Registration Required 5.207 Production Limitations 5.209 Loss of Exemptions; Notice of Changed Circumstances 5.211 Well Conversions 5.201 Purpose The purpose of this subchapte",
       "rule_number_above":"10"
      }
     ],
@@ -4192,23 +4239,23 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":15,
-      "passage":"(51) replacement well \u2013 any well drilled with the purpose of replacing an existing well and drilled within 150 feet of the existing well or in accordance with spacing requirement in rule 5.407. page 6 of 136 (52) RRC \u2013 the Railroad Commission of Texas. (",
+      "page":16,
+      "passage":"(54) replacement well \u2013 any well drilled with the purpose of replacing an existing well and drilled within 150 feet of the existing well or in accordance with spacing requirement in rule 5.407. (55) RRC \u2013 the Railroad Commission of Texas. (56) RRC-permitted well - a production, injection, or core",
       "rule_number_above":null
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Spacing",
-      "page":24,
-      "passage":"l Registrations 5.309 Amended Registrations 5.311 Basis for Action on Well Registrations; Wells Ineligible for Registration Subchapter E Well Spacing 5.401 Purpose 5.403 Applicability 5.405 Drilling Wells at Unapproved Locations Prohibited 5.407 Minimum Spacing Standards 5.409 Spacing Of We",
+      "page":25,
+      "passage":"l Registrations 5.309 Amended Registrations 5.311 Basis for Action on Well Registrations; Wells Ineligible for Registration Subchapter E Well Spacing 5.401 Purpose 5.403 Applicability 5.405 Drilling Wells at Unapproved Locations Prohibited 5.407 Minimum Spacing Standards 5.409 Spacing of We",
       "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"Spacing",
-      "page":24,
+      "page":25,
       "passage":"th Different Pump Sizes 5.413 Well Reclassifications; Applications 5.415 Basis for Granting an Application for Well Reclassification 5.417 Waiver of Well Spacing Standards 5.419 Basis for Approval of Waiver of Well Spacing Standards Subchapter F Meters 5.501 Purpose 5.503 Applicability 5.",
       "rule_number_above":"10"
      },
@@ -4216,13 +4263,13 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Spacing",
-      "page":28,
+      "page":29,
       "passage":"not listed in subsection (b), the normally accepted practices for irrigation duties as documented by the Agricultural Extension Service. (2) Spacing Requirements. The amount of groundwater that can be produced from the well based on the spacing requirements in \u00a7 5.407. (3) Maximum P",
       "rule_number_above":"10"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Hickory Underground Water Conservation District No. 1":{
@@ -5707,36 +5754,46 @@
    "reason":"District Rules: no text layer: 0 characters extracted from 36 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
   },
   "Lower Trinity Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 98 times",
-   "characters":106827,
+   "about_groundwater":"says groundwater 113 times",
+   "characters":117204,
    "counties":[
     "Polk",
     "San Jacinto"
    ],
-   "document_url":"https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf",
-   "download":"already on disk",
+   "document_url":"https://www.waterwells.info/_files/ugd/125bf6_d2e8c3be673c48389eb6c5dfe4812740.pdf",
+   "download":"5,614,065 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.waterwells.info/copy-of-rules-bylaws",
    "link_text":"District Rules and Regulations",
    "looks_like_a_draft":false,
-   "pages":27,
+   "pages":26,
    "passages":{
+    "adopted":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"ADOPTED October 22, 2026",
+      "page":1,
+      "passage":"DISTRICT RULES ADOPTED October 22, 2026 LOWER TRINITY GROUNDWATER CONSERVATION DISTRICT",
+      "rule_number_above":null
+     }
+    ],
     "exempt_well":[
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"25,000 gallons",
       "page":6,
-      "passage":"e or for providing water for livestock or poultry that is either drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater per day (17.36 gpm). b) a well-used solely to supply water for a rig that is actively engaged in drilling or explorati",
+      "passage":"use or for providing water for livestock or poultry that is either drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater per day (17.36 gpm). b) a well-used solely to supply water for a rig that is actively engaged in drilling or exploratio",
       "rule_number_above":"3.3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":25,
-      "passage":"District Rules: (a) drilling a well without first obtaining the required authorization from the District; (b) failure to timely register a non-exempt well as required by the District's Rules; (c) producing any amount of Groundwater from a non-exempt well without first having obtained a valid Op",
+      "page":24,
+      "passage":"he District Rules: (a) drilling a well without first obtaining the required authorization from the District; (b) failure to timely register a non-exempt well as required by the District's Rules; (c) producing any amount of Groundwater from a non-exempt well without first having obtained a valid Ope",
       "rule_number_above":"15.2"
      }
     ],
@@ -5746,7 +5803,7 @@
       "in_definitions":false,
       "matched":"export",
       "page":7,
-      "passage":"lso result in permit revocation or cancellation. (g) The District may combine permits or may process multiple applications for Drilling, Operating, and export permits in a single hearing process. 3.10 Except as provided below, a permit is not required for a Monitor Well or a Remediation Well. A co",
+      "passage":"so result in permit revocation or cancellation. (g) The District may combine permits or may process multiple applications for Drilling, Operating, and export permits in a single hearing process. 3.10 Except as provided below, a permit is not required for a Monitor Well or a Remediation Well. A",
       "rule_number_above":"3.9"
      },
      {
@@ -5754,7 +5811,7 @@
       "in_definitions":false,
       "matched":"export",
       "page":8,
-      "passage":"the end of that quarter, submit the Fee payment for that quarter and every prior quarter during that permit term. 4.2 The District may impose an export Fee or surcharge in accordance with Section 36.122(e-2, Water Code. The export fee rate will be established by Board resolution, and the fee rat",
+      "passage":"lowing the end of that quarter, submit the Fee payment for that quarter and every prior quarter during that permit term. 4.2 The District may impose an export Fee or surcharge in accordance with Section 36.122(e-2, Water Code. The export fee rate will be established by Board resolution, and the fee rate w",
       "rule_number_above":"4.2"
      },
      {
@@ -5762,7 +5819,7 @@
       "in_definitions":false,
       "matched":"export",
       "page":8,
-      "passage":"be applied to: a) the export of groundwater from the District for incidental use as defined in Chapter 2 of these Rules; b) the export of groundwater for an agricultural operation that overlaps or is adjacent to the District boundary; or c) the export of groundwater that",
+      "passage":"t be applied to: a) the export of groundwater from the District for incidental use as defined in Chapter 2 of these Rules; b) the export of groundwater for an agricultural operation that overlaps or is adjacent to the District boundary; or c) the export of groundwater that occ",
       "rule_number_above":"4.2"
      },
      {
@@ -5770,7 +5827,7 @@
       "in_definitions":false,
       "matched":"Export",
       "page":8,
-      "passage":"Owner or well Operator acting on behalf of the well Owner must obtain an Operating Permit from the District prior to operating a water well. Export Permit Requirement: The non-exempt commercial well Owner or well Operator acting on behalf of the well Owner must obtain an export permit from t",
+      "passage":"l well Owner or well Operator acting on behalf of the well Owner must obtain an Operating Permit from the District prior to operating a water well. Export Permit Requirement: The non-exempt commercial well Owner or well Operator acting on behalf of the well Owner must obtain an export permit from the",
       "rule_number_above":"5.1"
      }
     ],
@@ -5778,10 +5835,34 @@
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"maximum annual production",
+      "page":9,
+      "passage":"materials shall include, as applicable to the proposed project and as reasonably requested by the General Manager, the following: (1) the requested maximum annual production quantity and maximum withdrawal rate; (2) the location, construction, capacity, design, and proposed operation of each well and",
+      "rule_number_above":"5.5"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"production limit",
+      "page":10,
+      "passage":"t qualify for administrative approval by the General Manager under Rule 5.6. (b) For an application requiring Board action, the Board shall determine the production limit that will allow the maximum annual production quantity and, when appropriate, the maximum withdrawal rate that will not cause an unreason",
+      "rule_number_above":"5.6"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"maximum production",
-      "page":11,
-      "passage":"LLER LICENSE, COMPLETION STANDARDS, LOGS, AND PUMP DATA 6.1 Complete records shall be kept and reports thereof made to the District concerning the drilling, maximum production potential, equipping and completion of all wells drilled. Such records shall include an accurate log, any electric log that may",
+      "page":12,
+      "passage":"ILLER LICENSE, COMPLETION STANDARDS, LOGS, AND PUMP DATA 6.1 Complete records shall be kept and reports thereof made to the District concerning the drilling, maximum production potential, equipping and completion of all wells drilled. Such records shall include an accurate log, any electric log that may h",
       "rule_number_above":"6.1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Production Limit",
+      "page":4,
+      "passage":"contract, lease or easement. \u201cPerson\u201d or \u201cPersons\u201d means any individual, partnership, firm, or corporation, limited liability company, or other legal entity. \"Production Limit\" means the maximum quantity of groundwater authorized for withdrawal under an Operating Permit during a specified period, as established by the",
+      "rule_number_above":"1.1"
      }
     ],
     "spacing_and_tract":[
@@ -5797,29 +5878,29 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":10,
-      "passage":"in the permit requires an Operating Permit amendment. (b) A well drilled to replace an existing, permitted well is not required to meet the spacing requirements if it is drilled within 15 feet of the well to be replaced. The landowner or their agent must, within 180 days of the issuance o",
+      "page":11,
+      "passage":"d in the permit requires an Operating Permit amendment. (b) A well drilled to replace an existing, permitted well is not required to meet the spacing requirements if it is drilled within 15 feet of the well to be replaced. The landowner or their agent must, within 180 days of the issuance o",
       "rule_number_above":"5.9"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":11,
-      "passage":"ling a water well is the Owner of the property where the well is being drilled; (b) the completed well must meet all requirements related to spacing of the well with regards to property lines and sources of potential contamination; (c) the completed well must meet all requirements",
+      "page":12,
+      "passage":"rilling a water well is the Owner of the property where the well is being drilled; (b) the completed well must meet all requirements related to spacing of the well with regards to property lines and sources of potential contamination; (c) the completed well must meet all requirements per",
       "rule_number_above":"6.4"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"SPACING",
-      "page":11,
-      "passage":"ly cause or knowingly allow the water to run off the Owner\u2019s land or to percolate through the stratum above which the water is found. RULE 7 \u2014 MINIMUM SPACING OF WELLS 7.1 Distance Requirements: (a) A well for exempt uses that is pressure cemented may be drilled no closer than five (5) feet from the",
+      "page":12,
+      "passage":"ully cause or knowingly allow the water to run off the Owner\u2019s land or to percolate through the stratum above which the water is found. RULE 7 \u2014 MINIMUM SPACING OF WELLS 7.1 Distance Requirements: (a) A well for exempt uses that is pressure cemented may be drilled no closer than five (5) feet from the pr",
       "rule_number_above":"7"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "McMullen Groundwater Conservation District":{
@@ -6705,20 +6786,20 @@
    "readable":true
   },
   "Middle Trinity Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 160 times",
-   "characters":186213,
+   "about_groundwater":"says groundwater 188 times",
+   "characters":216869,
    "counties":[
     "Bosque",
     "Comanche",
     "Coryell",
     "Erath"
    ],
-   "document_url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf",
-   "download":"510,906 bytes",
+   "document_url":"https://www.middletrinitygcd.org/s/Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf",
+   "download":"324,883 bytes",
    "downloaded":true,
    "draft_marks":[],
-   "found_on":"https://www.middletrinitygcd.org/rules",
-   "link_text":"District Rules",
+   "found_on":"https://www.middletrinitygcd.org/",
+   "link_text":"DISTRICT RULES AMENDED AND ADOPTED 11/05/2026",
    "looks_like_a_draft":false,
    "other_documents_named_rules":[
     {
@@ -6728,46 +6809,42 @@
     {
      "link_text":"Compliance Policy",
      "url":"https://www.middletrinitygcd.org/s/MTGCD-Rules-Compliance-Policy-Civil-Penalty-Schedule-Revised-2025.pdf"
-    },
-    {
-     "link_text":"PROPOSED AMENDMENTS TO DISTRICT RULES AND ESTABLISHMENT OF MANAGEMENT ZONES IN BOSQUE AND CORYELL COUNTIES (RULES REDLINE)",
-     "url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-2026-Proposed-Rule-Changes-redline.pdf"
     }
    ],
-   "pages":53,
+   "pages":64,
    "passages":{
     "adopted":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Amended November 13, 2025",
-      "page":5,
-      "passage":"th such rights. \u201cAquifer\u201d means a formation or group of saturated geologic units capable of storing and yielding water in usable quantities. Amended November 13, 2025 \u201cAquifer storage and recovery project\" means a project involving the injection of water into a geologic formation f",
-      "rule_number_above":"1.1"
+      "matched":"effective May 11, 2004",
+      "page":16,
+      "passage":"an application for a registration amendment to effect a transfer of the registration. (l) The well registration requirements of this Section 5 are effective May 11, 2004, for any new wells or for equipping, change in type or location of use, or substantially altering the size of an existing",
+      "rule_number_above":"11"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Amended November 13, 2025",
-      "page":6,
-      "passage":"ill cause, or is likely to cause, pollution of any groundwater in the District. \u201cDevelopment board\u201d means the Texas Water Development Board. Amended November 13, 2025 \u201cDistrict\u201d means the Middle Trinity Groundwater Conservation District. \u201cDistrict Acts\u201d means Act of May 25, 77th Le",
-      "rule_number_above":"1.1"
+      "matched":"effective November 15, 2009",
+      "page":16,
+      "passage":"on May 11, 2005, for the operation of an existing well located in Comanche and Erath Counties. The well registration requirements of this Section 5 are effective November 15, 2009, for any new wells or for equipping, change in type or location of use, or substantially altering the size of an exi",
+      "rule_number_above":"5"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Amended November 13, 2025",
-      "page":7,
-      "passage":"tively, of the Parks and Wildlife Code. Livestock use does not include use by or for a public water system or a Concentrated Animal Feeding Operation. Amended November 13, 2025 \u201cManagement Plan\u201d means the most recently adopted version of the District\u2019s Management Plan. \u201cModeled Ava",
-      "rule_number_above":"5.1"
+      "matched":"effective June 15, 2010",
+      "page":16,
+      "passage":"ffective on November 15, 2010, for the operation of an existing well located in Bosque County. The well registration requirements of this Section 5 are effective June 15, 2010, for any new wells or for equipping, change in type or location of use, or substantially altering the size of an existin",
+      "rule_number_above":"5"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Amended November 13, 2025",
-      "page":8,
-      "passage":"upplemented or amended from time to time. \u201cSubstantially alter\u201d with respect to the size or capacity of a well means to increase the inside Amended November 13, 2025 diameter of the pump discharge column pipe size of the well in any way or to otherwise increase the capacity of the",
-      "rule_number_above":"5.1"
+      "matched":"Effective January 1, 2024",
+      "page":51,
+      "passage":"ransportation of groundwater out of the District in an amount not to exceed 20 cents per thousand gallons of groundwater to be transferred out of the District. Effective January 1, 2024, the maximum allowable rate the District may impose for an export fee or surcharge under this Rule increases by three percent each cal",
+      "rule_number_above":"12.1"
      }
     ],
     "exempt_well":[
@@ -6776,15 +6853,23 @@
       "in_definitions":false,
       "matched":"Exempt well",
       "page":7,
-      "passage":"ior to November 15, 2009, or a well located in Coryell County that was in existence or for which drilling commenced prior to June 15, 2010. \u201cExempt well\u201d means a well exempted under District Rule 5.4 for which the owner is not required to obtain a permit, but for which the owner is required",
-      "rule_number_above":"1.1"
+      "passage":"lling commenced prior to November 15, 2009, or a well located in Coryell County that was in existence or for which drilling commenced prior to June 15, 2010. \u201cExempt well\u201d means a well exempted under District Rule 5.4 for which the owner is not required to obtain a permit, but for which the owner is required to regist",
+      "rule_number_above":"6"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Exempt Well",
+      "page":7,
+      "passage":"nnection with a permit application for a well located in the Bosque County Management Zone or the Coryell County Management Zone, whether or not the Well is an Exempt Well. \u201cGroundwater\u201d means water percolating below the surface of the earth. \u201cGroundwater Well Status Report\u201d means the report form that the District is",
+      "rule_number_above":"6"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"25,000 gallons",
-      "page":15,
-      "passage":"of land larger than 10 (ten) acres and drilled, equipped or completed so that the well is incapable of producing more than 25,000 gallons of groundwater per day; (2) Drilling or operating a well used solely for domestic use or livestock use or providing Amended Novemb",
+      "page":16,
+      "passage":"ract of land larger than 10 (ten) acres and drilled, equipped or completed so that the well is incapable of producing more than 25,000 gallons of groundwater per day; (2) Drilling or operating a well used solely for domestic use or livestock use or providing water",
       "rule_number_above":"5.4"
      },
      {
@@ -6792,16 +6877,8 @@
       "in_definitions":false,
       "matched":"25,000 gallons",
       "page":16,
-      "passage":"ess than 10 (ten) acres that is either drilled, equipped, or completed so that the well is incapable of producing more than 25,000 gallons of groundwater per day and that: (A) the tract of land was platted prior to May 11, 2004 for a well located in",
+      "passage":"f land equal to or less than 10 (ten) acres that is either drilled, equipped, or completed so that the well is incapable of producing more than 25,000 gallons of groundwater per day and that: (A) the tract of land was platted prior to May 11, 2004 for a well located",
       "rule_number_above":"5.4"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"exempt well",
-      "page":17,
-      "passage":"ts: An Operating Permit is required by the District for drilling, completing, substantially altering, operating, or producing groundwater from any non-exempt well for which a Grandfather Permit, or amendment thereto has not been issued by the District or timely applied Amended November 13, 2025",
-      "rule_number_above":"5.5"
      }
     ],
     "export":[
@@ -6809,23 +6886,23 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"export",
-      "page":26,
-      "passage":"h the applicable requirements of the District as described by this Rule. (g) The District may not assess a production fee or a transportation or export fee or surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater recovered und",
-      "rule_number_above":"5.19"
+      "page":27,
+      "passage":"es with the applicable requirements of the District as described by this Rule. (g) The District may not assess a production fee or a transportation or export fee or surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater recovered under the",
+      "rule_number_above":"26"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"TRANSPORT OF GROUNDWATER",
-      "page":48,
-      "passage":"nge in the identity of a driller on any well registration or permit-related registration must be communicated and approved by the General Manager SECTION 12: TRANSPORT OF GROUNDWATER RULE 12.1 GROUNDWATER TRANSPORT FEE: No permit other than a Grandfather Permit or an Operating Permit is required to transport",
+      "page":51,
+      "passage":"ange in the identity of a driller on any well registration or permit-related registration must be communicated and approved by the General Manager SECTION 12: TRANSPORT OF GROUNDWATER RULE 12.1 GROUNDWATER TRANSPORT FEE: No permit other than a Grandfather Permit or an Operating Permit is required to transport",
       "rule_number_above":"11.6"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"export",
-      "page":48,
+      "page":51,
       "passage":"per thousand gallons of groundwater to be transferred out of the District. Effective January 1, 2024, the maximum allowable rate the District may impose for an export fee or surcharge under this Rule increases by three percent each calendar year. An export fee or surcharge imposed, or an increase in an imposed export f",
       "rule_number_above":"12.1"
      },
@@ -6833,9 +6910,9 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"transports groundwater",
-      "page":49,
-      "passage":"ed November 13, 2025 assessing and addressing impacts associated with groundwater development as provided by Texas Water Code Section 36.207. A permittee who transports groundwater for use outside of the District shall be metered in accordance with Rule 13.1, keep a monthly log of meter readings of groundwater produc",
-      "rule_number_above":"12.1"
+      "page":52,
+      "passage":"51 addressing impacts associated with groundwater development as provided by Texas Water Code Section 36.207. A permittee who transports groundwater for use outside of the District shall be metered in accordance with Rule 13.1, keep a monthly log of meter readings of groundwater produc",
+      "rule_number_above":"51"
      }
     ],
     "production_limit":[
@@ -6843,16 +6920,24 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"PRODUCTION LIMIT",
-      "page":11,
-      "passage":"hall conduct elections of directors in accordance with the District Acts, Chapter 36 of the Texas Water Code, and the Texas Election Code. SECTION 3. PRODUCTION LIMITATIONS: RULE 3.1 GRANDFATHER PERMITS: Subject to these Rules, the District Management Plan, Chapter 36 of the Texas Water Code, the Des",
-      "rule_number_above":"2.1"
+      "page":12,
+      "passage":"d the Texas Election Code. 11 SECTION 3. PRODUCTION LIMITATIONS: RULE 3.1 GRANDFATHER PERMITS: Subject to these Rules, the District Management Plan, Chapter 36 of the Texas Water Code, the Des",
+      "rule_number_above":"11"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"acre-feet per contiguous acre",
       "page":12,
-      "passage":"r, that: (1) for an applicant other than a retail public utility, the quantity shall not exceed in any calendar year 3 (three) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce groundwater by the applicant",
+      "passage":"wever, that: (1) for an applicant other than a retail public utility, the quantity shall not exceed in any calendar year 3 (three) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce groundwater by the applicant a",
+      "rule_number_above":"3.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"production limit",
+      "page":12,
+      "passage":"ty Management Zone on or after September 11, 2026, the quantity of production in any calendar year shall not exceed the production limits established in Appendix B of these Rules. (2) for an applicant that is a retail public utility, the quantity shall not exceed in",
       "rule_number_above":"3.2"
      },
      {
@@ -6860,15 +6945,7 @@
       "in_definitions":false,
       "matched":"acre-feet per contiguous acre",
       "page":12,
-      "passage":"but does not comply with the spacing requirements set forth under Rule 7.4(d): (i) 6 (six) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce ground",
-      "rule_number_above":"3.2"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"acre-feet per contiguous acre",
-      "page":12,
-      "passage":"of calendar year 2014 for a well located in Coryell County; and (ii) 3 (three) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce",
+      "passage":"7.4(a) but does not comply with the spacing requirements set forth under Rule 7.4(f): (i) 6 (six) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce groundwat",
       "rule_number_above":"3.2"
      }
     ],
@@ -6879,35 +6956,35 @@
       "matched":"spacing",
       "page":1,
       "passage":"er, that Section 36.002 does not prohibit the District from limiting or prohibiting the drilling of a well for failure or inability to comply with minimum well spacing or tract size requirements adopted by the District; affect the ability of a district to regulate groundwater production as authorized under Section 36.1",
-      "rule_number_above":null
+      "rule_number_above":"59"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
       "page":12,
-      "passage":"s a retail public utility, the quantity shall not exceed in any calendar year: (A) for a well that complies with the spacing requirements set forth under Rule 7.4(a) but does not comply with the spacing requirements set forth under Rule 7.4(d):",
+      "passage":"that is a retail public utility, the quantity shall not exceed in any calendar year: (A) for a well that complies with the spacing requirements set forth under Rule 7.4(a) but does not comply with the spacing requirements set forth under Rule 7.4(f):",
       "rule_number_above":"3.2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":12,
-      "passage":"Operating Permit was issued or the well was drilled; or (B) for a well that complies with the spacing requirements set forth under both Subsections (a) and (d) of Rule 7.4, 6 (six) acre-feet per contiguous acre of land",
-      "rule_number_above":"3.2"
+      "page":13,
+      "passage":"n the Operating Permit was issued or the well was drilled; or (B) for a well that complies with the spacing requirements set forth under both Subsections (a) and (f) of Rule 7.4, 6 (six) acre-feet per contiguous acre of land",
+      "rule_number_above":"12"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
       "page":15,
-      "passage":"vember 13, 2025 (g) An approved registration shall provide the owner of a well that existed prior to the date of adoption of a rule governing well spacing or location with evidence of that existence for purposes of exempting the well from the requirement to comply with any well spacing or location",
-      "rule_number_above":"5.4"
+      "passage":"ssary by the Board. (g) An approved registration shall provide the owner of a well that existed prior to the date of adoption of a rule governing well spacing or location with evidence of that existence for purposes of exempting the well from the requirement to comply with any well spacing or location re",
+      "rule_number_above":"14"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Neches and Trinity Valleys Groundwater Conservation District":{
@@ -7278,6 +7355,14 @@
    "downloaded":true,
    "draft_marks":[],
    "found_on":"http://northtexasgcd.org/",
+   "kept_from_an_earlier_reading":{
+    "addresses_tried":[
+     "https://nebula.wsimg.com/35b1de2061520846dbd9c912be746247?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1",
+     "https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+    ],
+    "tried":"2026-12-14",
+    "why_not_read_now":"District Rules: not fetched: the site's robots.txt disallows this page to crawlers; \u200bRules Amendment- Updated 2026: not fetched: the site's robots.txt disallows this page to crawlers"
+   },
    "link_text":"\u200bRules Amendment- Updated 2026",
    "looks_like_a_draft":false,
    "pages":67,
@@ -7457,19 +7542,19 @@
    "readable":true
   },
   "Northern Trinity Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 174 times",
-   "characters":216297,
+   "about_groundwater":"says groundwater 217 times",
+   "characters":245128,
    "counties":[
     "Tarrant"
    ],
-   "document_url":"https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf",
+   "document_url":"https://ntgcd.com/wp-content/uploads/2026/10/NTGCD-Rules-Adopted-October-27-2026.pdf",
    "download":"already on disk",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://ntgcd.com/forms-documents/",
    "link_text":"VIEW RULES",
    "looks_like_a_draft":false,
-   "pages":76,
+   "pages":85,
    "passages":{
     "adopted":[
      {
@@ -7487,7 +7572,7 @@
       "in_definitions":false,
       "matched":"Exempt well",
       "page":12,
-      "passage":"impervious stratum below the surface of the ground. This definition is derived from Section 11.201 of the Texas Water Code. 4) \u201cExempt well\u201d means a new or an existing well that is exempt under Rule 2.1 from certain regulatory requirements in these rules. 5) \u201cExi",
+      "passage":"impervious stratum below the surface of the ground. This definition is derived from Section 11.201 of the Texas Water Code. 4) \u201cExempt well\u201d means a new or an existing well that is exempt under Rule 2.1 from certain regulatory requirements in these rules. 5)",
       "rule_number_above":"4"
      },
      {
@@ -7495,14 +7580,14 @@
       "in_definitions":false,
       "matched":"exempt well",
       "page":18,
-      "passage":"Subsection (a). (d) A well exempted under Subsection (a)(2) will lose its exempt status if, while the well was registered as an exempt well, the District determines that the well had the capacity, as equipped, to produce more than 17.36 gallons per minute. Such we",
-      "rule_number_above":"12"
+      "passage":"Subsection (a). (d) A well exempted under Subsection (a)(2) will lose its exempt status if, while the well was registered as an exempt well, the District determines that the well had the capacity, as equipped, to produce more than 17.36 gallons per minute. Such",
+      "rule_number_above":"4.2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":33,
+      "page":38,
       "passage":"al after December 17, 2018 must obtain an Operating Permit from the District prior to drilling, construction or operating of the non- exempt well or well system. The owner of a well that is exempt from the District\u2019s permitting requirements but is subsequently substan",
       "rule_number_above":"5.1"
      },
@@ -7510,9 +7595,9 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
-      "page":44,
-      "passage":"djust the rate from time to time. (b) Wells exempt under Rule 2.1 or Rule 2.3 shall be exempt from payment of water use fees. However, if exempt well status is withdrawn, the District may assess fees and penalties in accordance with the District Rules.",
-      "rule_number_above":"2.3"
+      "page":51,
+      "passage":"rate from time to time. (b) Wells exempt under Rule 2.1, 2.3, or Rule 2.4(b) shall be exempt from payment of water use fees. However, if exempt well status is withdrawn, the District may assess fees and penalties in accordance with the District Rules.",
+      "rule_number_above":"6.1"
      }
     ],
     "export":[
@@ -7520,15 +7605,15 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"export",
-      "page":29,
-      "passage":"mplies with the applicable requirements of the District as described by its Rules. (g) The District may not assess a Water Use Fee, a transportation or export fee, or a surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater recovered under",
-      "rule_number_above":"3"
+      "page":33,
+      "passage":"the applicable requirements of the District as described by its Rules. (g) The District may not assess a Water Use Fee, a transportation or export fee, or a surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater reco",
+      "rule_number_above":"27"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"transportation of groundwater",
-      "page":41,
+      "page":46,
       "passage":"t to exceed two years from the date of issuance for Operating Permits, or until revoked or amended. Permits issued that provide for the transportation of groundwater outside the District shall have the terms as provided in Rule 13.3. (b) At least ninety (90) days prior to the",
       "rule_number_above":"5.9"
      },
@@ -7536,15 +7621,15 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"transport groundwater",
-      "page":43,
-      "passage":"er production of fifty million (50,000,000) gallons or more per year; 2) An application or registration that requests to transport groundwater produced within the District\u2019s boundaries to a location of use outside of the District\u2019s boundar",
+      "page":49,
+      "passage":"twenty four thousand four hundred sixteen (9,124,416) gallons or more per year; 2) An application that requests to transport groundwater produced within the District\u2019s boundaries to a location of use outside of the District\u2019s b",
       "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":55,
+      "page":64,
       "passage":"UNDWATER PROHIBITED (a) Groundwater shall not be produced within and used within the District, or produced within the District and used outside the District, in such a manner as to constitute waste or in such a manner that will pollute the groundwater resources of the",
       "rule_number_above":"10.1"
      }
@@ -7554,9 +7639,9 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":13,
-      "passage":"ive Code Rule 76.10; or producing groundwater in violation of any District rule governing the withdrawal of groundwater through production limits on wells, managed depletion, or both. (ss) \u201cWell\u201d means any artificial excavation located within the boundaries of the Distr",
-      "rule_number_above":"9"
+      "page":14,
+      "passage":"Rule 76.10; or producing groundwater in violation of any District rule governing the withdrawal of groundwater through production limits on wells, managed depletion, or both. (vv) \u201cWell\u201d means any artificial excavation located within the boundarie",
+      "rule_number_above":"8"
      },
      {
       "in_contents":false,
@@ -7570,7 +7655,7 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Maximum Production",
-      "page":30,
+      "page":35,
       "passage":"bdivisions. 2) All water wells must comply with the following minimum horizontal spacing requirements: Maximum Production Capacity Minimum Horizontal Spacing from (gallons per minute) Registered Wells (feet)*",
       "rule_number_above":"2"
      },
@@ -7578,8 +7663,8 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":38,
-      "passage":") complies with Chapter 36 of the Texas Water Code, and these Rules, including but not limited to the spacing and production limitations identified in these Rules; 3) The proposed use of water does or does not unreasonably affect: (a)",
+      "page":44,
+      "passage":"(s) complies with Chapter 36 of the Texas Water Code, and these Rules, including but not limited to the spacing and production limitations identified in these Rules; 3) The proposed use of water does or does not unreasonably affect: (a)",
       "rule_number_above":"2"
      }
     ],
@@ -7588,7 +7673,7 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":17,
+      "page":18,
       "passage":"gistered wells located within 200 feet of the closed loop geothermal well. Closed loop geothermal wells are exempt from the spacing requirements detailed in Rule 4.2. 5) A water well drilled for temporary use to supply water for a rig that is",
       "rule_number_above":"4"
      },
@@ -7596,29 +7681,29 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":21,
-      "passage":"well existed before December 17, 2018, for purposes of grandfathering the well from the requirement to comply with any well location or spacing requirements of the District and any other entitlements that existing wells may receive under these Rules or under permanent rul",
-      "rule_number_above":"15"
+      "page":22,
+      "passage":"log data interpreted by a Texas licensed professional engineer or professional geoscientist in place of the model information. (i) The spacing requirements of Rule 4.2 do not apply between dewatering wells that are part of the same Dewatering Project. Each dewatering well must",
+      "rule_number_above":"16"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":29,
-      "passage":"ll that is authorized by the TCEQ. (e) The ASR recovery wells that are associated with an aquifer storage and recovery project are subject to the spacing and production requirements of the District if the amount of groundwater recovered from the wells exceeds the volume authorized by the TCEQ",
-      "rule_number_above":"3"
+      "page":23,
+      "passage":"ence that a well existed before December 17, 2018, for purposes of grandfathering the well from the requirement to comply with any well location or spacing requirements of the District and any other entitlements that existing wells may receive under these Rules or under permanent rules adopted b",
+      "rule_number_above":"10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"SPACING",
-      "page":30,
-      "passage":"chievement of a Desired Future Condition for the aquifer in which the wells associated with the project are located. SECTION 4. SPACING AND LOCATION OF WELLS; WELL COMPLETION RULE 4.1 SPACING AND LOCATION OF EXISTING WELLS Wells drilled prior to December 17, 2018, shall be drilled",
-      "rule_number_above":"24"
+      "matched":"spacing",
+      "page":32,
+      "passage":"zed by the TCEQ. (e) The ASR recovery wells that are associated with an aquifer storage and recovery project are subject to the spacing and production requirements of the 27 District if the amount of groundwater recovered from th",
+      "rule_number_above":"3"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Panhandle Groundwater Conservation District":{
@@ -8685,72 +8770,74 @@
    "readable":true
   },
   "Prairielands Groundwater Conservation District":{
-   "about_groundwater":"says groundwater 414 times",
-   "characters":471141,
+   "about_groundwater":"says groundwater 400 times",
+   "characters":496339,
    "counties":[
     "Ellis",
     "Hill",
     "Johnson",
     "Somervell"
    ],
-   "document_url":"https://www.prairielandsgcd.org/wp-content/uploads/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf",
-   "download":"already on disk",
+   "document_url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf",
+   "download":"1,799,671 bytes",
    "downloaded":true,
    "draft_marks":[],
-   "found_on":"https://www.prairielandsgcd.org/well-registration/permitting/",
-   "link_text":"District Rules",
+   "found_on":"https://www.prairielandsgcd.org/about/rules-and-bylaws/",
+   "link_text":"District Rules Amended August 17, 2026",
    "looks_like_a_draft":false,
-   "pages":156,
+   "other_documents_named_rules":[
+    {
+     "link_text":"District Rule 3.18 \u2014 High-Volume Applications",
+     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf#page=67"
+    },
+    {
+     "link_text":"Summary of District Rules Amended August 17, 2026",
+     "url":"https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Summary_Prairielands-GCD-Rules-as-Adopted-August-17-2026.pdf"
+    }
+   ],
+   "pages":166,
    "passages":{
     "adopted":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Effective on April 21, 2025",
+      "matched":"Effective on August 17, 2026",
       "page":1,
-      "passage":"ervation District District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas As Amended and Effective on April 21, 2025 Procedural History of Rules Adoption These rules of the Prairielands Groundwater Conservation District we",
+      "passage":"ervation District District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas As Amended and Effective on August 17, 2026 Procedural History of Rules Adoption These rules of the Prairielands Groundwater Conservation District w",
       "rule_number_above":null
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Effective April 21, 2025",
-      "page":6,
-      "passage":"en afforded to the individual property rights of all citizens of the District. Page 1 Effective April 21, 2025 SIMPLIFIED SUMMARY OF DISTRICT RULES FOR WATER WELLS If you\u2019re in Ellis, Hill, Johnson, o",
-      "rule_number_above":"12.1"
+      "matched":"Effective August 17, 2026",
+      "page":11,
+      "passage":"\u2022 A well drilled for temporary use to supply water for a rig that is actively Page 5 Effective August 17, 2026 engaged in drilling another water well that requires a permit under these rules. (c) Multiple Wells on On",
+      "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Effective April 21, 2025",
-      "page":7,
-      "passage":"depths to help protect well owners from water level declines in the aquifer. Page 2 Effective April 21, 2025 II. Will I Need to Register or Permit My Well? General Rule: There are two types of authorizations issued by the District for groundw",
-      "rule_number_above":"12.1"
+      "matched":"Effective August 17, 2026",
+      "page":12,
+      "passage":"Use Permit amount; or \u2022 Their production allowable based upon acreage. Page 6 Effective August 17, 2026 (b) Operating Permits \u2013 New Wells/Certain Existing Wells | Rule 3.9 1. If you are drilling a new well, an Operating",
+      "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Effective April 21, 2025",
-      "page":8,
-      "passage":"ng your well to protect it from encroachment by other new wells. Page 3 Effective April 21, 2025 Guidance for Household Well Owners The majority of wells within the District are small household wells. If that is your situation, you",
-      "rule_number_above":"12.1"
+      "matched":"Effective August 17, 2026",
+      "page":13,
+      "passage":"ecessary to meet adopted aquifer management goals. If you also have a Historic Use Page 7 Effective August 17, 2026 Permit for wells on the same land that the Operating Permit is based on (i.e. land you had and based your Historic Us",
+      "rule_number_above":"2"
      }
     ],
     "exempt_well":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"exempt well",
-      "page":19,
-      "passage":"s but that requirements were operating a new, register their wells and January 15 if are now required to required to apply non-exempt well but that are now eligible to report register wells under for a Historic Use or increasing required to register",
-      "rule_number_above":"3.13"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
       "matched":"Exempt well",
-      "page":24,
-      "passage":"prudent persons in the conduct of their affairs. Page 18 Effective April 21, 2025 (21) \u201cExempt well\u201d means a new or an existing well that is exempt under Section 2 from certain regulatory requirements in these rules. (22) \u201cExisting well\u201d",
+      "page":23,
+      "passage":"xas Rules of Evidence may be admitted if it is of the type commonly relied upon by reasonably prudent persons in the conduct of their affairs. (22) \u201cExempt well\u201d means a new or an existing well that is exempt under Section 2 from certain regulatory requirements in these rules. (23) \u201cExisting well\u201d",
       "rule_number_above":"1.1"
      },
      {
@@ -8758,7 +8845,7 @@
       "in_definitions":false,
       "matched":"exempt well",
       "page":34,
-      "passage":"on (a). (d) A well or well system exempted under Subsections (a)(2) through (a)(4) will lose its exempt status if, while the well was registered as an exempt well, the District determines that the well had the capacity, as equipped, to produce more than the applicable threshold capacity or the well",
+      "passage":"ty use. (d) A well or well system exempted under Subsections (a)(2) through (a)(4) will lose its exempt status if, while the well was registered as an exempt well, the District determines that the well had the capacity, as equipped, to produce more than the applicable threshold capacity or the well",
       "rule_number_above":"17.36"
      },
      {
@@ -8766,8 +8853,16 @@
       "in_definitions":false,
       "matched":"exempt well",
       "page":38,
-      "passage":"ed to be registered under the District\u2019s previous Temporary Rules for Water Wells. (b) Although not required under these rules, the owner of an exempt well drilled before April 1, 2011, may elect to register the well with the District to provide the owner with evidence that the well existed",
+      "passage":"d to be registered under the District\u2019s previous Temporary Rules for Water Wells. (b) Although not required under these rules, the owner of an exempt well drilled before April 1, 2011, may elect to register the well with the District to provide the owner with evidence that the well existed",
       "rule_number_above":"3.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":43,
+      "passage":"well is located or proposed to be located, and a description of each tract of land within the service area on which an exempt or non- exempt well of the political subdivision or other retail public utility is located or proposed to be located; for retail public utilities that hold",
+      "rule_number_above":"3.4"
      }
     ],
     "export":[
@@ -8775,23 +8870,23 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"Transport Groundwater",
-      "page":17,
-      "passage":"five (5) years calculated to be wasteful system water loss until such time as the wasteful losses are eliminated by the utility. Rule 5.8 VII. May I Transport Groundwater Out of the District? Yes, but special rules apply to transport groundwater outside District boundaries. Section 6 VIII. Are There Other",
-      "rule_number_above":"3.13"
+      "page":18,
+      "passage":"funds to be used to assist the utility with system repairs to reduce water loss; a utility is not entitled to such an adjustment. Rule 5.8 VII. May I Transport Groundwater Out of the District? Yes, but special rules apply to transport groundwater outside District boundaries. Section 6 VIII. Are There Other",
+      "rule_number_above":"5.3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"TRANSPORTATION OF GROUNDWATER",
-      "page":96,
-      "passage":"ution shall not be in violation of the District Rules for overproduction of groundwater. SECTION 6 TRANSPORTATION OF GROUNDWATER OUT OF THE DISTRICT Rule 6.1 General Provisions (a) A person who produces or wishes to produce water from a well not exempt",
+      "page":103,
+      "passage":"Page 96 Effective August 17, 2026 SECTION 6 TRANSPORTATION OF GROUNDWATER OUT OF THE DISTRICT Rule 6.1 General Provisions (a) A person who produces or wishes to produce water from a well not exempt",
       "rule_number_above":"5.10"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":96,
+      "page":103,
       "passage":"lity that is located inside the District boundaries and transported for use to an area that is within the same retail public utility but that is located outside the District boundaries if the majority of the groundwater produced inside the District is used within the boundaries of the District. If",
       "rule_number_above":"6.1"
      },
@@ -8799,7 +8894,7 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"transporting groundwater",
-      "page":96,
+      "page":103,
       "passage":"ct, the groundwater transported for use outside of the District shall be assessed the groundwater transport fee. Rule 6.2 Reporting A person transporting groundwater for use outside of the District and subject to the requirement to pay the groundwater transport fee shall include the amount of water t",
       "rule_number_above":"6.2"
      }
@@ -8809,33 +8904,25 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"50,000 gallons per surface acre",
-      "page":12,
-      "passage":"for the right to produce groundwater) over the aquifer at the well site. \u2022 The maximum annual amount that can be authorized in an Operating Permit is 50,000 gallons per surface acre of land around the well, which can be reduced in the future if Page 7",
+      "page":13,
+      "passage":"for the right to produce groundwater) over the aquifer at the well site. \u2022 The maximum annual amount that can be authorized in an Operating Permit is 50,000 gallons per surface acre of land around the well, which can be reduced in the future if necessary to meet adopted aquifer management",
       "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"50,000 gallons per surface acre",
-      "page":13,
-      "passage":"amount you would otherwise be able to produce under an Operating Permit. If your Historic Use Permit annual pumping authorization is greater than 50,000 gallons per surface acre of land around the well, you will not be eligible for an Operating Permit. Such authorized Historic Use Permit pum",
+      "page":14,
+      "passage":"amount you would otherwise be able to produce under an Operating Permit. If your Historic Use Permit annual pumping authorization is greater than 50,000 gallons per surface acre of land around the well, you will not be eligible for an Operating Permit. Such authorized Historic Use Permit p",
       "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"50,000 gallons/acre",
-      "page":13,
-      "passage":"resource owned by all landowners in the District. If all landowners in the District were to exercise the right under these rules to produce up to 50,000 gallons/acre of land per year, the impacts to the aquifers and to landowners\u2019 property rights in the aquifers in the future would be devastating.",
-      "rule_number_above":"5.5"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"50,000 gallons/acre",
-      "page":13,
-      "passage":"violation of state law, to fail in managing the aquifers to achieve the desired future conditions (\u201cDFCs\u201d) that have been established for the aquifers. 50,000 gallons/acre/year is substantially more water than can be physically produced from each acre of land in the District while protecting the c",
-      "rule_number_above":"5.5"
+      "matched":"50,000 gallons per acre",
+      "page":89,
+      "passage":"f an estimate of production. (b) The initial annual production allowable per contiguous controlled acre for Operating Permits is hereby established as 50,000 gallons per acre, regardless of the aquifer or layer of an aquifer in which any well on the acreage is completed. (c) The production allowable p",
+      "rule_number_above":"5.2"
      }
     ],
     "production_limit":[
@@ -8843,33 +8930,33 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"gallons per surface acre",
-      "page":12,
-      "passage":"produce groundwater) over the aquifer at the well site. \u2022 The maximum annual amount that can be authorized in an Operating Permit is 50,000 gallons per surface acre of land around the well, which can be reduced in the future if Page 7",
+      "page":13,
+      "passage":"produce groundwater) over the aquifer at the well site. \u2022 The maximum annual amount that can be authorized in an Operating Permit is 50,000 gallons per surface acre of land around the well, which can be reduced in the future if necessary to meet adopted aquifer management goals. If you als",
       "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"gallons per surface acre",
-      "page":13,
-      "passage":"amount you would otherwise be able to produce under an Operating Permit. If your Historic Use Permit annual pumping authorization is greater than 50,000 gallons per surface acre of land around the well, you will not be eligible for an Operating Permit. Such authorized Historic Use Permit pumping wi",
+      "page":14,
+      "passage":"mount you would otherwise be able to produce under an Operating Permit. If your Historic Use Permit annual pumping authorization is greater than 50,000 gallons per surface acre of land around the well, you will not be eligible for an Operating Permit. Such authorized Historic Use Permit pumping",
       "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":13,
-      "passage":"nonetheless allow a person to petition the District for additional production authorization over and above the 50,000 gallons/acre initial annual production limit in conjunction with an application for an Operating Permit or amendment. The petitioner must demonstrate to the satisfaction of the Boar",
-      "rule_number_above":"5.2"
+      "page":17,
+      "passage":"se produce under an Operating Permit for wells located on land on which the Historic Use Permit was based. See Rule 5.3 for details regarding production limits for retail public utilities. \u2022 When drilling a new well, a retail public utility must meet well spacing requirements from oth",
+      "rule_number_above":"5.3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"gallons per acre",
-      "page":14,
-      "passage":"which may be unknown to the District, and that the petitioner\u2019s fair share of the aquifer as a landowner should therefore be higher than the 50,000 gallons per acre per year initial production limit in Rule 5.2. The Board may require the petitioner to perform site- specific hydrogeologic testing",
-      "rule_number_above":"5.2"
+      "matched":"maximum production",
+      "page":27,
+      "passage":"surface of the land caused by the withdrawal of groundwater. (63) \u201cSubstantially alter\u201d with respect to the capacity of a well means to increase the maximum production capacity of the well as equipped in gallons per minute to a level that: (1) for a well that is required to be registered, is hi",
+      "rule_number_above":"25"
      }
     ],
     "spacing_and_tract":[
@@ -8877,23 +8964,23 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"minimum tract",
-      "page":7,
-      "passage":"to drill was submitted on or after January 1, 2019. (b) If you want to drill a groundwater well on your property, you must: \u2022 have a minimum tract size of two (2) acres upon which to drill a well. There can only be one (1) well, regardless of type, per two (2) acres. However, for a s",
+      "page":8,
+      "passage":"ill was submitted on or after January 1, 2019. (b) If you want to drill a groundwater well on your property, you must: \u2022 have a minimum tract size of two (2) acres upon which to drill a well. There can only be one (1) well, regardless of type, per two (2) acres. However, for",
       "rule_number_above":"12.1"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":7,
-      "passage":"mum tract size for the well is calculated by multiplying two (2) acres by the number of households served by the well. Rule 4.4 \u2022 meet spacing requirements to maintain certain distances from your well to your property lines and from other wells in existence at that time. Rule 4.3",
+      "page":8,
+      "passage":"e for the well is calculated by multiplying two (2) acres by the number of households served by the well. Rule 4.4 \u2022 meet spacing requirements to maintain certain distances from your well to your property lines and from other wells in existence at that time. Rule 4.3",
       "rule_number_above":"12.1"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"minimum tract",
-      "page":9,
+      "page":10,
       "passage":"ed on or after April 1, 2011. These household wells: \u2022 must be registered in accordance with Rule 3.2 \u2022 must comply with the two (2) acre minimum tract size per household served by the well requirement and the well spacing requirements of Section 4 of the rules \u2022 are",
       "rule_number_above":"2"
      },
@@ -8901,13 +8988,13 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":10,
+      "page":11,
       "passage":"(2) These wells are exempt from permitting requirements only (must still register, report, pay fees, meter and meet the well completion, spacing and location requirements of the rules) under Rule 2.3: \u2022 wells used to supply water for drilling rigs in oil and g",
       "rule_number_above":"2"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Presidio County Underground Water Conservation District":{
@@ -9879,11 +9966,11 @@
    "counties":[
     "Yoakum"
    ],
-   "document_url":"http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf",
+   "document_url":"https://www.sandylandwater.com/hubfs/sandy-land-migration/files/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf?hsLang=en",
    "download":"418,534 bytes",
    "downloaded":true,
    "draft_marks":[],
-   "found_on":"http://www.sandylandwater.com/resources/",
+   "found_on":"https://www.sandylandwater.com/resources",
    "link_text":"District Rules-effective January 1, 2023",
    "looks_like_a_draft":false,
    "pages":46,
@@ -10035,7 +10122,7 @@
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "Santa Rita Underground Water Conservation District":{
@@ -10186,52 +10273,28 @@
    "readable":true
   },
   "Saratoga Underground Water Conservation District":{
-   "about_groundwater":"says groundwater 105 times",
-   "characters":118767,
+   "about_groundwater":"says groundwater 124 times",
+   "characters":142345,
    "counties":[
     "Lampasas"
    ],
-   "document_url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf",
-   "download":"already on disk",
+   "document_url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/final_20260930_suwcd_rules_revised.pdf",
+   "download":"432,380 bytes",
    "downloaded":true,
    "draft_marks":[],
    "found_on":"https://www.saratogauwcd.org/rules--meetings.html",
    "link_text":"SUWCD RULES",
    "looks_like_a_draft":false,
-   "pages":41,
+   "pages":48,
    "passages":{
     "adopted":[
      {
-      "in_contents":false,
+      "in_contents":true,
       "in_definitions":false,
       "matched":"Amended June 13, 2022",
-      "page":4,
-      "passage":"ocedure, avoiding delays, saving expense, and facilitating the administration of the groundwater laws of the State by the District. Saratoga UWCD Rules As Amended June 13, 2022 Page 1 SECTION 1 \u2013 DEFINITIONS AND CONCEPTS 1.1 Definitions Unless the context hereof indicates a contrary me",
-      "rule_number_above":"12.5"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"Amended June 13, 2022",
-      "page":5,
-      "passage":", reduce the loss or waste of water, improve the efficiency in the use of water, or increase the recycling and reuse of water. Saratoga UWCD Rules As Amended June 13, 2022 Page 2 (i) \u201cDeteriorated Well\u201d shall mean a well, the condition of which will cause, or is likely to, based on judgment of",
-      "rule_number_above":"1.1"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"Amended June 13, 2022",
-      "page":6,
-      "passage":"r Well Drillers Board, or its successors. (r) \u201cModeled Available Groundwater\u201d means the amount of water that the Executive Saratoga UWCD Rules As Amended June 13, 2022 Page 3 Administrator of the Texas Water Development Board determines may be produced on an average annual basis to achi",
-      "rule_number_above":"1.1"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"Amended June 13, 2022",
-      "page":7,
-      "passage":"Department of Licensing and Regulation, the Texas Commission on Environmental Quality, or the Texas Water Development Board. Saratoga UWCD Rules As Amended June 13, 2022 Page 4 (y) \u201cReplacement Well\u201d is a well that is drilled to replace the production of an existing well. For non-exempt well",
-      "rule_number_above":"3.2"
+      "page":1,
+      "passage":"F THE SARATOGA UNDERGROUND WATER CONSERVATION DISTRICT ARE HEREBY PUBLISHED AS OF August 13, 2007; Amended June 13, 2022; Amended December 1, 2023; Amended November 14, 2024; Amended September 28th, 2026. Preamble ..............................",
+      "rule_number_above":null
      }
     ],
     "exempt_well":[
@@ -10240,16 +10303,24 @@
       "in_definitions":false,
       "matched":"Exempt well",
       "page":6,
-      "passage":"ter of the different strata penetrated, and location of water- bearing strata, as well as the depth, size, and character of casing installed. (n) \u201cExempt well\u201d shall mean a well that is exempt from permitting under Section 3.2. (o) \u201cFlow monitoring device\u201d shall mean an electrical or mechanical regist",
-      "rule_number_above":"1.1"
+      "passage":"aracter of the different strata penetrated, and location of water- bearing strata, as well as the depth, size, and character of casing installed. (n) \u201cExempt well\u201d shall mean a well that is exempt from permitting under Section 3.2. (o) \u201cFlow monitoring device\u201d shall mean an electrical or mechanical register",
+      "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"exempt well",
       "page":8,
-      "passage":"D Rules As Amended June 13, 2022 Page 4 (y) \u201cReplacement Well\u201d is a well that is drilled to replace the production of an existing well. For non-exempt wells, in order to be considered a replacement well, the existing well must be capped or plugged in accordance with 6.1. For exempt wells,",
-      "rule_number_above":"3.2"
+      "passage":"ality, or the Texas Water Development Board. (z) \u201cReplacement Well\u201d is a well that is drilled to replace the production of an existing well. For non-exempt wells, in order to be considered a replacement well, the existing well must be capped or plugged in accordance with 6.1. For exempt wells,",
+      "rule_number_above":"4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":8,
+      "passage":"long as the pumping capability of the existing and replacement well is not more than 17.36 gallons per minute. (aa) \u201cTransport Well\u201d shall mean a non-exempt well from which groundwater is authorized, under a transport permit issued pursuant to Section 5 and Texas Water Code \u00a7 36.122, to be trans",
+      "rule_number_above":"4"
      },
      {
       "in_contents":false,
@@ -10258,48 +10329,50 @@
       "page":12,
       "passage":"pay the registration fee in effect at the time the well was drilled. Registration forms for a new well are available from the District Office. All new, exempt wells require the issuance of a Notice to Proceed by the District prior to the drilling of the well. The Notice to Proceed will be issued b",
       "rule_number_above":"2.2"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"exempt well",
-      "page":12,
-      "passage":"pplication. Issuance of a Notice to Proceed by the District evidences the District\u2019s review and approval of a registration application for a new, exempt well. All new, non-exempt wells require the issuance of a permit by the District prior to the drilling of the non-exempt well. (b) Within 60 d",
-      "rule_number_above":"2.2"
      }
     ],
     "export":[
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"outside the boundaries of the District",
+      "page":8,
+      "passage":"m which groundwater is authorized, under a transport permit issued pursuant to Section 5 and Texas Water Code \u00a7 36.122, to be transferred for use outside the boundaries of the District. (bb) \u201cUnderground Water Reservoir\u201d shall mean groundwater in the aquifers that is suitable for agricultural, g",
+      "rule_number_above":"4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"Export",
-      "page":23,
-      "passage":"e date the District notified the applicant of the need to submit additional clarification or documentation, the application shall expire. 5.4 Export Fee The District shall impose a reasonable application fee and export fees for transport permits. Such fees shall be assessed in accordance with the cur",
-      "rule_number_above":"5.3"
+      "page":27,
+      "passage":"e date the District notified the applicant of the need to submit additional clarification or documentation, the application shall expire. 5.4 Export Fee The District shall impose a reasonable application fee and export production fees for transport permits. Such fees shall be assessed in accordance w",
+      "rule_number_above":"23"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"export",
+      "page":27,
+      "passage":"no export production fee shall exceed the maximum rate authorized by Texas Water Code \u00a7 36.122(e), as adjusted annually under \u00a7 36.122(e-1). An increase in the export production fee is not effective unless approved by the Board. 5.5 Board Approval (a) In reviewing the application for the proposed transfer of wa",
+      "rule_number_above":"5.4"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":24,
+      "page":27,
       "passage":"l its associated documents. The District shall not deny the application based solely on the fact that the applicant seeks to transfer groundwater outside the District, however, the Board may deny or limit the transport permit if it determines that it is warranted by consideration of: (1)",
       "rule_number_above":"5.5"
-     },
+     }
+    ],
+    "per_acre_quantity":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"export",
-      "page":24,
-      "passage":"orted outside Lampasas County. These daily production records shall be submitted to the District on a monthly basis, together with any applicable export fees. The wells, facilities, Saratoga UWCD Rules As Amended June 13, 2022 Page 21 flow monitoring devices, and daily production records shall b",
-      "rule_number_above":"5.6"
-     },
-     {
-      "in_contents":false,
-      "in_definitions":false,
-      "matched":"export",
-      "page":25,
-      "passage":"for inspection by District employees or personnel. 5.7 Transport Permit Amendments Transport permit holders may apply for an amendment to their permitted export volume on a form obtained from the District. Applications requesting an increase in the permitted export volume shall require a public hearing and Board",
-      "rule_number_above":"5.7"
+      "matched":"0.5 acre-foot per year for each contiguous acre",
+      "page":31,
+      "passage":"ed by the applicant that overlies the producing aquifer. The maximum annual production authorized for a non-exempt well is (A) 0.5 acre-foot per year for each contiguous acre owned or controlled by the applicant that overlies the producing Trinity, Marble Falls, or",
+      "rule_number_above":"27"
      }
     ],
     "production_limit":[
@@ -10307,7 +10380,7 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":21,
+      "page":25,
       "passage":"(2) The water well(s) complies with Chapter 36 of the Texas Water Code, and these Rules, including but not limited to the spacing and production limitations identified in these Rules; (3) The proposed use of water unreasonably affects existing groundwater and",
       "rule_number_above":"4.2"
      },
@@ -10315,25 +10388,25 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"production limit",
-      "page":26,
-      "passage":"2 Page 22 (2) operating a nonexempt well without an operating permit or a transport permit; (3) exceeding the production limits when the well is located within a Critical Groundwater Depletion Area (CGDA); or (4) when the Board has denie",
+      "page":29,
+      "passage":"onexempt well; (2) operating a nonexempt well without an operating permit or a transport permit; (3) exceeding the production limits when the well is located within a Critical Groundwater Depletion Area (CGDA); or (4) when the Board has denied,",
       "rule_number_above":"6.3"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"production limit",
-      "page":29,
-      "passage":"y published notice. When the Board declares and delineates a CGDA, the Board may take action, including any combination of the following: (1) Set production limits on permitted wells located within the CGDA to an assigned volume of water as may be determined from the historical",
-      "rule_number_above":"8.2"
+      "matched":"Production Limit",
+      "page":30,
+      "passage":"courages, or condones such action, to enforcement and penalties pursuant to all applicable District Rules. 6.4 Well Spacing Requirements and Potential Production Limits (a) To minimize as far as practicable the drawdown of the water table, the reduction of artesian pressure, to control subsidence, to",
+      "rule_number_above":"6.4"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"production limit",
-      "page":30,
-      "passage":"borne by the well owner; (3) Require increased spacing for all new permits within the CGDA; (4) Establish recommended production limits on all exempted wells within the CGDA to reasonably correspond to retail water utility conservation/drought",
-      "rule_number_above":"8.2"
+      "matched":"Production Limit",
+      "page":31,
+      "passage":"27 > 50 GPM 3000 feet 1000 feet (f) Production Limits. The District may limit the production of groundwater from non- exempt wells by any of the following methods, as authorized by Texas Wat",
+      "rule_number_above":"27"
      }
     ],
     "spacing_and_tract":[
@@ -10341,8 +10414,8 @@
       "in_contents":false,
       "in_definitions":false,
       "matched":"spacing",
-      "page":20,
-      "passage":"on (a) The General Manager or Board may grant an Emergency Permit authorizing the drilling, equipping, or operation of a well that complies with the spacing requirements of these Rules. An Emergency Permit may be granted without notice, hearing, or further action by the Board, or with such noti",
+      "page":21,
+      "passage":"(a) The General Manager or Board may grant an Emergency Permit authorizing the drilling, equipping, or operation of a well that complies with the spacing requirements of these Rules. An Emergency Permit may be granted without notice, hearing, or further action by the Board, or with suc",
       "rule_number_above":"3.13"
      },
      {
@@ -10350,28 +10423,28 @@
       "in_definitions":false,
       "matched":"spacing",
       "page":21,
-      "passage":"tive fees; (2) The water well(s) complies with Chapter 36 of the Texas Water Code, and these Rules, including but not limited to the spacing and production limitations identified in these Rules; (3) The proposed use of water unreasonably affects existing groundwater",
-      "rule_number_above":"4.2"
+      "passage":"of groundwater resources. A well authorized under this Rule must be registered under Section 2 and is subject to the conditions of this Rule and the District's spacing, metering, waste, reporting, and fee requirements. This Rule does not apply to and does not limit wells exempt under Rule 3.2 and Texas Water Code \u00a7 36.",
+      "rule_number_above":"3.14"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"SPACING",
-      "page":25,
-      "passage":"Applications requesting an increase in the permitted export volume shall require a public hearing and Board action. SECTION 6 \u2013 WELL STANDARDS AND SPACING REQUIREMENTS 6.1 Well Construction and Closure Standards Construction and completion of wells and installation of pumps shall be in accordance with",
-      "rule_number_above":"6"
+      "matched":"spacing",
+      "page":22,
+      "passage":"(B) is used solely for domestic or livestock purposes; (C) is not capable of producing more than 5,000 gallons per day; (D) complies with the spacing requirements of these Rules; and (E) satisfies the CCN condition in subsection (a)(3). (3) CCN condition. A well meets the CCN condition if it is",
+      "rule_number_above":"18"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Spacing",
-      "page":26,
-      "passage":"owner who authorizes, allows, encourages, or condones such action, to enforcement and penalties pursuant to all applicable District Rules. 6.4 Well Spacing Requirements (a) To minimize as far as practicable the drawdown of the water table, the reduction of artesian pressure, to control subsidence",
-      "rule_number_above":"6.4"
+      "matched":"spacing",
+      "page":22,
+      "passage":"monitoring device or other approved measurement method; production not exceeding the amount in subsection (a)(2)(C); compliance with the District's spacing, waste, reporting, and fee rules; and revocation, after notice and hearing under Section 9, for material non-compliance.",
+      "rule_number_above":"18"
      }
     ]
    },
-   "read_on":"2026-09-17",
+   "read_on":"2026-12-14",
    "readable":true
   },
   "South Plains Underground Water Conservation District":{
@@ -12685,7 +12758,7 @@
  "meta":{
   "a_draft_is_not_a_rule":"a document can call itself rules and still be a proposal. One district's site posts a set of proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, not law. Any district flagged here is excluded from encoding until an adopted version is read. An empty flag is not proof of adoption \u2014 it means nothing in what was read says otherwise.",
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
-  "built":"2026-09-17",
+  "built":"2026-12-14",
   "districts":79,
   "documents_read":73,
   "how_pages_are_counted":"a document's pages are the form feeds pdftotext writes, one at the end of every page. Until 2026-12-14 the readers counted one more than a PDF holds. Every count was restated that day: recounted from the text where it was on the machine, and one taken off elsewhere, which is what a recount gives for any text pdftotext wrote. A .docx read as text is not laid out in pages, and its count is null",
@@ -12711,7 +12784,7 @@
   "version":"district-rule-passages-4",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
   "what_is_not_kept":"comments_on_a_proposal: a link whose own words say it is comments, suggestions or recommendations on a proposal, a draft, revisions or a rulemaking: the public's comments are filed under their writers' names, and a comment is not the rules; may_name_a_person: a link whose text or file name holds an initial, a title or a common given name before a word that is no word for a document or a place, as a person's name is written",
-  "with_a_per_acre_quantity":35,
+  "with_a_per_acre_quantity":36,
   "with_a_production_passage":70
  }
 }

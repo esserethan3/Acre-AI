@@ -5547,6 +5547,16 @@ record cites by hash is on `main`.
   against 44, the portal suite 117 against 100, the tenancy suite 37 against 34 and the type check 82 against 78;
   the checkout took 55 seconds against 58. The job ended 14.7 minutes inside its 30-minute limit. The merge commit
   was pushed to the working branch after `checks.sh` passed in full on it (00:58 to 01:12 UTC).
+- *2026-12-14, #256:* a document's pages are its form feeds: `78d73f1f`. `checks.sh` passed in full on it in 13.5
+  minutes (01:30 to 01:43 UTC), its ETL suite at 9,261 checks. Its runner-parity stage found no builder of a
+  refreshed source, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3640 (id 49193660677), passed every step from 01:44 to 01:49 UTC. #256 merged with a merge commit,
+  `9cba693f`, at 01:49 UTC. The push that merged it ran the full job, run 3641 (id 49194248220), from 01:49 to
+  02:04 UTC: every suite and the type check passed, in 14.4 minutes, against run 3639's 15.3. The ETL suite took
+  6.0 minutes against 6.8, the presentation suite 44 seconds against 49, the portal suite 99 against 117, the
+  tenancy suite 34 against 37 and the type check 79 against 82; the checkout took 55 seconds, as before. The job
+  ended 15.6 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
+  `checks.sh` passed in full on it (01:49 to 02:02 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7810,8 +7820,23 @@ line that needs another of the parcel's fields stays silent there, which is not 
   read on 2026-09-17 ("A document's pages are its form feeds", below). The quarterly check of the rulebooks will
   say whether the address still serves the document.
 - **A light look between the sweeps (from 2026-12-13):** `build_district_rule_docs.py --build --only NAME` looks
-  again at one district's site. It was run that day on Victoria County, Texana and Refugio GCDs' pages. Read the
-  new record's link texts and file names masked before going on: Refugio's held a person's name.
+  again at one district's site. It was run on 2026-12-13 on Victoria County, Texana and Refugio GCDs' pages, and
+  on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
+  new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
+  person's name, and Brewster County's fifteen permits filed under their holders' names.
+- **Entries not yet read from the later rules (from 2026-12-14):** Duval County GCD (rules effective August 3, 2026:
+  its entry is from 2018 and has no oilfield block), Hemphill County UWCD (through January 12, 2026), Lower
+  Trinity GCD (October 22, 2026), Middle Trinity GCD (November 5, 2026), Prairielands GCD (August 17, 2026),
+  Saratoga UWCD (September 28, 2026), and Blanco-Pedernales GCD's base fields (October 15, 2026). The reader
+  holds each document. Each entry says so in `later_rules_not_yet_read`, and five oilfield blocks carry
+  `superseded`: take the mark off, and the district off the suite's list, when its rules are read.
+- **Rules in the making (from 2026-12-14):** Permian Basin UWCD posts an excerpt of its rules for an amendment in
+  December 2026. Trinity Glen Rose GCD holds a hearing on proposed rules on December 17, 2026. Colorado County GCD
+  posts proposed amended rules, and Gonzales County UWCD a third draft. Look at each again in January.
+- **Sites the looks of 2026-12-14 could not read:** Goliad County, McMullen, Red River and Southwestern Travis
+  County GCDs' robots.txt could not be reached. Neches and Trinity Valleys GCD's site gave a proxy error. Colorado
+  County GCD's, Gonzales County UWCD's and Rusk County GCD's pages came back without their links, twice. Guadalupe
+  County GCD's and North Texas GCD's rules sit at new addresses their robots.txt does not let the reader ask.
 - **A name in the repository's history (from 2026-12-13). For Ethan:** the rules index and the reader's store held
   a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
@@ -15339,3 +15364,147 @@ restating rule and a reason restated, both passes on made-up stores with the sec
 stores as held, with the nine documents at their own counts, the two .docx with none, the same count in both
 stores, and Garza County UWCD's reason against its entry. The masker's block expects two pages of two. The suite
 then passed in full: 9,261 checks, in 6.3 minutes (01:23 to 01:29 UTC).
+
+## A look at sixty-five districts' rules pages between the sweeps (2026-12-14)
+
+**Why.** The rules index was swept on 2026-09-16 and 17. On 2026-12-13 a better pick and three looks found seven
+districts whose sites listed later rules than the ones read. So every district's site the sweep may ask was
+looked at again, by the sweep's own route: `build_district_rule_docs.build` with `only`, which asks each site's
+robots.txt first and consults the refusal record.
+
+**Who was asked.** Of the 101 authorities, 65. The other 36 were not asked:
+
+| Why not | Districts |
+|---|---:|
+| the host is on the refusal record | 13 |
+| looked at, or its rules page read, on 2026-12-13 | 9 |
+| TWDB's directory lists no website | 7 |
+| not reachable at the sweep (a 404, a 307, no connection) | 4 |
+| left out by hand | 3 |
+
+The three left out by hand: Bee GCD's site resets the connection from here, Lipan-Kickapoo WCD's answered the
+reader with a challenge that morning, and Red Sands GCD's answered 503 before.
+
+The looks took 51 minutes, one request at a time with a pause, and wrote to a copy of the index outside the
+repository while `checks.sh` ran. The copy was reviewed and then written into the store by the sweep's own writer.
+
+**What the looks found.**
+
+- *55 records carry the look's day*, and 29 of them list other documents than the look of September did. The
+  index holds 357 documents where it held 352.
+- *10 keep the earlier record, with the look noted.* Four sites' robots.txt could not be reached (Goliad County,
+  McMullen, Red River and Southwestern Travis County GCDs). Brazoria County GCD's robots.txt disallows the page.
+  North Plains GCD is on the refusal record under its other host name, and was not asked. Neches and Trinity
+  Valleys GCD's site gave a proxy error. Three sites were reached and returned a page without its links: Colorado
+  County GCD, Gonzales County UWCD and Rusk County GCD, twice each.
+- *4 refusals went on the record*: three hosts that a district's site only links to answered 403 at their
+  robots.txt, and one address of a fourth answered 403.
+
+**Later rules than the ones read.** Twelve districts' sites no longer list the document the reader had read, or
+list a later one before it. The reader read all twelve again:
+
+| District | Rules now listed | Pages, before and now | The entry was read |
+|---|---|---|---|
+| Duval County GCD | effective August 3, 2026 | 100, 95 | from the rules of 2018, with no oilfield block |
+| Hemphill County UWCD | adopted through January 12, 2026 | 145, 146 | from those through December 9, 2025 |
+| Lower Trinity GCD | approved October 22, 2026 | 27, 26 | from those of January 23, 2026 |
+| Middle Trinity GCD | adopted November 5, 2026 | 53, 64 | from those of November 13, 2025 |
+| Prairielands GCD | effective August 17, 2026 | 156, 166 | base from January 1, 2023; block from April 21, 2025 |
+| Saratoga UWCD | amended September 28, 2026 | 41, 48 | from those of November 14, 2024 |
+| Blanco-Pedernales GCD | adopted October 15, 2026 | 53, 90 | block from these; base from January 18, 2024 |
+| Barton Springs/Edwards Aquifer CD | Volume 1 of October 16, 2026 | 177, 196 | from this document already |
+| Northern Trinity GCD | adopted October 27, 2026 | 76, 85 | from this document already |
+| Sandy Land UWCD | the same rules, a new address | 46, 46 | from this document already |
+| Guadalupe County GCD | a new Drive address | 71 | earlier reading kept: robots.txt disallows it |
+| North Texas GCD | a new address | 67 | earlier reading kept: robots.txt disallows it |
+
+"Already" is by the document's sha256, which the entry's oilfield block holds. Duval County GCD's rules were
+approved on July 29, 2026 and carry its amendments of August 27, 2025 as well. Blanco-Pedernales GCD's take effect
+on November 1, 2026.
+
+The first six entries, and Blanco-Pedernales GCD's base fields, are not yet read again. Each says so: a field
+`later_rules_not_yet_read` names the rules now listed, their address and their sha256, and five oilfield blocks
+carry `superseded`, so their clause says before any answer that the District's later rules are not yet read here.
+Duval County GCD's rules are read first, being one of the oil set.
+
+**Rules in the making.** Four sites list a proposal. None is read as rules:
+
+- Permian Basin UWCD: "PBUWCD Rules Excerpt for December 2026 Amendment".
+- Trinity Glen Rose GCD: proposed District Rules, with a public hearing on December 17, 2026.
+- Colorado County GCD: "Proposed Amended Rules & Regulations", seen on its regulatory page by one direct request.
+- Gonzales County UWCD: "Draft Rules V3", a redline, seen by the first look.
+
+Duval County GCD's site still lists the proposal its rules of August came from. Santa Rita UWCD's page for its
+hearing of July 2026 is gone, and its rules as of 2023 are still the ones listed.
+
+**What the looks showed wrong in the code, and what was changed.**
+
+- *A rulebook replaced at a new address was never read again.* The reader's re-pick left a district alone once
+  its site no longer listed the document read: that was "the crawler's question". It is the common case, and ten
+  of the twelve above are it. The first document not tried before is now read where it ranks as a rulebook does,
+  or no worse than the one held did. A site left with a draft alone does not put the draft in place of its rules.
+- *A pass that could fetch nothing left the district waiting for ever.* The earlier reading is kept, and now
+  every address the pass asked for is kept beside the reason, whether the rule barred it or its host did not
+  serve it, so the next pass does not try them again.
+- *A page that loads empty erased a record.* Three sites answered 200 with a page that held no link, and the look
+  put an empty record in place of the district's rules. A look that reaches a site and finds no rules there, or a
+  draft alone, where the earlier look held rules, now keeps the earlier record and notes the look.
+- *The reading order turned on which page was crawled first.* Panhandle GCD's "Current Rules as of July 9, 2026"
+  ranked level with a specification sheet filed under the rules, and lost to it at this look. A title that says
+  current, in force or as of now ranks with the rules in force, and a specification sheet is a companion.
+- *A rulebook in volumes.* Barton Springs/Edwards Aquifer CD lists Volume 2, the well construction standards,
+  before Volume 1. The first volume is tried first.
+- *An address's words were not read.* A percent-escape was left in the address, so `SPECIFICATIONS%20FOR%20NEW`
+  read as "SPECIFICATIONS 20FOR 20NEW". And Duval County GCD runs its file names together, as
+  `2026ProposedRules.pdf` does: no test saw a word of them, so the proposal was no proposal and a name written
+  that way would have been no name. Escapes are decoded, and words run together are set apart at a capital. One
+  capital before a capitalised word is left joined: `DIstrict` and `FInal` are slips of the shift key, and set
+  apart they read as an initial and a name. That was measured: 29 held links were counted wrongly until it was so.
+- *A summary of the rules ranked as the rules.* The pattern asked for "summary of rule" and missed "Summary of
+  District Rules".
+
+**A permit is filed under its holder's name.** Brewster County GCD's site now posts each production permit it has
+issued, on a page of application packages. Fifteen links read "Production Permit", and each file is named for the
+permit's number and its holder. The name test counted two of them and the look kept the rest. They were seen as
+shapes when the new record was read through `platform/qa/masked.py`, before anything was kept. A link to a
+document whose text is a permit and nothing else is now counted as `one_permit` and neither kept nor followed. It
+counts those fifteen and three links the index already held: two draft discharge permits for a desalination
+plant, and an export permit. Text that ends in another word, as a permit application or the permit rules do, is
+not one permit.
+
+**Measured before it was trusted.**
+
+| Change | Measured over | What moves |
+|---|---|---|
+| words run together set apart | 6,558 addresses held | 1,321 file names read differently, no verdict |
+| one permit | every link held | 3 links, with the 15 of the look |
+| the ranking | the index as committed | 4 documents' ranks, no district's first document |
+| the ranking | the index after the looks | two districts' first documents, to the right ones |
+
+**The stores behind the reader.**
+
+- *Oilfield passages*: read again for the ten districts whose document moved. Sandy Land UWCD's row could not be
+  read before and can now: its document is fetched at its new address.
+- *Fees*: classified again for the ten. Duval County GCD's rules now state a fee, and it was read by hand: Rule
+  14.6.C sets the Transport Fee at $0.206 per thousand gallons of water transferred out of the District, rising
+  three percent each January 1 from 2026. It is a fee on export, and no fee on production. Blanco-Pedernales
+  GCD's rules now address a fee and name no amount.
+- *The golden rows* that read the rules store and the fee store by hash were stale, with no word and no checked
+  fact moved, and were stamped again.
+
+**What is not done.**
+
+- Six entries and one entry's base fields are not read again from the later rules (the table above).
+- Guadalupe County GCD's and North Texas GCD's rules at their new addresses cannot be fetched by the reader. A
+  person can open them from the districts' sites.
+- The three sites whose pages came back without links were not asked a third time.
+- The four proposals are not read.
+
+**Tests.** A new block of seven checks on made-up sites and names: words run together, a name or a comment
+written that way, one permit, the ranking, the re-pick, the look that finds nothing or a draft alone, and the
+stores as held. Standing checks were restated to what the looks found and to what the reader now keeps:
+Guadalupe County GCD's one rules-named document, four districts' documents admitted on their label where
+robots.txt does not let the crawler ask, the refusal record's 22 entries, three clauses that now say their rules
+were superseded, the list of superseded blocks, and the mark on a reading kept from an earlier pass, which now
+lists the addresses tried. The suite then passed in full: 9,271 checks, ten more than before, the block's seven
+and the three the fee store's checks make for each finding read by hand, here Duval County GCD's.

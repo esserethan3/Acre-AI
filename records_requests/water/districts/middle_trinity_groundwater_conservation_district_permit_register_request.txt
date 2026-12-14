@@ -19,7 +19,7 @@ Website on record: https://www.middletrinitygcd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.middletrinitygcd.org/, https://www.middletrinitygcd.org/forms, https://www.middletrinitygcd.org/annual-management-report, https://www.middletrinitygcd.org/monitoring-wells
 Already held, NOT asked for: the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers
 The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected
-Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025, in the copy the District's site links, read by hand 2026-11-14) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
+Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Middle Trinity Groundwater Conservation District Rules, which the District's site lists as amended and adopted on November 5, 2026, read by hand 2026-12-14) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -57,10 +57,10 @@ the District's system already produces:
      well, including any such record that applies, or declines to apply, the
      exemption in Water Code § 36.117(b)(2) for a well supplying a rig drilling
      an oil or gas well. The District's rules (Middle Trinity Groundwater
-     Conservation District Rules, amended November 13, 2025, in the copy the
-     District's site links, read by hand 2026-11-14) were read and no provision
-     on such a well was found; if no such record exists, saying so is a
-     complete answer.
+     Conservation District Rules, which the District's site lists as amended
+     and adopted on November 5, 2026, read by hand 2026-12-14) were read and no
+     provision on such a well was found; if no such record exists, saying so is
+     a complete answer.
 
 WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers. This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected.
 

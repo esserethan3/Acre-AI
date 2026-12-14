@@ -15,8 +15,8 @@ did not carry this question: this is a second letter to the District.
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
 Status: DRAFT — NOT SENT; a person reviews it and decides whether to send
-Why this district: its rules (Rules of the Saratoga Underground Water Conservation District, published August 13, 2007, amended June 13, 2022, December 1, 2023 and November 14, 2024, read by hand 2026-11-14) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'Saratoga Underground Water Conservation District' in data/water/district_rules.yaml)
-Rules read from: https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf
+Why this district: its rules (Rules of the Saratoga Underground Water Conservation District, published August 13, 2007 and amended last on September 28, 2026, read by hand 2026-12-14) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'Saratoga Underground Water Conservation District' in data/water/district_rules.yaml)
+Rules read from: https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/final_20260930_suwcd_rules_revised.pdf
 Website on record: https://www.saratogauwcd.org/
 Permit-register letter: records_requests/water/districts/saratoga_underground_water_conservation_district_permit_register_request.txt, sent 2026-11-04 without this question (the text as sent: records_requests/water/sent/2026-11-04/47_saratoga_underground_water_conservation_district.txt), before the District's rules were read for oilfield water; this is a second letter to the District, and whether it goes is a person's decision
 Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent
@@ -39,13 +39,13 @@ that applies, or declines to apply, the exemption in Water Code § 36.117(b)(2)
 for a well supplying a rig drilling an oil or gas well.
 
 The District's rules (Rules of the Saratoga Underground Water Conservation
-District, published August 13, 2007, amended June 13, 2022, December 1, 2023
-and November 14, 2024, read by hand 2026-11-14) were read and no provision on
-such a well was found in them. I am requesting EXISTING RECORDS. I am not
-asking the District to answer a question, create a new document, give an
-opinion, or decide any application. If the District has no such record, saying
-so is a complete response. If the District already publishes such a record on
-its website, a link is a complete response and no copy is needed.
+District, published August 13, 2007 and amended last on September 28, 2026,
+read by hand 2026-12-14) were read and no provision on such a well was found in
+them. I am requesting EXISTING RECORDS. I am not asking the District to answer
+a question, create a new document, give an opinion, or decide any application.
+If the District has no such record, saying so is a complete response. If the
+District already publishes such a record on its website, a link is a complete
+response and no copy is needed.
 
 The purpose is to state correctly, for land in the District, what the
 District's own records say about water for oil and gas operations. No well,

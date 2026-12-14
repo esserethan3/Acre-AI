@@ -5602,6 +5602,18 @@ record cites by hash is on `main`.
   seconds against 42, the portal suite 103 against 96, the tenancy suite 35 against 33 and the type check 82
   against 71; the checkout took 83 seconds against 51. The job ended 14.5 minutes inside its 30-minute limit. The
   merge commit was pushed to the working branch after `checks.sh` passed in full on it (19:00 to 19:17 UTC).
+- *2026-12-14, #260:* Middle Trinity GCD's rules of November 2026, and the water read by county: `6a9169e6`.
+  `checks.sh` passed in full on it in 17.9 minutes (19:58 to 20:16 UTC), its ETL suite at 9,285 checks. Its
+  runner-parity stage found no builder of a refreshed source, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3647 (id 49382790473), passed every step from 20:16 to 20:30
+  UTC: 14.1 minutes, of which the checkout took 10.5 (20:16:45 to 20:27:16), where it takes about a minute. #260
+  merged with a merge commit, `181cb822`, at 20:31 UTC. The push that merged it ran the full job, run 3648 (id
+  49385794188), from 20:31 to 20:53 UTC: every suite and the type check passed, in 21.9 minutes, against run
+  3646's 15.5. Every step was slower on that runner. The ETL suite took 8.2 minutes against 6.1, the app smoke
+  154 seconds against 27, the presentation suite 59 against 45, the portal suite 149 against 103, the tenancy
+  suite 46 against 35 and the type check 111 against 82; the checkout took 92 seconds against 83. The job ended
+  8.1 minutes inside its 30-minute limit, and with the smoke job's checkout it would have ended outside it. The
+  merge commit was pushed to the working branch after `checks.sh` passed in full on it (20:31 to 20:47 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7870,16 +7882,20 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** Lower Trinity GCD (October 22, 2026),
-  Prairielands GCD (August 17, 2026), Saratoga UWCD (September 28, 2026), and Blanco-Pedernales GCD's base fields
-  (October 15, 2026). The reader holds each document. Each entry says so in `later_rules_not_yet_read`, and the
-  first three oilfield blocks carry `superseded`, as Calhoun County GCD's does: take the mark off, and the district
-  off the suite's list, when its rules are read. Duval County GCD's, Hemphill County UWCD's and Middle Trinity
-  GCD's were read the same day ("Duval County GCD's rules as adopted" and "Middle Trinity GCD's rules of November
-  2026", at the end). Where the earlier rulebook still answers at its address, fetch it by the reader's own route
-  and compare the two texts line by line: Hemphill County's whole difference was twenty-seven places, and Middle
-  Trinity's twenty-nine. The three earlier rulebooks were fetched that day and the differences counted: 16 places
-  for Lower Trinity, 54 for Saratoga and 119 for Prairielands.
+- **Entries not yet read from the later rules (from 2026-12-14):** Prairielands GCD (August 17, 2026), and
+  Blanco-Pedernales GCD's base fields (October 15, 2026). The reader holds each document. Each entry says so in
+  `later_rules_not_yet_read`, and Prairielands GCD's oilfield block carries `superseded`, as Calhoun County GCD's
+  does: take the mark off, and the district off the suite's list, when its rules are read. Duval County GCD's,
+  Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga UWCD's were read the same day
+  (the last three sections of this page). Where the earlier rulebook still answers at its address, fetch it by
+  the reader's own route and compare the two texts line by line. Prairielands GCD's earlier rulebook was fetched
+  that day, and 119 places differ.
+- **A figure by aquifer for a Lampasas County tract (from 2026-12-14):** Saratoga UWCD's limits are 0.5 acre-foot
+  an acre over the Trinity, Marble Falls or Ellenburger-San Saba subdivision and 0.1 over the Hickory. The water
+  read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel.
+- **For Ethan from the readings of 2026-12-14:** the test job's limit of 30 minutes had 8.1 minutes to spare on
+  run 3648, on a slow runner, and a checkout like the one #260's smoke job met would have used them. Raising
+  `timeout-minutes` in `.github/workflows/tests.yml` is his to make.
 - **A figure by county (from 2026-12-14):** an entry may give `production_limit_by_county_afy_per_acre`, and
   `readiness.py` then multiplies out the figure of the parcel's county. Middle Trinity GCD's is the only one. When
   a district's rules next set a figure by management zone, use it only where each zone is a whole county: the
@@ -15871,3 +15887,166 @@ reader's own route, each with the sha256 its block holds, and the differences ar
 Trinity, 54 for Saratoga and 119 for Prairielands. Calhoun County GCD's revised rules are a scan. Lone Wolf GCD's
 entry quotes its export fee rule with three words in capitals, as this one did. Its rules are a scan whose text is
 not on this machine, so that quote was not held to them here.
+
+## Saratoga UWCD's first per-acre limits, and Lower Trinity GCD's production limit by the Board (read 2026-12-14)
+
+**Why.** These are two more of the districts whose sites listed later rules at the looks of 2026-12-14. Each earlier
+rulebook still answers at its address. Each was fetched once, by the rules reader's own route, into a folder
+outside the repository, and its sha256 is the one the block held. The two texts of each district were then
+compared line by line, page footers set aside, each difference printed through `platform/qa/masked.py`.
+
+| Compared | Saratoga UWCD | Lower Trinity GCD |
+|---|---:|---:|
+| pages, earlier and later | 41, 48 | 27, 26 |
+| places where the two texts differ | 54 | 16 |
+| the block's quotes found word for word in the later text | 4 of 5 | 5 of 5 |
+
+### Saratoga UWCD: the rules as amended September 28, 2026
+
+**What was held.** The entry was NO_CAP. The rules amended through November 14, 2024 stated no standing production
+limit: limits came only inside a Critical Groundwater Depletion Area, if the Board declared one.
+
+**The rules now state a limit per acre.** Rule 6.4 is retitled "Well Spacing Requirements and Potential Production
+Limits", and gains subsections (f) to (m). Subsection (f) lists the methods the District may use, and the fourth
+carries figures:
+
+> The maximum annual production authorized for a non-exempt well is (A) 0.5 acre-foot per year for each contiguous
+> acre owned or controlled by the applicant that overlies the producing Trinity, Marble Falls, or Ellenburger–San
+> Saba subdivision, (B) and 0.1 acre-foot per year for each contiguous acre owned or controlled by the applicant
+> that overlies the producing Hickory subdivision
+
+Rule 6.4(h)(2) puts them in force: "The spacing distances stated in Subsection(e) and the production limits
+stated in Subsection(f) govern until the Board establishes a different value for that area." So the entry is
+VERIFIED now:
+
+| Field | Was | Is |
+|---|---|---|
+| `status` | NO_CAP | VERIFIED |
+| `production_limit_afy_per_acre` | null | 0.5, the larger of the two figures |
+| `production_limit_by_aquifer_afy_per_acre` | | 0.5 over three subdivisions, 0.1 over the Hickory |
+| `not_an_entitlement` | | Rules 3.3(a)-(b) and 6.4(k): a maximum, and a permit may be for less |
+| `how_the_figures_change` | | Rule 6.4(h): only by the management plan or a rule, never a resolution |
+| `where_the_cap_does_not_reach` | | Rule 6.4(m), exempt wells, and 6.4(j), historic use |
+| `contingent_not_standing` | the only limits | Section 8, beside the standing limits and declared by rule |
+| `general_permits_by_rule` | | Rule 3.14, four classes |
+| `spacing`, `permit_term`, `enforcement` | | Rules 6.4(d)-(e) and 6.5, 3.6 and 10.3 |
+| `export` | the greater of schedule and statute | the schedule, capped at the adjusted maximum of the statute |
+
+The rules do not say which subdivision lies under a tract. The figure for a tract waits on the aquifer its well
+would produce from, and over the Hickory it is a fifth of the larger one.
+
+**What else the amendments changed.**
+
+- *General permits by rule (3.14, new).* A class of wells may be authorized by rule in place of an individual
+  operating permit, without the notice and hearing of Section 9. There are four: a Limited Production Permit for
+  a non-exempt domestic or livestock well of up to 5,000 gallons a day, a replacement well within 100 feet, a
+  monitoring or test well, and a temporary well of up to 180 days.
+- *A permit's term (3.6).* Up to five years, where it was one, with an annual production and compliance report.
+- *Measuring production (3.7).* By a flow monitoring device "or by another reasonable and accurate method approved
+  by the District", reported as often as the District sets. The District had read the device each month.
+- *The export fee (5.4).* The rule took the greater of the Board's schedule and the statute's fee. Now "no export
+  production fee shall exceed the maximum rate authorized by Texas Water Code § 36.122(e), as adjusted annually
+  under § 36.122(e-1)".
+- *A transport permit's term (5.6).* At least three years, or thirty once a conveyance system is begun. Rule
+  5.7(b) lets the District review the volume.
+- *A depletion area (8.1).* Declared by rule after the rulemaking procedures, where it was by resolution.
+- *The rest.* Emergency rules (1.13), four months to start drilling under a Notice to Proceed (2.3(k)), a well
+  drilled within 30 feet of its permitted place where it was 50 (6.4(d)), abandoned and deteriorated wells (6.7),
+  refunds of fees, and a civil penalty of up to $25,000.00 a day where it was $10,000 a violation (10.3). The
+  definitions and the exemptions of Rule 3.2 are relettered.
+
+**The oilfield block.** Three answers moved, and four stand:
+
+| Question | Was | Is |
+|---|---|---|
+| a short-term permit class | the 60-day Emergency Permit | that, and a general permit for a temporary well |
+| metering or reporting | the District reads the device monthly | measured and reported as the District sets |
+| moving the water out | the greater of two fees | the schedule's fee, capped by the statute |
+| a well supplying a drilling rig | Rule 3.2(2) | Rule 3.2(b), the same words |
+
+The temporary well is the one to note. Rule 3.14(d) authorizes one for a short-term purpose "such as construction
+dewatering or a temporary water supply for drilling, for a period not to exceed 180 days." It is registered,
+metered if required, and plugged or capped when the use ends. The rule does not say whose drilling it means, and
+the block says so. The later rules still never say frac or hydraulic.
+
+**The water read of a Lampasas County tract.** It had said the rules set no per-acre cap. It now reads:
+
+> Saratoga Underground Water Conservation District's rules cap the annual production of a non-exempt well at the
+> lesser of the board's own determination and 0.5 acre-ft per contiguous controlled acre a year for a well in the
+> Trinity, Marble Falls or Ellenburger-San Saba subdivision, 0.1 acre-ft per contiguous controlled acre a year for a
+> well in the Hickory subdivision
+
+It goes on in the rule's own words, calls it a ceiling on a permit and not a grant, and says an exempt well is
+outside it. On 200 acres the larger figure allows at most 100 acre-feet a year. A need of 500 is short by about
+800 acres of rights, and the water score takes 10 points off where it had taken none. `readiness.py` did not
+change: it already reads a figure by aquifer.
+
+### Lower Trinity GCD: the rules as amended and approved October 22, 2026
+
+**What the amendments changed.**
+
+- *A production limit set by the Board (Rule 5.6A, new).* An application goes to the Board if it asks for more
+  than 250,000 gallons a day or 91,250,000 gallons a year, draws a timely objection, or is shown to be one that
+  may unreasonably affect water resources, permit holders or registered exempt wells. For such an application
+  "the Board shall determine the production limit that will allow the maximum annual production quantity and,
+  when appropriate, the maximum withdrawal rate that will not cause an unreasonable off-site impact or result in
+  subsidence." It weighs eight listed matters, and may set quantities by the year or month, withdrawal rates,
+  pumping schedules, monitoring and Trigger Levels.
+- *A Major Production Application.* One that needs the hydrogeological report of Rule 5.5(h). Its report covers
+  ten listed matters (5.5(i)), and the applicant pays for independent review (5.5(j)).
+- *Which wells need a permit (Rule 3.6, rewritten).* Every well not solely for an exempt use. A permanently
+  plugged well needs none. One only capped or out of service still does, unless the General Manager lets it
+  stand inactive for monitoring or a like purpose.
+- *Producing more than a permit allows (Rule 5.13, new).* "$100 per 1,000 gallons of excess production, prorated
+  for fractional amounts, or an alternative civil penalty of up to $25,000 per day per violation".
+- *A Trigger Level.* A condition of one permit. Reaching it may bring more monitoring, or the permit's amendment
+  or revocation after notice and hearing (5.11(e)).
+- *The rest.* A failed well's replacement within 15 feet (5.9(d)), 180 days for a decision (12.22), and 90 days
+  to answer a petition for rulemaking (12.28(d)). The table of contents lists a Rule 14 on the transfer of
+  groundwater with a broken page reference, and the body of Rule 14 on export permits stands word for word.
+
+**What they did not change.** There is still no per-acre figure, formula, zone or allocation, so the entry stays
+NO_CAP. No word changed of the exemptions of Rule 3.3, the fees of Rule 4, the spacing of Rule 7 or the export
+permit of Rule 14. The rules still say nothing of hydraulic fracturing. The block's seven answers stand.
+
+**What moved in the entry.** `basis` and `not_unlimited` are read again from Rules 5.6A and 3.6: the words the
+entry had quoted from Rule 3.6, that a permit was needed whether or not the well could produce, are gone from the
+rule. New fields hold what the Board weighs and the replacement well. The fields on the General Manager's route,
+the hydrogeological report and the moratorium each gain what the amendments add. Three older quotes are made
+exact: the rule prints "a well-used for domestic use", begins a sentence the entry had quoted from its middle,
+and prints the export fee's citation without its closing parenthesis.
+
+**The letter.** Lower Trinity GCD's permit-register letter went on 2026-10-31 with the frac-water question as its
+third item, naming the rules of January 2026 as read. The text as sent is kept as sent. The draft beside it is
+regenerated and names the rules now read. The request is unanswered.
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| entries VERIFIED | 41 | 42 |
+| entries NO_CAP | 40 | 39 |
+| entries that give a figure by aquifer | 3 | 4 |
+| blocks that say later rules are not yet read | 4 | 2 |
+| districts with an oilfield block | 92 | 92 |
+
+The district directory carries Saratoga UWCD as VERIFIED. The districts table, the request queue and the
+freshness store were regenerated in their order, to a fixed point. Saratoga UWCD's second letter, the frac-water
+question that has not been sent, is regenerated and names the rules now read. The seven golden rows that read the
+rules store by its hash were stale, with no word and no checked fact moved, and are stamped again.
+
+### Tests, and what is not done
+
+**Tests.** Two new blocks. Saratoga UWCD's has five checks: the entry's fields, its twenty-eight quoted passages
+found in the held text, the water read of a Lampasas County tract and its need of 500 acre-feet, and the
+directory. Lower Trinity GCD's has five: the entry's fields, its nineteen quoted passages and the block's five,
+the block, the clause, and the water read. Saratoga's standing checks on its entry and its oilfield block are
+restated to the later rules, and the list of blocks awaiting later rules drops both districts. The suite then
+passed in full: 9,295 checks, ten more than before.
+
+**What is not done.** Prairielands GCD's later rules (119 places differ) and Blanco-Pedernales GCD's base fields
+are not read. Calhoun County GCD's revised rules are a scan. Which aquifer subdivision lies under a Lampasas
+County tract is not read here: the water read states both figures and multiplies out the larger. TWDB maps the
+Trinity as a major aquifer and the Marble Falls, Ellenburger-San Saba and Hickory as minor ones, so a parcel's
+aquifers could choose the figure. Saratoga UWCD's fee schedule, which now sets the export production fee under
+the statute's ceiling, is as it was read.

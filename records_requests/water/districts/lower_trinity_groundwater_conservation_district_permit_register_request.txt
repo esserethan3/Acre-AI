@@ -18,7 +18,7 @@ Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22
 Counties the District's mapped boundary covers (TCEQ's district layer, a county counted where the overlap is at least 0.5% of the District's area, or 5 km2 where its enabling law or TCEQ's own county count leaves room for the county; not the District's own statement): Polk, San Jacinto
 Website on record: https://www.waterwells.info/
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.waterwells.info/, https://www.waterwells.info/, https://www.waterwells.info/accessibility-statement, https://www.waterwells.info/calendar
-Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Lower Trinity GCD District Rules, adopted January 23, 2026, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
+Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Lower Trinity Groundwater Conservation District, District Rules, as amended and approved October 22, 2026, read by hand 2026-12-14) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -55,10 +55,10 @@ the District's system already produces:
      guidance, notice, or permit or registration form that applies to such a
      well, including any such record that applies, or declines to apply, the
      exemption in Water Code § 36.117(b)(2) for a well supplying a rig drilling
-     an oil or gas well. The District's rules (Lower Trinity GCD District
-     Rules, adopted January 23, 2026, read by hand 2026-10-29) were read and no
-     provision on such a well was found; if no such record exists, saying so is
-     a complete answer.
+     an oil or gas well. The District's rules (Lower Trinity Groundwater
+     Conservation District, District Rules, as amended and approved October 22,
+     2026, read by hand 2026-12-14) were read and no provision on such a well
+     was found; if no such record exists, saying so is a complete answer.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
 report, perform analysis, or answer questions about the data. If any of these

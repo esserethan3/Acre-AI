@@ -21458,11 +21458,14 @@ check(abs(25000 / 1440.0 - 17.3611) < 1e-4
       "and its lowest band ends at 17.36 gpm — the district's own conversion of its 25,000 gal/day permit threshold")
 # A CCN service area as a setback, not a service promise.
 _svc = _bp.get("a_service_area_creates_a_setback", "")
-check("fifty feet (50 feet) outside the service area" in _svc
+# 2026-12-14: the quote ends at "(50 feet)", where the rules adopted October 15, 2026 break a page.
+check("a minimum of fifty feet (50 feet)' outside the service area" in _svc
       and "not evidence that the utility will serve the site" in _svc,
       "a retail utility service area is recorded as creating a 50-foot well setback, not a service guarantee")
 # Aggregation sits inside the exemption test itself.
-check("IN AGGREGATE" in _bp.get("exempt_note", "")
+# 2026-12-14: quoted as the rules print it, in lower case, with the four uses the exemption names since April 2026.
+check("(17.36 gallons per minute) in aggregate'" in _bp.get("exempt_note", "")
+      and "'used for domestic use, or for providing water to livestock, poultry, or wildlife'" in _bp["exempt_note"]
       and "cannot reach a larger draw by drilling several nominally exempt wells" in _bp["exempt_note"],
       "the 25,000 gal/day exemption is recorded as tested in aggregate across wells")
 check(_bp.get("exempt_gpd") == 25000, "with the threshold itself at 25,000 gal/day")
@@ -21494,7 +21497,7 @@ check("Rule 3.6.A of the rules adopted October 15, 2026" in _bp.get("export", ""
       and "an absence found then rather than a section not reached" in _bp["export"],
       "the export line follows the rules adopted on 2026-10-15, which ask an export permit before any groundwater "
       "leaves the District, and keeps the 2024 rules' absence of one as history")
-check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
+check(_bp.get("as_of") == "2026-10-15", "Blanco-Pedernales is recorded at the rules adopted October 15, 2026")
 
 # ---------------------------------------------------------------- Neches and Trinity Valleys: its rules of 15 October 2026 (the 2024 rules' 36,000 gal/day line is gone)
 _nt = _ruls.get("Neches and Trinity Valleys Groundwater Conservation District") or {}
@@ -43989,17 +43992,18 @@ check({k: v for k, v in _v365.items() if k != "term_or_temporary_permit"}
       "  the rig-supply well exempt on the statute's terms, production water under a permit the District may not deny, "
       "every well registered, a nonexempt well measured and reported each year, an export permit before any water "
       "leaves, frac water silent, read from the rules adopted on 2026-10-15 by their hash")
-check(_e365.get("source_url", "").endswith("/BPGCD-Rules-Adopted-01.18.2024.pdf") and _e365.get("as_of") == "2024-01-18"
-      and "replace the January 18, 2024 publication this entry was read from" in _e365.get(
-          "the_rules_were_replaced_after_this_entry_was_read", "")
-      and "wait to be read again" in _e365["the_rules_were_replaced_after_this_entry_was_read"]
+# 2026-12-14: the entry's own fields are read from the block's document now, and no line waits to be read.
+check(_e365.get("source_url") == _b365.get("source_url") and _e365.get("as_of") == "2026-10-15"
+      and "the_rules_were_replaced_after_this_entry_was_read" not in _e365 and "later_rules_not_yet_read" not in _e365
+      and "Every field of this entry is read from the later text now" in _e365.get(
+          "what_the_amendments_of_2026_changed", "")
       and _e365.get("notice_threshold_gal_per_year") == 10000000
       and "The January 2024 rules drew the line at 20,000,000 gallons" in _e365.get("notice_threshold_note", "")
       and _e365.get("permits_do_not_expire_but_are_not_settled", "").startswith("Rule 3.4.D(3): ")
       and _e365.get("aggregate_withdrawal_permit", "").startswith("Rule 3.4.D(2) ")
       and _e365.get("export", "").endswith("Read on 2026-11-14 for the oilfield: block below"),
-      "  the entry, read from the 2024 rules, says the 2026 rules replace them and which of its lines follow them: the "
-      "export line, the notice line at 10,000,000 gallons and the Rule 3.4.D citations, the rest waiting to be read")
+      "  the entry is read from the block's rules since 2026-12-14, and keeps the lines that followed them first: the "
+      "export line, the notice line at 10,000,000 gallons and the Rule 3.4.D citations")
 _raw365 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
                        "blanco-pedernales-groundwater-conservation-district--bfaaaeda.txt")
 _q365 = [a["quote"] for a in _b365.values() if isinstance(a, dict) and a.get("quote")]
@@ -50580,6 +50584,79 @@ check(any("Prairielands GCD's rules cap production at 0.153 acre-ft per contiguo
       "  the water read of 200 acres in Johnson County multiplies out 0.153, 31 acre-feet a year, by the later rules' "
       "date, short of a need of 500")
 del _rdpr14, _ymlpr14, _fhpr14, _epr14, _rawpr14, _tpr14, _qpr14, _wpr14
+
+# ---------------------------------------- Blanco-Pedernales GCD's rules adopted October 15, 2026 (2026-12-14)
+# The base fields had been read from the publication of January 18, 2024, and the oilfield block alone from the later
+# rules. Every field is read from the later text now: the small-well exemption as rewritten, both lines at 10,000,000
+# gallons a year, the end-user contract, the renewal rule, and how a well through a closed aquifer is sealed from it.
+print("\nBlanco-Pedernales GCD's rules adopted October 15, 2026: the base fields, read from the later text")
+import readiness as _rdbp14                                                   # noqa: E402
+import yaml as _ymlbp14                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhbp14:
+    _ebp14 = ((_ymlbp14.safe_load(_fhbp14) or {}).get("districts") or {}).get(
+        "Blanco-Pedernales Groundwater Conservation District") or {}
+check(_ebp14.get("status") == "NO_CAP" and _ebp14.get("production_limit_afy_per_acre") is None
+      and str(_ebp14.get("as_of")) == "2026-10-15" and str(_ebp14.get("read_on")) == "2026-12-14"
+      and _ebp14.get("source_url", "").endswith("/ADOPTED+Rules+v20261019.pdf")
+      and _ebp14.get("source_title") == (_ebp14.get("oilfield") or {}).get("read_from")
+      and _ebp14.get("basis", "").startswith("the rules adopted October 15, 2026, like those published 18 January")
+      and "Rule 1.2 records" in _ebp14["basis"] and "Rule 3.4.D(6), added in April 2026" in _ebp14["basis"]
+      and _ebp14.get("notice_threshold_gal_per_year") == 10000000
+      and _ebp14.get("hydrogeological_test_threshold_gal_per_year") == 10000000
+      and round(10000000 / 325851) == 31 and "about 31 acre-feet" in _ebp14.get("hydrogeological_test_note", "")
+      and "20,000,000 gallons" in _ebp14["hydrogeological_test_note"]
+      and "113 places differ" in _ebp14.get("what_the_amendments_of_2026_changed", "")
+      and "from $10,000 to $25,000 a day" in _ebp14["what_the_amendments_of_2026_changed"],
+      "Blanco-Pedernales GCD's entry is read from the rules adopted October 15, 2026, the document its oilfield block "
+      "names: still no per-acre figure, a hydrogeological test and notice to neighbours both at 10,000,000 gallons a "
+      "year, about 31 acre-feet, where the rules of 2024 drew both lines at 20,000,000")
+check("named a well used for any purpose OTHER than those four" in _ebp14.get("exempt_note", "")
+      and "is a question for the office of the District" in _ebp14["exempt_note"]
+      and "where the applicant is not the end user" in _ebp14.get("application_must_show_the_end_use", "")
+      and "'the purpose of use, place of use, amount of groundwater to be used, and the price per 1,000 gallons'"
+      in _ebp14["application_must_show_the_end_use"]
+      and "the well shall be completed to isolate the intended production aquifer" in _ebp14.get(
+          "drilling_through_a_closed_aquifer", "")
+      and "not to a well that passes through them to a deeper one" in _ebp14["drilling_through_a_closed_aquifer"]
+      and "see drilling_through_a_closed_aquifer" in _ebp14.get("what_the_closure_does_not_say", "")
+      and "for a new well proposed to withdraw groundwater from the' Edwards-Trinity (Plateau)" in _ebp14.get(
+          "three_aquifers_are_closed_to_new_permits", "")
+      and "'A permit expires on the date the permit term ends unless the permit is renewed prior to that date.'"
+      in _ebp14.get("permit_renewal", "")
+      and "annual report of monthly withdrawals by January 31" in _ebp14.get("production_reports", "")
+      and "'generally once every 5 years and upon any change in ownership'" in _ebp14.get(
+          "permits_do_not_expire_but_are_not_settled", "")
+      and "$3,000 for drilling a well without authorization" in _ebp14.get("enforcement", "")
+      and "'A permit confers no vested rights in the holder'" in _ebp14.get("export", "")
+      and "'Within 60 days after the date an Operating Permit application" in _ebp14.get(
+          "hearing_on_an_application", ""),
+      "  it holds what the amendments of 2026 changed for a buyer of water: the exemption by size written for domestic "
+      "and stock wells alone, the contract an applicant who is not the end user must show, the seal a well through a "
+      "closed aquifer needs, a renewal rule, yearly production reports, and a penalty of up to $25,000 a day")
+_rawbp14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "blanco-pedernales-groundwater-conservation-district--bfaaaeda.txt")
+_tbp14 = None
+if os.path.exists(_rawbp14):
+    with open(_rawbp14, encoding="utf-8") as _fhbp14:
+        _tbp14 = " ".join(_fhbp14.read().split())
+_qbp14 = [q for v in _ebp14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+check(len(_qbp14) == 29 and (_tbp14 is None or all(" ".join(q.split()) in _tbp14 for q in _qbp14))
+      and any(q.startswith("In accordance with the District Groundwater Management Plan, the District will not issue "
+                           "an Operating Permit for a new well") for q in _qbp14)
+      and (_tbp14 is None or "from the Edwards- Trinity (Plateau)" in _tbp14),
+      f"  the twenty-nine passages its fields quote are the later rules' own words, the closure of Rule 3.1.C quoted "
+      f"up to the line the text breaks with a hyphen ({'checked' if _tbp14 else 'the text is not on this machine'})")
+_wbp14 = _rdbp14.water_readiness({"parcel.gcd": "Blanco-Pedernales GCD", "parcel.gross_acres": 200.0,
+                                  "parcel.county": "Blanco"}, {"water_afy": 500.0})
+check(any(f.startswith("Blanco-Pedernales Groundwater Conservation District's rules set no per-acre production cap")
+          and f.endswith("adopted October 15, 2026, effective November 1, 2026, as of 2026-10-15; NO_CAP)")
+          for f in _wbp14["facts"])
+      and any("'an export permit must be obtained before exporting any groundwater'" in c
+              and "every five years" in c for c in _wbp14["confirm"])
+      and not _wbp14["penalties"],
+      "  the water read of 200 acres in Blanco County cites the later rules by their date, with no per-acre cap, and "
+      "its export line carries the permit, the five-year review and no vested right")
+del _rdbp14, _ymlbp14, _fhbp14, _ebp14, _rawbp14, _tbp14, _qbp14, _wbp14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

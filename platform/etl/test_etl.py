@@ -42476,10 +42476,13 @@ check("; Kenedy County Groundwater Conservation District's own rules on oilfield
       "  at Sarita the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Prairielands GCD's rules on oilfield water (2026-11-13)
+# Restated 2026-12-14: the block is read from the rules as amended and effective August 17, 2026. Each answer stands.
+# The definitions were renumbered, so an Operating Permit is Rule 1.1(44) where it was (41).
 print("\nPrairielands GCD's own rules on oilfield water: frac water outside the rig-supply exemption")
 import districtoilfield as _dof332                                            # noqa: E402
 import sitelines as _slg332                                                   # noqa: E402
 _b332 = _dof332.blocks().get("Prairielands GCD") or {}
+_o332 = "3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060"       # the rules effective April 21, 2025
 _v332 = {q: str((_b332.get(q) or {}).get("value")) for q in _dof332.VALUES}
 check(_v332 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "YES",
                 "production_water_requires_permit": "YES", "oilfield_well_registration": "REQUIRED",
@@ -42488,38 +42491,46 @@ check(_v332 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit
                                             "completed, and an exemption of up to 180 days, which the District may extend "
                                             "by 180 more, for a well supplying a rig that drills a District-permitted "
                                             "water well"}
-      and _b332["frac_supply_requires_permit"]["rule"] == "Rule 2.3(b); Rule 1.1(41)"
-      and _b332["production_water_requires_permit"]["rule"] == "Rule 5.6(b), (c); Rule 1.1(41)"
+      and _b332["frac_supply_requires_permit"]["rule"] == "Rule 2.3(b); Rule 1.1(44)"
+      and _b332["production_water_requires_permit"]["rule"] == "Rule 5.6(b), (c); Rule 1.1(44)"
       and _b332["meter_or_report"]["rule"] == "Rule 8.1(a); Rule 3.15; Rule 7.1(c)"
+      and "the last seven days of each month" in _b332["meter_or_report"]["note"]
       and _b332["export_permit_required"]["rule"] == "Rule 6.1(a); Rule 7.2"
-      and _b332.get("source_sha256") == "3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060"
-      and str(_b332.get("source_url", "")).endswith("/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf")
-      and str(_b332.get("read_on")) == "2026-11-13" and "as amended and effective April 21, 2025" in _b332.get("read_from", ""),
-      "  a frac-supply well kept out of the rig-supply exemption, an operator's groundwater counted against the land's limit, "
-      "the rig-supply well metered, reporting monthly and paying fees, export inside the permit, read from the 2025 rules "
-      "by their hash")
-_raw332 = os.path.join(_REPO, "data", "water", "raw", "district_rules", "prairielands-groundwater-conservation-district--aaeab9ae.txt")
+      and _b332.get("source_sha256") == "57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112"
+      and str(_b332.get("source_url", "")).endswith("/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-"
+                                                    "17-2026.pdf")
+      and str(_b332.get("read_on")) == "2026-12-14" and "superseded" not in _b332
+      and _b332.get("read_from", "").endswith("as amended and effective August 17, 2026")
+      and _b332.get("read_before", "").startswith(f"from the rules as amended and effective April 21, 2025 (sha256 "
+                                                  f"{_o332}), on 2026-11-13."),
+      "  a frac-supply well kept out of the rig-supply exemption, an operator's groundwater counted against the land's "
+      "limit, the rig-supply well metered, reporting monthly and paying fees, export inside the permit, read from the "
+      "rules effective August 17, 2026 by their hash, with the hash of the 2025 rules kept beside it")
+_raw332 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "prairielands-groundwater-conservation-district--1802de81.txt")
 _q332 = [a["quote"] for a in _b332.values() if isinstance(a, dict) and a.get("quote")]
 _t332 = " ".join(open(_raw332, encoding="utf-8").read().split()) if os.path.exists(_raw332) else None
 check(len(_q332) == 7 and (_t332 is None or all(" ".join(q.split()) in _t332 for q in _q332))
+      and (_t332 is None or "“Operating Permit” means a permit required by the District for" in _t332)
       and all(";" not in str(a.get("note") or "") for a in _b332.values() if isinstance(a, dict)),
-      f"  each of its seven quotes is the rules' own words, found in the held text "
+      f"  each of its seven quotes is the later rules' own words, found in the held text "
       f"({'checked' if _t332 else 'the text is not on this machine'}), and no note carries a semicolon")
 _c332 = _dof332.clause("Prairielands GCD")
 check(_c332.startswith("Prairielands GCD's own rules on oilfield water (Prairielands Groundwater Conservation District, "
                        "District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and "
-                       "effective April 21, 2025, read by hand 2026-11-13. The District amended its rules effective "
-                       "August 17, 2026, which superseded these and are not yet read here, so what follows is what the "
-                       "earlier rules said)")
-      and "water for hydraulic fracturing needs a permit (Rule 2.3(b); Rule 1.1(41))" in _c332
-      and "water used in producing an oil or gas well needs a permit (Rule 5.6(b), (c); Rule 1.1(41))" in _c332
-      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
-          "(Rule 6.1(a); Rule 7.2)" in _c332
+                       "effective August 17, 2026, read by hand 2026-12-14): a well supplying a drilling rig is exempt "
+                       "on conditions (Rule 2.3(a)(1), (c), (d))")
+      and "superseded these" not in _c332
+      and "water for hydraulic fracturing needs a permit (Rule 2.3(b); Rule 1.1(44))" in _c332
+      and "water used in producing an oil or gas well needs a permit (Rule 5.6(b), (c); Rule 1.1(44))" in _c332
+      and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its "
+          "own (Rule 6.1(a); Rule 7.2)" in _c332
       and "metering or reporting for such a well is required (Rule 8.1(a); Rule 3.15; Rule 7.1(c))" in _c332
       and "silent on" not in _c332 and _c332.endswith("the board decides each application"),
-      "  the GCD layer's short name reaches the block, and the clause answers all seven questions, none of them silent")
-_qn332 = _slg332.LINES["oilfield_supply_wells"]({"location.lat": 32.3476, "location.lon": -97.3867, "parcel.county": "Johnson",
-                                                "parcel.gcd": "Prairielands GCD"}) or ""
+      "  the GCD layer's short name reaches the block, and the clause answers all seven questions, none of them "
+      "silent, with no word of rules not yet read")
+_qn332 = _slg332.LINES["oilfield_supply_wells"]({"location.lat": 32.3476, "location.lon": -97.3867,
+                                                "parcel.county": "Johnson", "parcel.gcd": "Prairielands GCD"}) or ""
 check("; Prairielands GCD's own rules on oilfield water (" in _qn332
       and _qn332.index("own rules on oilfield water") < _qn332.index("(TWDB Submitted Drillers' Reports"),
       "  at Cleburne the oilfield supply wells line closes on the district's own rules, before its source note")
@@ -49270,15 +49281,15 @@ check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
 _SUmr13 = ". The District {} {}, which superseded these and are not yet read here, so what follows"
 # Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stood alone.
 # The looks of 2026-12-14 found five more districts' rules replaced since their blocks were read: each is taken off
-# this list when its rules are read, as Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga
-# UWCD's were that day.
-_wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"),
-           "Prairielands GCD": ("amended its rules effective", "August 17, 2026")}
+# this list when its rules are read, as Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga
+# UWCD's and Prairielands GCD's were that day. Calhoun County GCD's, a scan, stands alone again.
+_wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026")}
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said in _wtmr13.items())
       and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD", "Saratoga UWCD",
-                           "Middle Trinity GCD", "Lower Trinity GCD") if "superseded these" in _dfmr13.clause(n)]
+                           "Middle Trinity GCD", "Lower Trinity GCD", "Prairielands GCD")
+               if "superseded these" in _dfmr13.clause(n)]
       and len(_snmr13) == len(_wtmr13) and "Calhoun County Groundwater Conservation District" in _snmr13
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
               and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
@@ -49286,10 +49297,9 @@ check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said 
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
       "this December which are not yet read here: its block quotes the District's own page and names the revised "
-      "rules by sha256. So does the clause of Prairielands GCD, the one district whose site listed later rules at "
-      "the looks of 2026-12-14 and whose later rules are not yet read. Refugio GCD's, whose rules stand, and Victoria "
-      "County's, Texana's, Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga UWCD's, "
-      "whose later rules are read, say no such thing")
+      "rules by sha256. No other block says so: Refugio GCD's rules stand, and Victoria County's, Texana's, Hemphill "
+      "County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's later rules "
+      "are read")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -50520,6 +50530,56 @@ with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="
 check((_dirsa14.get(_nsa14) or {}).get("rules_status") == "VERIFIED",
       "  the directory carries Saratoga UWCD as VERIFIED, where it had been read with no per-acre cap")
 del _rdsa14, _ymlsa14, _nsa14, _fhsa14, _esa14, _rawsa14, _tsa14, _qsa14, _wsa14, _fsa14, _dirsa14
+
+# ---------------------------------------- Prairielands GCD's rules effective August 17, 2026 (2026-12-14)
+# The base fields had cited the rules of January 2023. They are read from the later text: the 50,000 gallons an acre of
+# Rule 5.2(b) with its floor, both spacing cases of Rule 4.3, the two-acre tract, and the High-Volume Application the
+# amendments add for a request of 50,000,000 gallons a year or more above the applicant's baseline.
+print("\nPrairielands GCD's rules effective August 17, 2026: the per-acre allowable, and the high-volume application")
+import readiness as _rdpr14                                                   # noqa: E402
+import yaml as _ymlpr14                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhpr14:
+    _epr14 = ((_ymlpr14.safe_load(_fhpr14) or {}).get("districts") or {}).get("Prairielands GCD") or {}
+check(_epr14.get("status") == "VERIFIED" and _epr14.get("production_limit_afy_per_acre") == 0.153
+      and round(50000 / 325851, 3) == 0.153
+      and "is hereby established as 50,000 gallons per acre" in _epr14.get("basis", "")
+      and "lower than its true production allowable" in _epr14.get("the_board_may_lower_it_but_not_below_a_floor", "")
+      and _epr14.get("exempt_gpd") == 25000 and round(17.36 * 1440) == 24998
+      and "17.36 gallons per minute" in _epr14.get("exempt_note", "")
+      and _epr14.get("min_tract_acres") == 2 and "per two (2) acres" in _epr14.get("min_tract_note", "")
+      and "at least fifty (50) feet from the property line" in _epr14.get("spacing", "")
+      and "no more than ten percent (10%)" in _epr14["spacing"]
+      and "50,000,000 gallons or more per year" in _epr14.get("high_volume_applications", "")
+      and "fifty (50) percent export surcharge" in _epr14.get("export", "")
+      and "ten percent of the fees" in _epr14.get("fees_note", "")
+      and str(_epr14.get("as_of")) == "2026-08-17" and str(_epr14.get("read_on")) == "2026-12-14"
+      and _epr14.get("source_url", "").endswith("/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf")
+      and "later_rules_not_yet_read" not in _epr14
+      and "119 places differ" in _epr14.get("what_the_amendments_of_august_2026_changed", ""),
+      "Prairielands GCD's entry is read from the rules effective August 17, 2026: 50,000 gallons an acre a year, which "
+      "is 0.153 acre-feet, with the floor the Board may not go under, the exemption at 17.36 gallons a minute, the "
+      "two-acre tract, both spacing cases, the high-volume application and the transport surcharge")
+_rawpr14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "prairielands-groundwater-conservation-district--1802de81.txt")
+_tpr14 = None
+if os.path.exists(_rawpr14):
+    with open(_rawpr14, encoding="utf-8") as _fhpr14:
+        _tpr14 = " ".join(_fhpr14.read().split())
+_qpr14 = [q for v in _epr14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+check(len(_qpr14) == 14 and (_tpr14 is None or all(" ".join(q.split()) in _tpr14 for q in _qpr14))
+      and any(q.startswith("The initial annual production allowable per contiguous controlled acre for Operating "
+                           "Permits is hereby established as 50,000 gallons per acre") for q in _qpr14),
+      f"  the fourteen passages its fields quote are the later rules' own words "
+      f"({'checked' if _tpr14 else 'the text is not on this machine'})")
+_wpr14 = _rdpr14.water_readiness({"parcel.gcd": "Prairielands GCD", "parcel.gross_acres": 200.0,
+                                  "parcel.county": "Johnson"}, {"water_afy": 500.0})
+check(any("Prairielands GCD's rules cap production at 0.153 acre-ft per contiguous acre a year — 31 acre-ft/yr on "
+          "this tract's 200 acres (" in f and "as of 2026-08-17; VERIFIED)" in f for f in _wpr14["facts"])
+      and any("district cap short of the target: 31 acre-ft/yr allowed on 200 acres against 500 needed" in p
+              for p in _wpr14["penalties"]),
+      "  the water read of 200 acres in Johnson County multiplies out 0.153, 31 acre-feet a year, by the later rules' "
+      "date, short of a need of 500")
+del _rdpr14, _ymlpr14, _fhpr14, _epr14, _rawpr14, _tpr14, _qpr14, _wpr14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

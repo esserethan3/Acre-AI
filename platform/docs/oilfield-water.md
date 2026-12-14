@@ -5614,6 +5614,17 @@ record cites by hash is on `main`.
   suite 46 against 35 and the type check 111 against 82; the checkout took 92 seconds against 83. The job ended
   8.1 minutes inside its 30-minute limit, and with the smoke job's checkout it would have ended outside it. The
   merge commit was pushed to the working branch after `checks.sh` passed in full on it (20:31 to 20:47 UTC).
+- *2026-12-14, #261:* Saratoga UWCD's first per-acre limits and Lower Trinity GCD's later rules: `ef752225`.
+  `checks.sh` passed in full on it in 16.1 minutes (21:18 to 21:34 UTC), its ETL suite at 9,295 checks. Its
+  runner-parity stage found no builder of a refreshed source, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3649 (id 49398629861), passed every step from 21:35 to 21:41
+  UTC. #261 merged with a merge commit, `0af28cd0`, at 21:41 UTC. The push that merged it ran the full job, run
+  3650 (id 49399919974), from 21:41 to 21:58 UTC: every suite and the type check passed, in 16.6 minutes, against
+  run 3648's 21.9. The ETL suite took 7.2 minutes against 8.2, the app smoke 24 seconds against 154, the
+  presentation suite 52 against 59, the portal suite 117 against 149, the tenancy suite 39 against 46 and the
+  type check 100 against 111; the checkout took 59 seconds against 92. The job ended 13.4 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7882,14 +7893,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** Prairielands GCD (August 17, 2026), and
-  Blanco-Pedernales GCD's base fields (October 15, 2026). The reader holds each document. Each entry says so in
-  `later_rules_not_yet_read`, and Prairielands GCD's oilfield block carries `superseded`, as Calhoun County GCD's
-  does: take the mark off, and the district off the suite's list, when its rules are read. Duval County GCD's,
-  Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's and Saratoga UWCD's were read the same day
-  (the last three sections of this page). Where the earlier rulebook still answers at its address, fetch it by
-  the reader's own route and compare the two texts line by line. Prairielands GCD's earlier rulebook was fetched
-  that day, and 119 places differ.
+- **Entries not yet read from the later rules (from 2026-12-14):** Blanco-Pedernales GCD's base fields (October
+  15, 2026). The reader holds the document, and the entry says so in `later_rules_not_yet_read`. Its oilfield
+  block is read from the later rules already. Calhoun County GCD's block is the one that still carries
+  `superseded`: its revised rules are a scan. Duval County GCD's, Hemphill County UWCD's, Middle Trinity GCD's,
+  Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's were read the same day (the last four sections of
+  this page). Where the earlier rulebook still answers at its address, fetch it by the reader's own route and
+  compare the two texts line by line.
+- **Thresholds the water read does not say (from 2026-12-14):** several entries hold a volume at which the rules
+  ask more of an application: Prairielands GCD's 50,000,000 gallons a year, Lower Trinity GCD's 250,000 gallons
+  a day, Blanco-Pedernales GCD's 10,000,000 gallons a year. `readiness.py` multiplies out a per-acre figure and
+  does not read these. A target's need could be held to them.
 - **A figure by aquifer for a Lampasas County tract (from 2026-12-14):** Saratoga UWCD's limits are 0.5 acre-foot
   an acre over the Trinity, Marble Falls or Ellenburger-San Saba subdivision and 0.1 over the Hickory. The water
   read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel.
@@ -16050,3 +16064,98 @@ County tract is not read here: the water read states both figures and multiplies
 Trinity as a major aquifer and the Marble Falls, Ellenburger-San Saba and Hickory as minor ones, so a parcel's
 aquifers could choose the figure. Saratoga UWCD's fee schedule, which now sets the export production fee under
 the statute's ceiling, is as it was read.
+
+## Prairielands GCD's rules effective August 17, 2026: the high-volume application (read 2026-12-14)
+
+**Why.** Prairielands GCD is the last of the districts whose sites listed later rules at the looks of 2026-12-14
+and whose oilfield block still said so. Its entry's base fields also cited the rules of January 2023, two
+rulebooks back, with a note that their figures were unchanged in 2025. They are read from the later text now.
+
+### What was read, and how
+
+"District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas", "As Amended and Effective
+on August 17, 2026": 166 pages. The rules effective April 21, 2025, which the oilfield block was read from, still
+answer at their address. They were fetched once, by the rules reader's own route, into a folder outside the
+repository, and their sha256 is the one the block held. The two texts were compared line by line.
+
+| Compared | Count |
+|---|---:|
+| pages, earlier and later | 156, 166 |
+| places where the two texts differ | 119 |
+| places that only give an item another number | 35 |
+| the block's quotes found word for word in both texts | 7 of 7 |
+
+### What the amendments changed
+
+- **A High-Volume Application (Rules 3.18 to 3.20, new).** An application for a new or amended Operating Permit
+  that asks for 50,000,000 gallons a year or more above the applicant's Production Baseline, and was not complete
+  by August 17, 2026. That is about 153 acre-feet a year. The baseline of a person who held no permit that day is
+  zero, so a new user at that volume is one. Such an applicant has an aquifer testing plan approved by the General
+  Manager, then files a Hydrogeologic Report sealed by a professional geoscientist or engineer, and the
+  application is not administratively complete until the report is in. The General Manager may ask the same of a
+  smaller application, and a request may not be divided to stay under the line.
+- **An older exemption ends when the use changes (Rule 2.1(c)).** A well exempt by its age and capacity loses the
+  exemption if its use changes to anything but domestic, livestock or poultry use.
+- **The monthly report (Rule 3.15(c)).** The meter is read in the last seven days of each month, and the day of
+  the reading is logged.
+- **The spacing calculation (Rule 4.3(d)).** Its default static water levels are those of 2020, where they were
+  those of 2010. The rule's distances and its ten percent are as they were.
+- **Fees.** A payment or report due on a stated day must be received by that day (Rules 1.7 and 7.6). The refund
+  of water use fees on authorized water that was not produced is capped at ten percent of the fees on the whole
+  authorized amount (7.4).
+- **The rest.** The District may refuse an application over a driller's unresolved violation (3.1). The
+  subtraction of a Historic Use Permit on acreage acquired since 2019 is rewritten (5.2(f)), and so is the water
+  loss rule for a retail public utility (5.8). The definitions are renumbered: an Operating Permit is Rule
+  1.1(44), where it was (41).
+
+**What they did not change.** No word of the 50,000 gallons an acre of Rule 5.2(b), the two-acre tract of Rule
+4.4, the 100 and 50 feet of Rule 4.3(c), the exemptions of Rule 2.3 or the transport fee of Rules 6.1 and 7.2. A
+frac-supply well is still outside the rig-supply exemption, in the same words.
+
+### What moved in the entry
+
+| Field | Was | Is |
+|---|---|---|
+| `basis` | a summary of the 2023 rules | Rule 5.2(a)-(b), quoted, with what is subtracted |
+| `the_board_may_lower_it_but_not_below_a_floor` | | Rule 5.2(c)-(d) |
+| `exempt_note`, `min_tract_note` | | Rules 2.1 and 4.4, quoted |
+| `spacing` | 50 feet and 100 feet | those for a small well, and the calculated distances for a larger one |
+| `high_volume_applications` | | Rules 3.18 to 3.20 |
+| `export` | Rules 6.1 and 7.2, described | the same, quoted |
+| `fees_note` | | Rules 7.1, 7.3 and 7.4 |
+| `source_title`, `source_url`, `as_of` | the rules of January 1, 2023 | those of August 17, 2026 |
+
+The spacing field is the one that was wrong for a large well. It held 50 feet from the property line and 100
+feet from another well. Those are the distances of a well of 17.36 gallons a minute or less. A larger well is
+spaced by a calculation that holds its effect on the available drawdown at the property line to ten percent,
+and it stands twice that distance from another well in the same layer. Both cases were in the rules of 2025.
+
+**The oilfield block.** Each of the seven answers stands. Two rules cite the definition's new number, the
+metering note gains the seven-day reading, and the block names the later rules and keeps the earlier ones.
+
+**The water read.** Unchanged in its figure: 0.153 acre-feet an acre, 31 acre-feet a year on 200 acres. It cites
+the later rules now.
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| blocks that say later rules are not yet read | 2 | 1 |
+| entries that say later rules are not yet read | 2 | 1 |
+
+Calhoun County GCD's block is the one left: its revised rules are a scan. Blanco-Pedernales GCD's entry is the
+one left: its block is read from the later rules, and its base fields are not. The districts table names the
+later rules. The request queue and the freshness store were regenerated and came out as they were: the District
+answers the frac-water question, so no letter asks it. The seven golden rows that read the rules store by its
+hash were stale, with no word and no checked fact moved, and are stamped again.
+
+### Tests, and what is not done
+
+**Tests.** A new block of three checks: the entry's fields, its fourteen quoted passages found in the held text,
+and the water read of a Johnson County tract. The block on the District's oilfield answers is restated to the
+later rules, and the list of blocks awaiting later rules holds Calhoun County GCD alone. The suite then passed in
+full: 9,298 checks, three more than before.
+
+**What is not done.** Blanco-Pedernales GCD's base fields are not read again from its rules of October 2026.
+The water read does not yet say that a request of 50,000,000 gallons a year or more in this District meets the
+high-volume rules: the entry holds it, and `readiness.py` does not read that field.

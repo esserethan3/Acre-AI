@@ -764,32 +764,30 @@ districts:
           says: "Under the PIA, the responsive documents are the District Rules and the District permitting application, both of which are available on the District's website ... water wells used for hydraulic fracturing—and all methods of oil and gas production—are permitted as non-exempt wells under Section 7 of District Rules and are required to comply with all of the District's applicable regulatory requirements."
   "Prairielands GCD":
     production_limit_afy_per_acre: 0.153
-    basis: "Operating Permits: the maximum annual amount that can be authorized is 50,000 gallons per surface acre of land around the well (0.153 acre-feet per acre), which the Board can reduce to meet aquifer management goals; Historic Use Permits are separate"
-    applies_to: "operating permits for non-exempt wells; retail public utilities are handled by their service-area acreage"
+    basis: "Rule 5.2(b) of the rules as amended and effective August 17, 2026: 'The initial annual production allowable per contiguous controlled acre for Operating Permits is hereby established as 50,000 gallons per acre, regardless of the aquifer or layer of an aquifer in which any well on the acreage is completed.' That is 0.153 acre-feet an acre. Rule 5.2(a) multiplies it by the contiguous controlled acres associated with the well and subtracts what Historic Use Permits and other Operating Permits already authorize on that acreage, and the production of exempt wells there: 'for each exempt well used exclusively for domestic or livestock purposes, two (2) acres shall be subtracted in lieu of an estimate of production'. Historic Use Permits are separate (Rule 5.1(b))"
+    the_board_may_lower_it_but_not_below_a_floor: "Rule 5.2(c): the Board may reduce the allowable for an aquifer or layer under Rule 5.4 to achieve the adopted desired future conditions, and 'under no circumstances may the Board reduce the production allowable per contiguous controlled acre for an aquifer or layer of an aquifer lower than its true production allowable per contiguous controlled acre'. Rule 5.2(d) figures that floor by dividing the Modeled Available Groundwater of the aquifer or layer inside the District by the surface acres over it"
+    applies_to: "operating permits for non-exempt wells; retail public utilities are handled by their service-area acreage (Rule 5.3)"
     exempt_gpd: 25000
+    exempt_note: "Rule 2.1(a)(4): 'A new well that does not have the capacity, as equipped, to produce more than 17.36 gallons per minute and is used solely for domestic use, livestock use, or poultry use'. 17.36 gallons a minute is 25,000 gallons a day. Older wells keep wider exemptions by the day their drilling began (2.1(a)(1)-(3)), and since the amendments of August 17, 2026 a well exempt under (a)(2) or (a)(3) loses its exemption if its use changes to anything but domestic, livestock or poultry use (2.1(c)). An exempt new well is still registered and meets the completion, tract size and spacing rules (2.1(e))"
     min_tract_acres: 2
-    spacing: "50 ft from the property line, 100 ft from the nearest well in the same aquifer"
-    export: "Rule 6.1(a) of the rules effective April 21, 2025: a person who produces water from a well not exempt under Rule 2.1 and transports it for use outside the District registers the well, obtains a permit for it where one is required, and pays the groundwater transport fee, and the District may require meters for the water moved out. Rule 7.2 sets that fee as a 50 percent surcharge on the in-District water use fee rate, and Rule 6.1(b) spares a retail public utility whose service area straddles the boundary while most of its water is used inside the District. There is no transport permit of its own. Read on 2026-11-13 for the oilfield: block below. The fields above cite the 2023 rules, and their figures, 50,000 gallons an acre and a two-acre tract, are unchanged in the 2025 text"
-    source_title: "Prairielands GCD Rules as amended and effective 1 January 2023"
-    source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf"
-    as_of: "2023-01-01"
+    min_tract_note: "Rule 4.4(a): a well drilled, completed or substantially altered after May 15, 2017 'shall be located on a minimum tract size of two (2) acres'. Rule 4.4(b): 'There shall be no more than one (1) well, regardless of type, per two (2) acres', unless the District grants an exception under Rule 4.6"
+    spacing: "Rule 4.3(c): a new well of 17.36 gallons a minute or less 'must be located at least one hundred (100) feet from other wells already in existence and well sites previously approved by the District that are screened in the same layer of an aquifer as the proposed new well, and at least fifty (50) feet from the property line'. Rule 4.3(d): a larger new well is spaced by calculation, far enough from each property line to 'limit the impact of the new well on the available drawdown in the applicable layer of the aquifer at the location of any property line to no more than ten percent (10%)', and 'two times that property line minimum distance from any other existing well or previously approved well site screened in the same layer of the aquifer as the proposed new well'. The rule gives the formula, its inputs and a pumping duration of 36 hours, and since the amendments of August 17, 2026 its default static water levels are those of 2020, where they were those of 2010. The entry had held only the distances of the smaller well"
+    high_volume_applications: "Rules 3.18 to 3.20, new in the amendments of August 17, 2026: an application for a new or amended Operating Permit 'that was not already administratively complete on or before August 17, 2026' and that 'requests total annual groundwater production authorization that is 50,000,000 gallons or more per year above the applicant’s then-current Production Baseline' is a High-Volume Application. 'The initial Production Baseline for a person that does not hold a Historic Use Permit or Operating Permit for the affected well or well system on that date is zero.' So a new user asking 50,000,000 gallons a year or more, about 153 acre-feet, submits an aquifer testing plan for the approval of the General Manager and then a Hydrogeologic Report sealed by a professional geoscientist or engineer, and the application is not administratively complete until the report is in (Rules 3.4 and 3.19). The General Manager may ask the same of a smaller application that shows a material potential for unreasonable impacts (3.18(e)), and a request may not be divided to stay under the threshold (3.18(f))"
+    export: "Rule 6.1(a): a person who produces water from a well not exempt under Rule 2.1(a) and transports it for use outside the District 'must register the well and, if applicable, obtain a permit for the well, and submit timely payment of the groundwater transport fee to the District under Rule 7.2 for any water transported out of the District.', and the District may require meters for the water moved out. Rule 7.2: 'The District shall impose a fifty (50) percent export surcharge in addition to the District’s water use fee rate for in-District use for groundwater produced in the District that is transported for use outside of the District'. Rule 6.1(b) spares a retail public utility whose service area straddles the boundary while most of its water is used inside the District. There is no transport permit of its own"
+    fees_note: "Rule 7.1: the Board sets a water use fee rate each year by resolution, applied to the groundwater a permit authorizes for the year and paid in advance by the year, the quarter or the month (7.3). Rule 7.4 refunds water use fees on authorized water that was not produced, and the amendments of August 17, 2026 cap the refund at ten percent of the fees on the whole authorized amount. The rate itself is in the fee schedule of the Board, not in the rules"
+    source_title: "Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas, As Amended and Effective on August 17, 2026 (166 pages)"
+    source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf"
+    as_of: "2026-08-17"
+    read_on: "2026-12-14"
     status: VERIFIED
-    later_rules_not_yet_read: "Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and effective on August 17, 2026. The District's site lists them since the look of 2026-12-14 (https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf, sha256 57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112, 166 pages). The fields above were read from the rules this entry names and are not yet read again from these"
+    what_the_amendments_of_august_2026_changed: "the rules as amended and effective August 17, 2026 (sha256 57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112, 166 pages) were compared line by line on 2026-12-14 with those effective April 21, 2025 (156 pages), which the oilfield block was read from: 119 places differ, and 35 more only renumber an item. The base fields had cited the rules effective January 1, 2023 and are read from the later text now. The amendments add the High-Volume Application and its aquifer testing and Hydrogeologic Report (Rules 3.18 to 3.20, with new definitions), end an older exemption when the use of the well changes (2.1(c)), let the District refuse an application over an unresolved violation of the driller (3.1), move the default water levels of the spacing formula from 2010 to 2020 (4.3(d)), restate the cap on the water use fee refund (7.4), hold that a payment or report due on a stated day must be received by that day (1.7, 7.6), rewrite how the authorization of a Historic Use Permit is subtracted on acreage acquired since 2019 (5.2(f)), and revise the water loss rule for a retail public utility (5.8). No word changed of the 50,000 gallons an acre of Rule 5.2(b), the two-acre tract of Rule 4.4, the 100 and 50 feet of Rule 4.3(c), the exemptions of Rule 2.3 or the transport fee of Rules 6.1 and 7.2"
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
     oilfield:
-      read_from: Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and effective April 21, 2025
-      source_url: https://www.prairielandsgcd.org/wp-content/uploads/2025/05/Prairielands-GCD-Rules-w-appendixes-as-Adopted-April-21-2025-1.pdf
-      source_sha256: 3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060
-      read_on: '2026-11-13'
-      superseded:
-        "on": "August 17, 2026"
-        did: "amended its rules effective"
-        by: "Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and effective on August 17, 2026"
-        known_from: "the District's site, looked at on 2026-12-14, which lists these rules in place of the ones read here"
-        revised_rules_url: "https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf"
-        revised_rules_sha256: "57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112"
-        revised_rules_are: "a text document of 166 pages, held by the rules reader since 2026-12-14"
-        read_here: "not yet"
+      read_from: Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and effective August 17, 2026
+      read_before: from the rules as amended and effective April 21, 2025 (sha256 3d021fa5ed36b831103a2bebd682d0456d2c221e2a6f9d8ed06167a264cfc060), on 2026-11-13. The two texts were compared line by line on 2026-12-14. Each of the seven answers stands, and each quote below is in both texts word for word
+      source_url: https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf
+      source_sha256: 57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112
+      read_on: '2026-12-14'
       rig_supply_exempt:
         value: CONDITIONAL
         rule: Rule 2.3(a)(1), (c), (d)
@@ -797,14 +795,14 @@ districts:
         note: exempt from the permit alone, on the statute's terms. The well is still registered, metered and spaced, reports its production each month and pays water use fees on it (2.3(d), 7.1(c)), and needs a permit before it is put to any other use (2.3(c))
       frac_supply_requires_permit:
         value: 'YES'
-        rule: Rule 2.3(b); Rule 1.1(41)
+        rule: Rule 2.3(b); Rule 1.1(44)
         quote: A well exempt under Subsection (a)(1) from permitting requirements does not include a well used to supply water for hydraulic fracturing purposes.
-        note: the rules keep a frac-supply well out of the rig-supply exemption, so it needs an Operating Permit as every nonexempt well does (1.1(41)), unless an older well is small enough to be exempt by its capacity under Rule 2.1(a)(2) or (3)
+        note: the rules keep a frac-supply well out of the rig-supply exemption, so it needs an Operating Permit as every nonexempt well does (1.1(44)), unless an older well is small enough to be exempt by its capacity under Rule 2.1(a)(2) or (3)
       production_water_requires_permit:
         value: 'YES'
-        rule: Rule 5.6(b), (c); Rule 1.1(41)
+        rule: Rule 5.6(b), (c); Rule 1.1(44)
         quote: the sum total of annual production of groundwater by the landowner and annual production of groundwater by the person authorized to explore for, develop, or produce such minerals shall not exceed the
-        note: the rules count the groundwater an oil or gas operator produces, with the landowner's, against the land's production limit, the two jointly and severally liable for any excess (5.6(c)), and every nonexempt well needs an Operating Permit (1.1(41))
+        note: the rules count the groundwater an oil or gas operator produces, with the landowner's, against the land's production limit, the two jointly and severally liable for any excess (5.6(c)), and every nonexempt well needs an Operating Permit (1.1(44))
       oilfield_well_registration:
         value: REQUIRED
         rule: Rule 3.2(a)(1); Rule 2.3(d)
@@ -814,7 +812,7 @@ districts:
         value: REQUIRED
         rule: Rule 8.1(a); Rule 3.15; Rule 7.1(c)
         quote: Wells exempt from permitting requirements only under Rule 2.3 shall submit the monthly Water Production Report required under Rule 3.15 along with payment of water use fees based on monthly pumpage amounts.
-        note: every well not exempt under Rule 2.1, the rig-supply well among them, is metered (8.1(a)) and reports its production each month by the 15th, sworn, with its meter log, its purpose and, where the water is used or sold off the well's land, where and to whom (3.15)
+        note: every well not exempt under Rule 2.1, the rig-supply well among them, is metered (8.1(a)) and reports its production each month by the 15th, sworn, with its meter log, its purpose and, where the water is used or sold off the well's land, where and to whom (3.15). Since the amendments of August 17, 2026 the meter is read in the last seven days of each month and the day of the reading logged (3.15(c))
       export_permit_required:
         value: WITHIN_PERMIT
         rule: Rule 6.1(a); Rule 7.2

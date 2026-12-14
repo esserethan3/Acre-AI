@@ -5592,6 +5592,16 @@ record cites by hash is on `main`.
   ended 16.4 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
   `checks.sh` passed in full on it (03:36 to 03:50 UTC). The nightly run, 3644 (id 49255725193), passed on the
   same commit from 09:35 to 09:53 UTC.
+- *2026-12-14, #259:* Duval County GCD's rules as adopted, and Hemphill County UWCD's of January 2026: `01cb5962`.
+  `checks.sh` passed in full on it in 16.3 minutes (18:38 to 18:54 UTC), on a machine restarted that hour, its ETL
+  suite at 9,277 checks. Its runner-parity stage found no builder of a refreshed source, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3645 (id 49366002378), passed every
+  step from 18:54 to 19:00 UTC. #259 merged with a merge commit, `e351d220`, at 19:00 UTC. The push that merged it
+  ran the full job, run 3646 (id 49367162144), from 19:00 to 19:16 UTC: every suite and the type check passed, in
+  15.5 minutes, against run 3643's 13.6. The ETL suite took 6.1 minutes against 5.6, the presentation suite 45
+  seconds against 42, the portal suite 103 against 96, the tenancy suite 35 against 33 and the type check 82
+  against 71; the checkout took 83 seconds against 51. The job ended 14.5 minutes inside its 30-minute limit. The
+  merge commit was pushed to the working branch after `checks.sh` passed in full on it (19:00 to 19:17 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7860,14 +7870,20 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** Lower Trinity GCD (October 22, 2026), Middle
-  Trinity GCD (November 5, 2026), Prairielands GCD (August 17, 2026), Saratoga UWCD (September 28, 2026), and
-  Blanco-Pedernales GCD's base fields (October 15, 2026). The reader holds each document. Each entry says so in
-  `later_rules_not_yet_read`, and the first four oilfield blocks carry `superseded`, as Calhoun County GCD's does:
-  take the mark off, and the district off the suite's list, when its rules are read. Duval County GCD's and
-  Hemphill County UWCD's were read the same day ("Duval County GCD's rules as adopted", at the end). Where the
-  earlier rulebook still answers at its address, fetch it by the reader's own route and compare the two texts line
-  by line: Hemphill County's whole difference was twenty-seven places.
+- **Entries not yet read from the later rules (from 2026-12-14):** Lower Trinity GCD (October 22, 2026),
+  Prairielands GCD (August 17, 2026), Saratoga UWCD (September 28, 2026), and Blanco-Pedernales GCD's base fields
+  (October 15, 2026). The reader holds each document. Each entry says so in `later_rules_not_yet_read`, and the
+  first three oilfield blocks carry `superseded`, as Calhoun County GCD's does: take the mark off, and the district
+  off the suite's list, when its rules are read. Duval County GCD's, Hemphill County UWCD's and Middle Trinity
+  GCD's were read the same day ("Duval County GCD's rules as adopted" and "Middle Trinity GCD's rules of November
+  2026", at the end). Where the earlier rulebook still answers at its address, fetch it by the reader's own route
+  and compare the two texts line by line: Hemphill County's whole difference was twenty-seven places, and Middle
+  Trinity's twenty-nine. The three earlier rulebooks were fetched that day and the differences counted: 16 places
+  for Lower Trinity, 54 for Saratoga and 119 for Prairielands.
+- **A figure by county (from 2026-12-14):** an entry may give `production_limit_by_county_afy_per_acre`, and
+  `readiness.py` then multiplies out the figure of the parcel's county. Middle Trinity GCD's is the only one. When
+  a district's rules next set a figure by management zone, use it only where each zone is a whole county: the
+  read knows a parcel's county and not a zone's line.
 - **Rules in the making (from 2026-12-14):** Permian Basin UWCD posts an excerpt of its rules for an amendment in
   December 2026. Trinity Glen Rose GCD holds a hearing on proposed rules on December 17, 2026. Colorado County GCD
   posts proposed amended rules, and Gonzales County UWCD a third draft. Look at each again in January.
@@ -15702,3 +15718,156 @@ County's per-acre value to a numbered rule, and the entry states no such value n
 **What is not done.** Lower Trinity, Middle Trinity, Prairielands and Saratoga's later rules, and
 Blanco-Pedernales GCD's base fields, are not read. Middle Trinity GCD's two texts are both on the machine. The
 other three earlier rulebooks have not been asked for again.
+
+## Middle Trinity GCD's rules of November 2026: two management zones, and a cap the county decides (read 2026-12-14)
+
+**Why.** Middle Trinity GCD is one of the districts whose sites listed later rules at the looks of 2026-12-14, and
+both of its texts were on the machine. Its later rules also change a figure a tract's water read multiplies out.
+The read gave every tract in the District 3 acre-feet an acre a year. Since these rules that is no longer the
+figure for a new well in two of its four counties.
+
+### What was read, and how
+
+The rules the District's site links as "DISTRICT RULES AMENDED AND ADOPTED 11/05/2026": 64 pages, sha256
+`a2943f42…`. The entry was read on 2026-09-17, and its oilfield block on 2026-11-14, from the rules amended
+November 13, 2025 (53 pages, sha256 `2484ea5e…`). The two texts were compared line by line, page footers set
+aside, each difference printed through `platform/qa/masked.py`.
+
+| Compared | Count |
+|---|---:|
+| places where the two texts differ | 29 |
+| places that only give an item another number or letter | 1 |
+| the block's quotes found word for word in both texts | 4 of 4 |
+| passages the entry's base fields quote whole, found word for word in the later text | 17 of 17 |
+| passages they quote with an ellipsis, each part found in the later text | 2 of 2 |
+
+The later text names no day of adoption. It gives September 11, 2026 for the rules of the zones, and November 05,
+2026 for those on a retail public utility. The day in the entry is the one the District's site states.
+
+### What the amendments changed
+
+- **Two management zones, each a whole county.** Rules 8.6 and 8.7, under Water Code Section 36.116(d): "The
+  boundaries of the Bosque County Management Zone follow the contiguous boundaries of Bosque County.", and the same
+  of Coryell County. Appendix A holds the first zone's rules and Appendix B the second's.
+- **A lower production figure in each.** Rule 3.2(a)(1) keeps its 3 acre-feet per contiguous acre. Its new
+  subsections (A) and (B) send a well "drilled or applied for" in a zone "on or after September 11, 2026" to the
+  zone's appendix. Appendix A, Section 3: "1 (one) acre-feet per contiguous acre of land". Appendix B, Section 3:
+  "one half of one (0.5) acre-feet per contiguous acre of land".
+- **A larger permit stays where it is.** An owner who held or had applied for an operating permit above the
+  zone's figure before that day gets no more than the permit or application already states. A new well is
+  approved only if the existing permits come down, so that the old and new wells together make no more than the
+  owner may make today. A retail public utility is held the same way for wells applied for after November 05, 2026.
+- **Meters.** Rule 13.1(b), and Section 1 of each appendix: a new non-exempt well in a zone, drilled on or after
+  that day and "capable of producing greater than thirty (30) gallons per minute", is metered. A new well
+  aggregated into an existing permit brings a meter to every well under it.
+- **Spacing by column pipe.** Rule 7.4(b)-(c), and Section 2 of each appendix, for a new non-exempt well: in
+  Bosque County one the Board approves on or after September 11, 2026, and in Coryell County one drilled after that
+  day. In feet from another well and from the property line:
+
+  | Column pipe | Bosque County | Coryell County |
+  |---|---|---|
+  | up to 1 1/4 inches | 300 and 50 | 300 and 50 |
+  | 1 1/2 inches | 400 and 100 | 500 and 100 |
+  | 2 inches | 550 and 150 | 750 and 200 |
+  | over 2 up to 4 inches | 750 and 250 | 1,000 and 300 |
+  | over 4 up to 6 inches | 1,000 and 500 | 1,500 and 600 |
+
+  A column pipe over 6 inches is not permitted in either zone. A retail public utility's well stands 500 feet
+  from every property line. And: "Minimum tract size: 5 acres for any tract subdivided on or after September 11,
+  2026."
+- **A hydrogeological report.** Section 4 of each appendix, and Appendix C: a new non-exempt well able to make
+  more than 100 gallons a minute files one with its application. In Bosque County 100 to 199 gallons a minute
+  takes one test well and a 36-hour test, and 200 or more a pumping well and an observation well. In Coryell
+  County 100 or more takes the two wells. "The District’s current Hydrogeological Report Review Fee is $2,500."
+- **The rest.** An Exploratory Well may be drilled on a Drilling Permit the General Manager issues (Rules 1.1 and
+  5.4(i)). A well owner in either zone who registers by March 1, 2027 is spared enforcement for not having
+  registered (Rule 5.2(h)). The exceptions of Rule 7.4 move from (b) to (d), its retail utility setback from (d)
+  to (f), and the subsections of Rule 13.1 move down one.
+
+**What they did not change.** No word of the 3 acre-feet of Rule 3.2(a)(1), of the exemptions of Rule 5.4, or of
+Rule 12.1 on export and its fee. The later rules still never say frac.
+
+### What moved in the entry
+
+| Field | Was | Is |
+|---|---|---|
+| `production_limit_afy_per_acre` | 3.0 | 3.0, the figure outside the two zones |
+| `production_limit_by_county_afy_per_acre` | | Bosque 1.0, Coryell 0.5, each with its zone and rule |
+| `management_zones` | | Rules 8.6 and 8.7, each zone a whole county |
+| `a_zone_limit_freezes_a_larger_permit_where_it_is` | | Section 3 of each appendix |
+| `spacing` | Rule 7.4(a), by casing diameter | the same, and the zones' spacing by column pipe |
+| `metering_in_the_two_zones` | | Rule 13.1(b), and Section 1 of each appendix |
+| `hydrogeologic_report_in_the_two_zones` | | Section 4 of each appendix, and Appendix C |
+| `exploratory_wells`, `registration_in_the_two_zones` | | Rules 5.4(i) and 5.2(h) |
+| `spacing_exceptions` | Rule 7.4(b) | Rule 7.4(d), saying what it was |
+| the 6.00 tier's rule | Rule 7.4(d) | Rule 7.4(f), saying what it was |
+| `source_title`, `source_url`, `as_of`, `read_on` | the rules of November 13, 2025 | those of November 5, 2026 |
+| `later_rules_not_yet_read`, the block's `superseded` | set | taken off |
+
+One older quote is corrected. The export fee's ceiling was quoted with three of its words in capitals, which the
+rule does not print. It is quoted as the rule prints it now: "in an amount not to exceed 20 cents per thousand
+gallons".
+
+**The oilfield block.** Each of the seven answers stands. The block names the later rules, their address and
+hash, and keeps the earlier ones in `read_before`. Its metering answer gains the zones' meters, and its
+registration note the day of March 1, 2027. A parcel's clause no longer opens by saying later rules are unread.
+
+### The water read: the parcel's county settles the figure
+
+`readiness.py` reads `production_limit_afy_per_acre` and multiplies it by the tract's acres. It now also reads
+`production_limit_by_county_afy_per_acre`. Where the record's county has a figure there, that figure is the one
+multiplied out, and the sentence says whose it is and whom the general figure is still for. The county is matched
+whatever its case, with or without the word County.
+
+| A tract of 200 acres in | Figure | Allowed a year | A need of 500 acre-feet a year |
+|---|---:|---:|---|
+| Bosque County | 1 | 200 acre-feet | short: about 300 more acres of rights, 10 points off |
+| Coryell County | 0.5 | 100 acre-feet | short: about 800 more acres of rights, 10 points off |
+| Comanche or Erath County | 3 | 600 acre-feet | met, 8 points on |
+| no county on the record | 3 | 600 acre-feet, each zone's figure said beside it | met, 8 points on |
+
+Before this change all four rows read 3, 600 and met. The figure is for a new well, which is what a tract being
+weighed for a new use would drill. A well drilled or applied for before September 11, 2026 keeps 3, and the
+sentence says so:
+
+> Middle Trinity GCD's rules cap production at 1 acre-ft per contiguous acre a year — 200 acre-ft/yr on this
+> tract's 200 acres, the figure of the Bosque County Management Zone for a well drilled or applied for on or after
+> September 11, 2026; a well drilled or applied for before that day keeps the general 3 acre-ft of Rule 3.2(a)(1)
+
+The sentence opens as it always has. `platform/video/ctx/build_narration.py` reads the two figures out of it by a
+pattern, and a check holds the suite's copy of that pattern to the builder's own. The portal computes the read
+when a page is asked for, so no store is rebuilt. No other district's entry names a county's figure, and each
+reads as it did.
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| blocks that say later rules are not yet read | 5 | 4 |
+| entries that give a figure by county | 0 | 1 |
+| districts with an oilfield block | 92 | 92 |
+| districts that answer frac water in their own words | 21 | 21 |
+
+The district directory did not change: the entry is VERIFIED as before. The districts table gives Middle Trinity
+GCD's row the later rules' address and the topic of management zones. The request queue names the rules now
+read. The District's permit-register letter, which has not been sent, is regenerated: it carries the frac-water
+question and names the rules now read. The freshness store was regenerated, and the county coverage and the gap
+inventory came out as they were. The seven golden rows that read the rules store by its hash were stale, with no
+word and no checked fact moved, and are stamped again.
+
+### Tests, and what is not done
+
+**Tests.** A new block of eight checks: the entry's fields, its eleven new quoted passages found in the held
+text, the read in Bosque, Coryell and Erath counties and with no county, the pattern the narration builder
+reads, a need of 500 acre-feet a year in two counties, a district without a county's figure, and a made-up
+district's entry for the cases Middle Trinity's does not reach. The block on the District's oilfield answers is
+restated to the later rules, and holds its quotes to both texts. The list of blocks awaiting later rules drops
+the District. The check on the 6.00 tier names Rule 7.4(f), and the check on the export ceiling holds the quote
+as the rule prints it. The suite then passed in full: 9,285 checks, eight more than before.
+
+**What is not done.** Lower Trinity GCD's, Prairielands GCD's and Saratoga UWCD's later rules, and
+Blanco-Pedernales GCD's base fields, are not read. Their earlier rulebooks were fetched on 2026-12-14 by the
+reader's own route, each with the sha256 its block holds, and the differences are counted: 16 places for Lower
+Trinity, 54 for Saratoga and 119 for Prairielands. Calhoun County GCD's revised rules are a scan. Lone Wolf GCD's
+entry quotes its export fee rule with three words in capitals, as this one did. Its rules are a scan whose text is
+not on this machine, so that quote was not held to them here.

@@ -301,6 +301,30 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 name, rule = dr
                 cap = _num(rule.get("production_limit_afy_per_acre"))
                 cite = f"{rule.get('source_title')}, as of {rule.get('as_of')}; {rule.get('status')}"
+                # A CAP THAT TURNS ON THE COUNTY (2026-12-14). Middle Trinity GCD's rules adopted November 5, 2026 make
+                # two management zones, each a whole county, with a lower figure for a well drilled or applied for on or
+                # after September 11, 2026: one acre-foot in Bosque County and half of one in Coryell, where the
+                # District's general figure is three. The parcel's county settles which, so the zone's figure is the
+                # one multiplied out, and the entry's own words say whom the general figure is still for. A record
+                # that names no county is read at the general figure, with each zone's figure said beside it. What
+                # is added follows the figure for the tract, so the sentence opens as it always has (the narration
+                # builder reads the two figures out of it).
+                zones = rule.get("production_limit_by_county_afy_per_acre")
+                zones = zones if isinstance(zones, dict) else {}
+                county = " ".join(str(rec.get("parcel.county") or "").lower().split())
+                county = county[:-7] if county.endswith(" county") else county
+                at = next((k for k, v in zones.items() if str(k).lower() == county and isinstance(v, dict)), None)
+                zone = zones[at] if at else None
+                beside = ""
+                if cap and zone and _num(zone.get("afy_per_acre")):
+                    cap = _num(zone["afy_per_acre"])
+                    beside = (", the figure of " + (f"the {zone['zone']}" if zone.get("zone") else f"{at} County")
+                              + (f" for {zone['applies_to']}" if zone.get("applies_to") else "")
+                              + (f"; {zone['otherwise']}" if zone.get("otherwise") else ""))
+                elif cap and zones and not county:
+                    beside = ("; the record names no county, and the rules set a lower figure in "
+                              + ", ".join(f"{k} County ({_num(v.get('afy_per_acre')):g})" for k, v in zones.items()
+                                          if isinstance(v, dict) and _num(v.get("afy_per_acre"))))
                 if cap and acres > 0:
                     permitted = cap * acres
                     by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
@@ -316,7 +340,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         if rule.get("where_the_cap_does_not_reach"):
                             c["facts"].append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
                     else:
-                        c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)} ({cite})")
+                        c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year"
+                                          f" — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)}{beside}"
+                                          f" ({cite})")
                     if need > 0:
                         if permitted >= need:
                             s += 8.0

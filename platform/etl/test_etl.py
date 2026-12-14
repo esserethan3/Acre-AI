@@ -23846,8 +23846,11 @@ check("NOT a retail public utility" in _mt["who_the_3_00_is_for"],
 # 6.00 IS A DIFFERENT USE CLASS BUYING IT WITH A SETBACK, not a higher cap
 # anyone can reach.
 _rpu = _mt["retail_public_utility_may_reach_6_00_by_meeting_a_second_spacing_standard"]
-check(_rpu["figure_afy_per_acre"] == 6.00 and "500-feet from all property lines" in _rpu["what_the_second_standard_is"],
-      "the 6.00 tier belongs to a retail public utility that also meets Rule 7.4(d)'s 500-ft property-line setback")
+check(_rpu["figure_afy_per_acre"] == 6.00 and "500-feet from all property lines" in _rpu["what_the_second_standard_is"]
+      and _rpu["what_the_second_standard_is"].startswith("Rule 7.4(f): ")
+      and "Rule 7.4(f), which was 7.4(d)" in _rpu["rule"],
+      "the 6.00 tier belongs to a retail public utility that also meets the 500-ft property-line setback: Rule 7.4(f) "
+      "since the amendments adopted November 5, 2026, and 7.4(d) before them")
 check("HISTORICAL and expired" in _rpu["a_retail_public_utility_meeting_only_7_4_a_gets_3_00_today"],
       "and the OTHER 6.00 figures in Rule 3.2(a)(2)(A) are marked expired — their windows closed in 2008, 2013 "
       "and 2014 by county — so they are not read as a live allowance")
@@ -23857,9 +23860,11 @@ check("Grandfather Permits and exempt use FIRST" in _mt["availability_can_close_
       and "last in that order" in _mt["availability_can_close_the_door_entirely"],
       "and a new large user is last in the allocation order when groundwater is short, as at North Texas")
 # A CEILING IS NOT A FEE — and this one moves.
-check("NOT TO EXCEED 20 cents" in _mt["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"]
+check("in an amount not to exceed 20 cents per thousand gallons', a ceiling and not a rate"
+      in _mt["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"]
       and "three percent each calendar year" in _mt["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"],
-      "Middle Trinity's export fee is a ceiling that escalates 3% a year from 1 January 2024, not an adopted rate")
+      "Middle Trinity's export fee is a ceiling that escalates 3% a year from 1 January 2024, not an adopted rate, "
+      "quoted as the rule prints it (the entry had set three of its words in capitals)")
 check("guess of either 21.2 or 20.6" in _mt["the_current_ceiling_is_not_computed_here"],
       "and the compounded figure is NOT computed, because the rule does not say which year the first step falls in")
 check("requires none" in _mt["export_needs_no_separate_permit"],
@@ -42899,10 +42904,13 @@ check("; Coke County UWCD's own rules on oilfield water (" in _qn342
       "  at Robert Lee the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Middle Trinity GCD's rules on oilfield water (2026-11-14)
-print("\nMiddle Trinity GCD's own rules on oilfield water, from its rules amended November 13, 2025")
+# Restated 2026-12-14: the block is read from the rules the District's site lists as adopted November 5, 2026, each
+# answer standing as it was read from the rules amended November 13, 2025, and the metering answer gaining the zones.
+print("\nMiddle Trinity GCD's own rules on oilfield water, from the rules its site lists as adopted November 5, 2026")
 import districtoilfield as _dof343                                            # noqa: E402
 import sitelines as _sl343                                                    # noqa: E402
 _b343 = _dof343.blocks().get("Middle Trinity GCD") or {}
+_o343 = "2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0"       # the rules amended November 13, 2025
 _v343 = {q: str((_b343.get(q) or {}).get("value")) for q in _dof343.VALUES}
 check({k: v for k, v in _v343.items() if k != "term_or_temporary_permit"}
       == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "SILENT", "production_water_requires_permit": "SILENT",
@@ -42910,33 +42918,46 @@ check({k: v for k, v in _v343.items() if k != "term_or_temporary_permit"}
       and _v343["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption of up to 180 days")
       and _b343["rig_supply_exempt"]["rule"] == "Rule 5.4(a)(3), (c)(1), (e), (f); Rule 5.3(a)"
       and _b343["export_permit_required"]["rule"] == "Rule 12.1; Rule 12.2; Rule 13.1(a)"
-      and _b343.get("source_sha256") == "2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0"
-      and _b343.get("source_url") == "https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
-      and str(_b343.get("read_on")) == "2026-11-14" and "amended November 13, 2025" in _b343.get("read_from", ""),
+      and _b343["meter_or_report"]["rule"] == "Rule 5.3(a), (b); Rule 13.1(a), (b); Appendix A and B, Section 1"
+      and _b343.get("source_sha256") == "a2943f428e627135640a269f6f64bf5de398d06e0f2edff0e2a0a73c69511e56"
+      and _b343.get("source_url") == ("https://www.middletrinitygcd.org/s/"
+                                      "Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf")
+      and str(_b343.get("read_on")) == "2026-12-14" and "superseded" not in _b343
+      and "amended and adopted on November 5, 2026" in _b343.get("read_from", "")
+      and _b343.get("read_before", "").startswith(f"from the rules amended November 13, 2025 (sha256 {_o343}), on "
+                                                  "2026-11-14."),
       "  the rig-supply well exempt only when the permit holder drills it on the rig's own lease or field, every well "
       "registered, monthly production reports, export inside the ordinary permit, the 180-day rig exemption for a "
-      "District-permitted well, and frac and production water silent, read by the rules' hash")
-_raw343 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
-                       "middle-trinity-groundwater-conservation-district--dfbf147f.txt")
+      "District-permitted well, and frac and production water silent, read by the hash of the rules adopted November "
+      "5, 2026, with the hash of the rules it was first read from kept beside it")
 _q343 = [a["quote"] for a in _b343.values() if isinstance(a, dict) and a.get("quote")]
-_t343 = " ".join(open(_raw343, encoding="utf-8").read().split()) if os.path.exists(_raw343) else None
-check(len(_q343) == 4 and (_t343 is None or all(" ".join(q.split()) in _t343 for q in _q343))
+_t343, _e343 = ((" ".join(open(f, encoding="utf-8").read().split()) if os.path.exists(f) else None)
+                for f in (os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                                       f"middle-trinity-groundwater-conservation-district--{h}.txt")
+                          for h in ("64bb80d5", "dfbf147f")))
+check(len(_q343) == 4 and all(t is None or all(" ".join(q.split()) in t for q in _q343) for t in (_t343, _e343))
       and (_t343 is None or ("frac" not in _t343.lower()
                              and "exploring for, producing, handling, or treating oil, gas, sulphur, or other minerals" in _t343))
       and all(";" not in str(a.get("note") or "") for a in _b343.values() if isinstance(a, dict)),
-      f"  its four quotes are the rules' own words, which never say frac and define beneficial use in the statute's words "
-      f"({'checked' if _t343 else 'the text is not on this machine'}), and no note carries a semicolon")
+      f"  its four quotes are the words of the later rules and of the earlier, which never say frac and define "
+      f"beneficial use in the statute's words ({'checked' if _t343 and _e343 else 'a text is not on this machine'}), "
+      f"and no note carries a semicolon")
 _c343 = _dof343.clause("Middle Trinity GCD")
 check(_c343.startswith("Middle Trinity GCD's own rules on oilfield water (Middle Trinity Groundwater Conservation District "
-                       "Rules, amended November 13, 2025")
+                       "Rules, which the District's site lists as amended and adopted on November 5, 2026, read by "
+                       "hand 2026-12-14): a well supplying a drilling rig is exempt on conditions (")
+      and "superseded these" not in _c343
+      and "Since the amendments adopted November 5, 2026 a new non-exempt well in the Bosque County or Coryell County "
+          "Management Zone, drilled on or after September 11, 2026 and able to make more than 30 gallons a minute, is "
+          "metered too (13.1(b), Appendix A and B, Section 1)" in _c343
       and "a well supplying a drilling rig is exempt on conditions (Rule 5.4(a)(3), (c)(1), (e), (f); Rule 5.3(a))" in _c343
       and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
           "(Rule 12.1; Rule 12.2; Rule 13.1(a))" in _c343
       and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
           "either way, which is not an exemption" in _c343
       and _c343.endswith("the board decides each application"),
-      "  the GCD layer's name for the District reaches the block, and the clause names the exemption's conditions, export "
-      "inside the permit and the two silent questions")
+      "  the GCD layer's name for the District reaches the block, and the clause names the exemption's conditions, the "
+      "zones' meters, export inside the permit and the two silent questions, with no word of rules not yet read")
 _qn343 = _sl343.LINES["oilfield_supply_wells"]({"location.lat": 32.2207, "location.lon": -98.2023, "parcel.county": "Erath",
                                                "parcel.gcd": "Middle Trinity GCD"}) or ""
 check("; Middle Trinity GCD's own rules on oilfield water (" in _qn343
@@ -49219,17 +49240,16 @@ check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
 _SUmr13 = ". The District {} {}, which superseded these and are not yet read here, so what follows"
 # Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stood alone.
 # The looks of 2026-12-14 found five more districts' rules replaced since their blocks were read: each is taken off
-# this list when its rules are read, as Hemphill County UWCD's were that day.
+# this list when its rules are read, as Hemphill County UWCD's and Middle Trinity GCD's were that day.
 _wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"),
            "Lower Trinity GCD": ("adopted revised rules on", "October 22, 2026"),
-           "Middle Trinity GCD": ("adopted revised rules on", "November 5, 2026"),
            "Prairielands GCD": ("amended its rules effective", "August 17, 2026"),
            "Saratoga UWCD": ("amended its rules on", "September 28, 2026")}
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said in _wtmr13.items())
-      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD")
-               if "superseded these" in _dfmr13.clause(n)]
+      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD",
+                           "Middle Trinity GCD") if "superseded these" in _dfmr13.clause(n)]
       and len(_snmr13) == len(_wtmr13) and "Calhoun County Groundwater Conservation District" in _snmr13
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
               and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
@@ -49237,9 +49257,9 @@ check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said 
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
       "this December which are not yet read here: its block quotes the District's own page and names the revised "
-      "rules by sha256. So do the clauses of the four districts whose sites listed later rules at the looks of "
+      "rules by sha256. So do the clauses of the three districts whose sites listed later rules at the looks of "
       "2026-12-14 and whose later rules are not yet read. Refugio GCD's, whose rules stand, and Victoria County's, "
-      "Texana's and Hemphill County UWCD's, whose later rules are read, say no such thing")
+      "Texana's, Hemphill County UWCD's and Middle Trinity GCD's, whose later rules are read, say no such thing")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -50226,6 +50246,108 @@ check((_dirdv14.get(_ndv14) or {}).get("rules_status") == "NO_CAP" and len(_stdv
 release_stores()
 del _dofdv14, _slgdv14, _ymldv14, _ndv14, _edv14, _bdv14, _vdv14, _rawdv14, _qdv14, _tdv14, _sdv14, _cdv14, _qndv14
 del _dirdv14, _stdv14, _fh
+
+# ---------------------------------------- Middle Trinity GCD's two management zones, and a cap by county (2026-12-14)
+# The rules the District's site lists as adopted November 5, 2026 keep three acre-feet an acre and set a lower figure
+# in two zones that are each a whole county, for a well drilled or applied for on or after September 11, 2026. A tract's
+# water read multiplied three out for every tract in the District: the parcel's county settles the figure now.
+print("\nMiddle Trinity GCD's rules adopted November 5, 2026: two management zones, and a cap the county decides")
+import yaml as _ymz14                                                        # noqa: E402
+import readiness as _rdmz14                                                  # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhmz14:
+    _emz14 = _ymz14.safe_load(_fhmz14)["districts"]["Middle Trinity GCD"]
+_zmz14 = _emz14.get("production_limit_by_county_afy_per_acre") or {}
+_SINCEmz14 = "a well drilled or applied for on or after September 11, 2026"
+check(_emz14["production_limit_afy_per_acre"] == 3.0 and _emz14["status"] == "VERIFIED"
+      and {k: v["afy_per_acre"] for k, v in _zmz14.items()} == {"Bosque": 1.0, "Coryell": 0.5}
+      and {v["zone"] for v in _zmz14.values()} == {"Bosque County Management Zone", "Coryell County Management Zone"}
+      and all(v["applies_to"] == _SINCEmz14 for v in _zmz14.values())
+      and _zmz14["Bosque"]["rule"] == "Rule 3.2(a)(1)(A) and Appendix A, Section 3"
+      and _zmz14["Coryell"]["rule"] == "Rule 3.2(a)(1)(B) and Appendix B, Section 3"
+      and _emz14["as_of"] == "2026-11-05" and str(_emz14["read_on"]) == "2026-12-14"
+      and _emz14["source_url"].endswith("/Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf")
+      and "later_rules_not_yet_read" not in _emz14
+      and "29 places differ" in _emz14["what_the_amendments_of_november_2026_changed"],
+      "Middle Trinity GCD's entry is read from the rules its site lists as adopted November 5, 2026: three acre-feet "
+      "an acre still, with one in the Bosque County Management Zone and half of one in the Coryell County zone for a "
+      "well drilled or applied for on or after September 11, 2026")
+_rawmz14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "middle-trinity-groundwater-conservation-district--64bb80d5.txt")
+_tmz14 = " ".join(open(_rawmz14, encoding="utf-8").read().split()) if os.path.exists(_rawmz14) else None
+_NEWmz14 = ("the_scalar_is_the_figure_outside_the_two_zones", "management_zones", "spacing",
+            "metering_in_the_two_zones", "hydrogeologic_report_in_the_two_zones", "exploratory_wells",
+            "registration_in_the_two_zones")
+_qmz14 = [q for k in _NEWmz14 for q in _re.findall(r"'([^']{25,})'", _emz14[k])]
+check(len(_qmz14) == 11 and (_tmz14 is None or all(" ".join(q.split()) in _tmz14 for q in _qmz14))
+      and "1 (one) acre-feet per contiguous acre of land" in _qmz14
+      and "one half of one (0.5) acre-feet per contiguous acre of land" in _qmz14
+      and "Minimum tract size: 5 acres for any tract subdivided on or after September 11, 2026." in _qmz14,
+      f"  the eleven passages its new fields quote are the rules' own words, the two zones' figures and the five-acre "
+      f"tract among them ({'checked' if _tmz14 else 'the text is not on this machine'})")
+
+
+def _wmz14(county, need=0.0, gcd="Middle Trinity GCD", acres=200.0):
+    rec = {"parcel.gcd": gcd, "parcel.gross_acres": acres}
+    if county:
+        rec["parcel.county"] = county
+    return _rdmz14.water_readiness(rec, {"water_afy": need})
+
+
+_fbmz14, _fcmz14, _femz14, _fnmz14 = (" | ".join(_wmz14(c)["facts"])
+                                      for c in ("Bosque", "CORYELL", "Erath County", None))
+_CAPmz14 = "rules cap production at {} acre-ft per contiguous acre a year"
+_ONmz14 = " — {} acre-ft/yr on this tract's 200 acres"
+_RXmz14 = _re.compile(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ([\d,]+) acre-ft/yr")
+check(_CAPmz14.format(1) + _ONmz14.format(200) + ", the figure of the Bosque County Management Zone for " + _SINCEmz14
+      + "; a well drilled or applied for before that day keeps the general 3 acre-ft of Rule 3.2(a)(1) (" in _fbmz14
+      and _CAPmz14.format(0.5) + _ONmz14.format(100) + ", the figure of the Coryell County Management Zone for "
+      + _SINCEmz14 + "; a well drilled or applied for before that day keeps" in _fcmz14,
+      "the water read of 200 acres in Bosque County multiplies out the zone's one acre-foot, 200 acre-feet a year, "
+      "and in Coryell County its half, 100, each saying whom the figure is for and that an earlier well keeps three")
+check([_RXmz14.search(f).groups() for f in (_fbmz14, _fcmz14, _femz14, _fnmz14)]
+      == [("1", "200"), ("0.5", "100"), ("3", "600"), ("3", "600")]
+      and _RXmz14.pattern in open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"),
+                                  encoding="utf-8").read(),
+      "  each sentence still opens with the two figures the narration builder reads out of it, by its own pattern")
+check(_CAPmz14.format(3) + _ONmz14.format(600) + " (" in _femz14
+      and "Management Zone" not in _femz14 and "names no county" not in _femz14
+      and _CAPmz14.format(3) + _ONmz14.format(600) + "; the record names no county, and the rules set a lower figure "
+          "in Bosque County (1), Coryell County (0.5) (" in _fnmz14,
+      "  in Erath County the general three acre-feet stand, and a record that names no county is read at three with "
+      "each zone's figure said beside it")
+_sbmz14, _semz14 = _wmz14("Bosque", 500.0), _wmz14("Erath", 500.0)
+check(any("district cap short of the target: 200 acre-ft/yr allowed on 200 acres against 500 needed — about 300 "
+          "more contiguous acres" in p for p in _sbmz14["penalties"])
+      and any("1 af/ac rule means the target needs roughly 500 contiguous acres" in e for e in _sbmz14["estimates"])
+      and any("per-acre rule supports 500 acre-ft/yr on this acreage alone" in e for e in _semz14["estimates"])
+      and not _semz14["penalties"] and round(_semz14["score"] - _sbmz14["score"], 2) == 18.0,
+      "  a need of 500 acre-feet a year is short by 300 acres of rights in Bosque County and met in Erath County, 18 "
+      "points apart on the water score")
+_fgmz14 = _wmz14("Bosque", gcd="Gateway GCD")["facts"][1]
+check("Gateway GCD's " + _CAPmz14.format(2) + _ONmz14.format(400) + " (" in _fgmz14
+      and "County" not in _fgmz14.split(" (")[0],
+      "  a district whose entry names no county's figure reads as it did, whatever county the record names")
+_dcmz14 = _rdmz14.district_rules()
+_dcmz14["Example Zones GCD"] = {
+    "production_limit_afy_per_acre": 2.0, "status": "VERIFIED", "source_title": "t", "as_of": "d",
+    "production_limit_by_county_afy_per_acre": {"McLennan": {"afy_per_acre": 0.25}, "Falls": "soon",
+                                                "Bell": {"zone": "Z"}}}
+try:
+    _xmz14 = {c: _wmz14(c, gcd="Example Zones GCD", acres=100.0)["facts"][1]
+              for c in ("MCLENNAN COUNTY", "Falls", "Bell", None)}
+finally:
+    del _dcmz14["Example Zones GCD"]
+_Xmz14 = "Example Zones GCD's " + _CAPmz14 + " — {} acre-ft/yr on this tract's 100 acres"
+check(_xmz14["MCLENNAN COUNTY"] == (_Xmz14.format(0.25, 25) + ", the figure of McLennan County (t, as of d; VERIFIED)")
+      and all(_xmz14[c] == _Xmz14.format(2, 200) + " (t, as of d; VERIFIED)" for c in ("Falls", "Bell"))
+      and _xmz14[None] == (_Xmz14.format(2, 200) + "; the record names no county, and the rules set a lower figure "
+                           "in McLennan County (0.25) (t, as of d; VERIFIED)")
+      and "Example Zones GCD" not in _rdmz14.district_rules(),
+      "  a county is matched whatever its case and with or without the word County, a zone the entry gives only a "
+      "figure is named by its county as the entry spells it, and a county whose entry is not a mapping or holds no "
+      "figure leaves the general figure standing")
+del _ymz14, _rdmz14, _fhmz14, _emz14, _zmz14, _SINCEmz14, _rawmz14, _tmz14, _NEWmz14, _qmz14, _wmz14, _fbmz14, _fcmz14
+del _femz14, _fnmz14, _CAPmz14, _ONmz14, _RXmz14, _sbmz14, _semz14, _fgmz14, _dcmz14, _xmz14, _Xmz14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

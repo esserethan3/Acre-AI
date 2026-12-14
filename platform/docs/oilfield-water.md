@@ -5527,6 +5527,16 @@ record cites by hash is on `main`.
   seconds against 45, the portal suite 119 against 99, the tenancy suite 39 against 34 and the type check 94
   against 70; the checkout took 57 seconds against 53. The job ended 14.1 minutes inside its 30-minute limit. The
   merge commit was pushed to the working branch after `checks.sh` passed in full on it (23:08 to 23:21 UTC).
+- *2026-12-14, #254:* the crawlers' name test sees a first name and a surname: `bcfda29f`. `checks.sh` passed in
+  full on it in 13.3 minutes (23:48 on 12-13 to 00:02 UTC), its ETL suite at 9,246 checks. Its runner-parity stage
+  found no builder of a refreshed source, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3636 (id 49182394719), passed every step from 00:02 to 00:08 UTC. #254 merged with a
+  merge commit, `a0519ecd`, at 00:08 UTC. The push that merged it ran the full job, run 3637 (id 49183010082),
+  from 00:08 to 00:23 UTC: every suite and the type check passed, in 14.4 minutes, against run 3635's 15.9. The ETL
+  suite took 6.0 minutes against 7.1, the presentation suite 44 seconds against 51, the portal suite 100 against
+  119, the tenancy suite 34 against 39 and the type check 78 against 94; the checkout took 58 seconds against 57.
+  The job ended 15.6 minutes inside its 30-minute limit. The merge commit was pushed to the working branch after
+  `checks.sh` passed in full on it (00:08 to 00:21 UTC).
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7803,10 +7813,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   is kept only where its file's name names no one", below).
 - **What the name test cannot see (from 2026-12-13):** a given name that is not on its list, or one left out
   because it is also a county, a month or a common word. A surname alone in a link's text. Two capitalised words
-  neither of which is a given name. A title outside its short list. A new crawl's link texts and file names are
-  read masked before its store lands, as the fee reader's passages are: that reading caught a first name and
-  surname at Refugio GCD's page on 2026-12-13, which the test now sees ("The crawlers' name test sees a first
-  name and a surname", below).
+  neither of which is a given name. A title outside its short list. So a new crawl's link texts and file names are
+  read through `platform/qa/masked.py` before its store lands, as the fee reader's passages are: that reading
+  caught a first name and surname at Refugio GCD's page on 2026-12-13, which the test now sees ("The crawlers'
+  name test sees a first name and a surname" and "A masker in the repository", below).
 - **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
   The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
@@ -15164,6 +15174,7 @@ word outside the repository's own vocabulary as its shape. That is what caught t
 given name the repository happens to use as a word. It now shows every given name on the list as its shape, and
 the word after one too. The masker is a working tool outside the repository so far. It comes in next, as a tool
 under `platform/qa/` with tests of its own, so that a later reading does not depend on a tool rebuilt from memory.
+(It came in the next day: "A masker in the repository", below.)
 
 **What the test still cannot see.**
 
@@ -15177,3 +15188,80 @@ A new crawl's link texts and file names are still read masked before its store l
 with the version that is no name, and the counties, towns and lakes named for a person that are kept. The suite's
 standing check that no link held would be counted by a new crawl covers the stores. The suite then passed in
 full: 9,246 checks, in 6.5 minutes (23:40 to 23:47 UTC).
+
+## A masker in the repository: a page read without a name being printed (2026-12-14)
+
+**Why.** The crawlers' name test decides what a store keeps. What is read on the way to a store is another matter:
+a new record's link texts, a page of a rulebook, a reply. Those were read through a masker kept outside the
+repository and rebuilt in each session. On 2026-12-13 it showed a first name, because the word was one the
+repository uses. So the masker comes into the repository, with tests of its own, and it is built the other way
+round: it fails closed.
+
+**The tool.** `python3 platform/qa/masked.py FILE [PAGE[-PAGE] ...] [--grep REGEX] [--show WORD ...]` prints a
+text's pages, counted by its form feeds, or the lines a pattern finds with their pages. With no file it passes
+standard input through, line by line. A word that may be part of a person's name is printed as its shape, a
+capital X for a capital and a small x for a small letter.
+
+**What vouches for a word.** Only this repository's own writing:
+
+- *In small letters in running prose*, a word is shown where the repository uses it. A given name or a county's
+  name is shown there only where the docs' own prose writes it in small letters.
+- *A word that could be a name by its form* is one with a capital, one in capitals, or one in a file's name or an
+  address. It is shown where the docs use it as an ordinary word, in small letters in their running prose.
+- *Any other such word* is shown only beside the neighbour the docs write it beside, as a county's name before
+  `County` or an aquifer's before `Aquifer`, in a list that ends in `counties`, or where the docs write it only in
+  capitals and so does the text.
+
+A given name is no ordinary word, whatever the docs write. A county's name is one only where the docs write it in
+small letters at least five times, which keeps `wells` and `river` and lets go of the names a county and a family
+share.
+
+**How a name is written.** A word the docs vouch for is still a shape where a name's word stands:
+
+- a common given name, always, and the word after it, in capitals or in small letters;
+- the word before a comma and a given name;
+- the word after a title, after an initial in a line, or after two initials;
+- the words before `Jr.` or `P.E.`, or before a comma and a title;
+- a word that is also a given name, as `Will`, `Grant` and `Page` are, before a capitalised word that is no word
+  for a document;
+- a capitalised word beside one already a shape, unless it is a word for a document, a body or a place.
+
+The local part of an email address and the digits of a telephone number are shapes too. `--show WORD` shows a
+word whatever the rules say, for an aquifer a table names without its noun. It is for words known to be no
+person's name.
+
+**What it costs a reading.** Little. Victoria County GCD's rules of December 2026 are 42,488 words as held. The
+old masker printed 693 of them as shapes and this one prints 737: 692 the same, 45 more, and one fewer, an ordinary
+word whose possessive the old one misread. Texana GCD's rules give 702 and 746. A rule's prose, its defined terms,
+its dates and the agencies' names read as before.
+
+**An audit made with the crawlers' test.** The given-name test was run over the water work's own tracked writing:
+290 files, which are these docs, the run book, the QA scripts, the request files, the rules pipeline's modules and
+the text files under `data/water/`. It counts 198 pairs:
+
+| What the pair is | Pairs |
+|---|---:|
+| the requester's own name, on the letters as sent and their packets | 152 |
+| his first name before another word, in a note addressed to him | 9 |
+| a place the test knows by both words | 9 |
+| a made-up name in the crawler's own comment | 1 |
+| other | 27 |
+
+Each of the 27 was read in its line through the masker: a price hub, hurricanes, reservoirs, utilities, cities,
+and counties in lists. None is a person's name. The test sees only a given name on its list before another word,
+so this is what it finds and not a proof. Outside the water work the same test counts names in files this work
+leaves alone: the clerks' and tax offices' contact sheets, the ordinance call sheets and a deed register's export.
+
+**One correction to the crawlers' test.** A place the test knows by both words was counted as a person where it
+was written with a possessive. It is the place still. No held link is affected.
+
+**What the masker cannot see.** A surname that is also an ordinary word, standing alone before a word for a
+document. A given name that is not on the list and is a word the docs use. An initial and a surname at the start
+of a line, which is how a section's letter and heading are written. And a name the docs themselves hold beside
+its neighbour: a made-up name in a doc is written in a code span, which the masker does not read as prose. So a
+closing, a signature block and a letterhead are still not printed at all.
+
+**Tests.** A block of seven checks on made-up names: the vocabulary, the given name in six forms, the title, the
+initial and the suffix, the county's name as a county's and as a shape, a rule's prose shown as written, a word the
+repository does not use, and the tool's three ways of printing. One check is added to the crawlers' block for the
+possessive. The suite then passed in full: 9,254 checks, in 6.4 minutes (00:27 to 00:34 UTC).

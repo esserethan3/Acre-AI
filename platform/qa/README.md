@@ -487,6 +487,25 @@ steps as a merge, from step 3 on. Four things differ (2026-12-13).
    later Full Wellbore file, the protection depths kept 906 bores plugged since, 32 of them in that county, and were
    put back. The two are rebuilt from one download of the file, or the one that cannot follow is held.
 
+## Reading a text without printing a name
+
+`python3 platform/qa/masked.py FILE [PAGE[-PAGE] ...] [--grep REGEX] [--show WORD ...]` prints a text's pages, counted
+by its form feeds, or the lines a pattern finds. With no file it passes standard input through. A word that may be
+part of a person's name is printed as its shape. Every print of text an office wrote goes through it: a new crawl's
+link texts and file names before its store lands, a page of a rulebook, the text of a reply.
+
+It fails closed. A word that could be a name by its form, which is one with a capital, one in capitals or one in a
+file's name, is shown only where the docs' own prose uses it as an ordinary word, or writes it beside the same
+neighbour. A common given name and the word after it are always shapes, and so is the word after a title or an
+initial, and a capitalised word beside a shape. The rules and what they cannot see are in the script's own
+docstring and in `platform/docs/oilfield-water.md` ("A masker in the repository").
+
+Three things to keep:
+- a closing, a signature block and a letterhead are not printed at all, masked or not;
+- `--show WORD` is for a word known to be no person's name, such as an aquifer a table names without its noun;
+- a made-up name in a doc is written in a code span. The masker reads the docs' prose as its vocabulary, and a
+  name written there beside its neighbour would be vouched for.
+
 ## Internal checks behind recorded results
 
 | Check | Script | Run |

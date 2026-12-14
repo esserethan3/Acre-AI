@@ -266,7 +266,9 @@ def _given_named(text: str, lower_too: bool = False) -> bool:
         if name.lower() not in given or not cased(name) or not cased(nxt):
             continue
         prev = toks[i - 1].rstrip(".").lower() if i else ""
-        if prev in _PLACE_BEFORE or (name.lower(), nxt.lower()) in _PLACE_PAIRS or _no_surname(nxt):
+        bare = nxt.lower().replace("’", "'")
+        bare = bare[:-2] if bare.endswith("'s") else bare                       # "Jeff Davis's" is the county still
+        if prev in _PLACE_BEFORE or (name.lower(), bare) in _PLACE_PAIRS or _no_surname(nxt):
             continue
         return True
     return any(m.group(2).lower() in given and not _no_surname(m.group(1))

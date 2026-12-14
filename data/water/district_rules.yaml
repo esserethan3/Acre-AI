@@ -158,6 +158,32 @@
 #                                  authorized or permitted", so it is recorded
 #                                  here and production_limit_afy_per_acre is
 #                                  left null.
+#   production_limit_by_county_afy_per_acre
+#                                  where the per-acre figure turns on the county
+#                                  the well is in, each county a whole management
+#                                  zone (Middle Trinity's Bosque and Coryell
+#                                  zones). The water read multiplies out the
+#                                  figure of the parcel's county, and the scalar
+#                                  is the district's general figure
+#   closed_aquifers                aquifers the district issues no new operating
+#                                  permit in (Blanco-Pedernales Rule 3.1.C). The
+#                                  water read says them of every tract in the
+#                                  district, and draws a penalty only where the
+#                                  major aquifer under the parcel is one of them
+#   application_thresholds         volumes at which the rules ask more of an
+#                                  application: a hydrogeological test or report,
+#                                  notice to neighbours, monitoring wells, the
+#                                  Board in place of the General Manager. A list
+#                                  of items: volume and unit (afy, gal_per_year
+#                                  or gal_per_day) as the rule prints them,
+#                                  reached_when (above where the rule says more
+#                                  than the figure, otherwise the figure itself
+#                                  reaches it), under (the figure at which a band
+#                                  ends), asks, counted (what the volume is
+#                                  counted on) and rule. The water read says each
+#                                  one a target's need reaches. A threshold is a
+#                                  step in an application, never a ceiling or a
+#                                  grant, and it moves no score
 # Nothing here is a permit. A district's board decides every operating
 # permit; a value below is the ceiling its own rules state.
 as_of: "2026-09-17"
@@ -773,6 +799,12 @@ districts:
     min_tract_note: "Rule 4.4(a): a well drilled, completed or substantially altered after May 15, 2017 'shall be located on a minimum tract size of two (2) acres'. Rule 4.4(b): 'There shall be no more than one (1) well, regardless of type, per two (2) acres', unless the District grants an exception under Rule 4.6"
     spacing: "Rule 4.3(c): a new well of 17.36 gallons a minute or less 'must be located at least one hundred (100) feet from other wells already in existence and well sites previously approved by the District that are screened in the same layer of an aquifer as the proposed new well, and at least fifty (50) feet from the property line'. Rule 4.3(d): a larger new well is spaced by calculation, far enough from each property line to 'limit the impact of the new well on the available drawdown in the applicable layer of the aquifer at the location of any property line to no more than ten percent (10%)', and 'two times that property line minimum distance from any other existing well or previously approved well site screened in the same layer of the aquifer as the proposed new well'. The rule gives the formula, its inputs and a pumping duration of 36 hours, and since the amendments of August 17, 2026 its default static water levels are those of 2020, where they were those of 2010. The entry had held only the distances of the smaller well"
     high_volume_applications: "Rules 3.18 to 3.20, new in the amendments of August 17, 2026: an application for a new or amended Operating Permit 'that was not already administratively complete on or before August 17, 2026' and that 'requests total annual groundwater production authorization that is 50,000,000 gallons or more per year above the applicant’s then-current Production Baseline' is a High-Volume Application. 'The initial Production Baseline for a person that does not hold a Historic Use Permit or Operating Permit for the affected well or well system on that date is zero.' So a new user asking 50,000,000 gallons a year or more, about 153 acre-feet, submits an aquifer testing plan for the approval of the General Manager and then a Hydrogeologic Report sealed by a professional geoscientist or engineer, and the application is not administratively complete until the report is in (Rules 3.4 and 3.19). The General Manager may ask the same of a smaller application that shows a material potential for unreasonable impacts (3.18(e)), and a request may not be divided to stay under the threshold (3.18(f))"
+    application_thresholds:
+      - volume: 50000000
+        unit: gal_per_year
+        asks: an aquifer testing plan approved by the General Manager and then a sealed Hydrogeologic Report, before the application is administratively complete
+        counted: counted above the Production Baseline of the applicant, which is zero for one who held no permit on August 17, 2026
+        rule: Rules 3.18 to 3.20
     export: "Rule 6.1(a): a person who produces water from a well not exempt under Rule 2.1(a) and transports it for use outside the District 'must register the well and, if applicable, obtain a permit for the well, and submit timely payment of the groundwater transport fee to the District under Rule 7.2 for any water transported out of the District.', and the District may require meters for the water moved out. Rule 7.2: 'The District shall impose a fifty (50) percent export surcharge in addition to the District’s water use fee rate for in-District use for groundwater produced in the District that is transported for use outside of the District'. Rule 6.1(b) spares a retail public utility whose service area straddles the boundary while most of its water is used inside the District. There is no transport permit of its own"
     fees_note: "Rule 7.1: the Board sets a water use fee rate each year by resolution, applied to the groundwater a permit authorizes for the year and paid in advance by the year, the quarter or the month (7.3). Rule 7.4 refunds water use fees on authorized water that was not produced, and the amendments of August 17, 2026 cap the refund at ten percent of the fees on the whole authorized amount. The rate itself is in the fee schedule of the Board, not in the rules"
     source_title: "Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas, As Amended and Effective on August 17, 2026 (166 pages)"
@@ -3020,6 +3052,18 @@ districts:
     aggregation: "Rule 11.2: one Production Permit application covers two or more wells that will function as part of a Well System, so a large ask cannot be split across wells to sit under a threshold"
     hydrogeological_report_threshold_afy: 1000
     report_and_test_thresholds: "Rule 11.9(c)(13): a hydrogeological report is required for a new Production Permit of 1,000 acre-feet a year or more from one or more wells or an associated Well System, for an application that reaches 1,000 af/yr when combined with existing permits on the same wells or system, or for an amendment increasing the annual maximum by at least 250 acre-feet. Rule 11.9(c)(15): withdrawal above 20 af/yr and below 1,000 af/yr needs a pump test under Rule 11.9.2(a); an application carrying the hydrogeological report needs the fuller test under 11.9.2(b). These are filing requirements, not entitlements — meeting them does not grant the volume"
+    application_thresholds:
+      - volume: 1000
+        unit: afy
+        asks: a hydrogeological report, and the fuller pump test that goes with it
+        counted: counted with the existing permits on the same wells or well system
+        rule: Rule 11.9(c)(13) and (15)
+      - volume: 20
+        unit: afy
+        reached_when: above
+        under: 1000
+        asks: a pump test under Rule 11.9.2(a)
+        rule: Rule 11.9(c)(15)
     beneficial_use_or_lose_it: "Rule 10.6(e): after notice and hearing the General Manager or Board may reduce the quantity authorized under a production permit if the applicant has not demonstrated the water was withdrawn and put to beneficial use, in the purpose and amount described, for at least one calendar year during the first three full calendar years after issuance. The applicant carries the burden of proof"
     export: "Rule 16.1: the District may impose an export fee or surcharge set by Board resolution, either negotiated with the exporter or at 'a rate not to exceed 20 (twenty) cents for each thousand gallons of water exported from the District'. If a production fee is assessed, the export fee may not exceed 10 percent of it. Since 1 January 2024 the maximum rate escalates each calendar year under Texas Water Code 36.122(e-1), and an increase is valid only after a Board public hearing. A rate ceiling is not a rate in force: what the District actually charges today was not read here. An export application must additionally describe availability in the District and in the receiving area, the projected effect on aquifer conditions, depletion, subsidence and existing users, and consistency with the regional water plan and the District Management Plan (Rule 11.9(c)(12))"
     moratorium: "no moratorium or drought-curtailment schedule is set in the rules. Rule 10.3(b) says the District 'will continue to study' what conditions and what quantity of proportional-adjustment reductions are needed, and may adopt an aquifer-specific Demand Management Plan after rulemaking notice and hearing; none is recorded in the rules text. A drought contingency plan is required of the applicant (Rule 11.9(c)(8)), which is the applicant's document, not a district curtailment rule"
@@ -3130,6 +3174,18 @@ districts:
     general_manager_path_note: "Rule 5.6(a) is an administrative route, not a production tier: the General Manager may issue a permit without Board action where the well 'is not capable of producing more than 250,000 gallons of water per day and not to exceed 91,250,000 gallons of water per calendar year', no noticed adjacent landowner objects, the well complies with the rules, and the 'proposed use of water does not unreasonably affect existing groundwater or surface-water resources, existing Permit Holders, or registered exempt-use water wells'. The annual figure is not an independent ceiling: 250,000 times 365 is exactly 91,250,000, so it is the daily figure run every day of the year. Above it the same permit is still available — it goes to the Board. Since the amendments of October 22, 2026 Rule 5.6A(a) says so in terms: an application is referred to the Board if it 'requests or would authorize production exceeding 250,000 gallons per day', exceeds the annual figure, draws a timely objection, or is shown by technical information or a supported protest to be one that 'may unreasonably affect existing groundwater or surface-water resources, existing Permit Holders, or registered exempt-use wells'"
     what_the_board_weighs: "Rule 5.6A(c), new: in setting the authorized production and the conditions of a permit the Board considers the quantity and rate asked for, the well or well field, aquifer characteristics, availability, drawdown and recovery, interference with existing permitted, public supply, commercial, agricultural and registered exempt wells, the cumulative production in the affected area, subsidence, water quality and waste, the Management Plan and the Desired Future Conditions, and the conservation, monitoring and mitigation proposed. Rule 5.6A(g) lets it impose 'maximum annual or monthly production quantities, maximum withdrawal rates, pumping schedules, operational limitations, monitoring, reporting, Trigger Levels, mitigation measures, and production reduction, suspension, or other corrective action'. A denial, or an approval with material special conditions, carries written findings (5.6A(h))"
     hydrogeological_report_trigger: "Rule 5.5(h): a hydrogeological report addressing area of influence, drawdown, recovery time and subsidence must accompany a Drilling Permit application to drill a well with an inside casing diameter of ten inches or more, or 'a maximum capacity of more than 750,000 gallons per day, per site in aggregate', and to modify a public-supply, municipal, commercial, industrial, agricultural or irrigation well above ten inches to increase production or capacity. The well must be equipped or tested for its ultimate planned use and the report must address that use, be site specific, and may not rely solely on reports already filed with the District. A filing requirement, not an entitlement. Since the amendments of October 22, 2026 an application that needs this report is a Major Production Application (Rule 5.6A(d)). Its report and materials cover ten listed matters as they apply, from the quantity and rate asked for to baseline levels and quality, drawdown and the area of influence, interference with other wells, cumulative production, subsidence, the Desired Future Conditions and the measures proposed (Rule 5.5(i)). The General Manager may bring in independent professional help to evaluate it, at the cost of the applicant under the fee schedule of the District (5.5(j)), and the Board may ask for more aquifer testing, modeling, observation wells, monitoring and Trigger Levels (5.6A(f))"
+    application_thresholds:
+      - volume: 250000
+        unit: gal_per_day
+        reached_when: above
+        asks: a decision by the Board, where the General Manager may issue a smaller permit without Board action
+        rule: Rule 5.6(a) and Rule 5.6A(a)
+      - volume: 750000
+        unit: gal_per_day
+        reached_when: above
+        asks: a hydrogeological report with the Drilling Permit application, which makes it a Major Production Application
+        counted: counted on the maximum capacity of the wells on a site, which a need that averages this much must have
+        rule: Rule 5.5(h) and Rule 5.6A(d)
     replacement_well: "Rule 5.9(d), new: when a fully permitted production well fails or becomes unusable the General Manager may approve a replacement administratively only if it serves the same use and substantially the same service area, does not raise the permitted annual quantity or the capacity, and 'is located within 15 feet of the failed well'. The failed well is plugged, and the two are not run together except for testing or a transition the General Manager approves. More production, another use, a materially different location or a waiver of the 15 feet goes to the Board after notice and hearing"
     export: "Rule 14: a separate export permit is required before transferring any groundwater produced in the District outside it, and before construction of the wells or facilities that would do so. Two exceptions — transfers already occurring on the effective date, to the extent capacity is not increased; and transfers incidental to beneficial use in the District, including groundwater that is part of a product manufactured in the District, with bottled water expressly excluded from that. The application must show availability in the District and in the receiving area, alternate supplies, the projected effect on aquifer conditions, depletion, subsidence and existing users, the indirect costs and economic and social impacts, and a mitigation plan, and must name every property owner within half a mile of the wells. Rule 14.5 charges a cost-recovery processing fee with a refundable deposit, not a volumetric rate. Rule 4.2 says the District 'may impose an export Fee or surcharge in accordance with Section 36.122(e-2, Water Code', the citation printed so, at a rate set by Board resolution in a separate fee schedule — the rate is not in the rules and was not read here. The same rule keeps the fee off incidental use, an agricultural operation that overlaps or adjoins the District boundary, and the single system of a retail public utility that overlaps it"
     production_fee_note: "Rule 4.1: a production fee has been payable on water produced since 1 January 2007, reported and paid quarterly against monthly production records, with a Small Business Permit waiver allowing annual payment for an operator producing under 250,000 gallons a quarter — converted automatically to a regular permit the first quarter that is exceeded. The fee RATE lives in a Board-adopted schedule under Water Code 36.205, not in the rules, and was not read here"
@@ -3184,6 +3240,12 @@ districts:
     production_allowances_referenced_but_never_set: "Rule 10.2 says 'Applicable spacing requirements and production allowances will be considered in determining whether or not to allow aggregate withdrawal.' No production allowance is defined or quantified anywhere in these rules. The phrase is recorded because it is there, not because a figure was found; treating it as evidence of a per-acre allowance would be inventing one"
     monitoring_well_threshold_afy: 500
     monitoring_well_note: "Rule 10.1(B): a permit or amendment authorizing annual production of 500 acre-feet or more 'from a contiguous tract' obliges the owner to drill and maintain one or more monitoring wells wherever the District deems necessary, to grant the District an access easement, and to have those wells drilled and operational before any groundwater is produced from the permitted well. Location, number and depth are the District's call on engineering data from the applicant or the District's consultants. This is a cost and a schedule attached to a large ask, not a ceiling and not a permission — a permit above 500 af/yr is not thereby available"
+    application_thresholds:
+      - volume: 500
+        unit: afy
+        asks: monitoring wells where the District deems them necessary, drilled and working before any water is produced, with an access easement for the District
+        counted: counted on a contiguous tract
+        rule: Rule 10.1(B)
     exempt_gpd: 25000
     exempt_note: "Rule 8.2(A) as written puts the tract-size condition on the livestock limb only: no permit for a well used solely '(a) for domestic use; or (b) for providing water for livestock or poultry on a tract of land larger than 10 acres; and (c) such domestic or livestock well is either drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater a day'. Recorded as written rather than normalised to the usual reading of Water Code 36.117(b)(1). Other exclusions: rig-supply wells for RRC-permitted oil and gas operations, Chapter 134 mining wells, and temporary rig supply for drilling a District-permitted production well, capped at 180 days unless extended. Every exempt well must still be registered under Rule 7.0"
     district_added_exemption: "Rule 8.2(E) goes beyond the statute: a well on a lot of ten acres or less is also exempt if there is only one well on the lot and it supplies no more than four households solely for domestic use, each household containing the well's owner, a relative within the second degree by consanguinity or affinity, or an employee of the owner. These wells are registered under Rule 7.0 and remain subject to the spacing rule. The rule text closes by calling itself 'this sub-section C' where the provision is lettered E, which is a drafting slip in the document and is noted here so a citation is not built on it"
@@ -3831,6 +3893,13 @@ districts:
     well_field_aggregation: "Rule 1.1(jj) defines a Well Field two ways: (a) two or more wells connected to a common piping or gathering system operated for delivery to an end point, whoever operates them; or (b) two or more wells on the same tract for the same purpose, capable of a combined total of more than 100,000 gallons a day, less than 330 feet apart. Limb (a) carries no volume or distance condition at all. Because Rule 3.8(e) ends an exemption once a well is part of a Well Field, splitting a project's draw across several nominally exempt wells on one gathering system does not survive this definition"
     hydrogeologic_report_threshold_gpd: 250000
     hydrogeologic_report_note: "Rule 5.4(k): a report on area of influence, drawdown and recovery time, to Appendix A's guidelines, for 'Requests to drill a well(s) or well field with a daily maximum capacity of more than 250,000 gallons'. Appendix A asks the report to compare the projected drawdown against 'the desired future condition drawdown of the subject cell or cells'. A filing trigger is not a ceiling — exceeding 250,000 gallons a day requires a report, not a denial"
+    application_thresholds:
+      - volume: 250000
+        unit: gal_per_day
+        reached_when: above
+        asks: a hydrogeologic report on the area of influence, drawdown and recovery time
+        counted: counted on the daily maximum capacity of the well or well field, which a need that averages this much must have
+        rule: Rule 5.4(k)
     amendment_trigger_gpd: 250000
     amendment_trigger_gpm: 175
     the_two_amendment_triggers_are_not_the_same_number: "Rule 5.13 lets the Board require a hydrogeologic report where an amendment seeks 'in excess of an additional 250,000 gallons per day or 175 gallons per minute'. 250,000 gallons a day is 173.61 gallons a minute; 175 gallons a minute is 252,000 gallons a day. The two limbs are about 0.8 per cent apart and the rule joins them with 'or', so the lower of the two is what bites"
@@ -3930,6 +3999,16 @@ districts:
     notice_threshold_note: "Rule 3.4.B of the rules adopted October 15, 2026: an application for a non-exempt well, or an amendment to an existing permit, requesting an annual pumpage volume of more than 10,000,000 gallons 'must include proof that notice of the application has been mailed by certified mail, return receipt requested, to all persons who own property located within a ¼-mile radius of the proposed well site'. The January 2024 rules drew the line at 20,000,000 gallons. A notice trigger is a procedural step, not a ceiling"
     hydrogeological_test_threshold_gal_per_year: 10000000
     hydrogeological_test_note: "Rule 3.4.A(4): an application for a new or altered well, or an amendment to an Operating Permit, 'requesting an annual groundwater withdrawal volume of 10,000,000 gallons or more, must include results of a hydrogeological test as part of the application submission', the test run on existing or test wells on the property and reported by a registered Professional Engineer or Professional Geoscientist. Rule 3.4.A(5)(n) asks the testing report of an application or amendment that brings a permit to that total. The rules of January 2024 drew this line, too, at 20,000,000 gallons. 10,000,000 gallons is about 31 acre-feet"
+    application_thresholds:
+      - volume: 10000000
+        unit: gal_per_year
+        asks: the results of a hydrogeological test with the application, run and reported by a registered professional engineer or geoscientist
+        rule: Rule 3.4.A(4)
+      - volume: 10000000
+        unit: gal_per_year
+        reached_when: above
+        asks: proof that notice was sent by certified mail to every owner of property within a quarter mile of the well site
+        rule: Rule 3.4.B
     application_must_show_the_end_use: "Rule 3.4.A(5)(h), new in the amendments of April 16, 2026: an application carries evidence that the water will be put to a beneficial, non-wasteful use at all times, and where the applicant is not the end user, a contract with the end user detailing 'the purpose of use, place of use, amount of groundwater to be used, and the price per 1,000 gallons'. Rule 3.4.A(3) asks documentation that the applicant 'has a real and current need for the quantity of groundwater requested in the application within one year following the date of application'. An application to hold water for a buyer not yet found would have neither to show"
     hearing_on_an_application: "Rule 3.4.C: 'Within 60 days after the date an Operating Permit application is determined to be administratively complete, the District shall set the application for a public hearing on a specific date.' Every application for a non-exempt well goes to the Board (3.4.D(1)). An application left administratively incomplete for more than 180 days expires (3.4.B)"
     permits_do_not_expire_but_are_not_settled: "Rule 3.4.D(3): 'Unless otherwise specified by the District as a special permit condition, Operating Permits issued by the District do not have an expiration date, but are subject to review, involuntary amendment, or revocation by the District.' The absence of a term is not security of volume — the district reaches the same result Southeast Texas reaches through five-year renewals, by keeping the permit open to amendment instead. Rule 3.5.A(1) has the General Manager review each permit 'generally once every 5 years and upon any change in ownership', and Rule 3.5.B lets the Board amend or revoke one for a violation, for waste of groundwater, or for 'other actions that the Board determines to be detrimental to the groundwater resources in Blanco County'"

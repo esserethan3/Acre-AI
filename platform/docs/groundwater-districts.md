@@ -10,13 +10,13 @@ Between them their mapped boundaries cover **177 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **42 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
+**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **41 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 42 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 41 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 10 | the rules were read and a per-acre limit was found, but no single per-acre figure is true for the district — it varies by use class or aquifer, or the source states no denominator; each entry says which |
-| NO_CAP | 39 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 40 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
 | NOT_RESEARCHED | 6 | nobody here has read this district's rules |
@@ -25,10 +25,10 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 54 | 47 |
-| spacing / tract size | 51 | 50 |
+| production limit | 53 | 48 |
+| spacing / tract size | 52 | 49 |
 | permit threshold | 92 | 9 |
-| curtailment / moratorium | 39 | 62 |
+| curtailment / moratorium | 40 | 61 |
 | export | 87 | 14 |
 | management zones | 5 | 96 |
 | adopted / amended | 94 | 7 |
@@ -47,7 +47,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Colorado County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Colorado County GCD Rules & Regulations, originally adopted ](https://ccgcd.net/) | read the remaining topics | [district site](http://www.ccgcd.net/) |
 | Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and Regulations of the Corpus Christi Aquifer Storage ](https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf) | read the remaining topics | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
 | Cow Creek Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the Cow Creek Groundwater Conservation District, as](https://ccgcd.org/) | read the remaining topics | [district site](https://ccgcd.org/) |
-| Duval County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Duval County GCD Rules, February 28, 2018 (production limit ](https://duvalcountygcd.org/) | read the remaining topics | [district site](http://www.duvalgcd.com/) |
 | Evergreen Underground Water Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Evergreen UWCD Adopted District Rules, last amended 25 April](https://evergreenuwcd.org/) | read the remaining topics | [district site](http://www.evergreenuwcd.org) |
 | Gateway Groundwater Conservation District | 6 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Gateway Groundwater Conservation District, District Rules, a](http://gatewaygroundwater.com/rules.html) | read the remaining topics | [district site](http://gatewaygroundwater.com/) |
 | Goliad County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Goliad County Groundwater Conservation District](https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf) | read the remaining topics | [district site](http://www.goliadcogcd.org) |
@@ -100,11 +99,12 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Coastal Plains Groundwater Conservation District | 1 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-](https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf) | read the remaining topics | [district site](https://coastalplainsgcd.com/) |
 | Coke County Underground Water Conservation District | 1 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Coke County Underground Water Conservation Dist](https://www.twdb.texas.gov/groundwater/docs/GCD/ccuwcd/ccuwcd_mgmt_plan2019.pdf) | read the remaining topics | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |
 | Comal Trinity Groundwater Conservation District | 1 | NO_CAP | permit threshold, curtailment / moratorium, adopted / amended | [District Rules, Comal Trinity Groundwater Conservation Distr](https://www.comaltrinitygcd.com/rules-f4x40) | read the remaining topics | [district site](https://www.comaltrinitygcd.com/) |
+| Duval County Groundwater Conservation District | 1 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Duval County Groundwater Conservation District,](http://www.duvalgcd.com/docs/2026Rules.pdf) | read the remaining topics | [district site](http://www.duvalgcd.com/) |
 | Edwards Aquifer Authority | 10 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
 | Garza County Underground Water Conservation District | 1 | NO_CAP | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Garza County Underground Water Conservation Dis](https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf) | read the remaining topics | [district site](https://www.garzacounty.net/) |
 | Glasscock Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and By-Laws of the Glasscock Groundwater Conservation ](https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx) | read the remaining topics | [district site](http://glasscock-groundwater.org/) |
 | Gonzales County Underground Water Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
-| Hemphill County Underground Water Conservation District | 1 | NO_CAP | permit threshold, export, adopted / amended | [Hemphill County UWCD Master Rules, including amendments adop](https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf) | read the remaining topics | [district site](http://www.hemphilluwcd.org/) |
+| Hemphill County Underground Water Conservation District | 1 | NO_CAP | permit threshold, export, adopted / amended | [Hemphill County UWCD Master Rules, including amendments adop](https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf) | read the remaining topics | [district site](http://www.hemphilluwcd.org/) |
 | Hickory Underground Water Conservation District No. 1 | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Hickory Underground Water Conservation District No. 1, Amend](https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf) | read the remaining topics | [district site](https://hickoryuwcd.org) |
 | Irion County Water Conservation District | 2 | NO_CAP | permit threshold, curtailment / moratorium, adopted / amended | [Rules and Regulations of the Irion County Water Conservation](https://www.irionwcd.org/storage/UserFileFolder/IC_Rules_Final_03.2026.pdf) | read the remaining topics | [district site](http://www.irionwcd.org/) |
 | Kimble County Groundwater Conservation District | 1 | NO_CAP | permit threshold, export, adopted / amended | [Kimble County GCD Rules and Regulations, adopted 6 June 2022](https://kimblecountygcd.org/) | read the remaining topics | [district site](http://www.kimblecountygcd.org/) |

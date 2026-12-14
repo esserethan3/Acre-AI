@@ -1402,17 +1402,63 @@ districts:
         rule: Rule 2 (One-Time Authorization, Temporary Permit); Rule 3.2.A(1)(e)
         quote: One-Time Authorization – a well used for a limited purpose, production volume, and duration specified in that authorization.
   "Duval County Groundwater Conservation District":
-    production_limit_afy_per_acre: 2.00
-    basis: "Rule 11.2.C: 'The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be 2 acre-feet/acre/year, effective October 25, 2016'"
-    applies_to: "new non-exempt wells other than retail water utility wells; Rule 11.2.B: the limits in effect when the application is deemed administratively complete are the ones that apply"
+    production_limit_afy_per_acre: null
+    basis: "the rules effective August 3, 2026 were read end to end and state no per-acre figure. Rule 11.2.C: 'The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be as determined by Rule 11.1.' Rule 11.1 sets the limit permit by permit, 11.1.A: 'An annual Production Limit will be included in the Operating Permit for an Existing Non-Exempt Well.', on the twenty-eight considerations of 11.1.D, one of them 'The number of acres for which the Production Limit is to apply.'"
+    the_figure_the_rules_stated_until_2026: "2 acre-feet/acre/year for new non-exempt wells other than retail water utility wells, in Rule 11.2.C as adopted October 25, 2016 and as the rules of February 28, 2018 still read. The amendments adopted July 29, 2026 by Board Order, effective August 3, 2026, took the figure out and put Rule 11.1's permit-by-permit limit in its place. This entry held 2.0 until the rules were read again on 2026-12-14"
+    applies_to: "every non-exempt well, new or existing, the limit written into its Operating Permit as a volume, a rate or both (Rules 11.1.A, 11.2.A). Rule 11.2.B: 'The Production Limits in effect at the time an Application for an Operating Permit is deemed Administratively Complete, are the applicable Production Limits for the permit.' Where a limit rests on contiguous acres the applicant designates them, owned or held for their groundwater, and they are the Production Unit (11.2.C(1)-(2)). A retail water utility's limit rests on its connections and service area (11.2.D)"
+    not_unlimited: "no figure in the rules is not no limit. Rule 11.1.G: 'To the extent possible, the District shall issue permits up to the point that the total volume of exempt and permitted groundwater production will achieve an applicable desired future condition.' Rule 3.4.B: 'All Operating Permits are subject to District Rules as they may be amended from time to time, which may include changes to permit terms based on changing Groundwater conditions in the District.' The amount a well may produce is knowable only from the permit the District issues"
+    where_the_figure_would_live: "in each Operating Permit. The permits are not held here: the records request of 2026-10-31 asked the District for its permit register"
+    spacing: "Rule 10.5, as amended effective August 3, 2026, gives two distances 'As an initial guideline only', each subject to the District setting a specific location at its sole discretion. 10.5.B: 'Proposed Wells may not be drilled within one hundred (100) feet of any property line.' 10.5.C: 'a Proposed Well must be located so that the distance to any other Well is at least one foot for each gallon-per-minute of Production Capacity of the Well.', and half a foot more for each gallon-per-minute over 1,000 (the examples the rules print: 1,250 gallons per minute is 1,375 feet and 1,750 is 2,125 feet). The Board may by special order increase or decrease them on four criteria that turn on the Area of Impact of the well (10.5.D). An existing well need not meet them while it is not materially modified (3.3.F)"
+    moratorium: "no moratorium appears in the rules. Rule 11.3 lets the District declare a Drought Emergency in all or part of the District once any of the three major municipal retail water utilities triggers its drought contingency plan, or the U.S. Drought Monitor places any part of Duval County in Extreme or Exceptional Drought, and then 'The District may reduce Production Limits in the area(s) affected by the drought on a pro rata basis during a period designated by the District.', by a resolution of the Board that names the period, the area and the percentage"
     exempt_gpd: 25000
-    export: "the rules carry export and transport-of-groundwater provisions; the permit and fee terms were not read here"
-    the_2026_rules_are_posted_undated_and_incomplete: "the District's site posts its 2026 rules as http://www.duvalgcd.com/docs/2026ProposedRules.pdf (read 2026-10-29, sha256 188a2f0efc2258ce…): the cover reads 'Effective August __, 2026', the revision record lists amendments approved July 29, 2026 to Rules 1.3, 2, 3.1-7, 4.3-5, 5.1-2, 5.6, 6.1, 6.4, 7.1, 7.5-6, 10.5, 11.1-3, 14.2-3, 14.5 and 14.8 with that effective date left blank, and the file ends at printed page 75, partway through Rule 11.1, before Rule 11.2's production limit and the Rules 12 to 14 its table of contents lists (Rule 13 is on water wells associated with oil, gas and mining activities). The record also lists amendments of August 27, 2025 to Rules 3.1, 7.3 and 14. The value above is the 2018 text's; whether the 2026 amendments to Rule 11 change it cannot be read from the posted file, so the District's records request asks for the rules as adopted"
-    source_title: "Duval County GCD Rules, February 28, 2018 (production limit adopted October 25, 2016 by Board Order)"
-    source_url: "https://duvalcountygcd.org/"
-    as_of: "2018-02-28"
-    status: VERIFIED
-    later_rules_not_yet_read: "Rules of the Duval County Groundwater Conservation District, effective August 3, 2026, approved July 29, 2026, which also carry the amendments of August 27, 2025. The District's site lists them since the look of 2026-12-14 (http://www.duvalgcd.com/docs/2026Rules.pdf, sha256 c57300960765ecce874c5f13a00bc5501b67738fccff41a116b6bd186c6f2e98, 95 pages). The fields above were read from the rules this entry names and are not yet read again from these"
+    exempt_note: "Rule 3.1.A(1), amended on August 27, 2025 to conform to Water Code §36.117: a well used solely for domestic use or for livestock or poultry is exempt only where it is on a tract of land larger than 10 acres and is 'drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater a day.' Every water well is registered, exempt or not (3.2.A), and a well otherwise exempt needs an Operating Permit once any of its water is to be used outside the District (3.1.B(3))"
+    export: "Rule 14.2.A: 'A Transport Permit is required to Transport water produced from a Well for use outside the District except as described in Rule 14.1.B.', the exception being groundwater moved under a continuing agreement in effect before March 2, 1997 whose volume has not grown. Transport, transfer and export are one thing in these rules (Rule 2). The application fee is $100.00 (14.3.D(6)). The permit runs at least three years, or thirty once a conveyance system is begun (14.8.A), and the District may review its volume no more often than every five years (14.8.B, D). Carrying groundwater more than a quarter of a mile in an open ditch, canal or other water course is waste and is prohibited (12.3)"
+    export_fee: "Rule 14.6.C: 'The Transport Fee shall be $0.206 per thousand gallons of water transferred out of the District, which fee shall increase by three percent (3%) January 1, 2026, and on each succeeding January 1 thereafter.' It is paid each year with the Annual Transport Water Report (5.7.D), and the District may change the rate at any time (14.6.B)"
+    source_title: "Rules of the Duval County Groundwater Conservation District, effective August 3, 2026 (amendments adopted July 29, 2026 by Board Order)"
+    source_url: "http://www.duvalgcd.com/docs/2026Rules.pdf"
+    the_rules_read_before: "until 2026-12-14 this entry was read from the rules of February 28, 2018 and held 2.0 acre-feet per acre. The District's site then posted its 2026 rules only as a proposal (http://www.duvalgcd.com/docs/2026ProposedRules.pdf, read 2026-10-29), its effective date left blank and its text ending partway through Rule 11.1, so the records request of 2026-10-31 asked for the rules as adopted. The look of 2026-12-14 found the rules as adopted on the site (sha256 c57300960765ecce874c5f13a00bc5501b67738fccff41a116b6bd186c6f2e98, 95 pages, complete through Rule 14.9), which is the record that request asked for. The site still lists the proposal beside them"
+    as_of: "2026-08-03"
+    read_on: "2026-12-14"
+    status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Duval County Groundwater Conservation District, effective August 3, 2026
+      date_note: Rule 13, on water wells for oil and gas, stands as adopted October 25, 2016, while Rule 3.1 was amended on August 27, 2025 to conform to Water Code §36.117 and again by the amendments adopted July 29, 2026, effective August 3, 2026. The District's site posted these rules only as a proposal when the oil set's letters went on 2026-10-31, so this block was not read until the look of 2026-12-14 found them as adopted
+      source_url: http://www.duvalgcd.com/docs/2026Rules.pdf
+      source_sha256: c57300960765ecce874c5f13a00bc5501b67738fccff41a116b6bd186c6f2e98
+      read_on: '2026-12-14'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.1.A(3), A-1(1); Rule 13.2.A(1)-(2), B
+        quote: A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms, registered by the owner of the land before it is drilled (3.1.A-1(1)). Able to make 25,000 gallons a day or more, an oilfield water well is registered by its operator, the Railroad Commission permit holder, built and spaced to the District's rules, its logs filed, its production metered and reported, and plugged to Rule 6.1 (13.2.B). A smaller one is exempt from registration, location standards, recordkeeping and reporting (13.2.A(1))
+      frac_supply_requires_permit:
+        value: 'NO'
+        rule: Rule 13.2.B(1)-(2); Rule 2, Oil and Gas Activities, Uses, or Purposes; Rule 3.1.B(2)
+        quote: Enhanced recovery includes secondary recovery and hydraulic fracturing, among other methods.
+        note: the rules count hydraulic fracturing among the Oil and Gas Activities, and no Operating Permit is required to drill or operate a well whose water goes to them solely or in part (13.2.B(1)-(2)). Rule 3.1.B(2), amended since Rule 13.2 was adopted, asks an Operating Permit of every well Rule 3.1.A does not exempt, and 3.1.A names only the rig-supply well. The rules do not say which governs, so the District's office is the one to ask before such a well is drilled
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 13.2.A(3), B(1)-(2), C; Rule 2, Oil and Gas Activities, Uses, or Purposes; Rule 2, Industrial Use or Purpose
+        quote: No Operating Permit is required to drill or operate a Registered Oil and Gas Water Supply Well.
+        note: a well supplying enhanced recovery, secondary recovery included, or the completion or workover of an oil or gas well needs no Operating Permit under Rule 13.2.B, as the frac-supply well, and an injection water supply well the Railroad Commission permits through the base of usable quality water needs neither a District permit nor registration (13.2.C). Other oil and gas industry water is Industrial Use (Rule 2), under the rules for other wells (13.2.A(3), 3.1.B(2))
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 13.2.A(1)-(2), B(3)-(4), C; Rule 3.2.A
+        quote: A Water Well associated with Oil and Gas Activities having a Production Capacity of 25,000 gallons per day or more must be Registered, must keep production records, and must comply with production reporting requirements.
+        note: a well able to make 25,000 gallons a day or more, by its operator, the Railroad Commission permit holder, with its use on the application and the certificate (13.2.B(3)-(4)). Rule 13.2.A(1) exempts a smaller oilfield water well from registration, and 13.2.C an injection water supply well the Railroad Commission permits, while Rule 3.2.A as amended in 2026 asks registration of all water wells
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 5.4.A-C; Rule 13.2.A(1)-(2), B(8)
+        quote: The production from a Registered Oil and Gas Water Supply Well shall be recorded using a meter or other reliable water measuring device.
+        note: a well able to make 25,000 gallons a day or more, the meter at its operator's expense, with a report by January 31 for the year before, or within 30 days of the well's discontinuation for this use if sooner, filed even for a year it produced nothing (5.4.B-C). A smaller oilfield water well is exempt from recordkeeping and reporting (13.2.A(1))
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 14.1; Rule 14.2; Rule 14.5.D; Rule 14.6.C; Rule 3.1.B(3)
+        quote: A Transport Permit is required to Transport water produced from a Well for use outside the District except as described in Rule 14.1.B.
+        note: for any well's water, the one exception a continuing agreement in effect before March 2, 1997 whose volume has not grown (14.1). The applicant holds a Registration Certificate or an Operating Permit for the well, or a contract with whoever does (14.5.D), and an otherwise exempt well needs an Operating Permit once any of its water leaves (3.1.B(3)). The water pays a Transport Fee of $0.206 per thousand gallons, rising three percent each January 1 from 2026 (14.6.C)
+      term_or_temporary_permit:
+        value: SILENT
   "Trinity Glen Rose Groundwater Conservation District":
     production_limit_afy_per_acre: 1.00
     basis: "Rule 6.5(a): for an application administratively complete after December 14, 2023, 'the maximum groundwater production limit from the Trinity Aquifer shall not exceed 1.0 acre-feet/acre/year for contiguous groundwater rights owned or controlled'"
@@ -2732,29 +2778,21 @@ districts:
     exempt_gpd: 50000
     exempt_note: "Table 2 exempts domestic and livestock wells at the amount beneficially usable without waste or 50,000 gpd (35 gpm), whichever is LESS — higher than the 25,000 gpd statutory floor used elsewhere in this file, and a ceiling rather than an allowance"
     export: "§ 5.607: groundwater from a well in the District goes to a place of use outside it only under a Groundwater Exportation Permit, issued for the uses § 5.105 lists (§ 5.605), for at least three years, or at least 30 where construction of a conveyance system in the District has begun (§ 5.611), except an export arrangement in effect before March 2, 1997 that seeks no increase, emergency water such as for fire fighting trucked out per incident, and occasional truckloads for county or state construction or paving projects (§ 5.603(b)). The export is metered (§ 5.503), reported each quarter (§ 5.719) and pays an export fee per thousand gallons, negotiated each year or set by Board order after a hearing within a cap of 20 cents that rises three percent a year, 21.22 cents in 2026, on water lost running the export project and reject water from treating it as well as on the water exported (§ 4.011). Read on 2026-11-14 for the oilfield: block below"
-    source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
-    source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
-    as_of: "2025-12-09"
+    source_title: "Hemphill County UWCD Master Rules, including amendments adopted through January 12, 2026"
+    source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf"
+    as_of: "2026-01-12"
     status: NO_CAP
-    later_rules_not_yet_read: "Hemphill County Underground Water Conservation District Rules, which include rules and amendments adopted through January 12, 2026. The District's site lists them since the look of 2026-12-14 (https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf, sha256 248eafd7877122b61101ba2f61268cfb6d953d0283cc858088923ec933886833, 146 pages). The fields above were read from the rules this entry names and are not yet read again from these"
+    what_the_amendments_through_january_2026_changed: "the rules through January 12, 2026 (sha256 248eafd7877122b61101ba2f61268cfb6d953d0283cc858088923ec933886833, 146 pages) were compared word by word on 2026-12-14 with the rules through December 9, 2025 that this entry was read from. Fees: the fee to register a new well is $250 where it was $15, and the $100 well log deposit on a registration is gone (§ 4.005). The fee to apply for a large production permit or an exportation permit is $250 where it was $125 (§ 4.007(a)), and § 4.009, on returning a well log deposit, is repealed. Definitions: four are added for aquifer storage and recovery and the recharge injection well permit's is taken out, so those after them are renumbered, and a small production well's 288,000 gallons a day is glossed as less than 200 gpm where it read 200 gpm (§ 2.003). The District's jurisdiction over recharge now excepts an ASR injection well the commission authorizes (§ 3.003(5)), and the District Act is cited as codified (§ 1.001). No word of §§ 4.011, 5.107, 5.203 to 5.209, 5.407, 5.503 or 5.603 to 5.611 changed, so every field above stands as read"
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
     oilfield:
-      read_from: Hemphill County Underground Water Conservation District Rules, including rules and amendments adopted through December 9, 2025
-      source_url: https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf
-      source_sha256: e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe
-      read_on: '2026-11-14'
-      superseded:
-        "on": "January 12, 2026"
-        did: "adopted amendments to its rules through"
-        by: "Hemphill County Underground Water Conservation District Rules, which include rules and amendments adopted through January 12, 2026"
-        known_from: "the District's site, looked at on 2026-12-14, which lists these rules in place of the ones read here"
-        revised_rules_url: "https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf"
-        revised_rules_sha256: "248eafd7877122b61101ba2f61268cfb6d953d0283cc858088923ec933886833"
-        revised_rules_are: "a text document of 146 pages, held by the rules reader since 2026-12-14"
-        read_here: "not yet"
+      read_from: Hemphill County Underground Water Conservation District Rules, including rules and amendments adopted through January 12, 2026
+      read_before: from the rules adopted through December 9, 2025 (sha256 e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe), on 2026-11-14. The two texts were compared word by word on 2026-12-14. Each of the seven answers stands, and each quote below is in both texts word for word. The rig-supply well's definition is numbered (57) where it was (54), and the fee to register a new well is $250 where it was $15 with a $100 well log deposit
+      source_url: https://www.hemphilluwcd.org/wp-content/uploads/2026/10/MASTER-RULES_1.12.2026.pdf
+      source_sha256: 248eafd7877122b61101ba2f61268cfb6d953d0283cc858088923ec933886833
+      read_on: '2026-12-14'
       rig_supply_exempt:
         value: CONDITIONAL
-        rule: § 2.003(54); § 5.203(a)(3); § 5.207(b); § 6.103(3)
+        rule: § 2.003(57); § 5.203(a)(3); § 5.207(b); § 6.103(3)
         quote: a water well the production from which is used solely to supply water for a rig actively engaged in drilling or exploration operations for an oil and gas well permitted by the RRC provided that the person holding the RRC permit is responsible for drilling and operating the water well and the well is located either on the same lease or field associated with the drilling rig
         note: exempt from the production and drilling permits on the statute's terms (5.203(a)(3), 6.103(3)), but registered (5.205) and spaced (5.403), held to the water a rig actively drilling uses without waste or to a strategic conservation depletion area order's allowance (5.207(b), 5.109(a)(3)), and the exemption is lost once the well no longer qualifies, its owner telling the District within 30 days (5.209)
       frac_supply_requires_permit:
@@ -2765,7 +2803,7 @@ districts:
         value: REQUIRED
         rule: § 5.205; § 5.303(3); § 5.305(d)(2); § 5.307(12)
         quote: All owners of a new or existing well to which this subchapter applies as identified in § 5.203, shall register the well as provided in Subchapter D of this chapter.
-        note: the rig-supply well among them, an existing unregistered well put to rig supply registered too (5.305(d)(2)), the registrant showing that the RRC permit holder drills and operates the water well on the same lease or field (5.307(12)), with a $15 fee and a $100 well log deposit for a new well (4.005)
+        note: the rig-supply well among them, an existing unregistered well put to rig supply registered too (5.305(d)(2)), the registrant showing that the RRC permit holder drills and operates the water well on the same lease or field (5.307(12)), with a $250 fee for a new well (4.005)
       meter_or_report:
         value: CONDITIONAL
         rule: § 5.503; § 5.505(b); § 5.709; § 5.711

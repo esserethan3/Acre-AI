@@ -367,8 +367,10 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      20 of the 91 districts read for oilfield water answer frac water in their own words, reaching 47 counties: Reeves
-      County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption; Starr (Rule 3.2(E)(4)), Goliad County
+      21 of the 92 districts read for oilfield water answer frac water in their own words, reaching 48 counties: Reeves
+      County (Rule 15.A.2.b) and Kenedy County (Rule 13.3.A(2)) put fracturing inside the rig-supply exemption, and
+      Duval County counts it among the oil and gas activities whose water supply well needs no Operating Permit (Rule
+      13.2.B(1)), beside a newer Rule 3.1.B(2) that asks one of every well its exemptions do not name; Starr (Rule 3.2(E)(4)), Goliad County
       (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
       (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
       Sandy Land (Rule 3.1(b)), Upper Trinity (Rule 3.2(b)) and Prairielands (Rule 2.3(b)) say their rig-supply exemption does not take in a well
@@ -410,8 +412,8 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      91 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 169 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
+      92 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 170 counties: the Permian and Eagle Ford districts the plan named (Middle Pecos, Reeves County, Culberson
       County, Jeff Davis County, Crockett County, Glasscock, Sandy Land, South Plains; Wintergarden, Evergreen,
       McMullen, Bee and Gonzales County) with Santa Rita, Irion County, Mesa, Terrell County, Brewster County and Starr;
       ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
@@ -440,7 +442,9 @@ datasets:
       Barton Springs/Edwards Aquifer (Travis, with Hays and Caldwell reached already), Headwaters (Kerr), Hudspeth
       County (Hudspeth, reached already), Central Texas (Burnet), Cow Creek (Kendall), Hill Country (Gillespie),
       Blanco-Pedernales (Blanco), Trinity Glen Rose (Bexar, Comal and Kendall, all reached already), Southwestern
-      Travis County (Travis, reached already) and Comal Trinity (Comal, reached already), read on 2026-11-14.
+      Travis County (Travis, reached already) and Comal Trinity (Comal, reached already), read on 2026-11-14; and
+      Duval County (Duval), read on 2026-12-14 from its rules as adopted, effective August 3, 2026, which its site
+      posted only as a proposal until the looks of that day found them.
       Seven questions each: rig supply, frac water,
       production water, registration, metering or reporting, export, short-term permits. Every quote was found verbatim
       in the document's text before it was written, and each block carries the document's URL, hash and the date it was

@@ -20221,8 +20221,10 @@ check(all("re-checked" in (v.get("undated") or "") for v in _und.values()),
 _numbered = [k for k, v in _ver.items()
              if _re.search(r"(Rule|Section|Definitions|\u00a7)\s*[\d(]", v.get("basis") or "")]
 check(len(_numbered) >= 9, f"{len(_numbered)} of the {len(_ver)} VERIFIED values quote a numbered rule")
+# Duval County GCD left this list on 2026-12-14: its rules effective August 3, 2026 state no per-acre figure, so
+# its entry is NO_CAP and its basis quotes Rule 11.2.C as it now reads (the block on those rules, below).
 for _k in ("Headwaters Groundwater Conservation District", "Cow Creek Groundwater Conservation District",
-           "Duval County Groundwater Conservation District", "Trinity Glen Rose Groundwater Conservation District"):
+           "Trinity Glen Rose Groundwater Conservation District"):
     if _k in _ruls:
         check(_k in _numbered, f"{_k.split(' Groundwater')[0]}'s value quotes the rule number it came from")
 # a cap is a ceiling, never a grant
@@ -30706,8 +30708,10 @@ check("water for hydraulic fracturing needs a permit (§3.4(b))" in _dbz and "30
 _dbw = _dob["Brewster County Groundwater Conservation District"]["rig_supply_exempt"]
 check(_dbw.get("value") == "CONDITIONAL" and "drilling permit" in _dbw.get("note", "") and "§ 5.401(a)" in _dbw.get("note", ""),
       "  Brewster's rules exempt the rig-supply well from the drilling permit only, and the block says so")
-check("Duval County Groundwater Conservation District" not in _dob,
-      "  Duval County is not encoded while its posted rules carry no effective date")
+check("effective August 3, 2026" in (_dob.get("Duval County Groundwater Conservation District")
+                                     or {}).get("read_from", ""),
+      "  Duval County, not encoded while its posted rules carried no effective date, is encoded from the rules as "
+      "adopted, effective August 3, 2026, which its site posts since")
 # Next-steps step 7: the two priority districts that could not be read before, and the next districts by oil and gas
 # activity inside their boundaries.
 _d7 = {"Sandy Land UWCD", "Gonzales County UWCD", "Upper Trinity GCD", "Panhandle GCD", "Edwards Aquifer Authority",
@@ -42544,7 +42548,7 @@ check("; Garza County UWCD's own rules on oilfield water (" in _qn334
       "  at Post the oilfield supply wells line closes on the district's own rules, before its source note")
 release_stores()
 # ---------------------------------------------------------------- Hemphill County UWCD's rules on oilfield water (2026-11-14)
-print("\nHemphill County UWCD's own rules on oilfield water, from its master rules through December 9, 2025")
+print("\nHemphill County UWCD's own rules on oilfield water, from its master rules through January 12, 2026")
 import districtoilfield as _dof335                                            # noqa: E402
 import sitelines as _sl335                                                    # noqa: E402
 _b335 = _dof335.blocks().get("Hemphill County Underground Water Conservation District") or {}
@@ -42554,16 +42558,23 @@ check({k: v for k, v in _v335.items() if k != "term_or_temporary_permit"}
           "oilfield_well_registration": "REQUIRED", "meter_or_report": "CONDITIONAL", "export_permit_required": "CONDITIONAL"}
       and _v335["term_or_temporary_permit"].startswith("none for short-term use, beyond an exemption from the production and "
                                                          "drilling permits of up to 180 days")
-      and _b335["rig_supply_exempt"]["rule"] == "§ 2.003(54); § 5.203(a)(3); § 5.207(b); § 6.103(3)"
+      # 2026-12-14: read again from the rules through January 12, 2026, which were compared word by word with the ones
+      # through December 9, 2025: the definition is (57) where it was (54), and the registration fee $250 where $15
+      and _b335["rig_supply_exempt"]["rule"] == "§ 2.003(57); § 5.203(a)(3); § 5.207(b); § 6.103(3)"
       and _b335["export_permit_required"]["rule"] == "§ 5.603; § 5.607; § 4.011; § 5.719"
-      and _b335.get("source_sha256") == "e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe"
-      and _b335.get("source_url") == "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
-      and str(_b335.get("read_on")) == "2026-11-14" and "adopted through December 9, 2025" in _b335.get("read_from", ""),
+      and _b335.get("source_sha256") == "248eafd7877122b61101ba2f61268cfb6d953d0283cc858088923ec933886833"
+      and _b335.get("source_url") == ("https://www.hemphilluwcd.org/wp-content/uploads/2026/10/"
+                                      "MASTER-RULES_1.12.2026.pdf")
+      and str(_b335.get("read_on")) == "2026-12-14" and "adopted through January 12, 2026" in _b335.get("read_from", "")
+      and "e2e7ca83a3c5295142d665f4deda7db4f0ed9dc99e85d9aa551072b90369d5fe" in _b335.get("read_before", "")
+      and "December 9, 2025" in _b335.get("read_before", "") and "superseded" not in _b335
+      and "with a $250 fee for a new well (4.005)" in _b335["oilfield_well_registration"]["note"],
       "  the rig-supply well exempt on its definition's conditions but registered, metering in the cases the rules name, an "
       "export permit outside three exceptions, the 180-day rig exemption for a District-permitted well, and frac and "
-      "production water silent, read from the master rules by their hash")
+      "production water silent, read from the master rules through January 12, 2026 by their hash, the block keeping "
+      "what it was read from before")
 _raw335 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
-                       "hemphill-county-underground-water-conservation-district--9280704f.txt")
+                       "hemphill-county-underground-water-conservation-district--de77d709.txt")
 _q335 = [a["quote"] for a in _b335.values() if isinstance(a, dict) and a.get("quote")]
 _t335 = " ".join(open(_raw335, encoding="utf-8").read().split()) if os.path.exists(_raw335) else None
 check(len(_q335) == 5 and (_t335 is None or all(" ".join(q.split()) in _t335 for q in _q335))
@@ -42578,15 +42589,22 @@ check(str(_e335.get("export", "")).startswith("§ 5.607: groundwater from a well
                                                "it only under a Groundwater Exportation Permit")
       and "21.22 cents in 2026" in _e335["export"] and _e335["export"].endswith("Read on 2026-11-14 for the oilfield: block below")
       and "strategic conservation depletion area (SCDA) order" in _e335.get("basis", "")
-      and "Sub-Critical" not in _e335.get("basis", ""),
-      "  the entry's export field is read, and its basis spells SCDA as the rules define it (§ 2.003(56))")
+      and "Sub-Critical" not in _e335.get("basis", "")
+      and str(_e335.get("as_of")) == "2026-01-12" and "later_rules_not_yet_read" not in _e335
+      and "$250 where it was $15" in _e335.get("what_the_amendments_through_january_2026_changed", "")
+      and "$250 where it was $125" in _e335.get("what_the_amendments_through_january_2026_changed", "")
+      and (_t335 is None
+           or ("shall assess a $250 non-refundable fee per well to file with the District a registration" in _t335
+               and "an export fee rate adopted, after public hearing, by the Board" in _t335)),
+      "  the entry's export field is read, its basis spells SCDA as the rules define it, and it says what the "
+      "amendments through January 12, 2026 changed: the two fees, found in the held text "
+      f"({'checked' if _t335 else 'the text is not on this machine'})")
 _c335 = _dof335.clause("Hemphill County UWCD")
 check(_c335.startswith("Hemphill County Underground Water Conservation District's own rules on oilfield water (Hemphill "
                        "County Underground Water Conservation District Rules, including rules and amendments adopted "
-                       "through December 9, 2025, read by hand 2026-11-14. The District adopted amendments to its "
-                       "rules through January 12, 2026, which superseded these and are not yet read here, so what "
-                       "follows is what the earlier rules said)")
-      and "a well supplying a drilling rig is exempt on conditions (§ 2.003(54);" in _c335
+                       "through January 12, 2026, read by hand 2026-12-14): ")
+      and "superseded" not in _c335
+      and "a well supplying a drilling rig is exempt on conditions (§ 2.003(57);" in _c335
       and "moving the water out of the district needs a permit, outside the cases the rules except (§ 5.603;" in _c335
       and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
           "either way, which is not an exemption" in _c335
@@ -49201,9 +49219,8 @@ check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
 _SUmr13 = ". The District {} {}, which superseded these and are not yet read here, so what follows"
 # Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stood alone.
 # The looks of 2026-12-14 found five more districts' rules replaced since their blocks were read: each is taken off
-# this list when its rules are read.
+# this list when its rules are read, as Hemphill County UWCD's were that day.
 _wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"),
-           "Hemphill County UWCD": ("adopted amendments to its rules through", "January 12, 2026"),
            "Lower Trinity GCD": ("adopted revised rules on", "October 22, 2026"),
            "Middle Trinity GCD": ("adopted revised rules on", "November 5, 2026"),
            "Prairielands GCD": ("amended its rules effective", "August 17, 2026"),
@@ -49211,7 +49228,7 @@ _wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
 check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said in _wtmr13.items())
-      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD")
+      and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD", "Hemphill County UWCD")
                if "superseded these" in _dfmr13.clause(n)]
       and len(_snmr13) == len(_wtmr13) and "Calhoun County Groundwater Conservation District" in _snmr13
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
@@ -49220,9 +49237,9 @@ check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said 
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
       "this December which are not yet read here: its block quotes the District's own page and names the revised "
-      "rules by sha256. So do the clauses of the five districts whose sites listed later rules at the looks of "
-      "2026-12-14. Refugio GCD's, whose rules stand, and Victoria County's and Texana's, whose revised rules are "
-      "read, say no such thing")
+      "rules by sha256. So do the clauses of the four districts whose sites listed later rules at the looks of "
+      "2026-12-14 and whose later rules are not yet read. Refugio GCD's, whose rules stand, and Victoria County's, "
+      "Texana's and Hemphill County UWCD's, whose later rules are read, say no such thing")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -50106,6 +50123,109 @@ _shk14.rmtree(_tdk14, ignore_errors=True)
 del _rdlk14, _frlk14, _Ulk14, _spk14, _crk14, _v1k14, _v2k14, _newk14, _prk14, _amk14, _hk14, _hak14, _tdk14
 del _dirk14, _stk14, _fh, _wask14, _gotk14, _realk14, _tag, _docs, _ek14, _dk14, _nk14, _ixk14, _psk14, _agk14
 del _mvk14, _listk14, _shk14
+
+# ---------------------------------------- Duval County GCD's rules as adopted, effective August 3, 2026 (2026-12-14)
+print("\nDuval County GCD's rules as adopted, effective August 3, 2026: no per-acre figure now, and its oilfield block")
+import districtoilfield as _dofdv14                                           # noqa: E402
+import sitelines as _slgdv14                                                  # noqa: E402
+import yaml as _ymldv14                                                       # noqa: E402
+_ndv14 = "Duval County Groundwater Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fh:
+    _edv14 = ((_ymldv14.safe_load(_fh) or {}).get("districts") or {}).get(_ndv14) or {}
+_bdv14 = _dofdv14.blocks().get(_ndv14) or {}
+_vdv14 = {q: str((_bdv14.get(q) or {}).get("value")) for q in _dofdv14.VALUES}
+check(_edv14.get("production_limit_afy_per_acre") is None and _edv14.get("status") == "NO_CAP"
+      and "shall be as determined by Rule 11.1." in _edv14.get("basis", "")
+      and "2 acre-feet/acre/year" in _edv14.get("the_figure_the_rules_stated_until_2026", "")
+      and "shall issue permits up to the point" in _edv14.get("not_unlimited", "")
+      and "permit register" in _edv14.get("where_the_figure_would_live", "")
+      and str(_edv14.get("as_of")) == "2026-08-03"
+      and _edv14.get("source_url") == "http://www.duvalgcd.com/docs/2026Rules.pdf"
+      and "later_rules_not_yet_read" not in _edv14 and "the_2026_rules_are_posted_undated_and_incomplete" not in _edv14
+      and "2026ProposedRules.pdf" in _edv14.get("the_rules_read_before", ""),
+      "  the entry states no per-acre figure, as Rule 11.2.C now reads, keeps the 2 acre-feet the rules stated until "
+      "2026 as what they stated, says that no figure is not no limit, and no longer says later rules wait to be read")
+check(_edv14.get("exempt_gpd") == 25000 and "larger than 10 acres" in _edv14.get("exempt_note", "")
+      and "one hundred (100) feet" in _edv14.get("spacing", "") and "1,375 feet" in _edv14.get("spacing", "")
+      and _edv14.get("moratorium", "").startswith("no moratorium appears in the rules. Rule 11.3")
+      and "A Transport Permit is required" in _edv14.get("export", "")
+      and "March 2, 1997" in _edv14.get("export", "")
+      and "$0.206 per thousand gallons" in _edv14.get("export_fee", ""),
+      "  the exemption's ten acres, the spacing guideline, the drought rule, the transport permit and its fee are read")
+check(_vdv14 == {"rig_supply_exempt": "CONDITIONAL", "frac_supply_requires_permit": "NO",
+                 "production_water_requires_permit": "CONDITIONAL", "oilfield_well_registration": "REQUIRED",
+                 "meter_or_report": "CONDITIONAL", "export_permit_required": "YES",
+                 "term_or_temporary_permit": "SILENT"}
+      and _bdv14["rig_supply_exempt"]["rule"] == "Rule 3.1.A(3), A-1(1); Rule 13.2.A(1)-(2), B"
+      and _bdv14["frac_supply_requires_permit"]["rule"]
+      == "Rule 13.2.B(1)-(2); Rule 2, Oil and Gas Activities, Uses, or Purposes; Rule 3.1.B(2)"
+      and "do not say which governs" in _bdv14["frac_supply_requires_permit"]["note"]
+      and _bdv14["meter_or_report"]["rule"] == "Rule 5.4.A-C; Rule 13.2.A(1)-(2), B(8)"
+      and _bdv14["export_permit_required"]["rule"] == "Rule 14.1; Rule 14.2; Rule 14.5.D; Rule 14.6.C; Rule 3.1.B(3)"
+      and _bdv14.get("source_sha256") == "c57300960765ecce874c5f13a00bc5501b67738fccff41a116b6bd186c6f2e98"
+      and _bdv14.get("source_url") == "http://www.duvalgcd.com/docs/2026Rules.pdf"
+      and str(_bdv14.get("read_on")) == "2026-12-14" and "effective August 3, 2026" in _bdv14.get("read_from", "")
+      and "superseded" not in _bdv14,
+      "  an oilfield water well needs no Operating Permit under Rule 13.2, fracturing counted among the oil and gas "
+      "activities, with the newer Rule 3.1.B(2) set beside it as the rules leave it; a well able to make 25,000 "
+      "gallons a day is registered, metered and reported; water leaving the District needs a Transport Permit; and "
+      "no short-term permit class is named: read from the rules as adopted, by their hash")
+_rawdv14 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "duval-county-groundwater-conservation-district--907159ae.txt")
+_qdv14 = [a["quote"] for a in _bdv14.values() if isinstance(a, dict) and a.get("quote")]
+_tdv14 = None
+if os.path.exists(_rawdv14):
+    with open(_rawdv14, encoding="utf-8") as _fh:
+        _tdv14 = " ".join(_fh.read().split())
+_sdv14 = ("The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be "
+          "as determined by Rule 11.1.",
+          "An annual Production Limit will be included in the Operating Permit for an Existing Non-Exempt Well.",
+          "Proposed Wells may not be drilled within one hundred (100) feet of any property line.",
+          "The Transport Fee shall be $0.206 per thousand gallons of water transferred out of the District, which "
+          "fee shall increase by three percent (3%) January 1, 2026, and on each succeeding January 1 thereafter.",
+          "No Operating Permit is required to drill or operate a Registered Oil and Gas Water Supply Well.",
+          "An Operating Permit must be obtained under Rule 3.4 for a Well that does not qualify for an exemption "
+          "under Rule 3.1.A.")
+check(len(_qdv14) == 6 and (_tdv14 is None or all(" ".join(q.split()) in _tdv14 for q in _qdv14))
+      and (_tdv14 is None or all(q in _tdv14 for q in _sdv14))
+      and (_tdv14 is None or ("2 acre-feet/acre/year" not in _tdv14 and "fractur" in _tdv14.lower()))
+      and all(q in _edv14.get("basis", "") for q in _sdv14[:2])
+      and all(";" not in str(a.get("note") or "") for a in _bdv14.values() if isinstance(a, dict)),
+      f"  each of its six quotes, the two sentences the entry's basis rests on, the spacing and fee sentences and the "
+      f"two rules on an Operating Permit are the rules' own words, which no longer state 2 acre-feet/acre/year "
+      f"({'checked' if _tdv14 else 'the text is not on this machine'}), and no note carries a semicolon")
+_cdv14 = _dofdv14.clause("Duval County GCD")
+check(_cdv14.startswith("Duval County Groundwater Conservation District's own rules on oilfield water (Rules of the "
+                        "Duval County Groundwater Conservation District, effective August 3, 2026, read by hand "
+                        "2026-12-14): ")
+      and "water for hydraulic fracturing needs no permit (Rule 13.2.B(1)-(2); Rule 2, Oil and Gas Activities, Uses, "
+          "or Purposes; Rule 3.1.B(2))" in _cdv14
+      and "the District's office is the one to ask before such a well is drilled" in _cdv14
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 5.4.A-C; Rule "
+          "13.2.A(1)-(2), B(8))" in _cdv14
+      and "moving the water out of the district needs a permit (Rule 14.1; Rule 14.2; Rule 14.5.D; Rule 14.6.C; "
+          "Rule 3.1.B(3))" in _cdv14
+      and "silent on a short-term permit class — the rules say nothing either way, which is not an "
+          "exemption" in _cdv14
+      and "superseded" not in _cdv14 and _cdv14.endswith("the board decides each application"),
+      "  the GCD layer's short name reaches the block, and the clause says frac water needs no permit under Rule 13.2 "
+      "and whom to ask, metering in the cases the rules name, a permit to move the water out, and no short-term class")
+_qndv14 = _slgdv14.LINES["oilfield_supply_wells"]({"location.lat": 27.8828, "location.lon": -98.6178,
+                                                  "parcel.county": "Duval", "parcel.gcd": "Duval County GCD"}) or ""
+check("; Duval County Groundwater Conservation District's own rules on oilfield water (" in _qndv14
+      and "rules charge $0.206 per thousand gallons on water transported out of the district" in _qndv14
+      and _qndv14.index("own rules on oilfield water") < _qndv14.index("(TWDB Submitted Drillers' Reports"),
+      "  at Freer the oilfield supply wells line carries the transport fee and closes on the district's own rules, "
+      "before its source note")
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fh:
+    _dirdv14 = {d.get("name"): d for d in json.load(_fh)["districts"]}
+_stdv14 = sorted(n for n, b in _dofdv14.blocks().items() if isinstance(b, dict))
+check((_dirdv14.get(_ndv14) or {}).get("rules_status") == "NO_CAP" and len(_stdv14) == 92,
+      f"  the directory carries Duval County GCD as read with no per-acre cap, and {len(_stdv14)} districts carry an "
+      "oilfield block")
+release_stores()
+del _dofdv14, _slgdv14, _ymldv14, _ndv14, _edv14, _bdv14, _vdv14, _rawdv14, _qdv14, _tdv14, _sdv14, _cdv14, _qndv14
+del _dirdv14, _stdv14, _fh
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

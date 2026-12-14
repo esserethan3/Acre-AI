@@ -46,12 +46,13 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse as _urlp
 
 import robotsrule
 
 import refusalrecord
 import storeio
-from build_district_rule_docs import NOT_KEPT, count_not_kept, file_words, not_kept
+from build_district_rule_docs import NOT_KEPT, apart, count_not_kept, file_words, not_kept
 
 VERSION = "district-rule-passages-4"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
@@ -168,8 +169,10 @@ def draft_marks(text: str, link_text: str, url: str, limit: int = 6) -> list[str
 # "Approved" is a board's word for adopted (2026-12-13): Clearwater UWCD files its rules of 2026-08-26 as "rules
 # approved" and Bluebonnet GCD its rules of 2025-09-11 as "APPROVED", and each lost its place to an older file that
 # says "final" or "ADOPTED".
-ADOPTED = re.compile(r"\b(adopted|approved|as\s+amended|amended|final|effective|currently\s+in\s+effect|stamped)\b",
-                     re.I)
+# "Current" and "as of" say it too (2026-12-14): Panhandle GCD lists "Current Rules as of July 9, 2026", which ranked
+# level with a specification sheet filed "PER PGCD RULES" and lost to it once the sheet's page was crawled first.
+ADOPTED = re.compile(r"\b(adopted|approved|as\s+amended|amended|final|effective|currently\s+in\s+effect|current|"
+                     r"in\s+force|as\s+of|stamped)\b", re.I)
 # A title that says the document is no longer the rules. Mid-East Texas GCD lists "Previous District Rules (Effective
 # 10-24-2023)" above "Current District Rules (Effective 1-29-2026)", both "effective", and the first on the page was
 # read (2026-12-13).
@@ -183,13 +186,13 @@ PREVIOUS = re.compile(r"\b(previous|prior|superseded|former|old|archived?|repeal
 # file where no regex can tell which column it is reading.
 ABOUT_THE_RULES = re.compile(r"\b(comparison|compared\s+to|q\s*&\s*a|questions?\s+and\s+answers?|"
                              r"presentation|slide|diagram|"
-                             r"summary\s+of\s+(the\s+)?(proposed\s+)?(rule|change)|"
+                             r"summary\s+of\s+(the\s+)?(proposed\s+)?(district\s+)?(rules?|changes?)|"
                              r"rules?\s+summary)\b", re.I)
 # A district adopts more than one rulebook. Its driller rules, its hearing
 # procedure and its bylaws are real and adopted; none of them holds a
 # production limit, so they lose to the rules of the district when both exist.
 COMPANION = re.compile(r"\b(driller|hearing\s+(rules|procedures?)|investment\s+policy|"
-                       r"records?\s+(management|retention)|purchasing|personnel)\b", re.I)
+                       r"records?\s+(management|retention)|purchasing|personnel|specifications?)\b", re.I)
 # Bylaws only count as a companion when they are the whole document. Coastal
 # Plains publishes one file called "Rules and Bylaws", and demoting it for the
 # second half of its own title lost the rulebook.
@@ -214,12 +217,23 @@ COMPLETE = re.compile(r"\b(complete|full\s+text|consolidated|compiled|"
                       r"with\s+all\s+amendments)\b", re.I)
 
 
+# A rulebook in volumes (2026-12-14). Barton Springs/Edwards Aquifer CD posts "Rules and Bylaws Volume 1" and "Volume
+# 2", adopted the same day; its page lists the second first, which is the well construction standards. Each volume
+# after the first sorts one place later, inside its rank: the ranks above move by fives.
+VOLUME = re.compile(r"\bvol(?:ume)?\.?\s*([1-9])\b", re.I)
 _SEP = re.compile(r"[^0-9A-Za-z&]+")
+
+
+def title_words(doc: dict) -> str:
+    """The link's text and the file's address as words. The address's percent-escapes are decoded first (2026-12-14):
+    a file named "SPECIFICATIONS%20FOR%20NEW%20WELL..." had read as "SPECIFICATIONS 20FOR 20NEW 20WELL", so no pattern
+    saw a word after the first. Words the address runs together are set apart too ("2026ProposedRules")."""
+    return _SEP.sub(" ", f"{doc.get('link_text') or ''} {apart(_urlp.unquote(doc.get('url') or ''))}")
 
 
 def says_previous(doc: dict) -> bool:
     """True where the link's text or the file's address says the document is a previous version of the rules."""
-    return bool(PREVIOUS.search(_SEP.sub(" ", f"{doc.get('link_text') or ''} {doc.get('url') or ''}")))
+    return bool(PREVIOUS.search(title_words(doc)))
 
 
 def doc_rank(doc: dict) -> int:
@@ -227,7 +241,7 @@ def doc_rank(doc: dict) -> int:
     # Underscores and plus signs are word characters, so a filename like
     # NTVGCD_Proposed_Rule_Amendments.pdf defeats every \b in the patterns
     # below until the separators are spaces.
-    hay = _SEP.sub(" ", f"{doc.get('link_text') or ''} {doc.get('url') or ''}")
+    hay = title_words(doc)
     score = 0
     if DRAFT.search(hay):
         score += 100                    # a proposal, however it is named
@@ -243,6 +257,9 @@ def doc_rank(doc: dict) -> int:
         score -= 5                      # the title says this one is in force
     if PREVIOUS.search(hay):
         score += 25                     # the title says it no longer is
+    vol = VOLUME.search(hay)
+    if vol:
+        score += min(int(vol.group(1)) - 1, 4)   # of a rulebook in volumes the first is tried first
     return score
 
 
@@ -597,6 +614,9 @@ def passages(text: str, per_topic: int = 4, width: int = 320) -> dict:
     return out
 
 
+NOT_THE_RULEBOOK = 15       # doc_rank from here up: amendments alone, a companion, a document about the rules, a draft
+
+
 def repick_needed(held_rec: dict | None, ranked: list) -> bool:
     """True when some document now outranks the one this district already holds.
 
@@ -613,9 +633,18 @@ def repick_needed(held_rec: dict | None, ranked: list) -> bool:
     if not pick:
         return False
     rejected = {o.get("url") for o in ((held_rec or {}).get("passed_over") or [])}
+    # nor does a document the last pass could not fetch, where the earlier reading was kept for that
+    rejected |= set(((held_rec or {}).get("kept_from_an_earlier_reading") or {}).get("addresses_tried") or [])
     order = [d["url"] for d in ranked]
     if pick not in order:
-        return False        # the site no longer lists what we hold; that is the crawler's question
+        # The site no longer lists what was read. Until 2026-12-14 that was left to the crawler, and a district that
+        # posted new rules at a new address was never read again: eleven of the sixty-five looked at that day had. The
+        # first document not tried before is read where it ranks as a rulebook does (below an amendment, a companion,
+        # a document about the rules, a plan or a proposal), or no worse than the one held did. So a site left with a
+        # proposal alone does not put the proposal in place of its rules.
+        was = doc_rank({"link_text": (held_rec or {}).get("link_text"), "url": pick})
+        untried = [d for d in ranked if d["url"] not in rejected]
+        return bool(untried) and (doc_rank(untried[0]) < NOT_THE_RULEBOOK or doc_rank(untried[0]) <= was)
     # `ranked` is the reading order (in_reading_order): anything tried before the pick now outranks it, by its rank
     # or, within the pick's rank, by the later day its title states
     return any(u not in rejected for u in order[:order.index(pick)])
@@ -663,9 +692,10 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         if limit is not None and n >= limit:
             break
         n += 1
-        entry, passed_over, fetched_any = None, [], False
+        entry, passed_over, fetched_any, asked = None, [], False, []
         for doc in ranked[:TRIES]:
             path = raw_path(name, doc["url"])
+            asked.append(doc["url"])
             got, note = fetch(doc["url"], path, pause)
             fetched_any = fetched_any or bool(got)
             if not got and note.startswith(NOT_FETCHED):
@@ -719,9 +749,13 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
             # A LATER PASS DOES NOT UNDO AN EARLIER READING (2026-11-12). Where nothing could be fetched this pass —
             # a document its host's robots.txt now bars this reader from, or one gone from its address — what was read
             # before is still what the document said, and it is kept, marked with the day it was tried and why not.
+            # The addresses tried are kept beside the reason (2026-12-14), each one this pass asked for, whether the
+            # rule barred it or its host did not serve it, so that the next pass does not find the district waiting
+            # to be read again from a document this one already could not fetch.
             entry = dict(was, kept_from_an_earlier_reading={
                 "tried": _dt.date.today().isoformat(),
-                "why_not_read_now": entry.get("download") if entry.get("downloaded") is False else entry.get("reason")})
+                "why_not_read_now": entry.get("download") if entry.get("downloaded") is False else entry.get("reason"),
+                "addresses_tried": asked})
         held[name] = entry
         p = entry.get("passages") or {}
         print(f"  {name[:50]:52} {'ok ' if entry.get('readable') else 'no '}"

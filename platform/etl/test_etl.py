@@ -23333,8 +23333,9 @@ check({_n for _n, _x in _drivedocs} >= {"Guadalupe County Groundwater Conservati
       "  and they reach by LINK as well as by embed — Guadalupe links its rules, Mesa embeds them")
 
 _gu = _rd.get("Guadalupe County Groundwater Conservation District") or {}
-check(sum(1 for x in (_gu.get("documents") or []) if x.get("names_itself_rules")) >= 2,
-      "Guadalupe's site yields more than one document calling itself rules")
+check(sum(1 for x in (_gu.get("documents") or []) if x.get("names_itself_rules")) >= 1,
+      "Guadalupe's site yields a document calling itself rules (two until the look of 2026-12-14, which found its "
+      "rules at a new Drive address and its proposal no longer listed)")
 with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fh:
     _gp = json.load(_fh)["districts"].get("Guadalupe County Groundwater Conservation District") or {}
 check(_gp and _gp.get("link_text") == "GCGCD Rules" and not _gp.get("looks_like_a_draft"),
@@ -23514,8 +23515,11 @@ for _n in _RECOVERED:
     check(_named, f"{_n.split()[0]}: a document that calls itself rules is found ({len(_r.get('documents') or [])} candidates)")
     check(all(d.get("admitted_by") for d in (_r.get("documents") or [])),
           "  and every candidate records how it earned its place")
-    check(_named and _named[0]["served_content_type"] == "application/pdf",
-          "  the server having said it is a PDF, for a URL carrying no extension")
+    check(_named and (_named[0]["served_content_type"] == "application/pdf"
+                      or (_named[0].get("disallowed_by_robots")
+                          and _named[0]["admitted_by"].startswith("its label alone"))),
+          "  the server having said it is a PDF, for a URL carrying no extension; or, since the look of 2026-12-14, "
+          "the link admitted on its label alone, where the host's robots.txt does not let the crawler ask")
 
 # READ, NOT ENCODED. Locating and reading is not encoding, and all four rows
 # stay NOT_RESEARCHED until a value is taken from the text.
@@ -39069,10 +39073,12 @@ check(_fb282["document_url"] == "https://d.example/r2.pdf" and _fb282["downloade
       and _fb282["passed_over"][0]["why"].startswith(_fdr282.NOT_FETCHED),
       "  in a pass, a document the rule bars is passed over with the reason, and the next one naming itself rules is tried")
 check(_fk282["readable"] is True and _fk282["read_on"] == "2026-09-20" and _fk282["passages"] == {"production_limit": ["2 acre-feet per acre"]}
-      and set(_fk282["kept_from_an_earlier_reading"]) == {"tried", "why_not_read_now"}
+      and set(_fk282["kept_from_an_earlier_reading"]) == {"tried", "why_not_read_now", "addresses_tried"}
+      and _fk282["kept_from_an_earlier_reading"]["addresses_tried"] == ["https://d.example/private/r1.pdf",
+                                                                        "https://d.example/r2.pdf"]
       and "HTTP 404" in _fk282["kept_from_an_earlier_reading"]["why_not_read_now"],
-      "  and a pass in which nothing can be fetched keeps the reading made before, marked with the day it was tried and why "
-      "it was not read again")
+      "  and a pass in which nothing can be fetched keeps the reading made before, marked with the day it was tried, "
+      "the addresses tried and why it was not read again")
 
 # the management plans: a plan the rule bars is an attempt not fetched, and the next one listed is tried
 _wasm282 = (_mp282.DIRECTORY, _mp282.OUT, _mp282.RAW_DIR, _mp282._free_mb)
@@ -39595,15 +39601,22 @@ import contextlib as _cl425, io as _io425, shutil as _sh425, tempfile as _tf425 
 # the record's first entries, as committed
 with open(os.path.join(_REPO, "data", "crawl", "site_refusals.json"), encoding="utf-8") as _fh425:
     _rec425 = json.load(_fh425)["refused"]
+# The looks of 2026-12-14 at sixty-five districts' sites added four: three hosts a district's site only links to, and
+# one address of a fourth.
+_new425 = {"www.thryv.com/client-privacy-policy/", "www.nrcs.usda.gov", "wellowner.org",
+           "e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com"}
 check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwater.com", "hgsubsidence.org",
                        "kimblecountygcd.org", "northplainsgcd.org", "reevescountygcd.org", "spuwcd.org",
                        "www.bcragd.org", "www.ccgcd.org", "www.hcuwcd.org", "www.kimblecountygcd.org",
                        "www.lonestargcd.org", "www.middlepecosgcd.org", "www.pccd.org", "www.pgcd.org",
-                       "www.reevescountygcd.org", "www.spuwcd.org"}
-      and all(e["at"] in ("its robots.txt", "its home page") and e["at"] == _rr425.where(e["url"])
-              and _rr425.host(e["url"]) in (k, "www." + k, k[4:]) and e["to"] and e["on"] >= "2026-08-27"
+                       "www.reevescountygcd.org", "www.spuwcd.org"} | _new425
+      and all((e["at"] in ("its robots.txt", "its home page") and _rr425.host(e["url"]) in (k, "www." + k, k[4:]))
+              if "/" not in k else (e["at"] == "this address" and _rr425.address(e["url"]) == k)
+              for k, e in _rec425.items())
+      and all(e["at"] == _rr425.where(e["url"]) and e["to"] and e["on"] >= "2026-08-27"
               and (e["answer"] in ("HTTP 401", "HTTP 403", "HTTP 406", "HTTP 407", "HTTP 202 (a challenge)"))
               for k, e in _rec425.items())
+      and all(_rec425[k]["on"] == "2026-12-14" and _rec425[k]["answer"] == "HTTP 403" for k in _new425)
       and _rec425["www.pccd.org"]["on"] == "2026-09-17" and _rec425["www.pccd.org"]["answer"] == "HTTP 406"
       and [a["on"] for a in _rec425["haysgroundwater.com"]["also"]] == ["2026-08-27", "2026-09-22"]
       and _rec425["spuwcd.org"]["on"] == "2026-11-12" and _rec425["www.spuwcd.org"]["on"] == "2026-11-11"
@@ -39611,7 +39624,8 @@ check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwat
       "the record holds the 18 hosts the stores, the poller's state and the docs record as refusing: the nine that "
       "refused the rule-document locator on 2026-09-17, South Plains' two names, Middle Pecos' and North Plains' "
       "robots.txt of 2026-11-12, Kimble's and Reeves' of 2026-11-15 under both names, and Cow Creek's www. "
-      "host; a site that was down, or whose robots.txt disallows, is not a refusal")
+      "host; and four from the looks of 2026-12-14, three hosts a district's site links to and one address. A "
+      "site that was down, or whose robots.txt disallows, is not a refusal")
 
 _td425 = ""
 _was425 = (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
@@ -42472,7 +42486,9 @@ check(len(_q332) == 7 and (_t332 is None or all(" ".join(q.split()) in _t332 for
 _c332 = _dof332.clause("Prairielands GCD")
 check(_c332.startswith("Prairielands GCD's own rules on oilfield water (Prairielands Groundwater Conservation District, "
                        "District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, as amended and "
-                       "effective April 21, 2025, read by hand 2026-11-13)")
+                       "effective April 21, 2025, read by hand 2026-11-13. The District amended its rules effective "
+                       "August 17, 2026, which superseded these and are not yet read here, so what follows is what the "
+                       "earlier rules said)")
       and "water for hydraulic fracturing needs a permit (Rule 2.3(b); Rule 1.1(41))" in _c332
       and "water used in producing an oil or gas well needs a permit (Rule 5.6(b), (c); Rule 1.1(41))" in _c332
       and "moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own "
@@ -42567,7 +42583,9 @@ check(str(_e335.get("export", "")).startswith("§ 5.607: groundwater from a well
 _c335 = _dof335.clause("Hemphill County UWCD")
 check(_c335.startswith("Hemphill County Underground Water Conservation District's own rules on oilfield water (Hemphill "
                        "County Underground Water Conservation District Rules, including rules and amendments adopted "
-                       "through December 9, 2025, read by hand 2026-11-14)")
+                       "through December 9, 2025, read by hand 2026-11-14. The District adopted amendments to its "
+                       "rules through January 12, 2026, which superseded these and are not yet read here, so what "
+                       "follows is what the earlier rules said)")
       and "a well supplying a drilling rig is exempt on conditions (§ 2.003(54);" in _c335
       and "moving the water out of the district needs a permit, outside the cases the rules except (§ 5.603;" in _c335
       and "silent on water for hydraulic fracturing, water used in producing an oil or gas well — the rules say nothing "
@@ -43369,7 +43387,9 @@ check(len(_q354) == 5 and (_t354 is None or all(" ".join(q.split()) in _t354 for
 _c354 = _dof354.clause("Saratoga UWCD")
 check(_c354.startswith("Saratoga Underground Water Conservation District's own rules on oilfield water (Rules of the "
                        "Saratoga Underground Water Conservation District, published August 13, 2007, amended June 13, "
-                       "2022, December 1, 2023 and November 14, 2024, read by hand 2026-11-14)")
+                       "2022, December 1, 2023 and November 14, 2024, read by hand 2026-11-14. The District amended "
+                       "its rules on September 28, 2026, which superseded these and are not yet read here, so what "
+                       "follows is what the earlier rules said)")
       and "metering or reporting for such a well is required in the cases the rules name (Rule 3.7(a); Rule 5.6)" in _c354
       and "moving the water out of the district needs a permit, outside the cases the rules except (Rule 5.1; Rule 5.2; "
           "Rule 5.4)" in _c354
@@ -49178,23 +49198,31 @@ _g2mr13 = _slmr13.LINES["groundwater"]({"parcel.county": "Victoria", "parcel.maj
                                         "parcel.gcd": "Victoria County Groundwater Conservation District"}) or ""
 check("board order RES-20260615-01" in _glmr13 and "board order" not in _g2mr13,
       "  the groundwater line of a parcel in Refugio GCD carries the order, and a sister district's does not")
-_SUmr13 = (". The District adopted revised rules on {}, which superseded these and are not yet read here, so what "
-           "follows")
-# Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stand alone.
-_wtmr13 = {"Calhoun County GCD": "December 9, 2026"}
+_SUmr13 = ". The District {} {}, which superseded these and are not yet read here, so what follows"
+# Later the same day Victoria County and Texana GCDs' revised rules were read: Calhoun County's, a scan, stood alone.
+# The looks of 2026-12-14 found five more districts' rules replaced since their blocks were read: each is taken off
+# this list when its rules are read.
+_wtmr13 = {"Calhoun County GCD": ("adopted revised rules on", "December 9, 2026"),
+           "Hemphill County UWCD": ("adopted amendments to its rules through", "January 12, 2026"),
+           "Lower Trinity GCD": ("adopted revised rules on", "October 22, 2026"),
+           "Middle Trinity GCD": ("adopted revised rules on", "November 5, 2026"),
+           "Prairielands GCD": ("amended its rules effective", "August 17, 2026"),
+           "Saratoga UWCD": ("amended its rules on", "September 28, 2026")}
 _bkmr13 = _dfmr13.blocks()
 _snmr13 = sorted(n for n, o in _bkmr13.items() if isinstance(o, dict) and o.get("superseded"))
-check(all(_SUmr13.format(day) in _dfmr13.clause(n).split("):")[0] for n, day in _wtmr13.items())
+check(all(_SUmr13.format(*said) in _dfmr13.clause(n).split("):")[0] for n, said in _wtmr13.items())
       and not [n for n in ("Refugio GCD", "Victoria County GCD", "Texana GCD")
                if "superseded these" in _dfmr13.clause(n)]
-      and _snmr13 == ["Calhoun County Groundwater Conservation District"]
+      and len(_snmr13) == len(_wtmr13) and "Calhoun County Groundwater Conservation District" in _snmr13
       and all(len(_bkmr13[n]["superseded"]["revised_rules_sha256"]) == 64
-              and "have been superseded." in _bkmr13[n]["superseded"]["known_from"]
+              and ("have been superseded." in _bkmr13[n]["superseded"]["known_from"]
+                   or "looked at on 2026-12-14" in _bkmr13[n]["superseded"]["known_from"])
               and _bkmr13[n]["superseded"]["read_here"] == "not yet" for n in _snmr13),
       "the oilfield clause of Calhoun County GCD says, before any answer, that the District adopted revised rules "
       "this December which are not yet read here: its block quotes the District's own page and names the revised "
-      "rules by sha256. Refugio GCD's, whose rules stand, and Victoria County's and Texana's, whose revised rules "
-      "are read, say no such thing")
+      "rules by sha256. So do the clauses of the five districts whose sites listed later rules at the looks of "
+      "2026-12-14. Refugio GCD's, whose rules stand, and Victoria County's and Texana's, whose revised rules are "
+      "read, say no such thing")
 check(_dfmr13.render("X", {"read_from": "r", "read_on": "d", "superseded": "soon",
                            "frac_supply_requires_permit": {"value": "SILENT"}}).startswith(
           "X's own rules on oilfield water (r, read by hand d): silent on"),
@@ -49961,6 +49989,123 @@ import shutil as _shpg14                                                       #
 _shpg14.rmtree(_tdpg14, ignore_errors=True)
 del _frpg14, _ropg14, _ypg14, _gzpg14, _ff, _sc1pg14, _sc2pg14, _hpg14, _dpg14, _tdpg14, _tspg14, _fh, _d1pg14, _d2pg14
 del _aftpg14, _rspg14, _ospg14, _rdpg14, _odpg14, _docxpg14, _pinpg14, _saidpg14, _shpg14
+
+# ------------------------ a look between the sweeps: rules replaced at a new address are read again (2026-12-14)
+print("\na look between the sweeps: words run together, one permit, a rulebook at a new address, and a page that loads "
+      "empty")
+import build_district_rule_docs as _rdlk14                                     # noqa: E402
+import fetch_district_rules as _frlk14                                         # noqa: E402
+_Ulk14 = "https://x.example/files/"
+check([_rdlk14.apart(s) for s in ("2026ProposedRules", "GCDRules2024", "JaneExampleComments", "URIPublicHearing",
+                                  "e62693_b11c8cb255f84eeb999e94b682cc3839", "4E57B1C67F8A2F5076C9F74",
+                                  "DIstrict FInal", "July 15th, 2026", "rules2024")]
+      == ["2026 Proposed Rules", "GCD Rules 2024", "Jane Example Comments", "URI Public Hearing",
+          "e62693_b11c8cb255f84eeb999e94b682cc3839", "4E57B1C67F8A2F5076C9F74", "DIstrict FInal", "July 15th, 2026",
+          "rules2024"]
+      and _rdlk14.file_words(_Ulk14 + "2026ProposedRules.pdf") == "2026 Proposed Rules",
+      "words a file's name runs together are set apart at a capital: a proposal reads as one, a file named by a "
+      "hash stays whole, and a slip of the shift key is not read as an initial and a name")
+check(_rdlk14.not_kept("Download Here (PDF)", _Ulk14 + "JaneExampleRevisions.pdf") == "may_name_a_person"
+      and _rdlk14.not_kept("Download", _Ulk14 + "ExampleCommentsOnProposedRules.pdf") == "comments_on_a_proposal"
+      and _rdlk14.not_kept("2026 District Rules here", _Ulk14 + "2026Rules.pdf") is None
+      and _rdlk14.not_kept("Annual Report", _Ulk14 + "FInal Annual Report Version 1.pdf") is None,
+      "  so a name or a comment written with its words run together is counted and not kept, and the rules are kept")
+check([_rdlk14.not_kept(l, u) for l, u in (
+          ("Production Permit", _Ulk14 + "GPP+015+Example+Ranch+Production+Permit+filed.pdf"),
+          ("Order Issuing Amended Production Permit", _Ulk14 + "a.pdf"), ("Draft permit", _Ulk14 + "a.pdf"),
+          ("Production permit GPP 014", _Ulk14 + "a.pdf"), ("Production Permit", "https://x.example/permits/"),
+          ("Production Permit Application", _Ulk14 + "a.pdf"), ("Permit Rules", _Ulk14 + "a.pdf"),
+          ("Permits", _Ulk14 + "a.pdf"), ("Operating Permit Requirements", _Ulk14 + "a.pdf"))]
+      == ["one_permit"] * 4 + [None] * 5 and "one_permit" in _rdlk14.NOT_KEPT,
+      "  a link to one permit, to an order issuing one or to a draft of one is counted and not kept, as a permit is "
+      "filed under its holder's name. A page of permits, an application, the permit rules and a list are not one "
+      "permit")
+_spk14 = {"link_text": "here", "url": _Ulk14 + "SPECIFICATIONS%20FOR%20NEW%20WELL%20PER%20XGCD%20RULES%20DATED.pdf"}
+_crk14 = {"link_text": "Current Rules as of July 9, 2026", "url": _Ulk14 + "038525_7264668440f548f2.pdf"}
+_v1k14 = {"link_text": "View Document", "url": _Ulk14 + "Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf"}
+_v2k14 = {"link_text": "View Document", "url": _Ulk14 + "Rules-and-Bylaws-Volume-2-10.16.2026_FINAL.pdf"}
+check("SPECIFICATIONS FOR NEW WELL PER XGCD RULES DATED" in _frlk14.title_words(_spk14)
+      and (_frlk14.doc_rank(_spk14), _frlk14.doc_rank(_crk14)) == (20, -5)
+      and _frlk14.in_reading_order([_spk14, _crk14])[0] is _crk14
+      and _frlk14.in_reading_order([_crk14, _spk14])[0] is _crk14
+      and (_frlk14.doc_rank(_v1k14), _frlk14.doc_rank(_v2k14)) == (-5, -4)
+      and _frlk14.in_reading_order([_v2k14, _v1k14])[0] is _v1k14
+      and _frlk14.doc_rank({"link_text": "Rules as of December 28, 2023", "url": _Ulk14 + "r.pdf"}) == -5
+      and _frlk14.doc_rank({"link_text": "Current proposed rules", "url": _Ulk14 + "p.pdf"}) == 95
+      and _frlk14.doc_rank({"link_text": "Summary of District Rules Amended August 17, 2026",
+                            "url": _Ulk14 + "s.pdf"}) == 45,
+      "the reader ranks a title that says current or as of with the rules in force, a specification sheet filed "
+      "under the rules as a companion whichever page was crawled first, the first volume of a rulebook before the "
+      "second, and a summary of the rules as a document about them. An address's percent-escapes are decoded first")
+_newk14 = {"link_text": "District Rules", "url": _Ulk14 + "rules-2026.pdf", "names_itself_rules": True}
+_prk14 = {"link_text": "Draft Rules V3", "url": _Ulk14 + "Rules-DRAFT-REDLINE-V3.docx", "names_itself_rules": True}
+_amk14 = {"link_text": "District Rules-effective January 1, 2023",
+          "url": _Ulk14 + "ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-FINAL.pdf?v=2", "names_itself_rules": True}
+_hk14 = {"document_url": _Ulk14 + "rules-2018.pdf", "link_text": "District Rules"}
+_hak14 = {"document_url": _Ulk14 + "ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-FINAL.pdf",
+          "link_text": "District Rules-effective January 1, 2023"}
+check(_frlk14.repick_needed(_hk14, [_newk14]) is True and _frlk14.repick_needed(_hk14, [_prk14]) is False
+      and _frlk14.repick_needed(dict(_hk14, passed_over=[{"url": _newk14["url"]}]), [_newk14]) is False
+      and _frlk14.repick_needed(_hk14, [dict(_newk14, url=_hk14["document_url"])]) is False
+      and _frlk14.repick_needed(_hak14, [_amk14]) is True and _frlk14.repick_needed(_hk14, []) is False
+      and _frlk14.repick_needed({}, [_newk14]) is False,
+      "  a district whose site no longer lists the document read, and lists a rulebook at another address, is read "
+      "again. One left with a draft alone is not, nor one whose new document was tried before and passed over, and "
+      "an amendment in place of the amendment read is")
+_tdk14 = tempfile.mkdtemp(prefix="look-")
+_dirk14, _stk14 = os.path.join(_tdk14, "directory.json"), os.path.join(_tdk14, "docs.json")
+with open(_dirk14, "w", encoding="utf-8") as _fh:
+    json.dump({"districts": [{"name": "X GCD", "kind": "k", "rules_status": "VERIFIED", "contact_list": None,
+                              "website": "https://x.example/", "overlay": {"counties": ["Example"]}}]}, _fh)
+_wask14 = {"reachable": True, "looked_at": "2026-09-16", "pages": [],
+           "documents": [{"url": _Ulk14 + "rules.pdf", "link_text": "District Rules", "names_itself_rules": True}]}
+_gotk14 = {}
+_realk14 = (_rdlk14.discover, _rdlk14.DIRECTORY)
+try:
+    _rdlk14.DIRECTORY = _dirk14
+    for _tag, _docs in (("empty", []), ("a draft alone", [_prk14]), ("new rules", [_newk14])):
+        with open(_stk14, "w", encoding="utf-8") as _fh:
+            json.dump({"meta": {"built": "2026-09-17"}, "districts": {"X GCD": _wask14}}, _fh)
+        _rdlk14.discover = lambda site, pause=0, _d=_docs: {"reachable": True, "status": 200, "documents": list(_d),
+                                                            "pages": [{"url": site, "status": 200, "role": "home"}]}
+        _rdlk14.build(pause=0, out_path=_stk14, only_unresearched=False, only="X GCD")
+        with open(_stk14, encoding="utf-8") as _fh:
+            _gotk14[_tag] = json.load(_fh)
+finally:
+    _rdlk14.discover, _rdlk14.DIRECTORY = _realk14
+_ek14, _dk14, _nk14 = (_gotk14[t]["districts"]["X GCD"] for t in ("empty", "a draft alone", "new rules"))
+check(all(r["documents"] == _wask14["documents"] and r["looked_at"] == "2026-09-16"
+          and r["looked_at_again"]["why_not_read"] == _rdlk14.NO_RULES_FOUND_AGAIN for r in (_ek14, _dk14))
+      and [d["url"] for d in _nk14["documents"]] == [_newk14["url"]] and _nk14["looked_at_before"] == "2026-09-16"
+      and "looked_at_again" not in _nk14 and all(_gotk14[t]["meta"]["built"] == "2026-09-17" for t in _gotk14),
+      "a look at one district that reaches its site and finds no rules there, or a draft alone, keeps the earlier "
+      "record and notes the look: a page that loads another way on the day undoes nothing. One that finds the "
+      "rules puts its record in place, and none of them moves the day of the store's last whole crawl")
+with open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encoding="utf-8") as _fh:
+    _ixk14 = json.load(_fh)
+with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fh:
+    _psk14 = json.load(_fh)["districts"]
+_agk14 = {n: r["looked_at_again"] for n, r in _ixk14["districts"].items() if r.get("looked_at_again")}
+_mvk14 = sorted(n for n, r in _psk14.items() if r.get("read_on") == "2026-12-14")
+_listk14 = {n: {d["url"] for d in _ixk14["districts"][n].get("documents") or []} for n in _mvk14}
+check(set(_ixk14["meta"]["not_kept"]) <= set(_rdlk14.NOT_KEPT) and _ixk14["meta"]["not_kept"].get("one_permit", 0) >= 18
+      and _ixk14["meta"]["built"] == "2026-09-17"
+      and sum(1 for r in _ixk14["districts"].values() if r.get("looked_at") == "2026-12-14") >= 50
+      and all(_rdlk14._names_rules(_ixk14["districts"][n]) or "robots" in a["why_not_read"]
+              or "not asked" in a["why_not_read"] or "Error" in a["why_not_read"] for n, a in _agk14.items())
+      and len(_mvk14) >= 10 and all(_psk14[n]["document_url"] in _listk14[n] for n in _mvk14)
+      and all("robots.txt disallows" in _psk14[n]["kept_from_an_earlier_reading"]["why_not_read_now"]
+              for n in ("Guadalupe County Groundwater Conservation District",
+                        "North Texas Groundwater Conservation District")),
+      "the index holds the looks of 2026-12-14 at the districts' sites, its day of the last whole crawl unmoved; a "
+      "record kept from an earlier look still names the district's rules; each district the reader read that day "
+      "is read from a document the index lists; and two whose new address their robots.txt disallows keep their "
+      "earlier reading, with the reason")
+import shutil as _shk14                                                        # noqa: E402
+_shk14.rmtree(_tdk14, ignore_errors=True)
+del _rdlk14, _frlk14, _Ulk14, _spk14, _crk14, _v1k14, _v2k14, _newk14, _prk14, _amk14, _hk14, _hak14, _tdk14
+del _dirk14, _stk14, _fh, _wask14, _gotk14, _realk14, _tag, _docs, _ek14, _dk14, _nk14, _ixk14, _psk14, _agk14
+del _mvk14, _listk14, _shk14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

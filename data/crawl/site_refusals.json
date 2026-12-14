@@ -15,7 +15,7 @@
    "landfeeds",
    "read_district_fee_docs"
   ],
-  "updated": "2026-11-16",
+  "updated": "2026-12-14",
   "first_entries": "the refusals the crawlers' stores and the poller's state file held on 2026-11-16, and those the docs record from the trials of 2026-11-12 and the probes of 2026-11-15"
  },
  "refused": {
@@ -33,6 +33,13 @@
      "to": "the permit-register locator (fetch_district_permit_registers.py)"
     }
    ]
+  },
+  "e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com": {
+   "on": "2026-12-14",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com/robots.txt",
+   "to": "the rule-document locator (build_district_rule_docs.py)"
   },
   "fbsubsidence.org": {
    "answer": "HTTP 406",
@@ -125,6 +132,13 @@
     }
    ]
   },
+  "wellowner.org": {
+   "on": "2026-12-14",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://wellowner.org/robots.txt",
+   "to": "the rule-document locator (build_district_rule_docs.py)"
+  },
   "www.bcragd.org": {
    "answer": "HTTP 403",
    "at": "its home page",
@@ -194,6 +208,13 @@
    "url": "https://www.middlepecosgcd.org/robots.txt",
    "note": "its robots.txt was served to the fee-document locator's name on 2026-11-11 and to the home-page probe's on 2026-11-15"
   },
+  "www.nrcs.usda.gov": {
+   "on": "2026-12-14",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "http://www.nrcs.usda.gov/robots.txt",
+   "to": "the rule-document locator (build_district_rule_docs.py)"
+  },
   "www.pccd.org": {
    "answer": "HTTP 406",
    "at": "its home page",
@@ -238,6 +259,13 @@
    "on": "2026-11-11",
    "to": "the fee-document locator (fetch_district_fee_docs.py)",
    "url": "http://www.spuwcd.org/robots.txt"
+  },
+  "www.thryv.com/client-privacy-policy/": {
+   "on": "2026-12-14",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.thryv.com/client-privacy-policy/",
+   "to": "the rule-document locator (build_district_rule_docs.py)"
   }
  }
 }

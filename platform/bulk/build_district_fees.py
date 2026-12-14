@@ -184,6 +184,16 @@ HAND_READ = {
                  "Water Code 36.205. It is in the SECOND of two documents held for this district")},
     "Brewster County Groundwater Conservation District": {
         "note": "read; states a ceiling and sends the rate to resolution and order on the budget"},
+    "Duval County Groundwater Conservation District": {
+        "page": 92,
+        "charged_on": "EXPORT_OR_TRANSPORT",
+        "note": ("read against the rules effective August 3, 2026, which the District's site lists since the look of "
+                 "2026-12-14; Rule 14.6.C sets the Transport Fee that the holder of a Transport Permit pays each year: "
+                 "'The Transport Fee shall be $0.206 per thousand gallons of water transferred out of the District, "
+                 "which fee shall increase by three percent (3%) January 1, 2026, and on each succeeding January 1 "
+                 "thereafter.' It is a fee on water moved out of the District and no fee on production. Rule 14.6.B "
+                 "lets the District modify the rate at any time, and Rule 1.8 leaves the administrative fees to a fee "
+                 "schedule set by the Board. The rules of 2018 read before named no figure")},
     "Kinney County Groundwater Conservation District": {
         "charged_on": "PRODUCTION_OR_WITHDRAWAL",
         "note": ("read; Rule 7.01(E) of the rules adopted December 16, 2025, 'Limit on Water Use Fees', caps the WATER "

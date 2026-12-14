@@ -49770,7 +49770,107 @@ check(not [t for t in ("Rules of the Victoria County Groundwater Conservation Di
       and _nkgn13("Rules", "https://x.org/files/jeff-davis-county-uwcd-rules.pdf") is None
       and _nkgn13("will serve letter rules", _Ugn13 + "r.pdf") is None,
       "  a county, a town or a lake named for a person is no person, nor a given name before a word for a document")
+check(_nkgn13("Jeff Davis's Rules", _Ugn13 + "r.pdf") is None
+      and _nkgn13("Jane Example's Rules", _Ugn13 + "r.pdf") == "may_name_a_person",
+      "  a place known by both words is the place still where it is written with a possessive (2026-12-14)")
 del _rdgn13, _prgn13, _gngn13, _nkgn13, _Ugn13
+
+# ------------------------ the masker shows a word only where the repository's own writing vouches for it (2026-12-14)
+print("\nthe masker: a word that may be part of a person's name is a shape, by the docs' own words and by how a "
+      "name is written")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import io as _iomk14                                                           # noqa: E402
+import contextlib as _clmk14                                                   # noqa: E402
+import masked as _mk14                                                         # noqa: E402
+_m14, _vmk14 = _mk14.mask, _mk14.vocabulary()
+check(not _vmk14["plain"] & _vmk14["given"] and {"wells", "permit", "district", "rules"} <= _vmk14["plain"]
+      and not _vmk14["plain"] & {"howard", "smith", "jane"} and {"gcd", "uwcd"} <= _vmk14["acronyms"]
+      and not [p for p in _vmk14["pairs"] if p[0] in _vmk14["given"] or p[1] in _vmk14["given"]]
+      and not _vmk14["pairs"] & {("howard", "smith"), ("smith", "comments"), ("grant", "howard"), ("hill", "letter")},
+      f"the masker's vocabulary is the docs' own: {len(_vmk14['plain'])} words their prose writes in small letters, no "
+      "given name and no county's name among them but a word such as 'wells'; the acronyms they write only in "
+      "capitals; and no pair of words that begins or ends with a given name, or that these checks use as a name")
+check([_m14(s) for s in ("Alternate Rule Revisions by Jane Example (Version 20261029)",
+                         "XGCD+-+Jane+Example+Revisions+w+Other+Provisions+-+Ver+20261029.pdf",
+                         "https://x.org/files/jane-example-alternate-revisions.pdf",
+                         "Rules proposed by Example, Jane", "COMMENTS OF JANE EXAMPLE ON THE PROPOSED RULES",
+                         "jane example,permit 12,registered wells")]
+      == ["Alternate Rule Revisions by Xxxx Xxxxxxx (Version 20261029)",
+          "XXXX+-+Xxxx+Xxxxxxx+Revisions+w+Other+Provisions+-+Ver+20261029.pdf",
+          "https://x.org/files/xxxx-xxxxxxx-alternate-revisions.pdf",
+          "Rules proposed by Xxxxxxx, Xxxx", "COMMENTS OF XXXX XXXXXXX ON THE PROPOSED RULES",
+          "xxxx xxxxxxx,permit 12,registered wells"],
+      "  a given name is a shape and so is the word after it: in a link's text, in a file's name with plus signs or "
+      "in small letters, surname first, in capitals, and in a text all in small letters")
+check([_m14(s) for s in ("Director Example moved to adopt the rules", "Comments of J. Example on the Proposed Rules",
+                         "prepared by J. D. Example for the District", "Signed: Pat Example, President",
+                         "Example, P.G.", "General Manager (Example)", "director-example-memo.pdf",
+                         "j-example-comments.pdf")]
+      == ["Director Xxxxxxx moved to adopt the rules", "Comments of J. Xxxxxxx on the Proposed Rules",
+          "prepared by J. D. Xxxxxxx for the District", "Signed: Xxx Xxxxxxx, President", "Xxxxxxx, P.G.",
+          "General Manager (Xxxxxxx)", "director-xxxxxxx-memo.pdf", "j-xxxxxxx-comments.pdf"]
+      and all(_m14(s) == s for s in ("General Manager (Version 20261015)", "A. Definitions",
+                                     "B. Exemptions from Permitting", "appendix-b-rules.pdf")),
+      "  an ordinary word is a shape where a name's word is written: after a title, after an initial in a line or "
+      "two initials, before a comma and a title or 'P.G.', in parentheses after a title. A version after a title, a "
+      "heading after its letter and a rule after an appendix's letter are not")
+check([_m14(s) for s in ("Howard Smith Comments", "Smith Comments on the Draft", "Hill Letter",
+                         "Will Example and Grant Howard", "Victoria Example", "smith-comments.pdf")]
+      == ["Xxxxxx Xxxxx Comments", "Xxxxx Comments on the Draft", "Xxxx Letter", "Xxxx Xxxxxxx and Xxxxx Xxxxxx",
+          "Xxxxxxxx Xxxxxxx", "xxxxx-comments.pdf"]
+      and all(_m14(s) == s for s in ("Howard County and Martin County", "Reeves, Ward and Loving counties",
+                                     "Rules of the Victoria County Groundwater Conservation District",
+                                     "Hill Country UWCD", "reeves-county-gcd-rules-2024.pdf")),
+      "  a county's name is shown as a county's, before 'County' or in a list that ends in 'counties', and beside a "
+      "word the docs write it beside. Anywhere else it is a shape, and so is a word that is also a given name before "
+      "a capitalised word that is no word for a document")
+check(all(_m14(s) == s for s in (
+          "The Board may grant a permit to a Person who owns a Well", "Registered Wells and Permitted Wells",
+          "Adopted June 15, 2026 and amended May 2026", "the board will mark the well and bill the owner in may",
+          "Texas Water Code Chapter 36 and the Texas Commission on Environmental Quality (TCEQ)",
+          "the Edwards Aquifer and the Carrizo-Wilcox Aquifer in Gonzales County",
+          "GCDs and UWCDs and the GCD's rules", "Section 36.117 of the Texas Water Code",
+          "U.S. Geological Survey", "Middle Pecos GCD and Brazos Valley GCD")),
+      "  a rule's own prose is shown as written: its defined terms, a month beside its day or year, a given name's "
+      "word in small letters where the docs write it so ('mark', 'bill'), the agencies, the aquifers, the acronyms")
+# two words the repository does not use, put together here so that this file does not teach them to the masker
+_u1mk14, _u2mk14 = "zzy" + "zx", "qwe" + "rtu"
+_U1mk14, _U2mk14 = _u1mk14.capitalize(), _u2mk14.capitalize()
+check(_m14(f"{_U1mk14} {_U2mk14} Rules, {_u1mk14} {_u2mk14}") == "Xxxxx Xxxxxx Rules, xxxxx xxxxxx"
+      and _m14("contact jane.example@district.org or (512) 555-0100")
+      == "contact xxxx.xxxxxxx@district.org or (999) 999-9999"
+      and _m14(f"{_U1mk14} 0.5 acre-feet per acre") == "Xxxxx 0.5 acre-feet per acre"
+      and _m14(f"{_U1mk14} 0.5 acre-feet per acre", frozenset({_u1mk14})).startswith(_U1mk14)
+      and _m14("Jane Example", frozenset({"jane"})) == "Jane Xxxxxxx",
+      "  a word the repository does not use is a shape in any letters; an address's local part and a telephone "
+      "number's digits are shapes; and a word the caller asks to see is shown")
+_dmk14 = tempfile.mkdtemp(prefix="masked-")
+_fmk14 = os.path.join(_dmk14, "pages.txt")
+with open(_fmk14, "w", encoding="utf-8") as _fh:
+    _fh.write("RULES OF THE DISTRICT\nAdopted by Director Example\n\fRule 1. Definitions\nJane Example signs here\n\f")
+
+
+def _runmk14(args, stdin=""):
+    out, was = _iomk14.StringIO(), sys.stdin
+    sys.stdin = _iomk14.StringIO(stdin)
+    try:
+        with _clmk14.redirect_stdout(out):
+            rc = _mk14.main(list(args))
+    finally:
+        sys.stdin = was
+    return rc, out.getvalue()
+
+
+check(_runmk14([_fmk14, "2"]) == (0, "===== page 2 of 3\nRule 1. Definitions\nXxxx Xxxxxxx signs here\n")
+      and _runmk14([_fmk14, "--grep", "example"]) == (0, "p.1: Adopted by Director Xxxxxxx\n"
+                                                             "p.2: Xxxx Xxxxxxx signs here\n")
+      and _runmk14(["--show", _u1mk14], f"{_U1mk14} and Jane Example\n") == (0, f"{_U1mk14} and Xxxx Xxxxxxx\n"),
+      "  the tool prints a text's pages by its form feeds, the lines a pattern finds with their pages, and standard "
+      "input line by line, each through the masker")
+import shutil as _shmk14                                                       # noqa: E402
+_shmk14.rmtree(_dmk14, ignore_errors=True)
+del _iomk14, _clmk14, _mk14, _m14, _vmk14, _dmk14, _fmk14, _fh, _runmk14, _shmk14, _u1mk14, _u2mk14
+del _U1mk14, _U2mk14
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

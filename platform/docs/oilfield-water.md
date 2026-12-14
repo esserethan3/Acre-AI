@@ -7929,9 +7929,6 @@ line that needs another of the parcel's fields stays silent there, which is not 
   per-acre thresholds of Sterling County UWCD, Kimble County GCD, Reeves County GCD and Pecan Valley GCD, which
   turn on acreage. Those need a form of their own. A daily figure is held to the average day of a year's need:
   a peak may reach it sooner, and the read knows nothing of peaks.
-- **A spacing topic the districts table shows open (from 2026-12-14):** `district_table.py` counts spacing as
-  read on the fields `spacing` and `min_tract_acres`. Six read entries hold it under another name, the five-band
-  table of Blanco-Pedernales GCD among them, and the table says of each that the topic remains to be read.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -16396,3 +16393,44 @@ than before. Pyright finds no error in `readiness.py`.
 **What is not done.** The thresholds named under "Still to do" are not listed yet. The read does not know which
 aquifer a well would be completed in, beyond the major aquifer under the parcel: TWDB's minor aquifer layer
 holds the Marble Falls, and could settle that one. A peak daily rate is not held to a daily figure.
+
+## The districts table credits a rule held under a name of its own (2026-12-14)
+
+**Why.** `district_table.py` counted the topic "spacing / tract size" as read on two field names, `spacing` and
+`min_tract_acres`, and "export" on `export` alone. Eight entries hold such a rule, read line by line, under the
+name that says what kind of rule it is. The table showed the topic open for each, in a column that promises a
+blank is "a rule nobody here has read".
+
+| District | Topic | The field that holds the rule |
+|---|---|---|
+| Blanco-Pedernales GCD | spacing | `spacing_by_projected_pumping`: five bands by gallons a minute |
+| Terrell County GCD | spacing | `spacing_by_casing_size`: four bands by casing diameter |
+| Irion County WCD | spacing | `spacing_by_aquifer`: two bands, one double the other |
+| Presidio County UWCD | spacing | `spacing_examples_as_printed`: a foot for each gallon a minute |
+| Santa Rita UWCD | spacing | `property_line_setback_ft`: 660 feet from a property line |
+| Comal Trinity GCD | spacing | `spacing_is_the_binding_instrument`: a chapter of spacing rules |
+| Middle Trinity GCD | export | `export_needs_no_separate_permit`: Rule 12.1 |
+| Irion County WCD | export | `export_note`, with its adopted fee |
+
+**What changed.** The builder names those fields beside the ones it had, in `SPACING_FIELDS` and
+`EXPORT_FIELDS`.
+
+| Topic | Held, was | Held, is | Open, is |
+|---|---:|---:|---:|
+| spacing / tract size | 53 | 59 | 42 |
+| export | 87 | 89 | 12 |
+
+The fields are named one by one, as the production-limit fields are. A match on "spacing" or "setback" in a
+name would credit `spacing_exception`, which is a way out of a rule and not the rule, and the
+`a_setback_rate_is_not_a_per_acre_rate` of Calhoun County and Refugio GCDs, which is about production. Nothing
+else reads these lists: no letter, queue or score turns on a topic count.
+
+**Tests.** A block of two checks. The eight are credited, each on a field its entry holds and with the plain
+field absent. The two entries that hold only the setback-rate remark are not credited, no exception, variance
+or waiver field is named, and the page prints the counts the builder makes. The suite then passed in full:
+9,310 checks, two more than before.
+
+**What was looked at and left.** The other topics, for the same fault. No read entry holds a moratorium, a
+management zone or a date under another name. Guadalupe County GCD's `drought_plan_threshold_afy` and North
+Texas GCD's `drought_buffer_raises_the_cap_it_does_not_cut_it` touch on drought, and neither is a reading of a
+curtailment rule, so the topic stays open for both.

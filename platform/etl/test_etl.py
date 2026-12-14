@@ -50799,6 +50799,55 @@ del (_rdth14, _ymlth14, _fhth14, _dth14, _withth14, _itth14, _eth14, _bpth14, _l
      _prth14, _linesth14, _w1th14, _t1th14, _w0th14, _t0th14, _wEth14, _tEth14, _wTth14, _tTth14, _clth14, _tl,
      _others)
 
+# ---------------------------------------- the districts table: a rule held under a name of its own (2026-12-14)
+# The table counted spacing as read on `spacing` and `min_tract_acres` alone, and export on `export` alone, and showed
+# the topic open for eight entries whose rule was read and is held under the name of its kind. The fields are named
+# one by one in the builder: a match on a word in a name would credit a remark about a rule as the rule.
+print("\nThe districts table credits a spacing or export rule held under a name of its own")
+import district_table as _tbsp14                                              # noqa: E402
+import yaml as _ymlsp14                                                       # noqa: E402
+_rssp14 = _tbsp14.rows()[0]
+_rwsp14 = {r["name"]: r for r in _rssp14}
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhsp14:
+    _dsp14 = (_ymlsp14.safe_load(_fhsp14) or {}).get("districts") or {}
+_sixsp14 = {"Blanco-Pedernales Groundwater Conservation District": "spacing_by_projected_pumping",
+            "Terrell County Groundwater Conservation District": "spacing_by_casing_size",
+            "Irion County Water Conservation District": "spacing_by_aquifer",
+            "Presidio County Underground Water Conservation District": "spacing_examples_as_printed",
+            "Santa Rita Underground Water Conservation District": "property_line_setback_ft",
+            "Comal Trinity Groundwater Conservation District": "spacing_is_the_binding_instrument"}
+_twosp14 = {"Middle Trinity Groundwater Conservation District": "export_needs_no_separate_permit",
+            "Irion County Water Conservation District": "export_note"}
+_ensp14 = lambda n: _dsp14.get(_rwsp14[n]["rules_key"]) or {}                 # noqa: E731
+check(all(_rwsp14[n]["topics"]["spacing / tract size"] and _ensp14(n).get(f) and f in _tbsp14.SPACING_FIELDS
+          and not _ensp14(n).get("spacing") and _ensp14(n).get("min_tract_acres") is None
+          for n, f in _sixsp14.items())
+      and all(_rwsp14[n]["topics"]["export"] and _ensp14(n).get(f) and f in _tbsp14.EXPORT_FIELDS
+              and not _ensp14(n).get("export") for n, f in _twosp14.items())
+      and _ensp14("Santa Rita Underground Water Conservation District")["property_line_setback_ft"] == 660,
+      "six entries' spacing rules and two entries' export rules, each held under the name of its kind, count as "
+      "read in the districts table: Blanco-Pedernales, Terrell County, Irion County, Presidio County, Santa Rita "
+      "and Comal Trinity for spacing, Middle Trinity and Irion County for export")
+_nosp14 = ("Calhoun County Groundwater Conservation District", "Refugio Groundwater Conservation District")
+_hsp14 = sum(1 for r in _rssp14 if r["topics"]["spacing / tract size"])
+_xsp14 = sum(1 for r in _rssp14 if r["topics"]["export"])
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp14:
+    _pgsp14 = _fhsp14.read()
+check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[n]["topics"]["spacing / tract size"]
+          for n in _nosp14)
+      and not any("exception" in f or "variance" in f or "waiver" in f
+                  for f in _tbsp14.SPACING_FIELDS + _tbsp14.EXPORT_FIELDS)
+      and dict(_tbsp14.TOPICS)["spacing / tract size"] is _tbsp14.SPACING_FIELDS
+      and dict(_tbsp14.TOPICS)["export"] is _tbsp14.EXPORT_FIELDS
+      and _hsp14 >= 59 and _xsp14 >= 89
+      and f"| spacing / tract size | {_hsp14} | {len(_rssp14) - _hsp14} |" in _pgsp14
+      and f"| export | {_xsp14} | {len(_rssp14) - _xsp14} |" in _pgsp14,
+      f"  a remark about a rule is not credited as the rule: Calhoun County's and Refugio's note on a setback rate "
+      f"leaves spacing open, no exception, variance or waiver field is named, and the page prints the counts the "
+      f"builder makes, {_hsp14} of {len(_rssp14)} for spacing and {_xsp14} for export")
+del (_tbsp14, _ymlsp14, _rssp14, _rwsp14, _fhsp14, _dsp14, _sixsp14, _twosp14, _ensp14, _nosp14, _hsp14, _xsp14,
+     _pgsp14)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

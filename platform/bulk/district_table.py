@@ -78,11 +78,24 @@ PRODUCTION_LIMIT_FIELDS = ("production_limit_afy_per_acre", "by_aquifer_afy_per_
 # Aquifer Authority's null stays open, as it should: its exempt_note says its
 # exemptions were not read.
 PERMIT_THRESHOLD_FIELDS = ("exempt_gpd", "the_exemptions_are_use_based_with_no_volume_threshold")
+# SPACING READ AND HELD UNDER A NAME OF ITS OWN IS STILL READ (2026-12-14). On `spacing` and `min_tract_acres` alone
+# the table showed the topic open for six districts whose spacing rules were read line by line, each held under the
+# name that says what kind of rule it is: Blanco-Pedernales' table by projected pumping, Terrell County's bands by
+# casing size, Irion County's by aquifer, Presidio County's printed examples, Santa Rita's 660 feet from a property
+# line, and Comal Trinity's chapter of spacing rules. The fields are named one by one. A match on "spacing" or
+# "setback" in a name would be worse than the fault: spacing_exception is a way out of a rule and not the rule, and
+# Calhoun County's and Refugio's a_setback_rate_is_not_a_per_acre_rate is about production.
+SPACING_FIELDS = ("spacing", "min_tract_acres", "spacing_by_projected_pumping", "spacing_by_casing_size",
+                  "spacing_by_aquifer", "spacing_examples_as_printed", "property_line_setback_ft",
+                  "spacing_is_the_binding_instrument")
+# The same for export: Middle Trinity's entry says in export_needs_no_separate_permit that moving water out needs no
+# permit of its own, and Irion County's holds its adopted fee and what the rule says in export_note. Both were read.
+EXPORT_FIELDS = ("export", "export_note", "export_needs_no_separate_permit")
 TOPICS = (("production limit", PRODUCTION_LIMIT_FIELDS),
-          ("spacing / tract size", ("spacing", "min_tract_acres")),
+          ("spacing / tract size", SPACING_FIELDS),
           ("permit threshold", PERMIT_THRESHOLD_FIELDS),
           ("curtailment / moratorium", ("moratorium",)),
-          ("export", ("export",)),
+          ("export", EXPORT_FIELDS),
           ("management zones", ("management_zones",)),
           ("adopted / amended", ("as_of",)))
 STATUS_ORDER = ("VERIFIED", "PARTIAL", "NO_CAP", "REPORTED", "SOURCE_INCOMPLETE", "NOT_RESEARCHED")

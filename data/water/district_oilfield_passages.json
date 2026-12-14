@@ -19,7 +19,8 @@
   "statute": "Water Code §36.117(b)(2): a well used solely to supply water for a rig actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission is exempt from a district's permit requirement; whether a frac-supply well fits it is the district's own rule to read",
   "nothing_is_encoded_here": "a passage is a candidate for a person to read. No value moves from this file to district_rules.yaml automatically; the oilfield: blocks there are hand-encoded with the rule number",
   "silent_is_not_no": "a topic whose words never occur in the document is listed under silent_topics: the rules do not address it in those words, which is SILENT, not NO, and a document that is only part of a district's rule set cannot be silent on anything",
-  "a_draft_is_not_a_rule": "a document the production pass flagged as a draft keeps that flag here"
+  "a_draft_is_not_a_rule": "a document the production pass flagged as a draft keeps that flag here",
+  "how_pages_are_counted": "a document's pages are the form feeds pdftotext writes, one at the end of every page. Until 2026-12-14 the readers counted one more than a PDF holds. Every count was restated that day: recounted from the text where it was on the machine, and one taken off elsewhere, which is what a recount gives for any text pdftotext wrote. A .docx read as text is not laid out in pages, and its count is null"
  },
  "districts": {
   "Barton Springs/Edwards Aquifer Conservation District": {
@@ -28,7 +29,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 178,
+   "pages": 177,
    "characters": 478356,
    "text_from": "read",
    "matches": {
@@ -272,7 +273,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 52,
+   "pages": 51,
    "characters": 105276,
    "text_from": "read",
    "matches": {
@@ -451,7 +452,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 54,
+   "pages": 53,
    "characters": 166155,
    "text_from": "read",
    "matches": {
@@ -605,7 +606,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 86,
+   "pages": 85,
    "characters": 220973,
    "text_from": "read",
    "matches": {
@@ -857,7 +858,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 68,
+   "pages": 67,
    "characters": 181791,
    "text_from": "read",
    "matches": {
@@ -1125,7 +1126,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 81,
+   "pages": 80,
    "characters": 242583,
    "text_from": "read",
    "matches": {
@@ -1361,7 +1362,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 85,
+   "pages": 84,
    "characters": 252653,
    "text_from": "read",
    "matches": {
@@ -1605,7 +1606,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 100,
+   "pages": 99,
    "characters": 292865,
    "text_from": "read",
    "matches": {
@@ -1776,7 +1777,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 107,
+   "pages": 106,
    "characters": 279516,
    "text_from": "read",
    "matches": {
@@ -1946,7 +1947,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 78,
+   "pages": 77,
    "characters": 241992,
    "text_from": "read",
    "matches": {
@@ -2174,7 +2175,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 79,
+   "pages": 78,
    "characters": 199195,
    "text_from": "read",
    "matches": {
@@ -2385,7 +2386,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 59,
+   "pages": 58,
    "characters": 133847,
    "text_from": "read",
    "matches": {
@@ -2588,7 +2589,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 76,
+   "pages": 75,
    "characters": 293428,
    "text_from": "read",
    "matches": {
@@ -2832,7 +2833,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 4,
+   "pages": 3,
    "characters": 5831,
    "text_from": "read",
    "matches": {
@@ -2861,7 +2862,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 103,
+   "pages": 102,
    "characters": 279108,
    "text_from": "read",
    "matches": {
@@ -3113,7 +3114,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 102,
+   "pages": 101,
    "characters": 241427,
    "text_from": "read",
    "matches": {
@@ -3357,7 +3358,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 240,
+   "pages": 239,
    "characters": 523851,
    "text_from": "read",
    "matches": {
@@ -3592,7 +3593,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 66,
+   "pages": 65,
    "characters": 218238,
    "text_from": "read",
    "matches": {
@@ -3844,7 +3845,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 4,
+   "pages": 3,
    "characters": 8773,
    "text_from": "read",
    "matches": {
@@ -3967,7 +3968,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 55,
+   "pages": 54,
    "characters": 154909,
    "text_from": "read",
    "matches": {
@@ -4211,7 +4212,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 1,
+   "pages": null,
    "characters": 68486,
    "text_from": "read as .docx",
    "matches": {
@@ -4315,7 +4316,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 44,
+   "pages": 43,
    "characters": 136829,
    "text_from": "read",
    "matches": {
@@ -4559,7 +4560,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 72,
+   "pages": 71,
    "characters": 190293,
    "text_from": "read",
    "matches": {
@@ -4803,7 +4804,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 62,
+   "pages": 61,
    "characters": 155490,
    "text_from": "read",
    "matches": {
@@ -4974,7 +4975,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 146,
+   "pages": 145,
    "characters": 330842,
    "text_from": "read",
    "matches": {
@@ -5201,7 +5202,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 49,
+   "pages": 48,
    "characters": 105768,
    "text_from": "read",
    "matches": {
@@ -5381,7 +5382,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 38,
+   "pages": 37,
    "characters": 97039,
    "text_from": "read",
    "matches": {
@@ -5528,7 +5529,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 50,
+   "pages": 49,
    "characters": 122569,
    "text_from": "read",
    "matches": {
@@ -5666,7 +5667,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 69,
+   "pages": 68,
    "characters": 138836,
    "text_from": "read",
    "matches": {
@@ -5886,7 +5887,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 67,
+   "pages": 66,
    "characters": 144183,
    "text_from": "read",
    "matches": {
@@ -6048,7 +6049,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 66,
+   "pages": 65,
    "characters": 184208,
    "text_from": "read",
    "matches": {
@@ -6218,7 +6219,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 41,
+   "pages": 40,
    "characters": 116690,
    "text_from": "read",
    "matches": {
@@ -6339,7 +6340,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 37,
+   "pages": 36,
    "characters": 97635,
    "text_from": "read",
    "matches": {
@@ -6575,7 +6576,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 34,
+   "pages": 33,
    "characters": 88616,
    "text_from": "read",
    "matches": {
@@ -6680,7 +6681,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 28,
+   "pages": 27,
    "characters": 106827,
    "text_from": "read",
    "matches": {
@@ -6891,7 +6892,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 48,
+   "pages": 47,
    "characters": 125512,
    "text_from": "read",
    "matches": {
@@ -7127,7 +7128,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 122,
+   "pages": 121,
    "characters": 273353,
    "text_from": "read",
    "matches": {
@@ -7346,7 +7347,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 1,
+   "pages": null,
    "characters": 148456,
    "text_from": "read as .docx",
    "matches": {
@@ -7566,7 +7567,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 87,
+   "pages": 86,
    "characters": 227704,
    "text_from": "read",
    "matches": {
@@ -7810,7 +7811,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 85,
+   "pages": 84,
    "characters": 247277,
    "text_from": "read",
    "matches": {
@@ -8038,7 +8039,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 54,
+   "pages": 53,
    "characters": 186213,
    "text_from": "read",
    "matches": {
@@ -8266,7 +8267,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 25,
+   "pages": 24,
    "characters": 65657,
    "text_from": "read",
    "matches": {
@@ -8445,7 +8446,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 85,
+   "pages": 84,
    "characters": 173823,
    "text_from": "read",
    "matches": {
@@ -8672,7 +8673,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 68,
+   "pages": 67,
    "characters": 203226,
    "text_from": "read",
    "matches": {
@@ -8842,7 +8843,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 77,
+   "pages": 76,
    "characters": 216297,
    "text_from": "read",
    "matches": {
@@ -9029,7 +9030,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 72,
+   "pages": 71,
    "characters": 198240,
    "text_from": "read",
    "matches": {
@@ -9273,7 +9274,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 77,
+   "pages": 76,
    "characters": 211827,
    "text_from": "read",
    "matches": {
@@ -9525,7 +9526,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 55,
+   "pages": 54,
    "characters": 154583,
    "text_from": "read",
    "matches": {
@@ -9703,7 +9704,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 35,
+   "pages": 34,
    "characters": 100944,
    "text_from": "read",
    "matches": {
@@ -9867,7 +9868,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 27,
+   "pages": 26,
    "characters": 86421,
    "text_from": "read",
    "matches": {
@@ -10021,7 +10022,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 123,
+   "pages": 122,
    "characters": 367280,
    "text_from": "read",
    "matches": {
@@ -10305,7 +10306,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 157,
+   "pages": 156,
    "characters": 471141,
    "text_from": "read",
    "matches": {
@@ -10573,7 +10574,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 54,
+   "pages": 53,
    "characters": 163058,
    "text_from": "read",
    "matches": {
@@ -10793,7 +10794,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 62,
+   "pages": 61,
    "characters": 143849,
    "text_from": "read",
    "matches": {
@@ -11045,7 +11046,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 99,
+   "pages": 98,
    "characters": 293988,
    "text_from": "read",
    "matches": {
@@ -11216,7 +11217,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 72,
+   "pages": 71,
    "characters": 208697,
    "text_from": "read",
    "matches": {
@@ -11476,7 +11477,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 23,
+   "pages": 22,
    "characters": 69174,
    "text_from": "read",
    "matches": {
@@ -11635,7 +11636,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 58,
+   "pages": 57,
    "characters": 160796,
    "text_from": "read",
    "matches": {
@@ -11839,7 +11840,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 42,
+   "pages": 41,
    "characters": 118767,
    "text_from": "read",
    "matches": {
@@ -12010,7 +12011,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 34,
+   "pages": 33,
    "characters": 68170,
    "text_from": "read",
    "matches": {
@@ -12182,7 +12183,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 25,
+   "pages": 24,
    "characters": 72230,
    "text_from": "read",
    "matches": {
@@ -12351,7 +12352,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 105,
+   "pages": 104,
    "characters": 252505,
    "text_from": "read",
    "matches": {
@@ -12611,7 +12612,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 54,
+   "pages": 53,
    "characters": 122997,
    "text_from": "read",
    "matches": {
@@ -12741,7 +12742,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 65,
+   "pages": 64,
    "characters": 148025,
    "text_from": "read",
    "matches": {
@@ -12953,7 +12954,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 70,
+   "pages": 69,
    "characters": 180954,
    "text_from": "read",
    "matches": {
@@ -13189,7 +13190,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 102,
+   "pages": 101,
    "characters": 304757,
    "text_from": "read",
    "matches": {
@@ -13360,7 +13361,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 70,
+   "pages": 69,
    "characters": 204918,
    "text_from": "read",
    "matches": {
@@ -13580,7 +13581,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 147,
+   "pages": 146,
    "characters": 395170,
    "text_from": "read",
    "matches": {
@@ -13792,7 +13793,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 88,
+   "pages": 87,
    "characters": 250657,
    "text_from": "read",
    "matches": {
@@ -14003,7 +14004,7 @@
    "rules_read_on": "2026-12-13",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 102,
+   "pages": 101,
    "characters": 303476,
    "text_from": "read",
    "matches": {
@@ -14174,7 +14175,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 46,
+   "pages": 45,
    "characters": 118991,
    "text_from": "read",
    "matches": {
@@ -14385,7 +14386,7 @@
    "rules_read_on": "2026-09-17",
    "looks_like_a_draft": false,
    "readable": true,
-   "pages": 55,
+   "pages": 54,
    "characters": 174770,
    "text_from": "read",
    "matches": {

@@ -569,7 +569,7 @@ districts:
   "North Texas GCD":
     production_limit_afy_per_acre: null
     basis: "Rule 6.1: 'The District shall designate the maximum quantity of groundwater authorized to be produced on an annual basis under each Historic Use Permit and Production Permit issued by the District' under the District Act, Chapter 36, and the Desired Future Conditions established by GMA 8. The quantity is designated PER PERMIT; the rules state no formula from acreage"
-    not_per_acre: "the 68-page rulebook uses the words 'acre foot' exactly once, in its definitions ('approximately 325,851 U.S. gallons'). There is no per-acre quantity in it. A scalar written here would have been invented, not read"
+    not_per_acre: "the 67-page rulebook uses the words 'acre foot' exactly once, in its definitions ('approximately 325,851 U.S. gallons'). There is no per-acre quantity in it. A scalar written here would have been invented, not read"
     what_binds_instead: "Rule 6.3 lets the Board create management zones and authorize total production within them; Rule 6.4 lets it impose proportional adjustment reductions to reach the desired future conditions"
     priority_order_under_a_proportional_adjustment: "Rule 6.4(b)-(c): the Board sets aside an estimate of total EXEMPT use for the aquifer first, then allocates to HISTORIC USE permits, then to PRODUCTION permits. A new production permit is last in that order, which is what a new large user would hold"
     new_permits_where_adjustments_are_in_force: "Rule 6.5: in a management zone where proportional adjustment is already established, a new Production Permit may issue ONLY if groundwater remains available after every adjustment to existing permits. Availability for a new user is a residual, not an allocation"
@@ -836,7 +836,7 @@ districts:
     export_fee_proceeds_are_restricted: "funds from the escalation may be used only for costs related to assessing and addressing impacts associated with groundwater development, per Texas Water Code Section 36.207"
     asr_recovery_is_carved_out_of_fees: "Rule 5.19(g): the District may not assess a production fee or a transportation or export fee or surcharge on groundwater recovered from an aquifer storage and recovery recovery well, except to the extent recovered water exceeds what was injected"
     counties: "Bosque, Comanche, Coryell and Erath, per the county-specific dates the rules themselves recite"
-    source_title: "Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025 (54 pages)"
+    source_title: "Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025 (53 pages)"
     source_url: "https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
     as_of: "2025-11-13"
     read_on: "2026-09-17"
@@ -906,7 +906,7 @@ districts:
     spacing: "50 ft from the property line, 150 ft from any registered well; 5-acre minimum lots from 2027 where the Trinity thins to 60 ft or less (western Wise County)"
     fields_not_re_read_in_this_pass: "applies_to, exempt_gpd, min_tract_acres, spacing and export are carried from the earlier reading of the 2021 rules and were not re-verified against the current document; only Rules 5.1 and 5.2 were re-read here"
     export: "groundwater transport fee (Rule 6.2); transportation out of the district under Section 7"
-    source_title: "Upper Trinity Groundwater Conservation District Rules, 147 pages as read here (the earlier reading used the rules as adopted 22 February 2021)"
+    source_title: "Upper Trinity Groundwater Conservation District Rules, 146 pages as read here (the earlier reading used the rules as adopted 22 February 2021)"
     source_url: "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
     as_of: "2026-09-17"
     read_on: "2026-09-17"
@@ -3147,7 +3147,7 @@ districts:
         quote: The District may not require a permit for drilling a water well for temporary use to supply water for a rig that is actively engaged in drilling a groundwater production well permitted by the District, however, such an exemption may not exceed 180 days unless an extension is granted by the District.
   "Lipan-Kickapoo Water Conservation District":
     production_limit_afy_per_acre: null
-    basis: "the rulebook adopted 4 August 2004 and amended 1 November 2006 and 5 September 2007 was read end to end. It sets no production limit: no per-acre volume, no absolute volume, no formula for one, no management zones. The only two places acre-feet appear anywhere in 41 pages are both in Section 16, TRANSPORTATION OF WATER FROM DISTRICT — the 25 acre-feet a year under which a transfer needs no permit, and the dollar-per-acre-foot transport fee. What this district regulates instead is how many wells a tract may have"
+    basis: "the rulebook adopted 4 August 2004 and amended 1 November 2006 and 5 September 2007 was read end to end. It sets no production limit: no per-acre volume, no absolute volume, no formula for one, no management zones. The only two places acre-feet appear anywhere in 40 pages are both in Section 16, TRANSPORTATION OF WATER FROM DISTRICT — the 25 acre-feet a year under which a transfer needs no permit, and the dollar-per-acre-foot transport fee. What this district regulates instead is how many wells a tract may have"
     what_binds_instead: "well density. Rule 9.2(a): 'no more than a cumulative total of sixteen 16 non-exempt wells, excluding non-exempt domestic or livestock wells located on 10 acres or less, whether drilled prior to or subsequent to enactment of this rule shall be permitted per survey section (640 acres)', with the count scaled for any other holding — 'the total number of wells permitted shall be established by dividing the number of acres owned by the number of acres in the section and multiplying by sixteen (16)'. The district's term for a tract at its limit is 'drilled to density'"
     well_density_wells_per_section: 16
     well_density_section_acres: 640

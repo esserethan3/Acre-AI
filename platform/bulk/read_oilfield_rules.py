@@ -2,6 +2,7 @@
 """The oilfield provisions in each groundwater district's own rules → data/water/district_oilfield_passages.json.
 
     python3 platform/bulk/read_oilfield_rules.py [--only "<district>"] [--pause 1.0]
+    python3 platform/bulk/read_oilfield_rules.py --repage   # the page counts made before 2026-12-14, restated once
 
 WHY. Water Code §36.117(b)(2) makes a district exempt from permitting a well that supplies water for a rig actively
 drilling or exploring for an oil or gas well the Railroad Commission permits. Whether a well supplying water for
@@ -117,7 +118,7 @@ def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> d
             text, how = fdr.to_text(path)
             if text:
                 ps, counts = passages(text)
-                row.update({"readable": True, "pages": text.count("\f") + 1, "characters": len(text), "text_from": how,
+                row.update({"readable": True, "pages": fdr.pages_of(text), "characters": len(text), "text_from": how,
                             "matches": counts, "silent_topics": sorted(t for t, n in counts.items() if not n), "passages": ps})
             else:
                 row.update({"readable": False, "why": how})
@@ -142,6 +143,7 @@ def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> d
                              "address it in those words, which is SILENT, not NO, and a document that is only part of a "
                              "district's rule set cannot be silent on anything"),
         "a_draft_is_not_a_rule": "a document the production pass flagged as a draft keeps that flag here",
+        "how_pages_are_counted": fdr.HOW_PAGES_ARE_COUNTED,
     }
     store = {"meta": meta, "districts": dict(sorted(rows.items()))}
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
@@ -152,11 +154,42 @@ def build(only: str | None = None, pause: float = 1.0, out_path: str = OUT) -> d
     return store
 
 
+def repage(out_path: str = OUT) -> dict | None:
+    """Restate the page counts made before 2026-12-14, asking no site: {what was done: how many}, or None where the
+    store's meta already says how pages are counted. Each row's count is recounted from its document's text where
+    that is on this machine, else one is taken off (fetch_district_rules.restated_pages). It is to run once."""
+    with open(out_path, encoding="utf-8") as fh:
+        store = json.load(fh)
+    meta = store.setdefault("meta", {})
+    if "how_pages_are_counted" in meta:
+        return None
+    did = {"recounted_from_the_text_on_this_machine": 0, "one_taken_off": 0, "no_pages_a_docx": 0}
+    for name, row in (store.get("districts") or {}).items():
+        if isinstance(row.get("pages"), int):
+            text = fdr.held_text(name, row.get("document_url"))
+            row["pages"] = fdr.restated_pages(row["pages"], text)
+            did["no_pages_a_docx" if row["pages"] is None else
+                "recounted_from_the_text_on_this_machine" if text is not None else "one_taken_off"] += 1
+    meta["how_pages_are_counted"] = fdr.HOW_PAGES_ARE_COUNTED
+    with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(store, fh, indent=1, ensure_ascii=False)
+    os.replace(out_path + ".tmp", out_path)
+    return did
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--only", help="one district, by the name district_rule_passages.json uses")
     ap.add_argument("--pause", type=float, default=1.0)
+    ap.add_argument("--repage", action="store_true",
+                    help="restate the page counts made before 2026-12-14, which were one more than a PDF holds; "
+                         "asks no site, keeps the store's date, and runs once")
     a = ap.parse_args(argv)
+    if a.repage:
+        did = repage()
+        print("the store's page counts are restated already: nothing done" if did is None
+              else "restated: " + ", ".join(f"{n} {k}" for k, n in did.items()))
+        return 0
     build(only=a.only, pause=a.pause)
     return 0
 

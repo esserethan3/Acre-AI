@@ -15,7 +15,7 @@
    "landfeeds",
    "read_district_fee_docs"
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "first_entries": "the refusals the crawlers' stores and the poller's state file held on 2026-11-16, and those the docs record from the trials of 2026-11-12 and the probes of 2026-11-15"
  },
  "refused": {
@@ -33,6 +33,13 @@
      "to": "the permit-register locator (fetch_district_permit_registers.py)"
     }
    ]
+  },
+  "d2blwilx4xw5sk.cloudfront.net": {
+   "on": "2026-12-15",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://d2blwilx4xw5sk.cloudfront.net/robots.txt",
+   "to": "the rules reader (fetch_district_rules.py)"
   },
   "e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com": {
    "on": "2026-12-14",

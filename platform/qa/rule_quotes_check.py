@@ -21,14 +21,33 @@ WHAT IS HELD. Every `quote` of the block. And, where the entry names the block's
 passage of 25 characters or more between straight single quotes in a base field. A run of whitespace counts as one
 space, so a line break in the text is nothing. A quote is the text's when it is there as written, or when it is
 there once a word the text breaks at a line end is joined again ("acre- feet" for "acre-feet"): a text layer breaks
-a hyphenated word so, and the rule did not. Anything else is a miss: a straight apostrophe where the text curls
-one, a capital changed, words left out, a line number the text layer prints inside a sentence, another document's
-words.
+a hyphenated word so, and the rule did not. Or, since 2026-12-15, when it is there once the numbers are taken off a
+page that numbers its lines down the margin, as a rulebook set for amendment does: the numbers are the page's, not
+the rule's. A ligature a text layer keeps as one glyph is read as its letters. Anything else is a miss: a straight
+apostrophe where the text curls one, a capital changed, words left out, a stray number or a page footer the text
+layer prints inside a sentence, another document's words.
 
-WHAT THAT ASKS OF AN ENTRY. Its own prose keeps clear of straight apostrophes, since two of them 25 characters
-apart read as a quote. It puts only the document's words between such marks: not its own earlier wording, not a
-label read from a page image, not a resolution's words. Where it leaves words out it closes the quote and opens
-another.
+WHICH MARKS ARE QUOTE MARKS (2026-12-15). An apostrophe inside a word is an apostrophe: "the District's rules", "the
+Board's order". Until that day any two straight marks 25 characters apart read as a quote, so two possessives in an
+entry's own prose made a passage that was nobody's words, and, worse, took the marks of a true quote beside them,
+which then went unheld. Read that way, the store as corrected that day would give 1,191 passages, 177 of them
+nobody's words, and would not read 84 of its 1,098 quotes whole. A mark at the end of a word still reads as a quote
+mark, since a closing mark stands there too.
+
+The marks of a field pair in the order they come: the first opens, the second closes. Until the same day a pair
+had to stand 25 characters apart to be read at all, so the closing mark of a short quote opened a passage of the
+entry's own prose that ran to the next quote's opening mark. A passage under 25 characters is still not held, and
+is no longer mistaken for anything. A field with a mark left over is reported, since nothing after that mark can
+be told a quote from prose.
+
+WHAT THAT ASKS OF AN ENTRY. Its own prose keeps clear of a straight apostrophe at the end of a word ("the wells'
+spacing"), which reads as a mark and leaves one over. It puts only the document's words between such marks: not
+its own earlier wording, not a label read from a page image, not a resolution's words. Where it leaves words out
+it closes the quote and opens another.
+
+WHICH COPIES ARE TEXTS. A copy the reader holds with its text is read. A scan is not a text, though a text layer
+may lie over its page images with its words in no order: put a scan's PDF here without its .txt, and it is counted
+as held without its text.
 
 WHAT IT DOES NOT CHECK, and counts for each: an entry whose document is not on the machine; a block that names no
 sha256; a held copy whose bytes are another document's; a copy held without its text; base fields read from a
@@ -50,9 +69,16 @@ DIRECTORY = os.path.join("data", "water", "gcd_directory.json")
 RAW = os.path.join("data", "water", "raw", "district_rules")
 MIN_QUOTE = 25
 QUOTED = re.compile(r"'([^']{%d,})'" % MIN_QUOTE)
+# an apostrophe inside a word, or of a possessive after a bracket ("Rule 9.2(f)'s"): not a quote mark
+INSIDE = re.compile(r"(?<=[A-Za-z0-9])'(?=[A-Za-z])|(?<=[)\]])'(?=s\b)")
+_KEPT = "\x00"
 BROKEN = re.compile(r"(?<=\w)- (?=\w)")            # a word a line end broke at its hyphen, once whitespace is one space
+MARGIN = re.compile(r"^\s*(\d{1,3})(?=\s|$)")     # a number a line opens with
+MARGIN_LINES, MARGIN_SHARE = 8, 0.8                # a page is numbered down its margin: this many, this much in step
 AS_WRITTEN = "as written"
 ACROSS = "across a line-break hyphen"
+NUMBERED = "past the line numbers of a page numbered down its margin"
+LIGATURES = {0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"}      # one glyph, several letters
 NOT_HELD = "its document is not on this machine"
 NO_TEXT = "the copy is held without its text"
 NO_SHA = "its block names no sha256"
@@ -60,8 +86,9 @@ OTHER = "the copy held here is another document, by sha256"
 
 
 def flat(text) -> str:
-    """Runs of whitespace as one space: a line break in a text is not a difference."""
-    return " ".join(str(text).split())
+    """Runs of whitespace as one space, and a ligature as its letters: a line break in a text is not a difference,
+    and nor is the single glyph a text layer may keep for "fi" or "ffl"."""
+    return " ".join(str(text).translate(LIGATURES).split())
 
 
 def joined(text: str) -> str:
@@ -69,13 +96,48 @@ def joined(text: str) -> str:
     return BROKEN.sub("-", text)
 
 
-def where(quote, text: str, text_joined: str | None = None) -> str | None:
-    """How `quote` is in `text` (flat): as written, across a line-break hyphen, or None where it is not there."""
+def _between(value: str) -> list:
+    """`value` cut at its quote marks, an apostrophe inside a word not being one: the odd pieces stand between a
+    mark that opens and the next, which closes."""
+    return [p.replace(_KEPT, "'") for p in INSIDE.sub(_KEPT, value).split("'")]
+
+
+def quoted(value: str) -> list:
+    """The passages of 25 characters or more between straight single quotes in `value`, the marks paired in the order
+    they come and an apostrophe inside a word not being one."""
+    return [p for p in _between(value)[1::2] if len(p) >= MIN_QUOTE]
+
+
+def unpaired(value: str) -> bool:
+    """Whether a quote mark of `value` is left over once they are paired in order."""
+    return len(_between(value)) % 2 == 0
+
+
+def unnumbered(text: str) -> str:
+    """`text`, with its pages apart, without the numbers of each page that numbers its lines down the margin: at
+    least MARGIN_LINES of its lines open with a number, and MARGIN_SHARE of those follow the one before by one."""
+    out = []
+    for page in str(text).split("\f"):
+        lines = page.split("\n")
+        nums = [(i, int(m.group(1))) for i, ln in enumerate(lines) for m in [MARGIN.match(ln)] if m]
+        steps = sum(1 for (_, a), (_, b) in zip(nums, nums[1:]) if b == a + 1)
+        if len(nums) >= MARGIN_LINES and steps >= MARGIN_SHARE * (len(nums) - 1):
+            at = {i for i, _ in nums}
+            lines = [MARGIN.sub("", ln, count=1) if i in at else ln for i, ln in enumerate(lines)]
+        out.append("\n".join(lines))
+    return "\f".join(out)
+
+
+def where(quote, text: str, text_joined: str | None = None, text_unnumbered: str | None = None) -> str | None:
+    """How `quote` is in `text` (flat): as written, across a line-break hyphen, past margin line numbers where the
+    text without them is given (flat), or None where it is not there."""
     q = flat(quote)
     if q and q in text:
         return AS_WRITTEN
     if q and joined(q) in (joined(text) if text_joined is None else text_joined):
         return ACROSS
+    if q and text_unnumbered and (q in text_unnumbered or joined(q) in joined(text_unnumbered)):
+        return NUMBERED
     return None
 
 
@@ -98,28 +160,30 @@ def quotes_of(entry: dict) -> list:
     block = block_of(entry)
     out = [("block." + q, a["quote"]) for q, a in block.items() if isinstance(a, dict) and a.get("quote")]
     if block.get("source_url") and entry.get("source_url") == block.get("source_url"):
-        out += [("base." + f, m.group(1)) for f, v in entry.items() if isinstance(v, str)
-                for m in QUOTED.finditer(v)]
+        out += [("base." + f, q) for f, v in entry.items() if isinstance(v, str) for q in quoted(v)]
     return out
 
 
 def hold(entry: dict, text: str) -> dict:
     """An entry's quotes against its document's text: how many are there each way, and the fields of those that are
     not, a field once for each quote of it that misses."""
+    tn = flat(unnumbered(text))
     text = flat(text)
     tj = joined(text)
-    got = {AS_WRITTEN: 0, ACROSS: 0}
+    got = {AS_WRITTEN: 0, ACROSS: 0, NUMBERED: 0}
     misses = []
     for field, quote in quotes_of(entry):
-        how = where(quote, text, tj)
+        how = where(quote, text, tj, tn if tn != text else None)
         if how:
             got[how] += 1
         else:
             misses.append(field)
     block = block_of(entry)
-    return {"quotes": got[AS_WRITTEN] + got[ACROSS] + len(misses), "as_written": got[AS_WRITTEN],
-            "across_a_line_break_hyphen": got[ACROSS], "misses": misses,
-            "base_fields_held": bool(block.get("source_url")) and entry.get("source_url") == block.get("source_url")}
+    base = bool(block.get("source_url")) and entry.get("source_url") == block.get("source_url")
+    return {"quotes": sum(got.values()) + len(misses), "as_written": got[AS_WRITTEN],
+            "across_a_line_break_hyphen": got[ACROSS], "past_margin_line_numbers": got[NUMBERED], "misses": misses,
+            "a_mark_left_over": [f for f, v in entry.items() if base and isinstance(v, str) and unpaired(v)],
+            "base_fields_held": base}
 
 
 def why_not(name: str, block: dict, root: str) -> tuple:
@@ -152,8 +216,9 @@ def check_all(root: str | None = None, district: str | None = None) -> dict:
         names = {r.get("rules_key"): r.get("name") for r in rows if isinstance(r, dict) and r.get("rules_key")}
     except (OSError, ValueError):
         pass
-    out = {"entries": 0, "held": 0, "quotes": 0, "as_written": 0, "across_a_line_break_hyphen": 0, "misses": 0,
-           "base_fields_held": 0, "not_checked": {}, "districts": {}}
+    out = {"entries": 0, "held": 0, "quotes": 0, "as_written": 0, "across_a_line_break_hyphen": 0,
+           "past_margin_line_numbers": 0, "misses": 0, "a_mark_left_over": 0, "base_fields_held": 0,
+           "not_checked": {}, "districts": {}}
     for key, entry in rules.items():
         block = block_of(entry)
         if not block.get("source_url"):
@@ -168,9 +233,10 @@ def check_all(root: str | None = None, district: str | None = None) -> dict:
         got = hold(entry, text or "")
         out["held"] += 1
         out["base_fields_held"] += got["base_fields_held"]
-        for k in ("quotes", "as_written", "across_a_line_break_hyphen"):
+        for k in ("quotes", "as_written", "across_a_line_break_hyphen", "past_margin_line_numbers"):
             out[k] += got[k]
         out["misses"] += len(got["misses"])
+        out["a_mark_left_over"] += len(got["a_mark_left_over"])
         out["districts"][key] = got
     return out
 
@@ -181,16 +247,19 @@ def run(out_path: str | None = None, district: str | None = None) -> int:
         if r["misses"]:
             print(f"MISS  {key}: {len(r['misses'])} of {r['quotes']} quotes are not its text's: "
                   + ", ".join(sorted(set(r["misses"]))))
+        if r["a_mark_left_over"]:
+            print(f"MARK  {key}: a quote mark is left over in " + ", ".join(sorted(r["a_mark_left_over"])))
     for why, keys in sorted(got["not_checked"].items()):
         print(f"not checked, {len(keys)}: {why}" + (" — " + ", ".join(keys) if why == OTHER else ""))
     print(f"{got['entries']} entries name a document; {got['held']} are held here and checked, "
           f"{got['base_fields_held']} of them in their base fields too: {got['quotes']} quotes, "
           f"{got['as_written']} as written, {got['across_a_line_break_hyphen']} across a line-break hyphen, "
-          f"{got['misses']} not the text's")
+          f"{got['past_margin_line_numbers']} past margin line numbers, {got['misses']} not the text's; "
+          f"{got['a_mark_left_over']} fields with a quote mark left over")
     if out_path:
         with open(out_path, "w", encoding="utf-8") as fh:
             json.dump(got, fh, indent=1, sort_keys=True)
-    return 1 if got["misses"] or got["not_checked"].get(OTHER) else 0
+    return 1 if got["misses"] or got["a_mark_left_over"] or got["not_checked"].get(OTHER) else 0
 
 
 def self_test(quiet: bool = False) -> int:
@@ -217,6 +286,8 @@ def self_test(quiet: bool = False) -> int:
     ok(where("one-half acre-foot per acre. A permit is not a vested right", text) is None,
        "a line number the text layer prints inside a passage is a miss")
     ok(where("", text) is None, "an empty quote is not there")
+    ok(where("the first official filing", flat("the \ufb01rst o\ufb03cial \ufb01ling")) == AS_WRITTEN,
+       "a ligature the text layer keeps as one glyph is read as its letters")
     block = {"source_url": "https://example.org/rules.pdf", "source_sha256": "0" * 64,
              "a": {"value": "YES", "quote": "A permit is not a vested right of the holder."},
              "b": {"value": "SILENT"}, "c": {"value": "NO", "quote": "The District's Board may reduce a permit"}}
@@ -225,10 +296,36 @@ def self_test(quiet: bool = False) -> int:
              "note": "the well's depth is its own matter and the tract's acreage is another",
              "short": "the rule says 'vested right' once", "limit": 2.0}
     got = hold(entry, text)
-    ok(got["quotes"] == 4 and got["as_written"] == 2 and got["misses"] == ["block.c", "base.note"]
-       and got["base_fields_held"],
-       "an entry's block quotes and its base fields' passages are held: two possessive apostrophes 25 characters "
-       "apart read as a quote and miss, and a quoted passage under 25 characters is not held")
+    ok(got["quotes"] == 3 and got["as_written"] == 2 and got["misses"] == ["block.c"] and got["base_fields_held"],
+       "an entry's block quotes and its base fields' passages are held: two possessives of its own prose are not a "
+       "quote, and a quoted passage under 25 characters is not held")
+    ok(quoted("the District's rule says 'A permit is not a vested right of the holder.' and the Board's order follows")
+       == ["A permit is not a vested right of the holder."]
+       and quoted("Rule 9.2(f)'s words are 'A well may not be drilled within 100 feet' and no more")
+       == ["A well may not be drilled within 100 feet"]
+       and quoted("'The District's Board may reduce a permit'") == ["The District's Board may reduce a permit"],
+       "a true quote beside possessives is read as the quote it is, and an apostrophe inside a quote stays in it")
+    ok(quoted("the wells' spacing is one matter and the tracts' acreage is another")
+       == [" spacing is one matter and the tracts"]
+       and unpaired("the wells' spacing is its own matter") and not unpaired("the well's depth is its own matter")
+       and hold(dict(entry, note="the wells' spacing is its own matter"), text)["a_mark_left_over"] == ["note"],
+       "an apostrophe at the end of a word still reads as a quote mark, which is what an entry's prose keeps clear "
+       "of: one alone leaves a mark over, and the field is named")
+    ok(quoted("Rule 6.3 says 'may' only. It reserves the power rather than using it: 'A permit is not a vested right "
+              "of the holder.'") == ["A permit is not a vested right of the holder."],
+       "the marks pair in the order they come: the closing mark of a short quote opens nothing")
+    page = "\n".join(f"{n:>3} {words}" for n, words in enumerate(
+        ("RULE 2. PRODUCTION", "(a) The total annual permitted", "production of the District shall",
+         "be limited to 2,194 acre feet in", "the first aquifer and to 743", "acre-feet in the second.",
+         "(b) A permit not used", "for four consecutive years", "is forfeited in part."), 1))
+    numbered = text + "\f" + page
+    limit = "shall be limited to 2,194 acre feet in the first aquifer and to 743 acre-feet in the second."
+    ok(where(limit, flat(numbered)) is None and unnumbered(text) == text
+       and where(limit, flat(numbered), None, flat(unnumbered(numbered))) == NUMBERED
+       and hold(dict(entry, basis="Rule 2(a): '" + limit + "'"), numbered)["past_margin_line_numbers"] == 1
+       and not hold(dict(entry, basis="Rule 2(a): '" + limit + "'"), numbered)["misses"][1:],
+       "a passage is read past the numbers of a page numbered down its margin, and is counted so: a page with a "
+       "stray number or two is left as it is")
     other = dict(entry, source_url="https://example.org/summary.pdf")
     got = hold(other, text)
     ok(got["quotes"] == 2 and not got["base_fields_held"] and got["misses"] == ["block.c"],

@@ -52146,7 +52146,11 @@ with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding=
 _rwnr15 = _dtnr15.rows()[0]
 _bknr15 = {_r["rules_key"]: _r for _r in _rwnr15}
 _ennr15 = lambda _k: _runr15.get(_k) or {}                                    # noqa: E731
-_NOnr15 = [_k for _k in _bknr15 if not _dtnr15._held(_ennr15(_k), _dtnr15.EXPORT_FIELDS)]
+# Restated the same day: an export field may itself say the rules have no rule on it (Sandy Land's does since),
+# which is a reading with none and not a base field without a finding.
+_SYnr15 = [_k for _k in _bknr15 if str(_ennr15(_k).get("export") or "").lstrip().startswith(_dtnr15.NO_EXPORT)]
+_NOnr15 = [_k for _k in _bknr15
+           if _k not in _SYnr15 and not _dtnr15._held(_ennr15(_k), _dtnr15.EXPORT_FIELDS)]
 _BLnr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) not in (None, _dtnr15.SILENT)]
 _SInr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) == _dtnr15.SILENT]
 _OPnr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) is None]
@@ -52171,8 +52175,8 @@ _htnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["permit threshold"])
 _rdnr15 = [_k for _k in _OPnr15 if _bknr15[_k]["status"] in ("VERIFIED", "NO_CAP") and not _ennr15(_k).get("next_step")]
 check(f"| export | {_hxnr15} | {len(_rwnr15) - _hxnr15 - _nxnr15} | {_nxnr15} |" in _pgnr15
       and f"| permit threshold | {_htnr15} | {len(_rwnr15) - _htnr15} | 0 |" in _pgnr15
-      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) >= 2 and _htnr15 <= 90
-      and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15)
+      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 90
+      and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15 + _SYnr15)
       and all("export" in _clnr15[_bknr15[_k]["name"]][2].split(", ") for _k in _BLnr15)
       and all("export" in _bknr15[_k]["next"] for _k in _rdnr15),
       f"  the page counts {_hxnr15} authorities with an export rule held, {_nxnr15} read with none and "
@@ -52184,7 +52188,99 @@ check(not [(_r["name"], _t) for _r in _rwnr15 for _t, _fs in _dtnr15.TOPICS
                    for _f in _fs if _ennr15(_r["rules_key"]).get(_f) not in (None, "", [], {}))],
       "  and no topic of any row is held on fields that all say it was not read, export read in a block apart")
 del (_dtnr15, _ymlnr15, _PTnr15, _NRnr15, _Bnr15, _fhnr15, _runr15, _rwnr15, _bknr15, _ennr15, _NOnr15, _BLnr15,
-     _SInr15, _OPnr15, _STnr15, _THnr15, _pgnr15, _clnr15, _hxnr15, _nxnr15, _htnr15, _rdnr15)
+     _SInr15, _OPnr15, _STnr15, _THnr15, _pgnr15, _clnr15, _hxnr15, _nxnr15, _htnr15, _rdnr15, _SYnr15)
+
+# -------------------- Sandy Land's and Clearwater's entries, held to the rulebooks their blocks name (2026-12-15)
+# Two entries named another address than the document held for them: Sandy Land's the address its District used
+# before it moved its files, Clearwater's the page that links its rules. Their base fields stood outside the quote
+# check for that reason. Each names the document now. Four of Sandy Land's quoted passages were not the text's as
+# written, and are corrected. Both entries' open topics are read: Clearwater's rules draw five management zones,
+# and Sandy Land's have no rule on export, which its export field says in the words the table counts.
+print("\nSandy Land's and Clearwater's entries are held to the rulebooks their blocks name")
+_spcs15 = list(sys.path)
+for _pcs15 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pcs15))
+import district_table as _dtcs15                                              # noqa: E402
+import rule_quotes_check as _rqcs15                                           # noqa: E402
+import json as _jscs15                                                        # noqa: E402
+import yaml as _ymlcs15                                                       # noqa: E402
+sys.path[:] = _spcs15
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhcs15:
+    _rucs15 = _ymlcs15.safe_load(_fhcs15)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhcs15:
+    _nmcs15 = {_r["rules_key"]: _r["name"] for _r in _jscs15.load(_fhcs15)["districts"] if _r.get("rules_key")}
+_slcs15, _cwcs15 = _rucs15["Sandy Land UWCD"], _rucs15["Clearwater UWCD"]
+_txcs15 = {}
+for _kcs15 in ("Sandy Land UWCD", "Clearwater UWCD"):
+    _wcs15, _xcs15 = _rqcs15.why_not(_nmcs15.get(_kcs15) or _kcs15, _rqcs15.block_of(_rucs15[_kcs15]), _REPO)
+    if _xcs15:
+        _txcs15[_kcs15] = _xcs15
+_bqcs15 = {_k: [_q for _f, _q in _rqcs15.quotes_of(_rucs15[_k]) if _f.startswith("base.")]
+           for _k in ("Sandy Land UWCD", "Clearwater UWCD")}
+check(all(_rucs15[_k]["source_url"] == _rucs15[_k]["oilfield"]["source_url"] for _k in _bqcs15)
+      and len(_bqcs15["Sandy Land UWCD"]) >= 7 and len(_bqcs15["Clearwater UWCD"]) >= 8
+      and all(not _rqcs15.hold(_rucs15[_k], _t)["misses"] and _rqcs15.hold(_rucs15[_k], _t)["base_fields_held"]
+              for _k, _t in _txcs15.items())
+      and "wp-content/uploads/2022/12" in _slcs15["source_was"] and "hubfs" in _slcs15["source_url"]
+      and _cwcs15["source_url"].endswith("20260826_rules_approved.pdf")
+      and _cwcs15["found_on"].endswith("/governing-documents/") and _cwcs15["read_on"] == "2026-12-15",
+      f"each of the two entries names the document its oilfield block names, so its base fields are held to that "
+      f"text: {len(_bqcs15['Sandy Land UWCD'])} quoted passages for Sandy Land and "
+      f"{len(_bqcs15['Clearwater UWCD'])} for Clearwater, every one the text's own in the "
+      f"{len(_txcs15)} of the two held on this machine")
+check("a well or wells drilled and completed solely in the Dockum aquifer" in _slcs15["aquifer_layer_exception"]
+      and "SOLELY" not in _slcs15["aquifer_layer_exception"]
+      and "will always and only be for the tract of land" in _slcs15["acreage_basis"]
+      and "TOGETHER may not exceed" in _slcs15["severed_minerals_share_the_same_cap"]
+      and "applicable to a landowner only under these rules" in _slcs15["severed_minerals_share_the_same_cap"]
+      and "200 yards between the wells of one landowner" in _slcs15["spacing"]
+      and all(_slcs15[_f].count("'") == 2 * len(_re.findall(r"'([^']{25,})'", _slcs15[_f]))
+              for _f in ("aquifer_layer_exception", "acreage_basis", "severed_minerals_share_the_same_cap",
+                         "spacing", "curtailment", "export", "management_zones", "source_was")),
+      "  Sandy Land's four passages are corrected: a capital the rule does not have, the words of Rule 6.0(a) as "
+      "the rule has them, and two possessives of the entry's own prose that read as quotes. Every straight mark in "
+      "the fields set that day opens or closes a passage of the rules")
+_rwcs15 = {_r["rules_key"]: _r for _r in _dtcs15.rows()[0]}
+_rscs15, _rccs15 = _rwcs15["Sandy Land UWCD"], _rwcs15["Clearwater UWCD"]
+_NXcs15 = "the rules have no rule on it: the words export and transport appear nowhere in them"
+check(_slcs15["export"].startswith(_dtcs15.NO_EXPORT) and "export" in _rscs15["none"]
+      and not _rscs15["topics"]["export"]
+      and _dtcs15.none_of({"export": _NXcs15}, "VERIFIED") == ["export"]
+      and not _dtcs15.topics_of({"export": _NXcs15}, "VERIFIED")["export"]
+      and _dtcs15.topics_of({"export": _NXcs15, "oilfield": {"export_permit_required": {"value": "YES"}}},
+                            "VERIFIED")["export"]
+      and _dtcs15.none_of({"export": _NXcs15, "oilfield": {"export_permit_required": {"value": "YES"}}},
+                          "VERIFIED") == []
+      and _slcs15["management_zones"].startswith(_dtcs15.NO_ZONES) and "management zones" in _rscs15["none"]
+      and "the Board shall amend" in _slcs15["curtailment"] and _rscs15["topics"]["curtailment / moratorium"]
+      and _rscs15["next"].startswith("every topic is read"),
+      "  Sandy Land's rules have no rule on export and draw no management zone, and its entry says each in the "
+      "words the table counts as read with none. Its cut comes by the Board amending the limits of Rule 6.0, and "
+      "no topic of its row is left to read")
+_Z5cs15 = ("Southwest (SW)", "Stillhouse Hollow (SH)", "Belton Lake (BL)", "Eastern IH35 (E)", "Edwards BFZ (E-BFZ)")
+check(_cwcs15["management_zones"].startswith("five") and all(_z in _cwcs15["management_zones"] for _z in _Z5cs15)
+      and _rccs15["topics"]["management zones"] and "management zones" not in _rccs15["none"]
+      and "proportional adjustment" in _cwcs15["curtailment"] and "PA" in _cwcs15["curtailment"]
+      and _rccs15["topics"]["curtailment / moratorium"]
+      and "pictures whose numbers the text held here does not carry" in _cwcs15["spacing"]
+      and "75 feet from the property line and 150 feet from other wells" in _cwcs15["spacing"]
+      and _cwcs15["status"] == "NO_CAP" and _cwcs15["production_limit_afy_per_acre"] is None
+      and _cwcs15["min_tract_acres"] == 2 and _cwcs15["exempt_gpd"] == 25000
+      and _rccs15["next"].startswith("every topic is read"),
+      "  Clearwater's rules draw five management zones, four over the Trinity and one over the Edwards, and cut "
+      "by proportional adjustment within them. Its spacing field says the figures for a permitted well are in "
+      "images and gives what the text states, the exempt well's 75 and 150 feet. No figure of the entry moved")
+_tscs15, _tccs15 = _txcs15.get("Sandy Land UWCD"), _txcs15.get("Clearwater UWCD")
+check((_tscs15 is None or (not _re.search(r"export|transport|transfer|management\s+zone", _tscs15, _re.I)
+                           and "will always and only be for the tract" in _rqcs15.flat(_tscs15)))
+      and (_tccs15 is None or (all(f"{_z} Management Zone" in _rqcs15.flat(_tccs15) for _z in _Z5cs15)
+                               and "five Management Zones are established" in _rqcs15.flat(_tccs15)
+                               and not _re.search(r"curtail|moratori", _tccs15, _re.I))),
+      f"  and the texts bear it out where they are here ({len(_txcs15)} of 2): Sandy Land's has none of the words "
+      "export, transport, transfer or management zone, and Clearwater's names its five zones and has neither "
+      "curtail nor moratorium in it")
+del (_spcs15, _pcs15, _dtcs15, _rqcs15, _jscs15, _ymlcs15, _fhcs15, _rucs15, _nmcs15, _slcs15, _cwcs15, _txcs15,
+     _kcs15, _wcs15, _xcs15, _bqcs15, _rwcs15, _rscs15, _rccs15, _NXcs15, _Z5cs15, _tscs15, _tccs15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

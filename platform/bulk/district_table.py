@@ -198,6 +198,10 @@ NO_ZONES = "none is drawn in the rules"
 # is read with none, unless a base field holds a finding of its own.
 EXPORT_ANSWER = "export_permit_required"
 SILENT = "SILENT"
+# And an entry can say so itself. Sandy Land UWCD's rules have no rule on export, by the block and by a reading of
+# the whole text, and its export field opens with these words: read with none, as "none is drawn in the rules"
+# is for management zones. A block that answers with a rule still holds the topic.
+NO_EXPORT = "the rules have no rule on it"
 
 
 def block_export(rule: dict):
@@ -211,13 +215,16 @@ def block_export(rule: dict):
 def none_of(rule: dict, status: str) -> list:
     """The topics an entry's rules were read for and have none of, in the table's order: the production limit of a
     NO_CAP entry, management zones where the entry opens its account of them with "none is drawn in the rules", and
-    export where the oilfield block found the rules silent and no base field holds a finding."""
+    export where the oilfield block found the rules silent and no base field holds a finding, or where the export
+    field itself opens with "the rules have no rule on it"."""
     none = set()
     if status == "NO_CAP":
         none.add("production limit")
     if str(rule.get("management_zones") or "").lstrip().startswith(NO_ZONES):
         none.add("management zones")
-    if block_export(rule) == SILENT and not _held(rule, EXPORT_FIELDS):
+    answer = block_export(rule)
+    says_none = str(rule.get("export") or "").lstrip().startswith(NO_EXPORT)
+    if (answer == SILENT and not _held(rule, EXPORT_FIELDS)) or (answer in (None, SILENT) and says_none):
         none.add("export")
     return [t for t, _ in TOPICS if t in none]
 

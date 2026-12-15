@@ -5936,9 +5936,23 @@ record cites by hash is on `main`.
   its ETL suite at 9,443 checks on this machine. Its runner-parity stage found no builder, builder module, refresh
   driver or requirements change, and ran nothing. Its smoke job, tests run 3700 (id 49633994511), passed every
   step from 19:59 to 20:05 UTC, in 6.2 minutes, on its first attempt: its checkout took 49 seconds. #288 merged
-  with a merge commit, `46d1f8f3`, at 20:06 UTC. The push that merged it started the full job on main, run 3701
-  (id 49635357135), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  with a merge commit, `46d1f8f3`, at 20:06 UTC. The push that merged it ran the full job, run 3701 (id
+  49635357135), from 20:06 to 20:22 UTC: every suite and the type check passed, in 15.8 minutes, against run
+  3699's 16.9. The ETL suite took 6.6 minutes against 6.5, the app smoke 29 seconds against 28, the presentation
+  suite 46 against 45, the portal suite 102 against 101, the tenancy suite 35 against 34 and the type check 83
+  against 76; the checkout took 64 seconds against 152. The job ended 14.2 minutes inside its 30-minute limit. The
+  merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #289:* no line of the readiness engine printing a missing value, `cbce8012`. `checks.sh` passed in
+  full in 17.4 minutes (20:10 to 20:27 UTC), its ETL suite at 9,447 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3702 (id 49639739613), passed every step from 20:27 to 20:33 UTC, in 6.0 minutes, on its first
+  attempt: its checkout took 78 seconds. #289 merged with a merge commit, `5f0f9a9e`, at 20:34 UTC. The push that
+  merged it ran the full job, run 3703 (id 49641004849), from 20:34 to 20:49 UTC: every suite and the type check
+  passed, in 15.0 minutes, against run 3701's 15.8. The ETL suite took 7.0 minutes against 6.6, the app smoke 19
+  seconds against 29, the presentation suite 44 against 46, the portal suite 102 against 102, the tenancy suite 37
+  against 35 and the type check 71 against 83; the checkout took 51 seconds against 64. The job ended 15.0 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8285,12 +8299,18 @@ line that needs another of the parcel's fields stays silent there, which is not 
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
-- **The same sweep, for the other engines (from 2026-12-15):** the readiness engine is swept in the suite for
-  lines that print a missing value (the section "No line of the readiness engine prints a missing value"). The
-  land score, the oilfield lens and the memo builders are not. Each prints lines from records and stores in the
-  same way, and each can be swept the same way: find the fields its source reads, draw records with each present,
-  absent or empty, and look for None, an empty pair of brackets or a doubled space. And whether a real record
-  lacks the fields this change guards was not measured: the county rolls are not on this machine.
+- **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine and the land score are swept in
+  the suite by `platform/qa/engine_sweep.py`, for lines that print a missing value and for the line linter's
+  patterns (the sections "No line of the readiness engine prints a missing value" and "The engines under the line
+  linter: a count of one, and of nought"). The oilfield lens's rows have the linter itself, and a scratch sweep of
+  300 points on this machine's stores, 6,278 sentences, found no missing value. The memo builders and the portal's
+  renderers are not swept, and one defect of theirs is known: the memo's tenure clause says "at least 0 years" of
+  a floor under one year (`platform/portal/memo.py`). Three more things the sweeps showed are not mended. A volume
+  under half an acre-foot prints as "0 acre-ft/yr" throughout the water read, as for a one-acre tract under a cap
+  of half an acre-foot an acre. The engines print a nought they are given for a quantity that cannot be nought,
+  such as a line of 0 kV. And how many real records hold a count of one, or lack the fields these changes guard,
+  was not measured, since the county rolls are not on this machine. One is known to hold a count of one: a Comal
+  County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/` says "1 supply wells".
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19056,3 +19076,80 @@ under a second. Run against main's engine the same sweep prints 5,584 such lines
 checks hold each slot both ways, with the field and without it, on the engine's demonstration record. The suite
 passed in full on this machine: 9,447 checks, where it had 9,443, four more. Pyright finds no error in the
 engine.
+
+## The engines under the line linter: a count of one, and of nought (2026-12-15)
+
+**Why.** The section before this one swept the readiness engine for lines that print a missing value. The
+repository already had a linter for sentences, `platform/qa/line_lint.py`, written on 2026-11-10 for the
+oilfield lens's rows, where its first run found "1 wells" and "1 of the 1 jobs". It had never been run over the
+readiness engine or the land score. Run over their lines on drawn records, it found a count of one with a plural
+noun in seven lines. Pinning those lines in the suite showed five more that a count of nought or a rounding made
+wrong.
+
+| Where | Before | Now |
+|---|---|---|
+| the water read | "1 supply wells with a recorded depth" | "1 supply well with a recorded depth" |
+| the commercial read | "held at least 1 years" | "held at least 1 year" |
+| the commercial read | "held under 1 years" | "held under 1 year" |
+| the commercial read | "held 1 years (roll)" | "held 1 year (roll)" |
+| the commercial read | "1 accounts new within a mile" | "1 account new within a mile" |
+| the land score, financial | "× 1 lots; 1 phases of 18 months" | "× 1 lot; 1 phase of 18 months" |
+| the land score, financial | "1 net acres hold no 5-acre lot" | "1 net acre holds no 5-acre lot" |
+| the commercial read | "held at least 0 years" | "the rolls can show under a year of holding" |
+| the commercial read | "held under 0 years" | "held under 1 year" |
+| the commercial read | "held 0 years (roll)" | "held under a year (roll)" |
+| the land score, acquisition | "acquired 0y ago" | "acquired under a year ago" |
+| the land score, financial | "5 net acres hold no 5-acre lot" | "4.9 net acres hold no 5-acre lot" |
+
+- **A count of one takes the singular.** The first seven rows. A count of nought, or of two, keeps the plural: "0
+  accounts new within a mile" is said as before.
+- **A floor under one year.** The tenure floor is the time since the oldest roll that names the same owner. Where
+  that roll is under a year back the line read "held at least 0 years", which says nothing. It now says the rolls
+  can show under a year of holding, with its basis as before. A ceiling of nought is "under 1 year", and a roll's
+  own count that rounds to nought is "under a year".
+- **The acres as they are.** Rounded to a whole number, 4.9 net acres read "5 net acres hold no 5-acre lot". The
+  figure is now said to a tenth, and where a tenth rounds it up to the lot, as 4.96 does, it is "just under 5".
+- **No score moves.** On the sweep tool's own draws, main's engines were read beside the working ones: 1,500
+  results of the readiness engine and 2,754 of the land score, which are 2,500 parcels and one plain tract in each
+  of the 254 counties. No number, verdict or count of lines differs. Of 208,321 and 352,717 strings, 2,822 of 16
+  shapes and 552 of 6 shapes differ, and each is a line of the table.
+
+### The sweep tool
+
+The drawing that the block of the section before held inline is now a QA tool, `platform/qa/engine_sweep.py`,
+and the suite calls it for both engines. It finds the readiness engine's 147 fields in the engine's own source,
+as before, and draws the 48 fields of a land-score parcel and its ownership by their declared types, so a field
+that is never absent is never drawn absent. A plain draw over all 254 counties seldom reaches the development
+test's sell-out rows, which are said only where a county has price evidence and a tract has a land value the
+cost stack takes. So the tool first finds those counties with one plain tract in each and sends a third of its
+parcels there, and in most draws it ties a land value to the tract's acres. Every line is held to three tests:
+the shapes of a missing value, a nought after "at least" or "under", and the linter's patterns. At its default
+size it reads 70,541 lines of the readiness engine and 91,552 sentences of the land score in about 5 seconds,
+and finds nothing. On main's engines, at the size of the comparison above, it finds 1,385 defects in the
+readiness engine and 37 in the land score. The linter learned two nouns it did not know, accounts and phases.
+
+### What moved
+
+`readiness.py` (the water read's count of supply wells, the commercial read's tenure and new-account lines),
+`landscore.py` (the sell-out row and the acquisition penalty), `landfinance.py` (the product a tract cannot
+hold), `platform/qa/line_lint.py` (two nouns, and its self-test), `platform/qa/engine_sweep.py` (new), and
+`platform/qa/README.md`, which now has a row for the tool and one for the linter, which had none. No store and
+no builder moved.
+
+### What is not done
+
+- **The memo builders and the portal's renderers are not swept**, and three things the sweeps showed are not
+  mended (the to-do list).
+- **Papers already delivered keep their words.** A Comal County memo of 2026-09-23 under
+  `platform/docs/meeting/fallback/` and the showcase's `properties.json` say "1 supply wells", in an older wording
+  of the same line. They are dated artifacts and are not made again.
+- **A drawn record is not a real parcel.** The sweep reads combinations no roll holds, and a pattern catches the
+  defects it names and not every awkward sentence.
+
+### Tests
+
+The block of the section before now calls the tool, and its first check says the linter's part as well. A new
+block of six checks holds the rest: the linter's two nouns and the tool's test for a nought, with the tool's
+self-test; the sweep of the land score; and each mended line both ways, at one and at more than one, at nought
+and above it. The suite passed in full on this machine: 9,453 checks, where it had 9,447, six more. Pyright
+finds no error in the three engines, the linter or the tool.

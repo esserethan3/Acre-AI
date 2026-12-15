@@ -53540,106 +53540,24 @@ del (_rebr15, _rdbr15, _rubr15, _keysbr15, _ACRESbr15, _NORULEbr15, _readbr15, _
 # Each slot now says what the record has and no more. This block is the sweep. It finds the engine's fields in the
 # engine's own source, so a field read later is swept as well, and draws records with fields present, absent or
 # empty. A field of a new kind (a list, a flag, a name) is typed in the tables here, or the sweep says so by failing.
+# LATER THE SAME DAY the drawing and its tables moved to platform/qa/engine_sweep.py, so that a field is typed in one
+# place and the land score is swept by the same tool (the next block). The tool holds each line to the line linter
+# as well, which found a count of one with a plural noun in five lines of this engine: this check now says so.
 print("\nNo line of the readiness engine prints a missing value")
-import random as _rndsw15                                                     # noqa: E402
-import re as _resw15                                                          # noqa: E402
 import readiness as _rdsw15                                                   # noqa: E402
-with open(os.path.join(_REPO, "readiness.py"), encoding="utf-8") as _fhsw15:
-    _keyssw15 = sorted(set(_resw15.findall(r"""rec(?:\.get\(|\[)\s*['"]([A-Za-z_.0-9]+)['"]""", _fhsw15.read())))
-_LISTSsw15 = {"change.kinds": ["clearing", "new roof"], "diligence.blocking": ["a blocking finding"],
-              "diligence.material": ["a material finding"], "diligence.good": ["a finding in favour"],
-              "diligence.minor": ["a minor note"], "diligence.unread": ["scan.pdf"], "diligence.kinds": ["survey"],
-              "encumbrance.kinds": ["pipeline corridor"], "encumbrance.unmatched": ["an easement"]}
-_FLAGSsw15 = ("change.fragile", "change.season_mismatch", "encumbrance.title_read", "ownership.owner_out_of_state",
-              "ownership.owner_is_entity", "parcel.homestead", "parcel.in_military", "parcel.tax_exempt",
-              "parcel.roll_owner_changed", "parcel.roll_new", "parcel.flood_zones_checked")
-_TEXTsw15 = {"change.from": "2020", "change.to": "2024", "parcel.taxroll_asof": "2026",
-             "parcel.grid_upgrade_asof": "2026-06", "ownership.tenure_checked": "2019 to 2025",
-             "ownership.tenure_basis": "deed dates", "geometry.largest_pad_ft": "1,200 by 1,450 ft",
-             "geometry.taken": "floodplain and a pipeline corridor", "parcel.bldg_source": "ML footprints",
-             "parcel.county": "Bell", "parcel.dwelling_limitation": "shrink-swell",
-             "parcel.dwelling_suitability": "somewhat limited", "parcel.env_site_kind": "LPST",
-             "parcel.env_site_name": "Example site", "parcel.fuel_group": "grass",
-             "parcel.grid_upgrade": "Example 345 kV line", "parcel.intermodal": "Example terminal",
-             "parcel.nonattainment": "Example area", "parcel.opportunity_zone": "tract 48027",
-             "parcel.pipeline_commodity": "natural gas", "parcel.pipeline_operator": "Example Pipeline",
-             "parcel.plant_proposed": "Example Solar", "parcel.protected_area": "Example Preserve",
-             "parcel.waterbody_kind": "reservoir", "parcel.waterbody_name": "Example Lake",
-             "parcel.wetland_type": "freshwater emergent wetland", "parcel.zoning_code": "R-1",
-             "parcel.critical_habitat": "an example species", "parcel.edwards_zone": "recharge",
-             "parcel.pgma": "Example PGMA", "parcel.exemptions": "HS"}
-_ALTsw15 = {"parcel.protected_area_kind": ["fee", "easement", "designation"],
-            "parcel.zoning_class": ["residential", "industrial", "other"], "parcel.in_city": ["NONE", "Temple"],
-            "parcel.etj_of": ["NONE", "Temple"], "parcel.water_ccn": ["NONE", "Bell County WCID 1"],
-            "parcel.gcd": ["Clearwater UWCD", "NONE", "Hill Country UWCD", "Hays Trinity GCD",
-                           "Goliad County Groundwater Conservation District"],
-            "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast"],
-            "parcel.special_appraisal": ["open-space", "none"],
-            "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
-            "parcel.grid_upgrade_status": ["planned", "conceptual"],
-            "parcel.stream_kind": ["intermittent", "perennial"]}
-_DICTsw15 = {"confirmed.power": {"mw": 150.0, "station": "Example", "authority": "Example TSP", "date": "2026-09-01",
-                                 "note": "a note", "in_service": "2028"},
-             "confirmed.water": {"afy": 400.0, "source": "Example utility", "authority": "Example",
-                                 "date": "2026-09-01", "note": "a note"}}
-_INTSsw15 = {"geometry.net_pieces": [1, 2], "geometry.pads": [1, 3], "diligence.docs": [1, 4]}
-
-
-def _kindsw15(k):
-    """The values a field is drawn from, by its kind. A field no table names is a number read through _num."""
-    if k in _LISTSsw15:
-        return [_LISTSsw15[k], []]
-    if k in _FLAGSsw15:
-        return [True, False]
-    if k in _DICTsw15:
-        return [_DICTsw15[k], {}]
-    if k in _INTSsw15:
-        return _INTSsw15[k]
-    if k in _ALTsw15:
-        return _ALTsw15[k]
-    if k in _TEXTsw15:
-        return [_TEXTsw15[k], ""]
-    _v = _rdsw15.DEMO.get(k)
-    if isinstance(_v, bool):
-        return [True, False]
-    if isinstance(_v, str):
-        return [_v, ""]
-    if isinstance(_v, (int, float)):
-        return [_v, 0, _v * 0.01, _v * 10]
-    return [12.0, 0, 0.3, 4000.0]
-
-
-_VALSsw15 = {_k: _kindsw15(_k) for _k in _keyssw15}
-_BADsw15 = _resw15.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.|: —|—  ")
-_USESsw15 = list(_rdsw15.TARGETS)
-_rngsw15 = _rndsw15.Random(20261215)
-_hitsw15, _raisedsw15 = [], []
-_isw15 = _psw15 = _recsw15 = _rsw15 = _ksw15 = _linesw15 = None
-for _isw15 in range(1200):
-    _psw15 = _rngsw15.choice((0.5, 0.75, 0.9, 1.0))
-    _recsw15 = {_k: _rngsw15.choice(_VALSsw15[_k]) for _k in _keyssw15 if _rngsw15.random() < _psw15}
-    if _rngsw15.random() < 0.15:
-        for _ksw15 in _rngsw15.sample(_keyssw15, 12):
-            _recsw15[_ksw15] = None
-    try:
-        _rsw15 = _rdsw15.readiness(dict(_recsw15), _USESsw15[_isw15 % len(_USESsw15)])
-    except Exception as _exsw15:                                              # noqa: BLE001
-        _raisedsw15.append(f"{type(_exsw15).__name__}: {_exsw15}"[:160])
-        continue
-    for _ksw15 in ("facts", "estimates", "confirm", "penalties", "reasons"):
-        for _linesw15 in _rsw15.get(_ksw15) or []:
-            if _BADsw15.search(str(_linesw15)):
-                _hitsw15.append(str(_linesw15)[:160])
-    if _resw15.search(r"\bNone\b|\bnan\b", _rdsw15.readiness_text(_rsw15)):
-        _hitsw15.append("the text of a read prints a missing value")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import engine_sweep as _essw15                                                # noqa: E402
+_swsw15 = _essw15.sweep_readiness()
 _emptysw15 = _rdsw15.readiness_text(_rdsw15.readiness({}, "data_center"))
-check(len(_keyssw15) >= 147 and set(_rdsw15.DEMO) <= set(_keyssw15) and not _raisedsw15 and not _hitsw15
+check(_swsw15["fields"] >= 147 and set(_rdsw15.DEMO) <= set(_essw15.readiness_fields())
+      and _swsw15["records"] == 1200 and _swsw15["lines"] > 50000 and not _swsw15["hits"]
       and "POWER: —/100  (unmeasured)" in _emptysw15 and "None" not in _emptysw15,
-      f"the engine's source names {len(_keyssw15)} fields of a record. Of 1,200 records drawn with each field "
-      "present, absent, empty or nought, against the four target uses, no read raises and no line prints None, an "
-      "empty pair of brackets, a doubled space or a comma with nothing before it. The text of a read says a dash "
-      "for a component nobody measured"
-      + (f" — FOUND: {(_raisedsw15 + _hitsw15)[0]}" if _raisedsw15 or _hitsw15 else ""))
+      f"the engine's source names {_swsw15['fields']} fields of a record. Of 1,200 records drawn with each field "
+      "present, absent, empty, nought or one, against the four target uses, no read raises, and of the "
+      f"{_swsw15['lines']:,} lines they say none prints None, an empty pair of brackets, a doubled space or a comma "
+      "with nothing before it, and none trips the line linter. The text of a read says a dash for a component "
+      "nobody measured"
+      + (f" — FOUND: {_swsw15['hits'][0]}" if _swsw15["hits"] else ""))
 
 
 def _factssw15(without=(), **more):
@@ -53721,9 +53639,142 @@ check("main line (BNSF) 1.1 mi (FRA)" in _factssw15() and "main line 1.1 mi (FRA
       "  the transportation and commercial reads: a rail line with its owner or without, an intermodal terminal "
       "with its name or without, a tenure with the rolls it was checked on or without them, and a change of hands "
       "since a named vintage or the earlier one")
-del (_rndsw15, _resw15, _rdsw15, _fhsw15, _keyssw15, _LISTSsw15, _FLAGSsw15, _TEXTsw15, _ALTsw15, _DICTsw15, _INTSsw15,
-     _kindsw15, _VALSsw15, _BADsw15, _USESsw15, _rngsw15, _hitsw15, _raisedsw15, _isw15, _psw15, _recsw15, _rsw15,
-     _ksw15, _linesw15, _emptysw15, _factssw15, _ERCsw15, _TXsw15, _DEVsw15, _COMsw15)
+del _rdsw15, _essw15, _swsw15, _emptysw15, _factssw15, _ERCsw15, _TXsw15, _DEVsw15, _COMsw15
+
+# -------------------- the engines under the line linter: a count of one, and of nought (2026-12-15)
+# The line linter (platform/qa/line_lint.py) was written for the oilfield lens's rows. Run over the readiness
+# engine's and the land score's lines on drawn records, it found a count of one with a plural noun in seven lines:
+# "1 supply wells", "held at least 1 years", "held under 1 years", "held 1 years (roll)", "1 accounts new", "× 1
+# lots; 1 phases of 18 months" and "1 net acres hold no 5-acre lot". Pinning those lines showed five more that a
+# count of nought or a rounding made wrong: "held at least 0 years" of a floor under one year, "held under 0 years"
+# of a ceiling of nought, "held 0 years (roll)", "acquired 0y ago", and "5 net acres hold no 5-acre lot" of 4.9 net
+# acres. Each now says its number right, and no score moves. The drawing lives in platform/qa/engine_sweep.py, which
+# sweeps the land score here as the block above sweeps the readiness engine.
+print("\nThe engines under the line linter: a count of one, and of nought")
+import re as _repl15                                                          # noqa: E402
+import landfinance as _lfpl15                                                 # noqa: E402
+import landscore as _lspl15                                                   # noqa: E402
+import readiness as _rdpl15                                                   # noqa: E402
+from landspec import Ownership as _Opl15, Parcel as _Ppl15, load as _loadpl15  # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import engine_sweep as _espl15                                                # noqa: E402
+import line_lint as _llpl15                                                   # noqa: E402
+
+_NOUGHTpl15 = ["a nought that says nothing"]
+check(_espl15.self_test(quiet=True) == 0
+      and all([_n for _n, _x in _llpl15.lint(_t)] == ["one with a plural"]
+              for _t in ("1 accounts new within a mile", "1 phases of 18 months", "1 net acres hold no 5-acre lot"))
+      and not any(_llpl15.lint(_t) for _t in ("1 account new within a mile", "11 accounts new", "1 phase of 18 months",
+                                              "21 phases of 18 months", "1 net acre holds no 5-acre lot"))
+      and [_w for _w, _x in _espl15.defects("held at least 0 years — deed dates")] == _NOUGHTpl15
+      and [_w for _w, _x in _espl15.defects("held under 0 years — deed dates")] == _NOUGHTpl15
+      and not _espl15.defects("under 0.5 acre of wetland") and not _espl15.defects("0 accounts new within a mile"),
+      "the linter knows accounts and phases among the nouns a count of one takes in the singular, and still passes "
+      "11 accounts and 21 phases. The sweep tool tells a nought after at least or under, which says nothing or "
+      "cannot be, from 0.5 and from a plain count of nought, and its own self-test passes")
+_swpl15 = _espl15.sweep_landscore()
+check(_swpl15["fields"] >= 48 and _swpl15["parcels"] == 1500 and _swpl15["lines"] > 50000 and not _swpl15["hits"],
+      f"  the land score: of 1,500 parcels drawn by the declared type of each of a parcel's {_swpl15['fields']} "
+      "fields, in counties of the spec under the four strategies, no score raises, and of the "
+      f"{_swpl15['lines']:,} sentences they say (drivers, penalties, the words of the evidence rows, the gates) none "
+      "prints a missing value and none trips the linter"
+      + (f" — FOUND: {_swpl15['hits'][0]}" if _swpl15["hits"] else ""))
+
+
+def _factspl15(without=(), **more):
+    """The facts of the engine's own demonstration record, with fields added and fields taken away."""
+    _r = dict(_rdpl15.DEMO)
+    _r.update(more)
+    for _k in without:
+        _r.pop(_k, None)
+    return _rdpl15.readiness(_r, "data_center")["facts"]
+
+
+_WELLpl15 = (" with a recorded depth within about a mile of the tract's centre point, median depth 620 ft "
+             "(TWDB drillers' reports)")
+_NEWpl15 = " new within a mile since the earlier roll, 6.1% of neighbours changed hands (StratMap vintages, not sales)"
+check("14 supply wells" + _WELLpl15 in _factspl15()
+      and "1 supply well" + _WELLpl15 in _factspl15(**{"parcel.area_supply_well_count": 1.0})
+      and "0 supply wells" + _WELLpl15 in _factspl15(**{"parcel.area_supply_well_count": 0.0})
+      and "38 accounts" + _NEWpl15 in _factspl15()
+      and "1 account" + _NEWpl15 in _factspl15(**{"parcel.roll_new_1mi": 1.0})
+      and "0 accounts" + _NEWpl15 in _factspl15(**{"parcel.roll_new_1mi": 0.0}),
+      "  the readiness engine: 1 supply well and 14 supply wells with a recorded depth, 1 account and 38 accounts "
+      "new within a mile since the earlier roll, and nought of either in the plural")
+_ROLLSpl15 = " — StratMap vintages (StratMap rolls)"
+_TENpl15 = ["ownership.tenure_years"]
+_SINCEpl15 = {"ownership.tenure_min_years": 0.8, "ownership.tenure_basis": "owner unchanged since the 2026-02 roll",
+              "ownership.tenure_checked": "2026-02"}
+check("held 22 years (roll)" in _factspl15()
+      and "held 1 year (roll)" in _factspl15(**{"ownership.tenure_years": 1.0})
+      and "held 2 years (roll)" in _factspl15(**{"ownership.tenure_years": 2.0})
+      and "held under a year (roll)" in _factspl15(**{"ownership.tenure_years": 0.4})
+      and "held at least 1 year" + _ROLLSpl15 in _factspl15(_TENpl15, **{"ownership.tenure_min_years": 1.9})
+      and "held at least 2 years" + _ROLLSpl15 in _factspl15(_TENpl15, **{"ownership.tenure_min_years": 2.0})
+      and "the rolls can show under a year of holding" + _ROLLSpl15
+      in _factspl15(_TENpl15, **{"ownership.tenure_min_years": 0.8})
+      and "the rolls can show under a year of holding — owner unchanged since the 2026-02 roll (StratMap rolls "
+      "2026-02)" in _factspl15(_TENpl15, **_SINCEpl15)
+      and "held under 1 year" + _ROLLSpl15 in _factspl15(_TENpl15, **{"ownership.tenure_max_years": 0.4})
+      and "held under 1 year" + _ROLLSpl15 in _factspl15(_TENpl15, **{"ownership.tenure_max_years": 0.0})
+      and "held under 4 years" + _ROLLSpl15 in _factspl15(_TENpl15, **{"ownership.tenure_max_years": 3.2})
+      and not any(_repl15.search(r"\b0 years\b|\b1 years\b", _f) for _v in (0.0, 0.4, 0.8, 1.0, 1.9)
+                  for _key in ("ownership.tenure_years", "ownership.tenure_min_years", "ownership.tenure_max_years")
+                  for _f in _factspl15(_TENpl15, **{_key: _v})),
+      "  a tenure: held 1 year and held 2 years by the roll, and under a year where the roll's count rounds to "
+      "nought. A floor of 1.9 years is at least 1 year, and a floor under one year says the rolls can show under a "
+      "year of holding, where it said at least 0 years. A ceiling of 0.4 years, or of nought, is under 1 year")
+_specpl15 = _loadpl15(os.path.join(_REPO, "county_rules.yaml"))
+_burnetpl15 = next(_c for _c in _specpl15["counties"] if _c["name"] == "Burnet")
+
+
+def _rowspl15(acres, value):
+    """The words of the financial evidence rows of a Burnet County tract of these acres on an individual well."""
+    _p = _Ppl15(county="Burnet", gross_acres=acres, land_value=value, road_frontage_ft=600.0,
+                over_trinity_or_edwards=True, water_strategy="individual_well")
+    _ev = _lspl15.score(_specpl15, _burnetpl15, _p, "develop_and_sell_lots")["subscores"]["financial"].evidence
+    return [str(_e.get(_part)) for _e in _ev or [] for _part in ("source", "treatment") if _e.get(_part)]
+
+
+_ABSpl15 = "model constant, no cited source (rural large-lot estimate) × "
+check(_ABSpl15 + "1 lot; 1 phase of 18 months" in _rowspl15(6.0, 120000.0)
+      and "6 net acres hold no 10-acre lot" in _rowspl15(6.0, 120000.0)
+      and _ABSpl15 + "2 lots; 1 phase of 18 months" in _rowspl15(12.0, 240000.0)
+      and any(_repl15.search(r"× \d\d+ lots; [2-9] phases of 18 months$", _t) for _t in _rowspl15(400.0, 800000.0))
+      and "1.3 net acres hold no 5-acre lot" in _rowspl15(1.3, 26000.0),
+      "  the land score's sell-out row: a Burnet County tract of 6 acres on an individual well is 1 lot in 1 phase "
+      "of 18 months, one of 12 acres 2 lots in 1 phase, and one of 400 acres tens of lots in several phases. A "
+      "product the tract cannot hold says the net acres as they are")
+
+
+def _skippl15(net):
+    """What the development test says of each lot product a tract of these net acres cannot hold."""
+    _a = _lfpl15.analyse_development(_burnetpl15, gross_acres=net, land_value=net * 20000.0, net_acres=net,
+                                     min_lot_ac=1.0, terrain="rolling", aquifer="trinity",
+                                     water_source="individual_well")
+    return [_pr.get("skipped") for _pr in _a["products"]]
+
+
+def _penspl15(years):
+    """The acquisition penalties of a Burnet County tract whose owner has held it this long."""
+    _p = _Ppl15(county="Burnet", gross_acres=40.0, ownership=_Opl15(tenure_years=years))
+    return _lspl15.score(_specpl15, _burnetpl15, _p, "develop_and_sell_lots")["subscores"]["acquisition"].penalties
+
+
+check(_skippl15(1.0) == ["1 net acre holds no 5-acre lot", "1 net acre holds no 10-acre lot"]
+      and _skippl15(1.4)[0] == "1.4 net acres hold no 5-acre lot"
+      and _skippl15(4.9)[0] == "4.9 net acres hold no 5-acre lot"
+      and _skippl15(4.96) == ["just under 5 net acres hold no 5-acre lot", "5 net acres hold no 10-acre lot"]
+      and _skippl15(0.4)[0] == "0.4 net acres hold no 5-acre lot"
+      and "acquired under a year ago — unlikely to re-trade" in _penspl15(0.3)
+      and "acquired 1y ago — unlikely to re-trade" in _penspl15(1.0)
+      and "acquired 2y ago — unlikely to re-trade" in _penspl15(2.0),
+      "  the development test's skipped product: 1 net acre holds no 5-acre lot, 1.4 and 4.9 net acres hold none "
+      "and are said to a tenth, and 4.96 net acres are just under 5, where 4.9 read as 5 net acres holding no "
+      "5-acre lot. An owner of four months acquired the tract under a year ago, where the line said 0y ago")
+del (_repl15, _lfpl15, _lspl15, _rdpl15, _Opl15, _Ppl15, _loadpl15, _espl15, _llpl15, _NOUGHTpl15, _swpl15,
+     _factspl15, _WELLpl15, _NEWpl15, _ROLLSpl15, _TENpl15, _SINCEpl15, _specpl15, _burnetpl15, _rowspl15, _ABSpl15,
+     _skippl15, _penspl15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

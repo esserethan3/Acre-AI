@@ -862,7 +862,9 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
                            f"net acres less {pr['street_row_acres']:,} ac of {pr['row_width_ft']:.0f} ft right-of-way "
                            f"(cost model's centreline estimate), ÷ {pr['lot_acres']:g} ac"))
             evid.append(ev(f"{pr['lot_acres']:g}-acre sell-out, months", pr["sellout_months"], "assumed",
-                           a["absorption_source"] + f" × {pr['lots']:,} lots; {pr['phases_of_18_months']} phases of 18 months"))
+                           a["absorption_source"] + f" × {pr['lots']:,} lot{'' if pr['lots'] == 1 else 's'}; "
+                           f"{pr['phases_of_18_months']} phase{'' if pr['phases_of_18_months'] == 1 else 's'} of 18 "
+                           "months"))
             evid.append(ev(f"{pr['lot_acres']:g}-acre required price vs asking-price band",
                            f"${pr['required_price']:,} vs ${pr['evidence_low']:,.0f}–${pr['evidence_high']:,.0f}",
                            "estimated", f"cost model (planning-level −20%/+35%), carry over the sell-out; band: {pr['evidence_note']}",
@@ -1035,7 +1037,9 @@ def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
         elif o.tenure_years >= 15:
             s += 8;  drivers.append(f"held {o.tenure_years:.0f}y")
         elif o.tenure_years < 3:
-            s -= 12; pens.append(f"acquired {o.tenure_years:.0f}y ago — unlikely to re-trade")
+            # Under half a year read "acquired 0y ago" (2026-12-15).
+            ago = f"{o.tenure_years:.0f}y" if f"{o.tenure_years:.0f}" not in ("0", "-0") else "under a year"
+            s -= 12; pens.append(f"acquired {ago} ago — unlikely to re-trade")
 
     # What the deduction is for: an owner who LIVES on the land and is attached
     # to it. The evidence held is an address match — the owner's mailing

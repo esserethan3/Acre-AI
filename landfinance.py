@@ -208,7 +208,14 @@ def analyse_development(county: dict, *, gross_acres: float, land_value: float |
             continue
         lots0 = int(net_acres // lot_ac)
         if lots0 < 1:
-            out["products"].append({"product": key, "skipped": f"{net_acres:,.0f} net acres hold no {lot_ac:g}-acre lot"})
+            # THE ACRES AS THEY ARE, AND ONE IN THE SINGULAR (2026-12-15). Rounded to a whole number, 4.9 net acres
+            # read "5 net acres hold no 5-acre lot" and 1.3 read "1 net acres". The figure is said to a tenth, and
+            # where a tenth rounds it up to the lot it is said to be just under it.
+            tenth = round(net_acres, 1)
+            shown = f"{tenth:g}" if tenth < lot_ac else f"just under {lot_ac:g}"
+            one = shown == "1"
+            out["products"].append({"product": key, "skipped": f"{shown} net acre{'' if one else 's'} "
+                                                               f"hold{'s' if one else ''} no {lot_ac:g}-acre lot"})
             continue
         site = SiteConditions(gross_acres=net_acres, lot_count=lots0, terrain=terrain, aquifer=aquifer,
                               water_source=water_source, over_edwards_recharge=over_edwards_recharge)

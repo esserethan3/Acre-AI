@@ -5671,6 +5671,21 @@ record cites by hash is on `main`.
   39 against 43 and the type check 93 against 106; the checkout took 80 seconds against 65. The job ended 13.1
   minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
   that commit's `checks.sh`.
+- *2026-12-15, #266:* Post Oak Savannah GCD's entry read from its rules, a total for a tract and a figure for each
+  formation: `1c8ba4dd`. `checks.sh` was started on it at 01:14 UTC and cut off at about 01:19, when the session's
+  container restarted for the second time that day. The ETL suite stood at 8,832 checks with none failing, nothing
+  had been pushed, and the commit and the working tree were as they had been. Run again from the start, with the
+  machine's memory sampled every 15 seconds beside it, `checks.sh` passed in full in 15.3 minutes (01:23 to 01:39
+  UTC), its ETL suite at 9,320 checks. The samples show 5.7 GB in use at the most, of 16, so memory is not what
+  cut the two runs short, and what did cannot be seen from inside the session. Its runner-parity stage found no
+  builder of a refreshed source, builder module, refresh driver or requirements change, and ran nothing. Its smoke
+  job, tests run 3659 (id 49440186788), passed every step from 01:39 to 01:45 UTC. #266 merged with a merge
+  commit, `8c53601f`, at 01:45 UTC. The push that merged it ran the full job, run 3660 (id 49441046573), from
+  01:45 to 02:00 UTC: every suite and the type check passed, in 14.8 minutes, against run 3658's 16.9. The ETL
+  suite took 6.9 minutes against 7.2, the app smoke 13 seconds against 22, the presentation suite 47 against 55,
+  the portal suite 100 against 121, the tenancy suite 35 against 39 and the type check 77 against 93; the checkout
+  took 53 seconds against 80. The job ended 15.2 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7947,9 +7962,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reader's own route and compare the two texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Eight entries list eleven,
-  two of them per acre (the section after it). Not listed: Guadalupe County GCD's drought plan at 200 acre-feet
-  a year, whose rule the entry does not quote. Brazos Valley GCD's monitoring well for every 800 acre-feet.
+  read says a district's closed aquifers and its application thresholds", below). Ten entries list eighteen,
+  two of them per acre (the section after it, and the sections on Post Oak Savannah and Lost Pines GCDs). Not
+  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote.
+  Brazos Valley GCD's monitoring well for every 800 acre-feet.
   Middle Trinity GCD's report in its two zones, which turns on a well's rate. Kimble County GCD's two lines:
   two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
   commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
@@ -7961,11 +7977,27 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
   it. Nothing is drafted: a letter to the office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
-- **Entries still only reported (from 2026-12-15):** Lost Pines GCD and Fayette County GCD. Each entry's base
-  fields come from a summary the district wrote, and its oilfield block from the adopted rules, with their address
-  and sha256. Fetch the rules once by the reader's route, confirm the hash, and read the base fields from them, as
-  was done for Post Oak Savannah GCD (the last section of this page). Lone Star GCD is reported too, and its site
-  refuses the reader.
+- **Entries still only reported (from 2026-12-15):** Fayette County GCD. Its base fields come from a summary the
+  district wrote, and its oilfield block from the adopted rules, with their address and sha256. Fetch the rules
+  once by the reader's route, confirm the hash, and read the base fields from them, as was done for Post Oak
+  Savannah GCD and Lost Pines GCD (the last two sections of this page). Lone Star GCD is reported too, and its
+  site refuses the reader.
+- **Lost Pines GCD's fee schedule is not in the fee stores (from 2026-12-15):** `data/water/district_fees.json`
+  lists the District among those without a readable rules document. The rules' text is held now, and Attachment A
+  states the rates. Classify it with `platform/bulk/build_district_fees.py --only`, and read what the
+  classification takes by hand: the schedule prices the export fee by calendar year, and Attachment E's $3.00 per
+  1,000 gallons is a settlement amount, not a fee.
+- **Which aquifer units lie under a Lost Pines tract (from 2026-12-15):** the District's figure turns on the unit
+  a well is completed in, and the water read states all six. TWDB's minor aquifers name two of them, the Queen
+  City and the Sparta. Its Carrizo-Wilcox does not tell the Carrizo from the Calvert Bluff, the Simsboro or the
+  Hooper.
+- **Two questions for district offices (from 2026-12-15):** whether Lost Pines GCD lets one tract hold a permit in
+  each aquifer unit beneath it, each at its own figure, as its definition of a Contiguous Acre reads. And what
+  McMullen GCD counts as an aquifer layer under Rule 11(b): the water read takes the aquifers TWDB maps under the
+  parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
+  `records_requests/deeds/EMAIL_RULES.md`.
+- **The districts table's next step (from 2026-12-15):** a VERIFIED row reads "read the remaining topics" whether
+  or not a topic remains. Lost Pines GCD's row holds all seven.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -16655,3 +16687,176 @@ full: 9,320 checks, six more than before. Pyright finds no error in `readiness.p
 **What is not done.** Lost Pines GCD's and Fayette County GCD's base fields are still from summaries. Which
 management zone a tract lies in, and whether any zone has passed a threshold level, are in the District's
 Management Plan and its reports, which were not read. The read does not know a well's formation or depth.
+
+## Lost Pines GCD: a figure for each aquifer unit, and a figure counted for each aquifer (read 2026-12-15)
+
+**Why.** Lost Pines GCD (Bastrop and Lee counties) was the second of three entries still REPORTED. Its base
+fields came from a Rules Guide of August 2024 and gave two figures, 1.6 acre-feet an acre in the Simsboro and
+0.8 in the Carrizo, with "other aquifers in the district's table". Its oilfield block was read on 2026-10-29
+from the adopted rules.
+
+### What was read, and how
+
+"Rules of the Lost Pines Groundwater Conservation District", "Last Amended October 15, 2025": 85 pages, with
+the fee schedule as Attachment A and the settlement guidelines as Attachment E. They were fetched once on
+2026-12-15 by the rules reader's own route, and their sha256 is the one the block has held since 2026-10-29.
+The text was read through `platform/qa/masked.py`, with the aquifer units' names given to it by hand.
+
+### What the rules say that the guide did not
+
+- **Six figures, and none for the tract (Rule 9.1.A(1)).** A permit applied for after June 21, 2023 is limited
+  to "the lesser of" what the Board finds can be beneficially used and a figure for each Contiguous Acre by the
+  aquifer the well is completed in.
+
+| Aquifer unit | Acre-feet per contiguous acre a year |
+|---|---:|
+| Simsboro | 1.6 |
+| Carrizo | 0.8 |
+| Calvert Bluff | 0.5 |
+| Hooper | 0.5 |
+| Sparta | 0.3 |
+| Queen City | 0.2 |
+
+- **Acreage is counted unit by unit.** A Contiguous Acre is "associated with the same Aquifer Unit as that for
+  which production is to be permitted for the well" and leaves out only land "assigned to the contiguous acreage
+  of any other well screened in the same Aquifer Unit". Only land over the unit counts (9.1.A(2)): the rule's
+  own example takes a 10,000-acre tract with the Simsboro under half of it and allows 8,000 acre-feet a year
+  "from the Simsboro Aquifer". Read that way, a tract carries a figure for each unit beneath it. The rules do
+  not say in so many words that the figures add, and the entry says that too.
+- **The limits bind new applications only.** Rule 9.1.A applies to an application or an increase "submitted to
+  the District after June 21, 2023", and the definition of a Contiguous Acre is not applied to an older permit
+  unless it is amended to produce more.
+- **Three threshold levels, by management zone (Rule 9.5, adopted October 16, 2024).** Studies when the
+  available drawdown falls under 75% of what it was when the zone was made. A review, and notice to well owners
+  of possible curtailment, under 60%. Under 50% the Board may adopt rules that curtail production, on a work
+  plan the General Manager writes within 6 months. Each step is an amendment of the rules, after a hearing.
+- **One zone exists (Rule 9.6).** Groundwater Management Zone 1 covers northern Lee County, between Farm to
+  Market Road 112, U.S. Highway 77, County Road 405, Farm to Market Road 696 and the Burleson and Milam county
+  lines, and applies to the Carrizo only.
+- **Permits run five years (5.4.B)**, end by themselves if the well is not completed in 545 days or not used in
+  24 months, and are renewed for five more on their existing terms by the General Manager (5.7).
+- **A permit on leased groundwater is certified every year (11.3, adopted October 16, 2024).** If the leased
+  acreage is less than last shown, the Board may reduce the permitted volume.
+- **An application over 50 acre-feet a year goes to a public hearing (5.2.C, 15.1)**, with notice mailed to the
+  owners of land and wells within 5,000 feet. A pump test is asked past 200 acre-feet a year or 125 gallons a
+  minute: 12 hours, 24 from 501 acre-feet and 36 from 1,001 (5.1.B(5)).
+- **Spacing (Section 8).** 100 feet from a property line, and from another owner's well in the same unit 1,500
+  feet up to 500 gallons a minute, 2,500 to 1,000 and 5,000 above.
+- **Transport (Section 6).** A permit is needed. Its term is the operating permit's, or 3 years, and 30 years
+  once a conveyance system is begun.
+- **Fees (Rule 2.3, Attachment A).** The production fee is on the permitted volume, pumped or not: $12.54 an
+  acre-foot. The export fee is $48.87 an acre-foot exported in 2026 and $65.16 in 2027, rising 3% a year from
+  2028. A permit application costs $2,600.
+- **Penalties (13.3, Attachment E).** Up to $25,000 a day. The settlement schedule for exceeding a permit is up
+  to $3,000 and $3.00 for each 1,000 gallons over.
+
+**Drafting marks in the posted text.** The fee schedule's page and the first page of Attachment E are headed
+"PROPOSED RULE CHANGES 2025" and "Last Amended October 25, 2025", where the rules' own pages print October 15,
+2025. The history line of Rule 5.5 ends "Rule 5.5.B amended 11/??/25". Rule 9.1 still speaks of reductions under
+Rules 9.1.B and 9.1.C, which its history line says were rescinded on May 14, 2024. The entry records each as
+printed, under `drafting_marks_in_the_text` and `the_limits_may_be_changed`.
+
+**What it means for a buyer.** The two figures the store held stand. What is new is that the Simsboro's 1.6 is
+not the most a tract may be permitted: a tract over the Simsboro and the Carrizo may carry both, 2.4 acre-feet
+an acre between them, if the District reads its definition as it is written. And a permit lasts five years, on
+a volume that follows the leases behind it.
+
+### What moved in the entry
+
+| Field | Was | Is |
+|---|---|---|
+| `status` | REPORTED | VERIFIED |
+| `basis` | the guide's sentence | Rule 9.1.A(1), quoted, with its example |
+| `by_aquifer_afy_per_acre` | Simsboro 1.6, Carrizo 0.8 | gone |
+| `production_limit_by_aquifer_afy_per_acre` | | the six units, in the rule's order |
+| `production_limit_afy_per_acre`, `why_no_scalar` | null | null, and why |
+| `capped_permit`, `where_the_cap_does_not_reach` | | applications after June 21, 2023 |
+| `per_aquifer_layer` | | the definition of a Contiguous Acre, and what it does not say |
+| `the_limits_may_be_changed`, `not_an_entitlement` | | Rules 9.1, 5.2.D, 5.2.E, 5.1.B(7) |
+| `management_zones`, `curtailment`, `moratorium` | | Rules 9.2, 9.4 to 9.6 |
+| `exempt_note`, `min_tract_acres`, `spacing` | | Rules 3.1, 3.2, Section 8 |
+| `permit_term`, `lease_certification`, `production_reports` | | Rules 5.4 to 5.7, 11.3, 11.2 |
+| `monitoring_and_tests`, `application_thresholds`, `hearing_on_an_application` | | Rules 5.1.B(5), 5.2.C, 5.3.D, 15.1 |
+| `export` | "export permit under the district's rules" | Section 6, quoted |
+| `fees_note`, `enforcement` | | Rule 2.3, Attachments A and E, Rule 13.3 |
+| `drafting_marks_in_the_text`, `what_the_guide_said` | | as above |
+| `source_title`, `source_url`, `as_of` | the guide, August 6, 2024 | the rules, October 15, 2025 |
+
+Sixty-nine passages are quoted, each found word for word in the text. The oilfield block keeps its seven
+answers. One of its four quotes is corrected: the export rule was held with straight apostrophes where the
+text curls them ("the District’s boundaries"), so it was not the text's characters. It is now.
+
+### The water read: a need held to each aquifer's figure
+
+`readiness.py` read the older field: it named the aquifers and their figures, and called the cap short of any
+need over the best one. It now has a case for figures by aquifer with no figure for the tract.
+
+| On 200 acres in Lee County | Before | Now |
+|---|---|---|
+| the fact | Simsboro 1.6, Carrizo 0.8 | six figures as a ceiling on a new permit, and each on 200 acres |
+| a need of 30 | nothing said | within every unit's figure: supported |
+| a need of 90 | nothing said | within four units' figures: turns on the unit a well reaches |
+| a need of 250 | nothing said | within the Simsboro's 320 alone: the same |
+| a need of 700 | short of the best aquifer's 320 | over 320, within the 780 of the six together: no score |
+| a need of 6,000 | short | short of all six together |
+
+Each case is multiplied out as the most that unit could allow, 320 acre-feet a year from the Simsboro down to
+40 from the Queen City, "each counted only on the acres that lie over that aquifer". Which units lie under the
+tract is put as a thing to confirm, since the record does not settle it. Where a need would take more than one
+unit, that the District lets one tract hold a permit in each is a second thing to confirm. Four thresholds are
+listed: the Board and a public hearing past 50 acre-feet a year, and the three pump tests.
+
+**McMullen GCD's half acre-foot is counted for each aquifer layer too.** Its entry has said so since it was
+read ("per AQUIFER LAYER, not per tract", Rule 11(b)), in a field the read did not hear, so a need over one
+layer's worth was called short. The read now says the figure "for each aquifer layer under the land", and takes
+the aquifers the record maps under the parcel, major and minor, for the layers.
+
+| On 200 acres in McMullen County, four aquifers mapped | Before | Now |
+|---|---|---|
+| the fact | 0.5 an acre, 100 a year | 100 a year for each aquifer layer under the land |
+| a need of 80 | supported | supported |
+| a need of 250 | short, by 300 acres of rights | wells in at least 3 of the 4 mapped aquifers: no score |
+| a need of 700 | short | short of the 400 across all four |
+
+A record that maps one aquifer, or none, is read as it always was. The narration builder says the figure "for
+each aquifer layer under it" where the page does, by the pattern it has always read the two numbers with. What
+the District counts as a layer is its own to say, and the read asks.
+
+The other 94 districts' reads are unchanged: every district's read on a grid of two acreages and six needs was
+compared before and after, and only these two differ.
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| entries VERIFIED | 43 | 44 |
+| entries REPORTED | 3 | 2 |
+| entries the districts table credits with spacing | 60 | 61 |
+| with curtailment or a moratorium read | 41 | 42 |
+| with management zones | 7 | 8 |
+| entries that list application thresholds | 9 | 10 |
+| thresholds listed | 14 | 18 |
+| entries that say their figure is counted for each aquifer | 1 | 2 |
+
+The directory restamps the District from REPORTED to VERIFIED, and the districts table follows it and names the
+rules as the source read. The request queue, the fee requests and the freshness store came out as they were.
+The seven golden rows that read the rules store by its hash were stale, with no word and no checked fact moved,
+and are stamped again. The header of the rules store says what a null scalar beside figures by aquifer means,
+and what the water read does with `per_aquifer_layer`. The rules' text sits in the reader's git-ignored folder
+under the name the reader gives it, so the suite's check of the quotes runs on this machine.
+
+### Tests, and what is not done
+
+**Tests.** A new block of ten checks. The entry's fields and its six figures. Its sixty-nine quoted passages and
+the block's four quotes, held to the text where the reader's copy is on the machine. Its four thresholds. The
+water read of 200 acres in Lee County at needs of 30, 90, 250, 700 and 6,000 acre-feet, and the threshold lines
+at 50, 250, 700 and 6,000. The same six figures without the entry's word on acreage, which hold a need to the
+best one. That two entries carry that word, and that the two holding figures in the older form are read as they
+were. McMullen GCD's read with four aquifers mapped at needs of 80, 250 and 700, and with one mapped. And the
+narration builder's pattern and its new clause. The suite then passed in full: 9,330 checks, ten more than
+before. Pyright finds no error in `readiness.py`.
+
+**What is not done.** Fayette County GCD's base fields are still from a summary. The fee stores do not hold Lost
+Pines GCD's schedule. Which aquifer units lie under a tract, and whether Management Zone 1 has passed a
+threshold level, are not in the record or the rules. Whether the District lets one tract hold a permit in each
+unit, and what McMullen GCD counts as a layer, are for their offices to say, and nothing is drafted to them.

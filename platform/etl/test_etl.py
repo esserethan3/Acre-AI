@@ -20257,11 +20257,17 @@ if _hw:
 # store keeps them apart by field rather than by hoping the reader notices.
 _cc = _ruls.get("Colorado County Groundwater Conservation District")
 if _cc:
-    check(_cc["production_limit_afy_per_acre"] == 1.0
-          and _cc.get("grandfathered_ceiling_afy_per_acre") == 10.5,
-          "Colorado County's operating-permit limit is 1.0 af/ac and its grandfathered ceiling 10.5, kept apart")
-    check("not a quantity a new applicant may ask for" in _cc["grandfathered_ceiling_means"],
-          "and the larger figure says it is not available to a new applicant")
+    # Restated 2026-12-15, when the entry was read again from its rules as amended March 18, 2026. Rule 3.4.7(a)
+    # there gives an operating permit in Management Zone 1 the 10.5 the entry had kept as a ceiling on grandfathered
+    # use alone. The two figures are kept apart by zone, and the larger one says how it is counted.
+    _ccz = _cc.get("figure_by_management_zone") or {}
+    check(_cc["production_limit_afy_per_acre"] == 1.0 and _ccz.get("scalar_in") == "Management Zone 2"
+          and _ccz.get("most_afy_per_acre") == 10.5 and _ccz.get("most_in") == "Management Zone 1",
+          "Colorado County's figure is 1.0 af/ac in Management Zone 2 and 10.5 in Management Zone 1, kept apart")
+    check(_ccz.get("most_counted") == "as an average over three years"
+          and "holds an existing and historic use permit in that zone to the same 10.5"
+          in _cc.get("the_zone_figures_as_the_rules_state_them", ""),
+          "and the larger figure says it is an average over three years, which a historic use permit has too")
 _bw = _ruls.get("Brewster County Groundwater Conservation District")
 if _bw:
     check(_bw["production_limit_afy_per_acre"] is None and _bw["status"] == "NO_CAP",
@@ -52386,7 +52392,9 @@ for _kex15, _eex15 in _ruex15.items():
                                                    "block below")
                 and _rwex15[_kex15]["topics"]["export"]):
             _badex15.append(_kex15)
-check(len(_PTex15) == 13 and not _badex15,
+# Restated 2026-12-15: the count is held from above and not to a figure. A field leaves this form when its entry is
+# read again whole from the rules, with their words quoted, as Colorado County GCD's was that day. Thirteen had it.
+check(1 <= len(_PTex15) <= 13 and not _badex15,
       f"  {len(_PTex15)} export fields say in plain words what the oilfield block of their own entry answers, with "
       "the block's rule and nothing else, and close with the date the block was read. None quotes a rule: the "
       "quoted words stay in the block, where the quote check holds them")
@@ -52997,13 +53005,15 @@ _NAMEDnn15 = ("High Plains UWCD No.1", "Headwaters Groundwater Conservation Dist
 _docnn15 = [_k for _k, _e in _runn15.items() if isinstance(_e, dict) and _rqnn15.block_of(_e).get("source_url")]
 _samenn15 = [_k for _k in _docnn15 if _runn15[_k].get("source_url") == _runn15[_k]["oilfield"]["source_url"]]
 _CCnn15 = _runn15["Colorado County Groundwater Conservation District"]
-check(len(_docnn15) == 92 and len(_samenn15) >= 79 and set(_NAMEDnn15) <= set(_samenn15)
-      and _CCnn15["source_url"] != _CCnn15["oilfield"]["source_url"]
-      and "18 June 2025" in _CCnn15["source_title"] and "March 18, 2026" in _CCnn15["oilfield"]["read_from"],
+# Restated 2026-12-15: Colorado County GCD's entry, which this check held to be of an earlier edition than its
+# block, was read again later that day from the block's rules (the block further down), and names them too.
+check(len(_docnn15) == 92 and len(_samenn15) >= 80 and set(_NAMEDnn15) <= set(_samenn15)
+      and _CCnn15["source_url"] == _CCnn15["oilfield"]["source_url"]
+      and "18 June 2025" not in _CCnn15["source_title"] and "March 18, 2026" in _CCnn15["oilfield"]["read_from"],
       f"{len(_samenn15)} of the {len(_docnn15)} entries with a block name the block's document as the source of their "
       "base fields, twelve of them since 2026-12-15: eleven of one edition with their block by their dates, and one "
-      "whose rules are undated in both. Colorado County GCD's does not: its base fields are the rules as amended in "
-      "June 2025, and its block the rules as amended in March 2026")
+      "whose rules are undated in both. Colorado County GCD's base fields were of the rules as amended in June 2025 "
+      "and its block of those of March 2026, and the entry was read again from the later rules that day")
 _GOnn15 = _runn15["Goliad County Groundwater Conservation District"]
 _HCnn15 = _runn15["Hill Country UWCD"]
 _PVnn15 = _runn15["Pecan Valley Groundwater Conservation District"]
@@ -53051,6 +53061,160 @@ check(_gnn15["misses"] == 0 and _gnn15["a_mark_left_over"] == 0
       "to them, none not its text's")
 del (_qann15, _spnn15, _rqnn15, _ymlnn15, _fhnn15, _runn15, _NAMEDnn15, _docnn15, _samenn15, _CCnn15, _GOnn15, _HCnn15,
      _PVnn15, _BEnn15, _SWnn15, _RKnn15, _FLnn15, _gnn15)
+
+# -------------------- Colorado County GCD's entry, read again from its rules of March 18, 2026 (2026-12-15)
+# The entry's base fields were read from the rules as amended June 18, 2025, and its oilfield block from those of
+# March 18, 2026, which came to this machine that day. Read whole, the later text says what the entry did not. The
+# 10.5 acre-feet an acre the entry kept as a ceiling on grandfathered use is also the figure of an operating permit
+# in Management Zone 1 (Rule 3.4.7(a)), and the one acre-foot is Management Zone 2's (Rule 3.4.7(b)). A well is
+# exempt at 50,000 gallons a day, and at 25,000 only on a tract under five acres in Management Zone 2. Two volumes
+# ask reports of an application. The zones are split by a line of roads inside the one county, which no record of a
+# parcel places, so the water read multiplies out both figures and calls a need between them neither supported nor
+# short. Two answers of the block were read again from the whole text: metering, and the cases export is excepted.
+print("\nColorado County GCD's entry is its rules of March 18, 2026, and the water read says a figure set by zone")
+import districtoilfield as _dofcc15                                           # noqa: E402
+import readiness as _rdcc15                                                   # noqa: E402
+import yaml as _ymlcc15                                                       # noqa: E402
+_qacc15 = os.path.join(_REPO, "platform", "qa")
+_spcc15 = list(sys.path)
+sys.path.insert(0, _qacc15)
+import rule_quotes_check as _rqcc15                                           # noqa: E402
+sys.path[:] = _spcc15
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhcc15:
+    _rucc15 = _ymlcc15.safe_load(_fhcc15)["districts"]
+_CCcc15 = "Colorado County Groundwater Conservation District"
+_ecc15 = _rucc15[_CCcc15]
+_zcc15 = _ecc15.get("figure_by_management_zone") or {}
+_zfcc15 = _ecc15.get("the_zone_figures_as_the_rules_state_them", "")
+check(_ecc15["source_url"] == _ecc15["oilfield"]["source_url"] and _ecc15["as_of"] == "2026-03-18"
+      and _ecc15["source_title"] == _ecc15["oilfield"]["read_from"] and _ecc15["status"] == "VERIFIED"
+      and _ecc15["production_limit_afy_per_acre"] == 1.0 and _ecc15["exempt_gpd"] == 50000
+      and _ecc15["basis"].startswith("Rule 3.4.7(b) of the rules as amended March 18, 2026")
+      and "exceeds one acre-foot per acre owned or operated" in _ecc15["basis"]
+      and not [_k for _k in _ecc15 if _k.startswith("grandfathered")]
+      and "is incapable of producing more than 50,000 gallons per day is exempt" in _ecc15["exempt_note"]
+      and "Any well located on less than five acres" in _ecc15["exempt_note"]
+      and "more than 25,000 gallons per day" in _ecc15["exempt_note"]
+      and _ecc15["management_zones"].startswith("two, drawn in the rules themselves")
+      and _ecc15["min_tract_acres"] == 1 and "No moratorium is stated" in _ecc15["curtailment"]
+      and "'Wells that are capable of pumping more than 600 gpm are not allowed in Management Zone 2.'"
+      in _ecc15["permit_classes"],
+      "Colorado County GCD's base fields name the rulebook its oilfield block names, as amended March 18, 2026: one "
+      "acre-foot an acre a year as the figure of Management Zone 2 under Rule 3.4.7(b), no field left that calls "
+      "10.5 a grandfathered ceiling, an exemption at 50,000 gallons a day that is 25,000 only on a tract under five "
+      "acres in Management Zone 2, two zones drawn in the rules, and no well over 600 gallons a minute in the second")
+check(_zcc15.get("most_afy_per_acre") == 10.5 and _zcc15.get("most_in") == "Management Zone 1"
+      and _zcc15.get("scalar_in") == "Management Zone 2"
+      and _zcc15.get("most_counted") == "as an average over three years"
+      and _zcc15.get("rule") == "Rule 3.2.2(a)-(c) and Rule 3.4.7(a), (b)"
+      and "exceeds, over a three-year period, 10.5 acre-feet of water per contiguous acres owned or operated"
+      in _zfcc15 and "'the maximum allowable annual average production of a well or well system'" in _zfcc15
+      and "to the south and east of the boundary specified in 3.2.2.a.'" in _zfcc15
+      and [(_t["volume"], _t["unit"], _t.get("reached_when"), _t["rule"]) for _t in _ecc15["application_thresholds"]]
+      == [(325, "afy", "above", "Rule 3.4.6(a)"), (1250, "afy", "above", "Rule 3.4.5(a)")]
+      and "'Three-year operating permits may not exceed 1,250 ac-ft/yr on average." in
+      _ecc15["what_a_larger_application_brings"]
+      and "requests more than 325 ac-ft of water annually" in _ecc15["what_a_larger_application_brings"],
+      "  it holds the figure by management zone, 10.5 acre-feet a contiguous acre as an average over three years "
+      "south and east of the line of roads and the scalar north and west of it, in the rules' own words, and two "
+      "thresholds: reports over 325 acre-feet a year in Management Zone 2 and over 1,250 in Management Zone 1")
+
+
+def _wcc15(need, acres=200.0):
+    return _rdcc15.water_readiness({"parcel.gcd": "Colorado County GCD", "parcel.county": "Colorado",
+                                    "parcel.major_aquifer": "GULF COAST", "parcel.gross_acres": acres},
+                                   {"water_afy": need})
+
+
+def _zlcc15(w):
+    return [_c for _c in w["confirm"] if "which management zone the tract lies in decides the figure" in _c]
+
+
+def _thcc15(w):
+    return [_c for _c in w["confirm"] if " at which the rules ask " in _c]
+
+
+_SUPcc15 = "the district's per-acre rule supports"
+_TURNcc15 = "it turns on which zone the tract lies in"
+_w0cc15, _w150cc15, _w300cc15, _w2100cc15, _w3000cc15 = (_wcc15(_n) for _n in (0.0, 150.0, 300.0, 2100.0, 3000.0))
+_keepcc15 = dict(_zcc15)
+_rdcc15.district_rules()[_CCcc15]["figure_by_management_zone"] = {}
+try:
+    _o150cc15, _o300cc15, _o3000cc15 = (_wcc15(_n) for _n in (150.0, 300.0, 3000.0))
+finally:
+    _rdcc15.district_rules()[_CCcc15]["figure_by_management_zone"] = _keepcc15
+check(any("cap production at 1 acre-ft per contiguous acre a year \u2014 200 acre-ft/yr on this tract's 200 acres, the "
+          "figure of Management Zone 2; in Management Zone 1 it is 10.5 as an average over three years, 2,100 "
+          "acre-ft/yr on this tract, and the record does not place the tract in a zone (" in _x
+          for _x in _w150cc15["facts"])
+      and any(_SUPcc15 in _x for _x in _w150cc15["estimates"]) and _w150cc15["score"] == _o150cc15["score"]
+      and _w150cc15["estimates"] == _o150cc15["estimates"] and _w150cc15["penalties"] == _o150cc15["penalties"]
+      and all(len(_zlcc15(_w)) == 1 and _zlcc15(_w)[0].endswith("(Rule 3.2.2(a)-(c) and Rule 3.4.7(a), (b))")
+              for _w in (_w0cc15, _w150cc15, _w300cc15, _w3000cc15))
+      and not _zlcc15(_o300cc15),
+      "  the water read multiplies out both figures on a tract of 200 acres, 200 acre-feet a year in Management Zone "
+      "2 and 2,100 in Management Zone 1, and says the record does not place the tract. A need of 150 is supported "
+      "as before, and which zone the tract lies in is a thing to confirm at every need")
+check(any("300 acre-ft/yr is over the 200 the rules allow this acreage in Management Zone 2 and within the 2,100 "
+          "they allow it in Management Zone 1" in _x and _TURNcc15 in _x for _x in _w300cc15["estimates"])
+      and not _w300cc15["penalties"] and not any(_SUPcc15 in _x for _x in _w300cc15["estimates"])
+      and any("district cap short of the target: 200 acre-ft/yr allowed on 200 acres against 300 needed" in _x
+              for _x in _o300cc15["penalties"])
+      and _w300cc15["score"] == _o300cc15["score"] + 10.0 == _w0cc15["score"] == _w2100cc15["score"]
+      and any(_TURNcc15 in _x for _x in _w2100cc15["estimates"])
+      and any("district cap short of the target in either zone: 2,100 acre-ft/yr allowed on 200 acres in Management "
+              "Zone 1 and 200 in Management Zone 2, against 3,000 needed \u2014 at least 86 more contiguous acres" in _x
+              for _x in _w3000cc15["penalties"])
+      and any("needs roughly 286 contiguous acres of rights in Management Zone 1 and 3,000 in Management Zone 2" in _x
+              for _x in _w3000cc15["estimates"])
+      and _w3000cc15["score"] == _o3000cc15["score"] == _w0cc15["score"] - 10.0,
+      "  a need of 300 acre-feet a year on 200 acres, which the read called short of the cap, is over Management "
+      "Zone 2's figure and within Management Zone 1's: it turns on the zone, and the read gives it no credit and no "
+      "penalty, as it does at 2,100. A need of 3,000 is short in either zone, at ten points as before")
+_t326cc15, _t1251cc15 = _thcc15(_wcc15(326.0, 2000.0)), _thcc15(_wcc15(1251.0, 2000.0))
+check(not _thcc15(_wcc15(325.0, 2000.0)) and len(_t326cc15) == 1
+      and "is over the 325 acre-ft a year at which the rules ask a hydrogeological report, a mitigation plan and a "
+          "water conservation plan of an application in Management Zone 2" in _t326cc15[0]
+      and _t326cc15[0].endswith("(Rule 3.4.6(a))") and len(_thcc15(_wcc15(1250.0, 2000.0))) == 1
+      and len(_t1251cc15) == 2 and "is over the 1,250 acre-ft a year" in _t1251cc15[1]
+      and "of a permit in Management Zone 1, where the District may require them" in _t1251cc15[1]
+      and _t1251cc15[1].endswith("(Rule 3.4.5(a))")
+      and not [_k for _k, _e in _rucc15.items() if isinstance(_e, dict) and _k != _CCcc15
+               and _e.get("figure_by_management_zone")],
+      "  a need of 326 acre-feet a year is told of the reports Management Zone 2 requires and 325 is not, and 1,251 "
+      "is told as well of those the District may require in Management Zone 1. Colorado County GCD's is the one "
+      "entry that holds a figure by management zone")
+_bcc15 = _dofcc15.blocks().get(_CCcc15) or {}
+_mcc15, _xcc15 = _bcc15.get("meter_or_report") or {}, _bcc15.get("export_permit_required") or {}
+_clcc15 = _dofcc15.clause("Colorado County GCD")
+_XRcc15 = "(Rule 3.6.1(a), (c); Rule 3.6.3; Rule 3.6.9(a))"
+check(str(_mcc15.get("value")) == "CONDITIONAL"
+      and _mcc15.get("rule") == "Rule 5.1.1(a); Rule 5.1.2(a); Rule 5.1.3(a); Rule 3.4.10(b), (c)"
+      and str(_xcc15.get("value")) == "CONDITIONAL" and "(" + str(_xcc15.get("rule")) + ")" == _XRcc15
+      and str(_xcc15.get("quote", "")).startswith("Except for exceptions stated in Rule 3.6.3 of these rules")
+      and all(";" not in str(_a.get("note")) for _a in (_mcc15, _xcc15)) and str(_bcc15.get("read_on")) == "2026-10-29"
+      and "metering or reporting for such a well is required in the cases the rules name (Rule 5.1.1(a); Rule "
+          "5.1.2(a); Rule 5.1.3(a); Rule 3.4.10(b), (c)) \u2014 a well under an operating permit is metered unless its "
+          "class is excepted" in _clcc15
+      and "moving the water out of the district needs a permit, outside the cases the rules except " + _XRcc15
+      in _clcc15 and "silent on water for hydraulic fracturing, a short-term permit class" in _clcc15
+      and _rdcc15.export_statement(_ecc15)
+      == "moving water out of the district needs a permit, outside the cases the rules except " + _XRcc15,
+      "  two answers of its oilfield block are read again from the whole text: a permitted well is metered unless "
+      "its class is excepted and an exempt one owes no monitoring, where the block had the rules silent, and moving "
+      "water out needs a permit outside the cases Rule 3.6.3 excepts, where it had a plain yes. The clause and the "
+      "water read's export line say so, and frac water and a short-term permit class stay silent")
+_gcc15 = _rqcc15.check_all(district=_CCcc15)
+_hcc15 = (_gcc15["districts"].get(_CCcc15) or {})
+check(_gcc15["entries"] == 1 and _gcc15["misses"] == 0 and _gcc15["a_mark_left_over"] == 0
+      and (not _gcc15["held"] or (_hcc15.get("base_fields_held") and _hcc15.get("quotes", 0) >= 40)),
+      "  every passage the entry quotes, in its base fields and its block, is in the rulebook's text"
+      + (f": {_hcc15.get('quotes')} quotes, {_hcc15.get('across_a_line_break_hyphen')} across a line-break hyphen"
+         if _gcc15["held"] else " (the text is not on this machine)"))
+del (_dofcc15, _rdcc15, _ymlcc15, _qacc15, _spcc15, _rqcc15, _fhcc15, _rucc15, _CCcc15, _ecc15, _zcc15, _zfcc15,
+     _wcc15, _zlcc15, _thcc15, _SUPcc15, _TURNcc15, _w0cc15, _w150cc15, _w300cc15, _w2100cc15, _w3000cc15, _keepcc15,
+     _o150cc15, _o300cc15, _o3000cc15, _t326cc15, _t1251cc15, _bcc15, _mcc15, _xcc15, _clcc15, _XRcc15, _gcc15,
+     _hcc15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

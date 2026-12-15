@@ -5856,6 +5856,17 @@ record cites by hash is on `main`.
   presentation suite 57 against 56, the portal suite 142 against 126, the tenancy suite 43 against 42 and the type
   check 105 against 91; the checkout took 48 seconds against 64. The job ended 11.1 minutes inside its 30-minute
   limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #283:* eight more rulebooks held, and twelve entries naming the rulebook they were read from,
+  `51f14dcc`. `checks.sh` passed in full in 16.0 minutes (15:50 to 16:06 UTC), its ETL suite at 9,423 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3692 (id 49584791997), passed every step from 16:06 to 16:11 UTC, in
+  5.3 minutes, on its first attempt: its checkout took 62 seconds. #283 merged with a merge commit, `5e585644`, at
+  16:15 UTC. The push that merged it ran the full job, run 3693 (id 49586910920), from 16:16 to 16:34 UTC: every
+  suite and the type check passed, in 18.3 minutes, against run 3691's 18.9. The ETL suite took 8.0 minutes
+  against 8.4, the app smoke 22 seconds against 29, the presentation suite 55 against 57, the portal suite 127
+  against 142, the tenancy suite 42 against 43 and the type check 100 against 105; the checkout took 78 seconds
+  against 48. The job ended 11.7 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8124,32 +8135,31 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** Colorado County GCD, found on 2026-12-15. Its
-  base fields rest on the rules as amended June 18, 2025, and its oilfield block on the rules as amended March 18,
-  2026, which are held here now (the section "Eight more rulebooks held, and twelve entries name the rulebook they
-  were read from"). Read the entry again whole from that text, as Evergreen UWCD's was. Evergreen UWCD's base
-  fields were found and read on 2026-12-15 from its rules as amended August 21, 2026 (the section "Evergreen
-  UWCD's rules of August 21, 2026: every field from them, and a figure set by well depth"). Blanco-Pedernales
-  GCD's base fields were read on 2026-12-14 from its rules of October 15, 2026 (the section "Blanco-Pedernales
-  GCD's rules adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill
-  County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County
-  GCD's block is the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is
-  found and the earlier one still answers at its address, fetch it by the reader's own route and compare the two
-  texts line by line.
+- **Entries not yet read from the later rules (from 2026-12-14):** none. Colorado County GCD's base fields were
+  the last, found and read on 2026-12-15 from its rules as amended March 18, 2026 (the section "Colorado County
+  GCD's rules of March 18, 2026: every field from them, and a figure set by zone"). Evergreen UWCD's base fields
+  were found and read on 2026-12-15 from its rules as amended August 21, 2026 (the section "Evergreen UWCD's rules
+  of August 21, 2026: every field from them, and a figure set by well depth"). Blanco-Pedernales GCD's base fields
+  were read on 2026-12-14 from its rules of October 15, 2026 (the section "Blanco-Pedernales GCD's rules adopted
+  October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill County UWCD's, Middle
+  Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County GCD's block is the
+  one that still carries `superseded`: its revised rules are a scan. When a later rulebook is found and the
+  earlier one still answers at its address, fetch it by the reader's own route and compare the two texts line by
+  line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Thirty entries list forty-nine,
-  three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines, Fayette County GCDs
-  and Evergreen UWCD, the section "Application thresholds read from eight more rulebooks held here" and the
-  section "Application thresholds read from ten rulebooks newly held here"). Not listed: Guadalupe County GCD's
-  drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle Trinity GCD's report in its
-  two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two lines: two acre-feet for
-  each irrigated acre, which the record's acres are not, and 25 acre-feet a year for commercial or industrial use,
-  where the entry does not quote whether the rule says "more than" (its site's robots.txt answered 403, and is not
-  asked again). Reeves County GCD's six acre-feet an acre, which is also its cap. A daily figure is held to the
-  average day of a year's need: a peak may reach it sooner, and the read knows nothing of peaks. A figure the
-  rules count on what a well is capable of producing, as Brazos Valley GCD's are, is held to the need all the
-  same, and the line says how the rule counts it.
+  read says a district's closed aquifers and its application thresholds", below). Thirty-one entries list
+  fifty-one, three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines, Fayette
+  County and Colorado County GCDs and Evergreen UWCD, the section "Application thresholds read from eight more
+  rulebooks held here" and the section "Application thresholds read from ten rulebooks newly held here"). Not
+  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle
+  Trinity GCD's report in its two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two
+  lines: two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
+  commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
+  robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an acre, which is also its
+  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read knows
+  nothing of peaks. A figure the rules count on what a well is capable of producing, as Brazos Valley GCD's are,
+  is held to the need all the same, and the line says how the rule counts it.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -8189,13 +8199,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a deep well in brackish water, and Rule 7.9(d) holds all aquifers together to 2. That is a question for the
   District's office. Nothing is drafted: a letter is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
-- **An entry names the rulebook it was read from (from 2026-12-15):** 79 of the 92 entries with an oilfield block
+- **A figure set by management zone (from 2026-12-15):** the water read says both of Colorado County GCD's
+  per-acre figures and cannot choose between them. The record gives a parcel its district and its county, and not
+  its side of the line of roads Rule 3.2.2(a) draws. A need between the two figures gets no credit and no penalty.
+  To place a tract, draw the line from the roads the rule names, or from the map of Appendix B, and stamp each
+  parcel of the county with its zone: the read can then hold a tract to its own figure, exemption and threshold.
+  The road names are not kept here. The masker shapes some of them, and a road may carry a person's name.
+- **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
-  held, and twelve entries name the rulebook they were read from"). Of the other thirteen, Colorado County GCD's
-  base is an earlier edition (the first item above), and twelve name documents that are not on this machine. When
-  one of those is fetched, compare the editions by their dates first, then hold the base fields to the text, and
-  only then name the document.
+  held, and twelve entries name the rulebook they were read from"), and Colorado County GCD's when it was read
+  again that day. The other twelve name documents that are not on this machine. When one of those is fetched,
+  compare the editions by their dates first, then hold the base fields to the text, and only then name the
+  document.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
   document is on the machine, with a text: 63 of the 92 entries that name one, since the two fetches of that day
@@ -18571,3 +18587,97 @@ The suite then passed in full on this machine: 9,423 checks, where it had 9,418,
 older blocks, which pass unread where a district's text is not on the machine, read their text here for the
 first time: Colorado County GCD's, Hill Country UWCD's and Southwestern Travis County GCD's. Twelve such checks
 still pass unread.
+
+## Colorado County GCD's rules of March 18, 2026: every field from them, and a figure set by zone (read 2026-12-15)
+
+**Why.** The fetch before this one brought the District's rules as amended March 18, 2026 to this machine, and
+showed that the entry's base fields rested on the rules as amended June 18, 2025. That is two amendments back:
+the title page lists one of September 17, 2025 between them. The entry is read again whole from the later text,
+75 pages, every print of it through the masker.
+
+### What the later rules say that the entry did not
+
+- **The 10.5 is an operating permit's figure too.** The entry held one acre-foot an acre a year as the District's
+  limit on an operating permit, and 10.5 as a ceiling on grandfathered use alone, a figure it said no new
+  applicant may ask for. Rule 3.4.7(a) of these rules gives an operating permit in Management Zone 1 that 10.5,
+  for each contiguous acre, as an average over three years. Rule 3.4.7(b) gives Management Zone 2 the one
+  acre-foot. Rule 3.5.7(a), which the entry had read, holds an existing and historic use permit in Zone 1 to the
+  same 10.5.
+- **How the 10.5 is counted.** The rule's sentence can be read as 10.5 a year on average, or as 10.5 over the
+  three years together. The rules settle it elsewhere: Rule 3.6.8(d) calls the figures of Rule 3.4.7(a) and (b)
+  "the maximum allowable annual average production of a well or well system". The entry quotes both, and says
+  which reading it takes.
+- **Two zones, split inside the one county.** Rule 3.2.2 runs a line along named roads from one county line to
+  another: Zone 1 is south and east of it, Zone 2 north and west. Appendix B calls the line the effective extent
+  of the Chicot Aquifer.
+- **The exemption is 50,000 gallons a day**, in Zone 1 and on five acres or more in Zone 2. It is 25,000 only on a
+  tract under five acres in Zone 2 (Rules 3.3.2(b) and 3.3.3(b)). The entry held 25,000 for the whole District.
+- **Permit classes by pumping rate.** Class A, B and C at 200 and 600 gallons a minute in Zone 1, and at 50 and
+  200 in Zone 2, where no well over 600 is allowed without an exception at a public hearing (Rules 3.4.1(a) and
+  3.4.2(a)).
+- **Two volumes ask reports of an application.** Over 325 acre-feet a year in Zone 2, a hydrogeological report, a
+  mitigation plan and a water conservation plan are required (Rule 3.4.6(a)). In Zone 1 a three-year permit may
+  not exceed 1,250 acre-feet a year on average, and the District may require the same reports of one that would
+  (Rule 3.4.5(a)).
+- **Also read:** spacing between wells, a foot for each gallon a minute up to 1,000. A tract of one acre at the
+  least. Permit terms of three years. Curtailment, operating permits first and historic use after they are cut 20
+  percent. Metering by permit class. Export under a transport permit, with the cases Rule 3.6.3 excepts.
+
+**The water read.** The record cannot place a tract in a zone, so the read no longer treats the lower figure as
+the District's. The entry keeps the lower figure as its scalar, so that every other reader of the scalar stays
+on the cautious side, and holds the higher one in a new field, `figure_by_management_zone`: `scalar_in`,
+`most_afy_per_acre`, `most_in`, `most_counted`, `says` and `rule`. Where an entry has it, the read multiplies
+out both figures and says the record does not place the tract. A need within the lower figure is supported, as
+before. A need over the higher one is short in either zone, as before. A need between them turns on the zone: no
+credit and no penalty, where the read took ten points. Which zone the tract lies in is a thing to confirm, at
+every need.
+
+| Need on a tract of 200 acres | Before | After |
+|---|---|---|
+| 150 acre-feet a year | supported, 8 points | supported, 8 points |
+| 300 | short of the cap, 10 points off | turns on the zone, no points |
+| 2,100 | short of the cap, 10 points off | turns on the zone, no points |
+| 3,000 | short of the cap, 10 points off | short in either zone, 10 points off |
+
+**The oilfield block.** It was encoded on 2026-10-29 from the passages a keyword search pulled out of this same
+document. Read against the whole text, five of its seven answers stand, with their rule numbers. Two are read
+again. Metering or reporting was silent, and the rules speak: a permitted well is metered unless its class is
+excepted, its holder reports the year's production, and an exempt well owes no monitoring (Rules 5.1.1(a),
+5.1.2(a), 5.1.3(a), 3.4.10(b) and (c)). And export was a plain yes, where Rule 3.6.1(c) opens with the
+exceptions of Rule 3.6.3: it is a yes outside the cases the rules except. The block keeps the day it was first
+read. The water read's export line follows the answer.
+
+### What moved
+
+In the rules store only this entry moved: 23 base fields where it had 12, and two answers of its block. With
+main's code and main's store beside the working ones, at four needs and over four sets of mapped aquifers, 1,536
+reads, no entry but this one reads differently. The quote tool holds 1,279 quotes on this machine, where it held
+1,237, none not its text's, and all 63 entries whose text is here are now checked in their base fields too. The
+seven golden rows that read the store by its hash were stale with no word moved, and are stamped again. No
+golden row lies in this District.
+
+On the districts page the entry's row holds every topic, where it held four of the seven, and its link goes to
+the rulebook. Three topic counts move by one, from unread to read: spacing and tract size (66), curtailment and
+moratorium (54) and management zones (12).
+
+### What is not done
+
+- **The record does not place a tract in a zone** (the to-do list).
+- **The road names of Rule 3.2.2(a) are not kept.** The store says a line of named roads.
+- **Not read:** the rest of the contents (pages 3 to 6), rulemaking (12), renewal and replacement of historic use
+  permits (32 and 33), water-level monitoring, waste and conservation (49 to 51), and hearings, investigation and
+  enforcement (55 to 68). Read: pages 1, 2, 7 to 11, 13 to 31, 34 to 48, 52 to 54 and 69 to 75.
+- **The District's fee schedule** is not in the rules. The fee stores hold its resolution.
+
+### Tests
+
+A new block of seven checks. The entry's fields and what they dropped. The figure by zone and the two
+thresholds. The read on a tract of 200 acres at five needs, with the field and without it. The thresholds at
+325, 326, 1,250 and 1,251 acre-feet a year. The two block answers, in the clause and in the export line. And
+every quote of the entry against the rulebook's text, where it is on the machine. Three older checks were pinned
+to the entry as it stood and are restated, with the day and the reason beside them. One held the 10.5 to be a
+grandfathered ceiling. One, written earlier that day, held the entry to be of an earlier edition than its block.
+The suite's first run found the third: it counted thirteen export fields that state their block's answer in
+plain words with a closing note, and this entry's field left that form when it was read from the rules. That
+count is now held from above and not to a figure. The suite then passed in full on this machine: 9,430 checks,
+where it had 9,423, seven more. Pyright finds no error in the water read.

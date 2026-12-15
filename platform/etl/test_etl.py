@@ -51874,6 +51874,101 @@ del (_spgn15, _bwgn15, _jsgn15, _tfgn15, _ymlgn15, _PRgn15, _MXgn15, _ufgn15, _W
      _cvgn15, _pegn15, _mxgn15, _gjgn15, _rwgn15, _npgn15, _dfgn15, _drgn15, _orgn15, _tdgn15, _wasgn15, _sdgn15,
      _OPgn15, _kgn15, _mugn15, _wrgn15, _aftgn15, _pggn15, _nrgn15)
 
+# -------------------- the districts table: a topic read and absent is not a topic unread (2026-12-15)
+# The table held a topic or showed it open, and said open meant a rule nobody here has read. Two readings had
+# nowhere to go. All 39 NO_CAP districts showed the production-limit topic open, the one question each of those
+# readings answered. And a rulebook read in full that draws no management zone showed that topic open for good.
+# Neither is a finding of the thing, so neither is held: crediting a NO_CAP row with "production limit" would put a
+# limit on the page where the entry denies one. Each is a third state, said in its own words and counted in its own
+# column. And every read district's row names the topics left, where each said only "read the remaining topics".
+print("\nthe districts table tells a topic read and found absent from a topic nobody has read")
+_sptb15 = list(sys.path)
+for _ptb15 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _ptb15))
+import district_table as _dttb15                                              # noqa: E402
+import rule_quotes_check as _rqtb15                                           # noqa: E402
+import json as _jstb15                                                        # noqa: E402
+import yaml as _ymltb15                                                       # noqa: E402
+sys.path[:] = _sptb15
+_T7tb15 = [_t for _t, _f in _dttb15.TOPICS]
+_ALLtb15 = dict.fromkeys(_T7tb15, True)
+_NZtb15 = {"management_zones": "none is drawn in the rules: the words appear nowhere in them"}
+check(_dttb15.none_of({}, "NO_CAP") == ["production limit"] and _dttb15.none_of({}, "VERIFIED") == []
+      and _dttb15.none_of(_NZtb15, "NO_CAP") == ["production limit", "management zones"]
+      and _dttb15.none_of({"management_zones": "two, each a whole county"}, "VERIFIED") == []
+      and not any(_dttb15.topics_of(_NZtb15, "NO_CAP").values())
+      and _dttb15.topics_of({"management_zones": "two, each a whole county"}, "VERIFIED")["management zones"] is True
+      and _dttb15.topics_of({"by_aquifer": {"Trinity": 0.5}}, "PARTIAL")["production limit"] is True
+      and _dttb15.topics_of({"by_aquifer": {"Trinity": 0.5}}, "NO_CAP")["production limit"] is False
+      and _dttb15.topics_of({"curtailment": "Rule 9.5"}, "VERIFIED")["curtailment / moratorium"] is True,
+      "a topic has three states. An entry whose rules were read and set no cap has none of the production limit, "
+      "and one that says no zone is drawn in its rules has none of the management zones: neither is held, and "
+      "neither is open. A limit held under another field name is still held, and a curtailment field holds its topic")
+check(_dttb15.next_for(_ALLtb15, []) == "every topic is read — look at the rules page again at the next sweep"
+      and _dttb15.next_for({**_ALLtb15, "production limit": False, "management zones": False},
+                           ["production limit", "management zones"])
+      == "every topic is read — look at the rules page again at the next sweep"
+      and _dttb15.next_for({**_ALLtb15, "export": False}, [])
+      == "read the remaining topic, or say the rules have none: export"
+      and _dttb15.next_for({**_ALLtb15, "production limit": False, "management zones": False,
+                            "spacing / tract size": False}, ["production limit"])
+      == "read the remaining topics, or say the rules have none: spacing / tract size, management zones",
+      "  the next step of a district whose rules are read names the topics its entry neither holds nor says the "
+      "rules lack, in the table's order, or says none is left")
+_rwtb15, _mttb15 = _dttb15.rows()
+_rdtb15 = [_r for _r in _rwtb15 if _r["status"] in ("VERIFIED", "NO_CAP")]
+_nctb15 = [_r for _r in _rwtb15 if _r["status"] == "NO_CAP"]
+_fltb15 = [_r["name"] for _r in _rdtb15 if _r["next"].startswith("every topic is read")]
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhtb15:
+    _pgtb15 = _fhtb15.read()
+_cltb15 = {_l.split("|")[1].strip(): [_c.strip() for _c in _l.split("|")[2:8]]
+           for _l in _pgtb15.splitlines() if _l.startswith("| ") and _l.count("|") == 8}
+_hptb15 = sum(1 for _r in _rwtb15 if _r["topics"]["production limit"])
+_nptb15 = sum(1 for _r in _rwtb15 if "production limit" in _r["none"])
+_nztb15 = sum(1 for _r in _rwtb15 if "management zones" in _r["none"])
+check(len(_nctb15) >= 30 and _nptb15 == len(_nctb15)
+      and all("no per-acre cap (read)" in _cltb15[_r["name"]][2] and "production limit" not in _cltb15[_r["name"]][2]
+              and not _r["topics"]["production limit"] for _r in _nctb15)
+      and f"| production limit | {_hptb15} | {len(_rwtb15) - _hptb15 - _nptb15} | {_nptb15} |" in _pgtb15
+      and len(_rwtb15) - _hptb15 - _nptb15 <= 8
+      and "| Rule topic | Held | Open | Read, and the rules have none |" in _pgtb15
+      and "is never credited with a production limit" in _pgtb15,
+      f"every one of the {len(_nctb15)} NO_CAP rows says no per-acre cap was read and none is credited with a "
+      f"production limit. The page counts them apart: {_hptb15} hold a limit, {_nptb15} were read and set none, and "
+      f"{len(_rwtb15) - _hptb15 - _nptb15} are unread")
+check(all(_r["next"] == _dttb15.next_for(_r["topics"], _r["none"]) for _r in _rdtb15)
+      and not any(_r["next"] == "read the remaining topics" for _r in _rwtb15)
+      and len(_fltb15) >= 9 and all(_cltb15[_n][4].startswith("every topic is read") for _n in _fltb15)
+      and sum(1 for _c in _cltb15.values() if _c[4].startswith("every topic is read")) == len(_fltb15),
+      f"  every read district's row names the topics left to read, and {len(_fltb15)} rows with none left say so. "
+      "No row is told to read the remaining topics without their names")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhtb15:
+    _rutb15 = _ymltb15.safe_load(_fhtb15)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhtb15:
+    _nmtb15 = {_r["rules_key"]: _r["name"] for _r in _jstb15.load(_fhtb15)["districts"] if _r.get("rules_key")}
+_NOtb15 = ("Lower Trinity Groundwater Conservation District", "Duval County Groundwater Conservation District",
+           "Prairielands GCD", "Mid-East Texas Groundwater Conservation District",
+           "Fayette County Groundwater Conservation District")
+_hdtb15, _bdtb15 = [], []
+for _ktb15 in _NOtb15:
+    _wtb15, _xtb15 = _rqtb15.why_not(_nmtb15.get(_ktb15) or _ktb15, _rqtb15.block_of(_rutb15[_ktb15]), _REPO)
+    if _xtb15:
+        _hdtb15.append(_ktb15)
+        if _re.search(r"management\s+zone", _xtb15, _re.I):
+            _bdtb15.append(_ktb15)
+check(all(str(_rutb15[_k].get("management_zones") or "").startswith(_dttb15.NO_ZONES)
+          and _rutb15[_k]["source_url"] == _rutb15[_k]["oilfield"]["source_url"] for _k in _NOtb15)
+      and "Critical Groundwater Depletion Area" in _rutb15[_NOtb15[4]]["management_zones"] and not _bdtb15
+      and _nztb15 >= 6 and f"| {_nztb15} |" in next(_l for _l in _pgtb15.splitlines()
+                                                    if _l.startswith("| management zones |"))
+      and all("no management zones drawn (read)" in _cltb15[_nmtb15[_k]][2] for _k in _NOtb15),
+      f"five more entries say no management zone is drawn in their rules, each read from the document its block "
+      f"names. The words appear nowhere in the {len(_hdtb15)} of those documents held on this machine. Fayette "
+      f"County's entry gives the area its Board may declare instead. {_nztb15} rows say no zones are drawn")
+del (_sptb15, _ptb15, _dttb15, _rqtb15, _jstb15, _ymltb15, _T7tb15, _ALLtb15, _NZtb15, _rwtb15, _mttb15, _rdtb15,
+     _nctb15, _fltb15, _fhtb15, _pgtb15, _cltb15, _hptb15, _nptb15, _nztb15, _rutb15, _nmtb15, _NOtb15, _hdtb15,
+     _bdtb15, _ktb15, _wtb15, _xtb15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

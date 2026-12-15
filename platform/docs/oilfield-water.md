@@ -5742,6 +5742,19 @@ record cites by hash is on `main`.
   suite 44 against 39 and the type check 112 against 93; the checkout took 52 seconds against 55. The job ended
   11.1 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it,
   under that commit's `checks.sh`.
+- *2026-12-15, #272:* A gap note takes its counts and its leading counties from its row: `a20d7b95`. `checks.sh`
+  passed in full on it in 13.0 minutes (06:02 to 06:15 UTC), its ETL suite at 9,364 checks. Its runner-parity
+  stage found no builder of a refreshed source, builder module, refresh driver or requirements change, and ran
+  nothing: the refresh driver does not run the gaps builder. Its smoke job, tests run 3671 (id 49477760710),
+  passed every step from 06:15 to 06:24 UTC, in 8.5 minutes where the six before it took between 4.6 and 6.2. The
+  container this work runs in was restarted while that job ran, its third restart of the day. Nothing was running
+  in it but the wait, and the repository and the notes were as left. #272 merged with a merge commit, `908cc827`,
+  at 06:25 UTC. The push that merged it ran the full job, run 3672 (id 49479081690), from 06:25 to 06:43 UTC:
+  every suite and the type check passed, in 18.0 minutes, against run 3670's 18.9. The ETL suite took 7.9 minutes
+  against 8.2, the app smoke 16 seconds against 17, the presentation suite 57 against 58, the portal suite 131
+  against 147, the tenancy suite 43 against 44 and the type check 101 against 112; the checkout took 61 seconds
+  against 52. The job ended 12.0 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8069,8 +8082,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   McMullen GCD counts as an aquifer layer under Rule 11(b): the water read takes the aquifers TWDB maps under the
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
-- **The districts table's next step (from 2026-12-15):** a VERIFIED row reads "read the remaining topics" whether
-  or not a topic remains. Lost Pines GCD's row holds all seven.
+- **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
+  topics now (the last section of this page). Of the 84 districts whose rules are read, 71 have management zones
+  still to read, 45 curtailment or a moratorium, 32 spacing and 5 export. Most of those rulebooks are not on this
+  machine. For the ones that are, read the topic or say the rules have none. Hemphill County UWCD's rules define a
+  strategic conservation depletion area and Blanco-Pedernales GCD's speak of critical groundwater depletion areas:
+  neither entry says so yet. The curtailment rules of Prairielands, Calhoun County, Refugio, Bluebonnet and Upper
+  Trinity GCDs are unread too.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17394,3 +17412,83 @@ untouched. And the page's sentence and its reservoir example. Two older checks a
 looked for 119 in the reservoirs note, and the fee block's check of its three notes, which now reads them as
 rendered. The suite then passed in full: 9,364 checks, seven more than before. Pyright finds no error in
 the builder.
+
+## The districts table: a topic read and absent is not a topic unread (2026-12-15)
+
+**Why.** `platform/docs/groundwater-districts.md` lists seven rule topics for each of the 101 authorities. A
+topic was held or it was open, and the page said open meant a rule nobody here has read, never a rule the
+district does not have. Three things on the page did not keep to that.
+
+- All 39 `NO_CAP` districts showed the production-limit topic open. `NO_CAP` means the rules were read and set
+  no per-acre cap: the one question each of those readings answered was counted as unread.
+- A rulebook read in full that draws no management zone showed that topic open for good. An entry had no way
+  to say so that the table counted apart from a finding.
+- Every `VERIFIED` and `NO_CAP` row was told to "read the remaining topics", and none said which.
+
+### A third state
+
+A first cut held the production-limit topic for every `NO_CAP` row. An older check of the suite stopped it,
+rightly. Permian Basin UWCD's and Irion County WCD's entries carry fields named like limits that deny one, and
+the table must never put "production limit" among the topics of a district whose entry says it has none.
+
+So a topic has three states in `platform/bulk/district_table.py` now.
+
+| State | What it means | How a row says it |
+|---|---|---|
+| held | the entry holds a finding of the thing | the topic's name |
+| read, and the rules have none | the rules were read for it and have none | words of its own |
+| open | nobody here has read it | nothing |
+
+- `none_of()` gives the second state: the production limit of a `NO_CAP` entry, said as "no per-acre cap
+  (read)", and management zones where an entry opens its account with "none is drawn in the rules", said as
+  "no management zones drawn (read)".
+- `topics_of()` is the first state, and a topic in the second is never in it.
+- The topic table has a column for the second state beside Held and Open.
+- `next_for()` names the topics that are open, in the table's order, or says every topic is read.
+- A `curtailment` field holds the curtailment topic, as `moratorium` does.
+
+### Five entries that say no zone is drawn
+
+Northern Trinity GCD's entry has said "none is drawn in the rules" since its rules were read. Five more say it
+now. Each was read in full from the document its oilfield block names, and each text is on this machine.
+
+| District | What its rules have instead |
+|---|---|
+| Lower Trinity GCD | nothing: no rule divides the District |
+| Duval County GCD | "zone" only of a well's production and completion zones |
+| Prairielands GCD | "management area" only in the definition of a desired future condition |
+| Mid-East Texas GCD | the same |
+| Fayette County GCD | an area the Board may declare (Section 16), and none declared |
+
+The words "management zone" appear in none of the five texts, and the suite holds that wherever a text is
+held. Fayette County GCD's Section 16 lets the Board declare an area a Critical Groundwater Depletion Area
+where water levels show an aquifer being mined, and inside one deny all drilling applications, limit
+production and increase spacing. The entry says that under `management_zones` now, as an area the Board may
+declare.
+
+Three more texts lack the words and were left alone. Sandy Land UWCD's entry was read from another document
+than the one held. The other two have something like a zone under another name: Hemphill County UWCD's rules
+define a strategic conservation depletion area, and Blanco-Pedernales GCD's speak of critical groundwater
+depletion areas. Those two are on the to-do list above, to be read.
+
+### What moved on the page
+
+| | Before | After |
+|---|---|---|
+| production limit: held, open, read with none | 54, 47, not counted | 54, 8, 39 |
+| management zones: held, open, read with none | 8, 93, not counted | 7, 88, 6 |
+| rows with no topic left to read, saying so | 0 | 9 |
+| rows told to read "the remaining topics", unnamed | 84 | 0 |
+
+The 8 authorities whose production limit is unread are the six not researched, Lone Star GCD, whose
+site refuses the reader, and Hays Trinity GCD, whose entry was read from its drought page. No figure, status
+or date moved in the rules store: five entries gained one field. The seven golden rows that read the store by
+its hash were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of five checks. The three states on made-up entries. `next_for()` on made-up topics. That every
+`NO_CAP` row says no per-acre cap was read, is never credited with a production limit, and is counted apart.
+That every read district's next step is the one `next_for()` gives, with the rows that have nothing left. And
+the five entries, each held to its text where the text is here. No older check is restated. The suite then
+passed in full: 9,369 checks, five more than before. Pyright finds no error in the table's builder.

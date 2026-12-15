@@ -94,7 +94,7 @@ EXPORT_FIELDS = ("export", "export_note", "export_needs_no_separate_permit")
 TOPICS = (("production limit", PRODUCTION_LIMIT_FIELDS),
           ("spacing / tract size", SPACING_FIELDS),
           ("permit threshold", PERMIT_THRESHOLD_FIELDS),
-          ("curtailment / moratorium", ("moratorium",)),
+          ("curtailment / moratorium", ("moratorium", "curtailment")),
           ("export", EXPORT_FIELDS),
           ("management zones", ("management_zones",)),
           ("adopted / amended", ("as_of",)))
@@ -165,6 +165,44 @@ def _held(rule: dict, fields: tuple) -> bool:
     return any(rule.get(f) not in (None, "", [], {}) for f in fields)
 
 
+# READ, AND THE RULES HAVE NONE, IS A THIRD STATE (2026-12-15). A topic was held or it was open, and open was said
+# to mean "a rule nobody here has read". Two readings had nowhere to go. NO_CAP means the rules were read and set no
+# per-acre cap, and all 39 such districts showed the production-limit topic open: the one question each of those
+# readings answered. And a rulebook read in full that draws no management zone showed that topic open for good.
+# Neither is held, either: crediting a NO_CAP district with "production limit" would put a limit on the page where
+# the entry denies one (Permian Basin's and Irion County's limit-shaped fields, above). So each is said in words of
+# its own, and counted in a column of its own.
+NONE_WORDS = {"production limit": "no per-acre cap (read)", "management zones": "no management zones drawn (read)"}
+NO_ZONES = "none is drawn in the rules"
+
+
+def none_of(rule: dict, status: str) -> list:
+    """The topics an entry's rules were read for and have none of, in the table's order: the production limit of a
+    NO_CAP entry, and management zones where the entry opens its account of them with "none is drawn in the rules"."""
+    none = set()
+    if status == "NO_CAP":
+        none.add("production limit")
+    if str(rule.get("management_zones") or "").lstrip().startswith(NO_ZONES):
+        none.add("management zones")
+    return [t for t, _ in TOPICS if t in none]
+
+
+def topics_of(rule: dict, status: str) -> dict:
+    """{topic: whether the entry holds a finding of it}. A topic read and found absent (none_of) is not held."""
+    none = none_of(rule, status)
+    return {t: _held(rule, f) and t not in none for t, f in TOPICS}
+
+
+def next_for(topics: dict, none: list) -> str:
+    """The next step for an authority whose rules are read: the topics its entry neither holds nor says the rules
+    lack, by name, or that none is left. Every such row used to say "read the remaining topics", the rows with
+    nothing left among them, and none said which."""
+    left = [t for t, held in topics.items() if not held and t not in none]
+    if not left:
+        return "every topic is read — look at the rules page again at the next sweep"
+    return f"read the remaining topic{'s' if len(left) > 1 else ''}, or say the rules have none: " + ", ".join(left)
+
+
 def rows() -> tuple[list[dict], dict]:
     with open(DIRECTORY, encoding="utf-8") as fh:
         d = json.load(fh)
@@ -180,6 +218,7 @@ def rows() -> tuple[list[dict], dict]:
     for x in d["districts"]:
         r = rules.get(x["rules_key"]) or {}
         ov = x["overlay"] or {}
+        topics, none = topics_of(r, x["rules_status"]), none_of(r, x["rules_status"])
         out.append({"name": x["name"], "kind": x["kind"], "short": ov.get("short_name") or x["name"],
                     "counties": ov.get("counties") or [], "square_miles": ov.get("square_miles"),
                     "website": x["website"], "contact_list": x["contact_list"],
@@ -187,7 +226,7 @@ def rows() -> tuple[list[dict], dict]:
                     "plans": x["management_plans"], "status": x["rules_status"], "rules_key": x["rules_key"],
                     "source_url": r.get("source_url", ""), "source_title": r.get("source_title", ""),
                     "as_of": r.get("as_of", ""),
-                    "topics": {t: _held(r, f) for t, f in TOPICS},
+                    "topics": topics, "none": none,
                     # A generic next step can be a small untruth. "Extract the
                     # figure from the rules table" is right for a district whose
                     # cap sits in a table, and wrong for Guadalupe, whose Wilcox
@@ -204,6 +243,8 @@ def rows() -> tuple[list[dict], dict]:
                              else (r.get("next_step")
                                    or (NEXT["PARTIAL_NO_SINGLE_FIGURE"]
                                        if x["rules_status"] == "PARTIAL" and r.get("why_no_scalar")
+                                       else next_for(topics, none)
+                                       if x["rules_status"] in ("VERIFIED", "NO_CAP")
                                        else NEXT.get(x["rules_status"], ""))))})
     out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))
     return out, d["meta"]
@@ -212,6 +253,7 @@ def rows() -> tuple[list[dict], dict]:
 def render(rs: list[dict], meta: dict) -> str:
     by_status = Counter(r["status"] for r in rs)
     by_topic = {t: sum(1 for r in rs if r["topics"][t]) for t, _ in TOPICS}
+    by_none = {t: sum(1 for r in rs if t in r["none"]) for t, _ in TOPICS}
     n = len(rs)
     gcds = sum(1 for r in rs if r["kind"] == "groundwater conservation district")
     counties_covered = len({c for r in rs for c in r["counties"]})
@@ -289,12 +331,13 @@ def render(rs: list[dict], meta: dict) -> str:
         A(f"| {s} | {by_status.get(s, 0)} | {meanings[s]} |")
     A("")
     A("Topic coverage across all " + str(n) + " authorities — a blank is a rule nobody here has read, never a rule "
-      "the district does not have:")
+      "the district does not have. Where the rules were read and have none, the last column counts it: a district "
+      "whose rules set no per-acre cap, or draw no management zone.")
     A("")
-    A("| Rule topic | Held | Open |")
-    A("|---|---:|---:|")
+    A("| Rule topic | Held | Open | Read, and the rules have none |")
+    A("|---|---:|---:|---:|")
     for t, _ in TOPICS:
-        A(f"| {t} | {by_topic[t]} | {n - by_topic[t]} |")
+        A(f"| {t} | {by_topic[t]} | {n - by_topic[t] - by_none[t]} | {by_none[t]} |")
     A("")
     A("## The backlog, by authority")
     A("")
@@ -306,7 +349,7 @@ def render(rs: list[dict], meta: dict) -> str:
     A("| Authority | Counties | Rules status | Topics held | Source read | Next step | Where to read |")
     A("|---|---:|---|---|---|---|---|")
     for r in rs:
-        held = ", ".join(t for t, _ in TOPICS if r["topics"][t]) or "—"
+        held = ", ".join([t for t, _ in TOPICS if r["topics"][t]] + [NONE_WORDS[t] for t in r["none"]]) or "—"
         src = f"[{r['source_title'][:60]}]({r['source_url']})" if r["source_url"] else "—"
         where = f"[district site]({r['website']})" if r["website"] else f"[TCEQ contact list]({r['contact_list']})"
         A(f"| {r['name']} | {len(r['counties'])} | {r['status']} | {held} | {src} | "
@@ -326,7 +369,10 @@ def render(rs: list[dict], meta: dict) -> str:
     A("## What a row does not say")
     A("")
     A("- A blank topic is unread, not absent. `NO_CAP` means the rules set no per-acre ceiling; production still "
-      "needs a permit and the board still sets the amount.")
+      "needs a permit and the board still sets the amount. A `NO_CAP` row says \"no per-acre cap (read)\" among its "
+      "topics and is never credited with a production limit.")
+    A("- A topic the rules do not have is closed once the entry says so, and is listed as read. \"No management "
+      "zones drawn (read)\" is a reading of the whole rulebook, not a blank.")
     A("- A rule ceiling is not an approved pumping entitlement. No number here has been granted to anyone.")
     A("- A management plan is not a district's rules. TWDB's directory links plans; the rules live on the "
       "district's own site and are what this table counts as read.")

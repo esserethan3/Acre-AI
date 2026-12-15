@@ -25824,8 +25824,10 @@ check(_partial and not _mute,
 # THE DISTINCTION THIS DOCUMENT EXISTS FOR. A county with no reservoir is not a
 # county with missing reservoir data, and a statistical null is not a gap.
 _res = next(d for d in _gapd if d["key"] == "reservoirs")
-check(_res["state"] == "NOT_APPLICABLE" and "119" in (_res["why"] or ""),
-      "84 counties with a reservoir is NOT_APPLICABLE and says why — Texas has 119 major reservoirs")
+check(_res["state"] == "NOT_APPLICABLE" and "most counties hold none" in (_res["why"] or "")
+      and f"and {_res['counties']} is the complete answer" in _res["why"] and _res["counties"] < 127,
+      f"{_res['counties']} counties with a reservoir is NOT_APPLICABLE and says why: most counties hold none, and "
+      "the note takes that count from its row")
 _det = next(d for d in _gapd if d["key"] == "gauges_trend_detectable")
 check(_det["state"] == "MEASURE",
       "  17 counties with a detectable streamflow trend is a MEASURE — a null result, not missing data")
@@ -51545,11 +51547,12 @@ check("rules charge $48.87 per acre foot in 2026, $65.16 per acre foot in 2027 o
       "  a parcel in Lost Pines GCD is told the export fee by the year it applies to, as the rules print it, and a "
       "parcel in Fayette County GCD is told of none from rules that state no figure")
 _ccfe15 = _ldfe15("county_coverage.json")["meta"]["per_dataset"]
-_gyfe15 = _ldfe15("gaps.yaml")["datasets"]
+_gyfe15 = {_r["key"]: _r for _r in _ldfe15("gaps.json")["datasets"]}             # the notes as rendered
 _nffe15, _nrfe15, _nefe15 = (_ccfe15[_k]["counties"] for _k in (
     "district_fee_finding", "district_fee_rate_in_rules", "district_export_rate_in_rules"))
 _wrfe15 = _gyfe15["district_fee_rate_in_rules"]["why"]
-_wefe15 = _gyfe15["district_export_rate_in_rules"]
+_wefe15 = {"why": _gyfe15["district_export_rate_in_rules"]["why"],
+           "note": _ldfe15("gaps.yaml")["datasets"]["district_export_rate_in_rules"]["note"]}
 check(_gyfe15["district_fee_finding"]["why"].startswith(f"{_nffe15} counties have a district")
       and (f"{len(_rcfe15)} of the 101 authorities have a readable rules document and all {len(_rcfe15)} were read"
            in _wrfe15)
@@ -51751,6 +51754,125 @@ check(_gtpf15[_Apf15][0] == (f"{_Apf15}'s rules state a production fee of $2 per
 del (_sppf15, _ospf15, _pcpf15, _slpf15, _jspf15, _tfpf15, _fhpf15, _fspf15, _rcpf15, _hrpf15, _GDpf15, _prpf15,
      _stpf15, _flpf15, _TLpf15, _clpf15, _expf15, _glpf15, _lnpf15, _MKpf15, _nspf15, _tdpf15, _mkpf15, _Apf15,
      _Bpf15, _Cpf15, _Dpf15, _Epf15, _XPpf15, _RDpf15, _waspf15, _gtpf15)
+
+# -------------------- a gap note takes its counts from its row (2026-12-15)
+# A declaration in data/water/gaps.yaml used to type its dataset's count into its note, and the note stayed behind
+# when the store was read again: on 2026-12-15 three of the 34 notes that opened with a county count disagreed with
+# their rows, ten more opened with a record count a refresh or more behind, and lists of the leading counties had two
+# counties out of place. A declaration now writes {counties}, {records}, {without} or {leaders:N}, the builder puts
+# the row's own figures there, and it refuses a note that opens with a county count typed by hand.
+print("\na gap note takes its counts, and its leading counties, from its row in the matrix")
+_spgn15 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import build_water_gaps as _bwgn15                                            # noqa: E402
+import json as _jsgn15                                                        # noqa: E402
+import tempfile as _tfgn15                                                    # noqa: E402
+import yaml as _ymlgn15                                                       # noqa: E402
+sys.path[:] = _spgn15
+_PRgn15 = {"a": {"counties": 97, "records": 1234}, "b": {"counties": 3, "records": 59}}
+_MXgn15 = {"Pecos": {"a": 867, "b": 1}, "Howard": {"a": 519}, "Milam": {"a": 494}, "Ward": {"a": 347},
+           "Frio": {"a": 347}, "Loving": {"a": 0}, "King": {}}
+check(_bwgn15.fill("{counties} counties, {records} wells, the other {without}; of the {records:b} in {counties:b} "
+                   "({without:b} without). {leaders:3} lead", "a", _PRgn15, _MXgn15)
+      == "97 counties, 1,234 wells, the other 157; of the 59 in 3 (251 without). Pecos 867, Howard 519 and Milam 494 "
+         "lead"
+      and _bwgn15.leaders("a", _MXgn15, 5) == "Pecos 867, Howard 519, Milam 494, Frio 347 and Ward 347"
+      and _bwgn15.leaders("a", _MXgn15, 9) == "Pecos 867, Howard 519, Milam 494, Frio 347 and Ward 347"
+      and _bwgn15.leaders("a", _MXgn15, 2) == "Pecos 867 and Howard 519"
+      and _bwgn15.leaders("b", _MXgn15, 4) == "Pecos 1"
+      and _bwgn15.leaders("none", _MXgn15, 3) == "" and _bwgn15.fill(None, "a", _PRgn15) is None
+      and _bwgn15.fill("no placeholder, 12 wells", "a", _PRgn15) == "no placeholder, 12 wells",
+      "fill() puts the row's counties, records and the counties without in a note, another row's where it is named, "
+      "and the leading counties with their counts: a tie in name order, a county with none left out, and no more "
+      "counties than hold any")
+_ufgn15 = _bwgn15.unfillable({"typed": {"why": "95 counties spent a quarter of the record in drought"},
+                              "one": {"why": "1 county holds it"}, "fine": {"why": "{counties} counties hold it"},
+                              "later": {"why": "a well exists where one was drilled; 95 counties hold one"},
+                              "stray": {"why": "{county} counties", "next": "ask"},
+                              "next": {"why": "ok", "next": "read the other {records:nowhere} again"}}, _PRgn15)
+check(_ufgn15 == {"typed": ["one", "typed"], "stray": ["stray"], "unknown": ["next (nowhere)"]},
+      "  unfillable() names a note that opens with a typed count of counties, a brace that is no placeholder, and a "
+      "placeholder for a dataset the matrix does not have. A count typed further inside a note is not its business")
+_Wgn15 = os.path.join(_REPO, "data", "water")
+with open(os.path.join(_Wgn15, "gaps.yaml"), encoding="utf-8") as _fhgn15:
+    _rawgn15 = _fhgn15.read()
+_dcgn15 = _ymlgn15.safe_load(_rawgn15)["datasets"]
+with open(os.path.join(_Wgn15, "county_coverage.json"), encoding="utf-8") as _fhgn15:
+    _cvgn15 = _jsgn15.load(_fhgn15)
+_pegn15, _mxgn15 = _cvgn15["meta"]["per_dataset"], _cvgn15["counties"]
+with open(os.path.join(_Wgn15, "gaps.json"), encoding="utf-8") as _fhgn15:
+    _gjgn15 = _jsgn15.load(_fhgn15)
+_rwgn15 = {_r["key"]: _r for _r in _gjgn15["datasets"]}
+_npgn15 = len(_bwgn15.PLACEHOLDER.findall(_rawgn15))
+check(not any(_bwgn15.unfillable(_dcgn15, _pegn15).values()) and _npgn15 >= 120
+      and sum(1 for _d in _dcgn15.values() if str(_d.get("why") or "").lstrip().startswith("{counties}")) >= 35
+      and sum(1 for _d in _dcgn15.values() if str(_d.get("why") or "").lstrip().startswith("{records}")) >= 30,
+      f"the declarations hold nothing the builder cannot fill, and {_npgn15} placeholders: no note opens with a typed "
+      "count of counties")
+_dfgn15 = [_k for _k, _d in _dcgn15.items() for _f in _bwgn15.FILLED
+           if _bwgn15.fill(_d.get(_f), _k, _pegn15, _mxgn15) != _rwgn15[_k][_f]
+           or "{" in str(_rwgn15[_k][_f] or "") or "}" in str(_rwgn15[_k][_f] or "")]
+check(not _dfgn15 and len(_rwgn15) == len(_dcgn15),
+      f"  every row of the committed inventory carries its declaration's words with the matrix's counts in them, and "
+      f"no brace is left in any ({_dfgn15[:3]})")
+_drgn15, _orgn15 = _rwgn15["drought_D2_quarter_of_weeks"], _rwgn15["orphan_wells"]
+check(_drgn15["why"].startswith(f"{_drgn15['counties']} counties spent a quarter of the record")
+      and f"The other {254 - _drgn15['counties']} are drier-record counties" in _drgn15["why"]
+      and _orgn15["why"].startswith(f"{_orgn15['records']:,} wells on the Railroad Commission's monthly orphan list")
+      and f"in {_orgn15['counties']} counties by the county the list names" in _orgn15["why"]
+      and _bwgn15.leaders("orphan_wells", _mxgn15, 6) + " lead." in _orgn15["why"]
+      and all(str(_rwgn15[_k]["why"]).startswith(f"{_rwgn15[_k]['counties']} counties")
+              for _k in ("dfc_via_district", "dfc_area_wide_reaching_the_county", "district_fee_finding"))
+      and all(str(_rwgn15[_k]["why"]).startswith(f"{_rwgn15[_k]['records']:,} ")
+              for _k in ("surface_casing_wells", "uic_disposal_wells", "texnet_injection_wells",
+                         "earthquakes_located", "earthquakes_m3", "rrc_wellbores_no_record")),
+      "  the notes that had fallen behind open with their rows' counts: the drought row's counties and the rest, the "
+      "orphan list's wells, counties and leading counties, the two desired-future-condition rows, and six oilfield "
+      "and earthquake rows")
+with _tfgn15.TemporaryDirectory() as _tdgn15:
+    _wasgn15, _sdgn15 = _bwgn15.DECL, {}
+    _OPgn15 = "{counties} counties spent a quarter of the record"
+    for _kgn15, _mugn15 in (("typed", _rawgn15.replace(_OPgn15, "97 counties spent a quarter of the record")),
+                            ("stray", _rawgn15.replace(_OPgn15, "{countys} counties spent a quarter of the record")),
+                            ("unknown", _rawgn15.replace(_OPgn15, "{counties:no_such_dataset} counties spent"))):
+        _bwgn15.DECL = os.path.join(_tdgn15, _kgn15 + ".yaml")
+        with open(_bwgn15.DECL, "w", encoding="utf-8") as _fhgn15:
+            _fhgn15.write(_mugn15)
+        try:
+            _bwgn15.build(os.path.join(_tdgn15, "g.md"), os.path.join(_tdgn15, "g.json"))
+            _sdgn15[_kgn15] = "built"
+        except SystemExit as _egn15:
+            _sdgn15[_kgn15] = str(_egn15)
+        finally:
+            _bwgn15.DECL = _wasgn15
+    _wrgn15 = os.listdir(_tdgn15)
+with open(os.path.join(_Wgn15, "gaps.yaml"), encoding="utf-8") as _fhgn15:
+    _aftgn15 = _fhgn15.read()
+check(_rawgn15.count(_OPgn15) == 1
+      and "open with a county count typed by hand" in _sdgn15["typed"] and "Write {counties}" in _sdgn15["typed"]
+      and "a brace that is no placeholder" in _sdgn15["stray"]
+      and "a dataset the county matrix does not have" in _sdgn15["unknown"]
+      and "(no_such_dataset)" in _sdgn15["unknown"]
+      and all("drought_D2_quarter_of_weeks" in _v for _v in _sdgn15.values())
+      and sorted(_wrgn15) == ["stray.yaml", "typed.yaml", "unknown.yaml"] and _aftgn15 == _rawgn15
+      and _bwgn15.DECL.endswith(os.path.join("data", "water", "gaps.yaml")),
+      "the builder refuses each of the three and writes nothing: a note made to open with a typed count, a misspelt "
+      "placeholder, and a placeholder for a dataset the matrix does not have, each naming the note. The declarations "
+      "file itself is not touched by the trial")
+with open(os.path.join(_REPO, "platform", "docs", "water-gaps.md"), encoding="utf-8") as _fhgn15:
+    _pggn15 = _fhgn15.read()
+_nrgn15 = _pegn15["reservoirs"]["counties"]
+check("**A note takes its counts from its row.**" in _pggn15
+      and "can be a refresh or more behind the row" in _pggn15
+      and f"so {_nrgn15} counties holding a reservoir row is the *complete* answer and the other {254 - _nrgn15} are "
+          "not missing anything" in _pggn15
+      and "a_note_takes_its_counts_from_its_row" in _gjgn15["meta"]
+      and "opens with a county count typed by hand" in _gjgn15["meta"]["the_builder_refuses"],
+      "the page says which of a note's figures are its row's and which are as the note was written, and its own "
+      "example of a complete count takes the reservoirs row's counties")
+del (_spgn15, _bwgn15, _jsgn15, _tfgn15, _ymlgn15, _PRgn15, _MXgn15, _ufgn15, _Wgn15, _fhgn15, _rawgn15, _dcgn15,
+     _cvgn15, _pegn15, _mxgn15, _gjgn15, _rwgn15, _npgn15, _dfgn15, _drgn15, _orgn15, _tdgn15, _wasgn15, _sdgn15,
+     _OPgn15, _kgn15, _mugn15, _wrgn15, _aftgn15, _pggn15, _nrgn15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

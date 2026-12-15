@@ -1,12 +1,12 @@
 """The water gap inventory: what is held, what is rendered, and what a coverage
 number that is not 254 actually MEANS.
 
-WHY THIS EXISTS. The county matrix says 84 of 254 counties have a reservoir row.
-Read cold that looks like 170 counties of missing work. It is not — Texas has
-119 major reservoirs and most counties do not contain one, so 84 is the complete
-answer. Elsewhere a number genuinely is a gap. The difference is a judgement,
-and a judgement that is not written down gets re-made differently every time
-somebody reads the table.
+WHY THIS EXISTS. The county matrix says about a third of the 254 counties have a
+reservoir row. Read cold that looks like two thirds of the state missing. It is
+not — most counties do not contain a major reservoir, so the count is the
+complete answer. Elsewhere a number genuinely is a gap. The difference is a
+judgement, and a judgement that is not written down gets re-made differently
+every time somebody reads the table.
 
 So every dataset in the matrix carries a declaration in data/water/gaps.yaml
 saying which of these its absent counties are, and **this builder refuses to
@@ -27,6 +27,21 @@ store is RENDERED is established by looking for its filename in the render and
 portal modules — not asserted. A store nothing reads is a store whose data
 never reaches a reader, and that is the one gap type a coverage matrix cannot
 show you.
+
+A NOTE TAKES ITS COUNTS FROM ITS ROW (2026-12-15). A declaration used to open
+with its count typed out: "95 counties spent a quarter of the record in severe
+drought". The store is read again every week, the row moved to 97, and the note
+went on saying 95 beside it. Three of the 34 notes that opened with a county
+count disagreed with their rows that day, and ten more opened with a record
+count a refresh or more behind. A declaration now writes {counties}, {records}
+or {without} (254 less the counties) and fill() puts the row's own count there;
+{counties:OTHER} and its kin take another row's, and {leaders:5} is the row's
+five leading counties with their counts ("Pecos 867, Howard 519, ... and Ward
+347"), which a typed list got wrong as soon as two counties changed places. The
+builder refuses a note that opens with a county count typed by hand, a brace
+that is no placeholder, and a placeholder naming a dataset the matrix does not
+have. Other figures inside a note (a breakdown, a source's own total) are still
+as the note was written, and the page says so.
 """
 from __future__ import annotations
 import argparse, datetime as dt, json, os, re, sys
@@ -68,6 +83,47 @@ VERSION = "water-gaps-2"
 
 STATES = ("COMPLETE", "NOT_APPLICABLE", "PARTIAL", "MEASURE", "BLOCKED", "UNRESEARCHED")
 GAP_KINDS = ("acquisition", "parsing", "linkage", "rendering", "source_absence", "access_restriction")
+COUNTIES = 254
+PLACEHOLDER = re.compile(r"\{(counties|records|without)(?::([A-Za-z0-9_]+))?\}|\{leaders:(\d+)\}")
+TYPED_COUNTY_COUNT = re.compile(r"^\s*\d[\d,]*\s+count(?:y|ies)\b")
+FILLED = ("why", "next")                              # the declared words a row carries, and so the words filled
+
+
+def leaders(key: str, matrix: dict, n: int) -> str:
+    """The `n` counties holding most of dataset `key`, each with its count, as words: "A 9, B 7 and C 4". Counties
+    with none are left out, and a tie is broken by name, so the words are the same on every run."""
+    top = sorted(((v.get(key) or 0, c) for c, v in (matrix or {}).items()), key=lambda x: (-x[0], x[1]))[:n]
+    words = [f"{c} {v:,}" for v, c in top if v]
+    return " and ".join(([", ".join(words[:-1])] if len(words) > 1 else []) + words[-1:])
+
+
+def fill(text, key: str, per: dict, matrix: dict | None = None):
+    """`text` with each placeholder replaced by a count from the county matrix: {counties}, {records} and {without}
+    (254 less the counties) are the row's own (`key`), and {counties:OTHER} and its kin are another row's.
+    {leaders:N} is the row's N leading counties with their counts. Anything that is not a string comes back as it
+    was."""
+    if not isinstance(text, str):
+        return text
+
+    def put(m):
+        if m.group(3):
+            return leaders(key, matrix or {}, int(m.group(3)))
+        p = per.get(m.group(2) or key) or {}
+        c = p.get("counties", 0)
+        n = {"counties": c, "records": p.get("records", 0), "without": COUNTIES - c}[m.group(1)]
+        return f"{n:,}"
+    return PLACEHOLDER.sub(put, text)
+
+
+def unfillable(datasets: dict, per: dict) -> dict:
+    """What fill() cannot make right, by kind: notes that open with a county count typed by hand, declared words
+    holding a brace that is no placeholder, and placeholders naming a dataset the matrix does not have."""
+    typed = sorted(k for k, d in datasets.items() if TYPED_COUNTY_COUNT.match(str(d.get("why") or "")))
+    stray = sorted({k for k, d in datasets.items() for f in FILLED
+                    if re.search(r"[{}]", PLACEHOLDER.sub("", str(d.get(f) or "")))})
+    unknown = sorted({f"{k} ({m.group(2)})" for k, d in datasets.items() for f in FILLED
+                      for m in PLACEHOLDER.finditer(str(d.get(f) or "")) if m.group(2) and m.group(2) not in per})
+    return {"typed": typed, "stray": stray, "unknown": unknown}
 
 
 def _cell(s) -> str:
@@ -210,6 +266,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
     meta = cov["meta"]
     per = meta["per_dataset"]
     rows = meta["datasets"]
+    matrix = cov.get("counties") or {}
 
     # THE REFUSAL. A dataset with no declaration means somebody added a layer
     # and left its blank cells to be interpreted by whoever reads the table.
@@ -232,6 +289,22 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
                 raise SystemExit(f"{k}: PARTIAL needs a gap of {GAP_KINDS}, got {d.get('gap')!r}")
             if not (d.get("next") or "").strip():
                 raise SystemExit(f"{k}: PARTIAL needs a next executable action")
+    # A NOTE TAKES ITS COUNTS FROM ITS ROW, and one that types its own cannot be held to it.
+    bad = unfillable(datasets, per)
+    if bad["typed"]:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these notes open with a county count typed by hand, and nothing "
+            "holds a typed count to its row once the store is read again. Write {counties} (or {records}, "
+            f"{{without}}) and the row's own count is put there — {', '.join(bad['typed'])}")
+    if bad["stray"]:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these declarations hold a brace that is no placeholder. The "
+            "placeholders are {counties}, {records} and {without}, each of which may name another dataset after a "
+            f"colon — {', '.join(bad['stray'])}")
+    if bad["unknown"]:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these declarations take a count from a dataset the county matrix "
+            f"does not have — {', '.join(bad['unknown'])}")
 
     # THE SECOND REFUSAL: the water estate outside data/water/. A file here is
     # either already a store the matrix points at (gwdb/wells.parquet is), or it
@@ -354,8 +427,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
         out_rows.append({
             "key": k, "label": r.get("label"), "store": r.get("store"),
             "counties": p.get("counties", 0), "records": p.get("records", 0),
-            "state": d["state"], "gap": d.get("gap"), "why": d.get("why"),
-            "next": d.get("next"),
+            "state": d["state"], "gap": d.get("gap"), "why": fill(d.get("why"), k, per, matrix),
+            "next": fill(d.get("next"), k, per, matrix),
             "rendered_by": sorted(rd["render"]) or None,
             "stamped_by": sorted(rd["stamp"]) or None,
             "reaches_a_reader": bool(rd["render"] or rd["stamp"] or via_ok),
@@ -408,7 +481,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
             "in_the_county_matrix_as": pointed or None,
             "state": (d or {}).get("state") or (datasets[pointed[0]]["state"] if pointed else None),
             "gap": (d or {}).get("gap"),
-            "why": (d or {}).get("why") or (datasets[pointed[0]]["why"] if pointed else None),
+            "why": ((d or {}).get("why")
+                    or (fill(datasets[pointed[0]]["why"], pointed[0], per, matrix) if pointed else None)),
             "next": (d or {}).get("next"),
             "rendered_by": sorted(rd["render"]) or None,
             "stamped_by": sorted(rd["stamp"]) or None,
@@ -490,7 +564,14 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
         "the_builder_refuses": (
             "This builder writes nothing if a dataset in the county matrix has no declaration, if a "
             "declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next "
-            "action, or if a store on disk is read by no module and is not declared as deliberately so."),
+            "action, if a store on disk is read by no module and is not declared as deliberately so, or if a note "
+            "opens with a county count typed by hand."),
+        "a_note_takes_its_counts_from_its_row": (
+            "A note's count of its own counties or records is the row's: the declaration writes a placeholder and "
+            "the builder puts the count there, so the two cannot disagree after the store is read again. The "
+            "counties a note says lead its row are put there from the matrix in the same way. Other figures inside "
+            "a note (a breakdown, a source's own total) are as the note was written, and can be a refresh or more "
+            "behind the row."),
     }
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump({"meta": m, "datasets": out_rows,
@@ -504,10 +585,12 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None
     L.append(f"Generated by `platform/bulk/build_water_gaps.py` on {m['built']} from the county matrix, "
              f"the freshness report and `data/water/gaps.yaml`. **{m['datasets']} datasets** across "
              f"**{m['stores_on_disk']} stores**.\n")
-    L.append("A coverage number below 254 is not automatically a gap. Texas has 119 major reservoirs, so "
-             "84 counties holding a reservoir row is the *complete* answer and the other 170 are not "
-             "missing anything. Every dataset therefore declares what its absent counties mean, and the "
+    n_res = (per.get("reservoirs") or {}).get("counties", 0)
+    L.append("A coverage number below 254 is not automatically a gap. Most counties hold no major reservoir, so "
+             f"{n_res} counties holding a reservoir row is the *complete* answer and the other {COUNTIES - n_res} "
+             "are not missing anything. Every dataset therefore declares what its absent counties mean, and the "
              "builder refuses to write this page if one does not.\n")
+    L.append("**A note takes its counts from its row.** " + _cell(m["a_note_takes_its_counts_from_its_row"]) + "\n")
     L.append("| state | datasets | meaning |")
     L.append("|---|---:|---|")
     for s, n in m["by_state"].items():

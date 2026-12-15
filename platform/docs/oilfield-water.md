@@ -5731,6 +5731,17 @@ record cites by hash is on `main`.
   the portal suite 123 against 101, the tenancy suite 39 against 38 and the type check 93 against 63; the checkout
   took 55 seconds against 60. The job ended 13.4 minutes inside its 30-minute limit. The merge commit went to the
   working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #271:* The groundwater line says the production fee a district's own rules state: `3e360548`.
+  `checks.sh` passed in full on it in 15.9 minutes (05:17 to 05:33 UTC), its ETL suite at 9,357 checks. Its
+  runner-parity stage reached one refreshed source through a module the change touches, earthquakes, and that
+  source's refresh passed on a clean checkout in 129 seconds. Its smoke job, tests run 3669 (id 49471971610),
+  passed every step from 05:33 to 05:38 UTC. #271 merged with a merge commit, `2f3f576a`, at 05:38 UTC. The push
+  that merged it ran the full job, run 3670 (id 49472664095), from 05:38 to 05:57 UTC: every suite and the type
+  check passed, in 18.9 minutes, against run 3668's 16.6. The ETL suite took 8.2 minutes against 7.3, the app
+  smoke 17 seconds against 17, the presentation suite 58 against 52, the portal suite 147 against 123, the tenancy
+  suite 44 against 39 and the type check 112 against 93; the checkout took 52 seconds against 55. The job ended
+  11.1 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it,
+  under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8037,9 +8048,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   lists no document for the District, and not the rules for Fayette County GCD: each fee record rests on the
   document its oilfield block names, and says so. When the rules crawler next reads the two sites, see whether it
   lists them.
-- **Gap notes that state a count (from 2026-12-15):** three notes of `data/water/gaps.yaml`, on the fee columns,
-  stood at earlier counts beside their rows' own, and a check now holds those three. No other note is held to its
-  row. Find the notes whose count has moved, correct them, and hold all of them.
+- **Figures typed inside a gap note (from 2026-12-15):** a note's count of its own row, and the counties it says
+  lead, are put there by the builder now (the last section of this page). A breakdown or a source's own total
+  inside a note is still typed. The surface casing, TexNet and district register notes each carry one that is a
+  refresh or more behind, and say which count it belonged to where that is known. When one of those stores'
+  builders is next touched, put the breakdown in the store's meta and let its line say it, and take it out of the
+  note.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
   document is on the machine: 22 of the 92 entries that name one, on the day it was written, and none on a runner.
@@ -17299,3 +17313,84 @@ for a parcel in each of six districts. The store's count. And the clause and the
 store. One older check, which holds the exact shape of an export reading, is restated with the new mark. The
 suite then passed in full: 9,357 checks, seven more than before. Pyright finds no error in the three
 modules changed.
+
+## A gap note takes its counts from its row (2026-12-15)
+
+**Why.** `data/water/gaps.yaml` says what each dataset's count of counties means, and
+`platform/bulk/build_water_gaps.py` prints each note beside its row on `platform/docs/water-gaps.md`. A note
+typed its dataset's count in words, and stayed behind when the store was read again. Correcting the three fee
+notes (two sections back) showed nothing held any note to its row, so every note was set beside its row.
+
+| Note | The note said | Its row |
+|---|---:|---:|
+| `drought_D2_quarter_of_weeks` | 95 counties, the other 159 | 97, the other 157 |
+| `dfc_via_district` | 21 counties | 29 |
+| `dfc_area_wide_reaching_the_county` | 64 counties | 65 |
+| `reservoirs` | 84 counties | 85 |
+| `orphan_wells` | 12,228 wells in 203 counties | 12,383 in 205 |
+| `earthquakes_located` | 41,441 earthquakes | 42,717 |
+| `earthquakes_m3` | 1,367 | 1,385 |
+| `surface_casing_wells` | 126,462 wells | 127,125 |
+| `uic_disposal_wells` | 34,996 wells | 35,023 |
+| `uic_disposal_reporting` | 10,599 | 10,567 |
+| `texnet_injection_wells` | 1,097 wells | 1,139 |
+| `texnet_injection_reporting` | 841 | 869 |
+| `rrc_wellbores` | 1,378,212 in the counties | 1,378,989 |
+| `rrc_wellbores_no_record` | 574,046 | 574,177 |
+| `district_register_wells` | 286,067 wells | 288,988 |
+| `district_drilling_permits` | 20,006 permits | 20,035 |
+| `wq_general_concrete` | 1,035 in 177 counties | 1,048 in 178 |
+| `wq_general_cafo` | 484 | 483 |
+
+Three of the 34 notes that opened with a count of counties disagreed with their rows. Most of the rest are
+stores a refresh reads again each day, week or month, so their notes would have fallen behind again. Two
+lists of leading counties had changed order too: Howard County is second on the orphan list now, and Midland
+second among TexNet's wells.
+
+### The change
+
+A declaration writes a placeholder, and the builder puts the figure there from the county matrix.
+
+| Placeholder | What is put there |
+|---|---|
+| `{counties}` | the row's count of counties |
+| `{records}` | the row's count of records |
+| `{without}` | 254 less the row's counties |
+| `{leaders:5}` | the row's five leading counties, each with its count |
+| `{counties:KEY}`, `{records:KEY}`, `{without:KEY}` | another dataset's |
+
+- `fill()` does it, for a row's `why` and `next`. `leaders()` breaks a tie by name and leaves out a county
+  with none.
+- The builder refuses a note that opens with a count of counties typed by hand, a brace that is no
+  placeholder, and a placeholder naming a dataset the matrix does not have. It writes nothing, and names the
+  note.
+- The page says it: a note's count of its own row and its leading counties are the row's, and other figures
+  inside a note are as the note was written.
+- The page's own example of a complete count, the reservoirs row, takes its counties from the row. The
+  builder's docstring and the declarations file's header no longer carry the 84.
+
+### The declarations
+
+- 39 notes open with `{counties}` and 36 with `{records}`. In 23 of those, "in N counties" is the row's
+  too.
+- Twelve lists of leading counties are `{leaders:N}`.
+- A breakdown that summed to the count a note used to open with is said as of that count: TexNet's 1,066 and
+  31 "of the 1,097 listed when this was written", and the surface casing wells' two sources of position.
+- Words tied to one reading of a store are gone from three notes: the orphan list's date and its count of
+  wells without a position, TexNet's twelve-month window by its months, and the day of the concrete and
+  feeding-operation counts.
+- The reservoirs note says what its row counts: monitored reservoirs that fall in a county by their point.
+- The fee notes take their counts the same way, and the export note takes the production row's count by name.
+
+Twenty notes read differently on the page. The other 163 rows' notes are word for word what they were.
+
+### Tests
+
+A new block of seven checks. `fill()` and `leaders()` on made-up counts. `unfillable()` on made-up
+declarations. That the declarations hold nothing the builder cannot fill. That every row of the committed
+inventory is its declaration filled from the committed matrix, with no brace left. The notes that had fallen
+behind. The three refusals, each on a copy of the declarations in a scratch folder, with the file itself
+untouched. And the page's sentence and its reservoir example. Two older checks are restated: the one that
+looked for 119 in the reservoirs note, and the fee block's check of its three notes, which now reads them as
+rendered. The suite then passed in full: 9,364 checks, seven more than before. Pyright finds no error in
+the builder.

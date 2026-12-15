@@ -1,11 +1,11 @@
 # What each water dataset's coverage number MEANS, declared rather than inferred.
 #
-# The county-coverage matrix says 84 of 254 counties have a reservoir row. Read
-# without this file that looks like 170 counties of missing work. It is not:
-# Texas has 119 major reservoirs and most counties do not contain one, so 84 is
-# the complete answer and the other 170 are NOT APPLICABLE. Elsewhere a number
-# genuinely is a gap, and the difference is a judgement that has to be written
-# down rather than guessed from the size of the number.
+# The county-coverage matrix says about a third of the 254 counties have a
+# reservoir row. Read without this file that looks like two thirds of the state
+# missing. It is not: most counties do not contain a major reservoir, so the
+# count is the complete answer and the others are NOT APPLICABLE. Elsewhere a
+# number genuinely is a gap, and the difference is a judgement that has to be
+# written down rather than guessed from the size of the number.
 #
 # state — what the counties WITHOUT a record mean:
 #   COMPLETE        every county that can have one, has one
@@ -21,12 +21,24 @@
 #
 # The builder REFUSES to write the inventory if any dataset in the matrix is
 # missing from this file, so a new layer cannot arrive without an explanation.
+#
+# A NOTE TAKES ITS COUNTS FROM ITS ROW (2026-12-15). Do not type a dataset's own
+# count into its why or next: the store is read again and the typed figure stays
+# behind. Write a placeholder and build_water_gaps.py puts the count there:
+#   {counties}    the row's counties          {records}    the row's records
+#   {without}     254 less the counties       {leaders:5}  the five leading counties, each with its count
+#   {counties:OTHER_KEY}, {records:OTHER_KEY}, {without:OTHER_KEY}    another dataset's
+# The builder REFUSES a why that opens with a typed county count ("95 counties
+# spent..."), a brace that is none of these, and a key the matrix does not have.
+# A breakdown, a source's own total or a date inside a note is still typed, and
+# is as true as the day it was written: say which count or day it belongs to.
+# A `note:` is for the next person editing this file and is not rendered or filled.
 
 datasets:
   # ---- complete ----------------------------------------------------------
   gwdb_wells:            {state: COMPLETE, why: "TWDB assigns every inventoried well a county; all 254 carry some"}
   gwdb_quality:          {state: COMPLETE, why: "sampled wells in all 254"}
-  gwdb_levels:           {state: COMPLETE, why: "254 since the reader defect was fixed; it read 253 only because Parmer's rows were being eaten"}
+  gwdb_levels:           {state: COMPLETE, why: "{counties} since the reader defect was fixed; it read 253 only because Parmer's rows were being eaten"}
   gwdb_levels_recent:    {state: COMPLETE, why: "a measurement in the last ten years in all 254"}
   gwdb_levels_trendable: {state: COMPLETE, why: "at least one well with enough history in all 254"}
   gwdb_construction:     {state: COMPLETE, why: "casing or bore records in all 254"}
@@ -38,7 +50,7 @@ datasets:
   conservation_reporting: {state: COMPLETE, why: "every county has at least one entity filing a conservation report"}
 
   # ---- not applicable: the absent counties have nothing to record ---------
-  reservoirs:            {state: NOT_APPLICABLE, why: "Texas has 119 major reservoirs; a county without one has no row to hold, and 84 is the complete answer"}
+  reservoirs:            {state: NOT_APPLICABLE, why: "{records} monitored reservoirs fall in a Texas county by their point; most counties hold none, so a county without one has no row to hold, and {counties} is the complete answer"}
   springs:               {state: NOT_APPLICABLE, why: "springs occur where the geology puts them; 192 counties have a mapped spring and the rest have none"}
   gauges:                {state: NOT_APPLICABLE, why: "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data"}
   flood_gauges:          {state: NOT_APPLICABLE, why: "NWS publishes stages only where it forecasts a stage"}
@@ -59,25 +71,25 @@ datasets:
   gauge_conditions:      {state: NOT_APPLICABLE, why: "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against the day-of-year percentiles of USGS's approved daily means for the date (computed since round 7, step 63); a county without one has no such gauge, which the gauges row already says — the class is a reading of the day against the site's own record, not coverage of the county"}
   usgs_spring_measurements: {state: NOT_APPLICABLE, why: "USGS measured the springs it visited: 1,124 of the 2,149 Texas spring sites it registers carry at least one field discharge measurement (11,528 readings 1894–2026, 85 counties; 896 sites a single visit, 38 with ten or more, 18 with a reading since 2020). A county without one has no registered spring USGS ever measured — the register (springs.json) is the 254-county layer and already says where the springs are; the readings behind USGS's fifteen daily records are in this store too, kept apart from spring_flow.json.gz."}
   spring_flow_sites:     {state: NOT_APPLICABLE, why: "USGS publishes a daily discharge series at the 15 Texas spring sites it gauges, plus two spring records it files as stream sites (San Marcos Springs; Las Moras below its pool) — 17 records in 10 counties, Comal Springs since 1927; the other 2,134 registered springs are points without a gauge, which the springs row already says. Four more spring sites hold daily temperature, conductance or pH and no discharge, and are listed as such in the store."}
-  desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
-  desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
+  desal_plants:          {state: NOT_APPLICABLE, why: "{records} plants exist in Texas and the other {without} counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
+  desal_plants_operating: {state: NOT_APPLICABLE, why: "{records} of the {records:desal_plants} are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
-  uic_disposal_pressure_tested: {state: MEASURE, why: "477 disposal wells have filed a bottom-hole pressure or step-rate test with the UIC section (581 bottom-hole reports since 2012, 337 step-rate since 2003, as the portal holds them), most in RRC Districts 8 and 6. The count is the finding: the Commission asks these tests of particular permits, so most disposal wells have none, and none is not an untested formation. Rendered on the disposal-wells line and in the disposal-site screen"}
-  rrc_wellbores:         {state: NOT_APPLICABLE, why: "1,380,544 wellbores the Railroad Commission maps (its GIS bottom spots), 362,997 of them with no API number of their own; 1,378,212 fall in the 254 counties by the county code in their API number and 2,332 carry an offshore area code (600–715). Wichita 47,132, Archer 40,123, Young 30,245, Andrews 27,710 and Ector 24,089 lead. Every county has some, so a count is context, not coverage. Rendered on the oil and gas wellbores line and in the disposal-site screen's half-mile and two-mile review (wellbores.py)"}
-  rrc_wellbores_no_record: {state: MEASURE, why: "574,046 of them, in 253 counties, have neither a W-3 plugging record nor casing on file in the Commission's digital tables — the 362,997 mapped with no API number among them, since nothing can join to those. The count is the finding: these are the wells the Permian review's two-mile ring looks for as unknown, and the absence of a digital record is not proof of an unplugged hole, since much of the paper predates the digital file"}
-  surface_casing_wells:  {state: NOT_APPLICABLE, why: "126,462 oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (75,355 from the RRC GIS viewer's horizontal and directional surface locations, 51,107 at a vertical well's bottom spot), in 213 counties by the county code in their API number and 4 offshore; Midland 9,038, Martin 7,791, Reeves 5,935, Howard 5,073 and Andrews 4,954 lead. Casing records follow drilling: a county with no well completed since 2014 has none, and the usable-water bound is silent there. Of the 139,783 wells read, 13,311 are left out because no surface string could be read from the record (one string only 5,390, shallowest string deeper than 5,000 ft 4,863, shallowest no wider than the next 2,010, cement reported topping out below the surface 1,017, at or below total depth 31), 2 because the completion date lies after the reading date and 8 because neither a surface point nor a bottom spot places them, so a county's count is the wells read, not the wells drilled. Closes the usable-water bound line (surfacecasing.py)"}
-  uic_disposal_wells:    {state: NOT_APPLICABLE, why: "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)"}
-  uic_disposal_reporting: {state: NOT_APPLICABLE, why: "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero"}
-  texnet_injection_wells: {state: NOT_APPLICABLE, why: "1,097 disposal wells listed in TexNet's Injection Volume Reporting Tool, in 37 counties: 1,066 in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). Martin 218, Howard 124, Midland 118, Reeves 99 and Culberson 78 lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)"}
-  texnet_injection_reporting: {state: NOT_APPLICABLE, why: "841 of them reported a day in the store's twelve-month window (August 2025 to July 2026, the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in 36 counties, 741 with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero"}
-  frac_jobs: {state: NOT_APPLICABLE, why: "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted. 1,133 of those 1,156 are measured from the Railroad Commission's location for their API number, which lies within a mile of a county they name: 426 from the casing store (round 4) and 707 from RRC's GIS viewer (round 5; Martin 109, La Salle 93, Reeves 90, Midland 83 and Karnes 54 lead in all). The other 23, which RRC's map does not place either, are not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)"}
-  frac_jobs_with_water_sources: {state: NOT_APPLICABLE, why: "11,935 of the jobs, in 137 counties, state where their water came from: the water-source table FracFocus's 4.0 form added on December 1, 2023, optional and filled for most recent jobs; a job that states no source is not a job without one"}
-  rrc_waste_sites: {state: NOT_APPLICABLE, why: "88 commercial waste disposal sites on the Railroad Commission's map (46 reclamation plants, 42 stationary treatment facilities), in 43 counties by the county the layer names; Reeves 11, Ector 6, Glasscock and Martin 5 each lead. Commercial sites follow oilfield activity, and a county with none has none on RRC's map. Read by type only. Closes the commercial waste sites line (wastesites.py)"}
-  h8_loss_reports: {state: NOT_APPLICABLE, why: "14,679 oilfield loss reports filed with the Railroad Commission on Form H-8, 2009 to the yearly workbooks of 2026-11-09, in 206 counties by the county each report names; Midland 987, Reagan 968, Upton 931, Martin 884 and Andrews 723 lead. A loss is on the workbooks where an operator reported one, and a county with none has no H-8 report since 2009, which the line says. 3,819 reports are placed at their own GPS and 9,818 at the centre of their lease's well bores; 1,042 lie only in their county. Closes the H-8 losses line (h8spills.py)"}
-  h8_loss_reports_reaching_water: {state: NOT_APPLICABLE, why: "292 of them the operator marked as reaching water, in 103 counties; Stephens 16, Wichita 15 and Panola 14 lead. The operator's mark on its own report, not a finding of contamination; a county with none has no report so marked"}
-  salinity_trend_wells: {state: COMPLETE, why: "15,550 GWDB wells and springs sampled for chloride or dissolved solids on dates at least three years apart (15,544 for chloride, 14,311 for dissolved solids), in all 254 counties; Harris 371, El Paso 370 and Bexar 308 lead. A well carries a trend only with two dated results years apart, so most of the GWDB's wells hold none. Closes the salinity line (salinitytrends.py)"}
-  salinity_trend_rising: {state: MEASURE, why: "1,480 of them rising (the latest chloride or dissolved-solids result at least half again the first and 100 mg/L above it, neither a reporting limit), in 219 counties; El Paso 105, Ward 38, Winkler 36, Haskell 32 and Travis 32 lead. The count is the finding: a county with none has no well TWDB sampled years apart whose salinity rose that much, which is not a county without saltier water; and a rise is not a cause"}
-  orphan_wells: {state: MEASURE, why: "12,228 wells on the Railroad Commission's orphan list of 2026-10-01 (the workbook named for August), in 203 counties by the county the list names; 89 more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). Pecos 838, Milam 533, Frio 454, Hutchinson 365, Palo Pinto and Ward 347 each lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). 509 listed wells carry no position on the list: since round 5, 312 are placed at RRC's map position for their API number, and the other 197, which RRC's map does not place either, are counted here but never measured from. Closes the orphan wells line (orphanwells.py)"}
+  uic_disposal_pressure_tested: {state: MEASURE, why: "{records} disposal wells have filed a bottom-hole pressure or step-rate test with the UIC section (581 bottom-hole reports since 2012, 337 step-rate since 2003, as the portal holds them), most in RRC Districts 8 and 6. The count is the finding: the Commission asks these tests of particular permits, so most disposal wells have none, and none is not an untested formation. Rendered on the disposal-wells line and in the disposal-site screen"}
+  rrc_wellbores:         {state: NOT_APPLICABLE, why: "{records} of the wellbores the Railroad Commission maps (its GIS bottom spots) fall in the 254 counties by the county code in their API number; those with an offshore area code (600–715) are in no county's count, and about a quarter of all it maps have no API number of their own. {leaders:5} lead. Every county has some, so a count is context, not coverage. Rendered on the oil and gas wellbores line and in the disposal-site screen's half-mile and two-mile review (wellbores.py)"}
+  rrc_wellbores_no_record: {state: MEASURE, why: "{records} of them, in {counties} counties, have neither a W-3 plugging record nor casing on file in the Commission's digital tables — those mapped with no API number among them, since nothing can join to those. The count is the finding: these are the wells the Permian review's two-mile ring looks for as unknown, and the absence of a digital record is not proof of an unplugged hole, since much of the paper predates the digital file"}
+  surface_casing_wells:  {state: NOT_APPLICABLE, why: "{records} oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (of the 126,462 counted when this was written, 75,355 from the RRC GIS viewer's horizontal and directional surface locations and 51,107 at a vertical well's bottom spot), in {counties} counties by the county code in their API number and 4 offshore; {leaders:5} lead. Casing records follow drilling: a county with no well completed since 2014 has none, and the usable-water bound is silent there. Of the 139,783 wells read then, 13,311 were left out because no surface string could be read from the record (one string only 5,390, shallowest string deeper than 5,000 ft 4,863, shallowest no wider than the next 2,010, cement reported topping out below the surface 1,017, at or below total depth 31), 2 because the completion date lies after the reading date and 8 because neither a surface point nor a bottom spot places them, so a county's count is the wells read, not the wells drilled. Closes the usable-water bound line (surfacecasing.py)"}
+  uic_disposal_wells:    {state: NOT_APPLICABLE, why: "{records} located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in {counties} counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)"}
+  uic_disposal_reporting: {state: NOT_APPLICABLE, why: "{records} of them reported on Form H-10 in the store's twelve-month window, in {counties} counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero"}
+  texnet_injection_wells: {state: NOT_APPLICABLE, why: "{records} disposal wells listed in TexNet's Injection Volume Reporting Tool, in {counties} counties. Of the 1,097 listed when this was written, 1,066 were in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). {leaders:5} lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)"}
+  texnet_injection_reporting: {state: NOT_APPLICABLE, why: "{records} of them reported a day in the store's twelve-month window (the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in {counties} counties, most of them with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero"}
+  frac_jobs: {state: NOT_APPLICABLE, why: "{records} hydraulic fracturing jobs disclosed to FracFocus in {counties} counties (its download of 2026-10-29, one a job on the well's API number and the job dates; {leaders:5} lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted. 1,133 of those 1,156 are measured from the Railroad Commission's location for their API number, which lies within a mile of a county they name: 426 from the casing store (round 4) and 707 from RRC's GIS viewer (round 5; Martin 109, La Salle 93, Reeves 90, Midland 83 and Karnes 54 lead in all). The other 23, which RRC's map does not place either, are not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)"}
+  frac_jobs_with_water_sources: {state: NOT_APPLICABLE, why: "{records} of the jobs, in {counties} counties, state where their water came from: the water-source table FracFocus's 4.0 form added on December 1, 2023, optional and filled for most recent jobs; a job that states no source is not a job without one"}
+  rrc_waste_sites: {state: NOT_APPLICABLE, why: "{records} commercial waste disposal sites on the Railroad Commission's map (46 reclamation plants, 42 stationary treatment facilities), in {counties} counties by the county the layer names; {leaders:4} lead. Commercial sites follow oilfield activity, and a county with none has none on RRC's map. Read by type only. Closes the commercial waste sites line (wastesites.py)"}
+  h8_loss_reports: {state: NOT_APPLICABLE, why: "{records} oilfield loss reports filed with the Railroad Commission on Form H-8, 2009 to the yearly workbooks of 2026-11-09, in {counties} counties by the county each report names; {leaders:5} lead. A loss is on the workbooks where an operator reported one, and a county with none has no H-8 report since 2009, which the line says. 3,819 reports are placed at their own GPS and 9,818 at the centre of their lease's well bores; 1,042 lie only in their county. Closes the H-8 losses line (h8spills.py)"}
+  h8_loss_reports_reaching_water: {state: NOT_APPLICABLE, why: "{records} of them the operator marked as reaching water, in {counties} counties; {leaders:3} lead. The operator's mark on its own report, not a finding of contamination; a county with none has no report so marked"}
+  salinity_trend_wells: {state: COMPLETE, why: "{records} GWDB wells and springs sampled for chloride or dissolved solids on dates at least three years apart (15,544 for chloride, 14,311 for dissolved solids), in all 254 counties; {leaders:3} lead. A well carries a trend only with two dated results years apart, so most of the GWDB's wells hold none. Closes the salinity line (salinitytrends.py)"}
+  salinity_trend_rising: {state: MEASURE, why: "{records} of them rising (the latest chloride or dissolved-solids result at least half again the first and 100 mg/L above it, neither a reporting limit), in {counties} counties; {leaders:5} lead. The count is the finding: a county with none has no well TWDB sampled years apart whose salinity rose that much, which is not a county without saltier water; and a rise is not a cause"}
+  orphan_wells: {state: MEASURE, why: "{records} wells on the Railroad Commission's monthly orphan list as the store last read it, in {counties} counties by the county the list names; more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). {leaders:6} lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). A listed well that carries no position on the list is placed at RRC's map position for its API number where that map has one (since round 5), and otherwise is counted here but never measured from. Closes the orphan wells line (orphanwells.py)"}
   district_atlas_contours:
     state: PARTIAL
     gap: acquisition
@@ -156,7 +168,7 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits
+      One district's drilling-permit register is public as a layer: North Plains GCD's {records} permits
       (1950 to date, status and years, the position expected at application, no volume). The other
       districts' permit lists are the request queue's subject (district_permit_registers.json says which
       publish one as a document and which must be asked); a permit list read as a document enters through
@@ -173,7 +185,7 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      129 counties hold a well from a district's own published register or monitoring inventory: 286,067
+      {counties} counties hold a well from a district's own published register or monitoring inventory: {records}
       wells across 28 districts — High Plains UWCD's 102,677-row register from its own server (the two well
       layers its public map draws), Hickory UWCD's 6,135-row register from the PUBLIC-named layer of its own
       web map, Barton Springs/EACD's 82-site monitoring network from the map its website embeds and its
@@ -204,7 +216,7 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      5 counties hold a rainfall table their groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data'
+      {counties} counties hold a rainfall table their groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data'
       CSV for Kendall County (1893 on — a National Weather Service station at Boerne to May 2011 and the average of the
       county's CoCoRaHS volunteer gauges from June 2011, as the District's own notes say), Hickory UWCD's tables for
       McCulloch (1888 on) and San Saba (1917 on) counties, South Plains UWCD's NWS Brownfield record for Terry County
@@ -262,7 +274,7 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      12 counties hold a well in a district's own groundwater-quality sampling — Panhandle GCD's 305-well
+      {counties} counties hold a well in a district's own groundwater-quality sampling — Panhandle GCD's 305-well
       network, three two-year rounds, on the public feature service behind its Public Map (8 counties), and
       Evergreen UWCD's laboratory samples as the tables in its 2022, 2023 and 2024 annual reports print them
       (batch 42 — 34 samples at 34 wells under the District's own ids, 12 to 19 constituents and pH, a value
@@ -278,7 +290,7 @@ datasets:
       sampling programme for the results through the request queue.
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
   water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
-  water_districts_active: {state: NOT_APPLICABLE, why: "2,213 of the 2,793 districts are active in TCEQ's Water Districts Database (2,215 county records, a district counted in each county TCEQ records it in; the layer's own code, which is not kept in step with the database, counted 2,003), and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
+  water_districts_active: {state: NOT_APPLICABLE, why: "2,213 of the 2,793 districts are active in TCEQ's Water Districts Database ({records} county records, a district counted in each county TCEQ records it in; the layer's own code, which is not kept in step with the database, counted 2,003), and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
   puc_rate_regulated_utilities: {state: NOT_APPLICABLE, why: "the PUC rate-regulates investor-owned utilities only, so a county served entirely by municipal and district systems has none. Rendered on the water-system line since 2026-09-18, as who sets the TARIFF and never as who can serve."}
   outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
   dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}
@@ -287,9 +299,9 @@ datasets:
   wq_permits_unmapped:   {state: MEASURE, why: "the permits TCEQ's outfall map cannot show, matched by TCEQ's permit number (625 of the 4,115 on 2026-12-13, the 23 Phase I MS4 permits apart): a plant that applies its effluent to land has no outfall, and an application none yet. The count is the finding, not a gap: the outfalls line now names them"}
   wq_permits_pending_unmapped: {state: MEASURE, why: "pending applications with no mapped outfall (61 on 2026-11-07): a new plant, an amendment or a renewal TCEQ has not yet acted on; rendered on the outfalls line"}
   wq_general_permits:    {state: NOT_APPLICABLE, why: "a general permit authorization exists where a facility of a covered class operates or a city's stormwater program is covered; a county without one has none on TCEQ's list"}
-  wq_general_cafo:       {state: NOT_APPLICABLE, why: "a feeding operation holds coverage where one operates: 484 under the general permit on 2026-11-07, in 92 counties, most of them in the Panhandle and Erath County; the 50 TCEQ permits individually are in wq_permits and the general permits line names both"}
-  wq_general_concrete:   {state: NOT_APPLICABLE, why: "a concrete production facility holds coverage where one operates: 1,035 on 2026-11-07, in 177 counties"}
-  wq_general_unplaced:   {state: MEASURE, why: "962 of the 15,992 authorizations on 2026-12-13 (848 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
+  wq_general_cafo:       {state: NOT_APPLICABLE, why: "a feeding operation holds coverage where one operates: {records} under the general permit, in {counties} counties, most of them in the Panhandle and Erath County; the 50 TCEQ permits individually are in wq_permits and the general permits line names both"}
+  wq_general_concrete:   {state: NOT_APPLICABLE, why: "a concrete production facility holds coverage where one operates: {records} in {counties} counties, as the store was last read"}
+  wq_general_unplaced:   {state: MEASURE, why: "{records} of the 15,992 authorizations on 2026-12-13 (848 of them industrial stormwater sites) lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
   lpst_releases:         {state: NOT_APPLICABLE, why: "a release is on TCEQ's list where one was reported: 29,866 since the 1970s, in all 254 counties by the county each record names"}
   lpst_open:             {state: NOT_APPLICABLE, why: "of the releases reported, these are the cases TCEQ has not closed: 1,071 on 2026-11-07. A county with none open has no open case, which is the finding"}
   lpst_unplaced:
@@ -309,16 +321,16 @@ datasets:
   remediation_vcp:       {state: NOT_APPLICABLE, why: "a site is on TCEQ's Voluntary Cleanup Program map where someone entered the program: 3,264 on 2026-11-07, in 149 counties; a county without one has none on the map, and the map carries no status"}
   remediation_ihwca:     {state: NOT_APPLICABLE, why: "a site is on TCEQ's Industrial and Hazardous Waste Corrective Action map where a facility's release came under a compliance plan, a post-closure care order or an enforcement order: 5,737 on 2026-11-07, in 241 counties"}
   remediation_iop:       {state: NOT_APPLICABLE, why: "a site is on TCEQ's Innocent Owner/Operator Program map where an owner or operator applied for a certificate for contamination that came from elsewhere: 1,334 on 2026-11-07, in 86 counties"}
-  remediation_unplaced:  {state: MEASURE, why: "111 of the 10,335 sites on 2026-11-07 (20 VCP, 77 IHWCA and 14 IOP) lie more than a mile outside the county the layer gives them, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
+  remediation_unplaced:  {state: MEASURE, why: "{records} of the 10,335 sites on 2026-11-07 (20 VCP, 77 IHWCA and 14 IOP) lie more than a mile outside the county the layer gives them, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
   apo_active:            {state: NOT_APPLICABLE, why: "a registration is on TCEQ's register where a quarry or pit extracts stone, sand, gravel, caliche, dirt or soil for sale: 1,077 active on 2026-12-13, in 191 counties by the county each record names. A county with none has no operation registered, which is the finding; a pit whose material is used on site or next door, only in public works, or not sold need not register"}
   apo_unplaced:          {state: MEASURE, why: "of the 1,077 active registrations on 2026-12-13, 62 lie more than a mile outside the county their own record names, and nothing in the record says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
   tri_water:             {state: NOT_APPLICABLE, why: "a facility is in EPA's Toxics Release Inventory for a release to water where one reported it: 1,122 facilities from 1987 to 2024, in 126 counties by the county each facility's newest report names; a county without one has none in TRI, which reaches only the facilities its criteria cover"}
   tri_underground:       {state: NOT_APPLICABLE, why: "a facility is in TRI for an underground injection where one reported it: 116 from 1987 to 2024 (54 into Class I wells, 22 into Class II–V wells, 79 before the split by class in 1996), in 49 counties"}
   nid_dams:              {state: NOT_APPLICABLE, why: "a dam is in USACE's National Inventory of Dams where it meets USACE's criteria: 7,421 Texas structures of 7,418 dams on 2026-11-08, 7,409 of them in 242 counties by the county each record names (the other 12 name no Texas county, so no county's row holds them); a county without one holds no dam the NID lists, which is not a county without dams: in USACE's words, 'The NID does not yet contain all dams in the U.S. that meet these criteria'"}
-  nid_high_hazard:       {state: NOT_APPLICABLE, why: "1,648 records of high hazard potential, 1,647 of them in 182 counties (one names no county): the consequence downstream of a failure, which in the dictionary's words 'does not speak to the condition of the dam or the risk of the dam failing'"}
-  nid_poor_condition:    {state: NOT_APPLICABLE, why: "299 records assessed poor (166) or unsatisfactory (133); 5,914 are not rated, which in the dictionary's words covers a dam not inspected, not under state or federal jurisdiction, or inspected and not rated, so a county without a poor dam is not a county of sound ones"}
+  nid_high_hazard:       {state: NOT_APPLICABLE, why: "1,648 records of high hazard potential, {records} of them in {counties} counties (one names no county): the consequence downstream of a failure, which in the dictionary's words 'does not speak to the condition of the dam or the risk of the dam failing'"}
+  nid_poor_condition:    {state: NOT_APPLICABLE, why: "{records} records assessed poor (166) or unsatisfactory (133); 5,914 are not rated, which in the dictionary's words covers a dam not inspected, not under state or federal jurisdiction, or inspected and not rated, so a county without a poor dam is not a county of sound ones"}
   nid_unplaced:          {state: MEASURE, why: "a structure whose point lies more than a mile outside the county its own record names is kept and counted, never measured from: none on 2026-11-08, when every structure that names a Texas county lies inside it. The 12 that name none, six with points on the 100th meridian and an Oklahoma county and six with no county, fall in no county's row here; the store counts them (meta.unplaced) and the line never measures from them. The count is the finding, not a gap"}
-  tri_unplaced:          {state: MEASURE, why: "6 of the 1,157 facilities on 2026-11-07 have a point more than a mile outside the county their own record names, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
+  tri_unplaced:          {state: MEASURE, why: "{records} of the 1,157 facilities on 2026-11-07 have a point more than a mile outside the county their own record names, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap"}
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 38 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}
@@ -337,32 +349,32 @@ datasets:
   pws_restrictions:      {state: NOT_APPLICABLE, why: "a drought restriction is in force where a system declared one; this is a snapshot of who is restricting now, and it moves"}
   water_loss:            {state: NOT_APPLICABLE, why: "a water-loss audit is filed by retail systems above the filing threshold; 9 counties have no system that files"}
   conservation_gpcd_reported: {state: NOT_APPLICABLE, why: "a per-capita figure is reported by the utilities that report one; the others filed a plan without it"}
-  pws_sources:           {state: NOT_APPLICABLE, why: "252 counties hold a public water system source; the two without are served entirely from outside"}
+  pws_sources:           {state: NOT_APPLICABLE, why: "{counties} counties hold a public water system source; the two without are served entirely from outside"}
   pumpage_entities:      {state: NOT_APPLICABLE, why: "an entity reports pumpage where an entity pumps; 4 counties have no reporting entity"}
   ters:                  {state: NOT_APPLICABLE, why: "emergency storage is registered where a system registered it"}
-  wqp_stations:          {state: NOT_APPLICABLE, why: "253 counties hold a Water Quality Portal station; one has never had a sample submitted"}
+  wqp_stations:          {state: NOT_APPLICABLE, why: "{counties} counties hold a Water Quality Portal station; one has never had a sample submitted"}
   wqp_measured:          {state: NOT_APPLICABLE, why: "of the counties with a station, these have a result for one of the six screened characteristics"}
 
   # ---- measures: the number is a finding, not a coverage deficiency -------
-  nfip_communities:      {state: MEASURE, why: "224 of the 254 counties' own NFIP communities (the county outside its cities) have a row in FEMA's Community Status Book: 1,399 Texas communities in all, 1,262 participating and 137 sanctioned. The other 30 counties have not joined and FEMA has not sanctioned them, so the book lists neither: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore, Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. Their 72 NFIP claims since 1978 all sit under a city or another community, none under the county's own (OpenFEMA NfipClaims, read 2026-11-05). FEMA's community layer ties all 254 counties to a community, so the count is the finding, not missing data."}
+  nfip_communities:      {state: MEASURE, why: "{counties} of the 254 counties' own NFIP communities (the county outside its cities) have a row in FEMA's Community Status Book: 1,399 Texas communities in all, 1,262 participating and 137 sanctioned. The other 30 counties have not joined and FEMA has not sanctioned them, so the book lists neither: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore, Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. Their 72 NFIP claims since 1978 all sit under a city or another community, none under the county's own (OpenFEMA NfipClaims, read 2026-11-05). FEMA's community layer ties all 254 counties to a community, so the count is the finding, not missing data."}
   flood_map_status:      {state: MEASURE, why: "FEMA's National Flood Hazard Layer holds digital FIRM panels in effect for 138 of the 254 counties: 136 countywide maps, Live Oak County's community-based map and the City of El Paso's, beside the City of Leona's 2002 panels, whose ground Leon County's 2013 countywide map also covers. The count is the finding: a county without one has no digital FIRM in the NFHL, so its flood map may be on paper only or it may have none, and the line says so at the parcel. FEMA also lists preliminary maps still open for 13 counties and pending maps for Trinity and Panola, whose would be their first digital maps; 2 preliminary and 3 pending listings already in effect are kept in meta and not said"}
   flood_elevations:      {state: MEASURE, why: "FEMA's maps carry a base flood elevation line, or a cross-section with a regulatory water surface elevation, in 135 of the 254 counties: 78,330 lines and 57,381 such cross-sections, where a detailed flood study set elevations on a digital map. The count is the finding: a county without one has no detailed study on a digital FIRM, or has its elevations on the flood zones themselves (lakes, much of the coast, AH and AO zones), which this does not read. 333 lines and 76 cross-sections filed under Henderson County's map lie by the Ohio River and are set aside"}
   wave_action:           {state: MEASURE, why: "FEMA's coastal maps draw a Limit of Moderate Wave Action on 11 maps: 384 lines, whose first vertices lie in 14 counties (Aransas 112, Harris 64, Orange 51, Nueces 50). The count is the finding: an inland county has no wave action to map, and five coastal maps with VE zones draw no such line (Calhoun, Cameron, Jackson, Kleberg and Victoria counties' maps), so they mark no Coastal A Zone. 92 of the lines keep no seaward side, as FEMA's zones beside them do not say"}
   tide_stations:         {state: MEASURE, why: "NOAA's long-term tide stations with a sea level trend: 13 on the Texas coast, in 8 counties (Galveston 3, Cameron, Jefferson and Nueces 2 each). The count is the finding: NOAA keeps such stations only on the coast, and the line reads a station within 50 km of a low-lying parcel, not one per county. 9 have an extreme water level fit and 10 a finished year of high tide flooding days. NOAA's 2022 sea level rise scenarios are kept for its 9 Texas projection sites, 5 of them among the 13, and its projected flooding days for 6 of the 13"}
   storm_surge:           {state: MEASURE, why: "NOAA's storm surge risk maps (NHC, version 4) map flooded ground at some hurricane category in 23 counties: 428,736 of the 7.5 arc-second cells whose centre lies in a Texas county, the most in Brazoria (47,419 at Category 5), Jefferson (44,448) and Kenedy (41,991); Fort Bend, Jasper and Newton only from Category 3. The count is the finding: surge reaches the coastal counties and the river valleys behind them, and an inland county has none to map. Leveed ground NHC does not assess lies in Brazoria, Galveston, Jefferson and Matagorda"}
-  drought_D2_quarter_of_weeks:   {state: MEASURE, why: "95 counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other 159 are drier-record counties, not missing ones"}
+  drought_D2_quarter_of_weeks:   {state: MEASURE, why: "{counties} counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other {without} are drier-record counties, not missing ones"}
   gauges_trend_fitted:           {state: MEASURE, why: "a gauge earns a slope only with enough years; 152 counties have one that does"}
-  oilfield_supply_reports:       {state: MEASURE, why: "40,982 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding — where oilfield water was drawn — not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)"}
-  produced_water_samples:        {state: MEASURE, why: "18,844 Texas samples of water produced with oil or gas in USGS's compilation (National Produced Waters Geochemical Database v3.0, revised 2023-12-27), 18,838 under 203 Texas counties; 6 carry a county no Texas county is named (De Soto, Richland, Socorro, Union, Washakie). Where they are is the finding — Starr 1,041, Pecos 781, Winkler 742 lead — not coverage: a county without one had none compiled, and most were sampled before 1970 (median year 1961). Rendered on the produced-water chemistry line (producedwater.py)"}
-  produced_water_discharge_applications: {state: MEASURE, why: "7 pending TPDES applications to discharge treated produced water, in 4 counties (Reeves 4, Culberson, Midland, Maverick), of the 1,314 on TCEQ's pending list: 313 are industrial, 91 of those are candidates (west of the 98th meridian, where 40 CFR 435 Subpart E allows the discharge, or named with an oilfield word), and 7 are confirmed by their own notice packages. A desalination plant whose package calls desalinated seawater 'produced water' is not. The count is the finding — how few such applications there are — not coverage. Rendered on the produced-water discharge applications line (producedwaterpermits.py)"}
-  produced_water_samples_measurable: {state: MEASURE, why: "14,402 of them, in 185 counties, are measured from: their own coordinate, inside or within a mile of the county USGS gives. 2,797 sit only at a county, field or basin centroid and 1,640 lie more than a mile outside their own county (a median 23.8 mi), which cannot be settled from the record; both are kept and counted, never measured from"}
-  earthquakes_located:           {state: MEASURE, why: "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding — Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard — not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)"}
-  earthquakes_m3:                {state: MEASURE, why: "1,367 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating"}
-  og_coded_outfalls:             {state: MEASURE, why: "38 TCEQ-mapped outfalls under 14 permits in 9 counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding — how few mapped discharge permits are classed as oil and gas facilities — not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line"}
-  gauges_trend_detectable:       {state: MEASURE, why: "15 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 239 as a gap would recast a null result as missing data"}
-  soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
-  soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
-  district_fee_finding:          {state: MEASURE, why: "145 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
+  oilfield_supply_reports:       {state: MEASURE, why: "{records} drillers' reports in {counties} counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding — where oilfield water was drawn — not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)"}
+  produced_water_samples:        {state: MEASURE, why: "18,844 Texas samples of water produced with oil or gas in USGS's compilation (National Produced Waters Geochemical Database v3.0, revised 2023-12-27), {records} under {counties} Texas counties; 6 carry a county no Texas county is named (De Soto, Richland, Socorro, Union, Washakie). Where they are is the finding — {leaders:3} lead — not coverage: a county without one had none compiled, and most were sampled before 1970 (median year 1961). Rendered on the produced-water chemistry line (producedwater.py)"}
+  produced_water_discharge_applications: {state: MEASURE, why: "{records} pending TPDES applications to discharge treated produced water, in {counties} counties (Reeves 4, Culberson, Midland, Maverick), of the 1,314 on TCEQ's pending list: 313 are industrial, 91 of those are candidates (west of the 98th meridian, where 40 CFR 435 Subpart E allows the discharge, or named with an oilfield word), and 7 are confirmed by their own notice packages. A desalination plant whose package calls desalinated seawater 'produced water' is not. The count is the finding — how few such applications there are — not coverage. Rendered on the produced-water discharge applications line (producedwaterpermits.py)"}
+  produced_water_samples_measurable: {state: MEASURE, why: "{records} of them, in {counties} counties, are measured from: their own coordinate, inside or within a mile of the county USGS gives. 2,797 sit only at a county, field or basin centroid and 1,640 lie more than a mile outside their own county (a median 23.8 mi), which cannot be settled from the record; both are kept and counted, never measured from"}
+  earthquakes_located:           {state: MEASURE, why: "{records} earthquakes located inside Texas counties (more within 25 km of the state; USGS ComCat, TexNet among its contributors), {counties} counties with one. Where they fall is the finding — {leaders:6} lead — not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)"}
+  earthquakes_m3:                {state: MEASURE, why: "{records} of them of M3 or more, in {counties} counties; a county without one had none that size located. A count, not a hazard rating"}
+  og_coded_outfalls:             {state: MEASURE, why: "{records} TCEQ-mapped outfalls under 14 permits in {counties} counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding — how few mapped discharge permits are classed as oil and gas facilities — not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line"}
+  gauges_trend_detectable:       {state: MEASURE, why: "{counties} counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 239 as a gap would recast a null result as missing data"}
+  soil_units_with_water_table:   {state: MEASURE, why: "{counties} counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
+  soil_units_water_table_60cm:   {state: MEASURE, why: "{counties} counties hold one within 60 cm of the surface"}
+  district_fee_finding:          {state: MEASURE, why: "{counties} counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
 
   district_frac_water_answered:
     state: MEASURE
@@ -504,7 +516,7 @@ datasets:
     state: PARTIAL
     gap: source_absence
     why: >
-      9,104 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas,
+      {records} wells in {counties} counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas,
       or a waterflood's supply — Sandy Land's nine "Water Flooding" wells in Yoakum County, read as oilfield since
       2026-10-30) on the registers the districts publish — 25 districts. A bare "Injection" or "Mining" is not counted:
       the label does not say the well is an oilfield one. Most districts publish no register, so a county's
@@ -519,7 +531,7 @@ datasets:
   dfc_via_district:
     state: MEASURE
     why: >
-      21 counties reach an adopted desired future condition ONLY through the district crosswalk — the condition
+      {counties} counties reach an adopted desired future condition ONLY through the district crosswalk — the condition
       names a groundwater district and no county, and the district's own published boundary put it there. It is a
       measure of how much the crosswalk earned, not a coverage deficiency: the other counties on the dfc row were
       named outright by TWDB's summary and needed no crosswalk at all.
@@ -527,7 +539,7 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      145 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS
+      {counties} counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS
       WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' — no groundwater conservation
       district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap,
       measured: of the 282 relevant records, 193 name counties directly; 53 NAMED A DISTRICT AND NO COUNTY —
@@ -642,7 +654,7 @@ datasets:
     state: MEASURE
     gap: parsing
     why: >
-      59 counties whose management area adopted a desired future condition FOR THAT COUNTY, in a table
+      {counties} counties whose management area adopted a desired future condition FOR THAT COUNTY, in a table
       inside the area's own explanatory report rather than on TWDB's summary sheet. GMA 8's Table 6 is 41
       counties over eight Northern Trinity and Woodbine formations, Table 7 is Upper Trinity's four counties
       split outcrop from downdip, Table 9 is the Llano Uplift's four, and GMA 15's Table 6 is 14 counties of
@@ -663,7 +675,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      64 counties reached by an adopted condition whose extent is a whole management area rather than a
+      {counties} counties reached by an adopted condition whose extent is a whole management area rather than a
       county — GMA 2's 28 feet across the area, GMA 9's Trinity "throughout GMA 9", GMA 13's 49 feet
       (+/- 5) "for all of GMA 13", GMA 14's threshold stated as applying "in each county in GMA 14". The
       county has an adopted condition; the condition is not a county number, and this counts the second case
@@ -678,7 +690,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      3 counties — Harris, Galveston and Fort Bend — that lie inside GMA 14 and are NOT bound by the
+      {counties} counties — Harris, Galveston and Fort Bend — that lie inside GMA 14 and are NOT bound by the
       condition GMA 14 adopted. The report says so outright: the Fort Bend and Harris-Galveston Subsidence
       Districts "were created by the Texas Legislature specifically to end or prevent subsidence and are not
       bound by DFCs adopted in joint planning as are the five GCDs in GMA 14". This is a finding, not a gap:
@@ -691,7 +703,7 @@ datasets:
     state: COMPLETE
     gap: linkage
     why: >
-      8 counties — Bexar, Medina, Uvalde, Atascosa, Comal, Caldwell, Hays and Guadalupe — inside the Edwards
+      {counties} counties — Bexar, Medina, Uvalde, Atascosa, Comal, Caldwell, Hays and Guadalupe — inside the Edwards
       Aquifer Authority, where the Edwards (Balcones Fault Zone) has NO adopted desired future condition
       because GMA 10 declared it non-relevant for joint planning and the Authority is exempt from that
       process by statute. What governs instead is now read from the Authority's own rules: a statutory pool
@@ -716,7 +728,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      3 counties — Bell, Travis and Williamson — whose adopted condition on the Edwards (Balcones Fault
+      {counties} counties — Bell, Travis and Williamson — whose adopted condition on the Edwards (Balcones Fault
       Zone) is a FLOW rather than a water level: at least 100, 42 and 60 acre-feet per month of spring and
       stream discharge under a repeat of the drought of record. Bell's is at a named feature, Salado Creek;
       the other two are aggregated across the county rather than at any one spring or reach, and the store
@@ -794,7 +806,7 @@ datasets:
     state: MEASURE
     gap: linkage
     why: >
-      10 counties where a management area declared an aquifer NON-RELEVANT for joint planning — so no
+      {counties} counties where a management area declared an aquifer NON-RELEVANT for joint planning — so no
       desired future condition was required — through a designation whose Location names the AUTHORITY
       rather than the county. Nothing reached those counties before. GMA 10's Edwards (BFZ) designation
       names the Edwards Aquifer Authority and gives the reason: the Authority "has a unique role in
@@ -840,7 +852,7 @@ datasets:
     state: COMPLETE
     gap: acquisition
     why: >
-      7 counties — Bexar, Medina, Uvalde, Comal, Hays, Atascosa and Guadalupe — that the Edwards Aquifer
+      {counties} counties — Bexar, Medina, Uvalde, Comal, Hays, Atascosa and Guadalupe — that the Edwards Aquifer
       Authority's own published Permit Holders List names on at least one permit. The register holds 1,988
       permits totalling 571,599.5 acre-feet a year, which is 400.5 acre-feet short of the 572,000 § 711.164
       fixes for initial regular permits. That is the finding: the pool is not a ceiling with room under it,
@@ -869,7 +881,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      6 counties — Bexar, Medina, Uvalde, Comal, Hays and Atascosa — holding base irrigation groundwater,
+      {counties} counties — Bexar, Medina, Uvalde, Comal, Hays and Atascosa — holding base irrigation groundwater,
       102,238.2 acre-feet a year of it, about 18 percent of the register. Rule 711.10(25) requires base
       irrigation groundwater to "pass with transfer of the ownership of the historically irrigated lands
       identified in the place of use of the permit"; the remaining 82 percent is unrestricted, and
@@ -894,7 +906,7 @@ datasets:
     state: COMPLETE
     gap: acquisition
     why: >
-      254 counties and 7,410 active public water systems for which EPA's SDWIS federal reporting holds a
+      {counties} counties and 7,410 active public water systems for which EPA's SDWIS federal reporting holds a
       facility inventory: 156,738 facility rows giving 16,712 active wells, 521 surface-water intakes and
       the plants and storage beside them. This is the first thing this project has held that answers "what
       does this utility actually operate", as against "where does it report serving". A service-area polygon
@@ -927,7 +939,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      149 counties holding 944 active systems that operate NO source of their own — every drop arrives
+      {counties} counties holding 944 active systems that operate NO source of their own — every drop arrives
       through a purchase connection from another system, and SDWIS names the seller. For a tract inside one
       of those service areas the question "could this utility serve a new load" is not that utility's
       question at all; it belongs to the system it buys from, and this is what redirects the enquiry.
@@ -946,7 +958,7 @@ datasets:
     state: COMPLETE
     gap: acquisition
     why: >
-      254 counties and 6,822 active systems for which SDWIS holds at least one treatment record —
+      {counties} counties and 6,822 active systems for which SDWIS holds at least one treatment record —
       35,190 records in all, each naming what the step is FOR (13 objectives) and what the step IS (71
       processes), decoded from EPA's own reference table. A treatment record is the closest thing in any
       public dataset to a utility's own statement about the water it draws.
@@ -968,7 +980,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      185 counties holding 1,304 active systems that treat for iron, manganese, hardness, inorganics,
+      {counties} counties holding 1,304 active systems that treat for iron, manganese, hardness, inorganics,
       organics, radionuclides or taste and odour — 915 for iron, 335 for manganese, 251 softening, 255 for
       inorganics, 139 for organics, 42 for radionuclides. A utility does not install those steps for
       nothing, so a county where many systems do is a county whose raw water gives them a reason.
@@ -989,7 +1001,7 @@ datasets:
     state: COMPLETE
     gap: acquisition
     why: >
-      254 counties and 4,208 systems filing TWDB's Historical Categorical Connections and Volumes report,
+      {counties} counties and 4,208 systems filing TWDB's Historical Categorical Connections and Volumes report,
       35,749 rows over 2016–2024: metered connections and metered volume split by customer class —
       single-family, multi-family, commercial, industrial, institutional, agriculture and reuse. A
       service-area polygon says where a utility MAY serve and a facility inventory says what it OPERATES;
@@ -1016,7 +1028,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      176 counties holding 533 systems that already meter INDUSTRIAL customers in their latest reported
+      {counties} counties holding 533 systems that already meter INDUSTRIAL customers in their latest reported
       year. A utility that bills industrial volume has served an industrial load before; one whose metered
       volume is entirely single-family has not. That is not a capacity and not a promise, and it is the
       first field here that tells the two apart.
@@ -1035,7 +1047,7 @@ datasets:
     state: COMPLETE
     gap: acquisition
     why: >
-      253 counties and 4,111 systems whose MONTHLY intake TWDB carries in a filing no more than two years
+      {counties} counties and 4,111 systems whose MONTHLY intake TWDB carries in a filing no more than two years
       behind its newest — 248,292 rows over the 16 planning regions, twelve figures per entity per year.
       Every other water-use figure in this project is annual. This is the only monthly one, and the ratio
       it makes is the number that decides whether a utility has room in the month it is tightest.
@@ -1067,7 +1079,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      99 counties holding 208 systems whose heaviest month is at least twice their average reporting
+      {counties} counties holding 208 systems whose heaviest month is at least twice their average reporting
       month. For those utilities the annual figure hides the constraint entirely: a system at 2.4× is
       doing in its peak month what its yearly average would suggest it does in two and a half.
     note: >
@@ -1086,7 +1098,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      53 counties holding 117 public water systems that already meter RECLAIMED WATER to customers,
+      {counties} counties holding 117 public water systems that already meter RECLAIMED WATER to customers,
       48.4 billion gallons of it in their latest reported year. Reuse is the alternative supply the
       directive asks after, and this is the only place this project holds it PER SYSTEM rather than per
       county — it comes from the same categorical report as the industrial column, at no extra
@@ -1109,7 +1121,7 @@ datasets:
   pws_lcr_record:
     state: COMPLETE
     why: >
-      254 counties, 5,511 ACTIVE public water systems with a lead-and-copper tap-sampling record in
+      {counties} counties, 5,511 ACTIVE public water systems with a lead-and-copper tap-sampling record in
       SDWIS (6,475 counting the closed ones): 44,823 rounds ending 1992 onward, each the 90TH
       PERCENTILE of lead (and of copper where Texas reports it) across the customer homes sampled. It is the
       one tap-water chemistry figure EPA holds per system, and the first chemistry this project holds AT THE
@@ -1136,8 +1148,8 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      36 active systems whose LATEST completed round put the 90th-percentile tap at or above the
-      0.015 mg/L lead action level, in 27 counties; 607 active systems reached it in some round since
+      {records} active systems whose LATEST completed round put the 90th-percentile tap at or above the
+      0.015 mg/L lead action level, in {counties} counties; 607 active systems reached it in some round since
       1992, and 263 carry a copper exceedance row (89 counties). The latest round is the column because a
       system that exceeded in 1997 and has been under the level since is a different fact from one over
       it now, and the store keeps both per system.
@@ -1153,7 +1165,7 @@ datasets:
   pws_survey_on_record:
     state: COMPLETE
     why: >
-      254 counties, 6,816 ACTIVE public water systems with a sanitary survey on record
+      {counties} counties, 6,816 ACTIVE public water systems with a sanitary survey on record
       (9,388 systems counting the inactive), 69,890 site visits 1979–2026: the
       state's inspection of the source, treatment, finished-water storage, pumps, distribution system,
       management, compliance, data verification, security and finances, each graded on EPA's seven-code
@@ -1178,8 +1190,8 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      229 active systems whose LATEST sanitary survey found a significant deficiency in at least one
-      category, in 110 counties; 620 active systems have one in some survey on record, and 281 have not
+      {records} active systems whose LATEST sanitary survey found a significant deficiency in at least one
+      category, in {counties} counties; 620 active systems have one in some survey on record, and 281 have not
       been surveyed for more than five years. The latest survey is the column because a deficiency found
       in 2015 and cleared since is a different fact from one standing now, and the store keeps both.
     note: >
@@ -1193,7 +1205,7 @@ datasets:
   pws_violation_record:
     state: COMPLETE
     why: >
-      254 counties, 6,553 ACTIVE public water systems with a violation record in SDWIS
+      {counties} counties, 6,553 ACTIVE public water systems with a violation record in SDWIS
       (10,391 systems counting the closed ones and those with only a milestone): 300,755 dated violations,
       periods beginning 1978–2026, each with EPA's category, health-based flag, contaminant,
       rule family, compliance status and return-to-compliance date, PER SYSTEM, and each naming which extract
@@ -1237,7 +1249,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      2,098 active systems with a health-based violation in a period beginning 2020 or later, in 247
+      {records} active systems with a health-based violation in a period beginning 2020 or later, in 247
       counties. Health-based is EPA's own flag (an MCL, MRDL or treatment-technique failure); the window is
       the county store's, so the two agree on what "recent" means.
     note: >
@@ -1251,7 +1263,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      673 active systems with a health-based violation carrying no return-to-compliance date, in 183
+      {records} active systems with a health-based violation carrying no return-to-compliance date, in 183
       counties; 773 active systems in 167 counties carry a recorded corrective action for a significant
       deficiency.
     note: >
@@ -1266,7 +1278,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      687 active systems in 185 counties with an MCL or MRDL violation since 2020 that carries the measured value
+      {records} active systems in {counties} counties with an MCL or MRDL violation since 2020 that carries the measured value
       behind it; 1,830 active systems carry one at any date. Of 40,284 exceedances on record, 37,769 carry a
       measure (verbatim, with its unit and the federal and state levels as the archive prints them); a ratio to
       the federal level is computed for 33,627 of them, where the level parses as a number with a unit equal
@@ -1292,7 +1304,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      829 active public water systems with a FORMAL enforcement action recorded in SDWIS since 2020, in
+      {records} active public water systems with a FORMAL enforcement action recorded in SDWIS since 2020, in
       201 counties; 1,286 active systems carry one at any date (2016–2026). The store holds
       3,801 formal actions and 67,009 recorded outcomes on 6,696 systems, every type named from EPA's
       reference member (82 action types): formal notices of violation, administrative orders with and
@@ -1316,7 +1328,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      670 active systems in 187 counties whose formal action since 2020 was recorded against at least one
+      {records} active systems in {counties} counties whose formal action since 2020 was recorded against at least one
       HEALTH-BASED violation. Every one of the 3,801 formal actions in the store now carries `over`: the
       violations SDWIS itself associates with it (61,204 in all), how many are health-based and the named
       contaminants — 2,477 actions over a health-based violation, 1,324 over monitoring, reporting or other
@@ -1346,7 +1358,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      74 active systems with a boil-water order recorded by the state since 2020, in 47 counties;
+      {records} active systems with a boil-water order recorded by the state since 2020, in {counties} counties;
       93 active systems carry one at any date. No hook-up or extension ban (SF5) is recorded against any
       Texas system — the one action in the vocabulary that speaks to new connections, and the clause would
       print it in capitals if it were there.
@@ -1359,7 +1371,7 @@ datasets:
     state: PARTIAL
     gap: source_absence
     why: >
-      253 of 254 counties sit on a downloaded TWDB groundwater availability model grid. The grid's content
+      {counties} of 254 counties sit on a downloaded TWDB groundwater availability model grid. The grid's content
       reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line
       renders; the grid file itself is an intermediate. THE ONE COUNTY WITHOUT A GRID IS EL PASO, and the
       reason was measured rather than assumed: the two models that cover it — the Hueco Bolsons Aquifer GAM
@@ -1398,7 +1410,7 @@ datasets:
   gam_modelled_flow_properties:
     state: PARTIAL
     gap: source_absence
-    why: "252 of 254 counties carry modelled hydraulic conductivity and thickness, rendered on the groundwater-model line since 2026-09-18 as MODEL INPUT. El Paso and Presidio carry none because TWDB publishes no flow-properties archive for the models covering them — a missing published file, not a gap in our work, and the line says so in those words rather than going silent."
+    why: "{counties} of 254 counties carry modelled hydraulic conductivity and thickness, rendered on the groundwater-model line since 2026-09-18 as MODEL INPUT. El Paso and Presidio carry none because TWDB publishes no flow-properties archive for the models covering them — a missing published file, not a gap in our work, and the line says so in those words rather than going silent."
     next: "RE-CHECKED 2026-09-18 by listing the bucket itself (gw-models.s3.amazonaws.com, prefix GAM_Properties/, 30 keys, not
       truncated): no hmbl, igbl, wtbl or prbl properties archive exists, so El Paso and Presidio stay as they are. The
       listing also shows five archives the TWDB page does not link — czwx_s_qcsp_v310 beside the v301 the page links,
@@ -1410,7 +1422,7 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      253 of 254 counties carry SSURGO map units with their seasonal water-table depth and drainage class.
+      {counties} of 254 counties carry SSURGO map units with their seasonal water-table depth and drainage class.
       THE ONE COUNTY MISSING IS DONLEY, and the missing thing is not soil data: Donley has no cad_local
       parcel file at all, so no soils cache was ever built for it, so there are no map units to summarise.
       The same single county is the reason the GWDB parcel pass is described as complete at 253 of the 253
@@ -1511,7 +1523,7 @@ datasets:
       state only a ceiling; TEN do not address a fee; four carry a figure under wording that classifies as
       neither and is left unread. Of the five left, three state a rate on water taken out of the district
       (Bee, Duval County, McMullen), one a rate for a single class of user (the Edwards Aquifer Authority)
-      and one a figure it may assess (Lipan-Kickapoo). The 8 counties here are those reached by a district
+      and one a figure it may assess (Lipan-Kickapoo). The {counties} counties here are those reached by a district
       whose RULES state a charge on production. Reading more rulebooks seldom raises it: Lost Pines' rules,
       read on 2026-12-15, carry the fee schedule as an attachment and raised it from 6 counties to 8. That
       is a finding about how districts write rules rather than a deficiency: the rate lives in another
@@ -1524,8 +1536,8 @@ datasets:
     why: >
       THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is
       defined as "of those, whose stated rate is on EXPORTED water INSTEAD", and the two sets are disjoint:
-      of the counties whose district's rules were read, 8 are reached by a district whose rules settle a
-      rate on production or withdrawal and 6 by a district whose stated rate is on export or transport,
+      of the counties whose district's rules were read, {counties:district_fee_rate_in_rules} are reached by a district whose rules settle a
+      rate on production or withdrawal and {counties} by a district whose stated rate is on export or transport,
       and the intersection is EMPTY, as the store stood on 2026-12-15. At district level that is 15 whose
       figures are charged on production, 5 on export, 1 where both kinds of language appear, and 51 with no
       figure to charge on at all. Lost Pines GCD's rules state both a production fee and an export fee: it
@@ -1543,7 +1555,7 @@ datasets:
     state: MEASURE
     gap: source_absence
     why: >
-      43 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
+      {counties} counties sit under a district that publishes a fee schedule or fee-adopting board order on its own
       site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by
       read_district_fee_docs.py — 49 documents across 27 districts since the locator's second look on
       2026-11-11 and its look at Brazos Valley GCD on 2026-12-13, where a person had found the schedule in
@@ -1579,7 +1591,7 @@ datasets:
     state: PARTIAL
     gap: parsing
     why: >
-      30 counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 20
+      {counties} counties are reached by a district whose published schedule states a rate priced by VOLUME of water — 20
       districts, whose documents state 87 such figures (57 of them in the document a reader is given), each kept with
       the clause it applies to and the words leading into it. Six of the 20 state their figure on exported water
       alone: Panola County GCD, Blanco-Pedernales GCD since its schedule for fiscal year 2027, and Calhoun County,

@@ -5822,6 +5822,18 @@ record cites by hash is on `main`.
   suite 57 against 53, the portal suite 147 against 117, the tenancy suite 45 against 42 and the type check 105
   against 78; the checkout took 47 seconds against 65. The job ended 11.2 minutes inside its 30-minute limit. The
   merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #280:* the quote tool's reading of marks in order, and thirty-three more rulebooks held,
+  `1d67770a`. `checks.sh` passed in full in 14.9 minutes (13:25 to 13:40 UTC), its ETL suite at 9,408 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3686 (id 49553593103), passed every step from 13:40 to 13:47 UTC, in
+  6.1 minutes, on its first attempt. #280 merged with a merge commit, `9d5b2020`, at 13:47 UTC. The number 279
+  went to the refresh workflow's pull request for the public water systems, opened at 13:31 UTC. The push that
+  merged #280 ran the full job, run 3687 (id 49554835097), from 13:47 to 14:06 UTC: every suite and the type check
+  passed, in 18.8 minutes, against run 3685's 18.8. The ETL suite took 8.3 minutes against 8.4, the app smoke 42
+  seconds against 16, the presentation suite 63 against 57, the portal suite 137 against 147, the tenancy suite 45
+  against 45 and the type check 98 against 105; the checkout took 55 seconds against 47. The job ended 11.2
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8090,26 +8102,36 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** none. Blanco-Pedernales GCD's base fields were
-  the last, read the same day from its rules of October 15, 2026 (the section "Blanco-Pedernales GCD's rules
-  adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill County UWCD's,
-  Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County GCD's block is
-  the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is found and the
-  earlier one still answers at its address, fetch it by the reader's own route and compare the two texts line by
-  line.
+- **Entries not yet read from the later rules (from 2026-12-14):** Evergreen UWCD, found on 2026-12-15. Its base
+  fields rest on the rules as amended April 25, 2025, and its oilfield block on the rules as amended August 21,
+  2026, which are held here now. The later text keeps the 2 acre-feet an acre a year, and says more than the entry
+  does. Rule 6.1(a)(1) exempts a new well drilled after August 21, 2026 only for domestic use, livestock or
+  poultry, on more than 10 acres. Rule 7.9(c)(1) sets the figure of a new well in the Gulf Coast, the
+  Yegua-Jackson and the other minor aquifers by its depth: half an acre-foot an acre to 400 feet, one from 400 to
+  600 and two deeper. Rule 7.1(f) sends a request over 50 acre-feet a year to the Board, Rule 7.13 asks a
+  monitoring well over 4,000 and of any permit for power generation or a data or computing center, and Rule 7.11
+  asks three monitoring wells over 5,000 from 2,500 acres. Read the entry again whole from that text.
+  Blanco-Pedernales GCD's base fields were read on 2026-12-14 from its rules of October 15, 2026 (the section
+  "Blanco-Pedernales GCD's rules adopted October 15, 2026: every field from the later text"), after Duval County
+  GCD's, Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands
+  GCD's. Calhoun County GCD's block is the one that still carries `superseded`: its revised rules are a scan. When
+  a later rulebook is found and the earlier one still answers at its address, fetch it by the reader's own route
+  and compare the two texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Nineteen entries list
-  thirty-six, two of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines and
-  Fayette County GCDs, and the section "Application thresholds read from eight more rulebooks held here"). Not
-  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle
-  Trinity GCD's report in its two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two
-  lines: two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
-  commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
-  robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an acre, which is also its
-  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read knows
-  nothing of peaks. A figure the rules count on what a well is capable of producing, as Brazos Valley GCD's are,
-  is held to the need all the same, and the line says how the rule counts it.
+  read says a district's closed aquifers and its application thresholds", below). Twenty-nine entries list
+  forty-six, three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines and
+  Fayette County GCDs, the section "Application thresholds read from eight more rulebooks held here" and the
+  section "Application thresholds read from ten rulebooks newly held here"). Not listed: Evergreen UWCD's three,
+  which wait on its entry (the item before this one). Guadalupe County GCD's drought plan at 200 acre-feet a year,
+  whose rule the entry does not quote. Middle Trinity GCD's report in its two zones, which turns on a well's rate
+  in gallons a minute. Kimble County GCD's two lines: two acre-feet for each irrigated acre, which the record's
+  acres are not, and 25 acre-feet a year for commercial or industrial use, where the entry does not quote whether
+  the rule says "more than" (its site's robots.txt answered 403, and is not asked again). Reeves County GCD's six
+  acre-feet an acre, which is also its cap. A daily figure is held to the average day of a year's need: a peak may
+  reach it sooner, and the read knows nothing of peaks. A figure the rules count on what a well is capable of
+  producing, as Brazos Valley GCD's are, is held to the need all the same, and the line says how the rule counts
+  it.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -8137,20 +8159,26 @@ line that needs another of the parcel's fields stays silent there, which is not 
   carry one that is a refresh or more behind, and say which count it belonged to where that is known. When one of
   those stores' builders is next touched, put the breakdown in the store's meta and let its line say it, and take
   it out of the note.
+- **Seven entries name another address than their rulebook (from 2026-12-15):** High Plains UWCD No. 1, Headwaters
+  GCD, Brewster County GCD, the Edwards Aquifer Authority, Sutton County UWCD, Llano Estacado UWCD and Terrell
+  County GCD give their District's site, or another address, as the source of their base fields, and their blocks
+  the rulebook itself. Every quoted passage of their base fields is in the block's text. Where the edition is the
+  same, name the document in the entry, as Central Texas GCD's does since that day, and the quote tool holds the
+  base fields too.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
   document is on the machine, with a text: 55 of the 92 entries that name one, since the fetch of that day (the
-  section "The quote tool reads marks in order, and thirty-three more rulebooks are held", the last of this page),
-  and none on a runner. Of the other 37, seven are scans, held without a text: Garza County UWCD, Lone Wolf GCD,
-  Plateau UWC and Supply District, Coke County UWCD, Southern Trinity GCD, Clear Fork GCD and Starr County GCD.
-  They need a character reader, which this machine does not have, or a text copy from each office. Nine were not
-  asked and may yet be reached by the reader's route: Hill Country UWCD's, on the Water Development Board's site,
-  five on a web host's file server (McMullen, Goliad County, Southwestern Travis County, Bee and Red River GCDs),
-  Gonzales County UWCD's on a file-sharing site, and Colorado County and Rusk County GCDs', whose sites answered
-  on 2026-12-14. Pecan Valley GCD's address serves other bytes than its block's sha256: its block's three quotes
-  are in them as written, and the entry is to be read again from that file and its sha256 restated. Comal Trinity
-  GCD's block quotes two chapter files, and the tool holds a block to one document. The rest sit behind a refusal
-  on the record, a robots.txt that disallows the reader, or a site not reached. When a district's document is next
+  section "The quote tool reads marks in order, and thirty-three more rulebooks are held"), and none on a runner.
+  Of the other 37, seven are scans, held without a text: Garza County UWCD, Lone Wolf GCD, Plateau UWC and Supply
+  District, Coke County UWCD, Southern Trinity GCD, Clear Fork GCD and Starr County GCD. They need a character
+  reader, which this machine does not have, or a text copy from each office. Nine were not asked and may yet be
+  reached by the reader's route: Hill Country UWCD's, on the Water Development Board's site, five on a web host's
+  file server (McMullen, Goliad County, Southwestern Travis County, Bee and Red River GCDs), Gonzales County
+  UWCD's on a file-sharing site, and Colorado County and Rusk County GCDs', whose sites answered on 2026-12-14.
+  Pecan Valley GCD's address serves other bytes than its block's sha256: its block's three quotes are in them as
+  written, and the entry is to be read again from that file and its sha256 restated. Comal Trinity GCD's block
+  quotes two chapter files, and the tool holds a block to one document. The rest sit behind a refusal on the
+  record, a robots.txt that disallows the reader, or a site not reached. When a district's document is next
   fetched by the reader's route, run the tool on it. A new entry puts only its document's words between straight
   single quotes, closes a quote where it leaves words out, and keeps a straight apostrophe off the end of a word
   in its own prose: the tool reads one there as a quote mark with no partner, and fails.
@@ -18228,3 +18256,98 @@ runner holds no document, and counts neither the three nor any text.
   go. Each is held to its text when its document is fetched.
 - **A quote can be the text's own words and still be the wrong rule for the claim beside it.** That stays a
   reader's work, as before. A quoted passage under 25 characters is still not held.
+
+## Application thresholds read from ten rulebooks newly held here (2026-12-15)
+
+**Why.** The water read tells a target's need of each volume at which a district's rules ask more of an
+application, and it can only say what an entry lists. Nineteen entries listed 36. Thirty-three more rulebooks
+came to this machine that day (the section before this one), and thirty of their entries listed none.
+
+**What was read.** Each of the thirty texts was searched for a yearly or daily volume beside a study, a test, a
+hearing or the General Manager, and every page the search found was read through the masker. Eleven state one.
+Ten entries gain a field that quotes the rule, and the list the water read uses. The eleventh, Evergreen UWCD's,
+waits on a reading of its whole entry (below).
+
+| District, and its rule | At | The rules ask |
+|---|---|---|
+| Central Texas GCD (§ 3.62, § 3.63) | over 10 acre-feet a year | a hydrogeologic report, notice, the Board |
+| Culberson County GCD (§ 5.213(s)) | over 25 | two reports, each by a licensed professional |
+| Real-Edwards C and R District (7.2.1(a)(16)) | over 28 | a District-approved pump test |
+| Trinity Glen Rose GCD (5.4(g)) | over 150 | the Board, with notice and a hearing |
+| Kenedy County GCD (8.3.B) | 500 or more | the Board |
+| Menard County UWD (10.02(c)(5)) | over 500 | a hydrogeologist's study |
+| Coastal Plains GCD (§3.11(c)) | over 1,000 | a geoscientist's assessment, an aquifer test report |
+| Wes-Tex GCD (§3.11(c)) | over 1,000, or any export | a hydrogeological report |
+| Coastal Bend GCD (§3.11(c)) | over 1,800 | a geoscientist's assessment, an aquifer test report |
+| Irion County WCD (3.204(c)) | over 4 acre-feet an acre a year | a hydrogeological report, and more |
+
+- **A Large Well.** Central Texas GCD's figure is one of two: a well of more than 50 gallons a minute is a Large
+  Well at any volume, and the line says so. The General Manager acts on a Small Well. For a Large Well the Board
+  may not grant the permit unless notice went by mail to each owner within half a mile, or was posted in two
+  places, and was published.
+- **Per acre.** Irion County WCD says its 4 acre-feet an acre is no measure of what it will permit: it "is solely
+  used for triggering the provision of additional scientific data". The read holds the need, over the tract's
+  acres, to it.
+- **Or any export.** Wes-Tex GCD asks its report of a well whose water is to leave the District at any volume. The
+  line says so.
+- **Who acts.** Kenedy County and Trinity Glen Rose GCDs state no study at their figure. It is where the Board
+  takes the application from the General Manager, in Trinity Glen Rose with notice and a hearing.
+
+**What the water read says now.** Of 600 acre-feet a year on a tract in Menard County UWD:
+
+> Menard County Underground Water District: at 600 acre-ft/yr an application is over the 500 acre-ft a year
+> at which the rules ask a study by a licensed hydrogeologist or hydrogeological engineer of the effect of
+> the production on aquifer water levels in the District, by a trend analysis, a computer model or another
+> accepted method, asked of new production and of an addition to it (Rule 10.02(c)(5))
+
+Of 2,000 on 200 acres in Irion County WCD:
+
+> Irion County Water Conservation District: 2,000 acre-ft/yr on 200 acres is 10.00 acre-ft an acre, so an
+> application is over the 4.00 acre-ft an acre a year at which the rules ask a hydrogeological report by a
+> person licensed by the State, with the aquifer characterised by a pump test, the other sources that could
+> serve the use, and how the withdrawal is addressed in a regional water plan, a trigger for more
+> information and not a figure the District permits by (Rule 3.204(c))
+
+**Central Texas GCD's entry.** Its base fields named the District's site as their source, and its block the
+rulebook itself: one edition, as revised August 25, 2026. The entry names the document now, so the quote tool
+holds its base fields too. One quote did not pass. The per-acre rule, § 5.02(c)(2), runs from one page to the
+next, and the page's footer stands between its words. The quote is cut there.
+
+**Not listed, and why.**
+
+- **Evergreen UWCD** states three: the Board over 50 acre-feet a year, a monitoring well over 4,000, and three
+  monitoring wells over 5,000 from 2,500 acres. Its entry's base fields rest on the rules as amended April 25,
+  2025, and its block on those of August 21, 2026. The entry is to be read again whole (the to-do list above).
+- **Nineteen state none in a yearly volume:** Brewster County GCD, Corpus Christi ASRCD, the Edwards Aquifer
+  Authority, Glasscock GCD, Headwaters GCD, High Plains UWCD No. 1, Jeff Davis County UWCD, Kinney County GCD,
+  Llano Estacado UWCD, Medina County GCD, Mesquite GCD, Panola County GCD, Permian Basin UWCD, Presidio County
+  UWCD, Santa Rita UWCD, Sutton County UWCD, Terrell County GCD, Uvalde County UWCD and Wintergarden GCD. Corpus
+  Christi's 0.04 acre-feet an acre is its cap, and more takes a showing. Panola County asks a water quality test
+  of a well of 150 gallons a minute. Sutton County may ask a test and a study at no stated volume.
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| entries that list application thresholds | 19 | 29 |
+| thresholds listed | 36 | 46 |
+| of them per acre | 2 | 3 |
+| quotes held to a text on this machine | 1,038 | 1,074 |
+| entries checked in their base fields too | 46 | 47 |
+| not the text's | 0 | 0 |
+
+A threshold is a step in an application. It is not a ceiling and it moves no score: with the ten lists taken
+away, each entry's score, facts, estimates, penalties and other things to confirm are the same. No status, cap
+or date moved in the rules store. On the districts page one link moved, Central Texas GCD's, from the District's
+site to its rulebook. The seven golden rows that read the store by its hash were stale with no word moved, and
+are stamped again.
+
+### Tests
+
+A new block of five checks. That the ten entries list these ten thresholds, each figure stated in a field that
+quotes the rule, from the rulebook the entry and its block both name. The edge of each: a need at the figure is
+told of nothing and one acre-foot more is told, or 499 and 500 where the rule says "or more". Irion County WCD's
+per acre, at 800 and 801 acre-feet on 200 acres and at 801 on 400. And that a list moves nothing but its own
+lines. One older check is restated: it counted two thresholds per acre, and Irion County WCD's is the third,
+under the rule Sterling County UWCD's sister rulebook has with a 3 for its 4. The suite then passed in full on
+this machine: 9,413 checks, five more than before.

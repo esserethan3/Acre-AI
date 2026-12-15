@@ -53532,6 +53532,199 @@ del (_rebr15, _rdbr15, _rubr15, _keysbr15, _ACRESbr15, _NORULEbr15, _readbr15, _
      _nonebr15, _unsaidbr15, _kbr15, _abr15, _nbr15, _lbr15, _bbr15, _BRIEFbr15, _withbr15, _GObr15, _gobr15, _UTbr15,
      _HUbr15, _utbr15, _HCbr15, _LEbr15, _HTbr15, _BVbr15, _htbr15, _ht_nonebr15, _figbr15, _scalbr15, _rngbr15)
 
+# -------------------- no line of the readiness engine prints a missing value (2026-12-15)
+# The water read's "(None)" was one of a kind. A sweep of every field the engine reads, each taken away in turn,
+# found twelve more slots, in the power, development, transportation and commercial reads, that printed None, an
+# empty pair of brackets or a doubled space where a record lacks a name, a date or a kind. And five numbers were
+# printed as nought, or as a default, where the record holds none: "0 MW asking", "relief 0 m", "(3DEP at 30 m)".
+# Each slot now says what the record has and no more. This block is the sweep. It finds the engine's fields in the
+# engine's own source, so a field read later is swept as well, and draws records with fields present, absent or
+# empty. A field of a new kind (a list, a flag, a name) is typed in the tables here, or the sweep says so by failing.
+print("\nNo line of the readiness engine prints a missing value")
+import random as _rndsw15                                                     # noqa: E402
+import re as _resw15                                                          # noqa: E402
+import readiness as _rdsw15                                                   # noqa: E402
+with open(os.path.join(_REPO, "readiness.py"), encoding="utf-8") as _fhsw15:
+    _keyssw15 = sorted(set(_resw15.findall(r"""rec(?:\.get\(|\[)\s*['"]([A-Za-z_.0-9]+)['"]""", _fhsw15.read())))
+_LISTSsw15 = {"change.kinds": ["clearing", "new roof"], "diligence.blocking": ["a blocking finding"],
+              "diligence.material": ["a material finding"], "diligence.good": ["a finding in favour"],
+              "diligence.minor": ["a minor note"], "diligence.unread": ["scan.pdf"], "diligence.kinds": ["survey"],
+              "encumbrance.kinds": ["pipeline corridor"], "encumbrance.unmatched": ["an easement"]}
+_FLAGSsw15 = ("change.fragile", "change.season_mismatch", "encumbrance.title_read", "ownership.owner_out_of_state",
+              "ownership.owner_is_entity", "parcel.homestead", "parcel.in_military", "parcel.tax_exempt",
+              "parcel.roll_owner_changed", "parcel.roll_new", "parcel.flood_zones_checked")
+_TEXTsw15 = {"change.from": "2020", "change.to": "2024", "parcel.taxroll_asof": "2026",
+             "parcel.grid_upgrade_asof": "2026-06", "ownership.tenure_checked": "2019 to 2025",
+             "ownership.tenure_basis": "deed dates", "geometry.largest_pad_ft": "1,200 by 1,450 ft",
+             "geometry.taken": "floodplain and a pipeline corridor", "parcel.bldg_source": "ML footprints",
+             "parcel.county": "Bell", "parcel.dwelling_limitation": "shrink-swell",
+             "parcel.dwelling_suitability": "somewhat limited", "parcel.env_site_kind": "LPST",
+             "parcel.env_site_name": "Example site", "parcel.fuel_group": "grass",
+             "parcel.grid_upgrade": "Example 345 kV line", "parcel.intermodal": "Example terminal",
+             "parcel.nonattainment": "Example area", "parcel.opportunity_zone": "tract 48027",
+             "parcel.pipeline_commodity": "natural gas", "parcel.pipeline_operator": "Example Pipeline",
+             "parcel.plant_proposed": "Example Solar", "parcel.protected_area": "Example Preserve",
+             "parcel.waterbody_kind": "reservoir", "parcel.waterbody_name": "Example Lake",
+             "parcel.wetland_type": "freshwater emergent wetland", "parcel.zoning_code": "R-1",
+             "parcel.critical_habitat": "an example species", "parcel.edwards_zone": "recharge",
+             "parcel.pgma": "Example PGMA", "parcel.exemptions": "HS"}
+_ALTsw15 = {"parcel.protected_area_kind": ["fee", "easement", "designation"],
+            "parcel.zoning_class": ["residential", "industrial", "other"], "parcel.in_city": ["NONE", "Temple"],
+            "parcel.etj_of": ["NONE", "Temple"], "parcel.water_ccn": ["NONE", "Bell County WCID 1"],
+            "parcel.gcd": ["Clearwater UWCD", "NONE", "Hill Country UWCD", "Hays Trinity GCD",
+                           "Goliad County Groundwater Conservation District"],
+            "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast"],
+            "parcel.special_appraisal": ["open-space", "none"],
+            "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
+            "parcel.grid_upgrade_status": ["planned", "conceptual"],
+            "parcel.stream_kind": ["intermittent", "perennial"]}
+_DICTsw15 = {"confirmed.power": {"mw": 150.0, "station": "Example", "authority": "Example TSP", "date": "2026-09-01",
+                                 "note": "a note", "in_service": "2028"},
+             "confirmed.water": {"afy": 400.0, "source": "Example utility", "authority": "Example",
+                                 "date": "2026-09-01", "note": "a note"}}
+_INTSsw15 = {"geometry.net_pieces": [1, 2], "geometry.pads": [1, 3], "diligence.docs": [1, 4]}
+
+
+def _kindsw15(k):
+    """The values a field is drawn from, by its kind. A field no table names is a number read through _num."""
+    if k in _LISTSsw15:
+        return [_LISTSsw15[k], []]
+    if k in _FLAGSsw15:
+        return [True, False]
+    if k in _DICTsw15:
+        return [_DICTsw15[k], {}]
+    if k in _INTSsw15:
+        return _INTSsw15[k]
+    if k in _ALTsw15:
+        return _ALTsw15[k]
+    if k in _TEXTsw15:
+        return [_TEXTsw15[k], ""]
+    _v = _rdsw15.DEMO.get(k)
+    if isinstance(_v, bool):
+        return [True, False]
+    if isinstance(_v, str):
+        return [_v, ""]
+    if isinstance(_v, (int, float)):
+        return [_v, 0, _v * 0.01, _v * 10]
+    return [12.0, 0, 0.3, 4000.0]
+
+
+_VALSsw15 = {_k: _kindsw15(_k) for _k in _keyssw15}
+_BADsw15 = _resw15.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.|: —|—  ")
+_USESsw15 = list(_rdsw15.TARGETS)
+_rngsw15 = _rndsw15.Random(20261215)
+_hitsw15, _raisedsw15 = [], []
+_isw15 = _psw15 = _recsw15 = _rsw15 = _ksw15 = _linesw15 = None
+for _isw15 in range(1200):
+    _psw15 = _rngsw15.choice((0.5, 0.75, 0.9, 1.0))
+    _recsw15 = {_k: _rngsw15.choice(_VALSsw15[_k]) for _k in _keyssw15 if _rngsw15.random() < _psw15}
+    if _rngsw15.random() < 0.15:
+        for _ksw15 in _rngsw15.sample(_keyssw15, 12):
+            _recsw15[_ksw15] = None
+    try:
+        _rsw15 = _rdsw15.readiness(dict(_recsw15), _USESsw15[_isw15 % len(_USESsw15)])
+    except Exception as _exsw15:                                              # noqa: BLE001
+        _raisedsw15.append(f"{type(_exsw15).__name__}: {_exsw15}"[:160])
+        continue
+    for _ksw15 in ("facts", "estimates", "confirm", "penalties", "reasons"):
+        for _linesw15 in _rsw15.get(_ksw15) or []:
+            if _BADsw15.search(str(_linesw15)):
+                _hitsw15.append(str(_linesw15)[:160])
+    if _resw15.search(r"\bNone\b|\bnan\b", _rdsw15.readiness_text(_rsw15)):
+        _hitsw15.append("the text of a read prints a missing value")
+_emptysw15 = _rdsw15.readiness_text(_rdsw15.readiness({}, "data_center"))
+check(len(_keyssw15) >= 147 and set(_rdsw15.DEMO) <= set(_keyssw15) and not _raisedsw15 and not _hitsw15
+      and "POWER: —/100  (unmeasured)" in _emptysw15 and "None" not in _emptysw15,
+      f"the engine's source names {len(_keyssw15)} fields of a record. Of 1,200 records drawn with each field "
+      "present, absent, empty or nought, against the four target uses, no read raises and no line prints None, an "
+      "empty pair of brackets, a doubled space or a comma with nothing before it. The text of a read says a dash "
+      "for a component nobody measured"
+      + (f" — FOUND: {(_raisedsw15 + _hitsw15)[0]}" if _raisedsw15 or _hitsw15 else ""))
+
+
+def _factssw15(without=(), **more):
+    """The facts of the engine's own demonstration record, with fields added and fields taken away."""
+    _r = dict(_rdsw15.DEMO)
+    _r.update(more)
+    for _k in without:
+        _r.pop(_k, None)
+    return _rdsw15.readiness(_r, "data_center")["facts"]
+
+
+_ERCsw15 = "2,450 MW in the county with a signed ERCOT interconnection agreement"
+_TXsw15 = " — a transmission connection exists there"
+check(_ERCsw15 + ", 6,100 MW asking (ERCOT GIS report 2026-08)" in _factssw15()
+      and _ERCsw15 + ", 6,100 MW asking (ERCOT GIS report)" in _factssw15(["parcel.ercot_queue_asof"])
+      and _ERCsw15 + " (ERCOT GIS report 2026-08)" in _factssw15(["parcel.ercot_queue_mw"])
+      and _ERCsw15 + ", 0 MW asking (ERCOT GIS report 2026-08)" in _factssw15(**{"parcel.ercot_queue_mw": 0.0})
+      and "Temple (gas, 1,020 MW) 5.6 mi away (EIA-860)" + _TXsw15 in _factssw15()
+      and "a power plant (gas, 1,020 MW) 5.6 mi away (EIA-860)" + _TXsw15 in _factssw15(["parcel.plant_name"])
+      and "Temple (1,020 MW) 5.6 mi away (EIA-860)" + _TXsw15 in _factssw15(["parcel.plant_tech"])
+      and "Temple 5.6 mi away (EIA-860)" + _TXsw15 in _factssw15(["parcel.plant_tech", "parcel.plant_mw"])
+      and "Example Solar (400 MW proposed) 4.3 mi away (EIA-860)"
+      in _factssw15(**{"parcel.plant_proposed": "Example Solar", "parcel.plant_proposed_m": 7000.0,
+                       "parcel.plant_proposed_mw": 400.0})
+      and "Example Solar (proposed) 4.3 mi away (EIA-860)"
+      in _factssw15(**{"parcel.plant_proposed": "Example Solar", "parcel.plant_proposed_m": 7000.0})
+      and "planned transmission: Example 345 kV line, 1.6 mi away (ERCOT TPIT 2026-06)"
+      in _factssw15(**{"parcel.grid_upgrade_asof": "2026-06", "parcel.grid_upgrade_m": 2500.0,
+                       "parcel.grid_upgrade": "Example 345 kV line"})
+      and "planned transmission, 1.6 mi away (ERCOT TPIT 2026-06)"
+      in _factssw15(**{"parcel.grid_upgrade_asof": "2026-06", "parcel.grid_upgrade_m": 2500.0}),
+      "  the power read: ERCOT's megawatts asking are said where the record holds them, nought included, and its "
+      "report is cited with its date or without one. A plant is named, or called a power plant, with the technology "
+      "and capacity the record has. A proposed plant's capacity and a planned project's name are said where held")
+_DEVsw15 = {"parcel.pipeline_m": 30.0, "parcel.env_site_m": 600.0, "parcel.wetland_m": 0.0, "parcel.in_city": "Temple",
+            "parcel.zoning_class": "residential", "diligence.docs": 4, "change.from": "2020",
+            "change.on_tract_acres": 3.2}
+check("mean grade 1.6% over the parcel window, relief 14 m (3DEP at 10 m)" in _factssw15()
+      and "mean grade 1.6% over the parcel window (3DEP at 10 m)" in _factssw15(["parcel.relief_m"])
+      and "mean grade 1.6% over the parcel window, relief 14 m (3DEP)" in _factssw15(["parcel.dem_res_m"])
+      and "mean grade 1.6% over the parcel window, relief 0 m (3DEP at 10 m)"
+      in _factssw15(**{"parcel.relief_m": 0.0})
+      and "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)"
+      in _factssw15(**_DEVsw15)
+      and "a natural gas pipeline (Example Pipeline) crosses within 60 m — an easement on the plat (RRC)"
+      in _factssw15(**dict(_DEVsw15, **{"parcel.pipeline_commodity": "natural gas",
+                                        "parcel.pipeline_operator": "Example Pipeline"}))
+      and "a listed site 600 m away (TCEQ) — a Phase I question" in _factssw15(**_DEVsw15)
+      and "LPST site Example site 600 m away (TCEQ) — a Phase I question"
+      in _factssw15(**dict(_DEVsw15, **{"parcel.env_site_kind": "LPST", "parcel.env_site_name": "Example site"}))
+      and "centroid inside a mapped wetland (NWI)" in _factssw15(**_DEVsw15)
+      and "centroid inside a mapped wetland (2 ac, NWI)"
+      in _factssw15(**dict(_DEVsw15, **{"parcel.wetland_acres": 2.0}))
+      and "inside the city limits of Temple, zoned residential" in _factssw15(**_DEVsw15)
+      and "inside the city limits of Temple, zoned R-1 (residential)"
+      in _factssw15(**dict(_DEVsw15, **{"parcel.zoning_code": "R-1"}))
+      and "data room: 4 documents read" in _factssw15(**_DEVsw15)
+      and "data room: 4 documents read (survey, title commitment)"
+      in _factssw15(**dict(_DEVsw15, **{"diligence.kinds": ["survey", "title commitment"]}))
+      and "change on the tract between NAIP 2020 and the later photograph: 3.2 acres" in _factssw15(**_DEVsw15)
+      and "change on the tract between NAIP 2020 and 2024: 3.2 acres — clearing"
+      in _factssw15(**dict(_DEVsw15, **{"change.to": "2024", "change.kinds": ["clearing"]})),
+      "  the development read: a grade is said with its relief and its elevation model's resolution where the "
+      "record holds them, a relief of nought included. A pipeline, a listed site, a wetland, a zoning class, a data "
+      "room and a change between photographs each say the commodity, the name, the acres, the code, the kinds and "
+      "the year they have, and nothing in their place")
+_COMsw15 = {"ownership.tenure_min_years": 8.0, "parcel.roll_owner_changed": True}
+check("main line (BNSF) 1.1 mi (FRA)" in _factssw15() and "main line 1.1 mi (FRA)" in _factssw15(["parcel.rail_owner"])
+      and "rail 1.1 mi (FRA)" in _factssw15(["parcel.rail_owner", "parcel.rail_class"])
+      and "intermodal rail terminal 12.4 mi (NHS connectors)" in _factssw15(**{"parcel.intermodal_m": 20000.0})
+      and "intermodal rail terminal Example terminal 12.4 mi (NHS connectors)"
+      in _factssw15(**{"parcel.intermodal_m": 20000.0, "parcel.intermodal": "Example terminal"})
+      and "held at least 8 years — StratMap vintages (StratMap rolls)" in _factssw15(**_COMsw15)
+      and "held at least 8 years — StratMap vintages (StratMap rolls 2019 to 2025)"
+      in _factssw15(**dict(_COMsw15, **{"ownership.tenure_checked": "2019 to 2025"}))
+      and "changed hands or new on the roll since the 2024-02 vintage (StratMap)" in _factssw15(**_COMsw15)
+      and "changed hands or new on the roll since the earlier vintage (StratMap)"
+      in _factssw15(["parcel.roll_prev"], **_COMsw15),
+      "  the transportation and commercial reads: a rail line with its owner or without, an intermodal terminal "
+      "with its name or without, a tenure with the rolls it was checked on or without them, and a change of hands "
+      "since a named vintage or the earlier one")
+del (_rndsw15, _resw15, _rdsw15, _fhsw15, _keyssw15, _LISTSsw15, _FLAGSsw15, _TEXTsw15, _ALTsw15, _DICTsw15, _INTSsw15,
+     _kindsw15, _VALSsw15, _BADsw15, _USESsw15, _rngsw15, _hitsw15, _raisedsw15, _isw15, _psw15, _recsw15, _rsw15,
+     _ksw15, _linesw15, _emptysw15, _factssw15, _ERCsw15, _TXsw15, _DEVsw15, _COMsw15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

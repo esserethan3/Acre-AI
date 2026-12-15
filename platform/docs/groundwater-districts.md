@@ -26,11 +26,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Rule topic | Held | Open | Read, and the rules have none |
 |---|---:|---:|---:|
 | production limit | 54 | 8 | 39 |
-| spacing / tract size | 65 | 36 | 0 |
+| spacing / tract size | 66 | 35 | 0 |
 | permit threshold | 89 | 12 | 0 |
-| curtailment / moratorium | 53 | 48 | 0 |
+| curtailment / moratorium | 54 | 47 | 0 |
 | export | 85 | 10 | 6 |
-| management zones | 11 | 76 | 14 |
+| management zones | 12 | 75 | 14 |
 | adopted / amended | 94 | 7 | 0 |
 
 ## The backlog, by authority
@@ -44,7 +44,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Calhoun County Groundwater Conservation District | 2 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Calhoun County Groundwater Conservation District Rules of th](https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf) | read the rules adopted December 9, 2026, which supersede the rules of October 28, 2024 this entry holds: the posted copy is a scan with no text layer, so it needs OCR or a text copy from the District | [district site](https://calhouncountygcd.org/) |
 | Central Texas Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [CTGCD Rules as Revised August 25, 2026](https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](https://www.centraltexasgcd.org/) |
 | Clear Fork Groundwater Conservation District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of Clear Fork Groundwater Conservation District, adopt](https://www.twdb.texas.gov/groundwater/docs/GCD/cfgcd/cfgcd_mgmt_plan2022.pdf) | read the remaining topic, or say the rules have none: management zones | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
-| Colorado County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Colorado County GCD Rules & Regulations, originally adopted ](https://ccgcd.net/) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](http://www.ccgcd.net/) |
+| Colorado County Groundwater Conservation District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [Colorado County GCD Rules & Regulations, originally adopted ](https://ccgcd.net/documents/1278/District_Rules___Regulations_-_Amended_3-18-2026.pdf) | every topic is read — look at the rules page again at the next sweep | [district site](http://www.ccgcd.net/) |
 | Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and Regulations of the Corpus Christi Aquifer Storage ](https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf) | read the remaining topic, or say the rules have none: management zones | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
 | Cow Creek Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the Cow Creek Groundwater Conservation District, as](https://ccgcd.org/) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](https://ccgcd.org/) |
 | Evergreen Underground Water Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended, no management zones drawn (read) | [Rules of the Evergreen UWCD, last amended by Board action Au](https://evergreenuwcd.org/wp-content/uploads/2026/08/2026.08.21-EUWCD-Rules-FINAL-Adopted-.pdf) | every topic is read — look at the rules page again at the next sweep | [district site](http://www.evergreenuwcd.org) |

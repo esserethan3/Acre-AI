@@ -479,6 +479,22 @@ def water_readiness(rec: dict, target: dict) -> dict:
                               if " ".join(str(a).lower().split()) in depth_under]
                 depth_least = _num(by_depth.get("least_afy_per_acre")) if by_depth else None
                 depth_only = bool(depth_here) and len(depth_here) == len(set(depth_under))
+                # A FIGURE THAT TURNS ON A ZONE THE RECORD CANNOT PLACE (2026-12-15). Colorado County GCD's rules as
+                # amended March 18, 2026 split the county in two along a line of roads. An operating permit is held
+                # to one acre-foot an acre a year north and west of it (Rule 3.4.7(b)), and to 10.5 as an average
+                # over three years south and east (Rule 3.4.7(a)). The record gives a parcel its district and its
+                # county, and not its side of that line. An entry holds such a rule in `figure_by_management_zone`:
+                # its scalar is the lower figure and `scalar_in` names its zone, with the higher figure
+                # (`most_afy_per_acre`, `most_in`, and `most_counted` where it is counted another way), `says` and
+                # `rule`. Both figures are multiplied out and said. A need within the lower one is supported in
+                # either zone, one over the higher is short in either, and one between them is neither: it turns
+                # on the zone, which is a thing to confirm (further down).
+                by_zone = rule.get("figure_by_management_zone")
+                by_zone = by_zone if isinstance(by_zone, dict) and by_zone.get("says") else {}
+                zone_most = _num(by_zone.get("most_afy_per_acre")) if by_zone else None
+                zone_most = zone_most if zone_most and cap and zone_most > cap and not zones and not by_aq else None
+                zone_low = str(by_zone.get("scalar_in") or "one management zone")
+                zone_high = str(by_zone.get("most_in") or "the other")
                 if cap and acres > 0:
                     permitted = cap * acres
                     # A TOTAL ACROSS FORMATIONS IS NOT WHAT ONE FORMATION ALLOWS (2026-12-15). Post Oak Savannah GCD's
@@ -499,6 +515,11 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                               f"on this tract's {_acres(acres)} — and one formation to at most "
                                               f"{one:g}" + (f" ({note})" if note else "") + f" ({cite})")
                     else:
+                        if zone_most:
+                            counted = f" {by_zone['most_counted']}" if by_zone.get("most_counted") else ""
+                            beside = (f", the figure of {zone_low}; in {zone_high} it is {zone_most:g}{counted}, "
+                                      f"{zone_most * acres:,.0f} acre-ft/yr on this tract, and the record does not "
+                                      "place the tract in a zone")
                         each = ", for each aquifer layer under the land" if layered else ""
                         c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year"
                                           f" — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)}{beside}"
@@ -519,6 +540,22 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         elif permitted >= need:
                             s += 8.0
                             c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
+                        elif zone_most and zone_most * acres >= need:
+                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {permitted:,.0f} the rules "
+                                                  f"allow this acreage in {zone_low} and within the "
+                                                  f"{zone_most * acres:,.0f} they allow it in {zone_high}: it turns "
+                                                  "on which zone the tract lies in")
+                        elif zone_most:
+                            s -= 10.0
+                            more = (need - zone_most * acres) / zone_most
+                            c["penalties"].append("district cap short of the target in either zone: "
+                                                  f"{zone_most * acres:,.0f} acre-ft/yr allowed on {_acres(acres)} "
+                                                  f"in {zone_high} and {permitted:,.0f} in {zone_low}, against "
+                                                  f"{need:,.0f} needed — at least {more:,.0f} more contiguous acres "
+                                                  "of groundwater rights, or a utility supply")
+                            c["estimates"].append(f"{name}'s rules mean the target needs roughly "
+                                                  f"{need / zone_most:,.0f} contiguous acres of rights in "
+                                                  f"{zone_high} and {need / cap:,.0f} in {zone_low}")
                         elif len(mapped) > 1:
                             n_map = len(mapped)
                             n_need = math.ceil(need / permitted - 1e-9)
@@ -667,6 +704,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                  f"{_acres(acres)} would be permitted {depth_least * acres:,.0f} acre-ft/yr against "
                                  f"{need:,.0f} needed")
                     c["confirm"].append(f"{name}: {by_depth['says']} ({by_depth.get('rule') or cite}){tail}")
+                if zone_most:
+                    c["confirm"].append(f"{name}: {by_zone['says']} ({by_zone.get('rule') or cite})")
                 # A VOLUME AT WHICH THE RULES ASK MORE OF AN APPLICATION (2026-12-14): a hydrogeological test or
                 # report, notice to neighbours, monitoring wells, the Board in place of the General Manager. The
                 # entry lists them in `application_thresholds`, and each one the target's need reaches is said.

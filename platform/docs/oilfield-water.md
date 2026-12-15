@@ -5697,6 +5697,16 @@ record cites by hash is on `main`.
   the type check 76 against 77; the checkout took 204 seconds against 53. The job ended 11.9 minutes inside its
   30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
   `checks.sh`.
+- *2026-12-15, #268:* Fayette County GCD's entry read from its rules: `4e12a1da`. `checks.sh` passed in full on it
+  in 13.0 minutes (02:48 to 03:01 UTC), its ETL suite at 9,336 checks. Its runner-parity stage found no builder of
+  a refreshed source, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3663 (id 49451724266), passed every step from 03:02 to 03:07 UTC. #268 merged with a merge commit,
+  `9832b9ee`, at 03:08 UTC. The push that merged it ran the full job, run 3664 (id 49452555798), from 03:08 to
+  03:22 UTC: every suite and the type check passed, in 14.5 minutes, against run 3662's 18.1. The ETL suite took
+  6.0 minutes against 7.2, the app smoke 21 seconds against 14, the presentation suite 43 against 51, the portal
+  suite 99 against 111, the tenancy suite 33 against 39 and the type check 71 against 76; the checkout took 65
+  seconds against 204. The job ended 15.5 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7997,11 +8007,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Both rules' texts are held now. Classify each again with `platform/bulk/build_district_fees.py --only`, and read
   what the classification takes by hand: Lost Pines' Attachment A prices the export fee by calendar year, and its
   Attachment E's $3.00 per 1,000 gallons is a settlement amount, not a fee.
-- **Quotes held with straight marks where a text curls them (from 2026-12-15):** two of the three oilfield blocks
-  checked against their texts that day held one quote each that was not the text's characters, an apostrophe in
-  Lost Pines GCD's and quotation marks in Fayette County GCD's, and both are corrected. Across the 21 other texts
-  on this machine every block quote is the text's, and 21 quoted passages in the base fields of eleven older
-  entries are not. Look at each one, and put the check in `platform/qa` so it runs wherever a text is held.
+- **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
+  rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
+  document is on the machine: 22 of the 92 entries that name one, on the day it was written, and none on a runner.
+  The other 70 blocks were read from documents that are not held here. When a district's document is next fetched
+  by the reader's route, run the tool on it. A new entry keeps its own prose clear of straight apostrophes and
+  puts only its document's words between straight single quotes (the last section of this page).
 - **Which aquifer units lie under a Lost Pines tract (from 2026-12-15):** the District's figure turns on the unit
   a well is completed in, and the water read states all six. TWDB's minor aquifers name two of them, the Queen
   City and the Sparta. Its Carrizo-Wilcox does not tell the Carrizo from the Calvert Bluff, the Simsboro or the
@@ -17001,3 +17012,80 @@ VERIFIED and says what the summary was. The suite then passed in full: 9,336 che
 **What is not done.** The fee store still reads this District from its summary. Whether an area is declared a
 Critical Groundwater Depletion Area is in the Board's orders, which were not read. Lone Star GCD is the one
 entry still REPORTED. And 21 quoted passages in eleven older entries are not their texts' characters.
+
+## The rules store's quotes, held to the rules' own text (2026-12-15)
+
+**Why.** Reading Lost Pines and Fayette County GCDs' rules that day, each oilfield block was held to its
+document, and each had one quote that was not the text's characters: straight apostrophes in Lost Pines GCD's
+export rule and straight quotation marks in Fayette County GCD's Rule 9.1(a), where the texts curl them. Both
+were corrected with their entries (the two sections before this one). Once a quote was written, nothing held it
+to its document again, apart from the suite's own block for each district read since November.
+
+### The tool
+
+`platform/qa/rule_quotes_check.py` holds the store's quotes to the rules' text wherever the rules reader's copy
+of a document is on the machine.
+
+- **What is held.** Every `quote` of an oilfield block. And, where an entry names the block's document as its
+  own source, every passage of 25 characters or more between straight single quotes in a base field.
+- **Which copy.** The block's document, by `source_url` and `source_sha256`, under the reader's own file name in
+  its git-ignored folder. A copy whose bytes are another document's is not read. Nothing is fetched.
+- **What counts as the text's.** The quote as written, with a run of whitespace as one space. Or the quote once
+  a word the text breaks at a line end is joined again, "acre- feet" for "acre-feet": a text layer breaks a
+  hyphenated word so, and the rule did not.
+- **What is a miss.** Anything else: a straight apostrophe where the text curls one, a capital changed, words
+  left out, a line number the text layer prints inside a sentence, another document's words.
+- **What it prints.** A miss by its entry and field. No quote, and nothing of a document.
+
+### What it found
+
+| | Before | After |
+|---|---:|---:|
+| entries that name a document | 92 | 92 |
+| documents held on this machine | 22 | 22 |
+| quotes held | 614 | 606 |
+| there as written | 593 | 603 |
+| there across a line-break hyphen | 3 | 3 |
+| not the text's | 18 | 0 |
+
+Every block quote was the text's, once the two of that day were corrected. All eighteen misses were passages in
+the base fields of nine older entries. The three across a line-break hyphen are Victoria County GCD's (two) and
+Texana GCD's (one), whose text breaks "acre-feet" at a line end.
+
+| Kind | Passages | What was done |
+|---|---:|---|
+| two possessive apostrophes read as a quote | 5 | the prose reworded without them |
+| not the rules' words: the entry's own, a page image's labels, the earlier rules' | 6 | the marks taken off |
+| words left out with three dots | 4 | quoted whole, or in two exact parts |
+| a line number inside the text layer | 1 | the quote closed there and opened again |
+| a capital changed | 1 | the rule's own capitals |
+| another document's words | 1 | said without quote marks |
+
+They sat in the entries of Middle Trinity, Upper Trinity and Northern Trinity GCDs (three each), Brazos Valley
+GCD, Hemphill County UWCD and Barton Springs/Edwards Aquifer CD (two each), and Mid-East Texas, Calhoun County
+and Refugio GCDs (one each). The section before this one counted 21 passages in eleven entries: three of those,
+in Victoria County's and Texana's entries, are the text's words across a line-break hyphen.
+
+No figure changed. One statement did. Calhoun County GCD's and Refugio GCD's entries quoted the half acre-foot
+of Rules 6.1.1(2), 6.1.2(2) and 6.1.3(2) once, with three dots, as "each in the same words". The dots hid
+", excluding production permit for deep-saline non-historic use,", and the well system's rule does not have
+those words. The entries now quote the first rule whole and say so. In Northern Trinity GCD's entry the false
+pair had hidden two more quotes that were not the text's: the rule prints "The Modeled Available Groundwater
+calculations determined by the Executive Administrator of the Texas Water Development Board", in capitals, where
+the entry had "the modeled available groundwater".
+
+### What it does not reach
+
+Seventy of the 92 documents are not on this machine, and a runner holds none: there the suite's check passes
+having held nothing, and its line says how many it held. Base fields read from a document other than the block's
+are not held to the block's text. A quoted passage under 25 characters is not held. And a quote can be the text's
+own words and still be the wrong rule for the claim beside it: that stays a reader's work.
+
+### Tests
+
+A new block of four checks: the tool's self-test on a made-up text, fifteen cases. That no quote of the store
+misses its document and no copy held is another document, with the count of what was held. That the tool looks
+for each document under the reader's own file name. And the corrected passages. One older check, on Hemphill
+County UWCD's alfalfa allowance, is restated to the corrected wording. The suite then passed in full: 9,340
+checks, four more than before. Pyright finds no error in the tool. The seven golden rows that read
+the rules store by its hash were stale, with no word and no checked fact moved, and are stamped again.

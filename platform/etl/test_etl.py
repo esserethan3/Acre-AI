@@ -20599,7 +20599,8 @@ check(max(_duty.values()) == 3.0 and min(_duty.values()) == 0.5,
       "the duties span alfalfa's 3 acre-feet per acre down to sunflowers' half")
 check("cannot claim any of these figures" in _hm.get("a_water_duty_is_not_a_production_cap", ""),
       "and the store says a non-irrigation user cannot claim them")
-check("alfalfa allowance as a general entitlement" in _hm.get("a_water_duty_is_not_a_production_cap", ""),
+check("the alfalfa allowance of an irrigator as a general entitlement" in
+      _hm.get("a_water_duty_is_not_a_production_cap", ""),
       "naming the specific error — the largest duty read as the district's limit")
 # A permit is the LEAST of five bounds; two of them cannot be expressed per acre
 # at all, and one cannot be known from the rules.
@@ -51384,6 +51385,69 @@ check(sorted(n for n, e in _allfa15.items() if isinstance(e, dict) and e.get("st
       "says why it is not")
 del (_rdfa15, _ymlfa15, _fhfa15, _allfa15, _NFfa15, _efa15, _offa15, _rawfa15, _tfa15, _qfa15, _bqfa15, _thfa15,
      _wfa15, _lnfa15, _w0fa15, _w15fa15, _w20fa15, _w25fa15, _w5fa15, _capfa15, _w55fa15)
+
+# -------------------- the rules store's quotes, held to the rules' own text (2026-12-15)
+# An oilfield block quotes its document, and an entry read from that document quotes it in its base fields. On
+# 2026-12-15 two blocks held one quote each with straight marks where the text curls them, and eighteen passages in
+# nine older entries stood between quote marks without being the text's words. platform/qa/rule_quotes_check.py
+# holds every quote to its document, wherever the rules reader's copy is on the machine.
+print("\nthe rules store's quotes are the rules' own characters, wherever a district's document is held here")
+_qarq15 = os.path.join(_REPO, "platform", "qa")
+_sprq15 = list(sys.path)
+sys.path.insert(0, _qarq15)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import rule_quotes_check as _rq15                                             # noqa: E402
+import fetch_district_rules as _fdrq15                                        # noqa: E402
+import json as _jsrq15                                                        # noqa: E402
+import yaml as _ymlrq15                                                       # noqa: E402
+sys.path[:] = _sprq15
+check(_rq15.self_test(quiet=True) == 0,
+      "rule_quotes_check.py's own checks hold on a made-up text: a quote across a line break, a word the text breaks "
+      "at its hyphen, a straight apostrophe where the text curls one, a capital changed, words left out, a line "
+      "number inside a passage, two possessive apostrophes read as a quote, base fields from another document, and "
+      "each reason a document is not checked")
+_grq15 = _rq15.check_all()
+check(_grq15["misses"] == 0 and not _grq15["not_checked"].get(_rq15.OTHER)
+      and _grq15["quotes"] == _grq15["as_written"] + _grq15["across_a_line_break_hyphen"]
+      and _grq15["entries"] >= 92
+      and _grq15["held"] + sum(len(v) for v in _grq15["not_checked"].values()) == _grq15["entries"]
+      and all(not r["misses"] for r in _grq15["districts"].values()),
+      f"  no quote of the store misses its document, and no copy held is another document: "
+      f"{_grq15['held']} of {_grq15['entries']} entries' documents are held on this machine, with "
+      f"{_grq15['quotes']} quotes, {_grq15['across_a_line_break_hyphen']} of them across a line-break hyphen")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhrq15:
+    _allrq15 = (_ymlrq15.safe_load(_fhrq15) or {}).get("districts") or {}
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhrq15:
+    _dirrq15 = _jsrq15.load(_fhrq15)["districts"]
+_dirrq15 = _dirrq15 if isinstance(_dirrq15, list) else list(_dirrq15.values())
+_nmrq15 = {r["rules_key"]: r["name"] for r in _dirrq15 if r.get("rules_key")}
+_blrq15 = [(_nmrq15.get(k) or k, e["oilfield"]["source_url"]) for k, e in _allrq15.items()
+           if isinstance(e, dict) and isinstance(e.get("oilfield"), dict) and e["oilfield"].get("source_url")]
+check(len(_blrq15) == _grq15["entries"]
+      and all(os.path.basename(_fdrq15.raw_path(n, u)) == _rq15.raw_name(n, u) + ".pdf" for n, u in _blrq15),
+      "  the tool looks for each of them under the rules reader's own file name for it")
+_carq15 = _allrq15["Calhoun County Groundwater Conservation District"]["basis"]
+_rerq15 = _allrq15["Refugio Groundwater Conservation District"]["basis"]
+_ntrq15 = _allrq15["Northern Trinity Groundwater Conservation District"]["basis"]
+_bsrq15 = _allrq15["Barton Springs/Edwards Aquifer Conservation District"]
+check(all("a non-exempt-use well, excluding production permit for deep-saline non-historic use, to an amount that "
+          "does not exceed one-half acre-foot (1/2 acre-foot) per year per contiguous acre" in b
+          and "the rule for a well system leaves out the words that exclude deep-saline permits" in b
+          and " ... " not in b for b in (_carq15, _rerq15))
+      and "'The Modeled Available Groundwater calculations determined by the Executive Administrator of the Texas "
+          "Water Development Board'" in _ntrq15 and "Permit's" not in _ntrq15
+      and "past a line number the text layer prints there" in _bsrq15["aggregate_is_already_allocated"]
+      and "'" not in _bsrq15["amended_by"]
+      and "'" not in _allrq15["Upper Trinity GCD"]["the_two_aquifers_use_different_depths"]
+      and "'Rule 5.9" not in _allrq15["Middle Trinity GCD"]["corrected_on_a_second_reading"]
+      and "for an export fee or surcharge under this Rule increases by three percent each calendar year'" in
+      _allrq15["Middle Trinity GCD"]["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"],
+      "  the passages that missed are corrected: Calhoun County's and Refugio's half acre-foot is quoted whole, with "
+      "the deep-saline exclusion its three dots hid and the well system's rule said to lack it, Northern Trinity's "
+      "list in the rule's own capitals, a quote of Barton Springs' rules closed where the text layer prints a line "
+      "number, and an entry's own earlier words, a page image's labels and a resolution's no longer put as quotes")
+del (_qarq15, _sprq15, _rq15, _fdrq15, _jsrq15, _ymlrq15, _grq15, _fhrq15, _allrq15, _dirrq15, _nmrq15, _blrq15,
+     _carq15, _rerq15, _ntrq15, _bsrq15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -255,7 +255,11 @@ def walkthrough(n, c, a, label, sub, deep=True):
     if cap and deep:
         m = re.search(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ([\d,]+) acre-ft/yr", cap)
         if m:
-            lines.append(L(f"The district's rules cap production at {m.group(1)} acre-feet per contiguous acre a year: about {m.group(2)} acre-feet on this tract. The page cites the rules and their date.",
+            # a figure the district counts for each aquifer layer is said so, as the page says it (McMullen GCD)
+            each = " for each aquifer layer under it" if ", for each aquifer layer under the land" in cap else ""
+            lines.append(L(f"The district's rules cap production at {m.group(1)} acre-feet per contiguous acre a "
+                           f"year: about {m.group(2)} acre-feet on this tract{each}. The page cites the rules and "
+                           "their date.",
                            then=[{"hl": "#waterCard li|cap production"}]))
     if deep:
         sm = (f["wat"] or {}).get("summary") or {}

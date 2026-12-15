@@ -51071,6 +51071,198 @@ check(_rdpo15._num(_onepo15["one_formation_at_most_afy_per_acre"]) == 2.5
 del (_rdpo15, _ymlpo15, _fhpo15, _epo15, _bypo15, _rawpo15, _tpo15, _qpo15, _thpo15, _wpo15, _w0po15, _w2po15,
      _w3po15, _w5po15, _w6po15, _totpo15, _lnpo15, _onepo15)
 
+# -------------------- Lost Pines GCD's figures by aquifer unit, and a figure counted for each aquifer (2026-12-15)
+# The entry held two of the six figures as REPORTED, from a Rules Guide of August 2024. The rules its oilfield block
+# names give each of six aquifer units a figure and the tract none, and count acreage unit by unit. The entry is read
+# from the rules, and the water read holds a need to each unit's figure and to the units together. McMullen GCD's
+# half acre-foot is counted for each aquifer layer too, which its entry has said since it was read and the read did
+# not hear: a need over one layer's worth was called short.
+print("\nLost Pines GCD's rules last amended October 15, 2025: a figure for each aquifer unit, counted unit by unit")
+import readiness as _rdlp15                                                   # noqa: E402
+import yaml as _ymllp15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhlp15:
+    _alllp15 = (_ymllp15.safe_load(_fhlp15) or {}).get("districts") or {}
+_elp15 = _alllp15.get("Lost Pines GCD") or {}
+_bylp15 = _elp15.get("production_limit_by_aquifer_afy_per_acre") or {}
+_oflp15 = _elp15.get("oilfield") or {}
+check(_elp15.get("status") == "VERIFIED" and _elp15.get("production_limit_afy_per_acre") is None
+      and "production_limit_afy_per_acre" in _elp15 and "by_aquifer_afy_per_acre" not in _elp15
+      and list(_bylp15.items()) == [("Calvert Bluff", 0.5), ("Carrizo", 0.8), ("Hooper", 0.5), ("Queen City", 0.2),
+                                    ("Sparta", 0.3), ("Simsboro", 1.6)]
+      and str(_elp15.get("as_of")) == "2025-10-15" and str(_elp15.get("read_on")) == "2026-12-15"
+      and _elp15.get("source_url") == _oflp15.get("source_url")
+      and _elp15.get("source_title") == _oflp15.get("read_from")
+      and "shall be limited to the lesser of the following" in _elp15.get("basis", "")
+      and "8,000 acre-feet per year from the Simsboro Aquifer" in _elp15["basis"]
+      and "after June 21, 2023" in _elp15.get("capped_permit", "")
+      and "a figure for each aquifer unit and none for a tract as a whole" in _elp15.get("why_no_scalar", "")
+      and "any other well screened in the same Aquifer Unit" in _elp15.get("per_aquifer_layer", "")
+      and "do not say in so many words that the figures add" in _elp15["per_aquifer_layer"]
+      and "This definition will not be applied to any permits issued by the district before June 21, 2023" in
+      _elp15.get("where_the_cap_does_not_reach", "")
+      and "what_the_guide_said" in _elp15 and "why_not_verified" not in _elp15,
+      "Lost Pines GCD's entry is read from the rules its oilfield block names, and is VERIFIED: no figure for a "
+      "tract, six figures by aquifer unit from 0.2 to 1.6 acre-foot an acre for an application after June 21, 2023, "
+      "and acreage counted unit by unit, which the entry says the rules do not put in so many words")
+_rawlp15 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "lost-pines-groundwater-conservation-district--2f30d986.txt")
+_tlp15 = None
+if os.path.exists(_rawlp15):
+    with open(_rawlp15, encoding="utf-8") as _fhlp15:
+        _tlp15 = " ".join(_fhlp15.read().split())
+_qlp15 = [q for v in _elp15.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+_bqlp15 = [a["quote"] for a in _oflp15.values() if isinstance(a, dict) and a.get("quote")]
+check(len(_qlp15) == 69 and all("’" not in q for q in _qlp15)
+      and (_tlp15 is None or all(" ".join(q.split()) in _tlp15 for q in _qlp15))
+      and len(_bqlp15) == 4 and (_tlp15 is None or all(" ".join(q.split()) in _tlp15 for q in _bqlp15))
+      and "the District’s boundaries for use outside the District’s boundaries" in
+      _oflp15["export_permit_required"]["quote"]
+      and "is less than 75% of the Current Available Groundwater Drawdown" in _elp15.get("curtailment", "")
+      and "'GMZ 1 applies only to the Carrizo Formation.'" in _elp15.get("management_zones", "")
+      and "within 100 feet of the nearest Property Line" in _elp15.get("spacing", "")
+      and "effective for a period of five years from the date the permit is granted" in _elp15.get("permit_term", "")
+      and "'without first obtaining a Transport Permit'" in _elp15.get("export", "")
+      and "'Production Fee - $12.54 per acre foot permitted'" in _elp15.get("fees_note", "")
+      and "$48.87 per acre foot exported" in _elp15["fees_note"]
+      and "'A 3% increase shall apply to the Export Fee each year beginning on January 1, 2028.'" in
+      _elp15["fees_note"]
+      and "up to $25,000 per day per violation" in _elp15.get("enforcement", "")
+      and "'Rule 5.5.B amended 11/??/25'" in _elp15.get("drafting_marks_in_the_text", "")
+      and "'PROPOSED RULE CHANGES 2025'" in _elp15["drafting_marks_in_the_text"]
+      and "'Rules 9.1.B and C rescinded 5/14/24'" in _elp15.get("the_limits_may_be_changed", "")
+      and _elp15.get("exempt_gpd") == 25000 and _elp15.get("min_tract_acres") == 10
+      and "not a minimum for a permitted well" in _elp15.get("min_tract_note", "")
+      and "the word is not in them" in _elp15.get("moratorium", ""),
+      f"  its fields quote sixty-nine passages of the rules, none through an apostrophe the text curls, and the "
+      f"block's four quotes are the text's characters, the curled apostrophes of its export rule among them: the "
+      f"threshold levels, Management Zone 1, spacing, the five-year term, the transport permit, the fee schedule of "
+      f"Attachment A and the drafting marks the posted document carries "
+      f"({'checked against the held text' if _tlp15 else 'the text is not on this machine'})")
+_thlp15 = _elp15.get("application_thresholds") or []
+check([(t["volume"], t["unit"], t.get("reached_when"), t.get("under")) for t in _thlp15]
+      == [(50, "afy", "above", None), (200, "afy", "above", 501), (501, "afy", None, 1001),
+          (1001, "afy", None, None)]
+      and "greater than 200 acre-feet, or a production rate greater than 125 gallons per minute" in
+      _elp15.get("monitoring_and_tests", "")
+      and "50 acre-feet per year or less" in _elp15.get("hearing_on_an_application", ""),
+      "  four thresholds are listed as the rules state them: the Board and a public hearing past 50 acre-feet a "
+      "year, and a pump test of 12, 24 or 36 hours past 200, from 501 and from 1,001")
+
+
+def _wlp15(need, acres=200.0):
+    return _rdlp15.water_readiness({"parcel.gcd": "Lost Pines GCD", "parcel.gross_acres": acres,
+                                    "parcel.county": "Lee"}, {"water_afy": need})
+
+
+_w0lp15, _w3lp15, _w9lp15, _w25lp15, _w7lp15, _w6klp15 = (_wlp15(n) for n in (0.0, 30.0, 90.0, 250.0, 700.0, 6000.0))
+_caplp15 = ("Lost Pines GCD's rules cap an Operating Permit, or an increase to one, applied for after June 21, 2023 "
+            "at the lesser of the board's own determination and 0.5 acre-ft per contiguous controlled acre a year "
+            "for a well in the Calvert Bluff, 0.8 acre-ft")
+_onlp15 = ("on this tract's 200 acres that is at most 320 acre-ft/yr from the Simsboro, 160 acre-ft/yr from the "
+           "Carrizo, 100 acre-ft/yr from the Calvert Bluff, 100 acre-ft/yr from the Hooper, 60 acre-ft/yr from the "
+           "Sparta, 40 acre-ft/yr from the Queen City — each counted only on the acres that lie over that aquifer")
+check(all(any(f.startswith(_caplp15) and f.endswith("as of 2025-10-15; VERIFIED)")
+              and "1.6 acre-ft per contiguous controlled acre a year for a well in the Simsboro — a ceiling on a "
+                  "permit, not a grant (" in f for f in w["facts"])
+          and _onlp15 in w["facts"] and not any("caps production by aquifer" in f for f in w["facts"])
+          and any(c.startswith("Lost Pines GCD: which of these aquifers lie under this tract") for c in w["confirm"])
+          for w in (_w0lp15, _w3lp15, _w9lp15, _w25lp15, _w7lp15, _w6klp15))
+      and not any("cap" in f for f in _wlp15(250.0, 0.0)["facts"]),
+      "the water read of 200 acres in Lee County states the six figures as a ceiling on a permit applied for after "
+      "June 21, 2023 and what each could allow on the tract at most, 320 acre-feet a year from the Simsboro down to "
+      "40 from the Queen City, and asks which of them lie under it. A tract of unknown acres is told no figure")
+check(any("supports 30 acre-ft/yr on this acreage alone in any aquifer it lists" in e for e in _w3lp15["estimates"])
+      and _w3lp15["score"] - _w0lp15["score"] == 8.0
+      and any(e.startswith("90 acre-ft/yr is within what the figures of the Simsboro, Carrizo, Calvert Bluff and "
+                           "Hooper allow on this acreage and over what the others allow") for e in _w9lp15["estimates"])
+      and any(e.startswith("250 acre-ft/yr is within what the figure of the Simsboro allows on this acreage")
+              for e in _w25lp15["estimates"])
+      and _w9lp15["score"] == _w25lp15["score"] == _w0lp15["score"]
+      and not _w9lp15["penalties"] and not _w25lp15["penalties"],
+      "  a need of 30 acre-feet a year is within every unit's figure and is supported, 90 is within four of them "
+      "and 250 within the Simsboro's alone, and those two turn on the aquifer a well reaches and score nothing")
+check(any(e.startswith("700 acre-ft/yr is over the 320 any one aquifer allows on this acreage (the Simsboro) and "
+                       "within the 780 the listed aquifers allow together") for e in _w7lp15["estimates"])
+      and any(c.startswith("Lost Pines GCD: that one tract may hold a permit in each aquifer beneath it")
+              and c.endswith("do not say so in terms") for c in _w7lp15["confirm"])
+      and _w7lp15["score"] == _w0lp15["score"] and not _w7lp15["penalties"]
+      and _w6klp15["penalties"] == ["district cap short of the target: at most 780 acre-ft/yr on 200 acres from "
+                                    "every aquifer the rule lists together against 6,000 needed"]
+      and _w6klp15["score"] - _w0lp15["score"] == -8.0,
+      "  700 is over the Simsboro's 320 and within the 780 of the six together: it would take wells in more than "
+      "one unit, which is put to the District to confirm and scores nothing, where the read used to call the cap "
+      "short at 320. A need of 6,000 is short of all six together")
+_lnlp15 = [c for c in _w7lp15["confirm"] if " at which the rules ask " in c]
+check(len(_lnlp15) == 2 and "is over the 50 acre-ft a year at which the rules ask the full application" in _lnlp15[0]
+      and "reaches the 501 acre-ft a year at which the rules ask a 24-hour pump test" in _lnlp15[1]
+      and [("12-hour" in c, "24-hour" in c) for c in _w25lp15["confirm"] if "pump test" in c] == [(True, False)]
+      and any("at which the rules ask a 36-hour pump test" in c for c in _w6klp15["confirm"])
+      and not [c for c in _wlp15(50.0)["confirm"] if " at which the rules ask " in c]
+      and any("'without first obtaining a Transport Permit'" in c for c in _w0lp15["confirm"]),
+      "  a need of 700 is told of the Board and of the 24-hour pump test, 250 of the 12-hour one, 6,000 of the "
+      "36-hour one and 50 exactly of none, and the transport permit is a thing to confirm")
+_origlp15 = _rdlp15.district_rule
+try:
+    _rdlp15.district_rule = lambda g: ("Lost Pines GCD", {k: v for k, v in _elp15.items()
+                                                          if k != "per_aquifer_layer"})
+    _wnlp15 = _wlp15(700.0)
+finally:
+    _rdlp15.district_rule = _origlp15
+_prlp15 = _rdlp15.water_readiness({"parcel.gcd": "Presidio County Underground Water Conservation District",
+                                   "parcel.gross_acres": 200.0}, {"water_afy": 90.0})
+check(_wnlp15["penalties"] == ["district cap short of the target: at most 320 acre-ft/yr on 200 acres from the best "
+                               "aquifer against 700 needed"]
+      and not any("allow together" in e for e in _wnlp15["estimates"])
+      and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("per_aquifer_layer"))
+      == ["Lost Pines GCD", "McMullen Groundwater Conservation District"]
+      and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("by_aquifer_afy_per_acre"))
+      == ["Jeff Davis County UWCD", "Presidio County Underground Water Conservation District"]
+      and any("caps production by aquifer: Igneous Aquifer 2 af/ac" in f for f in _prlp15["facts"]),
+      "  the same six figures without the entry's word that acreage is counted unit by unit hold 700 to the best "
+      "one and call it short: two entries carry that word, and the two that hold figures by aquifer in the older "
+      "form are read as they were")
+_MMlp15 = "McMullen Groundwater Conservation District"
+
+
+def _wmlp15(need, major="Carrizo-Wilcox", minor="Queen City / Sparta / Yegua-Jackson"):
+    return _rdlp15.water_readiness({"parcel.gcd": _MMlp15, "parcel.gross_acres": 200.0, "parcel.county": "McMullen",
+                                    "parcel.major_aquifer": major, "parcel.minor_aquifer": minor},
+                                   {"water_afy": need})
+
+
+_m0lp15, _m8lp15, _m25lp15, _m7lp15 = (_wmlp15(n) for n in (0.0, 80.0, 250.0, 700.0))
+_m1lp15, _m10lp15 = _wmlp15(250.0, "Carrizo-Wilcox", "NONE"), _wmlp15(0.0, "Carrizo-Wilcox", "NONE")
+_rxlp15 = _re.compile(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ([\d,]+) acre-ft/yr")
+_fmlp15 = [f for f in _m0lp15["facts"] if "cap production at" in f]
+with open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8") as _fhlp15:
+    _nrlp15 = _fhlp15.read()
+check(len(_fmlp15) == 1 and " — 100 acre-ft/yr on this tract's 200 acres, for each aquifer layer under the land ("
+      in _fmlp15[0] and _rxlp15.search(_fmlp15[0]).groups() == ("0.5", "100")
+      and _rxlp15.pattern in _nrlp15 and '", for each aquifer layer under the land" in cap' in _nrlp15
+      and "on this tract{each}." in _nrlp15
+      and any("supports 80 acre-ft/yr on this acreage alone" in e for e in _m8lp15["estimates"])
+      and _m8lp15["score"] - _m0lp15["score"] == 8.0,
+      "McMullen GCD's half acre-foot is said for each aquifer layer under the land, in the water read and by the "
+      "narration builder, whose pattern still reads the two figures: 100 acre-feet a year on 200 acres, and a need "
+      "of 80 is supported")
+check(any(e.startswith("250 acre-ft/yr is over the 100 the rules allow this acreage in one aquifer layer")
+          and "at least 3 of the 4 aquifers the record maps under this parcel (Carrizo-Wilcox, Queen City, Sparta "
+              "and Yegua-Jackson)" in e for e in _m25lp15["estimates"])
+      and _m25lp15["score"] == _m0lp15["score"] and not any("district cap" in p for p in _m25lp15["penalties"])
+      and any(c.startswith(_MMlp15 + ": which aquifer layers under this tract the per-acre figure may be counted on")
+              for c in _m25lp15["confirm"])
+      and any(p.startswith("district cap short of the target: 100 acre-ft/yr allowed on 200 acres in each aquifer "
+                           "layer, 400 across the 4 aquifers the record maps under this parcel, against 700 needed")
+              for p in _m7lp15["penalties"]) and _m7lp15["score"] - _m0lp15["score"] == -10.0
+      and any(p.startswith("district cap short of the target: 100 acre-ft/yr allowed on 200 acres against 250 needed")
+              for p in _m1lp15["penalties"]) and _m1lp15["score"] - _m10lp15["score"] == -10.0,
+      "  with four aquifers mapped under the parcel a need of 250 would take wells in three of them and scores "
+      "nothing, where the read used to call the cap short at 100. A need of 700 is over all four and is short, and "
+      "a record that maps one aquifer is read as it always was")
+del (_rdlp15, _ymllp15, _fhlp15, _alllp15, _elp15, _bylp15, _oflp15, _rawlp15, _tlp15, _qlp15, _bqlp15, _thlp15,
+     _wlp15, _w0lp15, _w3lp15, _w9lp15, _w25lp15, _w7lp15, _w6klp15, _caplp15, _onlp15, _lnlp15, _origlp15, _wnlp15,
+     _prlp15, _MMlp15, _wmlp15, _m0lp15, _m8lp15, _m25lp15, _m7lp15, _m1lp15, _m10lp15, _rxlp15, _fmlp15, _nrlp15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

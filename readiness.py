@@ -380,9 +380,37 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     beside = ("; the record names no county, and the rules set a lower figure in "
                               + ", ".join(f"{k} County ({_num(v.get('afy_per_acre')):g})" for k, v in zones.items()
                                           if isinstance(v, dict) and _num(v.get("afy_per_acre"))))
+                # the ceiling depends on the aquifer a well is completed in, which the parcel record does not settle:
+                # each case is stated. Where the entry names the permit the cap is on, or the unit the rule itself
+                # states it in, that is said; and where the cap leaves part of the district out, that part is said
+                # beside it.
+                by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
+                cases = []
+                if by_aq:
+                    said = (f"; the rule states it as {rule['limit_as_the_rule_states_it']}"
+                            if rule.get("limit_as_the_rule_states_it") else "")
+                    cases.append(f"{name}'s rules cap {rule.get('capped_permit') or 'an operating permit'} at the "
+                                 "lesser of the board's own determination and "
+                                 + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the "
+                                             f"{k}" for k, v in by_aq.items())
+                                 + f"{said} — a ceiling on a permit, not a grant ({cite})")
+                    if rule.get("where_the_cap_does_not_reach"):
+                        cases.append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
+                # A FIGURE COUNTED FOR EACH AQUIFER (2026-12-15). Two districts count their per-acre figure aquifer by
+                # aquifer, and their entries say so in `per_aquifer_layer`. McMullen GCD's half acre-foot is 'per
+                # aquifer layer' (Rule 11(b)), so a tract drawing from two layers may be permitted it twice: a need
+                # over one layer's worth is not short of the rule, where the read used to call the cap short. What
+                # stands for the layers is the aquifers the record maps under the parcel, major and minor: a need
+                # within that many layers' worth would take wells in more than one and scores nothing either way,
+                # and one over all of them is short. A record that maps none, or one, is read as it always was.
+                # Lost Pines GCD's Rule 9.1.A gives each of six aquifer units a figure and the tract none (the
+                # branch further down).
+                layered = bool(rule.get("per_aquifer_layer"))
+                mapped = [a for f in ("parcel.major_aquifer", "parcel.minor_aquifer")
+                          for a in (" ".join(x.split()) for x in str(rec.get(f) or "").split(" / "))
+                          if a and a.upper() != "NONE"] if layered and cap and not by_aq else []
                 if cap and acres > 0:
                     permitted = cap * acres
-                    by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
                     # A TOTAL ACROSS FORMATIONS IS NOT WHAT ONE FORMATION ALLOWS (2026-12-15). Post Oak Savannah GCD's
                     # rules as amended November 18, 2025 keep 2 acre-feet an acre as the total for all formations on
                     # a tract and give each formation a figure of its own, 1.5 at most. Where an entry says what one
@@ -392,16 +420,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     one = _num(rule.get("one_formation_at_most_afy_per_acre"))
                     one = one if one and by_aq and 0 < one < cap else None
                     if by_aq:
-                        # the ceiling depends on the aquifer a well is completed in, which the parcel record does not
-                        # settle: each case is stated, and none is multiplied out into a figure for the tract. Where the
-                        # entry names the permit the cap is on, or the unit the rule itself states it in, that is said;
-                        # and where the cap leaves part of the district out, that part is said beside it.
-                        said = f"; the rule states it as {rule['limit_as_the_rule_states_it']}" if rule.get("limit_as_the_rule_states_it") else ""
-                        c["facts"].append(f"{name}'s rules cap {rule.get('capped_permit') or 'an operating permit'} at the lesser of the board's own determination and "
-                                          + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the {k}" for k, v in by_aq.items())
-                                          + f"{said} — a ceiling on a permit, not a grant ({cite})")
-                        if rule.get("where_the_cap_does_not_reach"):
-                            c["facts"].append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
+                        # with a scalar beside them, none of the cases is multiplied out into a figure for the tract
+                        c["facts"] += cases
                         if one:
                             note = rule.get("one_formation_at_most_note")
                             c["facts"].append(f"{name}'s rules hold a tract to {cap:g} acre-ft per contiguous acre a "
@@ -409,9 +429,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                               f"on this tract's {_acres(acres)} — and one formation to at most "
                                               f"{one:g}" + (f" ({note})" if note else "") + f" ({cite})")
                     else:
+                        each = ", for each aquifer layer under the land" if layered else ""
                         c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year"
                                           f" — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)}{beside}"
-                                          f" ({cite})")
+                                          f"{each} ({cite})")
                     if need > 0:
                         if permitted >= need and one and one * acres < need:
                             c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {permitted:,.0f} the rules "
@@ -422,11 +443,91 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         elif permitted >= need:
                             s += 8.0
                             c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
+                        elif len(mapped) > 1:
+                            n_map = len(mapped)
+                            n_need = math.ceil(need / permitted - 1e-9)
+                            under = ", ".join(mapped[:-1]) + " and " + mapped[-1]
+                            if n_need <= n_map:
+                                c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {permitted:,.0f} the "
+                                                      "rules allow this acreage in one aquifer layer, and they count "
+                                                      "the figure for each layer under the land: it would take "
+                                                      f"wells in at least {n_need} of the {n_map} aquifers the "
+                                                      f"record maps under this parcel ({under}), each within the "
+                                                      f"figure, or roughly {need / cap:,.0f} contiguous acres of "
+                                                      "rights in one layer")
+                            else:
+                                s -= 10.0
+                                more = (need - permitted * n_map) / (cap * n_map)
+                                c["penalties"].append(f"district cap short of the target: {permitted:,.0f} "
+                                                      f"acre-ft/yr allowed on {_acres(acres)} in each aquifer "
+                                                      f"layer, {permitted * n_map:,.0f} across the {n_map} aquifers "
+                                                      f"the record maps under this parcel, against {need:,.0f} "
+                                                      f"needed — about {more:,.0f} more contiguous acres of "
+                                                      "groundwater rights, or a utility supply")
+                                c["estimates"].append(f"{name}'s {cap:g} af/ac rule, counted for each of {n_map} "
+                                                      f"aquifer layers, means the target needs roughly "
+                                                      f"{need / (cap * n_map):,.0f} contiguous acres of rights")
+                            c["confirm"].append(f"{name}: which aquifer layers under this tract the per-acre figure "
+                                                f"may be counted on — the record maps the {under}, and the rules "
+                                                "count the figure for each layer")
                         else:
                             s -= 10.0
                             more = (need - permitted) / cap
                             c["penalties"].append(f"district cap short of the target: {permitted:,.0f} acre-ft/yr allowed on {_acres(acres)} against {need:,.0f} needed — about {more:,.0f} more contiguous acres of groundwater rights, or a utility supply")
                             c["estimates"].append(f"{name}'s {cap:g} af/ac rule means the target needs roughly {need / cap:,.0f} contiguous acres of rights")
+                elif by_aq and acres > 0:
+                    # FIGURES BY AQUIFER AND NONE FOR THE TRACT (2026-12-15). Lost Pines GCD's Rule 9.1.A limits a
+                    # permit applied for after June 21, 2023 to a figure for the aquifer unit its well is completed
+                    # in, six units from 0.2 to 1.6 acre-feet an acre, and gives the tract as a whole no figure. Each
+                    # case is stated, and multiplied out on the tract's acres as the most that unit could allow: the
+                    # acres are known, and which units lie under them is not. A need every listed unit covers is
+                    # supported as a scalar cap would support it. One that only some cover turns on the unit a well
+                    # reaches and scores nothing. One over the best unit is short of the rule, unless the entry says
+                    # the acreage is counted unit by unit (`per_aquifer_layer`): then it is held to the units together,
+                    # and between the best one and all of them it would take wells in more than one.
+                    figs: dict[str, float] = {}
+                    for k, v in by_aq.items():
+                        fig = _num(v)
+                        if fig:
+                            figs[str(k)] = fig
+                    ranked = sorted(figs.items(), key=lambda kv: -kv[1])
+                    c["facts"] += cases
+                    if ranked:
+                        c["facts"].append(f"on this tract's {_acres(acres)} that is at most "
+                                          + ", ".join(f"{v * acres:,.0f} acre-ft/yr from the {k}" for k, v in ranked)
+                                          + " — each counted only on the acres that lie over that aquifer")
+                        c["confirm"].append(f"{name}: which of these aquifers lie under this tract, and which a well "
+                                            "here would produce from — the per-acre figure follows the aquifer")
+                    if need > 0 and ranked:
+                        best_k, best = ranked[0]
+                        together = sum(figs.values()) if layered else best
+                        fit = [k for k, v in ranked if v * acres >= need]
+                        if len(fit) == len(ranked):
+                            s += 8.0
+                            c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on "
+                                                  "this acreage alone in any aquifer it lists; the permit is still "
+                                                  "the board's decision")
+                        elif fit:
+                            these = (f"the figure of the {fit[0]} allows" if len(fit) == 1 else
+                                     "the figures of the " + ", ".join(fit[:-1]) + " and " + fit[-1] + " allow")
+                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within what {these} on this acreage "
+                                                  "and over what the others allow: it turns on the aquifer a well "
+                                                  "here reaches")
+                        elif together * acres >= need:
+                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {best * acres:,.0f} any one "
+                                                  f"aquifer allows on this acreage (the {best_k}) and within the "
+                                                  f"{together * acres:,.0f} the listed aquifers allow together: the "
+                                                  "rules count acreage aquifer by aquifer, so it would take wells "
+                                                  "in more than one, each within its own figure")
+                            c["confirm"].append(f"{name}: that one tract may hold a permit in each aquifer beneath "
+                                                "it, each at its own figure — the rules count acreage aquifer by "
+                                                "aquifer and do not say so in terms")
+                        else:
+                            s -= 8.0
+                            c["penalties"].append(f"district cap short of the target: at most "
+                                                  f"{together * acres:,.0f} acre-ft/yr on {_acres(acres)} from "
+                                                  + ("every aquifer the rule lists together" if layered
+                                                     else "the best aquifer") + f" against {need:,.0f} needed")
                 elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
                     by = rule["by_aquifer_afy_per_acre"]
                     c["facts"].append(f"{name} caps production by aquifer: " + ", ".join(f"{k} {v:g} af/ac" for k, v in by.items()) + f" ({cite})")

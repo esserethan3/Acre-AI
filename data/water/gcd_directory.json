@@ -4243,7 +4243,7 @@
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=926588372002009&rn=RN101281442"
    },
    "rules_key":"Lost Pines GCD",
-   "rules_status":"REPORTED",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"http://www.lostpineswater.org/"

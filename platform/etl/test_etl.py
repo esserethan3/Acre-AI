@@ -21799,7 +21799,10 @@ _be_acres = _be["absolute_cap_afy_per_new_well"] / _be["production_limit_afy_per
 check(_be_acres == 640.0 and "a full survey section" in _be.get("the_per_well_cap_is_exactly_one_section_of_allowance", ""),
       f"the two meet at {_be_acres:.0f} acres — exactly a survey section, so more acreage needs more wells")
 # The two limbs are worded differently and the difference is left open, not resolved.
-check("CONTIGUOUS" in _be.get("the_volume_and_capacity_limbs_are_worded_differently", "")
+# Restated 2026-12-15: the rule's word is lower case. The capitals were this store's stress, and they went
+# when the rulebook's text came to be held and the quote was checked against it.
+check("per contiguous acre owned or operated'" in _be.get("the_volume_and_capacity_limbs_are_worded_differently", "")
+      and "with no contiguity word" in _be["the_volume_and_capacity_limbs_are_worded_differently"]
       and "this store does not decide it" in _be["the_volume_and_capacity_limbs_are_worded_differently"],
       "and the contiguity asymmetry between the capacity and volume limbs is recorded, not resolved")
 # Third district with the identical 10 gpm/acre rule; the arithmetic must agree across all three.
@@ -44136,7 +44139,10 @@ check({k: v for k, v in _v367.items() if k != "term_or_temporary_permit"}
       and _b367["production_water_requires_permit"]["rule"] == "Rule 3.1(B)(4); Rule 3.1(A)"
       and _b367["export_permit_required"]["rule"] == "Rule 3.5(B)(8), (D)(8); Rule 3.1(B)(9)(e); Rule 2 (Operating Permit)"
       and _b367.get("source_sha256") == "2371892e62ca0eb79cebe47078ae5a5cd317d4d60e246e281860898e2a6b9c4d"
-      and _b367.get("source_url", "") == _e367.get("source_url", "") + "?ver=1789144102000"
+      # Restated 2026-12-15: the entry names the block's address whole, its version mark too, so that the
+      # quote tool holds the base fields to the same copy. Before, the entry gave the address without it.
+      and _b367.get("source_url", "").endswith(".pdf?ver=1789144102000")
+      and _b367.get("source_url", "") == _e367.get("source_url", "")
       and str(_b367.get("read_on")) == "2026-11-14" and "amended through September 10, 2025" in _b367.get("read_from", ""),
       "  the rig-supply well exempt on the statute's terms once registered, production water under an Operating "
       "Permit the District may not deny, a permitted well metered, export only under an Operating Permit, frac water "
@@ -52963,6 +52969,88 @@ check(len(_thev15) == 3 and "is over the 50 acre-ft a year" in _thev15[0] and "(
 del (_rdev15, _ymlev15, _dtev15, _fhev15, _ruev15, _EVev15, _eev15, _bdev15, _wev15, _dlev15, _SUPev15, _TURNev15,
      _kaev15, _gcev15, _g90ev15, _g500ev15, _wiev15, _noev15, _goffev15, _thev15, _keepev15, _mvev15, _nev15,
      _aev15, _bev15)
+
+# -------------------- eight more rulebooks held, and twelve entries name the rulebook they were read from (2026-12-15)
+# Nine documents were not asked on the first fetch of that day, though each sits elsewhere than on a host that had
+# refused. The rules reader asked for them: eight came, each the bytes its block names, and a file-sharing site's
+# robots.txt disallows the ninth. Seven are texts and one is a scan with no text layer. Pecan Valley GCD's file was
+# put on its site again on November 30, 2026 with other bytes and the same text, and its block names the bytes
+# served now. Twelve entries gave their District's site as the source of base fields read from the edition their
+# block names: they name the document, so their base fields are held to it as well. Sixteen corrections were made
+# on the way, in six entries, none moving a figure.
+print("\neight more rulebooks are held, and twelve entries name the rulebook their base fields were read from")
+_qann15 = os.path.join(_REPO, "platform", "qa")
+_spnn15 = list(sys.path)
+sys.path.insert(0, _qann15)
+import rule_quotes_check as _rqnn15                                           # noqa: E402
+import yaml as _ymlnn15                                                       # noqa: E402
+sys.path[:] = _spnn15
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhnn15:
+    _runn15 = _ymlnn15.safe_load(_fhnn15)["districts"]
+_NAMEDnn15 = ("High Plains UWCD No.1", "Headwaters Groundwater Conservation District",
+              "Brewster County Groundwater Conservation District", "Edwards Aquifer Authority",
+              "Sutton County Underground Water Conservation District",
+              "Llano Estacado Underground Water Conservation District", "McMullen Groundwater Conservation District",
+              "Terrell County Groundwater Conservation District", "Goliad County Groundwater Conservation District",
+              "Southwestern Travis County Groundwater Conservation District", "Bee Groundwater Conservation District",
+              "Pecan Valley Groundwater Conservation District")
+_docnn15 = [_k for _k, _e in _runn15.items() if isinstance(_e, dict) and _rqnn15.block_of(_e).get("source_url")]
+_samenn15 = [_k for _k in _docnn15 if _runn15[_k].get("source_url") == _runn15[_k]["oilfield"]["source_url"]]
+_CCnn15 = _runn15["Colorado County Groundwater Conservation District"]
+check(len(_docnn15) == 92 and len(_samenn15) >= 79 and set(_NAMEDnn15) <= set(_samenn15)
+      and _CCnn15["source_url"] != _CCnn15["oilfield"]["source_url"]
+      and "18 June 2025" in _CCnn15["source_title"] and "March 18, 2026" in _CCnn15["oilfield"]["read_from"],
+      f"{len(_samenn15)} of the {len(_docnn15)} entries with a block name the block's document as the source of their "
+      "base fields, twelve of them since 2026-12-15: eleven of one edition with their block by their dates, and one "
+      "whose rules are undated in both. Colorado County GCD's does not: its base fields are the rules as amended in "
+      "June 2025, and its block the rules as amended in March 2026")
+_GOnn15 = _runn15["Goliad County Groundwater Conservation District"]
+_HCnn15 = _runn15["Hill Country UWCD"]
+_PVnn15 = _runn15["Pecan Valley Groundwater Conservation District"]
+_BEnn15 = _runn15["Bee Groundwater Conservation District"]
+_SWnn15 = _runn15["Southwestern Travis County Groundwater Conservation District"]
+_RKnn15 = _runn15["Rusk County Groundwater Conservation District"]
+check("District\u2019s boundaries" in _GOnn15["oilfield"]["export_permit_required"]["quote"]
+      and "'The Plan may place production restrictions on Exempt (Registered) wells." in
+      _GOnn15["the_drought_plan_reaches_exempt_wells_only_by_invitation"]
+      and "utility\u2019s corresponding" in _GOnn15["export"]
+      and "'Depth of Well' and 'Acre Foot of Water Per Acre Per Year'" in _GOnn15["basis"]
+      and "'means the service needs or service area of the retail public utility'" in
+      _HCnn15["a_retail_public_utility_measures_service_area_differently"]
+      and "(e)(2), (e) (3) and (e-1)'" in _HCnn15["export_fee"]
+      and "'The district is composed" not in _HCnn15["counties"]
+      and "squared times pi over 43,560 = 58 acres" in _RKnn15["basis"]
+      and "per contiguous acre owned or operated'" in _BEnn15["the_volume_and_capacity_limbs_are_worded_differently"]
+      and "District\u2019s evaluation" in
+      _SWnn15["the_volume_is_set_on_REASONABLENESS_AND_NECESSITY_and_the_rule_says_so"]
+      and "applicant\u2019s'" in _PVnn15["basis"]
+      and not any(_w in _v for _e in (_GOnn15, _BEnn15) for _v in _e.values() if isinstance(_v, str)
+                  for _w in ("The Plan MAY", "per CONTIGUOUS acre")),
+      "  what the texts corrected stands: Goliad County GCD's block quotes its rule with the apostrophe the text "
+      "curls, as three base fields now do, two capitals put in for stress are the rules' small letters, Hill "
+      "Country UWCD's passages are its plan's characters, a statute's words and another district's rule stand "
+      "without quote marks, and Rusk County GCD's formula is said in words")
+check(_PVnn15["oilfield"]["source_sha256"] == "f17270a6c29b5d517bf7ec7ff4096badcfdab0c346434987b7cb3a4549533d65"
+      and _PVnn15["oilfield"]["read_on"] == "2026-10-29"
+      and _PVnn15["source_url"] == _PVnn15["oilfield"]["source_url"],
+      "  Pecan Valley GCD's block names the bytes its address serves since November 30, 2026: the same text as the "
+      "bytes it was read from, by its length and by every passage the rules reader kept in September")
+_FLnn15 = [(_k, _f, _v) for _k, _e in _runn15.items() if isinstance(_e, dict)
+           for _f, _v in _e.items() if isinstance(_v, str)]
+check(not [(_k, _f) for _k, _f, _v in _FLnn15 if _rqnn15.unpaired(_v)]
+      and not [(_k, _f) for _k, _f, _v in _FLnn15 for _q in _rqnn15.quoted(_v) if "..." in _q or "\u2026" in _q]
+      and not [(_k, _f) for _k, _f, _v in _FLnn15 if "\\" in _v],
+      f"  across every entry, {len(_FLnn15):,} fields, no field has a quote mark left over, no quoted passage leaves "
+      "words out with dots, and no field holds a backslash")
+_gnn15 = _rqnn15.check_all()
+check(_gnn15["misses"] == 0 and _gnn15["a_mark_left_over"] == 0
+      and (_gnn15["held"] < 60 or (_gnn15["quotes"] >= 1200 and _gnn15["base_fields_held"] >= 60
+                                   and _gnn15["held"] - _gnn15["base_fields_held"] <= 1)),
+      f"  on this machine {_gnn15['held']} of {_gnn15['entries']} documents are held with their text, "
+      f"{_gnn15['base_fields_held']} of them held to their base fields too, and {_gnn15['quotes']:,} quotes are held "
+      "to them, none not its text's")
+del (_qann15, _spnn15, _rqnn15, _ymlnn15, _fhnn15, _runn15, _NAMEDnn15, _docnn15, _samenn15, _CCnn15, _GOnn15, _HCnn15,
+     _PVnn15, _BEnn15, _SWnn15, _RKnn15, _FLnn15, _gnn15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

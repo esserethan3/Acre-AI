@@ -462,6 +462,23 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 mapped = [a for f in ("parcel.major_aquifer", "parcel.minor_aquifer")
                           for a in (" ".join(x.split()) for x in str(rec.get(f) or "").split(" / "))
                           if a and a.upper() != "NONE"] if layered and cap and not by_aq else []
+                # A FIGURE THAT TURNS ON A WELL'S DEPTH (2026-12-15). Evergreen UWCD's Rule 7.9(c)(1) permits a new
+                # well in the Gulf Coast, the Yegua-Jackson and its other minor aquifers by the depth it is screened
+                # at: half an acre-foot an acre a year above 400 feet, one to 600 and two below. The entry's scalar
+                # is the most any well gets, and the record does not say how deep a well on the tract would go. An
+                # entry holds such a rule in `figure_by_well_depth`: aquifers, says, rule and least_afy_per_acre. It
+                # is a thing to confirm (further down), said where the record maps one of those aquifers under the
+                # parcel, or maps none at all. And where every aquifer the record maps is one of them, a need over
+                # the least figure is not called supported: it turns on the depth of the well.
+                by_depth = rule.get("figure_by_well_depth")
+                by_depth = by_depth if isinstance(by_depth, dict) and by_depth.get("says") else {}
+                depth_under = [a.lower() for f in ("parcel.major_aquifer", "parcel.minor_aquifer")
+                               for a in (" ".join(x.split()) for x in str(rec.get(f) or "").split(" / "))
+                               if a and a.upper() != "NONE"] if by_depth else []
+                depth_here = [str(a) for a in by_depth.get("aquifers") or []
+                              if " ".join(str(a).lower().split()) in depth_under]
+                depth_least = _num(by_depth.get("least_afy_per_acre")) if by_depth else None
+                depth_only = bool(depth_here) and len(depth_here) == len(set(depth_under))
                 if cap and acres > 0:
                     permitted = cap * acres
                     # A TOTAL ACROSS FORMATIONS IS NOT WHAT ONE FORMATION ALLOWS (2026-12-15). Post Oak Savannah GCD's
@@ -493,6 +510,12 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                                   f"{one * acres:,.0f} one formation allows at {one:g} acre-ft an "
                                                   "acre: it would take wells in more than one formation, each within "
                                                   "its own figure")
+                        elif permitted >= need and depth_only and depth_least and depth_least * acres < need:
+                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {permitted:,.0f} the rules "
+                                                  f"allow this acreage at {cap:g} acre-ft an acre, and over the "
+                                                  f"{depth_least * acres:,.0f} they allow a shallow well in the "
+                                                  "aquifers the record maps under this parcel: it turns on how deep "
+                                                  "a well here is screened")
                         elif permitted >= need:
                             s += 8.0
                             c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
@@ -632,6 +655,18 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         c["penalties"].append(f"the {these} aquifer{'s' if len(hit) > 1 else ''} under this parcel "
                                               f"take{'' if len(hit) > 1 else 's'} no new operating permit in {name} "
                                               "— a well would have to produce from another aquifer")
+                if by_depth and (depth_here or not depth_under):
+                    tail = ""
+                    if depth_here:
+                        tail = (" — the record maps the "
+                                + (depth_here[0] if len(depth_here) == 1
+                                   else ", ".join(depth_here[:-1]) + " and " + depth_here[-1])
+                                + " under this parcel")
+                    if depth_least and acres > 0 and need > depth_least * acres:
+                        tail += ((";" if tail else " —") + " at the least of those figures this tract's "
+                                 f"{_acres(acres)} would be permitted {depth_least * acres:,.0f} acre-ft/yr against "
+                                 f"{need:,.0f} needed")
+                    c["confirm"].append(f"{name}: {by_depth['says']} ({by_depth.get('rule') or cite}){tail}")
                 # A VOLUME AT WHICH THE RULES ASK MORE OF AN APPLICATION (2026-12-14): a hydrogeological test or
                 # report, notice to neighbours, monitoring wells, the Board in place of the General Manager. The
                 # entry lists them in `application_thresholds`, and each one the target's need reaches is said.

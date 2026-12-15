@@ -5834,6 +5834,17 @@ record cites by hash is on `main`.
   against 45 and the type check 98 against 105; the checkout took 55 seconds against 47. The job ended 11.2
   minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
   that commit's `checks.sh`.
+- *2026-12-15, #281:* application thresholds read from ten rulebooks newly held, `a36297f4`. `checks.sh` passed in
+  full in 15.3 minutes (14:13 to 14:28 UTC), its ETL suite at 9,413 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3688 (id 49563359777), passed every step from 14:29 to 14:35 UTC, in 6.0 minutes, on its first
+  attempt, its checkout in 96 seconds. #281 merged with a merge commit, `a8c591e9`, at 14:35 UTC. The push that
+  merged it ran the full job, run 3689 (id 49564703624), from 14:35 to 14:53 UTC: every suite and the type check
+  passed, in 18.2 minutes, against run 3687's 18.8. The ETL suite took 7.8 minutes against 8.3, the app smoke 15
+  seconds against 42, the presentation suite 56 against 63, the portal suite 126 against 137, the tenancy suite 42
+  against 45 and the type check 91 against 98; the checkout took 64 seconds against 55. The job ended 11.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8102,36 +8113,29 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** Evergreen UWCD, found on 2026-12-15. Its base
-  fields rest on the rules as amended April 25, 2025, and its oilfield block on the rules as amended August 21,
-  2026, which are held here now. The later text keeps the 2 acre-feet an acre a year, and says more than the entry
-  does. Rule 6.1(a)(1) exempts a new well drilled after August 21, 2026 only for domestic use, livestock or
-  poultry, on more than 10 acres. Rule 7.9(c)(1) sets the figure of a new well in the Gulf Coast, the
-  Yegua-Jackson and the other minor aquifers by its depth: half an acre-foot an acre to 400 feet, one from 400 to
-  600 and two deeper. Rule 7.1(f) sends a request over 50 acre-feet a year to the Board, Rule 7.13 asks a
-  monitoring well over 4,000 and of any permit for power generation or a data or computing center, and Rule 7.11
-  asks three monitoring wells over 5,000 from 2,500 acres. Read the entry again whole from that text.
-  Blanco-Pedernales GCD's base fields were read on 2026-12-14 from its rules of October 15, 2026 (the section
-  "Blanco-Pedernales GCD's rules adopted October 15, 2026: every field from the later text"), after Duval County
-  GCD's, Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands
-  GCD's. Calhoun County GCD's block is the one that still carries `superseded`: its revised rules are a scan. When
-  a later rulebook is found and the earlier one still answers at its address, fetch it by the reader's own route
-  and compare the two texts line by line.
+- **Entries not yet read from the later rules (from 2026-12-14):** none. Evergreen UWCD's base fields were the
+  last, found and read on 2026-12-15 from its rules as amended August 21, 2026 (the section "Evergreen UWCD's
+  rules of August 21, 2026: every field from them, and a figure set by well depth"). Blanco-Pedernales GCD's base
+  fields were read on 2026-12-14 from its rules of October 15, 2026 (the section "Blanco-Pedernales GCD's rules
+  adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill County UWCD's,
+  Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County GCD's block is
+  the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is found and the
+  earlier one still answers at its address, fetch it by the reader's own route and compare the two texts line by
+  line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Twenty-nine entries list
-  forty-six, three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines and
-  Fayette County GCDs, the section "Application thresholds read from eight more rulebooks held here" and the
-  section "Application thresholds read from ten rulebooks newly held here"). Not listed: Evergreen UWCD's three,
-  which wait on its entry (the item before this one). Guadalupe County GCD's drought plan at 200 acre-feet a year,
-  whose rule the entry does not quote. Middle Trinity GCD's report in its two zones, which turns on a well's rate
-  in gallons a minute. Kimble County GCD's two lines: two acre-feet for each irrigated acre, which the record's
-  acres are not, and 25 acre-feet a year for commercial or industrial use, where the entry does not quote whether
-  the rule says "more than" (its site's robots.txt answered 403, and is not asked again). Reeves County GCD's six
-  acre-feet an acre, which is also its cap. A daily figure is held to the average day of a year's need: a peak may
-  reach it sooner, and the read knows nothing of peaks. A figure the rules count on what a well is capable of
-  producing, as Brazos Valley GCD's are, is held to the need all the same, and the line says how the rule counts
-  it.
+  read says a district's closed aquifers and its application thresholds", below). Thirty entries list forty-nine,
+  three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines, Fayette County GCDs
+  and Evergreen UWCD, the section "Application thresholds read from eight more rulebooks held here" and the
+  section "Application thresholds read from ten rulebooks newly held here"). Not listed: Guadalupe County GCD's
+  drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle Trinity GCD's report in its
+  two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two lines: two acre-feet for
+  each irrigated acre, which the record's acres are not, and 25 acre-feet a year for commercial or industrial use,
+  where the entry does not quote whether the rule says "more than" (its site's robots.txt answered 403, and is not
+  asked again). Reeves County GCD's six acre-feet an acre, which is also its cap. A daily figure is held to the
+  average day of a year's need: a peak may reach it sooner, and the read knows nothing of peaks. A figure the
+  rules count on what a well is capable of producing, as Brazos Valley GCD's are, is held to the need all the
+  same, and the line says how the rule counts it.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -8159,6 +8163,18 @@ line that needs another of the parcel's fields stays silent there, which is not 
   carry one that is a refresh or more behind, and say which count it belonged to where that is known. When one of
   those stores' builders is next touched, put the breakdown in the store's meta and let its line say it, and take
   it out of the note.
+- **A use the rules single out (from 2026-12-15):** Evergreen UWCD's Rule 7.13 asks a monitoring well, with
+  telemetry and at the expense of the permittee, of any permit for power generation or a data or computing center,
+  at any volume. The water read holds a need to volumes and is told no use. It says the requirement where a need
+  passes the 4,000 acre-feet a year of the same rule, and not below. When the read is given what a target is for,
+  say it at any volume.
+- **A figure set by well depth (from 2026-12-15):** the water read says Evergreen UWCD's figures by depth and
+  cannot apply them: the record does not say how deep a well on a tract would be screened. It names the Gulf Coast
+  and the Yegua-Jackson where the record maps them. The Cook Mountain and the rule's other minor aquifers are not
+  in the record's aquifer fields. And the rule is not at one with itself: its table allows 3 acre-feet an acre to
+  a deep well in brackish water, and Rule 7.9(d) holds all aquifers together to 2. That is a question for the
+  District's office. Nothing is drafted: a letter is Ethan's to ask for, under
+  `records_requests/deeds/EMAIL_RULES.md`.
 - **Seven entries name another address than their rulebook (from 2026-12-15):** High Plains UWCD No. 1, Headwaters
   GCD, Brewster County GCD, the Edwards Aquifer Authority, Sutton County UWCD, Llano Estacado UWCD and Terrell
   County GCD give their District's site, or another address, as the source of their base fields, and their blocks
@@ -18351,3 +18367,115 @@ per acre, at 800 and 801 acre-feet on 200 acres and at 801 on 400. And that a li
 lines. One older check is restated: it counted two thresholds per acre, and Irion County WCD's is the third,
 under the rule Sterling County UWCD's sister rulebook has with a 3 for its 4. The suite then passed in full on
 this machine: 9,413 checks, five more than before.
+
+## Evergreen UWCD's rules of August 21, 2026: every field from them, and a figure set by well depth (read 2026-12-15)
+
+**Why.** Evergreen UWCD covers Atascosa, Frio, Karnes and Wilson counties, over the Eagle Ford. Its entry's base
+fields were read from the rules as amended April 25, 2025, and its oilfield block from the rules as amended
+August 21, 2026. The later rulebook came to this machine on 2026-12-15, and the search of it for application
+thresholds (the section before this one) showed how much of it the entry did not say.
+
+**What was read.** The headings of the whole rulebook of 65 pages, and through the masker its rules on
+exemptions, permits, production and spacing, large projects, monitoring, brackish permits, transport, the
+General Manager's powers and the desired future conditions: pages 11 to 16, 20 and 21, 24 to 32, 36 to 42, 46
+and 62 to 64. Every base field is written again from them: 21 fields where there were 9, with 36 quoted
+passages, each the text's words as written. The entry names the document now, so the quote tool holds its base
+fields with its block.
+
+- **The figure stands.** Rule 7.9(b)(1) gives the Carrizo, Wilcox, Sparta, Queen City and Edwards aquifers 2
+  acre-feet an acre a year, and Rule 7.9(d) holds all aquifers together to the same. The entry had it as 652,000
+  gallons an acre, as it read the earlier text.
+- **A figure by depth.** Rule 7.9(c)(1) permits a new well in the Gulf Coast, the Yegua-Jackson, the Cook Mountain
+  and the other minor aquifers by the depth it is screened at: half an acre-foot an acre a year above 400 feet,
+  one from 400 to 600 and two below 600, or three below 600 in water of 5,000 mg/L of dissolved solids or more. It
+  applies to a well applied for after August 27, 2021. The entry said nothing of it.
+- **A narrower exemption.** A well existing on August 21, 2026 that cannot produce more than 25,000 gallons a day
+  is exempt whatever it is for. A new well is exempt only for domestic use, livestock or poultry, on more than 10
+  acres, one to every 10 acres (Rule 6.1(a)(1)). A small new well for any other use needs a permit.
+- **Three thresholds.** The General Manager may grant a permit of 50 acre-feet a year or less, so more goes to the
+  Board (Rule 7.1(f)). A permit over 4,000 provides the District a monitoring well, and so does any permit for
+  power generation or a data or computing center (Rule 7.13). Wells able to yield over 5,000 from 2,500 acres or
+  more take three monitoring wells first, and have their permit suspended or cut where those fall 50 feet below
+  their baseline for three months (Rule 7.11).
+- **And the rest.** Spacing of one foot for each gallon a minute, three in the Gulf Coast and minor aquifers (Rule
+  7.9(a)). One well of twelve gallons a minute on a tract under ten acres (Rule 7.9(e)). Permits of five years
+  (Rule 7.4(b)). Two DFC threshold levels, at 65 and 90 percent of the drawdown adopted, with Depletion Management
+  Zones as the instrument and no zone drawn yet (Rule 16.1(d)). Brackish permits in the Carrizo and Wilcox to 3
+  acre-feet an acre (Rule 10.1). A transport permit for all water that leaves, under Section 11, where the entry
+  had cited the earlier rulebook's Rule 9.
+
+### A figure that turns on a well's depth
+
+**What the water read does with a figure by depth.** The scalar stays the most any well gets. An entry holds
+such a rule in a new field, `figure_by_well_depth`: the aquifers it names, what it says, its rule and its least
+figure. The read then does three things, and Evergreen UWCD's is the one entry that holds one.
+
+- **It says the rule as a thing to confirm** where the record maps one of the rule's aquifers under the parcel,
+  naming them, or maps no aquifer at all. Over the Carrizo-Wilcox, the Queen City and the Sparta alone it says
+  nothing: the rule does not reach a well there.
+- **It says what the least figure would allow** where the need is over that, on the tract's acres.
+- **It gives no credit for the per-acre rule** where every aquifer the record maps is one of the rule's and the
+  need is within the scalar and over the least figure. Such a need turns on the depth of the well, and the read
+  says so. Where the Carrizo-Wilcox lies under the parcel too, a deep well may still have the 2, and the credit
+  stays.
+
+Of 300 acre-feet a year on 200 acres where the record maps the Carrizo-Wilcox, the Gulf Coast and the
+Yegua-Jackson, the read says:
+
+> Evergreen UWCD: a new well in the Gulf Coast, the Yegua-Jackson, the Cook Mountain or another minor
+> aquifer is permitted by its depth, up to half an acre-foot an acre a year where it is screened above 400
+> feet, one from 400 to 600 feet and two below 600, or three below 600 where the water holds 5,000 mg/L of
+> dissolved solids or more (Rule 7.9(c)(1)) — the record maps the Gulf Coast and Yegua-Jackson under this
+> parcel; at the least of those figures this tract's 200 acres would be permitted 100 acre-ft/yr against 300
+> needed
+
+And where it maps the Gulf Coast alone, in place of the credit:
+
+> 300 acre-ft/yr is within the 400 the rules allow this acreage at 2 acre-ft an acre, and over the 100 they
+> allow a shallow well in the aquifers the record maps under this parcel: it turns on how deep a well here
+> is screened
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| Evergreen UWCD's base fields | 9 | 21 |
+| its quoted passages held to the rulebook | 6 | 42 |
+| entries that list application thresholds | 29 | 30 |
+| thresholds listed | 46 | 49 |
+| quotes held to a text on this machine | 1,074 | 1,110 |
+| entries checked in their base fields too | 47 | 48 |
+| not the text's | 0 | 0 |
+
+With main's code and store beside the working ones, every entry was read at four needs over four sets of mapped
+aquifers, 1,536 reads. No entry but Evergreen UWCD's reads differently. Its own read cites the later rulebook,
+says the rule by depth, tells a need over 50 acre-feet a year of the Board, and withholds the credit of 8 points
+in the one case above. No status or cap moved in the rules store, and its oilfield block is untouched. On the
+districts page its row holds every topic now, with no management zone drawn, and links the rulebook, and the
+page's counts of three topics move by one. The seven golden rows that read the store by its hash were stale with
+no word moved, and are stamped again.
+
+### What is not done
+
+- **The depth of a well** is not on the record, so the read cannot say which figure a tract would get.
+- **The Cook Mountain and the other minor aquifers** of the rule are not in the record's aquifer fields. A tract
+  over them alone, with the Carrizo-Wilcox mapped beneath, is read at the 2.
+- **The rule's own 3 and 2.** The table allows 3 acre-feet an acre to a deep well in brackish water, and Rule
+  7.9(d) holds all aquifers together to 2. The entry says both and settles neither (the to-do list).
+- **A use.** The monitoring well asked of a power or data center permit at any volume is said only over 4,000
+  acre-feet a year (the to-do list).
+- **The fee store** reads this District from its own fee schedule for fiscal 2026 and 2027, a document apart from
+  the rules. It was not touched.
+- **Pages not read for the entry:** the definitions, the Board and the District (pages 3 to 10), the District's
+  considerations and the standard permit provisions (17 to 19, 22 and 23), reporting past its first rule and well
+  specifications (33 to 35), hearings and enforcement (43 to 45, 47 to 61) and the last page. The oilfield block
+  was read from the same rulebook in October.
+
+### Tests
+
+A new block of five checks. The entry's fields, and that they name the rulebook its block names. The figure by
+depth and the three thresholds. Where the read says the rule by depth and where it does not. The credit withheld
+over the Gulf Coast alone, against the same parcel with the rule taken away, and kept at a smaller need. And the
+thresholds at 50, 51 and 5,500 acre-feet a year, with the read unmoved over the Carrizo-Wilcox. The block of the
+section before this one held that this entry listed no threshold yet, and is restated. The suite then passed in
+full on this machine: 9,418 checks, five more than before. Pyright finds no error in the water read.

@@ -52718,8 +52718,9 @@ del (_qahq15, _sphq15, _rqhq15, _jshq15, _ymlhq15, _fhhq15, _ruhq15, _FLhq15, _Q
 # rules ask more of an application. Each of the thirty texts was searched for a yearly or daily volume beside a
 # study, a test, a hearing or the General Manager, and every page the search found was read. Ten state one, and their
 # entries list it now beside a field that quotes the rule. One of them, Irion County WCD's, is stated per acre.
-# Evergreen UWCD's rulebook states three, and its entry is left for a reading of its own, since its base fields rest
-# on an earlier rulebook than its block's.
+# Evergreen UWCD's rulebook states three, and its entry was left for a reading of its own, since its base fields
+# rested on an earlier rulebook than its block's. (That reading followed the same day, in the block on Evergreen
+# UWCD's entry below, which holds its three thresholds: this block no longer says the entry lists none.)
 print("\nTen more entries list the volumes at which their rules ask more of an application")
 import readiness as _rdtn15                                                   # noqa: E402
 import yaml as _ymltn15                                                       # noqa: E402
@@ -52823,15 +52824,145 @@ for _ktn15 in _NEWtn15:
 _cbtn15 = _rutn15[_CTtn15]["basis"]
 check(not _mvtn15
       and "'an annual amount of groundwater equal to:' and, over the page, '(i) 1 acre-foot per Contiguous" in _cbtn15
-      and _rutn15[_CTtn15]["source_url"].endswith(".pdf")
-      and not _rutn15["Evergreen UWCD"].get("application_thresholds"),
+      and _rutn15[_CTtn15]["source_url"].endswith(".pdf"),
       "  a threshold is a step in an application: with the ten lists taken away, each entry's score, facts, "
       "estimates, penalties and other things to confirm are the same at 300 and at 2,500 acre-feet a year. Central "
       "Texas GCD's entry names the document it was read from, and its quote of the per-acre rule is cut where a "
-      "page ends. Evergreen UWCD's entry lists none yet")
+      "page ends")
 del (_rdtn15, _ymltn15, _fhtn15, _rutn15, _CTtn15, _CBtn15, _CPtn15, _CUtn15, _IRtn15, _KEtn15, _MNtn15, _REtn15,
      _TGtn15, _WTtn15, _NEWtn15, _alltn15, _lntn15, _edgetn15, _mvtn15, _ktn15, _ntn15, _etn15, _keeptn15, _atn15,
      _btn15, _cbtn15)
+
+# -------------------- Evergreen UWCD's entry, read again from its rules of August 21, 2026 (2026-12-15)
+# The entry's base fields were read from the rules as amended April 25, 2025, and its oilfield block from those of
+# August 21, 2026, which came to this machine that day. The later text keeps the 2 acre-feet an acre a year and says
+# more than the entry did: a new well's exemption is narrower, the figure of a new well in the Gulf Coast, the
+# Yegua-Jackson and the other minor aquifers turns on its depth, and three volumes ask more of an application. The
+# water read holds the scalar as the most any well gets. It says the rule by depth as a thing to confirm where the
+# record maps one of those aquifers under the parcel, or maps none, and it does not call a need supported where the
+# only aquifers mapped are those and the need is over what a shallow well is allowed.
+print("\nEvergreen UWCD's entry is its rules of August 21, 2026, and the water read says a figure set by well depth")
+import readiness as _rdev15                                                   # noqa: E402
+import yaml as _ymlev15                                                       # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtev15                                              # noqa: E402
+sys.path.pop(0)
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhev15:
+    _ruev15 = _ymlev15.safe_load(_fhev15)["districts"]
+_EVev15 = "Evergreen UWCD"
+_eev15 = _ruev15[_EVev15]
+_bdev15 = _eev15.get("figure_by_well_depth") or {}
+check(_eev15["source_url"] == _eev15["oilfield"]["source_url"] and _eev15["as_of"] == "2026-08-21"
+      and _eev15["source_title"] == _eev15["oilfield"]["read_from"] and _eev15["status"] == "VERIFIED"
+      and _eev15["production_limit_afy_per_acre"] == 2.0 and _eev15["exempt_gpd"] == 25000
+      and "up to a maximum production of 2 acre-feet/acre/year'" in _eev15["basis"]
+      and "exceed the maximum production limit of 2 acre-feet per surface acre per year for all aquifers combined"
+      in _eev15["basis"] and "652,000" not in _eev15["basis"]
+      and "'new wells drilled after August 21, 2026'" in _eev15["exempt_note"]
+      and "'and only one exempt well is allowed for every 10 acres'" in _eev15["exempt_note"]
+      and "'A District-issued transport permit is required for all water that is transported out of the District.'"
+      in _eev15["export"] and "Rule 9)" not in _eev15["export"]
+      and _eev15["management_zones"].startswith(_dtev15.NO_ZONES),
+      "Evergreen UWCD's base fields name the rulebook its oilfield block names, as amended August 21, 2026: 2 "
+      "acre-feet an acre a year for all aquifers combined, an exemption that a new well has only for domestic use, "
+      "livestock or poultry on more than 10 acres, a transport permit under Section 11 where the entry had cited the "
+      "earlier rulebook's Rule 9, and no management zone drawn")
+check(_bdev15.get("aquifers") == ["Gulf Coast", "Yegua-Jackson"] and _bdev15.get("least_afy_per_acre") == 0.5
+      and _bdev15.get("rule") == "Rule 7.9(c)(1)" and "half an acre-foot an acre a year" in _bdev15.get("says", "")
+      and "'with no well screens less than 400 feet bgs'" in _eev15["the_figure_by_depth_as_the_rule_states_it"]
+      and "after August 27, 2021" in _eev15["the_figure_by_depth_as_the_rule_states_it"]
+      and [(_t["volume"], _t["unit"], _t.get("reached_when"), _t["rule"]) for _t in _eev15["application_thresholds"]]
+      == [(50, "afy", "above", "Rule 7.1(f)"), (4000, "afy", "above", "Rule 7.13"),
+          (5000, "afy", "above", "Rule 7.11")]
+      and "50 acre-feet per year or less" in _eev15["what_a_larger_application_brings"]
+      and "'permittee is permitted for over 4000 acre-feet/year'" in _eev15["what_a_larger_application_brings"]
+      and "greater than 5,000 acre/feet of groundwater annually from 2,500 acres or more of contiguous property"
+      in _eev15["what_a_larger_application_brings"]
+      and "power generation and/or data/computing centers" in _eev15["what_a_larger_application_brings"],
+      "  it holds the figure by well depth the rules set in the Gulf Coast, the Yegua-Jackson and the other minor "
+      "aquifers, half an acre-foot an acre at the least, and three thresholds: the Board over 50 acre-feet a year, a "
+      "monitoring well over 4,000 and for any power or data center permit, three monitoring wells over 5,000")
+
+
+def _wev15(need, major=None, minor=None, acres=200.0):
+    _r = {"parcel.gcd": _EVev15, "parcel.gross_acres": acres}
+    if major:
+        _r["parcel.major_aquifer"] = major
+    if minor:
+        _r["parcel.minor_aquifer"] = minor
+    return _rdev15.water_readiness(_r, {"water_afy": need})
+
+
+def _dlev15(w):
+    return [_c for _c in w["confirm"] if "is permitted by its depth" in _c]
+
+
+_SUPev15 = "the district's per-acre rule supports"
+_TURNev15 = "it turns on how deep a well here is screened"
+_kaev15 = _wev15(300.0, "CARRIZO-WILCOX / GULF COAST", "YEGUA-JACKSON")
+_gcev15 = _wev15(300.0, "GULF COAST", "NONE")
+_g90ev15 = _wev15(90.0, "GULF COAST")
+_g500ev15 = _wev15(500.0, "GULF COAST")
+_wiev15 = _wev15(300.0, "CARRIZO-WILCOX", "QUEEN CITY / SPARTA")
+_noev15 = _wev15(300.0)
+_rdev15.district_rules()[_EVev15]["figure_by_well_depth"] = {}
+try:
+    _goffev15 = _wev15(300.0, "GULF COAST", "NONE")
+finally:
+    _rdev15.district_rules()[_EVev15]["figure_by_well_depth"] = dict(_bdev15)
+check(len(_dlev15(_kaev15)) == 1 and "(Rule 7.9(c)(1)) \u2014 the record maps the Gulf Coast and Yegua-Jackson under "
+      "this parcel; at the least of those figures this tract's 200 acres would be permitted 100 acre-ft/yr against "
+      "300 needed" in _dlev15(_kaev15)[0]
+      and any(_SUPev15 in _x for _x in _kaev15["estimates"])
+      and not _dlev15(_wiev15) and any(_SUPev15 in _x for _x in _wiev15["estimates"])
+      and _wiev15["score"] == _kaev15["score"]
+      and len(_dlev15(_noev15)) == 1 and "under this parcel" not in _dlev15(_noev15)[0]
+      and "against 300 needed" in _dlev15(_noev15)[0],
+      "  the water read says the rule by depth as a thing to confirm where the record maps the Gulf Coast or the "
+      "Yegua-Jackson under the parcel, naming them, and where it maps no aquifer. Over the Carrizo-Wilcox, the Queen "
+      "City and the Sparta alone it is not said. Where the Carrizo-Wilcox lies under the parcel too, a need within "
+      "the 2 acre-feet an acre is still supported")
+check(len(_dlev15(_gcev15)) == 1 and not any(_SUPev15 in _x for _x in _gcev15["estimates"])
+      and any("300 acre-ft/yr is within the 400 the rules allow this acreage at 2 acre-ft an acre, and over the 100 "
+              "they allow a shallow well" in _x and _TURNev15 in _x for _x in _gcev15["estimates"])
+      and any(_SUPev15 in _x for _x in _goffev15["estimates"]) and _gcev15["score"] == _goffev15["score"] - 8.0
+      and _gcev15["facts"] == _goffev15["facts"] and _gcev15["penalties"] == _goffev15["penalties"]
+      and any(_SUPev15 in _x for _x in _g90ev15["estimates"]) and _g90ev15["score"] == _kaev15["score"]
+      and "against" not in _dlev15(_g90ev15)[0]
+      and any("district cap short of the target: 400 acre-ft/yr allowed on 200 acres against 500 needed" in _x
+              for _x in _g500ev15["penalties"])
+      and not any(_TURNev15 in _x for _x in _g500ev15["estimates"]),
+      "  where the Gulf Coast is the only aquifer the record maps, 300 acre-feet a year on 200 acres is not called "
+      "supported: it is within the 400 a deep well is allowed and over the 100 a shallow one is, and the read says "
+      "it turns on the depth and gives no credit. 90 is supported as before, and 500 is short of the cap as before")
+_thev15 = [_c for _c in _wev15(5500.0, acres=3000.0)["confirm"] if " at which the rules ask " in _c]
+_keepev15 = dict(_bdev15)
+_mvev15 = []
+_nev15 = _aev15 = _bev15 = None
+for _nev15 in (0.0, 60.0, 300.0, 5500.0):
+    _aev15 = _wev15(_nev15, "CARRIZO-WILCOX", "QUEEN CITY / SPARTA", 3000.0)
+    _rdev15.district_rules()[_EVev15]["figure_by_well_depth"] = {}
+    try:
+        _bev15 = _wev15(_nev15, "CARRIZO-WILCOX", "QUEEN CITY / SPARTA", 3000.0)
+    finally:
+        _rdev15.district_rules()[_EVev15]["figure_by_well_depth"] = _keepev15
+    if _aev15 != _bev15:
+        _mvev15.append(_nev15)
+check(len(_thev15) == 3 and "is over the 50 acre-ft a year" in _thev15[0] and "(Rule 7.1(f))" in _thev15[0]
+      and "is over the 4,000 acre-ft a year" in _thev15[1]
+      and "at any volume of a permit for power generation or a data or computing center" in _thev15[1]
+      and "is over the 5,000 acre-ft a year" in _thev15[2] and "at least three District-approved monitoring wells"
+      in _thev15[2] and len([_c for _c in _wev15(50.0)["confirm"] if " at which the rules ask " in _c]) == 0
+      and len([_c for _c in _wev15(51.0)["confirm"] if " at which the rules ask " in _c]) == 1
+      and not _mvev15
+      and not [_k for _k, _e in _ruev15.items() if isinstance(_e, dict) and _k != _EVev15
+               and _e.get("figure_by_well_depth")],
+      "  a need of 5,500 acre-feet a year on 3,000 acres is told of all three thresholds, 50 of none and 51 of the "
+      "Board. Over the Carrizo-Wilcox, the Queen City and the Sparta the read is the same with the rule by depth "
+      "taken away, at four needs. Evergreen UWCD's is the one entry that holds such a rule")
+del (_rdev15, _ymlev15, _dtev15, _fhev15, _ruev15, _EVev15, _eev15, _bdev15, _wev15, _dlev15, _SUPev15, _TURNev15,
+     _kaev15, _gcev15, _g90ev15, _g500ev15, _wiev15, _noev15, _goffev15, _thev15, _keepev15, _mvev15, _nev15,
+     _aev15, _bev15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

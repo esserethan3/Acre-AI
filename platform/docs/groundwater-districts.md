@@ -26,11 +26,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Rule topic | Held | Open | Read, and the rules have none |
 |---|---:|---:|---:|
 | production limit | 54 | 8 | 39 |
-| spacing / tract size | 64 | 37 | 0 |
+| spacing / tract size | 65 | 36 | 0 |
 | permit threshold | 89 | 12 | 0 |
-| curtailment / moratorium | 52 | 49 | 0 |
+| curtailment / moratorium | 53 | 48 | 0 |
 | export | 85 | 10 | 6 |
-| management zones | 11 | 77 | 13 |
+| management zones | 11 | 76 | 14 |
 | adopted / amended | 94 | 7 | 0 |
 
 ## The backlog, by authority
@@ -47,7 +47,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Colorado County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Colorado County GCD Rules & Regulations, originally adopted ](https://ccgcd.net/) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](http://www.ccgcd.net/) |
 | Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and Regulations of the Corpus Christi Aquifer Storage ](https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf) | read the remaining topic, or say the rules have none: management zones | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
 | Cow Creek Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the Cow Creek Groundwater Conservation District, as](https://ccgcd.org/) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](https://ccgcd.org/) |
-| Evergreen Underground Water Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Evergreen UWCD Adopted District Rules, last amended 25 April](https://evergreenuwcd.org/) | read the remaining topics, or say the rules have none: spacing / tract size, curtailment / moratorium, management zones | [district site](http://www.evergreenuwcd.org) |
+| Evergreen Underground Water Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended, no management zones drawn (read) | [Rules of the Evergreen UWCD, last amended by Board action Au](https://evergreenuwcd.org/wp-content/uploads/2026/08/2026.08.21-EUWCD-Rules-FINAL-Adopted-.pdf) | every topic is read — look at the rules page again at the next sweep | [district site](http://www.evergreenuwcd.org) |
 | Fayette County Groundwater Conservation District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended, no management zones drawn (read) | [Fayette County GCD District Rules, original adoption Decembe](https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_cae1a2430cf44f65b1199edceee49535.pdf) | every topic is read — look at the rules page again at the next sweep | [district site](http://www.fayettecountygroundwater.com/) |
 | Gateway Groundwater Conservation District | 6 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Gateway Groundwater Conservation District, District Rules, a](http://gatewaygroundwater.com/rules.html) | read the remaining topics, or say the rules have none: curtailment / moratorium, management zones | [district site](http://gatewaygroundwater.com/) |
 | Goliad County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Goliad County Groundwater Conservation District](https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf) | read the remaining topics, or say the rules have none: spacing / tract size, management zones | [district site](http://www.goliadcogcd.org) |

@@ -146,7 +146,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `overlays/water_districts.meta.json` | FRESH | continuous: districts are added, activated, dissolved and re-bounded as TCEQ records them; the layer dates each feature's last boundary change (BNDRY_CHANGE) and states no edition | observed | — | 2026-11-07 | 38 | 180 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 85 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 43 | 365 |
-| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-17 | 28 | 30 |
+| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-12-15 | 0 | 30 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 76 | 120 |
 | `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 89 | 180 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |

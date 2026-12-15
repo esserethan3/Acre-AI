@@ -383,6 +383,14 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 if cap and acres > 0:
                     permitted = cap * acres
                     by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
+                    # A TOTAL ACROSS FORMATIONS IS NOT WHAT ONE FORMATION ALLOWS (2026-12-15). Post Oak Savannah GCD's
+                    # rules as amended November 18, 2025 keep 2 acre-feet an acre as the total for all formations on
+                    # a tract and give each formation a figure of its own, 1.5 at most. Where an entry says what one
+                    # formation allows at most, its scalar is said as the total it is, and a need within the total
+                    # but over that figure is neither supported by the rule nor short of it: it would take wells in
+                    # more than one formation, and the read says so and scores nothing on it.
+                    one = _num(rule.get("one_formation_at_most_afy_per_acre"))
+                    one = one if one and by_aq and 0 < one < cap else None
                     if by_aq:
                         # the ceiling depends on the aquifer a well is completed in, which the parcel record does not
                         # settle: each case is stated, and none is multiplied out into a figure for the tract. Where the
@@ -394,12 +402,24 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                           + f"{said} — a ceiling on a permit, not a grant ({cite})")
                         if rule.get("where_the_cap_does_not_reach"):
                             c["facts"].append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
+                        if one:
+                            note = rule.get("one_formation_at_most_note")
+                            c["facts"].append(f"{name}'s rules hold a tract to {cap:g} acre-ft per contiguous acre a "
+                                              f"year for all its formations together — {permitted:,.0f} acre-ft/yr "
+                                              f"on this tract's {_acres(acres)} — and one formation to at most "
+                                              f"{one:g}" + (f" ({note})" if note else "") + f" ({cite})")
                     else:
                         c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year"
                                           f" — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)}{beside}"
                                           f" ({cite})")
                     if need > 0:
-                        if permitted >= need:
+                        if permitted >= need and one and one * acres < need:
+                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {permitted:,.0f} the rules "
+                                                  f"allow this acreage for all formations together, and over the "
+                                                  f"{one * acres:,.0f} one formation allows at {one:g} acre-ft an "
+                                                  "acre: it would take wells in more than one formation, each within "
+                                                  "its own figure")
+                        elif permitted >= need:
                             s += 8.0
                             c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
                         else:

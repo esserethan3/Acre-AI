@@ -10,14 +10,14 @@ Between them their mapped boundaries cover **177 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **42 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
+**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **43 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 42 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 43 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 10 | the rules were read and a per-acre limit was found, but no single per-acre figure is true for the district — it varies by use class or aquifer, or the source states no denominator; each entry says which |
 | NO_CAP | 39 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
-| REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
+| REPORTED | 3 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
 | NOT_RESEARCHED | 6 | nobody here has read this district's rules |
 
@@ -26,11 +26,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 54 | 47 |
-| spacing / tract size | 59 | 42 |
+| spacing / tract size | 60 | 41 |
 | permit threshold | 92 | 9 |
-| curtailment / moratorium | 40 | 61 |
+| curtailment / moratorium | 41 | 60 |
 | export | 89 | 12 |
-| management zones | 6 | 95 |
+| management zones | 7 | 94 |
 | adopted / amended | 94 | 7 |
 
 ## The backlog, by authority
@@ -65,6 +65,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Panhandle Groundwater Conservation District | 8 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Panhandle GCD Rules (current as of 9 July 2026)](https://www.pgcd.us/rules) | read the remaining topics | [district site](http://www.pgcd.us) |
 | Pineywoods Groundwater Conservation District | 2 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Pineywoods Groundwater Conservation District Rules, revised ](https://www.pgcd.org/uploads/media/Pineywoods-GCD-Rules-Effective-03-23-26.pdf) | read the remaining topics | [district site](http://www.pgcd.org/) |
 | Plateau Underground Water Conservation and Supply District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Plateau Underground Water Conservation & Supply](https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf) | read the remaining topics | [district site](http://plateauuwcsd.com/) |
+| Post Oak Savannah Groundwater Conservation District | 2 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [Rules of the Post Oak Savannah GCD, adopted March 9, 2004, r](https://www.posgcd.org/files/3b050846e/POSGCD+Rules+-+November+18+2025.pdf) | read the remaining topics | [district site](http://www.posgcd.org/) |
 | Prairielands Groundwater Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Prairielands Groundwater Conservation District, District Rul](https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf) | read the remaining topics | [district site](http://www.prairielandsgcd.org/) |
 | Presidio County Underground Water Conservation District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Presidio County Underground Water Conservation District Rule](https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf) | read the remaining topics | [district site](https://pcuwcd.org/) |
 | Real-Edwards Conservation and Reclamation District | 3 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Real-Edwards Conservation and Reclamation District Rules, ad](https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf) | read the remaining topics | [district site](http://www.recrd.org/) |
@@ -133,7 +134,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Fayette County Groundwater Conservation District | 1 | REPORTED | production limit, permit threshold, export, adopted / amended | [Fayette County Groundwater District, May 4 2026 Approved Rul](https://fayettecountygroundwater.com/) | read the district's own rule text | [district site](http://www.fayettecountygroundwater.com/) |
 | Lone Star Groundwater Conservation District | 1 | REPORTED | permit threshold, export, adopted / amended | [Rules of the Lone Star GCD, adopted 8 September 2020, amende](https://lonestargcd.org/forms-documents/) | read the district's own rule text | [district site](https://www.lonestargcd.org/) |
 | Lost Pines Groundwater Conservation District | 2 | REPORTED | production limit, permit threshold, export, adopted / amended | [Lost Pines GCD Rules Guide (6 August 2024)](https://lostpineswater.org/) | read the district's own rule text | [district site](http://www.lostpineswater.org/) |
-| Post Oak Savannah Groundwater Conservation District | 2 | REPORTED | production limit, permit threshold, export, adopted / amended | [Post Oak Savannah GCD, Summary of Rules and Management Strat](https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf) | read the district's own rule text | [district site](http://www.posgcd.org/) |
 | Bandera County River Authority and Groundwater District | 1 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.bcragd.org/) |
 | Brush Country Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://brushcountrygcd.com/) |
 | Fort Bend Subsidence District | 1 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://fbsubsidence.org/) |

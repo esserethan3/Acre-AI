@@ -5845,6 +5845,17 @@ record cites by hash is on `main`.
   against 45 and the type check 91 against 98; the checkout took 64 seconds against 55. The job ended 11.8 minutes
   inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
   commit's `checks.sh`.
+- *2026-12-15, #282:* Evergreen UWCD's entry read from its rules of August 21, 2026, and the water read's figure
+  by well depth, `3290d415`. `checks.sh` passed in full in 16.0 minutes (14:54 to 15:10 UTC), its ETL suite at
+  9,418 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3690 (id 49572453229), passed every step from
+  15:11 to 15:19 UTC, in 8.4 minutes, on its first attempt: its checkout took 230 seconds, where 50 to 100 is
+  usual. #282 merged with a merge commit, `fe0d5a90`, at 15:20 UTC. The push that merged it ran the full job, run
+  3691 (id 49574438211), from 15:20 to 15:39 UTC: every suite and the type check passed, in 18.9 minutes, against
+  run 3689's 18.2. The ETL suite took 8.4 minutes against 7.8, the app smoke 29 seconds against 15, the
+  presentation suite 57 against 56, the portal suite 142 against 126, the tenancy suite 43 against 42 and the type
+  check 105 against 91; the checkout took 48 seconds against 64. The job ended 11.1 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8113,15 +8124,18 @@ line that needs another of the parcel's fields stays silent there, which is not 
   on 2026-12-14 on 65 districts' ("A look at sixty-five districts' rules pages between the sweeps", below). Read a
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
-- **Entries not yet read from the later rules (from 2026-12-14):** none. Evergreen UWCD's base fields were the
-  last, found and read on 2026-12-15 from its rules as amended August 21, 2026 (the section "Evergreen UWCD's
-  rules of August 21, 2026: every field from them, and a figure set by well depth"). Blanco-Pedernales GCD's base
-  fields were read on 2026-12-14 from its rules of October 15, 2026 (the section "Blanco-Pedernales GCD's rules
-  adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill County UWCD's,
-  Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County GCD's block is
-  the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is found and the
-  earlier one still answers at its address, fetch it by the reader's own route and compare the two texts line by
-  line.
+- **Entries not yet read from the later rules (from 2026-12-14):** Colorado County GCD, found on 2026-12-15. Its
+  base fields rest on the rules as amended June 18, 2025, and its oilfield block on the rules as amended March 18,
+  2026, which are held here now (the section "Eight more rulebooks held, and twelve entries name the rulebook they
+  were read from"). Read the entry again whole from that text, as Evergreen UWCD's was. Evergreen UWCD's base
+  fields were found and read on 2026-12-15 from its rules as amended August 21, 2026 (the section "Evergreen
+  UWCD's rules of August 21, 2026: every field from them, and a figure set by well depth"). Blanco-Pedernales
+  GCD's base fields were read on 2026-12-14 from its rules of October 15, 2026 (the section "Blanco-Pedernales
+  GCD's rules adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill
+  County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County
+  GCD's block is the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is
+  found and the earlier one still answers at its address, fetch it by the reader's own route and compare the two
+  texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
   read says a district's closed aquifers and its application thresholds", below). Thirty entries list forty-nine,
@@ -8175,29 +8189,27 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a deep well in brackish water, and Rule 7.9(d) holds all aquifers together to 2. That is a question for the
   District's office. Nothing is drafted: a letter is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
-- **Seven entries name another address than their rulebook (from 2026-12-15):** High Plains UWCD No. 1, Headwaters
-  GCD, Brewster County GCD, the Edwards Aquifer Authority, Sutton County UWCD, Llano Estacado UWCD and Terrell
-  County GCD give their District's site, or another address, as the source of their base fields, and their blocks
-  the rulebook itself. Every quoted passage of their base fields is in the block's text. Where the edition is the
-  same, name the document in the entry, as Central Texas GCD's does since that day, and the quote tool holds the
-  base fields too.
+- **An entry names the rulebook it was read from (from 2026-12-15):** 79 of the 92 entries with an oilfield block
+  give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
+  were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
+  held, and twelve entries name the rulebook they were read from"). Of the other thirteen, Colorado County GCD's
+  base is an earlier edition (the first item above), and twelve name documents that are not on this machine. When
+  one of those is fetched, compare the editions by their dates first, then hold the base fields to the text, and
+  only then name the document.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
-  document is on the machine, with a text: 55 of the 92 entries that name one, since the fetch of that day (the
-  section "The quote tool reads marks in order, and thirty-three more rulebooks are held"), and none on a runner.
-  Of the other 37, seven are scans, held without a text: Garza County UWCD, Lone Wolf GCD, Plateau UWC and Supply
-  District, Coke County UWCD, Southern Trinity GCD, Clear Fork GCD and Starr County GCD. They need a character
-  reader, which this machine does not have, or a text copy from each office. Nine were not asked and may yet be
-  reached by the reader's route: Hill Country UWCD's, on the Water Development Board's site, five on a web host's
-  file server (McMullen, Goliad County, Southwestern Travis County, Bee and Red River GCDs), Gonzales County
-  UWCD's on a file-sharing site, and Colorado County and Rusk County GCDs', whose sites answered on 2026-12-14.
-  Pecan Valley GCD's address serves other bytes than its block's sha256: its block's three quotes are in them as
-  written, and the entry is to be read again from that file and its sha256 restated. Comal Trinity GCD's block
-  quotes two chapter files, and the tool holds a block to one document. The rest sit behind a refusal on the
-  record, a robots.txt that disallows the reader, or a site not reached. When a district's document is next
-  fetched by the reader's route, run the tool on it. A new entry puts only its document's words between straight
-  single quotes, closes a quote where it leaves words out, and keeps a straight apostrophe off the end of a word
-  in its own prose: the tool reads one there as a quote mark with no partner, and fails.
+  document is on the machine, with a text: 63 of the 92 entries that name one, since the two fetches of that day
+  (the sections "The quote tool reads marks in order, and thirty-three more rulebooks are held" and "Eight more
+  rulebooks held, and twelve entries name the rulebook they were read from"), and none on a runner. Of the other
+  29, eight are scans, held without a text: Garza County UWCD, Lone Wolf GCD, Plateau UWC and Supply District,
+  Coke County UWCD, Southern Trinity GCD, Clear Fork GCD, Starr County GCD and Red River GCD. They need a
+  character reader, which this machine does not have, or a text copy from each office. Comal Trinity GCD's block
+  quotes two chapter files, and the tool holds a block to one document. The other twenty sit behind a refusal on
+  the record, a robots.txt that disallows the reader, or a site not reached: Gonzales County UWCD's, on a
+  file-sharing site, was asked on 2026-12-15 and is disallowed. When a district's document is next fetched by the
+  reader's route, run the tool on it. A new entry puts only its document's words between straight single quotes,
+  closes a quote where it leaves words out, and keeps a straight apostrophe off the end of a word in its own
+  prose: the tool reads one there as a quote mark with no partner, and fails.
 - **Which aquifer units lie under a Lost Pines tract (from 2026-12-15):** the District's figure turns on the unit
   a well is completed in, and the water read states all six. TWDB's minor aquifers name two of them, the Queen
   City and the Sparta. Its Carrizo-Wilcox does not tell the Carrizo from the Calvert Bluff, the Simsboro or the
@@ -18479,3 +18491,83 @@ over the Gulf Coast alone, against the same parcel with the rule taken away, and
 thresholds at 50, 51 and 5,500 acre-feet a year, with the read unmoved over the Carrizo-Wilcox. The block of the
 section before this one held that this entry listed no threshold yet, and is restated. The suite then passed in
 full on this machine: 9,418 checks, five more than before. Pyright finds no error in the water read.
+
+## Eight more rulebooks held, and twelve entries name the rulebook they were read from (2026-12-15)
+
+**Why.** The first fetch of that day left nine documents unasked that the rules reader's own rule would have let
+it ask: each sits elsewhere than on a host that had refused (the to-do list, as it stood). And reading Evergreen
+UWCD's entry showed a second thing nothing had checked: whether an entry's base fields and its oilfield block
+were read from one edition of the rules.
+
+**The fetch.** By the reader's route, as before: robots.txt first, the record of refusals consulted, one request
+for a document. Eight of the nine came, each the bytes of its block's sha256. A file-sharing site's robots.txt
+disallows the reader Gonzales County UWCD's. No host refused.
+
+- **Seven texts:** Colorado County, McMullen, Rusk County, Goliad County, Southwestern Travis County and Bee GCDs'
+  rules, and Hill Country UWCD's management plan of 2024, whose rules pages its block quotes.
+- **One scan:** Red River GCD's rules, 65 pages with no text layer at all. Its PDF is kept without a text. The
+  possessive this entry quotes with a curly apostrophe, written so on 2026-12-15 without its text, stays
+  unchecked.
+- **Pecan Valley GCD.** Its address served other bytes than its block's on the first fetch. The site's own header
+  dates the file November 30, 2026, a month after the block was read. The text is the same: 154,583 characters
+  then and now, and all 21 passages the rules reader kept from its read of September 17 are in it word for word.
+  The block names the bytes served now, and keeps the day it was read.
+
+**One edition or two.** Thirteen held entries gave their District's site, or another address, as the source of
+their base fields, and their block the rulebook itself. Each pair was compared by its dates. Eleven are one
+edition. Llano Estacado UWCD's rules carry no date in either place, and the entry's one quoted passage is in the
+text. Those twelve entries name the document now, so the tool holds their base fields to it as well: High Plains
+UWCD No. 1, Headwaters GCD, Brewster County GCD, the Edwards Aquifer Authority, Sutton County UWCD, Llano
+Estacado UWCD, McMullen GCD, Terrell County GCD, Goliad County GCD, Southwestern Travis County GCD, Bee GCD and
+Pecan Valley GCD. The thirteenth is two: Colorado County GCD's base fields are the rules as amended June 18,
+2025, and its block the rules as amended March 18, 2026. It is left as it is and goes on the to-do list, to be
+read again whole.
+
+**What the texts corrected.** Sixteen corrections in six entries, none moving a figure. Four where a straight
+apostrophe stood for the text's curly one, one of them Goliad County GCD's block quote. Two capitals put in for
+stress, in Goliad County's drought plan and Bee GCD's Rule 11(a). Three quotes cut where the text has a column
+break, a line break or a clause of its own between the words. Two where the entry had a full stop or a run of
+characters the text does not have so. And five passages that were not the document's words, and lose their
+marks: a file name, a statute, another district's rule, a label that is not in the text, and a formula the text
+sets with a superscript and a fraction bar.
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| entries that name a document | 92 | 92 |
+| held with a text, and checked | 55 | 63 |
+| of them checked in their base fields too | 48 | 62 |
+| held as a scan, without a text | 7 | 8 |
+| not on this machine | 30 | 21 |
+| entries whose base fields name the block's document | 67 | 79 |
+| quotes held | 1,110 | 1,237 |
+| not the text's | 0 | 0 |
+
+No figure, status, date, rule number or answer moved. The store differs from main's in twelve base addresses,
+one block's sha256 and the text of fourteen fields, with every numeral in them the same. The water read is the
+same for all 96 entries at four needs, 384 reads. On the districts page the links of the twelve entries go to
+their rulebooks. The seven golden rows that read the store by its hash were stale with no word moved, and are
+stamped again.
+
+### What is not done
+
+- **Colorado County GCD's entry** is to be read again from its rules of March 18, 2026 (the to-do list).
+- **Eight scans** need a character reader or a text copy from each office.
+- **Comal Trinity GCD's two chapter files** need a tool that holds a block to more than one document.
+- **Twenty documents** sit behind a refusal, a robots.txt or a site not reached.
+- **The seven texts newly held were not read for open topics or for application thresholds.** That is the next
+  reading of them.
+
+### Tests
+
+A new block of five checks. That 79 of the 92 entries name their block's document, the twelve among them, and
+that Colorado County GCD's does not. That the corrections stand. Pecan Valley GCD's block and the bytes it
+names. That no field of any entry has a quote mark left over, a quote with words left out, or a backslash. And
+the counts on this machine. The suite's first run found two older checks pinned to what this change corrected:
+one looked for the capitals in Bee GCD's Rule 11(a), and one for Southwestern Travis County GCD's base address
+without the version mark its block's address carries. Each is restated, with the day and the reason beside it.
+The suite then passed in full on this machine: 9,423 checks, where it had 9,418, five more. Three checks of
+older blocks, which pass unread where a district's text is not on the machine, read their text here for the
+first time: Colorado County GCD's, Hill Country UWCD's and Southwestern Travis County GCD's. Twelve such checks
+still pass unread.

@@ -222,7 +222,7 @@ districts:
     exempt_gpd: 25000
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 3(a) and Rule 6(d) both write the threshold as '25,000 gallons of water per day (17.36 GPM)'. Garza writes 17.36 where Guadalupe and Sandy Land write 17.5 for the same statutory threshold; each district's own figure is kept"
-    export: "the rules say nothing of moving groundwater out of the District: the OCR text of all eighteen pages, read on 2026-11-13 for the oilfield: block below, has no 'transport' and no 'export'"
+    export: "the rules have no rule on it: they say nothing of moving groundwater out of the District, and the OCR text of all eighteen pages has no 'transport' and no 'export'. Read on 2026-11-13 for the oilfield: block below"
     counties: "Garza, per the district's TWDB boundary"
     source_title: "Rules of the Garza County Underground Water Conservation District (Rule 6 amended January 25, 2001)"
     source_url: "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
@@ -316,7 +316,7 @@ districts:
     spacing: "Rule 10(c): no well within 100 feet of a property line; at least one foot from any other existing well per gallon-per-minute of the new well's production capacity, plus an additional half a foot per gallon-per-minute above 1,000 gpm. The district prints its own examples (1,250 gpm = 1,375 feet; 1,750 gpm = 2,125 feet)"
     permits_are_subject_to_the_dfc: "Rule 11(c)-(e): all production permits are issued subject to future changes in the GMA 16 desired future conditions and the modeled available groundwater. The cap is what the rules state today, not a guarantee for the life of a project"
     exempt_gpd: "not read in this pass"
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 21(a)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Rules of the Live Oak Underground Water Conservation District (notice published November 16 and 30, 2011)"
     source_url: "http://louwcd.org/approved-rules.html"
     as_of: "2011-11-30"
@@ -373,7 +373,7 @@ districts:
     rate_and_volume_are_two_limits: "10 gallons/minute/acre run continuously would be 16.13 acre-feet per acre a year, more than six times the 2.5 the same subsection allows, so the rate and the volume bind independently"
     spacing: "Rule 12 governs spacing and production together; the spacing distances were not extracted in this pass"
     exempt_gpd: "not read in this pass"
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit, outside the exceptions its rules give (Rule 9.1; Rule 9.3; Rule 6.1(c); Rule 5.6; Rule 4.3). Read on 2026-11-14 for the oilfield: block below"
     the_title_page_names_a_2023_amendment: "the district links this rulebook as 'District Rules revised 11282023', and the held copy's own title page lists 'Amended November 28, 2023' after September 13, 2016, though the paragraph opening the rules still gives the adoption history only through 2016. This entry first read that paragraph alone and said the document's history ended in 2016 and the file name's date was not the document's. It is: the as_of below is the title page's latest amendment, and the source the document itself, put right on 2026-11-14 when the rules were read for the oilfield block below"
     source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through November 28, 2023"
     source_url: "https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
@@ -1801,7 +1801,7 @@ districts:
     grandfathered_ceiling_means: "Rule 3.5.7(a) caps an EXISTING AND HISTORIC USE permit in Management Zone 1 at a three-year rolling average of 10.5 acre-feet per contiguous acre. That is a ceiling on grandfathered use already established, not a quantity a new applicant may ask for, and it is not the district's operating-permit limit"
     not_an_entitlement: "Rule 3.5.7(c): in issuing permits the District manages total production on a long-term basis to achieve the applicable desired future condition, considering the modeled available groundwater and other factors"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 3.6.1(a); Rule 3.6.9(a)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Colorado County GCD Rules & Regulations, originally adopted 15 September 2010, amended 18 June 2025"
     source_url: "https://ccgcd.net/"
     as_of: "2025-06-18"
@@ -1949,7 +1949,7 @@ districts:
     applies_to: "the Edwards Aquifer within the Authority's boundaries"
     exempt_gpd: null
     exempt_note: "the statutory 25,000 gallons-a-day domestic and livestock exemption is a Water Code Chapter 36 term; the EAA is not a Chapter 36 district and its exemptions were not read here"
-    export: "not read in this pass"
+    export: "water may not be moved out of the Authority at all (§ 711.220(a)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Edwards Aquifer Authority Rules, effective September 22, 2023"
     source_url: "https://www.edwardsaquifer.org/"
     as_of: "2023-09-22"
@@ -2001,7 +2001,7 @@ districts:
     not_an_entitlement: "the rule caps the permit at the LOWER of the well's tested capability and one acre-foot per acre, and the District 'will only issue permits for beneficial use without waste'"
     historical_use_exception: "Rule 7.2.1 can carry a permit above one acre-foot per acre where historical use requires it; that is an existing-use allowance, not something a new applicant may ask for"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 11.1(1)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Sutton County UWCD Amended District Rules, approved November 14, 2023"
     source_url: "https://suttoncountyuwcd.org/"
     as_of: "2023-11-14"
@@ -2119,7 +2119,7 @@ districts:
         rule: Rule 8.1
     applies_to: "operating permits"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 10.1; Rule 14.2). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Rules of the Pecan Valley GCD, first adopted 16 February 2004, revision adopted and effective 21 November 2023"
     source_url: "https://pecanvalleygcd.org/"
     as_of: "2023-11-21"
@@ -2159,7 +2159,7 @@ districts:
     rate_and_volume_are_one_limit: "16.13 acre-feet per acre per year is exactly 10 gallons per minute per acre run continuously (10 x 525,600 minutes / 325,851 gallons = 16.13). The two subsections state one constraint in two units; neither is a second, looser ceiling"
     applies_to: "a well or well system, on contiguous acres owned"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "the rules have no rule on it: the reading found them silent on moving water out of the District. Read on 2026-10-29 for the oilfield: block below"
     source_title: "Rules of the Llano Estacado UWCD"
     source_url: "https://llanoestacadounderground.org/"
     as_of: null
@@ -2197,7 +2197,7 @@ districts:
     volume_binds_below_the_rate: "5 gallons per minute per acre run continuously would be 8.07 acre-feet per acre per year; the rules cap the year at 4. The volume limit binds first, at about half the pump-rate equivalent, so sizing a well from the rate alone would double what may actually be produced"
     applies_to: "permitted and grandfathered wells, on the contiguous tract where the wells are permitted"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs no permit (Rule 4.2(g)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "South Plains UWCD Rules, amended 1 September 2009, effective 6 October 2009"
     source_url: "https://spuwcd.org/"
     as_of: "2009-10-06"
@@ -2667,7 +2667,7 @@ districts:
     permit_threshold_means: "the same 6 AF/acre is also the point at which an application must carry more evidence — Rule 10 requires applications for volumes greater than 6 AF/acre to include the material in Rule 11.A.1 or 11.A.2. Here the threshold and the cap are the same figure, which is not true of every district"
     not_an_entitlement: "the rule caps what may be SPECIFIED in a permit 'unless a smaller amount is requested', and binds it to demonstrated well capability; it does not grant six acre-feet per acre to anyone holding land"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 7.E.4; Rule 17). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Reeves County GCD Rules, amended August 20, 2026, effective September 1, 2026"
     source_url: "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
     as_of: "2026-09-01"
@@ -2725,7 +2725,7 @@ districts:
     not_an_entitlement: "the industrial and other-use limit in 7.2(e) is 'not to exceed the amount of water that is economically necessary ... up to a maximum of 2½ acre feet per year per contiguous acre' — the maximum is reached only if the need is shown"
     exempt_from_the_limit: "Rule 7.2(g): a well exempt from permitting under Sections 8 and 9 is exempt from these production limits"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 11.1(a)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026"
     source_url: "https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf"
     as_of: "2026-05-13"
@@ -2772,7 +2772,7 @@ districts:
     rate_is_a_drilling_and_equipping_limit: "Rule 11(a) limits what a well may be DRILLED AND EQUIPPED for — 'a cumulative total of ten (10) gallons per minute per contiguous acre owned or operated' — while 11(b) limits what may be produced in a year. Ten gallons a minute per acre run continuously would be 16.13 acre-feet per acre, some thirty-two times the annual limit, so the volume binds and the rate governs the pump, not the year"
     not_an_entitlement: "Rule 11(c): 'All production permits are issued subject to future changes in the Desired Future Conditions of GMA 16 and the Modeled Available Groundwater determined by the Texas Water Development Board'"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit (Rule 20(a)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "McMullen GCD approved rules, effective September 26, 2012"
     source_url: "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf"
     as_of: "2012-09-26"
@@ -2829,7 +2829,7 @@ districts:
     not_an_entitlement: "Rule 11.3.A fixes the limit as of the date an application is deemed administratively complete, and Rule 11.4 lets the District reduce production limits on declaring emergency drought conditions"
     exempt_gpd: null
     the_exemptions_are_use_based_with_no_volume_threshold: "Rule 3.1.A exempts by what the water is for, not by how much: a well used solely for domestic or livestock use, unless it supplies a subdivision that needs plat approval under Chapter 232, Local Government Code, a rig-supply or secondary recovery supply well, a Chapter 134 mining well, a uranium well under Rule 9, and a test or monitoring well. The rules state no gallons-a-day threshold. Until 2026-11-13 this entry carried the statute's 25,000 gallons a day, which these rules do not use"
-    export: "the rules effective July 25, 2012 say nothing of moving groundwater out of the District: the text has no 'transport' and no 'export'. Read on 2026-11-13 for the oilfield: block below"
+    export: "the rules have no rule on it: the rules effective July 25, 2012 say nothing of moving groundwater out of the District, and the text has no 'transport' and no 'export'. Read on 2026-11-13 for the oilfield: block below"
     source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
     source_url: "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
     the_site_posts_the_rules_as_amendments: "the District's site links the full rules effective July 25, 2012, where Rule 11.3.G is found, as 'Adopted Rule Amendments'. Until 2026-11-13 this entry named RULES_011409.pdf, the rules effective January 14, 2009, which the passages store holds and which have no Rule 11.3.G. The site's 'Revised District Rules' link serves a 13-page scan of the District's bylaws as amended June 18, 2025, not its rules"
@@ -2876,7 +2876,7 @@ districts:
     not_unlimited: "the District reserves the power to set a limit district-wide or for a particular aquifer, and Rule 4.03 also lets it limit production where Water Code 36.122(f) warrants or where the Drought Contingency Plan's Production Limit Triggers are reached. A null here means no figure is stated in the rules — it does not mean a permit may produce without limit, and the amount a well is authorised is set permit by permit"
     where_the_figure_would_live: "because the rules delegate the figure to board amendment rather than fixing it, any current limit would be in a board order or the permit itself, neither of which was read here"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit, outside the exceptions its rules give (Rule 6.01(A), (B); Rule 6.05(A); Rule 3.01(E)). Read on 2026-11-14 for the oilfield: block below"
     source_title: "Kinney County GCD Rules, adopted December 16, 2025"
     source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     as_of: "2025-12-16"
@@ -2922,7 +2922,7 @@ districts:
     where_the_figure_would_live: "in a future amendment to §6.11 or in the permit itself; neither was read here"
     toc_disagrees_with_the_body: "the rules' own table of contents numbers these sections §6.20 PERMIT ALLOCATION and §6.21 PRODUCTION LIMITS while the body numbers them §6.10 and §6.11. The body's numbering is what is cited above"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit, outside the exceptions its rules give (§3.4(e)(3); §3.5(g)). Read on 2026-10-29 for the oilfield: block below"
     source_title: "Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-2022, document dated 4/8/2025"
     source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     as_of: "2025-04-08"
@@ -2965,7 +2965,7 @@ districts:
     not_unlimited: "§6.11 gives the District the power it has not yet exercised: 'The District may establish production limits on new regular permits or existing permits. All permits are issued subject to any future production limits adopted by the District.' After TWDB issues the modeled available groundwater amounts the Board will decide whether limits are necessary, weighing the MAG, estimated exempt production, groundwater already authorised under permits, and a reasonable estimate of actual production"
     where_the_figure_would_live: "in a future board action under §6.11, or in the permit's own authorised amount; neither was read here"
     exempt_gpd: 25000
-    export: "not read in this pass"
+    export: "moving water out of the District needs a permit, outside the exceptions its rules give (§3.4(e)(3); §3.5(g)). Read on 2026-10-29 for the oilfield: block below"
     the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
     subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Coastal Bend GCD Rules, adopted April 13 2004, effective May 15 2004, last amended November 14 2023"
@@ -4366,7 +4366,7 @@ districts:
     spacing: "Carrizo wells: an ellipse oriented to the beds (dip 140 degrees true, strike 050 degrees true) with a major radius of 3 lateral feet and a minor radius of 2 lateral feet times the well's average projected g.p.m. capacity; Wilcox wells: a circle of radius 4 lateral feet times that capacity. Adjacent 'areas of influence' may touch but not overlap unless both wells already existed when the rules were approved. Setback from any adjacent property line: 1/4 foot per g.p.m., never less than 100 ft — the rules' own example is a 1,000 g.p.m. well set back 250 ft (Rule 5.4(a)-(c), pages 25-26)"
     water_rights_radius_miles: 4
     production_fee: "Rule 10.1 assesses, on the annual authorized withdrawal under a permit, $1.00 per acre-foot for water permitted for agricultural use and $0.10 per 1,000 gallons for all other beneficial use. The rules give the district's own conversion: one acre-foot equals 325,851 gallons. THE UNIT DIFFERS WITH THE USE CLASS and the two rates are not the same quantity expressed twice"
-    export: "moving groundwater outside the District needs the ordinary permit's amendment, the location of use being one of its terms (Rule 5.7(a)). The rules speak of District transportation permitting requirements and fees (Rule 1.1) but set out no transportation permit of their own (read on 2026-11-13 for the oilfield: block below). Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons ... or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing"
+    export: "moving groundwater outside the District needs the ordinary permit's amendment, the location of use being one of its terms (Rule 5.7(a)). The rules speak of District transportation permitting requirements and fees (Rule 1.1) but set out no transportation permit of their own. Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons ... or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing. Read on 2026-11-13 for the oilfield: block below"
     drought_plan_threshold_afy: 200
     source_title: "Rules of the Guadalupe County Groundwater Conservation District, adopted June 12, 2025, effective August 1, 2025"
     source_url: "https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
@@ -5249,7 +5249,7 @@ districts:
     exempt_gpd: 25000
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 1's definition of an exempt well writes the threshold as 'less than 25,000 gallons per day or 17.36 gallons per minute', and says such a well 'shall be exempt from any and all rules and regulations created hereunder'"
-    export: "none in force. Rule 21, Transportation of Water from the District (read as Rule 22 on 2026-09-17, where the OCR misread its number), required a permit to transport water produced from wells inside the district for use outside it, excusing a well already operating before the rule while its annual transport stayed at or below the greatest of its 1986, 1987 or 1988 amounts. The amendments that became effective on 6-6-94 omit it: their page reads 'RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT', with Rule XXIV, Disposal of Hazardous Wastes, omitted beside it. As amended the rules set no transport or export permit, and the oilfield: block below answers export SILENT. Read again from the page images on 2026-11-14"
+    export: "the rules have no rule on it in force. Rule 21, Transportation of Water from the District (read as Rule 22 on 2026-09-17, where the OCR misread its number), required a permit to transport water produced from wells inside the district for use outside it, excusing a well already operating before the rule while its annual transport stayed at or below the greatest of its 1986, 1987 or 1988 amounts. The amendments that became effective on 6-6-94 omit it: their page reads 'RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT', with Rule XXIV, Disposal of Hazardous Wastes, omitted beside it. As amended the rules set no transport or export permit. Read on 2026-11-14 for the oilfield: block below, again from the page images: it answers export SILENT"
     well_validation: "Rule 20: a certification of validation for an existing well issues only after District personnel or designated agents determine the well's location and wellhead equipment by field survey, and only for wells not drilled, equipped or operated in violation of the other rules"
     moratorium: "none stated in these rules"
     counties: "Coke, per the district's TWDB boundary; the plan states the district 'covers all of Coke County' and has an extent of 911 square miles"

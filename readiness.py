@@ -35,7 +35,7 @@ them. Distances are straight-line unless a drive-time field is present,
 and the answer says which.
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
@@ -124,6 +124,17 @@ def rules_keys() -> dict:
             pass
         _district_cache["k"] = keys
     return _district_cache["k"]
+
+
+NO_EXPORT_RULE = "the rules have no rule on it"        # how an entry opens its export field to say so
+_STORE_NOTE = re.compile(r"[.\s]*\bRead on \d{4}-\d{2}-\d{2} for the oilfield: block below\b[^.]*\.?\s*$")
+
+
+def export_for_reader(text) -> str:
+    """An entry's export field without the store's own closing note of when it was read and for what: "Read on
+    2026-11-14 for the oilfield: block below", and whatever follows it in the same sentence. The note is the
+    store's, about itself. Anything before it is the district's rule and stays."""
+    return _STORE_NOTE.sub("", str(text or "")).strip()
 
 
 def district_rule(gcd) -> tuple[str, dict] | None:
@@ -586,8 +597,17 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)
-                if rule.get("export") and "permit" in str(rule["export"]).lower():
-                    c["confirm"].append(f"{name}: {rule['export']} — only if water leaves the district")
+                # THE STORE'S NOTE OF WHEN A FIELD WAS READ IS NOT FOR THE READER OF A PARCEL (2026-12-15). Thirty
+                # export fields end "Read on 2026-11-14 for the oilfield: block below", and the line printed the
+                # field whole, the note with it. And a field that forbids export has no "permit" in it and was
+                # passed over: the Edwards Aquifer Authority's, the one district whose block answers PROHIBITED.
+                # And a field that opens by saying the rules have no rule on export is not a thing to confirm,
+                # though it may go on to tell of a transport permit the district once required and dropped.
+                export = export_for_reader(rule.get("export"))
+                answer = (rule.get("oilfield") or {}).get("export_permit_required")
+                forbidden = isinstance(answer, dict) and answer.get("value") == "PROHIBITED"
+                if export and not export.startswith(NO_EXPORT_RULE) and ("permit" in export.lower() or forbidden):
+                    c["confirm"].append(f"{name}: {export} — only if water leaves the district")
                 c["confirm"].append(f"{name}: the operating permit itself — spacing, tract size and the volume the board grants")
             else:
                 c["confirm"].append(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the district's rules and its board (not yet encoded in data/water/district_rules.yaml)")

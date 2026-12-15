@@ -426,6 +426,17 @@ def water_readiness(rec: dict, target: dict) -> dict:
     c = _component("water")
     need = float(target.get("water_afy") or 0.0)
     aq = rec.get("parcel.major_aquifer"); gcd = rec.get("parcel.gcd")
+    # THE THINGS TO CONFIRM THAT ONLY SIZE THE VOLUME (2026-12-15) are asked through ask(): which figure applies, on
+    # which acres, and what the permit or the utility will grant. A written volume on file, the district's or the
+    # utility's, answers those and no others (the step near the end of this read). They were told apart there by
+    # their words, "permit", "district" and "will-serve". A district whose name spells out District lost every line
+    # that began with its name, its application thresholds among them, and one written GCD kept them.
+    sized: list[str] = []
+
+    def ask(line: str) -> None:
+        c["confirm"].append(line)
+        sized.append(line)
+
     measured = 0; s = 0.0
     if aq is None and gcd is None and rec.get("parcel.water_ccn") is None:
         c["confirm"].append("no groundwater or CCN layer read here")
@@ -638,9 +649,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                 c["estimates"].append(f"{name}'s {cap:g} af/ac rule, counted for each of {n_map} "
                                                       f"aquifer layers, means the target needs roughly "
                                                       f"{need / (cap * n_map):,.0f} contiguous acres of rights")
-                            c["confirm"].append(f"{name}: which aquifer layers under this tract the per-acre figure "
-                                                f"may be counted on — the record maps the {under}, and the rules "
-                                                "count the figure for each layer")
+                            ask(f"{name}: which aquifer layers under this tract the per-acre figure "
+                                f"may be counted on — the record maps the {under}, and the rules "
+                                "count the figure for each layer")
                         else:
                             s -= 10.0
                             more = (need - permitted) / cap
@@ -670,8 +681,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         c["facts"].append(f"on this tract's {_acres(acres)} that is at most "
                                           + ", ".join(f"{_afy(v * acres)} acre-ft/yr from the {k}" for k, v in ranked)
                                           + " — each counted only on the acres that lie over that aquifer")
-                        c["confirm"].append(f"{name}: which of these aquifers lie under this tract, and which a well "
-                                            "here would produce from — the per-acre figure follows the aquifer")
+                        ask(f"{name}: which of these aquifers lie under this tract, and which a well "
+                            "here would produce from — the per-acre figure follows the aquifer")
                     if need > 0 and ranked:
                         best_k, best = ranked[0]
                         together = sum(figs.values()) if layered else best
@@ -693,9 +704,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                                   f"{_afy(together * acres)} the listed aquifers allow together: the "
                                                   "rules count acreage aquifer by aquifer, so it would take wells "
                                                   "in more than one, each within its own figure")
-                            c["confirm"].append(f"{name}: that one tract may hold a permit in each aquifer beneath "
-                                                "it, each at its own figure — the rules count acreage aquifer by "
-                                                "aquifer and do not say so in terms")
+                            ask(f"{name}: that one tract may hold a permit in each aquifer beneath "
+                                "it, each at its own figure — the rules count acreage aquifer by "
+                                "aquifer and do not say so in terms")
                         else:
                             s -= 8.0
                             c["penalties"].append(f"district cap short of the target: at most "
@@ -735,8 +746,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     else:
                         listed = ", ".join(f"{k} {v:g} af/ac" for k, v in rule["by_aquifer_afy_per_acre"].items())
                         c["facts"].append(f"{name} caps production by aquifer: {listed} ({cite})")
-                    c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
-                                        "count the figure on them")
+                    ask(f"{name}: the acres of this tract — the record gives none, and the rules "
+                        "count the figure on them")
                 elif rule.get("production_rule_in_brief"):
                     # A RULE THAT IS NOT ONE FIGURE AN ACRE (2026-12-15). Ten entries hold no scalar: their rules set
                     # production by class of use, from an aquifer's thickness, a water level, a well's depth or a
@@ -782,8 +793,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                                       f"{_afy(most * acres)} acre-ft/yr allowed on {_acres(acres)} "
                                                       f"against {_afy(need)} needed")
                     elif most:
-                        c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
-                                            "count the figure on them")
+                        ask(f"{name}: the acres of this tract — the record gives none, and the rules "
+                            "count the figure on them")
                     # A CIRCLE OF ACRES SIZED BY A WELL'S RATE (2026-12-15). Brazos Valley GCD's Rule 7.1(c) limits a
                     # new well by the contiguous acres assigned to its site: a circle whose radius in feet is the
                     # well's average rate times a spacing figure. The acres a permit needs grow with the square of
@@ -833,22 +844,22 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                                       "acres well by well, so it would take more than one well, "
                                                       "each on a circle of its own, or more acres")
                     elif per_afy and per_afy > 0 and feet:
-                        c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
-                                            "size a well's circle on them")
+                        ask(f"{name}: the acres of this tract — the record gives none, and the rules "
+                            "size a well's circle on them")
                     if circ.get("says"):
-                        c["confirm"].append(f"{name}: {circ['says']} ({circ.get('rule') or cite})")
+                        ask(f"{name}: {circ['says']} ({circ.get('rule') or cite})")
                 elif rule.get("status") == "NO_CAP":
                     c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
                 elif rule.get("status") == "PARTIAL":
                     # an entry with no basis is said without one, where the read printed "(None)"
                     basis = f" ({rule['basis']})" if rule.get("basis") else ""
-                    c["confirm"].append(f"{name} caps production per contiguous controlled acre{basis} — the figure "
-                                        "for this aquifer, from the district")
+                    ask(f"{name} caps production per contiguous controlled acre{basis} — the figure "
+                        "for this aquifer, from the district")
                 else:
                     # an entry that holds no production rule at all says so, where the read said nothing (Hays
                     # Trinity GCD's entry follows the District's drought stage and holds no rule of production)
-                    c["confirm"].append(f"{name}: how its rules set the volume of a permit — this record holds no "
-                                        "production rule for the district")
+                    ask(f"{name}: how its rules set the volume of a permit — this record holds no "
+                        "production rule for the district")
                 # A halt is a dated finding (moratorium: true with moratorium_as_of). Most entries
                 # carry `moratorium` as the reader's description — "no moratorium ... appears in
                 # the rules" — and a non-empty string is not a halt.
@@ -899,9 +910,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         tail += ((";" if tail else " —") + " at the least of those figures this tract's "
                                  f"{_acres(acres)} would be permitted {_afy(depth_least * acres)} acre-ft/yr against "
                                  f"{_afy(need)} needed")
-                    c["confirm"].append(f"{name}: {by_depth['says']} ({by_depth.get('rule') or cite}){tail}")
+                    ask(f"{name}: {by_depth['says']} ({by_depth.get('rule') or cite}){tail}")
                 if zone_most:
-                    c["confirm"].append(f"{name}: {by_zone['says']} ({by_zone.get('rule') or cite})")
+                    ask(f"{name}: {by_zone['says']} ({by_zone.get('rule') or cite})")
                 # A VOLUME AT WHICH THE RULES ASK MORE OF AN APPLICATION (2026-12-14): a hydrogeological test or
                 # report, notice to neighbours, monitoring wells, the Board in place of the General Manager. The
                 # entry lists them in `application_thresholds`, and each one the target's need reaches is said.
@@ -913,9 +924,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 export = export_statement(rule)
                 if export:
                     c["confirm"].append(f"{name}: {export} — only if water leaves the district")
-                c["confirm"].append(f"{name}: the operating permit itself — spacing, tract size and the volume the board grants")
+                ask(f"{name}: the operating permit itself — spacing, tract size and the volume the board grants")
             else:
-                c["confirm"].append(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the district's rules and its board (not yet encoded in data/water/district_rules.yaml)")
+                ask(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the "
+                    "district's rules and its board (not yet encoded in data/water/district_rules.yaml)")
         else:
             s += 18.0
             c["facts"].append("no groundwater district — a well needs no permit (the rule of capture)")
@@ -944,8 +956,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
         if _named(water):
             s += 22.0
             c["facts"].append(f"inside {water}'s water CCN — certificated and obliged to serve (PUC)")
-            c["confirm"].append(f"{water}: capacity for {_afy(need)} acre-ft/yr and the connection cost — a "
-                                "will-serve letter" if need else f"{water}: a will-serve letter")
+            ask(f"{water}: capacity for {_afy(need)} acre-ft/yr and the connection cost — a "
+                "will-serve letter" if need else f"{water}: a will-serve letter")
         else:
             c["facts"].append("no certificated water provider here (PUC CCN)")
             c["penalties"].append("no utility water — a well field or an extension agreement")
@@ -977,7 +989,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
         else:
             s += 30.0 * afy / need_afy
             c["penalties"].append(f"the confirmed {_afy(afy)} AF/yr is under the {_afy(need_afy)} AF/yr asked")
-        c["confirm"] = [x for x in c["confirm"] if "permit" not in x.lower() and "district" not in x.lower() and "will-serve" not in x.lower()]
+        # the questions that only size the volume, and no other: a halt on new permits, a closed aquifer, what an
+        # application of this size is asked for and what leaving the district takes are still to be confirmed
+        c["confirm"] = [x for x in c["confirm"] if x not in sized]
         c["confirm"].append("the operating permit or the service agreement itself — the confirmation is the authority's read, not its board's act")
     c["confirm"].append("a hydrogeologist's yield estimate and a test well before any volume is relied on")
     c["confirm"].append("projected regional shortage and the planned strategies for this county in the 2027 State Water Plan — a check by name")

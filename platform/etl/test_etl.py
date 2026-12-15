@@ -20432,11 +20432,13 @@ for _n in _have:
     # 2026-12-13: Victoria County and Texana GCDs are read from the rules they adopted in December 2026, deep-saline
     # limits and all. Calhoun County's revision is a scan and Refugio's is not adopted: theirs stand as read.
     _rev = _r.get("as_of", "").startswith("2026-12")
-    check(("not read" in _r.get("excluded_from_the_cap", "")) is not _rev
+    # Restated 2026-12-15: Refugio's rules of 2024 were read for it since, and state none (a heading, no rule).
+    check(("not read" in _r.get("excluded_from_the_cap", "")
+           or "a heading with no rule under it" in _r.get("excluded_from_the_cap", "")) is not _rev
           and bool(_r.get("deep_saline_limits_afy_per_acre")) is _rev
           and (not _rev or ("Rule 6.4.1" in _r.get("deep_saline_limits", "")
                             and _r["deep_saline_limits_afy_per_acre"].get("moderately saline") == 8)),
-          "and what a deep-saline permit may produce is said only where that rule was read, with its rule")
+          "and what a deep-saline permit may produce is said only where a rule states it, with its rule")
     check(_r.get("status") == "VERIFIED" and _r.get("as_of", "")[:7] in ("2024-10", "2026-12"),
           f"{_n.split()[0]} is VERIFIED against a rulebook adopted in October 2024 or, read since, December 2026")
 # A rate per foot of separation is not a rate per acre, and must not be
@@ -50512,13 +50514,14 @@ if os.path.exists(_rawsa14):
     with open(_rawsa14, encoding="utf-8") as _fhsa14:
         _tsa14 = " ".join(_fhsa14.read().split())
 _qsa14 = [q for v in _esa14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
-check(len(_qsa14) == 28 and (_tsa14 is None or all(" ".join(q.split()) in _tsa14 for q in _qsa14))
+# Restated 2026-12-15: thirty passages where twenty-eight, with the management zones read that day.
+check(len(_qsa14) == 30 and (_tsa14 is None or all(" ".join(q.split()) in _tsa14 for q in _qsa14))
       and any(q.startswith("The maximum annual production authorized for a non-exempt well is (A) 0.5 acre-foot per "
                            "year for each contiguous acre") and q.endswith("the producing Hickory subdivision")
               for q in _qsa14)
       and ("The spacing distances stated in Subsection(e) and the production limits stated in Subsection(f) govern "
            "until the Board establishes a different value for that area.") in _qsa14,
-      f"  the twenty-eight passages its fields quote are the later rules' own words, the two figures and the sentence "
+      f"  the thirty passages its fields quote are the later rules' own words, the two figures and the sentence "
       f"that puts them in force among them ({'checked' if _tsa14 else 'the text is not on this machine'})")
 _wsa14 = _rdsa14.water_readiness({"parcel.gcd": "Saratoga UWCD", "parcel.gross_acres": 200.0,
                                   "parcel.county": "Lampasas"}, {"water_afy": 500.0})
@@ -50578,10 +50581,11 @@ if os.path.exists(_rawpr14):
     with open(_rawpr14, encoding="utf-8") as _fhpr14:
         _tpr14 = " ".join(_fhpr14.read().split())
 _qpr14 = [q for v in _epr14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
-check(len(_qpr14) == 14 and (_tpr14 is None or all(" ".join(q.split()) in _tpr14 for q in _qpr14))
+# Restated 2026-12-15: eighteen passages where fourteen, with the curtailment rule read that day.
+check(len(_qpr14) == 18 and (_tpr14 is None or all(" ".join(q.split()) in _tpr14 for q in _qpr14))
       and any(q.startswith("The initial annual production allowable per contiguous controlled acre for Operating "
                            "Permits is hereby established as 50,000 gallons per acre") for q in _qpr14),
-      f"  the fourteen passages its fields quote are the later rules' own words "
+      f"  the eighteen passages its fields quote are the later rules' own words "
       f"({'checked' if _tpr14 else 'the text is not on this machine'})")
 _wpr14 = _rdpr14.water_readiness({"parcel.gcd": "Prairielands GCD", "parcel.gross_acres": 200.0,
                                   "parcel.county": "Johnson"}, {"water_afy": 500.0})
@@ -50648,11 +50652,12 @@ if os.path.exists(_rawbp14):
     with open(_rawbp14, encoding="utf-8") as _fhbp14:
         _tbp14 = " ".join(_fhbp14.read().split())
 _qbp14 = [q for v in _ebp14.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
-check(len(_qbp14) == 29 and (_tbp14 is None or all(" ".join(q.split()) in _tbp14 for q in _qbp14))
+# Restated 2026-12-15: thirty-two passages where twenty-nine, with the management zones read that day.
+check(len(_qbp14) == 32 and (_tbp14 is None or all(" ".join(q.split()) in _tbp14 for q in _qbp14))
       and any(q.startswith("In accordance with the District Groundwater Management Plan, the District will not issue "
                            "an Operating Permit for a new well") for q in _qbp14)
       and (_tbp14 is None or "from the Edwards- Trinity (Plateau)" in _tbp14),
-      f"  the twenty-nine passages its fields quote are the later rules' own words, the closure of Rule 3.1.C quoted "
+      f"  the thirty-two passages its fields quote are the later rules' own words, the closure of Rule 3.1.C quoted "
       f"up to the line the text breaks with a hyphen ({'checked' if _tbp14 else 'the text is not on this machine'})")
 _wbp14 = _rdbp14.water_readiness({"parcel.gcd": "Blanco-Pedernales GCD", "parcel.gross_acres": 200.0,
                                   "parcel.county": "Blanco"}, {"water_afy": 500.0})
@@ -50842,13 +50847,17 @@ check(all(_rwsp14[n]["topics"]["spacing / tract size"] and _ensp14(n).get(f) and
       "six entries' spacing rules and two entries' export rules, each held under the name of its kind, count as "
       "read in the districts table: Blanco-Pedernales, Terrell County, Irion County, Presidio County, Santa Rita "
       "and Comal Trinity for spacing, Middle Trinity and Irion County for export")
-_nosp14 = ("Calhoun County Groundwater Conservation District", "Refugio Groundwater Conservation District")
+# Restated 2026-12-15: Refugio's spacing was read from its Rule 2.2 since, and Calhoun County's note stands alone.
+_nosp14 = ("Calhoun County Groundwater Conservation District",)
+_rfsp14 = "Refugio Groundwater Conservation District"
 _hsp14 = sum(1 for r in _rssp14 if r["topics"]["spacing / tract size"])
 _xsp14 = sum(1 for r in _rssp14 if r["topics"]["export"])
 with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp14:
     _pgsp14 = _fhsp14.read()
 check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[n]["topics"]["spacing / tract size"]
           for n in _nosp14)
+      and "a_setback_rate_is_not_a_per_acre_rate" in _ensp14(_rfsp14)
+      and _rwsp14[_rfsp14]["topics"]["spacing / tract size"] and "Rule 2.2(2)" in _ensp14(_rfsp14)["spacing"]
       and not any("exception" in f or "variance" in f or "waiver" in f
                   for f in _tbsp14.SPACING_FIELDS + _tbsp14.EXPORT_FIELDS)
       and dict(_tbsp14.TOPICS)["spacing / tract size"] is _tbsp14.SPACING_FIELDS
@@ -50856,11 +50865,12 @@ check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[
       and _hsp14 >= 59 and _xsp14 >= 89
       and f"| spacing / tract size | {_hsp14} | {len(_rssp14) - _hsp14} |" in _pgsp14
       and f"| export | {_xsp14} | {len(_rssp14) - _xsp14} |" in _pgsp14,
-      f"  a remark about a rule is not credited as the rule: Calhoun County's and Refugio's note on a setback rate "
-      f"leaves spacing open, no exception, variance or waiver field is named, and the page prints the counts the "
+      f"  a remark about a rule is not credited as the rule: Calhoun County's note on a setback rate leaves "
+      f"spacing open, as Refugio's did until its Rule 2.2 was read, no exception, variance or waiver field is "
+      f"named, and the page prints the counts the "
       f"builder makes, {_hsp14} of {len(_rssp14)} for spacing and {_xsp14} for export")
 del (_tbsp14, _ymlsp14, _rssp14, _rwsp14, _fhsp14, _dsp14, _sixsp14, _twosp14, _ensp14, _nosp14, _hsp14, _xsp14,
-     _pgsp14)
+     _pgsp14, _rfsp14)
 
 # ---------------------------------------- the water read: per-acre thresholds, and a closed minor aquifer (2026-12-15)
 # A threshold some rules state per acre is read against the need over the tract's acres: Sterling County UWCD's three
@@ -51936,16 +51946,21 @@ check(len(_nctb15) >= 30 and _nptb15 == len(_nctb15)
       f"every one of the {len(_nctb15)} NO_CAP rows says no per-acre cap was read and none is credited with a "
       f"production limit. The page counts them apart: {_hptb15} hold a limit, {_nptb15} were read and set none, and "
       f"{len(_rwtb15) - _hptb15 - _nptb15} are unread")
-check(all(_r["next"] == _dttb15.next_for(_r["topics"], _r["none"]) for _r in _rdtb15)
-      and not any(_r["next"] == "read the remaining topics" for _r in _rwtb15)
-      and len(_fltb15) >= 9 and all(_cltb15[_n][4].startswith("every topic is read") for _n in _fltb15)
-      and sum(1 for _c in _cltb15.values() if _c[4].startswith("every topic is read")) == len(_fltb15),
-      f"  every read district's row names the topics left to read, and {len(_fltb15)} rows with none left say so. "
-      "No row is told to read the remaining topics without their names")
 with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhtb15:
     _rutb15 = _ymltb15.safe_load(_fhtb15)["districts"]
 with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhtb15:
     _nmtb15 = {_r["rules_key"]: _r["name"] for _r in _jstb15.load(_fhtb15)["districts"] if _r.get("rules_key")}
+# Restated the same day: an entry that states its own next step keeps it, as the builder says. Two read districts
+# have one since: Calhoun County, whose later rules are a scan, and Refugio, whose revision is pending.
+_owtb15 = [_r["name"] for _r in _rdtb15 if (_rutb15.get(_r["rules_key"]) or {}).get("next_step")]
+check(all(_r["next"] == ((_rutb15.get(_r["rules_key"]) or {}).get("next_step")
+                         or _dttb15.next_for(_r["topics"], _r["none"])) for _r in _rdtb15)
+      and not any(_r["next"] == "read the remaining topics" for _r in _rwtb15)
+      and len(_fltb15) >= 9 and all(_cltb15[_n][4].startswith("every topic is read") for _n in _fltb15)
+      and sum(1 for _c in _cltb15.values() if _c[4].startswith("every topic is read")) == len(_fltb15),
+      f"  every read district's row names the topics left to read, or gives the next step its entry states "
+      f"({len(_owtb15)} do), and {len(_fltb15)} rows with none left say so. No row is told to read the remaining "
+      "topics without their names")
 _NOtb15 = ("Lower Trinity Groundwater Conservation District", "Duval County Groundwater Conservation District",
            "Prairielands GCD", "Mid-East Texas Groundwater Conservation District",
            "Fayette County Groundwater Conservation District")
@@ -51967,7 +51982,121 @@ check(all(str(_rutb15[_k].get("management_zones") or "").startswith(_dttb15.NO_Z
       f"County's entry gives the area its Board may declare instead. {_nztb15} rows say no zones are drawn")
 del (_sptb15, _ptb15, _dttb15, _rqtb15, _jstb15, _ymltb15, _T7tb15, _ALLtb15, _NZtb15, _rwtb15, _mttb15, _rdtb15,
      _nctb15, _fltb15, _fhtb15, _pgtb15, _cltb15, _hptb15, _nptb15, _nztb15, _rutb15, _nmtb15, _NOtb15, _hdtb15,
-     _bdtb15, _ktb15, _wtb15, _xtb15)
+     _bdtb15, _ktb15, _wtb15, _xtb15, _owtb15)
+
+# -------------------- the topics still open in the rulebooks held here, read (2026-12-15)
+# The districts table names the open topics of every read district, and for thirteen of them the rulebook was on
+# this machine. Twelve were read for the topics left: curtailment, management zones and spacing. Each field quotes
+# its rule. Calhoun County's rulebook here is superseded by one posted as a scan, so its entry gets its real next
+# step and no further reading of rules no longer in force. Refugio's is read, with a revision pending.
+print("\nthe topics still open in the rulebooks held here are read")
+_sptp15 = list(sys.path)
+for _ptp15 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _ptp15))
+import district_table as _dttp15                                              # noqa: E402
+import rule_quotes_check as _rqtp15                                           # noqa: E402
+import json as _jstp15                                                        # noqa: E402
+import yaml as _ymltp15                                                       # noqa: E402
+sys.path[:] = _sptp15
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhtp15:
+    _rutp15 = _ymltp15.safe_load(_fhtp15)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhtp15:
+    _nmtp15 = {_r["rules_key"]: _r["name"] for _r in _jstp15.load(_fhtp15)["districts"] if _r.get("rules_key")}
+_alltp15 = _dttp15.rows()[0]
+_rwtp15 = {_r["rules_key"]: _r for _r in _alltp15}
+_CZ, _MZ, _SP = "curtailment", "management_zones", "spacing"
+_HEtp15 = "Hemphill County Underground Water Conservation District"
+_BPtp15 = "Blanco-Pedernales Groundwater Conservation District"
+_RFtp15 = "Refugio Groundwater Conservation District"
+_CCtp15 = "Calhoun County Groundwater Conservation District"
+_TXtp15 = "Texana Groundwater Conservation District"
+_VCtp15 = "Victoria County Groundwater Conservation District"
+_RDtp15 = {
+    _HEtp15: {_SP: "1,201 to 2,000 gpm: 1000 yards and half a mile", _CZ: "The Board shall establish a SCDA",
+              _MZ: "It is an area the Board establishes by order"},
+    _BPtp15: {_MZ: "the District has divided Blanco County into two watersheds"},
+    "Middle Trinity GCD": {_CZ: "on an equal percentage basis"},
+    "Mid-East Texas Groundwater Conservation District": {_CZ: "A cut comes permit by permit"},
+    "Saratoga Underground Water Conservation District": {_MZ: "aquifer subdivisions, or management zones"},
+    "Prairielands GCD": {_CZ: "Drought works the other way in these rules"},
+    "Upper Trinity GCD": {_CZ: "by order of the Board under this rule only after notice and hearing",
+                          _MZ: "designated by order of the Board after notice and hearing"},
+    "Bluebonnet GCD": {_CZ: "during a District-declared drought",
+                       _MZ: "the Board by rule may create certain management zones"},
+    "Brazos Valley GCD": {_MZ: "the District may designate Depletion Management Zones"},
+    _TXtp15: {_MZ: "in two classes, moderately saline and extremely saline"},
+    _VCtp15: {_MZ: "in three classes, slightly saline, moderately saline and extremely saline"},
+    _RFtp15: {_SP: "one foot (1 foot) of separation per one gallon per minute",
+              _CZ: "sets no stage, trigger or schedule", _MZ: "a heading with no rule under it"}}
+_TPtp15 = {_CZ: "curtailment / moratorium", _MZ: "management zones", _SP: "spacing / tract size"}
+_nftp15 = sum(len(_v) for _v in _RDtp15.values())
+check(_nftp15 == 18 and all(_w in str(_rutp15[_k].get(_f) or "") for _k, _v in _RDtp15.items() for _f, _w in _v.items())
+      and all(_rutp15[_k]["source_url"] == _rutp15[_k]["oilfield"]["source_url"] for _k in _RDtp15),
+      f"{_nftp15} topics are read into {len(_RDtp15)} entries, each from the document its oilfield block names: "
+      "curtailment, management zones or spacing, with the words of its rule")
+_NOtp15 = [_k for _k, _v in _RDtp15.items()
+           if _MZ in _v and str(_rutp15[_k].get(_MZ) or "").startswith(_dttp15.NO_ZONES)]
+_YEtp15 = [_k for _k, _v in _RDtp15.items() if _MZ in _v and _k not in _NOtp15]
+check(sorted(_YEtp15) == sorted([_BPtp15, _TXtp15, _VCtp15]) and len(_NOtp15) == 6
+      and all("management zones" in _rwtp15[_k]["none"] and not _rwtp15[_k]["topics"]["management zones"]
+              for _k in _NOtp15)
+      and all(_rwtp15[_k]["topics"]["management zones"] and "management zones" not in _rwtp15[_k]["none"]
+              for _k in _YEtp15)
+      and all(_rwtp15[_k]["topics"][_TPtp15[_f]] for _k, _v in _RDtp15.items() for _f in _v if _f != _MZ),
+      "  six of the entries say no management zone is drawn in their rules and are counted as read with none, "
+      "three hold zones their rules draw (two drought watersheds, and zones of kind by depth and salinity), and "
+      "each curtailment and spacing rule read is a topic held")
+_hdtp15, _mstp15, _wdtp15, _fttp15 = [], [], [], ""
+for _ktp15 in _RDtp15:
+    _wtp15, _xtp15 = _rqtp15.why_not(_nmtp15.get(_ktp15) or _ktp15, _rqtp15.block_of(_rutp15[_ktp15]), _REPO)
+    if not _xtp15:
+        continue
+    _hdtp15.append(_ktp15)
+    _mstp15 += [(_ktp15, _m) for _m in _rqtp15.hold(_rutp15[_ktp15], _xtp15)["misses"]]
+    if _ktp15 in (_HEtp15, _BPtp15) and _re.search(r"management\s+zone", _xtp15, _re.I):
+        _wdtp15.append(_ktp15)
+    if _ktp15 == _RFtp15:
+        _fttp15 = _rqtp15.flat(_xtp15)
+        if not (_re.search(r"ZONES designated by the district include: DEEP-SALINE WELL means", _fttp15)
+                and _re.search(r"RULE 6\.4\.1: GROUNDWATER PRODUCTION LIMITATIONS RELATED TO \S+ SPECIAL "
+                               r"GROUNDWATER MANAGEMENT ZONES RULE 6\.4\.2:", _fttp15)):
+            _wdtp15.append(_ktp15)
+check(not _mstp15 and not _wdtp15,
+      f"  in the {len(_hdtp15)} of those rulebooks held on this machine every quoted passage is the text's own. "
+      "Hemphill County's and Blanco-Pedernales' texts do not use the words management zone, and in Refugio's the "
+      "list of designated deep-saline zones is empty and Rule 6.4.1 is a heading with no rule under it")
+check(all(_rwtp15[_k]["next"] == _rutp15[_k]["next_step"] for _k in (_CCtp15, _RFtp15))
+      and "December 9, 2026" in _rutp15[_CCtp15]["next_step"] and "a scan" in _rutp15[_CCtp15]["next_step"]
+      and "January 31, 2027" in _rutp15[_RFtp15]["next_step"]
+      and not any(_f in _rutp15[_CCtp15] for _f in (_CZ, _MZ, _SP))
+      and _rutp15[_CCtp15]["as_of"] == "2024-10-28",
+      "  Calhoun County's entry says its next step is the rules adopted December 9, 2026, posted as a scan, and "
+      "gains no reading of the rules they supersede. Refugio's says when its rules page is looked at again")
+_mttp15 = _rutp15["Middle Trinity GCD"]["availability_can_close_the_door_entirely"]
+_xctp15 = _rutp15[_RFtp15]["excluded_from_the_cap"]
+check("The allocation is Rule 8.3" in _mttp15 and "Grandfather Permits and exempt use FIRST" in _mttp15
+      and "a heading with no rule under it" in _xctp15 and "not read" not in _xctp15
+      and "not read" in _rutp15[_CCtp15]["excluded_from_the_cap"]
+      and "Rule 5.4(e)" in _rutp15["Prairielands GCD"][_MZ]
+      and _rutp15["Prairielands GCD"][_MZ].startswith(_dttp15.NO_ZONES),
+      "  three older fields are corrected by the reading: Middle Trinity's order of allocation is Rule 8.3, "
+      "Refugio's rules state no limit for a deep-saline permit, and Prairielands' Board may define areas for "
+      "different pumping reductions and has defined none")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhtp15:
+    _pgtp15 = _fhtp15.read()
+_cttp15 = {_t: (sum(1 for _r in _alltp15 if _r["topics"][_t]), sum(1 for _r in _alltp15 if _t in _r["none"]))
+           for _t in _TPtp15.values()}
+_dntp15 = sum(1 for _r in _alltp15 if _r["next"].startswith("every topic is read"))
+check(all(f"| {_t} | {_h} | {len(_alltp15) - _h - _n} | {_n} |" in _pgtp15 for _t, (_h, _n) in _cttp15.items())
+      and _cttp15["management zones"][1] >= 12 and _cttp15["curtailment / moratorium"][0] >= 50
+      and _cttp15["spacing / tract size"][0] >= 64 and _dntp15 >= 17
+      and _rutp15[_CCtp15]["next_step"] in _pgtp15 and _rutp15[_RFtp15]["next_step"] in _pgtp15,
+      f"  the page counts them: {_cttp15['curtailment / moratorium'][0]} authorities hold a curtailment rule, "
+      f"{_cttp15['spacing / tract size'][0]} a spacing rule, {_cttp15['management zones'][0]} hold management "
+      f"zones and {_cttp15['management zones'][1]} were read and draw none. {_dntp15} rows have no topic left")
+del (_sptp15, _ptp15, _dttp15, _rqtp15, _jstp15, _ymltp15, _fhtp15, _rutp15, _nmtp15, _alltp15, _rwtp15, _CZ, _MZ,
+     _SP, _HEtp15, _BPtp15, _RFtp15, _CCtp15, _TXtp15, _VCtp15, _RDtp15, _TPtp15, _nftp15, _NOtp15, _YEtp15,
+     _hdtp15, _mstp15, _wdtp15, _ktp15, _wtp15, _xtp15, _fttp15, _mttp15, _xctp15, _pgtp15, _cttp15, _dntp15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

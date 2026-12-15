@@ -1257,6 +1257,12 @@ def groundwater_line(r: dict) -> str | None:
         _fee = providercosts.district_clause(gcd) or districtfees.clause(gcd)
         if _fee:
             bits.append(_fee)
+        # AND THE PRODUCTION FEE THE DISTRICT'S OWN RULES STATE, as a person read it (oilfieldsupply.production_clause),
+        # wherever nothing above spoke of production: no schedule of the district's is held (Lost Pines, Neches and
+        # Trinity Valleys, Rusk County), or what is held prices only an application (Guadalupe County).
+        _rfee = oilfieldsupply.production_clause(gcd)
+        if _rfee and "production" not in (_fee or ""):
+            bits.append(_rfee)
         # AND WHAT THE LEGISLATURE LETS IT DO AT ALL (districtlaws.py): the limits its enabling law, a chapter of the
         # Special District Local Laws Code, sets on its tax and its fees, whether it may sell or supply water or take
         # land, and what the chapter says of the Railroad Commission — limits, never what the district charges.

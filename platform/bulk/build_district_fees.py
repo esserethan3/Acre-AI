@@ -181,11 +181,31 @@ HAND_READ = {
         "note": "Rule 4.4.B 'Amount of Production Fees' read; it states the rate"},
     "Rusk County Groundwater Conservation District": {
         "note": ("read; Rule 10.7 states an adopted production fee of $0.0425 per 1000 gallons and then caps the "
-                 "annual INCREASE — the 'not to exceed' governs the escalation, not the fee")},
+                 "annual INCREASE — the 'not to exceed' governs the escalation, not the fee"),
+        "production": {
+            "rule": "Rule 10.7(a)(1)",
+            "figures": ["$0.0425 per 1000 gallons"],
+            "basis": "charged on all permitted groundwater",
+            "quote": ("the Board assess a production fee of $0.0425 per 1000 gallons for all permitted groundwater, "
+                      "which may be increased at a cumulative rate not to exceed three percent (3%) per year"),
+            "caveat": ("the rule introduces it among the fees the District may adopt and lets it rise at a "
+                       "cumulative rate of up to 3% a year, so the rate in force is the District's to state"),
+            "read_from": ("the passage this store keeps from the rules as fetched for the build of 2026-09-17, read "
+                          "again on 2026-12-15. The document itself was not on the machine that day")}},
     "Neches and Trinity Valleys Groundwater Conservation District": {
         "note": ("read; Rule 4 'the Board adopts a production Fee of $0.03 per 1,000 gallons for all nonexempt "
                  "wells' except domestic and agricultural use, under Special District Local Law Code ch. 8863 and "
-                 "Water Code 36.205. It is in the SECOND of two documents held for this district")},
+                 "Water Code 36.205. It is in the SECOND of two documents held for this district"),
+        "production": {
+            "rule": "Rule 4",
+            "figures": ["$0.03 per 1,000 gallons"],
+            "basis": ("charged on nonexempt wells other than domestic or agricultural wells that cannot produce "
+                      "more than 100,000 gallons a day, with the fee for agricultural use set at $0.00"),
+            "quote": ("the Board adopts a production Fee of $0.03 per 1,000 gallons for all nonexempt wells except "
+                      "wells used for Domestic use or Agricultural use, which are not capable of producing more "
+                      "than 100,000 gallons per day. The production Fee for Agricultural use is set at $0.00."),
+            "read_from": ("the passage this store keeps from the rules as fetched for the build of 2026-09-17, read "
+                          "again on 2026-12-15. The document itself was not on the machine that day")}},
     "Brewster County Groundwater Conservation District": {
         "note": "read; states a ceiling and sends the rate to resolution and order on the budget"},
     "Duval County Groundwater Conservation District": {
@@ -223,7 +243,15 @@ HAND_READ = {
                  "violation and no fee. The page is headed 'PROPOSED RULE CHANGES 2025' and 'Last Amended October "
                  "25, 2025', where the pages of the rules themselves print October 15, 2025: drafting marks the "
                  "posted rules carry"),
+        "production": {
+            "rule": "Attachment A, items 1 and 3, with Rule 2.3.B",
+            "figures": ["$12.54 per acre foot permitted",
+                        "for agricultural use $0.75 per acre foot permitted in 2026 and $1.00 from 2027"],
+            "basis": "charged on the volume a permit authorizes, pumped or not",
+            "quote": "Production Fee - $12.54 per acre foot permitted",
+            "read_from": "page 82 of the rules last amended October 15, 2025, read on 2026-12-15"},
         "export": {"finding": "ADOPTED_IN_RULES", "rule": "Attachment A, item 2, with Rule 2.3.C",
+                   "on_top_of_production": True,
                    "figures": ["$48.87 per acre foot in 2026", "$65.16 per acre foot in 2027"],
                    "quote": "01/01/2026 - 12/31/2026 - $48.87 per acre foot exported",
                    "note": ("by calendar year: $6.27 from May 15, 2024, $32.58 in 2025, $48.87 in 2026 and $65.16 in "
@@ -326,8 +354,28 @@ HAND_READ = {
                  "permitted for agricultural use, and ten cents ($0.10) per thousand (1,000) gallons for all "
                  "other uses'. Mandatory, charged on authorised withdrawal, and stated by the rules themselves: "
                  "an adopted production fee whose UNIT DIFFERS with the use class. The same reading is encoded "
-                 "in district_rules.yaml, and this entry is what makes the two stores agree")},
+                 "in district_rules.yaml, and this entry is what makes the two stores agree"),
+        "production": {
+            "rule": "Rule 10.1",
+            "figures": ["$1.00 per acre foot for water permitted for agricultural use",
+                        "$0.10 per thousand gallons for all other uses"],
+            "basis": "charged on the annual withdrawal a permit authorizes",
+            "quote": ("The District shall assess fees for the annual authorized withdrawal under a permit issued by "
+                      "the District of one dollar ($1.00) per acre foot for water permitted for agricultural use, "
+                      "and ten cents ($0.10) per thousand (1,000) gallons for all other uses for a beneficial "
+                      "purpose"),
+            "read_from": ("the passage this store keeps from the rules as fetched for the build of 2026-09-17, read "
+                          "again on 2026-12-15. The document itself was not on the machine that day")}},
 }
+
+
+# WHICH FIGURES ARE THE PRODUCTION FEE (2026-12-15). A record's passages carry every figure near fee language:
+# Lost Pines' schedule prints its export fee and its agricultural rate beside the production fee, and Rusk County's
+# rule lets its figure rise each year. So the figures a reader is told as a district's production fee are a person's
+# reading, HAND_READ's `production` (figures, what they are charged on, the rule, a quote, and a caveat where the
+# rule has one), which the store carries whole in hand_read_findings. It is kept there and not in the record because
+# a record is made again only where its document is on disk, and a reading of a passage the store already keeps
+# needs no document.
 
 
 def _flat(t: str) -> str:
@@ -720,8 +768,9 @@ def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = 
             "ADOPTED_IN_RULES ALONE DOES NOT SAY WHICH FEE. Read it with charged_on. Bee and McMullen state a rate "
             "the rules make mandatory, and it is charged on water TRANSPORTED OUT of the district — an adopted "
             "export fee, and no evidence at all about what either district charges for producing water. "
-            "settles_a_production_rate is the field that answers the production question, and it is true for four "
-            "of the 54 districts read.",
+            "settles_a_production_rate is the field that answers the production question, and it is true for "
+            f"{sum(1 for r in findings.values() if r.get('settles_a_production_rate'))} of the {len(findings)} "
+            "districts read.",
             "A FIGURE THE DISTRICT MAY ASSESS IS NOT A FIGURE IT ASSESSES. Lipan-Kickapoo's rules print $1.00 per "
             "acre-foot and $0.17 per thousand gallons and say they 'may be assessed'. That is DISCRETIONARY_RATE_IN_"
             "RULES: an authorisation at a figure, which is neither an adopted rate nor a ceiling, and which no one "

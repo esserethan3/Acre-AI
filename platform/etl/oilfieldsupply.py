@@ -12,7 +12,11 @@
                 rate where one is held (districtfees.export_rates), else what the district's own rules say
                 (data/water/district_fees.json, charged_on EXPORT_OR_TRANSPORT or BOTH_APPEAR). Water sold for a frac
                 job usually leaves the tract and often the district, so the export charge, not the production rate,
-                is the one that reaches it
+                is the one that reaches it. Where the same rules state a production fee and charge the export fee
+                on top of it (Lost Pines GCD), the line says so
+    production  not on this line: production_clause() is for the groundwater line (sitelines.groundwater_line), the
+                production fee a district's own rules state, as a person read it, said there wherever the district's
+                schedule is not held or does not speak of production
     own rules   what the district's own rules say about oilfield water — the rig-supply exemption, frac and production
                 water, registration, metering, export and short-term permits, each with its rule number
                 (districtoilfield.py over the hand-encoded oilfield: blocks in district_rules.yaml); SILENT is not NO
@@ -207,7 +211,7 @@ def rules_export(district) -> dict | None:
     if hand.get("figures") and hand.get("finding"):
         # read by hand where the record's own finding is about production and the rule prints an export figure too
         return {"district": name, "finding": hand["finding"], "charged_on": "EXPORT_OR_TRANSPORT",
-                "figures": list(hand["figures"]),
+                "figures": list(hand["figures"]), "on_top_of_production": bool(hand.get("on_top_of_production")),
                 "meaning": ((d.get("meta") or {}).get("finding_meanings") or {}).get(hand["finding"]) or "",
                 "source_url": (rec or {}).get("source_url")}
     if not rec or rec.get("charged_on") not in _ON:
@@ -223,6 +227,39 @@ def rules_export(district) -> dict | None:
             "figures": list(dict.fromkeys(figs)),
             "meaning": ((d.get("meta") or {}).get("finding_meanings") or {}).get(rec.get("finding")) or "",
             "source_url": rec.get("source_url")}
+
+
+def rules_production(district) -> dict | None:
+    """The production fee the district's own rules state, as a person read it: {"district", "figures", "basis",
+    "caveat", "rule", "source_url"}, or None.
+
+    Only where the store says the rules settle a production rate (settles_a_production_rate) and holds a person's
+    reading of which figures are that fee (hand_read_findings, `production`). A rulebook prints its export fee, an
+    agricultural rate and the amounts for settling a violation beside the production fee, and a rule can let its
+    figure rise each year: a pattern tells none of that, so no figure is taken from a record's passages here."""
+    d = _rules()
+    ds = d.get("districts") or {}
+    name = gcdnames.match(district, ds)
+    rec = ds.get(name) if name else None
+    if not rec or not rec.get("settles_a_production_rate"):
+        return None
+    hand = (((d.get("meta") or {}).get("hand_read_findings") or {}).get(name) or {}).get("production") or {}
+    if not hand.get("figures"):
+        return None
+    return {"district": name, "figures": list(hand["figures"]), "basis": hand.get("basis") or "",
+            "caveat": hand.get("caveat") or "", "rule": hand.get("rule") or "", "source_url": rec.get("source_url")}
+
+
+def production_clause(district) -> str:
+    """One sentence on the production fee the district's own rules state, or ''. A fee schedule is the later
+    document: the groundwater line says this only where it holds none for the district that speaks of production."""
+    r = rules_production(district)
+    if not r:
+        return ""
+    return (f"{r['district']}'s rules state a production fee of {', '.join(r['figures'])}"
+            + (f", {r['basis']}" if r["basis"] else "") + (f" ({r['rule']})" if r["rule"] else "")
+            + (f"; {r['caveat']}" if r["caveat"] else "")
+            + " — a rule, not a bill: what a well owes depends on its permit and its exemptions")
 
 
 def export_clause(district) -> str:
@@ -242,7 +279,10 @@ def export_clause(district) -> str:
         return (f"{r['district']}'s rules carry a fee figure {on} that is read as neither a rate nor a cap here — "
                 "read the rule before quoting it")
     verb = _VERB.get(r["finding"], "carry")
-    return (f"{r['district']}'s rules {verb} {', '.join(r['figures'])} {on} — {r['meaning']}"
+    # an export fee the rules charge in addition to the production fee they state: the two are paid together
+    prod = rules_production(district) if r.get("on_top_of_production") else None
+    top = f", on top of the production fee of {prod['figures'][0]}" if prod else ""
+    return (f"{r['district']}'s rules {verb} {', '.join(r['figures'])} {on}{top} — {r['meaning']}"
             + ("" if r["finding"] == "CEILING_ONLY" else "; a rule, not a bill"))
 
 

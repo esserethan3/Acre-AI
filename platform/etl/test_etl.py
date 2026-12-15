@@ -49716,6 +49716,7 @@ _extp13, _oxtp13 = _ostp13.rules_export("Example GCD"), _ostp13.rules_export("Ot
 _ostp13._rules = _rltp13
 check(_extp13 == {"district": "Example Groundwater Conservation District", "finding": "DISCRETIONARY_RATE_IN_RULES",
                   "charged_on": "EXPORT_OR_TRANSPORT", "figures": ["$0.20 per thousand gallons"],
+                  "on_top_of_production": False,
                   "meaning": "the rules print it", "source_url": "https://x.org/r.pdf"}
       and _oxtp13 is None,
       "  an export figure read by hand is given under its own finding, as charged on export, and a hand reading "
@@ -51621,6 +51622,135 @@ del (_spfe15, _pfe15, _bffe15, _rqfe15, _osfe15, _hlfe15, _jsfe15, _tffe15, _yml
      _fsfe15, _rcfe15, _mtfe15, _LPfe15, _FAfe15, _bdfe15, _unfe15, _lpfe15, _fafe15, _lsfe15, _exfe15, _qsfe15,
      _whfe15, _txfe15, _ftfe15, _pgfe15, _ecfe15, _ccfe15, _gyfe15, _nffe15, _nrfe15, _nefe15, _wrfe15, _wefe15,
      _tdfe15, _rwfe15, _TXfe15, _BYfe15, _s1fe15, _pafe15, _wasfe15, _bmfe15, _fmfe15, _dmfe15, _mmfe15, _prfe15)
+
+# -------------------- the production fee a district's own rules state, in the groundwater line (2026-12-15)
+# Five districts' rules settle a production rate, and the fee line read only the provider costs store and the fee
+# schedules store: a parcel in Lost Pines, Neches and Trinity Valleys or Rusk County GCD was told nothing of the fee,
+# and one in Guadalupe County GCD only what an application costs. Which figures of a rulebook are the production fee
+# is a person's reading (the fee store's hand_read_findings, `production`), and the groundwater line now says it
+# wherever nothing before it spoke of production. Lost Pines' export fee is said to come on top of it.
+print("\nthe production fee a district's own rules state reaches the groundwater line, as a person read it")
+_sppf15 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import oilfieldsupply as _ospf15                                              # noqa: E402
+import providercosts as _pcpf15                                               # noqa: E402
+import sitelines as _slpf15                                                   # noqa: E402
+import json as _jspf15                                                        # noqa: E402
+import tempfile as _tfpf15                                                    # noqa: E402
+sys.path[:] = _sppf15
+with open(os.path.join(_REPO, "data", "water", "district_fees.json"), encoding="utf-8") as _fhpf15:
+    _fspf15 = _jspf15.load(_fhpf15)
+_rcpf15, _hrpf15 = _fspf15["districts"], _fspf15["meta"]["hand_read_findings"]
+_GDpf15 = " Groundwater Conservation District"
+_prpf15 = {_n: _h["production"] for _n, _h in _hrpf15.items() if _h.get("production")}
+_stpf15 = sorted(_n for _n, _r in _rcpf15.items() if _r.get("settles_a_production_rate"))
+
+
+def _flpf15(_s):
+    return " ".join(str(_s).split())
+
+
+check(sorted(_prpf15) == sorted(_k + _GDpf15 for _k in ("Guadalupe County", "Lost Pines", "Neches and Trinity Valleys",
+                                                     "Rusk County"))
+      and all(_p["figures"] and _p["basis"].startswith("charged on ") and _p["rule"] and _p["read_from"]
+              and _rcpf15[_n]["settles_a_production_rate"]
+              and any(_flpf15(_p["quote"]) in _flpf15(_x["quote"]) for _x in _rcpf15[_n]["passages"])
+              for _n, _p in _prpf15.items())
+      and any("The District may adopt the following water use fees" in _flpf15(_x["quote"])
+              for _x in _rcpf15["Rusk County" + _GDpf15]["passages"])
+      and "may adopt" in _prpf15["Rusk County" + _GDpf15]["caveat"],
+      "four districts' production fees are read by a person, each with its figures, what they are charged on, its "
+      "rule and where it was read, and each reading's quote is in the passage the store keeps for the district. Rusk "
+      "County's rule introduces its fee among those the District may adopt, and the reading says so")
+check(all(_n in _prpf15 or "production" in _pcpf15.district_clause(_n) for _n in _stpf15) and len(_stpf15) >= 5,
+      f"  every district whose rules settle a production rate ({len(_stpf15)}) has such a reading, or a schedule in "
+      "the provider costs store that states its production fee (Cow Creek)")
+_TLpf15 = " — a rule, not a bill: what a well owes depends on its permit and its exemptions"
+_clpf15 = {_n: _ospf15.production_clause(_n) for _n in _prpf15}
+check(all(_c.startswith(f"{_n}'s rules state a production fee of {_prpf15[_n]['figures'][0]}") and _c.endswith(_TLpf15)
+          and f", {_prpf15[_n]['basis']} ({_prpf15[_n]['rule']})" in _c for _n, _c in _clpf15.items())
+      and "; the rule introduces it among the fees the District may adopt and lets it rise at a cumulative rate of up "
+          "to 3% a year, so the rate in force is the District's to state" + _TLpf15 in _clpf15["Rusk County" + _GDpf15]
+      and "$12.54 per acre foot permitted, for agricultural use $0.75 per acre foot permitted in 2026 and $1.00 from "
+          "2027, charged on the volume a permit authorizes, pumped or not" in _clpf15["Lost Pines" + _GDpf15]
+      and _ospf15.production_clause("Lost Pines GCD") == _clpf15["Lost Pines" + _GDpf15]
+      and not any(_ospf15.production_clause(_d) for _d in ("Fayette County GCD", "Bee GCD", "Cow Creek GCD", None,
+                                                           "NONE", "")),
+      "  the clause gives the figures as the reading has them, what they are charged on, the rule, and the rule's own "
+      "caveat where it has one. Lost Pines' is on what a permit authorizes, pumped or not. A district whose rules "
+      "settle no production rate, or whose fee no person has read, gets no clause")
+_expf15 = _ospf15.export_clause("Lost Pines GCD")
+check("on water transported out of the district, on top of the production fee of $12.54 per acre foot permitted — "
+      in _expf15 and _expf15.endswith("a rule, not a bill")
+      and not any("on top of" in _ospf15.export_clause(_d) for _d in ("Bee GCD", "Mid-East Texas GCD",
+                                                                      "McMullen GCD", "Duval County GCD")),
+      "  Lost Pines' export fee is said to come on top of the production fee its rules state, as Rule 2.3.C has it, "
+      "and no other district's export line gains the words")
+
+
+def _glpf15(_gcd, _cty):
+    return _slpf15.groundwater_line({"parcel.gcd": _gcd, "parcel.major_aquifer": "CARRIZO-WILCOX",
+                                     "parcel.county": _cty}) or ""
+
+
+_lnpf15 = {_d: _glpf15(_d, _c) for _d, _c in (
+    ("Lost Pines GCD", "Bastrop"), ("Rusk County GCD", "Rusk"), ("Neches & Trinity Valleys GCD", "Anderson"),
+    ("Guadalupe County GCD", "Guadalupe"), ("Cow Creek GCD", "Kendall"), ("Fayette County GCD", "Fayette"))}
+_MKpf15 = "'s rules state a production fee of "
+check(all(_lnpf15[_d].count(_MKpf15) == 1 for _d in ("Lost Pines GCD", "Rusk County GCD",
+                                                     "Neches & Trinity Valleys GCD", "Guadalupe County GCD"))
+      and _MKpf15 not in _lnpf15["Cow Creek GCD"] and "production fee, non-agricultural use" in _lnpf15["Cow Creek GCD"]
+      and _MKpf15 not in _lnpf15["Fayette County GCD"]
+      and "per acre foot on production" in _lnpf15["Fayette County GCD"]
+      and 0 < _lnpf15["Guadalupe County GCD"].find("well permit application fee")
+      < _lnpf15["Guadalupe County GCD"].find(_MKpf15),
+      "the groundwater line says the rules' production fee once for a parcel in each of the four districts, after the "
+      "application fee Guadalupe County's page prices, and not at all where a schedule held for the district already "
+      "states a production fee (Cow Creek's, Fayette County's)")
+_nspf15 = sum(1 for _r in _rcpf15.values() if _r.get("settles_a_production_rate"))
+check(any(f"it is true for {_nspf15} of the {len(_rcpf15)} districts read." in _x
+          for _x in _fspf15["meta"]["limitations"]),
+      f"the fee store's own account of that field counts the store as it stands ({_nspf15} of {len(_rcpf15)}): it had "
+      "said four of the 54")
+with _tfpf15.TemporaryDirectory() as _tdpf15:
+    _mkpf15 = lambda _s, **_k: {"district": _s, "settles_a_production_rate": True, "source_url": "u",  # noqa: E731
+                                "finding": "ADOPTED_IN_RULES", "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+                                "passages": [], **_k}
+    _Apf15, _Bpf15, _Cpf15, _Dpf15, _Epf15 = (_k + _GDpf15 for _k in ("Alpha", "Beta", "Gamma", "Delta", "Epsilon"))
+    _XPpf15 = {"finding": "ADOPTED_IN_RULES", "figures": ["$5 per acre foot exported"], "on_top_of_production": True}
+    _RDpf15 = {"figures": ["$2 per acre foot", "$1 for farms"], "basis": "charged on what is pumped", "rule": "Rule 9"}
+    with open(os.path.join(_tdpf15, "fees.json"), "w", encoding="utf-8") as _fhpf15:
+        _jspf15.dump({"meta": {"finding_meanings": {"ADOPTED_IN_RULES": "the rules state the rate themselves"},
+                               "hand_read_findings": {_Apf15: {"production": dict(_RDpf15, caveat="it may rise")},
+                                                      _Cpf15: {"production": _RDpf15}, _Dpf15: {"production": _RDpf15},
+                                                      _Bpf15: {"note": "read"}}},
+                      "districts": {_Apf15: _mkpf15(_Apf15), _Bpf15: _mkpf15(_Bpf15),
+                                    _Cpf15: _mkpf15(_Cpf15, settles_a_production_rate=False),
+                                    _Dpf15: _mkpf15(_Dpf15, export_read_by_hand=_XPpf15),
+                                    _Epf15: _mkpf15(_Epf15, export_read_by_hand=_XPpf15)}}, _fhpf15)
+    _waspf15 = _ospf15.RULES
+    _ospf15.RULES = os.path.join(_tdpf15, "fees.json")
+    _ospf15.reload()
+    try:
+        _gtpf15 = {_n: (_ospf15.production_clause(_n), _ospf15.export_clause(_n))
+                   for _n in (_Apf15, _Bpf15, _Cpf15, _Dpf15, _Epf15)}
+    finally:
+        _ospf15.RULES = _waspf15
+        _ospf15.reload()
+check(_gtpf15[_Apf15][0] == (f"{_Apf15}'s rules state a production fee of $2 per acre foot, $1 for farms, "
+                             "charged on what is pumped (Rule 9); it may rise" + _TLpf15)
+      and _gtpf15[_Bpf15][0] == "" and _gtpf15[_Cpf15][0] == ""
+      and ", on top of the production fee of $2 per acre foot — the rules state the rate themselves"
+      in _gtpf15[_Dpf15][1]
+      and "on top of" not in _gtpf15[_Epf15][1]
+      and "$5 per acre foot exported on water transported out" in _gtpf15[_Epf15][1]
+      and _ospf15.RULES.endswith("district_fees.json") and _ospf15.production_clause("Lost Pines GCD"),
+      "on a made-up store: the clause is figures, basis, rule, caveat, in that order. A district that settles a rate "
+      "and has no reading gets none, nor one with a reading whose rules settle no rate. An export fee is said to come "
+      "on top of the production fee only where a reading of that fee is held")
+del (_sppf15, _ospf15, _pcpf15, _slpf15, _jspf15, _tfpf15, _fhpf15, _fspf15, _rcpf15, _hrpf15, _GDpf15, _prpf15,
+     _stpf15, _flpf15, _TLpf15, _clpf15, _expf15, _glpf15, _lnpf15, _MKpf15, _nspf15, _tdpf15, _mkpf15, _Apf15,
+     _Bpf15, _Cpf15, _Dpf15, _Epf15, _XPpf15, _RDpf15, _waspf15, _gtpf15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

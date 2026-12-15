@@ -5765,6 +5765,16 @@ record cites by hash is on `main`.
   presentation suite 49 against 57, the portal suite 112 against 131, the tenancy suite 39 against 43 and the type
   check 89 against 101; the checkout took 57 seconds against 61. The job ended 14.1 minutes inside its 30-minute
   limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #274:* Eighteen rule topics are read from the rulebooks held here: `c983130a`. `checks.sh` passed
+  in full on it in 14.2 minutes (07:48 to 08:03 UTC), its ETL suite at 9,375 checks. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run
+  3675 (id 49493602918), passed every step from 08:03 to 08:08 UTC, in 5.5 minutes. #274 merged with a merge
+  commit, `103ea59d`, at 08:09 UTC. The push that merged it ran the full job, run 3676 (id 49494581490), from
+  08:09 to 08:26 UTC: every suite and the type check passed, in 17.4 minutes, against run 3674's 15.9. The ETL
+  suite took 7.6 minutes against 7.0, the app smoke 15 seconds against 13, the presentation suite 54 against 49,
+  the portal suite 125 against 112, the tenancy suite 41 against 39 and the type check 96 against 89; the checkout
+  took 69 seconds against 57. The job ended 12.6 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8093,16 +8103,16 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics (the last two sections of this page). Of the 84 districts whose rules are read, 64 have management zones
-  still to read, 39 curtailment or a moratorium, 30 spacing and 5 export. Those rulebooks are not on this machine,
-  but for two. Clearwater UWCD's and Sandy Land UWCD's entries name another address than the document held here:
-  the page that links it, and an earlier address of a file of the same name. Their base fields are not yet held to
-  its text, and four of Sandy Land's quoted passages are not in it as written. Hold them to it first, then read
-  the topics: Clearwater's rules give a whole section to management zones. Calhoun County GCD's later rules are a
-  scan and need OCR or a text copy from the District. Refugio GCD's rules page is to be looked at again by January
-  31, 2027. The table counts a curtailment field as held even where it says the rules set no stage, since each
-  says how a cut comes: a column for curtailment read and absent would need the entries to say so in one form of
-  words.
+  topics (the last four sections of this page). Of the 84 districts whose rules are read, 62 have management zones
+  still to read, 37 curtailment or a moratorium, 30 spacing, 5 a permit threshold and 3 export. None of those
+  rulebooks is on this machine: every rulebook held here is read for all seven topics, but Calhoun County GCD's,
+  which later rules posted as a scan supersede and which needs OCR or a text copy from the District. 14 entries
+  still carry the note "not read in this pass" under export though their oilfield block read the rule: say each
+  again from its block. Refugio GCD's rules page is to be looked at again by January 31, 2027. Clearwater UWCD's
+  spacing, tract size and column pipe figures for a permitted well are in three images of its rules, by management
+  zone: read them from the District's page or ask the District. The table counts a curtailment field as held even
+  where it says the rules set no stage, since each says how a cut comes: a column for curtailment read and absent
+  would need the entries to say so in one form of words.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17611,3 +17621,151 @@ three checks count the passages an entry quotes: Saratoga UWCD's quotes 30 where
 where 14 and Blanco-Pedernales GCD's 32 where 29. A first run of the whole suite stopped on those three
 counts, with every other check passing. The suite then passed in full: 9,375 checks, six more than
 before.
+
+## The districts table: a note that a topic was not read holds nothing (2026-12-15)
+
+**Why.** A first reading that stopped short of a topic left a note in its field: `export: "not read in this
+pass"` in 18 entries, and the same under `exempt_gpd` in 3. The table held a topic wherever
+a field had any value at all, so each note counted as the rule it said was unread. The page says a blank is a
+rule nobody here has read, and it credited an export rule to 18 districts, and a permit threshold to
+3, on notes that say nobody had. It came to light while Sandy Land UWCD's entry was being held to its
+rulebook: its export field is such a note.
+
+### A first cut, and what it missed
+
+A first cut dropped every such note, and export went from 89 authorities held to 71. That was wrong the other
+way. 15 of the 18 entries have an oilfield block, read weeks after the note was written,
+that answers whether moving water out of the district needs a permit, with its rule. So do four entries with
+no export field at all. The table read the base fields alone, and would have shown export open for districts
+whose export rule is held a few lines down the same entry.
+
+So the builder reads both, `platform/bulk/district_table.py`:
+
+| What the entry holds on export | Authorities | The table says |
+|---|---:|---|
+| a finding in a base field | 71 | held |
+| no base finding, and an oilfield block that answers | 17 | held |
+| no base finding, and a block that found the rules silent | 3 | read, and the rules have none |
+| neither | 10 | open |
+
+- `says_not_read()` is true of a value that opens with the words "not read", and `_held()` passes such a
+  value over, whatever the field.
+- A value that states a rule and says a part of it was not read still holds its topic. Three do: North Texas,
+  Brewster County and Brazoria County GCDs' export fields, each naming the rule and leaving the fee terms.
+- `block_export()` is what the oilfield block answers under `export_permit_required`. Any answer but SILENT
+  holds the topic. SILENT is the third state of #273: a row says "no export rule (read)".
+- The three silent are Comal Trinity GCD, Llano Estacado UWCD and Sandy Land UWCD.
+- The 10 open are the six authorities not researched and Hays Trinity GCD, Kimble County GCD, Lone Star GCD
+  and Red Sands GCD.
+
+### The permit threshold
+
+Live Oak UWCD, San Patricio County GCD and Uvalde County UWCD carry the note under `exempt_gpd`. No other
+field of theirs holds the threshold, and an oilfield block does not ask for it, so the topic is open for the
+three, as it should have been.
+
+### What moved on the page
+
+| | Before | After |
+|---|---|---|
+| export: held, open, read with none | 89, 12, not counted | 88, 10, 3 |
+| permit threshold: held, open | 92, 9 | 89, 12 |
+| rows with no topic left to read | 18 | 19 |
+
+The row that gained is Red River GCD: its export rule is in its oilfield block. No store moved, and no
+golden row: the change is in the builder, the page and the suite.
+
+### What is not done
+
+- 15 entries still carry the first-pass note under `export` while their block holds the rule. The
+  table no longer leans on the note. Each is to be said again from its block, and is on the to-do list above.
+- The words were looked for under every field the table reads. They are under `export` and `exempt_gpd` alone.
+
+### Tests
+
+A new block of five checks. The note on made-up entries, with the value that states a rule and leaves a part.
+The block's answer on made-up entries, value by value, and SILENT. The store: which entries are credited from
+a block, which are silent and which stay open. The page's counts and the rows' words. And that no topic of any
+row is held on fields that all say it was not read. One older check is restated: the export line of the page
+has a third number now, and 88 authorities hold the topic where 89 were counted. The suite passed in
+full on the first cut at 9,379 checks, and on this one at 9,380, five more than before.
+
+## Sandy Land's and Clearwater's entries, held to the rulebooks their blocks name (2026-12-15)
+
+**Why.** Two entries named another address than the document held for them, so their base fields stood
+outside the check that holds a quote to its text, and their open topics could not be read against a text.
+Sandy Land UWCD's entry named the address its District used before it moved its files, which no longer
+answers. Clearwater UWCD's named the page that links its rules. Each oilfield block names the document itself,
+and that document is on this machine.
+
+### Sandy Land UWCD
+
+The rules are the same rules, as amended December 14, 2022, at the address the resources page links now. The
+entry names that address, and keeps the old one in `source_was`.
+
+| Field | What was wrong | Now |
+|---|---|---|
+| `aquifer_layer_exception` | a capital the rule does not have, between quote marks | the rule's words |
+| `acreage_basis` | "always and only for the tract": the rule has "will always and only be for" | the rule's words |
+| `severed_minerals_share_the_same_cap` | two possessives of the entry's own, read as a quote | said without them |
+| `spacing` | the same | said without them |
+| `export` | "not read in this pass" | the rules have no rule on it |
+
+Its rules were read in full for the topics left. They have no rule on export: none of the words export,
+transport and transfer is in them. They draw no management zone. And a cut comes by the Board amending the
+limits themselves, after notice and hearing, to achieve the desired future conditions (Rule 6.0(e)).
+
+The export field opens with "the rules have no rule on it", and the builder counts an export field that opens
+so as read with none, as "none is drawn in the rules" is for management zones. An oilfield block that answers
+with a rule still holds the topic.
+
+### Clearwater UWCD
+
+The entry had seven thin fields and no quoted passage. They were read against the rules amended through
+August 26, 2026: the Combined Drilling and Operating Permit for a tract of 2 to 10 acres, the 25,000 gallons a
+day of the exemption and the export fee stand. Three things are new or said again.
+
+- **Management zones.** The rules draw five, in force since November 1, 2022. Four lie over the Trinity
+  Aquifer: Southwest, Stillhouse Hollow, Belton Lake and Eastern IH35, bounded by road centerlines and the
+  Bell County line. The fifth is the Edwards BFZ zone, which follows the Texas Water Development Board's
+  outline of that aquifer in Bell County. Spacing, tract size, column pipe size, permitting and proportional
+  adjustment all turn on the zone. A parcel record carries no zone.
+- **Curtailment.** Proportional adjustment, by aquifer and by zone: Operating Permits are cut first, then
+  Historic and Existing Use Permits, each class on an equal percentage basis. The Board may also hold an
+  Operating Permit to an acre-foot per surface acre, and may modify a permit at any time on declining water
+  quality at its monitoring wells.
+- **Spacing.** The entry gave 150 feet and 75 feet as the rule. Those are the exempt well's distances since
+  November 1, 2022. A permitted well follows three figures of Rule 9.5.2, by zone, and the figures are images
+  whose numbers the text held here does not carry. The field says so.
+
+### What moved
+
+| | Before | After |
+|---|---|---|
+| held entries checked in their base fields | 20 of 22 | 22 of 22 |
+| quoted passages held to a text | 665 | 680 |
+| curtailment / moratorium: held, open | 50, 51 | 52, 49 |
+| management zones: held, open, read with none | 10, 79, 12 | 11, 77, 13 |
+| export: held, open, read with none | 88, 10, 3 | 88, 10, 3 |
+| rows with no topic left to read | 19 | 21 |
+
+Sandy Land was already counted as read with no export rule, on its block's answer. Its own field says it now.
+No figure, status or date moved in the rules store but Clearwater's `read_on`, which is new. The seven golden
+rows that read the store by its hash were stale with no word moved, and are stamped again.
+
+### What is not done
+
+- Clearwater's figures for a permitted well, by zone, are in three images. They are to be read from the
+  District's page or asked of the District, and are on the to-do list above.
+- Which zone a Bell County tract lies in is for the District's map: no layer here draws the five zones.
+- 14 entries still carry the first-pass note under `export` while their block holds the rule.
+
+### Tests
+
+A new block of five checks. That each entry names its block's document and every quoted passage of its base
+fields is the text's own. Sandy Land's four corrections, and that every straight mark in the fields set that
+day opens or closes a passage of the rules. Its export and its zones, read with none, and the builder's rule
+for an export field that says so. Clearwater's five zones, its proportional adjustment and its spacing field,
+with its figures unmoved. And the two texts, where they are here. One check of the block before this one is
+restated, for an export field that itself says the rules have none. The suite then passed in full:
+9,385 checks, five more than before.

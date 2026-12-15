@@ -161,8 +161,23 @@ def blocked_on(name: str, docs: dict, passages: dict) -> str:
     return "site answers but links no rules document — needs a look by hand"
 
 
+# A FIELD THAT SAYS IT WAS NOT READ HOLDS NOTHING (2026-12-15). Eighteen entries carried `export: "not read in this
+# pass"` and three the same under exempt_gpd, written when a first reading stopped short of the topic. Any value at
+# all counted as held, so the table credited export to eighteen districts and a permit threshold to three whose
+# entries say in terms that nobody read them: the opposite of what a blank means on this page. A value that opens
+# with "not read" is no finding. One that states a rule and says a part of it was not read ("a groundwater
+# exportation permit is required; the fee terms were not read here") still is: the rule is held, and the entry
+# says what is missing.
+NOT_READ = "not read"
+
+
+def says_not_read(value) -> bool:
+    """Whether a field's value is only a note that the topic was not read."""
+    return isinstance(value, str) and value.strip().lower().startswith(NOT_READ)
+
+
 def _held(rule: dict, fields: tuple) -> bool:
-    return any(rule.get(f) not in (None, "", [], {}) for f in fields)
+    return any(rule.get(f) not in (None, "", [], {}) and not says_not_read(rule.get(f)) for f in fields)
 
 
 # READ, AND THE RULES HAVE NONE, IS A THIRD STATE (2026-12-15). A topic was held or it was open, and open was said
@@ -172,25 +187,55 @@ def _held(rule: dict, fields: tuple) -> bool:
 # Neither is held, either: crediting a NO_CAP district with "production limit" would put a limit on the page where
 # the entry denies one (Permian Basin's and Irion County's limit-shaped fields, above). So each is said in words of
 # its own, and counted in a column of its own.
-NONE_WORDS = {"production limit": "no per-acre cap (read)", "management zones": "no management zones drawn (read)"}
+NONE_WORDS = {"production limit": "no per-acre cap (read)", "management zones": "no management zones drawn (read)",
+              "export": "no export rule (read)"}
 NO_ZONES = "none is drawn in the rules"
+# THE OILFIELD BLOCK'S ANSWER ON EXPORT IS A READING TOO (2026-12-15). Fifteen of the eighteen entries whose export
+# field says "not read in this pass" carry an oilfield block, read later, that answers whether moving water out of
+# the district needs a permit, with its rule. Four entries with no export field at all have one too. Reading the
+# base fields alone would show export open for districts whose export rule is held a few lines down. So the
+# block's answer holds the topic. Where it is SILENT, the rules were read and say nothing of export, and the topic
+# is read with none, unless a base field holds a finding of its own.
+EXPORT_ANSWER = "export_permit_required"
+SILENT = "SILENT"
+# And an entry can say so itself. Sandy Land UWCD's rules have no rule on export, by the block and by a reading of
+# the whole text, and its export field opens with these words: read with none, as "none is drawn in the rules"
+# is for management zones. A block that answers with a rule still holds the topic.
+NO_EXPORT = "the rules have no rule on it"
+
+
+def block_export(rule: dict):
+    """What an entry's oilfield block answers on export (YES, NO, CONDITIONAL, WITHIN_PERMIT, PROHIBITED or
+    SILENT), or None where the entry has no block or its block does not answer."""
+    block = rule.get("oilfield")
+    answer = block.get(EXPORT_ANSWER) if isinstance(block, dict) else None
+    return answer.get("value") if isinstance(answer, dict) else None
 
 
 def none_of(rule: dict, status: str) -> list:
     """The topics an entry's rules were read for and have none of, in the table's order: the production limit of a
-    NO_CAP entry, and management zones where the entry opens its account of them with "none is drawn in the rules"."""
+    NO_CAP entry, management zones where the entry opens its account of them with "none is drawn in the rules", and
+    export where the oilfield block found the rules silent and no base field holds a finding, or where the export
+    field itself opens with "the rules have no rule on it"."""
     none = set()
     if status == "NO_CAP":
         none.add("production limit")
     if str(rule.get("management_zones") or "").lstrip().startswith(NO_ZONES):
         none.add("management zones")
+    answer = block_export(rule)
+    says_none = str(rule.get("export") or "").lstrip().startswith(NO_EXPORT)
+    if (answer == SILENT and not _held(rule, EXPORT_FIELDS)) or (answer in (None, SILENT) and says_none):
+        none.add("export")
     return [t for t, _ in TOPICS if t in none]
 
 
 def topics_of(rule: dict, status: str) -> dict:
-    """{topic: whether the entry holds a finding of it}. A topic read and found absent (none_of) is not held."""
+    """{topic: whether the entry holds a finding of it}. A topic read and found absent (none_of) is not held. An
+    answer of the oilfield block on export, other than SILENT, holds that topic whatever the base field says."""
     none = none_of(rule, status)
-    return {t: _held(rule, f) and t not in none for t, f in TOPICS}
+    held = {t: _held(rule, f) and t not in none for t, f in TOPICS}
+    held["export"] = held["export"] or block_export(rule) not in (None, SILENT)
+    return held
 
 
 def next_for(topics: dict, none: list) -> str:
@@ -332,7 +377,7 @@ def render(rs: list[dict], meta: dict) -> str:
     A("")
     A("Topic coverage across all " + str(n) + " authorities — a blank is a rule nobody here has read, never a rule "
       "the district does not have. Where the rules were read and have none, the last column counts it: a district "
-      "whose rules set no per-acre cap, or draw no management zone.")
+      "whose rules set no per-acre cap, draw no management zone, or say nothing of export.")
     A("")
     A("| Rule topic | Held | Open | Read, and the rules have none |")
     A("|---|---:|---:|---:|")
@@ -373,6 +418,9 @@ def render(rs: list[dict], meta: dict) -> str:
       "topics and is never credited with a production limit.")
     A("- A topic the rules do not have is closed once the entry says so, and is listed as read. \"No management "
       "zones drawn (read)\" is a reading of the whole rulebook, not a blank.")
+    A("- A note that a topic was not read holds nothing: a field that opens with \"not read\" leaves its topic "
+      "blank. An export rule read for an entry's oilfield block counts as read, though the entry's own export field "
+      "may still carry such a note from a first pass.")
     A("- A rule ceiling is not an approved pumping entitlement. No number here has been granted to anyone.")
     A("- A management plan is not a district's rules. TWDB's directory links plans; the rules live on the "
       "district's own site and are what this table counts as read.")

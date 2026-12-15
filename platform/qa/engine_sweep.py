@@ -17,7 +17,7 @@ nothing. What it is not: a record it draws is not a real parcel, a pattern catch
 awkward sentence, and a field of a new kind (a list, a flag, a name) is typed in the tables here or drawn as a number.
 The first sweep, of the readiness engine, found twelve slots and five numbers. The linter then found a count of
 one with a plural noun in seven lines of the two engines, and the tenure lines said "at least 0 years" of a floor
-under one year.
+under one year. Drawing HIFLD's placeholder for a voltage then showed the power read printing it.
 """
 from __future__ import annotations
 
@@ -33,9 +33,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SEED = 20261215
 # What a missing value looks like once it is printed.
-MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.|: —|—  ")
-# A nought that says nothing ("at least 0 years") or cannot be ("under 0 years").
-NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)")
+# A space before a full stop is one; before the dots of an ellipsis it is a document's own "RULES ... Effective".
+MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.(?!\.)|: —|—  ")
+# A nought that says nothing ("at least 0 years") or cannot be ("under 0 years", a line of 0 kV, a positive volume
+# said as "0 acre-ft/yr").
+NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)"
+                    r"|(?<![\d.,])\b0(?:\.0+)? (?:kV|acre-ft/yr)\b")
+# HIFLD writes -999999 where it records no voltage, and a reader that tests a voltage for truth prints it.
+PLACEHOLDER = -999999.0
+PLACEHOLDER_SAID = re.compile(r"999,?999")
 FIELD = re.compile(r"""rec(?:\.get\(|\[)\s*['"]([A-Za-z_.0-9]+)['"]""")
 # The readiness engine's fields that are not numbers, by kind. A field no table names is drawn as a number.
 LISTS: dict[str, list[str]] = {
@@ -50,7 +56,7 @@ TEXT: dict[str, str] = {
     "change.from": "2020", "change.to": "2024", "parcel.taxroll_asof": "2026", "parcel.grid_upgrade_asof": "2026-06",
     "ownership.tenure_checked": "2019 to 2025", "ownership.tenure_basis": "deed dates",
     "geometry.largest_pad_ft": "1,200 by 1,450 ft", "geometry.taken": "floodplain and a pipeline corridor",
-    "parcel.bldg_source": "ML footprints", "parcel.county": "Bell", "parcel.dwelling_limitation": "shrink-swell",
+    "parcel.bldg_source": "ML footprints", "parcel.dwelling_limitation": "shrink-swell",
     "parcel.dwelling_suitability": "somewhat limited", "parcel.env_site_kind": "LPST",
     "parcel.env_site_name": "Example site", "parcel.fuel_group": "grass", "parcel.grid_upgrade": "Example 345 kV line",
     "parcel.intermodal": "Example terminal", "parcel.nonattainment": "Example area",
@@ -66,7 +72,12 @@ ALT: dict[str, list[str]] = {
     "parcel.etj_of": ["NONE", "Temple"], "parcel.water_ccn": ["NONE", "Bell County WCID 1"],
     "parcel.gcd": ["Clearwater UWCD", "NONE", "Hill Country UWCD", "Hays Trinity GCD",
                    "Goliad County Groundwater Conservation District"],
-    "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast"], "parcel.special_appraisal": ["open-space", "none"],
+    "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast", "Edwards-Trinity (Plateau)",
+                             "Carrizo-Wilcox / Gulf Coast"],
+    "parcel.minor_aquifer": ["Marble Falls", "NONE", "Yegua-Jackson", "Ellenburger-San Saba / Hickory"],
+    # counties a district's rules turn on (Middle Trinity GCD's two zones), one they do not, and none
+    "parcel.county": ["Bell", "Bosque", "Coryell", "Colorado", ""],
+    "parcel.special_appraisal": ["open-space", "none"],
     "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
     "parcel.grid_upgrade_status": ["planned", "conceptual"], "parcel.stream_kind": ["intermittent", "perennial"]}
 DICTS: dict[str, dict[str, Any]] = {
@@ -97,6 +108,9 @@ def defects(line: str) -> list[tuple[str, str]]:
     m = NOUGHT.search(line)
     if m:
         out.append(("a nought that says nothing", line[max(0, m.start() - 80):m.end() + 80]))
+    m = PLACEHOLDER_SAID.search(line)
+    if m:
+        out.append(("a placeholder said as a value", line[max(0, m.start() - 80):m.end() + 80]))
     return out + line_lint.lint(line)
 
 
@@ -130,9 +144,10 @@ def _kinds(key: str, demo: dict[str, Any]) -> list[Any]:
         return [True, False]
     if isinstance(v, str):
         return [v, ""]
+    sentinel = [PLACEHOLDER] if key.endswith("_kv") else []                 # a voltage may be the source's placeholder
     if isinstance(v, (int, float)):
-        return [v, 0, 1, v * 0.01, v * 10]
-    return [12.0, 0, 1, 0.3, 4000.0]
+        return [v, 0, 1, v * 0.01, v * 10] + sentinel
+    return [12.0, 0, 1, 0.3, 4000.0] + sentinel
 
 
 def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
@@ -142,6 +157,10 @@ def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> 
     import readiness
     keys = readiness_fields(root)
     values = {k: _kinds(k, readiness.DEMO) for k in keys}
+    if "parcel.gcd" in values:
+        # every district of the rules store, with no district and one no store knows, so that each branch of the
+        # water read's production rule is reached, on tracts of one acre as of thousands
+        values["parcel.gcd"] = sorted(readiness.district_rules()) + ["NONE", "Example GCD"]
     uses = list(readiness.TARGETS)
     rng = random.Random(seed)
     hits: list[tuple[str, str]] = []
@@ -164,7 +183,8 @@ def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> 
                 hits += defects(str(line))
         if re.search(r"\bNone\b|\bnan\b", text):
             hits.append(("a missing value", "the text of a read"))
-    return {"fields": len(keys), "records": records, "lines": said, "hits": hits}
+    return {"fields": len(keys), "records": records, "lines": said, "hits": hits,
+            "districts": len(values.get("parcel.gcd") or [])}
 
 
 def _options(f: dataclasses.Field[Any]) -> list[Any]:
@@ -273,14 +293,23 @@ def self_test(quiet: bool = False) -> int:
     bad = ["main line () 1.1 mi (FRA)", "planned transmission: None, 2.0 mi away", "a  pipeline crosses within 60 m",
            "Temple (, 1,020 MW) 5.6 mi away", "(ERCOT GIS report )", "held at least 1 years — deed dates",
            "1 supply wells with a recorded depth", "1 accounts new within a mile", "× 1 lots; 1 phases of 18 months",
-           "held at least 0 years — StratMap vintages", "held under 0 years — deed dates (StratMap rolls)"]
+           "held at least 0 years — StratMap vintages", "held under 0 years — deed dates (StratMap rolls)",
+           "nearest line is -999,999 kV 0.6 mi away — a distribution feeder",
+           "the nearest line is 0 kV — a new tap or substation at transmission voltage is likely",
+           "rules cap production at 0.5 acre-ft per contiguous acre a year — 0 acre-ft/yr on this tract's 1 acre",
+           "800 acre-ft/yr on 1 acres is 800.00 acre-ft an acre", "a rule that ends with a space ."]
     good = ["main line (BNSF) 1.1 mi (FRA)", "planned transmission, 2.0 mi away (ERCOT TPIT 2026-06)",
             "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)",
             "held at least 1 year — deed dates (StratMap rolls)", "1 supply well with a recorded depth",
             "11 supply wells with a recorded depth", "1 account new within a mile since the earlier roll",
             "inside the city limits of Temple, zoned R-1 (residential)", "no mapped wetland within 500 m (NWI)",
             "the rolls can show under a year of holding — deed dates (StratMap rolls)", "under 0.5 acre of wetland",
-            "0 accounts new within a mile since the earlier roll (StratMap vintages, not sales)"]
+            "0 accounts new within a mile since the earlier roll (StratMap vintages, not sales)",
+            "nearest line 0.6 mi away, voltage unknown", "a 150 MW load wants 345 kV; the nearest line is 138 kV",
+            "cap production at 0.5 acre-ft per contiguous acre a year — 0.50 acre-ft/yr on this tract's 1 acre",
+            "at most 10 acre-ft/yr allowed on 20 acres against 800 needed",
+            "the document's cover reads \"RULES ... Effective November 18, 2025\", as of 2025-11-18",
+            "Hudspeth County UWCD No. 1 permits wells here (TWDB district boundaries)"]
     fails = [f"not told: {x}" for x in bad if not defects(x)]
     fails += [f"told of a clean line: {x}" for x in good if defects(x)]
     if not quiet:

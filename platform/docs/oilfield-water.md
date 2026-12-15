@@ -5953,6 +5953,19 @@ record cites by hash is on `main`.
   against 35 and the type check 71 against 83; the checkout took 51 seconds against 64. The job ended 15.0 minutes
   inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
   commit's `checks.sh`.
+- *2026-12-15, #290:* a count of one in the singular in the readiness engine and the land score, with the sweep
+  tool, `010e71cf`. `checks.sh` passed in full in 17.0 minutes (21:09 to 21:26 UTC), its ETL suite at 9,453 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3704 (id 49651507238), passed every step from 21:26 to 21:32
+  UTC, in 5.7 minutes, on its first attempt: its checkout took 77 seconds. #290 merged with a merge commit,
+  `4ff4a863`, at 21:33 UTC. The push that merged it ran the full job, run 3705 (id 49652741745), from 21:33 to
+  21:52 UTC: every suite and the type check passed, in 19.1 minutes, against run 3703's 15.0. The ETL suite took
+  8.7 minutes against 7.0, the app smoke 16 seconds against 19, the presentation suite 57 against 44, the portal
+  suite 144 against 102, the tenancy suite 44 against 37 and the type check 107 against 71; the checkout took 49
+  seconds against 51. The job ended 10.9 minutes inside its 30-minute limit. Every step but the checkout ran
+  slower than in run 3703, most by a quarter to a half, which is a slower runner: the sweeps the change added to
+  the ETL suite take about six seconds on this machine. The merge commit went to the working branch with the
+  commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8300,17 +8313,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
 - **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine and the land score are swept in
-  the suite by `platform/qa/engine_sweep.py`, for lines that print a missing value and for the line linter's
-  patterns (the sections "No line of the readiness engine prints a missing value" and "The engines under the line
-  linter: a count of one, and of nought"). The oilfield lens's rows have the linter itself, and a scratch sweep of
-  300 points on this machine's stores, 6,278 sentences, found no missing value. The memo builders and the portal's
-  renderers are not swept, and one defect of theirs is known: the memo's tenure clause says "at least 0 years" of
-  a floor under one year (`platform/portal/memo.py`). Three more things the sweeps showed are not mended. A volume
-  under half an acre-foot prints as "0 acre-ft/yr" throughout the water read, as for a one-acre tract under a cap
-  of half an acre-foot an acre. The engines print a nought they are given for a quantity that cannot be nought,
-  such as a line of 0 kV. And how many real records hold a count of one, or lack the fields these changes guard,
-  was not measured, since the county rolls are not on this machine. One is known to hold a count of one: a Comal
-  County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/` says "1 supply wells".
+  the suite by `platform/qa/engine_sweep.py`, for lines that print a missing value, a placeholder or a nought that
+  says nothing, and for the line linter's patterns (the last three sections of this document). The oilfield lens's
+  rows have the linter itself, and a scratch sweep of 300 points on this machine's stores, 6,278 sentences, found
+  no missing value. The memo builders, the portal's renderers and the video's narration builder are not swept, and
+  three defects of theirs are known. The memo's tenure clause says "at least 0 years" of a floor under one year
+  (`platform/portal/memo.py`). The narration builder says "1 water wells on record" of a count of one, and its
+  pattern for the cap sentence reads a whole number of acre-feet, so a tract whose volume is under one acre-foot
+  gets no narrated line of the cap (`platform/video/ctx/build_narration.py`). Two more things are not mended. The
+  engines print a nought they are given for a quantity that cannot be nought, other than a voltage: an elevation
+  model at 0 m, a well field of median depth 0 ft. And how many real records hold a count of one, the placeholder
+  for a voltage, or a tract under an acre in a district with a cap, was not measured, since the county rolls are
+  not on this machine. One is known to hold a count of one: a Comal County memo of 2026-09-23 kept under
+  `platform/docs/meeting/fallback/` says "1 supply wells".
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19153,3 +19168,92 @@ block of six checks holds the rest: the linter's two nouns and the tool's test f
 self-test; the sweep of the land score; and each mended line both ways, at one and at more than one, at nought
 and above it. The suite passed in full on this machine: 9,453 checks, where it had 9,447, six more. Pyright
 finds no error in the three engines, the linter or the tool.
+
+## A number said as it is: an unrecorded voltage, and a volume under an acre-foot (2026-12-15)
+
+**Why.** The sweep tool of the section before this one drew numbers and a handful of districts. Two changes to
+what it draws made it read what real records hold. HIFLD writes -999999 where it records no voltage for a line,
+and the launch check counts 5,512 rows of the index that carry it in `parcel.grid_line_kv`. Its note says no
+reader and no screen can see the placeholder, because `landscore.volts()` refuses a voltage at or below nought.
+The site line and the industrial score read a voltage through it. The readiness engine's power read did not, and
+it is the read the memo's power section is made from. And drawing every district of the rules store, on tracts
+of one acre as of thousands, showed what the water read does with a small volume: it printed every volume as a
+whole number.
+
+| Read | Before | Now |
+|---|---|---|
+| power | "nearest line is -999,999 kV 0.6 mi away" | "nearest line 0.6 mi away, voltage unknown" |
+| power | "the nearest line is 0 kV" | "the voltage of the nearest transmission line is not on the record" |
+| power | "nearest transmission is 0 kV against a 345 kV need" | no penalty, and a thing to confirm |
+| power | "nearest line is 7 kV" | "nearest line is 7.2 kV" |
+| water | "0 acre-ft/yr on this tract's 1 acre" | "0.50 acre-ft/yr on this tract's 1 acre" |
+| water | "at most 1 acre-ft/yr, and 0 at the least" | "at most 1 acre-ft/yr, and 0.38 at the least" |
+| water | "1 acre-ft/yr on this tract's 4.2 acres" | "0.65 acre-ft/yr on this tract's 4.2 acres" |
+| water | "1,500 acre-ft/yr on 1 acres" | "1,500 acre-ft/yr on 1 acre" |
+
+The rows, in order: a nearest line that carries the placeholder, with no transmission-class line in reach; a
+transmission line with no voltage on the record, in the estimate and in the penalty; a feeder of 7.2 kV; one
+acre under a cap of half an acre-foot an acre; one acre under Goliad County GCD's rule, which has a range; 4.2
+acres under Prairielands GCD's 0.153; and a per-acre threshold on one acre.
+
+- **A voltage is read as the other readers read it.** The power read takes both voltages through
+  `landscore.volts()`. A nearest line that carries the placeholder, a nought or no voltage is a line of unknown
+  voltage. Up to 5,512 rows printed the placeholder: those of them with no transmission-class line in reach, where
+  the read names the nearest line of any kind.
+- **A transmission line with no voltage on the record** was said to be a line of 0 kV and penalised as one. The
+  estimate now says its voltage is not on the record, and the voltage is a thing to confirm with the transmission
+  service provider. The grid pass gives every transmission-class line a voltage, so no row of the index is known
+  to reach this. The score is as it was: the lowest class, the class of a 138 kV line against a 345 kV need.
+- **A volume under one acre-foot is said to two decimals.** Fifty-one prints of a volume in the water read, and
+  the target line of the text output, go through one ladder, `_afy`: whole from one acre-foot up, as every line
+  has said it, two decimals below, and "under 0.01" below a hundredth. A cap of half an acre-foot an acre on one
+  acre is 0.50 acre-ft/yr and no longer 0. It also ends a rounding up: 0.65 read as 1. The acreage ladder beside
+  it does the same for acres.
+- **The acres of a per-acre threshold** are said by that acreage ladder, where the line wrote its own whole number
+  and read "on 1 acres".
+- **No score moves.** Main's engine was read beside the working one on 6,000 records the tool drew. No number and
+  no verdict differs. In 1,594 results the power read gives up a penalty and gains a thing to confirm, the
+  transmission line with no voltage. Of 830,899 strings 9,012 differ, of 83 shapes, each a line of the table or a
+  volume under one acre-foot in another district's words. The land score's 1,754 results are the same, string for
+  string.
+
+### The sweep tool
+
+The tool now draws HIFLD's placeholder for a field that is a voltage, and for no other, since the launch check
+found the placeholder in no other column. It draws the district from every district of the rules store, 96 of
+them, with no district and one no store knows, and the aquifers and counties their rules turn on, so each branch
+of the production rule is read on small tracts and large. It tells three more things: the placeholder printed as
+a figure, a line of 0 kV, and a volume of 0 acre-ft/yr. Two of its tests gave false alarms on the wider draw and
+were narrowed. A space before a full stop is a defect, and before the dots of an ellipsis it is a document's own
+"RULES ... Effective". And the linter took the 1 of "Hudspeth County UWCD No. 1 permits wells here" for a count
+of one before a plural. At its default size the tool reads 70,668 lines of the readiness engine and 91,552
+sentences of the land score in about 6 seconds and finds nothing. On main's engine, at the size of the
+comparison, it finds 4,331 defects.
+
+### What moved
+
+`readiness.py` (the power read's two voltages and its words for a voltage not on the record, the volume ladder
+and the prints that go through it, the acres of a per-acre threshold), `platform/qa/engine_sweep.py`,
+`platform/qa/line_lint.py` (a district's own number), and the tool's row in `platform/qa/README.md`. No store
+and no builder moved. The launch check's note is true again and was not touched.
+
+### What is not done
+
+- **The narration builder is not changed.** Its pattern for the cap sentence reads a whole number of acre-feet,
+  and the suite holds the pattern to the sentence. A tract whose volume is under one acre-foot now gets no
+  narrated line of the cap, where it would have been told about 0 acre-feet (the to-do list).
+- **The solar export reads a voltage unguarded** (`platform/etl/export_solar_leads.py`). It prints one only beside
+  a transmission line's distance, and those lines carry a voltage, so nothing is known to reach it.
+- **A volume from one acre-foot up is still whole.** 1.4 acre-feet reads as 1. The lines have always said it so,
+  and the narration builder and the suite's older checks read them that way.
+- **How many rows printed the placeholder was not counted.** The index is not on this machine.
+
+### Tests
+
+A new block of seven checks. The volume ladder at its steps. The water read on a one-acre tract in five
+districts whose rules are of three kinds. Every district of the rules store on tracts of 0.4, 1 and 4.2 acres
+against two target uses, with no line the tool tells of. The per-acre threshold's acres. The power read with the
+placeholder, a nought, no voltage and real voltages, with a transmission line in reach and without one, and a
+score that does not turn on which of the three absences the record holds. And the tool's new draws and tests,
+with the linter's. The suite passed in full on this machine: 9,460 checks, where it had 9,453, seven more.
+Pyright finds no error in the engine, the linter or the tool.

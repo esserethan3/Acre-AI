@@ -53776,6 +53776,147 @@ del (_repl15, _lfpl15, _lspl15, _rdpl15, _Opl15, _Ppl15, _loadpl15, _espl15, _ll
      _factspl15, _WELLpl15, _NEWpl15, _ROLLSpl15, _TENpl15, _SINCEpl15, _specpl15, _burnetpl15, _rowspl15, _ABSpl15,
      _skippl15, _penspl15)
 
+# -------------------- a number said as it is: an unrecorded voltage, and a volume under an acre-foot (2026-12-15)
+# Two things the sweep of the readiness engine showed once it drew what real records hold. HIFLD writes -999999 where
+# it records no voltage, and 5,512 rows of the index carry it in parcel.grid_line_kv by the launch check's count. The
+# site line and the industrial score read a voltage through landscore.volts(), which refuses one at or below nought.
+# The readiness engine's power read did not, and printed "nearest line is -999,999 kV 0.6 mi away — a distribution
+# feeder"; of a transmission line with no voltage it said "the nearest line is 0 kV". And the water read printed every
+# volume as a whole number, so a one-acre tract under a cap of half an acre-foot an acre was told "0 acre-ft/yr". The
+# power read now reads a voltage as the others do, and a volume under one acre-foot is said to two decimals. The sweep
+# tool draws the placeholder for a voltage and every district of the rules store, which found "on 1 acres" in the
+# line of a per-acre threshold besides. No score moves.
+print("\nA number said as it is: an unrecorded voltage, and a volume under an acre-foot")
+import re as _renm15                                                          # noqa: E402
+import readiness as _rdnm15                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import engine_sweep as _esnm15                                                # noqa: E402
+import line_lint as _llnm15                                                   # noqa: E402
+
+check([_rdnm15._afy(_v) for _v in (0, 0.004, 0.005, 0.375, 0.5, 1, 1.4, 31.2, 1234.4)]
+      == ["0", "under 0.01", "0.01", "0.38", "0.50", "1", "1", "31", "1,234"],
+      "a volume in acre-feet is whole from one acre-foot up, as the water read has always said it, and to two "
+      "decimals below one: half an acre-foot is 0.50 and not 0, and a volume under a hundredth is said to be")
+
+
+def _waternm15(gcd, acres, use="industrial"):
+    """The water read of a tract of these acres in this district, against a target use."""
+    return _rdnm15.water_readiness({"parcel.gcd": gcd, "parcel.gross_acres": acres}, _rdnm15.TARGETS[use])
+
+
+_REFnm15 = "Refugio Groundwater Conservation District"
+_CAPnm15 = "'s rules cap production at 0.5 acre-ft per contiguous acre a year — "
+_PRnm15 = "Prairielands GCD's rules cap production at 0.153 acre-ft per contiguous acre a year — "
+_GOLnm15 = "Goliad County Groundwater Conservation District"
+check(any(_f.startswith(_REFnm15 + _CAPnm15 + "0.50 acre-ft/yr on this tract's 1 acre (")
+          for _f in _waternm15(_REFnm15, 1.0)["facts"])
+      and any(_f.startswith(_REFnm15 + _CAPnm15 + "212 acre-ft/yr on this tract's 423 acres (")
+              for _f in _waternm15(_REFnm15, 423.0)["facts"])
+      and "district cap short of the target: 0.50 acre-ft/yr allowed on 1 acre against 300 needed — about 599 more "
+      "contiguous acres of groundwater rights, or a utility supply" in _waternm15(_REFnm15, 1.0)["penalties"]
+      and any(_f.startswith(_PRnm15 + "0.15 acre-ft/yr on this tract's 1 acre (")
+              for _f in _waternm15("Prairielands GCD", 1.0)["facts"])
+      and any(_f.startswith(_PRnm15 + "0.65 acre-ft/yr on this tract's 4.2 acres (")
+              for _f in _waternm15("Prairielands GCD", 4.23)["facts"])
+      and any(_f.startswith(_PRnm15 + "65 acre-ft/yr on this tract's 423 acres (")
+              for _f in _waternm15("Prairielands GCD", 423.0)["facts"])
+      and "on this tract's 1 acre that is at most 0.50 acre-ft/yr — it turns on the service area the water is "
+      "applied to" in _waternm15("Hill Country UWCD", 1.0)["facts"]
+      and "on this tract's 1 acre that is at most 1 acre-ft/yr, and 0.38 at the least — it turns on how deep a well "
+      "here is drilled" in _waternm15(_GOLnm15, 1.0)["facts"]
+      and any(", 0.80 acre-ft/yr from the Carrizo, " in _f for _f in _waternm15("Lost Pines GCD", 1.0)["facts"]),
+      "  the water read on a one-acre tract: Refugio GCD's half an acre-foot an acre is 0.50 acre-ft/yr, where it "
+      "read 0, and the penalty says the same figure. Prairielands GCD's 0.153 is 0.15 on one acre, 0.65 on 4.2 and "
+      "65 on 423. A rule with a range, and one with a figure for each aquifer, say their small volumes the same way")
+_smallnm15 = [(_g, _a, _l) for _g in sorted(_rdnm15.district_rules()) for _a in (0.4, 1.0, 4.23)
+              for _u in ("industrial", "residential") for _k in ("facts", "estimates", "confirm", "penalties")
+              for _l in _waternm15(_g, _a, _u)[_k] if _esnm15.defects(str(_l))]
+check(len(_rdnm15.district_rules()) >= 96 and not _smallnm15,
+      f"  every district of the rules store ({len(_rdnm15.district_rules())}), on tracts of 0.4, 1 and 4.2 acres "
+      "against two target uses: no line of the water read says a volume of nought, a plural after a count of one, "
+      "or any other defect the sweep tool tells"
+      + (f" — FOUND: {_smallnm15[0]}" if _smallnm15 else ""))
+_THnm15 = {"volume": 3, "unit": "afy_per_acre", "reached_when": "above", "asks": "a hydrogeologic report"}
+_ASKnm15 = (" acre-ft an acre, so an application is over the 3.00 acre-ft an acre a year at which the rules ask a "
+            "hydrogeologic report")
+check(_rdnm15.threshold_line("X", _THnm15, 1500.0, 1.0) == "X: 1,500 acre-ft/yr on 1 acre is 1,500.00" + _ASKnm15
+      and _rdnm15.threshold_line("X", _THnm15, 1500.0, 4.23) == "X: 1,500 acre-ft/yr on 4.2 acres is 354.61" + _ASKnm15
+      and _rdnm15.threshold_line("X", _THnm15, 1500.0, 320.0) == "X: 1,500 acre-ft/yr on 320 acres is 4.69" + _ASKnm15,
+      "  a per-acre threshold says the tract's acres by the acreage ladder: on 1 acre, where it read on 1 acres, "
+      "and on 4.2 acres, where it read on 4")
+
+
+def _powernm15(without=(), **more):
+    """The power read of the engine's demonstration record, with fields added and fields taken away."""
+    _r = dict(_rdnm15.DEMO)
+    _r.update(more)
+    for _k in without:
+        _r.pop(_k, None)
+    return _rdnm15.power_readiness(_r, _rdnm15.TARGETS["data_center"])
+
+
+_NOHVnm15 = ("parcel.grid_hv_kv", "parcel.grid_hv_m")
+_FEEDnm15 = {_v: _powernm15(_NOHVnm15, **{"parcel.grid_line_m": 900.0, "parcel.grid_line_kv": _v})
+             for _v in (-999999.0, 0.0, 0.3, 7.2, 12.47, 34.5)}
+_feednonm15 = _powernm15(_NOHVnm15, **{"parcel.grid_line_m": 900.0})
+check("nearest line 0.6 mi away, voltage unknown" in _FEEDnm15[-999999.0]["facts"]
+      and "nearest line 0.6 mi away, voltage unknown" in _FEEDnm15[0.0]["facts"]
+      and "nearest line 0.6 mi away, voltage unknown" in _feednonm15["facts"]
+      and "nearest line is 0.30 kV 0.6 mi away — a distribution feeder" in _FEEDnm15[0.3]["facts"]
+      and "nearest line is 7.2 kV 0.6 mi away — a distribution feeder" in _FEEDnm15[7.2]["facts"]
+      and "nearest line is 12 kV 0.6 mi away — a distribution feeder" in _FEEDnm15[12.47]["facts"]
+      and "nearest line is 34 kV 0.6 mi away — a distribution feeder" in _FEEDnm15[34.5]["facts"]
+      and len({round(_c["score"], 9) for _c in list(_FEEDnm15.values()) + [_feednonm15]}) == 1
+      and not any("999" in str(_l) for _c in _FEEDnm15.values()
+                  for _k in ("facts", "estimates", "confirm", "penalties") for _l in _c[_k]),
+      "  the power read, with no transmission line in reach: a nearest line that carries HIFLD's -999999, a nought "
+      "or no voltage at all is a line of unknown voltage, where the placeholder was printed as -999,999 kV. A feeder "
+      "under 10 kV is said to a decimal, and the score is the same in every case")
+_HVnm15 = {_v: _powernm15(**{"parcel.grid_hv_kv": _v}) for _v in (-999999.0, 0.0, 138.0, 345.0)}
+_hvnonm15 = _powernm15(["parcel.grid_hv_kv"])
+_UNKnm15 = ("a 150 MW load wants 345 kV; the voltage of the nearest transmission line is not on the record — whether "
+            "it qualifies is the utility's answer")
+_ASKHVnm15 = ("the voltage of the nearest transmission line — the record holds none; the transmission service "
+              "provider's map")
+check(all("transmission line 0.7 mi away (HIFLD)" in _c["facts"] and _UNKnm15 in _c["estimates"]
+          and _ASKHVnm15 in _c["confirm"] and not any("kV against" in _p for _p in _c["penalties"])
+          and not any(_renm15.search(r"999|\b0 kV", str(_l)) for _k in ("facts", "estimates", "confirm", "penalties")
+                      for _l in _c[_k])
+          for _c in (_HVnm15[-999999.0], _HVnm15[0.0], _hvnonm15))
+      and "138 kV transmission 0.7 mi away (HIFLD lines)" in _HVnm15[138.0]["facts"]
+      and "nearest transmission is 138 kV against a 345 kV need" in _HVnm15[138.0]["penalties"]
+      and "a 150 MW load wants 345 kV; the nearest line is 138 kV — a new tap or substation at transmission voltage "
+      "is likely: complexity high" in _HVnm15[138.0]["estimates"]
+      and _ASKHVnm15 not in _HVnm15[138.0]["confirm"] and _ASKHVnm15 not in _HVnm15[345.0]["confirm"]
+      and "345 kV transmission 0.7 mi away (HIFLD lines)" in _HVnm15[345.0]["facts"]
+      and len({round(_c["score"], 9) for _c in (_HVnm15[-999999.0], _HVnm15[0.0], _hvnonm15, _HVnm15[138.0])}) == 1
+      and _HVnm15[345.0]["score"] > _HVnm15[138.0]["score"],
+      "  a transmission line whose voltage is not on the record: the estimate says so and the voltage is a thing to "
+      "confirm, where the read said the nearest line is 0 kV and penalised a line of nought. It is scored in the "
+      "lowest class, as it was and as a 138 kV line is against a 345 kV need, whose words are as they were")
+_swnm15 = _esnm15.sweep_readiness(records=600)
+check(-999999.0 in _esnm15._kinds("parcel.grid_line_kv", {}) and -999999.0 in _esnm15._kinds("parcel.grid_hv_kv", {})
+      and -999999.0 not in _esnm15._kinds("parcel.gross_acres", _rdnm15.DEMO)
+      and _swnm15["districts"] == len(_rdnm15.district_rules()) + 2 and not _swnm15["hits"]
+      and [_w for _w, _x in _esnm15.defects("nearest line is -999,999 kV 0.6 mi away")]
+      == ["a placeholder said as a value"]
+      and [_w for _w, _x in _esnm15.defects("the nearest line is 0 kV — a new tap")] == ["a nought that says nothing"]
+      and [_w for _w, _x in _esnm15.defects("a year — 0 acre-ft/yr on this tract's 1 acre")]
+      == ["a nought that says nothing"]
+      and not _esnm15.defects("a year — 0.50 acre-ft/yr on this tract's 1 acre")
+      and not _esnm15.defects("at most 10 acre-ft/yr allowed on 20 acres against 800 needed")
+      and not _esnm15.defects("the nearest line is 138 kV; a 230 kV line; 0.30 kV")
+      and not _esnm15.defects("the document's cover reads \"RULES ... Effective November 18, 2025\"")
+      and _esnm15.defects("a rule that ends with a space .")
+      and not _llnm15.lint("Hudspeth County UWCD No. 1 permits wells here (TWDB district boundaries)")
+      and [_n for _n, _x in _llnm15.lint("of them 1 permits were found")] == ["one with a plural"],
+      "  the sweep tool draws HIFLD's placeholder for a voltage and for no other field, and every district of the "
+      "rules store with no district and one no store knows. It tells the placeholder, a line of 0 kV and a volume "
+      "of nought, and passes 0.50 acre-ft/yr, 138 kV and a document's own ellipsis. The linter passes a district's "
+      "own number, No. 1, before the verb permits")
+del (_renm15, _rdnm15, _esnm15, _llnm15, _waternm15, _REFnm15, _CAPnm15, _PRnm15, _GOLnm15, _smallnm15, _THnm15,
+     _ASKnm15, _powernm15, _NOHVnm15, _FEEDnm15, _feednonm15, _HVnm15, _hvnonm15, _UNKnm15, _ASKHVnm15, _swnm15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

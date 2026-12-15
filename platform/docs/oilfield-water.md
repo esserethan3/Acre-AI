@@ -5991,6 +5991,15 @@ record cites by hash is on `main`.
   against 51. The job ended 14.4 minutes inside its 30-minute limit. The run is back at the afternoon's times, so
   the two slow runs before it were the runners'. The merge commit went to the working branch with the commit after
   it, under that commit's `checks.sh`.
+- *2026-12-15, #293:* the water read holding a need to Brazos Valley GCD's circle of assigned acres, `ba4ee033`.
+  The ETL suite's first run on the change found two older checks pinned to the sentence it ends, and both were
+  restated before the commit (the section on the change). `checks.sh` passed in full in 14.9 minutes (23:13 to
+  23:28 UTC), its ETL suite at 9,467 checks on this machine. Its runner-parity stage found no builder, builder
+  module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3710 (id 49674096824),
+  passed every step from 23:28 to 23:33 UTC, in 4.9 minutes, on its first attempt: its checkout took 70 seconds.
+  #293 merged with a merge commit, `e739915c`, at 23:33 UTC. The push that merged it started the full job on main,
+  run 3711 (id 49675000340), which had not ended when this was written: its figures are owed to the next record.
+  The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -19415,3 +19424,67 @@ ends, one of 2026-12-13 and one in the block on a production rule in every case,
 the commit: the second now names Guadalupe County GCD as the one entry of which the older sentence is still
 said. The suite then passed in full on this machine: 9,467 checks, where it had 9,464, three more. The quotes of
 the store are as they were, 1,302 and none amiss. Pyright finds no error in the engine.
+
+## A written volume answers the questions that size the volume, and no others (2026-12-15)
+
+**Why.** A workspace can hold a district's or a utility's written answer on volume (`confirmed.water`). The
+water read then credits it, drops the things to confirm that it answers, and asks for the operating permit or
+the service agreement itself in their place. It told which to drop by their words: any line that said "permit",
+"district" or "will-serve". That is as old as the oldest engine this repository holds, when the list held three
+kinds of line. It holds more than a dozen now, and the words no longer sort them. It was found in the comparison
+of the section before this one, where one district's question survived a written volume and another's did not.
+
+Measured on main, for every district of the rules store on tracts of no acreage, 4.2 and 423 acres, with a
+written volume on file. What an application of this size is asked for (a hydrogeologic study, a hearing, the
+Board) is a line of 34 districts. It was dropped of 28, kept of 5, and kept in some reads and dropped in others
+of 1: a district whose name spells out District lost every line that begins with its name, and one written GCD
+kept the line unless the sentence happened to say permit. What leaving the district takes was dropped of all 92
+districts that say it, since the line says district. The acres of a tract the record lacks were dropped of 28
+districts and kept of 21, by the name again. A closed aquifer and a stale report of a halt on new permits were
+dropped, since both lines say permit.
+
+| A thing to confirm | With a written volume, before | Now |
+|---|---|---|
+| what an application of this size is asked for | dropped of 28 districts, kept of 5 | asked |
+| what leaving the district takes | dropped of all 92 | asked |
+| which aquifer a well would be completed in, where one is closed | dropped | asked |
+| a report of a halt on new permits, past its check window | dropped | asked |
+| the acres of a tract the record lacks | dropped of 28 districts, kept of 21 | not asked |
+| the spacing figure of Brazos Valley GCD's circle | kept | not asked |
+| which of Lost Pines GCD's aquifers lies under the tract | kept | not asked |
+| the permit itself, the District's figure, a will-serve letter | dropped | not asked, as before |
+
+- **The read marks a question where it asks it.** The questions that only size the volume go through one small
+  function, `ask`, in the water read: which figure applies, on which acres, in which zone or at which depth, what
+  the permit will grant, what the utility will serve. A written volume on file answers those, and the step that
+  drops them drops exactly the lines so marked.
+- **The others are still to be confirmed.** A written volume does not say what an application of that size must
+  bring, what moving the water out of the district takes, that a well would not be completed in an aquifer the
+  district has closed, or that a halt reported earlier has ended.
+- **Nothing else moves.** Of 2,352 reads without a written volume, every one is the same as on main. Of 2,352 with
+  one, the score, the facts, the estimates and the penalties are the same in every one: the list of things to
+  confirm alone differs. 2,916 lines are asked that the words dropped, and 208 are no longer asked that the words
+  kept.
+
+### What moved
+
+`readiness.py` alone: the function, fourteen places that ask through it, and the step that drops what a written
+volume answers. The strings are untouched. No store and no builder moved, and no score.
+
+### What is not done
+
+- **Whether a written volume should keep a closed aquifer or a stale halt to be confirmed is a judgement,** made
+  here on the side of asking. A district that writes that a volume is permittable has likely weighed both, and the
+  letter may still be older than the halt.
+- **The power read has no such step by words.** Its confirmed capacity changes what it asks by branch.
+- **The portal's verification form was not read for this.** The change is in what the engine asks once the
+  workspace holds the answer.
+
+### Tests
+
+A new block of three checks. Every district of the rules store, and one the store does not hold, on 423 acres
+and on none: with a written volume on file no question that sizes the volume is left, and every other question
+the plain read asks is still asked, in its order. Three districts by name, one that lost its line to its name,
+one that kept it and one whose sentence said permit. And that nothing else of a read turns on the list. Run
+against main's engine the three checks fail. The suite passed in full on this machine: 9,470 checks, where it
+had 9,467, three more. Pyright finds no error in the engine.

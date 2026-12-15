@@ -54093,6 +54093,85 @@ check(any("at most 12,352 acre-ft/yr with the circle drawn at 1 foot per gallon 
 del (_mathbv15, _rdbv15, _BVbv15, _rulebv15, _circbv15, _briefbv15, _fhbv15, _headbv15, _readbv15, _TURNbv15, _ONEbv15,
      _r300bv15, _r3000bv15, _r9000bv15, _allbv15, _bigbv15, _nonebv15, _SIMbv15)
 
+# -------------------- a written volume answers the questions that size the volume, and no others (2026-12-15)
+# Where a workspace holds a district's or a utility's written volume (confirmed.water), the water read drops the
+# things to confirm that the volume answers and asks for the permit or the agreement itself. It told them by their
+# words: any line that said "permit", "district" or "will-serve". The list held three kinds of line when that was
+# written, and holds more than a dozen now. A district whose name spells out District lost every line that began with
+# its name, its application thresholds among them, where one written GCD kept its thresholds. What leaving the
+# district takes was dropped of every district, and the acres of a tract kept of most. The read now marks, where
+# it asks them, the questions that only size the volume: which figure applies, on which acres, what the permit or
+# the utility will grant. A written volume answers those. A halt on new permits, a closed aquifer, what an
+# application of this size is asked for and what leaving the district takes are still to be confirmed.
+print("\nA written volume answers the questions that size the volume, and no others")
+import readiness as _rdcf15                                                   # noqa: E402
+
+_CONFcf15 = {"confirmed.water": {"afy": 2000.0, "authority": "the District's office", "date": "2026-12-01"}}
+_ITSELFcf15 = ("the operating permit or the service agreement itself — the confirmation is the authority's read, not "
+               "its board's act")
+# what a line that sizes the volume says, and what one that asks something else says: for this check only
+_SIZEDcf15 = ("the operating permit itself — spacing", "caps production per contiguous controlled acre",
+              "how its rules set the volume of a permit", "the acres of this tract", "a will-serve letter",
+              "which of the two spacing figures", "which of these aquifers lie under this tract",
+              "which aquifer layers under this tract", "may hold a permit in each aquifer",
+              "production permit, spacing and any tract-size rule", "which management zone the tract lies in",
+              "is permitted by its depth")
+_OTHERcf15 = (" an application ", "moving water out of the district", "would be completed in", "reported a halt")
+
+
+def _paircf15(gcd, acres=423.0, **more):
+    """A district's water read without a written volume on file, and with one."""
+    _rec = {"parcel.gcd": gcd, "parcel.gross_acres": acres, "parcel.major_aquifer": "Trinity",
+            "parcel.minor_aquifer": "Marble Falls / Yegua-Jackson", "parcel.water_ccn": "Example Water Supply"}
+    _rec.update(more)
+    _t = _rdcf15.TARGETS["data_center"]
+    return _rdcf15.water_readiness(dict(_rec), _t), _rdcf15.water_readiness(dict(_rec, **_CONFcf15), _t)
+
+
+_allcf15 = {(_g, _a): _paircf15(_g, _a) for _g in sorted(_rdcf15.district_rules()) + ["Example GCD"]
+            for _a in (0.0, 423.0)}
+_leftcf15 = [(_k, _x) for _k, (_p, _c) in _allcf15.items() for _x in _c["confirm"]
+             if any(_w in _x for _w in _SIZEDcf15)]
+_lostcf15 = [(_k, _x) for _k, (_p, _c) in _allcf15.items() for _x in _p["confirm"]
+             if any(_w in _x for _w in _OTHERcf15) and _x not in _c["confirm"]]
+_askedcf15 = sum(1 for _p, _c in _allcf15.values() for _x in _p["confirm"] if any(_w in _x for _w in _OTHERcf15))
+_ordercf15 = all([_x for _x in _p["confirm"] if _x in _c["confirm"]]
+                 == [_x for _x in _c["confirm"] if _x in _p["confirm"]] for _p, _c in _allcf15.values())
+check(len(_allcf15) == 2 * (len(_rdcf15.district_rules()) + 1) and not _leftcf15 and not _lostcf15
+      and _askedcf15 > 150 and _ordercf15
+      and all(_ITSELFcf15 in _c["confirm"] and _ITSELFcf15 not in _p["confirm"] for _p, _c in _allcf15.values())
+      and all(any(any(_w in _x for _w in _SIZEDcf15) for _x in _p["confirm"]) for _p, _c in _allcf15.values()),
+      f"every district of the rules store and one the store does not hold, on 423 acres and on none: with a written "
+      "volume on file no question that sizes the volume is left, the permit or the agreement itself is asked in "
+      f"their place, and each of the {_askedcf15} other questions the plain reads ask is still asked, in its order"
+      + (f" — LEFT: {_leftcf15[0]}" if _leftcf15 else "") + (f" — LOST: {_lostcf15[0]}" if _lostcf15 else ""))
+_RUcf15, _UTcf15, _PRcf15 = "Rusk County Groundwater Conservation District", "Upper Trinity GCD", "Prairielands GCD"
+check(all(sum(" an application " in _x for _x in _allcf15[(_g, 423.0)][0]["confirm"]) >= 1
+          and [_x for _x in _allcf15[(_g, 423.0)][0]["confirm"] if " an application " in _x]
+          == [_x for _x in _allcf15[(_g, 423.0)][1]["confirm"] if " an application " in _x]
+          for _g in (_RUcf15, _UTcf15, _PRcf15))
+      and all(sum("moving water out of the district" in _x for _x in _allcf15[(_g, 423.0)][1]["confirm"]) == 1
+              for _g in (_RUcf15, _UTcf15, _PRcf15)),
+      "  what an application of this size is asked for is still to be confirmed of Rusk County Groundwater "
+      "Conservation District, whose name lost it the line, as of Upper Trinity GCD, which kept it, and of "
+      "Prairielands GCD, whose sentence said permit. What leaving the district takes is asked of all three")
+_plaincf15, _withcf15 = _paircf15("Brazos Valley GCD", 0.0)
+_scorecf15 = [(_k, _p["score"], _c["score"]) for _k, (_p, _c) in _allcf15.items()
+              if not (_c["score"] is not None and _p["score"] is not None and _c["score"] >= _p["score"])]
+check(any("the acres of this tract" in _x for _x in _plaincf15["confirm"])
+      and any("which of the two spacing figures" in _x for _x in _plaincf15["confirm"])
+      and not any("the acres of this tract" in _x or "which of the two spacing figures" in _x
+                  for _x in _withcf15["confirm"])
+      and all(_p["facts"] == [_f for _f in _c["facts"] if "confirmed: about" not in _f]
+              and _p["estimates"] == _c["estimates"] and _p["penalties"] == _c["penalties"]
+              for _p, _c in _allcf15.values())
+      and not _scorecf15,
+      "  the acres of a tract and the spacing figure of Brazos Valley GCD's circle size the volume, and a written "
+      "volume answers them, where the words kept them. Nothing else of a read turns on the list: the facts but the "
+      "confirmation's own, the estimates and the penalties are the same, and the score is the confirmation's")
+del (_rdcf15, _CONFcf15, _ITSELFcf15, _SIZEDcf15, _OTHERcf15, _paircf15, _allcf15, _leftcf15, _lostcf15, _askedcf15,
+     _ordercf15, _RUcf15, _UTcf15, _PRcf15, _plaincf15, _withcf15, _scorecf15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

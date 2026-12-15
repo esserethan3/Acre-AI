@@ -52486,6 +52486,119 @@ del (_doxl15, _rdxl15, _stxl15, _ymlxl15, _fhxl15, _ruxl15, _Qxl15, _Vxl15, _STx
      _nonexl15, _revxl15, _supxl15, _kxl15, _exl15, _wxl15, _cxl15, _axl15, _vxl15, _sxl15, _Lxl15, _WDxl15, _NWxl15,
      _SIxl15)
 
+# -------------------- application thresholds read from eight more rulebooks held here (2026-12-15)
+# Eleven entries listed the volumes at which their rules ask more of an application, which the water read holds a
+# target's need to. The sixteen other rulebooks held here were read for the same: eight state one in a yearly
+# volume, and their entries list it now, each beside a field that quotes the rule. Middle Trinity GCD states its
+# own in gallons a minute of well capacity, which a yearly need is not held to, and seven state none.
+print("\nEight more entries list the volumes at which their rules ask more of an application")
+import readiness as _rdth15                                                   # noqa: E402
+import yaml as _ymlth15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhth15:
+    _ruth15 = _ymlth15.safe_load(_fhth15)["districts"]
+_BVth15, _BSth15 = "Brazos Valley GCD", "Barton Springs/Edwards Aquifer Conservation District"
+_VCth15, _TXth15 = "Victoria County Groundwater Conservation District", "Texana Groundwater Conservation District"
+_RFth15, _UTth15 = "Refugio Groundwater Conservation District", "Upper Trinity GCD"
+# {entry: (the field that quotes the rule, [(volume, reached_when, under, the figure as that field states it)])}
+_NEWth15 = {
+    _BVth15: ("what_a_larger_application_brings",
+              [(150, "above", None, "150 acre-feet per year or less"),
+               (400, "above", 800, "over 400 acre-feet/year but less than 800 acre-feet/year"),
+               (800, None, None, "800 or more acre-feet/year")]),
+    "Bluebonnet GCD": ("hydrogeological_reports", [(200000000, "above", None, "greater than 200 million gallons")]),
+    _BSth15: ("aquifer_tests_by_volume",
+              [(650000, "above", 2000001, "more than 650,000 gallons annually"),
+               (2000000, "above", 12000001, "more than 2,000,000 gallons"),
+               (12000000, "above", 40000001, "to 12,000,000 from the Edwards"),
+               (40000000, "above", None, "over 40,000,000")]),
+    "Clearwater UWCD": ("well_completion_report", [(5, None, None, "5 Acre-feet or more")]),
+    _VCth15: ("high_capacity_application", [(250, None, None, "at least 250 acre-feet a year")]),
+    _TXth15: ("high_capacity_application", [(250, None, None, "at least 250 acre-feet a year")]),
+    _RFth15: ("high_capacity_permits", [(250, None, None, "(250 acre-foot per year)")]),
+    _UTth15: ("high_volume_applications",
+              [(10000000, None, 25000000, "10,000,000 gallons per year or more"),
+               (25000000, None, None, "25,000,000 gallons per year or more")]),
+}
+_allth15 = {_k: _e["application_thresholds"] for _k, _e in _ruth15.items()
+            if isinstance(_e, dict) and _e.get("application_thresholds")}
+check(set(_NEWth15) <= set(_allth15) and len(_allth15) >= 19 and sum(len(_v) for _v in _allth15.values()) >= 36
+      and all([(_t["volume"], _t.get("reached_when"), _t.get("under")) for _t in _allth15[_k]]
+              == [_w[:3] for _w in _want] and all(_w[3] in _ruth15[_k][_f] for _w in _want)
+              and _ruth15[_k]["source_url"] == _ruth15[_k]["oilfield"]["source_url"]
+              for _k, (_f, _want) in _NEWth15.items()),
+      f"{len(_allth15)} entries list {sum(len(_v) for _v in _allth15.values())} application thresholds. The eight "
+      "read on 2026-12-15 carry fourteen, each figure stated in a field of its entry that quotes the rule, from the "
+      "rulebook the entry and its oilfield block both name")
+
+
+def _lnth15(key, need, acres=200.0):
+    _w = _rdth15.water_readiness({"parcel.gcd": key, "parcel.gross_acres": acres}, {"water_afy": need})
+    return [_c for _c in _w["confirm"] if " at which the rules ask " in _c]
+
+
+def _hasth15(key, need, *words):
+    """One line for each of the words, in their order, and no other threshold line."""
+    _l = _lnth15(key, need)
+    return len(_l) == len(words) and all(_wd in _x for _wd, _x in zip(words, _l))
+
+
+check(_hasth15(_BVth15, 150.0) and _hasth15(_BVth15, 300.0, "is over the 150 acre-ft a year")
+      and _hasth15(_BVth15, 500.0, "action by the Board", "is over the 400 acre-ft a year")
+      and _hasth15(_BVth15, 800.0, "action by the Board", "reaches the 800 acre-ft a year")
+      and _hasth15(_BVth15, 1500.0, "action by the Board", "one monitoring well for every 800 acre-feet")
+      and all("counted on what a well is capable of producing" in _x for _x in _lnth15(_BVth15, 1500.0)[1:])
+      and "(Rule 8.4(b)(7)(B), Rule 8.3(k) and Rule 7.2(c)(7))" in _lnth15(_BVth15, 1500.0)[1],
+      "  Brazos Valley GCD: a need of 150 acre-feet a year is told of nothing, 300 of the Board in place of the "
+      "General Manager, 500 of the evaluation as well, and 800 or 1,500 of the study and a monitoring well for every "
+      "800, the evaluation no longer said")
+check(_hasth15(_BSth15, 1.0)
+      and _hasth15(_BSth15, 3.0, "a well in a Trinity aquifer, and no test of one in the Edwards")
+      and _hasth15(_BSth15, 20.0, "is over the 2,000,000 gallons a year")
+      and _hasth15(_BSth15, 50.0, "is over the 12,000,000 gallons a year")
+      and _hasth15(_BSth15, 300.0, "a monitoring well network and a new scientific monitoring well")
+      and _hasth15(_UTth15, 30.0) and _hasth15(_UTth15, 40.0, "completed in the Cross Timbers Aquifer")
+      and _hasth15(_UTth15, 100.0, "in the Trinity Aquifer as in the Cross Timbers")
+      and "within 2 miles of the tract" in _lnth15(_UTth15, 100.0)[0],
+      "  Barton Springs/Edwards Aquifer CD: a need is told of the one test class it falls in, by gallons a year, "
+      "and of none under 650,000. Upper Trinity GCD: 10,000,000 gallons a year is a high-volume application in the "
+      "Cross Timbers Aquifer and 25,000,000 in either, with the report and the notice within two miles")
+check(_hasth15("Clearwater UWCD", 4.0) and _hasth15("Clearwater UWCD", 5.0, "a Well Completion Report")
+      and all(_hasth15(_k, 249.0) and _hasth15(_k, 250.0, "the application of a high-capacity permit")
+              for _k in (_VCth15, _TXth15, _RFth15))
+      and all("where the total is also over a quarter acre-foot an acre a year" in _lnth15(_k, 250.0)[0]
+              for _k in (_VCth15, _TXth15))
+      and "quarter acre-foot" not in _lnth15(_RFth15, 250.0)[0]
+      and _hasth15("Bluebonnet GCD", 600.0) and _hasth15("Bluebonnet GCD", 700.0, "a Phase I-b hydrogeologic report"),
+      "  Clearwater UWCD asks its Well Completion Report at 5 acre-feet a year. Victoria County, Texana and Refugio "
+      "GCDs make a request high-capacity at 250, the first two only where it is also over a quarter acre-foot an "
+      "acre. Bluebonnet GCD asks the larger report over 200 million gallons, which 700 acre-feet passes and 600 "
+      "does not")
+_mvth15 = []
+_kth15 = _nth15 = _eth15 = _keepth15 = _ath15 = _bth15 = None
+for _kth15 in _NEWth15:
+    for _nth15 in (300.0, 1500.0):
+        _ath15 = _rdth15.water_readiness({"parcel.gcd": _kth15, "parcel.gross_acres": 200.0}, {"water_afy": _nth15})
+        _eth15 = _rdth15.district_rules()[_kth15]
+        _keepth15 = _eth15["application_thresholds"]
+        _eth15["application_thresholds"] = []
+        try:
+            _bth15 = _rdth15.water_readiness({"parcel.gcd": _kth15, "parcel.gross_acres": 200.0},
+                                             {"water_afy": _nth15})
+        finally:
+            _eth15["application_thresholds"] = _keepth15
+        if not (_ath15["score"] == _bth15["score"]
+                and all(_ath15[_f] == _bth15[_f] for _f in ("facts", "estimates", "penalties"))
+                and [_c for _c in _ath15["confirm"] if " at which the rules ask " not in _c] == _bth15["confirm"]):
+            _mvth15.append((_kth15, _nth15))
+_MTth15 = _ruth15["Middle Trinity GCD"]
+check(not _mvth15 and not _MTth15.get("application_thresholds")
+      and "gallons a minute" in _MTth15["hydrogeologic_report_in_the_two_zones"],
+      "  a threshold is a step in an application: with the eight lists taken away, each entry's score, facts, "
+      "estimates, penalties and other things to confirm are the same at 300 and at 1,500 acre-feet a year. Middle "
+      "Trinity GCD lists none, its own being stated in gallons a minute")
+del (_rdth15, _ymlth15, _fhth15, _ruth15, _BVth15, _BSth15, _VCth15, _TXth15, _RFth15, _UTth15, _NEWth15, _allth15,
+     _lnth15, _hasth15, _mvth15, _kth15, _nth15, _eth15, _keepth15, _ath15, _bth15, _MTth15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

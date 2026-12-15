@@ -5799,6 +5799,19 @@ record cites by hash is on `main`.
   43, the portal suite 146 against 97, the tenancy suite 44 against 33 and the type check 109 against 72; the
   checkout took 58 seconds against 50. The job ended 10.9 minutes inside its 30-minute limit. The merge commit
   went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #277:* the water read's export line built from the oilfield block, `eff62307`. `checks.sh` passed
+  in full in 18.7 minutes (10:54 to 11:12 UTC), its ETL suite at 9,395 checks. Its runner-parity stage found no
+  builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3682
+  (id 49526914924), was cancelled on its first attempt by the job's own limit of 15 minutes: the checkout alone
+  took 726 seconds, where 50 to 70 is usual, every step that then ran passed, the golden parcels were cut off 42
+  seconds in and the type check never started. The cancelled job was run again and passed every step from 11:29 to
+  11:34 UTC, in 5.5 minutes, its checkout in 53 seconds. #277 merged with a merge commit, `946526bc`, at 11:35
+  UTC. The push that merged it ran the full job, run 3683 (id 49530799859), from 11:35 to 11:52 UTC: every suite
+  and the type check passed, in 17.0 minutes, against run 3681's 19.1. The ETL suite took 7.9 minutes against 8.4,
+  the app smoke 16 seconds against 17, the presentation suite 53 against 58, the portal suite 117 against 146, the
+  tenancy suite 42 against 44 and the type check 78 against 109; the checkout took 65 seconds against 58. The job
+  ended 13.0 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after
+  it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8075,16 +8088,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reader's own route and compare the two texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Eleven entries list
-  twenty-two, two of them per acre (the section after it, and the sections on Post Oak Savannah, Lost Pines and
-  Fayette County GCDs). Not listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule
-  the entry does not quote. Brazos Valley GCD's monitoring well for every 800 acre-feet.
-  Middle Trinity GCD's report in its two zones, which turns on a well's rate. Kimble County GCD's two lines:
-  two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
+  read says a district's closed aquifers and its application thresholds", below). Nineteen entries list
+  thirty-six, two of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines and
+  Fayette County GCDs, and the last section of this page, which read the rulebooks held here for them). Not
+  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle
+  Trinity GCD's report in its two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two
+  lines: two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
   commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
   robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an acre, which is also its
-  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read
-  knows nothing of peaks.
+  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read knows
+  nothing of peaks. A figure the rules count on what a well is capable of producing, as Brazos Valley GCD's are,
+  is held to the need all the same, and the line says how the rule counts it.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -8127,24 +8141,24 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics (five sections of 2026-12-15, before the last one on this page). Of the 84 districts whose rules are
-  read, 62 have management zones still to read, 37 curtailment or a moratorium, 30 spacing, 5 a permit threshold
-  and 3 export. None of those rulebooks is on this machine: every rulebook held here is read for all seven topics,
-  but Calhoun County GCD's, which later rules posted as a scan supersede and which needs OCR or a text copy from
-  the District. Refugio GCD's rules page is to be looked at again by January 31, 2027. Clearwater UWCD's spacing,
-  tract size and column pipe figures for a permitted well are in three images of its rules, by management zone:
-  read them from the District's page or ask the District. The table counts a curtailment field as held even where
-  it says the rules set no stage, since each says how a cut comes: a column for curtailment read and absent would
-  need the entries to say so in one form of words. Red River GCD's management-zones field states a power of the
-  Board to create zones and records none as created, and the table counts it as held, where 13 entries say in the
-  table's words that none is drawn. Its rules are a scan that is not on this machine: say it in the table's words
-  when they are read again.
+  topics (the five sections of 2026-12-15 from "The districts table: a topic read and absent" on). Of the 84
+  districts whose rules are read, 62 have management zones still to read, 37 curtailment or a moratorium, 30
+  spacing, 5 a permit threshold and 3 export. None of those rulebooks is on this machine: every rulebook held here
+  is read for all seven topics, but Calhoun County GCD's, which later rules posted as a scan supersede and which
+  needs OCR or a text copy from the District. Refugio GCD's rules page is to be looked at again by January 31,
+  2027. Clearwater UWCD's spacing, tract size and column pipe figures for a permitted well are in three images of
+  its rules, by management zone: read them from the District's page or ask the District. The table counts a
+  curtailment field as held even where it says the rules set no stage, since each says how a cut comes: a column
+  for curtailment read and absent would need the entries to say so in one form of words. Red River GCD's
+  management-zones field states a power of the Board to create zones and records none as created, and the table
+  counts it as held, where 13 entries say in the table's words that none is drawn. Its rules are a scan that is
+  not on this machine: say it in the table's words when they are read again.
 - **What the water read's export line leaves out (from 2026-12-15):** the line is one statement from the oilfield
-  block and its rule (the last section of this page). The terms are not in it: an export fee, the cases a
-  conditional rule excepts, how long a permit runs. They stay in the entry's own account of the rule, and the
-  oilfield clause prints the block's note. The fee store holds an export fee read by hand for 2 districts, too few
-  to print beside the statement yet. Four entries print no export line because nothing has read the rule: Hays
-  Trinity GCD, Kimble County GCD, Lone Star GCD and Red Sands GCD.
+  block and its rule (the section "The water read's export line, built from the oilfield block"). The terms are
+  not in it: an export fee, the cases a conditional rule excepts, how long a permit runs. They stay in the entry's
+  own account of the rule, and the oilfield clause prints the block's note. The fee store holds an export fee read
+  by hand for 2 districts, too few to print beside the statement yet. Four entries print no export line because
+  nothing has read the rule: Hays Trinity GCD, Kimble County GCD, Lone Star GCD and Red Sands GCD.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17957,3 +17971,84 @@ Saratoga's and Blanco-Pedernales' look for the term in the entry's account as we
 morning's, which held that an entry with no export rule prints nothing. The first whole run of the suite found
 four of the seven and the import check. The suite then passed in full: 9,395 checks, five more than
 before.
+
+## Application thresholds read from eight more rulebooks held here (2026-12-15)
+
+**Why.** The water read tells a target's need of each volume at which a district's rules ask more of an
+application: a study, a test, monitoring wells, the Board in place of the General Manager. It can only say what
+an entry lists. Eleven entries listed 22 thresholds. Sixteen more rulebooks are held on this machine, and none
+of their entries listed any.
+
+**What was read.** Each of the sixteen texts, for a yearly or daily volume beside a study, a test, a hearing or
+a delegation to the General Manager. Eight state one. Each entry gains a field that quotes the rule and the list
+the water read uses.
+
+| District, and its rule | At | The rules ask |
+|---|---|---|
+| Brazos Valley GCD (8.3(j)(1)) | over 150 acre-feet a year | the Board, with notice and a hearing |
+| Brazos Valley GCD (8.4(b)(7)(A)) | over 400, under 800 | an evaluation of the projected effect |
+| Brazos Valley GCD (8.4(b)(7)(B), 8.3(k)) | 800 or more | an engineer's or geologist's study, and monitoring wells |
+| Bluebonnet GCD (8.5.E) | over 200 million gallons a year | a Phase I-b report in place of a Phase I-a |
+| Barton Springs/Edwards Aquifer CD (3-1.4(D)) | from 650,000 gallons a year | one of four aquifer test classes |
+| Clearwater UWCD (6.9.2(e), (f)) | 5 acre-feet a year or more | a Well Completion Report with a pumping test |
+| Victoria County GCD (1.1, 6.3.1, 6.3.2) | 250 acre-feet a year or more | a high-capacity application |
+| Texana GCD (1.1, 6.3.1, 6.3.2) | 250 acre-feet a year or more | the same |
+| Refugio GCD (1.1, 6.3.1, 6.3.2) | 250 acre-feet a year or more | the same, without the sealed report |
+| Upper Trinity GCD (1.1(31), 2.10, 2.12) | 10 or 25 million gallons a year | a Hydrogeologic Report, and notice |
+
+- **Counted on a well.** Brazos Valley GCD's figures are what a well is capable of producing, and the Brazos
+  River Alluvium Aquifer is left out. The line says so. A need is held to them all the same: one well may carry it.
+- **Two tests at once.** Victoria County and Texana GCDs make a request high-capacity at 250 acre-feet a year
+  only where it is also over a quarter acre-foot an acre. The line says that too. Refugio GCD's older rules have
+  no such second test. All three then ask a network of at least three dedicated monitoring wells.
+- **Four classes.** Barton Springs sets its aquifer tests by gallons a year: none to 2,000,000 from the Edwards
+  or 650,000 from the Trinity, a single well pump test above that, an observation well past 12,000,000 (past
+  2,000,000 in the Trinity), and a monitoring well network over 40,000,000. A need is told of the one it is in.
+- **By aquifer.** Those classes and Upper Trinity's two figures, 10 million gallons in the Cross Timbers
+  Aquifer and 25 million in the Trinity, differ by aquifer, and the record does not say which aquifer a well
+  would be completed in. Each line names the aquifer its figure belongs to.
+
+**What the water read says now.** Of 300 acre-feet a year on a Brazos Valley tract:
+
+> Brazos Valley GCD: at 300 acre-ft/yr an application is over the 150 acre-ft a year at which the rules ask
+> notice, a public hearing and action by the Board, where the General Manager may issue a permit for a
+> smaller volume without them (Rule 8.3(j)(1))
+
+At 1,500 it says that line and this one:
+
+> Brazos Valley GCD: at 1,500 acre-ft/yr an application reaches the 800 acre-ft a year at which the rules
+> ask a study by a registered professional engineer or geologist of the projected effect of the withdrawal,
+> with drawdown at one, ten and twenty years, and one monitoring well for every 800 acre-feet a year
+> permitted, at the expense of the permittee, counted on what a well is capable of producing, and not asked
+> of a well in the Brazos River Alluvium Aquifer (Rule 8.4(b)(7)(B), Rule 8.3(k) and Rule 7.2(c)(7))
+
+**Not listed, and why.**
+
+- Middle Trinity GCD states its own in gallons a minute of well capacity. The read holds a yearly need to no
+  such figure.
+- Calhoun County GCD's rulebook held here is superseded, and its entry says so.
+- Six state none in a yearly volume: Sandy Land UWCD, Duval County GCD, Mid-East Texas GCD, Hemphill County
+  UWCD, Northern Trinity GCD and Saratoga UWCD. Duval County's 40 acre-feet is the uranium exploration
+  statute's, and Mid-East Texas asks its hydrogeologic report of an export permit at any volume.
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| entries that list application thresholds | 11 | 19 |
+| thresholds listed | 22 | 36 |
+| quoted passages of the rules store held to a text on this machine | 680 | 715 |
+| of them not the text's words | 0 | 0 |
+
+A threshold is a step in an application. It is not a ceiling and it moves no score: with the eight lists taken
+away, each entry's score, facts, estimates, penalties and other things to confirm are the same. No status, cap
+or date moved in the rules store, and the districts page is unchanged. The seven golden rows that read the
+store by its hash were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of five checks. That the eight entries list these fourteen thresholds, each figure stated in a
+field that quotes the rule. What a need is told at and around each of Brazos Valley's three figures. Which test
+class a need falls in at Barton Springs, and which aquifer's figure it reaches in the Upper Trinity. The edges
+at Clearwater, at the three high-capacity districts and at Bluebonnet. And that a list moves nothing but its
+own lines. The suite then passed in full: 9,400 checks, five more than before.

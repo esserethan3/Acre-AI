@@ -5636,6 +5636,17 @@ record cites by hash is on `main`.
   the type check 105 against 100; the checkout took 63 seconds against 59. The job ended 11.9 minutes inside its
   30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
   `checks.sh`.
+- *2026-12-14, #263:* Blanco-Pedernales GCD's base fields read from its rules adopted October 15, 2026:
+  `4f171d40`. `checks.sh` passed in full on it in 15.9 minutes (22:55 to 23:10 UTC), its ETL suite at 9,302
+  checks. Its runner-parity stage found no builder of a refreshed source, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3653 (id 49416683971), passed every step from
+  23:11 to 23:16 UTC. #263 merged with a merge commit, `11f757e6`, at 23:17 UTC. The push that merged it ran the
+  full job, run 3654 (id 49417715733), from 23:17 to 23:32 UTC: every suite and the type check passed, in 14.9
+  minutes, against run 3652's 18.1. The ETL suite took 6.1 minutes against 7.9, the app smoke 18 seconds against
+  15, the presentation suite 43 against 57, the portal suite 99 against 144, the tenancy suite 34 against 43 and
+  the type check 79 against 105; the checkout took 71 seconds against 63. The job ended 15.1 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7910,14 +7921,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   Prairielands GCD's. Calhoun County GCD's block is the one that still carries `superseded`: its revised rules
   are a scan. When a later rulebook is found and the earlier one still answers at its address, fetch it by the
   reader's own route and compare the two texts line by line.
-- **Thresholds the water read does not say (from 2026-12-14):** several entries hold a volume at which the rules
-  ask more of an application: Prairielands GCD's 50,000,000 gallons a year, Lower Trinity GCD's 250,000 gallons
-  a day, Blanco-Pedernales GCD's 10,000,000 gallons a year. `readiness.py` multiplies out a per-acre figure and
-  does not read these. A target's need could be held to them. Nor does it read `closed_aquifers`: of a Blanco
-  County tract it says only that the rules set no per-acre cap, where three aquifers take no new permit.
-- **A spacing topic the districts table shows open (from 2026-12-14):** `district_table.py` counts spacing as
-  read on the fields `spacing` and `min_tract_acres`. Six read entries hold it under another name, the five-band
-  table of Blanco-Pedernales GCD among them, and the table says of each that the topic remains to be read.
+- **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
+  and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
+  read says a district's closed aquifers and its application thresholds", below). Six entries list nine. Not
+  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, Brazos Valley GCD's monitoring well for
+  every 800 acre-feet, Middle Trinity GCD's report in its two zones, which turns on a well's rate, and the
+  per-acre thresholds of Sterling County UWCD, Kimble County GCD, Reeves County GCD and Pecan Valley GCD, which
+  turn on acreage. Those need a form of their own. A daily figure is held to the average day of a year's need:
+  a peak may reach it sooner, and the read knows nothing of peaks.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -16301,3 +16312,125 @@ then passed in full: 9,302 checks, four more than before.
 **What is not done.** Three things, each under "Still to do". The water read says neither the closed aquifers nor
 the two lines at 10,000,000 gallons. The districts table shows the District's spacing as a topic still to read.
 The question the rewritten exemption leaves is not put to the District's office.
+
+## The water read says a district's closed aquifers and its application thresholds (2026-12-14)
+
+**Why.** Two things the rules store held and the water read did not say. Blanco-Pedernales GCD issues no
+Operating Permit for a new well in three aquifers, and of a Blanco County tract the read said only that the rules
+set no per-acre cap. Several districts' rules ask more of an application at a stated volume, and the read
+multiplied out per-acre figures and stopped there.
+
+### Closed aquifers
+
+An entry's `closed_aquifers` lists them. Of every tract in the district the read now states the list as a fact,
+with the rules' title and date, and adds a thing to confirm: which aquifer a well on the tract would be completed
+in. The record does not say that, so nothing is scored on it. One case the record does settle. Where the major
+aquifer under the parcel is itself a closed one, the read draws a penalty of ten points. It is not a hard
+penalty: a well may reach another aquifer beneath, on the terms of the District's Rule 4.3.B.
+
+| A Blanco County tract | Before | Now |
+|---|---|---|
+| fact | no per-acre cap | that, and the three aquifers that take no new permit |
+| to confirm | the permit, and export | those, and the aquifer a well would be completed in |
+| major aquifer Edwards-Trinity (Plateau) | no penalty | a penalty of ten points |
+| major aquifer Trinity | no penalty | none: only its Upper Glen Rose is closed, and the record cannot tell |
+
+### Application thresholds
+
+An entry's `application_thresholds` is a list. Each item holds the volume and unit as the rule prints them, what
+the rules ask at it, and the rule. `reached_when: above` marks a rule that says "more than", and otherwise the
+figure itself reaches the line. `under` closes a band where a larger threshold takes over. `counted` says what
+the volume is counted on, where that is not simply the amount asked for.
+
+| District | Volume | The rules ask | Rule |
+|---|---|---|---|
+| Blanco-Pedernales GCD | 10,000,000 gallons a year or more | a hydrogeological test | 3.4.A(4) |
+| Blanco-Pedernales GCD | more than 10,000,000 gallons a year | certified-mail notice within a quarter mile | 3.4.B |
+| Lower Trinity GCD | more than 250,000 gallons a day | a decision by the Board | 5.6(a), 5.6A(a) |
+| Lower Trinity GCD | more than 750,000 gallons a day of capacity | a hydrogeological report | 5.5(h), 5.6A(d) |
+| Middle Pecos GCD | 1,000 acre-feet a year or more | a hydrogeological report, the fuller pump test | 11.9(c)(13) |
+| Middle Pecos GCD | more than 20 and under 1,000 acre-feet a year | a pump test | 11.9(c)(15) |
+| Southeast Texas GCD | more than 250,000 gallons a day of capacity | a hydrogeologic report | 5.4(k) |
+| Prairielands GCD | 50,000,000 gallons a year or more over the baseline | a testing plan, a sealed report | 3.18-3.20 |
+| Hickory UWCD No. 1 | 500 acre-feet a year or more | monitoring wells before any production | 10.1(B) |
+
+Each is the figure its entry already held in a field of its own, and the suite holds the two together. No rule
+text was read anew for this.
+
+**What the read says.** For each threshold a target's need reaches, one line under "confirm", with the rule. A
+need of 500 acre-feet a year in Blanco County is 162,925,500 gallons: the read says the application reaches the
+test line and is over the notice line. A need under a figure draws no line, and a read with no need draws none.
+
+**A daily figure is held to the average day.** 500 acre-feet a year averages 446,371 gallons a day. A need that
+reaches a daily figure on average reaches it for certain. One that does not may still reach it at its peak, and
+the read knows nothing of peaks, so it says nothing then.
+
+**No score moves on a threshold.** It is a step in an application. It is not a ceiling and not a grant.
+
+### What moved in the stores and pages
+
+| File | What |
+|---|---|
+| `readiness.py` | `threshold_line`, and the two passages in the water read |
+| `data/water/district_rules.yaml` | `application_thresholds` in six entries, and three fields in the header |
+| `platform/etl/golden/oilfield_parcels.json` | seven rows stamped again |
+
+The header of the rules store names the fields the water read uses. It gains `closed_aquifers`,
+`application_thresholds` and `production_limit_by_county_afy_per_acre`, which #260 added without a line there.
+The districts table, the directory, the request queue and the freshness store came out as they were. The seven
+golden rows that read the rules store by its hash were stale, with no word and no checked fact moved.
+
+### Tests, and what is not done
+
+**Tests.** A new block of six checks. The six entries' nine items are well formed. Each item's figure is the
+one its entry's own field holds, and reads "or more" or "more than" as the rule's words do. A Blanco County tract
+is told the closed aquifers, and the penalty is ten points against the same parcel in a district that closes
+none. The lines at 500 acre-feet a year are held word for word. `threshold_line` is held at each edge: the
+figure itself, a band's upper end, the average day, and an item it cannot read. The other five districts' lines
+appear at a need over their figures and not under them. The suite then passed in full: 9,308 checks, six more
+than before. Pyright finds no error in `readiness.py`.
+
+**What is not done.** The thresholds named under "Still to do" are not listed yet. The read does not know which
+aquifer a well would be completed in, beyond the major aquifer under the parcel: TWDB's minor aquifer layer
+holds the Marble Falls, and could settle that one. A peak daily rate is not held to a daily figure.
+
+## The districts table credits a rule held under a name of its own (2026-12-14)
+
+**Why.** `district_table.py` counted the topic "spacing / tract size" as read on two field names, `spacing` and
+`min_tract_acres`, and "export" on `export` alone. Eight entries hold such a rule, read line by line, under the
+name that says what kind of rule it is. The table showed the topic open for each, in a column that promises a
+blank is "a rule nobody here has read".
+
+| District | Topic | The field that holds the rule |
+|---|---|---|
+| Blanco-Pedernales GCD | spacing | `spacing_by_projected_pumping`: five bands by gallons a minute |
+| Terrell County GCD | spacing | `spacing_by_casing_size`: four bands by casing diameter |
+| Irion County WCD | spacing | `spacing_by_aquifer`: two bands, one double the other |
+| Presidio County UWCD | spacing | `spacing_examples_as_printed`: a foot for each gallon a minute |
+| Santa Rita UWCD | spacing | `property_line_setback_ft`: 660 feet from a property line |
+| Comal Trinity GCD | spacing | `spacing_is_the_binding_instrument`: a chapter of spacing rules |
+| Middle Trinity GCD | export | `export_needs_no_separate_permit`: Rule 12.1 |
+| Irion County WCD | export | `export_note`, with its adopted fee |
+
+**What changed.** The builder names those fields beside the ones it had, in `SPACING_FIELDS` and
+`EXPORT_FIELDS`.
+
+| Topic | Held, was | Held, is | Open, is |
+|---|---:|---:|---:|
+| spacing / tract size | 53 | 59 | 42 |
+| export | 87 | 89 | 12 |
+
+The fields are named one by one, as the production-limit fields are. A match on "spacing" or "setback" in a
+name would credit `spacing_exception`, which is a way out of a rule and not the rule, and the
+`a_setback_rate_is_not_a_per_acre_rate` of Calhoun County and Refugio GCDs, which is about production. Nothing
+else reads these lists: no letter, queue or score turns on a topic count.
+
+**Tests.** A block of two checks. The eight are credited, each on a field its entry holds and with the plain
+field absent. The two entries that hold only the setback-rate remark are not credited, no exception, variance
+or waiver field is named, and the page prints the counts the builder makes. The suite then passed in full:
+9,310 checks, two more than before.
+
+**What was looked at and left.** The other topics, for the same fault. No read entry holds a moratorium, a
+management zone or a date under another name. Guadalupe County GCD's `drought_plan_threshold_afy` and North
+Texas GCD's `drought_buffer_raises_the_cap_it_does_not_cut_it` touch on drought, and neither is a reading of a
+curtailment rule, so the topic stays open for both.

@@ -50658,6 +50658,196 @@ check(any(f.startswith("Blanco-Pedernales Groundwater Conservation District's ru
       "its export line carries the permit, the five-year review and no vested right")
 del _rdbp14, _ymlbp14, _fhbp14, _ebp14, _rawbp14, _tbp14, _qbp14, _wbp14
 
+# ---------------------------------------- the water read: closed aquifers, and application thresholds (2026-12-14)
+# An entry may list the aquifers its district has closed to new permits (`closed_aquifers`) and the volumes at which
+# its rules ask more of an application (`application_thresholds`). The water read says the first of any tract in the
+# district, and of a target's need says each threshold it reaches. Neither is a ceiling, and only one case moves the
+# score: the major aquifer under the parcel is itself a closed one.
+print("\nThe water read: a district's closed aquifers, and the application thresholds a target's need reaches")
+import readiness as _rdth14                                                   # noqa: E402
+import yaml as _ymlth14                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhth14:
+    _dth14 = (_ymlth14.safe_load(_fhth14) or {}).get("districts") or {}
+_withth14 = {k: e["application_thresholds"] for k, e in _dth14.items()
+             if isinstance(e, dict) and e.get("application_thresholds")}
+_itth14 = [t for v in _withth14.values() for t in v]
+check(sorted(_withth14) == ["Blanco-Pedernales Groundwater Conservation District",
+                            "Hickory Underground Water Conservation District No. 1",
+                            "Lower Trinity Groundwater Conservation District",
+                            "Middle Pecos Groundwater Conservation District", "Prairielands GCD",
+                            "Southeast Texas Groundwater Conservation District"]
+      and len(_itth14) == 9
+      and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS and isinstance(t.get("volume"), int)
+              and t["volume"] > 0 and t.get("asks") and t.get("rule") and t.get("reached_when") in (None, "above")
+              and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule"}
+              for t in _itth14)
+      and not any(ch in str(t.get(f) or "") for t in _itth14 for f in ("asks", "counted", "rule") for ch in ";'\""),
+      "six entries list nine application thresholds, each with a whole volume in a unit the read knows, what the rules "
+      "ask at it and the rule, and no quote mark or semicolon in their words")
+_eth14 = {k: _dth14[k] for k in _withth14}
+_bpth14 = _eth14["Blanco-Pedernales Groundwater Conservation District"]
+_ltth14 = _eth14["Lower Trinity Groundwater Conservation District"]
+_mpth14 = _eth14["Middle Pecos Groundwater Conservation District"]
+_seth14 = _eth14["Southeast Texas Groundwater Conservation District"]
+_hkth14 = _eth14["Hickory Underground Water Conservation District No. 1"]
+_prth14 = _eth14["Prairielands GCD"]
+check([t["volume"] for t in _withth14["Blanco-Pedernales Groundwater Conservation District"]]
+      == [_bpth14["hydrogeological_test_threshold_gal_per_year"], _bpth14["notice_threshold_gal_per_year"]]
+      and "10,000,000 gallons or more" in _bpth14["hydrogeological_test_note"]
+      and "of more than 10,000,000 gallons" in _bpth14["notice_threshold_note"]
+      and [t.get("reached_when") for t in _bpth14["application_thresholds"]] == [None, "above"]
+      and [t["volume"] for t in _ltth14["application_thresholds"]] == [_ltth14["general_manager_path_gpd"], 750000]
+      and _ltth14["general_manager_path_gpd"] * 365 == _ltth14["general_manager_path_gal_per_year"]
+      and "production exceeding 250,000 gallons per day" in _ltth14["general_manager_path_note"]
+      and "'a maximum capacity of more than 750,000 gallons per day" in _ltth14["hydrogeological_report_trigger"]
+      and all(t.get("reached_when") == "above" for t in _ltth14["application_thresholds"])
+      and [(t["volume"], t.get("reached_when"), t.get("under")) for t in _mpth14["application_thresholds"]]
+      == [(_mpth14["hydrogeological_report_threshold_afy"], None, None), (20, "above", 1000)]
+      and "1,000 acre-feet a year or more" in _mpth14["report_and_test_thresholds"]
+      and "above 20 af/yr and below 1,000 af/yr" in _mpth14["report_and_test_thresholds"]
+      and [(t["volume"], t.get("reached_when")) for t in _seth14["application_thresholds"]]
+      == [(_seth14["hydrogeologic_report_threshold_gpd"], "above")]
+      and "of more than 250,000 gallons'" in _seth14["hydrogeologic_report_note"]
+      and [(t["volume"], t.get("reached_when")) for t in _hkth14["application_thresholds"]]
+      == [(_hkth14["monitoring_well_threshold_afy"], None)]
+      and "500 acre-feet or more" in _hkth14["monitoring_well_note"]
+      and [(t["volume"], t.get("reached_when")) for t in _prth14["application_thresholds"]] == [(50000000, None)]
+      and "50,000,000 gallons or more per year above" in _prth14["high_volume_applications"],
+      "  each threshold is the figure its entry already holds, and reads above or at the figure as the rule's own "
+      "words do: or more reaches it, more than is over it")
+
+
+def _linesth14(gcd, need, aq=None, acres=300.0):
+    rec = {"parcel.gcd": gcd, "parcel.gross_acres": acres, "parcel.county": "Blanco"}
+    if aq:
+        rec["parcel.major_aquifer"] = aq
+    w = _rdth14.water_readiness(rec, {"water_afy": need})
+    return w, [x for x in w["confirm"] if " at which the rules ask " in x]
+
+
+_w1th14, _t1th14 = _linesth14("Blanco-Pedernales GCD", 500.0)
+_w0th14, _t0th14 = _linesth14("Blanco-Pedernales GCD", 0.0, "Trinity")
+_wEth14, _tEth14 = _linesth14("Blanco-Pedernales GCD", 20.0, "Edwards-Trinity (Plateau)")
+_wTth14, _tTth14 = _linesth14("Blanco-Pedernales GCD", 20.0, "Trinity")
+_clth14 = ("Blanco-Pedernales Groundwater Conservation District's rules issue no operating permit for a new well in "
+           "the Edwards-Trinity (Plateau), Upper Glen Rose (Upper Trinity) and Marble Falls aquifers (")
+check(all(any(f.startswith(_clth14) for f in w["facts"])
+          and any("which aquifer a well on this tract would be completed in" in x for x in w["confirm"])
+          for w in (_w1th14, _w0th14, _wEth14, _wTth14))
+      and not _w1th14["penalties"] and not any("takes no new operating permit" in p for p in _wTth14["penalties"])
+      and _wEth14["penalties"] == ["the Edwards-Trinity (Plateau) aquifer under this parcel takes no new operating "
+                                   "permit in Blanco-Pedernales Groundwater Conservation District — a well would "
+                                   "have to produce from another aquifer"]
+      and not any(m in _wEth14["penalties"][0] for m in _rdth14.HARD_MARKERS)
+      and _linesth14("Lower Trinity GCD", 20.0, "Edwards-Trinity (Plateau)")[0]["score"] - _wEth14["score"] == 10.0,
+      "  of any Blanco County tract the read says the three aquifers that take no new permit and asks which a well "
+      "would be completed in, and a parcel whose major aquifer is the Edwards-Trinity (Plateau) draws a penalty of "
+      "ten points that is not a hard one, measured against the same parcel in a district that closes no aquifer")
+check(_t0th14 == [] and _tEth14 == [] and _tTth14 == [] and len(_t1th14) == 2
+      and _t1th14[0] == ("Blanco-Pedernales Groundwater Conservation District: at 500 acre-ft/yr, 162,925,500 "
+                         "gallons a year, an application reaches the 10,000,000 gallons a year at which the rules "
+                         "ask the results of a hydrogeological test with the application, run and reported by a "
+                         "registered professional engineer or geoscientist (Rule 3.4.A(4))")
+      and " is over the 10,000,000 gallons a year at which the rules ask proof that notice was sent by certified "
+          "mail" in _t1th14[1] and _t1th14[1].endswith("(Rule 3.4.B)")
+      and round(500 * 325851) == 162925500 and _rdth14.GALLONS_PER_ACRE_FOOT == 325851.0,
+      "  at 500 acre-feet a year in Blanco County an application reaches the test line and is over the notice line, "
+      "each said in gallons a year with its rule, and a need of 20 acre-feet or none reaches neither")
+_tl = _rdth14.threshold_line
+check(_tl("D", {"volume": 10000000, "unit": "gal_per_year", "asks": "x"}, 10000000 / 325851.0) is not None
+      and _tl("D", {"volume": 10000000, "unit": "gal_per_year", "asks": "x", "reached_when": "above"},
+              10000000 / 325851.0) is None
+      and _tl("D", {"volume": 20, "unit": "afy", "asks": "x", "reached_when": "above", "under": 1000}, 20.0) is None
+      and _tl("D", {"volume": 20, "unit": "afy", "asks": "x", "reached_when": "above", "under": 1000}, 999.0)
+      == "D: at 999 acre-ft/yr an application is over the 20 acre-ft a year at which the rules ask x"
+      and _tl("D", {"volume": 20, "unit": "afy", "asks": "x", "reached_when": "above", "under": 1000}, 1000.0) is None
+      and _tl("D", {"volume": 250000, "unit": "gal_per_day", "asks": "x", "reached_when": "above", "rule": "R 1"},
+              281.0) == ("D: 281 acre-ft/yr averages 250,861 gallons a day, so an application is over the 250,000 "
+                         "gallons a day at which the rules ask x (R 1)")
+      and _tl("D", {"volume": 250000, "unit": "gal_per_day", "asks": "x", "reached_when": "above"}, 280.0) is None
+      and all(_tl("D", bad, 5000.0) is None for bad in (
+          None, "x", {}, {"volume": 5, "unit": "afy"}, {"volume": 0, "unit": "afy", "asks": "x"},
+          {"volume": 5, "unit": "gallons", "asks": "x"}, {"volume": "many", "unit": "afy", "asks": "x"}))
+      and _tl("D", {"volume": 5, "unit": "afy", "asks": "x"}, 0.0) is None,
+      "  a figure the rule states as or more is reached at the figure itself and one stated as more than is not, a "
+      "band closed from above is silent at its upper figure, a daily figure is held to the average day, and an item "
+      "the read cannot make out says nothing")
+_others = [
+    (_linesth14("Lower Trinity GCD", 500.0)[1], 1, "averages 446,371 gallons a day, so an application is over the "
+                                                   "250,000 gallons a day"),
+    (_linesth14("Lower Trinity GCD", 1500.0)[1], 2, "is over the 750,000 gallons a day at which the rules ask a "
+                                                    "hydrogeological report"),
+    (_linesth14("Lower Trinity GCD", 250.0)[1], 0, ""),
+    (_linesth14("Middle Pecos GCD", 1500.0)[1], 1, "reaches the 1,000 acre-ft a year at which the rules ask a "
+                                                   "hydrogeological report"),
+    (_linesth14("Middle Pecos GCD", 300.0)[1], 1, "is over the 20 acre-ft a year at which the rules ask a pump test"),
+    (_linesth14("Middle Pecos GCD", 20.0)[1], 0, ""),
+    (_linesth14("Southeast Texas GCD", 500.0)[1], 1, "at which the rules ask a hydrogeologic report on the area of "
+                                                     "influence"),
+    (_linesth14("Prairielands GCD", 500.0)[1], 1, "reaches the 50,000,000 gallons a year at which the rules ask an "
+                                                  "aquifer testing plan"),
+    (_linesth14("Prairielands GCD", 100.0)[1], 0, ""),
+    (_linesth14("Hickory UWCD No. 1", 800.0)[1], 1, "reaches the 500 acre-ft a year at which the rules ask monitoring "
+                                                    "wells"),
+    (_linesth14("Hickory UWCD No. 1", 499.0)[1], 0, "")]
+check(all(len(got) == n and (not n or any(part in x for x in got)) for got, n, part in _others)
+      and _linesth14("Lower Trinity GCD", 1500.0)[0]["score"] == _linesth14("Lower Trinity GCD", 250.0)[0]["score"],
+      "  the other five districts' lines: the Board in place of the General Manager and a hydrogeological report in "
+      "Lower Trinity, a report or a pump test in Middle Pecos, a report in Southeast Texas, the high-volume rules in "
+      "Prairielands and monitoring wells in the Hickory district, each silent under its figure, and none moves a score")
+del (_rdth14, _ymlth14, _fhth14, _dth14, _withth14, _itth14, _eth14, _bpth14, _ltth14, _mpth14, _seth14, _hkth14,
+     _prth14, _linesth14, _w1th14, _t1th14, _w0th14, _t0th14, _wEth14, _tEth14, _wTth14, _tTth14, _clth14, _tl,
+     _others)
+
+# ---------------------------------------- the districts table: a rule held under a name of its own (2026-12-14)
+# The table counted spacing as read on `spacing` and `min_tract_acres` alone, and export on `export` alone, and showed
+# the topic open for eight entries whose rule was read and is held under the name of its kind. The fields are named
+# one by one in the builder: a match on a word in a name would credit a remark about a rule as the rule.
+print("\nThe districts table credits a spacing or export rule held under a name of its own")
+import district_table as _tbsp14                                              # noqa: E402
+import yaml as _ymlsp14                                                       # noqa: E402
+_rssp14 = _tbsp14.rows()[0]
+_rwsp14 = {r["name"]: r for r in _rssp14}
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhsp14:
+    _dsp14 = (_ymlsp14.safe_load(_fhsp14) or {}).get("districts") or {}
+_sixsp14 = {"Blanco-Pedernales Groundwater Conservation District": "spacing_by_projected_pumping",
+            "Terrell County Groundwater Conservation District": "spacing_by_casing_size",
+            "Irion County Water Conservation District": "spacing_by_aquifer",
+            "Presidio County Underground Water Conservation District": "spacing_examples_as_printed",
+            "Santa Rita Underground Water Conservation District": "property_line_setback_ft",
+            "Comal Trinity Groundwater Conservation District": "spacing_is_the_binding_instrument"}
+_twosp14 = {"Middle Trinity Groundwater Conservation District": "export_needs_no_separate_permit",
+            "Irion County Water Conservation District": "export_note"}
+_ensp14 = lambda n: _dsp14.get(_rwsp14[n]["rules_key"]) or {}                 # noqa: E731
+check(all(_rwsp14[n]["topics"]["spacing / tract size"] and _ensp14(n).get(f) and f in _tbsp14.SPACING_FIELDS
+          and not _ensp14(n).get("spacing") and _ensp14(n).get("min_tract_acres") is None
+          for n, f in _sixsp14.items())
+      and all(_rwsp14[n]["topics"]["export"] and _ensp14(n).get(f) and f in _tbsp14.EXPORT_FIELDS
+              and not _ensp14(n).get("export") for n, f in _twosp14.items())
+      and _ensp14("Santa Rita Underground Water Conservation District")["property_line_setback_ft"] == 660,
+      "six entries' spacing rules and two entries' export rules, each held under the name of its kind, count as "
+      "read in the districts table: Blanco-Pedernales, Terrell County, Irion County, Presidio County, Santa Rita "
+      "and Comal Trinity for spacing, Middle Trinity and Irion County for export")
+_nosp14 = ("Calhoun County Groundwater Conservation District", "Refugio Groundwater Conservation District")
+_hsp14 = sum(1 for r in _rssp14 if r["topics"]["spacing / tract size"])
+_xsp14 = sum(1 for r in _rssp14 if r["topics"]["export"])
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp14:
+    _pgsp14 = _fhsp14.read()
+check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[n]["topics"]["spacing / tract size"]
+          for n in _nosp14)
+      and not any("exception" in f or "variance" in f or "waiver" in f
+                  for f in _tbsp14.SPACING_FIELDS + _tbsp14.EXPORT_FIELDS)
+      and dict(_tbsp14.TOPICS)["spacing / tract size"] is _tbsp14.SPACING_FIELDS
+      and dict(_tbsp14.TOPICS)["export"] is _tbsp14.EXPORT_FIELDS
+      and _hsp14 >= 59 and _xsp14 >= 89
+      and f"| spacing / tract size | {_hsp14} | {len(_rssp14) - _hsp14} |" in _pgsp14
+      and f"| export | {_xsp14} | {len(_rssp14) - _xsp14} |" in _pgsp14,
+      f"  a remark about a rule is not credited as the rule: Calhoun County's and Refugio's note on a setback rate "
+      f"leaves spacing open, no exception, variance or waiver field is named, and the page prints the counts the "
+      f"builder makes, {_hsp14} of {len(_rssp14)} for spacing and {_xsp14} for export")
+del (_tbsp14, _ymlsp14, _rssp14, _rwsp14, _fhsp14, _dsp14, _sixsp14, _twosp14, _ensp14, _nosp14, _hsp14, _xsp14,
+     _pgsp14)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

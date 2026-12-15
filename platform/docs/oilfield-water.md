@@ -5786,6 +5786,19 @@ record cites by hash is on `main`.
   54, the portal suite 97 against 125, the tenancy suite 33 against 41 and the type check 72 against 96; the
   checkout took 50 seconds against 69. The job ended 15.9 minutes inside its 30-minute limit. The merge commit
   went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #276:* two commits, fourteen export notes said again from their oilfield blocks (`2fd52f8d`) and
+  the same fields said in plain words, with the water read leaving the store's note off its line (`cbf6937c`). The
+  first commit's own `checks.sh` was stopped a minute in, before any push, once the water read was found to print
+  the field to a parcel's reader. `checks.sh` passed in full on the second in 15.9 minutes (10:04 to 10:20 UTC),
+  its ETL suite at 9,390 checks. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3680 (id 49517494709), passed every step from
+  10:20 to 10:29 UTC, in 8.8 minutes: the checkout took 207 seconds, where 50 to 70 is usual. #276 merged with a
+  merge commit, `31b30a56`, at 10:29 UTC. The push that merged it ran the full job, run 3681 (id 49519133741),
+  from 10:30 to 10:49 UTC: every suite and the type check passed, in 19.1 minutes, against run 3678's 14.1. The
+  ETL suite took 8.4 minutes against 6.1, the app smoke 17 seconds against 9, the presentation suite 58 against
+  43, the portal suite 146 against 97, the tenancy suite 44 against 33 and the type check 109 against 72; the
+  checkout took 58 seconds against 50. The job ended 10.9 minutes inside its 30-minute limit. The merge commit
+  went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8114,23 +8127,24 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics (the last five sections of this page). Of the 84 districts whose rules are read, 62 have management zones
-  still to read, 37 curtailment or a moratorium, 30 spacing, 5 a permit threshold and 3 export. None of those
-  rulebooks is on this machine: every rulebook held here is read for all seven topics, but Calhoun County GCD's,
-  which later rules posted as a scan supersede and which needs OCR or a text copy from the District. Refugio GCD's
-  rules page is to be looked at again by January 31, 2027. Clearwater UWCD's spacing, tract size and column pipe
-  figures for a permitted well are in three images of its rules, by management zone: read them from the District's
-  page or ask the District. The table counts a curtailment field as held even where it says the rules set no
-  stage, since each says how a cut comes: a column for curtailment read and absent would need the entries to say
-  so in one form of words. Red River GCD's management-zones field states a power of the Board to create zones and
-  records none as created, and the table counts it as held, where 13 entries say in the table's words that none is
-  drawn. Its rules are a scan that is not on this machine: say it in the table's words when they are read again.
-- **The water read's export line runs long (from 2026-12-15):** the line prints an entry's export field whole, but
-  for the store's closing note. Of the 70 districts' lines, 45 run past 300 characters and 6 past 1,000, the
-  longest 1,564 and the median 551, and 9 carry a note of something that was not read. A field was written as the
-  store's account of a rule and of how it was read. A short statement of the rule for the reader of a parcel, held
-  beside that account, would serve better: the export statement an entry's oilfield block already holds is one
-  source for it.
+  topics (five sections of 2026-12-15, before the last one on this page). Of the 84 districts whose rules are
+  read, 62 have management zones still to read, 37 curtailment or a moratorium, 30 spacing, 5 a permit threshold
+  and 3 export. None of those rulebooks is on this machine: every rulebook held here is read for all seven topics,
+  but Calhoun County GCD's, which later rules posted as a scan supersede and which needs OCR or a text copy from
+  the District. Refugio GCD's rules page is to be looked at again by January 31, 2027. Clearwater UWCD's spacing,
+  tract size and column pipe figures for a permitted well are in three images of its rules, by management zone:
+  read them from the District's page or ask the District. The table counts a curtailment field as held even where
+  it says the rules set no stage, since each says how a cut comes: a column for curtailment read and absent would
+  need the entries to say so in one form of words. Red River GCD's management-zones field states a power of the
+  Board to create zones and records none as created, and the table counts it as held, where 13 entries say in the
+  table's words that none is drawn. Its rules are a scan that is not on this machine: say it in the table's words
+  when they are read again.
+- **What the water read's export line leaves out (from 2026-12-15):** the line is one statement from the oilfield
+  block and its rule (the last section of this page). The terms are not in it: an export fee, the cases a
+  conditional rule excepts, how long a permit runs. They stay in the entry's own account of the rule, and the
+  oilfield clause prints the block's note. The fee store holds an export fee read by hand for 2 districts, too few
+  to print beside the statement yet. Four entries print no export line because nothing has read the rule: Hays
+  Trinity GCD, Kimble County GCD, Lone Star GCD and Red Sands GCD.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17865,3 +17879,81 @@ Three older checks are restated. Four entries are credited with export from a bl
 were. Coke County UWCD's export field opens with the table's words. And the table holds an export rule for
 85 authorities where it counted 88, three more being read with none. The suite passed in full on the
 first cut at 9,388 checks and on this one at 9,390, five more than before the first cut.
+
+## The water read's export line, built from the oilfield block (2026-12-15)
+
+**Why.** The water read puts one line on export in a parcel's list of things to confirm. It printed the
+entry's export field whole. A field is the store's account of a rule and of how it was read, and the accounts
+grew as rulebooks were read again. Measured on main after #276:
+
+- 70 districts got a line. The median ran to 551 characters, 6 ran past 1,000 and the longest to 1,564.
+- 9 lines carried a note of something not read. Some opened on a bare "Rule 14", or on a remark about an
+  earlier reading.
+- 14 entries got no line though their oilfield block found a permit or an authorization. Their export
+  field is absent, or worded without the word permit, which the line turned on.
+
+**What changed.** The line is built from the block's answer on export: `export_statement()` in
+`readiness.py`. The block is the later reading, and its quote holds it to the rule's own words. The answer is
+said in the words the oilfield clause already uses (`districtoilfield.QUESTIONS`), with the block's rule.
+
+The words are repeated in `readiness.py`, and the suite holds the two equal. An older check keeps the
+readiness engines from importing any module of the oilfield lens. A first cut imported the words and failed it.
+
+| The block's answer | Entries | The line says of moving water out of the district |
+|---|---:|---|
+| YES | 36 | it needs a permit |
+| CONDITIONAL | 27 | it needs a permit, outside the cases the rules except |
+| WITHIN_PERMIT | 16 | it is set inside the district's ordinary permit, not by a permit of its own |
+| NO | 4 | it needs no permit |
+| PROHIBITED | 1 | it is prohibited by the rules |
+| SILENT | 8 | the rules say nothing either way |
+
+Live Oak UWCD's line reads: "Live Oak UWCD: moving water out of the district needs a permit (Rule 21(a)) — only
+if water leaves the district".
+
+- **Silent rules get a line.** #276 printed nothing for an entry whose rules have no export rule. That is
+  reversed here. Silence is not an exemption, the board decides an application, and a reader who means to move
+  water would otherwise have to find the silence out. The line is short now, so it costs little.
+- **Rules since revised.** Calhoun County GCD's block was read from rules the District revised on December 9,
+  2026. Its line says so.
+- **No answer, no change.** An entry whose block does not answer falls back on its export field, as before,
+  without the store's closing note. 4 entries have neither and print nothing.
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| districts whose water read prints an export line | 70 | 92 |
+| median length of the line, in characters | 551 | 160 |
+| longest line | 1,564 | 252 |
+| lines carrying a note of something not read | 9 | 0 |
+| entries with a permit or authorization found and no line | 14 | 0 |
+
+The 14 are Bee GCD, Clearwater UWCD, Hudspeth County UWCD No. 1, Irion County WCD, Middle Pecos GCD, Middle
+Trinity GCD, Panhandle GCD, Panola County GCD, Presidio County UWCD, Red River GCD, Rusk County GCD,
+Southwestern Travis County GCD, Terrell County GCD and Wes-Tex GCD.
+
+Nothing else of the water read moved. Each of the 96 entries was read at four needs by the code on main and
+by this code, 384 reads in all: the score, the facts, the estimates, the penalties and every other thing to
+confirm are the same.
+
+**What the line no longer carries.** The terms of a rule: a fee, the cases a conditional rule excepts, the term
+of a permit. An older check held that Saratoga UWCD's line told of its capped fee, and another that
+Blanco-Pedernales GCD's told of a review every five years. Both are still in the entries' accounts, and the
+checks now look for them there. The committed memos under `docs/` were printed before this and are not
+regenerated.
+
+### Tests
+
+A new block of five checks. What `export_statement()` says for each answer, for a block read from rules since
+revised, and for an entry with no answer. That every entry whose block answers prints exactly the statement
+built from its answer and rule. That no line runs past 270 characters or carries a word of the store's. That
+four districts whose reader was told nothing now print that export needs a permit, and that silent rules say so.
+
+Eight checks are restated. Seven older ones looked in the line for words of the long account, a quoted rule
+or a term: those of Barton Springs/Edwards Aquifer CD, Lower Trinity GCD, Saratoga UWCD, Blanco-Pedernales GCD,
+Post Oak Savannah GCD, Lost Pines GCD and Fayette County GCD. They look for the statement and its rule, and
+Saratoga's and Blanco-Pedernales' look for the term in the entry's account as well. The eighth is this
+morning's, which held that an entry with no export rule prints nothing. The first whole run of the suite found
+four of the seven and the import check. The suite then passed in full: 9,395 checks, five more than
+before.

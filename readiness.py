@@ -137,6 +137,48 @@ def export_for_reader(text) -> str:
     return _STORE_NOTE.sub("", str(text or "")).strip()
 
 
+# WHAT A PARCEL'S READER IS TOLD ABOUT MOVING WATER OUT OF THE DISTRICT (2026-12-15). The line printed an entry's
+# export field whole. A field is the store's account of a rule and of how it was read, and the accounts grew as
+# rulebooks were read again: of 70 lines the median ran to 551 characters and the longest to 1,564, nine carried a
+# note of something not read, and some opened on a bare "Rule 14" or a remark on an earlier reading. And 14 entries
+# whose oilfield block found a permit or an authorization printed no line at all, their field being absent or
+# worded without the word permit. The block's answer is the later reading, held to the rule's own words by its
+# quote, so the line is built from it: the answer in the oilfield clause's words, and the rule. The words are
+# platform/etl/districtoilfield.py's (QUESTIONS), repeated here and held equal by the suite: the readiness engines
+# import nothing of the oilfield lens, and a check holds them to that.
+EXPORT_QUESTION = "export_permit_required"
+EXPORT_VERBS = {"YES": "needs a permit", "NO": "needs no permit",
+                "CONDITIONAL": "needs a permit, outside the cases the rules except",
+                "WITHIN_PERMIT": "is set inside the district's ordinary permit, not by a permit of its own",
+                "PROHIBITED": "is prohibited by the rules"}
+EXPORT_SILENT = "the rules say nothing either way on moving water out of the district"
+EXPORT_REVISED = ", by rules the District has since revised"
+
+
+def export_statement(rule) -> str:
+    """What a district's rules say of moving water out of it, for a parcel's list of things to confirm: one short
+    statement and its rule, or '' where there is nothing to tell.
+
+    From the entry's oilfield block where it answers export_permit_required: "moving water out of the district
+    needs a permit (Rule 21(a))", in the words platform/etl/districtoilfield.py gives each answer. Rules that
+    answer nothing get a line too: silence is not an exemption, and the reader would otherwise have to find that
+    out. A block read from rules the district has since revised says so. Only an entry with no such answer falls
+    back on its export field, without the store's closing note, and only where the field names a permit."""
+    rule = rule if isinstance(rule, dict) else {}
+    block = rule.get("oilfield")
+    answer = block.get(EXPORT_QUESTION) if isinstance(block, dict) else None
+    if isinstance(block, dict) and isinstance(answer, dict):
+        value = str(answer.get("value") or "").upper()
+        said = EXPORT_SILENT if value == "SILENT" else (
+            f"moving water out of the district {EXPORT_VERBS[value]}" if value in EXPORT_VERBS else "")
+        if said:
+            sup = block.get("superseded")
+            return (said + (f" ({answer['rule']})" if answer.get("rule") else "")
+                    + (EXPORT_REVISED if isinstance(sup, dict) and sup.get("on") else ""))
+    export = export_for_reader(rule.get("export"))
+    return export if export and not export.startswith(NO_EXPORT_RULE) and "permit" in export.lower() else ""
+
+
 def district_rule(gcd) -> tuple[str, dict] | None:
     """The first district on the parcel ("A / B" where boundaries overlap)
     with an entry in the rules file, by its own name or through the
@@ -597,16 +639,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)
-                # THE STORE'S NOTE OF WHEN A FIELD WAS READ IS NOT FOR THE READER OF A PARCEL (2026-12-15). Thirty
-                # export fields end "Read on 2026-11-14 for the oilfield: block below", and the line printed the
-                # field whole, the note with it. And a field that forbids export has no "permit" in it and was
-                # passed over: the Edwards Aquifer Authority's, the one district whose block answers PROHIBITED.
-                # And a field that opens by saying the rules have no rule on export is not a thing to confirm,
-                # though it may go on to tell of a transport permit the district once required and dropped.
-                export = export_for_reader(rule.get("export"))
-                answer = (rule.get("oilfield") or {}).get("export_permit_required")
-                forbidden = isinstance(answer, dict) and answer.get("value") == "PROHIBITED"
-                if export and not export.startswith(NO_EXPORT_RULE) and ("permit" in export.lower() or forbidden):
+                # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
+                export = export_statement(rule)
+                if export:
                     c["confirm"].append(f"{name}: {export} — only if water leaves the district")
                 c["confirm"].append(f"{name}: the operating permit itself — spacing, tract size and the volume the board grants")
             else:

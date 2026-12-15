@@ -37841,8 +37841,11 @@ check("rules cap a new Trinity production permit (a Conditional Trinity Producti
       and "no per-acre production cap" not in _f276,
       "the water read of a tract in the District names the permit the cap is on, states it in the rule's gallons, and says "
       "where the cap does not reach")
+# Restated 2026-12-15: the export line is one short statement from the oilfield block with its rule. It was the
+# entry's whole export field, which named the Transport Permit among much else.
 check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penalties"])
-      and any("Transport Permit" in c and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
+      and any("needs a permit, outside the cases the rules except (Rule 3-1.3.1(A), (B)" in c
+              and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
       "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
 _wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
 check(len(_wc276["facts"]) == 2 and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _wc276["facts"][1]
@@ -50471,7 +50474,8 @@ _wlt14 = _rdlt14.water_readiness({"parcel.gcd": "Lower Trinity GCD", "parcel.gro
                                   "parcel.county": "Polk"}, {"water_afy": 500.0})
 check(any("Lower Trinity Groundwater Conservation District's rules set no per-acre production cap" in f
           and "as of 2026-10-22; NO_CAP" in f for f in _wlt14["facts"])
-      and any("a separate export permit is required" in c and c.endswith("only if water leaves the district")
+      and any("moving water out of the district needs a permit (Rule 14.1-14.2)" in c  # restated 2026-12-15:
+              and c.endswith("only if water leaves the district")                      # the block's statement
               for c in _wlt14["confirm"])
       and not any("cap short of the target" in p for p in _wlt14["penalties"]),
       "  the water read of a tract in the District says its rules set no per-acre cap, by the later rules' date, and "
@@ -50538,10 +50542,14 @@ check("rules cap the annual production of a non-exempt well at the lesser of the
       "a ceiling on a permit, and says an exempt well is outside it: it had said the rules set no per-acre cap")
 check(any("district cap short of the target: 100 acre-ft/yr allowed on 200 acres against 500 needed" in p
           for p in _wsa14["penalties"])
-      and any("Until then the rule took the greater of the schedule and the statute" in c
-              and c.endswith("only if water leaves the district") for c in _wsa14["confirm"]),
+      # Restated 2026-12-15: the line is the block's short statement, and the capped fee stays in the entry's own
+      # account of the rule, which the line no longer prints whole.
+      and any("needs a permit, outside the cases the rules except (Rule 5.1; Rule 5.2; Rule 5.4)" in c
+              and c.endswith("only if water leaves the district") for c in _wsa14["confirm"])
+      and "Until then the rule took the greater of the schedule and the statute"
+      in str((_rdsa14.district_rule("Saratoga UWCD") or ("", {}))[1].get("export")),
       "  200 acres carry at most 100 acre-feet a year at the larger figure, short of a need of 500, and the transport "
-      "permit with its capped fee is a thing to confirm")
+      "permit is a thing to confirm, the entry's own account keeping its capped fee")
 with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhsa14:
     _dirsa14 = {d.get("name"): d for d in json.load(_fhsa14)["districts"]}
 check((_dirsa14.get(_nsa14) or {}).get("rules_status") == "VERIFIED",
@@ -50666,11 +50674,15 @@ _wbp14 = _rdbp14.water_readiness({"parcel.gcd": "Blanco-Pedernales GCD", "parcel
 check(any(f.startswith("Blanco-Pedernales Groundwater Conservation District's rules set no per-acre production cap")
           and f.endswith("adopted October 15, 2026, effective November 1, 2026, as of 2026-10-15; NO_CAP)")
           for f in _wbp14["facts"])
-      and any("'an export permit must be obtained before exporting any groundwater'" in c
-              and "every five years" in c for c in _wbp14["confirm"])
+      # Restated 2026-12-15: the export line is the oilfield block's short statement and its rule. The quoted
+      # rule, the five-year review and the rest stay in the entry's own account, which the line printed whole.
+      and any("moving water out of the district needs a permit (Rule 3.6.A, F, I; Rule 2 (Export Permit" in c
+              and c.endswith("only if water leaves the district") for c in _wbp14["confirm"])
+      and "'an export permit must be obtained before exporting any groundwater'" in str(_ebp14.get("export"))
+      and "every five years" in str(_ebp14.get("export"))
       and not _wbp14["penalties"],
       "  the water read of 200 acres in Blanco County cites the later rules by their date, with no per-acre cap, and "
-      "its export line carries the permit, the five-year review and no vested right")
+      "its export line says a permit is needed, by its rules. The entry's account keeps the five-year review")
 del _rdbp14, _ymlbp14, _fhbp14, _ebp14, _rawbp14, _tbp14, _qbp14, _wbp14
 
 # ---------------------------------------- the water read: closed aquifers, and application thresholds (2026-12-14)
@@ -51077,8 +51089,9 @@ check(len(_lnpo15) == 2 and "is over the 800 acre-ft a year at which the rules a
       _lnpo15[1]
       and [c for c in _wpo15(4000.0)["confirm"] if "the wells the District chooses" in c] != []
       and [c for c in _wpo15(800.0)["confirm"] if " at which the rules ask " in c] == []
-      and any("'A person who seeks to transport groundwater must obtain a transport permit from the District" in c
-              for c in _w0po15["confirm"]),
+      # Restated 2026-12-15: the export line is the oilfield block's short statement and its rule.
+      and any("needs a permit, outside the cases the rules except (Rule 8.1(1); Rule 8.5(2); Rule 7.10(3)(a))" in c
+              and c.endswith("only if water leaves the district") for c in _w0po15["confirm"]),
       "  a need of 6,000 acre-feet a year is told of the pumping test and of monitoring equipment on each well, 4,000 "
       "of equipment on the wells the District chooses, 800 exactly of neither, and the transport permit is a thing to "
       "confirm")
@@ -51222,7 +51235,9 @@ check(len(_lnlp15) == 2 and "is over the 50 acre-ft a year at which the rules as
       and [("12-hour" in c, "24-hour" in c) for c in _w25lp15["confirm"] if "pump test" in c] == [(True, False)]
       and any("at which the rules ask a 36-hour pump test" in c for c in _w6klp15["confirm"])
       and not [c for c in _wlp15(50.0)["confirm"] if " at which the rules ask " in c]
-      and any("'without first obtaining a Transport Permit'" in c for c in _w0lp15["confirm"]),
+      # Restated 2026-12-15: the export line is the oilfield block's short statement and its rule.
+      and any("moving water out of the district needs a permit (Rule 6.1)" in c
+              and c.endswith("only if water leaves the district") for c in _w0lp15["confirm"]),
       "  a need of 700 is told of the Board and of the 24-hour pump test, 250 of the 12-hour one, 6,000 of the "
       "36-hour one and 50 exactly of none, and the transport permit is a thing to confirm")
 _origlp15 = _rdlp15.district_rule
@@ -51378,8 +51393,9 @@ check(all(_capfa15 in w["facts"] for w in (_w0fa15, _w15fa15, _w20fa15, _w25fa15
               and w["score"] - _w0fa15["score"] == 8.0 for w in (_w15fa15, _w20fa15, _w25fa15))
       and any("district cap short of the target: 400 acre-ft/yr allowed on 200 acres against 500 needed" in p
               for p in _w5fa15["penalties"]) and _w5fa15["score"] - _w0fa15["score"] == -10.0
-      and any("'unless the Board has issued the well owner or operator a Transport Permit'" in c
-              for c in _w0fa15["confirm"]),
+      # Restated 2026-12-15: the export line is the oilfield block's short statement and its rule.
+      and any("moving water out of the district needs a permit (Rule 10.1)" in c
+              and c.endswith("only if water leaves the district") for c in _w0fa15["confirm"]),
       "the water read of 200 acres in Fayette County multiplies out the 2 acre-feet, 400 acre-feet a year, from "
       "the rules and as VERIFIED: needs of 150, 200 and 250 are supported, 500 is short, and the transport permit "
       "is a thing to confirm")
@@ -52292,8 +52308,10 @@ del (_spcs15, _pcs15, _dtcs15, _rqcs15, _jscs15, _ymlcs15, _fhcs15, _rucs15, _nm
 # weeks later, answers whether moving water out needs a permit. Each is said again from its block. A first cut wrote
 # the store's own words into the field ("by the reading made for the oilfield block below"), and the water read
 # prints an entry's export field to the reader of a parcel. So the field is a plain statement of the rule, the
-# store's note follows it in the form sixteen older entries use, and the water read leaves that note off: it had
-# been printing it for those sixteen. Three more entries whose rules have no export rule say so in the table's words.
+# store's note follows it in the form fifteen older entries carried, and the water read leaves that note off: it
+# had printed it in 13 of its lines. Three more entries whose rules have no export rule say so in the table's words.
+# Later the same day the line became the block's own short statement (the block after this one), and the fourth
+# check here is restated for it.
 print("\nan export field is for the reader of a parcel, and none says not read where its own block read the rule")
 sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
 import district_table as _dtex15                                              # noqa: E402
@@ -52350,22 +52368,22 @@ for _kex15, _eex15 in _ruex15.items():
     _lkex15 += [_kex15 for _c in _cex15 if "oilfield" in _c or "Read on 20" in _c or "not read in this pass" in _c]
     if str(_eex15.get("export") or "").startswith(_dtex15.NO_EXPORT):
         _nnex15.append(_kex15)
-_LOex15 = ("Live Oak UWCD: moving water out of the District needs a permit (Rule 21(a)) — only if water leaves "
+_LOex15 = ("Live Oak UWCD: moving water out of the district needs a permit (Rule 21(a)) — only if water leaves "
            "the district")
 check(not _lkex15 and all(len(_v) <= 1 for _v in _lnex15.values()) and _lnex15["Live Oak UWCD"] == [_LOex15]
-      and _lnex15["Edwards Aquifer Authority"] == ["Edwards Aquifer Authority: water may not be moved out of the "
-                                                   "Authority at all (§ 711.220(a)) — only if water leaves the "
-                                                   "district"]
-      and all(_lnex15[_k] and _lnex15[_k][0].startswith(f"{_k}: {_OPex15['YES']}") for _k in _PTex15
-              if _ruex15[_k]["oilfield"]["export_permit_required"]["value"] == "YES")
-      and len(_nnex15) >= 5 and not any(_lnex15[_k] for _k in _nnex15)
-      and sum(1 for _v in _lnex15.values() if _v) >= 68
-      and any("(§ 4.011) — only if water leaves the district" in _c
+      and _lnex15["Edwards Aquifer Authority"] == ["Edwards Aquifer Authority: moving water out of the district "
+                                                   "is prohibited by the rules (§ 711.220(a)) — only if water "
+                                                   "leaves the district"]
+      and len(_nnex15) >= 5
+      and all(len(_lnex15[_k]) == 1 and "the rules say nothing either way" in _lnex15[_k][0] for _k in _nnex15)
+      and sum(1 for _v in _lnex15.values() if _v) >= 90
+      and any("§ 4.011" in _c and _c.endswith(") — only if water leaves the district")
               for _c in _lnex15["Hemphill County Underground Water Conservation District"]),
       f"  the water read prints an export line for {sum(1 for _v in _lnex15.values() if _v)} districts, and none "
       "carries the store's note, the name of the oilfield block or the words of a first pass. Live Oak's reads as "
       "its rule, the Authority's prohibition is printed though it has no permit in it, Hemphill County's ends on "
-      f"its rule, and the {len(_nnex15)} entries whose rules have no export rule print none")
+      f"its rules, and the {len(_nnex15)} entries whose rules have no export rule say the rules say nothing either "
+      "way, where this morning they printed none")
 _cnex15 = (sum(1 for _r in _rwex15.values() if _r["topics"]["export"]),
            sum(1 for _r in _rwex15.values() if "export" in _r["none"]))
 check(_cnex15[0] + _cnex15[1] >= 91 and _cnex15[1] >= 6 and len(_rwex15) - sum(_cnex15) <= 10
@@ -52377,6 +52395,96 @@ check(_cnex15[0] + _cnex15[1] >= 91 and _cnex15[1] >= 6 and len(_rwex15) - sum(_
       "say their rules have no export rule in the words the table counts")
 del (_dtex15, _rdex15, _ymlex15, _fhex15, _ruex15, _rwex15, _NRex15, _NTex15, _OPex15, _PTex15, _badex15, _kex15,
      _eex15, _aex15, _xex15, _lnex15, _lkex15, _nnex15, _wex15, _cex15, _LOex15, _cnex15)
+
+# -------------------- the water read's export line, built from the oilfield block's answer (2026-12-15)
+# The water read printed an entry's whole export field in a parcel's list of things to confirm. A field is the
+# store's account of a rule and of how it was read: of 70 lines the median ran to 551 characters and the longest to
+# 1,564, nine carried a note of something not read, and 14 entries whose oilfield block found a permit or an
+# authorization printed no line, their field being absent or worded without the word permit. The line is built
+# from the block's answer now, in the oilfield clause's words, with the rule: readiness.export_statement().
+print("\nthe water read says of export what the entry's oilfield block answers, in one short line with its rule")
+import districtoilfield as _doxl15                                            # noqa: E402
+import readiness as _rdxl15                                                   # noqa: E402
+import statistics as _stxl15                                                  # noqa: E402
+import yaml as _ymlxl15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhxl15:
+    _ruxl15 = _ymlxl15.safe_load(_fhxl15)["districts"]
+_Qxl15 = "export_permit_required"
+_Vxl15 = next(dict(_v) for _k, _l, _v in _doxl15.QUESTIONS if _k == _Qxl15)
+_STxl15 = _rdxl15.export_statement
+_NTxl15 = ". Read on 2026-11-14 for the oilfield: block below"
+check(_rdxl15.EXPORT_VERBS == _Vxl15 and set(_Vxl15) == {"YES", "NO", "CONDITIONAL", "WITHIN_PERMIT", "PROHIBITED"}
+      and _STxl15({"oilfield": {_Qxl15: {"value": "YES", "rule": "Rule 9"}}})
+      == "moving water out of the district needs a permit (Rule 9)"
+      and _STxl15({"oilfield": {_Qxl15: {"value": "CONDITIONAL"}}})
+      == "moving water out of the district needs a permit, outside the cases the rules except"
+      and _STxl15({"oilfield": {_Qxl15: {"value": "SILENT"}}, "export": "a permit, once"}) == _rdxl15.EXPORT_SILENT
+      and _STxl15({"export": "a long account of a permit" + _NTxl15,
+                   "oilfield": {_Qxl15: {"value": "NO", "rule": "Rule 4.2(g)"}}})
+      == "moving water out of the district needs no permit (Rule 4.2(g))"
+      and _STxl15({"oilfield": {"superseded": {"on": "December 9, 2026"},
+                                _Qxl15: {"value": "YES", "rule": "Rule 4"}}})
+      == "moving water out of the district needs a permit (Rule 4), by rules the District has since revised",
+      "the statement is the block's answer in the oilfield clause's words with its rule, whatever the export field "
+      "beside it says, and a block read from rules since revised says so")
+check(_STxl15({"export": "a transport permit is required (Rule 9)" + _NTxl15})
+      == "a transport permit is required (Rule 9)"
+      and _STxl15({"oilfield": {_Qxl15: {"value": "MAYBE"}}, "export": "a permit is required"})
+      == "a permit is required"
+      and _STxl15({"oilfield": {"rig_supply_exempt": {"value": "YES"}}, "export": "an export permit (Rule 2)"})
+      == "an export permit (Rule 2)"
+      and _STxl15({"export": "not read in this pass"}) == "" and _STxl15({"export": "export fee (Rule 10.7)"}) == ""
+      and _STxl15({"export": _rdxl15.NO_EXPORT_RULE + ": a transport permit was dropped"}) == ""
+      and _STxl15({}) == "" and _STxl15(None) == "",
+      "  an entry whose block does not answer falls back on its export field, without the store's closing note and "
+      "only where the field names a permit: a field that says not read, or that the rules have no rule, prints none")
+_lnxl15, _badxl15, _nonexl15, _revxl15, _supxl15 = {}, [], [], [], []
+_kxl15 = _exl15 = _wxl15 = _cxl15 = _axl15 = _vxl15 = _sxl15 = None
+for _kxl15, _exl15 in _ruxl15.items():
+    if not isinstance(_exl15, dict):
+        continue
+    _wxl15 = _rdxl15.water_readiness({"parcel.gcd": _kxl15, "parcel.gross_acres": 200.0}, {"water_afy": 500.0})
+    _cxl15 = [_c for _c in _wxl15["confirm"] if _c.endswith("only if water leaves the district")]
+    _axl15 = (_exl15.get("oilfield") or {}).get(_Qxl15)
+    if not isinstance(_axl15, dict):
+        _nonexl15.append(_kxl15)
+        _badxl15 += [_kxl15] if _cxl15 else []
+        continue
+    _vxl15 = str(_axl15.get("value"))
+    _sxl15 = (_rdxl15.EXPORT_SILENT if _vxl15 == "SILENT"
+              else f"moving water out of the district {_Vxl15.get(_vxl15, '?')}")
+    _sxl15 += f" ({_axl15['rule']})" if _axl15.get("rule") else ""
+    if (_exl15["oilfield"].get("superseded") or {}).get("on"):
+        _sxl15 += _rdxl15.EXPORT_REVISED
+        _supxl15.append(_kxl15)
+    if _cxl15 != [f"{_kxl15}: {_sxl15} — only if water leaves the district"]:
+        _badxl15.append(_kxl15)
+    _lnxl15[_kxl15] = _cxl15[0] if _cxl15 else ""
+    _revxl15 += [_kxl15] if _rdxl15.EXPORT_REVISED in _lnxl15[_kxl15] else []
+check(not _badxl15 and len(_lnxl15) >= 90 and len(_nonexl15) <= 6 and _revxl15 == _supxl15,
+      f"  each of the {len(_lnxl15)} entries whose block answers on export prints exactly the statement built from "
+      f"its answer and rule, the {len(_nonexl15)} with no such answer print none, and a line says the rules were "
+      f"since revised just where the block is superseded ({len(_supxl15)})")
+_Lxl15 = sorted(len(_v) for _v in _lnxl15.values()) or [0]
+_WDxl15 = ("not read", "Read on 20", "oilfield", "OCR", "CORRECTED", "this pass", "page images")
+check(_Lxl15[-1] <= 270 and _stxl15.median(_Lxl15) <= 180
+      and not [_k for _k, _v in _lnxl15.items() if any(_w in _v for _w in _WDxl15)],
+      f"  no export line runs past 270 characters (the longest is {_Lxl15[-1]}, the median "
+      f"{int(_stxl15.median(_Lxl15))}), where the longest ran to 1,564 and the median to 551, and none carries a "
+      "word of the store's about how a rule was read")
+_NWxl15 = [_k for _k in _lnxl15 if _k.startswith(("Panhandle", "Rusk County", "Bee ", "Hudspeth County"))]
+_SIxl15 = [_k for _k in _lnxl15 if _ruxl15[_k]["oilfield"][_Qxl15].get("value") == "SILENT"]
+check(len(_NWxl15) == 4 and all("moving water out of the district needs a permit (" in _lnxl15[_k]
+                                and "permit" not in str(_ruxl15[_k].get("export") or "").lower() for _k in _NWxl15)
+      and len(_SIxl15) >= 6 and all(_rdxl15.EXPORT_SILENT in _lnxl15[_k] for _k in _SIxl15)
+      and sum(1 for _k in _lnxl15 if "permit" not in str(_ruxl15[_k].get("export") or "").lower()
+              and _ruxl15[_k]["oilfield"][_Qxl15].get("value") in ("YES", "CONDITIONAL", "WITHIN_PERMIT")) >= 12,
+      "  Panhandle, Rusk County and Bee GCDs and Hudspeth County UWCD No. 1 print that export needs a permit: their "
+      "blocks found the rule, their export field is absent or names no permit, and a parcel's reader was told "
+      f"nothing. The {len(_SIxl15)} entries whose rules are silent say so, since silence is not an exemption")
+del (_doxl15, _rdxl15, _stxl15, _ymlxl15, _fhxl15, _ruxl15, _Qxl15, _Vxl15, _STxl15, _NTxl15, _lnxl15, _badxl15,
+     _nonexl15, _revxl15, _supxl15, _kxl15, _exl15, _wxl15, _cxl15, _axl15, _vxl15, _sxl15, _Lxl15, _WDxl15, _NWxl15,
+     _SIxl15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

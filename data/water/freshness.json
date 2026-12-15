@@ -3045,7 +3045,7 @@
    "version":"pws-lcr-2"
   },
   {
-   "age_days":14,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3058,8 +3058,8 @@
    "present":true,
    "published":"",
    "recheck_days":14,
-   "refreshed":"2026-12-01",
-   "retrieved":"2026-12-01",
+   "refreshed":"2026-12-15",
+   "retrieved":"2026-12-15",
    "source":"TCEQ public water system drought restrictions",
    "source_cadence":"as systems enter and leave restrictions",
    "status":"FRESH",

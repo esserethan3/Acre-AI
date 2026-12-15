@@ -155,7 +155,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 88 | 180 |
 | `pws_enforcement.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
-| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-12-01 | 14 | 14 |
+| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-12-15 | 0 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
 | `remediation_sites.json` | FRESH | TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date | observed | — | 2026-11-07 | 38 | 90 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-12-04 | 11 | 30 |

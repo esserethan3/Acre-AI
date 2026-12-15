@@ -51449,6 +51449,179 @@ check(all("a non-exempt-use well, excluding production permit for deep-saline no
 del (_qarq15, _sprq15, _rq15, _fdrq15, _jsrq15, _ymlrq15, _grq15, _fhrq15, _allrq15, _dirrq15, _nmrq15, _blrq15,
      _carq15, _rerq15, _ntrq15, _bsrq15)
 
+# -------------------- the fee store reads the document a district's oilfield block names (2026-12-15)
+# The fee classifier made a district's record from the documents the crawl of its site listed. Lost Pines GCD's site
+# answered 404 to the crawl, and Fayette County GCD's rules page lists a summary, a plan and by-laws and not the
+# rules: one read as holding no rules document, the other as silent on fees. A document a person read for a
+# district's oilfield block, and named there by sha256, now joins the documents read wherever the reader's copy on
+# disk is that document. Lost Pines' fee schedule is Attachment A of its rules, and was read by hand.
+print("\nthe fee store reads the document a district's oilfield block names, where the copy held is that document")
+_spfe15 = list(sys.path)
+for _pfe15 in ("qa", "bulk", "etl"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pfe15))
+import build_district_fees as _bffe15                                         # noqa: E402
+import rule_quotes_check as _rqfe15                                           # noqa: E402
+import oilfieldsupply as _osfe15                                              # noqa: E402
+import hashlib as _hlfe15                                                     # noqa: E402
+import json as _jsfe15                                                        # noqa: E402
+import tempfile as _tffe15                                                    # noqa: E402
+import yaml as _ymlfe15                                                       # noqa: E402
+sys.path[:] = _spfe15
+_Wfe15 = os.path.join(_REPO, "data", "water")
+
+
+def _ldfe15(_name):
+    with open(os.path.join(_Wfe15, _name), encoding="utf-8") as _fh:
+        return _ymlfe15.safe_load(_fh) if _name.endswith(".yaml") else _jsfe15.load(_fh)
+
+
+_rdfe15 = _ldfe15("district_rule_docs.json")["districts"]
+_prfe15 = {_r["predecessor_rules_key"] for _r in _ldfe15("gcd_directory.json")["districts"]
+           if _r.get("predecessor_rules_key")}
+_fsfe15 = _ldfe15("district_fees.json")
+_rcfe15, _mtfe15 = _fsfe15["districts"], _fsfe15["meta"]
+_LPfe15 = "Lost Pines Groundwater Conservation District"
+_FAfe15 = "Fayette County Groundwater Conservation District"
+_bdfe15 = _bffe15.block_documents()
+_unfe15 = sorted(_n for _n in _bdfe15 if _n not in _rdfe15)
+check(len(_bdfe15) >= 90 and all(len(_v["sha256"]) == 64 and _v["url"].startswith("http") for _v in _bdfe15.values())
+      and _LPfe15 in _bdfe15 and _FAfe15 in _bdfe15 and set(_unfe15) <= _prfe15,
+      f"the documents the oilfield blocks name by sha256 are filed under the names the crawl's store keeps their "
+      f"districts by ({len(_bdfe15)}), and the only others are dissolved districts' rules, which the directory keeps "
+      f"as their successors' predecessors and the fee store reads for no district ({_unfe15})")
+_lpfe15, _fafe15 = _rcfe15[_LPfe15], _rcfe15[_FAfe15]
+_lsfe15 = {_n: _bdfe15[_n]["url"] in [_d.get("url") for _d in _rdfe15[_n].get("documents") or []]
+           for _n in (_LPfe15, _FAfe15)}
+check(all(_rcfe15[_n]["source_url"] == _bdfe15[_n]["url"]
+          and (_lsfe15[_n] or _rcfe15[_n]["document_named_by"] == _bffe15.NAMED_BY_BLOCK)
+          and _mtfe15["read_again_since_the_build"][_n][:10] >= "2026-12-15" for _n in (_LPfe15, _FAfe15))
+      and _LPfe15 not in _mtfe15["districts_without_one_names"]
+      and _mtfe15["districts_with_a_readable_rules_document"] == len(_rcfe15)
+      and len(_rcfe15) + _mtfe15["districts_without_one"] == len(_rdfe15),
+      "  Lost Pines and Fayette County GCDs are each read from the rules their block names, a record made from a "
+      "document the crawl did not list says who named it, and the store names both as read again, with the day")
+_exfe15 = _lpfe15["export_read_by_hand"]
+check(_lpfe15["finding"] == "ADOPTED_IN_RULES"
+      and _lpfe15["finding_from_language"] == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED"
+      and _lpfe15["charged_on"] == "PRODUCTION_OR_WITHDRAWAL" and _lpfe15["charged_on_read_by_hand"]
+      and _lpfe15["settles_a_production_rate"] and _lpfe15["hand_read_page"] == 82
+      and sorted(_lpfe15["counties"]) == ["Bastrop", "Lee"]
+      and "'Production Fee - $12.54 per acre foot permitted'" in _lpfe15["hand_read"]
+      and "on what is permitted and not on what is pumped" in _lpfe15["hand_read"]
+      and _exfe15["finding"] == "ADOPTED_IN_RULES"
+      and _exfe15["figures"] == ["$48.87 per acre foot in 2026", "$65.16 per acre foot in 2027"]
+      and "3% increase" in _exfe15["note"]
+      and _LPfe15 in _mtfe15["districts_settling_a_production_rate"]
+      and _LPfe15 in _mtfe15["findings_overturned_by_a_hand_reading"]
+      and _mtfe15["hand_read_findings"][_LPfe15]["note"] == _lpfe15["hand_read"]
+      and _fafe15["finding"] == "FEE_ADDRESSED_NO_AMOUNT" and _fafe15["passages"]
+      and not _fafe15["settles_a_production_rate"],
+      "  Lost Pines' schedule, an attachment of its rules, is read by hand as a rate the rules state: $12.54 an "
+      "acre-foot permitted, the export fee apart and by calendar year, where the language found figures with no word "
+      "beside them. Fayette County's rules provide for a fee and name no figure, where its summary was silent")
+_qsfe15 = (_re.findall(r"'([^']+)'", _lpfe15["hand_read"]) + _re.findall(r"'([^']+)'", _exfe15["note"])
+           + [_exfe15["quote"]])
+_whfe15, _txfe15 = _rqfe15.why_not(_LPfe15, _rqfe15.block_of(_ldfe15("district_rules.yaml")["districts"]
+                                                             ["Lost Pines GCD"]), _REPO)
+if _txfe15:
+    _ftfe15 = _rqfe15.flat(_txfe15)
+    _pgfe15 = _rqfe15.flat(_txfe15.split("\f")[_lpfe15["hand_read_page"] - 1])
+    check(len(_qsfe15) == 10 and _lpfe15["hand_read"].count("'") % 2 == 0
+          and all(_rqfe15.where(_q, _ftfe15) == _rqfe15.AS_WRITTEN for _q in _qsfe15)
+          and sum(1 for _q in _qsfe15 if _q in _pgfe15) == 7,
+          "  every passage the hand reading quotes is in the rules as written, by the copy held here, and seven of "
+          "them are on the page it names: the schedule's five and the two headings of the page")
+else:
+    _ftfe15 = _pgfe15 = None
+    check(_whfe15 in (_rqfe15.NOT_HELD, _rqfe15.NO_TEXT) and len(_qsfe15) == 10
+          and _lpfe15["hand_read"].count("'") % 2 == 0,
+          "  the rules' copy is not on this machine, so the ten passages the hand reading quotes are not held to it "
+          "here (a count, not an agreement)")
+_ecfe15 = _osfe15.export_clause("Lost Pines GCD")
+check("rules charge $48.87 per acre foot in 2026, $65.16 per acre foot in 2027 on water transported out of the "
+      "district" in _ecfe15 and _ecfe15.endswith("a rule, not a bill")
+      and _osfe15.export_clause("Fayette County GCD") == "",
+      "  a parcel in Lost Pines GCD is told the export fee by the year it applies to, as the rules print it, and a "
+      "parcel in Fayette County GCD is told of none from rules that state no figure")
+_ccfe15 = _ldfe15("county_coverage.json")["meta"]["per_dataset"]
+_gyfe15 = _ldfe15("gaps.yaml")["datasets"]
+_nffe15, _nrfe15, _nefe15 = (_ccfe15[_k]["counties"] for _k in (
+    "district_fee_finding", "district_fee_rate_in_rules", "district_export_rate_in_rules"))
+_wrfe15 = _gyfe15["district_fee_rate_in_rules"]["why"]
+_wefe15 = _gyfe15["district_export_rate_in_rules"]
+check(_gyfe15["district_fee_finding"]["why"].startswith(f"{_nffe15} counties have a district")
+      and (f"{len(_rcfe15)} of the 101 authorities have a readable rules document and all {len(_rcfe15)} were read"
+           in _wrfe15)
+      and f"The {_nrfe15} counties here" in _wrfe15
+      and f"{_nrfe15} are reached by a district whose rules settle" in _wefe15["why"]
+      and f"and {_nefe15} by a district whose stated rate is on export" in _wefe15["why"]
+      and f"Counting {_nefe15} as a deficiency against 254" in _wefe15["note"],
+      f"  the gap notes on the three fee columns state the counts their rows carry ({_nffe15}, {_nrfe15} and "
+      f"{_nefe15} counties, {len(_rcfe15)} districts): they had been left at 143, 6 and 5, and 71")
+with _tffe15.TemporaryDirectory() as _tdfe15:
+    def _rwfe15(_name, _url):
+        return os.path.join(_tdfe15, _hlfe15.sha1(_url.encode()).hexdigest()[:8] + ".pdf")
+
+    _TXfe15 = "RULES OF THE DISTRICT. Rule 10.1 Production fee. The Board shall set the production fee by resolution. "
+    _BYfe15 = {"https://a.org/r.pdf": b"the rules a person read", "https://b.org/r.pdf": b"a later copy, same address",
+               "https://c.org/r.pdf": b"rules the crawl listed too"}
+    for _u, _b in _BYfe15.items():
+        with open(_rwfe15("", _u), "wb") as _fh:
+            _fh.write(_b)
+        with open(_rwfe15("", _u)[:-4] + ".txt", "w", encoding="utf-8") as _fh:
+            _fh.write(_TXfe15 * 40)
+    _s1fe15 = _hlfe15.sha256(b"the rules a person read").hexdigest()
+    _pafe15 = {_k: os.path.join(_tdfe15, _k) for _k in ("rules.yaml", "directory.json", "docs.json", "fees.json")}
+    with open(_pafe15["rules.yaml"], "w", encoding="utf-8") as _fh:
+        _ymlfe15.safe_dump({"districts": {
+            "Alpha": {"oilfield": {"source_url": "https://a.org/r.pdf", "source_sha256": _s1fe15,
+                                   "read_from": "Rules of Alpha"}},
+            "Beta": {"oilfield": {"source_url": "https://b.org/r.pdf", "source_sha256": _s1fe15}},
+            "Gamma": {"oilfield": {"source_url": "https://c.org/r.pdf",
+                                   "source_sha256": _hlfe15.sha256(_BYfe15["https://c.org/r.pdf"]).hexdigest()}},
+            "Delta": {"production_limit_afy_per_acre": 1.0}}}, _fh)
+    with open(_pafe15["directory.json"], "w", encoding="utf-8") as _fh:
+        _jsfe15.dump({"districts": [{"name": _k + " GCD", "rules_key": _k} for _k in ("Alpha", "Beta", "Gamma")]}, _fh)
+    with open(_pafe15["docs.json"], "w", encoding="utf-8") as _fh:
+        _jsfe15.dump({"districts": {
+            "Alpha GCD": {"counties": ["Alpha"], "documents": []},
+            "Beta GCD": {"counties": ["Beta"], "documents": []},
+            "Gamma GCD": {"counties": ["Gamma"], "documents": [
+                {"url": "https://c.org/r.pdf", "link_text": "District Rules", "names_itself_rules": True,
+                 "bytes": 26}]}}}, _fh)
+    with open(_pafe15["fees.json"], "w", encoding="utf-8") as _fh:
+        _jsfe15.dump({"meta": {"retrieved": "2026-09-17", "districts_whose_documents_disagreed": []},
+                      "districts": {}}, _fh)
+    _wasfe15 = (_bffe15.DOCS, _bffe15.RULES, _bffe15.DIRECTORY, _bffe15.raw_path, _bffe15.TEXT_CACHE)
+    _bffe15.DOCS, _bffe15.RULES, _bffe15.DIRECTORY = (_pafe15[_k] for _k in ("docs.json", "rules.yaml",
+                                                                             "directory.json"))
+    _bffe15.raw_path, _bffe15.TEXT_CACHE = _rwfe15, _tdfe15                    # type: ignore[assignment]
+    try:
+        _bmfe15 = _bffe15.block_documents()
+        _bffe15.build(_pafe15["fees.json"], only="GCD", note="its block names the rules")
+        with open(_pafe15["fees.json"], encoding="utf-8") as _fh:
+            _fmfe15 = _jsfe15.load(_fh)
+    finally:
+        (_bffe15.DOCS, _bffe15.RULES, _bffe15.DIRECTORY, _bffe15.raw_path, _bffe15.TEXT_CACHE) = _wasfe15
+_dmfe15, _mmfe15 = _fmfe15["districts"], _fmfe15["meta"]
+check(sorted(_bmfe15) == ["Alpha GCD", "Beta GCD", "Gamma GCD"] and _bmfe15["Alpha GCD"]["title"] == "Rules of Alpha"
+      and sorted(_dmfe15) == ["Alpha GCD", "Gamma GCD"]
+      and _dmfe15["Alpha GCD"]["source_url"] == "https://a.org/r.pdf"
+      and _dmfe15["Alpha GCD"]["document_named_by"] == _bffe15.NAMED_BY_BLOCK
+      and _dmfe15["Alpha GCD"]["document_bytes"] == len(_BYfe15["https://a.org/r.pdf"])
+      and _dmfe15["Alpha GCD"]["finding"] == "FEE_ADDRESSED_NO_AMOUNT"
+      and _dmfe15["Gamma GCD"]["document_named_by"] is None and _dmfe15["Gamma GCD"]["documents_held_and_read"] == 1
+      and _mmfe15["districts_without_one_names"] == ["Beta GCD"]
+      and sorted(_mmfe15["read_again_since_the_build"]) == ["Alpha GCD", "Gamma GCD"]
+      and _bffe15.DOCS.endswith("district_rule_docs.json") and _bffe15.RULES.endswith("district_rules.yaml"),
+      "on made-up stores: a district the crawl lists no document for is read from the document its block names, and "
+      "its record says so. One whose held copy is other bytes than the block's stays without a document, and a "
+      "document the crawl lists too is read once, as the crawl's")
+del (_spfe15, _pfe15, _bffe15, _rqfe15, _osfe15, _hlfe15, _jsfe15, _tffe15, _ymlfe15, _Wfe15, _ldfe15, _rdfe15,
+     _fsfe15, _rcfe15, _mtfe15, _LPfe15, _FAfe15, _bdfe15, _unfe15, _lpfe15, _fafe15, _lsfe15, _exfe15, _qsfe15,
+     _whfe15, _txfe15, _ftfe15, _pgfe15, _ecfe15, _ccfe15, _gyfe15, _nffe15, _nrfe15, _nefe15, _wrfe15, _wefe15,
+     _tdfe15, _rwfe15, _TXfe15, _BYfe15, _s1fe15, _pafe15, _wasfe15, _bmfe15, _fmfe15, _dmfe15, _mmfe15, _prfe15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

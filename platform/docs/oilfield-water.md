@@ -5707,6 +5707,17 @@ record cites by hash is on `main`.
   suite 99 against 111, the tenancy suite 33 against 39 and the type check 71 against 76; the checkout took 65
   seconds against 204. The job ended 15.5 minutes inside its 30-minute limit. The merge commit went to the working
   branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #269:* The rules store's quotes held to the rules' own text, and eighteen passages corrected:
+  `c5479387`. `checks.sh` passed in full on it in 13.5 minutes (03:37 to 03:51 UTC), its ETL suite at 9,340
+  checks. Its runner-parity stage found no builder of a refreshed source, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3665 (id 49458361573), passed every step from
+  03:51 to 03:57 UTC. #269 merged with a merge commit, `6fd70a4d`, at 03:57 UTC. The push that merged it ran the
+  full job, run 3666 (id 49459180713), from 03:57 to 04:12 UTC: every suite and the type check passed, in 14.7
+  minutes, against run 3664's 14.5. The ETL suite took 6.8 minutes against 6.0, the app smoke 17 seconds against
+  21, the presentation suite 46 against 43, the portal suite 101 against 99, the tenancy suite 38 against 33 and
+  the type check 63 against 71; the checkout took 60 seconds against 65. The job ended 15.3 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8001,12 +8012,21 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Entries still only reported (from 2026-12-15):** Lone Star GCD alone, whose site refuses the reader. Post Oak
   Savannah, Lost Pines and Fayette County GCDs were read from their adopted rules that day (the last three
   sections of this page), each fetched once by the reader's route with the sha256 its oilfield block already held.
-- **Two districts' fees in the fee stores (from 2026-12-15):** `data/water/district_fees.json` lists Lost Pines
-  GCD among those without a readable rules document, and reads Fayette County GCD from its summary for drillers,
-  finding no fee addressed, where Rule 11.1 of its rules provides for production and export fees set by schedule.
-  Both rules' texts are held now. Classify each again with `platform/bulk/build_district_fees.py --only`, and read
-  what the classification takes by hand: Lost Pines' Attachment A prices the export fee by calendar year, and its
-  Attachment E's $3.00 per 1,000 gallons is a settlement amount, not a fee.
+- **A production fee the rules state reaches no line (from 2026-12-15):** five districts' rules settle a
+  production rate (`settles_a_production_rate` in `data/water/district_fees.json`). The fee line reads the
+  provider costs store and then the fee schedules store. Those give Cow Creek and Guadalupe County GCDs their
+  figures, and give Lost Pines, Neches and Trinity Valleys and Rusk County GCDs none, so a parcel in their
+  counties is told nothing of the fee. Lost Pines GCD charges $12.54 an acre-foot on what a permit authorizes,
+  pumped or not. Give the rules' fee store a production reading by hand, as it has for export, and a clause that
+  prints it.
+- **Lost Pines GCD's export fee is carried by year (from 2026-12-15):** $48.87 an acre-foot in 2026 and $65.16 in
+  2027, then 3% more each year from January 1, 2028. Read Attachment A again before 2028. The crawl's store still
+  lists no document for the District, and not the rules for Fayette County GCD: each fee record rests on the
+  document its oilfield block names, and says so. When the rules crawler next reads the two sites, see whether it
+  lists them.
+- **Gap notes that state a count (from 2026-12-15):** three notes of `data/water/gaps.yaml`, on the fee columns,
+  stood at earlier counts beside their rows' own, and a check now holds those three. No other note is held to its
+  row. Find the notes whose count has moved, correct them, and hold all of them.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
   document is on the machine: 22 of the 92 entries that name one, on the day it was written, and none on a runner.
@@ -17089,3 +17109,107 @@ for each document under the reader's own file name. And the corrected passages. 
 County UWCD's alfalfa allowance, is restated to the corrected wording. The suite then passed in full: 9,340
 checks, four more than before. Pyright finds no error in the tool. The seven golden rows that read
 the rules store by its hash were stale, with no word and no checked fact moved, and are stamped again.
+
+## The fee store reads the document a district's oilfield block names (2026-12-15)
+
+**Why.** `platform/bulk/build_district_fees.py` makes each district's record in `data/water/district_fees.json`
+from the documents the crawl of its site listed (`district_rule_docs.json`). Two districts' rules were read by a
+person from documents the crawl never listed. Lost Pines GCD's site answered HTTP 404 to the crawl on 2026-09-17,
+so the store named it among the districts without a readable rules document. Fayette County GCD's rules page
+lists a summary of the revisions of May 4, 2026, a management plan and by-laws, and not the rules, so the store
+read the summary and found no fee addressed. Both rules were fetched on 2026-12-15 by the reader's route, for
+#267 and #268, each with the sha256 its oilfield block already held.
+
+### The change
+
+- `block_documents()` takes, from each entry of the rules store whose oilfield block names its document by
+  address and sha256, that document, under the name the crawl's store files the district by: 92 documents, all
+  but one under a district of that store. The one is Starr County GCD's: the rules of a district since dissolved,
+  which the directory keeps as its successor's predecessor's and gives no key. The fee store reads them for no
+  district, as no parcel reads them for the successor.
+- `held_as()` is true where the reader's copy of such a document is on disk and its bytes are the block's
+  document, by sha256.
+- Where the crawl's list for a district lacks the block's document and the copy held is that document, it joins
+  the documents read. A record made from it says who named it, in `document_named_by`. A document the crawl lists
+  too is read once, as the crawl's.
+- On this machine 23 copies are held as their block's document. The crawl lists 21 of them. The other two are
+  these two districts', so no other record could move.
+
+### The two records
+
+| | Lost Pines GCD | Fayette County GCD |
+|---|---|---|
+| before | no record: no readable rules document | `NOT_ADDRESSED`, from the summary |
+| now | `ADOPTED_IN_RULES`, read by hand | `FEE_ADDRESSED_NO_AMOUNT`, from the rules |
+| what the language alone gives | `FEE_ADDRESSED_AMOUNT_UNCLASSIFIED` | the same finding |
+| charged on | production, by hand (the language: both) | no figure to charge |
+| settles a production rate | yes | no |
+
+**Lost Pines GCD, by hand.** The fee schedule is Attachment A of the rules last amended October 15, 2025, on
+page 82 of the copy held. Rule 2.3 has it "attached to these Rules and incorporated herein as Attachment A", so
+the rules themselves state the rate, and the finding is `ADOPTED_IN_RULES`.
+
+- "Production Fee - $12.54 per acre foot permitted". Rule 2.3.B charges it on "the amount of water authorized by
+  permit to be withdrawn from non-exempt wells": on what is permitted, pumped or not.
+- For agricultural use, by calendar year: $0.75 an acre-foot permitted in 2026, and $1.00 from 2027.
+- The export fee, by calendar year: $6.27 an acre-foot exported from May 15, 2024, $32.58 in 2025, $48.87 in
+  2026 and $65.16 in 2027. Then "A 3% increase shall apply to the Export Fee each year beginning on January 1,
+  2028." It is charged on the volume exported, on top of the production fee (Rule 2.3.C).
+- The classifier found these figures in a list with no word beside them, the export fee's among the production
+  fee's, and so read neither a rate nor a cap, charged on both. The reading is kept beside what it overturned.
+- The $3.00 per 1,000 gallons of Attachment E is an amount for settling a violation, and no fee.
+- The page is headed "PROPOSED RULE CHANGES 2025" and "Last Amended October 25, 2025", where the pages of the
+  rules themselves print October 15, 2025. The schedule's own history line reads amended and effective May 14,
+  2024. The hand note says all three.
+
+Every passage the note quotes is in the text as written: ten passages, seven of them on page 82.
+
+**What a reader is told.** A parcel in Bastrop or Lee County now gets the export fee, by the year it applies to:
+"Lost Pines Groundwater Conservation District's rules charge $48.87 per acre foot in 2026, $65.16 per acre foot
+in 2027 on water transported out of the district", with the store's words that the rules state the rate
+themselves and that it is a rule, not a bill. The production fee is in the store and in no line yet (the to-do
+list above).
+
+**Fayette County GCD.** Rule 11.1 provides for fees and leaves the rates to the schedule the Board adopts, so
+the rules name a fee and no figure. The schedule is a document of its own, which the fee schedules store already
+holds, and the requests store already named the District as needing no request. Neither moved.
+
+### What moved
+
+| Store | What moved |
+|---|---|
+| `district_fees.json` | 72 districts with a readable document, from 71; 29 without, from 30 |
+| | `ADOPTED_IN_RULES` 9 from 8, `FEE_ADDRESSED_NO_AMOUNT` 41 from 40, `NOT_ADDRESSED` 10 from 11 |
+| | 5 districts' rules settle a production rate, from 4 |
+| county coverage | Bastrop and Lee gain a fee finding (145 counties, from 143) and a rate in the rules (8, from 6) |
+| `district_fee_requests.json` | nothing: a district whose rules state the rate is asked nothing |
+| `district_rules.yaml` | Lost Pines GCD's `fees_note` now ends by saying the fee stores hold the schedule |
+| golden rows | the seven oilfield supply rows, stale by two stores' hashes; no word moved; stamped again |
+
+### Notes that had fallen behind
+
+Three notes in `data/water/gaps.yaml`, on the fee columns, state counts in words, and nothing held them to their
+rows. They read 143 counties with a fee finding, 71 of the 101 authorities read with four settling a production
+rate in 6 counties, and 5 counties under a district whose rate is on export, where the export row itself already
+carried 6. They now state the counts of that day: 145 counties, 72 authorities, five settling a rate in 8
+counties, and 6 on export. The first note had said reading more rulebooks could not raise the count. Lost Pines
+GCD's rules raised it, and the note now says it seldom does. A check holds the three to their rows.
+
+`platform/docs/water-coverage.md` gives the fee store a row whose counts are older still. It keeps them, and
+ends with a dated sentence giving the counts of 2026-12-15.
+
+### Tests
+
+A new block of seven checks. That the documents the blocks name are filed under the crawl's names, and the only
+others are dissolved districts' rules. That each of
+the two districts is read from the document its block names, and a record made from a document the crawl did not
+list says who named it. Lost Pines GCD's reading, figure by figure, and Fayette County GCD's finding. That every
+passage the hand reading quotes is in the rules as written, wherever the copy is held (on a runner, which holds
+none, the check counts the passages and says it held nothing). What a parcel in each district is told. That the
+three gap notes state their rows' counts. And the mechanism on made-up stores: a district the crawl lists nothing
+for is read from the document its block names, one whose held copy is other bytes stays without a document, and
+a document the crawl lists too is read once.
+
+The suite's older loop over the districts whose rules state the rate takes three more checks, for Lost Pines
+GCD. The suite then passed in full: 9,350 checks, ten more than before. Pyright finds no error in the
+builder.

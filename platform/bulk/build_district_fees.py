@@ -92,6 +92,10 @@ VERSION = "district-fees-1"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "district_fees.json")
 DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
+RULES = os.path.join(ROOT, "data", "water", "district_rules.yaml")
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+NAMED_BY_BLOCK = ("the district's oilfield block in district_rules.yaml, which a person read it for and names it by "
+                  "sha256; the crawl of the district's site did not list it")
 TEXT_CACHE = os.path.join(ROOT, "data", "water", "raw", "district_rules_text")
 
 # The words that decide the finding. A ceiling marker beats an amount marker:
@@ -203,6 +207,28 @@ HAND_READ = {
                  "rule, which sends the export fee to Board resolution, and the District's fee schedule says it is 'To "
                  "be negotiated'. Until 2026-11-14 this note read the ceiling as one on export, and the store carried "
                  "the language's basis")},
+    "Lost Pines Groundwater Conservation District": {
+        "page": 82,
+        "finding": "ADOPTED_IN_RULES",
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read against page 82, Attachment A of the rules last amended October 15, 2025, the District Fee "
+                 "Schedule, amended and effective May 14, 2024: 'Production Fee - $12.54 per acre foot permitted', "
+                 "and for agricultural use, by calendar year, '$0.75 per acre foot permitted' in 2026 and '$1.00 per "
+                 "acre foot permitted' from 2027. Rule 2.3.B: 'Production Fees shall be paid to the District based on "
+                 "the amount of water authorized by permit to be withdrawn from non-exempt wells', on what is "
+                 "permitted and not on what is pumped. Rule 2.3 has the schedule 'attached to these Rules and "
+                 "incorporated herein as Attachment A', so the rules themselves state the rate. The language found "
+                 "the figures in a list with no word beside them, those of the export fee among them, which is "
+                 "carried apart (export). The '$3.00 per 1,000 gallons' of Attachment E is an amount for settling a "
+                 "violation and no fee. The page is headed 'PROPOSED RULE CHANGES 2025' and 'Last Amended October "
+                 "25, 2025', where the pages of the rules themselves print October 15, 2025: drafting marks the "
+                 "posted rules carry"),
+        "export": {"finding": "ADOPTED_IN_RULES", "rule": "Attachment A, item 2, with Rule 2.3.C",
+                   "figures": ["$48.87 per acre foot in 2026", "$65.16 per acre foot in 2027"],
+                   "quote": "01/01/2026 - 12/31/2026 - $48.87 per acre foot exported",
+                   "note": ("by calendar year: $6.27 from May 15, 2024, $32.58 in 2025, $48.87 in 2026 and $65.16 in "
+                            "2027, and 'A 3% increase shall apply to the Export Fee each year beginning on January "
+                            "1, 2028.' It is charged on the volume exported, in addition to the production fee")}},
     "Mid-East Texas Groundwater Conservation District": {
         "page": 36,
         "finding": "CEILING_ONLY",
@@ -306,6 +332,47 @@ HAND_READ = {
 
 def _flat(t: str) -> str:
     return re.sub(r"\s+", " ", t)
+
+
+def block_documents() -> dict:
+    """{district: {"url", "sha256", "title"}} for each district whose entry in the rules store carries an oilfield
+    block that names its document by address and sha256, keyed by the name the rule-docs store files it under.
+
+    WHY (2026-12-15). The record of a district is made from the documents the crawl of its site listed. Two
+    districts' rules were read by a person from documents the crawl never listed: Lost Pines GCD's site answered 404
+    to the crawl, and Fayette County GCD's rules page lists a summary, a management plan and by-laws and not the
+    rules. So one read as holding no rules document, and the other as silent on fees, from its summary. A document a
+    person read and named by sha256 is a document of the district, whether or not the crawl found its link.
+
+    A DISSOLVED DISTRICT'S RULES ARE NO DISTRICT'S. The directory keeps such an entry as its successor's predecessor's
+    (predecessor_rules_key) and gives it no rules_key, so its document stays here under the entry's own key, which is
+    no district of the rule-docs store, and is read for none: Starr County GCD's, on 2026-12-15."""
+    try:
+        import yaml
+        with open(RULES, encoding="utf-8") as fh:
+            rules = (yaml.safe_load(fh) or {}).get("districts") or {}
+        with open(DIRECTORY, encoding="utf-8") as fh:
+            rows = (json.load(fh) or {}).get("districts") or []
+    except (ImportError, OSError, ValueError):
+        return {}
+    rows = rows if isinstance(rows, list) else list(rows.values())
+    names = {r.get("rules_key"): r.get("name") for r in rows if isinstance(r, dict) and r.get("rules_key")}
+    out = {}
+    for key, entry in rules.items():
+        block = entry.get("oilfield") if isinstance(entry, dict) else None
+        if isinstance(block, dict) and block.get("source_url") and block.get("source_sha256"):
+            out[names.get(key) or key] = {"url": block["source_url"], "sha256": block["source_sha256"],
+                                          "title": block.get("read_from")}
+    return out
+
+
+def held_as(name: str, named: dict) -> bool:
+    """True where the reader's copy of the document a block names is on disk and is that document, by sha256."""
+    pdf = raw_path(name, named["url"])
+    if not os.path.exists(pdf):
+        return False
+    with open(pdf, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest() == named["sha256"]
 
 
 def text_for(name: str, url: str) -> str | None:
@@ -489,11 +556,17 @@ def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = 
     # one names no figure and the smaller one says "the Board adopts a
     # production Fee of $0.03 per 1,000 gallons". Reading only the first
     # reported that district as naming no amount, which was false.
+    named_by_block = block_documents()
     for name, rec in sorted(docs.items()):
         if only and only.lower() not in name.lower():
             continue
         read = []
-        for d in (rec.get("documents") or []):
+        listed = list(rec.get("documents") or [])
+        named = named_by_block.get(name)
+        if named and not any(d.get("url") == named["url"] for d in listed) and held_as(name, named):
+            listed.append({"url": named["url"], "link_text": None, "title_as_read": named.get("title"),
+                           "bytes": os.path.getsize(raw_path(name, named["url"])), "named_by": NAMED_BY_BLOCK})
+        for d in listed:
             if not d.get("url") or not os.path.exists(raw_path(name, d["url"])):
                 continue
             if not_kept(d.get("link_text"), d["url"]):
@@ -555,6 +628,8 @@ def build(out_path: str = OUT_PATH, only: str | None = None, note: str | None = 
             "source_url": chosen["url"],
             "document_sha1_8": hashlib.sha1(chosen["url"].encode()).hexdigest()[:8],
             "document_bytes": chosen.get("bytes"),
+            # None where the crawl of the district's site listed the document
+            "document_named_by": chosen.get("named_by"),
             "documents_held_and_read": len(read),
             "other_documents_read": [{"url": r["doc"]["url"], "finding": r["finding"]} for r in read[1:]],
             "passages": ps,

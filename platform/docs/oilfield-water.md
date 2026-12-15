@@ -8024,11 +8024,6 @@ line that needs another of the parcel's fields stays silent there, which is not 
   lists no document for the District, and not the rules for Fayette County GCD: each fee record rests on the
   document its oilfield block names, and says so. When the rules crawler next reads the two sites, see whether it
   lists them.
-- **Starr County GCD's entry and its row (from 2026-12-15):** the authority directory's row for the Starr County
-  Drainage and Groundwater Conservation District carries no rules key and reads `NOT_RESEARCHED`, while the rules
-  store holds an entry `Starr County GCD` whose oilfield block names a document. It is the one block document the
-  fee builder cannot file under a district of the crawl's store. Find why the crosswalk misses it, and what a
-  Starr County parcel is told before and after.
 - **Gap notes that state a count (from 2026-12-15):** three notes of `data/water/gaps.yaml`, on the fee columns,
   stood at earlier counts beside their rows' own, and a check now holds those three. No other note is held to its
   row. Find the notes whose count has moved, correct them, and hold all of them.
@@ -17129,7 +17124,9 @@ read the summary and found no fee addressed. Both rules were fetched on 2026-12-
 
 - `block_documents()` takes, from each entry of the rules store whose oilfield block names its document by
   address and sha256, that document, under the name the crawl's store files the district by: 92 documents, all
-  but one under a district of that store (the to-do list above has the one, Starr County GCD).
+  but one under a district of that store. The one is Starr County GCD's: the rules of a district since dissolved,
+  which the directory keeps as its successor's predecessor's and gives no key. The fee store reads them for no
+  district, as no parcel reads them for the successor.
 - `held_as()` is true where the reader's copy of such a document is on disk and its bytes are the block's
   document, by sha256.
 - Where the crawl's list for a district lacks the block's document and the copy held is that document, it joins
@@ -17203,7 +17200,8 @@ ends with a dated sentence giving the counts of 2026-12-15.
 
 ### Tests
 
-A new block of seven checks. That the documents the blocks name are filed under the crawl's names. That each of
+A new block of seven checks. That the documents the blocks name are filed under the crawl's names, and the only
+others are dissolved districts' rules. That each of
 the two districts is read from the document its block names, and a record made from a document the crawl did not
 list says who named it. Lost Pines GCD's reading, figure by figure, and Fayette County GCD's finding. That every
 passage the hand reading quotes is in the rules as written, wherever the copy is held (on a runner, which holds

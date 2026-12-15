@@ -342,7 +342,11 @@ def block_documents() -> dict:
     districts' rules were read by a person from documents the crawl never listed: Lost Pines GCD's site answered 404
     to the crawl, and Fayette County GCD's rules page lists a summary, a management plan and by-laws and not the
     rules. So one read as holding no rules document, and the other as silent on fees, from its summary. A document a
-    person read and named by sha256 is a document of the district, whether or not the crawl found its link."""
+    person read and named by sha256 is a document of the district, whether or not the crawl found its link.
+
+    A DISSOLVED DISTRICT'S RULES ARE NO DISTRICT'S. The directory keeps such an entry as its successor's predecessor's
+    (predecessor_rules_key) and gives it no rules_key, so its document stays here under the entry's own key, which is
+    no district of the rule-docs store, and is read for none: Starr County GCD's, on 2026-12-15."""
     try:
         import yaml
         with open(RULES, encoding="utf-8") as fh:

@@ -51476,6 +51476,8 @@ def _ldfe15(_name):
 
 
 _rdfe15 = _ldfe15("district_rule_docs.json")["districts"]
+_prfe15 = {_r["predecessor_rules_key"] for _r in _ldfe15("gcd_directory.json")["districts"]
+           if _r.get("predecessor_rules_key")}
 _fsfe15 = _ldfe15("district_fees.json")
 _rcfe15, _mtfe15 = _fsfe15["districts"], _fsfe15["meta"]
 _LPfe15 = "Lost Pines Groundwater Conservation District"
@@ -51483,9 +51485,10 @@ _FAfe15 = "Fayette County Groundwater Conservation District"
 _bdfe15 = _bffe15.block_documents()
 _unfe15 = sorted(_n for _n in _bdfe15 if _n not in _rdfe15)
 check(len(_bdfe15) >= 90 and all(len(_v["sha256"]) == 64 and _v["url"].startswith("http") for _v in _bdfe15.values())
-      and _LPfe15 in _bdfe15 and _FAfe15 in _bdfe15 and len(_unfe15) <= 1,
+      and _LPfe15 in _bdfe15 and _FAfe15 in _bdfe15 and set(_unfe15) <= _prfe15,
       f"the documents the oilfield blocks name by sha256 are filed under the names the crawl's store keeps their "
-      f"districts by: {len(_bdfe15)} of them, all but {len(_unfe15)} under a district of that store")
+      f"districts by ({len(_bdfe15)}), and the only others are dissolved districts' rules, which the directory keeps "
+      f"as their successors' predecessors and the fee store reads for no district ({_unfe15})")
 _lpfe15, _fafe15 = _rcfe15[_LPfe15], _rcfe15[_FAfe15]
 _lsfe15 = {_n: _bdfe15[_n]["url"] in [_d.get("url") for _d in _rdfe15[_n].get("documents") or []]
            for _n in (_LPfe15, _FAfe15)}
@@ -51617,7 +51620,7 @@ check(sorted(_bmfe15) == ["Alpha GCD", "Beta GCD", "Gamma GCD"] and _bmfe15["Alp
 del (_spfe15, _pfe15, _bffe15, _rqfe15, _osfe15, _hlfe15, _jsfe15, _tffe15, _ymlfe15, _Wfe15, _ldfe15, _rdfe15,
      _fsfe15, _rcfe15, _mtfe15, _LPfe15, _FAfe15, _bdfe15, _unfe15, _lpfe15, _fafe15, _lsfe15, _exfe15, _qsfe15,
      _whfe15, _txfe15, _ftfe15, _pgfe15, _ecfe15, _ccfe15, _gyfe15, _nffe15, _nrfe15, _nefe15, _wrfe15, _wefe15,
-     _tdfe15, _rwfe15, _TXfe15, _BYfe15, _s1fe15, _pafe15, _wasfe15, _bmfe15, _fmfe15, _dmfe15, _mmfe15)
+     _tdfe15, _rwfe15, _TXfe15, _BYfe15, _s1fe15, _pafe15, _wasfe15, _bmfe15, _fmfe15, _dmfe15, _mmfe15, _prfe15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

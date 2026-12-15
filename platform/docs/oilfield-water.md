@@ -5966,6 +5966,14 @@ record cites by hash is on `main`.
   slower than in run 3703, most by a quarter to a half, which is a slower runner: the sweeps the change added to
   the ETL suite take about six seconds on this machine. The merge commit went to the working branch with the
   commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #291:* a voltage and a small volume said as they are in the readiness engine, `d6c8c7db`.
+  `checks.sh` passed in full in 15.4 minutes (21:54 to 22:09 UTC), its ETL suite at 9,460 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3706 (id 49659995762), passed every step from 22:10 to 22:16 UTC, in 6.0
+  minutes, on its first attempt: its checkout took 58 seconds. #291 merged with a merge commit, `642ea873`, at
+  22:16 UTC. The push that merged it started the full job on main, which had not ended when this was written: its
+  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -19257,3 +19265,59 @@ placeholder, a nought, no voltage and real voltages, with a transmission line in
 score that does not turn on which of the three absences the record holds. And the tool's new draws and tests,
 with the linter's. The suite passed in full on this machine: 9,460 checks, where it had 9,453, seven more.
 Pyright finds no error in the engine, the linter or the tool.
+
+## The scenario table flags a need over a district's cap as water short (2026-12-15)
+
+**Why.** The portal's Scenario Engine on a site recomputes the readiness, the budget and the residual for each
+load and each water a user asks, and its table marks a row "water short" where the row carries a water penalty,
+with the penalty as the mark's own words. The endpoint looked for that penalty among all of a site's penalties
+by the words "acre-feet" and "AF/yr". The penalties of a district's cap say "acre-ft/yr", and have in every
+version of the engine this repository holds. So one penalty alone ever set the mark: a volume a district had
+confirmed, under the one asked. A need raised over a district's cap lowered the water score and the readiness,
+and the row said nothing. It was found by reading how the portal uses the lines the three sections before this
+one mended.
+
+Measured end to end, on a throwaway index of one parcel: the engine's demonstration record of 423 acres, placed
+in Prairielands GCD, whose rules allow 0.153 acre-feet an acre a year, 65 on the tract. Asked for 20 acre-feet a
+year, the site reads 76.2 with its water at 86.75. Asked for 1,500, it reads 72.6 with its water at 68.75 and
+one penalty more. On main's portal the second row carried no mark. It now carries the penalty itself: "district
+cap short of the target: 65 acre-ft/yr allowed on 423 acres against 1,500 needed".
+
+- **The engine names its own shortfall.** `readiness.water_shortfall` takes a water read's penalties and gives the
+  first that says the cap or the rule is short of the target, or that a confirmed volume is under the one asked.
+  The engine writes those penalties, so it is the one to say which they are, and a reader of them no longer
+  guesses at their words.
+- **A halt and a closed aquifer are not a shortfall of volume.** A moratorium on new permits and an aquifer a
+  district has closed are penalties of the water read too. The mark says "water short", and they are not marked by
+  it. The row's count of penalties still counts them.
+- **The endpoint asks the water read's penalties,** the ones in the site payload's water section, and not the
+  penalties of every component together.
+- **Where it now marks.** A need of a million acre-feet a year on 423 acres is a shortfall in 48 districts, each
+  one whose entry holds a figure to hold a need to, and in none whose rules set no cap. A need of one acre-foot is
+  a shortfall in none.
+- **A confirmed volume by the volume ladder.** The two lines of a confirmed volume print it through the ladder of
+  the section before this one: 0.4 acre-feet read "0 AF/yr".
+
+### What moved
+
+`readiness.py` (the test, and the two lines of a confirmed volume) and `platform/portal/app.py` (one expression
+of the site scenarios endpoint). The table's script is as it was: it marks a row that carries a water penalty.
+No store and no builder moved, and no score.
+
+### What is not done
+
+- **The portal suite is not extended.** The ETL suite holds the test on the engine's own penalties and holds the
+  endpoint's use of it by its source. The endpoint itself was run end to end in scratch, on main's tree and on
+  this one, as told above.
+- **A confirmed volume still says AF/yr** where every other line of the water read says acre-ft/yr. The words were
+  left as they are.
+- **Other readers of the engine's lines by their words:** the narration builder picks the cap sentence and a trend
+  line by theirs, and the suite holds its pattern for the cap sentence to the sentence. The portal's Python picks
+  no other line that way.
+
+### Tests
+
+A new block of four checks: the test on made-up penalties of each kind; every district of the rules store at a
+need of a million acre-feet and of one; a confirmed volume under and over the one asked; and the endpoint's
+source, with the table's script. The suite passed in full on this machine: 9,464 checks, where it had 9,460,
+four more. Pyright finds no error in the engine or the portal's app.

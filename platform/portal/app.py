@@ -2941,7 +2941,11 @@ def site_scenarios(request: Request, county: str, apn: str, use: str | None = No
             rows.append({"load_mw": t.get("load_mw"), "water_afy": t.get("water_afy"), "readiness": sp["readiness"], "verdict": sp["verdict"],
                          "components": {k: v.get("score") for k, v in (sp.get("components") or {}).items()}, "penalties": len(sp.get("penalties") or []), "confirm": len(sp.get("confirm") or []),
                          "reasons": (sp.get("reasons") or [])[:3], "budget_total": b.get("total"), "budget_per_acre": b.get("per_acre"), "residual": r.get("residual"),
-                         "power_facts": (sp.get("sections") or {}).get("power", {}).get("estimates", [])[:2], "water_penalty": next((p for p in sp.get("penalties") or [] if "acre-feet" in p or "AF/yr" in p), None)})
+                         "power_facts": (sp.get("sections") or {}).get("power", {}).get("estimates", [])[:2],
+                         # the water read's own shortfall, whatever its words: the flag was looked for by "acre-feet"
+                         # and "AF/yr", and a cap's penalty says "acre-ft/yr" (2026-12-15)
+                         "water_penalty": rd.water_shortfall((sp.get("sections") or {}).get("water", {})
+                                                             .get("penalties"))})
     base = next((x for x in rows if x["load_mw"] == base_t.get("load_mw") and x["water_afy"] == base_t.get("water_afy")), None)
     return {"county": rec["parcel.county"], "apn": apn, "use": base_t.get("use"), "base": {"load_mw": base_t.get("load_mw"), "water_afy": base_t.get("water_afy")}, "rows": rows, "base_row": base,
             "note": "each row is the readiness engine, the budget and the residual run again against that target; the parcel's facts do not change, the questions asked of them do"}

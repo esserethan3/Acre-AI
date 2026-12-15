@@ -3,7 +3,7 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-12-12T20:58Z",
+ "retrieved": "2026-12-13T09:43Z",
  "zip_last_modified": "Sat, 12 Dec 2026 03:02:48 GMT",
  "zip_sha256": "74760f1ce582d18c8ea50672ceed1ef8383a801bded4c463720bf96bb197e88b",
  "zip_bytes": 83604948,
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 52
+ "seconds": 70
 }

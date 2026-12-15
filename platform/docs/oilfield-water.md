@@ -5755,6 +5755,16 @@ record cites by hash is on `main`.
   against 147, the tenancy suite 43 against 44 and the type check 101 against 112; the checkout took 61 seconds
   against 52. The job ended 12.0 minutes inside its 30-minute limit. The merge commit went to the working branch
   with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #273:* The districts table tells a topic read and found absent from a topic nobody has read:
+  `890fa89f`. `checks.sh` passed in full on it in 13.8 minutes (06:59 to 07:12 UTC), its ETL suite at 9,369
+  checks. Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3673 (id 49486015136), passed every step from 07:13 to 07:18 UTC, in 5.0
+  minutes. #273 merged with a merge commit, `f43c4538`, at 07:18 UTC. The push that merged it ran the full job,
+  run 3674 (id 49486816029), from 07:18 to 07:34 UTC: every suite and the type check passed, in 15.9 minutes,
+  against run 3672's 18.0. The ETL suite took 7.0 minutes against 7.9, the app smoke 13 seconds against 16, the
+  presentation suite 49 against 57, the portal suite 112 against 131, the tenancy suite 39 against 43 and the type
+  check 89 against 101; the checkout took 57 seconds against 61. The job ended 14.1 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8083,12 +8093,16 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics now (the last section of this page). Of the 84 districts whose rules are read, 71 have management zones
-  still to read, 45 curtailment or a moratorium, 32 spacing and 5 export. Most of those rulebooks are not on this
-  machine. For the ones that are, read the topic or say the rules have none. Hemphill County UWCD's rules define a
-  strategic conservation depletion area and Blanco-Pedernales GCD's speak of critical groundwater depletion areas:
-  neither entry says so yet. The curtailment rules of Prairielands, Calhoun County, Refugio, Bluebonnet and Upper
-  Trinity GCDs are unread too.
+  topics (the last two sections of this page). Of the 84 districts whose rules are read, 64 have management zones
+  still to read, 39 curtailment or a moratorium, 30 spacing and 5 export. Those rulebooks are not on this machine,
+  but for two. Clearwater UWCD's and Sandy Land UWCD's entries name another address than the document held here:
+  the page that links it, and an earlier address of a file of the same name. Their base fields are not yet held to
+  its text, and four of Sandy Land's quoted passages are not in it as written. Hold them to it first, then read
+  the topics: Clearwater's rules give a whole section to management zones. Calhoun County GCD's later rules are a
+  scan and need OCR or a text copy from the District. Refugio GCD's rules page is to be looked at again by January
+  31, 2027. The table counts a curtailment field as held even where it says the rules set no stage, since each
+  says how a cut comes: a column for curtailment read and absent would need the entries to say so in one form of
+  words.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17492,3 +17506,108 @@ A new block of five checks. The three states on made-up entries. `next_for()` on
 That every read district's next step is the one `next_for()` gives, with the rows that have nothing left. And
 the five entries, each held to its text where the text is here. No older check is restated. The suite then
 passed in full: 9,369 checks, five more than before. Pyright finds no error in the table's builder.
+
+## The topics still open in the rulebooks held here, read (2026-12-15)
+
+**Why.** Since #273 the districts table names the open topics of every district whose rules are read. For
+thirteen of those districts the rulebook was already on this machine, held as the document the entry's
+oilfield block names. An open topic with the text in hand was reading left undone, so it was done.
+
+### What was read
+
+Eighteen topics in twelve entries, each from the document the entry names, through the masked reader.
+
+| District | Topic | What the rules say |
+|---|---|---|
+| Hemphill County UWCD | curtailment | a depletion area by Board order, with an allowance for each well |
+| | management zones | none drawn: the depletion area is the Board's to establish |
+| | spacing | Table 3, by column pipe size, 100 to 1000 yards from a well |
+| Blanco-Pedernales GCD | management zones | two watersheds, drawn for drought only |
+| Middle Trinity GCD | curtailment | an order ceasing new permits, and proportional cuts in a zone |
+| Mid-East Texas GCD | curtailment | no stage or area: a permit is modified for cause, after hearing |
+| Saratoga UWCD | management zones | none drawn: a power kept in Rule 6.4(g) |
+| Prairielands GCD | curtailment | the Board lowers the allowable, Operating Permits first |
+| Upper Trinity GCD | curtailment | the same, by order after notice and hearing |
+| | management zones | none drawn: a zone comes by Board order |
+| Bluebonnet GCD | curtailment | a declared drought reaches new wells, a cut comes permit by permit |
+| | management zones | none drawn: a zone comes by rule |
+| Brazos Valley GCD | management zones | none drawn: depletion zones wait on Threshold Level 2 |
+| Texana GCD | management zones | zones of kind: deep-saline zones in two classes |
+| Victoria County GCD | management zones | zones of kind: deep-saline zones in three classes |
+| Refugio GCD | spacing | a foot from the tract boundary per gallon a minute |
+| | curtailment | a general power in Section 9, with no stage or trigger |
+| | management zones | none drawn: the kind is defined and none is designated |
+
+Every field quotes its rule, and the quote tool holds each quote to the text: 665 quotes in the 22 rulebooks
+held here, 59 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Hemphill County UWCD.** A rig supply well needs no production permit and is still inside a depletion
+  area order: § 5.103(b) takes it out of the permit subchapter and keeps the depletion-area provisions on it.
+  The Board must establish an area where a well or wells deplete the aquifer past one percent of its
+  saturated thickness a year for three years running. Whether an order is in force is not in the rules.
+- **Prairielands GCD.** Drought works the other way in its rules: in a year of extreme drought the Board may
+  authorize permittees to produce more than their permits, within the gap between five years of production and
+  of modeled available groundwater. A cut comes by lowering the allowable per acre, Operating Permits first.
+- **Middle Trinity GCD.** Two instruments, both by an act of the Board outside the rules: an order that stops
+  new Operating Permits, and proportional adjustment within a management zone.
+- **Texana and Victoria County GCDs.** A deep-saline zone is a matter of depth, clay and salinity under a
+  tract, not of a line on a map, and no layer here holds those.
+- **Refugio GCD.** Its rules of 2024 state no figure for a deep-saline permit: Rule 6.4.1 is a heading with no
+  rule under it in the text held here, and the list of designated deep-saline zones is empty.
+
+### Three fields the reading corrected
+
+- Middle Trinity GCD's entry gave the order in which water is allocated as Rule 3.2(b). That subsection lets
+  the District cease granting new permits and reserves the right to reduce them. The allocation is Rule 8.3.
+- Refugio GCD's entry said the deep-saline regime was not read. It is read now, and states no limit.
+- Prairielands GCD's entry says no zone is drawn. Rule 5.4(e) lets the Board define geographic areas for
+  different pumping reductions, and the entry says so now. The rules define none.
+
+### Two entries with a next step of their own
+
+Calhoun County GCD's rulebook here is the one of October 28, 2024, which the rules adopted December 9, 2026
+supersede. The later rules are posted as a scan. Its entry gained no reading of rules no longer in force: it
+says its next step, which is the scan. Refugio GCD's rules of October 21, 2024 stand, with a hearing on revised
+ones set for December 10: its topics are read, and its next step is the look at its rules page by January 31,
+2027. The table prints an entry's own next step where it has one, as it already did for Brazos Valley GCD.
+
+### What moved on the page
+
+| | Before | After |
+|---|---|---|
+| curtailment / moratorium: held, open | 43, 58 | 50, 51 |
+| spacing / tract size: held, open | 62, 39 | 64, 37 |
+| management zones: held, open, read with none | 7, 88, 6 | 10, 79, 12 |
+| rows with no topic left to read | 9 | 18 |
+
+No figure, status or date moved in the rules store. The seven golden rows that read it by hash were stale with
+no word moved, and are stamped again.
+
+### What is not done
+
+- Clearwater UWCD's and Sandy Land UWCD's entries name another address than the document held here: the
+  page that links it, and an earlier address of a file of the same name. Their base fields are not yet held
+  to its text, and four of Sandy Land's quoted passages are not in it as written. They are to be held to it
+  before any topic is added.
+- Calhoun County GCD's rules of December 2026 are a scan, and this machine has no OCR.
+- A curtailment field that says the rules set no stage is counted as held, not as read with none. Each such
+  field says how a cut does come, and the entries do not open in one form of words the table could count.
+- 64 read districts still show management zones open, and 39 curtailment. Their rulebooks are
+  not on this machine.
+
+### Tests
+
+A new block of six checks. That the eighteen topics are in their twelve entries with the words of their rules.
+Which entries say no zone is drawn and which hold zones, and that the table counts them so. That every quote
+is its text's where the text is here, that two texts do not use the words management zone, and that Refugio's
+list and its Rule 6.4.1 are empty. The two next steps. The three corrections. And the page's counts.
+
+Six older checks are restated, each because the fact it held has changed. Refugio's spacing was held to be
+open, and is read. Its deep-saline remark was held to say "not read", and says what the rules hold. The check
+of #273 that a read district's next step is the topics left now lets an entry's own next step stand. And
+three checks count the passages an entry quotes: Saratoga UWCD's quotes 30 where 28, Prairielands GCD's 18
+where 14 and Blanco-Pedernales GCD's 32 where 29. A first run of the whole suite stopped on those three
+counts, with every other check passing. The suite then passed in full: 9,375 checks, six more than
+before.

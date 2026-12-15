@@ -5971,9 +5971,26 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
   nothing. Its smoke job, tests run 3706 (id 49659995762), passed every step from 22:10 to 22:16 UTC, in 6.0
   minutes, on its first attempt: its checkout took 58 seconds. #291 merged with a merge commit, `642ea873`, at
-  22:16 UTC. The push that merged it started the full job on main, which had not ended when this was written: its
-  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
-  that commit's `checks.sh`.
+  22:16 UTC. The push that merged it ran the full job, run 3707 (id 49661223586), from 22:16 to 22:36 UTC: every
+  suite and the type check passed, in 19.6 minutes, against run 3705's 19.1. The ETL suite took 8.8 minutes
+  against 8.7, the app smoke 30 seconds against 16, the presentation suite 58 against 57, the portal suite 146
+  against 144, the tenancy suite 44 against 44 and the type check 114 against 107; the checkout took 51 seconds
+  against 49. The job ended 10.4 minutes inside its 30-minute limit. It is the second run in a row near nineteen
+  minutes, with nearly every step slower than in the runs of the afternoon, and the suite's own time on this
+  machine has not moved. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-15, #292:* the scenario table flagging a need over a district's cap as water short, `06752a2e`.
+  `checks.sh` passed in full in 15.3 minutes (22:29 to 22:45 UTC), its ETL suite at 9,464 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3708 (id 49666576547), passed every step from 22:45 to 22:50 UTC, in 5.4
+  minutes, on its first attempt: its checkout took 67 seconds. #292 merged with a merge commit, `fb666e22`, at
+  22:51 UTC. The push that merged it ran the full job, run 3709 (id 49667589747), from 22:51 to 23:06 UTC: every
+  suite and the type check passed, in 15.6 minutes, against run 3707's 19.6. The ETL suite took 6.7 minutes
+  against 8.8, the app smoke 16 seconds against 30, the presentation suite 45 against 58, the portal suite 102
+  against 146, the tenancy suite 35 against 44 and the type check 85 against 114; the checkout took 70 seconds
+  against 51. The job ended 14.4 minutes inside its 30-minute limit. The run is back at the afternoon's times, so
+  the two slow runs before it were the runners'. The merge commit went to the working branch with the commit after
+  it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8228,11 +8245,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   if its rules page shows amended rules, and by 2027-01-31, its outside date. **For Ethan:** Bee GCD lists a
   "Moratorium Resolution" on beegcd.com/application-forms, and its site resets connections from here: the
   resolution is unread. No district's site has been searched for orders as such.
-- **Brazos Valley GCD's acreage formula (from 2026-12-13):** Rule 7.1(c) sizes the acreage a new well needs by
-  the District's "spacing requirement between wells", and Rule 6.1(b) states two spacing figures, one foot and two
-  feet per gallon a minute. The entry holds the formula and both readings and computes neither for a parcel. Which
-  the District applies is a question for the District. Nothing was drafted to it ("The rules reader tries a site's
-  latest rulebook first", below).
+- **Brazos Valley GCD's acreage formula (from 2026-12-13):** Rule 7.1(c) sizes the acreage a new well needs by the
+  District's "spacing requirement between wells", and Rule 6.1(b) states two spacing figures, one foot and two
+  feet per gallon a minute. The entry holds the formula and both readings, and since 2026-12-15 the water read
+  computes both for a tract (the section "Brazos Valley GCD's circle of assigned acres, turned round on a tract").
+  Which the District applies is still a question for the District. Nothing was drafted to it ("The rules reader
+  tries a site's latest rulebook first", below).
 - **Lipan-Kickapoo WCD's site (from 2026-12-14):** it answered the rules reader's one request for its rules with a
   page that asks a browser to wait. The page was not kept and the site was not asked again. Its rules stand as
   read on 2026-09-17 ("A document's pages are its form feeds", below). The quarterly check of the rulebooks will
@@ -8314,9 +8332,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **A production rule the record does not hold (from 2026-12-15):** the water read now states the rule of every
   entry (the section "The water read states a district's production rule in every case"), and says so where an
   entry holds none. Hays Trinity GCD's entry is the one: it follows the District's drought stage, and the
-  District's site is not asked again. Lone Star GCD's rule is REPORTED, from a summary and not from its rules.
-  Three PARTIAL entries keep the older sentence with their basis in it: Brazos Valley GCD, Guadalupe County GCD
-  and Jeff Davis County UWCD. And a memo already delivered carries the sentence this change removed: line 97 of
+  District's site is not asked again. Lone Star GCD's rule is REPORTED, from a summary and not from its rules. One
+  PARTIAL entry keeps the older sentence with its basis in it: Guadalupe County GCD, whose rules tie production to
+  acreage by two mechanisms for two aquifers. This item said three until 2026-12-15, and was wrong of one: Jeff
+  Davis County UWCD's figures by aquifer are said. Brazos Valley GCD's rule is now held to a need (the section
+  "Brazos Valley GCD's circle of assigned acres, turned round on a tract"). And a memo already delivered carries
+  the sentence this change removed: line 97 of
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
@@ -19321,3 +19342,76 @@ A new block of four checks: the test on made-up penalties of each kind; every di
 need of a million acre-feet and of one; a confirmed volume under and over the one asked; and the endpoint's
 source, with the table's script. The suite passed in full on this machine: 9,464 checks, where it had 9,460,
 four more. Pyright finds no error in the engine or the portal's app.
+
+## Brazos Valley GCD's circle of assigned acres, turned round on a tract (2026-12-15)
+
+**Why.** Brazos Valley GCD was the one entry whose production rule the water read neither stated nor held a need
+to. Of a tract in Brazos or Robertson County it said the District "caps production per contiguous controlled
+acre", with the figure to come from the District. The rule has no figure an acre. Rule 7.1(c) limits a new
+non-exempt well, in every aquifer but the Brazos River Alluvium, by the contiguous acres assigned to its site: a
+circle. The entry has held the formula since 2026-12-13 and computed nothing from it.
+
+**The rule, read again from the page.** The formula is printed as an image, which the text layer does not carry.
+Read again from the page on 2026-12-15 it is: the average annual production rate in gallons a minute, times the
+District Spacing Requirement Between Wells, the product squared, times pi, over 43,560, equals the total number
+of contiguous acres required to be assigned to the well site. Rule 7.1(c)(1) makes the rate the permitted
+acre-feet a year times 0.62. So the circle's radius in feet is the rate times the spacing figure, and the acres
+grow with the square of the volume: twice the water takes four times the acres. Rule 6.1(b) gives two spacing
+figures, one foot per gallon a minute from the perimeter of the assigned property and two from another well in
+the same aquifer formation. The formula names the spacing between wells and prints no number, and a circle of
+one foot a gallon is what the first figure draws round a well. Both are kept.
+
+| A tract of | One well, the circle at one foot a gallon | At two feet |
+|---|---|---|
+| 1 acre | 190 acre-ft/yr | 95 acre-ft/yr |
+| 40 acres | 1,201 acre-ft/yr | 601 acre-ft/yr |
+| 423 acres | 3,906 acre-ft/yr | 1,953 acre-ft/yr |
+| 4,230 acres | 12,352 acre-ft/yr | 6,176 acre-ft/yr |
+
+- **The read turns the circle round.** Were all of a tract one such circle, the most a single well there could be
+  permitted is the circle's radius over 0.62 and the spacing figure. The read says it at each figure, and says
+  what it turns on: which figure sizes the circle, whether the circle fits the tract, and one well carrying the
+  whole volume.
+- **A need is held to it.** One within the lower figure is supported at either reading, and scores as a cap that
+  covers a need does. One between the two turns on the figure and scores nothing. One over the higher is not short
+  of the rule. The rule assigns acres well by well, so two wells of half the volume need half the acres of one,
+  each on a circle of its own that may not overlap another in the same aquifer. The read says it would take more
+  than one well, or more acres, and scores nothing. It is not a shortfall, and the scenario table does not mark
+  it.
+- **A Simsboro well is held to a rate besides.** Rule 7.1(d) limits a new Simsboro well to 3,300 gallons a minute,
+  5,323 acre-feet a year by the rule's own conversion. Where a tract's circle would carry more, as on 4,230 acres,
+  the read says so beside the figure.
+- **The entry.** It gains the rule in one sentence (`production_rule_in_brief`) and a new field,
+  `figure_by_assigned_circle`: the conversion, the two spacing figures, what the figure turns on, what to confirm,
+  the rules, and the Simsboro's limit. The store's header says what the field is. The entry stays PARTIAL and
+  holds no figure an acre: none is true.
+- **Nothing else moves.** Main's engine and store were read beside the working ones on 6,000 records the sweep
+  tool drew. The 5,955 outside the District read the same, string for string. Of the 45 inside it, the water score
+  rises by 8 where the need is within the lower figure, and every other component is the same.
+
+### What moved
+
+`readiness.py` (one branch of the water read, beside the range of a rule in brief),
+`data/water/district_rules.yaml` (the entry's two fields and the header's note), and the golden rows, which
+follow any edit of the store and were stamped again with no word moved. The derived files were built again to a
+fixed point.
+
+### What is not done
+
+- **Which spacing figure the District applies is not known,** and nothing was drafted to it (the to-do list).
+- **The tract's shape is not read.** A circle of the tract's acres fits a tract only if the tract is wide enough,
+  and the read says so in words. It measures no outline.
+- **More than one well is not computed.** The rule lets several wells carry more than one, and how many circles a
+  tract holds is a matter of its shape.
+- **Guadalupe County GCD keeps the older sentence,** with its basis in it. Its rules tie production to acreage by
+  two mechanisms for two aquifers, and neither is turned into a figure here.
+
+### Tests
+
+A new block of three checks: the entry and its worked case, which is the formula's; the read on 423 acres at
+needs of 300, 3,000 and 9,000 acre-feet a year, with the score of each; and a large tract, a small one and a
+record with no acreage. The suite's first run on the change found two older checks pinned to the sentence it
+ends, one of 2026-12-13 and one in the block on a production rule in every case, and both were restated before
+the commit: the second now names Guadalupe County GCD as the one entry of which the older sentence is still
+said. The suite then passed in full on this machine: 9,467 checks, where it had 9,464, three more. The quotes of
+the store are as they were, 1,302 and none amiss. Pyright finds no error in the engine.

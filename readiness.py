@@ -784,6 +784,59 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     elif most:
                         c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
                                             "count the figure on them")
+                    # A CIRCLE OF ACRES SIZED BY A WELL'S RATE (2026-12-15). Brazos Valley GCD's Rule 7.1(c) limits a
+                    # new well by the contiguous acres assigned to its site: a circle whose radius in feet is the
+                    # well's average rate times a spacing figure. The acres a permit needs grow with the square of
+                    # its volume, so no figure an acre is true, and the read said only that the figure was the
+                    # District's to give. An entry holds such a rule in `figure_by_assigned_circle`: gpm_per_afy, the
+                    # rule's own conversion of a year's volume to a rate; feet_per_gpm, the spacing figures the
+                    # circle may be drawn at, where the rules leave more than one open; turns_on, says and rule; and
+                    # well_limit_gpm with well_limit_in where a well is held to a rate besides. The read turns the
+                    # circle round: were all of the tract one circle, the most a single well there could be
+                    # permitted, at each figure. A need within the least is supported as a cap would support it. One
+                    # between the two turns on the figure and scores nothing. One over the most is not short of the
+                    # rule, which assigns acres well by well: it would take more than one well, and scores nothing.
+                    circ = rule.get("figure_by_assigned_circle")
+                    circ = circ if isinstance(circ, dict) and circ.get("turns_on") else {}
+                    per_afy = _num(circ.get("gpm_per_afy")) if circ else None
+                    feet = sorted({f for f in (_num(x) for x in circ.get("feet_per_gpm") or []) if f and f > 0})
+                    if per_afy and per_afy > 0 and feet and acres > 0:
+                        radius = math.sqrt(acres * 43560.0 / math.pi)       # feet: a circle that is the whole tract
+                        w_most, w_least = radius / (per_afy * feet[0]), radius / (per_afy * feet[-1])
+                        drawn = f"{feet[0]:g} {'foot' if feet[0] == 1 else 'feet'} per gallon a minute"
+                        low = f", and {_afy(w_least)} at {feet[-1]:g}" if len(feet) > 1 else ""
+                        held = _num(circ.get("well_limit_gpm"))
+                        besides = ""
+                        if held and held > 0 and w_most * per_afy > held:
+                            ref = f" ({circ['well_limit_rule']})" if circ.get("well_limit_rule") else ""
+                            besides = (f"; a well in {circ.get('well_limit_in') or 'the district'} is held to "
+                                       f"{held:,.0f} gallons a minute besides{ref}, {_afy(held / per_afy)} acre-ft/yr "
+                                       "by the same conversion")
+                        c["facts"].append(f"were this tract's {_acres(acres)} one such circle, a single well there "
+                                          f"could be permitted at most {_afy(w_most)} acre-ft/yr with the circle "
+                                          f"drawn at {drawn}{low}{besides} — it turns on {circ['turns_on']}")
+                        if need > 0:
+                            if w_least >= need:
+                                s += 8.0
+                                which = "either spacing figure" if len(feet) > 1 else "its spacing figure"
+                                c["estimates"].append(f"the district's rule supports {_afy(need)} acre-ft/yr from one "
+                                                      f"well on this acreage at {which}; the permit is still the "
+                                                      "board's decision")
+                            elif w_most >= need:
+                                c["estimates"].append(f"{_afy(need)} acre-ft/yr is within the {_afy(w_most)} one well "
+                                                      f"on this acreage could be assigned at {drawn} and over the "
+                                                      f"{_afy(w_least)} at {feet[-1]:g}: it turns on "
+                                                      f"{circ['turns_on']}")
+                            else:
+                                c["estimates"].append(f"{_afy(need)} acre-ft/yr is over the {_afy(w_most)} one well "
+                                                      "on this acreage could be assigned at most: the rules assign "
+                                                      "acres well by well, so it would take more than one well, "
+                                                      "each on a circle of its own, or more acres")
+                    elif per_afy and per_afy > 0 and feet:
+                        c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
+                                            "size a well's circle on them")
+                    if circ.get("says"):
+                        c["confirm"].append(f"{name}: {circ['says']} ({circ.get('rule') or cite})")
                 elif rule.get("status") == "NO_CAP":
                     c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
                 elif rule.get("status") == "PARTIAL":

@@ -6181,12 +6181,15 @@ check(_w2["score"] > _w["score"] and any("supports 1,500 acre-ft/yr on this acre
 # well's production to the acreage assigned to it, by a formula (Rule 7.1(c)): PARTIAL, and a thing to confirm.
 _w3 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Bluebonnet GCD"}), "data_center")["detail"]["water"]
 check(any("no per-acre production cap" in f for f in _w3["facts"]), "a district read with no cap says so rather than inventing one")
+# 2026-12-15: the rule is said in brief and turned round on the tract's acres (the block "Brazos Valley GCD's circle
+# of assigned acres"), where this check held it to a thing to confirm with the figure to come from the District.
 _w3b = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Brazos Valley GCD"}), "data_center")["detail"]["water"]
 check(not any("no per-acre production cap" in f for f in _w3b["facts"])
-      and any("caps production per contiguous controlled acre (Rule 7.1(c), Production Based Acreage" in c_
-              for c_ in _w3b["confirm"]),
-      "  and a district whose limit is a formula on acreage is a thing to confirm, named with its rule, not a "
-      "district with no cap")
+      and any(f.startswith("Brazos Valley GCD: Rule 7.1(c) limits a new non-exempt well") for f in _w3b["facts"])
+      and any("one such circle, a single well there could be permitted at most" in f for f in _w3b["facts"])
+      and any("which of the two spacing figures of Rule 6.1(b) sizes the circle" in c_ for c_ in _w3b["confirm"]),
+      "  and a district whose limit is a formula on acreage says the formula's rule and what a tract's acres carry "
+      "by it, with the spacing figure a thing to confirm, not a district with no cap")
 _w4 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Hays Trinity GCD"}), "data_center")["detail"]["water"]
 check(any("halt on new production permits" in c_ for c_ in _w4["confirm"]) or any("no new production permits" in p_ for p_ in _w4["penalties"]), "a permit moratorium is a penalty while fresh and a confirmation once past its check window")
 _w5 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Some New GCD"}), "data_center")["detail"]["water"]
@@ -53487,8 +53490,10 @@ check(_rubr15[_HCbr15]["figure_range"]["most_by_tract_acres"]
       "  Hill Country UWCD's rate comes from the size of the tract: half an acre-foot an acre on ten acres or less, "
       "so at most 4 acre-feet a year on 8 acres and 5 on 10, and one acre-foot on more, 11 on 11 acres and 200 on "
       "200. The rule counts it on the service area, so a need within the most turns on that")
-_LEbr15, _HTbr15, _BVbr15 = ("Llano Estacado Underground Water Conservation District", "Hays Trinity GCD",
-                             "Brazos Valley GCD")
+# LATER THE SAME DAY Brazos Valley GCD's rule was said in brief and held to a need, and the PARTIAL entry whose older
+# sentence stands is Guadalupe County GCD, which this check now names in its place.
+_LEbr15, _HTbr15, _GUbr15 = ("Llano Estacado Underground Water Conservation District", "Hays Trinity GCD",
+                             "Guadalupe County Groundwater Conservation District")
 _htbr15 = _rubr15[_HTbr15]
 _ht_nonebr15 = (not any(_htbr15.get(_f) for _f in ("production_limit_afy_per_acre", "production_rule_in_brief",
                                                    "production_limit_by_aquifer_afy_per_acre",
@@ -53501,12 +53506,16 @@ check(not _rubr15[_LEbr15].get("as_of") and bool(_rubr15[_LEbr15].get("undated")
            or (sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15)["confirm"]) == 1
                and sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15, 300.0, None)["confirm"]) == 1))
       and sum(_NORULEbr15 in _x for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == int(_ht_nonebr15)
-      and _rubr15[_BVbr15].get("status") == "PARTIAL"
-      and any(_x.startswith(f"{_BVbr15} caps production per contiguous controlled acre (Rule 7.1(c)")
-              for _x in _readbr15(_BVbr15)["confirm"]),
+      and _rubr15[_GUbr15].get("status") == "PARTIAL" and not _rubr15[_GUbr15].get("production_rule_in_brief")
+      and any(_x.startswith(f"{_GUbr15} caps production per contiguous controlled acre (the rules were read and DO "
+                            "tie production to acreage")
+              for _x in _readbr15(_GUbr15)["confirm"])
+      and sum("caps production per contiguous controlled acre" in _x
+              for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == 1,
       "  Llano Estacado UWCD's rulebook prints no date and is cited as undated. Hays Trinity GCD's entry follows "
-      "the District's drought stage and holds no rule of production: the read says so, of that entry alone. Brazos "
-      "Valley GCD's entry is PARTIAL with a basis, and its sentence stands")
+      "the District's drought stage and holds no rule of production: the read says so, of that entry alone. "
+      "Guadalupe County GCD's entry is PARTIAL with a basis and no rule in brief, and its sentence stands, the one "
+      "entry of which it is still said")
 _figbr15 = [_k for _k in _keysbr15 if _rubr15[_k].get("production_limit_afy_per_acre")
             or _rubr15[_k].get("production_limit_by_aquifer_afy_per_acre")
             or _rubr15[_k].get("by_aquifer_afy_per_acre")]
@@ -53530,7 +53539,7 @@ check(len(_figbr15) >= 44 and len(_scalbr15) >= 36 and len(_rngbr15) >= 4
       f"{len(_scalbr15)} of them say a scalar as the rule states it. No other entry is asked for acres")
 del (_rebr15, _rdbr15, _rubr15, _keysbr15, _ACRESbr15, _NORULEbr15, _readbr15, _linesbr15, _plainbr15, _SAIDbr15,
      _nonebr15, _unsaidbr15, _kbr15, _abr15, _nbr15, _lbr15, _bbr15, _BRIEFbr15, _withbr15, _GObr15, _gobr15, _UTbr15,
-     _HUbr15, _utbr15, _HCbr15, _LEbr15, _HTbr15, _BVbr15, _htbr15, _ht_nonebr15, _figbr15, _scalbr15, _rngbr15)
+     _HUbr15, _utbr15, _HCbr15, _LEbr15, _HTbr15, _GUbr15, _htbr15, _ht_nonebr15, _figbr15, _scalbr15, _rngbr15)
 
 # -------------------- no line of the readiness engine prints a missing value (2026-12-15)
 # The water read's "(None)" was one of a kind. A sweep of every field the engine reads, each taken away in turn,
@@ -53988,6 +53997,101 @@ check('"water_penalty": rd.water_shortfall((sp.get("sections") or {}).get("water
       "penalties, and no longer by words. The table's script marks a row water short where the row holds one")
 del (_rdwp15, _CAPwp15, _HALTwp15, _CONFwp15, _penswp15, _ruleswp15, _overwp15, _flagwp15, _c100wp15, _c04wp15,
      _fhwp15, _appwp15, _jswp15)
+
+# -------------------- Brazos Valley GCD's circle of assigned acres, turned round on a tract (2026-12-15)
+# Brazos Valley GCD was the one entry whose production rule the water read neither stated nor held a need to: it said
+# the District "caps production per contiguous controlled acre", with the figure to come from the District. Its Rule
+# 7.1(c) has no figure an acre. It limits a new well by the contiguous acres assigned to its site, a circle whose radius
+# in feet is the well's average rate (0.62 gallons a minute for each acre-foot a year) times a spacing figure, so the
+# acres a permit needs grow with the square of its volume. The entry held the formula and computed nothing from it,
+# because Rule 6.1(b) gives two spacing figures and the formula names one without a number. The entry now holds the
+# rule in `figure_by_assigned_circle`, with both figures, and the read turns the circle round on the tract's acres:
+# the most one well there could be permitted at each figure. A need within the least is supported, one between them
+# turns on the figure, and one over the most would take more than one well: the rule assigns acres well by well.
+print("\nBrazos Valley GCD's circle of assigned acres, turned round on a tract")
+import math as _mathbv15                                                      # noqa: E402
+import readiness as _rdbv15                                                   # noqa: E402
+
+_BVbv15 = "Brazos Valley GCD"
+_rulebv15 = _rdbv15.district_rules()[_BVbv15]
+_circbv15 = _rulebv15.get("figure_by_assigned_circle") or {}
+_briefbv15 = str(_rulebv15.get("production_rule_in_brief") or "")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhbv15:
+    _headbv15 = _fhbv15.read().split("\ndistricts:\n")[0]
+check(_circbv15.get("gpm_per_afy") == 0.62 and _circbv15.get("feet_per_gpm") == [1, 2]
+      and _circbv15.get("well_limit_gpm") == 3300 == _rulebv15.get("simsboro_well_limit_gpm")
+      and _circbv15.get("turns_on") and _circbv15.get("says")
+      and _circbv15.get("rule") == "Rule 7.1(c) and Rule 6.1(b)"
+      and _rulebv15.get("production_limit_afy_per_acre") is None and _rulebv15.get("status") == "PARTIAL"
+      and _briefbv15.startswith("Rule 7.1(c) limits a new non-exempt well")
+      and "cap production" not in _briefbv15 and "acre-ft per" not in _briefbv15
+      and [_g for _g, _r in _rdbv15.district_rules().items() if _r.get("figure_by_assigned_circle")] == [_BVbv15]
+      and "#   figure_by_assigned_circle " in _headbv15
+      # the entry's own worked case: 1,000 acre-feet a year is 620 gallons a minute, 27.7 acres at one foot and
+      # 110.9 at two
+      and "about 27.7 acres" in str(_rulebv15.get("formula")) and "about 110.9 acres" in str(_rulebv15.get("formula"))
+      and abs(_mathbv15.pi * (0.62 * 1000 * 1) ** 2 / 43560 - 27.7) < 0.05
+      and abs(_mathbv15.pi * (0.62 * 1000 * 2) ** 2 / 43560 - 110.9) < 0.05,
+      "the entry holds the rule in brief and the circle: 0.62 gallons a minute for each acre-foot a year, a spacing "
+      "figure of one foot or two per gallon a minute, and the Simsboro's 3,300 gallons a minute a well. It holds no "
+      "figure an acre and stays PARTIAL. Its own worked case, 1,000 acre-feet a year on 27.7 acres or 110.9, is the "
+      "formula's. No other entry holds such a rule, and the store's header says what the field is")
+
+
+def _readbv15(acres, afy):
+    """The water read of a tract of these acres in the District, against a data center that needs afy."""
+    _t = dict(_rdbv15.TARGETS["data_center"])
+    _t["water_afy"] = afy
+    return _rdbv15.water_readiness({"parcel.gcd": _BVbv15, "parcel.gross_acres": acres}, _t)
+
+
+_TURNbv15 = (" — it turns on which spacing figure sizes the circle, whether the circle fits the tract, and one well "
+             "carrying the whole volume")
+_ONEbv15 = ("were this tract's 423 acres one such circle, a single well there could be permitted at most 3,906 "
+            "acre-ft/yr with the circle drawn at 1 foot per gallon a minute, and 1,953 at 2" + _TURNbv15)
+_r300bv15, _r3000bv15, _r9000bv15 = _readbv15(423.0, 300.0), _readbv15(423.0, 3000.0), _readbv15(423.0, 9000.0)
+_allbv15 = [str(_l) for _r in (_r300bv15, _r3000bv15, _r9000bv15)
+            for _k in ("facts", "estimates", "confirm", "penalties") for _l in _r[_k]]
+check(_ONEbv15 in _r300bv15["facts"] and _ONEbv15 in _r9000bv15["facts"]
+      and any(_f.startswith(_BVbv15 + ": Rule 7.1(c) limits a new non-exempt well") and _f.endswith("; PARTIAL)")
+              for _f in _r300bv15["facts"])
+      and abs(_mathbv15.sqrt(423 * 43560 / _mathbv15.pi) / 0.62 - 3906) < 1
+      and "the district's rule supports 300 acre-ft/yr from one well on this acreage at either spacing figure; the "
+      "permit is still the board's decision" in _r300bv15["estimates"]
+      and "3,000 acre-ft/yr is within the 3,906 one well on this acreage could be assigned at 1 foot per gallon a "
+      "minute and over the 1,953 at 2: it turns on which spacing figure sizes the circle, whether the circle fits "
+      "the tract, and one well carrying the whole volume" in _r3000bv15["estimates"]
+      and "9,000 acre-ft/yr is over the 3,906 one well on this acreage could be assigned at most: the rules assign "
+      "acres well by well, so it would take more than one well, each on a circle of its own, or more acres"
+      in _r9000bv15["estimates"]
+      and _r300bv15["score"] == _r3000bv15["score"] + 8.0 and _r3000bv15["score"] == _r9000bv15["score"]
+      and not any("short of the target" in _p for _p in _r9000bv15["penalties"])
+      and _rdbv15.water_shortfall(_r9000bv15["penalties"]) is None
+      and any(_c.startswith(_BVbv15 + ": which of the two spacing figures of Rule 6.1(b) sizes the circle")
+              and _c.endswith("(Rule 7.1(c) and Rule 6.1(b))") for _c in _r300bv15["confirm"])
+      and not any("caps production per contiguous controlled acre" in _l for _l in _allbv15),
+      "  on 423 acres one well could be permitted at most 3,906 acre-feet a year with the circle drawn at one foot "
+      "per gallon a minute, and 1,953 at two. A need of 300 is supported at either figure and scores as a cap that "
+      "covers it would. One of 3,000 turns on the figure, and one of 9,000 would take more than one well: neither "
+      "scores, and neither is a shortfall. The read no longer says the figure is the District's to give")
+_bigbv15, _nonebv15 = _readbv15(4230.0, 1500.0), _readbv15(0.0, 1500.0)
+_SIMbv15 = ("; a well in the Simsboro is held to 3,300 gallons a minute besides (Rule 7.1(d)), 5,323 acre-ft/yr by the "
+            "same conversion")
+check(any("at most 12,352 acre-ft/yr with the circle drawn at 1 foot per gallon a minute, and 6,176 at 2" + _SIMbv15
+          + _TURNbv15 in _f for _f in _bigbv15["facts"])
+      and not any("Simsboro is held" in _f for _f in _r300bv15["facts"])
+      and any("at most 190 acre-ft/yr with the circle drawn at 1 foot per gallon a minute, and 95 at 2" in _f
+              for _f in _readbv15(1.0, 300.0)["facts"])
+      and not any("one such circle" in _f for _f in _nonebv15["facts"])
+      and _BVbv15 + ": the acres of this tract — the record gives none, and the rules size a well's circle on them"
+      in _nonebv15["confirm"]
+      and any(_c.startswith(_BVbv15 + ": which of the two spacing figures") for _c in _nonebv15["confirm"]),
+      "  on 4,230 acres the circle would carry more than a Simsboro well may pump, and the read says the 3,300 "
+      "gallons a minute of Rule 7.1(d) beside it, 5,323 acre-feet a year by the rule's own conversion. One acre "
+      "carries 190 acre-feet a year at one foot and 95 at two. A record with no acreage is told the rule and asked "
+      "for its acres")
+del (_mathbv15, _rdbv15, _BVbv15, _rulebv15, _circbv15, _briefbv15, _fhbv15, _headbv15, _readbv15, _TURNbv15, _ONEbv15,
+     _r300bv15, _r3000bv15, _r9000bv15, _allbv15, _bigbv15, _nonebv15, _SIMbv15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

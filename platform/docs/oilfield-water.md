@@ -8122,7 +8122,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   figures for a permitted well are in three images of its rules, by management zone: read them from the District's
   page or ask the District. The table counts a curtailment field as held even where it says the rules set no
   stage, since each says how a cut comes: a column for curtailment read and absent would need the entries to say
-  so in one form of words.
+  so in one form of words. Red River GCD's management-zones field states a power of the Board to create zones and
+  records none as created, and the table counts it as held, where 13 entries say in the table's words that none is
+  drawn. Its rules are a scan that is not on this machine: say it in the table's words when they are read again.
+- **The water read's export line runs long (from 2026-12-15):** the line prints an entry's export field whole, but
+  for the store's closing note. Of the 70 districts' lines, 45 run past 300 characters and 6 past 1,000, the
+  longest 1,564 and the median 551, and 9 carry a note of something that was not read. A field was written as the
+  store's account of a rule and of how it was read. A short statement of the rule for the reader of a parcel, held
+  beside that account, would serve better: the export statement an entry's oilfield block already holds is one
+  source for it.
 - **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
   formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
   case and multiplies out only the total for a tract.
@@ -17782,39 +17790,78 @@ restated, for an export field that itself says the rules have none. The suite th
 
 ## The export notes of a first pass, said again from the oilfield block (2026-12-15)
 
-**Why.** 14 entries of the rules store still carried `export: "not read in this pass"`, the note
-of a first reading that stopped short of the topic. Each has an oilfield block, read weeks later, that answers
-whether moving water out of the district needs a permit, with its rule and its quoted words. #275 made the
-districts table read the block, so the note no longer cost a district its topic. It still contradicted the
-block a few lines below it, to anyone reading the entry.
+**Why.** 14 entries of the rules store still carried `export: "not read in this pass"`, the note of a first
+reading that stopped short of the topic. Each has an oilfield block, read weeks later, that answers whether
+moving water out of the district needs a permit, with its rule and its quoted words. #275 made the districts
+table read the block, so the note no longer cost a district its topic. It still contradicted the block a few
+lines below it.
 
-**What changed.** Each of the 14 export fields says what its block answers: the answer in plain
-words, the block's rule, and the date the block was read. Nothing new is claimed and no rule is quoted: the
-field points at the block, where the quote check holds the words.
+### A first cut, and what it missed
+
+A first cut wrote the store's own words into each field: "by the reading made for the oilfield block below",
+and where the answer and its quoted words are. It was committed, and its full checks were started. A look at
+who reads the field then showed that a person does. The water read (`readiness.py`) puts an entry's export
+field in a parcel's list of things to confirm, as "the district: its export field — only if water leaves the
+district", wherever the text has the word permit, and memos carry that line. The push was stopped before it
+went out, so the first cut reaches the remote branch only together with the commit that corrects it.
+
+The same look found the fault was older than the first cut. Fifteen export fields carried the store's note
+of when they were read, in the form "Read on 2026-11-14 for the oilfield: block below", most as their closing
+words, where older checks hold it. The water read had been printing that note to the reader of a parcel: in
+13 of the 58 export lines it printed.
+
+### What changed
+
+- **The 14 fields** are plain statements of what their blocks answer, each with the block's rule, and the
+  store's note follows in the usual form. Nothing new is claimed and no rule is quoted.
+- **The water read** takes the closing note off before it prints the line: `export_for_reader()`, with
+  whatever follows the note in the same sentence. 30 export fields close with the note now. Guadalupe County
+  GCD's and Garza County UWCD's carried it in the middle of their text, and Coke County UWCD's said it in
+  other words. The three are said again with the note at the end.
+- **A prohibition is printed.** The line went out only where the text has the word permit. The Edwards
+  Aquifer Authority forbids export, in words with no permit in them, and its line was never printed. It is
+  now, on the block's answer.
+- **No export rule.** Garza County UWCD's, Kenedy County GCD's and Coke County UWCD's fields say their rules
+  have no rule on export, Coke's since an amendment omitted the one it had. They open with "the rules have no
+  rule on it" now, the words the table counts as read with none, and the water read prints no export line for
+  an entry that opens so.
 
 | The block's answer | Entries | The field says |
 |---|---:|---|
 | YES | 7 | moving water out of the District needs a permit |
-| CONDITIONAL | 4 | it needs a permit, outside the exceptions the block gives |
+| CONDITIONAL | 4 | it needs a permit, outside the exceptions its rules give |
 | NO | 1 | it needs no permit |
 | PROHIBITED | 1 | water may not be moved out of the Authority at all |
 | SILENT | 1 | the rules have no rule on it |
 
 The seven are Colorado County GCD, Live Oak UWCD, McMullen GCD, Pecan Valley GCD, Reeves County GCD, Sutton
 County UWCD and Wintergarden GCD. The four are Coastal Bend GCD, Coastal Plains GCD, Kinney County GCD and
-Uvalde County UWCD. South Plains UWCD asks notice and not a permit, the Edwards Aquifer Authority forbids it,
-and Llano Estacado UWCD has rules that are silent.
+Uvalde County UWCD. South Plains UWCD asks notice and not a permit, the Edwards Aquifer Authority forbids
+export, and Llano Estacado UWCD has rules that are silent.
 
-**What did not move.** The table's export counts: 88 authorities held, 3 read with none and 10 unread, as
-before. 84 of the 88 now hold the finding in a base field, where 71 did, and four are credited from a block
-alone. 3 entries still say not read, and rightly: Hays Trinity GCD, Kimble County GCD and Lone Star GCD have
-no oilfield block. No figure, status or date moved. The seven golden rows that read the store by its hash were
-stale with no word moved, and are stamped again.
+### What moved
+
+| | Before | After |
+|---|---|---|
+| export fields that say not read while their block answers | 14 | 0 |
+| export on the districts page: held, open, read with none | 88, 10, 3 | 85, 10, 6 |
+| districts whose water read prints an export line | 58 | 70 |
+| of those lines, carrying the store's note | 13 | 0 |
+
+The six read with none are Coke County UWCD, Comal Trinity GCD, Garza County UWCD, Kenedy County GCD, Llano
+Estacado UWCD and Sandy Land UWCD. 3 entries still say not read, and rightly: Hays Trinity GCD, Kimble County
+GCD and Lone Star GCD have no oilfield block. No figure, status or date moved in the rules store. The seven
+golden rows that read it by its hash were stale with no word moved, and are stamped again.
 
 ### Tests
 
-A new block of three checks. That no export field says not read where the entry's own block answers. That
-each field pointing at its block says what the block answers, with its rule and its date, and quotes nothing.
-And that the table's export counts did not move. One check of #275 is restated: four entries are credited
-from a block alone where thirteen were. The suite then passed in full: 9,388 checks, three more than
-before.
+A new block of five checks. That no export field says not read where the entry's own block answers. What
+`export_for_reader()` takes off and what it leaves. That each of the thirteen fields with a rule says what its
+block answers and closes with the date the block was read. The water read, district by district: no export
+line carries the store's note or the name of the block, Live Oak UWCD's reads as its rule, the Authority's
+prohibition is printed, and an entry whose rules have no export rule prints none. And the table's counts.
+
+Three older checks are restated. Four entries are credited with export from a block alone where thirteen
+were. Coke County UWCD's export field opens with the table's words. And the table holds an export rule for
+85 authorities where it counted 88, three more being read with none. The suite passed in full on the
+first cut at 9,388 checks and on this one at 9,390, five more than before the first cut.

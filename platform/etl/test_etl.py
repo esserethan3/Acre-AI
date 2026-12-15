@@ -42917,7 +42917,9 @@ check(len(_q342) == 2 and (_r342 is None or all(" ".join(q.split()) in _r342 for
 import yaml as _yml342                                                        # noqa: E402
 _e342 = ((_yml342.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8")) or {})
          .get("districts") or {}).get("Coke County UWCD") or {}
-check(str(_e342.get("export", "")).startswith("none in force. Rule 21, Transportation of Water from the District")
+# Restated 2026-12-15: the field opens with the words the districts table counts as read with none.
+check(str(_e342.get("export", "")).startswith("the rules have no rule on it in force. Rule 21, Transportation of "
+                                              "Water from the District")
       and "'RULE XXI --TRANSPORTATION OF WATER FROM THE DISTRICT - OMIT'" in _e342["export"]
       and "the_amendment_date_did_not_survive_the_scan" not in _e342 and "'6-6-94'" in _e342.get("the_amendment_page", ""),
       "  the entry's export field says the 1994 amendments omit the transport rule, and its amendment page carries the "
@@ -50863,9 +50865,10 @@ check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[
                   for f in _tbsp14.SPACING_FIELDS + _tbsp14.EXPORT_FIELDS)
       and dict(_tbsp14.TOPICS)["spacing / tract size"] is _tbsp14.SPACING_FIELDS
       and dict(_tbsp14.TOPICS)["export"] is _tbsp14.EXPORT_FIELDS
-      # Restated 2026-12-15: 88 where 89, and the export line has a third number. Eighteen export fields said
-      # the topic was not read: fifteen of those districts have it read in an oilfield block, three do not.
-      and _hsp14 >= 59 and _xsp14 >= 88
+      # Restated 2026-12-15: 85 where 89, and the export line has a third number. Eighteen export fields said
+      # the topic was not read: fifteen of those districts have it read in an oilfield block, three do not. And
+      # six entries say their rules have no export rule, which is read with none and not held.
+      and _hsp14 >= 59 and _xsp14 >= 85
       and f"| spacing / tract size | {_hsp14} | {len(_rssp14) - _hsp14} |" in _pgsp14
       and f"| export | {_xsp14} | {len(_rssp14) - _xsp14 - _nxsp14} | {_nxsp14} |" in _pgsp14,
       f"  a remark about a rule is not credited as the rule: Calhoun County's note on a setback rate leaves "
@@ -52286,12 +52289,15 @@ del (_spcs15, _pcs15, _dtcs15, _rqcs15, _jscs15, _ymlcs15, _fhcs15, _rucs15, _nm
 
 # -------------------- the export notes of a first pass, said again from the oilfield block (2026-12-15)
 # Fourteen entries still carried `export: "not read in this pass"` though the oilfield block of the same entry, read
-# weeks later, answers whether moving water out needs a permit. The districts table stopped leaning on the note in
-# #275. The note still contradicted the block a few lines below it. Each is said again from its block: the answer
-# in plain words, its rule, and the date the block was read. Nothing new is claimed: the field points at the block.
-print("\nno export field says not read where the entry's own oilfield block read the rule")
+# weeks later, answers whether moving water out needs a permit. Each is said again from its block. A first cut wrote
+# the store's own words into the field ("by the reading made for the oilfield block below"), and the water read
+# prints an entry's export field to the reader of a parcel. So the field is a plain statement of the rule, the
+# store's note follows it in the form sixteen older entries use, and the water read leaves that note off: it had
+# been printing it for those sixteen. Three more entries whose rules have no export rule say so in the table's words.
+print("\nan export field is for the reader of a parcel, and none says not read where its own block read the rule")
 sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
 import district_table as _dtex15                                              # noqa: E402
+import readiness as _rdex15                                                   # noqa: E402
 import yaml as _ymlex15                                                       # noqa: E402
 sys.path.pop(0)
 with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhex15:
@@ -52304,39 +52310,73 @@ check(not [_k for _k in _NRex15 if _dtex15.block_export(_ruex15[_k]) is not None
                   for _k in _NRex15 if _k in _rwex15),
       f"the {len(_NRex15)} entries whose export field still says not read have no oilfield block that answers it, "
       "and the table shows the topic open for each")
-_MKex15 = "by the reading made for the oilfield block below on "
-_PTex15 = [_k for _k, _e in _ruex15.items() if isinstance(_e, dict) and _MKex15 in str(_e.get("export") or "")]
-_OPex15 = {"YES": "moving water out of the District needs a permit (",
-           "CONDITIONAL": "moving water out of the District needs a permit, outside the exceptions the block gives (",
-           "NO": "moving water out of the District needs no permit (",
-           "PROHIBITED": "water may not be moved out of the Authority at all ("}
-_badex15, _kex15, _eex15, _aex15, _xex15, _vex15, _okex15 = [], None, None, None, None, None, None
-for _kex15 in _PTex15:
-    _eex15 = _ruex15[_kex15]
-    _aex15 = _eex15["oilfield"]["export_permit_required"]
-    _xex15, _vex15 = _eex15["export"], _aex15["value"]
-    _okex15 = (_MKex15 + str(_eex15["oilfield"]["read_on"])) in _xex15 and "'" not in _xex15
-    if _vex15 == _dtex15.SILENT:
-        _okex15 = _okex15 and _xex15.startswith(_dtex15.NO_EXPORT) and "export" in _rwex15[_kex15]["none"]
-    else:
-        _okex15 = (_okex15 and _xex15.startswith(_OPex15.get(_vex15, "\0") + str(_aex15["rule"]) + ")")
-                   and _rwex15[_kex15]["topics"]["export"]
-                   and _dtex15._held(_eex15, _dtex15.EXPORT_FIELDS))
-    if not _okex15:
-        _badex15.append(_kex15)
-check(len(_PTex15) >= 12 and not _badex15,
-      f"  {len(_PTex15)} export fields point at the oilfield block of their own entry, and each says what that "
-      "block answers, in plain words, with the block's rule and the date it was read. None quotes a rule: the "
+_NTex15 = "Read on 2026-11-14 for the oilfield: block below"
+check(_rdex15.export_for_reader("a permit is required (§ 4.011). " + _NTex15) == "a permit is required (§ 4.011)"
+      and _rdex15.export_for_reader("x (13.1(b)). " + _NTex15 + ", and held to the later rules on 2026-12-12")
+      == "x (13.1(b))"
+      and _rdex15.export_for_reader("no note here. A permit.") == "no note here. A permit."
+      and _rdex15.export_for_reader(_NTex15 + ". A permit is required") == _NTex15 + ". A permit is required"
+      and _rdex15.export_for_reader(None) == "" and _rdex15.NO_EXPORT_RULE == _dtex15.NO_EXPORT,
+      "  the water read takes the store's closing note of when a field was read off an export field, with whatever "
+      "follows it in the same sentence, and leaves everything before it. A note that does not close the field stays")
+_OPex15 = {"YES": "moving water out of the District needs a permit",
+           "CONDITIONAL": "moving water out of the District needs a permit, outside the exceptions its rules give",
+           "NO": "moving water out of the District needs no permit",
+           "PROHIBITED": "water may not be moved out of the Authority at all"}
+_PTex15, _badex15 = [], []
+for _kex15, _eex15 in _ruex15.items():
+    _aex15 = (_eex15.get("oilfield") or {}).get("export_permit_required") if isinstance(_eex15, dict) else None
+    if not isinstance(_aex15, dict) or _aex15.get("value") not in _OPex15:
+        continue
+    _xex15 = _rdex15.export_for_reader(_eex15.get("export"))
+    if _xex15.startswith(_OPex15[_aex15["value"]] + " ("):
+        _PTex15.append(_kex15)
+        if not (_xex15 == f"{_OPex15[_aex15['value']]} ({_aex15['rule']})" and "'" not in _xex15
+                and str(_eex15["export"]).endswith(f"Read on {_eex15['oilfield']['read_on']} for the oilfield: "
+                                                   "block below")
+                and _rwex15[_kex15]["topics"]["export"]):
+            _badex15.append(_kex15)
+check(len(_PTex15) == 13 and not _badex15,
+      f"  {len(_PTex15)} export fields say in plain words what the oilfield block of their own entry answers, with "
+      "the block's rule and nothing else, and close with the date the block was read. None quotes a rule: the "
       "quoted words stay in the block, where the quote check holds them")
+_lnex15, _lkex15, _nnex15 = {}, [], []
+for _kex15, _eex15 in _ruex15.items():
+    if not isinstance(_eex15, dict):
+        continue
+    _wex15 = _rdex15.water_readiness({"parcel.gcd": _kex15, "parcel.gross_acres": 200.0}, {"water_afy": 500.0})
+    _cex15 = [_c for _c in _wex15["confirm"] if _c.endswith("only if water leaves the district")]
+    _lnex15[_kex15] = _cex15
+    _lkex15 += [_kex15 for _c in _cex15 if "oilfield" in _c or "Read on 20" in _c or "not read in this pass" in _c]
+    if str(_eex15.get("export") or "").startswith(_dtex15.NO_EXPORT):
+        _nnex15.append(_kex15)
+_LOex15 = ("Live Oak UWCD: moving water out of the District needs a permit (Rule 21(a)) — only if water leaves "
+           "the district")
+check(not _lkex15 and all(len(_v) <= 1 for _v in _lnex15.values()) and _lnex15["Live Oak UWCD"] == [_LOex15]
+      and _lnex15["Edwards Aquifer Authority"] == ["Edwards Aquifer Authority: water may not be moved out of the "
+                                                   "Authority at all (§ 711.220(a)) — only if water leaves the "
+                                                   "district"]
+      and all(_lnex15[_k] and _lnex15[_k][0].startswith(f"{_k}: {_OPex15['YES']}") for _k in _PTex15
+              if _ruex15[_k]["oilfield"]["export_permit_required"]["value"] == "YES")
+      and len(_nnex15) >= 5 and not any(_lnex15[_k] for _k in _nnex15)
+      and sum(1 for _v in _lnex15.values() if _v) >= 68
+      and any("(§ 4.011) — only if water leaves the district" in _c
+              for _c in _lnex15["Hemphill County Underground Water Conservation District"]),
+      f"  the water read prints an export line for {sum(1 for _v in _lnex15.values() if _v)} districts, and none "
+      "carries the store's note, the name of the oilfield block or the words of a first pass. Live Oak's reads as "
+      "its rule, the Authority's prohibition is printed though it has no permit in it, Hemphill County's ends on "
+      f"its rule, and the {len(_nnex15)} entries whose rules have no export rule print none")
 _cnex15 = (sum(1 for _r in _rwex15.values() if _r["topics"]["export"]),
            sum(1 for _r in _rwex15.values() if "export" in _r["none"]))
-check(_cnex15[0] >= 88 and _cnex15[1] >= 3 and len(_rwex15) - sum(_cnex15) <= 10
+check(_cnex15[0] + _cnex15[1] >= 91 and _cnex15[1] >= 6 and len(_rwex15) - sum(_cnex15) <= 10
+      and all("export" in _rwex15[_k]["none"] and not _rwex15[_k]["topics"]["export"] for _k in _nnex15)
       and sum(1 for _k, _r in _rwex15.items() if _r["topics"]["export"]
               and not _dtex15._held(_ruex15.get(_k) or {}, _dtex15.EXPORT_FIELDS)) <= 5,
-      f"  the table's export counts did not move for it, {_cnex15[0]} held and {_cnex15[1]} read with none: the "
-      "districts were already credited from their blocks, and now their own export fields hold the finding too")
-del (_dtex15, _ymlex15, _fhex15, _ruex15, _rwex15, _NRex15, _MKex15, _PTex15, _OPex15, _badex15, _kex15, _eex15,
-     _aex15, _xex15, _vex15, _okex15, _cnex15)
+      f"  the table counts {_cnex15[0]} authorities with an export rule held and {_cnex15[1]} read with none: the "
+      "same 91 as before, with Garza County, Kenedy County and Coke County among the none now, since their fields "
+      "say their rules have no export rule in the words the table counts")
+del (_dtex15, _rdex15, _ymlex15, _fhex15, _ruex15, _rwex15, _NRex15, _NTex15, _OPex15, _PTex15, _badex15, _kex15,
+     _eex15, _aex15, _xex15, _lnex15, _lkex15, _nnex15, _wex15, _cex15, _LOex15, _cnex15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

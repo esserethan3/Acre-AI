@@ -50852,6 +50852,7 @@ _nosp14 = ("Calhoun County Groundwater Conservation District",)
 _rfsp14 = "Refugio Groundwater Conservation District"
 _hsp14 = sum(1 for r in _rssp14 if r["topics"]["spacing / tract size"])
 _xsp14 = sum(1 for r in _rssp14 if r["topics"]["export"])
+_nxsp14 = sum(1 for r in _rssp14 if "export" in r["none"])
 with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp14:
     _pgsp14 = _fhsp14.read()
 check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[n]["topics"]["spacing / tract size"]
@@ -50862,15 +50863,17 @@ check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[
                   for f in _tbsp14.SPACING_FIELDS + _tbsp14.EXPORT_FIELDS)
       and dict(_tbsp14.TOPICS)["spacing / tract size"] is _tbsp14.SPACING_FIELDS
       and dict(_tbsp14.TOPICS)["export"] is _tbsp14.EXPORT_FIELDS
-      and _hsp14 >= 59 and _xsp14 >= 89
+      # Restated 2026-12-15: 88 where 89, and the export line has a third number. Eighteen export fields said
+      # the topic was not read: fifteen of those districts have it read in an oilfield block, three do not.
+      and _hsp14 >= 59 and _xsp14 >= 88
       and f"| spacing / tract size | {_hsp14} | {len(_rssp14) - _hsp14} |" in _pgsp14
-      and f"| export | {_xsp14} | {len(_rssp14) - _xsp14} |" in _pgsp14,
+      and f"| export | {_xsp14} | {len(_rssp14) - _xsp14 - _nxsp14} | {_nxsp14} |" in _pgsp14,
       f"  a remark about a rule is not credited as the rule: Calhoun County's note on a setback rate leaves "
       f"spacing open, as Refugio's did until its Rule 2.2 was read, no exception, variance or waiver field is "
       f"named, and the page prints the counts the "
       f"builder makes, {_hsp14} of {len(_rssp14)} for spacing and {_xsp14} for export")
 del (_tbsp14, _ymlsp14, _rssp14, _rwsp14, _fhsp14, _dsp14, _sixsp14, _twosp14, _ensp14, _nosp14, _hsp14, _xsp14,
-     _pgsp14, _rfsp14)
+     _pgsp14, _rfsp14, _nxsp14)
 
 # ---------------------------------------- the water read: per-acre thresholds, and a closed minor aquifer (2026-12-15)
 # A threshold some rules state per acre is read against the need over the tract's acres: Sterling County UWCD's three
@@ -52097,6 +52100,91 @@ check(all(f"| {_t} | {_h} | {len(_alltp15) - _h - _n} | {_n} |" in _pgtp15 for _
 del (_sptp15, _ptp15, _dttp15, _rqtp15, _jstp15, _ymltp15, _fhtp15, _rutp15, _nmtp15, _alltp15, _rwtp15, _CZ, _MZ,
      _SP, _HEtp15, _BPtp15, _RFtp15, _CCtp15, _TXtp15, _VCtp15, _RDtp15, _TPtp15, _nftp15, _NOtp15, _YEtp15,
      _hdtp15, _mstp15, _wdtp15, _ktp15, _wtp15, _xtp15, _fttp15, _mttp15, _xctp15, _pgtp15, _cttp15, _dntp15)
+
+# -------------------- the districts table: a note that a topic was not read holds nothing (2026-12-15)
+# Any value at all counted as a topic held. Eighteen entries carried `export: "not read in this pass"` and three
+# the same under exempt_gpd, so the table credited those districts with a rule their entries say nobody read. A
+# value that opens with "not read" is no finding. But fifteen of the eighteen have an oilfield block, read later,
+# that answers whether export needs a permit, and four entries with no export field have one too: the block's
+# answer holds the topic, and where it is SILENT the topic is read with none.
+print("\nthe districts table does not credit a note that a topic was not read, and reads the oilfield block on export")
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtnr15                                              # noqa: E402
+import yaml as _ymlnr15                                                       # noqa: E402
+sys.path.pop(0)
+_PTnr15 = "the rules carry export and transport provisions; the permit and fee terms were not read here"
+_NRnr15 = {"export": "not read in this pass"}
+_Bnr15 = lambda _v: {"oilfield": {"export_permit_required": {"value": _v}}}   # noqa: E731
+check(_dtnr15.says_not_read("not read in this pass") and _dtnr15.says_not_read(" Not read")
+      and not _dtnr15.says_not_read(_PTnr15) and not _dtnr15.says_not_read(None)
+      and not _dtnr15.says_not_read(25000) and not _dtnr15.says_not_read({"Trinity": 0.5})
+      and not _dtnr15.topics_of(_NRnr15, "VERIFIED")["export"] and _dtnr15.none_of(_NRnr15, "VERIFIED") == []
+      and _dtnr15.topics_of({**_NRnr15, "export_note": "Rule 9"}, "VERIFIED")["export"]
+      and _dtnr15.topics_of({"export": _PTnr15}, "VERIFIED")["export"]
+      and not _dtnr15.topics_of({"exempt_gpd": "not read in this pass"}, "VERIFIED")["permit threshold"]
+      and _dtnr15.topics_of({"exempt_gpd": 25000}, "VERIFIED")["permit threshold"]
+      and "export" in _dtnr15.next_for(_dtnr15.topics_of(_NRnr15, "VERIFIED"), []),
+      "a value that opens with the words not read is no finding of its topic, whatever the field, and the topic "
+      "stays open. A value that states a rule and says a part of it was not read still holds the topic, and so "
+      "does a second field that holds a finding")
+check(all(_dtnr15.block_export(_Bnr15(_v)) == _v
+          and _dtnr15.topics_of({**_NRnr15, **_Bnr15(_v)}, "VERIFIED")["export"]
+          and _dtnr15.topics_of(_Bnr15(_v), "NO_CAP")["export"]
+          and "export" not in _dtnr15.none_of(_Bnr15(_v), "NO_CAP")
+          for _v in ("YES", "NO", "CONDITIONAL", "WITHIN_PERMIT", "PROHIBITED"))
+      and _dtnr15.block_export({}) is None and _dtnr15.block_export({"oilfield": {"read_on": "2026-11-14"}}) is None
+      and not _dtnr15.topics_of({**_NRnr15, **_Bnr15("SILENT")}, "VERIFIED")["export"]
+      and _dtnr15.none_of({**_NRnr15, **_Bnr15("SILENT")}, "VERIFIED") == ["export"]
+      and _dtnr15.none_of(_Bnr15("SILENT"), "NO_CAP") == ["production limit", "export"]
+      and _dtnr15.topics_of({"export": "Rule 9: a fee on exported water", **_Bnr15("SILENT")}, "VERIFIED")["export"]
+      and _dtnr15.none_of({"export": "Rule 9: a fee on exported water", **_Bnr15("SILENT")}, "VERIFIED") == []
+      and _dtnr15.NONE_WORDS["export"] == "no export rule (read)",
+      "  what an oilfield block answers on export holds the topic, whatever the base field says. Where the block "
+      "is SILENT the topic is read with none, unless a base field holds a finding of its own")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhnr15:
+    _runr15 = _ymlnr15.safe_load(_fhnr15)["districts"]
+_rwnr15 = _dtnr15.rows()[0]
+_bknr15 = {_r["rules_key"]: _r for _r in _rwnr15}
+_ennr15 = lambda _k: _runr15.get(_k) or {}                                    # noqa: E731
+_NOnr15 = [_k for _k in _bknr15 if not _dtnr15._held(_ennr15(_k), _dtnr15.EXPORT_FIELDS)]
+_BLnr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) not in (None, _dtnr15.SILENT)]
+_SInr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) == _dtnr15.SILENT]
+_OPnr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) is None]
+_STnr15 = [_k for _k in _BLnr15 + _SInr15 if _dtnr15.says_not_read(_ennr15(_k).get("export"))]
+_THnr15 = [_k for _k in _bknr15 if _dtnr15.says_not_read(_ennr15(_k).get("exempt_gpd"))]
+check(len(_BLnr15) >= 13 and all(_bknr15[_k]["topics"]["export"] for _k in _BLnr15)
+      and all("export" in _bknr15[_k]["none"] and not _bknr15[_k]["topics"]["export"] for _k in _SInr15)
+      and not any(_bknr15[_k]["topics"]["export"] or "export" in _bknr15[_k]["none"] for _k in _OPnr15)
+      and len(_OPnr15) <= 10 and len(_THnr15) == 3
+      and not any(_bknr15[_k]["topics"]["permit threshold"] for _k in _THnr15),
+      f"  of the entries with no export finding in a base field, {len(_BLnr15)} hold one in their oilfield block "
+      f"and are credited, {len(_SInr15)} have a block that is silent and are counted as read with none, and "
+      f"{len(_OPnr15)} have neither and stay open. {len(_STnr15)} of the credited or silent still carry the note "
+      f"of a first pass. The {len(_THnr15)} entries whose permit threshold was not read are not credited with it")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhnr15:
+    _pgnr15 = _fhnr15.read()
+_clnr15 = {_l.split("|")[1].strip(): [_c.strip() for _c in _l.split("|")[2:8]]
+           for _l in _pgnr15.splitlines() if _l.startswith("| ") and _l.count("|") == 8}
+_hxnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["export"])
+_nxnr15 = sum(1 for _r in _rwnr15 if "export" in _r["none"])
+_htnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["permit threshold"])
+_rdnr15 = [_k for _k in _OPnr15 if _bknr15[_k]["status"] in ("VERIFIED", "NO_CAP") and not _ennr15(_k).get("next_step")]
+check(f"| export | {_hxnr15} | {len(_rwnr15) - _hxnr15 - _nxnr15} | {_nxnr15} |" in _pgnr15
+      and f"| permit threshold | {_htnr15} | {len(_rwnr15) - _htnr15} | 0 |" in _pgnr15
+      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) >= 2 and _htnr15 <= 90
+      and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15)
+      and all("export" in _clnr15[_bknr15[_k]["name"]][2].split(", ") for _k in _BLnr15)
+      and all("export" in _bknr15[_k]["next"] for _k in _rdnr15),
+      f"  the page counts {_hxnr15} authorities with an export rule held, {_nxnr15} read with none and "
+      f"{len(_rwnr15) - _hxnr15 - _nxnr15} unread, and {_htnr15} with a permit threshold. The {len(_rdnr15)} read "
+      "districts whose export rule nobody read are told to read it")
+check(not [(_r["name"], _t) for _r in _rwnr15 for _t, _fs in _dtnr15.TOPICS
+           if _r["topics"][_t] and not (_t == "export" and _r["rules_key"] in _BLnr15)
+           and all(_dtnr15.says_not_read(_ennr15(_r["rules_key"]).get(_f))
+                   for _f in _fs if _ennr15(_r["rules_key"]).get(_f) not in (None, "", [], {}))],
+      "  and no topic of any row is held on fields that all say it was not read, export read in a block apart")
+del (_dtnr15, _ymlnr15, _PTnr15, _NRnr15, _Bnr15, _fhnr15, _runr15, _rwnr15, _bknr15, _ennr15, _NOnr15, _BLnr15,
+     _SInr15, _OPnr15, _STnr15, _THnr15, _pgnr15, _clnr15, _hxnr15, _nxnr15, _htnr15, _rdnr15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

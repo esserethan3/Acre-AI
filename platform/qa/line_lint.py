@@ -37,7 +37,10 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("None or nan", re.compile(r"(?<!“)\bNone\b(?!”)|\bnan\b|\binf\b|\bNaN\b")),
     ("empty value", re.compile(r"\(\s*\)|:\s*[;,)]|,\s*,|;\s*;|\s+,|\s+;|\s+\.$")),
     ("unfilled format", re.compile(r"\{[A-Za-z_][^}]*\}|%[sd]\b")),
-    ("one with a plural", re.compile(r"(?<![\d.,])\b1 (?:(?!(?:of|in|per|to|and|or|a|an|the) )[a-z-]+ )?(?:wells|permits|jobs|cases|sites|projects|applications|reports(?! (?:a|an|no|none)\b)|"
+    # A district's own number is no count (2026-12-15): "Hudspeth County UWCD No. 1 permits wells here".
+    ("one with a plural", re.compile(r"(?<![\d.,])(?<!No\. )\b1 (?:(?!(?:of|in|per|to|and|or|a|an|the) )[a-z-]+ )?"
+                                     r"(?:wells|permits|jobs|cases|sites|projects|applications|"
+                                     r"reports(?! (?:a|an|no|none)\b)|"
                                      r"reporters|spills|events|tests|samples|stations|gauges|counties|plants|systems|"
                                      r"districts|letters|claims|structures|facilities|outfalls|dams|releases|losses|"
                                      r"violations|segments|units|records|policies|tracts|parcels|areas|zones|panels|plans|"
@@ -97,7 +100,8 @@ def self_test() -> bool:
         and [n for n, _x in lint("1 reports filed")] == ["one with a plural"]
     # "accounts" and "phases" joined the nouns on 2026-12-15, from the readiness engine's and the land score's lines.
     ok = ok and all([n for n, _x in lint(t)] == ["one with a plural"] for t in ("1 accounts new", "1 phases of 18")) \
-        and not lint("1 account new within a mile; 11 accounts; 1 phase of 18 months; 21 phases")
+        and not lint("1 account new within a mile; 11 accounts; 1 phase of 18 months; 21 phases") \
+        and not lint("Hudspeth County UWCD No. 1 permits wells here") and bool(lint("of them 1 permits were found"))
     print("line_lint self-test", "passed" if ok else "FAILED")
     return ok
 

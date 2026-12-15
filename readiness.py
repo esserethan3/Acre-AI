@@ -39,7 +39,7 @@ import argparse, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
-from landscore import acres_phrase, figure, searched               # noqa: E402
+from landscore import acres_phrase, figure, searched, volts        # noqa: E402
 try:                                                              # noqa: E402
     from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M  # noqa: E402
 except Exception:                                                 # pragma: no cover
@@ -236,13 +236,14 @@ def threshold_line(name: str, th, need: float, acres: float | None = None) -> st
     if per_acre:
         # two decimals, or as many more as it takes to tell the tract's figure from the rule's
         shown = next(m for d in (2, 3, 4, 6) for m in [f"{mine:,.{d}f}"] if m != f"{vol:,.{d}f}" or d == 6)
-        lead = f"{need:,.0f} acre-ft/yr on {acres:,.0f} acres is {shown} acre-ft an acre, so an application"
+        # the acres by the acreage ladder: "{acres:,.0f} acres" read "on 1 acres", and 4.2 acres as 4 (2026-12-15)
+        lead = f"{_afy(need)} acre-ft/yr on {_acres(acres)} is {shown} acre-ft an acre, so an application"
     elif th["unit"] == "afy":
-        lead = f"at {need:,.0f} acre-ft/yr an application"
+        lead = f"at {_afy(need)} acre-ft/yr an application"
     elif th["unit"] == "gal_per_year":
-        lead = f"at {need:,.0f} acre-ft/yr, {mine:,.0f} gallons a year, an application"
+        lead = f"at {_afy(need)} acre-ft/yr, {mine:,.0f} gallons a year, an application"
     else:
-        lead = f"{need:,.0f} acre-ft/yr averages {mine:,.0f} gallons a day, so an application"
+        lead = f"{_afy(need)} acre-ft/yr averages {mine:,.0f} gallons a day, so an application"
     counted = f", {th['counted']}" if th.get("counted") else ""
     rule = f" ({th['rule']})" if th.get("rule") else ""
     return (f"{name}: {lead} {'is over' if above else 'reaches'} the {vol:,.{2 if per_acre else 0}f} {words} at "
@@ -264,14 +265,28 @@ def _miles(m) -> str:
 _acres = acres_phrase
 
 
+def _afy(v: float) -> str:
+    """An annual volume in acre-feet, for a sentence that supplies the unit: whole from one acre-foot up, as these
+    lines have always said it, and to two decimals below one.
+
+    A whole number made half an acre-foot "0 acre-ft/yr": a one-acre tract under a cap of half an acre-foot an acre
+    was told its rules allow it nothing (2026-12-15). The acreage ladder beside this one mends the same for acres."""
+    if 0 < v < 0.005:
+        return "under 0.01"
+    return f"{v:,.2f}" if 0 < v < 1 else f"{v:,.0f}"
+
+
 def power_readiness(rec: dict, target: dict) -> dict:
     """Transmission, substation, grid activity, generation next door, the
     utility to call — read against the target load."""
     c = _component("power")
     load = float(target.get("load_mw") or 0.0)
     need_kv = voltage_for(load)
-    hv_m, hv_kv = _num(rec.get("parcel.grid_hv_m")), _num(rec.get("parcel.grid_hv_kv"))
-    any_m, any_kv = _num(rec.get("parcel.grid_line_m")), _num(rec.get("parcel.grid_line_kv"))
+    # A VOLTAGE IS READ THROUGH volts() (2026-12-15), as the site line and the industrial score read it. HIFLD writes
+    # -999999 where it records no voltage, and this read printed it: "nearest line is -999,999 kV 0.6 mi away — a
+    # distribution feeder". A voltage at or below nought is the absence of one.
+    hv_m, hv_kv = _num(rec.get("parcel.grid_hv_m")), volts(rec.get("parcel.grid_hv_kv"))
+    any_m, any_kv = _num(rec.get("parcel.grid_line_m")), volts(rec.get("parcel.grid_line_kv"))
     sub_m = _num(rec.get("parcel.substation_m"))
     measured = 0; s = 0.0
     if hv_m is None and any_m is None and sub_m is None:
@@ -288,13 +303,23 @@ def power_readiness(rec: dict, target: dict) -> dict:
         if load > 0:
             if kv >= need_kv:
                 c["estimates"].append(f"a {load:,.0f} MW load ordinarily interconnects at {need_kv:,.0f} kV or above; the nearest line qualifies — complexity: " + ("low" if hv_m <= 1.5 * MI else "moderate (a line extension of " + _miles(hv_m) + ")"))
-            else:
+            elif kv:
                 c["estimates"].append(f"a {load:,.0f} MW load wants {need_kv:,.0f} kV; the nearest line is {kv:,.0f} kV — a new tap or substation at transmission voltage is likely: complexity high")
                 c["penalties"].append(f"nearest transmission is {kv:,.0f} kV against a {need_kv:,.0f} kV need")
+            else:
+                # the line's voltage is not on the record: it read "the nearest line is 0 kV" and was penalised as
+                # a line of nought. The score is as it was, the lowest class; the words say what is not known.
+                c["estimates"].append(f"a {load:,.0f} MW load wants {need_kv:,.0f} kV; the voltage of the nearest "
+                                      "transmission line is not on the record — whether it qualifies is the "
+                                      "utility's answer")
+                c["confirm"].append("the voltage of the nearest transmission line — the record holds none; the "
+                                    "transmission service provider's map")
     elif any_m is not None:
         measured += 1
         s += 10.0 / (1.0 + any_m / 1000.0)
-        c["facts"].append(f"nearest line is {any_kv:,.0f} kV {_miles(any_m)} away — a distribution feeder" if any_kv else f"nearest line {_miles(any_m)} away, voltage unknown")
+        # a feeder under 10 kV is said to a decimal: 7.2 kV read "7 kV", and one under half a kilovolt "0 kV"
+        c["facts"].append(f"nearest line is {figure(any_kv)} kV {_miles(any_m)} away — a distribution feeder"
+                          if any_kv else f"nearest line {_miles(any_m)} away, voltage unknown")
         c["penalties"].append("no transmission-class line within reach — a large load would be a new build")
     if sub_m is not None:
         measured += 1
@@ -405,11 +430,15 @@ def water_readiness(rec: dict, target: dict) -> dict:
         if need > 0:
             big = need >= 1000
             if y >= 0.9:
-                c["estimates"].append(f"{need:,.0f} acre-ft/yr from groundwater is within what this aquifer ordinarily supports from a well field" + (" of several large wells" if big else ""))
+                c["estimates"].append(f"{_afy(need)} acre-ft/yr from groundwater is within what this aquifer "
+                                      "ordinarily supports from a well field"
+                                      + (" of several large wells" if big else ""))
             elif y >= 0.5:
-                c["estimates"].append(f"{need:,.0f} acre-ft/yr from groundwater alone is uncertain here; a test well and the district's permit decide")
+                c["estimates"].append(f"{_afy(need)} acre-ft/yr from groundwater alone is uncertain here; a test well "
+                                      "and the district's permit decide")
             else:
-                c["estimates"].append(f"{need:,.0f} acre-ft/yr will not come from this aquifer alone — plan on a utility supply or surface water")
+                c["estimates"].append(f"{_afy(need)} acre-ft/yr will not come from this aquifer alone — plan on a "
+                                      "utility supply or surface water")
                 c["penalties"].append("aquifer cannot be relied on for the target volume")
     if gcd is not None:
         measured += 1
@@ -527,47 +556,48 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         if one:
                             note = rule.get("one_formation_at_most_note")
                             c["facts"].append(f"{name}'s rules hold a tract to {cap:g} acre-ft per contiguous acre a "
-                                              f"year for all its formations together — {permitted:,.0f} acre-ft/yr "
+                                              f"year for all its formations together — {_afy(permitted)} acre-ft/yr "
                                               f"on this tract's {_acres(acres)} — and one formation to at most "
                                               f"{one:g}" + (f" ({note})" if note else "") + f" ({cite})")
                     else:
                         if zone_most:
                             counted = f" {by_zone['most_counted']}" if by_zone.get("most_counted") else ""
                             beside = (f", the figure of {zone_low}; in {zone_high} it is {zone_most:g}{counted}, "
-                                      f"{zone_most * acres:,.0f} acre-ft/yr on this tract, and the record does not "
+                                      f"{_afy(zone_most * acres)} acre-ft/yr on this tract, and the record does not "
                                       "place the tract in a zone")
                         each = ", for each aquifer layer under the land" if layered else ""
                         c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year"
-                                          f" — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)}{beside}"
+                                          f" — {_afy(permitted)} acre-ft/yr on this tract's {_acres(acres)}{beside}"
                                           f"{each} ({cite})")
                     if need > 0:
                         if permitted >= need and one and one * acres < need:
-                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {permitted:,.0f} the rules "
+                            c["estimates"].append(f"{_afy(need)} acre-ft/yr is within the {_afy(permitted)} the rules "
                                                   f"allow this acreage for all formations together, and over the "
-                                                  f"{one * acres:,.0f} one formation allows at {one:g} acre-ft an "
+                                                  f"{_afy(one * acres)} one formation allows at {one:g} acre-ft an "
                                                   "acre: it would take wells in more than one formation, each within "
                                                   "its own figure")
                         elif permitted >= need and depth_only and depth_least and depth_least * acres < need:
-                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {permitted:,.0f} the rules "
+                            c["estimates"].append(f"{_afy(need)} acre-ft/yr is within the {_afy(permitted)} the rules "
                                                   f"allow this acreage at {cap:g} acre-ft an acre, and over the "
-                                                  f"{depth_least * acres:,.0f} they allow a shallow well in the "
+                                                  f"{_afy(depth_least * acres)} they allow a shallow well in the "
                                                   "aquifers the record maps under this parcel: it turns on how deep "
                                                   "a well here is screened")
                         elif permitted >= need:
                             s += 8.0
-                            c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
+                            c["estimates"].append(f"the district's per-acre rule supports {_afy(need)} acre-ft/yr "
+                                                  "on this acreage alone; the permit is still the board's decision")
                         elif zone_most and zone_most * acres >= need:
-                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {permitted:,.0f} the rules "
+                            c["estimates"].append(f"{_afy(need)} acre-ft/yr is over the {_afy(permitted)} the rules "
                                                   f"allow this acreage in {zone_low} and within the "
-                                                  f"{zone_most * acres:,.0f} they allow it in {zone_high}: it turns "
+                                                  f"{_afy(zone_most * acres)} they allow it in {zone_high}: it turns "
                                                   "on which zone the tract lies in")
                         elif zone_most:
                             s -= 10.0
                             more = (need - zone_most * acres) / zone_most
                             c["penalties"].append("district cap short of the target in either zone: "
-                                                  f"{zone_most * acres:,.0f} acre-ft/yr allowed on {_acres(acres)} "
-                                                  f"in {zone_high} and {permitted:,.0f} in {zone_low}, against "
-                                                  f"{need:,.0f} needed — at least {more:,.0f} more contiguous acres "
+                                                  f"{_afy(zone_most * acres)} acre-ft/yr allowed on {_acres(acres)} "
+                                                  f"in {zone_high} and {_afy(permitted)} in {zone_low}, against "
+                                                  f"{_afy(need)} needed — at least {more:,.0f} more contiguous acres "
                                                   "of groundwater rights, or a utility supply")
                             c["estimates"].append(f"{name}'s rules mean the target needs roughly "
                                                   f"{need / zone_most:,.0f} contiguous acres of rights in "
@@ -577,7 +607,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                             n_need = math.ceil(need / permitted - 1e-9)
                             under = ", ".join(mapped[:-1]) + " and " + mapped[-1]
                             if n_need <= n_map:
-                                c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {permitted:,.0f} the "
+                                c["estimates"].append(f"{_afy(need)} acre-ft/yr is over the {_afy(permitted)} the "
                                                       "rules allow this acreage in one aquifer layer, and they count "
                                                       "the figure for each layer under the land: it would take "
                                                       f"wells in at least {n_need} of the {n_map} aquifers the "
@@ -587,10 +617,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                             else:
                                 s -= 10.0
                                 more = (need - permitted * n_map) / (cap * n_map)
-                                c["penalties"].append(f"district cap short of the target: {permitted:,.0f} "
+                                c["penalties"].append(f"district cap short of the target: {_afy(permitted)} "
                                                       f"acre-ft/yr allowed on {_acres(acres)} in each aquifer "
-                                                      f"layer, {permitted * n_map:,.0f} across the {n_map} aquifers "
-                                                      f"the record maps under this parcel, against {need:,.0f} "
+                                                      f"layer, {_afy(permitted * n_map)} across the {n_map} aquifers "
+                                                      f"the record maps under this parcel, against {_afy(need)} "
                                                       f"needed — about {more:,.0f} more contiguous acres of "
                                                       "groundwater rights, or a utility supply")
                                 c["estimates"].append(f"{name}'s {cap:g} af/ac rule, counted for each of {n_map} "
@@ -602,7 +632,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         else:
                             s -= 10.0
                             more = (need - permitted) / cap
-                            c["penalties"].append(f"district cap short of the target: {permitted:,.0f} acre-ft/yr allowed on {_acres(acres)} against {need:,.0f} needed — about {more:,.0f} more contiguous acres of groundwater rights, or a utility supply")
+                            c["penalties"].append(f"district cap short of the target: {_afy(permitted)} acre-ft/yr "
+                                                  f"allowed on {_acres(acres)} against {_afy(need)} needed — about "
+                                                  f"{more:,.0f} more contiguous acres of groundwater rights, or a "
+                                                  "utility supply")
                             c["estimates"].append(f"{name}'s {cap:g} af/ac rule means the target needs roughly {need / cap:,.0f} contiguous acres of rights")
                 elif by_aq and acres > 0:
                     # FIGURES BY AQUIFER AND NONE FOR THE TRACT (2026-12-15). Lost Pines GCD's Rule 9.1.A limits a
@@ -623,7 +656,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     c["facts"] += cases
                     if ranked:
                         c["facts"].append(f"on this tract's {_acres(acres)} that is at most "
-                                          + ", ".join(f"{v * acres:,.0f} acre-ft/yr from the {k}" for k, v in ranked)
+                                          + ", ".join(f"{_afy(v * acres)} acre-ft/yr from the {k}" for k, v in ranked)
                                           + " — each counted only on the acres that lie over that aquifer")
                         c["confirm"].append(f"{name}: which of these aquifers lie under this tract, and which a well "
                                             "here would produce from — the per-acre figure follows the aquifer")
@@ -633,19 +666,19 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         fit = [k for k, v in ranked if v * acres >= need]
                         if len(fit) == len(ranked):
                             s += 8.0
-                            c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on "
+                            c["estimates"].append(f"the district's per-acre rule supports {_afy(need)} acre-ft/yr on "
                                                   "this acreage alone in any aquifer it lists; the permit is still "
                                                   "the board's decision")
                         elif fit:
                             these = (f"the figure of the {fit[0]} allows" if len(fit) == 1 else
                                      "the figures of the " + ", ".join(fit[:-1]) + " and " + fit[-1] + " allow")
-                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is within what {these} on this acreage "
+                            c["estimates"].append(f"{_afy(need)} acre-ft/yr is within what {these} on this acreage "
                                                   "and over what the others allow: it turns on the aquifer a well "
                                                   "here reaches")
                         elif together * acres >= need:
-                            c["estimates"].append(f"{need:,.0f} acre-ft/yr is over the {best * acres:,.0f} any one "
+                            c["estimates"].append(f"{_afy(need)} acre-ft/yr is over the {_afy(best * acres)} any one "
                                                   f"aquifer allows on this acreage (the {best_k}) and within the "
-                                                  f"{together * acres:,.0f} the listed aquifers allow together: the "
+                                                  f"{_afy(together * acres)} the listed aquifers allow together: the "
                                                   "rules count acreage aquifer by aquifer, so it would take wells "
                                                   "in more than one, each within its own figure")
                             c["confirm"].append(f"{name}: that one tract may hold a permit in each aquifer beneath "
@@ -654,9 +687,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         else:
                             s -= 8.0
                             c["penalties"].append(f"district cap short of the target: at most "
-                                                  f"{together * acres:,.0f} acre-ft/yr on {_acres(acres)} from "
+                                                  f"{_afy(together * acres)} acre-ft/yr on {_acres(acres)} from "
                                                   + ("every aquifer the rule lists together" if layered
-                                                     else "the best aquifer") + f" against {need:,.0f} needed")
+                                                     else "the best aquifer") + f" against {_afy(need)} needed")
                 elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
                     by = rule["by_aquifer_afy_per_acre"]
                     c["facts"].append(f"{name} caps production by aquifer: " + ", ".join(f"{k} {v:g} af/ac" for k, v in by.items()) + f" ({cite})")
@@ -664,7 +697,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         best = max(by.values())
                         if best * acres < need:
                             s -= 8.0
-                            c["penalties"].append(f"district cap short of the target: at most {best * acres:,.0f} acre-ft/yr on {_acres(acres)} from the best aquifer against {need:,.0f} needed")
+                            c["penalties"].append(f"district cap short of the target: at most {_afy(best * acres)} "
+                                                  f"acre-ft/yr on {_acres(acres)} from the best aquifer against "
+                                                  f"{_afy(need)} needed")
                 elif cap or by_aq or rule.get("by_aquifer_afy_per_acre"):
                     # NO ACREAGE ON THE RECORD (2026-12-15). The three branches above multiply a figure out on the
                     # tract's acres. With none on the record the read said nothing of the district's rule at all,
@@ -715,25 +750,25 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                 break
                     least = _num(rng.get("least_afy_per_acre")) if rng else None
                     if most and acres > 0:
-                        low = f", and {least * acres:,.0f} at the least" if least else ""
-                        c["facts"].append(f"on this tract's {_acres(acres)} that is at most {most * acres:,.0f} "
+                        low = f", and {_afy(least * acres)} at the least" if least else ""
+                        c["facts"].append(f"on this tract's {_acres(acres)} that is at most {_afy(most * acres)} "
                                           f"acre-ft/yr{low} — it turns on {rng['turns_on']}")
                         if need > 0:
                             if least and least * acres >= need:
                                 s += 8.0
-                                c["estimates"].append(f"the district's rule supports {need:,.0f} acre-ft/yr on this "
+                                c["estimates"].append(f"the district's rule supports {_afy(need)} acre-ft/yr on this "
                                                       "acreage at its least figure; the permit is still the board's "
                                                       "decision")
                             elif most * acres >= need:
-                                over = f" and over the {least * acres:,.0f} they allow at the least" if least else ""
-                                c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {most * acres:,.0f} the "
+                                over = f" and over the {_afy(least * acres)} they allow at the least" if least else ""
+                                c["estimates"].append(f"{_afy(need)} acre-ft/yr is within the {_afy(most * acres)} the "
                                                       f"rules allow this acreage at most{over}: it turns on "
                                                       f"{rng['turns_on']}")
                             else:
                                 s -= 10.0
                                 c["penalties"].append("district rule short of the target: at most "
-                                                      f"{most * acres:,.0f} acre-ft/yr allowed on {_acres(acres)} "
-                                                      f"against {need:,.0f} needed")
+                                                      f"{_afy(most * acres)} acre-ft/yr allowed on {_acres(acres)} "
+                                                      f"against {_afy(need)} needed")
                     elif most:
                         c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
                                             "count the figure on them")
@@ -797,8 +832,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                 + " under this parcel")
                     if depth_least and acres > 0 and need > depth_least * acres:
                         tail += ((";" if tail else " —") + " at the least of those figures this tract's "
-                                 f"{_acres(acres)} would be permitted {depth_least * acres:,.0f} acre-ft/yr against "
-                                 f"{need:,.0f} needed")
+                                 f"{_acres(acres)} would be permitted {_afy(depth_least * acres)} acre-ft/yr against "
+                                 f"{_afy(need)} needed")
                     c["confirm"].append(f"{name}: {by_depth['says']} ({by_depth.get('rule') or cite}){tail}")
                 if zone_most:
                     c["confirm"].append(f"{name}: {by_zone['says']} ({by_zone.get('rule') or cite})")
@@ -844,7 +879,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
         if _named(water):
             s += 22.0
             c["facts"].append(f"inside {water}'s water CCN — certificated and obliged to serve (PUC)")
-            c["confirm"].append(f"{water}: capacity for {need:,.0f} acre-ft/yr and the connection cost — a will-serve letter" if need else f"{water}: a will-serve letter")
+            c["confirm"].append(f"{water}: capacity for {_afy(need)} acre-ft/yr and the connection cost — a "
+                                "will-serve letter" if need else f"{water}: a will-serve letter")
         else:
             c["facts"].append("no certificated water provider here (PUC CCN)")
             c["penalties"].append("no utility water — a well field or an extension agreement")
@@ -1366,7 +1402,8 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
 def readiness_text(r: dict) -> str:
     t = r["target"]
     out = [f"ACRE SITE READINESS: {r['readiness'] if r['readiness'] is not None else '—'}/100 — {r['verdict']}",
-           f"target: {t.get('label') or t.get('use')} · {t.get('load_mw', 0):,.0f} MW · {t.get('water_afy', 0):,.0f} acre-ft/yr · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
+           f"target: {t.get('label') or t.get('use')} · {t.get('load_mw', 0):,.0f} MW · "
+           f"{_afy(float(t.get('water_afy') or 0))} acre-ft/yr · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
            "why: " + "; ".join(r["reasons"])]
     for k, c in r["detail"].items():
         sc = c["score"]

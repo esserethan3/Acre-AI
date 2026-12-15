@@ -828,7 +828,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_fees.py",
-   "bytes":192057,
+   "bytes":194571,
    "derived":false,
    "failures":{},
    "note":"",

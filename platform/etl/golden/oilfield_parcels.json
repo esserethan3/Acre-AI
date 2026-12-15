@@ -57,7 +57,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
@@ -908,7 +908,7 @@
    "stores": {
     "oilfield_supply_wells": {
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
@@ -1771,7 +1771,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
@@ -2505,7 +2505,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
@@ -3228,7 +3228,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",
@@ -4409,7 +4409,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech/Yoakum.json.gz": "9b344885af464ff6"
@@ -5194,7 +5194,7 @@
     "oilfield_supply_wells": {
      "data/overlays/gcd.geojson": "c6750e449dc9c7da",
      "data/water/district_fee_schedules.json": "5f5ec5f8131ce30e",
-     "data/water/district_fees.json": "b7a25af44c165b5a",
+     "data/water/district_fees.json": "6dd75f49ad56d054",
      "data/water/district_rules.yaml": "9ec85234e7eaca84",
      "data/water/oilfield_supply_wells.json.gz": "5dee95cc50e36693",
      "data/water/sdr_tech.json": "46da9df0324ad424",

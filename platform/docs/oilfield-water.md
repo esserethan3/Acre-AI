@@ -5718,6 +5718,19 @@ record cites by hash is on `main`.
   the type check 63 against 71; the checkout took 60 seconds against 65. The job ended 15.3 minutes inside its
   30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
   `checks.sh`.
+- *2026-12-15, #270:* The fee store reads the document a district's oilfield block names, with Lost Pines GCD's
+  fee schedule: `46967aaa`, and a correction to its account of Starr County GCD's entry, `b2feb7de`. A first run
+  of `checks.sh`, on `46967aaa` alone, was stopped by hand three minutes in so that the correction could land
+  before anything was pushed. `checks.sh` then passed in full on `b2feb7de` in 13.2 minutes (04:31 to 04:45 UTC),
+  its ETL suite at 9,350 checks. Its runner-parity stage found no builder of a refreshed source, builder module,
+  refresh driver or requirements change, and ran nothing: the fee builder is in no refreshed source. Its smoke
+  job, tests run 3667 (id 49465559999), passed every step from 04:45 to 04:51 UTC. #270 merged with a merge
+  commit, `d0f1092b`, at 04:51 UTC. The push that merged it ran the full job, run 3668 (id 49466303380), from
+  04:51 to 05:07 UTC: every suite and the type check passed, in 16.6 minutes, against run 3666's 14.7. The ETL
+  suite took 7.3 minutes against 6.8, the app smoke 17 seconds against 17, the presentation suite 52 against 46,
+  the portal suite 123 against 101, the tenancy suite 39 against 38 and the type check 93 against 63; the checkout
+  took 55 seconds against 60. The job ended 13.4 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8012,13 +8025,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **Entries still only reported (from 2026-12-15):** Lone Star GCD alone, whose site refuses the reader. Post Oak
   Savannah, Lost Pines and Fayette County GCDs were read from their adopted rules that day (the last three
   sections of this page), each fetched once by the reader's route with the sha256 its oilfield block already held.
-- **A production fee the rules state reaches no line (from 2026-12-15):** five districts' rules settle a
-  production rate (`settles_a_production_rate` in `data/water/district_fees.json`). The fee line reads the
-  provider costs store and then the fee schedules store. Those give Cow Creek and Guadalupe County GCDs their
-  figures, and give Lost Pines, Neches and Trinity Valleys and Rusk County GCDs none, so a parcel in their
-  counties is told nothing of the fee. Lost Pines GCD charges $12.54 an acre-foot on what a permit authorizes,
-  pumped or not. Give the rules' fee store a production reading by hand, as it has for export, and a clause that
-  prints it.
+- **Three production fees read from a kept passage (from 2026-12-15):** the groundwater line now says the
+  production fee four districts' rules state (the last section of this page). Lost Pines GCD's was read against
+  its page. Guadalupe County, Neches and Trinity Valleys and Rusk County GCDs' were read from the passage the fee
+  store keeps from the build of 2026-09-17, because their documents are not on this machine. When each is next
+  fetched by the reader's route, read the whole rule. Rusk County GCD's Rule 10.7 introduces its fee among those
+  the District may adopt and lets it rise 3% a year: the store's finding that its rules state the rate may need
+  restating, and the line already says the rate in force is the District's to state.
 - **Lost Pines GCD's export fee is carried by year (from 2026-12-15):** $48.87 an acre-foot in 2026 and $65.16 in
   2027, then 3% more each year from January 1, 2028. Read Attachment A again before 2028. The crawl's store still
   lists no document for the District, and not the rules for Fayette County GCD: each fee record rests on the
@@ -17213,3 +17226,76 @@ a document the crawl lists too is read once.
 The suite's older loop over the districts whose rules state the rate takes three more checks, for Lost Pines
 GCD. The suite then passed in full: 9,350 checks, ten more than before. Pyright finds no error in the
 builder.
+
+## The production fee a district's own rules state, in the groundwater line (2026-12-15)
+
+**Why.** Five districts' rules settle a production rate (`settles_a_production_rate` in
+`data/water/district_fees.json`). The groundwater line of the site brief took its fee clause from the provider
+costs store, or else from the fee schedules store, and from nowhere else. So a parcel was told:
+
+- in Cow Creek GCD, the production fee, from the District's published schedule;
+- in Guadalupe County GCD, what a permit application costs, and nothing of the production fee;
+- in Lost Pines, Neches and Trinity Valleys or Rusk County GCD, nothing about fees at all.
+
+### A person's reading of which figures are the fee
+
+A record's passages carry every figure near fee language. Lost Pines GCD's schedule prints its export fee and
+its agricultural rate beside the production fee, and Rusk County GCD's rule lets its figure rise each year. No
+pattern tells those apart, so the figures a reader is told are a person's reading: `production` in the fee
+builder's `HAND_READ`, which the store carries whole in `hand_read_findings`.
+
+| District | Production fee, as the rules print it | Charged on |
+|---|---|---|
+| Guadalupe County GCD | $1.00 an acre-foot, agricultural; $0.10 per 1,000 gallons, other uses | permitted withdrawal |
+| Lost Pines GCD | $12.54 an acre-foot; agricultural $0.75 in 2026, $1.00 from 2027 | permitted volume |
+| Neches and Trinity Valleys GCD | $0.03 per 1,000 gallons; agricultural use $0.00 | nonexempt wells |
+| Rusk County GCD | $0.0425 per 1,000 gallons | permitted groundwater |
+
+- Each reading gives its rule and a quote. The suite holds every quote to the passage the store keeps for the
+  district.
+- Lost Pines GCD charges on what a permit authorizes, pumped or not (Rule 2.3.B), and the clause says so.
+- Neches and Trinity Valleys GCD leaves out wells for domestic or agricultural use that cannot produce more
+  than 100,000 gallons a day.
+- Rusk County GCD's Rule 10.7 opens "The District may adopt the following water use fees", and lets the figure
+  rise "at a cumulative rate not to exceed three percent (3%) per year". The clause says both, and that the rate
+  in force is the District's to state.
+- The reading lives in the store's meta and not in a district's record. A record is made again only where its
+  document is on disk, and three of these four documents are not.
+
+### What reads it
+
+- `oilfieldsupply.rules_production()` returns a reading only for a district whose rules settle a production
+  rate and whose fee a person has read. It takes no figure from a record's passages.
+- `oilfieldsupply.production_clause()` makes the sentence: the figures, what they are charged on, the rule, the
+  rule's caveat, and that a rule is not a bill.
+- `sitelines.groundwater_line` adds that sentence wherever the fee clause before it says nothing of
+  production. So Guadalupe County GCD keeps its application fee and gains the production fee, and Cow Creek and
+  Fayette County GCDs, whose schedules already state one, gain nothing.
+- The export line says when an export fee comes on top of the production fee the same rules state. Lost Pines
+  GCD's Rule 2.3.C charges it "in addition to" the production fee, so its line now ends its figures with "on top
+  of the production fee of $12.54 per acre foot permitted".
+
+A parcel in Bastrop or Lee County is now told: "Lost Pines Groundwater Conservation District's rules state a
+production fee of $12.54 per acre foot permitted, for agricultural use $0.75 per acre foot permitted in 2026
+and $1.00 from 2027, charged on the volume a permit authorizes, pumped or not (Attachment A, items 1 and 3,
+with Rule 2.3.B)", and that this is a rule and not a bill.
+
+### What moved, and what did not
+
+- `district_fees.json`: four readings in `hand_read_findings`; Lost Pines GCD's record marks its export fee as
+  on top of production; and the store's own account of `settles_a_production_rate` counts the store as it
+  stands, 5 of 72 districts, where it had said four of the 54. No finding moved.
+- The seven oilfield supply rows of the golden file were stale by the fee store's hash. No word moved, since no
+  golden row names Lost Pines GCD, and they are stamped again.
+- The oilfield supply line still gives the export fee alone, as before: water sold for a frac job usually
+  leaves the district.
+
+### Tests
+
+A new block of seven checks. The four readings, each quote in its district's kept passage. That every district
+whose rules settle a rate has a reading or a schedule that states its production fee. The clause for each, and
+none for a district that settles no rate or has no reading. Lost Pines GCD's export line. The groundwater line
+for a parcel in each of six districts. The store's count. And the clause and the export line on a made-up
+store. One older check, which holds the exact shape of an export reading, is restated with the new mark. The
+suite then passed in full: 9,357 checks, seven more than before. Pyright finds no error in the three
+modules changed.

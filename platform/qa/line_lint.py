@@ -43,7 +43,7 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
                                      r"violations|segments|units|records|policies|tracts|parcels|areas|zones|panels|plans|"
                                      r"entities|readings|measurements|storms|floods|earthquakes|reservoirs|springs|"
                                      r"operators|leases|formations|intervals|acres|lots|homes|buildings|crossings|"
-                                     r"years|months|weeks|days|hours|miles)\b")),
+                                     r"years|months|weeks|days|hours|miles|accounts|phases)\b")),
     ("one of the one", re.compile(r"(?<![\d.,])\b1 of the 1\b(?![.,]\d)")),
     ("doubled word", re.compile(r"\b([a-z]{3,}) \1\b")),
     ("doubled space", re.compile(r"\S  \S")),
@@ -95,6 +95,9 @@ def self_test() -> bool:
     # right; "1 reports filed" is still the noun, and caught.
     ok = ok and not lint("of them 1 reports a plug across that depth; 1 reports none across it; 1 reports no depth") \
         and [n for n, _x in lint("1 reports filed")] == ["one with a plural"]
+    # "accounts" and "phases" joined the nouns on 2026-12-15, from the readiness engine's and the land score's lines.
+    ok = ok and all([n for n, _x in lint(t)] == ["one with a plural"] for t in ("1 accounts new", "1 phases of 18")) \
+        and not lint("1 account new within a mile; 11 accounts; 1 phase of 18 months; 21 phases")
     print("line_lint self-test", "passed" if ok else "FAILED")
     return ok
 

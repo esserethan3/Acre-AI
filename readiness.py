@@ -831,7 +831,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
     if n is not None:
         measured += 1
         s += 6.0 * min(1.0, n / 10.0)
-        c["facts"].append(f"{n:,.0f} supply wells with a recorded depth within about a mile of the tract's centre point"
+        # A COUNT OF ONE TAKES THE SINGULAR (2026-12-15). The repository's line linter, run over this engine's lines
+        # on drawn records, found "1 supply wells", "held 1 years" and "1 accounts new".
+        c["facts"].append(f"{n:,.0f} supply well{'' if f'{n:,.0f}' == '1' else 's'} with a recorded depth within about "
+                          "a mile of the tract's centre point"
                           + (f", median depth {depth:,.0f} ft" if depth else "") + " (TWDB drillers' reports)")
         if depth and depth > 800:
             c["estimates"].append(f"wells here run {depth:,.0f} ft deep — a production well is a real capital item")
@@ -1148,20 +1151,28 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
         if tmin is not None:
             s += 12.0 if tmin >= 7 else 6.0
             tchk = rec.get("ownership.tenure_checked")
-            c["facts"].append(f"held at least {math.floor(tmin):,d} years — {basis} (StratMap rolls"
-                              + (f" {tchk}" if tchk else "") + ")")   # a floor of 7.5 is "at least 7"
+            # A FLOOR UNDER ONE YEAR (2026-12-15) read "held at least 0 years", which says nothing: the oldest roll
+            # that names this owner is under a year back, and the line now says that much.
+            fl = math.floor(tmin)                                          # a floor of 7.5 is "at least 7"
+            c["facts"].append((f"held at least {fl:,d} year{'' if fl == 1 else 's'}" if fl >= 1
+                               else "the rolls can show under a year of holding")
+                              + f" — {basis} (StratMap rolls" + (f" {tchk}" if tchk else "") + ")")
             if tmin >= 7:
                 c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
         elif tmax is not None:
-            c["facts"].append(f"held under {math.ceil(tmax):,d} years — {basis} (StratMap rolls)")
+            up = max(1, math.ceil(tmax))                                   # a ceiling of nought is still under 1 year
+            c["facts"].append(f"held under {up:,d} year{'' if up == 1 else 's'} — {basis} (StratMap rolls)")
     elif ten is not None:
         measured += 1
+        yrs = f"{ten:,.0f}"
+        held = ("held under a year (roll)" if yrs in ("0", "-0")
+                else f"held {yrs} year{'' if yrs == '1' else 's'} (roll)")
         if ten >= 15:
             s += 12.0
-            c["facts"].append(f"held {ten:,.0f} years (roll)")
+            c["facts"].append(held)
             c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
         else:
-            c["facts"].append(f"held {ten:,.0f} years (roll)")
+            c["facts"].append(held)
     if rec.get("parcel.roll_owner_changed") or rec.get("parcel.roll_new"):
         s -= 15.0
         rprev = rec.get("parcel.roll_prev")
@@ -1205,7 +1216,9 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
     if n1 is not None:
         measured += 1
         s += 10.0 * min(1.0, n1 / 100.0)
-        c["facts"].append(f"{n1:,.0f} accounts new within a mile since the earlier roll" + (f", {turn:g}% of neighbours changed hands" if turn is not None else "") + " (StratMap vintages, not sales)")
+        c["facts"].append(f"{n1:,.0f} account{'' if f'{n1:,.0f}' == '1' else 's'} new within a mile since the "
+                          "earlier roll" + (f", {turn:g}% of neighbours changed hands" if turn is not None else "")
+                          + " (StratMap vintages, not sales)")
     oz = rec.get("parcel.opportunity_zone")
     if oz and str(oz).upper() != "NONE":
         s += 6.0

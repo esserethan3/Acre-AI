@@ -1,0 +1,317 @@
+"""The engine sweep (2026-12-15): the readiness engine and the land score, read on records drawn with every field
+present, absent, empty, nought or one, and every line they say held to two tests.
+
+The water read printed "caps production per contiguous controlled acre (None)" of seven districts, and nobody saw it
+until the read was run for every district. A line of an engine is only ever seen for the records somebody reads. This
+tool reads the ones nobody does. It finds the fields the readiness engine reads in the engine's own source, so a field
+read later is swept as well, and the fields of a land-score parcel in the parcel's own declaration. It draws records
+from a fixed seed, so a run repeats. Every line is held to the shapes of a missing value (None, an empty pair of
+brackets, a doubled space, a comma with nothing before it) and to the line linter the oilfield lens's rows are held to
+(`line_lint.py`: an unfilled format, a count of one with a plural noun, a doubled word). A read that raises is a hit.
+
+    python3 platform/qa/engine_sweep.py [--records N] [--parcels N] [--seed S] [--root CHECKOUT]
+    python3 platform/qa/engine_sweep.py --self-test
+
+It exits 1 on any hit, and the ETL suite runs the same sweeps. It reads the engines and the county spec, and writes
+nothing. What it is not: a record it draws is not a real parcel, a pattern catches the defects it names and not every
+awkward sentence, and a field of a new kind (a list, a flag, a name) is typed in the tables here or drawn as a number.
+The first sweep, of the readiness engine, found twelve slots and five numbers. The linter then found a count of
+one with a plural noun in seven lines of the two engines, and the tenure lines said "at least 0 years" of a floor
+under one year.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import os
+import random
+import re
+import sys
+from typing import Any
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+SEED = 20261215
+# What a missing value looks like once it is printed.
+MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.|: —|—  ")
+# A nought that says nothing ("at least 0 years") or cannot be ("under 0 years").
+NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)")
+FIELD = re.compile(r"""rec(?:\.get\(|\[)\s*['"]([A-Za-z_.0-9]+)['"]""")
+# The readiness engine's fields that are not numbers, by kind. A field no table names is drawn as a number.
+LISTS: dict[str, list[str]] = {
+    "change.kinds": ["clearing", "new roof"], "diligence.blocking": ["a blocking finding"],
+    "diligence.material": ["a material finding"], "diligence.good": ["a finding in favour"],
+    "diligence.minor": ["a minor note"], "diligence.unread": ["scan.pdf"], "diligence.kinds": ["survey"],
+    "encumbrance.kinds": ["pipeline corridor"], "encumbrance.unmatched": ["an easement"]}
+FLAGS = ("change.fragile", "change.season_mismatch", "encumbrance.title_read", "ownership.owner_out_of_state",
+         "ownership.owner_is_entity", "parcel.homestead", "parcel.in_military", "parcel.tax_exempt",
+         "parcel.roll_owner_changed", "parcel.roll_new", "parcel.flood_zones_checked")
+TEXT: dict[str, str] = {
+    "change.from": "2020", "change.to": "2024", "parcel.taxroll_asof": "2026", "parcel.grid_upgrade_asof": "2026-06",
+    "ownership.tenure_checked": "2019 to 2025", "ownership.tenure_basis": "deed dates",
+    "geometry.largest_pad_ft": "1,200 by 1,450 ft", "geometry.taken": "floodplain and a pipeline corridor",
+    "parcel.bldg_source": "ML footprints", "parcel.county": "Bell", "parcel.dwelling_limitation": "shrink-swell",
+    "parcel.dwelling_suitability": "somewhat limited", "parcel.env_site_kind": "LPST",
+    "parcel.env_site_name": "Example site", "parcel.fuel_group": "grass", "parcel.grid_upgrade": "Example 345 kV line",
+    "parcel.intermodal": "Example terminal", "parcel.nonattainment": "Example area",
+    "parcel.opportunity_zone": "tract 48027", "parcel.pipeline_commodity": "natural gas",
+    "parcel.pipeline_operator": "Example Pipeline", "parcel.plant_proposed": "Example Solar",
+    "parcel.protected_area": "Example Preserve", "parcel.waterbody_kind": "reservoir",
+    "parcel.waterbody_name": "Example Lake", "parcel.wetland_type": "freshwater emergent wetland",
+    "parcel.zoning_code": "R-1", "parcel.critical_habitat": "an example species", "parcel.edwards_zone": "recharge",
+    "parcel.pgma": "Example PGMA", "parcel.exemptions": "HS"}
+ALT: dict[str, list[str]] = {
+    "parcel.protected_area_kind": ["fee", "easement", "designation"],
+    "parcel.zoning_class": ["residential", "industrial", "other"], "parcel.in_city": ["NONE", "Temple"],
+    "parcel.etj_of": ["NONE", "Temple"], "parcel.water_ccn": ["NONE", "Bell County WCID 1"],
+    "parcel.gcd": ["Clearwater UWCD", "NONE", "Hill Country UWCD", "Hays Trinity GCD",
+                   "Goliad County Groundwater Conservation District"],
+    "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast"], "parcel.special_appraisal": ["open-space", "none"],
+    "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
+    "parcel.grid_upgrade_status": ["planned", "conceptual"], "parcel.stream_kind": ["intermittent", "perennial"]}
+DICTS: dict[str, dict[str, Any]] = {
+    "confirmed.power": {"mw": 150.0, "station": "Example", "authority": "Example TSP", "date": "2026-09-01",
+                        "note": "a note", "in_service": "2028"},
+    "confirmed.water": {"afy": 400.0, "source": "Example utility", "authority": "Example", "date": "2026-09-01",
+                        "note": "a note"}}
+INTS: dict[str, list[int]] = {"geometry.net_pieces": [1, 2], "geometry.pads": [1, 3], "diligence.docs": [1, 4]}
+# A land-score parcel's fields that take one of a few words: the words the engines compare them to, and one other.
+PARCEL_TEXT: dict[str, tuple[str, ...]] = {
+    "water_strategy": ("individual_well", "public_water_ccn", "centralized_groundwater"),
+    "sewer_strategy": ("ossf_septic", "public_sewer"),
+    "septic_suitability": ("Very limited", "Somewhat limited", "Not limited", ""),
+    "slope_method": ("zonal 3DEP mean over the polygon", "")}
+# The districts a drawn land-score parcel may lie in: real ones, and one no store knows.
+DISTRICTS = ("Clearwater UWCD", "Hays Trinity GCD", "Hill Country UWCD", "Barton Springs/Edwards Aquifer CD", "Example")
+
+
+def defects(line: str) -> list[tuple[str, str]]:
+    """(what, the text around it) for each defect a line shows: a missing value's shape, or a pattern of the linter."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import line_lint
+    out: list[tuple[str, str]] = []
+    m = MISSING.search(line)
+    if m:
+        out.append(("a missing value", line[max(0, m.start() - 80):m.end() + 80]))
+    m = NOUGHT.search(line)
+    if m:
+        out.append(("a nought that says nothing", line[max(0, m.start() - 80):m.end() + 80]))
+    return out + line_lint.lint(line)
+
+
+def _engines(root: str) -> None:
+    if root not in sys.path:
+        sys.path.insert(0, root)
+
+
+def readiness_fields(root: str = ROOT) -> list[str]:
+    """Every field of a record the readiness engine's source reads."""
+    with open(os.path.join(root, "readiness.py"), encoding="utf-8") as fh:
+        return sorted(set(FIELD.findall(fh.read())))
+
+
+def _kinds(key: str, demo: dict[str, Any]) -> list[Any]:
+    """The values a field of the readiness engine is drawn from, by its kind."""
+    if key in LISTS:
+        return [LISTS[key], []]
+    if key in FLAGS:
+        return [True, False]
+    if key in DICTS:
+        return [DICTS[key], {}]
+    if key in INTS:
+        return list(INTS[key])
+    if key in ALT:
+        return list(ALT[key])
+    if key in TEXT:
+        return [TEXT[key], ""]
+    v = demo.get(key)
+    if isinstance(v, bool):
+        return [True, False]
+    if isinstance(v, str):
+        return [v, ""]
+    if isinstance(v, (int, float)):
+        return [v, 0, 1, v * 0.01, v * 10]
+    return [12.0, 0, 1, 0.3, 4000.0]
+
+
+def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
+    """The readiness engine on drawn records, against each target use in turn: its fields, how many lines it said, and
+    every hit as (what, the text around it)."""
+    _engines(root)
+    import readiness
+    keys = readiness_fields(root)
+    values = {k: _kinds(k, readiness.DEMO) for k in keys}
+    uses = list(readiness.TARGETS)
+    rng = random.Random(seed)
+    hits: list[tuple[str, str]] = []
+    said = 0
+    for i in range(records):
+        share = rng.choice((0.5, 0.75, 0.9, 1.0))
+        rec: dict[str, Any] = {k: rng.choice(values[k]) for k in keys if rng.random() < share}
+        if rng.random() < 0.15:
+            for k in rng.sample(keys, min(12, len(keys))):
+                rec[k] = None
+        try:
+            r = readiness.readiness(dict(rec), uses[i % len(uses)])
+            text = readiness.readiness_text(r)
+        except Exception as e:                                              # noqa: BLE001  a read that raises is a hit
+            hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
+            continue
+        for kind in ("facts", "estimates", "confirm", "penalties", "reasons"):
+            for line in r.get(kind) or []:
+                said += 1
+                hits += defects(str(line))
+        if re.search(r"\bNone\b|\bnan\b", text):
+            hits.append(("a missing value", "the text of a read"))
+    return {"fields": len(keys), "records": records, "lines": said, "hits": hits}
+
+
+def _options(f: dataclasses.Field[Any]) -> list[Any]:
+    """The values a field of a land-score parcel is drawn from, by its declared type. A field that is never absent
+    (its type names no None) draws no None."""
+    t = str(f.type)
+    if "bool" in t:
+        out: list[Any] = [None, True, False]
+    elif "float" in t:
+        out = [None, 0, 0.3, 1, 1.0, 2, 12.0, 400.0]
+    elif "int" in t:
+        out = [None, 0, 1, 2, 7]
+    elif "list" in t:
+        out = [None, [], ["Example"]]
+    elif "str" in t:
+        out = [None] + list(PARCEL_TEXT.get(f.name, ("", "Example")))
+    else:
+        out = [None]
+    return out if "None" in t else ([x for x in out if x is not None] or out)
+
+
+def _strings(result: dict[str, Any]) -> list[str]:
+    """Every sentence a land-score result says: drivers, penalties, the words of its evidence rows, its gates."""
+    out: list[str] = []
+    for sub in result["subscores"].values():
+        out += [str(s) for s in list(sub.drivers) + list(sub.penalties)]
+        for e in sub.evidence or []:
+            out += [str(e[part]) for part in ("item", "source", "treatment") if e.get(part)]
+            if isinstance(e.get("value"), str):
+                out.append(e["value"])
+    out += [str(g[1]) for g in result.get("blocking_gates") or []]
+    out += [str(e["treatment"]) for e in result.get("missing_data") or [] if e.get("treatment")]
+    return out
+
+
+def sweep_landscore(parcels: int = 1500, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
+    """The land score on drawn parcels, in counties of the spec, under each strategy in turn."""
+    _engines(root)
+    import landscore
+    from landlocation import LocationInputs
+    from landspec import Ownership, Parcel, load
+    spec = load(os.path.join(root, "county_rules.yaml"))
+    counties = spec["counties"]
+    strategies = list(landscore.STRATEGIES)
+    # The counties where the development test runs to its sell-out rows, found by one plain tract in each: a draw
+    # over all 254 would seldom reach those lines.
+    priced = []
+    for c in counties:
+        probe = Parcel(county=c["name"], gross_acres=6.0, land_value=120000.0, road_frontage_ft=600.0,
+                       over_trinity_or_edwards=True)
+        try:
+            rows = landscore.score(spec, c, probe, strategies[0])["subscores"]["financial"].evidence or []
+        except Exception:                                                   # noqa: BLE001  the sweep itself will say
+            rows = []
+        if any("sell-out" in str(e.get("item")) for e in rows):
+            priced.append(c)
+    priced = priced or counties
+    pf = [(f, _options(f)) for f in dataclasses.fields(Parcel)]
+    of = [(f, _options(f)) for f in dataclasses.fields(Ownership)]
+    rng = random.Random(seed)
+    hits: list[tuple[str, str]] = []
+    said = 0
+
+    def pick(opts: list[Any], share: float) -> Any:
+        return rng.choice(opts) if rng.random() < share else None
+
+    for i in range(parcels):
+        county = rng.choice(priced if rng.random() < 0.35 else counties)
+        share = rng.choice((0.4, 0.7, 0.9, 1.0))
+        own = Ownership(**{f.name: (rng.choice(o) if rng.random() < share or "None" not in str(f.type) else None)
+                           for f, o in of})
+        kw: dict[str, Any] = {}
+        for f, o in pf:
+            kw[f.name] = rng.choice(o) if rng.random() < share or "None" not in str(f.type) else None
+        kw["county"], kw["ownership"] = county["name"], own
+        kw["location"] = None if rng.random() < 0.2 else LocationInputs(
+            lat=pick([30.2, 31.1, 29.5, 0], share), lon=pick([-97.7, -98.4, -99.9, 0], share),
+            isochrone_minutes=pick([{"Austin": 35.0}, {}], share), school_district=pick(["Example ISD", ""], share),
+            school_rating=pick(["A", "C", "F", "", "Not Rated"], share),
+            broadband_100_20_available=pick([True, False], share), on_growth_corridor=pick([True, False], share),
+            frontage_road_class=pick(["state_highway", "fm_road", "county_road", ""], share),
+            median_home_value=pick([0, 250000.0, 900000.0], share))
+        # A tract of a size and a land value its pro forma takes, most of the time: the cost stack declines a land
+        # value outside $500 to $250,000 an acre, and a draw of unrelated numbers seldom falls inside.
+        if rng.random() < 0.8:
+            kw["gross_acres"] = rng.choice((0.3, 1.0, 2.0, 6.0, 12.0, 40.0, 400.0))
+        if kw["gross_acres"] and rng.random() < 0.6:
+            kw["land_value"] = kw["gross_acres"] * rng.choice((2000.0, 20000.0, 60000.0))
+        if rng.random() < 0.6:
+            kw["gcds"] = rng.sample(DISTRICTS, rng.choice((1, 2)))
+        if rng.random() < 0.6:
+            kw["gcd"] = rng.choice(DISTRICTS)
+        try:
+            result = landscore.score(spec, county, Parcel(**kw), strategies[i % len(strategies)])
+        except Exception as e:                                              # noqa: BLE001  a score that raises is a hit
+            hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
+            continue
+        for line in _strings(result):
+            said += 1
+            hits += defects(line)
+    return {"fields": len(pf) + len(of), "parcels": parcels, "lines": said, "hits": hits}
+
+
+def self_test(quiet: bool = False) -> int:
+    """The tests each kind of defect is told by, on made-up lines."""
+    bad = ["main line () 1.1 mi (FRA)", "planned transmission: None, 2.0 mi away", "a  pipeline crosses within 60 m",
+           "Temple (, 1,020 MW) 5.6 mi away", "(ERCOT GIS report )", "held at least 1 years — deed dates",
+           "1 supply wells with a recorded depth", "1 accounts new within a mile", "× 1 lots; 1 phases of 18 months",
+           "held at least 0 years — StratMap vintages", "held under 0 years — deed dates (StratMap rolls)"]
+    good = ["main line (BNSF) 1.1 mi (FRA)", "planned transmission, 2.0 mi away (ERCOT TPIT 2026-06)",
+            "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)",
+            "held at least 1 year — deed dates (StratMap rolls)", "1 supply well with a recorded depth",
+            "11 supply wells with a recorded depth", "1 account new within a mile since the earlier roll",
+            "inside the city limits of Temple, zoned R-1 (residential)", "no mapped wetland within 500 m (NWI)",
+            "the rolls can show under a year of holding — deed dates (StratMap rolls)", "under 0.5 acre of wetland",
+            "0 accounts new within a mile since the earlier roll (StratMap vintages, not sales)"]
+    fails = [f"not told: {x}" for x in bad if not defects(x)]
+    fails += [f"told of a clean line: {x}" for x in good if defects(x)]
+    if not quiet:
+        print("engine_sweep self-test " + ("passed" if not fails else "FAILED: " + "; ".join(fails)))
+    return len(fails)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    ap.add_argument("--records", type=int, default=1200)
+    ap.add_argument("--parcels", type=int, default=1500)
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return 1 if self_test() else 0
+    rd = sweep_readiness(a.records, a.seed, a.root)
+    ls = sweep_landscore(a.parcels, a.seed, a.root)
+    print(f"readiness engine: {rd['fields']} fields, {rd['records']:,} records, {rd['lines']:,} lines, "
+          f"{len(rd['hits'])} hits")
+    print(f"land score: {ls['fields']} fields, {ls['parcels']:,} parcels, {ls['lines']:,} lines, "
+          f"{len(ls['hits'])} hits")
+    seen: set[tuple[str, str]] = set()
+    for what, text in rd["hits"] + ls["hits"]:
+        shape = (what, re.sub(r"[\d,.]+", "#", text)[:70])
+        if shape not in seen:
+            seen.add(shape)
+            print(f"  {what}: …{text}…")
+    return 1 if rd["hits"] or ls["hits"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

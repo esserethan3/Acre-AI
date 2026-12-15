@@ -53216,6 +53216,134 @@ del (_dofcc15, _rdcc15, _ymlcc15, _qacc15, _spcc15, _rqcc15, _fhcc15, _rucc15, _
      _o150cc15, _o300cc15, _o3000cc15, _t326cc15, _t1251cc15, _bcc15, _mcc15, _xcc15, _clcc15, _XRcc15, _gcc15,
      _hcc15)
 
+# -------------------- application thresholds read from four of the rulebooks held since (2026-12-15)
+# Eight more rulebooks came to this machine later that day, seven of them new texts, and six of those entries listed
+# no volume at which the rules ask more of an application. Each of the six texts was searched as the thirty before
+# them were, for a yearly or daily volume beside a study, a test, a hearing or the General Manager, and every page
+# the search found was read. Four state one. Rusk County GCD sends a request of 200 acre-feet a year or more to its
+# Board, and asks monitor wells round a project permitted for more than 5,000. Bee GCD asks an assessment and an
+# aquifer test report over 1,000. Hill Country UWCD holds a public hearing on any request over 2, and asks a
+# hydrogeologic study from 40, or from 20 in the areas its Rule 9 lets it designate. Southwestern Travis County GCD
+# sets its aquifer-test tiers at 1,000,000 and 10,000,000 gallons a year: its entry told them in prose already, and
+# lists them now. The search found no such volume in McMullen GCD's rules or Goliad County GCD's.
+print("\nFour more entries list the volumes at which their rules ask more of an application")
+import readiness as _rdfo15                                                   # noqa: E402
+import yaml as _ymlfo15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhfo15:
+    _rufo15 = _ymlfo15.safe_load(_fhfo15)["districts"]
+_RKfo15 = "Rusk County Groundwater Conservation District"
+_BEfo15 = "Bee Groundwater Conservation District"
+_HCfo15 = "Hill Country UWCD"
+_STfo15 = "Southwestern Travis County Groundwater Conservation District"
+_TIERfo15 = "what_the_volume_is_actually_tested_against"
+_STUDYfo15 = "hydrogeologic_study_for_larger_requests"
+# {entry: [(the field that states the figure, volume, unit, reached_when, under, the figure as that field states it)]}
+_NEWfo15 = {
+    _RKfo15: [("who_acts_on_an_application", 200, "afy", None, None, "less than 200 acre-feet/year"),
+              ("large_scale_pumping_projects", 5000, "afy", "above", None, "for more than 5,000 acre-feet/year")],
+    _BEfo15: [("hydrogeological_assessment", 1000, "afy", "above", None,
+               "more than 1000 acre-feet of groundwater annually")],
+    _HCfo15: [("who_acts_on_an_application", 2, "afy", "above", None,
+               "Other than applications to produce two acre-feet of groundwater or less per year"),
+              (_STUDYfo15, 20, "afy", None, 40, "seeking 20 acre feet of groundwater per year or more"),
+              (_STUDYfo15, 40, "afy", None, None, "seeking 40 acre feet of groundwater per year or more")],
+    _STfo15: [(_TIERfo15, 1000000, "gal_per_year", None, 10000000, "1,000,000 to 10,000,000 gallons a year: Tier 2"),
+              (_TIERfo15, 10000000, "gal_per_year", "above", None, "Over 10,000,000 gallons a year: Tier 3")],
+}
+_allfo15 = {_k: _e["application_thresholds"] for _k, _e in _rufo15.items()
+            if isinstance(_e, dict) and _e.get("application_thresholds")}
+check(set(_NEWfo15) <= set(_allfo15) and len(_allfo15) >= 35 and sum(len(_v) for _v in _allfo15.values()) >= 59
+      and all([(_t["volume"], _t["unit"], _t.get("reached_when"), _t.get("under")) for _t in _allfo15[_k]]
+              == [_w[1:5] for _w in _want] and all(_w[5] in _rufo15[_k][_w[0]] for _w in _want)
+              and _rufo15[_k]["source_url"] == _rufo15[_k]["oilfield"]["source_url"]
+              for _k, _want in _NEWfo15.items()),
+      f"{len(_allfo15)} entries list {sum(len(_v) for _v in _allfo15.values())} application thresholds. The four read "
+      "from the rulebooks held since carry eight, each figure stated in a field of its entry, from the rulebook the "
+      "entry and its oilfield block both name")
+
+
+def _lnfo15(key, need, acres=200.0):
+    _w = _rdfo15.water_readiness({"parcel.gcd": key, "parcel.gross_acres": acres}, {"water_afy": need})
+    return [_c for _c in _w["confirm"] if " at which the rules ask " in _c]
+
+
+def _saidfo15(key, need, *words):
+    """One line for each of the words, in their order, and no other threshold line."""
+    _l = _lnfo15(key, need)
+    return len(_l) == len(words) and all(_wd in _x for _wd, _x in zip(words, _l))
+
+
+check(_saidfo15(_RKfo15, 199.0) and _saidfo15(_RKfo15, 200.0, "reaches the 200 acre-ft a year")
+      and "notice, a hearing and action by the Board, where the General Manager may" in _lnfo15(_RKfo15, 200.0)[0]
+      and "(Rule 9.3(e-1))" in _lnfo15(_RKfo15, 200.0)[0]
+      and _saidfo15(_RKfo15, 5000.0, "reaches the 200 acre-ft a year")
+      and _saidfo15(_RKfo15, 5001.0, "reaches the 200 acre-ft a year", "is over the 5,000 acre-ft a year")
+      and "at least three monitor wells within 50 feet of the property boundaries" in _lnfo15(_RKfo15, 5001.0)[1]
+      and "suspended for the rest of its term at 75 feet" in _lnfo15(_RKfo15, 5001.0)[1]
+      and "permitted after December 8, 2025" in _lnfo15(_RKfo15, 5001.0)[1]
+      and "(Rule 9.11(a)-(c))" in _lnfo15(_RKfo15, 5001.0)[1],
+      "  Rusk County GCD: its General Manager may grant a request of less than 200 acre-feet a year, so 199 is told "
+      "of nothing and 200 of the Board. A need of 5,000 is told of no more, and 5,001 of the three monitor wells a "
+      "project permitted for more than 5,000 owes, with the falls in their level that suspend its permit")
+check(_saidfo15(_BEfo15, 1000.0) and _saidfo15(_BEfo15, 1001.0, "is over the 1,000 acre-ft a year")
+      and "a hydrogeological assessment by a Professional Geoscientist" in _lnfo15(_BEfo15, 1001.0)[0]
+      and "an aquifer test report within 60 days of the well being built" in _lnfo15(_BEfo15, 1001.0)[0]
+      and "asked of a new well and of an amendment for an existing well" in _lnfo15(_BEfo15, 1001.0)[0]
+      and "not asked of a replacement well (Rule 6(h))" in _lnfo15(_BEfo15, 1001.0)[0],
+      "  Bee GCD: a need of 1,000 acre-feet a year is told of nothing, and 1,001 of the assessment the Board "
+      "approves before the application is complete and the aquifer test report that follows the well, asked of a "
+      "new well and of an amendment and not of a replacement well")
+check(_saidfo15(_HCfo15, 2.0) and _saidfo15(_HCfo15, 3.0, "is over the 2 acre-ft a year")
+      and "a public hearing with published notice" in _lnfo15(_HCfo15, 3.0)[0]
+      and _saidfo15(_HCfo15, 19.0, "is over the 2 acre-ft a year")
+      and _saidfo15(_HCfo15, 20.0, "is over the 2 acre-ft a year", "reaches the 20 acre-ft a year")
+      and "asked at this volume only where the water is withdrawn within a High Historical Groundwater Use Area, its "
+          "buffer zone or a Critical Groundwater Depletion Area" in _lnfo15(_HCfo15, 20.0)[1]
+      and _saidfo15(_HCfo15, 39.0, "is over the 2 acre-ft a year", "reaches the 20 acre-ft a year")
+      and _saidfo15(_HCfo15, 40.0, "is over the 2 acre-ft a year", "reaches the 40 acre-ft a year")
+      and "a hydrogeologic study by a Professional Geoscientist" in _lnfo15(_HCfo15, 40.0)[1]
+      and "only where" not in _lnfo15(_HCfo15, 40.0)[1]
+      and all("(Rule 5.4(B))" in _x for _x in _lnfo15(_HCfo15, 20.0) + _lnfo15(_HCfo15, 40.0)),
+      "  Hill Country UWCD: two acre-feet a year is told of nothing and three of the public hearing. Twenty is told "
+      "of the study as well, asked at that volume only in an area the District has designated, and forty of the "
+      "study anywhere in the District, the line of the areas no longer said")
+check(_saidfo15(_STfo15, 3.0) and _saidfo15(_STfo15, 3.1, "reaches the 1,000,000 gallons a year")
+      and "a Tier 2 aquifer test" in _lnfo15(_STfo15, 3.1)[0]
+      and "sealed by a registered Professional Engineer or Professional Geoscientist" in _lnfo15(_STfo15, 3.1)[0]
+      and "the table takes from 1,000,000 gallons a year and the paragraph under it from more than that"
+          in _lnfo15(_STfo15, 3.1)[0]
+      and _saidfo15(_STfo15, 30.0, "reaches the 1,000,000 gallons a year")
+      and _saidfo15(_STfo15, 31.0, "is over the 10,000,000 gallons a year")
+      and "a Tier 3 aquifer test and report" in _lnfo15(_STfo15, 31.0)[0]
+      and "at least one observation well in the same aquifer within 1000 feet" in _lnfo15(_STfo15, 31.0)[0]
+      and "(Rule 3.4(A)(4), its table and (c))" in _lnfo15(_STfo15, 31.0)[0]
+      and all("of a proposed new well" in _lnfo15(_STfo15, _n)[0] for _n in (3.1, 31.0)),
+      "  Southwestern Travis County GCD: three acre-feet a year is 977,553 gallons and is told of nothing. 3.1 is "
+      "over a million and is told of the Tier 2 test, as 30 is. 31 is over ten million and is told of Tier 3 alone, "
+      "each asked of a proposed new well")
+_mvfo15 = []
+_kfo15 = _nfo15 = _efo15 = _keepfo15 = _afo15 = _bfo15 = None
+for _kfo15 in _NEWfo15:
+    for _nfo15 in (30.0, 300.0, 6000.0):
+        _afo15 = _rdfo15.water_readiness({"parcel.gcd": _kfo15, "parcel.gross_acres": 200.0}, {"water_afy": _nfo15})
+        _efo15 = _rdfo15.district_rules()[_kfo15]
+        _keepfo15 = _efo15["application_thresholds"]
+        _efo15["application_thresholds"] = []
+        try:
+            _bfo15 = _rdfo15.water_readiness({"parcel.gcd": _kfo15, "parcel.gross_acres": 200.0},
+                                             {"water_afy": _nfo15})
+        finally:
+            _efo15["application_thresholds"] = _keepfo15
+        if not (_afo15["score"] == _bfo15["score"]
+                and all(_afo15[_f] == _bfo15[_f] for _f in ("facts", "estimates", "penalties"))
+                and [_c for _c in _afo15["confirm"] if " at which the rules ask " not in _c] == _bfo15["confirm"]):
+            _mvfo15.append((_kfo15, _nfo15))
+check(not _mvfo15,
+      "  a threshold is a step in an application: with the four lists taken away, each entry's score, facts, "
+      "estimates, penalties and other things to confirm are the same at 30, 300 and 6,000 acre-feet a year")
+del (_rdfo15, _ymlfo15, _fhfo15, _rufo15, _RKfo15, _BEfo15, _HCfo15, _STfo15, _TIERfo15, _STUDYfo15, _NEWfo15,
+     _allfo15, _lnfo15, _saidfo15, _mvfo15, _kfo15, _nfo15, _efo15, _keepfo15, _afo15, _bfo15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

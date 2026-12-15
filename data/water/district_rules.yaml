@@ -3755,6 +3755,19 @@ districts:
     level_3_curtailment: "at Level 3 curtailment is mandatory, not discretionary: 'The District shall curtail groundwater production under DFC Threshold Level 3 as follows: i. All groundwater production shall be reduced at the same time. ii. Groundwater production shall be reduced based on a pro rata formula to be determined by the Board by the time the DFC Threshold Level 3 is reached.' Reductions are measured against actual production — 'the maximum production from a well or aggregate of wells that has been put to beneficial use in any permitted year'"
     new_production_is_cut_harder: "Rule 8.2(d)(3)(F)(iii): the pro rata formula 'will be applied to groundwater production on a different ratio, based on whether the production was existing as of December 8, 2025, or new production that was not in existence before December 8, 2025', and the District's own illustration is that existing production 'may be curtailed by X% of production and existing non-historic permits may be curtailed by 2(X)%'. A project permitted after 8 December 2025 should expect roughly twice the cut of an incumbent at Level 3. The multiplier is the District's example and not yet an adopted formula — the Board sets the actual ratio by the time Level 3 is reached"
     thresholds_are_relative_not_absolute: "the 65, 80 and 90 are percentages of an adopted DFC drawdown, not depths in feet. The feet they correspond to live in the District's Certified Management Plan, which was not read here, and they differ by aquifer. None of these figures is a volume"
+    who_acts_on_an_application: "Rule 9.3(e-1): 'Permit Applications for groundwater production of less than 200 acre-feet/year may be granted by the District’s General Manager if the application meets the requirements of the District’s Rules.' Then 'The General Manager may grant such administratively complete permit applications without notice, hearing, or further action by the Board', with a report of the permits granted to the Board. A request of 200 acre-feet a year or more goes to the Board. Rule 9.9(a)(2) sends an amendment that raises the authorized withdrawal to the Board as well, 'provided that the General Manager may rule on the first application for an amendment to an operating permit for an increase in total groundwater production up to, but not exceeding, 20 percent of the initially authorized total production amount or does not exceed 200 acre-feet/year without notice, hearing, or further action of the Board'"
+    large_scale_pumping_projects: "Rule 9.11, LARGE SCALE GROUNDWATER PUMPING PROJECTS, reaches an entity whose production wells were permitted in the District after a date the rule prints in brackets, December 8, 2025, 'for more than 5,000 acre-feet/year'. Such an entity 'shall, prior to the production of groundwater, install and maintain at least three (3) monitor wells within 50 feet of the subject property boundaries, the location of which are subject to approval by the District'. The District records a baseline static level in them within 30 days of their completion, and the level in each at the start of every month once pumping begins. Rule 9.11(b): where 'the average static level in all monitoring wells falls 50 feet below' that baseline 'for three (3) consecutive months, the District shall temporarily suspend a pumping permit or reduce the permitted production amount' until the level is back. Rule 9.11(c): at 75 feet below it 'the District shall suspend the permitted pumping throughout the remainder of the permit period'"
+    application_thresholds:
+      - volume: 200
+        unit: afy
+        asks: notice, a hearing and action by the Board, where the General Manager may grant a smaller request without them
+        rule: Rule 9.3(e-1)
+      - volume: 5000
+        unit: afy
+        reached_when: above
+        asks: at least three monitor wells within 50 feet of the property boundaries before production, at places the District approves, with the permit suspended or cut where their average level falls 50 feet below its baseline for three months and suspended for the rest of its term at 75 feet
+        counted: asked of an entity whose production wells were permitted after December 8, 2025, a date the rule prints in brackets
+        rule: Rule 9.11(a)-(c)
     source_title: "Rusk County Groundwater Conservation District Rules, adopted December 8, 2025 (the district site's link text reads \"RCGCD Rules Adopted 12-8-25\")"
     source_url: "https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf"
     as_of: "2025-12-08"
@@ -4779,6 +4792,19 @@ districts:
     exempt_gpd: 25000
     exempt_note: "the statutory limb with the district's own conversion printed — a well 'incapable of producing more than 25,000 gallons per day (17.36 gallons per minute) in total' is exempt from permitting, and a well may qualify by installing a flow restrictor limiting production to that rate. Coal and lignite mining wells are separately exempt. Rule 3.4 is explicit that groundwater withdrawn from a well exempt from permitting is still 'subject to any applicable District production and export fees'"
     export: "Rule 3.4(D)(8): effective 1 January 2024 the maximum allowable export fee or surcharge escalates each calendar year under Water Code 36.122(e-1), and neither a fee nor an increase is valid unless the Board approves it after a public hearing. Rule 3.4(D)(9) restricts the proceeds of an increase to Water Code 36.207 purposes — keeping affected wells operable, alternative supplies, and aquifer monitoring and science. The rules state no cents figure and the Board's adopted rate was not read here, which is the ordinary case; Irion County is the exception that publishes its rate"
+    application_thresholds:
+      - volume: 1000000
+        unit: gal_per_year
+        under: 10000000
+        asks: a Tier 2 aquifer test, typically of several wells for about 36 hours with geophysical logs, observation wells and analytical modeling, and a report sealed by a registered Professional Engineer or Professional Geoscientist
+        counted: asked of a proposed new well on the volume its Operating Permit is sought for, which the table takes from 1,000,000 gallons a year and the paragraph under it from more than that, with the District alone deciding the tier
+        rule: Rule 3.4(A)(4), its table and (b)
+      - volume: 10000000
+        unit: gal_per_year
+        reached_when: above
+        asks: a Tier 3 aquifer test and report, the same as Tier 2 with at least one observation well in the same aquifer within 1000 feet of the pumping well, an existing well or a new monitor well
+        counted: asked of a proposed new well on the volume its Operating Permit is sought for, with the District alone deciding the tier
+        rule: Rule 3.4(A)(4), its table and (c)
     source_title: "Adopted Rules of the Southwestern Travis County Groundwater Conservation District, originally adopted September 23 2020; amended through September 10 2025"
     source_url: "https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144102000"
     as_of: "2025-09-10"
@@ -4838,6 +4864,14 @@ districts:
     production_exception: "Rule 12 lets the Board grant exceptions to both the spacing AND the production limitation rules, to protect the rights of groundwater interest owners or to prevent waste, on a written application with a plat. So the one acre-foot per acre is a ceiling the Board may go above as well as a limit it enforces"
     moratorium: "no moratorium, drought stage or curtailment schedule appears in the rules. The MAG ceiling in Rule 11(c) is the instrument that can stop new permits, and it is a running arithmetic constraint rather than a declared stage"
     the_published_rules_are_fourteen_years_old: "what the district publishes at this URL is headed 'RULES AMENDED OCTOBER 18, 2012' and the site labels the file '2012 Bee Rules (FINAL)'. Everything above is read from that document and is current only as of that date. Whether the district has amended since is not answerable from what is published here, and the figures should be confirmed with the District before they are relied on for a transaction"
+    hydrogeological_assessment: "Rule 6(h)(1): 'The following permit applications shall be accompanied by a current hydrogeological assessment of the projected effects of the requested groundwater use and an aquifer test report'. The first is 'An application for a new well or an amendment for an existing well that involves the production of more than 1000 acre-feet of groundwater annually', the second a new well or an amendment the District aggregates with other wells past the same figure. Rule 6(h)(2): 'The assessment shall be prepared by a Professional Geoscientist.' and 'An application will not be considered administratively complete unless the assessment is approved by the Board.' Rule 6(h)(3): 'An aquifer test report must be submitted within 60 days of the date the well construction is completed.' Rule 6(h)(4) lets the Board add provisions 'requiring the permittee to install monitoring wells or limit production to a level that will not cause unreasonable off-site impacts'. Rule 6(h)(5): 'The requirements of this subsection do not apply to a permit application for a replacement well.'"
+    application_thresholds:
+      - volume: 1000
+        unit: afy
+        reached_when: above
+        asks: a hydrogeological assessment by a Professional Geoscientist, which the Board approves before the application is complete, and an aquifer test report within 60 days of the well being built
+        counted: asked of a new well and of an amendment for an existing well, counted with the wells the District aggregates with it, and not asked of a replacement well
+        rule: Rule 6(h)
     source_title: "Rules of the Bee Groundwater Conservation District, amended October 18 2012"
     source_url: "https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf?ver=1785771259703"
     as_of: "2012-10-18"
@@ -5174,6 +5208,24 @@ districts:
     export_fee: "Rule 10.7 sets NO rate. It says the District may 'impose an export fee or surcharge not to exceed the amount authorized in Chapter 36.122(e)(1), (e)(2), (e) (3) and (e-1)' — a pointer to the statutory ceiling, not a figure the rules adopt. Any actual rate is set by the Board elsewhere and is not in this document"
     counties: "Gillespie. Special District Local Laws Code § 8844.004 has the district composed of the territory located in Gillespie County, and the 2024 plan's adopting resolution says the District's boundaries are coterminous with Gillespie County, as the district directory's mapped boundary records. Put right on 2026-11-14 from a line that also named Kerr, Kimble, Llano and Mason"
     the_districts_own_site_refused_this_crawler_and_that_stands: "https://www.hcuwcd.org/ answers HTTP 406 with no readable page to the crawler's honest identity, and that record is unchanged. No browser string was sent and no control was bypassed. These rules come from TWDB's published copy instead"
+    hydrogeologic_study_for_larger_requests: "Rule 5.4(B): 'An applicant seeking 40 acre feet of groundwater per year or more must' and, over the page, 'include with the application a hydrogeologic study to determine the aquifer’s potential to supply the requested amount of groundwater.' The figure is halved in the areas Rule 9 lets the District designate: 'An applicant seeking 20 acre feet of groundwater per year or more to be withdrawn within a HHGUA, HHGU Buffer Zone, or CGDA must include with the application a hydrogeologic study to determine the aquifer’s potential to supply the requested amount of groundwater.' A HHGUA is a High Historical Groundwater Use Area, its buffer zone the transition zone the District may designate between one and the land outside it, and a CGDA a Critical Groundwater Depletion Area. 'The hydrogeological study must address the area of influence, drawdown, and other pertinent information required by the District.' and 'The study shall be prepared by a Professional Geoscientist and must include hydrogeologic information addressing and specifically related to the proposed water pumpage levels at the proposed pumpage site.' Then 'An application will not be considered administratively complete unless the study is complete and provided as part of the application.' The General Manager or the Board may waive a part of the application"
+    who_acts_on_an_application: "Rule 5.4(B): 'Other than applications to produce two acre-feet of groundwater or less per year, the General Manager will schedule administratively complete applications for a public hearing, and shall publish notice of the public hearing in accordance with these rules.' And 'For applications to produce two acre-feet of groundwater or less per year, the General Manager shall publish notice of the application, and if no protests are filed by the end of the 10th day after the notice was published the General Manager may issue the permit without further action by the Board.' A protest sends such an application to the Board"
+    application_thresholds:
+      - volume: 2
+        unit: afy
+        reached_when: above
+        asks: a public hearing with published notice, where the General Manager may issue a permit for two acre-feet a year or less without further action by the Board if no protest is filed within ten days of the notice
+        rule: Rule 5.4(B)
+      - volume: 20
+        unit: afy
+        under: 40
+        asks: a hydrogeologic study by a Professional Geoscientist of whether the aquifer can supply the amount, with the area of influence and the drawdown, without which the application is not complete
+        counted: asked at this volume only where the water is withdrawn within a High Historical Groundwater Use Area, its buffer zone or a Critical Groundwater Depletion Area, and from 40 acre-feet a year anywhere in the District
+        rule: Rule 5.4(B)
+      - volume: 40
+        unit: afy
+        asks: a hydrogeologic study by a Professional Geoscientist of whether the aquifer can supply the amount, with the area of influence and the drawdown, without which the application is not complete
+        rule: Rule 5.4(B)
     source_title: "District Rules of the Hill Country Underground Water Conservation District, amendments adopted by the Board of Directors 14 November 2023 after a public hearing called 10 October 2023 — filed with and published by TWDB inside the district's 2024 groundwater management plan"
     source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf"
     found_on: "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp"

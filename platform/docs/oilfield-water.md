@@ -5903,6 +5903,20 @@ record cites by hash is on `main`.
   the portal suite 121 against 127, the tenancy suite 39 against 42 and the type check 83 against 100; the
   checkout took 73 seconds against 78. The job ended 12.9 minutes inside its 30-minute limit. The merge commit
   went to the working branch with the commits after it, under their `checks.sh`.
+- *2026-12-15, #286:* Tuesday's merge of five refreshes with their rows re-read, and the check-in of 2026-12-15,
+  `9575a10a` on five merge commits. A first run of `checks.sh`, on an earlier form of that commit, was stopped by
+  hand at about 17:37 UTC with nothing pushed: its entry for step 61 had the plan-reviews failure wrong, so the
+  commit was undone and made again with the entry corrected. `checks.sh` then passed in full in 16.0 minutes
+  (17:39 to 17:55 UTC), its ETL suite at 9,430 checks on this machine. Its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3696 (id
+  49608511834), passed every step from 17:55 to 18:02 UTC, in 6.2 minutes, on its first attempt: its checkout took
+  52 seconds. #286 merged with a merge commit, `8d1c62c8`, at 18:02 UTC, and the five refresh pull requests closed
+  as merged. The push that merged it ran the full job, run 3697 (id 49609927585), from 18:02 to 18:21 UTC: every
+  suite and the type check passed, in 18.5 minutes, against run 3695's 17.1. The ETL suite took 8.0 minutes
+  against 7.6, the app smoke 47 seconds against 16, the presentation suite 55 against 54, the portal suite 127
+  against 121, the tenancy suite 42 against 39 and the type check 100 against 83; the checkout took 67 seconds
+  against 73. The job ended 11.5 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8184,18 +8198,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Thirty-one entries list
-  fifty-one, three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines, Fayette
-  County and Colorado County GCDs and Evergreen UWCD, the section "Application thresholds read from eight more
-  rulebooks held here" and the section "Application thresholds read from ten rulebooks newly held here"). Not
-  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle
-  Trinity GCD's report in its two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two
-  lines: two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
-  commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
-  robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an acre, which is also its
-  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read knows
-  nothing of peaks. A figure the rules count on what a well is capable of producing, as Brazos Valley GCD's are,
-  is held to the need all the same, and the line says how the rule counts it.
+  read says a district's closed aquifers and its application thresholds", below). Thirty-five entries list
+  fifty-nine, three of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines, Fayette
+  County and Colorado County GCDs and Evergreen UWCD, and the three sections whose titles begin "Application
+  thresholds read from"). Not listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the
+  entry does not quote. Middle Trinity GCD's report in its two zones, which turns on a well's rate in gallons a
+  minute. Kimble County GCD's two lines: two acre-feet for each irrigated acre, which the record's acres are not,
+  and 25 acre-feet a year for commercial or industrial use, where the entry does not quote whether the rule says
+  "more than" (its site's robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an
+  acre, which is also its cap. A daily figure is held to the average day of a year's need: a peak may reach it
+  sooner, and the read knows nothing of peaks. A figure the rules count on what a well is capable of producing, as
+  Brazos Valley GCD's are, is held to the need all the same, and the line says how the rule counts it.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -8241,6 +8254,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   To place a tract, draw the line from the roads the rule names, or from the map of Appendix B, and stamp each
   parcel of the county with its zone: the read can then hold a tract to its own figure, exemption and threshold.
   The road names are not kept here. The masker shapes some of them, and a road may carry a person's name.
+- **The water read prints a missing value for seven entries (found 2026-12-15):** run for every entry on a tract
+  of 200 acres, the read says "caps production per contiguous controlled acre (None)" of seven districts whose
+  entries hold no `basis`: Uvalde County UWCD, Upper Trinity GCD, Hill Country UWCD, Crockett County GCD, Southern
+  Trinity GCD, Hudspeth County UWCD No. 1 and Culberson County GCD. Each holds its reason in `why_no_scalar`, and
+  none of them caps production by the acre in the plain way that sentence says. Llano Estacado UWCD's citation
+  prints "as of None": the entry has no date. And of three entries the read states no production rule at all: Lone
+  Star GCD, Hays Trinity GCD, and Goliad County GCD, whose rule sets its figure by the depth of a well. To do: a
+  short statement of the rule in each entry, said by the read in place of that sentence, and a check that no line
+  of any entry's read prints a missing value.
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -18775,3 +18797,85 @@ The suite's first run found the third: it counted thirteen export fields that st
 plain words with a closing note, and this entry's field left that form when it was read from the rules. That
 count is now held from above and not to a figure. The suite then passed in full on this machine: 9,430 checks,
 where it had 9,423, seven more. Pyright finds no error in the water read.
+
+## Application thresholds read from four of the rulebooks held since (2026-12-15)
+
+**Why.** The fetch earlier that day (the section "Eight more rulebooks held, and twelve entries name the
+rulebook they were read from") brought seven texts new to this machine. Six of their entries listed no volume at
+which the rules ask more of an application: McMullen, Rusk County, Goliad County, Southwestern Travis County and
+Bee GCDs and Hill Country UWCD. Each text was searched as the thirty before them were, for a yearly or daily
+volume beside a study, a test, a hearing or the General Manager, and every page the search found was read, each
+print of it through the masker. Four state one.
+
+| District | Volume | What the rules ask at it | Rule |
+|---|---|---|---|
+| Rusk County GCD | 200 acre-feet a year or more | the Board, with notice and a hearing | 9.3(e-1) |
+| Rusk County GCD | over 5,000 a year | three monitor wells before production | 9.11(a)-(c) |
+| Bee GCD | over 1,000 a year | an assessment and an aquifer test report | 6(h) |
+| Hill Country UWCD | over 2 a year | a public hearing | 5.4(B) |
+| Hill Country UWCD | 20 or more, in three kinds of area | a hydrogeologic study | 5.4(B) |
+| Hill Country UWCD | 40 or more, anywhere | the same study | 5.4(B) |
+| Southwestern Travis County GCD | 1,000,000 gallons a year or more | a Tier 2 aquifer test | 3.4(A)(4) |
+| Southwestern Travis County GCD | over 10,000,000 gallons a year | a Tier 3 aquifer test | 3.4(A)(4) |
+
+### What each rulebook says
+
+- **Rusk County GCD** (rules adopted December 8, 2025). Rule 9.3(e-1) lets the General Manager grant a request of
+  less than 200 acre-feet a year without notice, a hearing or the Board, and report it. Rule 9.9(a)(2) lets the
+  General Manager rule on a first amendment for an increase "up to, but not exceeding, 20 percent of the initially
+  authorized total production amount or does not exceed 200 acre-feet/year". Whether that 200 is the increase or
+  the total after it, the rule does not say: the entry quotes it and lists no item for it. Rule 9.11 reaches an
+  entity whose wells were permitted for more than 5,000 acre-feet a year after a date the rule prints in brackets,
+  December 8, 2025. It owes three monitor wells within 50 feet of its boundaries before it produces. A fall of 50
+  feet below their baseline for three months suspends or cuts the permit, and a fall of 75 feet suspends it for
+  the rest of its term. Evergreen UWCD's Rule 7.11 asks the same three wells at the same volume.
+- **Bee GCD** (rules amended October 18, 2012). Rule 6(h): an application for a new well, or an amendment for an
+  existing one, that involves more than 1,000 acre-feet a year, alone or with the wells the District aggregates
+  with it, owes a hydrogeological assessment by a Professional Geoscientist and an aquifer test report. The Board
+  must approve the assessment before the application is complete, and the report is due within 60 days of the well
+  being built. The Board may add monitoring wells or a limit on production. A replacement well is excepted.
+- **Hill Country UWCD** (rules of November 14, 2023). Rule 5.4(B): every application for more than two acre-feet a
+  year goes to a public hearing with published notice, and the General Manager may issue a permit for two or less
+  if no protest comes within ten days. An applicant for 40 acre-feet a year or more owes a hydrogeologic study by
+  a Professional Geoscientist. So does one for 20 or more where the water is withdrawn within a High Historical
+  Groundwater Use Area, its buffer zone or a Critical Groundwater Depletion Area, which Rule 9 lets the District
+  designate after notice and a hearing. The record does not place a tract in such an area, so the line for 20 says
+  where it is asked, and is no longer said from 40. The rule abbreviates the buffer zone in four capitals, which
+  the masker shaped: the word was learned by testing spellings for a yes or a no, and the entry quotes the
+  sentence whole.
+- **Southwestern Travis County GCD** (rules of September 10, 2025). Rule 3.4(A)(4) sets the aquifer test an
+  application for an Operating Permit owes by the volume sought. The entry told the three tiers in prose
+  (`what_the_volume_is_actually_tested_against`) and lists the upper two now. The rule's table puts Tier 2 at
+  "≥1,000,000 to 10,000,000 gallons per year" and the paragraph under it at "greater than 1,000,000 gallons per
+  year": the item takes the table's figure, and its line says both. The tiers by volume are for a proposed new
+  well. An existing well owes Tier 1 at any size, and the District may ask Tier 2 of one later as a condition of
+  its permit.
+- **McMullen GCD and Goliad County GCD.** The search found no volume beside a study, a test, a hearing or the
+  General Manager in either text.
+
+### What moved
+
+In the rules store four entries moved, by additions only: five fields in prose and four lists, eight items.
+Nothing of the code moved. With main's store beside the working one, at five needs and over four sets of mapped
+aquifers, 1,920 reads, no entry but those four reads differently, and each of the four differs only in lines
+that state a threshold. Thirty-five entries now list fifty-nine thresholds, where thirty-one listed fifty-one.
+The quote tool holds 1,302 quotes on this machine, where it held 1,279, none not its text's. The seven golden
+rows that read the store by its hash were stale with no word moved, and are stamped again. The districts page
+did not move: no topic of its table counts a threshold.
+
+### What is not done
+
+- **The water read prints a missing value for seven entries**, and states no production rule of three (the to-do
+  list). Found while Goliad County GCD's entry was looked at for this change, by running the read for every entry.
+  Nothing of it is fixed here.
+- **Rusk County GCD's Rule 9.9(a)(2)**, on a first amendment, is quoted and not listed (above).
+- **An area the record cannot place.** Hill Country UWCD's 20 acre-feet is asked only in an area the District has
+  designated. Whether it has designated any is not in the rules, and was not looked for.
+
+### Tests
+
+A new block of six checks. The four lists, each figure stated in a field of its entry. Rusk County GCD at 199,
+200, 5,000 and 5,001 acre-feet a year. Bee GCD at 1,000 and 1,001. Hill Country UWCD at 2, 3, 19, 20, 39 and 40.
+Southwestern Travis County GCD at 3, 3.1, 30 and 31, which is either side of a million and of ten million
+gallons. And each entry's score, facts, estimates and penalties the same with its list taken away. The suite
+passed in full on this machine: 9,436 checks, where it had 9,430, six more.

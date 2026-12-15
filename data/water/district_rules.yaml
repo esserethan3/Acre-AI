@@ -73,6 +73,18 @@
 #                                  not hold. The read multiplies both ends out
 #                                  on the tract (Goliad County Rule 12.6(C),
 #                                  3/8 to 1 by the depth of the well)
+#   figure_by_assigned_circle      with it, where a well is limited by a circle
+#                                  of contiguous acres sized by its own rate, so
+#                                  that the acres needed grow with the square of
+#                                  the volume and no figure an acre is true:
+#                                  gpm_per_afy, the rule's conversion of a
+#                                  year's volume to a rate; feet_per_gpm, the
+#                                  spacing figures the circle may be drawn at;
+#                                  turns_on, says and rule; well_limit_gpm and
+#                                  well_limit_in where a well is held to a rate
+#                                  besides. The read turns the circle round on
+#                                  the tract's acres, for one well (Brazos
+#                                  Valley Rule 7.1(c))
 #   why_not_verified               why a value read from the district's own
 #                                  summary rather than its rules text is
 #                                  REPORTED
@@ -1353,6 +1365,16 @@ districts:
         asks: a study by a registered professional engineer or geologist of the projected effect of the withdrawal, with drawdown at one, ten and twenty years, and one monitoring well for every 800 acre-feet a year permitted, at the expense of the permittee
         counted: counted on what a well is capable of producing, and not asked of a well in the Brazos River Alluvium Aquifer
         rule: Rule 8.4(b)(7)(B), Rule 8.3(k) and Rule 7.2(c)(7)
+    production_rule_in_brief: "Rule 7.1(c) limits a new non-exempt well, in every aquifer but the Brazos River Alluvium, by the contiguous acres assigned to its site: a circle whose radius in feet is the well's average rate, 0.62 gallons a minute for each acre-foot a year permitted, times the District's spacing requirement, so the acres a permit needs grow with the square of its volume"
+    figure_by_assigned_circle:
+      gpm_per_afy: 0.62
+      feet_per_gpm: [1, 2]
+      turns_on: which spacing figure sizes the circle, whether the circle fits the tract, and one well carrying the whole volume
+      says: which of the two spacing figures of Rule 6.1(b) sizes the circle of Rule 7.1(c), whose formula names the spacing requirement between wells, one foot per gallon a minute from the perimeter of the assigned property or two from another well in the same aquifer formation
+      rule: Rule 7.1(c) and Rule 6.1(b)
+      well_limit_gpm: 3300
+      well_limit_in: the Simsboro
+      well_limit_rule: Rule 7.1(d)
     source_title: "Rules of the Brazos Valley GCD, adopted December 4, 2004, as amended through July 15, 2026"
     source_url: "https://brazosvalleygcd.org/files/?upf=dl&id=28594"
     read_before: "until 2026-12-13 this entry was read from rules it dated August 14, 2014, as amended, and stood at NO_CAP. It named the 3,300 gallon-a-minute limit, the two acre-feet of historic irrigation use and the one-foot spacing, and missed the acreage formula of Rule 7.1(c), which is an image a reading of the text does not see. Its oilfield block has been read from the rules amended through July 15, 2026 since 2026-10-29"

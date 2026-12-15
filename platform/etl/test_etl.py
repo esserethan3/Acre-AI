@@ -20348,8 +20348,12 @@ if _sp:
           "and the store warns that sizing from the rate alone overstates it")
 _fa = _ruls.get("Fayette County Groundwater Conservation District")
 if _fa:
-    check(_fa["status"] == "REPORTED" and "not the adopted rules text" in _fa["why_not_verified"],
-          "a figure read from the district's own summary is REPORTED, not VERIFIED, and says why")
+    # Until 2026-12-15 this held the entry REPORTED, with its reason: the figure came from the district's own summary.
+    # The rules were read that day, so the entry is VERIFIED, and it still says what the summary was.
+    check(_fa["status"] == "VERIFIED" and "why_not_verified" not in _fa
+          and "first read, as REPORTED, from the four-page Approved Rules Summary" in _fa["what_the_summary_said"],
+          "a figure first read from the district's own summary stood REPORTED until its rules were read: the entry "
+          "is VERIFIED from them, and says what the summary was")
 
 import fetch_district_rules as _fdr                                # noqa: E402
 check(bool(_fdr.TOC.search("3-4.8. APPLICABILITY ................ 116")),
@@ -51262,6 +51266,124 @@ check(any(e.startswith("250 acre-ft/yr is over the 100 the rules allow this acre
 del (_rdlp15, _ymllp15, _fhlp15, _alllp15, _elp15, _bylp15, _oflp15, _rawlp15, _tlp15, _qlp15, _bqlp15, _thlp15,
      _wlp15, _w0lp15, _w3lp15, _w9lp15, _w25lp15, _w7lp15, _w6klp15, _caplp15, _onlp15, _lnlp15, _origlp15, _wnlp15,
      _prlp15, _MMlp15, _wmlp15, _m0lp15, _m8lp15, _m25lp15, _m7lp15, _m1lp15, _m10lp15, _rxlp15, _fmlp15, _nrlp15)
+
+# -------------------- Fayette County GCD's base fields, read from its rules revised May 4, 2026 (2026-12-15)
+# The entry held 2 acre-feet an acre as REPORTED, from a four-page summary the District wrote for well drillers. The
+# rules its oilfield block names state the figure in Rule 8.1(b), and much the summary left out: the exemption as
+# narrowed on May 4, 2026, the monitor wells and suspension levels of a large project, the report past 200 acre-feet
+# a year, the transport permit, and the Board's power to halt drilling in a declared depletion area.
+print("\nFayette County GCD's District Rules last revised May 4, 2026: the entry read from the rules")
+import readiness as _rdfa15                                                   # noqa: E402
+import yaml as _ymlfa15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhfa15:
+    _allfa15 = (_ymlfa15.safe_load(_fhfa15) or {}).get("districts") or {}
+_NFfa15 = "Fayette County Groundwater Conservation District"
+_efa15 = _allfa15.get(_NFfa15) or {}
+_offa15 = _efa15.get("oilfield") or {}
+check(_efa15.get("status") == "VERIFIED" and _efa15.get("production_limit_afy_per_acre") == 2.0
+      and str(_efa15.get("as_of")) == "2026-05-04" and str(_efa15.get("read_on")) == "2026-12-15"
+      and _efa15.get("source_url") == _offa15.get("source_url")
+      and _efa15.get("source_title") == _offa15.get("read_from")
+      and "exceeds two acre-feet of water per contiguous acre owned or operated, and for which a person can show" in
+      _efa15.get("basis", "")
+      and "reserves the right to establish any production limits necessary" in _efa15.get("not_an_entitlement", "")
+      and "in a manner that affects the number of contiguous acres legally assigned to a well site" in
+      _efa15.get("the_acreage_follows_the_groundwater_rights", "")
+      and "registered prior to May 4, 2026" in _efa15.get("exempt_note", "")
+      and "is no longer exempt and needs an operating permit" in _efa15["exempt_note"]
+      and _efa15.get("exempt_gpd") == 25000 and _efa15.get("min_tract_acres") == 10
+      and "why_not_verified" not in _efa15 and "what_the_summary_said" in _efa15,
+      "Fayette County GCD's entry is read from the rules its oilfield block names, and is VERIFIED: 2 acre-feet a "
+      "contiguous acre under Rule 8.1(b), on the acres whose groundwater rights the permit holder still holds, and "
+      "an exemption that since May 4, 2026 no longer covers a small well for a commercial or industrial use")
+_rawfa15 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "fayette-county-groundwater-conservation-district--1661c32b.txt")
+_tfa15 = None
+if os.path.exists(_rawfa15):
+    with open(_rawfa15, encoding="utf-8") as _fhfa15:
+        _tfa15 = " ".join(_fhfa15.read().split())
+_qfa15 = [q for v in _efa15.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+_bqfa15 = [a["quote"] for a in _offa15.values() if isinstance(a, dict) and a.get("quote")]
+check(len(_qfa15) == 46 and all("’" not in q for q in _qfa15)
+      and (_tfa15 is None or all(" ".join(q.split()) in _tfa15 for q in _qfa15))
+      and len(_bqfa15) == 7 and (_tfa15 is None or all(" ".join(q.split()) in _tfa15 for q in _bqfa15))
+      and "the definition of “exempt” (see Rule 6.2)" in _offa15["frac_supply_requires_permit"]["quote"]
+      and "one foot per one gallon per minute of production from the new well" in _efa15.get("spacing", "")
+      and "effective for a five (5) year period from the date a permit is granted" in _efa15.get("permit_term", "")
+      and "capable of yielding greater than 5,000 acre/feet of groundwater annually from 2,500 acres or more" in
+      _efa15.get("large_projects", "")
+      and "'the District may suspend the permitted pumping throughout the remainder of the permit period'" in
+      _efa15["large_projects"]
+      and "'the Board may declare the area a Critical Groundwater Depletion Area (CGDA)'" in
+      _efa15.get("curtailment", "")
+      and "'Deny all applications for drilling within the CGDA during the time the area is declared to be a Critical "
+          "Groundwater Depletion Area'" in _efa15.get("moratorium", "")
+      and "'unless the Board has issued the well owner or operator a Transport Permit'" in _efa15.get("export", "")
+      and "'Production fees shall be based on the amount of groundwater withdrawn.'" in _efa15.get("fees_note", "")
+      and "up to $10,000 per violation per day" in _efa15.get("enforcement", "")
+      and "'Last Revised Date: May 04, 2026'" in
+      _efa15.get("the_title_page_and_the_revision_record_differ_by_a_day", ""),
+      f"  its fields quote forty-six passages of the rules, none through an apostrophe the text curls, and the "
+      f"block's seven quotes are the text's characters, the curled quotation marks of Rule 9.1(a) among them: "
+      f"spacing by a new well's rate, the five-year term, the monitor wells and suspension levels of a large "
+      f"project, the depletion area and the Board's power to deny drilling in one, the transport permit, the fee on "
+      f"water withdrawn and the penalty "
+      f"({'checked against the held text' if _tfa15 else 'the text is not on this machine'})")
+_thfa15 = _efa15.get("application_thresholds") or []
+check([(t["volume"], t["unit"], t.get("reached_when"), t.get("under")) for t in _thfa15]
+      == [(200, "afy", None, None), (200, "afy", "above", None), (5000, "afy", "above", None),
+          (7500, "afy", "above", None)]
+      and "more than 200 acre-feet of groundwater annually" in _efa15.get("monitoring_and_tests", "")
+      and "'without notice, hearing, or further action by the Board'" in
+      _efa15.get("hearing_on_an_application", ""),
+      "  four thresholds are listed as the rules state them: the Board from 200 acre-feet a year, a hydrogeological "
+      "report and a noticed hearing past 200, and monitor wells past 5,000 and past 7,500")
+
+
+def _wfa15(need, acres=200.0):
+    return _rdfa15.water_readiness({"parcel.gcd": _NFfa15, "parcel.gross_acres": acres,
+                                    "parcel.county": "Fayette"}, {"water_afy": need})
+
+
+def _lnfa15(w):
+    return [c for c in w["confirm"] if " at which the rules ask " in c]
+
+
+_w0fa15, _w15fa15, _w20fa15, _w25fa15, _w5fa15 = (_wfa15(n) for n in (0.0, 150.0, 200.0, 250.0, 500.0))
+_capfa15 = (_NFfa15 + "'s rules cap production at 2 acre-ft per contiguous acre a year — 400 acre-ft/yr on this "
+            "tract's 200 acres (Fayette County GCD District Rules, original adoption December 19, 2003, last revised "
+            "May 4, 2026, as of 2026-05-04; VERIFIED)")
+check(all(_capfa15 in w["facts"] for w in (_w0fa15, _w15fa15, _w20fa15, _w25fa15, _w5fa15))
+      and all(any("supports " in e and "on this acreage alone" in e for e in w["estimates"])
+              and w["score"] - _w0fa15["score"] == 8.0 for w in (_w15fa15, _w20fa15, _w25fa15))
+      and any("district cap short of the target: 400 acre-ft/yr allowed on 200 acres against 500 needed" in p
+              for p in _w5fa15["penalties"]) and _w5fa15["score"] - _w0fa15["score"] == -10.0
+      and any("'unless the Board has issued the well owner or operator a Transport Permit'" in c
+              for c in _w0fa15["confirm"]),
+      "the water read of 200 acres in Fayette County multiplies out the 2 acre-feet, 400 acre-feet a year, from "
+      "the rules and as VERIFIED: needs of 150, 200 and 250 are supported, 500 is short, and the transport permit "
+      "is a thing to confirm")
+_w55fa15 = _wfa15(5500.0, 3000.0)
+check(_lnfa15(_w15fa15) == [] and len(_lnfa15(_w20fa15)) == 1
+      and "reaches the 200 acre-ft a year at which the rules ask a decision by the Board" in _lnfa15(_w20fa15)[0]
+      and len(_lnfa15(_w25fa15)) == 2
+      and "is over the 200 acre-ft a year at which the rules ask a hydrogeological report with a pumping test" in
+      _lnfa15(_w25fa15)[1]
+      and len(_lnfa15(_w55fa15)) == 3
+      and "is over the 5,000 acre-ft a year at which the rules ask at least three monitor wells within 50 feet of "
+          "the property boundaries" in _lnfa15(_w55fa15)[2]
+      and "counted on what the wells are capable of yielding (Rule 8.2(a))" in _lnfa15(_w55fa15)[2]
+      and any("supports 5,500 acre-ft/yr on this acreage alone" in e for e in _w55fa15["estimates"]),
+      "  a need of 150 acre-feet a year is told of no threshold, 200 exactly of the Board, 250 of the Board and of "
+      "the hydrogeological report and hearing, and 5,500 on 3,000 acres of the three monitor wells as well")
+check(sorted(n for n, e in _allfa15.items() if isinstance(e, dict) and e.get("status") == "REPORTED")
+      == ["Lone Star GCD"]
+      and not any("why_not_verified" in e for n, e in _allfa15.items()
+                  if isinstance(e, dict) and e.get("status") == "VERIFIED"),
+      "  one entry is left REPORTED, Lone Star GCD, whose site refuses the reader, and no verified entry still "
+      "says why it is not")
+del (_rdfa15, _ymlfa15, _fhfa15, _allfa15, _NFfa15, _efa15, _offa15, _rawfa15, _tfa15, _qfa15, _bqfa15, _thfa15,
+     _wfa15, _lnfa15, _w0fa15, _w15fa15, _w20fa15, _w25fa15, _w5fa15, _capfa15, _w55fa15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

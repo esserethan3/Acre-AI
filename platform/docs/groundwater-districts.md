@@ -10,14 +10,14 @@ Between them their mapped boundaries cover **177 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **44 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
+**95 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **95 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **45 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 95 held + 6 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 44 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 45 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 10 | the rules were read and a per-acre limit was found, but no single per-acre figure is true for the district — it varies by use class or aquifer, or the source states no denominator; each entry says which |
 | NO_CAP | 39 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
-| REPORTED | 2 | a secondary source or the district's summary states it; the rule text has not been read here |
+| REPORTED | 1 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
 | NOT_RESEARCHED | 6 | nobody here has read this district's rules |
 
@@ -26,9 +26,9 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 54 | 47 |
-| spacing / tract size | 61 | 40 |
+| spacing / tract size | 62 | 39 |
 | permit threshold | 92 | 9 |
-| curtailment / moratorium | 42 | 59 |
+| curtailment / moratorium | 43 | 58 |
 | export | 89 | 12 |
 | management zones | 8 | 93 |
 | adopted / amended | 94 | 7 |
@@ -48,6 +48,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and Regulations of the Corpus Christi Aquifer Storage ](https://www.twdb.texas.gov/groundwater/docs/GCD/ccasrcd/CCASRCDMgmtPlan2019.pdf) | read the remaining topics | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
 | Cow Creek Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the Cow Creek Groundwater Conservation District, as](https://ccgcd.org/) | read the remaining topics | [district site](https://ccgcd.org/) |
 | Evergreen Underground Water Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Evergreen UWCD Adopted District Rules, last amended 25 April](https://evergreenuwcd.org/) | read the remaining topics | [district site](http://www.evergreenuwcd.org) |
+| Fayette County Groundwater Conservation District | 1 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Fayette County GCD District Rules, original adoption Decembe](https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_cae1a2430cf44f65b1199edceee49535.pdf) | read the remaining topics | [district site](http://www.fayettecountygroundwater.com/) |
 | Gateway Groundwater Conservation District | 6 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Gateway Groundwater Conservation District, District Rules, a](http://gatewaygroundwater.com/rules.html) | read the remaining topics | [district site](http://gatewaygroundwater.com/) |
 | Goliad County Groundwater Conservation District | 1 | VERIFIED | production limit, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Goliad County Groundwater Conservation District](https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf) | read the remaining topics | [district site](http://www.goliadcogcd.org) |
 | Hays Trinity Groundwater Conservation District | 1 | VERIFIED | permit threshold, curtailment / moratorium, export, adopted / amended | [Hays Trinity GCD drought management page](https://haysgroundwater.com/drought-management/) | read the remaining topics | [district site](https://haysgroundwater.com/) |
@@ -132,7 +133,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Sterling County Underground Water Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
 | Terrell County Groundwater Conservation District | 1 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Terrell County Groundwater Conservation District Rules, effe](https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf) | read the remaining topics | [district site](http://www.co.terrell.tx.us/) |
 | Wes-Tex Groundwater Conservation District | 1 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Wes-Tex Groundwater Conservation District, revi](https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf) | read the remaining topics | [district site](http://www.westexgcd.org/) |
-| Fayette County Groundwater Conservation District | 1 | REPORTED | production limit, permit threshold, export, adopted / amended | [Fayette County Groundwater District, May 4 2026 Approved Rul](https://fayettecountygroundwater.com/) | read the district's own rule text | [district site](http://www.fayettecountygroundwater.com/) |
 | Lone Star Groundwater Conservation District | 1 | REPORTED | permit threshold, export, adopted / amended | [Rules of the Lone Star GCD, adopted 8 September 2020, amende](https://lonestargcd.org/forms-documents/) | read the district's own rule text | [district site](https://www.lonestargcd.org/) |
 | Bandera County River Authority and Groundwater District | 1 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.bcragd.org/) |
 | Brush Country Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://brushcountrygcd.com/) |

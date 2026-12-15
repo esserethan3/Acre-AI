@@ -5686,6 +5686,17 @@ record cites by hash is on `main`.
   the portal suite 100 against 121, the tenancy suite 35 against 39 and the type check 77 against 93; the checkout
   took 53 seconds against 80. The job ended 15.2 minutes inside its 30-minute limit. The merge commit went to the
   working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #267:* Lost Pines GCD read from its rules, with the water read's case for a figure counted aquifer
+  by aquifer: `080f76fa`. `checks.sh` passed in full on it in 13.6 minutes (02:06 to 02:19 UTC), its ETL suite at
+  9,330 checks. Its runner-parity stage found no builder of a refreshed source, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3661 (id 49445839466), passed every step from
+  02:20 to 02:26 UTC. #267 merged with a merge commit, `cfad77b3`, at 02:26 UTC. The push that merged it ran the
+  full job, run 3662 (id 49446765987), from 02:26 to 02:44 UTC: every suite and the type check passed, in 18.1
+  minutes, against run 3660's 14.8. The ETL suite took 7.2 minutes against 6.9, the app smoke 14 seconds against
+  13, the presentation suite 51 against 47, the portal suite 111 against 100, the tenancy suite 39 against 35 and
+  the type check 76 against 77; the checkout took 204 seconds against 53. The job ended 11.9 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7962,10 +7973,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reader's own route and compare the two texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Ten entries list eighteen,
-  two of them per acre (the section after it, and the sections on Post Oak Savannah and Lost Pines GCDs). Not
-  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote.
-  Brazos Valley GCD's monitoring well for every 800 acre-feet.
+  read says a district's closed aquifers and its application thresholds", below). Eleven entries list
+  twenty-two, two of them per acre (the section after it, and the sections on Post Oak Savannah, Lost Pines and
+  Fayette County GCDs). Not listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule
+  the entry does not quote. Brazos Valley GCD's monitoring well for every 800 acre-feet.
   Middle Trinity GCD's report in its two zones, which turns on a well's rate. Kimble County GCD's two lines:
   two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
   commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
@@ -7977,16 +7988,20 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
   it. Nothing is drafted: a letter to the office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
-- **Entries still only reported (from 2026-12-15):** Fayette County GCD. Its base fields come from a summary the
-  district wrote, and its oilfield block from the adopted rules, with their address and sha256. Fetch the rules
-  once by the reader's route, confirm the hash, and read the base fields from them, as was done for Post Oak
-  Savannah GCD and Lost Pines GCD (the last two sections of this page). Lone Star GCD is reported too, and its
-  site refuses the reader.
-- **Lost Pines GCD's fee schedule is not in the fee stores (from 2026-12-15):** `data/water/district_fees.json`
-  lists the District among those without a readable rules document. The rules' text is held now, and Attachment A
-  states the rates. Classify it with `platform/bulk/build_district_fees.py --only`, and read what the
-  classification takes by hand: the schedule prices the export fee by calendar year, and Attachment E's $3.00 per
-  1,000 gallons is a settlement amount, not a fee.
+- **Entries still only reported (from 2026-12-15):** Lone Star GCD alone, whose site refuses the reader. Post Oak
+  Savannah, Lost Pines and Fayette County GCDs were read from their adopted rules that day (the last three
+  sections of this page), each fetched once by the reader's route with the sha256 its oilfield block already held.
+- **Two districts' fees in the fee stores (from 2026-12-15):** `data/water/district_fees.json` lists Lost Pines
+  GCD among those without a readable rules document, and reads Fayette County GCD from its summary for drillers,
+  finding no fee addressed, where Rule 11.1 of its rules provides for production and export fees set by schedule.
+  Both rules' texts are held now. Classify each again with `platform/bulk/build_district_fees.py --only`, and read
+  what the classification takes by hand: Lost Pines' Attachment A prices the export fee by calendar year, and its
+  Attachment E's $3.00 per 1,000 gallons is a settlement amount, not a fee.
+- **Quotes held with straight marks where a text curls them (from 2026-12-15):** two of the three oilfield blocks
+  checked against their texts that day held one quote each that was not the text's characters, an apostrophe in
+  Lost Pines GCD's and quotation marks in Fayette County GCD's, and both are corrected. Across the 21 other texts
+  on this machine every block quote is the text's, and 21 quoted passages in the base fields of eleven older
+  entries are not. Look at each one, and put the check in `platform/qa` so it runs wherever a text is held.
 - **Which aquifer units lie under a Lost Pines tract (from 2026-12-15):** the District's figure turns on the unit
   a well is completed in, and the water read states all six. TWDB's minor aquifers name two of them, the Queen
   City and the Sparta. Its Carrizo-Wilcox does not tell the Carrizo from the Calvert Bluff, the Simsboro or the
@@ -16860,3 +16875,129 @@ before. Pyright finds no error in `readiness.py`.
 Pines GCD's schedule. Which aquifer units lie under a tract, and whether Management Zone 1 has passed a
 threshold level, are not in the record or the rules. Whether the District lets one tract hold a permit in each
 unit, and what McMullen GCD counts as a layer, are for their offices to say, and nothing is drafted to them.
+
+## Fayette County GCD: the figure stands, and the rules say much the summary did not (read 2026-12-15)
+
+**Why.** Fayette County GCD was the last of three entries REPORTED from a summary the district wrote. Its base
+fields came from the four-page "Approved Rules Summary for Well Drillers" of May 4, 2026, which gave 2 acre-feet
+an acre, and "export: not read in this pass". Its oilfield block was read on 2026-10-29 from the adopted rules.
+
+### What was read, and how
+
+The District Rules, "Original Adoption Date: December 19, 2003", "Last Revised Date: May 04, 2026": 71 pages.
+They were fetched once on 2026-12-15 by the rules reader's own route, and their sha256 is the one the block has
+held since 2026-10-29. The text was read through `platform/qa/masked.py`. Its first page carries the office's
+address and telephone numbers, which are not kept.
+
+### What the rules say that the summary did not
+
+- **The figure stands (Rule 8.1(b)).** No well or well system may produce more than "two acre-feet of water per
+  contiguous acre owned or operated, and for which a person can show ownership or possession of groundwater
+  rights, per year". Wells under an Existing and Historic Use Permit are outside it.
+- **The acres are the ones whose groundwater rights the holder still holds (9.2(d)(6), 9.3(7)).** A permit may
+  be amended or revoked if those rights are transferred "in a manner that affects the number of contiguous acres
+  legally assigned to a well site".
+- **The exemption was narrowed on May 4, 2026 (6.2(a)(1)).** A well registered before that day that does not
+  produce more than 25,000 gallons a day is exempt whatever its use. Since then only a domestic, livestock or
+  poultry well on more than 10 acres is, one for every ten acres. A small well for a commercial or industrial
+  use needs an operating permit.
+- **Small tracts (8.1(c), new on May 4, 2026).** Under ten acres: one well, with a pump of 10 to 15 gallons a
+  minute by tract size.
+- **Large projects (8.2).** Wells able to yield more than 5,000 acre-feet a year from 2,500 contiguous acres or
+  more carry at least three monitor wells. If their average level stands 50 feet below the baseline for three
+  months the District may suspend or reduce the permit, and at 75 feet may suspend it for the rest of its term.
+- **200 acre-feet a year (9.2).** Under it the General Manager may grant an application "without notice,
+  hearing, or further action by the Board". Over it the applicant files a hydrogeological report with a pumping
+  test, and the District gives notice of a hearing. Rule 9.2(a) also says no permit is granted "until the
+  opportunity for a due process public hearing has been satisfied". Both sentences stand in the text.
+- **Permits run five years (9.2(h))** and are renewed by the General Manager where nothing has changed (9.8).
+- **A Critical Groundwater Depletion Area (Section 16).** The Board may declare one after a public hearing. In
+  it the Board may "Deny all applications for drilling", set production limits from historical production, and
+  review the allocation each quarter. Whether one is declared today is not in the rules.
+- **Transport (Section 10).** A Transport Permit is needed, rests on an Operating Permit, and is not denied for
+  the fact of export, though its volume is held to what the desired future condition allows. Five percent of a
+  permit, and no more than five acre-feet, may leave as incidental use. The term is 3 years, or 30 once a
+  conveyance system is begun.
+- **Fees (11.1).** "Production fees shall be based on the amount of groundwater withdrawn": on what is pumped,
+  where Lost Pines and Post Oak Savannah GCDs charge on what is permitted.
+- **Spacing (7.1).** 50 feet from a property line, and from an existing well a foot for each gallon a minute of
+  the new well up to 1,000, then half a foot for each gallon more.
+- **Penalties (15.5).** Up to $10,000 a violation a day.
+
+The title page prints "Last Revised Date: May 04, 2026" and the revision record gives 05/05/26. Rules 6.2 and
+8.1 date their own changes May 4, and `as_of` follows them. The entry records the difference.
+
+**What it means for a buyer.** The cap the store held was right. What is new is around it. A small well for a
+commercial use is no longer exempt. The 2 acre-feet count only on acres whose groundwater rights stay with the
+permit. A project past 5,000 acre-feet a year carries monitor wells and can be suspended on a 50-foot fall. And
+the Board can halt drilling in an area it declares depleted.
+
+### What moved in the entry
+
+| Field | Was | Is |
+|---|---|---|
+| `status` | REPORTED | VERIFIED |
+| `basis` | the summary's sentence | Rule 8.1(b), quoted |
+| `production_limit_afy_per_acre` | 2.0 | 2.0 |
+| `why_not_verified` | why the summary was not enough | gone |
+| `applies_to`, `not_an_entitlement` | from the summary | Rules 9.1(a), 9.2(k), 8.1(a), 8.1(d), 9.3(1), 9.7(1) |
+| `the_acreage_follows_the_groundwater_rights`, `exception_to_the_limit` | | Rules 9.2(d)(6), 9.3(7), 8.1(e) |
+| `small_tracts`, `large_projects` | | Rules 8.1(c), 8.2 |
+| `curtailment`, `moratorium` | | Section 16, Rule 9.5(d) |
+| `exempt_note`, `min_tract_acres`, `spacing` | | Rules 6.2, 7.1, 7.2 |
+| `permit_term`, `monitoring_and_tests`, `application_thresholds` | | Rules 9.2(h), 9.8, 9.2(d)(10), 9.3(3), 9.9(b) |
+| `hearing_on_an_application`, `production_reports` | | Rules 9.2(a), 9.2(e)-(f), 14.4(a), 9.9(c) |
+| `export` | "not read in this pass" | Section 10 and Rule 9.6, quoted |
+| `fees_note`, `enforcement` | | Rules 11.1, 15.5, 9.5(a), 9.7(2), 15.6 |
+| `source_title`, `source_url` | the summary | the rules, last revised May 4, 2026 |
+
+Forty-six passages are quoted, each found word for word in the text. The oilfield block keeps its seven
+answers. One of its seven quotes is corrected: Rule 9.1(a) was held with straight quotation marks round the word
+exempt, where the text curls them, so it was not the text's characters. It is now. Lost Pines GCD's block had
+the same kind of slip in one quote (the section before this one), and Post Oak Savannah GCD's had none.
+
+### The water read
+
+No code changed. The read multiplies the same 2 acre-feet out, now from the rules and as VERIFIED.
+
+| On 200 acres in Fayette County | Before | Now |
+|---|---|---|
+| the fact | 400 acre-feet a year, REPORTED from the summary | 400 a year, VERIFIED from the rules |
+| a need of 150 | supported | supported |
+| a need of 200 | supported | supported, and told that the Board decides from 200 |
+| a need of 250 | supported | supported, and told of the hydrogeological report and the hearing |
+| a need of 500 | short | short |
+| the export line | "not read in this pass": nothing said | the Transport Permit, as a thing to confirm |
+
+On 3,000 acres a need of 5,500 acre-feet a year is supported and told of the three monitor wells too. Four
+thresholds are listed: the Board from 200 acre-feet a year (9.2(f)), the report and hearing past 200
+(9.2(d)(10), 9.2(e)), and monitor wells past 5,000 and past 7,500 (8.2).
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| entries VERIFIED | 44 | 45 |
+| entries REPORTED | 2 | 1 |
+| entries the districts table credits with spacing | 61 | 62 |
+| with curtailment or a moratorium read | 42 | 43 |
+| entries that list application thresholds | 10 | 11 |
+| thresholds listed | 18 | 22 |
+
+The directory restamps the District from REPORTED to VERIFIED, and the districts table follows it and names the
+rules as the source read. The request queue, the fee requests and the freshness store came out as they were.
+The seven golden rows that read the rules store by its hash were stale, with no word and no checked fact moved,
+and are stamped again. The rules' text sits in the reader's git-ignored folder under the name the reader gives
+it, so the suite's check of the quotes runs on this machine.
+
+### Tests, and what is not done
+
+**Tests.** A new block of six checks. The entry's fields. Its forty-six quoted passages and the block's seven
+quotes, held to the text where the reader's copy is on the machine. Its four thresholds. The water read of 200
+acres in Fayette County at needs of 150, 200, 250 and 500 acre-feet, and of 3,000 acres at 5,500. And that one
+entry is left REPORTED. An older check held this entry REPORTED with its reason, and is restated: the entry is
+VERIFIED and says what the summary was. The suite then passed in full: 9,336 checks, six more than before.
+
+**What is not done.** The fee store still reads this District from its summary. Whether an area is declared a
+Critical Groundwater Depletion Area is in the Board's orders, which were not read. Lone Star GCD is the one
+entry still REPORTED. And 21 quoted passages in eleven older entries are not their texts' characters.

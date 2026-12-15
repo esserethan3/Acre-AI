@@ -53917,6 +53917,78 @@ check(-999999.0 in _esnm15._kinds("parcel.grid_line_kv", {}) and -999999.0 in _e
 del (_renm15, _rdnm15, _esnm15, _llnm15, _waternm15, _REFnm15, _CAPnm15, _PRnm15, _GOLnm15, _smallnm15, _THnm15,
      _ASKnm15, _powernm15, _NOHVnm15, _FEEDnm15, _feednonm15, _HVnm15, _hvnonm15, _UNKnm15, _ASKHVnm15, _swnm15)
 
+# -------------------- the scenario table flags a need over a district's cap as water short (2026-12-15)
+# The portal's Scenario Engine on a site recomputes the readiness for each load and each water asked, and its table
+# marks a row "water short" where the water read holds a penalty for the volume. It looked for that penalty by the
+# words "acre-feet" and "AF/yr". A cap's penalties say "acre-ft/yr", and have for as long as the table has stood, so
+# a need raised over a district's cap lowered the score and was not marked: only a volume a district had confirmed
+# ever was. The engine now names its own shortfall (readiness.water_shortfall), and the table asks it of the water
+# read's penalties. A confirmed volume is said by the same ladder as every other volume.
+print("\nThe scenario table flags a need over a district's cap as water short")
+import readiness as _rdwp15                                                   # noqa: E402
+
+_CAPwp15 = ("district cap short of the target: 65 acre-ft/yr allowed on 423 acres against 1,500 needed — about 9,381 "
+            "more contiguous acres of groundwater rights, or a utility supply")
+_HALTwp15 = "Example GCD: no new production permits (a moratorium; as of 2026-12-01)"
+_CONFwp15 = "the confirmed 100 AF/yr is under the 400 AF/yr asked"
+check(_rdwp15.water_shortfall(None) is None and _rdwp15.water_shortfall([]) is None
+      and _rdwp15.water_shortfall([_HALTwp15]) is None
+      and _rdwp15.water_shortfall(["the Marble Falls aquifer under this parcel takes no new operating permit in X "
+                                   "— a well would have to produce from another aquifer"]) is None
+      and _rdwp15.water_shortfall([_HALTwp15, _CAPwp15, _CONFwp15]) == _CAPwp15
+      and _rdwp15.water_shortfall([_CONFwp15]) == _CONFwp15
+      and _rdwp15.water_shortfall(["district rule short of the target: at most 423 acre-ft/yr allowed on 423 acres "
+                                   "against 1,500 needed"]) is not None
+      and _rdwp15.water_shortfall(["district cap short of the target in either zone: 4,442 acre-ft/yr allowed on "
+                                   "423 acres in one zone and 423 in the other, against 9,000 needed"]) is not None
+      and not ("acre-feet" in _CAPwp15 or "AF/yr" in _CAPwp15),
+      "a shortfall of volume is a penalty that says the cap or the rule is short of the target, or that a confirmed "
+      "volume is under the one asked. A halt on new permits and a closed aquifer are not. The words the table "
+      "looked for, acre-feet and AF/yr, are in no penalty of a cap")
+
+
+def _penswp15(gcd, afy, **more):
+    """The water read's penalties for a 423-acre tract in this district, against a data center that needs afy."""
+    _t = dict(_rdwp15.TARGETS["data_center"])
+    _t["water_afy"] = afy
+    _rec = {"parcel.gcd": gcd, "parcel.gross_acres": 423.0}
+    _rec.update(more)
+    return _rdwp15.water_readiness(_rec, _t)["penalties"]
+
+
+_ruleswp15 = _rdwp15.district_rules()
+_overwp15 = {_g: _rdwp15.water_shortfall(_penswp15(_g, 1000000.0)) for _g in sorted(_ruleswp15)}
+_flagwp15 = sorted(_g for _g, _p in _overwp15.items() if _p)
+check(len(_flagwp15) >= 44 and all(_ruleswp15[_g].get("status") != "NO_CAP" for _g in _flagwp15)
+      and all(_overwp15[_g] in _penswp15(_g, 1000000.0) for _g in _flagwp15)
+      and not any("acre-feet" in str(_overwp15[_g]) or "AF/yr" in str(_overwp15[_g]) for _g in _flagwp15)
+      and not any(_rdwp15.water_shortfall(_penswp15(_g, 1.0)) for _g in sorted(_ruleswp15))
+      and _rdwp15.water_shortfall(_penswp15("Prairielands GCD", 1500.0)) == _CAPwp15
+      and _rdwp15.water_shortfall(_penswp15("Prairielands GCD", 20.0)) is None,
+      f"  a need of a million acre-feet a year on 423 acres is a shortfall in {len(_flagwp15)} districts, each one "
+      "whose entry holds a figure to hold a need to, and in none whose rules set no cap. Not one of those penalties "
+      "holds the words the table looked for. A need of one acre-foot is a shortfall nowhere. Prairielands GCD's "
+      "0.153 an acre is short of 1,500 and not of 20")
+_c100wp15 = {"confirmed.water": {"afy": 100.0, "authority": "Example GCD", "date": "2026-12-01"}}
+_c04wp15 = {"confirmed.water": {"afy": 0.4, "authority": "Example GCD", "date": "2026-12-01"}}
+check(_rdwp15.water_shortfall(_penswp15("Clearwater UWCD", 400.0, **_c100wp15)) == _CONFwp15
+      and _rdwp15.water_shortfall(_penswp15("Clearwater UWCD", 50.0, **_c100wp15)) is None
+      and _rdwp15.water_shortfall(_penswp15("Clearwater UWCD", 400.0, **_c04wp15))
+      == "the confirmed 0.40 AF/yr is under the 400 AF/yr asked",
+      "  a volume a district confirmed: under the one asked it is a shortfall, as it was the one case the table "
+      "ever marked, and over it none. A confirmed 0.4 acre-feet is said as 0.40, where it read 0")
+with open(os.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8") as _fhwp15:
+    _appwp15 = _fhwp15.read()
+with open(os.path.join(_REPO, "platform", "portal", "static", "app.js"), encoding="utf-8") as _fhwp15:
+    _jswp15 = _fhwp15.read()
+check('"water_penalty": rd.water_shortfall((sp.get("sections") or {}).get("water", {})' in _appwp15
+      and '"acre-feet" in p' not in _appwp15 and "import readiness as rd" in _appwp15
+      and "x.water_penalty ?" in _jswp15 and "water short" in _jswp15,
+      "  the portal's scenario row takes its water penalty from the engine's own test, on the water read's "
+      "penalties, and no longer by words. The table's script marks a row water short where the row holds one")
+del (_rdwp15, _CAPwp15, _HALTwp15, _CONFwp15, _penswp15, _ruleswp15, _overwp15, _flagwp15, _c100wp15, _c04wp15,
+     _fhwp15, _appwp15, _jswp15)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

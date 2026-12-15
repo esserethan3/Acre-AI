@@ -276,6 +276,18 @@ def _afy(v: float) -> str:
     return f"{v:,.2f}" if 0 < v < 1 else f"{v:,.0f}"
 
 
+def water_shortfall(penalties) -> str | None:
+    """Of a water read's penalties, the first that says the target's need is over what the district's rules allow
+    the tract, or over what the district or the utility confirmed: the one a what-if table flags as water short.
+
+    The portal's scenario table looked for it by the words "acre-feet" and "AF/yr". The penalties of a cap have said
+    "acre-ft/yr" for as long as the table has stood, so a need raised over a district's cap lowered the score and
+    went unflagged, and only a confirmed volume was ever told (2026-12-15). A halt on new permits and a closed
+    aquifer are penalties of the water read too, and are not a shortfall of volume."""
+    return next((str(p) for p in penalties or [] if "short of the target" in str(p) or "AF/yr is under" in str(p)),
+                None)
+
+
 def power_readiness(rec: dict, target: dict) -> dict:
     """Transmission, substation, grid activity, generation next door, the
     utility to call — read against the target load."""
@@ -905,13 +917,13 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         need_afy = float(target.get("water_afy") or 0.0)
         kind = wconf.get("kind") or "permittable"
-        c["facts"].append(f"{wconf.get('authority') or 'the district'} confirmed: about {afy:,.0f} AF/yr {kind}"
+        c["facts"].append(f"{wconf.get('authority') or 'the district'} confirmed: about {_afy(afy)} AF/yr {kind}"
                           f"{' — ' + str(wconf['note']) if wconf.get('note') else ''} ({wconf.get('date') or 'undated'}) — a written response on file")
         if need_afy <= 0 or afy >= need_afy:
             s += 30.0
         else:
             s += 30.0 * afy / need_afy
-            c["penalties"].append(f"the confirmed {afy:,.0f} AF/yr is under the {need_afy:,.0f} AF/yr asked")
+            c["penalties"].append(f"the confirmed {_afy(afy)} AF/yr is under the {_afy(need_afy)} AF/yr asked")
         c["confirm"] = [x for x in c["confirm"] if "permit" not in x.lower() and "district" not in x.lower() and "will-serve" not in x.lower()]
         c["confirm"].append("the operating permit or the service agreement itself — the confirmation is the authority's read, not its board's act")
     c["confirm"].append("a hydrogeologist's yield estimate and a test well before any volume is relied on")

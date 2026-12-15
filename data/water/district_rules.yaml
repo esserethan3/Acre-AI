@@ -1699,6 +1699,13 @@ districts:
     exempt_gpd: 10000
     exempt_note: "Rule 5.1(a): a well used solely for domestic use or for livestock or poultry is outside the permit requirements only on a tract larger than 10 acres and if 'incapable of producing more than 10,000 gallons of groundwater per day (7 gallons per minute)', one such well for each 10 acres, and every other new well needs an operating permit (5.2(a)(1)). Put right on 2026-11-14 from 25,000, the statute's figure, which these rules use only to say which wells are metered (8.1(b))"
     export: "Rule 12.1: groundwater may not leave the District 'unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules', a transport permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997 (12.2(a)), the District not prohibiting an export under a purchase in effect on or before June 1, 1997 (12.2(b)), and water an exempt well sends out of the District owing any production and export fees (5.1(g)). Read on 2026-11-14 for the oilfield: block below"
+    who_acts_on_an_application: "Rule 5.4(g): 'Permit applications for groundwater production for one hundred and fifty (150) acre-feet per year or less may be granted by the' General Manager where the application meets the rules, and 'The General Manager may grant such administratively complete permit applications without notice, hearing, or further action by the Board'. A larger request goes to the Board, with notice and a hearing"
+    application_thresholds:
+      - volume: 150
+        unit: afy
+        reached_when: above
+        asks: notice, a hearing and action by the Board, where the General Manager may grant a smaller request without them
+        rule: Rule 5.4(g)
     source_title: "Trinity Glen Rose GCD District Rules, as adopted October 16, 2025"
     source_url: "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
     as_of: "2025-10-16"
@@ -1793,7 +1800,7 @@ districts:
         value: SILENT
   "Central Texas Groundwater Conservation District":
     production_limit_afy_per_acre: 0.50
-    basis: "Rule 5.02(c): no operating permit may authorize production exceeding the LESSER of the Board's determination under Section 3.22 and Chapters 3-4, or (c)(2) 'an annual amount of groundwater equal to: (i) 1 acre-foot per Contiguous Controlled Acre for wells completed in the Ellenburger-San Saba Aquifer, (ii) 1/2 acre-foot per Contiguous Controlled Acre for wells completed in any aquifer other than the Ellenburger-San Saba Aquifer, or (iii) 1/4 acre-foot per Contiguous Controlled Acre for wells completed in the Trinity Aquifer within the Northeast Burnet County Trinity Aquifer Management Zone'"
+    basis: "Rule 5.02(c): no operating permit may authorize production exceeding the LESSER of the Board's determination under Section 3.22 and Chapters 3-4, or (c)(2) 'an annual amount of groundwater equal to:' and, over the page, '(i) 1 acre-foot per Contiguous Controlled Acre for wells completed in the Ellenburger-San Saba Aquifer, (ii) 1/2 acre-foot per Contiguous Controlled Acre for wells completed in any aquifer other than the Ellenburger-San Saba Aquifer, or (iii) 1/4 acre-foot per Contiguous Controlled Acre for wells completed in the Trinity Aquifer within the Northeast Burnet County Trinity Aquifer Management Zone'"
     production_limit_by_aquifer_afy_per_acre:
       "Ellenburger-San Saba": 1.00
       "any other aquifer": 0.50
@@ -1802,8 +1809,16 @@ districts:
     not_an_entitlement: "Rule 5.02(c) makes the per-acre figure a ceiling on the lesser of two amounts, not the amount granted; Rule 5.02(a): the District 'shall establish production limitations for all permits and may amend such limitations'"
     exempt_gpd: 25000
     export: "§ 10.01(a): water carried out of the District is produced under an Operating Permit, Grandfathered Use Permit or amendment to such a permit, obtained 'before transporting the water out of the District', which may carry stricter conditions (§ 10.01(c)), and the Groundwater Transport Fee is set by Board resolution, negotiated or an export surcharge on the volume (§ 12.02(a)), an exempt well's water moved out paying it too (§ 10.02(a)). Read on 2026-11-14 for the oilfield: block below"
+    large_wells: "§ 1.01(37) makes a Large Well of one 'that is proposed to produce or produces more than 10 acre-feet per year, or that will have a maximum capacity of more than 50 gallons per minute', and counts the wells of an aggregate system together. § 3.62(b)(3) asks of its application 'for a Large Well, a hydrogeologic report conducted in conformity with, and that otherwise complies with, Section 3.63'. § 3.62(c): 'The General Manager is authorized to act on an administratively complete Small Well application after notice and opportunity for hearing as described under Section 7.12.' § 3.62(d): 'For a Large Well, in addition to all other applicable considerations, the Board may not grant an application for an Operating Permit submitted under this section unless' the applicant 'mailed written notice of the application to the owner of each property located, in whole or in part, within 1/2 mile of the location of the proposed well or had posted notice of the application in 2 places legible from a public roadway' and published it in Burnet County. § 3.63(a): 'Following the completion of each Large Well' the applicant 'must conduct a hydrogeologic investigation of each water bearing formation in which the well is completed to produce groundwater'. The Board may order one for any application where aquifer conditions warrant it"
+    application_thresholds:
+      - volume: 10
+        unit: afy
+        reached_when: above
+        asks: a hydrogeologic investigation and report once the well is completed, notice by mail to the owner of each property within half a mile or posted in two places, published notice, and action by the Board where the General Manager may act on a Small Well
+        counted: a well of more than 50 gallons a minute is a Large Well at any volume, and the wells of an aggregate system are counted together
+        rule: § 1.01(37), § 3.62(b)(3), (c) and (d), and § 3.63(a)
     source_title: "CTGCD Rules as Revised August 25, 2026"
-    source_url: "https://centraltexasgcd.org/"
+    source_url: https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf
     as_of: "2026-08-25"
     status: VERIFIED
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
@@ -2894,6 +2909,12 @@ districts:
     exempt_gpd: null
     the_exemptions_are_use_based_with_no_volume_threshold: "Rule 3.1.A exempts by what the water is for, not by how much: a well used solely for domestic or livestock use, unless it supplies a subdivision that needs plat approval under Chapter 232, Local Government Code, a rig-supply or secondary recovery supply well, a Chapter 134 mining well, a uranium well under Rule 9, and a test or monitoring well. The rules state no gallons-a-day threshold. Until 2026-11-13 this entry carried the statute's 25,000 gallons a day, which these rules do not use"
     export: "the rules have no rule on it: the rules effective July 25, 2012 say nothing of moving groundwater out of the District, and the text has no 'transport' and no 'export'. Read on 2026-11-13 for the oilfield: block below"
+    who_acts_on_an_application: "Rule 8.3.B: 'An Application for an Operating Permit for a Non-Exempt Well requesting production of less than 500 acre-feet per year may be approved by the' General Manager 'without further Board action. Denial of such an Application shall be referred to the Board for action under Rule 8.4. An Application for an Operating Permit for a Non-Exempt Well requesting production of 500 acre-feet per year or more, shall be referred to the Board for action under Rule 8.4.'"
+    application_thresholds:
+      - volume: 500
+        unit: afy
+        asks: action by the Board, where the General Manager may approve a smaller request without it
+        rule: Rule 8.3.B
     source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
     source_url: "http://www.kenedygcd.com/forms/Adopted_RULE_AMENDMENTS072512.pdf"
     the_site_posts_the_rules_as_amendments: "the District's site links the full rules effective July 25, 2012, where Rule 11.3.G is found, as 'Adopted Rule Amendments'. Until 2026-11-13 this entry named RULES_011409.pdf, the rules effective January 14, 2009, which the passages store holds and which have no Rule 11.3.G. The site's 'Revised District Rules' link serves a 13-page scan of the District's bylaws as amended June 18, 2025, not its rules"
@@ -2987,6 +3008,14 @@ districts:
     toc_disagrees_with_the_body: "the table of contents of the rules numbers these sections §6.20 PERMIT ALLOCATION and §6.21 PRODUCTION LIMITS while the body numbers them §6.10 and §6.11. The body's numbering is what is cited above"
     exempt_gpd: 25000
     export: "moving water out of the District needs a permit, outside the exceptions its rules give (§3.4(e)(3); §3.5(g)). Read on 2026-10-29 for the oilfield: block below"
+    hydrogeological_assessment: "§3.11(c): 'The following permit applications shall be accompanied by a current hydrogeological assessment of the projected effects of the requested groundwater use and an aquifer test report.' The first is 'An application for a new well that involves the production of more than 1000 acre-feet of groundwater annually', the second a new well the District aggregates with others past the same figure. Then 'The assessment shall be prepared by a Professional Geoscientist.' and 'An application will not be considered administratively complete unless the assessment is approved by the Board.' The report follows the well: 'An aquifer test report must be submitted within 60 days of the date the well construction is completed.' It is not asked of a replacement well, and an amendment that carries a permit past the figure is held to it as a new well is"
+    application_thresholds:
+      - volume: 1000
+        unit: afy
+        reached_when: above
+        asks: a hydrogeological assessment by a Professional Geoscientist, which the Board approves before the application is complete, and an aquifer test report within 60 days of the well being built
+        counted: counted with the wells the District aggregates with it, and not asked of a replacement well
+        rule: §3.11(c)
     source_title: "Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-2022, document dated 4/8/2025"
     source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     as_of: "2025-04-08"
@@ -3032,6 +3061,14 @@ districts:
     export: "moving water out of the District needs a permit, outside the exceptions its rules give (§3.4(e)(3); §3.5(g)). Read on 2026-10-29 for the oilfield: block below"
     the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
     subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
+    hydrogeological_assessment: "§3.11(c): 'An administratively complete application must be accompanied by a current hydrogeological assessment of the projected effects of the requested groundwater use and an aquifer test report under the following conditions', the first of them 'An application for a new well that involves the production of more than 1800 acre-feet of groundwater annually', the second a new well the District aggregates with others past the same figure. Then 'The assessment shall be prepared by a Professional Geoscientist.' and 'An application will not be considered administratively complete unless the assessment is approved by the Board.' The report follows the well: 'An aquifer test report must be submitted within 60 days of the date the well construction is completed.' It is not asked of a replacement well, and an amendment that carries a permit past the figure is held to it as a new well is"
+    application_thresholds:
+      - volume: 1800
+        unit: afy
+        reached_when: above
+        asks: a hydrogeological assessment by a Professional Geoscientist, which the Board approves before the application is complete, and an aquifer test report within 60 days of the well being built
+        counted: counted with the wells the District aggregates with it, and not asked of a replacement well
+        rule: §3.11(c)
     source_title: "Coastal Bend GCD Rules, adopted April 13 2004, effective May 15 2004, last amended November 14 2023"
     source_url: "https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
     as_of: "2023-11-14"
@@ -4018,6 +4055,14 @@ districts:
     export: "section 11: the District may establish an export fee by Board resolution, in its fee schedule, under Chapter 36. Three exclusions: incidental use as defined in the rules; export for an agricultural operation that overlaps or adjoins the District boundary; and export arising from distribution inside a single aggregate retail public water system that overlaps the boundary. The rules state no cents figure of their own and the Board's adopted rate was not read here"
     the_export_fee_reaches_exempt_wells: "the definition in Chapter 2 is explicit that the export fee 'may be assessed against pumpage from permitted and unpermitted wells'. An exempt well is not a free well where its water leaves the District — a distinction most districts do not spell out"
     moratorium: "no moratorium, drought stage or curtailment schedule appears in the rules. Section 6.20's reserved power to adopt production limits is the nearest thing, and it is a power, not a schedule"
+    hydrogeological_report: "§3.11(c): 'An applicant for a new well, other than a replacement well, or an applicant for permit renewal for a well that has not previously been the subject of a hydrogeological report, that involves the export of groundwater out of the District or the production of more than 1000 acre-feet of groundwater annually, shall submit to the District a current hydrogeological report addressing the area of influence, drawdown, recovery time, and other pertinent information required by the District. The well must be equipped to test for its ultimate planned use and the hydrogeological report must address the impacts of that use.'"
+    application_thresholds:
+      - volume: 1000
+        unit: afy
+        reached_when: above
+        asks: a current hydrogeological report on the area of influence, drawdown and recovery time, from a well equipped to test for its planned use
+        counted: asked at any volume where the water is to leave the District, and not of a replacement well
+        rule: §3.11(c)
     source_title: "Rules of the Wes-Tex Groundwater Conservation District, revised May 21 2013 and August 27 2019"
     source_url: "https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf"
     as_of: "2019-08-27"
@@ -4581,6 +4626,14 @@ districts:
     export_note: "the definition at (67) excludes from out-of-district transport authorisation a property divided by the District boundary, and records that 'transfer' and 'export' are used interchangeably in Chapter 36"
     moratorium: "no moratorium or curtailment schedule appears in the rules. Section 8's drought provisions are monitoring and coordination rather than restriction: Rule 8.201 has the District track the Palmer Drought Severity Index and notify all public water suppliers when it indicates severe drought, and Rule 8.202 requires a permittee who already keeps a drought management plan for another agency to file a copy with the District 'in order to assist the District in monitoring'. Neither reduces anyone's production. The instruments that can are the reserved powers in Rules 5.202 and 5.203"
     a_notification_duty_is_not_a_curtailment: "the drought section's only obligations are to notify and to file a copy of a plan made for someone else. It must not be counted as a drought curtailment regime, and it is a different thing from the staged reduction plans Blanco-Pedernales and Goliad carry"
+    more_is_asked_above_four_acre_feet_an_acre: "Rule 3.204(c): 'Permit applications or amendments requesting greater than 4 acre feet of water per year per continuous acreage owned or served will require additional information. This 4 acre feet per continuous acre owned or served metric is solely used for triggering the provision of additional scientific data and is not intended to be considered an indicator of the amount of water to be authorized or permitted.' The first thing asked is 'a hydrogeological report describing the geologic setting of the proposed well field, well construction information, local aquifer characterization of aquifer properties by pump test', and 'The hydrogeological report shall be prepared by a qualified person who is properly licensed by the State of Texas to prepare such report.' The others are the other sources that could serve the use, how the withdrawal is addressed in a regional water plan, and an analysis of the production against the plan. 'Failure to submit a hydrogeological report as required by the District, shall be grounds for denial of the permit.'"
+    application_thresholds:
+      - volume: 4
+        unit: afy_per_acre
+        reached_when: above
+        asks: a hydrogeological report by a person licensed by the State, with the aquifer characterised by a pump test, the other sources that could serve the use, and how the withdrawal is addressed in a regional water plan
+        counted: a trigger for more information and not a figure the District permits by
+        rule: Rule 3.204(c)
     source_title: "Rules and Regulations of the Irion County Water Conservation District, adopted March 9 2026"
     source_url: "https://www.irionwcd.org/storage/UserFileFolder/IC_Rules_Final_03.2026.pdf"
     as_of: "2026-03-09"
@@ -5275,6 +5328,13 @@ districts:
     fees: "Rule 5.1 sets NO rate. The Board establishes the schedule, fees may not unreasonably exceed the district's cost of the administrative function, and application deposits must cover actual processing costs including hydrogeological studies and modelling, field inspections, cost-benefit and economic modelling, professional fees and the costs of a contested case. Rule 5.1(d) allows production fees 'based on the amount of water authorized by permit to be withdrawn from a well or the amount of water actually withdrawn' and says they 'may not exceed the amount authorized by law' — a pointer to the statutory ceiling, not a figure"
     counties: "Edwards and Real. The District's 2023 rules define its boundaries as 'coexisting with the outside boundary lines of Edwards and Real Counties', as its home page says it regulates groundwater in Real and Edwards Counties, and TCEQ's mapped boundary reaches only an edge of Kinney beyond them. Put right on 2026-11-14 from a line that also named Bandera, Kerr, Kinney, Sutton and Val Verde"
     why_this_was_unread_until_now: "the crawl record for this district reads the site answered HTTP 307 without a readable page. That was true before the Brotli decoder was installed — recrd.org serves Brotli, and without the codec the body was not markup. It answers 121,332 readable characters today. The rulebook is then linked from https://recrd.org/district-overview/, and no word in the crawler's page vocabulary named a page called District Overview, so the page was never opened"
+    pump_test_for_larger_requests: "Rule 7.2.1(a)(16), among the contents of an application: 'for applications requesting authorization to produce more than 28-acre feet per calendar year, the applicant must conduct a District-approved pump test on the well(s) to be produced that shall include any data on any drawdown on registered wells within one-half (1/2) mile of the test well(s)'"
+    application_thresholds:
+      - volume: 28
+        unit: afy
+        reached_when: above
+        asks: a District-approved pump test on the wells to be produced, with any drawdown it shows on registered wells within half a mile
+        rule: Rule 7.2.1(a)(16)
     source_title: "Real-Edwards Conservation and Reclamation District Rules, adopted 12 December 2001, effective 1 January 2002, revised through 18 October 2023"
     source_url: "https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf"
     found_on: "https://recrd.org/district-overview/"
@@ -5406,6 +5466,14 @@ districts:
     the_two_totals_in_this_rulebook_are_different_numbers: "19,223 acre-feet (Rule 12.05) is TWDB's estimated annual RECHARGE to the Edwards-Trinity inside the county and bounds transport permitting; 2,194 acre-feet (Rule 10.09) is the Edwards-Trinity MODELED AVAILABLE GROUNDWATER figure and bounds total permitting. They are not the same quantity and neither is a per-acre right"
     metering_and_reporting: "Rule 12.08 has fees due the first of each month 'included with the monthly pumping report', so transport production is metered and reported monthly"
     counties: "Menard, per the district's TWDB boundary"
+    study_for_larger_requests: "Rule 10.02(c)(5), among the contents of an application for a drilling permit: 'Each applicant requesting new or additional production in excess of 500 acre-feet per year shall provide the District with a study by a licensed hydrogeologist or hydrogeological engineer evaluating the impact of the proposed production on aquifer water levels within the District boundaries. The study shall employ a statistically valid trend analysis or computer model, or other method generally acceptable to professional hydrologists and to the District.'"
+    application_thresholds:
+      - volume: 500
+        unit: afy
+        reached_when: above
+        asks: a study by a licensed hydrogeologist or hydrogeological engineer of the effect of the production on aquifer water levels in the District, by a trend analysis, a computer model or another accepted method
+        counted: asked of new production and of an addition to it
+        rule: Rule 10.02(c)(5)
     source_title: "Rules of the Menard County Underground Water District, published as of 14 April 2015, reproduced as Appendix D - District Rules to the district's approved groundwater management plan"
     source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/mcuwd/mcuwd_mgmt_plan2022.pdf"
     the_plan_address_corrected: "this entry named mcuwd_mgmt_plan2021.pdf, which TWDB answers with an empty page (2026-11-14). The plan whose Appendix D was read, 119 pages and 238,618 characters by pdftotext, is mcuwd_mgmt_plan2022.pdf, approved July 22, 2022, the copy the plans store holds, fetched again on 2026-11-14 with the same hash"
@@ -5985,6 +6053,14 @@ districts:
     how_this_document_was_read: "the management plan (TWDB's copy, 2021) names the district's website; the printed deep link redirects, but ccgwcd.org answers and its navigation carries 'CCGCD Rules', which links 'CCGCD Rules -2026'. The rulebook is a 105-page PDF with a full text layer (245,218 characters), so every quotation above is from extracted text rather than OCR. The absence of any per-acre figure was established by searching the whole extracted text for 'per acre', 'contiguous acre' and 'acreage owned' and finding no occurrence, rather than by reading selected chapters and inferring"
     what_was_read_and_what_was_not: "read: the table of contents, Chapter 5 Subchapter B (groundwater production limitations, Sections 5.101 to 5.104), Section 5.401 (exempt wells) and Chapter 6 Subchapter B (well spacing, Sections 6.102 to 6.104). Not read in full: the permitting procedure chapters, fees, the hearing and enforcement chapters, and Appendix C, which holds the procedures by which the Modeled Available Groundwater and the exempt-well allotment are actually estimated. Appendix C is where the aggregate numbers come from, so the mechanism is recorded here and its arithmetic is not"
     the_management_plan_attaches_no_rules: "checked rather than assumed, after Starr's cover letter proved silence is not an inventory. The plan's appendices A to H are GAM runs, a 2015 irrigated-land study, a notice of hearing, historical use estimates, a further GAM run, the adopting resolution, a board agenda and meeting minutes. Its Section 2.11 District Rules: Actions, Procedures, Performance, and Avoidance is the TWDB checklist section that DISCUSSES rules; it is not the rules, and it was right not to encode from it"
+    qualified_reports_for_larger_applications: "§ 5.213(s), among the contents of an application for a Non-Historic Use Production Permit: 'For any applications requesting a permit for an annual groundwater production amount greater than 25 acre-feet' two reports, each 'from a qualified, Texas-licensed engineer, hydrologist, or geologist'. The first 'documents that the proposed production of water will not unreasonably affect existing groundwater or surface water resources, existing holders of permits issued by the District or exempt wells that are registered with the District or result in pumping within the District exceeding the MAG'. The second 'documents that the proposed production of water will not cause unreasonable interference with any active well located within a 1-mile radius of any of the wells identified in the application as a source of production'"
+    application_thresholds:
+      - volume: 25
+        unit: afy
+        reached_when: above
+        asks: two reports by a Texas-licensed engineer, hydrologist or geologist, one that the production will not unreasonably affect water resources, permit holders or registered exempt wells or carry pumping past the modeled available groundwater, and one that it will not unreasonably interfere with any active well within one mile
+        counted: asked of an application for a Non-Historic Use Production Permit
+        rule: § 5.213(s)
     source_title: "Rules of the Culberson County Groundwater Conservation District, originally adopted August 24 2011, as amended through April 22 2026"
     source_url: "https://www.ccgwcd.org/files/374a8b269/CCGCD+Current+Rules_2026.pdf"
     source_sha256: "065648c071b0ae9f29b67ee93e3fbd899433caad3d1deabb85a904995eac8243"

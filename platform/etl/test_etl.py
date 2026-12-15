@@ -50917,8 +50917,15 @@ _pvpa14 = _dpa14["Pecan Valley Groundwater Conservation District"]
 _perpa14 = {k: [t for t in e["application_thresholds"] if t.get("unit") == "afy_per_acre"] for k, e in _dpa14.items()
             if isinstance(e, dict) and any(t.get("unit") == "afy_per_acre"
                                            for t in e.get("application_thresholds") or [])}
-check(sorted(_perpa14) == ["Pecan Valley Groundwater Conservation District",
+# (2026-12-15: Irion County WCD's is a third, read from its rulebook when it came to this machine. Its Rule 3.204(c)
+# is Sterling County's with a 4 where that has a 3, and the block of that day holds it.)
+check(sorted(_perpa14) == ["Irion County Water Conservation District",
+                           "Pecan Valley Groundwater Conservation District",
                            "Sterling County Underground Water Conservation District"]
+      and [(t["volume"], t["reached_when"], t["rule"])
+           for t in _dpa14["Irion County Water Conservation District"]["application_thresholds"]]
+      == [(4, "above", "Rule 3.204(c)")]
+      and _dpa14["Irion County Water Conservation District"]["production_limit_afy_per_acre"] is None
       and [(t["volume"], t["reached_when"]) for t in _stpa14["application_thresholds"]]
       == [(_stpa14["permit_threshold_afy_per_acre"], "above")]
       and "'Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous "
@@ -50931,9 +50938,9 @@ check(sorted(_perpa14) == ["Pecan Valley Groundwater Conservation District",
       and "Rule 8.1" in _pvpa14["basis"] and _pvpa14["application_thresholds"][0]["rule"] == "Rule 8.1"
       and _stpa14["production_limit_afy_per_acre"] is None and _pvpa14["production_limit_afy_per_acre"] is None
       and "afy_per_acre" in _rdpa14.THRESHOLD_UNITS,
-      "two entries list a threshold per acre, each the figure and the rule its entry already quotes: more than three "
-      "acre-feet an acre in Sterling County, more than half an acre-foot a surface acre in Pecan Valley, and neither "
-      "is a cap")
+      "three entries list a threshold per acre, each the figure and the rule its entry quotes: more than three "
+      "acre-feet an acre in Sterling County and more than four in Irion County, under the same rule, more than half "
+      "an acre-foot a surface acre in Pecan Valley, and none of the three is a cap")
 
 
 def _confpa14(gcd, need, acres, major=None, minor=None):
@@ -52705,6 +52712,126 @@ check(_ghq15["misses"] == 0 and _ghq15["a_mark_left_over"] == 0
       "a page numbered down its margin: Menard County's rules are printed so, where they are here")
 del (_qahq15, _sphq15, _rqhq15, _jshq15, _ymlhq15, _fhhq15, _ruhq15, _FLhq15, _Qhq15, _Rhq15, _bqhq15, _exhq15,
      _rfhq15, _cfhq15, _ghq15, _mnhq15, _cqhq15)
+
+# -------------------- application thresholds read from ten rulebooks newly held here (2026-12-15)
+# Thirty-three more rulebooks came to this machine that day, and thirty of their entries listed no volume at which the
+# rules ask more of an application. Each of the thirty texts was searched for a yearly or daily volume beside a
+# study, a test, a hearing or the General Manager, and every page the search found was read. Ten state one, and their
+# entries list it now beside a field that quotes the rule. One of them, Irion County WCD's, is stated per acre.
+# Evergreen UWCD's rulebook states three, and its entry is left for a reading of its own, since its base fields rest
+# on an earlier rulebook than its block's.
+print("\nTen more entries list the volumes at which their rules ask more of an application")
+import readiness as _rdtn15                                                   # noqa: E402
+import yaml as _ymltn15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhtn15:
+    _rutn15 = _ymltn15.safe_load(_fhtn15)["districts"]
+_CTtn15 = "Central Texas Groundwater Conservation District"
+_CBtn15 = "Coastal Bend Groundwater Conservation District"
+_CPtn15 = "Coastal Plains Groundwater Conservation District"
+_CUtn15, _IRtn15 = "Culberson County GCD", "Irion County Water Conservation District"
+_KEtn15 = "Kenedy County Groundwater Conservation District"
+_MNtn15, _REtn15 = "Menard County Underground Water District", "Real-Edwards C and R District"
+_TGtn15 = "Trinity Glen Rose Groundwater Conservation District"
+_WTtn15 = "Wes-Tex Groundwater Conservation District"
+# {entry: (the field that quotes the rule, volume, unit, reached_when, the figure as that field states it)}
+_NEWtn15 = {
+    _CTtn15: ("large_wells", 10, "afy", "above", "more than 10 acre-feet per year"),
+    _CBtn15: ("hydrogeological_assessment", 1800, "afy", "above", "more than 1800 acre-feet of groundwater annually"),
+    _CPtn15: ("hydrogeological_assessment", 1000, "afy", "above", "more than 1000 acre-feet of groundwater annually"),
+    _CUtn15: ("qualified_reports_for_larger_applications", 25, "afy", "above", "greater than 25 acre-feet"),
+    _IRtn15: ("more_is_asked_above_four_acre_feet_an_acre", 4, "afy_per_acre", "above",
+              "greater than 4 acre feet of water per year per continuous acreage owned or served"),
+    _KEtn15: ("who_acts_on_an_application", 500, "afy", None, "500 acre-feet per year or more"),
+    _MNtn15: ("study_for_larger_requests", 500, "afy", "above", "in excess of 500 acre-feet per year"),
+    _REtn15: ("pump_test_for_larger_requests", 28, "afy", "above", "more than 28-acre feet per calendar year"),
+    _TGtn15: ("who_acts_on_an_application", 150, "afy", "above",
+              "one hundred and fifty (150) acre-feet per year or less"),
+    _WTtn15: ("hydrogeological_report", 1000, "afy", "above", "more than 1000 acre-feet of groundwater annually"),
+}
+_alltn15 = {_k: _e["application_thresholds"] for _k, _e in _rutn15.items()
+            if isinstance(_e, dict) and _e.get("application_thresholds")}
+check(set(_NEWtn15) <= set(_alltn15) and len(_alltn15) >= 29 and sum(len(_v) for _v in _alltn15.values()) >= 46
+      and all([(_t["volume"], _t["unit"], _t.get("reached_when")) for _t in _alltn15[_k]] == [_w[1:4]]
+              and _w[4] in _rutn15[_k][_w[0]]
+              and _rutn15[_k]["source_url"] == _rutn15[_k]["oilfield"]["source_url"]
+              for _k, _w in _NEWtn15.items()),
+      f"{len(_alltn15)} entries list {sum(len(_v) for _v in _alltn15.values())} application thresholds. The ten read "
+      "from the rulebooks newly held carry one each, its figure stated in a field of the entry that quotes the rule, "
+      "from the rulebook the entry and its oilfield block both name")
+
+
+def _lntn15(key, need, acres=200.0):
+    _w = _rdtn15.water_readiness({"parcel.gcd": key, "parcel.gross_acres": acres}, {"water_afy": need})
+    return [_c for _c in _w["confirm"] if " at which the rules ask " in _c]
+
+
+def _edgetn15(key, at, word, reaches=False):
+    """Nothing is said at the figure (or just under it, where the rule says 'or more'), and one line just past it."""
+    _lo, _hi = (at - 1.0, float(at)) if reaches else (float(at), at + 1.0)
+    _l = _lntn15(key, _hi)
+    return (not _lntn15(key, _lo) and len(_l) == 1 and word in _l[0]
+            and (f"reaches the {at:,} acre-ft a year" if reaches else f"is over the {at:,} acre-ft a year") in _l[0])
+
+
+check(_edgetn15(_CTtn15, 10, "a hydrogeologic investigation and report once the well is completed")
+      and "a well of more than 50 gallons a minute is a Large Well at any volume" in _lntn15(_CTtn15, 11.0)[0]
+      and _edgetn15(_CUtn15, 25, "two reports by a Texas-licensed engineer, hydrologist or geologist")
+      and "asked of an application for a Non-Historic Use Production Permit" in _lntn15(_CUtn15, 26.0)[0]
+      and _edgetn15(_REtn15, 28, "a District-approved pump test on the wells to be produced")
+      and _edgetn15(_MNtn15, 500, "a study by a licensed hydrogeologist or hydrogeological engineer")
+      and "(Rule 10.02(c)(5))" in _lntn15(_MNtn15, 501.0)[0],
+      "  a study, a test or a report: Central Texas GCD asks its hydrogeologic investigation of a Large Well, over "
+      "10 acre-feet a year. Culberson County GCD asks two licensed reports over 25. Real-Edwards asks a pump test "
+      "over 28. Menard County UWD asks a hydrogeologist's study over 500. A need at the figure is told of nothing, "
+      "and one acre-foot more is told")
+check(_edgetn15(_KEtn15, 500, "action by the Board", reaches=True)
+      and _edgetn15(_TGtn15, 150, "notice, a hearing and action by the Board")
+      and all("where the General Manager may" in _lntn15(_k, 600.0)[0] for _k in (_KEtn15, _TGtn15)),
+      "  the Board in place of the General Manager: Kenedy County GCD refers a request of 500 acre-feet a year or "
+      "more to its Board, so 499 is told of nothing and 500 is. Trinity Glen Rose GCD lets its General Manager "
+      "grant 150 or less, so 150 is told of nothing and 151 is")
+check(_edgetn15(_CBtn15, 1800, "a hydrogeological assessment by a Professional Geoscientist")
+      and _edgetn15(_CPtn15, 1000, "a hydrogeological assessment by a Professional Geoscientist")
+      and all("not asked of a replacement well" in _lntn15(_k, 2500.0)[0] for _k in (_CBtn15, _CPtn15))
+      and _edgetn15(_WTtn15, 1000, "a current hydrogeological report")
+      and "asked at any volume where the water is to leave the District" in _lntn15(_WTtn15, 1001.0)[0]
+      and not _lntn15(_IRtn15, 800.0) and len(_lntn15(_IRtn15, 801.0)) == 1
+      and "is over the 4.00 acre-ft an acre a year" in _lntn15(_IRtn15, 801.0)[0]
+      and "a trigger for more information and not a figure the District permits by" in _lntn15(_IRtn15, 801.0)[0]
+      and not _lntn15(_IRtn15, 801.0, 400.0),
+      "  the larger ones: Coastal Bend GCD asks its assessment and aquifer test report over 1,800 acre-feet a year, "
+      "Coastal Plains GCD over 1,000 and Wes-Tex GCD its report over 1,000, or at any volume where the water leaves "
+      "the District. Irion County WCD asks more over 4 acre-feet an acre: 800 acre-feet on 200 acres is told of "
+      "nothing, 801 is, and 801 on 400 acres is not")
+_mvtn15 = []
+_ktn15 = _ntn15 = _etn15 = _keeptn15 = _atn15 = _btn15 = None
+for _ktn15 in _NEWtn15:
+    for _ntn15 in (300.0, 2500.0):
+        _atn15 = _rdtn15.water_readiness({"parcel.gcd": _ktn15, "parcel.gross_acres": 200.0}, {"water_afy": _ntn15})
+        _etn15 = _rdtn15.district_rules()[_ktn15]
+        _keeptn15 = _etn15["application_thresholds"]
+        _etn15["application_thresholds"] = []
+        try:
+            _btn15 = _rdtn15.water_readiness({"parcel.gcd": _ktn15, "parcel.gross_acres": 200.0},
+                                             {"water_afy": _ntn15})
+        finally:
+            _etn15["application_thresholds"] = _keeptn15
+        if not (_atn15["score"] == _btn15["score"]
+                and all(_atn15[_f] == _btn15[_f] for _f in ("facts", "estimates", "penalties"))
+                and [_c for _c in _atn15["confirm"] if " at which the rules ask " not in _c] == _btn15["confirm"]):
+            _mvtn15.append((_ktn15, _ntn15))
+_cbtn15 = _rutn15[_CTtn15]["basis"]
+check(not _mvtn15
+      and "'an annual amount of groundwater equal to:' and, over the page, '(i) 1 acre-foot per Contiguous" in _cbtn15
+      and _rutn15[_CTtn15]["source_url"].endswith(".pdf")
+      and not _rutn15["Evergreen UWCD"].get("application_thresholds"),
+      "  a threshold is a step in an application: with the ten lists taken away, each entry's score, facts, "
+      "estimates, penalties and other things to confirm are the same at 300 and at 2,500 acre-feet a year. Central "
+      "Texas GCD's entry names the document it was read from, and its quote of the per-acre rule is cut where a "
+      "page ends. Evergreen UWCD's entry lists none yet")
+del (_rdtn15, _ymltn15, _fhtn15, _rutn15, _CTtn15, _CBtn15, _CPtn15, _CUtn15, _IRtn15, _KEtn15, _MNtn15, _REtn15,
+     _TGtn15, _WTtn15, _NEWtn15, _alltn15, _lntn15, _edgetn15, _mvtn15, _ktn15, _ntn15, _etn15, _keeptn15, _atn15,
+     _btn15, _cbtn15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

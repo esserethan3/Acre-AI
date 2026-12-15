@@ -52156,7 +52156,9 @@ _SInr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) == _dtnr15.
 _OPnr15 = [_k for _k in _NOnr15 if _dtnr15.block_export(_ennr15(_k)) is None]
 _STnr15 = [_k for _k in _BLnr15 + _SInr15 if _dtnr15.says_not_read(_ennr15(_k).get("export"))]
 _THnr15 = [_k for _k in _bknr15 if _dtnr15.says_not_read(_ennr15(_k).get("exempt_gpd"))]
-check(len(_BLnr15) >= 13 and all(_bknr15[_k]["topics"]["export"] for _k in _BLnr15)
+# Restated 2026-12-15: 4 where 13. The export notes of thirteen of these entries were said again from their blocks
+# the same day, so a base field holds their finding now, and four entries are credited from a block alone.
+check(len(_BLnr15) >= 4 and all(_bknr15[_k]["topics"]["export"] for _k in _BLnr15)
       and all("export" in _bknr15[_k]["none"] and not _bknr15[_k]["topics"]["export"] for _k in _SInr15)
       and not any(_bknr15[_k]["topics"]["export"] or "export" in _bknr15[_k]["none"] for _k in _OPnr15)
       and len(_OPnr15) <= 10 and len(_THnr15) == 3
@@ -52281,6 +52283,60 @@ check((_tscs15 is None or (not _re.search(r"export|transport|transfer|management
       "curtail nor moratorium in it")
 del (_spcs15, _pcs15, _dtcs15, _rqcs15, _jscs15, _ymlcs15, _fhcs15, _rucs15, _nmcs15, _slcs15, _cwcs15, _txcs15,
      _kcs15, _wcs15, _xcs15, _bqcs15, _rwcs15, _rscs15, _rccs15, _NXcs15, _Z5cs15, _tscs15, _tccs15)
+
+# -------------------- the export notes of a first pass, said again from the oilfield block (2026-12-15)
+# Fourteen entries still carried `export: "not read in this pass"` though the oilfield block of the same entry, read
+# weeks later, answers whether moving water out needs a permit. The districts table stopped leaning on the note in
+# #275. The note still contradicted the block a few lines below it. Each is said again from its block: the answer
+# in plain words, its rule, and the date the block was read. Nothing new is claimed: the field points at the block.
+print("\nno export field says not read where the entry's own oilfield block read the rule")
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtex15                                              # noqa: E402
+import yaml as _ymlex15                                                       # noqa: E402
+sys.path.pop(0)
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhex15:
+    _ruex15 = _ymlex15.safe_load(_fhex15)["districts"]
+_rwex15 = {_r["rules_key"]: _r for _r in _dtex15.rows()[0]}
+_NRex15 = [_k for _k, _e in _ruex15.items() if isinstance(_e, dict) and _dtex15.says_not_read(_e.get("export"))]
+check(not [_k for _k in _NRex15 if _dtex15.block_export(_ruex15[_k]) is not None]
+      and 1 <= len(_NRex15) <= 4
+      and not any(_rwex15[_k]["topics"]["export"] or "export" in _rwex15[_k]["none"]
+                  for _k in _NRex15 if _k in _rwex15),
+      f"the {len(_NRex15)} entries whose export field still says not read have no oilfield block that answers it, "
+      "and the table shows the topic open for each")
+_MKex15 = "by the reading made for the oilfield block below on "
+_PTex15 = [_k for _k, _e in _ruex15.items() if isinstance(_e, dict) and _MKex15 in str(_e.get("export") or "")]
+_OPex15 = {"YES": "moving water out of the District needs a permit (",
+           "CONDITIONAL": "moving water out of the District needs a permit, outside the exceptions the block gives (",
+           "NO": "moving water out of the District needs no permit (",
+           "PROHIBITED": "water may not be moved out of the Authority at all ("}
+_badex15, _kex15, _eex15, _aex15, _xex15, _vex15, _okex15 = [], None, None, None, None, None, None
+for _kex15 in _PTex15:
+    _eex15 = _ruex15[_kex15]
+    _aex15 = _eex15["oilfield"]["export_permit_required"]
+    _xex15, _vex15 = _eex15["export"], _aex15["value"]
+    _okex15 = (_MKex15 + str(_eex15["oilfield"]["read_on"])) in _xex15 and "'" not in _xex15
+    if _vex15 == _dtex15.SILENT:
+        _okex15 = _okex15 and _xex15.startswith(_dtex15.NO_EXPORT) and "export" in _rwex15[_kex15]["none"]
+    else:
+        _okex15 = (_okex15 and _xex15.startswith(_OPex15.get(_vex15, "\0") + str(_aex15["rule"]) + ")")
+                   and _rwex15[_kex15]["topics"]["export"]
+                   and _dtex15._held(_eex15, _dtex15.EXPORT_FIELDS))
+    if not _okex15:
+        _badex15.append(_kex15)
+check(len(_PTex15) >= 12 and not _badex15,
+      f"  {len(_PTex15)} export fields point at the oilfield block of their own entry, and each says what that "
+      "block answers, in plain words, with the block's rule and the date it was read. None quotes a rule: the "
+      "quoted words stay in the block, where the quote check holds them")
+_cnex15 = (sum(1 for _r in _rwex15.values() if _r["topics"]["export"]),
+           sum(1 for _r in _rwex15.values() if "export" in _r["none"]))
+check(_cnex15[0] >= 88 and _cnex15[1] >= 3 and len(_rwex15) - sum(_cnex15) <= 10
+      and sum(1 for _k, _r in _rwex15.items() if _r["topics"]["export"]
+              and not _dtex15._held(_ruex15.get(_k) or {}, _dtex15.EXPORT_FIELDS)) <= 5,
+      f"  the table's export counts did not move for it, {_cnex15[0]} held and {_cnex15[1]} read with none: the "
+      "districts were already credited from their blocks, and now their own export fields hold the finding too")
+del (_dtex15, _ymlex15, _fhex15, _ruex15, _rwex15, _NRex15, _MKex15, _PTex15, _OPex15, _badex15, _kex15, _eex15,
+     _aex15, _xex15, _vex15, _okex15, _cnex15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

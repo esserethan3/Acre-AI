@@ -1959,7 +1959,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":3,
+   "age_days":2,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1979,8 +1979,8 @@
    "present":true,
    "published":"",
    "recheck_days":90,
-   "refreshed":"2026-12-12",
-   "retrieved":"2026-12-12",
+   "refreshed":"2026-12-13",
+   "retrieved":"2026-12-13",
    "source":"TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)",
    "source_cadence":"nightly",
    "status":"FRESH",
@@ -2835,7 +2835,7 @@
    "version":"produced-water-chem-1"
   },
   {
-   "age_days":28,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the page printed Modified 2026-10-21 when read on 2026-10-29",
@@ -2848,8 +2848,8 @@
    "present":true,
    "published":"",
    "recheck_days":30,
-   "refreshed":"2026-11-17",
-   "retrieved":"2026-11-17",
+   "refreshed":"2026-12-15",
+   "retrieved":"2026-12-15",
    "source":"TCEQ Pending TPDES Applications page, with each confirmed application's notice packages",
    "source_cadence":"the page changes as applications are filed and move through notice; it carries its own modified date",
    "status":"FRESH",
@@ -3045,7 +3045,7 @@
    "version":"pws-lcr-2"
   },
   {
-   "age_days":14,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -3058,8 +3058,8 @@
    "present":true,
    "published":"",
    "recheck_days":14,
-   "refreshed":"2026-12-01",
-   "retrieved":"2026-12-01",
+   "refreshed":"2026-12-15",
+   "retrieved":"2026-12-15",
    "source":"TCEQ public water system drought restrictions",
    "source_cadence":"as systems enter and leave restrictions",
    "status":"FRESH",
@@ -3277,12 +3277,12 @@
    "version":"sdr-tech-1"
   },
   {
-   "age_days":3,
+   "age_days":0,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ComCat is the USGS real-time and reviewed earthquake catalogue; an event's status moves from automatic to reviewed",
    "builder":"python3 platform/bulk/build_seismicity.py",
-   "bytes":834385,
+   "bytes":835289,
    "derived":false,
    "failures":{},
    "note":"",
@@ -3290,8 +3290,8 @@
    "present":true,
    "published":"",
    "recheck_days":30,
-   "refreshed":"2026-12-12",
-   "retrieved":"2026-12-12",
+   "refreshed":"2026-12-15",
+   "retrieved":"2026-12-15",
    "source":"USGS ComCat FDSN event service (TexNet contributes as catalog tx)",
    "source_cadence":"continuous: events are added within minutes and revised as they are reviewed",
    "status":"FRESH",
@@ -5012,7 +5012,7 @@
    "version":"pws-source-wells-1"
   },
   {
-   "age_days":3,
+   "age_days":2,
    "also_files":[],
    "basis":"not a source \u2014 the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing",
    "basis_note":"",
@@ -5025,8 +5025,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-12-12",
-   "retrieved":"2026-12-12",
+   "refreshed":"2026-12-13",
+   "retrieved":"2026-12-13",
    "source":"derived here from the TWDB groundwater database tables under data/gwdb/ (each well's and spring's chloride and dissolved-solids results)",
    "source_cadence":"",
    "status":"DERIVED",

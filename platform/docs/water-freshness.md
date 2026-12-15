@@ -109,7 +109,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-02 | 43 | 180 |
 | `gw_levels_county.json` | FRESH | nightly | source states | — | 2026-09-18 | 88 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-12-09 | 2026-12-10 | 5 | 45 |
-| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-12-12 | 3 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-12-13 | 2 | 90 |
 | `gwdb_chemistry.json` | FRESH | nightly | source states | — | 2026-09-18 | 88 | 180 |
 | `gwdb_construction.json` | FRESH | nightly | source states | — | 2026-09-16 | 90 | 180 |
 | `gwdb_lithology.json` | FRESH | nightly | source states | — | 2026-09-18 | 88 | 180 |
@@ -146,7 +146,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `overlays/water_districts.meta.json` | FRESH | continuous: districts are added, activated, dissolved and re-bounded as TCEQ records them; the layer dates each feature's last boundary change (BNDRY_CHANGE) and states no edition | observed | — | 2026-11-07 | 38 | 180 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 85 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-11-02 | 43 | 365 |
-| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-11-17 | 28 | 30 |
+| `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-12-15 | 0 | 30 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 76 | 120 |
 | `puc_water_utilities.json` | FRESH | monthly | source states | — | 2026-09-17 | 89 | 180 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
@@ -155,7 +155,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 88 | 180 |
 | `pws_enforcement.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
-| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-12-01 | 14 | 14 |
+| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-12-15 | 0 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 88 | 120 |
 | `remediation_sites.json` | FRESH | TCEQ adds sites through the year (points collected since 2026-01-01: 26 VCP, 53 IHWCA and 17 IOP on 2026-11-07); the layers state no schedule and no edit date | observed | — | 2026-11-07 | 38 | 90 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-12-04 | 11 | 30 |
@@ -165,7 +165,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `rrc_waste_sites.json` | FRESH | nightly | source states | — | 2026-12-12 | 3 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-12-12 | 3 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 44 | 90 |
-| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-12-12 | 3 | 30 |
+| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-12-15 | 0 | 30 |
 | `shakemaps.json.gz` | FRESH | as earthquakes happen: ComCat posts a ShakeMap within hours of an event of M4 or more, and USGS may revise one later | observed | — | 2026-12-13 | 2 | 30 |
 | `soil_water.json` | FRESH | annual: NRCS's Annual Soils Refresh | source states | — | 2026-09-18 | 88 | 365 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 45 | 90 |
@@ -240,7 +240,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `oil/dossier_cases/317.json` | DERIVED | — | not a source — rebuild it whenever the production stores are rebuilt from a new dump: the ETL suite fails while it is of an older one | 2026-10-27 | 2026-11-09 | 36 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 76 | — |
 | `pws_source_wells.json` | DERIVED | — | not a source — rebuild it whenever pws_sources.json or the GWDB tables move; it fetches nothing of its own | — | — | — | — |
-| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-12-12 | 3 | — |
+| `salinity_trends.json` | DERIVED | — | not a source — the weekly gwdb refresh rebuilds it after build_gwdb.py; it reads nothing else and fetches nothing | — | 2026-12-13 | 2 | — |
 | `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them

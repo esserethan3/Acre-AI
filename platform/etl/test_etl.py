@@ -21032,8 +21032,12 @@ check("never how much it may produce" in _pn.get("spacing_scales_with_capacity",
 check("an exemption from PERMITTING, not evidence that the water is unlimited"
       in _pn.get("oil_and_gas_carve_out", ""),
       "the hydraulic-fracturing carve-out is recorded as a permitting exemption only")
-# "Shall impose" is rarer than "may" and worth holding.
-check("SHALL impose" in _pn.get("export", "") and "was not read here" in _pn["export"],
+# "Shall impose" is rarer than "may" and worth holding. (2026-12-15: the field wrote SHALL in capitals, for
+# stress, inside the quote. The rule's own word is lower case, and a quote holds only the document's characters:
+# the stress is in the field's own words after the quote.)
+check("'shall impose a groundwater transportation fee'" in _pn.get("export", "")
+      and "mandatory, where most districts say may" in _pn["export"] and "SHALL" not in _pn["export"]
+      and "was not read here" in _pn["export"],
       "Panola's transport fee is recorded as mandatory in principle with its actual rate unread")
 
 # Terrell shares a drafting template with Panola — Rules 7.1 and 7.2 are word for word — which is
@@ -21906,8 +21910,10 @@ check("perpetual term until there is a change in the size or maximum rate of pro
 check("raising it reopens the whole notice-and-hearing process"
       in _gl.get("permits_are_perpetual_until_the_rate_changes", ""),
       "with the consequence of raising the rate stated")
-check("660') feet from the nearest property line" in _gl.get("spacing", "")
-      and "No well-to-well distance is set" in _gl["spacing"],
+# (2026-12-15: the field wrote the figure with a prime after it, as the rule does. A straight mark at the end of
+# a figure reads as a quote mark with no partner, so the field gives the figure without one.)
+check("six hundred sixty (660) feet from the nearest property line" in _gl.get("spacing", "")
+      and "'" not in _gl["spacing"] and "No well-to-well distance is set" in _gl["spacing"],
       "its spacing is a 660-foot property-line setback with no well-to-well distance")
 check("forfeit the confiscation argument" in _gl.get("voluntary_subdivision_rule", ""),
       "and the voluntary-subdivision rule is recorded alongside Lower Trinity's and NTVGCD's")
@@ -39642,11 +39648,14 @@ with open(os.path.join(_REPO, "data", "crawl", "site_refusals.json"), encoding="
 # one address of a fourth.
 _new425 = {"www.thryv.com/client-privacy-policy/", "www.nrcs.usda.gov", "wellowner.org",
            "e0bebb4d-fc6f-4e52-bc08-a97bdf1f8ff5.filesusr.com"}
+# The fetch of 2026-12-15 of the rulebooks the oilfield blocks name added one: the host a district's rules address
+# redirects to, whose robots.txt answered 403 to the rules reader.
+_late425 = {"d2blwilx4xw5sk.cloudfront.net"}
 check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwater.com", "hgsubsidence.org",
                        "kimblecountygcd.org", "northplainsgcd.org", "reevescountygcd.org", "spuwcd.org",
                        "www.bcragd.org", "www.ccgcd.org", "www.hcuwcd.org", "www.kimblecountygcd.org",
                        "www.lonestargcd.org", "www.middlepecosgcd.org", "www.pccd.org", "www.pgcd.org",
-                       "www.reevescountygcd.org", "www.spuwcd.org"} | _new425
+                       "www.reevescountygcd.org", "www.spuwcd.org"} | _new425 | _late425
       and all((e["at"] in ("its robots.txt", "its home page") and _rr425.host(e["url"]) in (k, "www." + k, k[4:]))
               if "/" not in k else (e["at"] == "this address" and _rr425.address(e["url"]) == k)
               for k, e in _rec425.items())
@@ -39654,6 +39663,9 @@ check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwat
               and (e["answer"] in ("HTTP 401", "HTTP 403", "HTTP 406", "HTTP 407", "HTTP 202 (a challenge)"))
               for k, e in _rec425.items())
       and all(_rec425[k]["on"] == "2026-12-14" and _rec425[k]["answer"] == "HTTP 403" for k in _new425)
+      and all(_rec425[k]["on"] == "2026-12-15" and _rec425[k]["answer"] == "HTTP 403"
+              and _rec425[k]["at"] == "its robots.txt" and "fetch_district_rules" in _rec425[k]["to"]
+              for k in _late425)
       and _rec425["www.pccd.org"]["on"] == "2026-09-17" and _rec425["www.pccd.org"]["answer"] == "HTTP 406"
       and [a["on"] for a in _rec425["haysgroundwater.com"]["also"]] == ["2026-08-27", "2026-09-22"]
       and _rec425["spuwcd.org"]["on"] == "2026-11-12" and _rec425["www.spuwcd.org"]["on"] == "2026-11-11"
@@ -39661,8 +39673,9 @@ check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwat
       "the record holds the 18 hosts the stores, the poller's state and the docs record as refusing: the nine that "
       "refused the rule-document locator on 2026-09-17, South Plains' two names, Middle Pecos' and North Plains' "
       "robots.txt of 2026-11-12, Kimble's and Reeves' of 2026-11-15 under both names, and Cow Creek's www. "
-      "host; and four from the looks of 2026-12-14, three hosts a district's site links to and one address. A "
-      "site that was down, or whose robots.txt disallows, is not a refusal")
+      "host; and four from the looks of 2026-12-14, three hosts a district's site links to and one address; and "
+      "one from the fetch of 2026-12-15, the host a district's rules address redirects to. A site that was down, "
+      "or whose robots.txt disallows, is not a refusal")
 
 _td425 = ""
 _was425 = (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
@@ -51436,20 +51449,26 @@ import fetch_district_rules as _fdrq15                                        # 
 import json as _jsrq15                                                        # noqa: E402
 import yaml as _ymlrq15                                                       # noqa: E402
 sys.path[:] = _sprq15
+# Restated 2026-12-15 with the block that reads marks in order: two possessives are no longer read as a quote, and
+# the self-test holds the readings that took that one's place.
 check(_rq15.self_test(quiet=True) == 0,
       "rule_quotes_check.py's own checks hold on a made-up text: a quote across a line break, a word the text breaks "
-      "at its hyphen, a straight apostrophe where the text curls one, a capital changed, words left out, a line "
-      "number inside a passage, two possessive apostrophes read as a quote, base fields from another document, and "
-      "each reason a document is not checked")
+      "at its hyphen, a straight apostrophe where the text curls one, a capital changed, words left out, a stray "
+      "number inside a passage, a ligature, marks paired in order with an apostrophe inside a word left alone, a "
+      "page numbered down its margin, base fields from another document, and each reason a document is not checked")
 _grq15 = _rq15.check_all()
-check(_grq15["misses"] == 0 and not _grq15["not_checked"].get(_rq15.OTHER)
-      and _grq15["quotes"] == _grq15["as_written"] + _grq15["across_a_line_break_hyphen"]
+# Restated 2026-12-15: a quote may also be there past the line numbers of a page numbered down its margin, and a
+# field with a quote mark left over is a fault of its own.
+check(_grq15["misses"] == 0 and _grq15["a_mark_left_over"] == 0 and not _grq15["not_checked"].get(_rq15.OTHER)
+      and _grq15["quotes"] == (_grq15["as_written"] + _grq15["across_a_line_break_hyphen"]
+                               + _grq15["past_margin_line_numbers"])
       and _grq15["entries"] >= 92
       and _grq15["held"] + sum(len(v) for v in _grq15["not_checked"].values()) == _grq15["entries"]
-      and all(not r["misses"] for r in _grq15["districts"].values()),
-      f"  no quote of the store misses its document, and no copy held is another document: "
-      f"{_grq15['held']} of {_grq15['entries']} entries' documents are held on this machine, with "
-      f"{_grq15['quotes']} quotes, {_grq15['across_a_line_break_hyphen']} of them across a line-break hyphen")
+      and all(not r["misses"] and not r["a_mark_left_over"] for r in _grq15["districts"].values()),
+      f"  no quote of the store misses its document, no field has a quote mark left over, and no copy held is "
+      f"another document: {_grq15['held']} of {_grq15['entries']} entries' documents are held on this machine, with "
+      f"{_grq15['quotes']} quotes, {_grq15['across_a_line_break_hyphen']} of them across a line-break hyphen and "
+      f"{_grq15['past_margin_line_numbers']} past margin line numbers")
 with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhrq15:
     _allrq15 = (_ymlrq15.safe_load(_fhrq15) or {}).get("districts") or {}
 with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhrq15:
@@ -52598,6 +52617,94 @@ check(not _mvth15 and not _MTth15.get("application_thresholds")
       "Trinity GCD lists none, its own being stated in gallons a minute")
 del (_rdth15, _ymlth15, _fhth15, _ruth15, _BVth15, _BSth15, _VCth15, _TXth15, _RFth15, _UTth15, _NEWth15, _allth15,
      _lnth15, _hasth15, _mvth15, _kth15, _nth15, _eth15, _keepth15, _ath15, _bth15, _MTth15)
+
+# -------------------- the quote tool reads marks in order, and thirty-three more rulebooks are held (2026-12-15)
+# Seventy of the 92 documents the oilfield blocks were read from were not on the machine that held the first 22, so
+# nothing held their entries' quotes. The rules reader fetched 41 of them again that day, each the block's own bytes.
+# Seven are scans. Read against the other 34 texts, the tool found that many of what it called misses were its own
+# reading of quote marks: two possessives of an entry's prose read as a quote, and the closing mark of a short quote
+# opened the prose after it. It reads an apostrophe inside a word as one now, pairs marks in the order they come,
+# reads past the numbers of a page numbered down its margin, and reads a ligature as its letters. What was left was
+# the store's: 76 corrections in 37 entries. Two things hold for every entry, held here or not, and are checked on
+# any machine: no field has a quote mark left over, and no quote leaves words out with dots.
+print("\nevery entry's quote marks pair, no quote leaves words out, and 33 more rulebooks hold their entries' quotes")
+_qahq15 = os.path.join(_REPO, "platform", "qa")
+_sphq15 = list(sys.path)
+sys.path.insert(0, _qahq15)
+import rule_quotes_check as _rqhq15                                           # noqa: E402
+import json as _jshq15                                                        # noqa: E402
+import yaml as _ymlhq15                                                       # noqa: E402
+sys.path[:] = _sphq15
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhhq15:
+    _ruhq15 = _ymlhq15.safe_load(_fhhq15)["districts"]
+_FLhq15 = [(_k, _f, _v) for _k, _e in _ruhq15.items() if isinstance(_e, dict)
+           for _f, _v in _e.items() if isinstance(_v, str)]
+_Qhq15 = [(_k, _f, _q) for _k, _f, _v in _FLhq15 for _q in _rqhq15.quoted(_v)]
+check(len(_FLhq15) >= 1600 and len(_Qhq15) >= 1090
+      and not [(_k, _f) for _k, _f, _v in _FLhq15 if _rqhq15.unpaired(_v)]
+      and not [(_k, _f) for _k, _f, _q in _Qhq15 if "..." in _q or "\u2026" in _q]
+      and not [(_k, _f) for _k, _f, _q in _Qhq15 if _q != _q.strip() or _q.startswith(("s ", ". ", ", ", "; "))],
+      f"across every entry of the rules store, {len(_FLhq15):,} fields in all, no field has a quote mark left over "
+      f"once its marks are paired in order, and none of its {len(_Qhq15):,} quoted passages of 25 characters or more "
+      "leaves words out with dots, opens or closes on a space, or opens like the tail of a sentence")
+_Rhq15 = _rqhq15.quoted
+check(_Rhq15("the District's rule says 'A permit is not a vested right of the holder.' and the Board's order follows")
+      == ["A permit is not a vested right of the holder."]
+      and _Rhq15("Rule 6.3 says 'may' only. It reserves the power rather than using it: 'A permit is not a vested "
+                 "right of the holder.'") == ["A permit is not a vested right of the holder."]
+      and _rqhq15.unpaired("on twenty days' notice the District may revoke")
+      and not _rqhq15.unpaired("on notice of twenty days the District may revoke")
+      and _rqhq15.where("the first official filing", _rqhq15.flat("the \ufb01rst o\ufb03cial \ufb01ling"))
+      == _rqhq15.AS_WRITTEN
+      and _rqhq15.unnumbered(" 1 a\n 2 b\n 3 c") == " 1 a\n 2 b\n 3 c",
+      "  the tool reads an apostrophe inside a word as an apostrophe, pairs the marks of a field in the order they "
+      "come, names a field with a mark left over, reads a ligature as its letters, and leaves alone a page that does "
+      "not number its lines down the margin")
+_bqhq15 = {_p: next(_e for _k, _e in _ruhq15.items() if _k.startswith(_p))
+           for _p in ("Brewster County", "Panola County", "Terrell County", "Culberson County", "Corpus Christi",
+                      "Real-Edwards", "Santa Rita", "Presidio County", "Menard County", "Hickory")}
+_exhq15 = "export_permit_required"
+_cqhq15 = [_bqhq15[_p]["oilfield"][_q]["quote"]
+           for _p, _q in (("Brewster County", _exhq15), ("Panola County", "frac_supply_requires_permit"),
+                          ("Terrell County", "meter_or_report"), ("Culberson County", _exhq15))]
+check(all("District\u2019s" in _q and "District's" not in _q for _q in _cqhq15)
+      and "'shall impose a groundwater transportation fee'" in _bqhq15["Panola County"]["export"]
+      and "in addition to or in lieu of surface area" in
+      _bqhq15["Corpus Christi"]["a_retail_public_water_utility_is_not_measured_on_acreage"]
+      and "the Board must limit the production" in _bqhq15["Real-Edwards"]["spacing_exceptions_can_cost_production"]
+      and "is capable or producing more than 25,000 gallons per day" in
+      _bqhq15["Santa Rita"]["the_only_automatic_permit_has_a_capacity_band_not_an_allowance"]
+      and "(the text has or where it means of)" in
+      _bqhq15["Santa Rita"]["the_only_automatic_permit_has_a_capacity_band_not_an_allowance"]
+      and "'up to a maximum of one thousand (1000) gallons per minute'" in
+      _bqhq15["Presidio County"]["spacing_rule_text_is_ambiguous_examples_govern"]
+      and "Districts\u2019 Desired Future conditions'" in _bqhq15["Menard County"]["basis"]
+      and "'The rate adopted by the Board as reflected in the District\u2019s administrative fee schedule" in
+      _bqhq15["Hickory"]["export"]
+      and not any(_w in _v for _k, _f, _v in _FLhq15 for _w in ("SHALL impose", "IN ADDITION TO OR IN LIEU OF",
+                                                               "Board MUST limit")),
+      "  what the texts corrected stands: four blocks quote their rule with the apostrophe the text curls, three "
+      "passages have the rule's own small letters where capitals had been put in for stress, Santa Rita's rule is "
+      "quoted with the slip its text has, Presidio County's thousand is spelled out as its rule spells it, and "
+      "Menard County's and Hickory's passages are their texts' characters")
+with open(os.path.join(_REPO, "data", "crawl", "site_refusals.json"), encoding="utf-8") as _fhhq15:
+    _rfhq15 = _jshq15.load(_fhhq15)["refused"]
+_cfhq15 = _rfhq15.get("d2blwilx4xw5sk.cloudfront.net") or {}
+check(len(_rfhq15) >= 23 and _cfhq15.get("answer") == "HTTP 403" and _cfhq15.get("at") == "its robots.txt"
+      and _cfhq15.get("on") == "2026-12-15" and "fetch_district_rules.py" in str(_cfhq15.get("to")),
+      f"  the host one district's rules address redirects to answered 403 at its robots.txt and is on the record of "
+      f"refusals, {len(_rfhq15)} hosts now, so no reader asks it again")
+_ghq15 = _rqhq15.check_all()
+_mnhq15 = next((_r for _k, _r in _ghq15["districts"].items() if _k.startswith("Menard County")), None)
+check(_ghq15["misses"] == 0 and _ghq15["a_mark_left_over"] == 0
+      and (_ghq15["held"] < 50 or (_ghq15["quotes"] >= 1000 and _ghq15["past_margin_line_numbers"] >= 8
+                                   and _ghq15["base_fields_held"] >= 40))
+      and (_mnhq15 is None or (_mnhq15["past_margin_line_numbers"] >= 8 and not _mnhq15["misses"])),
+      f"  on this machine {_ghq15['held']} of {_ghq15['entries']} documents are held with their text and "
+      f"{_ghq15['quotes']:,} quotes are held to them, {_ghq15['past_margin_line_numbers']} past the line numbers of "
+      "a page numbered down its margin: Menard County's rules are printed so, where they are here")
+del (_qahq15, _sphq15, _rqhq15, _jshq15, _ymlhq15, _fhhq15, _ruhq15, _FLhq15, _Qhq15, _Rhq15, _bqhq15, _exhq15,
+     _rfhq15, _cfhq15, _ghq15, _mnhq15, _cqhq15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

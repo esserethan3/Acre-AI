@@ -5812,6 +5812,16 @@ record cites by hash is on `main`.
   tenancy suite 42 against 44 and the type check 78 against 109; the checkout took 65 seconds against 58. The job
   ended 13.0 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after
   it, under that commit's `checks.sh`.
+- *2026-12-15, #278:* application thresholds read from eight more rulebooks held here, `a2d41e15`. `checks.sh`
+  passed in full in 18.1 minutes (12:02 to 12:20 UTC), its ETL suite at 9,400 checks. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3684 (id 49538639634), passed every step from 12:20 to 12:26 UTC, in 5.4 minutes, on its first attempt. #278
+  merged with a merge commit, `22610ede`, at 12:26 UTC. The push that merged it ran the full job, run 3685 (id
+  49539694356), from 12:26 to 12:45 UTC: every suite and the type check passed, in 18.8 minutes, against run
+  3683's 17.0. The ETL suite took 8.4 minutes against 7.9, the app smoke 16 seconds against 16, the presentation
+  suite 57 against 53, the portal suite 147 against 117, the tenancy suite 45 against 42 and the type check 105
+  against 78; the checkout took 47 seconds against 65. The job ended 11.2 minutes inside its 30-minute limit. The
+  merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8081,16 +8091,17 @@ line that needs another of the parcel's fields stays silent there, which is not 
   new record's link texts and file names through `platform/qa/masked.py` before it is kept: Refugio's held a
   person's name, and Brewster County's fifteen permits filed under their holders' names.
 - **Entries not yet read from the later rules (from 2026-12-14):** none. Blanco-Pedernales GCD's base fields were
-  the last, read the same day from its rules of October 15, 2026 (the last section of this page), after Duval
-  County GCD's, Hemphill County UWCD's, Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and
-  Prairielands GCD's. Calhoun County GCD's block is the one that still carries `superseded`: its revised rules
-  are a scan. When a later rulebook is found and the earlier one still answers at its address, fetch it by the
-  reader's own route and compare the two texts line by line.
+  the last, read the same day from its rules of October 15, 2026 (the section "Blanco-Pedernales GCD's rules
+  adopted October 15, 2026: every field from the later text"), after Duval County GCD's, Hemphill County UWCD's,
+  Middle Trinity GCD's, Lower Trinity GCD's, Saratoga UWCD's and Prairielands GCD's. Calhoun County GCD's block is
+  the one that still carries `superseded`: its revised rules are a scan. When a later rulebook is found and the
+  earlier one still answers at its address, fetch it by the reader's own route and compare the two texts line by
+  line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
   read says a district's closed aquifers and its application thresholds", below). Nineteen entries list
   thirty-six, two of them per acre (the section after it, the sections on Post Oak Savannah, Lost Pines and
-  Fayette County GCDs, and the last section of this page, which read the rulebooks held here for them). Not
+  Fayette County GCDs, and the section "Application thresholds read from eight more rulebooks held here"). Not
   listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, whose rule the entry does not quote. Middle
   Trinity GCD's report in its two zones, which turns on a well's rate in gallons a minute. Kimble County GCD's two
   lines: two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
@@ -8105,32 +8116,44 @@ line that needs another of the parcel's fields stays silent there, which is not 
   it. Nothing is drafted: a letter to the office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Entries still only reported (from 2026-12-15):** Lone Star GCD alone, whose site refuses the reader. Post Oak
-  Savannah, Lost Pines and Fayette County GCDs were read from their adopted rules that day (the last three
-  sections of this page), each fetched once by the reader's route with the sha256 its oilfield block already held.
+  Savannah, Lost Pines and Fayette County GCDs were read from their adopted rules that day (the three sections
+  named for them, below), each fetched once by the reader's route with the sha256 its oilfield block already held.
 - **Three production fees read from a kept passage (from 2026-12-15):** the groundwater line now says the
-  production fee four districts' rules state (the last section of this page). Lost Pines GCD's was read against
-  its page. Guadalupe County, Neches and Trinity Valleys and Rusk County GCDs' were read from the passage the fee
-  store keeps from the build of 2026-09-17, because their documents are not on this machine. When each is next
-  fetched by the reader's route, read the whole rule. Rusk County GCD's Rule 10.7 introduces its fee among those
-  the District may adopt and lets it rise 3% a year: the store's finding that its rules state the rate may need
-  restating, and the line already says the rate in force is the District's to state.
+  production fee four districts' rules state (the section "The production fee a district's own rules state, in the
+  groundwater line"). Lost Pines GCD's was read against its page. Guadalupe County, Neches and Trinity Valleys and
+  Rusk County GCDs' were read from the passage the fee store keeps from the build of 2026-09-17, because their
+  documents are not on this machine. When each is next fetched by the reader's route, read the whole rule. Rusk
+  County GCD's Rule 10.7 introduces its fee among those the District may adopt and lets it rise 3% a year: the
+  store's finding that its rules state the rate may need restating, and the line already says the rate in force is
+  the District's to state.
 - **Lost Pines GCD's export fee is carried by year (from 2026-12-15):** $48.87 an acre-foot in 2026 and $65.16 in
   2027, then 3% more each year from January 1, 2028. Read Attachment A again before 2028. The crawl's store still
   lists no document for the District, and not the rules for Fayette County GCD: each fee record rests on the
   document its oilfield block names, and says so. When the rules crawler next reads the two sites, see whether it
   lists them.
 - **Figures typed inside a gap note (from 2026-12-15):** a note's count of its own row, and the counties it says
-  lead, are put there by the builder now (the last section of this page). A breakdown or a source's own total
-  inside a note is still typed. The surface casing, TexNet and district register notes each carry one that is a
-  refresh or more behind, and say which count it belonged to where that is known. When one of those stores'
-  builders is next touched, put the breakdown in the store's meta and let its line say it, and take it out of the
-  note.
+  lead, are put there by the builder now (the section "A gap note takes its counts from its row"). A breakdown or
+  a source's own total inside a note is still typed. The surface casing, TexNet and district register notes each
+  carry one that is a refresh or more behind, and say which count it belonged to where that is known. When one of
+  those stores' builders is next touched, put the breakdown in the store's meta and let its line say it, and take
+  it out of the note.
 - **Quotes no one can check here (from 2026-12-15):** `platform/qa/rule_quotes_check.py` holds every quote of the
   rules store to its document, and the suite runs it. It can only do so where the rules reader's copy of the
-  document is on the machine: 22 of the 92 entries that name one, on the day it was written, and none on a runner.
-  The other 70 blocks were read from documents that are not held here. When a district's document is next fetched
-  by the reader's route, run the tool on it. A new entry keeps its own prose clear of straight apostrophes and
-  puts only its document's words between straight single quotes (the last section of this page).
+  document is on the machine, with a text: 55 of the 92 entries that name one, since the fetch of that day (the
+  section "The quote tool reads marks in order, and thirty-three more rulebooks are held", the last of this page),
+  and none on a runner. Of the other 37, seven are scans, held without a text: Garza County UWCD, Lone Wolf GCD,
+  Plateau UWC and Supply District, Coke County UWCD, Southern Trinity GCD, Clear Fork GCD and Starr County GCD.
+  They need a character reader, which this machine does not have, or a text copy from each office. Nine were not
+  asked and may yet be reached by the reader's route: Hill Country UWCD's, on the Water Development Board's site,
+  five on a web host's file server (McMullen, Goliad County, Southwestern Travis County, Bee and Red River GCDs),
+  Gonzales County UWCD's on a file-sharing site, and Colorado County and Rusk County GCDs', whose sites answered
+  on 2026-12-14. Pecan Valley GCD's address serves other bytes than its block's sha256: its block's three quotes
+  are in them as written, and the entry is to be read again from that file and its sha256 restated. Comal Trinity
+  GCD's block quotes two chapter files, and the tool holds a block to one document. The rest sit behind a refusal
+  on the record, a robots.txt that disallows the reader, or a site not reached. When a district's document is next
+  fetched by the reader's route, run the tool on it. A new entry puts only its document's words between straight
+  single quotes, closes a quote where it leaves words out, and keeps a straight apostrophe off the end of a word
+  in its own prose: the tool reads one there as a quote mark with no partner, and fails.
 - **Which aquifer units lie under a Lost Pines tract (from 2026-12-15):** the District's figure turns on the unit
   a well is completed in, and the water read states all six. TWDB's minor aquifers name two of them, the Queen
   City and the Sparta. Its Carrizo-Wilcox does not tell the Carrizo from the Calvert Bluff, the Simsboro or the
@@ -18052,3 +18075,156 @@ field that quotes the rule. What a need is told at and around each of Brazos Val
 class a need falls in at Barton Springs, and which aquifer's figure it reaches in the Upper Trinity. The edges
 at Clearwater, at the three high-capacity districts and at Bluebonnet. And that a list moves nothing but its
 own lines. The suite then passed in full: 9,400 checks, five more than before.
+
+## The quote tool reads marks in order, and thirty-three more rulebooks are held (2026-12-15)
+
+**Why.** The quote tool held the store's quotes to 22 rulebooks, those the rules reader had fetched to this
+machine since November (the section "The rules store's quotes, held to the rules' own text"). Seventy more
+oilfield blocks name a document. They were read in September and October on machines that are gone, and since
+the day each was written nothing had held its quotes to its text.
+
+**What was done.** Each of the seventy was looked for by the rules reader's own route,
+`fetch_district_rules.fetch`: a site's robots.txt first, the record of refusals consulted, one request for a
+document. A text that came with the bytes of its block's sha256 went into the reader's folder, which is not in
+git, and the tool was run on it. What the tool then called a miss was sorted into the tool's own faults, which
+are mended in the tool, and the store's, which are corrected in the store.
+
+### The fetch
+
+| | Entries |
+|---|---:|
+| name a document | 92 |
+| held before, with a text | 22 |
+| not asked | 22 |
+| asked | 48 |
+| got | 42 |
+| got with the bytes of the block's sha256 | 41 |
+| of those, a text | 34 |
+| of those, a scan | 7 |
+
+- **Not asked, 22.** Each belongs to a district whose site had refused the reader, answered it with a challenge,
+  disallowed it or not been reached at a look of 2026-12-13 or 2026-12-14, or sits on Google Drive, whose
+  robots.txt disallows the reader. That list was drawn by district, wider than the reader's own rule. Nine of the
+  documents sit elsewhere than on a site that refused, and are named in the to-do list above.
+- **Asked and not got, 6.** A file server's robots.txt disallows the reader the rules of Gateway GCD, Live Oak
+  UWCD and San Patricio County GCD. Panhandle GCD's address redirects to a host on the record of refusals.
+  Crockett County GCD's redirects to a host whose robots.txt answered 403: that host is on the record now, its
+  23rd, and no reader asks it again. Hudspeth County UWCD No. 1's robots.txt could not be reached.
+- **Other bytes, 1.** Pecan Valley GCD's address serves a file that is not its block's by sha256. Its latest
+  revision date is the entry's, November 21, 2023, and the block's three quotes are in it as written. The copy is
+  not placed: the tool reads a copy only where it is the block's document.
+- **Scans, 7.** In Garza County UWCD's, Lone Wolf GCD's, Coke County UWCD's and Plateau UWC and Supply District's
+  every page is one image, and in Clear Fork GCD's and Starr County GCD's all but a few. Southern Trinity GCD's
+  file has text on 174 of its 324 pages, and none of its entry's 23 quoted passages is in it: its rules are the
+  scanned pages. Three of the seven carry a text layer that a scanner's software laid over the images, its words
+  out of order or garbled. A scan's PDF is kept without a text, and the tool counts it as held without its text.
+- **Two files, 1.** Comal Trinity GCD files its rules a chapter to a file, and its block quotes Chapter 11 and
+  Chapter 5 under one address. The tool holds a block to one document, so the copy is set aside and the entry is
+  not checked.
+
+### What the tool had to learn
+
+The first run on the 34 texts called many passages misses that were not misquotes. Each fault in the tool's
+reading is mended in the tool. The entries were not reworded round it.
+
+- **An apostrophe inside a word is an apostrophe.** Any two straight marks 25 characters apart had read as a
+  quote. Two possessives in an entry's own prose, "the District's" and "the Board's", made a passage that was
+  nobody's words. Worse, they took the marks of a true quote beside them, which then went unheld.
+- **Marks pair in the order they come.** The first opens, the second closes. A pair had to stand 25 characters
+  apart to be read at all, so the closing mark of a short quoted word opened a stretch of the entry's own prose
+  that ran to the next quote's opening mark. A passage under 25 characters is still not held, and is no longer
+  mistaken for anything.
+- **A mark left over is reported.** A straight apostrophe at the end of a word, as in "the wells' spacing", or a
+  prime after a figure, still reads as a mark, since a closing mark stands there too. It leaves the field an odd
+  number of marks, and nothing after it can be told a quote from prose. The tool names the field and fails.
+- **A page that numbers its lines.** Nineteen pages of Menard County UWD's file number their lines down the
+  margin, as a text set for amendment does, and a text layer prints that number inside any sentence that runs over
+  a line end. Where at least eight lines of a page open with a number, and four in five of those follow the one
+  before by one, the tool also reads the page without them. Ten of that entry's quotes are found so, and are
+  counted apart.
+- **A ligature is its letters.** Hickory UWCD's text layer keeps "fi", "fl", "ff" and "ffi" as one glyph each.
+
+Read the old way, the store as it now stands would give 1,191 passages in its 1,609 base fields: 177 of them
+nobody's words, and 84 of its 1,098 quotes not read whole.
+
+### What the texts found
+
+As main's store had them, the 33 entries newly held gave the tool 330 quotes to hold. Fifty-four were not their
+texts' characters and seven fields had a mark left over, in 22 of the 33 entries. Seventy-six corrections were
+made, to 72 fields of 37 entries. Fifty-six were made against a text. Twenty are in fifteen entries whose texts
+are not here: a mark left over, or dots inside a quote, which need no text to be seen.
+
+| Kind | Corrections | What was done |
+|---|---:|---|
+| words left out of a quote, with dots | 17 | quoted in its exact parts, the dots outside |
+| a possessive at a word's end, or a prime, in the entry's prose | 14 | the prose reworded without the mark |
+| not the document's words | 10 | the marks taken off |
+| a paraphrase between quote marks | 8 | the text's own passage |
+| a straight apostrophe where the text curls it | 8 | the text's |
+| a footer, a stray number, a footnote mark or a line break in a quote | 6 | closed there and opened again |
+| a full stop or dots inside the closing mark, where the text runs on | 6 | taken outside |
+| another character: a section sign, a comma, a bracket, a word | 5 | the text's |
+| capitals put in for stress | 2 | the text's small letters |
+
+- **Not the document's words** were file names, a site's labels, the reader's own messages, and words of a
+  district's site or of another document.
+- **Capitals for stress** stood in three passages, one of them among the paraphrases: Panola County GCD's "shall
+  impose", Corpus Christi ASRCD's "in addition to or in lieu of" and Real-Edwards C and R District's "must limit".
+  The stress is in the entry's own words beside each quote now.
+- **A slip that is the text's.** Santa Rita UWCD's rule reads "capable or producing" where it means "of". The
+  entry quotes it as it stands, and says so.
+- **A figure as the rule sets it down.** Presidio County UWCD's rule says "one thousand (1000) gallons per
+  minute", where the entry had quoted "1000 gpm".
+- **Four block quotes.** Brewster County, Culberson County, Panola County and Terrell County GCDs' each had a
+  straight apostrophe in "District's" where the text curls it.
+- **One correction rests on no text.** Red River GCD's entry quotes a possessive at a word's end, and a straight
+  mark there would read as the quote's close. It is written with a curly apostrophe. Whether the text curls it
+  will be known when its document is fetched.
+
+### What moved
+
+| | Before | After |
+|---|---:|---:|
+| entries that name a document | 92 | 92 |
+| held with a text, and checked | 22 | 55 |
+| of them checked in their base fields too | 22 | 46 |
+| held as a scan, without a text | 0 | 7 |
+| quotes held | 715 | 1,038 |
+| there as written | 712 | 1,020 |
+| there across a line-break hyphen | 3 | 8 |
+| there past margin line numbers | 0 | 10 |
+| not the text's | 0 | 0 |
+| fields with a quote mark left over, in all 96 entries | 16 | 0 |
+
+No figure, status, date, address, hash, rule number or answer moved. The store differs from main's in the text
+of 72 strings, four of them block quotes, and the numerals in each are the same. The water read is the same in
+every line for all 96 entries at four needs, 384 reads. The districts page is unchanged. The seven golden rows
+that read the store by its hash were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of five checks. That across all 96 entries no field has a quote mark left over and no quoted passage
+leaves words out with dots: this holds on any machine, with or without a text. The tool's reading of an
+apostrophe inside a word, of marks in order, of a mark left over, of a ligature and of a page that does not
+number its lines. That the corrections stand. That the host which answered 403 is on the record of refusals. And
+the counts on this machine, with Menard County UWD's ten quotes past margin numbers. The tool's self-test has
+twenty cases, five of them new. Five older checks are restated: two of the first quotes block, to the tool's new
+counts; Panola County's capitals and Glasscock GCD's prime mark, to the corrected wording; and the record's list
+of hosts, with its 23rd. Pyright finds no error in the tool.
+
+The suite then passed in full on this machine: 9,408 checks, where it had 9,400. Five are the new block's. Three
+belong to an older block on Glasscock GCD's rules, a Word file the reader keeps under a `.pdf` name: they run
+only where that file is held, and it is held now. Sixteen checks of older blocks, each written to hold one
+district's quotes to its text where the text is on the machine, found it here for the first time and passed. A
+runner holds no document, and counts neither the three nor any text.
+
+### What is not done
+
+- **The seven scans** need a character reader, which this machine does not have, or a text copy from each office.
+- **Nine documents not asked** may yet be reached by the reader's route (the to-do list above).
+- **Pecan Valley GCD's entry** is to be read again from the file its address serves now, and its sha256 restated.
+- **Comal Trinity GCD's two chapter files** need a tool that holds a block to more than one document.
+- **The twenty corrections made without a text** make a quote's parts exact only as far as the entry's own words
+  go. Each is held to its text when its document is fetched.
+- **A quote can be the text's own words and still be the wrong rule for the claim beside it.** That stays a
+  reader's work, as before. A quoted passage under 25 characters is still not held.

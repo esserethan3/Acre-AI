@@ -3037,6 +3037,31 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     message newer than Lone Star GCD's of 12-09. Sixteen searches by sender, four at a time, from 12-13, a search
     for delivery notices and two by words found nothing, and a control search found Lone Star's thread. Nothing
     was logged, drafted or sent. `water_freshness.py --check --as-of 2026-12-21` finds nothing STALE.
+- *2026-12-15, a Tuesday:* four slots ran by their own schedule and passed, each some minutes late. Earthquakes at
+  11:17 ran as run 128 (id 49528842468, started 11:24) and updated #242. The PWS restrictions at 13:19 ran as run
+  129 (id 49551318912, started 13:29) and opened #279. TCEQ's pending applications at 14:53 ran as run 130 (id
+  49569346532, started 14:57) and updated #209. The seismic response areas at 16:05 ran as run 131 (id
+  49587206655, started 16:17) and opened #284. No slot was dropped, and nothing was dispatched for one. The
+  nightly tests run, 3679, started at 09:31 and passed.
+  - *The merge:* five of the seven open refresh pull requests merged at Tuesday's merge, their 38 stale rows
+    re-read at source ("Weekly refresh merges", 2026-12-15). #214 epa and #216 tceq-quality stay open, and the
+    entry of 12-14 above is corrected here: it says Tuesday's merge re-reads all three held at the catch-up merge.
+    Only #209's reader reads TCEQ's site. The reader of #214's and #216's rows reads TCEQ's map host, which the
+    question put to Ethan about the agencies' data hosts covers (2026-11-12). They wait on his answer, and no
+    longer on the site.
+  - *plan-reviews* was dispatched again on `main` at 17:07 UTC. It ran as run 132 (id 49598178299), its refresh
+    step from 17:08 to 17:33 UTC, and failed as run 127 had. Every request it made of TCEQ's Water District
+    Database host answered HTTP 522, a timeout at the origin: the first listing page of each of the builder's 16
+    systems, and the pending report, 17 in all, about a minute and a half each. Nothing was read. The entry of
+    12-14 above read the same count wrongly, as seventeen systems' pages failing after the rest were read: that
+    run read nothing either. The host has not answered the runner since TCEQ's site came back, so nothing in the
+    builder is at fault, and no change to it would read a page. The run added a comment to issue #258. No store
+    moved. The store is due, and stale from 2027-01-01.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids: the three reply
+    threads the check-in names and six more the reply logs name. None holds a message newer than Lone Star GCD's
+    of 12-09. Twenty-two searches from 12-13 found nothing: nineteen by sender, four domains or office mailboxes
+    at a time, one for delivery notices and two by words. A control search found Lone Star's thread. Nothing was
+    logged, drafted or sent. `water_freshness.py --check --as-of 2026-12-22` finds nothing STALE.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -5867,6 +5892,17 @@ record cites by hash is on `main`.
   against 142, the tenancy suite 42 against 43 and the type check 100 against 105; the checkout took 78 seconds
   against 48. The job ended 11.7 minutes inside its 30-minute limit. The merge commit went to the working branch
   with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #285:* Colorado County GCD's entry read from its rules of March 18, 2026, and the water read's
+  figure by management zone, `87aef0fc`. `checks.sh` passed in full in 15.9 minutes (16:35 to 16:51 UTC), its ETL
+  suite at 9,430 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver
+  or requirements change, and ran nothing. Its smoke job, tests run 3694 (id 49594820077), passed every step from
+  16:51 to 16:57 UTC, in 5.3 minutes, on its first attempt: its checkout took 56 seconds. #285 merged with a merge
+  commit, `44287900`, at 16:57 UTC. The push that merged it ran the full job, run 3695 (id 49596093567), from
+  16:57 to 17:14 UTC: every suite and the type check passed, in 17.1 minutes, against run 3693's 18.3. The ETL
+  suite took 7.6 minutes against 8.0, the app smoke 16 seconds against 22, the presentation suite 54 against 55,
+  the portal suite 121 against 127, the tenancy suite 39 against 42 and the type check 83 against 100; the
+  checkout took 73 seconds against 78. The job ended 12.9 minutes inside its 30-minute limit. The merge commit
+  went to the working branch with the commits after it, under their `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8340,8 +8376,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
   The acceptances of Colorado County GCD's $50.00, TCEQ's $72.00 and Irion County WCD's $45.00 were not sent by
   their dates, so each request may have to be made again. Hemphill County UWCD's $15.00 and November's other
   drafts still wait, as does Hudspeth County UWCD No. 1's second address. (Step 55, above.)
-- **For Ethan from the catch-up merge of 2026-12-12:** #209 tceq, #214 epa and #216 tceq-quality stay open until
-  TCEQ's site returns and their rows can be read at it. RRC's UIC table now gives 78 wells it typed as brine mining
+- **For Ethan from the catch-up merge of 2026-12-12:** #214 epa and #216 tceq-quality stay open on a question that
+  is his. #209 tceq merged at Tuesday's merge of 2026-12-15, TCEQ's site being back. The other two are read by the
+  same water-quality rows, whose reader re-reads them at TCEQ's map host, and that host is among the agencies'
+  data hosts his question of 2026-11-12 covers. Until he answers, the two wait and their stores age: the EPA
+  industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine mining
   as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and no
   longer counts them, and whether it should read type 4, and in what words, is his to say. TWDB's WellReports map
   service reset this session's connections on 12-12, so the demand rows' count of rig and fracking supply reports
@@ -8846,6 +8885,61 @@ The three stay open and merge once TCEQ's site returns and their rows can be rea
 
 **Main's suites before the merge.** The push that merged #226 (`c1391f6e`, 20:51 UTC) ran the full suites on `main`
 (run 3584, id 49024728979, 20:51 to 21:11), and every suite and Pyright passed.
+
+### 2026-12-15: Tuesday's merge
+
+**Merged (5):** #209 tceq, #239 gwdb, #242 earthquakes, #279 pws and #284 sra, oldest first, each as a merge
+commit (`37a6161d` to `55be064a`), into `main` through the session's branch and one pull request. Each pull
+request's stores were held against `main`'s copy first, and none had been built without its inputs (round 5,
+step 41). The four generated files were kept from `main`'s side and regenerated after the last merge: the county
+coverage, the gap inventory (carried from the committed one), then the freshness page. A second pass changed
+nothing.
+- *#209 tceq:* run 130's store, of the day's own slot: TCEQ's pending-applications page as modified 11-16, its
+  bytes other than those read on 11-17, with the same 1,314 applications, 91 candidates and 7 confirmed, the read
+  date new. `pw_permits_check.py` read TCEQ's page and the candidate applications live and agrees 8 of 8. This is
+  the pull request held at the catch-up merge while TCEQ's site was down.
+- *#239 gwdb:* run 123's store (12-13) on TWDB's zip of 12-12 (83,604,948 bytes, sha256 `74760f1c…`), the zip the
+  tables on this machine were built from at the catch-up merge. The store moves in its read date alone.
+  `salinity_check.py` read that zip whole, says it is the document the store read, and agrees 8 of 8, on 201 wells
+  within 3 mi of the parcels.
+- *#242 earthquakes:* run 128's store, read 11:25:22 to 11:25:56 UTC: 43,924 events (43,872), 42,460 of them
+  TexNet's (42,405), 1,461 of M3 or more (1,459). Re-read at ComCat as of that read, all eight seismicity rows
+  agree, with the six SWD-screen rows the same reader checks (14 of 14), and `swd_screen_check.py` agrees 8 of 8.
+  Three events within 25 km that ComCat posted or revised after the read are set apart, one each at Orla, Tilden
+  and Stanton. Orla's and Stanton's are named in the re-read notes of their rows' checked facts. Tilden's row has
+  no moved fact, so its event is named here: tx2026yjtncg, M1.3 on 12-12, 17.7 km away. Orla now counts 4,023
+  within 25 km (4,020), the latest tx2026yknqxc, M2.1 on 12-12, 22.6 km away. Gardendale counts 1,198 (1,197), the
+  latest M1.2 on 12-14, and Stanton 2,453 (2,448), the latest M1.3 on 12-14.
+- *#279 pws:* run 129's store, of the day's own slot: the same 183 public water systems reporting restrictions,
+  the read date new (12-01). No golden row reads it.
+- *#284 sra:* run 131's store, of the day's own slot: RRC's seismic response areas as read on 12-15 (11-15), the
+  same three areas and ten rings, the meta moving in its read date alone. `sra_check.py` agrees 8 of 8.
+
+**Held back (2), on a question that is Ethan's:** #214 epa and #216 tceq-quality. The same water-quality rows
+read both stores, and their reader, `water_quality_check.py`, re-reads them at TCEQ's contamination and outfalls
+map layers, live. That map host is among the agencies' data hosts the question put to Ethan covers (2026-11-12).
+TCEQ's site is back, so the site is no longer the reason. The two stay open until he answers.
+
+**Golden rows:** 38 stale after the merges, all re-read at source, none different: the 8 seismicity and 6
+SWD-screen rows (above), the 8 seismic-response-area rows, the 8 produced-water-permit rows and the 8 salinity
+rows. The words of 18 moved: the 8 seismicity rows' read date, and at three parcels their counts and latest
+events, with the 3 SWD-screen rows that count them; the 4 produced-water rows' read date; the 3 response-area
+rows' read date.
+- `golden_coverage.py` over the five readers' results: 40 of the 43 hand-checked facts of the rows read lay inside
+  a phrase a reader found. The other three were the facts that moved.
+- Those three were rewritten with dated notes of the re-read (`golden_moved.py`): the latest earthquake at Orla,
+  Gardendale and Stanton, each note naming the event, and at Orla and Stanton the one ComCat posted after the
+  store's read.
+- The readers of the kinds no refresh moved were not run: their rows are not stale.
+- `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**Freshness:** `water_freshness.py --check --as-of 2026-12-22` finds nothing STALE. Seven stores are due today:
+the EPA industry codes (waiting in #214), TCEQ's plan reviews (dispatched again that day), and five for a
+refresh by hand or a rebuild that waits: FracFocus, the LPST sites, the NFIP communities, the flash flood risk
+and the protection depths. By 12-22, 25 are due.
+
+**Checks:** the ETL suite passed in full once before the land, 9,430 checks on this machine, and `checks.sh`
+passed before the push.
 
 ## The easement schedule for fiscal year 2027 (2026-11-10)
 

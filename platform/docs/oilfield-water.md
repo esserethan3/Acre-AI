@@ -5658,6 +5658,19 @@ record cites by hash is on `main`.
   43, the portal suite 143 against 99, the tenancy suite 43 against 34 and the type check 106 against 79; the
   checkout took 65 seconds against 71. The job ended 11.4 minutes inside its 30-minute limit. The merge commit
   went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #265:* thresholds stated per acre, and a closed minor aquifer, in the water read: `1426a64d`.
+  `checks.sh` was started on it at 00:27 UTC and cut off at 00:32, when the session's container restarted. The ETL
+  suite stood at 8,289 checks with none failing, nothing had been pushed, and the commit and the working tree were
+  as they had been. Run again from the start, `checks.sh` passed in full in 16.6 minutes (00:32 to 00:49 UTC),
+  its ETL suite at 9,314 checks. Its runner-parity stage found no builder of a refreshed source, builder module,
+  refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3657 (id 49432633668), passed
+  every step from 00:49 to 00:55 UTC. #265 merged with a merge commit, `0c6eb799`, at 00:56 UTC. The push that
+  merged it ran the full job, run 3658 (id 49433704693), from 00:56 to 01:13 UTC: every suite and the type check
+  passed, in 16.9 minutes, against run 3656's 18.6. The ETL suite took 7.2 minutes against 7.9, the app smoke 22
+  seconds against 21, the presentation suite 55 against 56, the portal suite 121 against 143, the tenancy suite
+  39 against 43 and the type check 93 against 106; the checkout took 80 seconds against 65. The job ended 13.1
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7948,6 +7961,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
   it. Nothing is drafted: a letter to the office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
+- **Entries still only reported (from 2026-12-15):** Lost Pines GCD and Fayette County GCD. Each entry's base
+  fields come from a summary the district wrote, and its oilfield block from the adopted rules, with their address
+  and sha256. Fetch the rules once by the reader's route, confirm the hash, and read the base fields from them, as
+  was done for Post Oak Savannah GCD (the last section of this page). Lone Star GCD is reported too, and its site
+  refuses the reader.
+- **A formation the record does not carry (from 2026-12-15):** Post Oak Savannah GCD's figure turns on the
+  formation a well is completed in and, in the Simsboro and the Carrizo, on its depth. The water read states every
+  case and multiplies out only the total for a tract.
 - **A figure by aquifer for a Lampasas County tract (from 2026-12-14):** Saratoga UWCD's limits are 0.5 acre-foot
   an acre over the Trinity, Marble Falls or Ellenburger-San Saba subdivision and 0.1 over the Hickory. The water
   read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel.
@@ -16509,3 +16530,128 @@ more than before. Pyright finds no error in `readiness.py`.
 **What is not done.** The thresholds named under "Still to do". The Upper Glen Rose is a part of the Trinity
 and no layer here maps it, so a parcel over the Trinity alone is still asked which aquifer a well would be
 completed in, and draws no penalty.
+
+## Post Oak Savannah GCD: a total for a tract, and since November 2025 a figure for each formation (read 2026-12-15)
+
+**Why.** Three entries stood at REPORTED: their base fields came from a summary the district wrote, while their
+oilfield blocks were read on 2026-10-29 from the adopted rules. Post Oak Savannah GCD (Milam and Burleson
+counties) is the first of them read through. Its entry said 2 acre-feet an acre, from a Summary of Rules of
+February 2024, and "transport permit and fee under the district's rules (not read here)".
+
+### What was read, and how
+
+"Rules of the Post Oak Savannah Groundwater Conservation District", adopted March 9, 2004, readopted June 8,
+2004, "as amended through November 18, 2025": 122 pages. They were fetched once on 2026-12-15 by the rules
+reader's own route, and their sha256 is the one the block has held since 2026-10-29. The text was read through
+`platform/qa/masked.py`, with the formations' names given to it by hand.
+
+### What the rules say that the summary did not
+
+- **The 2 acre-feet is a total (Rule 5.1.1(a)).** A well or well system may not be operated so that "the total
+  annual permitted production for all formations exceeds 2 acre-feet of water per contiguous acre".
+- **Each formation has a figure of its own (Rule 5.1.1(d), amended November 18, 2025).** It binds applications
+  complete on or after that day, within the total.
+
+| Formation | Acre-feet per contiguous acre a year |
+|---|---:|
+| alluvial formations | 2 |
+| Simsboro, to 400 feet | 0.5 |
+| Simsboro, 401 to 1,800 feet | 1 |
+| Simsboro, deeper than 1,800 feet | 1.5 |
+| Carrizo, to 800 feet | 0.5 |
+| Carrizo, deeper than 800 feet | 1 |
+| Trinity | 1 |
+| Yegua-Jackson, Queen City, Sparta, Hooper, and any other formation | 0.5 |
+
+- **Older permits keep 2 acre-feet (5.1.1(f)).** A well permitted before November 18, 2025 goes on at 2
+  acre-feet an acre in the formation its permit names.
+- **Acreage counts only over the aquifer, and only where contiguous (1.1, 5.1.1(b), 5.2).** Land south of the
+  saline line is not counted for a well north of it.
+- **Three threshold levels, by management zone (Section 16).** Studies at 60% of the modeled available
+  groundwater or half the allowed drawdown. A review and notice at 70% or 60%. At 75% of the drawdown the Board
+  amends its plan and rules, and past it the per-acre maximum and every permit in the zone are reduced (16.7.1).
+- **A new permit is weighed with every existing one in its zone, over as much as 40 years (16.7.3).** If the
+  total would pass what the zone is managed to, the new permit and the existing ones all get a reduced maximum.
+- **Reviews every five years from January 1, 2025 (16.5)**, which may reduce or increase a permit.
+- **A local standard of unreasonable impacts (16.4.6, amended November 18, 2025).** More than 30 feet and 25%
+  of saturated thickness, or more than 100 feet and 40% of pressure head, at the boundary of the permit's land.
+- **Spacing by formation and capacity (4.1).** A Simsboro well stands a foot from another for each gallon a
+  minute, and half a foot from the property line. A Carrizo, Calvert Bluff or Hooper well, twice that.
+- **Terms.** An operating permit for up to 40 years (7.1.10). A transport permit for at least 3 years, or 30
+  once a conveyance system is begun (8.1.10).
+- **Transport (Section 8).** A permit is needed, and it is not denied for the fact of transport where the
+  applicant holds the underlying permit or a contract (8.1.6). The fee ceiling is $0.20 per 1,000 gallons,
+  rising by up to three percent a year since 2024 (9.1.6).
+- **The water use fee is on the permitted volume, pumped or not (9.1.3).**
+- **Penalties (15.3.3, 15.4).** Up to $25,000 a day. The minimum for exceeding a permit is $1,000.
+
+**What it means for a buyer.** Before, the store said a tract could be permitted 2 acre-feet an acre. For a new
+application that is true only across formations, or in river alluvium. One new permit in the Simsboro holds 1.5
+at most, and that only below 1,800 feet. In the Carrizo it holds 1 at most.
+
+### What moved in the entry
+
+| Field | Was | Is |
+|---|---|---|
+| `status` | REPORTED | VERIFIED |
+| `basis` | the summary's sentence | Rule 5.1.1(a) and (d), quoted |
+| `production_limit_afy_per_acre` | 2.0 | 2.0, now said as the total for all formations |
+| `production_limit_by_aquifer_afy_per_acre` | | twelve cases |
+| `one_formation_at_most_afy_per_acre` | | 1.5, with the formation it is |
+| `where_the_cap_does_not_reach`, `the_figures_may_be_changed` | | Rules 5.1.1(e)-(f), 5.1.2, 5.2, 16.3 |
+| `curtailment`, `five_year_reviews`, `unreasonable_impacts` | | Section 16 |
+| `spacing`, `min_tract_acres`, `exempt_note` | | Rules 4.1, 4.2, 7.10 |
+| `permit_term`, `monitoring_and_tests`, `application_thresholds` | | Rules 7.1.10, 7.16, 7.15.9, 7.4.5, 4.3 |
+| `export` | "not read here" | Section 8 and Rule 9.1.6, quoted |
+| `fees_note`, `enforcement`, `management_zones`, `moratorium` | | Rules 9.1, 15.3, 15.4, 16.1 |
+| `source_title`, `source_url`, `as_of` | the summary, February 2024 | the rules, November 18, 2025 |
+
+Forty-four passages are quoted, each found word for word in the text. The oilfield block is untouched: its seven
+answers and seven quotes stand, read from the same document.
+
+### The water read: a total said as a total
+
+`readiness.py` multiplied the scalar out for every tract. Where an entry gives
+`one_formation_at_most_afy_per_acre`, the scalar is a total, and the read now says so.
+
+| On 200 acres in Milam County | Before | Now |
+|---|---|---|
+| the fact | 2 acre-feet an acre, 400 a year | 400 as the total, each formation's figure, 1.5 at most in one |
+| a need of 250 | supported | supported |
+| a need of 350 | supported | within the total, over the 300 one formation allows: no score either way |
+| a need of 500 | short | short |
+| a need of 1,000 | short | short, and told of the pumping test past 800 acre-feet |
+
+Three thresholds are listed: a pumping test report past 800 acre-feet a year (7.15.9), monitoring equipment on
+the wells the District chooses from 3,000 (4.3.2), and on every well from 5,000. The 500 gallons a minute at
+which a well files drawdown predictions (7.4.5) turns on one well's rate, which a total need does not settle, so
+it is held in words only.
+
+### What moved in the stores and pages
+
+| Count | Was | Is |
+|---|---:|---:|
+| entries VERIFIED | 42 | 43 |
+| entries REPORTED | 4 | 3 |
+| entries that list application thresholds | 8 | 9 |
+| thresholds listed | 11 | 14 |
+
+The directory restamps the District from REPORTED to VERIFIED, and the districts table follows it and names the
+rules as the source read. The request queue, the fee requests and the freshness store came out as they were.
+The seven golden rows that read the rules store by its hash were stale, with no word and no checked fact moved,
+and are stamped again. The header of the rules store names `one_formation_at_most_afy_per_acre`. The rules'
+text sits in the reader's git-ignored folder under the name the reader gives it, so the suite's check of the
+quotes runs on this machine.
+
+### Tests, and what is not done
+
+**Tests.** A new block of six checks: the entry's fields and its twelve cases, its forty-four quoted passages
+(held to the text where the reader's copy is on the machine), its three thresholds, the water read of 200 acres
+in Milam County at needs of 250, 350 and 500 acre-feet, the lines at 800, 4,000 and 6,000, and that Saratoga
+UWCD, whose figures by aquifer are alternatives and not parts of a total, is read as it was. The block on the
+thresholds is restated to hold the eight entries of 2026-12-15 as the least there is. The suite then passed in
+full: 9,320 checks, six more than before. Pyright finds no error in `readiness.py`.
+
+**What is not done.** Lost Pines GCD's and Fayette County GCD's base fields are still from summaries. Which
+management zone a tract lies in, and whether any zone has passed a threshold level, are in the District's
+Management Plan and its reports, which were not read. The read does not know a well's formation or depth.

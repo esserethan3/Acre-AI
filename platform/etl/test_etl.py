@@ -50672,23 +50672,24 @@ _withth14 = {k: e["application_thresholds"] for k, e in _dth14.items()
              if isinstance(e, dict) and e.get("application_thresholds")}
 _itth14 = [t for v in _withth14.values() for t in v]
 # On 2026-12-15 two entries gained a threshold stated per acre, half an acre-foot among them, so a volume is a number
-# above nought and no longer a whole one: eight entries and eleven items.
-check(sorted(_withth14) == ["Blanco-Pedernales Groundwater Conservation District",
-                            "Hickory Underground Water Conservation District No. 1",
-                            "Lower Trinity Groundwater Conservation District",
-                            "Middle Pecos Groundwater Conservation District",
-                            "Pecan Valley Groundwater Conservation District", "Prairielands GCD",
-                            "Southeast Texas Groundwater Conservation District",
-                            "Sterling County Underground Water Conservation District"]
-      and len(_itth14) == 11
+# above nought and no longer a whole one: eight entries and eleven items. An entry read later may list its own (Post
+# Oak Savannah GCD did the same day), so these eight and their eleven are held as the least there is, and every item
+# of every entry to the same form.
+check({"Blanco-Pedernales Groundwater Conservation District",
+       "Hickory Underground Water Conservation District No. 1", "Lower Trinity Groundwater Conservation District",
+       "Middle Pecos Groundwater Conservation District", "Pecan Valley Groundwater Conservation District",
+       "Prairielands GCD", "Southeast Texas Groundwater Conservation District",
+       "Sterling County Underground Water Conservation District"} <= set(_withth14)
+      and len(_itth14) >= 11
       and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS
               and isinstance(t.get("volume"), (int, float)) and not isinstance(t.get("volume"), bool)
               and t["volume"] > 0 and t.get("asks") and t.get("rule") and t.get("reached_when") in (None, "above")
               and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule"}
               for t in _itth14)
       and not any(ch in str(t.get(f) or "") for t in _itth14 for f in ("asks", "counted", "rule") for ch in ";'\""),
-      "eight entries list eleven application thresholds, each with a volume in a unit the read knows, what the rules "
-      "ask at it and the rule, and no quote mark or semicolon in their words")
+      f"{len(_withth14)} entries list {len(_itth14)} application thresholds, the eight of 2026-12-15 among them, each "
+      f"with a volume in a unit the read knows, what the rules ask at it and the rule, and no quote mark or semicolon "
+      f"in their words")
 _eth14 = {k: _dth14[k] for k in _withth14}
 _bpth14 = _eth14["Blanco-Pedernales Groundwater Conservation District"]
 _ltth14 = _eth14["Lower Trinity Groundwater Conservation District"]
@@ -50947,6 +50948,128 @@ check(_pnpa14(_m1pa14) == ["the Marble Falls aquifer under this parcel takes no 
       "none")
 del (_rdpa14, _ymlpa14, _fhpa14, _dpa14, _stpa14, _pvpa14, _perpa14, _confpa14, _s1pa14, _tlpa, _itpa, _BPpa14,
      _m1pa14, _m2pa14, _m0pa14, _pnpa14)
+
+# ---------------------------------------- Post Oak Savannah GCD's figures by formation (2026-12-15)
+# The entry held 2 acre-feet an acre as REPORTED, from a summary of February 2024. The rules its oilfield block names
+# set that figure as the total for a tract's formations together and, since November 18, 2025, a lower one for each
+# formation. The entry is read from the rules, and the water read says the total as a total.
+print("\nPost Oak Savannah GCD's rules as amended through November 18, 2025: a total, and a figure for each formation")
+import readiness as _rdpo15                                                   # noqa: E402
+import yaml as _ymlpo15                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhpo15:
+    _epo15 = ((_ymlpo15.safe_load(_fhpo15) or {}).get("districts") or {}).get("Post Oak Savannah GCD") or {}
+_bypo15 = _epo15.get("production_limit_by_aquifer_afy_per_acre") or {}
+check(_epo15.get("status") == "VERIFIED" and _epo15.get("production_limit_afy_per_acre") == 2.0
+      and str(_epo15.get("as_of")) == "2025-11-18" and str(_epo15.get("read_on")) == "2026-12-15"
+      and _epo15.get("source_url") == (_epo15.get("oilfield") or {}).get("source_url")
+      and _epo15.get("source_title") == (_epo15.get("oilfield") or {}).get("read_from")
+      and "for all formations exceeds 2 acre-feet of water per contiguous acre" in _epo15.get("basis", "")
+      and "on or after November 18, 2025" in _epo15["basis"]
+      and len(_bypo15) == 12 and max(_bypo15.values()) == 2.0 == _bypo15["alluvial formations"]
+      and [_bypo15[k] for k in ("Simsboro to a depth of 400 feet", "Simsboro from 401 to 1,800 feet",
+                                "Simsboro deeper than 1,800 feet")] == [0.5, 1.0, 1.5]
+      and [_bypo15[k] for k in ("Carrizo to a depth of 800 feet", "Carrizo deeper than 800 feet", "Trinity")]
+      == [0.5, 1.0, 1.0]
+      and all(_bypo15[k] == 0.5 for k in ("Yegua-Jackson", "Queen City", "Sparta", "Hooper",
+                                          "other water bearing formations"))
+      and _epo15.get("one_formation_at_most_afy_per_acre") == 1.5
+      == max(v for k, v in _bypo15.items() if k != "alluvial formations")
+      and "shall continue to operate pursuant to the Production Permit authorizing 2 acre feet" in _epo15.get(
+          "where_the_cap_does_not_reach", "")
+      and "what_the_summary_said" in _epo15 and "why_not_verified" not in _epo15,
+      "Post Oak Savannah GCD's entry is read from the rules its oilfield block names, and is VERIFIED: 2 acre-feet an "
+      "acre for all formations together, and for an application of November 18, 2025 or later a figure for each of "
+      "twelve cases, 1.5 at most outside the alluvium, with the older permits kept at 2")
+_rawpo15 = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                        "post-oak-savannah-groundwater-conservation-district--a5ec9fa6.txt")
+_tpo15 = None
+if os.path.exists(_rawpo15):
+    with open(_rawpo15, encoding="utf-8") as _fhpo15:
+        _tpo15 = " ".join(_fhpo15.read().split())
+_qpo15 = [q for v in _epo15.values() if isinstance(v, str) for q in _re.findall(r"'([^']{25,})'", v)]
+check(len(_qpo15) == 44 and all("’" not in q for q in _qpo15)
+      and (_tpo15 is None or all(" ".join(q.split()) in _tpo15 for q in _qpo15))
+      and any(q.startswith("For administratively complete applications filed with the District on or after "
+                           "November 18, 2025") for q in _qpo15)
+      and "'A permit confers only the right to use the permit under the provisions of these rules and according to "
+          "its terms.'" in _epo15.get("not_an_entitlement", "")
+      and "greater than 75% of an average groundwater drawdown" in _epo15.get("curtailment", "")
+      and "for a period not to exceed 40 years from the date of such new permit" in _epo15["curtailment"]
+      and "More than a 30-foot reduction and more than a 25% reduction" in _epo15.get("unreasonable_impacts", "")
+      and "not less than one foot per one gallon per minute of production capacity" in _epo15.get("spacing", "")
+      and "a period not to exceed forty (40) years" in _epo15.get("permit_term", "")
+      and "'the District shall not deny a permit under this rule based on the fact that the applicant seeks to "
+          "transport groundwater outside of the District'" in _epo15.get("export", "")
+      and "$0.20 per thousand gallons" in _epo15["export"]
+      and "applied to the total authorized annual production" in _epo15.get("fees_note", "")
+      and "($25,000.00) per day" in _epo15.get("enforcement", "")
+      and _epo15.get("exempt_gpd") == 25000 and _epo15.get("min_tract_acres") == 2
+      and "two acres of water rights as determined by Rules 5.1.1" in _epo15.get("exempt_note", ""),
+      f"  its fields quote forty-four passages of the rules, none through an apostrophe the text curls: the spacing "
+      f"by formation, the three threshold levels and the reduction past the third, the local standard of unreasonable "
+      f"impacts, the forty-year term, the transport permit and its fee ceiling, and the penalty "
+      f"({'checked against the held text' if _tpo15 else 'the text is not on this machine'})")
+_thpo15 = _epo15.get("application_thresholds") or []
+check([(t["volume"], t["unit"], t.get("reached_when"), t.get("under")) for t in _thpo15]
+      == [(800, "afy", "above", None), (3000, "afy", "above", 5000), (5000, "afy", None, None)]
+      and "more than 800 acre-feet of groundwater annually" in _epo15.get("monitoring_and_tests", "")
+      and "5,000 AFY or more" in _epo15["monitoring_and_tests"]
+      and "maximum pumping rate that equals or exceeds 500 gpm" in _epo15["monitoring_and_tests"],
+      "  three thresholds are listed as the rules state them, a pumping test past 800 acre-feet a year and monitoring "
+      "equipment from 3,000 and from 5,000, and the 500 gallons a minute that turns on one well is held in words only")
+
+
+def _wpo15(need, acres=200.0):
+    return _rdpo15.water_readiness({"parcel.gcd": "Post Oak Savannah GCD", "parcel.gross_acres": acres,
+                                    "parcel.county": "Milam"}, {"water_afy": need})
+
+
+_w0po15, _w2po15, _w3po15, _w5po15, _w6po15 = (_wpo15(n) for n in (0.0, 250.0, 350.0, 500.0, 6000.0))
+_totpo15 = ("Post Oak Savannah GCD's rules hold a tract to 2 acre-ft per contiguous acre a year for all its formations "
+            "together — 400 acre-ft/yr on this tract's 200 acres — and one formation to at most 1.5 (the Simsboro "
+            "deeper than 1,800 feet, and river alluvium alone allows 2) (")
+check(all(any(f.startswith(_totpo15) and f.endswith("as of 2025-11-18; VERIFIED)") for f in w["facts"])
+          and any(f.startswith("Post Oak Savannah GCD's rules cap a production permit applied for on or after November "
+                               "18, 2025 at the lesser of the board's own determination and 2 acre-ft per contiguous "
+                               "controlled acre a year for a well in the alluvial formations, 0.5 acre-ft")
+                  and "1.5 acre-ft per contiguous controlled acre a year for a well in the Simsboro deeper than 1,800 "
+                      "feet" in f for f in w["facts"])
+          and not any("cap production at" in f for f in w["facts"])
+          for w in (_w0po15, _w2po15, _w3po15, _w5po15, _w6po15))
+      and any("supports 250 acre-ft/yr on this acreage alone" in e for e in _w2po15["estimates"])
+      and _w2po15["score"] - _w0po15["score"] == 8.0
+      and _w3po15["estimates"] == ["350 acre-ft/yr is within the 400 the rules allow this acreage for all formations "
+                                   "together, and over the 300 one formation allows at 1.5 acre-ft an acre: it would "
+                                   "take wells in more than one formation, each within its own figure"]
+      and _w3po15["score"] == _w0po15["score"] and not _w3po15["penalties"]
+      and any("district cap short of the target: 400 acre-ft/yr allowed on 200 acres against 500 needed" in p
+              for p in _w5po15["penalties"]) and _w5po15["score"] - _w0po15["score"] == -10.0,
+      "  the water read of 200 acres in Milam County says the 2 acre-feet as the tract's total, 400 acre-feet a year, "
+      "and each formation's figure: a need of 250 is supported, 350 is within the total and over the 300 one "
+      "formation allows, which scores nothing either way, and 500 is short")
+_lnpo15 = [c for c in _w6po15["confirm"] if " at which the rules ask " in c]
+check(len(_lnpo15) == 2 and "is over the 800 acre-ft a year at which the rules ask an aquifer pumping test report" in
+      _lnpo15[0] and "reaches the 5,000 acre-ft a year at which the rules ask monitoring equipment on each well" in
+      _lnpo15[1]
+      and [c for c in _wpo15(4000.0)["confirm"] if "the wells the District chooses" in c] != []
+      and [c for c in _wpo15(800.0)["confirm"] if " at which the rules ask " in c] == []
+      and any("'A person who seeks to transport groundwater must obtain a transport permit from the District" in c
+              for c in _w0po15["confirm"]),
+      "  a need of 6,000 acre-feet a year is told of the pumping test and of monitoring equipment on each well, 4,000 "
+      "of equipment on the wells the District chooses, 800 exactly of neither, and the transport permit is a thing to "
+      "confirm")
+_onepo15 = dict(_epo15, one_formation_at_most_afy_per_acre=2.5)
+check(_rdpo15._num(_onepo15["one_formation_at_most_afy_per_acre"]) == 2.5
+      and len([k for k, e in ((_ymlpo15.safe_load(open(os.path.join(_REPO, "data", "water", "district_rules.yaml"),
+                                                       encoding="utf-8")) or {}).get("districts") or {}).items()
+               if isinstance(e, dict) and e.get("one_formation_at_most_afy_per_acre") is not None]) == 1
+      and not any("for all its formations together" in f
+                  for f in _rdpo15.water_readiness({"parcel.gcd": "Saratoga UWCD", "parcel.gross_acres": 200.0,
+                                                    "parcel.county": "Lampasas"}, {"water_afy": 90.0})["facts"]),
+      "  one entry says what one formation allows at most, and a district whose figures by aquifer are alternatives "
+      "and not parts of a total, Saratoga UWCD, is read as it was")
+del (_rdpo15, _ymlpo15, _fhpo15, _epo15, _bypo15, _rawpo15, _tpo15, _qpo15, _thpo15, _wpo15, _w0po15, _w2po15,
+     _w3po15, _w5po15, _w6po15, _totpo15, _lnpo15, _onepo15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

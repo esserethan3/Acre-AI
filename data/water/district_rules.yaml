@@ -174,8 +174,10 @@
 #                                  application: a hydrogeological test or report,
 #                                  notice to neighbours, monitoring wells, the
 #                                  Board in place of the General Manager. A list
-#                                  of items: volume and unit (afy, gal_per_year
-#                                  or gal_per_day) as the rule prints them,
+#                                  of items: volume and unit (afy, gal_per_year,
+#                                  gal_per_day, or afy_per_acre, which is read
+#                                  against the need over the tract's acres) as
+#                                  the rule prints them,
 #                                  reached_when (above where the rule says more
 #                                  than the figure, otherwise the figure itself
 #                                  reaches it), under (the figure at which a band
@@ -1556,6 +1558,13 @@ districts:
     basis: "the rules were read and set no per-acre production cap. Rule 3.204(c) uses a per-acre figure only to decide when an application needs more evidence: 'Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous acreage owned or served will require additional information. This 3 acre-feet per contiguous acre owned or served metric is solely used for triggering the provision of additional scientific data and is not intended to be considered an indicator of the amount of water to be authorized or permitted. The District does not approve permits solely based on contiguous acreage owned or served.'"
     permit_threshold_afy_per_acre: 3.0
     permit_threshold_means: "above this an application must add a hydrogeological report; it is not a cap and not an entitlement. The district says in terms that it is not an indicator of the amount that will be permitted"
+    application_thresholds:
+      - volume: 3
+        unit: afy_per_acre
+        reached_when: above
+        asks: additional scientific data with the application
+        counted: counted on the contiguous acreage owned or served
+        rule: Rule 3.204(c)
     applies_to: "operating permit applications and amendments"
     exempt_gpd: 25000
     export: "Rule 3.201(a): a permit is required before exporting groundwater from any non-exempt well, the permittee reporting the amount exported with its production each January 15 (Rule 3.207(d)), and a landowner whose contiguous property straddles the District boundary is not counted as exporting while the use stays on it (Rule 1.101(67)). Rule 6.103: an export fee, negotiated with the transporter or set at a rate within the statute's cap, which rises each year from January 1, 2024 under Water Code § 36.122(e-1) once the Board approves the rise after a hearing; the fee adopted with the rules on March 9, 2026 is 20.6 cents per thousand gallons. Read on 2026-11-14 for the oilfield: block below"
@@ -1958,6 +1967,13 @@ districts:
     basis: "the rules were read and set no per-acre ceiling. Rule 8.1 makes one-half acre-foot per surface acre the level above which a permit carries conditions, not a limit: 'The Board may, if good cause is shown, authorize increased groundwater production amounts. Operating permits authorizing amounts of production in excess of one-half acre-foot per surface acre per annum shall contain specific monitoring and performance criteria ... appropriate to demonstrating that such well or well field can be operated so as not to (1) cause well interference on adjoining properties; (2) impact the usability of the groundwater; or (3) otherwise have a negative impact on groundwater availability and use outside the applicant's' property"
     conditions_threshold_afy_per_acre: 0.5
     conditions_threshold_means: "above this the Board may still authorise production, but the permit must carry monitoring and performance criteria. It is neither a cap nor a quantity granted: it is the point at which conditions attach"
+    application_thresholds:
+      - volume: 0.5
+        unit: afy_per_acre
+        reached_when: above
+        asks: good cause shown to the Board, and specific monitoring and performance criteria in the permit
+        counted: counted per surface acre
+        rule: Rule 8.1
     applies_to: "operating permits"
     exempt_gpd: 25000
     export: "not read in this pass"

@@ -143,18 +143,22 @@ def district_rule(gcd) -> tuple[str, dict] | None:
 
 GALLONS_PER_ACRE_FOOT = 325851.0
 # The units a district's rules state an application threshold in: the words for each, and what one acre-foot a year
-# comes to in it. A daily figure is read against the average day of a year's need.
+# comes to in it. A daily figure is read against the average day of a year's need, and a figure per acre against
+# the need over the tract's acres.
 THRESHOLD_UNITS = {"afy": ("acre-ft a year", 1.0),
                    "gal_per_year": ("gallons a year", GALLONS_PER_ACRE_FOOT),
-                   "gal_per_day": ("gallons a day", GALLONS_PER_ACRE_FOOT / 365.0)}
+                   "gal_per_day": ("gallons a day", GALLONS_PER_ACRE_FOOT / 365.0),
+                   "afy_per_acre": ("acre-ft an acre a year", 1.0)}
 
 
-def threshold_line(name: str, th, need: float) -> str | None:
+def threshold_line(name: str, th, need: float, acres: float | None = None) -> str | None:
     """What a district's rules ask of an application once a need reaches a stated volume: one line, or None where
     the need stays under the line, no need is stated, or the entry's item cannot be read.
 
     An entry's `application_thresholds` is a list of items {volume, unit, reached_when, under, asks, counted, rule}.
-    The volume is as the rule prints it, in acre-feet a year (afy), gallons a year or gallons a day. `reached_when`
+    The volume is as the rule prints it, in acre-feet a year (afy), gallons a year, gallons a day, or acre-feet an
+    acre a year (afy_per_acre), which is read against the need over the tract's acres and says nothing of a tract
+    whose acres are not known. `reached_when`
     is "above" where the rule says more than the figure, and otherwise the figure itself reaches it. `under` closes
     a band from above: the item is silent once the need reaches it, where a larger threshold takes over. `counted`
     says what the rule counts the volume on, where that is not simply the amount asked for.
@@ -169,11 +173,18 @@ def threshold_line(name: str, th, need: float) -> str | None:
     if not unit or not vol or vol <= 0 or not th.get("asks"):
         return None
     words, per_afy = unit
-    mine = need * per_afy
+    per_acre = th["unit"] == "afy_per_acre"
+    if per_acre and not (acres and acres > 0):
+        return None
+    mine = need / acres if per_acre and acres else need * per_afy
     above = th.get("reached_when") == "above"
     if not (mine > vol if above else mine >= vol) or (under and mine >= under):
         return None
-    if th["unit"] == "afy":
+    if per_acre:
+        # two decimals, or as many more as it takes to tell the tract's figure from the rule's
+        shown = next(m for d in (2, 3, 4, 6) for m in [f"{mine:,.{d}f}"] if m != f"{vol:,.{d}f}" or d == 6)
+        lead = f"{need:,.0f} acre-ft/yr on {acres:,.0f} acres is {shown} acre-ft an acre, so an application"
+    elif th["unit"] == "afy":
         lead = f"at {need:,.0f} acre-ft/yr an application"
     elif th["unit"] == "gal_per_year":
         lead = f"at {need:,.0f} acre-ft/yr, {mine:,.0f} gallons a year, an application"
@@ -181,8 +192,8 @@ def threshold_line(name: str, th, need: float) -> str | None:
         lead = f"{need:,.0f} acre-ft/yr averages {mine:,.0f} gallons a day, so an application"
     counted = f", {th['counted']}" if th.get("counted") else ""
     rule = f" ({th['rule']})" if th.get("rule") else ""
-    return (f"{name}: {lead} {'is over' if above else 'reaches'} the {vol:,.0f} {words} at which the rules ask "
-            f"{th['asks']}{counted}{rule}")
+    return (f"{name}: {lead} {'is over' if above else 'reaches'} the {vol:,.{2 if per_acre else 0}f} {words} at "
+            f"which the rules ask {th['asks']}{counted}{rule}")
 
 
 def _component(name: str) -> dict:
@@ -427,8 +438,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 # Operating Permit for a new well in three named aquifers, on any acreage and for any need. The
                 # record does not say which aquifer a well on the tract would be completed in, so the closure is
                 # stated as a fact of the district and the aquifer is the thing to confirm. One case the record
-                # does settle: the major aquifer under the parcel is itself one of the closed ones. That is a
-                # penalty, and not a hard one, since a well may still reach another aquifer beneath.
+                # does settle: an aquifer mapped under the parcel, major or minor, is itself one of the closed
+                # ones (the Marble Falls is a minor aquifer). That is a penalty, drawn once, and not a hard one,
+                # since a well may still reach another aquifer beneath. Both fields name every aquifer under the
+                # centroid, joined by " / ".
                 closed = [" ".join(str(a).split()) for a in (rule.get("closed_aquifers") or []) if a]
                 if closed:
                     listed = closed[0] if len(closed) == 1 else ", ".join(closed[:-1]) + " and " + closed[-1]
@@ -436,16 +449,20 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                       f"aquifer{'s' if len(closed) > 1 else ''} ({cite})")
                     c["confirm"].append(f"{name}: which aquifer a well on this tract would be completed in — a new "
                                         "well in a closed one gets no operating permit")
-                    under_it = " ".join(str(aq or "").lower().split())
-                    if under_it and under_it in [a.lower() for a in closed]:
+                    under = {" ".join(a.lower().split()) for f in ("parcel.major_aquifer", "parcel.minor_aquifer")
+                             for a in str(rec.get(f) or "").split(" / ")}
+                    hit = [a for a in closed if a.lower() in under]
+                    if hit:
                         s -= 10.0
-                        c["penalties"].append(f"the {aq} aquifer under this parcel takes no new operating permit in "
-                                              f"{name} — a well would have to produce from another aquifer")
+                        these = hit[0] if len(hit) == 1 else ", ".join(hit[:-1]) + " and " + hit[-1]
+                        c["penalties"].append(f"the {these} aquifer{'s' if len(hit) > 1 else ''} under this parcel "
+                                              f"take{'' if len(hit) > 1 else 's'} no new operating permit in {name} "
+                                              "— a well would have to produce from another aquifer")
                 # A VOLUME AT WHICH THE RULES ASK MORE OF AN APPLICATION (2026-12-14): a hydrogeological test or
                 # report, notice to neighbours, monitoring wells, the Board in place of the General Manager. The
                 # entry lists them in `application_thresholds`, and each one the target's need reaches is said.
                 for th in rule.get("application_thresholds") or []:
-                    said = threshold_line(name, th, need)
+                    said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)
                 if rule.get("export") and "permit" in str(rule["export"]).lower():

@@ -5647,6 +5647,17 @@ record cites by hash is on `main`.
   the type check 79 against 105; the checkout took 71 seconds against 63. The job ended 15.1 minutes inside its
   30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
   `checks.sh`.
+- *2026-12-15, #264:* the water read's closed aquifers and application thresholds, `59d36818`, and the districts
+  table's credited fields, `86633e09`, in one pull request. `checks.sh` passed in full on the two together in
+  15.1 minutes (23:45 on 2026-12-14 to 00:00 UTC), the ETL suite at 9,310 checks. Its runner-parity stage found
+  no builder of a refreshed source, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3655 (id 49425001940), passed every step from 00:00 to 00:07 UTC. #264 merged with a
+  merge commit, `eded1622`, at 00:07 UTC. The push that merged it ran the full job, run 3656 (id 49426029077),
+  from 00:07 to 00:25 UTC: every suite and the type check passed, in 18.6 minutes, against run 3654's 14.9. The
+  ETL suite took 7.9 minutes against 6.1, the app smoke 21 seconds against 18, the presentation suite 56 against
+  43, the portal suite 143 against 99, the tenancy suite 43 against 34 and the type check 106 against 79; the
+  checkout took 65 seconds against 71. The job ended 11.4 minutes inside its 30-minute limit. The merge commit
+  went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -7923,12 +7934,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   reader's own route and compare the two texts line by line.
 - **Application thresholds not yet listed (from 2026-12-14):** the water read says a district's closed aquifers,
   and each threshold in an entry's `application_thresholds` that a target's need reaches (the section "The water
-  read says a district's closed aquifers and its application thresholds", below). Six entries list nine. Not
-  listed: Guadalupe County GCD's drought plan at 200 acre-feet a year, Brazos Valley GCD's monitoring well for
-  every 800 acre-feet, Middle Trinity GCD's report in its two zones, which turns on a well's rate, and the
-  per-acre thresholds of Sterling County UWCD, Kimble County GCD, Reeves County GCD and Pecan Valley GCD, which
-  turn on acreage. Those need a form of their own. A daily figure is held to the average day of a year's need:
-  a peak may reach it sooner, and the read knows nothing of peaks.
+  read says a district's closed aquifers and its application thresholds", below). Eight entries list eleven,
+  two of them per acre (the section after it). Not listed: Guadalupe County GCD's drought plan at 200 acre-feet
+  a year, whose rule the entry does not quote. Brazos Valley GCD's monitoring well for every 800 acre-feet.
+  Middle Trinity GCD's report in its two zones, which turns on a well's rate. Kimble County GCD's two lines:
+  two acre-feet for each irrigated acre, which the record's acres are not, and 25 acre-feet a year for
+  commercial or industrial use, where the entry does not quote whether the rule says "more than" (its site's
+  robots.txt answered 403, and is not asked again). Reeves County GCD's six acre-feet an acre, which is also its
+  cap. A daily figure is held to the average day of a year's need: a peak may reach it sooner, and the read
+  knows nothing of peaks.
 - **A question for Blanco-Pedernales GCD's office (from 2026-12-14):** whether a well that cannot produce 25,000
   gallons a day, for a use other than domestic, livestock, poultry or wildlife, needs an Operating Permit under
   the rules as amended April 16, 2026. Rule 3.1.B(1) no longer names such a well, and Rule 3.1.A does not reach
@@ -16434,3 +16448,64 @@ or waiver field is named, and the page prints the counts the builder makes. The 
 management zone or a date under another name. Guadalupe County GCD's `drought_plan_threshold_afy` and North
 Texas GCD's `drought_buffer_raises_the_cap_it_does_not_cut_it` touch on drought, and neither is a reading of a
 curtailment rule, so the topic stays open for both.
+
+## The water read: thresholds stated per acre, and a closed aquifer that is a minor one (2026-12-15)
+
+**Why.** Two things the change before this one left open. Some rules state an application threshold per acre,
+and the read had no form for that. And the penalty for a closed aquifer looked only at the major aquifer under
+the parcel, where one of Blanco-Pedernales GCD's three closed aquifers, the Marble Falls, is a minor aquifer.
+
+### A threshold per acre
+
+`application_thresholds` takes a fourth unit, `afy_per_acre`. The read divides the target's need by the
+tract's acres and holds the result to the figure. A record with no acres draws no line.
+
+| District | Per acre a year | The rules ask | Rule |
+|---|---|---|---|
+| Sterling County UWCD | more than 3 acre-feet | additional scientific data with the application | 3.204(c) |
+| Pecan Valley GCD | more than half an acre-foot | good cause, and monitoring and performance criteria | 8.1 |
+
+Each is the figure its entry already held, with the rule's words quoted in `basis`. Neither is a cap. Sterling
+County's rule says so in terms: the figure "is not intended to be considered an indicator of the amount of
+water to be authorized or permitted". Both entries stay at no per-acre cap, and no score moves.
+
+A need of 1,500 acre-feet a year on 200 acres in Sterling County is 7.50 acre-feet an acre, and the read says
+the application is over the line. 600 acre-feet on 200 acres is exactly three, and the rule says "greater
+than", so it draws no line. Where the tract's figure would print the same as the rule's, the read prints more
+decimals: 601 acre-feet on 200 acres is "3.005".
+
+**Two left out, on purpose.** Kimble County GCD's two acre-feet are per irrigated acre, per acre of a
+utility's service area or per acre of a reservoir, and the record's acres are none of those. Reeves County
+GCD's six acre-feet an acre is also its cap, which the read already multiplies out.
+
+### A closed aquifer that is a minor one
+
+The record carries the major aquifers under the parcel in `parcel.major_aquifer` and the minor ones in
+`parcel.minor_aquifer`, each a list of names joined by " / ". The read now looks in both, name by name.
+
+| Under a Blanco County parcel | Before | Now |
+|---|---|---|
+| Trinity, with the Marble Falls | no penalty | the penalty, ten points |
+| Edwards-Trinity (Plateau) and Trinity | no penalty: the two names were read as one | the penalty |
+| Edwards-Trinity (Plateau), with the Marble Falls | the penalty | one penalty that names both |
+| Trinity, with the Hickory | none | none |
+
+The second row was a fault in the change before this one. A parcel on the line between two major aquifers
+carries both names, and the read compared the joined pair to each closed name.
+
+**What moved besides.** The seven golden rows that read the rules store by its hash were stale, with no word
+and no checked fact moved, and are stamped again. The day turned during the work, so the derived stores and
+pages carry the stamp of 2026-12-15: a built date in each, 209 ages in the freshness store, and the dates of
+the three stores built again. No status moved.
+
+### Tests, and what is not done
+
+**Tests.** A new block of four checks: the two entries' items against their own fields and quotes, the lines
+in Sterling County and Pecan Valley at and around the figure, `threshold_line` with and without acres, and the
+penalty for one closed aquifer, for two and for none. The block before it is restated to eight entries and
+eleven items, a volume now a number and not a whole one. The suite then passed in full: 9,314 checks, four
+more than before. Pyright finds no error in `readiness.py`.
+
+**What is not done.** The thresholds named under "Still to do". The Upper Glen Rose is a part of the Trinity
+and no layer here maps it, so a parcel over the Trinity alone is still asked which aquifer a well would be
+completed in, and draws no penalty.

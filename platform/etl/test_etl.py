@@ -50671,18 +50671,23 @@ with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding=
 _withth14 = {k: e["application_thresholds"] for k, e in _dth14.items()
              if isinstance(e, dict) and e.get("application_thresholds")}
 _itth14 = [t for v in _withth14.values() for t in v]
+# On 2026-12-15 two entries gained a threshold stated per acre, half an acre-foot among them, so a volume is a number
+# above nought and no longer a whole one: eight entries and eleven items.
 check(sorted(_withth14) == ["Blanco-Pedernales Groundwater Conservation District",
                             "Hickory Underground Water Conservation District No. 1",
                             "Lower Trinity Groundwater Conservation District",
-                            "Middle Pecos Groundwater Conservation District", "Prairielands GCD",
-                            "Southeast Texas Groundwater Conservation District"]
-      and len(_itth14) == 9
-      and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS and isinstance(t.get("volume"), int)
+                            "Middle Pecos Groundwater Conservation District",
+                            "Pecan Valley Groundwater Conservation District", "Prairielands GCD",
+                            "Southeast Texas Groundwater Conservation District",
+                            "Sterling County Underground Water Conservation District"]
+      and len(_itth14) == 11
+      and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS
+              and isinstance(t.get("volume"), (int, float)) and not isinstance(t.get("volume"), bool)
               and t["volume"] > 0 and t.get("asks") and t.get("rule") and t.get("reached_when") in (None, "above")
               and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule"}
               for t in _itth14)
       and not any(ch in str(t.get(f) or "") for t in _itth14 for f in ("asks", "counted", "rule") for ch in ";'\""),
-      "six entries list nine application thresholds, each with a whole volume in a unit the read knows, what the rules "
+      "eight entries list eleven application thresholds, each with a volume in a unit the read knows, what the rules "
       "ask at it and the rule, and no quote mark or semicolon in their words")
 _eth14 = {k: _dth14[k] for k in _withth14}
 _bpth14 = _eth14["Blanco-Pedernales Groundwater Conservation District"]
@@ -50847,6 +50852,101 @@ check(all("a_setback_rate_is_not_a_per_acre_rate" in _ensp14(n) and not _rwsp14[
       f"builder makes, {_hsp14} of {len(_rssp14)} for spacing and {_xsp14} for export")
 del (_tbsp14, _ymlsp14, _rssp14, _rwsp14, _fhsp14, _dsp14, _sixsp14, _twosp14, _ensp14, _nosp14, _hsp14, _xsp14,
      _pgsp14)
+
+# ---------------------------------------- the water read: per-acre thresholds, and a closed minor aquifer (2026-12-15)
+# A threshold some rules state per acre is read against the need over the tract's acres: Sterling County UWCD's three
+# acre-feet an acre and Pecan Valley GCD's half acre-foot. And the closed-aquifer penalty reads every aquifer mapped
+# under the parcel, minor as well as major, since the Marble Falls is a minor aquifer.
+print("\nThe water read: a threshold stated per acre, and a closed aquifer that is a minor one")
+import readiness as _rdpa14                                                   # noqa: E402
+import yaml as _ymlpa14                                                       # noqa: E402
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhpa14:
+    _dpa14 = (_ymlpa14.safe_load(_fhpa14) or {}).get("districts") or {}
+_stpa14 = _dpa14["Sterling County Underground Water Conservation District"]
+_pvpa14 = _dpa14["Pecan Valley Groundwater Conservation District"]
+_perpa14 = {k: [t for t in e["application_thresholds"] if t.get("unit") == "afy_per_acre"] for k, e in _dpa14.items()
+            if isinstance(e, dict) and any(t.get("unit") == "afy_per_acre"
+                                           for t in e.get("application_thresholds") or [])}
+check(sorted(_perpa14) == ["Pecan Valley Groundwater Conservation District",
+                           "Sterling County Underground Water Conservation District"]
+      and [(t["volume"], t["reached_when"]) for t in _stpa14["application_thresholds"]]
+      == [(_stpa14["permit_threshold_afy_per_acre"], "above")]
+      and "'Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous "
+          "acreage owned or served will require additional information." in _stpa14["basis"]
+      and "Rule 3.204(c)" in _stpa14["basis"] and _stpa14["application_thresholds"][0]["rule"] == "Rule 3.204(c)"
+      and [(t["volume"], t["reached_when"]) for t in _pvpa14["application_thresholds"]]
+      == [(_pvpa14["conditions_threshold_afy_per_acre"], "above")]
+      and "in excess of one-half acre-foot per surface acre per annum shall contain specific monitoring and "
+          "performance criteria" in _pvpa14["basis"]
+      and "Rule 8.1" in _pvpa14["basis"] and _pvpa14["application_thresholds"][0]["rule"] == "Rule 8.1"
+      and _stpa14["production_limit_afy_per_acre"] is None and _pvpa14["production_limit_afy_per_acre"] is None
+      and "afy_per_acre" in _rdpa14.THRESHOLD_UNITS,
+      "two entries list a threshold per acre, each the figure and the rule its entry already quotes: more than three "
+      "acre-feet an acre in Sterling County, more than half an acre-foot a surface acre in Pecan Valley, and neither "
+      "is a cap")
+
+
+def _confpa14(gcd, need, acres, major=None, minor=None):
+    rec = {"parcel.gcd": gcd, "parcel.gross_acres": acres, "parcel.county": "Example"}
+    if major:
+        rec["parcel.major_aquifer"] = major
+    if minor:
+        rec["parcel.minor_aquifer"] = minor
+    w = _rdpa14.water_readiness(rec, {"water_afy": need})
+    return w, [x for x in w["confirm"] if " at which the rules ask " in x]
+
+
+_s1pa14 = _confpa14("Sterling County UWCD", 1500.0, 200.0)
+check(_s1pa14[1] == ["Sterling County Underground Water Conservation District: 1,500 acre-ft/yr on 200 acres is 7.50 "
+                     "acre-ft an acre, so an application is over the 3.00 acre-ft an acre a year at which the rules "
+                     "ask additional scientific data with the application, counted on the contiguous acreage owned "
+                     "or served (Rule 3.204(c))"]
+      and _confpa14("Sterling County UWCD", 600.0, 200.0)[1] == []
+      and " is 3.005 acre-ft an acre, so an application is over the 3.00 " in _confpa14(
+          "Sterling County UWCD", 601.0, 200.0)[1][0]
+      and _confpa14("Sterling County UWCD", 1500.0, 0.0)[1] == []
+      and any("rules set no per-acre production cap" in f for f in _s1pa14[0]["facts"])
+      and not any("district cap short" in p for p in _s1pa14[0]["penalties"])
+      and _s1pa14[0]["score"] == _confpa14("Sterling County UWCD", 600.0, 200.0)[0]["score"]
+      and len(_confpa14("Pecan Valley GCD", 300.0, 200.0)[1]) == 1
+      and " is 1.50 acre-ft an acre, so an application is over the 0.50 acre-ft an acre a year at which the rules ask "
+          "good cause shown to the Board" in _confpa14("Pecan Valley GCD", 300.0, 200.0)[1][0]
+      and _confpa14("Pecan Valley GCD", 100.0, 200.0)[1] == [],
+      "  1,500 acre-feet a year on 200 acres in Sterling County is 7.5 an acre and over the line, 600 is exactly three "
+      "and is not, a tract of unknown acres draws no line, the District still reads as having no per-acre cap, and "
+      "no score moves")
+_tlpa = _rdpa14.threshold_line
+_itpa = {"volume": 3, "unit": "afy_per_acre", "asks": "x", "reached_when": "above"}
+check(_tlpa("D", _itpa, 900.0, 300.0) is None and _tlpa("D", dict(_itpa, reached_when=None), 900.0, 300.0) is not None
+      and _tlpa("D", _itpa, 901.0) is None and _tlpa("D", _itpa, 901.0, None) is None
+      and _tlpa("D", _itpa, 901.0, -5.0) is None
+      and _tlpa("D", _itpa, 1200.0, 300.0) == ("D: 1,200 acre-ft/yr on 300 acres is 4.00 acre-ft an acre, so an "
+                                               "application is over the 3.00 acre-ft an acre a year at which the "
+                                               "rules ask x")
+      and _tlpa("D", {"volume": 10, "unit": "afy", "asks": "x"}, 10.0) == _tlpa(
+          "D", {"volume": 10, "unit": "afy", "asks": "x"}, 10.0, 640.0),
+      "  a per-acre figure is read only where the acres are known and above nought, the figure itself is over the "
+      "line only where the rule says or more, and a threshold in another unit reads the same with or without acres")
+_BPpa14 = "Blanco-Pedernales GCD"
+_m1pa14 = _confpa14(_BPpa14, 20.0, 200.0, "Trinity", "Marble Falls")[0]
+_m2pa14 = _confpa14(_BPpa14, 20.0, 200.0, "Edwards-Trinity (Plateau) / Trinity",
+                    "Ellenburger-San Saba / Marble Falls")[0]
+_m0pa14 = _confpa14(_BPpa14, 20.0, 200.0, "Trinity", "Hickory")[0]
+_pnpa14 = lambda w: [p for p in w["penalties"] if "no new operating permit" in p]   # noqa: E731
+check(_pnpa14(_m1pa14) == ["the Marble Falls aquifer under this parcel takes no new operating permit in "
+                           "Blanco-Pedernales Groundwater Conservation District — a well would have to produce from "
+                           "another aquifer"]
+      and _pnpa14(_m2pa14) == ["the Edwards-Trinity (Plateau) and Marble Falls aquifers under this parcel take no new "
+                               "operating permit in Blanco-Pedernales Groundwater Conservation District — a well "
+                               "would have to produce from another aquifer"]
+      and _pnpa14(_m0pa14) == []
+      and _m0pa14["score"] - _m1pa14["score"] == 10.0
+      and not any(m in p for w in (_m1pa14, _m2pa14) for p in _pnpa14(w) for m in _rdpa14.HARD_MARKERS),
+      "  in Blanco County a parcel over the Marble Falls, a minor aquifer, draws the penalty a closed major aquifer "
+      "does, two closed aquifers under one parcel are named in one penalty, and the Trinity with the Hickory draws "
+      "none")
+del (_rdpa14, _ymlpa14, _fhpa14, _dpa14, _stpa14, _pvpa14, _perpa14, _confpa14, _s1pa14, _tlpa, _itpa, _BPpa14,
+     _m1pa14, _m2pa14, _m0pa14, _pnpa14)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

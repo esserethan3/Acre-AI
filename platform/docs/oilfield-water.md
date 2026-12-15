@@ -5930,6 +5930,15 @@ record cites by hash is on `main`.
   suite 101 against 127, the tenancy suite 34 against 42 and the type check 76 against 100; the checkout took 152
   seconds against 67. The job ended 13.1 minutes inside its 30-minute limit. The merge commit went to the working
   branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #288:* the water read stating a district's production rule in every case, `6b26544e`. The ETL
+  suite's first run on the change found one older check pinned to the silence it ends, and the check was restated
+  before the commit (the section on the change). `checks.sh` passed in full in 16.9 minutes (19:42 to 19:59 UTC),
+  its ETL suite at 9,443 checks on this machine. Its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3700 (id 49633994511), passed every
+  step from 19:59 to 20:05 UTC, in 6.2 minutes, on its first attempt: its checkout took 49 seconds. #288 merged
+  with a merge commit, `46d1f8f3`, at 20:06 UTC. The push that merged it started the full job on main, run 3701
+  (id 49635357135), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8276,6 +8285,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
+- **The same sweep, for the other engines (from 2026-12-15):** the readiness engine is swept in the suite for
+  lines that print a missing value (the section "No line of the readiness engine prints a missing value"). The
+  land score, the oilfield lens and the memo builders are not. Each prints lines from records and stores in the
+  same way, and each can be swept the same way: find the fields its source reads, draw records with each present,
+  absent or empty, and look for None, an empty pair of brackets or a doubled space. And whether a real record
+  lacks the fields this change guards was not measured: the county rolls are not on this machine.
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -18978,3 +18993,66 @@ range on a record without acreage. One older check was pinned to the silence: it
 acres is told none of Lost Pines GCD's six figures. The suite's first run found it, and it is restated with the
 day and the reason beside it. The suite then passed in full on this machine: 9,443 checks, where it had 9,436,
 seven more. Pyright finds no error in the water read.
+
+## No line of the readiness engine prints a missing value (2026-12-15)
+
+**Why.** The line corrected in the section before this one was found by running the water read for every
+district. The same was then done for the whole engine. Its source reads 147 fields of a record. Each was taken
+away in turn from the engine's own demonstration record, and then records were drawn at random with every field
+present, absent, empty or nought, against the four target uses. Twelve slots printed None, an empty pair of
+brackets or a doubled space. Five numbers were printed as nought, or as a default, where the record holds none.
+And the engine's text output said "None/100" of a component nobody had measured.
+
+| Read | What the record lacks | Before | Now |
+|---|---|---|---|
+| power | the date of ERCOT's report | "(ERCOT GIS report )" | "(ERCOT GIS report)" |
+| power | megawatts asking | "0 MW asking" | left out |
+| power | a plant's name, technology, capacity | "None (None, 0 MW)" | "a power plant" |
+| power | a proposed plant's capacity | "(0 MW proposed)" | "(proposed)" |
+| power | a planned project's name | "planned transmission: None," | "planned transmission," |
+| development | relief, and the DEM's resolution | "relief 0 m (3DEP at 30 m)" | "(3DEP)" |
+| development | a wetland's acres | "(0 ac, NWI)" | "(NWI)" |
+| development | a pipeline's commodity | "a  pipeline" | "a pipeline" |
+| development | a listed site's kind and name | "None site " | "a listed site" |
+| development | a data room's kinds of document | "read ()" | "read" |
+| development | a zoning code | "zoned None (residential)" | "zoned residential" |
+| development | the later photograph's year | "NAIP 2020 and None" | "and the later photograph" |
+| transportation | a rail line's owner | "main line ()" | "main line" |
+| transportation | an intermodal terminal's name | "terminal  12.4 mi" | "terminal 12.4 mi" |
+| commercial | the rolls a tenure was checked on | "(StratMap rolls )" | "(StratMap rolls)" |
+| commercial | the earlier roll's vintage | "since the None vintage" | "since the earlier vintage" |
+| the text output | a component nobody measured | "None/100" | "—/100" |
+
+- **A slot the record leaves empty is left out.** Each line now says what the record has and no more. A plant
+  without a name is "a power plant", a listed site without a kind "a listed site", a change of hands with no
+  vintage named is since "the earlier vintage".
+- **A number the record lacks is not printed as nought.** "0 MW asking" said nothing was asking for
+  interconnection in the county, of a record that held no figure. "relief 0 m" called a tract flat. A nought the
+  record does hold is still said: the megawatts asking and the relief are left out only where the field is absent.
+- **Nothing changes where the record holds the field.** With main's engine beside the working one, 1,500 records
+  that hold every field read the same, line for line. Of 4,000 records with fields missing, no score, component or
+  verdict moves and no line is added or dropped: only the facts in the table differ.
+
+### What moved
+
+Only the engine moved: seventeen replacements in `readiness.py`, in the power, development, transportation and
+commercial reads and the text output. No store, no builder and no other reader of the engine moved. Whether a
+real record lacks any of these fields was not measured, since the county rolls are not on this machine. The
+enrichment passes may always write some of them. The guard costs nothing where they do.
+
+### What is not done
+
+- **The other engines are not swept** (the to-do list).
+- **A name that is the word NONE.** Some fields use NONE to say a pass ran and found nothing, and the engine reads
+  it so for a city, an ETJ, a district, a utility and a few more. A field it does not read so would print the
+  word. None was seen to.
+
+### Tests
+
+A new block of four checks, and the first is the sweep itself. It finds the engine's fields in the engine's own
+source, so a field read later is swept as well, and draws 1,200 records from a fixed seed: no read raises, and
+no line prints None, an empty pair of brackets, a doubled space or a comma with nothing before it. It takes
+under a second. Run against main's engine the same sweep prints 5,584 such lines, of 66 shapes. The other three
+checks hold each slot both ways, with the field and without it, on the engine's demonstration record. The suite
+passed in full on this machine: 9,447 checks, where it had 9,443, four more. Pyright finds no error in the
+engine.

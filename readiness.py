@@ -308,20 +308,32 @@ def power_readiness(rec: dict, target: dict) -> dict:
     if ia is not None:
         measured += 1
         s += 10.0 * min(1.0, ia / 2000.0)
-        c["facts"].append(f"{ia:,.0f} MW in the county with a signed ERCOT interconnection agreement, {q or 0:,.0f} MW asking (ERCOT GIS report {rec.get('parcel.ercot_queue_asof') or ''})")
+        # A SLOT A RECORD LEAVES EMPTY IS LEFT OUT (2026-12-15). A sweep of every field this engine reads, each
+        # taken away in turn, found twelve places that printed None, an empty pair of brackets or a doubled space:
+        # here, a report with no date printed "(ERCOT GIS report )". Each now says what it has and no more.
+        # And a number the record lacks is not printed as nought: "0 MW asking", "relief 0 m", "(0 ac, NWI)".
+        q_asof = rec.get("parcel.ercot_queue_asof")
+        c["facts"].append(f"{ia:,.0f} MW in the county with a signed ERCOT interconnection agreement"
+                          + (f", {q:,.0f} MW asking" if q is not None else "")
+                          + " (ERCOT GIS report" + (f" {q_asof}" if q_asof else "") + ")")
         c["estimates"].append("generation with an agreement means transmission upgrades are being planned in this county — a market signal, not capacity for this site")
     pm, pmw, pname = _num(rec.get("parcel.plant_m")), _num(rec.get("parcel.plant_mw")), rec.get("parcel.plant_name")
     if _num(rec.get("parcel.plant_checked_m")) is not None:
         measured += 1
         if pm is not None:
             s += 8.0 / (1.0 + (pm / MI) / 3.0)
-            c["facts"].append(f"{pname} ({rec.get('parcel.plant_tech')}, {pmw or 0:,.0f} MW) {_miles(pm)} away (EIA-860) — a transmission connection exists there")
+            # a plant with no name, technology or capacity on the record printed "None (None, 0 MW)"
+            ptech = rec.get("parcel.plant_tech")
+            pwhat = ", ".join(x for x in (str(ptech) if ptech else "", f"{pmw:,.0f} MW" if pmw else "") if x)
+            c["facts"].append(f"{pname or 'a power plant'}" + (f" ({pwhat})" if pwhat else "")
+                              + f" {_miles(pm)} away (EIA-860) — a transmission connection exists there")
         else:
             c["facts"].append("no operating power plant within 15 mi (EIA-860)")
     pp, ppm = rec.get("parcel.plant_proposed"), _num(rec.get("parcel.plant_proposed_m"))
     if pp and ppm is not None:
         s += 3.0
-        c["facts"].append(f"{pp} ({_num(rec.get('parcel.plant_proposed_mw')) or 0:,.0f} MW proposed) {_miles(ppm)} away (EIA-860)")
+        ppmw = _num(rec.get("parcel.plant_proposed_mw"))
+        c["facts"].append(f"{pp} (" + (f"{ppmw:,.0f} MW " if ppmw else "") + f"proposed) {_miles(ppm)} away (EIA-860)")
     util = rec.get("parcel.electric_utility")
     if util and str(util).upper() != "NONE":
         c["facts"].append(f"served by {util} ({rec.get('parcel.electric_utility_type') or 'utility'}) — the interconnection request goes there (HIFLD territories)")
@@ -334,7 +346,8 @@ def power_readiness(rec: dict, target: dict) -> dict:
             cls = 1.0 if (ukv or 0) >= need_kv else 0.6
             s += 6.0 * firm * cls / (1.0 + (um / MI) / 3.0)
             upgrade_named = rec.get("parcel.grid_upgrade")
-            c["facts"].append(f"planned transmission: {upgrade_named}, {_miles(um)} away (ERCOT TPIT {rec['parcel.grid_upgrade_asof']})"
+            c["facts"].append("planned transmission" + (f": {upgrade_named}" if upgrade_named else "")
+                              + f", {_miles(um)} away (ERCOT TPIT {rec['parcel.grid_upgrade_asof']})"
                               + (f"; {un:,.0f} project terminals within 10 mi" if un and un >= 2 else ""))
             c["estimates"].append("a planned project at the nearest substation is where the transmission service provider is already investing — a place to ask, not capacity for this site"
                                   if firm == 1.0 else "a conceptual project is a study, not a commitment; the in-service year moves")
@@ -893,7 +906,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if wm is not None and wm == 0:
             s -= 15.0
-            c["facts"].append(f"centroid inside a mapped {rec.get('parcel.wetland_type') or 'wetland'} ({_num(rec.get('parcel.wetland_acres')) or 0:,.0f} ac, NWI)")
+            wac = _num(rec.get("parcel.wetland_acres"))
+            c["facts"].append(f"centroid inside a mapped {rec.get('parcel.wetland_type') or 'wetland'} ("
+                              + (f"{wac:,.0f} ac, " if wac is not None else "") + "NWI)")
             c["penalties"].append("wetland at the centroid — a Section 404 delineation before design")
         elif wn:
             s -= min(8.0, 2.0 * wn)
@@ -904,7 +919,10 @@ def development_readiness(rec: dict, target: dict) -> dict:
     if slope is not None:
         measured += 1
         s -= 30.0 * min(1.0, max(0.0, slope - 2.0) / 13.0)
-        c["facts"].append(f"mean grade {slope:.1f}% over the parcel window, relief {_num(rec.get('parcel.relief_m')) or 0:,.0f} m (3DEP at {_num(rec.get('parcel.dem_res_m')) or 30:,.0f} m)")
+        rlf, dres = _num(rec.get("parcel.relief_m")), _num(rec.get("parcel.dem_res_m"))
+        c["facts"].append(f"mean grade {slope:.1f}% over the parcel window"
+                          + (f", relief {rlf:,.0f} m" if rlf is not None else "")
+                          + " (3DEP" + (f" at {dres:,.0f} m" if dres else "") + ")")
         if slope > 8:
             c["penalties"].append(f"grade {slope:.0f}% — pads mean cut and fill")
     lith = rec.get("parcel.lithology_class")
@@ -954,18 +972,24 @@ def development_readiness(rec: dict, target: dict) -> dict:
     if cfrom:
         on_ch = _num(rec.get("change.on_tract_acres")) or 0.0
         kinds = rec.get("change.kinds") or []
+        cto = rec.get("change.to") or "the later photograph"
         if on_ch:
-            c["facts"].append(f"change on the tract between NAIP {cfrom} and {rec.get('change.to')}: {on_ch:,.1f} acres — {', '.join(kinds)}" + (" — a fragile count; read the photographs" if rec.get("change.fragile") else "")
+            c["facts"].append(f"change on the tract between NAIP {cfrom} and {cto}: {on_ch:,.1f} acres"
+                              + (f" — {', '.join(kinds)}" if kinds else "")
+                              + (" — a fragile count; read the photographs" if rec.get("change.fragile") else "")
                               + (" — the photographs are seasons apart, so a vegetation difference may be the season" if rec.get("change.season_mismatch") else ""))
             hard = _num(rec.get("change.hard_acres"))
             if hard:
                 c["confirm"].append(f"what the {hard:,.1f} acres of new hard surface since {cfrom} are — a roof, paving or bare earth: the roll's improvement value, the aerial, a visit")
         else:
-            c["facts"].append(f"no change on the tract at a tenth of an acre or more between NAIP {cfrom} and {rec.get('change.to')} — no clearing, no new roof or paving, no new pond the photographs show")
+            c["facts"].append(f"no change on the tract at a tenth of an acre or more between NAIP {cfrom} and {cto} "
+                              "— no clearing, no new roof or paving, no new pond the photographs show")
     ndocs = _num(rec.get("diligence.docs"))
     if ndocs:
         blocking = list(rec.get("diligence.blocking") or []); material = list(rec.get("diligence.material") or []); good = list(rec.get("diligence.good") or []); minor = list(rec.get("diligence.minor") or [])
-        c["facts"].append(f"data room: {int(ndocs)} document{'s' if ndocs != 1 else ''} read ({', '.join(rec.get('diligence.kinds') or [])})"
+        dkinds = ", ".join(rec.get("diligence.kinds") or [])
+        c["facts"].append(f"data room: {int(ndocs)} document{'s' if ndocs != 1 else ''} read"
+                          + (f" ({dkinds})" if dkinds else "")
                           + (f" — blocking: {'; '.join(blocking)}" if blocking else "") + (f" — material: {'; '.join(material)}" if material else "")
                           + (f" — in the buyer's favour: {'; '.join(good)}" if good else "") + (f" — noted: {'; '.join(minor)}" if minor else ""))
         if blocking:
@@ -983,7 +1007,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
     if city is not None:
         measured += 1
         if _named(city):
-            c["facts"].append(f"inside the city limits of {city}" + (f", zoned {rec.get('parcel.zoning_code')} ({zc})" if zc else ""))
+            zcode = rec.get("parcel.zoning_code")
+            c["facts"].append(f"inside the city limits of {city}"
+                              + (f", zoned {zcode} ({zc})" if zc and zcode else f", zoned {zc}" if zc else ""))
             if zc and zc not in ("industrial", "planned", "agricultural", "other"):
                 s -= 15.0
                 c["penalties"].append(f"zoned {zc} — a rezoning case before a plant")
@@ -1007,7 +1033,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if pm is not None and pm <= 60:
             s -= 6.0
-            c["facts"].append(f"a {rec.get('parcel.pipeline_commodity') or ''} pipeline ({rec.get('parcel.pipeline_operator') or 'operator unknown'}) crosses within 60 m — an easement on the plat (RRC)")
+            pcom, pop = rec.get("parcel.pipeline_commodity"), rec.get("parcel.pipeline_operator") or "operator unknown"
+            c["facts"].append("a " + (f"{pcom} " if pcom else "") + f"pipeline ({pop}) crosses within 60 m — an "
+                              "easement on the plat (RRC)")
         elif pm is not None:
             c["facts"].append(f"nearest pipeline {_miles(pm)} (RRC)")
     em = _num(rec.get("parcel.env_site_m"))
@@ -1015,7 +1043,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if em is not None and em <= 1000:
             s -= 8.0
-            c["facts"].append(f"{rec.get('parcel.env_site_kind')} site {rec.get('parcel.env_site_name') or ''} {em:,.0f} m away (TCEQ) — a Phase I question")
+            ekind, ename = rec.get("parcel.env_site_kind"), rec.get("parcel.env_site_name")
+            c["facts"].append(f"{ekind or 'a listed'} site" + (f" {ename}" if ename else "")
+                              + f" {em:,.0f} m away (TCEQ) — a Phase I question")
         else:
             c["facts"].append("no listed remediation, waste or contamination site within 1 km (TCEQ)")
     if rec.get("parcel.critical_habitat"):
@@ -1065,7 +1095,9 @@ def transportation_readiness(rec: dict, target: dict) -> dict:
     if rm is not None:
         measured += 1
         s += 20.0 / (1.0 + (rm / MI) / 2.0)
-        c["facts"].append(f"{rec.get('parcel.rail_class') or 'rail'} ({rec.get('parcel.rail_owner') or ''}) {_miles(rm)} (FRA)")
+        rown = rec.get("parcel.rail_owner")
+        c["facts"].append(f"{rec.get('parcel.rail_class') or 'rail'}" + (f" ({rown})" if rown else "")
+                          + f" {_miles(rm)} (FRA)")
     elif _fac_ran:
         c["facts"].append(f"no active rail within {searched(RAIL_FAR_M)}")
     am = _num(rec.get("parcel.airport_m"))
@@ -1081,7 +1113,9 @@ def transportation_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if tm is not None:
             s += 10.0 / (1.0 + (tm / MI) / 20.0)
-            c["facts"].append(f"intermodal rail terminal {rec.get('parcel.intermodal') or ''} {_miles(tm)} (NHS connectors)")
+            tname = rec.get("parcel.intermodal")
+            c["facts"].append("intermodal rail terminal" + (f" {tname}" if tname else "")
+                              + f" {_miles(tm)} (NHS connectors)")
         if ptm is not None:
             s += 7.0 / (1.0 + (ptm / MI) / 30.0)
             c["facts"].append(f"port terminal {_miles(ptm)} (NHS connectors)")
@@ -1113,7 +1147,9 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
         basis = rec.get("ownership.tenure_basis") or "StratMap vintages"
         if tmin is not None:
             s += 12.0 if tmin >= 7 else 6.0
-            c["facts"].append(f"held at least {math.floor(tmin):,d} years — {basis} (StratMap rolls {rec.get('ownership.tenure_checked') or ''})")   # a floor of 7.5 is "at least 7"
+            tchk = rec.get("ownership.tenure_checked")
+            c["facts"].append(f"held at least {math.floor(tmin):,d} years — {basis} (StratMap rolls"
+                              + (f" {tchk}" if tchk else "") + ")")   # a floor of 7.5 is "at least 7"
             if tmin >= 7:
                 c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
         elif tmax is not None:
@@ -1128,7 +1164,9 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
             c["facts"].append(f"held {ten:,.0f} years (roll)")
     if rec.get("parcel.roll_owner_changed") or rec.get("parcel.roll_new"):
         s -= 15.0
-        c["facts"].append(f"changed hands or new on the roll since the {rec.get('parcel.roll_prev')} vintage (StratMap)")
+        rprev = rec.get("parcel.roll_prev")
+        c["facts"].append("changed hands or new on the roll since the "
+                          + (f"{rprev} vintage" if rprev else "earlier vintage") + " (StratMap)")
         c["penalties"].append("a recent buyer — an owner of months is rarely a seller")
     if rec.get("ownership.owner_is_entity"):
         s += 5.0
@@ -1319,7 +1357,8 @@ def readiness_text(r: dict) -> str:
            "why: " + "; ".join(r["reasons"])]
     for k, c in r["detail"].items():
         sc = c["score"]
-        out.append(f"\n{k.upper()}: {sc if sc is None else round(sc)}/100" + (f"  (inputs measured {c['coverage']:.0%})" if c["coverage"] else "  (unmeasured)"))
+        out.append(f"\n{k.upper()}: {'—' if sc is None else round(sc)}/100"
+                   + (f"  (inputs measured {c['coverage']:.0%})" if c["coverage"] else "  (unmeasured)"))
         for f in c["facts"]:
             out.append(f"  fact      {f}")
         for f in c["estimates"]:

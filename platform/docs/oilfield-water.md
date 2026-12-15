@@ -5917,6 +5917,19 @@ record cites by hash is on `main`.
   against 121, the tenancy suite 42 against 39 and the type check 100 against 83; the checkout took 67 seconds
   against 73. The job ended 11.5 minutes inside its 30-minute limit. The merge commit went to the working branch
   with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #287:* application thresholds listed in four more entries, `d945f803`. A first run of `checks.sh`
+  started at 18:46 UTC and was cut off at 18:53, in its ETL suite with 8,939 checks passed and none failed, when
+  the session's worker process restarted. The machine itself stayed up, the tree was clean and nothing had been
+  pushed. Started again, `checks.sh` passed in full in 17.0 minutes (18:54 to 19:11 UTC), its ETL suite at 9,436
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3698 (id 49624206345), passed every step from 19:11 to 19:16
+  UTC, in 5.1 minutes, on its first attempt: its checkout took 58 seconds. #287 merged with a merge commit,
+  `a8b33eac`, at 19:17 UTC. The push that merged it ran the full job, run 3699 (id 49625388584), from 19:17 to
+  19:34 UTC: every suite and the type check passed, in 16.9 minutes, against run 3697's 18.5. The ETL suite took
+  6.5 minutes against 8.0, the app smoke 28 seconds against 47, the presentation suite 45 against 55, the portal
+  suite 101 against 127, the tenancy suite 34 against 42 and the type check 76 against 100; the checkout took 152
+  seconds against 67. The job ended 13.1 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8254,15 +8267,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   To place a tract, draw the line from the roads the rule names, or from the map of Appendix B, and stamp each
   parcel of the county with its zone: the read can then hold a tract to its own figure, exemption and threshold.
   The road names are not kept here. The masker shapes some of them, and a road may carry a person's name.
-- **The water read prints a missing value for seven entries (found 2026-12-15):** run for every entry on a tract
-  of 200 acres, the read says "caps production per contiguous controlled acre (None)" of seven districts whose
-  entries hold no `basis`: Uvalde County UWCD, Upper Trinity GCD, Hill Country UWCD, Crockett County GCD, Southern
-  Trinity GCD, Hudspeth County UWCD No. 1 and Culberson County GCD. Each holds its reason in `why_no_scalar`, and
-  none of them caps production by the acre in the plain way that sentence says. Llano Estacado UWCD's citation
-  prints "as of None": the entry has no date. And of three entries the read states no production rule at all: Lone
-  Star GCD, Hays Trinity GCD, and Goliad County GCD, whose rule sets its figure by the depth of a well. To do: a
-  short statement of the rule in each entry, said by the read in place of that sentence, and a check that no line
-  of any entry's read prints a missing value.
+- **A production rule the record does not hold (from 2026-12-15):** the water read now states the rule of every
+  entry (the section "The water read states a district's production rule in every case"), and says so where an
+  entry holds none. Hays Trinity GCD's entry is the one: it follows the District's drought stage, and the
+  District's site is not asked again. Lone Star GCD's rule is REPORTED, from a summary and not from its rules.
+  Three PARTIAL entries keep the older sentence with their basis in it: Brazos Valley GCD, Guadalupe County GCD
+  and Jeff Davis County UWCD. And a memo already delivered carries the sentence this change removed: line 97 of
+  `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
+  production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
+  are not made again here: whether to make that one again is Ethan's to say.
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -18879,3 +18892,89 @@ A new block of six checks. The four lists, each figure stated in a field of its 
 Southwestern Travis County GCD at 3, 3.1, 30 and 31, which is either side of a million and of ten million
 gallons. And each entry's score, facts, estimates and penalties the same with its list taken away. The suite
 passed in full on this machine: 9,436 checks, where it had 9,430, six more.
+
+## The water read states a district's production rule in every case (2026-12-15)
+
+**Why.** While Goliad County GCD's entry was looked at for the change before this one, the read was run for
+every entry of the rules store. On a tract of 200 acres it said "caps production per contiguous controlled acre
+(None)" of seven districts, cited one rulebook "as of None", and said nothing of the production rule of three
+entries. The first of those sentences is in a memo already delivered, for a Gillespie County tract in Hill
+Country UWCD. And on a record with no acreage the read said nothing of the rule of forty-three of the forty-four
+entries that hold a figure: every branch that states a figure multiplies it out first.
+
+### What the read says now
+
+| Case | Entries | Before | Now |
+|---|---|---|---|
+| No scalar, and the rule in other terms | 9 | "(None)" of 7, nothing of 2 | the rule in one sentence |
+| Of those, a rule that still bounds an acre | 4 | nothing | both ends on the tract, the need held to them |
+| A rulebook that prints no date | 1 | "as of None" | "undated" |
+| No production rule held at all | 1 | nothing | the read says the record holds none |
+| A record with no acreage | 44 with a figure | nothing, of 43 | the figure as the rule states it |
+
+- **The rule in one sentence.** An entry without a scalar now holds `production_rule_in_brief`, written from its
+  own fields, which were read from the rules. The read says it as a fact, with its citation. Uvalde County UWCD
+  caps by class of use, on irrigated acres, a reservoir's surface or a supply's need. Upper Trinity GCD computes a
+  figure from the aquifer's thickness at the tract. Hill Country UWCD sets a rate by the size of the tract and
+  counts it on the service area. Crockett County GCD limits each well to the use shown, and to what the well
+  sustains in a 24-hour pump test. Southern Trinity and Culberson County GCDs cap what the whole district may
+  permit from each aquifer, and a new use takes what historic use leaves. Hudspeth County UWCD No. 1 sets its
+  allocation from the level in one monitoring well. Goliad County GCD allows a well a figure by its depth. Lone
+  Star GCD's is reported to set no cap by the acre.
+- **A range, where the rule leaves one.** Four of the nine still bound what an acre may be allowed, and hold the
+  bound in `figure_range`: the most, the least where a permit can count on one, and what it turns on. Goliad
+  County GCD's runs from 3/8 of an acre-foot to one, by the depth of the well (Rule 12.6(C), read again on page 22
+  of its rules). Upper Trinity GCD's most is 250,000 gallons an acre, 0.7672 acre-feet, and its floor is one the
+  District may go under, so the entry holds no least. Hudspeth County UWCD No. 1 allows a new operating permit
+  half an acre-foot at most, and nothing at the level the District last reported. Hill Country UWCD's most is
+  picked by the size of the tract, half an acre-foot on ten acres or less and one on more. The read multiplies
+  both ends out on the tract.
+- **A need held to the range.** Within the least it is supported, as a cap would support it. Over the most it is
+  short of the rule. Between them it turns on what the record lacks, and scores nothing.
+- **No date, and no rule.** Llano Estacado UWCD's rulebook prints no year anywhere, and its citation now says
+  undated. Hays Trinity GCD's entry holds no rule of production, and the read says the record holds none, where it
+  said nothing.
+- **No acreage.** The figure is said as the rule states it, with nothing multiplied out and no need held to it,
+  and the acres are a thing to confirm. A figure by county, by zone or for each aquifer layer keeps the words it
+  has with acreage.
+
+| Goliad County GCD, 200 acres | Before | Now |
+|---|---|---|
+| 50 acre-feet a year | nothing said | supported at the least figure, 8 points |
+| 150 | nothing said | turns on the depth of the well, no points |
+| 300 | nothing said | short of the rule, 10 points off |
+
+### What moved
+
+In the rules store nine entries moved, by additions only, and the header gained fourteen lines that describe the
+two fields. With main's code and main's store beside the working ones, on tracts of 8 and 200 acres, at four
+needs and over four sets of mapped aquifers, 3,072 reads, eleven entries read differently: the nine, Hays
+Trinity GCD's and Llano Estacado UWCD's. On a record without acreage, 864 reads, no score, estimate or penalty
+moved. The only lines no longer said there are the seven that printed a missing value, and Jeff Davis County
+UWCD's sentence, which gives way to its figures by aquifer, as it does with acreage. Scores move in four
+districts and only with acreage: a need over the most loses ten points, and a need within Goliad County GCD's
+least gains eight. The districts page did not move. The seven golden rows that read the store by its hash were
+stale with no word moved, and are stamped again. The quote tool holds the same 1,302 quotes: the new sentences
+quote nothing.
+
+### What is not done
+
+- **The delivered memo** keeps the old sentence (the to-do list).
+- **Three PARTIAL entries keep the older sentence**, with their basis in it. Brazos Valley GCD's rule is a formula
+  on a well's rate, and its basis says so.
+- **The narration builder** reads the cap sentence alone. A tract in one of the nine districts gets no narrated
+  line on its rule, as before.
+- **Upper Trinity GCD's most is the Trinity's.** In the Cross Timbers or any other source the ceiling is 100,000
+  gallons an acre. The sentence says both, and the range holds the larger.
+
+### Tests
+
+A new block of seven checks. Every entry on no acreage, 8 acres and 200, at three needs: no line prints a
+missing value, and every read states a rule or says the record holds none. The nine sentences, as facts. Goliad
+County GCD's range against its own depth table, and its three outcomes. Upper Trinity GCD's and Hudspeth County
+UWCD No. 1's, each tied to a figure the entry already held. Hill Country UWCD's at 8, 10, 11 and 200 acres. The
+undated citation, the entry with no rule, and a PARTIAL entry with a basis. And every entry with a figure or a
+range on a record without acreage. One older check was pinned to the silence: it held that a tract of unknown
+acres is told none of Lost Pines GCD's six figures. The suite's first run found it, and it is restated with the
+day and the reason beside it. The suite then passed in full on this machine: 9,443 checks, where it had 9,436,
+seven more. Pyright finds no error in the water read.

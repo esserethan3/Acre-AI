@@ -51230,16 +51230,22 @@ _caplp15 = ("Lost Pines GCD's rules cap an Operating Permit, or an increase to o
 _onlp15 = ("on this tract's 200 acres that is at most 320 acre-ft/yr from the Simsboro, 160 acre-ft/yr from the "
            "Carrizo, 100 acre-ft/yr from the Calvert Bluff, 100 acre-ft/yr from the Hooper, 60 acre-ft/yr from the "
            "Sparta, 40 acre-ft/yr from the Queen City — each counted only on the acres that lie over that aquifer")
+# Restated 2026-12-15, with the block on the read stating a rule in every case (below). A tract of unknown acres was
+# told no figure, and this check held it so. It is now told the six figures as the rule states them, with none
+# multiplied out, and is asked for its acres.
 check(all(any(f.startswith(_caplp15) and f.endswith("as of 2025-10-15; VERIFIED)")
               and "1.6 acre-ft per contiguous controlled acre a year for a well in the Simsboro — a ceiling on a "
                   "permit, not a grant (" in f for f in w["facts"])
           and _onlp15 in w["facts"] and not any("caps production by aquifer" in f for f in w["facts"])
           and any(c.startswith("Lost Pines GCD: which of these aquifers lie under this tract") for c in w["confirm"])
           for w in (_w0lp15, _w3lp15, _w9lp15, _w25lp15, _w7lp15, _w6klp15))
-      and not any("cap" in f for f in _wlp15(250.0, 0.0)["facts"]),
+      and any(f.startswith(_caplp15) for f in _wlp15(250.0, 0.0)["facts"])
+      and not any("on this tract" in f for f in _wlp15(250.0, 0.0)["facts"])
+      and any(c.startswith("Lost Pines GCD: the acres of this tract") for c in _wlp15(250.0, 0.0)["confirm"]),
       "the water read of 200 acres in Lee County states the six figures as a ceiling on a permit applied for after "
       "June 21, 2023 and what each could allow on the tract at most, 320 acre-feet a year from the Simsboro down to "
-      "40 from the Queen City, and asks which of them lie under it. A tract of unknown acres is told no figure")
+      "40 from the Queen City, and asks which of them lie under it. A tract of unknown acres is told the six as the "
+      "rule states them, with none multiplied out, and is asked for its acres")
 check(any("supports 30 acre-ft/yr on this acreage alone in any aquifer it lists" in e for e in _w3lp15["estimates"])
       and _w3lp15["score"] - _w0lp15["score"] == 8.0
       and any(e.startswith("90 acre-ft/yr is within what the figures of the Simsboro, Carrizo, Calvert Bluff and "
@@ -53343,6 +53349,188 @@ check(not _mvfo15,
       "estimates, penalties and other things to confirm are the same at 30, 300 and 6,000 acre-feet a year")
 del (_rdfo15, _ymlfo15, _fhfo15, _rufo15, _RKfo15, _BEfo15, _HCfo15, _STfo15, _TIERfo15, _STUDYfo15, _NEWfo15,
      _allfo15, _lnfo15, _saidfo15, _mvfo15, _kfo15, _nfo15, _efo15, _keepfo15, _afo15, _bfo15)
+
+# -------------------- the water read states a district's production rule in every case (2026-12-15)
+# Run for every entry of the rules store on a tract of 200 acres, the read said "caps production per contiguous
+# controlled acre (None)" of seven districts whose entries hold no `basis`, cited Llano Estacado UWCD's undated
+# rulebook "as of None", and said nothing of the production rule of three more entries. On a record with no acreage
+# it said nothing of the rule of forty-three of the forty-four entries that hold a figure. Now an entry without a
+# scalar says its rule in one sentence (`production_rule_in_brief`), with the range the rule leaves an acre where it
+# leaves one (`figure_range`). A rulebook without a date is cited as undated. An entry that holds no rule says so.
+# And a record without acreage is told the figure as the rule states it, with nothing multiplied out.
+print("\nThe water read states a district's production rule in every case")
+import re as _rebr15                                                          # noqa: E402
+import readiness as _rdbr15                                                   # noqa: E402
+_rubr15 = _rdbr15.district_rules()
+_keysbr15 = [_k for _k, _e in _rubr15.items() if isinstance(_e, dict)]
+_ACRESbr15 = "the acres of this tract — the record gives none, and the rules count the figure on them"
+_NORULEbr15 = "this record holds no production rule for the district"
+
+
+def _readbr15(key, need=300.0, acres=200.0):
+    _r = {"parcel.gcd": key}
+    if acres:
+        _r["parcel.gross_acres"] = acres
+    return _rdbr15.water_readiness(_r, {"water_afy": need})
+
+
+def _linesbr15(w):
+    return w["facts"] + w["estimates"] + w["confirm"] + w["penalties"]
+
+
+def _plainbr15(key, need=300.0, acres=200.0):
+    """The read with the entry's range taken away."""
+    _keep = _rubr15[key].get("figure_range")
+    _rubr15[key]["figure_range"] = None
+    try:
+        return _readbr15(key, need, acres)
+    finally:
+        _rubr15[key]["figure_range"] = _keep
+
+
+_SAIDbr15 = _rebr15.compile(r"cap production at|caps production|rules cap |no per-acre production cap|hold a tract|"
+                            + _NORULEbr15)
+_nonebr15, _unsaidbr15 = [], []
+_kbr15 = _abr15 = _nbr15 = _lbr15 = _bbr15 = None
+for _kbr15 in _keysbr15:
+    _bbr15 = _rubr15[_kbr15].get("production_rule_in_brief")
+    for _abr15 in (None, 8.0, 200.0):
+        for _nbr15 in (0.0, 300.0, 6000.0):
+            _lbr15 = _linesbr15(_readbr15(_kbr15, _nbr15, _abr15))
+            if any(_rebr15.search(r"\bNone\b|\bnan\b", _x) for _x in _lbr15):
+                _nonebr15.append(_kbr15)
+            if not (any(_SAIDbr15.search(_x) for _x in _lbr15) or (_bbr15 and any(_bbr15 in _x for _x in _lbr15))):
+                _unsaidbr15.append((_kbr15, _abr15))
+check(len(_keysbr15) >= 96 and not _nonebr15 and not _unsaidbr15,
+      f"of {len(_keysbr15)} entries, on no acreage, 8 acres and 200, at no need, 300 and 6,000 acre-feet a year: no "
+      "line of any read prints a missing value, and every read states the district's production rule or says the "
+      "record holds none")
+_BRIEFbr15 = ("Uvalde County UWCD", "Upper Trinity GCD", "Hill Country UWCD", "Crockett County GCD",
+              "Southern Trinity Groundwater Conservation District", "Hudspeth County UWCD No. 1",
+              "Culberson County GCD", "Lone Star GCD", "Goliad County Groundwater Conservation District")
+_withbr15 = [_k for _k in _keysbr15 if _rubr15[_k].get("production_rule_in_brief")]
+check(set(_BRIEFbr15) <= set(_withbr15)
+      and all(_rubr15[_k].get("production_limit_afy_per_acre") is None
+              and not _rubr15[_k].get("production_limit_by_aquifer_afy_per_acre")
+              and not _rubr15[_k].get("by_aquifer_afy_per_acre")
+              and not _rubr15[_k]["production_rule_in_brief"].endswith(".")
+              and not any(_c in _rubr15[_k]["production_rule_in_brief"] for _c in ('"', ";", "  "))
+              and "cap production" not in _rubr15[_k]["production_rule_in_brief"]
+              and "acre-ft per" not in _rubr15[_k]["production_rule_in_brief"]
+              and any(_x.startswith(f"{_k}: {_rubr15[_k]['production_rule_in_brief']} (")
+                      for _x in _readbr15(_k)["facts"])
+              and not any("caps production per contiguous controlled acre" in _x for _x in _linesbr15(_readbr15(_k)))
+              for _k in _withbr15)
+      and all(_k in _withbr15 or _rubr15[_k].get("basis") for _k in _keysbr15
+              if _rubr15[_k].get("status") == "PARTIAL"),
+      f"  {len(_withbr15)} entries say their rule in one sentence, each without a scalar or a figure by aquifer. The "
+      "read says the sentence as a fact with its citation, and no longer says of any of them that the district caps "
+      "production by the contiguous controlled acre. Every PARTIAL entry holds a sentence or a basis")
+_GObr15 = "Goliad County Groundwater Conservation District"
+_gobr15 = _rubr15[_GObr15]
+check(_gobr15["figure_range"] == {"least_afy_per_acre": min(_gobr15["by_well_depth_afy_per_acre"].values()),
+                                  "most_afy_per_acre": max(_gobr15["by_well_depth_afy_per_acre"].values()),
+                                  "turns_on": "how deep a well here is drilled"}
+      and "on this tract's 200 acres that is at most 200 acre-ft/yr, and 75 at the least — it turns on how deep a "
+          "well here is drilled" in _readbr15(_GObr15)["facts"]
+      and _readbr15(_GObr15, 50.0)["score"] == _plainbr15(_GObr15, 50.0)["score"] + 8.0
+      and "the district's rule supports 50 acre-ft/yr on this acreage at its least figure; the permit is still the "
+          "board's decision" in _readbr15(_GObr15, 50.0)["estimates"]
+      and _readbr15(_GObr15, 150.0)["score"] == _plainbr15(_GObr15, 150.0)["score"]
+      and "150 acre-ft/yr is within the 200 the rules allow this acreage at most and over the 75 they allow at the "
+          "least: it turns on how deep a well here is drilled" in _readbr15(_GObr15, 150.0)["estimates"]
+      and _readbr15(_GObr15, 150.0)["penalties"] == _plainbr15(_GObr15, 150.0)["penalties"]
+      and _readbr15(_GObr15, 300.0)["score"] == _plainbr15(_GObr15, 300.0)["score"] - 10.0
+      and "district rule short of the target: at most 200 acre-ft/yr allowed on 200 acres against 300 needed"
+          in _readbr15(_GObr15, 300.0)["penalties"]
+      and _readbr15(_GObr15, 0.0)["score"] == _plainbr15(_GObr15, 0.0)["score"],
+      "  Goliad County GCD's figure runs with a well's depth, from 3/8 of an acre-foot an acre to one, the ends of "
+      "its own table. On 200 acres that is 75 to 200 acre-feet a year. A need of 50 is supported, eight points. 150 "
+      "turns on the depth and scores nothing. 300 is short of the rule, ten points off")
+_UTbr15, _HUbr15 = "Upper Trinity GCD", "Hudspeth County UWCD No. 1"
+_utbr15 = _rubr15[_UTbr15]
+check(_utbr15["figure_range"]["most_afy_per_acre"]
+      == round(_utbr15["by_aquifer"]["trinity_aquifer_group"]["ceiling_gallons_per_acre"]
+               / _rdbr15.GALLONS_PER_ACRE_FOOT, 4)
+      and "least_afy_per_acre" not in _utbr15["figure_range"]
+      and any("that is at most 153 acre-ft/yr — it turns on the aquifer a well here is completed in and its "
+              "thickness at the tract" in _x for _x in _readbr15(_UTbr15)["facts"])
+      and _readbr15(_UTbr15, 5.0)["score"] == _plainbr15(_UTbr15, 5.0)["score"]
+      and not any("supports" in _x for _x in _readbr15(_UTbr15, 5.0)["estimates"])
+      and any(_x.startswith("100 acre-ft/yr is within the 153 the rules allow this acreage at most: it turns on")
+              for _x in _readbr15(_UTbr15, 100.0)["estimates"])
+      and _readbr15(_UTbr15, 200.0)["score"] == _plainbr15(_UTbr15, 200.0)["score"] - 10.0
+      and _rubr15[_HUbr15]["figure_range"]["most_afy_per_acre"]
+      == _rubr15[_HUbr15]["by_permit_class_afy_per_acre"]["operating_permit_qualified_land_above_3580ft"]
+      and "least_afy_per_acre" not in _rubr15[_HUbr15]["figure_range"]
+      and "3,548.9 feet" in _rubr15[_HUbr15]["production_rule_in_brief"]
+      and any("that is at most 100 acre-ft/yr — it turns on the water level the Board finds every two years, and on "
+              "the land being qualified" in _x for _x in _readbr15(_HUbr15)["facts"])
+      and _readbr15(_HUbr15, 50.0)["score"] == _plainbr15(_HUbr15, 50.0)["score"]
+      and _readbr15(_HUbr15, 150.0)["score"] == _plainbr15(_HUbr15, 150.0)["score"] - 10.0
+      and "district rule short of the target: at most 100 acre-ft/yr allowed on 200 acres against 150 needed"
+          in _readbr15(_HUbr15, 150.0)["penalties"],
+      "  a most and no floor to count on: Upper Trinity GCD's ceiling of 250,000 gallons an acre is 153 acre-feet a "
+      "year on 200 acres, and Hudspeth County UWCD No. 1's half acre-foot for a new operating permit is 100. A need "
+      "within the most turns on what the record lacks, at any size, and is never called supported. One over it is "
+      "short, ten points off")
+_HCbr15 = "Hill Country UWCD"
+check(_rubr15[_HCbr15]["figure_range"]["most_by_tract_acres"]
+      == [[10, min(_rubr15[_HCbr15]["by_tract_size_afy_per_acre"].values())],
+          [None, max(_rubr15[_HCbr15]["by_tract_size_afy_per_acre"].values())]]
+      and all(any(f"that is at most {_m} acre-ft/yr — it turns on the service area the water is applied to" in _x
+                  for _x in _readbr15(_HCbr15, 0.0, _a)["facts"])
+              for _a, _m in ((8.0, 4), (10.0, 5), (11.0, 11), (200.0, 200)))
+      and _readbr15(_HCbr15, 3.0, 8.0)["score"] == _plainbr15(_HCbr15, 3.0, 8.0)["score"]
+      and _readbr15(_HCbr15, 5.0, 8.0)["score"] == _plainbr15(_HCbr15, 5.0, 8.0)["score"] - 10.0
+      and _readbr15(_HCbr15, 300.0)["score"] == _plainbr15(_HCbr15, 300.0)["score"] - 10.0,
+      "  Hill Country UWCD's rate comes from the size of the tract: half an acre-foot an acre on ten acres or less, "
+      "so at most 4 acre-feet a year on 8 acres and 5 on 10, and one acre-foot on more, 11 on 11 acres and 200 on "
+      "200. The rule counts it on the service area, so a need within the most turns on that")
+_LEbr15, _HTbr15, _BVbr15 = ("Llano Estacado Underground Water Conservation District", "Hays Trinity GCD",
+                             "Brazos Valley GCD")
+_htbr15 = _rubr15[_HTbr15]
+_ht_nonebr15 = (not any(_htbr15.get(_f) for _f in ("production_limit_afy_per_acre", "production_rule_in_brief",
+                                                   "production_limit_by_aquifer_afy_per_acre",
+                                                   "by_aquifer_afy_per_acre"))
+                and _htbr15.get("status") not in ("NO_CAP", "PARTIAL"))
+check(not _rubr15[_LEbr15].get("as_of") and bool(_rubr15[_LEbr15].get("undated"))
+      and any("(Rules of the Llano Estacado UWCD, undated; VERIFIED)" in _x for _x in _readbr15(_LEbr15)["facts"])
+      and not any("as of" in _x for _x in _readbr15(_LEbr15)["facts"] if "cap production" in _x)
+      and (not _ht_nonebr15
+           or (sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15)["confirm"]) == 1
+               and sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15, 300.0, None)["confirm"]) == 1))
+      and sum(_NORULEbr15 in _x for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == int(_ht_nonebr15)
+      and _rubr15[_BVbr15].get("status") == "PARTIAL"
+      and any(_x.startswith(f"{_BVbr15} caps production per contiguous controlled acre (Rule 7.1(c)")
+              for _x in _readbr15(_BVbr15)["confirm"]),
+      "  Llano Estacado UWCD's rulebook prints no date and is cited as undated. Hays Trinity GCD's entry follows "
+      "the District's drought stage and holds no rule of production: the read says so, of that entry alone. Brazos "
+      "Valley GCD's entry is PARTIAL with a basis, and its sentence stands")
+_figbr15 = [_k for _k in _keysbr15 if _rubr15[_k].get("production_limit_afy_per_acre")
+            or _rubr15[_k].get("production_limit_by_aquifer_afy_per_acre")
+            or _rubr15[_k].get("by_aquifer_afy_per_acre")]
+_scalbr15 = [_k for _k in _figbr15 if _rubr15[_k].get("production_limit_afy_per_acre")
+             and not _rubr15[_k].get("production_limit_by_aquifer_afy_per_acre")]
+_rngbr15 = [_k for _k in _keysbr15 if _rubr15[_k].get("figure_range")]
+check(len(_figbr15) >= 44 and len(_scalbr15) >= 36 and len(_rngbr15) >= 4
+      and all(sum(_ACRESbr15 in _x for _x in _readbr15(_k, 300.0, None)["confirm"]) == 1
+              and not any(_ACRESbr15 in _x for _x in _readbr15(_k)["confirm"])
+              and not any("acre-ft/yr on this tract" in _x for _x in _readbr15(_k, 300.0, None)["facts"])
+              and all(_readbr15(_k, _n, None)[_f] == _readbr15(_k, 0.0, None)[_f]
+                      for _n in (300.0, 6000.0) for _f in ("score", "penalties"))
+              for _k in _figbr15 + _rngbr15)
+      and all(any(f"{_k}'s rules cap production at {_rubr15[_k]['production_limit_afy_per_acre']:g} acre-ft per "
+                  "contiguous acre a year" in _x for _x in _readbr15(_k, 300.0, None)["facts"])
+              or bool(_rubr15[_k].get("production_limit_by_county_afy_per_acre")) for _k in _scalbr15)
+      and not any(_ACRESbr15 in _x for _k in _keysbr15 if _k not in _figbr15 + _rngbr15
+                  for _x in _readbr15(_k, 300.0, None)["confirm"]),
+      f"  no acreage on the record: of {len(_figbr15)} entries that hold a figure and {len(_rngbr15)} that hold a "
+      f"range, the read says the rule with nothing multiplied out, holds no need to it, and asks for the acres. "
+      f"{len(_scalbr15)} of them say a scalar as the rule states it. No other entry is asked for acres")
+del (_rebr15, _rdbr15, _rubr15, _keysbr15, _ACRESbr15, _NORULEbr15, _readbr15, _linesbr15, _plainbr15, _SAIDbr15,
+     _nonebr15, _unsaidbr15, _kbr15, _abr15, _nbr15, _lbr15, _bbr15, _BRIEFbr15, _withbr15, _GObr15, _gobr15, _UTbr15,
+     _HUbr15, _utbr15, _HCbr15, _LEbr15, _HTbr15, _BVbr15, _htbr15, _ht_nonebr15, _figbr15, _scalbr15, _rngbr15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

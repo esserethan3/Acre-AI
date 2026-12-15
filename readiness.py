@@ -408,7 +408,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
             if dr:
                 name, rule = dr
                 cap = _num(rule.get("production_limit_afy_per_acre"))
-                cite = f"{rule.get('source_title')}, as of {rule.get('as_of')}; {rule.get('status')}"
+                # A rulebook that prints no date is cited as undated (2026-12-15): the read said "as of None" of
+                # Llano Estacado UWCD's, whose entry says in `undated` that the document carries no year at all.
+                dated = f"as of {rule['as_of']}" if rule.get("as_of") else "undated"
+                cite = f"{rule.get('source_title')}, {dated}; {rule.get('status')}"
                 # A CAP THAT TURNS ON THE COUNTY (2026-12-14). Middle Trinity GCD's rules adopted November 5, 2026 make
                 # two management zones, each a whole county, with a lower figure for a well drilled or applied for on or
                 # after September 11, 2026: one acre-foot in Bosque County and half of one in Coryell, where the
@@ -649,10 +652,90 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         if best * acres < need:
                             s -= 8.0
                             c["penalties"].append(f"district cap short of the target: at most {best * acres:,.0f} acre-ft/yr on {_acres(acres)} from the best aquifer against {need:,.0f} needed")
+                elif cap or by_aq or rule.get("by_aquifer_afy_per_acre"):
+                    # NO ACREAGE ON THE RECORD (2026-12-15). The three branches above multiply a figure out on the
+                    # tract's acres. With none on the record the read said nothing of the district's rule at all,
+                    # of forty-three of the forty-four entries that hold a figure. It is now said as the rule states
+                    # it, with nothing multiplied out and no need held to it, and the acres are a thing to confirm.
+                    if by_aq:
+                        c["facts"] += cases
+                        at_most = _num(rule.get("one_formation_at_most_afy_per_acre"))
+                        if cap and at_most and 0 < at_most < cap:
+                            note = rule.get("one_formation_at_most_note")
+                            c["facts"].append(f"{name}'s rules hold a tract to {cap:g} acre-ft per contiguous acre a "
+                                              "year for all its formations together, and one formation to at most "
+                                              f"{at_most:g}" + (f" ({note})" if note else "") + f" ({cite})")
+                    elif cap:
+                        if zone_most:
+                            counted = f" {by_zone['most_counted']}" if by_zone.get("most_counted") else ""
+                            beside = f", the figure of {zone_low}; in {zone_high} it is {zone_most:g}{counted}"
+                        each = ", for each aquifer layer under the land" if layered else ""
+                        c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a "
+                                          f"year{beside}{each} ({cite})")
+                    else:
+                        listed = ", ".join(f"{k} {v:g} af/ac" for k, v in rule["by_aquifer_afy_per_acre"].items())
+                        c["facts"].append(f"{name} caps production by aquifer: {listed} ({cite})")
+                    c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
+                                        "count the figure on them")
+                elif rule.get("production_rule_in_brief"):
+                    # A RULE THAT IS NOT ONE FIGURE AN ACRE (2026-12-15). Ten entries hold no scalar: their rules set
+                    # production by class of use, from an aquifer's thickness, a water level, a well's depth or a
+                    # service area, or from no acreage at all. Of seven of them the read said the district "caps
+                    # production per contiguous controlled acre (None)", and of three it said nothing. Such an entry
+                    # now says its rule in one sentence, `production_rule_in_brief`, and the read says it as a fact.
+                    # Where the rule still bounds what an acre may be allowed, the entry holds the bound in
+                    # `figure_range`: `most_afy_per_acre`, or `most_by_tract_acres` where the size of the tract picks
+                    # it (pairs of acres-up-to and figure, the last one open), `least_afy_per_acre` where the rule
+                    # has a floor a permit can count on, and `turns_on`, the thing the record does not hold. Both
+                    # ends are multiplied out on the tract. A need within the least is supported as a cap would
+                    # support it, one over the most is short of the rule, and one between them turns on that thing
+                    # and scores nothing.
+                    c["facts"].append(f"{name}: {rule['production_rule_in_brief']} ({cite})")
+                    rng = rule.get("figure_range")
+                    rng = rng if isinstance(rng, dict) and rng.get("turns_on") else {}
+                    most = _num(rng.get("most_afy_per_acre")) if rng else None
+                    for step in (rng.get("most_by_tract_acres") or []) if rng else []:
+                        if isinstance(step, (list, tuple)) and len(step) == 2:
+                            upto = _num(step[0])
+                            if upto is None or acres <= upto:
+                                most = _num(step[1])
+                                break
+                    least = _num(rng.get("least_afy_per_acre")) if rng else None
+                    if most and acres > 0:
+                        low = f", and {least * acres:,.0f} at the least" if least else ""
+                        c["facts"].append(f"on this tract's {_acres(acres)} that is at most {most * acres:,.0f} "
+                                          f"acre-ft/yr{low} — it turns on {rng['turns_on']}")
+                        if need > 0:
+                            if least and least * acres >= need:
+                                s += 8.0
+                                c["estimates"].append(f"the district's rule supports {need:,.0f} acre-ft/yr on this "
+                                                      "acreage at its least figure; the permit is still the board's "
+                                                      "decision")
+                            elif most * acres >= need:
+                                over = f" and over the {least * acres:,.0f} they allow at the least" if least else ""
+                                c["estimates"].append(f"{need:,.0f} acre-ft/yr is within the {most * acres:,.0f} the "
+                                                      f"rules allow this acreage at most{over}: it turns on "
+                                                      f"{rng['turns_on']}")
+                            else:
+                                s -= 10.0
+                                c["penalties"].append("district rule short of the target: at most "
+                                                      f"{most * acres:,.0f} acre-ft/yr allowed on {_acres(acres)} "
+                                                      f"against {need:,.0f} needed")
+                    elif most:
+                        c["confirm"].append(f"{name}: the acres of this tract — the record gives none, and the rules "
+                                            "count the figure on them")
                 elif rule.get("status") == "NO_CAP":
                     c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
                 elif rule.get("status") == "PARTIAL":
-                    c["confirm"].append(f"{name} caps production per contiguous controlled acre ({rule.get('basis')}) — the figure for this aquifer, from the district")
+                    # an entry with no basis is said without one, where the read printed "(None)"
+                    basis = f" ({rule['basis']})" if rule.get("basis") else ""
+                    c["confirm"].append(f"{name} caps production per contiguous controlled acre{basis} — the figure "
+                                        "for this aquifer, from the district")
+                else:
+                    # an entry that holds no production rule at all says so, where the read said nothing (Hays
+                    # Trinity GCD's entry follows the District's drought stage and holds no rule of production)
+                    c["confirm"].append(f"{name}: how its rules set the volume of a permit — this record holds no "
+                                        "production rule for the district")
                 # A halt is a dated finding (moratorium: true with moratorium_as_of). Most entries
                 # carry `moratorium` as the reader's description — "no moratorium ... appears in
                 # the rules" — and a non-empty string is not a halt.

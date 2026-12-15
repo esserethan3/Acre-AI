@@ -59,6 +59,20 @@
 #   undated                        the document states no adoption, amendment
 #                                  or effective date, so the value's vintage
 #                                  is unknown; better said than invented
+#   production_rule_in_brief       where the rules set no figure an acre: the
+#                                  rule in one sentence, which the water read
+#                                  says in place of a cap. An entry that holds
+#                                  one holds no scalar and no figure by aquifer
+#   figure_range                   with it, where the rule still bounds what an
+#                                  acre may be allowed: most_afy_per_acre, or
+#                                  most_by_tract_acres where the size of the
+#                                  tract picks it (pairs of acres-up-to and
+#                                  figure, the last one open), least_afy_per_acre
+#                                  where the rule has a floor a permit can count
+#                                  on, and turns_on, the thing the record does
+#                                  not hold. The read multiplies both ends out
+#                                  on the tract (Goliad County Rule 12.6(C),
+#                                  3/8 to 1 by the depth of the well)
 #   why_not_verified               why a value read from the district's own
 #                                  summary rather than its rules text is
 #                                  REPORTED
@@ -375,6 +389,7 @@ districts:
     exempt_gpd: "not read in this pass"
     export: "moving water out of the District needs a permit, outside the exceptions its rules give (Rule 9.1; Rule 9.3; Rule 6.1(c); Rule 5.6; Rule 4.3). Read on 2026-11-14 for the oilfield: block below"
     the_title_page_names_a_2023_amendment: "the district links this rulebook as District Rules revised 11282023, and the held copy's own title page lists 'Amended November 28, 2023' after September 13, 2016, though the paragraph opening the rules still gives the adoption history only through 2016. This entry first read that paragraph alone and said the document's history ended in 2016 and the file name's date was not the document's. It is: the as_of below is the title page's latest amendment, and the source the document itself, put right on 2026-11-14 when the rules were read for the oilfield block below"
+    production_rule_in_brief: "Rule 12.2 caps production by class of use, each on a measure of its own and none on the acres of the tract: an irrigation well at 2.5 acre-feet a year for each irrigated acre, a well that fills a reservoir or stock tank at 2.5 for each acre of its surface, and a public water supply at what it shows it needs"
     source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through November 28, 2023"
     source_url: "https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
     adopted: "1994-11-28"
@@ -1042,6 +1057,10 @@ districts:
         unit: gal_per_year
         asks: aquifer testing and a Hydrogeologic Report before the application is administratively complete, and notice by mail to the owner of each property within 2 miles of the tract, in the Trinity Aquifer as in the Cross Timbers
         rule: Rule 1.1(31), Rule 2.10 and Rule 2.12
+    production_rule_in_brief: "Rule 5.2 computes an operating permit's figure from the thickness of the aquifer at the tract, between 25,000 and 250,000 gallons an acre a year in the Trinity and between 25,000 and 100,000 in the Cross Timbers or any other source, and the District may go under the lower figure where it finds unreasonable impacts"
+    figure_range:
+      most_afy_per_acre: 0.7672
+      turns_on: the aquifer a well here is completed in and its thickness at the tract
     source_title: "Upper Trinity Groundwater Conservation District Rules, 146 pages as read here (the earlier reading used the rules as adopted 22 February 2021)"
     source_url: "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
     as_of: "2026-09-17"
@@ -1559,6 +1578,7 @@ districts:
     applies_to: "non-exempt wells (over 25,000 gpd)"
     exempt_gpd: 25000
     export: "not read in this pass"
+    production_rule_in_brief: "no per-acre cap is reported: permits are set by aquifer, with a maximum pumping rate for each well and spacing for a new non-exempt well"
     source_title: "Rules of the Lone Star GCD, adopted 8 September 2020, amended through 2026"
     source_url: "https://lonestargcd.org/forms-documents/"
     as_of: "2020-09-08"
@@ -4641,6 +4661,11 @@ districts:
     drought_plan: "the rules carry a Drought Contingency Plan as an appendix, with four levels of drought and potential groundwater production restrictions, triggered on indices including the Palmer Drought Severity Index, monitored static well levels and rainfall deficit. The Board declares and terminates stages; on declaration the General Manager notifies each public water system within 48 hours so each can initiate its own plan, and publishes conservation articles"
     the_drought_plan_reaches_exempt_wells_only_by_invitation: "Section V(a): 'The Plan may place production restrictions on Exempt (Registered) wells. The district encourages voluntary compliance during each drought stage'. That is an invitation, not a curtailment, and must not be counted as a regulated reduction on exempt production — though the district reserves its separate authority over Waste of Water regardless"
     the_filename_says_markup_and_the_document_does_not: "the file published at this URL is named Rules Revisions markup 2023 v1 FINAL.pdf, which reads like a redline. The document itself is not one: it is headed 'GOLIAD COUNTY GROUNDWATER CONSERVATION DISTRICT RULES' and 'February 19, 2024' on every page and carries the full adoption and revision history ending at 'Fifteenth Revision: February 19, 2024', matching that header. It was read as the consolidated rules on that basis, and the discrepancy is recorded rather than passed over"
+    production_rule_in_brief: "Rule 12.6(C) allows a well a figure by its depth, subject to limits where water levels decline: 3/8 acre-foot an acre a year at 400 feet, 1/2 from 400 to 600, 3/4 from 600 to 800 and 1 at 800 feet or below, with brackish groundwater allowed case by case outside the table"
+    figure_range:
+      least_afy_per_acre: 0.375
+      most_afy_per_acre: 1.0
+      turns_on: how deep a well here is drilled
     source_title: "Rules of the Goliad County Groundwater Conservation District, adopted and effective February 13 2003; revised fifteen times, most recently February 19 2024"
     source_url: "https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf?ver=1789593686450"
     as_of: "2024-02-19"
@@ -5226,6 +5251,10 @@ districts:
         unit: afy
         asks: a hydrogeologic study by a Professional Geoscientist of whether the aquifer can supply the amount, with the area of influence and the drawdown, without which the application is not complete
         rule: Rule 5.4(B)
+    production_rule_in_brief: "Rule 5.6(D) sets a rate by the size of the contiguous tract, half an acre-foot an acre a year on ten acres or less and one acre-foot on more, and counts it on the service area the water is applied to, not on the acres owned"
+    figure_range:
+      most_by_tract_acres: [[10, 0.5], [null, 1]]
+      turns_on: the service area the water is applied to
     source_title: "District Rules of the Hill Country Underground Water Conservation District, amendments adopted by the Board of Directors 14 November 2023 after a public hearing called 10 October 2023 — filed with and published by TWDB inside the district's 2024 groundwater management plan"
     source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/hilluwcd/hilluwcd_mgmt_plan2024.pdf"
     found_on: "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp"
@@ -5652,6 +5681,7 @@ districts:
     export: "Rule 2.12: a permit is required to move groundwater beyond the district boundary and it authorises 'a certain volume of water'; the Board 'reserves the right to alter an export permit of unreasonable amounts'. The export fee is negotiated or set at no more than the equivalent of the district's tax rate per hundred dollars of valuation for each thousand gallons, or 2.5 cents per thousand gallons where the district's tax rate is below 2.5 cents. A district water purveyor with customers on both sides of the line needs no transportation permit while no more than five percent of its monthly volume is delivered outside"
     asr_recovery_is_regulated_only_above_the_tceq_volume: "an ASR recovery well is subject to the district's permitting, spacing and production requirements only for the portion of recovered groundwater exceeding the volume TCEQ authorised for the project"
     counties: "Crockett, per the district's TWDB boundary"
+    production_rule_in_brief: "Rule 6.2 sets a production limit on every non-exempt well from the use its owner can show without waste, never from acreage, and no higher than the capacity the well sustains in a 24-hour pump test"
     source_title: "Rules of the Crockett County Groundwater Conservation District, as amended 6 February 2017"
     source_url: "https://www.crockettcountygcd.com/files/b0312c24e/Crockett+County+GCD+Rules+adopted+Feb+6+2017.docx"
     found_on: "https://www.crockettcountygcd.com/rules-and-bylaws"
@@ -5856,6 +5886,7 @@ districts:
     brazos_alluvium_exempt_ceiling_gpd_by_tract_acres: {"under_2": 2500, "2_to_under_5": 5000, "5_to_under_7": 12000, "7_to_under_10": 17000}
     export: "a Groundwater Exportation Permit is required, and the requirement is written into the production permits themselves. Section 5.215(o) makes it a standard condition of every Historic Use Production Permit — 'the duty not to export groundwater from a well within the District's boundaries to a place of use outside the District's boundaries without a Groundwater Exportation Permit issued by the District' — and Section 5.233 carries the same condition into Non-Historic Use Production Permits. Sections 5.211(a)(9) and 5.229(a)(8) make an in-district place of use, or an exportation permit obtained or applied for, a finding the Board must make before granting the production permit at all. Subchapter D of Chapter 5 (Sections 5.401-5.425) governs those exportation permits; its own text sits on a page this OCR pass could not read, so nothing about its terms is asserted here"
     counties: "McLennan, and only McLennan. The TWDB boundary layer records this district as COEXTENSIVE with one county (BNDTYPE Coextensive, CNTIESNUM 1, 676,805 acres), and its polygon covers 100.0% of McLennan County against the same boundary file the rest of this repo counts counties with. The rules regulate the Trinity Aquifer in its Hensell and Hosston management zones and the Brazos River Alluvium Aquifer"
+    production_rule_in_brief: "Chapter 5 caps what the whole District may permit from each aquifer at its modeled available groundwater less what exempt wells are estimated to take, and sets a permit from its holder's proven historic use, not from acres: a new use is permitted only from what is left, and is cut first"
     source_title: "Southern Trinity Groundwater Conservation District Rules — Initially Adopted and Effective December 6, 2007; Revised February 28, 2008; January 7, 2010; December 15, 2011; August 16, 2012; April 23, 2015; Amended and Effective August 29, 2019"
     as_of: "2019-08-29"
     source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/stgcd/stgcd_mgmt_plan2021.pdf"
@@ -6097,6 +6128,10 @@ districts:
     how_this_document_was_read: "the plan's own sentence 'A copy of the District's rules can be downloaded from www.hcuwcd1.org' was the lead; hcuwcd1.org answers HTTP 200 and its Documents page links 'Current District Rules'. The rulebook is a 95-page PDF produced by Word with a full text layer (247,590 characters), so no OCR was needed and every figure above is quoted from extracted text rather than from a rendered image. The Average Water Elevation Report and the Rule 6.14(e) suspended-lands notice were read from the same page; the notice is a one-page scan and was read by OCR at 300 dpi"
     what_was_read_and_what_was_not: "read: Chapter 3 in full (production limitations, water allocation determinations for validation and operating permits, suspended lands), Chapter 7 (exemptions), and the tables of contents for Chapters 1 to 13. Not read in full: Chapters 4, 5, 6 and 8 to 13 — management plan, flow measurement, permits and records, waste and beneficial use, procedures, investigations and enforcement, and minimum well-completion standards, though Sections 5.1, 5.5, 6.6, 6.16 and 6.17 were read for the oilfield: block below on 2026-11-14. Spacing is therefore UNREAD rather than absent: Chapter 3's title in the plan's incorporation list is 'Regulation Of Spacing And Production', so a spacing rule exists and this entry does not state it"
     a_caution_on_the_two_documents: "the elevation and the suspended-lands figures come from District notices current at the time of reading (2023/2024 elevation, January 2025 acreage), not from the rules. The rules are the stable part; the tier they put a tract in changes every two years on a Board determination. Any use of the 3.0 or the zero must carry the date of the notice it came from"
+    production_rule_in_brief: "Sections 3.5 to 3.7 set the allocation every two years from the water level in one monitoring well, by class of permit: a new project is an Operating Permit on Qualified Land, allowed half an acre-foot an acre a year while that level is above 3,580 feet and nothing at or below it, and the District reported 3,548.9 feet for 2023 and 2024 and no Qualified Land in January 2025"
+    figure_range:
+      most_afy_per_acre: 0.5
+      turns_on: the water level the Board finds every two years, and on the land being qualified
     source_title: "District Rules, Hudspeth County Underground Water Conservation District No. 1, adopted September 16 2024"
     source_url: "https://hcuwcd1.org/wp-content/uploads/2024/09/HCUWCD1_Rules_2024-09-16.pdf"
     source_sha256: "eae5b610df65b40b7ea18bbf90b235db6dae8d13da07672965f63367e91f787e"
@@ -6176,6 +6211,7 @@ districts:
         asks: two reports by a Texas-licensed engineer, hydrologist or geologist, one that the production will not unreasonably affect water resources, permit holders or registered exempt wells or carry pumping past the modeled available groundwater, and one that it will not unreasonably interfere with any active well within one mile
         counted: asked of an application for a Non-Historic Use Production Permit
         rule: § 5.213(s)
+    production_rule_in_brief: "the rules use no acreage: Chapter 5 caps what the District may permit from each aquifer at its modeled available groundwater less what exempt wells are estimated to take, and a new permit takes its volume from what historic use leaves, first in line to be cut"
     source_title: "Rules of the Culberson County Groundwater Conservation District, originally adopted August 24 2011, as amended through April 22 2026"
     source_url: "https://www.ccgwcd.org/files/374a8b269/CCGCD+Current+Rules_2026.pdf"
     source_sha256: "065648c071b0ae9f29b67ee93e3fbd899433caad3d1deabb85a904995eac8243"

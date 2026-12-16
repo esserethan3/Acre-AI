@@ -85,6 +85,12 @@
 #                                  besides. The read turns the circle round on
 #                                  the tract's acres, for one well (Brazos
 #                                  Valley Rule 7.1(c))
+#   production_rule_to_confirm     with a rule in brief that rests on a figure
+#                                  the rules do not state: what is to be asked
+#                                  of the District, which the water read asks
+#                                  (Guadalupe County: the Wilcox right an acre,
+#                                  what its maximum is measured on, and the
+#                                  Carrizo cap)
 #   why_not_verified               why a value read from the district's own
 #                                  summary rather than its rules text is
 #                                  REPORTED
@@ -4620,6 +4626,8 @@ districts:
     production_fee: "Rule 10.1 assesses, on the annual authorized withdrawal under a permit, $1.00 per acre-foot for water permitted for agricultural use and $0.10 per 1,000 gallons for all other beneficial use. The rules give the district's own conversion: one acre-foot equals 325,851 gallons. THE UNIT DIFFERS WITH THE USE CLASS and the two rates are not the same quantity expressed twice"
     export: "moving groundwater outside the District needs the ordinary permit's amendment, the location of use being one of its terms (Rule 5.7(a)). The rules speak of District transportation permitting requirements and fees (Rule 1.1) but set out no transportation permit of their own. Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons' ... 'or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing. Read on 2026-11-13 for the oilfield: block below"
     drought_plan_threshold_afy: 200
+    production_rule_in_brief: "A production permit rests on water rights committed to its well, which Rule 5.4 sets by a mechanism for each aquifer: a Wilcox right is linearly correlated to the surface acreage above the Wilcox, up to a maximum of one-half acre-foot a year, and the rule does not say whether that is for each acre or for the whole right, while a Carrizo right is the property's share of the District's saturated Carrizo sand times an annual production cap that the Board sets and adjusts and the rules do not publish"
+    production_rule_to_confirm: "the Wilcox right an acre of surface carries, whether its maximum of one-half acre-foot a year is for each acre or for the whole right, and the Carrizo aquifer's annual production cap with this property's share of it — none is a figure the rules state"
     source_title: "Rules of the Guadalupe County Groundwater Conservation District, adopted June 12, 2025, effective August 1, 2025"
     source_url: "https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
     as_of: "2025-08-01"

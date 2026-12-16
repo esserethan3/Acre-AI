@@ -5997,9 +5997,20 @@ record cites by hash is on `main`.
   23:28 UTC), its ETL suite at 9,467 checks on this machine. Its runner-parity stage found no builder, builder
   module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3710 (id 49674096824),
   passed every step from 23:28 to 23:33 UTC, in 4.9 minutes, on its first attempt: its checkout took 70 seconds.
-  #293 merged with a merge commit, `e739915c`, at 23:33 UTC. The push that merged it started the full job on main,
-  run 3711 (id 49675000340), which had not ended when this was written: its figures are owed to the next record.
-  The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  #293 merged with a merge commit, `e739915c`, at 23:33 UTC. The push that merged it ran the full job, run 3711
+  (id 49675000340), from 23:34 to 23:55 UTC: every suite and the type check passed, in 21.5 minutes, against run
+  3709's 15.6. The ETL suite took 8.9 minutes against 6.7, the app smoke 16 seconds against 16, the presentation
+  suite 57 against 45, the portal suite 147 against 102, the tenancy suite 45 against 35 and the type check 109
+  against 85; the checkout took 175 seconds against 70. The job ended 8.5 minutes inside its 30-minute limit. The
+  merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-15, #294:* a written volume answering the questions that size the volume, and no others, `c5f80c35`.
+  `checks.sh` passed in full in 15.8 minutes (23:37 to 23:53 UTC), its ETL suite at 9,470 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3712 (id 49678243087), passed every step from 23:54 to 23:59 UTC, in 5.4
+  minutes, on its first attempt: its checkout took 67 seconds. #294 merged with a merge commit, `99fc8303`, at
+  23:59 UTC. The push that merged it started the full job on main, run 3713 (id 49679119963), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8341,12 +8352,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
 - **A production rule the record does not hold (from 2026-12-15):** the water read now states the rule of every
   entry (the section "The water read states a district's production rule in every case"), and says so where an
   entry holds none. Hays Trinity GCD's entry is the one: it follows the District's drought stage, and the
-  District's site is not asked again. Lone Star GCD's rule is REPORTED, from a summary and not from its rules. One
-  PARTIAL entry keeps the older sentence with its basis in it: Guadalupe County GCD, whose rules tie production to
-  acreage by two mechanisms for two aquifers. This item said three until 2026-12-15, and was wrong of one: Jeff
-  Davis County UWCD's figures by aquifer are said. Brazos Valley GCD's rule is now held to a need (the section
-  "Brazos Valley GCD's circle of assigned acres, turned round on a tract"). And a memo already delivered carries
-  the sentence this change removed: line 97 of
+  District's site is not asked again. Lone Star GCD's rule is REPORTED, from a summary and not from its rules. No
+  entry keeps the older sentence now. This item said three did until 2026-12-15, and was wrong of one: Jeff Davis
+  County UWCD's figures by aquifer are said. Guadalupe County GCD, the last, says its rule in brief and names what
+  to ask of the District (the section "Guadalupe County GCD's rule in brief, and what is still to be asked of the
+  District"): what Wilcox right an acre carries, what its maximum is measured on, and the Carrizo cap. Those are
+  questions for the District, and nothing was drafted to it. Brazos Valley GCD's rule is now held to a need (the
+  section "Brazos Valley GCD's circle of assigned acres, turned round on a tract"). And a memo already delivered
+  carries the sentence this change removed: line 97 of
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
@@ -19488,3 +19501,55 @@ the plain read asks is still asked, in its order. Three districts by name, one t
 one that kept it and one whose sentence said permit. And that nothing else of a read turns on the list. Run
 against main's engine the three checks fail. The suite passed in full on this machine: 9,470 checks, where it
 had 9,467, three more. Pyright finds no error in the engine.
+
+## Guadalupe County GCD's rule in brief, and what is still to be asked of the District (2026-12-16)
+
+**Why.** Guadalupe County GCD was the last entry of which the water read said that the District "caps production
+per contiguous controlled acre", the figure to come from the District, with the entry's whole basis in brackets,
+as a thing to confirm. That sentence fits a district whose rules set a figure an acre that the record lacks.
+This District's rules set none. Production rests on water rights committed to a permit's well, and Rule 5.4 sets
+them by a mechanism for each aquifer:
+
+- **Wilcox (Rule 5.4(f)).** A right is linearly correlated to the surface acreage above the Wilcox, up to a
+  maximum of one-half acre-foot a year. The rule gives no coefficient, and does not say whether the maximum is for
+  each acre or for the whole right (the entry's `why_no_scalar`, read against the page image on an earlier day).
+- **Carrizo (Rule 5.4(d)).** A right is the property's share of the District's saturated Carrizo sand, times an
+  annual production cap that the Board sets and adjusts. The rules publish neither the cap nor a property's share.
+
+The entry says that in one sentence now (`production_rule_in_brief`), and the read gives it as a fact with its
+citation, as it does of every entry that holds one. What is to be asked of the District is in a field of its
+own, `production_rule_to_confirm`, and the read asks it as a thing to confirm: what Wilcox right an acre of
+surface carries, whether its maximum is for each acre or for the whole right, and the Carrizo aquifer's annual
+production cap with the property's share of it. The question sizes the volume, so a district's written volume on
+file answers it (the section before this one), and what leaving the district takes is still asked.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** The two fields in Guadalupe County GCD's entry, and the header says what
+  `production_rule_to_confirm` is. No other field of the entry moved: it stays PARTIAL, with no figure and no
+  range.
+- **`readiness.py`.** The branch that says a rule in brief asks an entry's `production_rule_to_confirm` where it
+  holds one. Guadalupe County GCD's is the one entry that does.
+- **The older sentence is said of no entry.** It stays in the read for an entry yet to come that is PARTIAL and
+  holds no rule in brief.
+- **The golden rows were stamped again,** since any edit of the rules store makes the seven supply-well rows
+  stale: no word of them moved. The derived files were built again to a fixed point.
+
+### What is not done
+
+- **The rulebook is not held on this machine.** It sits on Google Drive, whose robots.txt disallows the reader its
+  address. The sentence restates what the entry already held in its `basis` and `why_no_scalar`, and quotes
+  nothing new. The quote check holds no text for this entry, as before.
+- **Nothing was drafted to the District.** The entry's `next_step` has said to ask it since the rules were read.
+  Whether to write is Ethan's to say.
+- **No need is held to the rule,** since it gives no figure. The read's score for a tract here is what it was, at
+  any need.
+
+### Tests
+
+A new block of two checks: the entry's two fields against what its basis holds, and the read on 423 acres and on
+none, with and without a written volume on file. The check that named Guadalupe County GCD as the last entry
+with the older sentence is restated: the sentence is said of no entry. The suite passed in full on this machine:
+9,472 checks, where it had 9,470, two more. Main's engine and store were read beside these on 8,000 drawn
+records: of the 7,928 outside the District none differs, and in the 72 inside it no score moves. The store's
+quotes are as they were, 1,302 and none amiss. Pyright finds no error in the engine.

@@ -9,7 +9,8 @@ from a fixed seed, so a run repeats. Every line is held to the shapes of a missi
 brackets, a doubled space, a comma with nothing before it) and to the line linter the oilfield lens's rows are held to
 (`line_lint.py`: an unfilled format, a count of one with a plural noun, a doubled word). A read that raises is a hit.
 
-    python3 platform/qa/engine_sweep.py [--records N] [--parcels N] [--sites N] [--seed S] [--root CHECKOUT]
+    python3 platform/qa/engine_sweep.py [--records N] [--parcels N] [--sites N] [--memos N] [--seed S]
+                                        [--root CHECKOUT]
     python3 platform/qa/engine_sweep.py --self-test
 
 It exits 1 on any hit, and the ETL suite runs the same sweeps. It reads the engines and the county spec, and writes
@@ -25,6 +26,13 @@ sites: every request's question, every line of its letter, and the one-line summ
 found the inquiry to a district asking what is permittable "over the True", a voltage said as the float it is kept as
 ("345.0 kV") or as HIFLD's placeholder, and a tract with no acreage or coordinates on the record said as "about 0
 acres at 0.00000, 0.00000".
+
+The memo's own sentences (2026-12-16): `platform/portal/memo.py` writes the analysis, the problems, the diligence
+list and the next actions of a site from the engine's read. They are swept on the readiness sweep's own drawn records,
+in a site payload built as the portal builds it, less the lines that are the engine's and are read above. The first
+sweep found the next actions saying "the nearest — kV line" of an unrecorded voltage, the placeholder and "345.0 kV",
+"0 MW" and "0 acre-feet a year" of a target with no load or need, and the analysis saying "holding for at least 0
+years" and a doubled space in its list of weak components.
 """
 from __future__ import annotations
 
@@ -34,19 +42,22 @@ import os
 import random
 import re
 import sys
-from typing import Any
+from typing import Any, Iterator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SEED = 20261215
 # What a missing value looks like once it is printed.
 # A space before a full stop is one; before the dots of an ellipsis it is a document's own "RULES ... Effective".
-MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.(?!\.)|: —|—  ")
+# A dash where a figure was meant, before its unit, is one too ("the nearest — kV line").
+MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|\( | \)|\(, | \.(?!\.)|: —|—  "
+                     r"|— (?:kV|MW)\b")
 # A nought that says nothing ("at least 0 years") or cannot be ("under 0 years", a line of 0 kV, a positive volume
 # said as "0 acre-ft/yr").
 NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)"
                     r"|(?<![\d.,])\b0(?:\.0+)? (?:kV|acre-ft/yr|acre-feet)\b"
-                    r"|\babout 0 acres\b|(?<![\d.,-])\b0\.0{4,}\b")           # and a tract or a coordinate of nought
+                    r"|\babout 0 acres\b|(?<![\d.,-])\b0\.0{4,}\b"            # and a tract or a coordinate of nought
+                    r"|(?::| load of) 0 MW\b")                                 # and a load of nought, asked for
 # A value printed raw: a test's answer where its subject was meant ("over the True"), and a whole number of ten or
 # more said as the float it is kept as ("345.0 kV"). A feeder under 10 kV is said to a decimal on purpose.
 RAW = re.compile(r"\b(?:True|False)\b|\b\d{2,}\.0 (?:kV|MW)\b")
@@ -114,6 +125,20 @@ OVERVIEW: dict[str, list[Any]] = {
     "in_city": ["TEMPLE", "NONE", None], "etj_of": ["TEMPLE", "NONE", None],
     "electric_utility": ["Example Electric Cooperative", "", None], "substation_m": [3000.0, 0.0, None],
     "highway_m": [300.0, 900.0, None], "grid_hv_kv": [345.0, 138.0, 34.5, 0, PLACEHOLDER, None]}
+# What a drawn site's memo is written with, beside the engine's read: where its offer stands, how many of the county's
+# rule nodes are verified, and what the card could not measure. And the one field of a record the memo's sentences
+# read that the engine does not.
+ACQUISITIONS: list[dict[str, Any]] = [
+    {}, {"accepted": {"price": 1250000.0, "date": "2026-11-02"}},
+    {"their_last": {"price": 1400000.0, "date": "2026-11-20", "round": 2}, "gap_pct": 0.167,
+     "our_last": {"price": 1200000.0, "date": "2026-11-10", "round": 1, "status": "countered", "kind": "loi"}},
+    {"our_last": {"price": 1200000.0, "date": "2026-11-10", "round": 1, "status": "sent", "kind": "loi"}},
+    {"next_due": {"title": "Feasibility period ends", "date": "2027-01-15"}, "overdue": 1},
+    {"next_due": {"title": "Feasibility period ends", "date": "2027-01-15"}, "overdue": 3}]
+GATES: list[dict[str, Any]] = [
+    {}, {"n": 1, "unverified": 1}, {"n": 12, "unverified": 1}, {"n": 12, "unverified": 3}, {"n": 12, "unverified": 0},
+    {"n": 0, "note": "no encoded county rules for Example County yet — the lot-yield engine does not score here"}]
+MEMO_ONLY: dict[str, list[Any]] = {"parcel.sewer_ccn": ["Example MUD", "NONE", None]}
 
 
 def defects(line: str) -> list[tuple[str, str]]:
@@ -173,9 +198,8 @@ def _kinds(key: str, demo: dict[str, Any]) -> list[Any]:
     return [12.0, 0, 1, 0.3, 4000.0] + sentinel
 
 
-def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
-    """The readiness engine on drawn records, against each target use in turn: its fields, how many lines it said, and
-    every hit as (what, the text around it)."""
+def _draws(root: str) -> tuple[list[str], dict[str, list[Any]]]:
+    """The fields the readiness engine reads, and what each is drawn from."""
     _engines(root)
     import readiness
     keys = readiness_fields(root)
@@ -184,18 +208,36 @@ def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> 
         # every district of the rules store, with no district and one no store knows, so that each branch of the
         # water read's production rule is reached, on tracts of one acre as of thousands
         values["parcel.gcd"] = sorted(readiness.district_rules()) + ["NONE", "Example GCD"]
+    return keys, values
+
+
+def _drawn(records: int, seed: int, root: str) -> Iterator[tuple[dict[str, Any], str]]:
+    """The drawn records, each with the target use it is read against: the same for every sweep of one seed."""
+    _engines(root)
+    import readiness
+    keys, values = _draws(root)
     uses = list(readiness.TARGETS)
     rng = random.Random(seed)
-    hits: list[tuple[str, str]] = []
-    said = 0
     for i in range(records):
         share = rng.choice((0.5, 0.75, 0.9, 1.0))
         rec: dict[str, Any] = {k: rng.choice(values[k]) for k in keys if rng.random() < share}
         if rng.random() < 0.15:
             for k in rng.sample(keys, min(12, len(keys))):
                 rec[k] = None
+        yield rec, uses[i % len(uses)]
+
+
+def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
+    """The readiness engine on drawn records, against each target use in turn: its fields, how many lines it said, and
+    every hit as (what, the text around it)."""
+    _engines(root)
+    import readiness
+    keys, values = _draws(root)
+    hits: list[tuple[str, str]] = []
+    said = 0
+    for rec, use in _drawn(records, seed, root):
         try:
-            r = readiness.readiness(dict(rec), uses[i % len(uses)])
+            r = readiness.readiness(dict(rec), use)
             text = readiness.readiness_text(r)
         except Exception as e:                                              # noqa: BLE001  a read that raises is a hit
             hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
@@ -311,6 +353,53 @@ def sweep_landscore(parcels: int = 1500, seed: int = SEED, root: str = ROOT) -> 
     return {"fields": len(pf) + len(of), "parcels": parcels, "lines": said, "hits": hits}
 
 
+def overview_fields(root: str = ROOT) -> dict[str, str]:
+    """The fields of a record the portal's site payload carries in its overview, by the overview's own keys: read from
+    the payload's source, so a memo swept here is written from the fields the portal gives it."""
+    with open(os.path.join(root, "platform", "portal", "app.py"), encoding="utf-8") as fh:
+        src = fh.read()
+    a = src.index("    overview = {\n")
+    return dict(re.findall(r'"(\w+)": rec\.get\("([\w.]+)"\)', src[a:src.index("\n    }\n", a)]))
+
+
+def sweep_memo(records: int = 600, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
+    """The memo builder's own sentences on the readiness sweep's drawn records: the analysis, the problems, the
+    diligence list and the next actions of a site payload built as the portal builds it. A line that is the engine's
+    own (a thing to confirm, a penalty) is the readiness sweep's to read. Every hit as (what, the text around it)."""
+    _engines(root)
+    portal = os.path.join(root, "platform", "portal")
+    if portal not in sys.path:
+        sys.path.insert(0, portal)
+    import memo
+    import readiness
+    fields = overview_fields(root)
+    rng = random.Random(seed + 1)                           # what is drawn beside a record, apart from its own draw
+    hits: list[tuple[str, str]] = []
+    said = 0
+    for rec, use in _drawn(records, seed, root):
+        for k, options in MEMO_ONLY.items():
+            rec[k] = rng.choice(options)
+        r = readiness.readiness(dict(rec), use)
+        site = {"overview": {k: rec.get(f) for k, f in fields.items()},
+                "sections": {k: dict(r["detail"][k], lines={}) for k in memo.COMPONENTS},
+                "target": r["target"], "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
+                "coverage": r["coverage"], "weights": r["weights"], "success_probability": r["success_probability"],
+                "confirm": r["confirm"], "penalties": r["penalties"], "gates": rng.choice(GATES),
+                "card": rng.choice([{}, {"not_measured": ["wetlands"]}]), "acquisition": rng.choice(ACQUISITIONS)}
+        own = set(r["confirm"]) | set(r["penalties"])
+        try:
+            lines = [str(x) for fn in (memo.analysis, memo.problems, memo.diligence, memo.next_actions)
+                     for x in fn(site)]
+        except Exception as e:                                          # noqa: BLE001  a memo that raises is a hit
+            hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
+            continue
+        for line in lines:
+            if line not in own:
+                said += 1
+                hits += defects(line)
+    return {"records": records, "lines": said, "hits": hits, "overview": len(fields)}
+
+
 def sweep_letters(sites: int = 1500, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
     """The verification letters for drawn sites, against each target use with its load and its need as given, nought
     or under one: every request's question, every line of its letter (and of a letter of each kind drafted by hand),
@@ -370,7 +459,12 @@ def self_test(quiet: bool = False) -> int:
            "whether about 1,500 acre-feet a year is permittable on 423 acres over the True: permit class",
            "the nearest substation and along the nearest 345.0 kV line", "a new load of 150.0 MW at the nearest",
            "appraisal account R000, about 0 acres at 0.00000, 0.00000",
-           "whether about 0 acre-feet a year is permittable on this tract"]
+           "whether about 0 acre-feet a year is permittable on this tract",
+           "150 MW, target energisation year, the nearest — kV line",
+           "Open the load-interconnection conversation with the transmission service provider: 0 MW, target",
+           "the hosting capacity available for a new load of 0 MW at the nearest substation",
+           "Water scores 87/100 against 0 acre-feet a year.", "The weak component is water,  transportation.",
+           "The owner of record is an entity holding for at least 0 years."]
     good = ["main line (BNSF) 1.1 mi (FRA)", "planned transmission, 2.0 mi away (ERCOT TPIT 2026-06)",
             "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)",
             "held at least 1 year — deed dates (StratMap rolls)", "1 supply well with a recorded depth",
@@ -386,7 +480,12 @@ def self_test(quiet: bool = False) -> int:
             "whether about 1,500 acre-feet a year is permittable on 423 acres over the Trinity aquifer: permit class",
             "along the nearest 345 kV line", "nearest line is 7.0 kV 0.6 mi away — a distribution feeder",
             "appraisal account R000, about 0.40 acres at 30.10000, -97.90000", "capacity for 7.5 MW at the nearest",
-            "about 0.40 acre-feet of water a year"]
+            "about 0.40 acre-feet of water a year",
+            "150 MW, target energisation year, the nearest 345 kV line", "the nearest transmission line",
+            "substation 1.8 mi away (HIFLD); 0 MW in the county with a signed ERCOT interconnection agreement",
+            "Example Solar (0 MW proposed) 2.0 mi away (EIA-860)", "Water scores 87/100. Trinity aquifer",
+            "The weak components are water, transportation and commercial.",
+            "The owner of record is an entity (the rolls can show under a year of holding)."]
     fails = [f"not told: {x}" for x in bad if not defects(x)]
     fails += [f"told of a clean line: {x}" for x in good if defects(x)]
     if not quiet:
@@ -399,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--records", type=int, default=1200)
     ap.add_argument("--parcels", type=int, default=1500)
     ap.add_argument("--sites", type=int, default=1500)
+    ap.add_argument("--memos", type=int, default=600)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--self-test", action="store_true")
@@ -408,19 +508,21 @@ def main(argv: list[str] | None = None) -> int:
     rd = sweep_readiness(a.records, a.seed, a.root)
     ls = sweep_landscore(a.parcels, a.seed, a.root)
     lt = sweep_letters(a.sites, a.seed, a.root)
+    mm = sweep_memo(a.memos, a.seed, a.root)
     print(f"readiness engine: {rd['fields']} fields, {rd['records']:,} records, {rd['lines']:,} lines, "
           f"{len(rd['hits'])} hits")
     print(f"land score: {ls['fields']} fields, {ls['parcels']:,} parcels, {ls['lines']:,} lines, "
           f"{len(ls['hits'])} hits")
     print(f"verification letters: {lt['sites']:,} sites, {lt['letters']:,} letters, {lt['lines']:,} lines, "
           f"{len(lt['hits'])} hits")
+    print(f"memo sentences: {mm['records']:,} records, {mm['lines']:,} lines, {len(mm['hits'])} hits")
     seen: set[tuple[str, str]] = set()
-    for what, text in rd["hits"] + ls["hits"] + lt["hits"]:
+    for what, text in rd["hits"] + ls["hits"] + lt["hits"] + mm["hits"]:
         shape = (what, re.sub(r"[\d,.]+", "#", text)[:70])
         if shape not in seen:
             seen.add(shape)
             print(f"  {what}: …{text}…")
-    return 1 if rd["hits"] or ls["hits"] or lt["hits"] else 0
+    return 1 if rd["hits"] or ls["hits"] or lt["hits"] or mm["hits"] else 0
 
 
 if __name__ == "__main__":

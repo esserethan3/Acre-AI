@@ -6021,9 +6021,20 @@ record cites by hash is on `main`.
   9,472 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
   requirements change, and ran nothing. Its smoke job, tests run 3714 (id 49685793970), passed every step from
   00:41 to 00:46 UTC, in 5.0 minutes, on its first attempt: its checkout took 50 seconds. #295 merged with a merge
-  commit, `d803d9a8`, at 00:47 UTC. The push that merged it started the full job on main, run 3715 (id
-  49686670887), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  commit, `d803d9a8`, at 00:47 UTC. The push that merged it ran the full job, run 3715 (id 49686670887), from
+  00:47 to 01:02 UTC: every suite and the type check passed, in 15.6 minutes, against run 3713's 16.4. The ETL
+  suite took 6.4 minutes against 7.8, the app smoke 19 seconds against 16, the presentation suite 44 against 48,
+  the portal suite 97 against 106, the tenancy suite 33 against 39 and the type check 74 against 84; the checkout
+  took 111 seconds against 64. The job ended 14.4 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #296:* the verification letters naming the aquifer and saying a figure as it is, `0276cb78`.
+  `checks.sh` passed in full in 15.5 minutes (01:01 to 01:17 UTC), its ETL suite at 9,478 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3716 (id 49691362355), passed every step from 01:17 to 01:22 UTC, in 5.5
+  minutes, on its first attempt: its checkout took 71 seconds. #296 merged with a merge commit, `cf47b2ca`, at
+  01:23 UTC. The push that merged it started the full job on main, run 3717 (id 49692283032), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8376,19 +8387,18 @@ line that needs another of the parcel's fields stays silent there, which is not 
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
-- **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score and the
-  verification letters are swept in the suite by `platform/qa/engine_sweep.py`, for lines that print a missing
-  value, a placeholder, a value printed raw or a nought that says nothing, and for the line linter's patterns (the
-  sections from "No line of the readiness engine prints a missing value" to "A number said as it is", and "The
-  verification letters say what the record holds"). The oilfield lens's rows have the linter itself, and a scratch
-  sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The memo builder's own
-  sentences, the portal's other renderers and the video's narration builder are not swept. A first look at the
-  memo's on drawn records (2026-12-16, `platform/portal/memo.py`) found these, which are the next change: its next
-  actions say "the nearest — kV line" of an unrecorded voltage, HIFLD's placeholder as a voltage, "345.0 kV", and
-  "0 MW" and "permitted production for 0 acre-feet a year" of a target with no load or need. Its analysis says
-  "holding for at least 0 years" of a floor under one year, "against 0 acre-feet a year", a doubled space in its
-  list of weak components, and "for a industrial / manufacturing" of a target's label. The narration builder says
-  "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a whole number of
+- **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score, the
+  verification letters and the memo's own sentences are swept in the suite by `platform/qa/engine_sweep.py`, for
+  lines that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the
+  line linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number
+  said as it is", "The verification letters say what the record holds" and "The memo's own sentences say what the
+  record holds"). The oilfield lens's rows have the linter itself, and a scratch sweep of 300 points on this
+  machine's stores, 6,278 sentences, found no missing value. The memo's headers and tables, the portal's other
+  renderers, the project and county memos, the exports and the video's narration builder are not swept. Two things
+  of the memo's header are known: it gives a target by its figures as whole numbers, so a need under half an
+  acre-foot is "0 acre-ft/yr" there, and its markdown says "0.0 acres" of a site with no acreage on the record.
+  The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The narration builder says "1
+  water wells on record" of a count of one, and its pattern for the cap sentence reads a whole number of
   acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
   (`platform/video/ctx/build_narration.py`). Two more things are not mended. The engines print a nought they are
   given for a quantity that cannot be nought, other than a voltage: an elevation model at 0 m, a well field of
@@ -19644,3 +19654,63 @@ is now said, and the sweep of the letters at its default size with the fields it
 payload. The portal's and the presentation's own suites, which this change does not touch, pass as they are. The
 ETL suite passed in full on this machine: 9,478 checks, where it had 9,472, six more. Pyright finds no error in
 the four modules.
+
+## The memo's own sentences say what the record holds (2026-12-16)
+
+**Why.** The memo builder (`platform/portal/memo.py`) writes a site's analysis, its problems, its diligence list
+and its next actions round the engine's lines. The engine's lines are swept. The memo's own were not, and one
+defect of theirs was on record from 2026-12-15, a tenure of "at least 0 years". Read on the readiness sweep's
+drawn records, they showed these.
+
+| What the memo said | Of | Now |
+|---|---|---|
+| "the nearest — kV line" | no voltage on the record | "the nearest transmission line" |
+| "the nearest -999999.0 kV line" | HIFLD's mark for an unrecorded voltage | "the nearest transmission line" |
+| "the nearest 345.0 kV line" | every site with a voltage | "the nearest 345 kV line" |
+| "...: 0 MW, target energisation year" | a target with no load | no such action |
+| "permitted production for 0 acre-feet a year" | a target with no need | asked unsized |
+| "against 0 acre-feet a year" | no need, or one under half an acre-foot | left out, or "against 0.40" |
+| "holding for at least 0 years" | a floor under one year | "(the rolls can show under a year of holding)" |
+| "holding for under 0 years" | a ceiling of nought | "holding for under 1 year" |
+| "The weak component is water,  land" | more than one weak component | "The weak components are water and land" |
+| "for a industrial / manufacturing" | the program, by a target's label | "for an industrial or manufacturing site" |
+| "1 of 12 ... rule nodes are not yet verified" | one node | "1 of 12 ... rule nodes is not yet verified" |
+
+On 600 drawn records the sweep tool reads 6,126 of the memo's own lines as they stood on main and finds 717
+defects: 370 a nought that says nothing, 151 a missing value, 116 a doubled space, 59 a value printed raw and 21
+the placeholder said as a voltage. On these it reads 6,085 lines and finds none. There are fewer lines because a
+target with no load has no interconnection action now. A drawn record is not a real parcel: the counts say what
+the code could print.
+
+### What moved
+
+- **`platform/portal/memo.py`.** The analysis names the program with `as_a`, lists the weak components with single
+  spaces and an "and", and scores water against the need as it is, or against none. The tenure clause says a
+  holding under a year in the engine's own words. The next actions say a voltage with the engine's `volts`, a load
+  as it is (7.5 MW), and ask a district unsized where the target has no need. The line on unverified rule nodes
+  takes "is" of one.
+- **A target with no load opens no interconnection conversation.** The action is left out, where it asked about 0
+  MW. That is a judgement: a land investment still has an electric utility, and the power section of its memo says
+  what the record holds of it.
+- **`platform/qa/engine_sweep.py`.** `sweep_memo` and the `--memos` option. The memo is swept on the very records
+  the readiness sweep draws (`_drawn`), in a site payload whose overview is read from the portal's own source
+  (`overview_fields`), so a field the portal renames is noticed. Two more shapes: a dash where a figure was meant
+  before its unit, and a load of nought asked for. The megawatts a county's queue holds may be nought and are not
+  a defect.
+
+### What is not done
+
+- **A memo already delivered keeps its text.** The memos kept under `docs/` are dated artifacts, and are not made
+  again here.
+- **The memo's header and tables are not swept,** nor the project and county memos or the exports. What is known
+  of the header is in the item on what is not yet swept.
+- **The portal's own suite pins four tenure clauses** (a floor of 7.5 years, a ceiling of 2.5, a roll's count of
+  1, and none). They are as they were, and that suite was not touched.
+
+### Tests
+
+A new block of four checks: the tenure clause against the engine's own line, the analysis (the program, the weak
+components, water against the need), the next actions and the presentation's treatment of them, and the sweep of
+the memo at its default size with every overview field the memo's sentences read held to the portal's payload
+and to the sweep's draws. The portal's and the presentation's own suites pass as they are. The ETL suite passed
+in full on this machine: 9,482 checks, where it had 9,478, four more. Pyright finds no error in the two modules.

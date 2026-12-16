@@ -310,9 +310,24 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
                                  "limitation": "neither is a survey; a gap over 5% is a question for the title company and a surveyor"},
                             conflicts=[{"record": "appraisal roll", "says": f"{ra:,.1f} ac"}, {"record": "TxGIO outline", "says": f"{ga:,.1f} ac"}] if gap > 0.05 else []))
     else:
-        out.append(_finding(site, "acreage", f"roll acreage {ra or 0:,.1f} ac; no drawn outline held to check it against", status="unavailable" if not ga else "reported",
-                            value=ra, unit="acres", src={"domain": "title", "publisher": "appraisal roll", "scope": "the account",
-                                                         "limitation": "a roll acreage is the district's, not a survey"}))
+        # ONE OF THE TWO IS MISSING (2026-12-16). This said "roll acreage 0.0 ac; no drawn outline held to check it
+        # against" of an account with no acreage on the roll, and said it of one whose outline is held, too.
+        roll = {"domain": "title", "publisher": "appraisal roll", "scope": "the account",
+                "limitation": "a roll acreage is the district's, not a survey"}
+        if ra:
+            out.append(_finding(site, "acreage",
+                                f"roll acreage {ra:,.1f} ac; no drawn outline held to check it against",
+                                status="unavailable", value=ra, unit="acres", src=roll))
+        elif ga:
+            out.append(_finding(site, "acreage", f"no acreage on the roll; the drawn outline measures {ga:,.1f} ac",
+                                status="reported", value=ga, unit="acres",
+                                src={"domain": "title", "publisher": "TxGIO StratMap parcel outline",
+                                     "scope": "the account",
+                                     "limitation": "an outline's area is not a survey, and the roll holds no acreage "
+                                                   "beside it"}))
+        else:
+            out.append(_finding(site, "acreage", "no acreage on the roll, and no drawn outline held",
+                                status="unavailable", unit="acres", src=roll))
     # title: the roll's deed reference, or its absence — never a title opinion
     if not lines.get("deeds"):
         out.append(_finding(site, "deeds", "no deed reference held for this account; the county clerk's index was not read", status="unavailable",

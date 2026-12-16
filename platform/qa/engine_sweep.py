@@ -33,11 +33,20 @@ in a site payload built as the portal builds it, less the lines that are the eng
 sweep found the next actions saying "the nearest — kV line" of an unrecorded voltage, the placeholder and "345.0 kV",
 "0 MW" and "0 acre-feet a year" of a target with no load or need, and the analysis saying "holding for at least 0
 years" and a doubled space in its list of weak components.
+
+The memos as rendered (2026-12-16): the same sweep reads the acquisition memo's markdown and the property fact memo's
+line by line, less the engine's own lines. Their heads said "0.0 acres" and "0.00000, 0.00000" of a tract with no
+acreage or coordinates on the record, and gave a target's load and need as whole numbers. And a scan of the source
+(`nought_for_missing`) lists every f-string field of the portal's modules, the engines and the video's context
+builders that prints a nought where a value is missing, `{x or 0:,.1f}`: 36 when it was written, 23 of them mended
+that day.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import dataclasses
+import glob
 import os
 import random
 import re
@@ -57,7 +66,8 @@ MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|
 NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)"
                     r"|(?<![\d.,])\b0(?:\.0+)? (?:kV|acre-ft/yr|acre-feet)\b"
                     r"|\babout 0 acres\b|(?<![\d.,-])\b0\.0{4,}\b"            # and a tract or a coordinate of nought
-                    r"|(?::| load of) 0 MW\b")                                 # and a load of nought, asked for
+                    r"|(?::| load of) 0 MW\b"                                  # and a load of nought, asked for
+                    r"|(?:^|· )0\.0 acres\b")                                  # and a tract of nought in a memo's head
 # A value printed raw: a test's answer where its subject was meant ("over the True"), and a whole number of ten or
 # more said as the float it is kept as ("345.0 kV"). A feeder under 10 kV is said to a decimal on purpose.
 RAW = re.compile(r"\b(?:True|False)\b|\b\d{2,}\.0 (?:kV|MW)\b")
@@ -138,7 +148,14 @@ ACQUISITIONS: list[dict[str, Any]] = [
 GATES: list[dict[str, Any]] = [
     {}, {"n": 1, "unverified": 1}, {"n": 12, "unverified": 1}, {"n": 12, "unverified": 3}, {"n": 12, "unverified": 0},
     {"n": 0, "note": "no encoded county rules for Example County yet — the lot-yield engine does not score here"}]
-MEMO_ONLY: dict[str, list[Any]] = {"parcel.sewer_ccn": ["Example MUD", "NONE", None]}
+MEMO_ONLY: dict[str, list[Any]] = {
+    "parcel.sewer_ccn": ["Example MUD", "NONE", None], "location.lat": [30.1, None], "location.lon": [-97.9, None],
+    "parcel.acquisition_acres": [423.0, 0.04, None],
+    "parcel.acquisition_acres_basis": ["district legal acreage", None]}
+# The modules whose source is scanned for a nought printed where a value is missing.
+SCANNED = ("*.py", "platform/portal/*.py", "platform/video/ctx/*.py")
+# What a rendered memo puts before a line of the engine's: the tier's word, a list's number or its dash.
+_LEAD = re.compile(r"^(?:- (?:FACT|ESTIMATE|CONFIRM|AGAINST) |\d+\. |- )")
 
 
 def defects(line: str) -> list[tuple[str, str]]:
@@ -362,39 +379,71 @@ def overview_fields(root: str = ROOT) -> dict[str, str]:
     return dict(re.findall(r'"(\w+)": rec\.get\("([\w.]+)"\)', src[a:src.index("\n    }\n", a)]))
 
 
+def nought_for_missing(root: str = ROOT) -> dict[str, list[tuple[int, str]]]:
+    """The f-string fields that print a nought where a value is missing, `{x or 0:,.1f}`, in the modules scanned: by
+    module, (the line its string begins on, the field). A field may be right to (a count that can be nought): the
+    scan lists, and the suite holds the list to what was looked at."""
+    out: dict[str, list[tuple[int, str]]] = {}
+    for pattern in SCANNED:
+        for path in sorted(glob.glob(os.path.join(root, pattern))):
+            name = os.path.relpath(path, root)
+            if os.path.basename(path).startswith(("test_", "smoke_")):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                tree = ast.parse(fh.read())
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.JoinedStr):
+                    continue
+                for v in node.values:
+                    if (isinstance(v, ast.FormattedValue) and isinstance(v.value, ast.BoolOp)
+                            and isinstance(v.value.op, ast.Or) and isinstance(v.value.values[-1], ast.Constant)
+                            and v.value.values[-1].value in (0, 0.0)):
+                        out.setdefault(name, []).append((node.lineno, ast.unparse(v.value)))
+    return out
+
+
 def sweep_memo(records: int = 600, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
-    """The memo builder's own sentences on the readiness sweep's drawn records: the analysis, the problems, the
-    diligence list and the next actions of a site payload built as the portal builds it. A line that is the engine's
-    own (a thing to confirm, a penalty) is the readiness sweep's to read. Every hit as (what, the text around it)."""
+    """The memos as rendered, on the readiness sweep's drawn records: the acquisition memo's markdown, which carries
+    the analysis, the problems, the diligence list and the next actions, and the property fact memo's, of a site
+    payload built as the portal builds it. A line that is the engine's own is the readiness sweep's to read. Every
+    hit as (what, the text around it)."""
     _engines(root)
     portal = os.path.join(root, "platform", "portal")
     if portal not in sys.path:
         sys.path.insert(0, portal)
+    import criteria
     import memo
     import readiness
     fields = overview_fields(root)
     rng = random.Random(seed + 1)                           # what is drawn beside a record, apart from its own draw
+    workspace = {"name": "Example workspace"}
     hits: list[tuple[str, str]] = []
     said = 0
     for rec, use in _drawn(records, seed, root):
         for k, options in MEMO_ONLY.items():
             rec[k] = rng.choice(options)
         r = readiness.readiness(dict(rec), use)
-        site = {"overview": {k: rec.get(f) for k, f in fields.items()},
+        overview = dict({k: rec.get(f) for k, f in fields.items()}, acres=criteria.acres_of(rec))
+        site = {"county": "Example", "apn": "R000", "overview": overview,
                 "sections": {k: dict(r["detail"][k], lines={}) for k in memo.COMPONENTS},
                 "target": r["target"], "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
                 "coverage": r["coverage"], "weights": r["weights"], "success_probability": r["success_probability"],
-                "confirm": r["confirm"], "penalties": r["penalties"], "gates": rng.choice(GATES),
+                "confirm": r["confirm"], "penalties": r["penalties"], "decisive": r.get("decisive") or [],
+                "order": r.get("order") or [], "gates": rng.choice(GATES),
                 "card": rng.choice([{}, {"not_measured": ["wetlands"]}]), "acquisition": rng.choice(ACQUISITIONS)}
         own = set(r["confirm"]) | set(r["penalties"])
+        for c in r["detail"].values():
+            for kind in ("facts", "estimates", "confirm", "penalties"):
+                own |= set(c.get(kind) or [])
         try:
-            lines = [str(x) for fn in (memo.analysis, memo.problems, memo.diligence, memo.next_actions)
-                     for x in fn(site)]
+            site["analysis"] = memo.analysis(site)
+            lines = [_LEAD.sub("", x.strip()) for fn in (memo.markdown, memo.facts_markdown)
+                     for x in fn(dict(site), workspace).split("\n")]
         except Exception as e:                                          # noqa: BLE001  a memo that raises is a hit
             hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
             continue
         for line in lines:
-            if line not in own:
+            if line and line not in own:
                 said += 1
                 hits += defects(line)
     return {"records": records, "lines": said, "hits": hits, "overview": len(fields)}
@@ -464,7 +513,9 @@ def self_test(quiet: bool = False) -> int:
            "Open the load-interconnection conversation with the transmission service provider: 0 MW, target",
            "the hosting capacity available for a new load of 0 MW at the nearest substation",
            "Water scores 87/100 against 0 acre-feet a year.", "The weak component is water,  transportation.",
-           "The owner of record is an entity holding for at least 0 years."]
+           "The owner of record is an entity holding for at least 0 years.",
+           "**ACRE SCORE 57/100 — INVESTIGATE** · 0.0 acres · target data center, 150 MW, 1,500 acre-ft/yr",
+           "0.0 acres — mapped polygon · 0.00000, 0.00000", "target land investment, 0 MW, 0 acre-ft/yr"]
     good = ["main line (BNSF) 1.1 mi (FRA)", "planned transmission, 2.0 mi away (ERCOT TPIT 2026-06)",
             "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)",
             "held at least 1 year — deed dates (StratMap rolls)", "1 supply well with a recorded depth",
@@ -485,7 +536,10 @@ def self_test(quiet: bool = False) -> int:
             "substation 1.8 mi away (HIFLD); 0 MW in the county with a signed ERCOT interconnection agreement",
             "Example Solar (0 MW proposed) 2.0 mi away (EIA-860)", "Water scores 87/100. Trinity aquifer",
             "The weak components are water, transportation and commercial.",
-            "The owner of record is an entity (the rolls can show under a year of holding)."]
+            "The owner of record is an entity (the rolls can show under a year of holding).",
+            "**ACRE SCORE 57/100 — INVESTIGATE** · 0.04 acres · target data center, 150 MW, 1,500 acre-ft/yr",
+            "acreage not on the record · coordinates not on the record", "target land investment",
+            "0.00 acres is under the 100-acre floor — an assemblage", "20.0 acres · 30.10000, -97.90000"]
     fails = [f"not told: {x}" for x in bad if not defects(x)]
     fails += [f"told of a clean line: {x}" for x in good if defects(x)]
     if not quiet:
@@ -515,7 +569,10 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(ls['hits'])} hits")
     print(f"verification letters: {lt['sites']:,} sites, {lt['letters']:,} letters, {lt['lines']:,} lines, "
           f"{len(lt['hits'])} hits")
-    print(f"memo sentences: {mm['records']:,} records, {mm['lines']:,} lines, {len(mm['hits'])} hits")
+    print(f"memos as rendered: {mm['records']:,} records, {mm['lines']:,} lines, {len(mm['hits'])} hits")
+    scan = nought_for_missing(a.root)
+    print(f"a nought printed for a missing value: {sum(len(v) for v in scan.values())} fields of the source in "
+          f"{len(scan)} modules ({', '.join(f'{os.path.basename(k)} {len(v)}' for k, v in sorted(scan.items()))})")
     seen: set[tuple[str, str]] = set()
     for what, text in rd["hits"] + ls["hits"] + lt["hits"] + mm["hits"]:
         shape = (what, re.sub(r"[\d,.]+", "#", text)[:70])

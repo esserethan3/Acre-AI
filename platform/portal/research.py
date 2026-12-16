@@ -36,6 +36,13 @@ DUE_DAYS = 14
 # The classifier: the first rule whose pattern matches the question wins.
 # (pattern, method, request kind or None, authority key or literal, how)
 RULES = [
+    # A DISTRICT'S APPLICATION THRESHOLD IS THE DISTRICT'S TO ANSWER (2026-12-16). The water read says what a
+    # district's rules ask of an application once a need reaches a stated volume, and the line names what they ask
+    # for. A study by a hydrogeologist was classed, by the rule on that word below, as a hydrogeologist's to order,
+    # and one district's "Phase I-b" hydrogeological report as a Phase I environmental site assessment for an
+    # environmental consultant. The line's own words are tested first.
+    (r"\bat which the rules ask\b", "ask", "water", "@gcd",
+     "the groundwater-district inquiry on the Verification card: what an application of this size must bring"),
     (r"large-load interconnection|queue position", "ask", "power", "@utility", "the TSP names the batch and the queue position; ERCOT's large-load status is posted monthly"),
     (r"hosting capacity|spare bay|transmission service provider|interconnection agreement|adds a bay|\bTSP\b", "ask", "power", "@utility", "the utility capacity request on the Verification card"),
     (r"regional transmission plan|planned upgrades|grid congestion", "lookup", None, "ERCOT (the Regional Transmission Plan and the TPIT report)", "search ERCOT's Regional Transmission Plan and the Transmission Project Information Tracking report by the line's and the substation's names"),

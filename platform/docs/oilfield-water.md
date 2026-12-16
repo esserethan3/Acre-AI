@@ -6043,7 +6043,18 @@ record cites by hash is on `main`.
   on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
   change, and ran nothing. Its smoke job, tests run 3718 (id 49696535841), passed every step from 01:52 to 01:57
   UTC, in 5.5 minutes, on its first attempt: its checkout took 67 seconds. #297 merged with a merge commit,
-  `388af41e`, at 01:58 UTC. The push that merged it started the full job on main, run 3719 (id 49697381870), which
+  `388af41e`, at 01:58 UTC. The push that merged it ran the full job, run 3719 (id 49697381870), from 01:58 to
+  02:14 UTC: every suite and the type check passed, in 15.6 minutes, against run 3717's 15.6. The ETL suite took
+  6.8 minutes against 7.4, the app smoke 17 seconds against 17, the presentation suite 45 against 47, the portal
+  suite 103 against 102, the tenancy suite 35 against 38 and the type check 84 against 68; the checkout took 62
+  seconds against 59. The job ended 14.4 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #298:* the memos' heads saying a tract without acreage or coordinates, and a target's figures, as
+  they are, `1b9bebfe`. `checks.sh` passed in full in 16.7 minutes (02:13 to 02:29 UTC), its ETL suite at 9,486
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3720 (id 49702080359), passed every step from 02:30 to 02:35
+  UTC, in 5.5 minutes, on its first attempt: its checkout took 76 seconds. #298 merged with a merge commit,
+  `79f623c6`, at 02:35 UTC. The push that merged it started the full job on main, run 3721 (id 49702930033), which
   had not ended when this was written: its figures are owed to the next record. The merge commit went to the
   working branch with the commit after it, under that commit's `checks.sh`.
 
@@ -8418,6 +8429,15 @@ line that needs another of the parcel's fields stays silent there, which is not 
   under an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is
   known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
   says "1 supply wells".
+- **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
+  the district's or the water utility's, the research plan marks every question of both their kinds verified, the
+  district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
+  `platform/portal/research.py`). Since #294 the water read still asks some of them after such an answer: what
+  leaving the district takes, what an application of that size must bring, a closed aquifer, a halt past its check
+  window. The site page lists those as still to confirm and the plan lists them as verified. The plan does the
+  same for power, where the portal's own suite pins it: the utility's verified answer verifies every power
+  question, the interconnection agreement among them. Nothing was changed here. Whether the plan should follow the
+  read, question by question, is Ethan's to say.
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19781,3 +19801,42 @@ with no acreage or coordinates, the evidence register's acreage finding in its t
 with a small sweep of the rendered memos. The block before it runs the sweep at its default size. The portal's
 and the presentation's own suites pass as they are. The ETL suite passed in full on this machine: 9,486 checks,
 where it had 9,482, four more. Pyright finds no error in the three modules.
+
+## The research plan sends a district's threshold to the district (2026-12-16)
+
+**Why.** The research agent (`platform/portal/research.py`) turns every question the engine asks into a line of
+a plan: who answers it, and how to ask. It classes a question by rules on its wording, the first to match
+winning. The water read's lines on what a district's rules ask of an application, once a need reaches a stated
+volume, are newer than those rules, and nothing had read the two together.
+
+Read together, for every district of the rules store on tracts of three sizes, at three needs, with a utility
+and without: 10,676 questions of the water read. 684 of them are threshold lines, of 35 districts. 660 went to
+the district. 12 went to a hydrogeologist, as a yield estimate and a test well to order, because the line names
+the study the rules ask for. And 12 went to an environmental consultant, as a Phase I environmental site
+assessment to order, because one district's rules call their report a "Phase I-b" hydrogeological report.
+
+### What moved
+
+- **`platform/portal/research.py`.** One rule ahead of the others: a line that says "at which the rules ask" is
+  the district's to answer, by the groundwater-district inquiry. The rules below it are as they were. All 684
+  threshold lines now go to the district, and no other question of the water read moved.
+
+### What is not done
+
+- **The plan's statuses were not changed.** A verified written volume marks every water question of the plan
+  verified, the ones the read still asks among them. That is in the list of open items, for Ethan.
+- **The other components' routes were read and left.** On the sweep's 1,200 drawn records the engine asks 17,026
+  questions, which fall to 23 pairs of a component and a rule, and the others go where their words say. One is
+  loose: the land read's line on adjoining owners and an assemblage goes to the owner of record, by its word "a
+  call".
+- **A plan already saved keeps its rows.** The plan is classed again each time it is read, so a question's route
+  follows this change. A task that an earlier "Investigate site" set for such a line, as work to order, stays on
+  the workspace's task list, with its plan row.
+
+### Tests
+
+A new block of three checks: the rule and the lines it takes, with where the rules below it sent them. Every
+question the water read asks, of every district, held to its route: the district, the utility, or one of three
+general lines. And four lines of the older rules, as they were. The portal's own suite, which this change does
+not touch, passes as it is. The ETL suite passed in full on this machine: 9,489 checks, where it had 9,486,
+three more. Pyright finds no error in the module.

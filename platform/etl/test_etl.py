@@ -54613,6 +54613,84 @@ check(_scanhd16 == {"criteria.py": 2, "platform/portal/aerial.py": 3, "platform/
 del (_rdhd16, _crhd16, _eshd16, _evhd16, _mhd16, _NOAChd16, _NOXYhd16, _tfhd16, _Thd16, _sitehd16, _WShd16, _mdhd16,
      _md0hd16, _fmhd16, _fm0hd16, _achd16, _acrehd16, _scanhd16, _smhd16)
 
+# -------------------- the research plan sends a district's threshold to the district (2026-12-16)
+# The research agent (platform/portal/research.py) classes each question the engine asks by rules on its wording,
+# the first to match winning, and names who answers it. The water read's lines on what a district's rules ask of an
+# application once a need reaches a stated volume are newer than the rules. One that names a study by a
+# hydrogeologist was classed as a hydrogeologist's to order, with the yield estimate and the test well, and one
+# district's "Phase I-b" hydrogeological report as a Phase I environmental site assessment for an environmental
+# consultant. A rule ahead of the others sends a threshold line to the district, and the routes of every question
+# the water read asks, of every district, are held here.
+print("\nThe research plan sends a district's threshold to the district")
+import collections as _corsr16                                                # noqa: E402
+import readiness as _rdrs16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import research as _rsrs16                                                    # noqa: E402
+
+_GENrs16 = {"a hydrogeologist's yield estimate and a test well before any volume is relied on": ("order", None),
+            "projected regional shortage and the planned strategies for this county in the": ("lookup", None),
+            "whether any surface-water right is for sale or lease in this basin": ("lookup", None)}
+_routesrs16, _wrongrs16, _thrrs16 = _corsr16.Counter(), [], {}
+for _g in sorted(_rdrs16.district_rules()) + ["NONE", "Example GCD"]:
+    for _a in (0.0, 4.2, 423.0):
+        for _n in (300.0, 1500.0, 20000.0):
+            for _ccn in ("EXAMPLE WSC", "NONE"):
+                _rec = {"parcel.gcd": _g, "parcel.gross_acres": _a, "parcel.water_ccn": _ccn,
+                        "parcel.major_aquifer": "Trinity", "parcel.county": "Bell", "parcel.water_right_m": 900.0}
+                _o = {"gcd": _g, "water_ccn": _ccn}
+                for _x in _rdrs16.water_readiness(_rec, dict(_rdrs16.TARGETS["data_center"], water_afy=_n))["confirm"]:
+                    _c = _rsrs16.classify(_x, _o, "water")
+                    _route = (_c["method"], _c["request_kind"])
+                    _routesrs16[_route] += 1
+                    _gen = next((_v for _k, _v in _GENrs16.items() if _x.startswith(_k)), None)
+                    if " at which the rules ask " in _x:
+                        _thrrs16.setdefault(_g, set()).add(_x)
+                        _want = ("ask", "water")
+                    else:
+                        _want = _gen or (("ask", "water_ccn") if "will-serve" in _x else ("ask", "water"))
+                    _named = _want[1] == "water" and _g in _rdrs16.district_rules()
+                    if _route != _want or (_named and _c["authority"] != _g):
+                        _wrongrs16.append((_g, _route, _x[:120]))
+_studyrs16 = sorted({_x for _v in _thrrs16.values() for _x in _v if "hydrogeolog" in _x.lower()})
+_phasers16 = [_x for _x in _studyrs16 if "Phase I" in _x]
+_olders16 = [_r for _r in _rsrs16.RULES if _r[0] != _rsrs16.RULES[0][0]]
+
+
+def _oldrs16(text):
+    """Who the rules below the new one would have named for a line."""
+    return next((_r[3] for _r in _olders16 if _re.search(_r[0], text, _re.I)), None)
+
+
+check(_rsrs16.RULES[0][:4] == (r"\bat which the rules ask\b", "ask", "water", "@gcd")
+      and len(_thrrs16) >= 30 and len(_studyrs16) >= 5 and len(_phasers16) >= 1
+      and {_oldrs16(_x) for _x in _phasers16} == {"an environmental consultant"}
+      and "a hydrogeologist" in {_oldrs16(_x) for _x in _studyrs16}
+      and all((_c["authority"], _c["request_kind"]) == ("Example GCD", "water")
+              for _c in (_rsrs16.classify(_x, {"gcd": "Example GCD"}, "water") for _x in _studyrs16)),
+      f"a district's application threshold is the district's to answer: {len(_thrrs16)} districts state one that a "
+      f"need of 300 to 20,000 acre-feet reaches, {len(_studyrs16)} of the lines name a hydrogeologic study and "
+      f"{len(_phasers16)} a Phase I-b report. The rules below the new one sent some of those to a hydrogeologist to "
+      "order, and the Phase I-b report to an environmental consultant as a site assessment")
+check(not _wrongrs16 and sum(_routesrs16.values()) > 8000
+      and set(_routesrs16) == {("ask", "water"), ("ask", "water_ccn"), ("order", None), ("lookup", None)},
+      f"  every question the water read asks, of every district on tracts of three sizes at three needs with a utility "
+      f"and without ({sum(_routesrs16.values()):,} questions), goes to the district or the utility, but three general "
+      f"lines: a hydrogeologist's yield estimate, the State Water Plan's shortage and a search for a surface-water "
+      f"right ({len(_wrongrs16)} go elsewhere; {dict(_routesrs16)})")
+_PH1rs16 = "a Phase I environmental site assessment"
+_SURVrs16 = ("a survey for easements, a title commitment, a Phase I ESA and a wetland delineation — none is a "
+             "public layer")
+check(_rsrs16.classify(_PH1rs16, {}, "development")["authority"] == "an environmental consultant"
+      and _rsrs16.classify(_SURVrs16, {}, "development")["request_kind"] == "title"
+      and _rsrs16.classify("a hydrogeologist's yield estimate and a test well before any volume is relied on",
+                           {"gcd": "Example GCD"}, "water")["authority"] == "a hydrogeologist"
+      and _rsrs16.classify("Example GCD: the operating permit itself — spacing, tract size and the volume the board "
+                           "grants", {"gcd": "Example GCD"}, "water")["authority"] == "Example GCD",
+      "  the rules below are as they were: a Phase I assessment is an environmental consultant's, the survey line the "
+      "title company's, the yield estimate a hydrogeologist's and the permit the district's")
+del (_corsr16, _rdrs16, _rsrs16, _GENrs16, _routesrs16, _wrongrs16, _thrrs16, _g, _a, _n, _ccn, _rec, _o, _x, _c,
+     _route, _gen, _want, _named, _studyrs16, _phasers16, _olders16, _oldrs16, _PH1rs16, _SURVrs16)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

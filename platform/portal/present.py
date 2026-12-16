@@ -152,10 +152,14 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
     ("Four kinds of figure, kept apart: the roll's, a listing's, closed sales', and Acre's own — each with its source;",
      "Each kind of figure kept apart: the roll's, a listing's and closed sales' — each with its source;"))] + [
     # a will-serve request sized to the default target's volume asks for capacity, unsized
-    (re.compile(r"capacity for [\d,]+ acre-ft/yr and the connection cost"), "capacity and the connection cost"),
+    # (a volume under one acre-foot is said to two decimals, and one too small to say as "under 0.01")
+    (re.compile(r"capacity for (?:under )?[\d,.]+ acre-ft/yr and the connection cost"),
+     "capacity and the connection cost"),
     # and a question to the groundwater district asked about the tract, not about the target's volume
-    (re.compile(r"about permitted production for [\d,]+ acre-feet a year and"), "about permitted production and"),
-    (re.compile(r"whether about [\d,]+ acre-feet a year is permittable on"), "what production is permittable on"),
+    (re.compile(r"about permitted production for (?:under )?[\d,.]+ acre-feet a year and"),
+     "about permitted production and"),
+    (re.compile(r"whether (?:about|under) [\d,.]+ acre-feet a year is permittable on"),
+     "what production is permittable on"),
     # a retail territory on a national map says whose area the tract lies in, not that the utility serves it: territories
     # overlap at county scale, and only the utility's own answer to a service request confirms service
     (re.compile(r"^served by (.+?) \(([^)]*)\) — the interconnection request goes there \(HIFLD territories\)$"),

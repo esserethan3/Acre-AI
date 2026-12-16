@@ -18,6 +18,7 @@ public layer holds.
 """
 from __future__ import annotations
 import time
+import readiness as _rd
 
 KINDS = {
     "power": {"label": "Utility capacity request", "result_fields": [("mw", "MW available", "number"), ("station", "Substation", "text"), ("in_service", "In service by", "text"), ("cost", "Customer cost (if quoted)", "text"), ("note", "Note", "text")]},
@@ -43,6 +44,35 @@ def _named(v) -> bool:
     return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
 
 
+# WHAT A LETTER SAYS OF THE RECORD (2026-12-16). These letters go to a district's office and a utility's desk, and
+# they printed the record raw. The inquiry to a district asked what is permittable "over the True": the aquifer was
+# written as `_named(aquifer) or 'aquifer'`, and _named answers True or False. A voltage went out as the float it is
+# kept as ("345.0 kV"), as HIFLD's mark for an unrecorded one ("-999999.0 kV") or as nothing ("the nearest  kV
+# line"). A tract with no acreage or no coordinates on the record was "about 0 acres at 0.00000, 0.00000", and a
+# need under one acre-foot "about 0 acre-feet a year". The helpers below say each as the engine says it.
+def _about(v: float) -> str:
+    """A volume in acre-feet with its hedge: "about 1,500", "about 0.40", "under 0.01" of one too small to say, and
+    a plain "0" of none."""
+    said = _rd._afy(v)
+    return said if v == 0 or said.startswith("under") else f"about {said}"
+
+
+def _on(o: dict) -> str:
+    """The tract by its acres as the record holds them, or as this tract where it holds none."""
+    return f"on {_rd.acres_phrase(o.get('acres'))}" if _n(o.get("acres")) else "on this tract"
+
+
+def _over(o: dict) -> str:
+    """The aquifer the record names under the tract, or nothing where it names none."""
+    return f" over the {o.get('aquifer')} aquifer" if _named(o.get("aquifer")) else ""
+
+
+def _line(o: dict) -> str:
+    """The nearest transmission line by its voltage, or without one where the record holds none."""
+    kv = _rd.volts(o.get("grid_hv_kv"))
+    return f"the nearest {kv:,.10g} kV line" if kv else "the nearest transmission line"
+
+
 def plan(site: dict) -> list[dict]:
     """The requests this site should make, from its facts, each with the
     authority, the question and the letter."""
@@ -51,19 +81,28 @@ def plan(site: dict) -> list[dict]:
     load = _n(t.get("load_mw")) or 0.0
     if load >= 5:
         out.append(_req("power", site, authority=o.get("electric_utility") or "the transmission service provider",
-                        question=f"capacity for {load:,.0f} MW at {_station(o)}: hosting capacity, a spare bay, the study process and the in-service year"))
+                        question=f"capacity for {load:,.10g} MW at {_station(o)}: hosting capacity, a spare bay, "
+                                 "the study process and the in-service year"))
     need = _n(t.get("water_afy")) or 0.0
     if need > 0:
         if _named(o.get("gcd")):
-            out.append(_req("water", site, authority=o.get("gcd"), question=f"whether about {need:,.0f} acre-feet a year is permittable on {o.get('acres') or 0:,.0f} acres over the {_named(o.get('aquifer')) or 'aquifer'}: permit class, spacing, tract-size rules, export"))
+            out.append(_req("water", site, authority=o.get("gcd"),
+                            question=f"whether {_about(need)} acre-feet a year is permittable {_on(o)}{_over(o)}: "
+                                     "permit class, spacing, tract-size rules, export"))
         if _named(o.get("water_ccn")):
-            out.append(_req("water_ccn", site, authority=o.get("water_ccn"), question=f"a will-serve for {need:,.0f} acre-feet a year ({need * 892.7:,.0f} gallons a day average) and the connection cost"))
+            out.append(_req("water_ccn", site, authority=o.get("water_ccn"),
+                            question=f"a will-serve for {_rd._afy(need)} acre-feet a year ({need * 892.7:,.0f} "
+                                     "gallons a day average) and the connection cost"))
         elif not _named(o.get("gcd")):
-            out.append(_req("water", site, authority="the county (no groundwater district) and a hydrogeologist", question=f"rule-of-capture supply for {need:,.0f} acre-feet a year: a yield estimate and a test well"))
+            out.append(_req("water", site, authority="the county (no groundwater district) and a hydrogeologist",
+                            question=f"rule-of-capture supply for {_rd._afy(need)} acre-feet a year: a yield estimate "
+                                     "and a test well"))
     if _named(o.get("sewer_ccn")):
         out.append(_req("sewer", site, authority=o.get("sewer_ccn"), question="a sewer will-serve and the connection point"))
     if _named(o.get("in_city")):
-        out.append(_req("zoning", site, authority=f"City of {str(o.get('in_city')).title()}", question=f"the zoning district and what a {t.get('label') or 'development'} needs — a rezoning, a specific use permit, a site plan"))
+        out.append(_req("zoning", site, authority=f"City of {str(o.get('in_city')).title()}",
+                        question=f"the zoning district and what {_rd.as_a(t)} needs — a rezoning, a specific use "
+                                 "permit, a site plan"))
     elif _named(o.get("etj_of")):
         out.append(_req("zoning", site, authority=f"City of {str(o.get('etj_of')).title()} (ETJ) and the county", question="platting authority and any development agreement in the ETJ; the county's subdivision and permit rules"))
     hw = _n(o.get("highway_m"))
@@ -86,19 +125,27 @@ def _req(kind: str, site: dict, authority, question: str) -> dict:
 def letter(kind: str, site: dict, authority: str, question: str, sender: str = "") -> str:
     """The request as a letter: the site, the program, the specific asks, what is attached."""
     o = site.get("overview") or {}; t = site.get("target") or {}
-    where = f"{site.get('county')} County, Texas — appraisal account {site.get('apn')}, about {o.get('acres') or 0:,.0f} acres at {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}"
+    lat, lon = _n(o.get("lat")), _n(o.get("lon"))
+    where = (f"{site.get('county')} County, Texas — appraisal account {site.get('apn')}"
+             + (f", about {_rd.acres_phrase(o.get('acres'))}" if _n(o.get("acres")) else "")
+             + (f" at {lat:.5f}, {lon:.5f}" if lat and lon else ""))
     # the program as far as this recipient decides on it: a water district is not asked about the electrical load
-    prog = f"{t.get('label') or t.get('use') or 'a development'}" + (f", {t.get('load_mw'):,.0f} MW of electrical load" if _n(t.get("load_mw")) and not kind.startswith("water") else "") \
-        + (f", about {t.get('water_afy'):,.0f} acre-feet of water a year" if _n(t.get("water_afy")) and kind != "power" else "")
+    load, need = _n(t.get("load_mw")) or 0.0, _n(t.get("water_afy")) or 0.0
+    prog = (_rd.as_a(t) + (f", {load:,.10g} MW of electrical load" if load > 0 and not kind.startswith("water") else "")
+            + (f", {_about(need)} acre-feet of water a year" if need > 0 and kind != "power" else ""))
     asks = {
-        "power": [f"the hosting capacity available for a new load of {_n(t.get('load_mw')) or 0:,.0f} MW at the nearest substation and along the nearest {o.get('grid_hv_kv') or ''} kV line",
+        "power": ["the hosting capacity available for a new load" + (f" of {load:,.10g} MW" if load > 0 else "")
+                  + f" at the nearest substation and along {_line(o)}",
                   "whether a spare bay exists or a new bay or transformer would be required, and the customer's share of that cost",
                   "the study process and its timeline, and the earliest in-service year", "any planned project at that substation (ERCOT TPIT) that changes the answer",
                   "whether the load would enter ERCOT's large-load interconnection process and the current batch's schedule"],
-        "water": [f"whether about {_n(t.get('water_afy')) or 0:,.0f} acre-feet a year is potentially permittable on this tract under the district's rules",
+        "water": [(f"whether {_about(need)} acre-feet a year is" if need > 0 else "what production is")
+                  + " potentially permittable on this tract under the district's rules",
                   "the permit class, the spacing rule, any tract-size or per-acre production rule, and any export condition",
                   "any moratorium, management-zone limit or desired-future-condition constraint in force", "the application steps, fees and the board's calendar"],
-        "water_ccn": [f"a will-serve letter for about {_n(t.get('water_afy')) or 0:,.0f} acre-feet a year", "the connection point, the main size, and the extension or impact fees", "any capacity reservation terms"],
+        "water_ccn": ["a will-serve letter" + (f" for {_about(need)} acre-feet a year" if need > 0 else ""),
+                      "the connection point, the main size, and the extension or impact fees",
+                      "any capacity reservation terms"],
         "sewer": ["a will-serve letter and the connection point", "treatment capacity available and any plant expansion in progress", "impact fees and extension terms"],
         "zoning": ["the current zoning district and the permitted uses", "the process the program needs (rezoning, specific use permit, site plan, plat) and its timeline", "any overlay, development agreement or annexation consideration"],
         "access": ["an access permit for the frontage", "driveway spacing, turn-lane and sight-distance requirements", "any planned project on the highway that changes the frontage"],
@@ -150,9 +197,10 @@ def summary(r: dict) -> str:
     head = f"{KINDS.get(r['kind'], {}).get('label', r['kind'])} — {r.get('authority') or 'authority not named'}: {r.get('status')}"
     if res:
         if r["kind"] == "power":
-            head += f" — {res['mw']:,.0f} MW" + (f" at {res['station']}" if res.get("station") else "") + (f" by {res['in_service']}" if res.get("in_service") else "")
+            head += (f" — {res['mw']:,.10g} MW" + (f" at {res['station']}" if res.get("station") else "")
+                     + (f" by {res['in_service']}" if res.get("in_service") else ""))
         elif r["kind"] in ("water", "water_ccn"):
-            head += f" — about {res['afy']:,.0f} AF/yr {res.get('kind') or ''}".rstrip()
+            head += f" — {_about(res['afy'])} AF/yr {res.get('kind') or ''}".rstrip()
         else:
             head += " — " + "; ".join(f"{k}: {v}" for k, v in res.items())
     elif r.get("response"):

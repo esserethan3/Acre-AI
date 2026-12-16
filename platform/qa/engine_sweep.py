@@ -9,7 +9,7 @@ from a fixed seed, so a run repeats. Every line is held to the shapes of a missi
 brackets, a doubled space, a comma with nothing before it) and to the line linter the oilfield lens's rows are held to
 (`line_lint.py`: an unfilled format, a count of one with a plural noun, a doubled word). A read that raises is a hit.
 
-    python3 platform/qa/engine_sweep.py [--records N] [--parcels N] [--seed S] [--root CHECKOUT]
+    python3 platform/qa/engine_sweep.py [--records N] [--parcels N] [--sites N] [--seed S] [--root CHECKOUT]
     python3 platform/qa/engine_sweep.py --self-test
 
 It exits 1 on any hit, and the ETL suite runs the same sweeps. It reads the engines and the county spec, and writes
@@ -18,6 +18,13 @@ awkward sentence, and a field of a new kind (a list, a flag, a name) is typed in
 The first sweep, of the readiness engine, found twelve slots and five numbers. The linter then found a count of
 one with a plural noun in seven lines of the two engines, and the tenure lines said "at least 0 years" of a floor
 under one year. Drawing HIFLD's placeholder for a voltage then showed the power read printing it.
+
+The verification letters (2026-12-16): `platform/portal/verify.py` drafts the requests a site sends to a utility, a
+groundwater district, a water or sewer utility, a city, TxDOT and a title company. They are swept here for drawn
+sites: every request's question, every line of its letter, and the one-line summary of an answer. The first sweep
+found the inquiry to a district asking what is permittable "over the True", a voltage said as the float it is kept as
+("345.0 kV") or as HIFLD's placeholder, and a tract with no acreage or coordinates on the record said as "about 0
+acres at 0.00000, 0.00000".
 """
 from __future__ import annotations
 
@@ -38,7 +45,11 @@ MISSING = re.compile(r"\bNone\b|\bnan\b|\binf\b|\(\s*\)|\{[a-z_.']+\}|  +| ,|,,|
 # A nought that says nothing ("at least 0 years") or cannot be ("under 0 years", a line of 0 kV, a positive volume
 # said as "0 acre-ft/yr").
 NOUGHT = re.compile(r"\b(?:at least|under|fewer than|less than) 0\b(?![.,]\d)"
-                    r"|(?<![\d.,])\b0(?:\.0+)? (?:kV|acre-ft/yr)\b")
+                    r"|(?<![\d.,])\b0(?:\.0+)? (?:kV|acre-ft/yr|acre-feet)\b"
+                    r"|\babout 0 acres\b|(?<![\d.,-])\b0\.0{4,}\b")           # and a tract or a coordinate of nought
+# A value printed raw: a test's answer where its subject was meant ("over the True"), and a whole number of ten or
+# more said as the float it is kept as ("345.0 kV"). A feeder under 10 kV is said to a decimal on purpose.
+RAW = re.compile(r"\b(?:True|False)\b|\b\d{2,}\.0 (?:kV|MW)\b")
 # HIFLD writes -999999 where it records no voltage, and a reader that tests a voltage for truth prints it.
 PLACEHOLDER = -999999.0
 PLACEHOLDER_SAID = re.compile(r"999,?999")
@@ -94,6 +105,15 @@ PARCEL_TEXT: dict[str, tuple[str, ...]] = {
     "slope_method": ("zonal 3DEP mean over the polygon", "")}
 # The districts a drawn land-score parcel may lie in: real ones, and one no store knows.
 DISTRICTS = ("Clearwater UWCD", "Hays Trinity GCD", "Hill Country UWCD", "Barton Springs/Edwards Aquifer CD", "Example")
+# What a drawn site's overview may hold, for the verification letters: each field as recorded, absent, nought, or a
+# source's mark for none. The district is drawn from the rules store.
+OVERVIEW: dict[str, list[Any]] = {
+    "acres": [423.0, 0.4, 1.0, 0, None], "lat": [30.1, None], "lon": [-97.9, None],
+    "aquifer": ["Trinity", "Carrizo-Wilcox / Gulf Coast", "NONE", "", None],
+    "water_ccn": ["EXAMPLE WSC", "NONE", None], "sewer_ccn": ["EXAMPLE MUD", "NONE", None],
+    "in_city": ["TEMPLE", "NONE", None], "etj_of": ["TEMPLE", "NONE", None],
+    "electric_utility": ["Example Electric Cooperative", "", None], "substation_m": [3000.0, 0.0, None],
+    "highway_m": [300.0, 900.0, None], "grid_hv_kv": [345.0, 138.0, 34.5, 0, PLACEHOLDER, None]}
 
 
 def defects(line: str) -> list[tuple[str, str]]:
@@ -111,6 +131,9 @@ def defects(line: str) -> list[tuple[str, str]]:
     m = PLACEHOLDER_SAID.search(line)
     if m:
         out.append(("a placeholder said as a value", line[max(0, m.start() - 80):m.end() + 80]))
+    m = RAW.search(line)
+    if m:
+        out.append(("a value printed raw", line[max(0, m.start() - 80):m.end() + 80]))
     return out + line_lint.lint(line)
 
 
@@ -288,6 +311,52 @@ def sweep_landscore(parcels: int = 1500, seed: int = SEED, root: str = ROOT) -> 
     return {"fields": len(pf) + len(of), "parcels": parcels, "lines": said, "hits": hits}
 
 
+def sweep_letters(sites: int = 1500, seed: int = SEED, root: str = ROOT) -> dict[str, Any]:
+    """The verification letters for drawn sites, against each target use with its load and its need as given, nought
+    or under one: every request's question, every line of its letter (and of a letter of each kind drafted by hand),
+    and the one-line summary of an answer. Every hit as (what, the text around it)."""
+    _engines(root)
+    portal = os.path.join(root, "platform", "portal")
+    if portal not in sys.path:
+        sys.path.insert(0, portal)
+    import readiness
+    import verify
+    values: dict[str, list[Any]] = dict(OVERVIEW, gcd=sorted(readiness.district_rules()) + ["NONE", None])
+    uses = list(readiness.TARGETS)
+    rng = random.Random(seed)
+    hits: list[tuple[str, str]] = []
+    said = letters = 0
+    for i in range(sites):
+        use = uses[i % len(uses)]
+        target: dict[str, Any] = dict(readiness.TARGETS[use], use=use)
+        if rng.random() < 0.5:
+            target["load_mw"] = rng.choice([0.0, 0.5, 7.5, 150.0])
+            target["water_afy"] = rng.choice([0.0, 0.001, 0.4, 1.0, 1500.0])
+        if rng.random() < 0.1:                                              # a target a caller built by hand
+            target = {"label": target["label"]} if rng.random() < 0.5 else {}
+        site = {"county": "Example", "apn": "R000", "target": target,
+                "overview": {k: rng.choice(v) for k, v in values.items() if rng.random() < 0.85}}
+        texts: list[str] = []
+        try:
+            for req in verify.plan(site):
+                letters += 1
+                texts += [req["question"]] + req["body"].split("\n")
+            for kind in verify.KINDS:                                       # a request of any kind, drafted by hand
+                texts += verify.letter(kind, site, "the authority", "a question").split("\n")
+            for kind, result in (("power", {"mw": rng.choice([150.0, 7.5, 0.5])}),
+                                 (rng.choice(["water", "water_ccn"]), {"afy": rng.choice([1200.0, 0.4, 0.0])})):
+                texts.append(verify.summary({"kind": kind, "status": "verified", "authority": "Example",
+                                             "result": result}))
+        except Exception as e:                                          # noqa: BLE001  a letter that raises is a hit
+            hits.append(("raises", f"{type(e).__name__}: {e}"[:200]))
+            continue
+        for line in texts:
+            if line.strip():
+                said += 1
+                hits += defects(line.strip())
+    return {"sites": sites, "letters": letters, "lines": said, "hits": hits}
+
+
 def self_test(quiet: bool = False) -> int:
     """The tests each kind of defect is told by, on made-up lines."""
     bad = ["main line () 1.1 mi (FRA)", "planned transmission: None, 2.0 mi away", "a  pipeline crosses within 60 m",
@@ -297,7 +366,11 @@ def self_test(quiet: bool = False) -> int:
            "nearest line is -999,999 kV 0.6 mi away — a distribution feeder",
            "the nearest line is 0 kV — a new tap or substation at transmission voltage is likely",
            "rules cap production at 0.5 acre-ft per contiguous acre a year — 0 acre-ft/yr on this tract's 1 acre",
-           "800 acre-ft/yr on 1 acres is 800.00 acre-ft an acre", "a rule that ends with a space ."]
+           "800 acre-ft/yr on 1 acres is 800.00 acre-ft an acre", "a rule that ends with a space .",
+           "whether about 1,500 acre-feet a year is permittable on 423 acres over the True: permit class",
+           "the nearest substation and along the nearest 345.0 kV line", "a new load of 150.0 MW at the nearest",
+           "appraisal account R000, about 0 acres at 0.00000, 0.00000",
+           "whether about 0 acre-feet a year is permittable on this tract"]
     good = ["main line (BNSF) 1.1 mi (FRA)", "planned transmission, 2.0 mi away (ERCOT TPIT 2026-06)",
             "a pipeline (operator unknown) crosses within 60 m — an easement on the plat (RRC)",
             "held at least 1 year — deed dates (StratMap rolls)", "1 supply well with a recorded depth",
@@ -309,7 +382,11 @@ def self_test(quiet: bool = False) -> int:
             "cap production at 0.5 acre-ft per contiguous acre a year — 0.50 acre-ft/yr on this tract's 1 acre",
             "at most 10 acre-ft/yr allowed on 20 acres against 800 needed",
             "the document's cover reads \"RULES ... Effective November 18, 2025\", as of 2025-11-18",
-            "Hudspeth County UWCD No. 1 permits wells here (TWDB district boundaries)"]
+            "Hudspeth County UWCD No. 1 permits wells here (TWDB district boundaries)",
+            "whether about 1,500 acre-feet a year is permittable on 423 acres over the Trinity aquifer: permit class",
+            "along the nearest 345 kV line", "nearest line is 7.0 kV 0.6 mi away — a distribution feeder",
+            "appraisal account R000, about 0.40 acres at 30.10000, -97.90000", "capacity for 7.5 MW at the nearest",
+            "about 0.40 acre-feet of water a year"]
     fails = [f"not told: {x}" for x in bad if not defects(x)]
     fails += [f"told of a clean line: {x}" for x in good if defects(x)]
     if not quiet:
@@ -321,6 +398,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--records", type=int, default=1200)
     ap.add_argument("--parcels", type=int, default=1500)
+    ap.add_argument("--sites", type=int, default=1500)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--self-test", action="store_true")
@@ -329,17 +407,20 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if self_test() else 0
     rd = sweep_readiness(a.records, a.seed, a.root)
     ls = sweep_landscore(a.parcels, a.seed, a.root)
+    lt = sweep_letters(a.sites, a.seed, a.root)
     print(f"readiness engine: {rd['fields']} fields, {rd['records']:,} records, {rd['lines']:,} lines, "
           f"{len(rd['hits'])} hits")
     print(f"land score: {ls['fields']} fields, {ls['parcels']:,} parcels, {ls['lines']:,} lines, "
           f"{len(ls['hits'])} hits")
+    print(f"verification letters: {lt['sites']:,} sites, {lt['letters']:,} letters, {lt['lines']:,} lines, "
+          f"{len(lt['hits'])} hits")
     seen: set[tuple[str, str]] = set()
-    for what, text in rd["hits"] + ls["hits"]:
+    for what, text in rd["hits"] + ls["hits"] + lt["hits"]:
         shape = (what, re.sub(r"[\d,.]+", "#", text)[:70])
         if shape not in seen:
             seen.add(shape)
             print(f"  {what}: …{text}…")
-    return 1 if rd["hits"] or ls["hits"] else 0
+    return 1 if rd["hits"] or ls["hits"] or lt["hits"] else 0
 
 
 if __name__ == "__main__":

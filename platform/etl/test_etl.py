@@ -54241,6 +54241,153 @@ check(all(any(_f.startswith(_GUgu15 + ": A production permit rests on water righ
 del (_rdgu15, _GUgu15, _rulegu15, _briefgu15, _askgu15, _fhgu15, _headgu15, _readgu15, _ggu15, _g0gu15, _bigu15,
      _gcgu15, _LINEgu15, _oldergu15)
 
+# -------------------- the verification letters say what the record holds (2026-12-16)
+# platform/portal/verify.py drafts the requests a site sends: to a utility, a groundwater district, a water or sewer
+# utility, a city, TxDOT and a title company. They printed the record raw. The inquiry to a district asked what is
+# permittable "on 423 acres over the True" of every tract whose aquifer the record names: the aquifer was written
+# `_named(aquifer) or 'aquifer'`, and _named answers True or False. A voltage went out as the float it is kept as
+# ("the nearest 345.0 kV line"), as HIFLD's mark for an unrecorded one ("-999999.0 kV") or as nothing at all. A
+# tract with no acreage or coordinates on the record was "about 0 acres at 0.00000, 0.00000", one acre "about 1
+# acres", a need under an acre-foot "about 0 acre-feet a year", and the program "for data center". The letters now
+# say each as the engine says it, the sweep tool reads them on drawn sites, and the presentation's patterns take a
+# volume as it is now said, which they have not since the engine began to say one under an acre-foot to two decimals.
+print("\nThe verification letters say what the record holds")
+import readiness as _rdlt16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import engine_sweep as _eslt16                                                # noqa: E402
+import present as _prlt16                                                     # noqa: E402
+import verify as _vflt16                                                      # noqa: E402
+
+_Olt16 = {"acres": 423.0, "lat": 30.1, "lon": -97.9, "gcd": "Example GCD", "aquifer": "Trinity",
+          "water_ccn": "EXAMPLE WSC", "grid_hv_kv": 345.0, "electric_utility": "Example Electric Cooperative",
+          "substation_m": 3000.0, "in_city": "TEMPLE"}
+
+
+def _sitelt16(use="data_center", load=None, need=None, **overview):
+    """A made-up site: the base overview with these fields over it (None takes one out), against a target use."""
+    _t = dict(_rdlt16.TARGETS[use], use=use)
+    _t.update({_k: _v for _k, _v in (("load_mw", load), ("water_afy", need)) if _v is not None})
+    return {"county": "Example", "apn": "R000", "target": _t,
+            "overview": {_k: _v for _k, _v in dict(_Olt16, **overview).items() if _v is not None}}
+
+
+def _planlt16(*a, **k):
+    """The requests a made-up site suggests, by kind."""
+    return {_r["kind"]: _r for _r in _vflt16.plan(_sitelt16(*a, **k))}
+
+
+def _linelt16(kind, n, *a, **k):
+    """Line n of the letter of a kind, drafted for a made-up site: 1 is its subject, 3 the program, 5 the first ask."""
+    return _vflt16.letter(kind, _sitelt16(*a, **k), "the authority", "a question").split("\n")[n]
+
+
+_Qlt16 = "whether about 1,500 acre-feet a year is permittable on "
+_RESTlt16 = ": permit class, spacing, tract-size rules, export"
+_plt16 = _planlt16()
+check(_plt16["water"]["question"] == _Qlt16 + "423 acres over the Trinity aquifer" + _RESTlt16
+      and all(_planlt16(aquifer=_a)["water"]["question"] == _Qlt16 + "423 acres" + _RESTlt16
+              for _a in ("NONE", "", None))
+      and _planlt16(acres=None)["water"]["question"] == _Qlt16 + "this tract over the Trinity aquifer" + _RESTlt16
+      and _planlt16(acres=0)["water"]["question"] == _Qlt16 + "this tract over the Trinity aquifer" + _RESTlt16
+      and _planlt16(acres=1.0)["water"]["question"] == _Qlt16 + "1 acre over the Trinity aquifer" + _RESTlt16
+      and _planlt16(acres=0.4)["water"]["question"] == _Qlt16 + "0.40 acres over the Trinity aquifer" + _RESTlt16
+      and not any(_w in _t for _r in _plt16.values() for _t in (_r["question"], _r["body"])
+                  for _w in ("True", "False", "None"))
+      and sorted(_plt16) == ["power", "title", "water", "water_ccn", "zoning"],
+      "the inquiry to a district names the aquifer the record names, and none where it names none. It asked what is "
+      "permittable 'over the True'. The tract is said by its acres as the roll holds them, one acre in the singular "
+      "and under one to two decimals, and as this tract where the record holds none")
+_ASKlt16 = "  1. the hosting capacity available for a new load of 150 MW at the nearest substation and along "
+check(_linelt16("power", 5) == _ASKlt16 + "the nearest 345 kV line."
+      and _linelt16("power", 5, grid_hv_kv=34.5) == _ASKlt16 + "the nearest 34.5 kV line."
+      and all(_linelt16("power", 5, grid_hv_kv=_v) == _ASKlt16 + "the nearest transmission line."
+              for _v in (-999999.0, 0, None))
+      and _planlt16(load=7.5)["power"]["question"].startswith("capacity for 7.5 MW at the nearest substation (1.9 mi)")
+      and _linelt16("power", 5, "land").startswith("  1. the hosting capacity available for a new load at the nearest")
+      and _vflt16.summary({"kind": "power", "status": "verified", "authority": "Example",
+                           "result": {"mw": 7.5, "station": "Navo"}}).endswith("verified — 7.5 MW at Navo"),
+      "  a voltage is said as a voltage: 345 kV and 34.5 kV, where it read 345.0 kV, and the nearest transmission "
+      "line where the record holds none or holds HIFLD's mark for none. A load of 7.5 MW is asked as 7.5 MW, where "
+      "it read 8, and a letter drafted for a target with no load asks for capacity unsized")
+_RElt16 = "Re: Utility capacity request — Example County, Texas — appraisal account R000"
+_WElt16 = "We are evaluating this tract for "
+_ASKSlt16 = ". We ask for the following in writing:"
+check(_linelt16("power", 1) == _RElt16 + ", about 423 acres at 30.10000, -97.90000"
+      and _linelt16("power", 1, acres=None, lat=None) == _RElt16
+      and _linelt16("power", 1, acres=0, lon=None) == _RElt16
+      and _linelt16("power", 1, acres=1.0) == _RElt16 + ", about 1 acre at 30.10000, -97.90000"
+      and _linelt16("power", 1, acres=0.4, lat=None) == _RElt16 + ", about 0.40 acres"
+      and _linelt16("power", 3) == _WElt16 + "a data center, 150 MW of electrical load" + _ASKSlt16
+      and _linelt16("water", 3) == _WElt16 + "a data center, about 1,500 acre-feet of water a year" + _ASKSlt16
+      and _linelt16("water", 3, "industrial", need=0.4)
+      == _WElt16 + "an industrial or manufacturing site, about 0.40 acre-feet of water a year" + _ASKSlt16
+      and _linelt16("title", 3, "land") == _WElt16 + "a land investment" + _ASKSlt16
+      and sorted(_rdlt16.TARGET_NOUNS) == sorted(_rdlt16.TARGETS)
+      and all(_rdlt16.as_a(dict(_v, use=_k)) == _rdlt16.TARGET_NOUNS[_k] for _k, _v in _rdlt16.TARGETS.items())
+      and all(_n.split()[0] in ("a", "an") for _n in _rdlt16.TARGET_NOUNS.values())
+      and _rdlt16.as_a({"label": "ranch"}) == "ranch use" and _rdlt16.as_a({}) == "a development"
+      and _planlt16("industrial")["zoning"]["question"]
+      == "the zoning district and what an industrial or manufacturing site needs — a rezoning, a specific use "
+         "permit, a site plan",
+      "  a letter's subject says the acres and the coordinates the record holds and leaves out what it does not, "
+      "where it read 'about 0 acres at 0.00000, 0.00000'. The program is said with its article, a data center or an "
+      "industrial or manufacturing site: every target use has one, and the labels stay headings")
+check(_planlt16(need=0.4)["water"]["question"]
+      == _Qlt16.replace("1,500", "0.40") + "423 acres over the Trinity aquifer" + _RESTlt16
+      and _planlt16(need=0.001)["water"]["question"].startswith("whether under 0.01 acre-feet a year is permittable on")
+      and _planlt16(need=0.4)["water_ccn"]["question"]
+      == "a will-serve for 0.40 acre-feet a year (357 gallons a day average) and the connection cost"
+      and "water" not in _planlt16("land") and "power" not in _planlt16("land")
+      and _linelt16("water", 5, "land")
+      == "  1. what production is potentially permittable on this tract under the district's rules."
+      and _linelt16("water_ccn", 5, "land") == "  1. a will-serve letter."
+      and _linelt16("water_ccn", 5, need=0.4) == "  1. a will-serve letter for about 0.40 acre-feet a year."
+      and [_vflt16.summary({"kind": "water", "status": "verified", "authority": "Example", "result": {"afy": _a}})
+           .split(" — ")[-1] for _a in (1200, 0.4, 0)]
+      == ["about 1,200 AF/yr potentially permittable", "about 0.40 AF/yr potentially permittable",
+          "0 AF/yr potentially permittable"],
+      "  a need under an acre-foot is asked as it is, 0.40 acre-feet, where it was asked as about 0. A letter drafted "
+      "for a target with no need asks what production is permittable and for a will-serve letter, unsized, and an "
+      "answer of nought is summarised as nought")
+_WSlt16 = "EXAMPLE WSC: capacity for {} acre-ft/yr and the connection cost — a will-serve letter"
+_UNSlt16 = _WSlt16.replace(" for {} acre-ft/yr", "")
+_T4lt16 = dict(_rdlt16.TARGETS["industrial"], water_afy=0.4)
+_ENGlt16 = [_x for _x in _rdlt16.water_readiness({"parcel.water_ccn": "EXAMPLE WSC"}, _T4lt16)["confirm"]
+            if "will-serve" in _x]
+_ASKGlt16 = "Ask Example GCD about permitted production{} and the spacing and export rules that apply"
+check(all(_prlt16.clean_text(_WSlt16.format(_v)) == _UNSlt16 for _v in ("1,500", "0.40", "under 0.01"))
+      and _ENGlt16 == [_WSlt16.format("0.40")] and _prlt16.clean_text(_ENGlt16[0]) == _UNSlt16
+      and all(_prlt16.clean_text(_planlt16(need=_n)["water"]["question"])
+              == "what production is permittable on 423 acres over the Trinity aquifer" + _RESTlt16
+              for _n in (1500.0, 0.4, 0.001))
+      and all(_prlt16.clean_text(_ASKGlt16.format(f" for {_v} acre-feet a year")) == _ASKGlt16.format("")
+              for _v in ("1,500", "0.40", "under 0.01")),
+      "  the presentation asks a utility and a district unsized, whatever the volume: its patterns took whole numbers "
+      "only, so the engine's will-serve line for a need under an acre-foot has gone out sized since the engine began "
+      "to say such a need to two decimals")
+_swlt16 = _eslt16.sweep_letters()
+with open(os.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8") as _fhlt16:
+    _applt16 = _fhlt16.read()
+_ovlt16 = _applt16[_applt16.index("    overview = {\n"):]
+_ovlt16 = _ovlt16[:_ovlt16.index("\n    }\n")]
+check(_swlt16["sites"] == 1500 and _swlt16["letters"] > 5000 and _swlt16["lines"] > 150000 and not _swlt16["hits"]
+      and _eslt16.self_test(quiet=True) == 0
+      and [_w for _w, _x in _eslt16.defects("is permittable on 423 acres over the True: permit class")]
+      == ["a value printed raw"]
+      and [_w for _w, _x in _eslt16.defects("along the nearest 345.0 kV line")] == ["a value printed raw"]
+      and not _eslt16.defects("nearest line is 7.0 kV 0.6 mi away — a distribution feeder")
+      and [_w for _w, _x in _eslt16.defects("about 0 acres at 0.00000, 0.00000")] == ["a nought that says nothing"]
+      and not _eslt16.defects("about 0.40 acres at 30.10000, -97.90000")
+      and all(f'"{_k}": ' in _ovlt16 for _k in list(_eslt16.OVERVIEW) + ["gcd"]),
+      f"  the sweep tool reads the letters of {_swlt16['sites']:,} drawn sites, {_swlt16['letters']:,} letters and "
+      f"{_swlt16['lines']:,} lines, and finds no defect ({len(_swlt16['hits'])} hits). It tells a test's answer "
+      "printed where its subject was meant, and a whole voltage said as a float, from a feeder's 7.0 kV. Every field "
+      "it draws for a site is one the portal's own payload carries")
+del (_rdlt16, _eslt16, _prlt16, _vflt16, _Olt16, _sitelt16, _planlt16, _linelt16, _Qlt16, _RESTlt16, _plt16, _ASKlt16,
+     _RElt16, _WElt16, _ASKSlt16, _WSlt16, _UNSlt16, _T4lt16, _ENGlt16, _ASKGlt16, _swlt16, _fhlt16, _applt16,
+     _ovlt16)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

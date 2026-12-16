@@ -53,6 +53,20 @@ TARGETS = {
     "residential": {"label": "master-planned residential", "load_mw": 10.0, "water_afy": 800.0, "acres": (300.0, 3000.0)},
     "land": {"label": "land investment", "load_mw": 0.0, "water_afy": 0.0, "acres": (100.0, 5000.0)},
 }
+# A target's use with its article, for a sentence. The labels above are headings ("industrial / manufacturing",
+# "master-planned residential"), and a sentence built on one asked a city "what a industrial / manufacturing needs"
+# and told a utility a tract was under study "for data center" (2026-12-16).
+TARGET_NOUNS = {"data_center": "a data center", "industrial": "an industrial or manufacturing site",
+                "residential": "a master-planned residential community", "land": "a land investment"}
+
+
+def as_a(target: dict) -> str:
+    """A target's use as a sentence says it: "a data center". A target whose use is none of TARGETS is said by its
+    label, and one with neither as a development."""
+    label = target.get("label")
+    return TARGET_NOUNS.get(str(target.get("use") or "")) or (f"{label} use" if label else "a development")
+
+
 WEIGHTS = {
     "data_center": {"power": 0.30, "water": 0.20, "development": 0.15, "transportation": 0.10, "land": 0.10, "commercial": 0.15},
     "industrial": {"power": 0.20, "water": 0.15, "development": 0.15, "transportation": 0.25, "land": 0.10, "commercial": 0.15},

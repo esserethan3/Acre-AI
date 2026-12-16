@@ -6008,9 +6008,22 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
   nothing. Its smoke job, tests run 3712 (id 49678243087), passed every step from 23:54 to 23:59 UTC, in 5.4
   minutes, on its first attempt: its checkout took 67 seconds. #294 merged with a merge commit, `99fc8303`, at
-  23:59 UTC. The push that merged it started the full job on main, run 3713 (id 49679119963), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  23:59 UTC. The push that merged it ran the full job, run 3713 (id 49679119963), from 23:59 UTC on 2026-12-15 to
+  00:16 on 2026-12-16: every suite and the type check passed, in 16.4 minutes, against run 3711's 21.5. The ETL
+  suite took 7.8 minutes against 8.9, the app smoke 16 seconds against 16, the presentation suite 48 against 57,
+  the portal suite 106 against 147, the tenancy suite 39 against 45 and the type check 84 against 109; the
+  checkout took 64 seconds against 175. The job ended 13.6 minutes inside its 30-minute limit. The merge commit
+  went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #295:* Guadalupe County GCD's production rule in brief, and what to ask the District, `e0009c17`.
+  `checks.sh` ran twice. Its first run, from 00:14 UTC, was ended at about 00:22 by a restart of this machine, in
+  the presentation suite, with the ETL suite passed in full and nothing pushed: the commit and the scratch files
+  were as they had been. Its second run passed in full in 17.4 minutes (00:23 to 00:40 UTC), its ETL suite at
+  9,472 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3714 (id 49685793970), passed every step from
+  00:41 to 00:46 UTC, in 5.0 minutes, on its first attempt: its checkout took 50 seconds. #295 merged with a merge
+  commit, `d803d9a8`, at 00:47 UTC. The push that merged it started the full job on main, run 3715 (id
+  49686670887), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8363,20 +8376,26 @@ line that needs another of the parcel's fields stays silent there, which is not 
   `docs/video/acre-ai-central-texas/memos/Gillespie_A0511-0023-000000-00.md` says Hill Country UWCD "caps
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
-- **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine and the land score are swept in
-  the suite by `platform/qa/engine_sweep.py`, for lines that print a missing value, a placeholder or a nought that
-  says nothing, and for the line linter's patterns (the last three sections of this document). The oilfield lens's
-  rows have the linter itself, and a scratch sweep of 300 points on this machine's stores, 6,278 sentences, found
-  no missing value. The memo builders, the portal's renderers and the video's narration builder are not swept, and
-  three defects of theirs are known. The memo's tenure clause says "at least 0 years" of a floor under one year
-  (`platform/portal/memo.py`). The narration builder says "1 water wells on record" of a count of one, and its
-  pattern for the cap sentence reads a whole number of acre-feet, so a tract whose volume is under one acre-foot
-  gets no narrated line of the cap (`platform/video/ctx/build_narration.py`). Two more things are not mended. The
-  engines print a nought they are given for a quantity that cannot be nought, other than a voltage: an elevation
-  model at 0 m, a well field of median depth 0 ft. And how many real records hold a count of one, the placeholder
-  for a voltage, or a tract under an acre in a district with a cap, was not measured, since the county rolls are
-  not on this machine. One is known to hold a count of one: a Comal County memo of 2026-09-23 kept under
-  `platform/docs/meeting/fallback/` says "1 supply wells".
+- **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score and the
+  verification letters are swept in the suite by `platform/qa/engine_sweep.py`, for lines that print a missing
+  value, a placeholder, a value printed raw or a nought that says nothing, and for the line linter's patterns (the
+  sections from "No line of the readiness engine prints a missing value" to "A number said as it is", and "The
+  verification letters say what the record holds"). The oilfield lens's rows have the linter itself, and a scratch
+  sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The memo builder's own
+  sentences, the portal's other renderers and the video's narration builder are not swept. A first look at the
+  memo's on drawn records (2026-12-16, `platform/portal/memo.py`) found these, which are the next change: its next
+  actions say "the nearest — kV line" of an unrecorded voltage, HIFLD's placeholder as a voltage, "345.0 kV", and
+  "0 MW" and "permitted production for 0 acre-feet a year" of a target with no load or need. Its analysis says
+  "holding for at least 0 years" of a floor under one year, "against 0 acre-feet a year", a doubled space in its
+  list of weak components, and "for a industrial / manufacturing" of a target's label. The narration builder says
+  "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a whole number of
+  acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
+  (`platform/video/ctx/build_narration.py`). Two more things are not mended. The engines print a nought they are
+  given for a quantity that cannot be nought, other than a voltage: an elevation model at 0 m, a well field of
+  median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract
+  under an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is
+  known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
+  says "1 supply wells".
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19553,3 +19572,75 @@ with the older sentence is restated: the sentence is said of no entry. The suite
 9,472 checks, where it had 9,470, two more. Main's engine and store were read beside these on 8,000 drawn
 records: of the 7,928 outside the District none differs, and in the 72 inside it no score moves. The store's
 quotes are as they were, 1,302 and none amiss. Pyright finds no error in the engine.
+
+## The verification letters say what the record holds (2026-12-16)
+
+**Why.** The portal drafts the requests a site sends to the people who can answer them
+(`platform/portal/verify.py`): a utility for capacity, a groundwater district for what is permittable, a water
+or sewer utility for a will-serve, a city for zoning, TxDOT for a driveway, a title company. A user sends them
+under a workspace's name. The sweep of the engines had not reached them. They were read on a made-up site while
+the memo builder was being looked at for a tenure clause recorded on 2026-12-15, and the inquiry to the district
+said: "whether about 1,500 acre-feet a year is permittable on 423 acres over the True".
+
+| What a letter said | Of | Now |
+|---|---|---|
+| "permittable on 423 acres over the True" | every inquiry over a named aquifer | "over the Trinity aquifer" |
+| "along the nearest 345.0 kV line" | every request to a utility | "the nearest 345 kV line" |
+| "the nearest -999999.0 kV line" | HIFLD's mark for an unrecorded voltage | "the nearest transmission line" |
+| "the nearest  kV line" | no voltage on the record | "the nearest transmission line" |
+| "about 0 acres at 0.00000, 0.00000" | no acreage, no coordinates | left out of the subject |
+| "about 0 acres", "about 1 acres" | a tract under half an acre, and of one | "about 0.40 acres", "about 1 acre" |
+| "about 0 acre-feet a year" | a need under half an acre-foot | "about 0.40 acre-feet a year" |
+| "capacity for 8 MW" | a load of 7.5 MW | "capacity for 7.5 MW" |
+| "for data center" | the program, by a target's label | "for a data center" |
+| "what a industrial / manufacturing needs" | asked of a city | "what an industrial or manufacturing site needs" |
+| "a new load of 0 MW" | a letter drafted by hand, no load or need | asked unsized |
+
+The first is the worst, and it was in every one. The aquifer was written `_named(aquifer) or 'aquifer'`, and
+`_named` answers True or False, so the name was never printed. For each of the 96 districts of the rules store,
+on a tract whose aquifer the record names, the inquiry said "over the True": 96 of 96. Where the record named
+none it said "over the aquifer".
+
+The sweep tool now reads the letters as it reads the engines. On 1,500 drawn sites it read 5,258 suggested
+letters and 188,853 lines, with a letter of each kind drafted by hand and the summary of an answer. On main's
+letters it finds 26,804 defects: 19,897 a nought that says nothing, 2,909 a count of one with a plural, 1,570 a
+value printed raw, 1,065 a missing value (each also a doubled space) and 298 the placeholder said as a voltage.
+On these it finds none. A drawn site is not a real one: the counts say what the code could print, not how many
+letters carried it.
+
+### What moved
+
+- **`platform/portal/verify.py`.** Four small helpers and the lines that use them: the questions of a plan, a
+  letter's subject, its program and its first asks, and the one-line summary of an answer. They say an acreage, a
+  voltage and a volume with the engine's own functions (`acres_phrase`, `volts`, `_afy`).
+- **`readiness.py`.** `TARGET_NOUNS` and `as_a(target)`: a target's use with its article. The labels are headings
+  ("industrial / manufacturing", "master-planned residential") and stay as they are. No line of the engine moved.
+- **`platform/portal/present.py`.** The three patterns by which a presentation asks a utility and a district
+  unsized took whole numbers only. They take a volume as it is now said, with decimals or as "under 0.01". One of
+  them has missed since #291, when the engine began to say a need under an acre-foot to two decimals: the
+  will-serve line of such a need went out sized. The default targets need none, or 300 to 1,500 acre-feet, so only
+  a target set by hand could have shown it.
+- **`platform/qa/engine_sweep.py`.** `sweep_letters`, the `--sites` option, and three more shapes: a value printed
+  raw (True or False, a whole voltage or load said as a float), a volume of "0 acre-feet", and a tract or a
+  coordinate of nought. The engines' own lines show none of them. The tool's row in `platform/qa/README.md` says
+  so.
+
+### What is not done
+
+- **A request already drafted keeps its text.** The portal stores a request's question and letter when it is
+  drafted (`_draft_request` in `platform/portal/app.py`). One drafted before this change, to a district over a
+  named aquifer, says "over the True" in its question and its letter, and nothing here reads or rewrites a
+  workspace's rows. Whether any was sent is for Ethan to look at.
+- **The memo builder's own sentences are not mended here.** What a first look found is in the item on what is not
+  yet swept. They are the next change, and `as_a` is there for the memo's lead sentence.
+- **The letters' other sentences were read by the sweep, not rewritten.** The asks that carry no figure of the
+  record are as they were.
+
+### Tests
+
+A new block of six checks: the district inquiry and the aquifer, the voltage and the load, a letter's subject
+and its program, a need under an acre-foot and a target with none, the presentation's patterns on a volume as it
+is now said, and the sweep of the letters at its default size with the fields it draws held to the portal's own
+payload. The portal's and the presentation's own suites, which this change does not touch, pass as they are. The
+ETL suite passed in full on this machine: 9,478 checks, where it had 9,472, six more. Pyright finds no error in
+the four modules.

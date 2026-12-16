@@ -6054,9 +6054,20 @@ record cites by hash is on `main`.
   checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
   change, and ran nothing. Its smoke job, tests run 3720 (id 49702080359), passed every step from 02:30 to 02:35
   UTC, in 5.5 minutes, on its first attempt: its checkout took 76 seconds. #298 merged with a merge commit,
-  `79f623c6`, at 02:35 UTC. The push that merged it started the full job on main, run 3721 (id 49702930033), which
-  had not ended when this was written: its figures are owed to the next record. The merge commit went to the
-  working branch with the commit after it, under that commit's `checks.sh`.
+  `79f623c6`, at 02:35 UTC. The push that merged it ran the full job, run 3721 (id 49702930033), from 02:36 to
+  02:55 UTC: every suite and the type check passed, in 19.6 minutes, against run 3719's 15.6. The ETL suite took
+  9.0 minutes against 6.8, the app smoke 17 seconds against 17, the presentation suite 57 against 45, the portal
+  suite 144 against 103, the tenancy suite 44 against 35 and the type check 107 against 84; the checkout took 63
+  seconds against 62. The job ended 10.4 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #299:* the research plan sending a district's application threshold to the district, `1fdfe61f`.
+  `checks.sh` passed in full in 16.8 minutes (02:46 to 03:03 UTC), its ETL suite at 9,489 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3722 (id 49706804489), passed every step from 03:04 to 03:09 UTC, in 5.9
+  minutes, on its first attempt: its checkout took 55 seconds. #299 merged with a merge commit, `2799810f`, at
+  03:10 UTC. The push that merged it started the full job on main, run 3723 (id 49707695913), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8438,6 +8449,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   same for power, where the portal's own suite pins it: the utility's verified answer verifies every power
   question, the interconnection agreement among them. Nothing was changed here. Whether the plan should follow the
   read, question by question, is Ethan's to say.
+- **The thresholds a need does not reach (from 2026-12-16):** the water read says a district's application
+  threshold only where the target's need reaches it. A land-investment target states no need and is told nothing
+  of them. The developer presentation now says each one it is given as the rule alone, but which ones it is given
+  still follows the volume its target assumes. To do: have the read state every threshold of the district, the
+  ones no need reaches as rules (`threshold_rule` in `readiness.py` says one), so that both read the same whatever
+  is assumed.
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19840,3 +19857,72 @@ question the water read asks, of every district, held to its route: the district
 general lines. And four lines of the older rules, as they were. The portal's own suite, which this change does
 not touch, passes as it is. The ETL suite passed in full on this machine: 9,489 checks, where it had 9,486,
 three more. Pyright finds no error in the module.
+
+## The presentation says a district's rule without the target's volume (2026-12-16)
+
+**Why.** The developer presentation (`platform/portal/present.py`) shows the portal's facts without the scoring
+model, and leaves the default target's assumptions out of every line: its load, its water volume, its acreage
+range. Its own suite says why: the volume is an assumption, not a fact of the tract. Its patterns are older than
+the lines the water read has gained since 2026-12-14, and those went through with the assumed volume in them:
+"at 1,500 acre-ft/yr an application is over the 150 acre-ft a year at which the rules ask ...". Two lines as old
+as the patterns went through as well: a confirmed volume held against the volume asked, and the land read's line
+on the target's acreage range.
+
+Measured on main. Of the water read of every district, on four acreages, with a utility and without, at three
+needs (35,576 lines), the presentation kept 784 threshold lines and 50 estimates with the assumed volume in
+them. On 800 drawn records, each read against two targets of its use that differ in volume, load and acreage
+range, 676 kept lines moved with the target: 307 that hold a confirmed volume against the volume asked, 241
+threshold lines, 113 that say "within the 1,357–24,680 acre target", 13 that hold the need to a district's
+figures, 1 question on a figure by well depth that ends "against 1,234 needed", and 1 question that a need
+selects without saying it.
+
+Two water lines also went whole, for a word of the oil and gas vocabulary. "Whether any surface-water right is
+for sale or lease in this basin" went for "lease", 2,352 times in that grid: every record with a water right
+near. And Lower Trinity GCD's threshold that asks a hydrogeological report with the Drilling Permit application
+went for "drilling permit" (16 times): the permit is the district's, to drill a water well.
+
+### What moved
+
+- **`readiness.py`.** `threshold_rule(name, th)` says a threshold as the rule it is, with no need held to it:
+  "Brazos Valley GCD: of an application over 400 and under 800 acre-ft a year the rules ask an evaluation of the
+  projected effect of the withdrawal ...". A band is said with both ends, since the lower one alone would say of
+  every larger application what the rules ask only up to the next threshold. `threshold_reach(th)` is how a
+  threshold's line ends, from its verb; `threshold_line` ends with it and says what it said, to the byte, on 5,310
+  calls over every item of the store. The engine's output on 1,200 drawn records and the district grid is the same
+  as main's.
+- **`platform/portal/present.py`, the threshold.** A threshold line is traced to its item in the rules store by
+  how it ends, and said again as the engine's rule. One whose item is not found stays as it was and goes with the
+  target's other lines.
+- **The lines that only measure an assumption go**, as the older ones do: a need held to a district's figures by
+  zone, by depth, by aquifer or by well ("... is within the ...", "... is over the ...", "the district's rule
+  supports ..."), a confirmed volume held against the volume asked, and the land read's "within the ... acre
+  target". The district's rule and the confirmation itself are facts, and stay.
+- **The question on a figure by well depth** keeps what the tract would be permitted at the least of the figures,
+  and loses "against 1,234 needed".
+- **Two water subjects are read past by the oil and gas test**, and no other: a surface-water right for sale or
+  lease, and the Drilling Permit in a district's rule on an application. A line that also names an oil and gas
+  lease still goes.
+
+### What is not done
+
+- **Which thresholds are said still follows the assumed volume.** The rule is said without it, and a threshold the
+  volume does not reach is not said. That is in the list of open items. One question is asked only where a need
+  falls between two figures: "that one tract may hold a permit in each aquifer beneath it". It says nothing of the
+  need, and was left.
+- **A band's upper end is said as the store holds it**: "under 2,000,001 gallons a year" of a rule that prints
+  2,000,000 as the most. It is exact, and reads oddly.
+- **The target's own figures still travel in the response**, under its `target` key, as the request gave them.
+  Only sentences measured against them go. Whether a screen of the presentation draws that key was not looked at.
+- **The presentation's own suite was not touched.** It passes as it is, and the new checks are in the ETL suite.
+
+### Tests
+
+A new block of five checks. The rule's own words, for six made-up items, with the line of a need at hand as it
+was. Every item of the rules store, read at a need inside it on three acreages, said by the presentation as the
+engine's rule. On drawn records, each read against two targets: the facts, estimates and penalties kept are the
+same lines, and no kept line carries a figure of the target. The same of the water read of every district at no
+need and at four, where every line that went is one that measures the target's volume. And the single lines: the
+question by well depth, the acreage range, the confirmed volume, the surface-water right and the Drilling
+Permit. The ETL suite passed in full on this machine: 9,494 checks, where it had 9,489, five more. The
+presentation's own suite, the portal's and the sweep tool pass as they are. Pyright finds no error in the two
+modules.

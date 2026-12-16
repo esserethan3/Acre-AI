@@ -54503,6 +54503,116 @@ check(_swmm16["records"] == 600 and _swmm16["lines"] > 5000 and not _swmm16["hit
 del (_rdmm16, _esmm16, _mmm16, _prmm16, _OVmm16, _sitemm16, _tcmm16, _UNDERmm16, _s04mm16, _W3mm16, _leadmm16,
      _watermm16, _OPENmm16, _ASKmm16, _namm16, _landmm16, _swmm16, _fhmm16, _srcmm16, _sentmm16, _readmm16, _drawnmm16)
 
+# -------------------- the memos' heads say what the record holds (2026-12-16)
+# The acquisition memo and the property fact memo opened on "{acres or 0:,.1f} acres" and "{lat or 0:.5f}, {lon or
+# 0:.5f}": a tract with no acreage or no coordinates on the record was "0.0 acres" at "0.00000, 0.00000", and one of
+# 0.04 acres was "0.0 acres" too. The target was given in whole numbers, a load of 7.5 MW as "8 MW" and a need of 0.4
+# acre-feet as "0 acre-ft/yr", and a land investment as "0 MW, 0 acre-ft/yr". The evidence register said "roll
+# acreage 0.0 ac; no drawn outline held to check it against" of an account with no acreage on the roll, whether or
+# not its outline was held. A scan of the source found 36 f-string fields that print a nought where a value is
+# missing, 22 of them in the memo builder. Those and the register's are mended, the sweep reads the two memos as
+# rendered, and the scan's list is held here to the 13 that were looked at and left.
+print("\nThe memos' heads say what the record holds")
+import readiness as _rdhd16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import criteria as _crhd16                                                    # noqa: E402
+import engine_sweep as _eshd16                                                # noqa: E402
+import evidence as _evhd16                                                    # noqa: E402
+import memo as _mhd16                                                         # noqa: E402
+
+_NOAChd16, _NOXYhd16 = "acreage not on the record", "coordinates not on the record"
+_tfhd16 = _mhd16._target_figures
+_Thd16 = {_u: dict(_rdhd16.TARGETS[_u], use=_u) for _u in _rdhd16.TARGETS}
+check([_mhd16._acres_head(_v) for _v in (423.0, 1.0, 0.04, 0, None, "x")]
+      == ["423.0 acres", "1.0 acres", "0.04 acres", _NOAChd16, _NOAChd16, _NOAChd16]
+      and _mhd16._size({"acres": 423.0, "acres_basis": "district legal acreage"})
+      == "423.0 acres — district legal acreage"
+      and _mhd16._size({"acres": 0.04}) == "0.04 acres — mapped polygon" and _mhd16._size({}) == _NOAChd16
+      and _mhd16._centroid({"lat": 30.1, "lon": -97.9}) == "30.10000, -97.90000"
+      and _mhd16._centroid({"lat": 30.1, "lon": -97.9}, " (centroid)") == "30.10000, -97.90000 (centroid)"
+      and [_mhd16._centroid(_o, " (centroid)") for _o in ({}, {"lat": 30.1}, {"lat": 0, "lon": 0})] == [_NOXYhd16] * 3
+      and _tfhd16(_Thd16["data_center"]) == ", 150 MW, 1,500 acre-ft/yr" and _tfhd16(_Thd16["land"]) == ""
+      and _tfhd16(dict(_Thd16["industrial"], load_mw=7.5, water_afy=0.4)) == ", 7.5 MW, 0.40 acre-ft/yr"
+      and _mhd16._target_line({"target": _Thd16["data_center"]})
+      == "target: data center, 150 MW, 1,500 acre-ft/yr, 200–600 acres"
+      and _mhd16._target_line({"target": _Thd16["land"]}) == "target: land investment, 100–5,000 acres"
+      and _mhd16._target_line({"target": {"label": "ranch"}}) == "target: ranch" and _mhd16._target_line({}) == ""
+      and _mhd16._net_of_gross({"net_acres": 300.2, "gross_acres": 423.0}) == "Net developable 300 of 423 gross acres"
+      and _mhd16._net_of_gross({}) == "Net developable acreage not measured"
+      and _mhd16._acreage_p({"acquisition_acres": None, "polygon_acres": None}) == "<p>Acreage: none on the record.</p>"
+      and "acquisition <b>423.0 acres</b> (roll); mapped polygon 420.1 acres"
+      in _mhd16._acreage_p({"acquisition_acres": 423.0, "acquisition_basis": "roll", "polygon_acres": 420.1}),
+      "a memo's head gives a tract's acres to one decimal, to two under an acre, and says so where the record holds "
+      "none, where it read 0.0 acres. Coordinates are given or said to be missing, where they read 0.00000, 0.00000. "
+      "A target is given by the figures it has, as they are: 7.5 MW and 0.40 acre-ft/yr, and neither of a land "
+      "investment")
+
+
+def _sitehd16(use="data_center", **record):
+    """A site payload as the portal builds it, for the demonstration record with these fields over it."""
+    _rec = dict(_rdhd16.DEMO, **{_k.replace("__", "."): _v for _k, _v in record.items()})
+    _r = _rdhd16.readiness(_rec, use)
+    _o = dict({_k: _rec.get(_f) for _k, _f in _eshd16.overview_fields(_REPO).items()}, acres=_crhd16.acres_of(_rec))
+    _s = {"county": "Example", "apn": "R000", "overview": _o,
+          "sections": {_k: dict(_r["detail"][_k], lines={}) for _k in _mhd16.COMPONENTS}, "target": _r["target"],
+          "readiness": _r["readiness"], "verdict": _r["verdict"], "reasons": _r["reasons"], "coverage": _r["coverage"],
+          "weights": _r["weights"], "success_probability": _r["success_probability"], "confirm": _r["confirm"],
+          "penalties": _r["penalties"], "decisive": _r.get("decisive") or [], "order": _r.get("order") or []}
+    return dict(_s, analysis=_mhd16.analysis(_s))
+
+
+_WShd16 = {"name": "Example workspace"}
+_mdhd16 = _mhd16.markdown(_sitehd16(location__lat=30.1, location__lon=-97.9), _WShd16).split("\n")
+_md0hd16 = _mhd16.markdown(_sitehd16("land", parcel__gross_acres=None), _WShd16).split("\n")
+_fmhd16 = _mhd16.facts_markdown(_sitehd16(location__lat=30.1, location__lon=-97.9), _WShd16).split("\n")
+_fm0hd16 = _mhd16.facts_markdown(_sitehd16(parcel__gross_acres=None), _WShd16).split("\n")
+_achd16 = _crhd16.acres_of(_rdhd16.DEMO)
+check(_achd16 > 1 and _re.match(r"\*\*ACRE SCORE \d+/100 — [A-Z -]+\*\* · " + _re.escape(f"{_achd16:,.1f}")
+                                + r" acres · target data center, 150 MW, 1,500 acre-ft/yr$", _mdhd16[2])
+      and _re.match(r"\*\*ACRE SCORE \d+/100 — [A-Z -]+\*\* · acreage not on the record · target land investment$",
+                    _md0hd16[2])
+      and _fmhd16[2] == f"{_achd16:,.1f} acres — mapped polygon · 30.10000, -97.90000"
+      and _fm0hd16[2] == f"{_NOAChd16} · {_NOXYhd16}"
+      and not any(_eshd16.defects(_x) for _x in (_mdhd16[2], _md0hd16[2], _fmhd16[2], _fm0hd16[2]))
+      and [_w for _w, _x in _eshd16.defects("**ACRE SCORE 57/100 — INVESTIGATE** · 0.0 acres · target data center")]
+      == ["a nought that says nothing"]
+      and not _eshd16.defects("0.00 acres is under the 100-acre floor — an assemblage"),
+      "  the acquisition memo's markdown and the property fact memo's open on what the record holds, for the "
+      "demonstration record and for one with no acreage and no coordinates. The sweep tool tells a head of 0.0 acres, "
+      "and leaves the engine's own line on a tract's acres to the engine's sweep")
+
+
+def _acrehd16(overview, outline=None):
+    """The evidence register's acreage finding for a made-up account."""
+    _f = _evhd16.findings({"county": "Kendall", "apn": "X-1", "overview": overview, "lines": {}}, outline)
+    return next((_x["status"], _x["value"], _x["claim"]) for _x in _f if _x["key"] == "acreage")
+
+
+check(_acrehd16({"acres": 150.4})
+      == ("unavailable", 150.4, "roll acreage 150.4 ac; no drawn outline held to check it against")
+      and _acrehd16({"acres": None}, {"drawn_acres": 150.4})
+      == ("reported", 150.4, "no acreage on the roll; the drawn outline measures 150.4 ac")
+      and _acrehd16({}) == ("unavailable", None, "no acreage on the roll, and no drawn outline held")
+      and _acrehd16({"acres": 150.4}, {"drawn_acres": 150.4})
+      == ("reported", 150.4, "roll acreage 150.4 ac; the drawn outline measures 150.4 ac (0% apart)")
+      and _acrehd16({"acres": 150.4}, {"drawn_acres": 120.0})[0] == "conflict",
+      "  the evidence register says which of the two acreages it holds: the roll's alone, the outline's alone where "
+      "the roll holds none, or neither. It said 'roll acreage 0.0 ac; no drawn outline held' of the last two")
+_scanhd16 = {_k: len(_v) for _k, _v in _eshd16.nought_for_missing(_REPO).items()}
+_smhd16 = _eshd16.sweep_memo(60)
+check(_scanhd16 == {"criteria.py": 2, "platform/portal/aerial.py": 3, "platform/portal/offers.py": 1,
+                    "platform/portal/present.py": 1, "platform/video/ctx/deliverables.py": 2, "strategyscore.py": 4}
+      and _smhd16["records"] == 60 and _smhd16["lines"] > 2000 and not _smhd16["hits"]
+      and _eshd16.self_test(quiet=True) == 0,
+      "  a scan of the source lists every f-string field that prints a nought where a value is missing: none in the "
+      f"memo builder, the letters or the evidence register, and {sum(_scanhd16.values())} elsewhere that were looked "
+      "at and left (an alternate text, two ranked lists, a table, four lines of the lot score, and two counts that "
+      "may be nought). A new one fails here until it is looked at. The sweep reads the memos as rendered: "
+      f"{_smhd16['lines']:,} lines of {_smhd16['records']} drawn records here, and the block above at its default size")
+del (_rdhd16, _crhd16, _eshd16, _evhd16, _mhd16, _NOAChd16, _NOXYhd16, _tfhd16, _Thd16, _sitehd16, _WShd16, _mdhd16,
+     _md0hd16, _fmhd16, _fm0hd16, _achd16, _acrehd16, _scanhd16, _smhd16)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

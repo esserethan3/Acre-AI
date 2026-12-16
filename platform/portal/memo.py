@@ -73,6 +73,46 @@ def _pct(v) -> str:
     return "—" if v is None else f"{100 * v:.0f}%"
 
 
+# WHAT A MEMO'S HEAD SAYS OF A TRACT AND A TARGET (2026-12-16). The heads and the overview tables printed
+# "{acres or 0:,.1f} acres" and "{lat or 0:.5f}, {lon or 0:.5f}", so a tract with no acreage or no coordinates on the
+# record was "0.0 acres" at "0.00000, 0.00000", and one of 0.04 acres "0.0 acres" too. The target was given by whole
+# numbers: a load of 7.5 MW as "8 MW", a need of 0.4 acre-feet as "0 acre-ft/yr". Each is said by one of these.
+def _acres_head(v) -> str:
+    """A tract's acres as a memo's head gives them: to one decimal, to two under one acre, and a plain statement
+    where the record holds none."""
+    n = _n(v)
+    if n is None or n <= 0:
+        return "acreage not on the record"
+    return f"{n:,.2f} acres" if n < 1 else f"{n:,.1f} acres"
+
+
+def _size(o: dict) -> str:
+    """The tract's acres with the basis of the figure, or the plain statement alone where the record holds none."""
+    n = _n(o.get("acres"))
+    return _acres_head(n) + (f" — {o.get('acres_basis') or 'mapped polygon'}" if n is not None and n > 0 else "")
+
+
+def _centroid(o: dict, note: str = "") -> str:
+    """The centroid's coordinates, with a note after them if one is given, or a plain statement that the record
+    holds none."""
+    lat, lon = _n(o.get("lat")), _n(o.get("lon"))
+    return f"{lat:.5f}, {lon:.5f}{note}" if lat and lon else "coordinates not on the record"
+
+
+def _target_figures(t: dict) -> str:
+    """A target's load and its need as they are, each after a comma, and nothing of one the target does not have:
+    ", 150 MW, 1,500 acre-ft/yr"."""
+    load, need = _n(t.get("load_mw")) or 0.0, _n(t.get("water_afy")) or 0.0
+    return (f", {load:,.10g} MW" if load > 0 else "") + (f", {_rd._afy(need)} acre-ft/yr" if need > 0 else "")
+
+
+def _net_of_gross(lots: dict) -> str:
+    """The lot test's net developable acres of the gross, or a plain statement where it measured none."""
+    net, gross = _n(lots.get("net_acres")), _n(lots.get("gross_acres"))
+    return (f"Net developable {net:,.0f} of {gross:,.0f} gross acres" if net is not None and gross
+            else "Net developable acreage not measured")
+
+
 def _stamp(v, none_text: str) -> str:
     """A stamped field's three states, kept apart: never read (None) is "not evaluated", read and
     empty ("NONE") is the row's own words for none, anything else is the value. A parcel the pass
@@ -683,8 +723,14 @@ def _strategy_line(site: dict) -> str:
 def _acreage_p(a) -> str:
     if not a:
         return ""
-    return (f"<p>Acreage: acquisition <b>{a['acquisition_acres'] or 0:,.1f}</b> acres ({_esc(a['acquisition_basis'])}); mapped polygon "
-            f"{a['polygon_acres'] or 0:,.1f}" + (f"; district legal {a['legal_acres']:,.1f}" if a.get("legal_acres") else "")
+    acq, poly = _n(a.get("acquisition_acres")), _n(a.get("polygon_acres"))
+    if not acq and not poly:
+        return "<p>Acreage: none on the record.</p>"
+    return ("<p>Acreage: "
+            + (f"acquisition <b>{_acres_head(acq)}</b> ({_esc(a.get('acquisition_basis'))})" if acq
+               else "no acquisition acreage on the record")
+            + (f"; mapped polygon {_acres_head(poly)}" if poly else "; no mapped polygon measured")
+            + (f"; district legal {a['legal_acres']:,.1f}" if a.get("legal_acres") else "")
             + (f"; <b>material discrepancy, {a['discrepancy_pct']:.0f}% apart</b>" if a.get("material_discrepancy") else "")
             + (f"; net developable {a['net_developable_acres']:,.0f} (estimated from the polygon, not the acquisition acreage)" if a.get("net_developable_acres") else "")
             + ".</p>")
@@ -724,7 +770,7 @@ def _strategy_html(site: dict) -> str:
             + f"<table><tr><th>Component</th><th>Weight</th><th>Value used</th><th>Confidence</th><th>Drivers</th></tr>{rows}</table>"
             + (f"<p>Financial: <b>{_esc(lots.get('financial_label'))}</b></p>" if lots.get("financial_label") else "")
             + (f"<p>Lot test: <b>{_esc(lots.get('verdict'))}</b>{(' — ' + _esc(lots['why'])) if lots.get('why') else ''}. "
-               f"Net developable {lots.get('net_acres') or 0:,.0f} of {lots.get('gross_acres') or 0:,.0f} gross acres; absorption "
+               f"{_net_of_gross(lots)}; absorption "
                f"{lots.get('absorption_months_per_lot')} months a lot ({_esc(lots.get('absorption_source') or '')}).</p>"
                f"<table><tr><th>Product</th><th>Lots</th><th>Street ROW ac</th><th>Sell-out, months</th><th>Required $/lot</th><th>Asking band</th>"
                f"<th>{'Finding' if lots.get('supported') else 'Indicative only (not a finding)'}</th></tr>{prod}</table>"
@@ -762,14 +808,17 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                   f"<div style='text-align:right'><div class=score>{'—' if r is None else round(r)}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>ACRE SCORE</div>"
                   f"<div style='margin-top:6px'><span class='verdict {_cls(v)}'>{_esc(v)}</span></div></div></div>")
     head_target = (f"screened for: develop and sell lots, {_rd.figure(t['acres'][0])}+ acquisition acres" if strat else
-                   f"target: {_esc(use)}, {t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {_rd.figure(t['acres'][0])}–{_rd.figure(t['acres'][1])} acres")
+                   f"target: {_esc(use)}{_target_figures(t)}, "
+                   f"{_rd.figure(t['acres'][0])}–{_rd.figure(t['acres'][1])} acres")
     rec_html = (f"<div class=rec><b>SCREENING RESULT</b> — ranked by the develop-and-sell-lots score. "
                 f"{_esc((d_.get('lots') or {}).get('financial_label') or '')}. This memo screens the tract; it does not establish profitability, "
                 f"utility capacity, legal access or development approval.</div>") if strat else (
                 f"<div class=rec><b>{rec_word}</b>" + (f" — {_esc(top)}" if top else "") + "<br>" + " ".join(f"<p>{_esc(p)}</p>" for p in (site.get('analysis') or [])[:2]) + "</div>")
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre memo — {_esc(site['county'])} County {_esc(site['apn'])}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · ACQUISITION MEMO</div><h1>{_esc(site['county'])} County, parcel {_esc(site['apn'])}</h1>"
-             f"<div class=mute>{o.get('acres') or 0:,.1f} acres · {'' if strat else _esc(o.get('site_class') or '') + ' · '}{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {head_target}</div>"
+             f"<div class=mute>{_acres_head(o.get('acres'))} · "
+             f"{'' if strat or not o.get('site_class') else _esc(o['site_class']) + ' · '}"
+             f"{_centroid(o)} · {head_target}</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div>"
              + head_score,
              rec_html,
@@ -777,8 +826,10 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<div class=tiles>{tiles}</div>",
              _decisive_html(site),
              "<h2>1 · Site overview</h2><table>"
-             f"<tr><th>Location</th><td>{_esc(site['county'])} County · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}</td></tr>"
-             f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres{'' if strat else ' (' + _esc(o.get('site_class') or '') + ')'} — {_esc(o.get('acres_basis') or 'mapped polygon')}"
+             f"<tr><th>Location</th><td>{_esc(site['county'])} County · {_centroid(o)}</td></tr>"
+             f"<tr><th>Size</th><td>{_acres_head(o.get('acres'))}"
+             f"{'' if strat or not o.get('site_class') else ' (' + _esc(o['site_class']) + ')'}"
+             f"{' — ' + _esc(o.get('acres_basis') or 'mapped polygon') if (_n(o.get('acres')) or 0) > 0 else ''}"
              + (f"; mapped polygon {o['polygon_acres']:,.1f} acres, <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>"
                 if (o.get("acres_discrepancy_pct") or 0) >= 10 and o.get("polygon_acres") else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
@@ -864,8 +915,9 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
 def markdown(site: dict, ws: dict) -> str:
     o = site["overview"]; s = site["sections"]; t = site["target"]
     L = [f"# Acre acquisition memo — {site['county']} County, parcel {site['apn']}", "",
-         f"**ACRE SCORE {'—' if site['readiness'] is None else round(site['readiness'])}/100 — {site['verdict']}** · {o.get('acres') or 0:,.1f} acres · target {t.get('label') or t.get('use')}, "
-         f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr", ""]
+         f"**ACRE SCORE {'—' if site['readiness'] is None else round(site['readiness'])}/100 — "
+         f"{site['verdict']}** · {_acres_head(o.get('acres'))} · target {t.get('label') or t.get('use')}"
+         f"{_target_figures(t)}", ""]
     L += [f"- {p}" for p in site.get("analysis") or []]
     if _dsl(site):
         import strategyscore as _sts
@@ -975,9 +1027,9 @@ def _target_line(project: dict) -> str:
     t = project.get("target") or {}
     if not t:
         return ""
-    ac = t.get("acres") or [0, 0]
-    return (f"target: {t.get('label') or t.get('use') or ''}, {t.get('load_mw', 0) or 0:,.0f} MW, {t.get('water_afy', 0) or 0:,.0f} acre-ft/yr, "
-            f"{ac[0]:,.0f}–{ac[1]:,.0f} acres")
+    ac = t.get("acres")
+    return (f"target: {t.get('label') or t.get('use') or ''}{_target_figures(t)}"
+            + (f", {ac[0]:,.0f}–{ac[1]:,.0f} acres" if ac else ""))
 
 
 def _funnel_lines(fn: dict | None) -> list[str]:
@@ -1718,15 +1770,15 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
     juris = f"inside the city limits of {city}" if city else f"in the ETJ of {etj}" if etj else "unincorporated"
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre property facts — {_esc(county)} County {_esc(apn)}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · PROPERTY FACT MEMO</div><h1>{_esc(county)} County, parcel {_esc(apn)}</h1>"
-             f"<div class=mute>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {_esc(juris)}</div>"
+             f"<div class=mute>{_esc(_size(o))} · {_centroid(o)} · {_esc(juris)}</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div></div>",
              "<div class=rec>A summary of public records and measurements for one tract, each with its source and tier. It carries no score, rank "
              "or recommendation" + ("" if present.OILFIELD else ", and it leaves oil, gas and mineral subjects out") + ". It is not a survey, a "
              "title examination, an engineering study, an appraisal or an approval, and listing the tract here does not mean it is for sale.</div>",
              "<h2>1 · Identity and acreage</h2><table>"
              f"<tr><th>County</th><td>{_esc(county)} County, Texas</td></tr><tr><th>Parcel</th><td>{_esc(apn)} (appraisal district account)</td></tr>"
-             f"<tr><th>Location</th><td>{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} (centroid)</td></tr>"
-             f"<tr><th>Acreage</th><td>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')}"
+             f"<tr><th>Location</th><td>{_centroid(o, ' (centroid)')}</td></tr>"
+             f"<tr><th>Acreage</th><td>{_esc(_size(o))}"
              + (f"; district legal {o['legal_acres']:,.1f} ac" if o.get("legal_acres") else "")
              # the outline measured for this memo (the acreage walk's own figure) where there is one: the parcel index's
              # polygon is another drawing, and two "mapped" acreages side by side read as a contradiction
@@ -1792,7 +1844,7 @@ def facts_markdown(site: dict, ws: dict) -> str:
     site = present.scrub_dict(site)
     o = site.get("overview") or {}
     out = [f"# {site.get('county')} County, parcel {site.get('apn')} — property facts", "",
-           f"{o.get('acres') or 0:,.1f} acres — {o.get('acres_basis') or 'mapped polygon'} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
+           f"{_size(o)} · {_centroid(o)}", "",
            "No score, rank or recommendation" + ("" if present.OILFIELD else "; oil, gas and mineral subjects are outside this memo")
            + ". Not a survey, title examination, engineering study or approval.", ""]
     if present.OILFIELD and raw.get("oilfield_lens"):          # the oilfield presentation opens on the lens

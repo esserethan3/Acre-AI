@@ -6032,9 +6032,20 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
   nothing. Its smoke job, tests run 3716 (id 49691362355), passed every step from 01:17 to 01:22 UTC, in 5.5
   minutes, on its first attempt: its checkout took 71 seconds. #296 merged with a merge commit, `cf47b2ca`, at
-  01:23 UTC. The push that merged it started the full job on main, run 3717 (id 49692283032), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  01:23 UTC. The push that merged it ran the full job, run 3717 (id 49692283032), from 01:23 to 01:38 UTC: every
+  suite and the type check passed, in 15.6 minutes, against run 3715's 15.6. The ETL suite took 7.4 minutes
+  against 6.4, the app smoke 17 seconds against 19, the presentation suite 47 against 44, the portal suite 102
+  against 97, the tenancy suite 38 against 33 and the type check 68 against 74; the checkout took 59 seconds
+  against 111. The job ended 14.4 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #297:* the memo's own sentences saying a voltage, a need and a short tenure as the record holds
+  them, `48579e23`. `checks.sh` passed in full in 16.4 minutes (01:35 to 01:52 UTC), its ETL suite at 9,482 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3718 (id 49696535841), passed every step from 01:52 to 01:57
+  UTC, in 5.5 minutes, on its first attempt: its checkout took 67 seconds. #297 merged with a merge commit,
+  `388af41e`, at 01:58 UTC. The push that merged it started the full job on main, run 3719 (id 49697381870), which
+  had not ended when this was written: its figures are owed to the next record. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8388,18 +8399,19 @@ line that needs another of the parcel's fields stays silent there, which is not 
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
 - **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score, the
-  verification letters and the memo's own sentences are swept in the suite by `platform/qa/engine_sweep.py`, for
+  verification letters and the memos as rendered are swept in the suite by `platform/qa/engine_sweep.py`, for
   lines that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the
   line linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number
-  said as it is", "The verification letters say what the record holds" and "The memo's own sentences say what the
-  record holds"). The oilfield lens's rows have the linter itself, and a scratch sweep of 300 points on this
-  machine's stores, 6,278 sentences, found no missing value. The memo's headers and tables, the portal's other
-  renderers, the project and county memos, the exports and the video's narration builder are not swept. Two things
-  of the memo's header are known: it gives a target by its figures as whole numbers, so a need under half an
-  acre-foot is "0 acre-ft/yr" there, and its markdown says "0.0 acres" of a site with no acreage on the record.
-  The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The narration builder says "1
-  water wells on record" of a count of one, and its pattern for the cap sentence reads a whole number of
-  acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
+  said as it is", "The verification letters say what the record holds", "The memo's own sentences say what the
+  record holds" and "The memos' heads say what the record holds"). The oilfield lens's rows have the linter
+  itself, and a scratch sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The
+  memos' html beyond their heads, the portal's other renderers, the project and county memos, the exports and the
+  video's narration builder are not swept. A scan of the source lists 13 f-string fields that still print a nought
+  where a value is missing, looked at on 2026-12-16 and left: the aerial photograph's alternate text (3), four
+  lines of the lot score, two ranked lists of a search's results, a table of the video's deliverables (2), and two
+  counts that may be nought. The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The
+  narration builder says "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a
+  whole number of acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
   (`platform/video/ctx/build_narration.py`). Two more things are not mended. The engines print a nought they are
   given for a quantity that cannot be nought, other than a voltage: an elevation model at 0 m, a well field of
   median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract
@@ -19714,3 +19726,58 @@ components, water against the need), the next actions and the presentation's tre
 the memo at its default size with every overview field the memo's sentences read held to the portal's payload
 and to the sweep's draws. The portal's and the presentation's own suites pass as they are. The ETL suite passed
 in full on this machine: 9,482 checks, where it had 9,478, four more. Pyright finds no error in the two modules.
+
+## The memos' heads say what the record holds (2026-12-16)
+
+**Why.** The sweep of the memo's sentences left the memo's head and its tables unread. One shape was then looked
+for in the source itself: an f-string field that prints a nought where a value is missing, `{x or 0:,.1f}`.
+There were 36 in the portal's modules, the engines and the video's context builders, 22 of them in the memo
+builder.
+
+| What was said | Of | Now |
+|---|---|---|
+| "0.0 acres — mapped polygon · 0.00000, 0.00000" | no acreage, no coordinates | each said to be missing |
+| "0.0 acres" | a tract of 0.04 acres | "0.04 acres" |
+| "0.0 acres () — mapped polygon" | the overview's size, no acreage | "acreage not on the record" |
+| "target data center, 8 MW, 0 acre-ft/yr" | a load of 7.5 MW, a need of 0.4 | "7.5 MW, 0.40 acre-ft/yr" |
+| "target land investment, 0 MW, 0 acre-ft/yr" | a target with no load or need | "target land investment" |
+| "Net developable 0 of 0 gross acres" | a lot test with none measured | "Net developable acreage not measured" |
+| "roll acreage 0.0 ac; no drawn outline held" | no acreage on the roll | "no acreage on the roll" |
+
+The sweep tool now reads the two memos as rendered. On 600 drawn records it reads 27,058 lines of the
+acquisition memo's markdown and the property fact memo's, less the engine's own. On main's memos it finds 855
+defects, every one a nought that says nothing, and on these none. The scan finds 13 fields where it found 36.
+
+### What moved
+
+- **`platform/portal/memo.py`.** Five small helpers (`_acres_head`, `_size`, `_centroid`, `_target_figures`,
+  `_net_of_gross`) and the lines that use them: the acquisition memo's head, its overview rows and its lot block,
+  its markdown head, the project memo's target line, and the property fact memo's head, rows and markdown head. A
+  tract of an acre or more is given to one decimal, as it was.
+- **`platform/portal/evidence.py`.** The acreage finding says which of the two acreages it holds: the roll's
+  alone, the outline's alone where the roll holds none, or neither.
+- **`platform/qa/engine_sweep.py`.** The memo sweep reads `memo.markdown` and `memo.facts_markdown`, which carry
+  the analysis, the problems, the diligence list and the next actions the sweep read before. It draws a site's
+  coordinates and its acquisition acreage as present or absent. `nought_for_missing` is the scan, and one more
+  shape is told: a head of 0.0 acres.
+
+### What is not done
+
+- **13 fields were looked at and left.** The aerial photograph's alternate text (3) says "0 acres" of a tract with
+  no acreage on the record, and nought of a figure its image's record lacks: left for a change of the aerial
+  module. Four lines of the lot score (`strategyscore.py`) are for a change of that score, which has its own
+  suite. Two ranked lists of a search's results (`criteria.py`) and a table of the video's deliverables (2) print
+  "0 ac" of a tract with no acreage. And two are counts that may be nought: the days between an offer's rounds,
+  and the instruments held of a county's records. The suite pins the list, so a new one fails until it is looked
+  at.
+- **The memos' html beyond the head and the overview rows is not rendered by the sweep,** nor the project and
+  county memos or the exports.
+- **A memo already delivered keeps its text.**
+
+### Tests
+
+A new block of four checks: the five helpers, the two markdown heads for the demonstration record and for one
+with no acreage or coordinates, the evidence register's acreage finding in its three cases, and the scan's list
+with a small sweep of the rendered memos. The block before it runs the sweep at its default size. The portal's
+and the presentation's own suites pass as they are. The ETL suite passed in full on this machine: 9,486 checks,
+where it had 9,482, four more. Pyright finds no error in the three modules.

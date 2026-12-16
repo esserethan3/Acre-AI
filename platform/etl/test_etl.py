@@ -53490,8 +53490,9 @@ check(_rubr15[_HCbr15]["figure_range"]["most_by_tract_acres"]
       "  Hill Country UWCD's rate comes from the size of the tract: half an acre-foot an acre on ten acres or less, "
       "so at most 4 acre-feet a year on 8 acres and 5 on 10, and one acre-foot on more, 11 on 11 acres and 200 on "
       "200. The rule counts it on the service area, so a need within the most turns on that")
-# LATER THE SAME DAY Brazos Valley GCD's rule was said in brief and held to a need, and the PARTIAL entry whose older
-# sentence stands is Guadalupe County GCD, which this check now names in its place.
+# LATER THE SAME DAY Brazos Valley GCD's rule was said in brief and held to a need, and on 2026-12-16 Guadalupe
+# County GCD's was said in brief too. The older sentence is said of no entry now. It stays in the read for an entry
+# yet to come that is PARTIAL and holds no rule in brief.
 _LEbr15, _HTbr15, _GUbr15 = ("Llano Estacado Underground Water Conservation District", "Hays Trinity GCD",
                              "Guadalupe County Groundwater Conservation District")
 _htbr15 = _rubr15[_HTbr15]
@@ -53506,16 +53507,15 @@ check(not _rubr15[_LEbr15].get("as_of") and bool(_rubr15[_LEbr15].get("undated")
            or (sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15)["confirm"]) == 1
                and sum(_NORULEbr15 in _x for _x in _readbr15(_HTbr15, 300.0, None)["confirm"]) == 1))
       and sum(_NORULEbr15 in _x for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == int(_ht_nonebr15)
-      and _rubr15[_GUbr15].get("status") == "PARTIAL" and not _rubr15[_GUbr15].get("production_rule_in_brief")
-      and any(_x.startswith(f"{_GUbr15} caps production per contiguous controlled acre (the rules were read and DO "
-                            "tie production to acreage")
-              for _x in _readbr15(_GUbr15)["confirm"])
+      and _rubr15[_GUbr15].get("status") == "PARTIAL" and bool(_rubr15[_GUbr15].get("production_rule_in_brief"))
+      and any(_x.startswith(f"{_GUbr15}: A production permit rests on water rights committed to its well")
+              for _x in _readbr15(_GUbr15)["facts"])
       and sum("caps production per contiguous controlled acre" in _x
-              for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == 1,
+              for _k in _keysbr15 for _x in _linesbr15(_readbr15(_k))) == 0,
       "  Llano Estacado UWCD's rulebook prints no date and is cited as undated. Hays Trinity GCD's entry follows "
       "the District's drought stage and holds no rule of production: the read says so, of that entry alone. "
-      "Guadalupe County GCD's entry is PARTIAL with a basis and no rule in brief, and its sentence stands, the one "
-      "entry of which it is still said")
+      "Guadalupe County GCD's entry is PARTIAL and says its rule in brief, and the older sentence, that a district "
+      "caps production by the acre with the figure to come from it, is said of no entry")
 _figbr15 = [_k for _k in _keysbr15 if _rubr15[_k].get("production_limit_afy_per_acre")
             or _rubr15[_k].get("production_limit_by_aquifer_afy_per_acre")
             or _rubr15[_k].get("by_aquifer_afy_per_acre")]
@@ -54171,6 +54171,75 @@ check(any("the acres of this tract" in _x for _x in _plaincf15["confirm"])
       "confirmation's own, the estimates and the penalties are the same, and the score is the confirmation's")
 del (_rdcf15, _CONFcf15, _ITSELFcf15, _SIZEDcf15, _OTHERcf15, _paircf15, _allcf15, _leftcf15, _lostcf15, _askedcf15,
      _ordercf15, _RUcf15, _UTcf15, _PRcf15, _plaincf15, _withcf15, _scorecf15)
+
+# -------------------- Guadalupe County GCD's rule in brief, and what is still to be asked of the District (2026-12-16)
+# Guadalupe County GCD was the last entry of which the water read said the District "caps production per contiguous
+# controlled acre", with the figure to come from the District and the entry's whole basis in brackets. Its rules do
+# tie production to acreage, by a mechanism for each aquifer, and neither gives a figure an acre: a Wilcox right is
+# linearly correlated to the surface acreage above the Wilcox up to a maximum of one-half acre-foot a year, and Rule
+# 5.4(f) does not say whether that is for each acre or for the whole right, while a Carrizo right is the property's
+# share of the saturated Carrizo sand times an annual production cap the Board sets and the rules do not publish
+# (Rule 5.4(d)). The entry now says that in one sentence, as a fact, and names what is to be asked of the District
+# in a field of its own, which the read asks. The rulebook is not held on this machine, so the sentence restates
+# what the entry already held and quotes nothing new.
+print("\nGuadalupe County GCD's rule in brief, and what is still to be asked of the District")
+import readiness as _rdgu15                                                   # noqa: E402
+
+_GUgu15 = "Guadalupe County Groundwater Conservation District"
+_rulegu15 = _rdgu15.district_rules()[_GUgu15]
+_briefgu15 = str(_rulegu15.get("production_rule_in_brief") or "")
+_askgu15 = str(_rulegu15.get("production_rule_to_confirm") or "")
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhgu15:
+    _headgu15 = _fhgu15.read().split("\ndistricts:\n")[0]
+check(_briefgu15.startswith("A production permit rests on water rights committed to its well, which Rule 5.4 sets")
+      and "whether that is for each acre or for the whole right" in _briefgu15
+      and "one-half acre-foot a year" in _briefgu15 and "annual production cap" in _briefgu15
+      and "cap production" not in _briefgu15 and "acre-ft per" not in _briefgu15 and "'" not in _briefgu15.replace(
+          "property's", "").replace("District's", "")
+      and _askgu15.startswith("the Wilcox right an acre of surface carries, whether its maximum of one-half")
+      and _askgu15.endswith("none is a figure the rules state")
+      and _rulegu15.get("production_limit_afy_per_acre") is None and _rulegu15.get("status") == "PARTIAL"
+      and not _rulegu15.get("figure_range") and not _rulegu15.get("production_limit_by_aquifer_afy_per_acre")
+      # the sentence restates what the entry held: its basis has both mechanisms in the rules' words
+      and "one-half (1/2) acre-feet/year" in str(_rulegu15.get("basis"))
+      and "annual production cap" in str(_rulegu15.get("basis"))
+      and "Wilcox per-acre coefficient" in str(_rulegu15.get("next_step"))
+      and [_g for _g, _r in _rdgu15.district_rules().items() if _r.get("production_rule_to_confirm")] == [_GUgu15]
+      and "#   production_rule_to_confirm " in _headgu15,
+      "the entry says its rule in one sentence, with both mechanisms its basis holds in the rules' words, and names "
+      "what is to be asked of the District: the Wilcox right an acre, what its maximum is measured on, and the "
+      "Carrizo cap. It holds no figure and no range, stays PARTIAL, and quotes nothing new. No other entry names a "
+      "thing to ask, and the store's header says what the field is")
+
+
+def _readgu15(gcd, acres=423.0, afy=300.0, **more):
+    """The water read of a tract of these acres in a district, against a data center that needs afy."""
+    _t = dict(_rdgu15.TARGETS["data_center"])
+    _t["water_afy"] = afy
+    return _rdgu15.water_readiness(dict({"parcel.gcd": gcd, "parcel.gross_acres": acres}, **more), _t)
+
+
+_ggu15, _g0gu15, _bigu15 = _readgu15(_GUgu15), _readgu15(_GUgu15, 0.0), _readgu15(_GUgu15, 423.0, 1500.0)
+_gcgu15 = _readgu15(_GUgu15, **{"confirmed.water": {"afy": 2000.0, "authority": "the District's office"}})
+_LINEgu15 = (_GUgu15 + ": the Wilcox right an acre of surface carries, whether its maximum of one-half acre-foot a "
+             "year is for each acre or for the whole right, and the Carrizo aquifer's annual production cap with this "
+             "property's share of it — none is a figure the rules state")
+_oldergu15 = [(_g, _a) for _g in sorted(_rdgu15.district_rules()) for _a in (0.0, 423.0)
+              for _k in ("facts", "confirm") for _x in _readgu15(_g, _a)[_k]
+              if "caps production per contiguous controlled acre" in _x]
+check(all(any(_f.startswith(_GUgu15 + ": A production permit rests on water rights") and _f.endswith("; PARTIAL)")
+              for _f in _r["facts"]) for _r in (_ggu15, _g0gu15, _gcgu15))
+      and _LINEgu15 in _ggu15["confirm"] and _LINEgu15 in _g0gu15["confirm"] and _LINEgu15 not in _gcgu15["confirm"]
+      and any("moving water out of the district" in _x for _x in _gcgu15["confirm"])
+      and not _oldergu15
+      and not _ggu15["penalties"] and not _ggu15["estimates"]
+      and not _bigu15["penalties"] and not _bigu15["estimates"] and _bigu15["score"] == _ggu15["score"],
+      "  the read says the rule as a fact with its citation, on any acreage and on none, and asks the District what "
+      "the rules do not state, as a thing to confirm. A written volume on file answers that question and leaves what "
+      "leaving the district takes. The older sentence is said of no entry. The rule gives no figure, so no need is "
+      "held to it: the score is the same at 300 and at 1,500 acre-feet a year, with no penalty and no estimate")
+del (_rdgu15, _GUgu15, _rulegu15, _briefgu15, _askgu15, _fhgu15, _headgu15, _readgu15, _ggu15, _g0gu15, _bigu15,
+     _gcgu15, _LINEgu15, _oldergu15)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

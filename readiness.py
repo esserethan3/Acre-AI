@@ -762,6 +762,13 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     # support it, one over the most is short of the rule, and one between them turns on that thing
                     # and scores nothing.
                     c["facts"].append(f"{name}: {rule['production_rule_in_brief']} ({cite})")
+                    # WHAT THE RULES DO NOT STATE (2026-12-16). A rule in brief may rest on a figure the rules do not
+                    # print: Guadalupe County GCD's Wilcox right has a maximum whose denominator Rule 5.4(f) leaves
+                    # out, and its Carrizo right is a share of a cap the Board sets and the rules do not publish. The
+                    # entry says what is to be asked of the District in `production_rule_to_confirm`, and the read
+                    # asks it. It sizes the volume, so a written volume on file answers it.
+                    if rule.get("production_rule_to_confirm"):
+                        ask(f"{name}: {rule['production_rule_to_confirm']}")
                     rng = rule.get("figure_range")
                     rng = rng if isinstance(rng, dict) and rng.get("turns_on") else {}
                     most = _num(rng.get("most_afy_per_acre")) if rng else None

@@ -100,16 +100,24 @@ def analysis(site: dict) -> list[str]:
     the engine's own facts, estimates and confirmations — nothing the data
     does not carry."""
     o = site["overview"]; s = site["sections"]; t = site["target"]
-    use = t.get("label") or t.get("use")
+    # the program with its article: a target's label is a heading, and "for a {label}" read "for a industrial /
+    # manufacturing" and "for a master-planned residential" (2026-12-16)
+    use = _rd.as_a(t)
     paras = []
     v = site["verdict"]; r = site["readiness"]
-    lead = {"LIKELY GO": f"This is a site to pursue for a {use}.", "INVESTIGATE": f"This site is worth a closer look for a {use}, with specific questions to answer before spending on diligence.",
-            "LIKELY NO-GO": f"Acre would not spend diligence money on this site for a {use}."}.get(v, "")
+    lead = {"LIKELY GO": f"This is a site to pursue for {use}.",
+            "INVESTIGATE": f"This site is worth a closer look for {use}, with specific questions to answer before "
+                           "spending on diligence.",
+            "LIKELY NO-GO": f"Acre would not spend diligence money on this site for {use}."}.get(v, "")
     why = []
     for reason in site["reasons"][:3]:
         if reason.startswith("readiness "):
             if "weak:" in reason:
-                why.append("The weak component is " + reason.split("weak:", 1)[1].split(";")[0].strip().replace(",", ", ") + ".")
+                # the reason lists them "water, land": a space put after each comma doubled the one already there
+                weak = [x.strip() for x in reason.split("weak:", 1)[1].split(";")[0].split(",") if x.strip()]
+                if weak:
+                    why.append(("The weak component is " + weak[0] if len(weak) == 1 else
+                                "The weak components are " + ", ".join(weak[:-1]) + " and " + weak[-1]) + ".")
             if "of the inputs measured" in reason:
                 why.append("Only " + reason.split("only", 1)[1].strip() + ".")
             if "every measured component" in reason:
@@ -128,7 +136,11 @@ def analysis(site: dict) -> list[str]:
         by["power"] = line
     w = s["water"]
     if w["score"] is not None:
-        line = f"Water scores {w['score']:.0f}/100 against {t.get('water_afy', 0):,.0f} acre-feet a year. " + _clauses(w["facts"][:3])
+        # a target with no need is scored against none, and a need under an acre-foot is said as it is: both read
+        # "against 0 acre-feet a year"
+        need = _n(t.get("water_afy")) or 0.0
+        line = (f"Water scores {w['score']:.0f}/100"
+                + (f" against {_rd._afy(need)} acre-feet a year" if need > 0 else "") + ". " + _clauses(w["facts"][:3]))
         if w["estimates"]:
             line += " Acre's reading: " + "; ".join(w["estimates"][:2]) + "."
         if w["confirm"]:
@@ -176,11 +188,18 @@ def _tenure_clause(o: dict) -> str:
     def yrs(n: float) -> str:
         return f"{n:.0f} year" + ("" if round(n) == 1 else "s")
     tmin, tmax, ten = o.get("tenure_min_years"), o.get("tenure_max_years"), o.get("tenure_years")
+    # UNDER A YEAR (2026-12-16). A floor under one year read "holding for at least 0 years", a ceiling of nought
+    # "under 0 years" and a roll's count that rounds to nought "0 years". Each is said as the engine's own line says
+    # it (commercial_readiness in readiness.py).
     if tmin is not None:
-        return f" holding for at least {yrs(math.floor(tmin))}"       # a floor of 7.5 is "at least 7", never 8
+        if math.floor(tmin) >= 1:
+            return f" holding for at least {yrs(math.floor(tmin))}"   # a floor of 7.5 is "at least 7", never 8
+        return " (the rolls can show under a year of holding)"
     if tmax is not None:
-        return f" holding for under {yrs(math.ceil(tmax))}"           # a ceiling of 2.5 is "under 3"
+        return f" holding for under {yrs(max(1, math.ceil(tmax)))}"   # a ceiling of 2.5 is "under 3"
     if ten is not None:
+        if round(ten) < 1:
+            return " holding for under a year (the roll's own flag)"
         return f" holding for {yrs(ten)} (the roll's own flag)"
     return ""
 
@@ -191,7 +210,8 @@ def problems(site: dict) -> list[str]:
     if g.get("note"):
         out.append(g["note"])
     elif g.get("unverified"):
-        out.append(f"{g['unverified']} of {g['n']} encoded county rule nodes are not yet verified against the adopted text")
+        out.append(f"{g['unverified']} of {g['n']} encoded county rule nodes "
+                   + ("is" if g["unverified"] == 1 else "are") + " not yet verified against the adopted text")
     if (site.get("coverage") or 0) < 0.7:
         out.append(f"only {site['coverage']:.0%} of the engine's inputs are measured here — the score can move when the missing passes run")
     return out[:12]
@@ -218,9 +238,20 @@ def next_actions(site: dict) -> list[str]:
         acts.append("Do not spend on diligence; keep the parcel on the watch list in case the data under it changes (queue, roll, projects)")
         return acts
     util = o.get("electric_utility")
-    acts.append(f"Open the load-interconnection conversation with {util or 'the transmission service provider'}: {t.get('load_mw', 0):,.0f} MW, target energisation year, the nearest {o.get('grid_hv_kv') or '—'} kV line")
+    # WHAT THE NEXT ACTIONS SAY OF THE RECORD (2026-12-16). The voltage was printed as the record keeps it: "345.0
+    # kV", HIFLD's mark for an unrecorded one ("-999999.0 kV"), and a dash where there is none ("the nearest — kV
+    # line"). A target with no load was told to open the conversation about "0 MW", and one with no need to ask the
+    # district about "0 acre-feet a year". A target with no load opens no interconnection conversation.
+    load, need = _n(t.get("load_mw")) or 0.0, _n(t.get("water_afy")) or 0.0
+    kv = _rd.volts(o.get("grid_hv_kv"))
+    if load > 0:
+        acts.append(f"Open the load-interconnection conversation with {util or 'the transmission service provider'}: "
+                    f"{load:,.10g} MW, target energisation year, "
+                    + (f"the nearest {kv:,.10g} kV line" if kv else "the nearest transmission line"))
     if o.get("gcd") and str(o["gcd"]).upper() not in ("NONE", "NULL"):       # the pass writes "NONE" where there is no district
-        acts.append(f"Ask {o['gcd']} about permitted production for {t.get('water_afy', 0):,.0f} acre-feet a year and the spacing and export rules that apply")
+        acts.append(f"Ask {o['gcd']} about permitted production"
+                    + (f" for {_rd._afy(need)} acre-feet a year" if need > 0 else "")
+                    + " and the spacing and export rules that apply")
     else:
         acts.append("No groundwater district: confirm the county's rule-of-capture position and the aquifer's yield with a test well before relying on it")
     if o.get("water_ccn") and str(o["water_ccn"]).upper() not in ("NONE", "NULL"):

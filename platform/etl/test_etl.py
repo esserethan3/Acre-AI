@@ -54388,6 +54388,121 @@ del (_rdlt16, _eslt16, _prlt16, _vflt16, _Olt16, _sitelt16, _planlt16, _linelt16
      _RElt16, _WElt16, _ASKSlt16, _WSlt16, _UNSlt16, _T4lt16, _ENGlt16, _ASKGlt16, _swlt16, _fhlt16, _applt16,
      _ovlt16)
 
+# -------------------- the memo's own sentences say what the record holds (2026-12-16)
+# platform/portal/memo.py writes a site's analysis, its problems, its diligence list and its next actions from the
+# engine's read. Swept on drawn records, the next actions said "the nearest — kV line" of an unrecorded voltage,
+# "-999999.0 kV" of HIFLD's mark for one and "345.0 kV" of a whole one, and told a target with no load to open the
+# conversation about "0 MW" and one with no need to ask a district about "0 acre-feet a year". The analysis said
+# "holding for at least 0 years" of a floor under one year, "under 0 years" of a ceiling of nought, "against 0
+# acre-feet a year", "The weak component is water,  transportation,  commercial" with its spaces doubled, and "for a
+# industrial / manufacturing" of a target's label. Each now says what the record holds, in the engine's own words
+# where the engine has them, and the sweep tool reads the memo's sentences as it reads the letters.
+print("\nThe memo's own sentences say what the record holds")
+import readiness as _rdmm16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import engine_sweep as _esmm16                                                # noqa: E402
+import memo as _mmm16                                                         # noqa: E402
+import present as _prmm16                                                     # noqa: E402
+
+_OVmm16 = _esmm16.overview_fields(_REPO)
+
+
+def _sitemm16(use="data_center", load=None, need=None, reasons=None, **record):
+    """A site payload as the portal builds it, for the demonstration record with these fields over it."""
+    _rec = dict(_rdmm16.DEMO, **{_k.replace("__", "."): _v for _k, _v in record.items()})
+    _t = dict(_rdmm16.TARGETS[use], use=use)
+    _t.update({_k: _v for _k, _v in (("load_mw", load), ("water_afy", need)) if _v is not None})
+    _r = _rdmm16.readiness(_rec, _t)
+    return {"overview": {_k: _rec.get(_f) for _k, _f in _OVmm16.items()},
+            "sections": {_k: dict(_r["detail"][_k], lines={}) for _k in _mmm16.COMPONENTS},
+            "target": _r["target"], "readiness": _r["readiness"], "verdict": _r["verdict"],
+            "reasons": reasons or _r["reasons"], "coverage": _r["coverage"], "weights": _r["weights"],
+            "success_probability": _r["success_probability"], "confirm": _r["confirm"], "penalties": _r["penalties"]}
+
+
+_tcmm16 = _mmm16._tenure_clause
+_UNDERmm16 = "the rolls can show under a year of holding"
+_s04mm16 = _sitemm16(ownership__tenure_min_years=0.4, ownership__owner_is_entity=True,
+                     ownership__owner_out_of_state=True)
+check(_tcmm16({"tenure_min_years": 7.5, "tenure_years": 1.0}) == " holding for at least 7 years"
+      and _tcmm16({"tenure_min_years": 1.9}) == " holding for at least 1 year"
+      and _tcmm16({"tenure_min_years": 0.4}) == f" ({_UNDERmm16})"
+      and _tcmm16({"tenure_min_years": 0.0, "tenure_years": 22.0}) == f" ({_UNDERmm16})"
+      and _tcmm16({"tenure_max_years": 2.5}) == " holding for under 3 years"
+      and [_tcmm16({"tenure_max_years": _v}) for _v in (0.0, 0.4, 1.0)] == [" holding for under 1 year"] * 3
+      and _tcmm16({"tenure_years": 1.0}) == " holding for 1 year (the roll's own flag)"
+      and _tcmm16({"tenure_years": 0.3}) == " holding for under a year (the roll's own flag)"
+      and _tcmm16({"tenure_years": 22.0}) == " holding for 22 years (the roll's own flag)" and _tcmm16({}) == ""
+      and any(_x.startswith(_UNDERmm16 + " — ") for _x in _s04mm16["sections"]["commercial"]["facts"])
+      and any(_p.endswith(f"The owner of record is an entity ({_UNDERmm16}), with an out-of-state mailing address.")
+              for _p in _mmm16.analysis(_s04mm16)),
+      "the memo says a tenure under a year as the engine's own line says it: the rolls can show under a year of "
+      "holding, where it read 'holding for at least 0 years'. A ceiling of nought is under 1 year, where it read "
+      "'under 0 years', and a roll's count that rounds to nought is under a year. The clauses the portal's own suite "
+      "pins are as they were")
+_W3mm16 = ["readiness 48; weak: water, transportation, commercial; only 48% of the inputs measured"]
+_leadmm16 = {_u: _mmm16.analysis(_sitemm16(_u))[0] for _u in _rdmm16.TARGETS}
+_watermm16 = {_k: next(_p for _p in _mmm16.analysis(_sitemm16(*_a)) if _p.startswith("Water scores "))
+              for _k, _a in (("dc", ("data_center",)), ("small", ("industrial", None, 0.4)), ("land", ("land",)))}
+check(all(_leadmm16[_u].startswith(f"This is a site to pursue for {_rdmm16.TARGET_NOUNS[_u]}. Site readiness is ")
+          for _u in _rdmm16.TARGETS)
+      and "The weak components are water, transportation and commercial. Only 48% of the inputs measured."
+      in _mmm16.analysis(_sitemm16(reasons=_W3mm16))[0]
+      and "The weak component is water." in _mmm16.analysis(_sitemm16(reasons=["readiness 48; weak: water"]))[0]
+      and "The weak components are water and land." in _mmm16.analysis(_sitemm16(reasons=["readiness 48; weak: water, "
+                                                                                           "land"]))[0]
+      and not any("  " in _p for _p in _mmm16.analysis(_sitemm16(reasons=_W3mm16)))
+      and _re.match(r"Water scores \d+/100 against 1,500 acre-feet a year\. ", _watermm16["dc"])
+      and _re.match(r"Water scores \d+/100 against 0\.40 acre-feet a year\. ", _watermm16["small"])
+      and _re.match(r"Water scores \d+/100\. ", _watermm16["land"]),
+      "  the analysis names the program with its article for every target use, where it read 'for a industrial / "
+      "manufacturing'. It lists the weak components with single spaces and an 'and', and one as one. Water is scored "
+      "against the need as it is, 0.40 acre-feet, and against none where the target has none, where both read "
+      "'against 0 acre-feet a year'")
+_OPENmm16 = "Open the load-interconnection conversation with Oncor Electric Delivery: "
+_ASKmm16 = "Ask Clearwater UWCD about permitted production{} and the spacing and export rules that apply"
+_namm16 = _mmm16.next_actions
+_landmm16 = _namm16(_sitemm16("land"))
+check(_namm16(_sitemm16())[:2] == [_OPENmm16 + "150 MW, target energisation year, the nearest 345 kV line",
+                                  _ASKmm16.format(" for 1,500 acre-feet a year")]
+      and all(_namm16(_sitemm16(parcel__grid_hv_kv=_v))[0]
+              == _OPENmm16 + "150 MW, target energisation year, the nearest transmission line"
+              for _v in (-999999.0, 0, None))
+      and _namm16(_sitemm16(parcel__grid_hv_kv=34.5, load=7.5))[0]
+      == _OPENmm16 + "7.5 MW, target energisation year, the nearest 34.5 kV line"
+      and not any(_a.startswith("Open the load-interconnection") or " MW" in _a for _a in _landmm16)
+      and _landmm16[0] == _ASKmm16.format("")
+      and _namm16(_sitemm16("industrial", need=0.4))[1] == _ASKmm16.format(" for 0.40 acre-feet a year")
+      and _prmm16.clean_text(_namm16(_sitemm16("industrial", need=0.4))[1]) == _ASKmm16.format("")
+      and _prmm16.clean_text(_namm16(_sitemm16())[0]) is None
+      and [_mmm16.problems({"gates": {"n": 12, "unverified": _n}, "coverage": 0.9})[0][:44] for _n in (1, 3)]
+      == ["1 of 12 encoded county rule nodes is not yet", "3 of 12 encoded county rule nodes are not ye"],
+      "  the next actions say a voltage as a voltage, and the nearest transmission line where the record holds none "
+      "or HIFLD's mark for none, where they read '345.0 kV', '-999999.0 kV' and '— kV'. A target with no load opens "
+      "no interconnection conversation, and one with no need asks the district unsized, where they read '0 MW' and "
+      "'0 acre-feet a year'. The presentation still drops the one and unsizes the other")
+_swmm16 = _esmm16.sweep_memo()
+with open(os.path.join(_REPO, "platform", "portal", "memo.py"), encoding="utf-8") as _fhmm16:
+    _srcmm16 = _fhmm16.read()
+_sentmm16 = _srcmm16[_srcmm16.index("def analysis(site: dict)"):_srcmm16.index("def _aerial_figure(")]
+_readmm16 = sorted(set(_re.findall(r"""\bo(?:\.get\(|\[)\s*['"](\w+)['"]""", _sentmm16)))
+_drawnmm16 = set(_esmm16.readiness_fields(_REPO)) | set(_esmm16.MEMO_ONLY)
+check(_swmm16["records"] == 600 and _swmm16["lines"] > 5000 and not _swmm16["hits"] and _swmm16["overview"] >= 40
+      and len(_readmm16) >= 13 and all(_k in _OVmm16 for _k in _readmm16)
+      and all(_OVmm16[_k] in _drawnmm16 for _k in _readmm16)
+      and [_w for _w, _x in _esmm16.defects("target energisation year, the nearest — kV line")] == ["a missing value"]
+      and [_w for _w, _x in _esmm16.defects("with Oncor Electric Delivery: 0 MW, target energisation year")]
+      == ["a nought that says nothing"]
+      and not _esmm16.defects("substation 1.8 mi away (HIFLD); 0 MW in the county with a signed ERCOT agreement")
+      and _esmm16.self_test(quiet=True) == 0,
+      f"  the sweep tool reads the memo's own sentences on {_swmm16['records']} drawn records, {_swmm16['lines']:,} "
+      f"lines, and finds no defect ({len(_swmm16['hits'])} hits). Every field of the overview that the memo's "
+      f"sentences read ({len(_readmm16)}) is one the portal's payload carries and the sweep draws. The tool tells a "
+      "dash before a unit and a load of nought asked for, from the megawatts a county's queue holds")
+del (_rdmm16, _esmm16, _mmm16, _prmm16, _OVmm16, _sitemm16, _tcmm16, _UNDERmm16, _s04mm16, _W3mm16, _leadmm16,
+     _watermm16, _OPENmm16, _ASKmm16, _namm16, _landmm16, _swmm16, _fhmm16, _srcmm16, _sentmm16, _readmm16, _drawnmm16)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

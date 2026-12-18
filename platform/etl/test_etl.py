@@ -54691,6 +54691,200 @@ check(_rsrs16.classify(_PH1rs16, {}, "development")["authority"] == "an environm
 del (_corsr16, _rdrs16, _rsrs16, _GENrs16, _routesrs16, _wrongrs16, _thrrs16, _g, _a, _n, _ccn, _rec, _o, _x, _c,
      _route, _gen, _want, _named, _studyrs16, _phasers16, _olders16, _oldrs16, _PH1rs16, _SURVrs16)
 
+# -------------------- the presentation says a district's rule without the target's volume (2026-12-16)
+# The developer presentation (platform/portal/present.py) leaves the default target's assumptions out of every line
+# it shows: the load, the water volume, the acreage range. Its patterns are older than the water read's lines on a
+# district's application thresholds and on a need held to a figure by zone, by depth, by aquifer or by well. Those
+# went through with the assumed volume in them: "at 1,500 acre-ft/yr an application is over the 150 acre-ft a year
+# at which the rules ask ...". So did two lines as old as the patterns: a confirmed volume held against the volume
+# asked, and the land read's "within the 100–2,000 acre target". A threshold is now said as the rule it is, in the
+# engine's own words for it (readiness.threshold_rule), band and all, and the lines that only measure an assumption
+# go as the older ones do. Two water lines that went whole for a word of the oil and gas vocabulary stay: a
+# surface-water right "for sale or lease", and the Drilling Permit a district's own rules ask of an application.
+print("\nThe presentation says a district's rule without the target's volume")
+import readiness as _rdpr16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import engine_sweep as _espr16                                                # noqa: E402
+import present as _prpr16                                                     # noqa: E402
+
+_EXpr16 = [{"volume": 150, "unit": "afy", "reached_when": "above", "asks": "a hydrogeologic study", "rule": "Rule 5"},
+           {"volume": 200, "unit": "afy", "reached_when": "above", "under": 501, "asks": "a 12-hour pump test"},
+           {"volume": 501, "unit": "afy", "under": 1001, "asks": "a 24-hour pump test",
+            "counted": "counted on the well field"},
+           {"volume": 1000000, "unit": "gal_per_year", "asks": "an aquifer test"},
+           {"volume": 0.5, "unit": "afy_per_acre", "reached_when": "above", "asks": "a hearing"},
+           {"volume": 25000, "unit": "gal_per_day", "reached_when": "above", "asks": "a meter"}]
+_Gpr16 = "Example GCD: "
+check([_rdpr16.threshold_rule("Example GCD", _t) for _t in _EXpr16] == [_Gpr16 + _x for _x in (
+          "of an application over 150 acre-ft a year the rules ask a hydrogeologic study (Rule 5)",
+          "of an application over 200 and under 501 acre-ft a year the rules ask a 12-hour pump test",
+          "of an application of at least 501 and under 1,001 acre-ft a year the rules ask a 24-hour pump test, "
+          "counted on the well field",
+          "of an application of 1,000,000 gallons a year or more the rules ask an aquifer test",
+          "of an application over 0.50 acre-ft an acre a year the rules ask a hearing",
+          "of an application over 25,000 gallons a day the rules ask a meter")]
+      and [_rdpr16.threshold_line("Example GCD", _t, 600.0, 423.0) for _t in _EXpr16] == [
+          _Gpr16 + "at 600 acre-ft/yr an application is over the 150 acre-ft a year at which the rules ask a "
+          "hydrogeologic study (Rule 5)", None,
+          _Gpr16 + "at 600 acre-ft/yr an application reaches the 501 acre-ft a year at which the rules ask a "
+          "24-hour pump test, counted on the well field",
+          _Gpr16 + "at 600 acre-ft/yr, 195,510,600 gallons a year, an application reaches the 1,000,000 gallons a "
+          "year at which the rules ask an aquifer test",
+          _Gpr16 + "600 acre-ft/yr on 423 acres is 1.42 acre-ft an acre, so an application is over the 0.50 "
+          "acre-ft an acre a year at which the rules ask a hearing",
+          _Gpr16 + "600 acre-ft/yr averages 535,645 gallons a day, so an application is over the 25,000 gallons a "
+          "day at which the rules ask a meter"]
+      and [_rdpr16.threshold_rule("Example GCD", _b)
+           for _b in (None, {}, {"unit": "afy"}, "x", {"unit": "afy", "volume": 0, "asks": "a"})] == [None] * 5,
+      "a threshold is said as the rule it is: over a volume, or of a volume or more, and with both ends where a "
+      "larger threshold takes over (\"over 200 and under 501 acre-ft a year\"). The line of a need at hand reads as "
+      "it did, and an item that cannot be read says nothing")
+
+_seenpr16, _badpr16, _bandspr16, _itemspr16, _distpr16 = 0, [], set(), 0, set()
+for _g, _rule in sorted(_rdpr16.district_rules().items()):
+    for _th in _rule.get("application_thresholds") or []:
+        _itemspr16 += 1
+        _distpr16.add(_g)
+        _want = _rdpr16.threshold_rule(_g, _th)
+        _per = _rdpr16.THRESHOLD_UNITS[_th["unit"]][1]
+        _v, _u = float(_th["volume"]), _th.get("under")
+        if _u:
+            _bandspr16.add((_g, _th["volume"]))
+        for _a in (4.2, 423.0, 5000.0):
+            for _in in ([(_v + float(_u)) / 2] if _u else [_v * 1.5, _v * 40]):
+                _n = _in * _a if _th["unit"] == "afy_per_acre" else _in / _per
+                _said = _rdpr16.threshold_line(_g, _th, _n, _a)
+                _got = _prpr16.clean_text(_said or "")
+                _seenpr16 += 1
+                if not _said or not _want or _got != _want or "acre-ft/yr" in _got:
+                    _badpr16.append((_g, _th["volume"], _a, _n, str(_got)[:120]))
+_UNKpr16 = ("Example GCD: at 1,234 acre-ft/yr an application is over the 150 acre-ft a year at which the rules ask "
+            "a study (Rule 5)")
+_BVpr16 = next(_t for _t in _rdpr16.district_rules()["Brazos Valley GCD"]["application_thresholds"]
+               if _t.get("under"))
+check(not _badpr16 and _itemspr16 >= 55 and len(_bandspr16) >= 10 and _seenpr16 >= 3 * _itemspr16
+      and _prpr16.clean_text(_UNKpr16) is None
+      and _prpr16.clean_text("water: " + str(_rdpr16.threshold_line("Brazos Valley GCD", _BVpr16, 600.0, 423.0)))
+      == "water: " + str(_rdpr16.threshold_rule("Brazos Valley GCD", _BVpr16)),
+      f"  the presentation says every application threshold of the rules store as its rule: {_itemspr16} items of "
+      f"{len(_distpr16)} districts, {len(_bandspr16)} of them bands, each read at a need inside it on three "
+      f"acreages ({_seenpr16} lines, {len(_badpr16)} not the rule's own statement). A line of a district the store "
+      "does not hold goes whole, and words before the district's name stay")
+
+_Apr16 = {"water_afy": 1234.0, "load_mw": 77.7, "acres": (1357.0, 24680.0)}
+_Bpr16 = {"water_afy": 4321.0, "load_mw": 33.3, "acres": (2468.0, 13579.0)}
+_MARKpr16 = _re.compile(r"(?<![\d,.])(?:1,234|31,234|1,357|24,680|77\.7)(?![\d,])")
+_PARTSpr16 = ("facts", "estimates", "confirm", "penalties")
+
+
+def _keptpr16(comps):
+    """Of some components of a read, the lines the presentation keeps and the ones it drops, by part."""
+    _kept = {_p: [] for _p in _PARTSpr16}
+    _gone = []
+    for _c in comps:
+        for _p in _PARTSpr16:
+            for _x in _c.get(_p) or []:
+                _k = _prpr16.clean_text(str(_x))
+                if _k is None:
+                    _gone.append(str(_x))
+                else:
+                    _kept[_p].append(_k)
+    return _kept, _gone
+
+
+_movedpr16, _markedpr16, _mineApr16, _linespr16, _recspr16 = [], [], [], 0, 0
+for _rec, _use in _espr16._drawn(300, _espr16.SEED, _REPO):
+    _recspr16 += 1
+    _ka, _kb = (_keptpr16(_rdpr16.readiness(dict(_rec), dict(_rdpr16.TARGETS[_use], use=_use, **_t))
+                          ["detail"].values())[0] for _t in (_Apr16, _Bpr16))
+    for _p in ("facts", "estimates", "penalties"):
+        if sorted(_ka[_p]) != sorted(_kb[_p]):
+            _movedpr16.append((_p, sorted(set(_ka[_p]) ^ set(_kb[_p]))[:1]))
+    for _p in _PARTSpr16:
+        _linespr16 += len(_ka[_p])
+        _markedpr16 += [_x for _x in _ka[_p] if _MARKpr16.search(_x)]
+        _mineApr16 += [_x for _x in _kb[_p] if _MARKpr16.search(_x)]
+check(not _movedpr16 and not _markedpr16 and not _mineApr16 and _linespr16 > 9000,
+      f"  nothing the presentation keeps of a read moves with what the target assumes: on {_recspr16} drawn records, "
+      f"each read against two targets of its use that differ in volume, load and acreage range, the facts, "
+      f"estimates and penalties kept are the same lines ({len(_movedpr16)} differ), and none of {_linespr16:,} kept "
+      f"lines carries a figure of the target ({len(_markedpr16)} do; {len(_mineApr16)} of the other target's lines "
+      "hold one by chance)")
+
+
+def _aqpr16(rule):
+    """The aquifers an entry names, as the records that reach its branches: major, minor."""
+    _by = rule.get("figure_by_well_depth")
+    _names = (list(rule.get("production_limit_by_aquifer_afy_per_acre") or {})
+              + list(rule.get("by_aquifer_afy_per_acre") or {})
+              + list(_by.get("aquifers") or [] if isinstance(_by, dict) else [])
+              + list(rule.get("closed_aquifers") or []))
+    return ([("Trinity", None)] + [(_n, None) for _n in _names[:3]]
+            + ([(" / ".join(_names[:2]), _names[-1])] if len(_names) > 1 else []))
+
+
+_gmovedpr16, _gmarkedpr16, _gotherpr16, _greadspr16, _gkeptpr16, _gwentpr16 = [], [], [], 0, 0, 0
+for _g in sorted(_rdpr16.district_rules()) + ["NONE", "Example GCD"]:
+    _rule = _rdpr16.district_rules().get(_g) or {}
+    for _cty in ["Bell"] + list(_rule.get("production_limit_by_county_afy_per_acre") or {})[:2]:
+        for _maj, _min in _aqpr16(_rule):
+            for _a in (0.0, 4.2, 423.0, 5000.0):
+                _rec = {"parcel.gcd": _g, "parcel.gross_acres": _a, "parcel.water_ccn": "EXAMPLE WSC",
+                        "parcel.major_aquifer": _maj, "parcel.minor_aquifer": _min, "parcel.county": _cty,
+                        "parcel.water_right_m": 900.0}
+                _base = None
+                for _n in (0.0, 0.37, 77.0, 1234.0, 31234.0):
+                    _greadspr16 += 1
+                    _k, _gone = _keptpr16([_rdpr16.water_readiness(
+                        dict(_rec), dict(_rdpr16.TARGETS["data_center"], water_afy=_n))])
+                    _gkeptpr16 += sum(len(_v) for _v in _k.values())
+                    _gwentpr16 += len(_gone)
+                    _gotherpr16 += [_x for _x in _gone if not _prpr16._TARGET.search(_x)]
+                    _gmarkedpr16 += [_x for _v in _k.values() for _x in _v if _MARKpr16.search(_x)]
+                    _three = [sorted(_k[_p]) for _p in ("facts", "estimates", "penalties")]
+                    if _base is None:
+                        _base = _three
+                    elif _three != _base:
+                        _gmovedpr16.append((_g, _a, _n))
+check(not _gmovedpr16 and not _gmarkedpr16 and not _gotherpr16 and _greadspr16 > 2500 and _gwentpr16 > 1000,
+      f"  and of the water read of every district, on four acreages under the aquifers and in the counties its "
+      f"entry names, at no need and at four ({_greadspr16:,} reads): the facts, estimates and penalties kept are "
+      f"the same at every need ({len(_gmovedpr16)} reads differ), no kept line of {_gkeptpr16:,} carries the need "
+      f"({len(_gmarkedpr16)} do), and each of the {_gwentpr16:,} lines that went measures the target's volume "
+      f"({len(_gotherpr16)} went for another reason)")
+
+_EVpr16 = _rdpr16.district_rules()["Evergreen UWCD"]
+_evaqpr16 = list(_EVpr16["figure_by_well_depth"]["aquifers"])
+_evpr16 = [_x for _x in _rdpr16.water_readiness(
+    {"parcel.gcd": "Evergreen UWCD", "parcel.gross_acres": 423.0, "parcel.major_aquifer": _evaqpr16[0],
+     "parcel.minor_aquifer": _evaqpr16[1], "parcel.county": "Bell"},
+    dict(_rdpr16.TARGETS["data_center"], water_afy=1234.0))["confirm"] if _x.endswith(" against 1,234 needed")]
+_SWRpr16 = ("whether any surface-water right is for sale or lease in this basin — TCEQ's water rights database and "
+            "the river authority")
+_dppr16 = [_rdpr16.threshold_rule(_g, _t) or "" for _g, _r in sorted(_rdpr16.district_rules().items())
+           for _t in _r.get("application_thresholds") or [] if "Drilling Permit" in str(_t.get("asks"))]
+check(len(_evpr16) == 1 and _re.search(r"would be permitted [\d,.]+ acre-ft/yr against 1,234 needed$", _evpr16[0])
+      and _prpr16.clean_text(_evpr16[0]) == _evpr16[0][:-len(" against 1,234 needed")]
+      and _prpr16.clean_text("within the 100–2,000 acre target") is None
+      and _prpr16.clean_text("the confirmed 400 AF/yr is under the 1,234 AF/yr asked") is None
+      and _prpr16.clean_text("Example GCD confirmed: about 400 AF/yr permittable (2026-12-01) — a written response "
+                             "on file") is not None
+      and _prpr16.clean_text(_SWRpr16) == _SWRpr16
+      and _prpr16.clean_text("an oil and gas lease of record, and " + _SWRpr16) is None
+      and _dppr16 and all(_prpr16.clean_text(_x) == _x for _x in _dppr16)
+      and _prpr16.clean_text("the operator holds a drilling permit on the tract") is None,
+      "  a figure by well depth is asked of the district with what the tract would be permitted at the least of "
+      "them, and not against the volume assumed; the target's acreage range and a confirmed volume held against "
+      "the volume asked go, and the confirmation itself stays. A surface-water right for sale or lease and a "
+      f"district's own Drilling Permit ({len(_dppr16)} threshold) stay, where a line that names an oil and gas "
+      "lease, or a drilling permit outside a district's rule, still goes")
+del (_rdpr16, _espr16, _prpr16, _EXpr16, _Gpr16, _seenpr16, _badpr16, _bandspr16, _itemspr16, _distpr16, _g, _rule,
+     _th, _want, _per, _v, _u, _a, _in, _n, _said, _got, _UNKpr16, _BVpr16, _Apr16, _Bpr16, _MARKpr16, _PARTSpr16,
+     _keptpr16, _movedpr16, _markedpr16, _mineApr16, _linespr16, _recspr16, _rec, _use, _ka, _kb, _p, _aqpr16,
+     _gmovedpr16, _gmarkedpr16, _gotherpr16, _greadspr16, _gkeptpr16, _gwentpr16, _cty, _maj, _min, _base, _k, _gone,
+     _three, _EVpr16, _evaqpr16, _evpr16, _SWRpr16, _dppr16)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

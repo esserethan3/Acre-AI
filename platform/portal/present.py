@@ -140,9 +140,43 @@ _LOAD = re.compile(r"\b\d+(?:\.\d+)? MW\b")       # a load stated in MW is the d
 # usable-acreage line that compares project profiles built for other kinds of project: assumptions, never facts of the tract
 _TARGET = re.compile(r"\btarget volume\b|\bshort of the target\b|\bthe target needs\b|\bkV need\b|-acre (?:ceiling|floor)\b|"
                      r"acre-ft/yr (?:will not come from|from groundwater|on this acreage alone)|^estimated usable acreage by project|"
+                     # more lines that measure an assumption (2026-12-16). The water read's newer ones: a need held
+                     # to a district's figures by zone, by depth, by aquifer or by well, and a threshold line the
+                     # rules store could not say as its rule. And two as old as this list: a confirmed volume held
+                     # against the volume asked, and the land read's line on the target's acreage range
+                     r"acre-ft/yr is (?:within|over) (?:the|what)\b|\bthe district's (?:per-acre )?rule supports\b|"
+                     r"\bso an application (?:is over|reaches) the\b|"
+                     r"acre-ft/yr(?:, [\d,]+ gallons a year,)? an application (?:is over|reaches) the\b|"
+                     r"\bAF/yr asked\b|\bacre target\b|"
                      # questions written for a large electrical or industrial load, and the engine's own working notes
                      r"hosting capacity|spare bay|regional transmission plan|rail spur|the engine reads centroids|the price card lifts|"
                      r"the pass has not run here", re.I)
+
+
+# A DISTRICT'S APPLICATION THRESHOLD, SAID AS THE RULE (2026-12-16). The water read says which of a district's
+# thresholds the target's need reaches: "at 1,500 acre-ft/yr an application is over the 150 acre-ft a year at which
+# the rules ask ...", with the assumed volume and what it comes to in the rule's own unit. The assumed volume is not
+# a fact of the tract, and the rule is a fact of the district. The line is said again as the rule alone, in the
+# readiness engine's own words for it (readiness.threshold_rule), with both ends of a band where the rule has one.
+# A line whose item is not found in the rules store stays as it is, and goes with the target's other lines.
+_THRESHOLD = re.compile(
+    r"(?:^|(?<=: ))(?P<name>[^:\s][^:]*): (?:at (?:under )?[\d,.]+ acre-ft/yr(?:, [\d,]+ gallons a year,)? an "
+    r"application|(?:under )?[\d,.]+ acre-ft/yr (?:averages [\d,]+ gallons a day|on [\d,.]+ acres? is [\d,.]+ "
+    r"acre-ft an acre), so an application) (?P<reach>(?:is over|reaches) the [\d,.]+ (?:acre-ft a year|"
+    r"gallons a year|gallons a day|acre-ft an acre a year) at which the rules ask .+)$", re.S)
+
+
+def _threshold_rule(m: re.Match[str]) -> str:
+    """A threshold line of the water read said as the district's rule (the note above), or the line as it was."""
+    try:
+        import readiness
+    except ImportError:                                    # the engine is not on the path: the line goes whole
+        return m.group(0)
+    name = m.group("name")
+    for th in (readiness.district_rules().get(name) or {}).get("application_thresholds") or []:
+        if readiness.threshold_reach(th) == m.group("reach"):
+            return readiness.threshold_rule(name, th) or m.group(0)
+    return m.group(0)
 
 
 # the value ledger's own sentences, as they read once Acre's valuations are out of it (see OFF_TOPIC_KEYS)
@@ -160,6 +194,11 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
      "about permitted production and"),
     (re.compile(r"whether (?:about|under) [\d,.]+ acre-feet a year is permittable on"),
      "what production is permittable on"),
+    # a figure by well depth is asked of the district with what the tract's acres would be permitted at the least
+    # of them: the comparison with the assumed volume is left out (2026-12-16)
+    (re.compile(r"(would be permitted (?:under )?[\d,.]+ acre-ft/yr) against (?:under )?[\d,.]+ needed"), r"\1"),
+    # and a district's application threshold is said as the rule it is, with no volume held to it
+    (_THRESHOLD, _threshold_rule),
     # a retail territory on a national map says whose area the tract lies in, not that the utility serves it: territories
     # overlap at county scale, and only the utility's own answer to a service request confirms service
     (re.compile(r"^served by (.+?) \(([^)]*)\) — the interconnection request goes there \(HIFLD territories\)$"),
@@ -180,6 +219,21 @@ def _corridor_row(v: dict) -> bool:
     return v.get("key") == "pipelines" or v.get("kind") in ("pipeline", "pipelines")
 
 
+# WATER SUBJECTS THAT CARRY A WORD OF THE OIL AND GAS VOCABULARY (2026-12-16). A surface-water right "for sale or
+# lease" is water supply, and the Drilling Permit a groundwater district's rules ask of an application is a permit
+# to drill a water well. Both lines went whole, for "lease" and for "drilling permit". The oil and gas test reads
+# past those two phrases and no other: a line that also names an oil or gas subject still goes.
+_WATER_RIGHT = re.compile(r"\bsurface-water right is for sale or lease\b", re.I)
+_RULE_ASKS = re.compile(r": of an application (?:over|of) [^:]*? the rules ask ")
+_WELL_PERMIT = re.compile(r"\bdrilling permit\b", re.I)
+
+
+def _judged(t: str) -> str:
+    """The text the oil and gas test reads (the note above)."""
+    t = _WATER_RIGHT.sub(" ", t)
+    return _WELL_PERMIT.sub(" ", t) if _RULE_ASKS.search(t) else t
+
+
 def clean_text(s: str) -> str | None:
     """A string with its oil and gas fragments taken out; None when the subject is the string itself."""
     if _CORRIDOR_FACT.search(s):
@@ -189,7 +243,9 @@ def clean_text(s: str) -> str | None:
     t = s
     for f in (_OTHER_FRAGMENTS if OILFIELD else _FRAGMENTS):
         t = f.sub("", t)
-    if (OILGAS.search(t) and not OILFIELD) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
+    if ((OILGAS.search(_judged(t)) and not OILFIELD) or SCOREWORDS.search(t) or VERDICTS.search(t)
+            or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t)
+            or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip())):
         return None
     return t
 

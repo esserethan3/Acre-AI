@@ -218,6 +218,23 @@ THRESHOLD_UNITS = {"afy": ("acre-ft a year", 1.0),
                    "afy_per_acre": ("acre-ft an acre a year", 1.0)}
 
 
+def threshold_reach(th) -> str | None:
+    """How a threshold's line ends, from its verb: the volume the rule states, in the rule's unit, and what the rules
+    ask at it. It is the same for every need, so a line can be traced back to its item by it. None where the
+    entry's item cannot be read."""
+    if not isinstance(th, dict):
+        return None
+    unit = THRESHOLD_UNITS.get(str(th.get("unit")))
+    vol = _num(th.get("volume"))
+    if not unit or not vol or vol <= 0 or not th.get("asks"):
+        return None
+    also = f", {th['counted']}" if th.get("counted") else ""
+    cite = f" ({th['rule']})" if th.get("rule") else ""
+    return (f"{'is over' if th.get('reached_when') == 'above' else 'reaches'} the "
+            f"{vol:,.{2 if th['unit'] == 'afy_per_acre' else 0}f} {unit[0]} at which the rules ask "
+            f"{th['asks']}{also}{cite}")
+
+
 def threshold_line(name: str, th, need: float, acres: float | None = None) -> str | None:
     """What a district's rules ask of an application once a need reaches a stated volume: one line, or None where
     the need stays under the line, no need is stated, or the entry's item cannot be read.
@@ -239,7 +256,7 @@ def threshold_line(name: str, th, need: float, acres: float | None = None) -> st
     vol, under = _num(th.get("volume")), _num(th.get("under"))
     if not unit or not vol or vol <= 0 or not th.get("asks"):
         return None
-    words, per_afy = unit
+    per_afy = unit[1]
     per_acre = th["unit"] == "afy_per_acre"
     if per_acre and not (acres and acres > 0):
         return None
@@ -258,10 +275,30 @@ def threshold_line(name: str, th, need: float, acres: float | None = None) -> st
         lead = f"at {_afy(need)} acre-ft/yr, {mine:,.0f} gallons a year, an application"
     else:
         lead = f"{_afy(need)} acre-ft/yr averages {mine:,.0f} gallons a day, so an application"
-    counted = f", {th['counted']}" if th.get("counted") else ""
-    rule = f" ({th['rule']})" if th.get("rule") else ""
-    return (f"{name}: {lead} {'is over' if above else 'reaches'} the {vol:,.{2 if per_acre else 0}f} {words} at "
-            f"which the rules ask {th['asks']}{counted}{rule}")
+    return f"{name}: {lead} {threshold_reach(th)}"
+
+
+def threshold_rule(name: str, th) -> str | None:
+    """A district's application threshold said as the rule it is, with no need held to it: one line, or None where
+    the entry's item cannot be read.
+
+    `threshold_line` says a threshold of the need at hand. A reader who is shown no need has nothing to hold it
+    to: the developer presentation (platform/portal/present.py) leaves the target's assumed volume out of every
+    line, and says the rule alone (2026-12-16). A band is said whole. An item with `under` is silent from that
+    volume up, where a larger threshold takes over, so its line gives both ends: the lower one alone would say of
+    every larger application what the rules ask only of one under the next threshold."""
+    reach = threshold_reach(th)
+    if not reach:
+        return None
+    words = THRESHOLD_UNITS[str(th["unit"])][0]
+    vol, under = _num(th.get("volume")) or 0.0, _num(th.get("under"))
+    d = 2 if th["unit"] == "afy_per_acre" else 0
+    above = th.get("reached_when") == "above"
+    if under:
+        size = f"{'over' if above else 'of at least'} {vol:,.{d}f} and under {under:,.{d}f} {words}"
+    else:
+        size = f"over {vol:,.{d}f} {words}" if above else f"of {vol:,.{d}f} {words} or more"
+    return f"{name}: of an application {size} the rules ask {reach.split(' at which the rules ask ', 1)[1]}"
 
 
 def _component(name: str) -> dict:

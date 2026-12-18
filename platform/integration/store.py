@@ -6,9 +6,11 @@
     integ_events    a public preview search: its kind, time, county, outcome and the visitor's random session token
     integ_demo_requests a demonstration request from the preview, kept for the operator's workspace alone
     integ_requests  a checklist item a workspace tracks from open to verified, with its note and source
+    integ_searches  a search a workspace keeps: its kind and parameters, and the tracts it matched when last
+                    acknowledged, which the next check is held against
 
 Additive only: nothing here alters or reads another table's rows except to check a project belongs to the caller's
-workspace. Rollback: store.ROLLBACK drops the six tables, which removes the integration's data and nothing else,
+workspace. Rollback: store.ROLLBACK drops the seven tables, which removes the integration's data and nothing else,
 and the portal runs as before.
 """
 from __future__ import annotations
@@ -37,10 +39,15 @@ create table if not exists integ_requests (id integer primary key, workspace_id 
     status text not null check (status in ('open', 'requested', 'received', 'verified')),
     note text, source text, created_by integer, created real not null, updated real not null);
 create index if not exists integ_requests_ws on integ_requests (workspace_id, uid);
+create table if not exists integ_searches (id integer primary key, workspace_id integer not null, project_id integer,
+    kind text not null check (kind in ('project', 'water', 'near')), name text not null, params_json text not null,
+    created_by integer, at real not null, checked_at real, uids_json text, counts_json text);
+create index if not exists integ_searches_ws on integ_searches (workspace_id, at);
 """
 ROLLBACK = ("drop table if exists integ_reviews; drop table if exists integ_saved; "
             "drop table if exists integ_snapshots; drop table if exists integ_events; "
-            "drop table if exists integ_demo_requests; drop table if exists integ_requests;")
+            "drop table if exists integ_demo_requests; drop table if exists integ_requests; "
+            "drop table if exists integ_searches;")
 
 
 def ensure(con) -> None:

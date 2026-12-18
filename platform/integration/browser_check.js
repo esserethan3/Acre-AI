@@ -199,6 +199,25 @@ async function context(browser, opts) {
   const wtext = (await page.textContent('#pw-results')).replace(/\s+/g, ' ');
   check(/outlines match/.test(wtext) && /EDWARDS/i.test(wtext) && /Nothing here says water is available/.test(wtext),
     'the water evidence search lists tracts over the Edwards-Trinity and says what it is not');
+  // 9a'. keep the water evidence search, check it again from the saved searches, then remove it
+  await page.fill('#pw-results form.pw-ss-save input[name=name]', 'Edwards-Trinity tracts, Martin County');
+  await page.click('#pw-results form.pw-ss-save button[type=submit]');
+  await page.waitForFunction(() => /Saved:/.test(document.querySelector('#pw-results').textContent), null,
+    { timeout: 120000 }).catch(() => {});
+  await page.click('#pw-ss-open');
+  await page.waitForSelector('#pw-ss-table', { timeout: 60000 }).catch(() => {});
+  const ssRows = await page.$$eval('#pw-ss-table tr:not([hidden])', (t) => t.length).catch(() => 0);
+  await page.click('#pw-ss-table button[data-ss-check]').catch(() => {});
+  await page.waitForFunction(() => / entered, /.test((document.querySelector('#pw-ss-table') || {}).textContent || ''),
+    null, { timeout: 120000 }).catch(() => {});
+  const ssText = (await page.textContent('#pw-results')).replace(/\s+/g, ' ');
+  check(ssRows === 2 && /Edwards-Trinity tracts, Martin County/.test(ssText) && /0 tracts entered, 0 tracts left/.test(ssText)
+    && /nothing is sent/.test(ssText), 'the water evidence search is kept, and checked again no tract entered or left');
+  await shot(page, 'show-searches.png', true);
+  await page.click('#pw-ss-table button[data-ss-del]').catch(() => {});
+  await page.waitForFunction(() => /No saved search yet/.test(document.querySelector('#pw-results').textContent), null,
+    { timeout: 60000 }).catch(() => {});
+  check(/No saved search yet/.test(await page.textContent('#pw-results')), 'a kept search can be removed');
   // 9b. the pilot list and an account property without a dossier
   await page.goto(`${BASE}/property`);
   await page.click('#pw-pilot');

@@ -13,7 +13,7 @@ page.
 
 | Variable | Purpose |
 |---|---|
-| `ACRE_INTEGRATION` | `on` mounts `/api/v1/integration` and `/property`, and creates the six tables |
+| `ACRE_INTEGRATION` | `on` mounts `/api/v1/integration` and `/property`, and creates the seven tables |
 | `ACRE_INTEGRATION_RENOVO` | `on` allows the Renovo client |
 | `RENOVO_API_URL` | Renovo's base URL, e.g. `http://renovo.internal:8000` (both Renovo variables are needed) |
 | `RENOVO_WEB_URL` | optional: Renovo's address as a browser reaches it, for links into its Mineral Desk |
@@ -45,9 +45,9 @@ repository checkout; nothing else is needed.
 
 **Migration.** With the flag on, the portal calls `store.ensure()` at start-up, which runs
 `create table if not exists` for `integ_reviews`, `integ_saved`, `integ_snapshots`, `integ_events`,
-`integ_demo_requests` and `integ_requests` and their indexes. It alters no existing table and is safe to run
-repeatedly. A deployment that ran an earlier version of this branch gains the newer tables at its next start;
-its saved rows have no snapshot until one is taken (the Activity tab offers it).
+`integ_demo_requests`, `integ_requests` and `integ_searches` and their indexes. It alters no existing table and
+is safe to run repeatedly. A deployment that ran an earlier version of this branch gains the newer tables at its
+next start; its saved rows have no snapshot until one is taken (the Activity tab offers it).
 
 **Rollback.** Switch the flag off and restart: the routes and page disappear and the tables are left untouched.
 To remove the data as well (after a backup):
@@ -59,6 +59,7 @@ drop table if exists integ_snapshots;
 drop table if exists integ_events;
 drop table if exists integ_demo_requests;
 drop table if exists integ_requests;
+drop table if exists integ_searches;
 ```
 
 This is `store.ROLLBACK`. Back up first with the portal's own backup script (`deploy/backup.sh`).
@@ -95,7 +96,7 @@ gets an "Open in Renovo" link into the Mineral Desk.
 - [ ] Renovo behind authentication if it is connected
 - [ ] The integration's routes load-tested against the statewide index where it is held
 - [ ] Error monitoring and alerting on the integration's routes (the activity log records writes only)
-- [ ] A restore from backup rehearsed with the six tables present
+- [ ] A restore from backup rehearsed with the seven tables present
 - [ ] The public preview's retention and notice decided, and its switch authorized, before it faces the public
 - [ ] The preview's allowance moved to a shared store if more than one portal instance runs
 - [ ] Sign-off from Ethan

@@ -975,6 +975,70 @@ if MARTIN and os.path.isfile(REGISTER):
               "and refuses a radius over 25 miles, two places at once, an unknown well, a point outside Texas, and a "
               "plan without advanced water")
 
+        print("\nsaved searches: a search kept and run again; only the tracts that entered or left are reported")
+        ss_url = "/api/v1/integration/searches"
+        pq_ = {"q": "600 to 700 acres in Martin County for a 1 MGD project"}
+        s1 = cl.post(ss_url, json={"kind": "project", "name": "  Martin,  600 to 700 acres ", "params": pq_,
+                                   "project_id": 7}, headers=H("ana"))
+        sid_ = s1.json().get("id")
+        row_ = q1("select * from integ_searches where id=?", (sid_,)) or {}
+        got_ = json.loads(row_.get("uids_json") or "[]")
+        _post = lambda body, who="ana": cl.post(ss_url, json=body, headers=H(who)).status_code  # noqa: E731
+        ss_codes = [_post({"kind": "map", "name": "x", "params": {}}),
+                    _post({"kind": "project", "name": "x", "params": {"qq": "1"}}),
+                    _post({"kind": "project", "name": " ", "params": pq_}),
+                    _post({"kind": "project", "name": "x", "params": {"q": "600 acres"}}),
+                    _post({"kind": "project", "name": "x", "params": {**pq_, "min_acres": "many"}}),
+                    _post({"kind": "water", "name": "x", "params": {"aquifer": "edwards"}}),
+                    _post({"kind": "project", "name": "x", "params": pq_}, "vic"),
+                    _post({"kind": "water", "name": "x", "params": {"county": "Martin"}}, "land"),
+                    _post({"kind": "project", "name": "x", "params": pq_, "project_id": 8})]
+        listed_ = cl.get(ss_url, headers=H("ana")).json()["searches"]
+        sch = cl.get(f"{ss_url}/{sid_}/changes", headers=H("ana")).json()
+        check(s1.status_code == 200 and s1.json()["name"] == "Martin, 600 to 700 acres"
+              and s1.json()["matched"] == len(got_) == ps["counts"]["met"] + ps["counts"]["unresolved"]
+              and uid in got_ and len(listed_) == 1 and listed_[0]["params"] == pq_
+              and listed_[0]["matched"] == len(got_) and ss_codes == [422, 422, 422, 422, 422, 422, 403, 403, 404]
+              and sch["entered"] == [] and sch["left"] == [] and sch["kept"] == len(got_)
+              and sch["counts_now"] == sch["counts_then"] and "nothing is sent" in sch["note"]
+              and sch["since"] == row_.get("checked_at")
+              and cl.get(ss_url, headers=H("oth")).json()["searches"] == []
+              and cl.get(f"{ss_url}/{sid_}/changes", headers=H("oth")).status_code == 404,
+              f"a project search is kept with the {len(got_)} tracts it matches (met or unresolved), and checked "
+              "again at once none entered or left; a bad kind, parameter, name or search is refused, as are a "
+              "viewer, a plan without the search and another workspace's project, which cannot see it either")
+        synthetic_ = "tx:48317:cad:SYNTHETIC-TEST-ONLY"
+        x("update integ_searches set uids_json=? where id=?",
+          (json.dumps([u_ for u_ in got_ if u_ != uid] + [synthetic_]), sid_))
+        sch2 = cl.get(f"{ss_url}/{sid_}/changes", headers=H("vic")).json()
+        ack_ = cl.post(f"{ss_url}/{sid_}/snapshot", headers=H("ana"))
+        sch3 = cl.get(f"{ss_url}/{sid_}/changes", headers=H("ana")).json()
+        check(sch2["entered"] == [uid] and sch2["left"] == [synthetic_] and sch2["kept"] == len(got_) - 1
+              and ack_.status_code == 200 and ack_.json()["matched"] == len(got_)
+              and sch3["entered"] == [] and sch3["left"] == [] and sch3["since"] == ack_.json()["checked_at"]
+              and cl.post(f"{ss_url}/{sid_}/snapshot", headers=H("vic")).status_code == 403
+              and not leaks(names, json.dumps([listed_, sch, sch2, sch3])),
+              "when the kept matches differ from a new run, exactly the tract that entered and the one that left are "
+              "reported, and a viewer may look; acknowledging holds the next check to now, which a viewer cannot "
+              "do; no party name in any answer")
+        s2_ = cl.post(ss_url, json={"kind": "water", "name": "Edwards-Trinity, Martin",
+                                    "params": {"county": "Martin", "aquifer": "edwards", "brackish": ""}},
+                      headers=H("ana")).json()
+        s3_ = cl.post(ss_url, json={"kind": "near", "name": "Within 10 miles of the pilot tract",
+                                    "params": {"uid": uid, "within_mi": "10", "demand": 1, "unit": "mgd"}},
+                      headers=H("ana")).json()
+        sch4 = cl.get(f"{ss_url}/{s3_['id']}/changes", headers=H("ana")).json()
+        dels_ = [cl.delete(f"{ss_url}/{sid_}", headers=H(who)).status_code for who in ("vic", "oth", "ana", "ana")]
+        check(s2_["matched"] == ws_["counts"]["matched"] and s2_["params"] == {"county": "Martin", "aquifer": "edwards"}
+              and s3_["matched"] == nr["counts"]["matched"] and s3_["params"]["within_mi"] == 10.0
+              and sch4["entered"] == [] and sch4["left"] == [] and uid not in json.loads(
+                  (q1("select uids_json from integ_searches where id=?", (s3_["id"],)) or {}).get("uids_json") or "[]")
+              and dels_ == [403, 404, 200, 404]
+              and [s["id"] for s in cl.get(ss_url, headers=H("ana")).json()["searches"]] == [s3_["id"], s2_["id"]],
+              f"the water evidence search keeps its {s2_['matched']} tracts and the supply search its "
+              f"{s3_['matched']} within 10 miles (not the tract it runs around); a kept search is removed by an "
+              "analyst of its workspace alone, and once")
+
         print("\nRenovo's Surface & Water router, against the Acre integration API over HTTP")
         import importlib.util as _ilu
         import uvicorn
@@ -1095,8 +1159,8 @@ if MARTIN and os.path.isfile(REGISTER):
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
         check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_requests", "integ_reviews",
-                                             "integ_saved", "integ_snapshots"],
-              "with the flag on, the portal's database gains the six integration tables and nothing else")
+                                             "integ_saved", "integ_searches", "integ_snapshots"],
+              "with the flag on, the portal's database gains the seven integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

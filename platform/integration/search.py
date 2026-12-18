@@ -140,9 +140,11 @@ def _links(county: str) -> dict:
 
 
 def project(text: str | None = None, *, counties: list[str] | None = None, acres_min: float | None = None,
-            acres_max: float | None = None, water_afy: float | None = None, limit: int = 25) -> dict:
+            acres_max: float | None = None, water_afy: float | None = None, limit: int = 25,
+            only_uids: bool = False) -> dict:
     """The tracts of the named counties that a project's acreage requirement does not rule out, in the stated
-    order, each with why; the water need, when given, read at each returned tract's point."""
+    order, each with why; the water need, when given, read at each returned tract's point. only_uids: the counts
+    and the id of every tract the requirement does not rule out, and nothing read at the points."""
     p = _criteria().parse(text) if text else {}
     counties = [c.strip().title() for c in (counties or p.get("counties") or []) if c and c.strip()]
     lo = acres_min if acres_min is not None else p.get("acres_min")
@@ -186,6 +188,8 @@ def project(text: str | None = None, *, counties: list[str] | None = None, acres
                               0 if r["dossier"] else 1,
                               -((r["links"] or {}).get("corroborated") or 0), abs(r["discrepancy_pct"] or 0),
                               r["accounts"][0]))
+    if only_uids:
+        return {"counts": counts, "matched_uids": sorted(r["uid"] for r in found)}
     shown = found[:max(1, min(int(limit), 200))]
     if need:
         for r in shown:
@@ -228,11 +232,12 @@ def _rules_of(gcd: str | None) -> dict | None:
 
 
 def water(county: str, *, aquifer: str | None = None, brackish: bool | None = None, district: str | None = None,
-          rule: str | None = None, acres_min: float | None = None, limit: int = 100) -> dict:
+          rule: str | None = None, acres_min: float | None = None, limit: int = 100,
+          only_uids: bool = False) -> dict:
     """The water evidence at each outline's point in a county, narrowed by aquifer (a name or part of one, major or
     minor), brackish (True: inside an area TWDB has studied for brackish groundwater), district (a name or part of
     one; 'none' for outside every district), rule ('no_cap' or 'cap', as the rules store reads the district) and a
-    minimum of roll or drawn acres."""
+    minimum of roll or drawn acres. only_uids: the counts and the matching tracts' ids alone."""
     rows, counts = [], {"considered": 0, "matched": 0}
     for t in tracts(county):
         if not t["point"]:
@@ -267,6 +272,8 @@ def water(county: str, *, aquifer: str | None = None, brackish: bool | None = No
                                "district_rules": rules, "major_aquifers": majors, "minor_aquifers": minors,
                                "brackish_studied": brk, "gma": f["gma"], "planning_region": f["rwpa"]},
                      "read_at": "the outline's centroid"})
+    if only_uids:
+        return {"counts": counts, "matched_uids": sorted(r["uid"] for r in rows)}
     rows.sort(key=lambda r: (-(r["appraisal_acres"] or r["mapped_acres"] or 0), r["accounts"][0]))
     return {"county": str(county).strip().title(),
             "filters": {"aquifer": aquifer, "brackish": brackish, "district": district, "rule": rule,
@@ -354,12 +361,13 @@ def _questions(f: dict, d: float, prof: dict | None, here_gcd: str | None) -> di
 
 def water_near(center: tuple[float, float], *, within_mi: float = 10.0, demand: dict | None = None,
                aquifer: str | None = None, acres_min: float | None = None, limit: int = 25, lens_for: int = 10,
-               exclude_uid: str | None = None, exclude_point: bool = False) -> dict:
+               exclude_uid: str | None = None, exclude_point: bool = False, only_uids: bool = False) -> dict:
     """Tracts within a radius of a point, as places to investigate for a water supply, in the stated order: the
     evidence at each, Acre's Readiness Water read for the need, the lens's supply facts for the nearest lens_for,
     the least line and the wells a stated yield asks for, and the questions to ask. demand: as a property takes it
     ({"value", "unit", "days", "peak_factor", "well_yield_gpm"}). exclude_point leaves out the tracts drawn on the
-    center's own outline (the same centroid)."""
+    center's own outline (the same centroid). only_uids: the counts and the matching tracts' ids alone, with
+    nothing read at them."""
     if not 0 < within_mi <= MAX_MI:
         raise ValueError(f"within_mi is above nought and at most {MAX_MI:g}")
     prof = None
@@ -390,6 +398,8 @@ def water_near(center: tuple[float, float], *, within_mi: float = 10.0, demand: 
             counts["matched"] += 1
             found.append((0 if majors else 1 if minors else 2, d, t))
     found.sort(key=lambda r: (r[0], r[1], r[2]["uid"]))
+    if only_uids:
+        return {"counts": counts, "matched_uids": sorted(t["uid"] for _, _, t in found)}
     yld = (prof or {}).get("wells_at_yield")
     rows = []
     for i, (tier, d, t) in enumerate(found[:max(1, min(int(limit), 50))]):

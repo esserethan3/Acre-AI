@@ -2,6 +2,16 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — saved searches (Phase 5)
+
+- The comparison passed the repository's whole gate and was pushed (cb902619, 76ca4d76).
+- Each of the three searches (land for a project, water evidence, supply near a place) can be kept from under its
+  results. **Saved searches** runs a kept search again over the records held here and lists the tracts that
+  entered or left its matches since it was acknowledged, counting every match, not the first page alone (D-38).
+  Nothing is sent, and the times are when the search ran.
+- A new additive table, `integ_searches`, in the rollback: seven tables in all.
+- Tests: suite 117 of 117; type check clean; property browser check 33 of 33.
+
 ## 2026-12-18 — properties side by side (Phase 5)
 
 - The export formats passed the repository's whole gate and were pushed (60480c39, 3b4a7227).

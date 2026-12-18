@@ -192,7 +192,8 @@ function bindNear(uid) {
     for (const k of ['demand', 'unit', 'days', 'peak', 'yield_gpm']) if (PARAMS[k] !== undefined && PARAMS[k] !== '') p[k] = PARAMS[k];
     let r; try { r = await api(`${API}/water/near?${qs(p)}`); } catch (err) { box.innerHTML = `<p class="mute">${esc(err.message)}</p>`; return; }
     if (!$('#pw-near-out') || WS.uid !== uid) return;
-    $('#pw-near-out').innerHTML = nearOut(r);
+    $('#pw-near-out').innerHTML = nearOut(r) + saveSearch('near', p, `Supply within ${p.within_mi} miles of ${uid}`);
+    bindSave($('#pw-near-out'));
   });
 }
 function nearOut(r) {
@@ -431,6 +432,54 @@ $('#pw-cov-open').addEventListener('click', showCoverage);
 const hits = (rows, line) => rows.map((t, i) => `<div class="pw-hit"><span class="mono small">${i + 1}</span><div style="flex:1;min-width:0"><b>${esc(t.uid)}</b>
   ${line(t)}</div><button class="sm pri" data-uid="${esc(t.uid)}">Open</button></div>`).join('');
 function bindOpen() { $('#pw-results').querySelectorAll('button[data-uid]').forEach(b => b.onclick = () => open(b.dataset.uid, {})); }
+// Keeping a search: the form under a search's results sends the parameters the search ran with.
+const SS_KIND = {project: 'land for a project', water: 'water evidence', near: 'supply near a place'};
+const ssWhen = t => t ? new Date(t * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'never';
+const saveSearch = (kind, params, name) => `<form class="row pw-ss-save" data-kind="${esc(kind)}" data-params="${esc(JSON.stringify(params))}">
+  <label class="grow">Keep this search as <input name="name" value="${esc(name)}" maxlength="120"></label>
+  <button type="submit" class="sm">Save search</button></form>`;
+function bindSave(box) {
+  box.querySelectorAll('form.pw-ss-save').forEach(f => f.onsubmit = async e => {
+    e.preventDefault();
+    try {
+      const r = await api(`${API}/searches`, {method: 'POST', body: {kind: f.dataset.kind, name: new FormData(f).get('name'), params: JSON.parse(f.dataset.params)}});
+      f.innerHTML = `<p class="small">Saved: <b>${esc(r.name)}</b>, ${esc(plural(r.matched, 'tract'))} matching now. Check it again from <b>Saved searches</b>.</p>`;
+    } catch (err) { toast(err.message); }
+  });
+}
+async function showSearches() {
+  $('#pw-err').textContent = '';
+  const box = $('#pw-results');
+  box.innerHTML = '<p class="mute">Reading the saved searches…</p>';
+  let r; try { r = await api(`${API}/searches`); } catch (err) { box.innerHTML = ''; if (err.message !== 'sign in') $('#pw-err').textContent = err.message; return; }
+  const params = p => Object.entries(p).map(([k, v]) => `${k} ${v}`).join(' · ');
+  box.innerHTML = '<h2>Saved searches</h2>' + (r.searches.length ? `<div class="tbl"><table id="pw-ss-table"><tr><th>Name</th><th>Search</th><th class="n">Matching</th><th>Acknowledged</th><th></th></tr>
+    ${r.searches.map(s => `<tr><td>${esc(s.name)}</td><td class="small">${esc(SS_KIND[s.kind] || s.kind)}: ${esc(params(s.params))}</td><td class="n">${esc(s.matched)}</td><td class="small">${esc(ssWhen(s.checked_at))}</td>
+      <td><button class="sm" data-ss-check="${s.id}">Check again</button> <button class="sm" data-ss-ack="${s.id}">Acknowledge</button> <button class="sm" data-ss-del="${s.id}">Remove</button></td></tr>
+      <tr id="pw-ss-out-${s.id}" hidden><td colspan="5"></td></tr>`).join('')}</table></div>
+    <p class="small mute">A check runs the search again over the records held here and lists the tracts that entered or left its matches since it was acknowledged. Nothing is sent.</p>`
+    : '<p class="mute">No saved search yet: run a search, then keep it from under its results.</p>');
+  box.querySelectorAll('button[data-ss-check]').forEach(b => b.onclick = async () => {
+    const out = $(`#pw-ss-out-${b.dataset.ssCheck}`), cell = out.firstElementChild;
+    out.hidden = false; cell.innerHTML = '<p class="mute small">Running it again…</p>';
+    try {
+      const c = await api(`${API}/searches/${b.dataset.ssCheck}/changes`);
+      cell.innerHTML = `<p class="small">Since ${esc(ssWhen(c.since))}: ${esc(plural(c.entered.length, 'tract'))} entered, ${esc(plural(c.left.length, 'tract'))} left, ${esc(c.kept)} kept. <span class="mute">${esc(c.note.charAt(0).toUpperCase() + c.note.slice(1))}.</span></p>`
+        + (c.entered.length ? `<p class="small"><b>Entered:</b> ${c.entered.map(u => `<button class="sm" data-uid="${esc(u)}">${esc(u)}</button>`).join(' ')}</p>` : '')
+        + (c.left.length ? `<p class="small"><b>Left:</b> <span class="mono">${c.left.map(esc).join(', ')}</span></p>` : '');
+      bindOpen();
+    } catch (err) { cell.innerHTML = `<p class="small bad">${esc(err.message)}</p>`; }
+  });
+  box.querySelectorAll('button[data-ss-ack]').forEach(b => b.onclick = async () => {
+    try { const a = await api(`${API}/searches/${b.dataset.ssAck}/snapshot`, {method: 'POST'}); toast(`Acknowledged: ${plural(a.matched, 'tract')} matching`); showSearches(); }
+    catch (err) { toast(err.message); }
+  });
+  box.querySelectorAll('button[data-ss-del]').forEach(b => b.onclick = async () => {
+    try { await api(`${API}/searches/${b.dataset.ssDel}`, {method: 'DELETE'}); toast('Search removed'); showSearches(); }
+    catch (err) { toast(err.message); }
+  });
+}
+$('#pw-ss-open').addEventListener('click', showSearches);
 $('#pw-find').addEventListener('submit', async e => {
   e.preventDefault(); $('#pw-err').textContent = '';
   const q = new FormData(e.target).get('q');
@@ -442,8 +491,9 @@ $('#pw-find').addEventListener('submit', async e => {
       <p class="small mute">Order: ${esc(r.order)}. ${esc(r.note)}.</p>`
       + hits(r.results, t => `<span class="chip">${esc(t.requirement)}</span><span class="chip">${esc(t.kind)}</span>
         <span class="mute small">${num(t.mapped_acres)} drawn · ${num(t.appraisal_acres)} roll ac${t.water ? ` · Readiness Water ${esc(t.water.readiness_water_score)} (${esc(t.water.district)})` : ''}</span>
-        <ul class="pw-why">${t.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`);
-    bindOpen();
+        <ul class="pw-why">${t.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`)
+      + saveSearch('project', {q}, q);
+    bindOpen(); bindSave($('#pw-results'));
   } catch (err) { if (err.message !== 'sign in') { $('#pw-results').innerHTML = ''; $('#pw-err').textContent = err.message; } }
 });
 $('#pw-water').addEventListener('submit', async e => {
@@ -456,8 +506,9 @@ $('#pw-water').addEventListener('submit', async e => {
       <p class="small"><b>${esc(r.never)}</b></p>`
       + hits(r.results, t => `<span class="mute small">${num(t.appraisal_acres)} roll ac · ${esc(t.facts.district)}${t.facts.district_rules ? ` (rules: ${esc(t.facts.district_rules.status)}${t.facts.district_rules.as_of ? ', as of ' + esc(t.facts.district_rules.as_of) : ''})` : ''}
         · aquifers ${esc(t.facts.major_aquifers.join(', ') || 'none mapped')}${t.facts.minor_aquifers.length ? ' · minor ' + esc(t.facts.minor_aquifers.join(', ')) : ''}
-        · brackish studied: ${esc(t.facts.brackish_studied.join(', ') || 'no')}</span>`);
-    bindOpen();
+        · brackish studied: ${esc(t.facts.brackish_studied.join(', ') || 'no')}</span>`)
+      + saveSearch('water', {county, aquifer: f.aquifer, rule: f.rule, brackish: f.brackish}, `Water evidence, ${county} County${f.aquifer ? ', ' + f.aquifer : ''}`);
+    bindOpen(); bindSave($('#pw-results'));
   } catch (err) { if (err.message !== 'sign in') { $('#pw-results').innerHTML = ''; $('#pw-err').textContent = err.message; } }
 });
 

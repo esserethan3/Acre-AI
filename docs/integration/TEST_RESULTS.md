@@ -3,6 +3,27 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — fifteenth milestone: saved searches
+
+**Integration suite** — **117 passed, 0 failed**. New checks: the project search for 600 to 700 acres
+in Martin County kept with the 297 tracts it matches (met or unresolved), and checked again at once
+none entered or left; a bad kind, parameter, name or search refused, as are a viewer, a plan without the search
+and another workspace's project; with the kept matches altered by hand (the pilot tract taken out, a synthetic id
+put in), exactly that tract entered and that id left, and after acknowledging nothing; the water evidence search
+kept with its 79 tracts and the supply search with its 85 within 10 miles, as their routes
+count them; a kept search removed by an analyst of its workspace alone, and once; the portal's database gains
+seven tables.
+
+**Property browser check** — **33 passed, 0 failed**. New checks: the water evidence search kept
+from under its results, checked again from Saved searches (no tract entered or left), and removed.
+
+## 2026-12-18 — the gate for the comparison milestone
+
+`sh platform/checks.sh --pyright` on 76ca4d76 (the comparison, cb902619, and the summary's refresh),
+16:23:20–16:38:52Z (15.5 min): **all checks passed**; the integration suite inside it 114 of 114; Pyright 1.1.408
+over 835 files, 798 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own negative
+examples. Pushed 16:38:55Z.
+
 ## 2026-12-18 — fourteenth milestone: properties side by side
 
 **Integration suite** — **114 passed, 0 failed**. New check: the pilot tract and Section 69's account

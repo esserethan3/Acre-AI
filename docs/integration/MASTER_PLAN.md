@@ -63,6 +63,8 @@ authorization · Requires additional data.
 - [x] Review decisions per workspace (collaboration) — Verified end to end
 - [x] Property comparison: two to six side by side, each from its own workspace, no combined score — Verified end
   to end
+- [x] Saved searches: the three searches kept, and checked again for the tracts entering or leaving their matches —
+  Verified end to end
 - [x] Professional exports (Markdown, HTML, PDF, CSV, GeoJSON, KML, Excel) — Verified end to end
 - [x] Product entitlements for the integration's routes — Tested
 

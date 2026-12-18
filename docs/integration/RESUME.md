@@ -51,13 +51,13 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 114 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 117 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
 
 With the portal running as above, the browser check drives the page in headless Chromium (every host but the
-portal's is blocked) and prints 31 PASS lines:
+portal's is blocked) and prints 33 PASS lines:
 
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
@@ -114,7 +114,7 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/preview_check.js http://
 | `platform/integration/preview.py` | the public preview: allowances, origins, events, analytics, the demo |
 | `platform/portal/static/preview.*` | the `/preview` page and the component a website embeds |
 | `platform/integration/preview_check.js` | the preview's browser check |
-| `platform/integration/store.py` | the six additive tables and their rollback |
+| `platform/integration/store.py` | the seven additive tables and their rollback |
 | `platform/integration/entitlements.py` | features by workspace plan |
 | `platform/integration/api.py` | the router mounted under `/api/v1/integration` |
 | `platform/portal/static/property.*` | the property workspace page |

@@ -192,6 +192,12 @@ Verification requests add `integ_requests(id, workspace_id, uid, item, why, kind
 received, verified}, note, source, created_by, created, updated)`, indexed by workspace. An item is the
 checklist's own wording, so a request follows the item while the records keep it on the checklist.
 
+Saved searches add `integ_searches(id, workspace_id, project_id, kind ∈ {project, water, near}, name,
+params_json, created_by, at, checked_at, uids_json, counts_json)`, indexed by workspace and time. `params_json`
+holds the search's own route parameters; `uids_json` and `counts_json` hold the ids of every tract it matched, and
+its counts, when it was last acknowledged (`checked_at`). A check compares a new run's ids with these; its times
+are when the search ran, not event dates (D-38).
+
 A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
 `taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
 register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked

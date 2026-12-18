@@ -29,6 +29,11 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /saved/{id}/changes                    what changed in its records since the snapshot
     POST   /saved/{id}/snapshot                   acknowledge: the next check is held against now
     DELETE /saved/{id}
+    GET    /searches                              searches kept in the workspace, each with its matches' count
+    POST   /searches                              {"kind": project | water | near, "name", "params", "project_id"}
+    GET    /searches/{id}/changes                 run it again: the tracts that entered or left its matches
+    POST   /searches/{id}/snapshot                acknowledge: the next check is held against now
+    DELETE /searches/{id}
 
 The public preview (ACRE_INTEGRATION_PREVIEW; no sign-in; a per-address allowance; ACRE_PREVIEW_ORIGINS):
     GET    /preview/coverage | /preview/check | /preview/find | /preview/demo
@@ -38,6 +43,7 @@ The public preview (ACRE_INTEGRATION_PREVIEW; no sign-in; a per-address allowanc
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import threading
@@ -330,17 +336,24 @@ def project_search(request: Request, response: Response, q: str | None = None, c
     """A project's requirement, in a sentence or in fields, held against every outline of the named counties."""
     cid = _cid(request, response)
     _user(request, "land")
+    return {**_run_project(q, county, min_acres, max_acres, water_afy, limit), "correlation_id": cid}
+
+
+def _run_project(q: str | None, county: str | None, min_acres: float | None, max_acres: float | None,
+                 water_afy: float | None, limit: int, *, only_uids: bool = False) -> dict:
     for name, v in (("min_acres", min_acres), ("max_acres", max_acres), ("water_afy", water_afy)):
         if v is not None and (v < 0 or v > 1e9):
             raise HTTPException(422, f"{name} is out of range")
     counties = [c for c in (county or "").split(",") if c.strip()] or None
+
+    def run():
+        return SEARCH.project((q or "")[:500] or None, counties=counties, acres_min=min_acres, acres_max=max_acres,
+                              water_afy=water_afy, limit=limit, only_uids=only_uids)
     key = ("project", (q or "")[:500], tuple(counties or ()), min_acres, max_acres, water_afy, max(1, min(limit, 200)))
     try:
-        out = _cached(key, lambda: SEARCH.project((q or "")[:500] or None, counties=counties, acres_min=min_acres,
-                                                  acres_max=max_acres, water_afy=water_afy, limit=limit))
+        return run() if only_uids else _cached(key, run)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
-    return {**out, "correlation_id": cid}
 
 
 @router.get("/water/search")
@@ -350,16 +363,22 @@ def water_search(request: Request, response: Response, county: str, aquifer: str
     """The water evidence at each outline's point in a county, narrowed by its facts: never a supply claim."""
     cid = _cid(request, response)
     _user(request, "water.advanced")
+    return {**_run_water(county, aquifer, brackish, district, rule, min_acres, limit), "correlation_id": cid}
+
+
+def _run_water(county: str, aquifer: str | None, brackish: bool | None, district: str | None, rule: str | None,
+               min_acres: float | None, limit: int, *, only_uids: bool = False) -> dict:
     if rule not in (None, "", "no_cap", "cap"):
         raise HTTPException(422, "rule is no_cap or cap")
     if not REC.county_fips(county):
         raise HTTPException(404, "no such county")
+
+    def run():
+        return SEARCH.water(county, aquifer=(aquifer or None), brackish=brackish, district=(district or None),
+                            rule=(rule or None), acres_min=min_acres, limit=limit, only_uids=only_uids)
     key = ("water", county.strip().lower(), (aquifer or "")[:60], brackish, (district or "")[:80], rule or None,
            min_acres, max(1, min(limit, 500)))
-    out = _cached(key, lambda: SEARCH.water(county, aquifer=(aquifer or None), brackish=brackish,
-                                            district=(district or None), rule=(rule or None), acres_min=min_acres,
-                                            limit=limit))
-    return {**out, "correlation_id": cid}
+    return run() if only_uids else _cached(key, run)
 
 
 WELL_API = re.compile(r"^\s*(?:42[- ]?)?(\d{3})[- ]?(\d{5})\s*$")
@@ -400,6 +419,13 @@ def water_near(request: Request, response: Response, uid: str | None = None, api
     stated demand: the evidence at each and the questions to ask, never a supply claim."""
     cid = _cid(request, response)
     _user(request, "water.advanced")
+    out = _run_near(uid, api, lat, lon, within_mi, demand, unit, days, peak, yield_gpm, aquifer, min_acres, limit)
+    return {**out, "correlation_id": cid}
+
+
+def _run_near(uid: str | None, api: str | None, lat: float | None, lon: float | None, within_mi: float,
+              demand: float | None, unit: str, days: float | None, peak: float | None, yield_gpm: float | None,
+              aquifer: str | None, min_acres: float | None, limit: int, *, only_uids: bool = False) -> dict:
     if not 0 < within_mi <= SEARCH.MAX_MI:
         raise HTTPException(422, f"within_mi is above nought and at most {SEARCH.MAX_MI:g}")
     if min_acres is not None and not 0 <= min_acres <= 1e7:
@@ -407,17 +433,20 @@ def water_near(request: Request, response: Response, uid: str | None = None, api
     dem = _params(None, None, demand, unit, days, peak, yield_gpm)["demand"]
     center, about, exclude = _near_center(uid, api, lat, lon)
     lim = max(1, min(limit, 50))
+
+    def run():
+        return SEARCH.water_near(center, within_mi=within_mi, demand=dem, aquifer=aquifer[:60] if aquifer else None,
+                                 acres_min=min_acres, limit=lim, exclude_uid=exclude,
+                                 exclude_point=exclude is not None, only_uids=only_uids)
     key = ("near", round(center[0], 6), round(center[1], 6), exclude, within_mi, json.dumps(dem, sort_keys=True),
            (aquifer or "")[:60], min_acres, lim)
     try:
-        out = _cached(key, lambda: SEARCH.water_near(center, within_mi=within_mi, demand=dem,
-                                                     aquifer=aquifer[:60] if aquifer else None,
-                                                     acres_min=min_acres, limit=lim, exclude_uid=exclude,
-                                                     exclude_point=exclude is not None))
+        out = run() if only_uids else _cached(key, run)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
-    out["center"].update(about)
-    return {**out, "correlation_id": cid}
+    if "center" in out:
+        out["center"].update(about)
+    return out
 
 
 _pilot_cache: dict = {}
@@ -872,6 +901,181 @@ def unsave(request: Request, response: Response, sid: int):
     _h["x"]("delete from integ_snapshots where saved_id=? and workspace_id=?", (sid, u["workspace_id"]))
     _h["log"](u["workspace_id"], u.get("id"), f"integration: removed saved {row['uid']}")
     return {"deleted": sid}
+
+
+# ---- saved searches: a search kept, run again, and held against the tracts it matched when last acknowledged ------
+
+# kind -> (the feature its route needs, its parameters and their types: the route's own query parameters)
+SEARCH_KINDS: dict[str, tuple[str, dict[str, type]]] = {
+    "project": ("land", {"q": str, "county": str, "min_acres": float, "max_acres": float, "water_afy": float,
+                         "limit": int}),
+    "water": ("water.advanced", {"county": str, "aquifer": str, "brackish": bool, "district": str, "rule": str,
+                                 "min_acres": float, "limit": int}),
+    "near": ("water.advanced", {"uid": str, "api": str, "lat": float, "lon": float, "within_mi": float,
+                                "demand": float, "unit": str, "days": float, "peak": float, "yield_gpm": float,
+                                "aquifer": str, "min_acres": float, "limit": int}),
+}
+SEARCH_NOTE = ("only the tracts that entered or left the search's matches between two runs over the records held "
+               "here; the times are when the search ran, not when anything happened on the ground; nothing is sent")
+
+
+def _need(u: dict, feature: str) -> None:
+    if not E.allowed((u.get("workspace") or {}).get("plan"), feature):
+        raise HTTPException(403, f"the workspace's plan does not include {feature}")
+
+
+def _search_params(kind: str, raw) -> dict:
+    """A saved search's parameters, held to the names and types its route takes; an empty one is dropped."""
+    if not isinstance(raw, dict):
+        raise HTTPException(422, "params is an object of the search's own parameters")
+    types = SEARCH_KINDS[kind][1]
+    out: dict = {}
+    for k, v in raw.items():
+        if k not in types:
+            raise HTTPException(422, f"{k} is not a parameter of the {kind} search")
+        if v is None or v == "":
+            continue
+        t = types[k]
+        try:
+            if t is bool:
+                if isinstance(v, str) and v.lower() in ("true", "false"):
+                    v = v.lower() == "true"
+                if not isinstance(v, bool):
+                    raise ValueError(k)
+                out[k] = v
+            elif t is str:
+                out[k] = " ".join(str(v).split())[:500]
+            elif isinstance(v, bool):
+                raise ValueError(k)
+            elif t is int:
+                out[k] = int(v)
+            else:
+                f = float(v)
+                if not math.isfinite(f):
+                    raise ValueError(k)
+                out[k] = f
+        except (TypeError, ValueError):
+            raise HTTPException(422, f"{k} is not a {'number' if t in (int, float) else t.__name__}")
+    return out
+
+
+def _run_search(kind: str, p: dict) -> dict:
+    """A saved search run as its route would run it: the counts and every matching tract's id."""
+    if kind == "project":
+        return _run_project(p.get("q"), p.get("county"), p.get("min_acres"), p.get("max_acres"), p.get("water_afy"),
+                            p.get("limit", 25), only_uids=True)
+    if kind == "water":
+        if not p.get("county"):
+            raise HTTPException(422, "a water evidence search names a county")
+        return _run_water(p["county"], p.get("aquifer"), p.get("brackish"), p.get("district"), p.get("rule"),
+                          p.get("min_acres"), p.get("limit", 100), only_uids=True)
+    return _run_near(p.get("uid"), p.get("api"), p.get("lat"), p.get("lon"), p.get("within_mi", 10.0),
+                     p.get("demand"), p.get("unit", "gpd"), p.get("days"), p.get("peak"), p.get("yield_gpm"),
+                     p.get("aquifer"), p.get("min_acres"), p.get("limit", 25), only_uids=True)
+
+
+def _search_row(u: dict, sid: int) -> dict:
+    row = _h["q1"]("select * from integ_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not row or (u.get("role") == "external"
+                   and not (row.get("project_id") and _allowed_project(u, row["project_id"]))):
+        raise HTTPException(404, "no such saved search")
+    return row
+
+
+def _search_out(r: dict) -> dict:
+    return {"id": r["id"], "kind": r["kind"], "name": r["name"], "params": json.loads(r["params_json"]),
+            "project_id": r["project_id"], "at": r["at"], "checked_at": r["checked_at"],
+            "matched": len(json.loads(r["uids_json"] or "[]")), "counts": json.loads(r["counts_json"] or "null")}
+
+
+@router.get("/searches")
+def searches(request: Request, response: Response):
+    """The searches kept in the workspace, newest first, each with the count of tracts it matched when last
+    acknowledged."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    rows = _h["q"]("select * from integ_searches where workspace_id=? order by at desc, id desc", (u["workspace_id"],))
+    if u.get("role") == "external":
+        rows = [r for r in rows if r.get("project_id") and _allowed_project(u, r["project_id"])]
+    return {"searches": [_search_out(r) for r in rows], "correlation_id": cid}
+
+
+@router.post("/searches")
+async def save_search(request: Request, response: Response):
+    """Keep a search: run it once as its route would, and hold the tracts it matches for the next check."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(422, "a saved search is an object")
+    kind = str(body.get("kind") or "")
+    if kind not in SEARCH_KINDS:
+        raise HTTPException(422, "kind is project, water or near")
+    _need(u, SEARCH_KINDS[kind][0])
+    name = " ".join(str(body.get("name") or "").split())[:120]
+    if not name:
+        raise HTTPException(422, "a saved search has a name")
+    pid = body.get("project_id")
+    if pid is not None:
+        if not (isinstance(pid, int) and not isinstance(pid, bool)):
+            raise HTTPException(400, "project_id is a project's id")
+        _h["project_for"](u, pid)
+    p = _search_params(kind, body.get("params") or {})
+    got = _run_search(kind, p)
+    now = time.time()
+    sid = _h["x"]("insert into integ_searches (workspace_id, project_id, kind, name, params_json, created_by, at, "
+                  "checked_at, uids_json, counts_json) values (?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], pid, kind, name, json.dumps(p, sort_keys=True), u.get("id"), now, now,
+                   json.dumps(got["matched_uids"]), json.dumps(got["counts"])))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: kept the {kind} search {sid}")
+    return {"id": sid, "kind": kind, "name": name, "params": p, "project_id": pid,
+            "matched": len(got["matched_uids"]), "correlation_id": cid}
+
+
+@router.get("/searches/{sid}/changes")
+def search_changes(request: Request, response: Response, sid: int):
+    """Run a kept search again and say which tracts entered or left its matches since it was last acknowledged:
+    only what two runs over the records held here observed; nothing is sent."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    row = _search_row(u, sid)
+    _need(u, SEARCH_KINDS[row["kind"]][0])
+    now = _run_search(row["kind"], json.loads(row["params_json"]))
+    before, after = set(json.loads(row["uids_json"] or "[]")), set(now["matched_uids"])
+    return {"search_id": sid, "kind": row["kind"], "name": row["name"], "since": row["checked_at"],
+            "checked": time.time(), "entered": sorted(after - before), "left": sorted(before - after),
+            "kept": len(after & before), "counts_then": json.loads(row["counts_json"] or "null"),
+            "counts_now": now["counts"], "note": SEARCH_NOTE, "correlation_id": cid}
+
+
+@router.post("/searches/{sid}/snapshot")
+def search_snapshot(request: Request, response: Response, sid: int):
+    """Acknowledge a kept search's matches as they are now: the next check is held against this run."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _search_row(u, sid)
+    _need(u, SEARCH_KINDS[row["kind"]][0])
+    now = _run_search(row["kind"], json.loads(row["params_json"]))
+    t = time.time()
+    _h["x"]("update integ_searches set checked_at=?, uids_json=?, counts_json=? where id=? and workspace_id=?",
+            (t, json.dumps(now["matched_uids"]), json.dumps(now["counts"]), sid, u["workspace_id"]))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: acknowledged the kept search {sid}")
+    return {"search_id": sid, "checked_at": t, "matched": len(now["matched_uids"]), "correlation_id": cid}
+
+
+@router.delete("/searches/{sid}")
+def search_delete(request: Request, response: Response, sid: int):
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _search_row(u, sid)
+    if row.get("project_id"):
+        _h["project_for"](u, row["project_id"])
+    _h["x"]("delete from integ_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: removed the kept search {sid}")
+    return {"deleted": sid, "correlation_id": cid}
 
 
 # ---- the public preview: no sign-in, a per-address allowance, the website's origins allowed back -------------------

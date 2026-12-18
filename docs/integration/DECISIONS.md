@@ -179,3 +179,9 @@ each row names its basis; no total, rank or score is added. *Why:* the master pl
 a new score that would mix unrelated measures (its rule for the scoring engine), and with the restrictions of the
 plan kept.
 
+**D-38 · A kept search is held to all its matches (2026-12-18).** A check compares every tract the search matches
+(met or unresolved, inside the radius, or through the filters) with those it matched when last acknowledged, not
+the first page it shows, so no tract is said to have entered or left because another moved ahead of it in the
+order; its times are when the search ran. *Why:* the master plan's saved searches, and its rules that a change is
+reported only when observed and that refresh dates stay apart from event dates.
+

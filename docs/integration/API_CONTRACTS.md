@@ -177,6 +177,29 @@ before monitoring existed has no snapshot: `since` is `null`, `changes` is empty
 Acknowledge the records as they are now: a new snapshot, against which the next check is held.
 `{"saved_id", "taken"}`. Logged.
 
+### GET /searches — feature `land`
+`{"searches": [{"id", "kind", "name", "params", "project_id", "at", "checked_at", "matched", "counts"}]}`, newest
+first; `matched` is how many tracts the search matched when it was last acknowledged.
+
+### POST /searches — feature `land` (and `water.advanced` for a water search), role admin or analyst
+Body `{"kind": "project" | "water" | "near", "name", "params", "project_id"?}`. `params` are the search's own
+route parameters (those of `/projects/search`, `/water/search` or `/water/near`), held to their names and types.
+The search runs once as its route would, and the tracts it matches are kept. `{"id", "kind", "name", "params",
+"project_id", "matched"}`. An unknown kind or parameter, an empty name, or a search its route refuses is `422`.
+Logged.
+
+### GET /searches/{id}/changes — the feature of its kind
+The search run again: `{"search_id", "kind", "name", "since", "checked", "entered", "left", "kept",
+"counts_then", "counts_now", "note"}`. `entered` and `left` are the ids of the tracts that joined or left its
+matches since it was last acknowledged, counting every tract it matches, not only the first page it shows. The
+times are when the search ran, not event dates. Nothing is sent. `404` outside the workspace.
+
+### POST /searches/{id}/snapshot — the feature of its kind, role admin or analyst
+Acknowledge its matches as they are now: `{"search_id", "checked_at", "matched"}`. Logged.
+
+### DELETE /searches/{id} — feature `land`, role admin or analyst
+`{"deleted": id}`; `404` outside the workspace. Logged.
+
 ### GET /property (page)
 The property workspace page (`platform/portal/static/property.html`), served only with the flag on.
 

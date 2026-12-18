@@ -54827,6 +54827,9 @@ def _aqpr16(rule):
 _gmovedpr16, _gmarkedpr16, _gotherpr16, _greadspr16, _gkeptpr16, _gwentpr16 = [], [], [], 0, 0, 0
 for _g in sorted(_rdpr16.district_rules()) + ["NONE", "Example GCD"]:
     _rule = _rdpr16.district_rules().get(_g) or {}
+    # (restated on 2026-12-18: a read with no need now states the district's thresholds as rules among its
+    # facts, so those are taken out of the facts compared here; the block after this one holds them)
+    _ownpr16 = {_rdpr16.threshold_rule(_g, _t) for _t in _rule.get("application_thresholds") or []}
     for _cty in ["Bell"] + list(_rule.get("production_limit_by_county_afy_per_acre") or {})[:2]:
         for _maj, _min in _aqpr16(_rule):
             for _a in (0.0, 4.2, 423.0, 5000.0):
@@ -54842,7 +54845,8 @@ for _g in sorted(_rdpr16.district_rules()) + ["NONE", "Example GCD"]:
                     _gwentpr16 += len(_gone)
                     _gotherpr16 += [_x for _x in _gone if not _prpr16._TARGET.search(_x)]
                     _gmarkedpr16 += [_x for _v in _k.values() for _x in _v if _MARKpr16.search(_x)]
-                    _three = [sorted(_k[_p]) for _p in ("facts", "estimates", "penalties")]
+                    _three = [sorted(_x for _x in _k[_p] if _x not in _ownpr16)
+                              for _p in ("facts", "estimates", "penalties")]
                     if _base is None:
                         _base = _three
                     elif _three != _base:
@@ -54850,7 +54854,8 @@ for _g in sorted(_rdpr16.district_rules()) + ["NONE", "Example GCD"]:
 check(not _gmovedpr16 and not _gmarkedpr16 and not _gotherpr16 and _greadspr16 > 2500 and _gwentpr16 > 1000,
       f"  and of the water read of every district, on four acreages under the aquifers and in the counties its "
       f"entry names, at no need and at four ({_greadspr16:,} reads): the facts, estimates and penalties kept are "
-      f"the same at every need ({len(_gmovedpr16)} reads differ), no kept line of {_gkeptpr16:,} carries the need "
+      f"the same at every need, but for the thresholds a read with no need states as rules ({len(_gmovedpr16)} "
+      f"reads differ), no kept line of {_gkeptpr16:,} carries the need "
       f"({len(_gmarkedpr16)} do), and each of the {_gwentpr16:,} lines that went measures the target's volume "
       f"({len(_gotherpr16)} went for another reason)")
 
@@ -54882,8 +54887,121 @@ check(len(_evpr16) == 1 and _re.search(r"would be permitted [\d,.]+ acre-ft/yr a
 del (_rdpr16, _espr16, _prpr16, _EXpr16, _Gpr16, _seenpr16, _badpr16, _bandspr16, _itemspr16, _distpr16, _g, _rule,
      _th, _want, _per, _v, _u, _a, _in, _n, _said, _got, _UNKpr16, _BVpr16, _Apr16, _Bpr16, _MARKpr16, _PARTSpr16,
      _keptpr16, _movedpr16, _markedpr16, _mineApr16, _linespr16, _recspr16, _rec, _use, _ka, _kb, _p, _aqpr16,
-     _gmovedpr16, _gmarkedpr16, _gotherpr16, _greadspr16, _gkeptpr16, _gwentpr16, _cty, _maj, _min, _base, _k, _gone,
-     _three, _EVpr16, _evaqpr16, _evpr16, _SWRpr16, _dppr16)
+     _gmovedpr16, _gmarkedpr16, _gotherpr16, _greadspr16, _gkeptpr16, _gwentpr16, _cty, _maj, _min, _base, _k,
+     _gone, _ownpr16, _three, _EVpr16, _evaqpr16, _evpr16, _SWRpr16, _dppr16)
+
+# -------------------- every threshold of a district, for a reader with no volume at hand (2026-12-18)
+# The water read says a district's application thresholds of the need at hand: the ones the need reaches. Two
+# readers have no need at hand. A land-investment target states none, and was told nothing of a district's
+# thresholds, which are what a buyer's application would meet. And the developer presentation hides the volume its
+# target assumes: it said the thresholds that volume reached, as rules, and not the others. A read with no need now
+# states each one as the rule it is, among its facts, and the presentation adds to a page's water facts the ones
+# its read did not say. Both name every threshold of the district once. A read with a need is as it was.
+print("\nEvery threshold of a district, for a reader with no volume at hand")
+import readiness as _rdth16                                                   # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import present as _prth16                                                     # noqa: E402
+
+
+def _isruleth16(line):
+    """A threshold said as its rule."""
+    return ": of an application " in line and " the rules ask " in line
+
+
+_LANDth16 = dict(_rdth16.TARGETS["land"], use="land")
+_wrongth16, _rulesth16, _withth16, _noneth16 = [], 0, 0, 0
+for _g, _rule in sorted(_rdth16.district_rules().items()):
+    _own = [_rdth16.threshold_rule(_g, _t) for _t in _rule.get("application_thresholds") or []]
+    for _a in (None, 0.0, 423.0):
+        _w = _rdth16.water_readiness({"parcel.gcd": _g, "parcel.gross_acres": _a}, _LANDth16)
+        if ([_x for _x in _w["facts"] if _isruleth16(_x)] != _own
+                or any(" at which the rules ask " in _x for _x in _w["confirm"])):
+            _wrongth16.append((_g, _a))
+    _rulesth16 += len(_own)
+    _withth16 += bool(_own)
+    _noneth16 += not _own
+check(float(_LANDth16.get("water_afy") or 0.0) == 0.0 and not _wrongth16 and _rulesth16 >= 55 and _withth16 >= 30
+      and None not in [_rdth16.threshold_rule(_g, _t) for _g, _r in _rdth16.district_rules().items()
+                       for _t in _r.get("application_thresholds") or []],
+      f"a land-investment read, which states no need, is told every application threshold of its district as the "
+      f"rule it is, among the facts: {_rulesth16} rules of {_withth16} districts, each in its entry's order, on a "
+      f"tract of any acreage or none, with nothing of them among the things to confirm ({len(_wrongth16)} reads "
+      f"differ). The other {_noneth16} entries list none and are told none")
+
+_sizedth16, _movedth16, _nth16 = [], [], 0
+for _g, _rule in sorted(_rdth16.district_rules().items()):
+    if not _rule.get("application_thresholds"):
+        continue
+    for _n in (0.37, 77.0, 1234.0, 31234.0):
+        _nth16 += 1
+        _w = _rdth16.water_readiness({"parcel.gcd": _g, "parcel.gross_acres": 423.0}, {"water_afy": _n})
+        if any(_isruleth16(_x) for _x in _w["facts"]):
+            _sizedth16.append((_g, _n))
+    _with = _rdth16.water_readiness({"parcel.gcd": _g, "parcel.gross_acres": 423.0}, _LANDth16)
+    _keep = _rule["application_thresholds"]
+    _rule["application_thresholds"] = []
+    try:
+        _bare = _rdth16.water_readiness({"parcel.gcd": _g, "parcel.gross_acres": 423.0}, _LANDth16)
+    finally:
+        _rule["application_thresholds"] = _keep
+    if not (_with["score"] == _bare["score"] and [_x for _x in _with["facts"] if not _isruleth16(_x)] == _bare["facts"]
+            and all(_with[_p] == _bare[_p] for _p in ("estimates", "confirm", "penalties"))):
+        _movedth16.append(_g)
+check(not _sizedth16 and not _movedth16 and _nth16 >= 120,
+      f"  a read with a need is as it was: at four needs, none of {_nth16} reads of the districts that list "
+      f"thresholds says one as a rule among its facts ({len(_sizedth16)} do). And a rule stated is a fact and no "
+      f"more: with an entry's list taken away, the read with no need has the same score, estimates, penalties and "
+      f"things to confirm, and the same facts but for the rules ({len(_movedth16)} entries differ)")
+
+_pbadth16, _preadsth16, _paddedth16, _psizedth16 = [], 0, 0, 0
+for _g in sorted(_rdth16.district_rules()) + ["NONE", "Example GCD"]:
+    _rule = _rdth16.district_rules().get(_g) or {}
+    _want = sorted(_x for _x in (_prth16.clean_text(_rdth16.threshold_rule(_g, _t) or "")
+                                 for _t in _rule.get("application_thresholds") or []) if _x)
+    for _a in (0.0, 4.2, 423.0, 5000.0):
+        for _n in (0.0, 0.37, 77.0, 1234.0, 31234.0):
+            _preadsth16 += 1
+            _w = _rdth16.water_readiness({"parcel.gcd": _g, "parcel.gross_acres": _a, "parcel.water_ccn": "NONE"},
+                                         dict(_rdth16.TARGETS["data_center"], water_afy=_n))
+            _site = {"overview": {"gcd": _g}, "sections": {"water": dict(_w)}, "facts": list(_w["facts"])}
+            _before = len(_site["facts"])
+            _prth16.all_thresholds(_site)
+            _paddedth16 += len(_site["facts"]) - _before
+            _shown = _prth16.scrub_dict(_site)
+            _said = [_x for _p in ("facts", "confirm") for _x in _shown["sections"]["water"][_p] if _isruleth16(_x)]
+            _psizedth16 += sum(" at which the rules ask " in _x for _x in _shown["sections"]["water"]["confirm"])
+            if (sorted(_said) != _want or sorted(_x for _x in _shown["facts"] if _isruleth16(_x))
+                    != sorted(_x for _x in _shown["sections"]["water"]["facts"] if _isruleth16(_x))):
+                _pbadth16.append((_g, _a, _n, len(_said), len(_want)))
+check(not _pbadth16 and not _psizedth16 and _preadsth16 >= 1900 and _paddedth16 > 500,
+      f"  the presentation says every threshold of a page's district once, each as its rule, whatever the target "
+      f"assumes: of every district on four acreages, at no need and at four ({_preadsth16:,} pages), the rules "
+      f"among the water facts and the things to confirm are the district's whole list ({len(_pbadth16)} pages "
+      f"differ), {_paddedth16:,} of them added to the facts where the read had not said them, and none left as a "
+      f"line of the assumed volume ({_psizedth16} are)")
+
+_srcth16 = open(os.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8").read()
+_extth16 = _srcth16[_srcth16.index("def _present_extras("):]
+_extth16 = _extth16[:_extth16.index("\n@app.")]
+_emptyth16 = [{}, {"overview": {}}, {"overview": {"gcd": "NONE"}, "sections": {"water": {"facts": ["a"]}}},
+              {"overview": {"gcd": "Example GCD"}, "sections": {"water": {"facts": ["a"], "confirm": []}}},
+              {"overview": {"gcd": "Brazos Valley GCD"}, "sections": {}}]
+for _site in _emptyth16:
+    _prth16.all_thresholds(_site)
+_twoth16 = {"overview": {"gcd": "Example GCD / Brazos Valley GCD"}, "sections": {"water": {"facts": []}}}
+_prth16.all_thresholds(_twoth16)
+check("present.all_thresholds(out)" in _extth16
+      and _emptyth16[2]["sections"]["water"]["facts"] == ["a"] and _emptyth16[3]["sections"]["water"]["facts"] == ["a"]
+      and _emptyth16[4] == {"overview": {"gcd": "Brazos Valley GCD"}, "sections": {}}
+      and _prth16.threshold_rules({}) == [] and _prth16.threshold_rules({"overview": {"gcd": "NONE"}}) == []
+      and len(_twoth16["sections"]["water"]["facts"])
+      == len(_rdth16.district_rules()["Brazos Valley GCD"]["application_thresholds"]) >= 3,
+      "  the portal adds them where it builds the presentation's own blocks of a site. A site with no district, a "
+      "district the store does not hold, or no water section gains nothing, and of two overlapping districts the "
+      "first the store holds is the one whose rules are said, as in the read")
+del (_rdth16, _prth16, _isruleth16, _LANDth16, _wrongth16, _rulesth16, _withth16, _noneth16, _g, _rule, _own, _a, _w,
+     _sizedth16, _movedth16, _nth16, _n, _with, _keep, _bare, _pbadth16, _preadsth16, _paddedth16, _psizedth16, _want,
+     _site, _before, _shown, _said, _srcth16, _extth16, _emptyth16, _twoth16)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

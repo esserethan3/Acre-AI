@@ -2654,6 +2654,7 @@ def _present_extras(out: dict, county: str) -> dict:
     out["rule_rows"] = present.rule_rows(out.get("gates"), out["lot_rules"])
     out["checklist"] = present.checklist(out)
     out["lot_scenarios"] = present.lot_scenarios(out)
+    present.all_thresholds(out)         # every application threshold of the district, each as its rule
     if present.OILFIELD:                # the lens the tract page and the fact memo open on, built from the rows the page shows
         apn = out.get("apn")
         out["oilfield_lens"] = oilfieldlens.lens((index_row(c, apn) if apn else None) or {}, lines=out.get("lines"))

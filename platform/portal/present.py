@@ -179,6 +179,38 @@ def _threshold_rule(m: re.Match[str]) -> str:
     return m.group(0)
 
 
+# EVERY THRESHOLD OF THE DISTRICT, WHATEVER THE TARGET ASSUMES (2026-12-18). The read behind a page says the
+# thresholds its target's volume reaches, and the lines above say those as rules. Which ones they were still
+# followed the assumed volume: a threshold it did not reach, and one in a band it had passed, went unsaid. The rest
+# are added to the water facts, each as its rule, so the page and the fact memo say every threshold of the district
+# once. A read with no need, a land investment's, already states them all, and gains nothing here.
+def threshold_rules(site: dict) -> list[str]:
+    """Every application threshold of the district a site lies in, each as the rule it is (the note above)."""
+    try:
+        import readiness
+    except ImportError:                                    # the engine is not on the path: nothing is added
+        return []
+    found = readiness.district_rule((site.get("overview") or {}).get("gcd"))
+    if not found:
+        return []
+    name, rule = found
+    return [said for said in (readiness.threshold_rule(name, th) for th in rule.get("application_thresholds") or [])
+            if said]
+
+
+def all_thresholds(site: dict) -> None:
+    """Add to a site's water facts the rules of the thresholds its read did not say (the note above)."""
+    water = (site.get("sections") or {}).get("water")
+    if not isinstance(water, dict):
+        return
+    said = {clean_text(str(x)) for part in ("facts", "confirm") for x in water.get(part) or []}
+    more = [r for r in threshold_rules(site) if clean_text(r) is not None and clean_text(r) not in said]
+    if more:
+        water["facts"] = list(water.get("facts") or []) + more
+        if isinstance(site.get("facts"), list):
+            site["facts"] = site["facts"] + more
+
+
 # the value ledger's own sentences, as they read once Acre's valuations are out of it (see OFF_TOPIC_KEYS)
 _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
     ("the figures are the roll's and Acre's; a listing or a closed sale is what a bid rests on",

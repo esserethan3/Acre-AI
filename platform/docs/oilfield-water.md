@@ -6077,9 +6077,23 @@ record cites by hash is on `main`.
   nothing. Its smoke job, tests run 3724 (id 49712885247), passed every step from 03:47 to 03:52 UTC, in 5.6
   minutes, on its first attempt: its checkout took 57 seconds. The session's work stopped there, and resumed after
   a restart of its worker: #300 merged with a merge commit, `3dedb76c`, at 04:15 UTC on 2026-12-18. The push that
-  merged it started the full job on main, run 3727 (id 50223348373), which had not ended when this was written:
-  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
-  under that commit's `checks.sh`.
+  merged it ran the full job, run 3727 (id 50223348373), from 04:15 to 04:33 UTC: every suite and the type check
+  passed, in 17.7 minutes, against run 3723's 16.3. The ETL suite took 8.2 minutes against 6.8, the app smoke 17
+  seconds against 13, the presentation suite 53 against 44, the portal suite 121 against 99, the tenancy suite 42
+  against 35 and the type check 92 against 81; the checkout took 68 seconds against 110. The job ended 12.3
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-18, #302:* every threshold of a district, for a reader with no volume at hand, `2b6767fc`. `checks.sh`
+  passed in full in 18.8 minutes (04:35 to 04:54 UTC), its ETL suite at 9,498 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3728 (id 50228200049), passed every step from 04:55 to 05:05 UTC, in 10.3 minutes, on
+  its first attempt: its checkout took 154 seconds and its app smoke 157, against 17 the hour before. #302 merged
+  with a merge commit, `affac0bc`, at 05:05 UTC. The push that merged it ran the full job, run 3729 (id
+  50229541911), from 05:05 to 05:23 UTC: every suite and the type check passed, in 17.6 minutes, against run
+  3727's 17.7. The ETL suite took 8.3 minutes against 8.2, the app smoke 33 seconds against 17, the presentation
+  suite 52 against 53, the portal suite 119 against 121, the tenancy suite 38 against 42 and the type check 85
+  against 92; the checkout took 55 seconds against 68. The job ended 12.4 minutes inside its 30-minute limit. The
+  merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -19982,3 +19996,67 @@ threshold of a page's district once, as its rule, whatever the target assumes; a
 builds the presentation's own blocks. One check of #300's block is restated for the rules. The ETL suite passed
 in full on this machine: 9,498 checks, where it had 9,494, four more. The presentation's own suite, the portal's
 and the sweep tool pass as they are. Pyright finds no error in the three modules.
+
+## The management zones of sixteen districts, read from their rulebooks (2026-12-18)
+
+**Why.** The districts table counts what each district's rules say of seven topics, and a blank is a topic
+nobody here has read. Sixteen districts whose rulebooks are held on this machine, as the documents their
+oilfield blocks name, had every topic read but one: management zones. The rules of one part of a district can
+differ from the rest, and a buyer needs to know whether they do. Each was read for it through the masked reader.
+
+### What was read
+
+| District | What the rules draw |
+|---|---|
+| Culberson County GCD | three aquifers, by map: the production rules apply only in them (§ 1.007) |
+| Corpus Christi ASRCD | none: an aquifer storage area is demarcated by order, with a mile kept around it |
+| Hill Country UWCD | none: a use area and a depletion area are the District's to declare (Rules 9.2, 9.3) |
+| Rusk County GCD | none: study areas and depletion zones wait on DFC threshold levels (Rule 8.2) |
+| Real-Edwards C and R District | none: the Board may establish zones after rulemaking (Rule 9.3(b)) |
+| Terrell County and Panola County GCDs | none: the Board may create zones by resolution (Rule 12.1) |
+| Bee, Glasscock, Presidio County, Santa Rita | none: special spacing orders in particular water zones |
+| Permian Basin UWCD | none: its rules do not use the word zone |
+| Hickory, Irion County, Southeast Texas, Wes-Tex | none: zone is used of the aquifer and the well, not of an area |
+
+Every field quotes its rule where a quote says it, and the quote tool holds each quote to the text: 1,317 quotes
+in the 63 rulebooks held here, 15 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Culberson County GCD.** Outside the Wild Horse Flat, Lobo Flat and Michigan Flat aquifers a well needs no
+  production permit while its water is used inside the District (§ 1.007(b)), unless the Board finds the well
+  system hydrologically connected to them. Inside them each aquifer has a cap of its own. Since April 22, 2026
+  parts of what was the Wild Horse Flat are the Lobo Flat or the Michigan Flat, and permits are read that way.
+- **Corpus Christi ASRCD.** Within a mile of a demarcated aquifer storage area only its developer may drill,
+  unless the Board finds by clear and convincing evidence that no harm will come of it. The order is recorded
+  in the county's real property records.
+- **Hill Country UWCD.** In a declared High Historical Groundwater Use Area a new or larger permit gets tighter
+  limits, doubled spacing, a meter and a term of two years. Whether one is declared is not in the rules.
+- **Rusk County GCD.** Depletion Management Zones come only as aquifer levels pass the DFC threshold levels of
+  Rule 8.2, with less production and wider spacing inside them.
+- **The rest.** A Board may still draw a zone where its rules keep the power, by order or by rule. Whether it
+  has is not in the rules, and the table says only what they say.
+
+### What moved on the page
+
+| | Before | After |
+|---|---|---|
+| management zones: held, open, read with none | 12, 75, 14 | 13, 59, 29 |
+| rows with no topic left to read | 23 | 37 |
+
+No figure, status or date moved in the rules store, and no other topic did. The seven golden rows that read the
+store by hash were stale with no word moved, and are stamped again.
+
+### What is not done
+
+- **Twenty-three districts whose rulebooks are held with their text still leave topics open**: curtailment,
+  spacing and management zones in most of them. They are the next reading.
+- **Six hold a scan without a text layer**, and wait on an OCR engine on this machine.
+
+### Tests
+
+A new block of four checks: the sixteen entries say what their rules draw, each from its block's document; fifteen
+are counted as read with none and Culberson County as holding the topic, with no topic left open in any of the
+sixteen rows; in every held rulebook each quote is the text's own, and the words a field says are absent are
+absent; and the page counts them. The ETL suite passed in full on this machine: 9,502 checks, where it had
+9,498, four more.

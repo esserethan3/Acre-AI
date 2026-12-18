@@ -6105,6 +6105,18 @@ record cites by hash is on `main`.
   against 119, the tenancy suite 45 against 38 and the type check 117 against 85; the checkout took 57 seconds
   against 55. The job ended 9.1 minutes inside its 30-minute limit. The merge commit went to the working branch
   with the commit after it, under that commit's `checks.sh`.
+- *2026-12-18, #305:* the management zones of twenty-two more districts, read from their rulebooks, `3aae8cf4`.
+  `checks.sh` passed in full in 19.4 minutes (21:59 to 22:18 UTC), its ETL suite at 9,506 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3733 (id 50400387459), passed every step from 22:19 to 22:25 UTC, in 6.2
+  minutes, on its first attempt: its checkout took 76 seconds. #305 merged with a merge commit, `04b84935`, at
+  22:27 UTC. The push that merged it ran the full job, run 3734 (id 50401588821), from 22:27 to 22:35 UTC, and it
+  failed: its ETL suite stopped after 7.0 minutes at the closing `del` of #305's new block, which named
+  `_nzmzb18`, a count the block binds only for a rulebook whose text is held, and the runner holds none. Every
+  later suite and the type check were skipped. This machine holds the texts, so `checks.sh` never met the case.
+  The commit after it binds the count before the loop, and each new block now runs with no rulebook text held
+  before it lands. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20158,3 +20170,84 @@ seventeen with none are counted as read with none and the five as holding the to
 zones open, and Calhoun County's entry has no reading of its superseded rulebook; in every held rulebook each
 quote is the text's own, and the words a field says are absent, or appear once, are so; and the page counts them.
 The ETL suite passed in full on this machine: 9,506 checks, where it had 9,502, four more.
+
+## Curtailment in twenty-one districts, read from their rulebooks (2026-12-18)
+
+**Why.** The zones reading left twenty-one of the districts whose rulebooks are held here with curtailment open:
+Goliad County GCD holds the topic, and Calhoun County GCD's superseded rulebook stays unread. Curtailment says
+whether the water a permit grants can be cut, when, and by how much, and a buyer counting on a permit's figure
+needs to know. Each was read for it through the masked reader, from the document its oilfield block names.
+
+### What was read
+
+| District | What the rules do |
+| --- | --- |
+| Edwards Aquifer Authority | a critical period plan: stages by pool cut initial regular permits 5% to 44% |
+| Brewster County GCD | permits cut proportionally when they exceed the available volume (§ 5.213) |
+| Central Texas GCD | a zone's withdrawals cut proportionally below zero sustainable yield (§ 4.04) |
+| Kinney County GCD | proportional adjustment by permit class, the lowest cut first (Rule 8.03) |
+| Kenedy County GCD | limits cut pro rata in a declared drought emergency (Rule 11.4) |
+| Trinity Glen Rose GCD | drawdown triggers it may adopt, limited by its Act (Chapter 16) |
+| Menard County UWD | transport wells cut when nearby levels fall to 85% (Rule 12.05(2)) |
+| Mesquite GCD | limits imposed by amending the rules if the DFCs are missed (Rule 6.2) |
+| Coastal Bend GCD | a depletion area may deny new permits and cut use (§6.21(b)) |
+| Coastal Plains GCD | drought stages by the Palmer index; cuts encouraged, not ordered |
+| Sterling County UWCD | the Palmer index watched, public suppliers told (Rule 8.201) |
+| Headwaters GCD, Sutton County UWCD | stages and cuts in a drought contingency plan not held here |
+| Uvalde County UWCD | none of its own; monthly reports while another authority cuts (Rule 15.8) |
+| Medina County, Wintergarden, Jeff Davis County, Pecan Valley | none: a duty to reduce, or a plan on file |
+| Llano Estacado, High Plains, McMullen | none: the rules never say drought, curtail or moratorium |
+
+None of the twenty-one rulebooks uses the word moratorium. Every field quotes its rule where a quote says it, and
+the quote tool holds each quote to the text: 1,356 quotes in the 63 rulebooks held here, 30 more than before, and
+none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Edwards Aquifer Authority.** A permit's figure is a ceiling in a dry year. During a critical period stage the
+  withdrawal amount falls by the stage's interruption coefficient for the days the stage lasts, up to 44% at Stage
+  V in either pool, and a stage lapses on its 30th day unless the aquifer stays below its trigger. The plan
+  reaches initial regular permits and their contract users, not anyone authorized for three acre-feet a year or
+  less.
+- **Cuts by rule.** In Brewster County, Central Texas and Kinney County a permit can shrink when the permits
+  drawing on its aquifer or zone add up to more than the water the District finds available; in Kinney County the
+  lowest class of permit is cut completely before the class above is cut pro rata. In Kenedy County a declared
+  drought emergency cuts production limits pro rata, and in Menard County a transport well may be cut when the
+  water levels within a mile of it fall to 85% of their original static level. In Coastal Bend a Critical
+  Groundwater Depletion Area, declared after a public hearing, may bring a temporary denial of new well permits
+  and reductions in groundwater usage, and every permit is issued subject to future production limits.
+- **Plans not held here.** Headwaters GCD and Sutton County UWCD put their drought stages in a drought contingency
+  plan, and Trinity Glen Rose GCD in a drought and conservation plan: the plan is the next thing to ask the
+  District for.
+- **The rest.** Nothing in their rules cuts a permit in a drought. A district may still amend its rules, and a
+  permit may carry a duty to follow a drought plan.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| curtailment / moratorium: held, open | 54, 47 | 75, 26 |
+| rows with no topic left to read | 37 | 39 |
+
+Menard County UWD and Mesquite GCD now have every topic read. No figure, status or date moved in the rules store,
+and no other topic did. The seven golden rows that read the store by hash were stale with no word moved, and are
+stamped again.
+
+### What is not done
+
+- **Spacing is still open in 17 of the 21**, with the permit thresholds of the Edwards Aquifer Authority and
+  Uvalde County UWCD and Llano Estacado UWCD's adopted or amended date. Spacing is the next reading.
+- **Three drought plans the rules lean on are not held here**: Headwaters GCD's, Sutton County UWCD's and Trinity
+  Glen Rose GCD's.
+- **Calhoun County GCD** still waits on a text of its rules adopted December 9, 2026.
+
+### Tests
+
+A new block of four checks: the twenty-one entries say what their rules do by way of curtailment, each from its
+block's document; all twenty-one hold the topic, nine saying no moratorium, drought stage or curtailment schedule
+appears in their rules, and Calhoun County's superseded rulebook is not read for it; in every held rulebook each
+quote is the text's own, none of the texts uses the word moratorium, four use neither drought nor curtail, and
+Pecan Valley's says drought twice; and the page counts them. #305's block binds its count before its loop, the fix
+for main's run 3734, and the new block and the two zones blocks were run with no rulebook text held, as on CI's
+runner, before this landed. The ETL suite passed in full on this machine: 9,510 checks, where it had 9,506, four
+more.

@@ -55166,7 +55166,7 @@ _INmzb18 = {"Edwards Aquifer Authority": ("San Antonio Pool", "Uvalde Pool"),
             "Headwaters Groundwater Conservation District": ("East Kerr Management Zone",),
             "Pecan Valley Groundwater Conservation District": ("Production Limitation Management Area",),
             "Trinity Glen Rose Groundwater Conservation District": ("Depletion Management Zones",)}
-_hdmzb18, _msmzb18, _wdmzb18 = [], [], []
+_hdmzb18, _msmzb18, _wdmzb18, _nzmzb18 = [], [], [], 0      # a rulebook not held here binds no count
 for _kmzb18 in _ALmzb18:
     _wmzb18, _xmzb18 = _rqmzb18.why_not(_nmmzb18.get(_kmzb18) or _kmzb18, _rqmzb18.block_of(_rumzb18[_kmzb18]),
                                         _REPO)
@@ -55194,6 +55194,105 @@ check(f"| {_MZmzb18} | {_hmzb18} | {len(_allmzb18) - _hmzb18 - _nnmzb18} | {_nnm
 del (_spmzb18, _pmzb18, _dtmzb18, _rqmzb18, _jsmzb18, _ymlmzb18, _fhmzb18, _rumzb18, _nmmzb18, _allmzb18, _rwmzb18,
      _MZmzb18, _HDmzb18, _NNmzb18, _ALmzb18, _NOmzb18, _Z0mzb18, _Z1mzb18, _A0mzb18, _INmzb18, _hdmzb18, _msmzb18,
      _wdmzb18, _kmzb18, _wmzb18, _xmzb18, _nzmzb18, _pgmzb18, _hmzb18, _nnmzb18)
+
+# -------------------- curtailment in twenty-one districts, read from their rulebooks (2026-12-18)
+# Twenty-one districts whose rulebooks are held here still left curtailment open after their zones were read (Goliad
+# County holds the topic, and Calhoun County's superseded rulebook is not read). Each was read for it through the
+# masked reader. The Edwards Aquifer Authority's critical period plan is the one schedule of cuts among them; four
+# more cut by proportional adjustment or pro rata, Coastal Bend's Board may declare a depletion area that denies
+# new permits and cuts use, and most of the rest set no stage or cut of their own. Every quote is held to the text.
+print("\ncurtailment in twenty-one districts is read from their rulebooks")
+_spcu18 = list(sys.path)
+for _pcu18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pcu18))
+import district_table as _dtcu18                                              # noqa: E402
+import rule_quotes_check as _rqcu18                                           # noqa: E402
+import json as _jscu18                                                        # noqa: E402
+import yaml as _ymlcu18                                                       # noqa: E402
+sys.path[:] = _spcu18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhcu18:
+    _rucu18 = _ymlcu18.safe_load(_fhcu18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhcu18:
+    _nmcu18 = {_r["rules_key"]: _r["name"] for _r in _jscu18.load(_fhcu18)["districts"] if _r.get("rules_key")}
+_allcu18 = _dtcu18.rows()[0]
+_rwcu18 = {_r["rules_key"]: _r for _r in _allcu18}
+_CTcu18 = "curtailment / moratorium"
+_MOcu18 = "moratorium"
+_NOcu18 = "no moratorium, drought stage or curtailment schedule appears in the rules"
+_RDcu18 = {
+    "Edwards Aquifer Authority": ("curtailment", "to holders of initial regular permits, or their contract users"),
+    "Llano Estacado Underground Water Conservation District":
+        (_MOcu18, "the management plan, which the Board reviews at least every fifth year"),
+    "High Plains UWCD No.1": (_MOcu18, "amend, suspend, or repeal, in part or in whole, these rules"),
+    "McMullen Groundwater Conservation District": (_MOcu18, "with exceptions the Board may grant under Rule 12"),
+    "Mesquite GCD": (_MOcu18, "to impose allowable Annual production limits on each Groundwater Production Unit"),
+    "Brewster County Groundwater Conservation District":
+        (_MOcu18, "shall proportionally reduce the authorized production amount of each and every production permit"),
+    "Central Texas Groundwater Conservation District":
+        (_MOcu18, "the Board may order that all permitted withdrawals authorized"),
+    "Coastal Bend Groundwater Conservation District": (_MOcu18, "temporary denial of new well permits"),
+    "Coastal Plains Groundwater Conservation District":
+        (_MOcu18, "are encouraged to implement the corresponding drought measures"),
+    "Headwaters Groundwater Conservation District":
+        (_MOcu18, "as the rule by which the District shall manage the use of Groundwater"),
+    "Kenedy County Groundwater Conservation District":
+        (_MOcu18, "reduce Production Limits in the area affected by the drought on a pro rata basis"),
+    "Kinney County Groundwater Conservation District":
+        (_MOcu18, "the lower priority permits will be curtailed completely"),
+    "Medina County Groundwater Conservation District":
+        (_MOcu18, "the duty to reduce water or production or consumption during times of drought"),
+    "Pecan Valley Groundwater Conservation District":
+        (_MOcu18, "Water flow gradients must be demonstrated to be maintained during drought conditions"),
+    "Sterling County Underground Water Conservation District":
+        (_MOcu18, "The District shall monitor drought and its specific stages"),
+    "Sutton County Underground Water Conservation District":
+        (_MOcu18, "may suspend permit conditions without notice to a well owner or permit holder"),
+    "Trinity Glen Rose Groundwater Conservation District":
+        (_MOcu18, "is currently limited by Section 8870.103 of the District Act"),
+    "Uvalde County UWCD": (_MOcu18, "due to drought conditions, critical periods or any other reason"),
+    "Wintergarden Groundwater Conservation District":
+        (_MOcu18, "a drought contingency plan prescribed by the District"),
+    "Jeff Davis County UWCD": (_MOcu18, "notify all public water suppliers within the District"),
+    "Menard County Underground Water District": (_MOcu18, "drop to 85% of their original static water levels")}
+check(len(_RDcu18) == 21
+      and all(_p in str(_rucu18[_k].get(_f) or "") for _k, (_f, _p) in _RDcu18.items())
+      and all(_rucu18[_k]["source_url"] == _rucu18[_k]["oilfield"]["source_url"] for _k in _RDcu18),
+      "twenty-one entries say what their rules do by way of curtailment, each from the document its oilfield block "
+      "names, in the words of its rule")
+_N0cu18 = [_k for _k in _RDcu18 if str(_rucu18[_k].get(_MOcu18) or "").startswith(_NOcu18)]
+check(all(_rwcu18[_k]["topics"][_CTcu18] for _k in _RDcu18) and len(_N0cu18) == 9
+      and not any(_f in _rucu18["Calhoun County Groundwater Conservation District"] for _f in ("curtailment", _MOcu18)),
+      "  the twenty-one hold the topic, nine of them saying no moratorium, drought stage or curtailment schedule "
+      "appears in their rules, and Calhoun County's superseded rulebook is not read for it")
+_W0cu18 = ("Llano Estacado Underground Water Conservation District", "High Plains UWCD No.1",
+           "McMullen Groundwater Conservation District", "Mesquite GCD")
+_hdcu18, _mscu18, _wdcu18 = [], [], []
+for _kcu18 in _RDcu18:
+    _wcu18, _xcu18 = _rqcu18.why_not(_nmcu18.get(_kcu18) or _kcu18, _rqcu18.block_of(_rucu18[_kcu18]), _REPO)
+    if not _xcu18:
+        continue
+    _hdcu18.append(_kcu18)
+    _mscu18 += [(_kcu18, _m) for _m in _rqcu18.hold(_rucu18[_kcu18], _xcu18)["misses"]]
+    if (_re.search(r"moratori", _xcu18, _re.I)
+            or (_kcu18 in _W0cu18 and _re.search(r"drought|curtail", _xcu18, _re.I))
+            or (_kcu18 == "Pecan Valley Groundwater Conservation District"
+                and len(_re.findall(r"drought", _xcu18, _re.I)) != 2)):
+        _wdcu18.append(_kcu18)
+check(not _mscu18 and not _wdcu18,
+      f"  in the {len(_hdcu18)} of those rulebooks held on this machine every quoted passage is the text's own; none "
+      "uses the word moratorium, four use neither drought nor curtail, and Pecan Valley's says drought twice")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhcu18:
+    _pgcu18 = _fhcu18.read()
+_hcu18 = sum(1 for _r in _allcu18 if _r["topics"][_CTcu18])
+_nncu18 = sum(1 for _r in _allcu18 if _CTcu18 in _r["none"])
+_dncu18 = sum(1 for _r in _allcu18 if _r["next"].startswith("every topic is read"))
+check(f"| {_CTcu18} | {_hcu18} | {len(_allcu18) - _hcu18 - _nncu18} | {_nncu18} |" in _pgcu18
+      and _hcu18 >= 75 and _dncu18 >= 39,
+      f"  the page counts them: {_hcu18} authorities hold curtailment, from 54, and {_dncu18} rows have no topic "
+      "left to read, from 37")
+del (_spcu18, _pcu18, _dtcu18, _rqcu18, _jscu18, _ymlcu18, _fhcu18, _rucu18, _nmcu18, _allcu18, _rwcu18, _CTcu18,
+     _MOcu18, _NOcu18, _RDcu18, _N0cu18, _W0cu18, _hdcu18, _mscu18, _wdcu18, _kcu18, _wcu18, _xcu18, _pgcu18, _hcu18,
+     _nncu18, _dncu18)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — infrastructure near the tract (Phase 3)
+
+- Feasibility passed the repository's whole gate and was pushed (e6eb6d16).
+- The Infrastructure tab no longer says "read live": it measures from the tract's point against the statewide
+  layers the portal holds. For the pilot tract: SH 137 at 0.19 mile, a traffic count station 4.5 miles off (1,980
+  vehicles a day in 2025), Stanton Municipal airport 18.1 miles, the nearest rail line 21.4 miles; no wind
+  turbine, solar project, dam or restricted bridge within its radius; two electric utilities' territories at the
+  point. Each layer's retrieval date is shown. Transmission, substations and pipelines are said to be not held.
+- Account properties get the same reading; the report gains the section.
+- Tests: suite 106 of 106; type check clean; property browser check 25 of 25.
+
 ## 2026-12-18 — development feasibility and financial scenarios (Phase 4)
 
 - The public preview passed the repository's whole gate and was pushed (1ab675c3).

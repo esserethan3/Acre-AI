@@ -312,6 +312,21 @@ if MARTIN and os.path.isfile(REGISTER):
           and len(ws["tabs"]["surface"]["acreage"]["outlines"]) == 1
           and len(ws["tabs"]["surface"]["acreage"]["outlines"][0]["accounts"]) == 4,
           "four accounts share one outline: 638.1 ac mapped once, 625.0 ac on the roll, 13.1 ac apart")
+    from integration.sources import acre_infra as INF  # noqa: E402
+    inf = ws["tabs"]["infrastructure"]
+    near_ = {n["layer"]: n for n in inf["nearest"]}
+    ap0 = json.load(open(os.path.join(ROOT, "data", "facilities", "airports.geojson")))["features"][0]["geometry"]
+    check(near_["highways"]["name"] == "SH0137" and near_["highways"]["distance_mi"] < 1
+          and near_["airports"]["name"].startswith("Stanton Municipal") and 15 < near_["airports"]["distance_mi"] < 25
+          and all(n["retrieved"] for n in inf["nearest"]) and {w["layer"] for w in inf["within"]}
+          == {"wind_turbines", "solar_projects", "dams", "bridges"}
+          and any(t["what"] == "electric utility territory" and t["names"] for t in inf["territories"])
+          and inf["availability"]["status"] == "incomplete" and "not on this machine" in inf["not_held"]
+          and INF.seg_distance((0.0, 0.0), (1.0, -1.0), (1.0, 1.0)) == 1.0
+          and INF.distance_mi(ap0["coordinates"][1], ap0["coordinates"][0], ap0) == 0.0,
+          f"infrastructure from the held layers: {near_['highways']['name']} "
+          f"{near_['highways']['distance_mi']} mi from the point, the nearest airport and rail line, counts within "
+          f"a radius, the electric territory; transmission, substations and pipelines said to be not held")
     check(o["requirement"]["status"] == "unresolved" and o["requirement"]["verify_by_survey"]
           and o["requirement"]["by_measure"] == {"mapped": "meets", "appraisal": "fails"}
           and any("Order a boundary survey" in c["item"] for c in ws["checklist"]),

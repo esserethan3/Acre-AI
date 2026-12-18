@@ -19,6 +19,7 @@ from . import flags as F
 from . import identity as I
 from . import provenance as P
 from . import water_demand as W
+from .sources import acre_infra as INFRA
 from .sources import acre_land as LAND
 from .sources import acre_outline as OUTLINE
 from .sources import acre_records as REC
@@ -166,7 +167,8 @@ def build(county: str, accounts: list[str], *, min_acres: float | None = None, m
     if gcd:
         add(f"Ask {gcd} what a permit for the project's water would require", "the district's rules govern wells "
             "here", "water")
-    add("Inspect the surface: pads, roads, pipelines and access", "infrastructure is not read here", "surface")
+    add("Inspect the surface: pads, roads, pipelines and access", "roads are measured from the tract's point "
+        "only; pipelines, transmission and access are not held here", "surface")
 
     loc = {"county": county_name, "county_fips": fips, "survey_unit": unit, "title": None, "centroid": centroid,
            "centroid_basis": "the parcel inventory's centroid of the accounts' outline; the outline itself is "
@@ -229,9 +231,8 @@ def build(county: str, accounts: list[str], *, min_acres: float | None = None, m
                           "note": "Current ownership is not inferred from historical deeds; surface accounts are "
                                   "surface only."},
             "title": title_tab,
-            "infrastructure": {"availability": P.Availability(
-                "unavailable", "acre.portal", "roads, transmission, substations and pipelines are read live per "
-                "tract by the portal, and are not held on this machine").to_dict()},
+            "infrastructure": INFRA.near(centroid[0], centroid[1], overlays) if centroid else {
+                "availability": P.Availability("unavailable", INFRA.SOURCE, "no point is held").to_dict()},
             "assembly": {"availability": P.Availability(
                 "unavailable", "acre.portal", "adjoining parcels need the parcel outlines (TxGIO), not held here"
             ).to_dict(), "note": "adjacency is never read from centroids"},

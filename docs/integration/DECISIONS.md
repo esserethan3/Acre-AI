@@ -139,3 +139,9 @@ and market prices and asks for formulas in the exports. Acre's own lot model (`l
 its asking-price bands are for residential lots in thirteen Hill Country and Central Texas counties, none of them
 Martin, and would read as evidence for an industrial project they do not describe.
 
+**D-32 · Infrastructure is measured from the held layers, as straight lines from the tract's point
+(2026-12-18).** *Why:* the portal already holds statewide copies of TxDOT's roads and counts, rail, airports,
+freight terminals, wind and solar projects, dams and restricted bridges, with their dates, so "read live per site"
+undersold what this machine can say. The outline is not held, so distances run from the point; a road's presence
+is not access, and a territory is not service. Transmission, substations and pipelines stay "not held".
+

@@ -51,7 +51,8 @@ Updated 2026-12-18.
 | Open documents (records desk link) | Verified end to end | team access; customer use needs the licence |
 | Unresolved citations, search limits | Tested | suite |
 | Ownership with owners withheld | Tested | suite: no party name reaches any answer |
-| Infrastructure layers | Requires additional data | read live per site by the portal, not here |
+| Infrastructure near the tract, from the held layers | Verified end to end | browser: the Infrastructure tab |
+| Transmission, substations and pipelines | Requires additional data | in the statewide parcel index, not held |
 | Parcel assembly in the workspace | Requires additional data | StratMap outlines |
 | Financial: reported value, and the user's scenarios | Verified end to end | no cost or price is supplied here |
 | Due diligence checklist | Tested | suite and page |

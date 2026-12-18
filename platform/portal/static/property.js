@@ -223,7 +223,15 @@ const RENDER = {
       <h2>All instruments</h2><p class="small mute">Parties are withheld.</p><div class="tbl"><table><tr><th>Filed</th><th>Type</th><th>Kind</th><th>Reference</th><th>Part</th><th>Located</th><th>Read</th></tr>${inst}</table></div>
       <p class="small mute">${esc(t.not_a_title_opinion)}</p>`;
   },
-  infrastructure: t => unavailable(t.availability),
+  infrastructure(t) {
+    if (!t.nearest) return unavailable(t.availability);
+    const dist = n => n.distance_mi === null || n.distance_mi === undefined ? `none within ${esc(n.within_mi)} mi` : `${num(n.distance_mi, 2)} mi`;
+    return `<h2>Nearest</h2><p class="small mute">${esc(sentence(t.note))}.</p>
+      <div class="tbl"><table id="pw-infra"><tr><th>Kind</th><th>Name</th><th class="n">Distance</th><th>Layer retrieved</th></tr>${t.nearest.map(n => `<tr><td>${esc(n.what)}</td><td>${esc(n.name || '')}</td><td class="n">${dist(n)}</td><td>${esc(n.retrieved || 'unknown')}</td></tr>`).join('')}</table></div>
+      <h2>Within a radius</h2><ul>${t.within.map(w => `<li>${esc(plural(w.count, w.what.replace(/s$/, ''), w.what))} within ${esc(w.radius_mi)} miles${w.mw_ac ? ` (${num(w.mw_ac, 1)} MW AC)` : ''}${w.high_hazard ? `, ${esc(w.high_hazard)} of high hazard` : ''} <span class="small mute">retrieved ${esc(w.retrieved || 'unknown')}</span></li>`).join('')}</ul>
+      <h2>Service territories at the point</h2><ul>${t.territories.map(x => `<li>${esc(sentence(x.what))}: ${esc(x.names.join(', ') || 'none')}</li>`).join('')}</ul>
+      <p>${chip('infrastructure', t.availability)}</p><p class="small mute">Not held: ${esc(t.not_held)}.</p>`;
+  },
   assembly: t => unavailable(t.availability) + `<p class="mute">${esc(t.note)}</p>`,
   financial(t) {
     return `<h2>Reported</h2><p>Roll market value, all accounts: ${t.reported.roll_market_value_total == null ? 'not held' : '$' + num(t.reported.roll_market_value_total, 0)} <span class="small mute">${esc(t.reported.basis)}</span></p>

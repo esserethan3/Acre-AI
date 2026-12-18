@@ -41,7 +41,8 @@ authorization · Requires additional data.
 - [ ] Mineral intelligence from Renovo — Blocked (Renovo cannot run here)
 - [x] Ownership and title workflow for a researched property — Tested
 - [x] Document relationships (lease and release, citations) — Verified end to end
-- [ ] Infrastructure layers in the workspace — Requires additional data
+- [x] Infrastructure near the tract, from the held statewide layers — Verified end to end (transmission,
+  substations and pipelines — Requires additional data)
 - [x] Oilfield water lens joined to the workspace — Verified end to end
 
 ### Phase 4 — Project intelligence

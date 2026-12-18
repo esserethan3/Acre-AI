@@ -129,6 +129,13 @@ async function context(browser, opts) {
     && /Document images team only/.test(one) && /Renovo is not connected/.test(one),
     'the coverage explorer lists 254 counties, finds Martin, and tells its kinds apart in words');
   await shot(page, 'show-coverage.png', true);
+  // 7c'. infrastructure near the tract, from the held layers
+  await page.click('#pw-tabs button:nth-of-type(7)');
+  await page.waitForSelector('#pw-infra', { timeout: 60000 });
+  const infra = (await page.textContent('#pw-panel')).replace(/\s+/g, ' ');
+  check(/SH0137/.test(infra) && /Stanton Municipal/.test(infra) && /Electric utility territory/.test(infra)
+    && /Not held: transmission lines and substations/.test(infra),
+    'infrastructure: the nearest highway, airport and rail from the held layers, the territories, and what is not held');
   // 7d. feasibility: a base scenario worked through on both acreage measures, with the formulas
   await page.click('#pw-tabs button:nth-of-type(9)');
   await page.waitForSelector('#pw-feas-form', { timeout: 60000 });

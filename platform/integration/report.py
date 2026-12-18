@@ -95,6 +95,26 @@ def _feasibility_lines(fz: dict | None) -> list[str]:
     return out + ["", "### Formulas", ""] + [f"- {f}" for f in fz["formulas"]] + [""]
 
 
+def _infra_lines(inf: dict | None) -> list[str]:
+    """Infrastructure near the tract: the nearest of each kind, the counts within a radius, the territories at the
+    point, and what is not held."""
+    if not inf or not inf.get("nearest"):
+        return []
+    out = ["## Infrastructure near the tract", "", inf["note"][:1].upper() + inf["note"][1:] + ".", "",
+           "| Nearest | Name | Miles | Layer retrieved |", "|---|---|---|---|"]
+    for n in inf["nearest"]:
+        miles = f"{n['distance_mi']:,.2f}" if n["distance_mi"] is not None else f"none within {n['within_mi']}"
+        out.append(f"| {n['what']} | {n['name'] or ''} | {miles} | {n['retrieved'] or 'unknown'} |")
+    out.append("")
+    for w in inf["within"]:
+        extra = (f" ({w['mw_ac']:,.1f} MW AC)" if w.get("mw_ac") else "") + (
+            f", {w['high_hazard']} of high hazard" if w.get("high_hazard") else "")
+        out.append(f"- {w['what'][:1].upper() + w['what'][1:]} within {w['radius_mi']:g} miles: {w['count']}{extra}")
+    for t in inf["territories"]:
+        out.append(f"- {t['what'][:1].upper() + t['what'][1:]} at the point: {', '.join(t['names']) or 'none'}")
+    return out + ["", f"Not held: {inf['not_held']}.", ""]
+
+
 def markdown(ws: dict) -> str:
     t, o = ws["tabs"], ws["tabs"]["overview"]
     ac, req = o["acreage"], o.get("requirement")
@@ -162,6 +182,7 @@ def _rest(ws: dict) -> list[str]:
             L.append(f"\nAt {wy['yield_gpm']:g} gpm a well: {plural(wy['wells'], 'well')} "
                      f"({wy['basis']}; {wy['note']}).")
     L += ["", t["water"]["never"], ""] + _lens_lines(t["water"].get("oilfield_lens"))
+    L += _infra_lines(t.get("infrastructure"))
     L += ["## Wells (Railroad Commission)", ""]
     if "availability" in t["minerals"]:
         L.append(f"Not in this report: {t['minerals']['availability'].get('reason', 'restricted')}.")

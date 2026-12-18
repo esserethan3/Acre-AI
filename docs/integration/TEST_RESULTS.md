@@ -3,6 +3,23 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — ninth milestone: infrastructure near the tract
+
+**Integration suite** — **106 passed, 0 failed**. New check: the pilot tract's infrastructure from the
+held layers (SH0137 under a mile from the point; Stanton Municipal airport between 15 and 25 miles; every layer
+dated; the four radius counts; an electric territory named at the point; transmission, substations and pipelines
+said to be not held, so the status is incomplete), with the distance arithmetic held to known cases (a point a
+mile from a segment; an airport's own point at nought).
+
+**Property browser check** — **25 passed, 0 failed**. New check: the Infrastructure tab shows the
+nearest highway, airport and rail line, the territories, and what is not held.
+
+## 2026-12-18 — the gate for the eighth milestone
+
+`sh platform/checks.sh --pyright` on e6eb6d16 (feasibility), 13:19:15–13:36:29Z (17.2 min): **all checks passed**; the
+integration suite inside it 105 of 105; Pyright 1.1.408 over 833 files, 796 held clean, 37 on the pending list;
+the six FAIL lines are the delinquency suite's own negative examples. Pushed 13:36:32Z.
+
 ## 2026-12-18 — eighth milestone: feasibility
 
 **Integration suite** — **105 passed, 0 failed**. New checks: the formulas worked by hand on one scenario

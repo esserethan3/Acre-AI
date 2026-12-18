@@ -101,6 +101,16 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 | `unresolved_citations` | citations made by read instruments, by status: not located, not read yet, not delivered |
 | `search_limits` | the index's own limits by years, as the dossier records them |
 
+## Infrastructure (platform/integration/sources/acre_infra.py)
+
+From the tract's point: the nearest state or US highway, rail line, interchange, public airport, freight terminal
+and traffic count station (`nearest[]`: what, name, `distance_mi`, the layer's `retrieved` date, or `within_mi`
+when none is inside the search); the wind turbines, solar projects, dams and restricted bridges within a radius
+(`within[]`: count, `radius_mi`, solar `mw_ac`, dams `high_hazard`); and the electric, water and sewer
+territories and public water system areas at the point (`territories[]`). All `measured`, as straight lines.
+`not_held` names what is not on this machine (transmission, substations, pipelines), so the status is
+`incomplete`.
+
 ## Feasibility (platform/integration/feasibility.py)
 
 Inputs are the user's alone, per scenario (low, base, high), and the platform supplies none. Figures, each on the

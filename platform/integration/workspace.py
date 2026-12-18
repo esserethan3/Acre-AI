@@ -27,6 +27,7 @@ from . import flags as F
 from . import identity as I
 from . import provenance as P
 from . import water_demand as W
+from .sources import acre_infra as INFRA
 from .sources import acre_land as LAND
 from .sources import acre_links as LINKS
 from .sources import acre_outline as OUTLINE
@@ -293,9 +294,8 @@ def build(county: str, did: str, *, min_acres: float | None = None, max_acres: f
                                      for s in sorted({c["status"] for c in made})},
                   "gaps": gaps, "search_limits": sc.get("search_limits"),
                   "not_a_title_opinion": sc.get("not_a_title_opinion"), "parties": "withheld"},
-        "infrastructure": {"availability": P.Availability(
-            "unavailable", "acre.infrastructure", "roads, transmission, substations and pipelines are read live per "
-            "tract by the portal, and are not held on this machine").to_dict()},
+        "infrastructure": INFRA.near(centroid[0], centroid[1], overlays) if centroid else {
+            "availability": P.Availability("unavailable", INFRA.SOURCE, "no point is held for the tract").to_dict()},
         "assembly": {"availability": P.Availability(
             "unavailable", "acre.assembly", "adjoining parcels need the parcel outlines (TxGIO), not held here"
         ).to_dict(), "note": "adjacency is never read from centroids"},
@@ -379,5 +379,6 @@ def _checklist(recon, req, accts, missing_accounts, not_located, open_cites, che
     if (ren.get("availability") or {}).get("status") != "available":
         add("Read the tract in Renovo when it is available", (ren.get("availability") or {}).get("reason", ""),
             "minerals")
-    add("Inspect the surface: pads, roads, pipelines and access", "infrastructure is not read here", "surface")
+    add("Inspect the surface: pads, roads, pipelines and access", "roads are measured from the tract's point "
+        "only; pipelines, transmission and access are not held here", "surface")
     return items

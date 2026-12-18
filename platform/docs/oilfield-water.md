@@ -6117,6 +6117,15 @@ record cites by hash is on `main`.
   The commit after it binds the count before the loop, and each new block now runs with no rulebook text held
   before it lands. The merge commit went to the working branch with the commit after it, under that commit's
   `checks.sh`.
+- *2026-12-18, #306:* curtailment in twenty-one districts, read from their rulebooks, and the fix for main's ETL
+  suite, `85025e9d`. `checks.sh` passed in full in 16.6 minutes (22:56 to 23:13 UTC), its ETL suite at 9,510
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3735 (id 50408442298), passed every step from 23:13 to 23:19
+  UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #306 merged with a merge commit,
+  `b296f0b9`, at 23:19 UTC. The push that merged it started the full job on main, run 3736 (id 50409339679), at
+  23:20 UTC: its ETL suite passed in 9.1 minutes (23:21 to 23:30), so the fix holds on the runner, past the step
+  that failed in run 3734. The job had not ended when this was written, and its other figures are owed to the next
+  record. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20251,3 +20260,77 @@ Pecan Valley's says drought twice; and the page counts them. #305's block binds 
 for main's run 3734, and the new block and the two zones blocks were run with no rulebook text held, as on CI's
 runner, before this landed. The ETL suite passed in full on this machine: 9,510 checks, where it had 9,506, four
 more.
+
+## Spacing in eighteen districts, read from their rulebooks (2026-12-18)
+
+**Why.** After the zones and curtailment readings, eighteen of the districts whose rulebooks are held here still
+left spacing open: how far a well must stand from the property line and from other wells, and on how much land.
+For a buyer it decides whether a tract can carry a well of the size a plan needs, and where on the tract it can
+go. Each was read for it through the masked reader, from the document its oilfield block names.
+
+### What was read
+
+| District | Property line | Other wells, and more |
+| --- | --- | --- |
+| Edwards Aquifer Authority | 50 ft (§ 713.209) | none: water-quality setbacks only |
+| Llano Estacado UWCD | 300 ft | 300 ft for 125 gpm up to over 1,320 ft for over 1,000 gpm |
+| Brewster County GCD | 50 ft | the smaller of 750 ft or the radius of influence |
+| Central Texas GCD | 50 ft to 1,200 ft by gpm | 100 to 2,400 ft by gpm and aquifer; tracts of 1 to 10 acres |
+| Coastal Bend GCD | state minimum | 750 to 1,500 ft by permitted acre-feet; screen below 175 ft |
+| Coastal Plains GCD | 100 ft (casing of 7 in. or more) | 2,500 ft (the same casing); screen below 200 ft |
+| Headwaters GCD | 75 ft, then 75 to 1,860 ft by gpm | tract minimums by the date of a split |
+| High Plains UWCD No. 1 | 25 to 278 yards by gpm | 100 to 1,760 yards by gpm and aquifer |
+| Kenedy County GCD | 100 ft, then 5 or 10 ft per gpm | none between wells |
+| Kinney County GCD | 50 ft exempt, 300 yards non-exempt | none between wells |
+| McMullen GCD | 100 ft | 1 ft per gpm, 1.5 ft per gpm above 1,000 |
+| Medina County GCD | 50 ft | none between wells |
+| Pecan Valley GCD | 50 ft exempt | 2 ft per permitted gpm |
+| Sterling County UWCD | 330 ft | 660 ft; four non-exempt wells an aquifer a section |
+| Sutton County UWCD | state minimum | 1 ft per gpm of both wells, at most 1,500 ft |
+| Trinity Glen Rose GCD | 25 to 750 ft by gpm | 50 to 1,500 ft by gpm; 1.5-acre lots with septic |
+| Wintergarden GCD | 100 ft | 1 ft per gpm of both wells |
+| Goliad County GCD | 135 ft exempt, half the well spacing | by permitted flow at 10 gpm an acre |
+
+Every field quotes its rule where a quote says it, and the quote tool holds each quote to the text: 1,379 quotes
+in the 63 rulebooks held here, 23 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **The size of the well decides the setback.** In most of these districts the distance grows with the rate a well
+  is equipped or permitted for: Headwaters GCD reads a permitted well's largest rate off its distance to the
+  nearest property line, from 18 gpm at 75 feet to 1,500 gpm at 1,860 feet, and Llano Estacado UWCD reads it off
+  the distance to the nearest well. A small tract carries a small well.
+- **A split can cost a well its rate.** In Headwaters, Kenedy County and Sutton County a subdivision that brings a
+  line nearer a well cuts its capacity, holds it to the spacing, or is grounds to cancel its permit or exemption;
+  Goliad County holds every subdivision platted after January 1, 2003 to its spacing.
+- **Neighbors can waive.** Most of the eighteen let a well stand nearer by exception, many on the signed waivers
+  of the adjoining landowners, and some then limit its production; Kenedy County's state minimum cannot be waived.
+- **The Edwards Aquifer Authority** sets no spacing between wells and no tract size: its setbacks serve water
+  quality, 50 feet from the property line among them.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| spacing / tract size: held, open | 66, 35 | 84, 17 |
+| rows with no topic left to read | 39 | 55 |
+
+Sixteen of the eighteen rows now have every topic read. No figure, status or date moved in the rules store, and no
+other topic did. The seven golden rows that read the store by hash were stale with no word moved, and are stamped
+again.
+
+### What is not done
+
+- **Two of the eighteen still leave a topic open**: the Edwards Aquifer Authority's permit threshold and Llano
+  Estacado UWCD's adopted or amended date, with Uvalde County UWCD's permit threshold. They are the next reading.
+- **Calhoun County GCD** still waits on a text of its rules adopted December 9, 2026, and six more on a text layer
+  for their scans.
+
+### Tests
+
+A new block of four checks: the eighteen entries say what their rules set by way of spacing, each from its block's
+document; all eighteen hold the topic, sixteen rows have every topic read and the two others leave the topic
+named, and Calhoun County's superseded rulebook is not read; in every held rulebook each quote is the text's own,
+and the Edwards Aquifer Authority's does not use the word spacing; and the page counts them. The block binds
+nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner, before this
+landed. The ETL suite passed in full on this machine: 9,514 checks, where it had 9,510, four more.

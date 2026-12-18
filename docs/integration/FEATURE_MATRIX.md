@@ -27,7 +27,8 @@ Updated 2026-12-18.
 | Name stripping of Renovo answers | Tested | suite against a stand-in server |
 | Renovo tract lookup by survey unit | Tested | stand-in only; Renovo cannot run here |
 | Renovo sections in the Minerals tab | Blocked | needs a running Renovo (PostGIS, schema 046/058) |
-| Surface & Water tab inside the Mineral Desk | Not started | next Renovo-side step, behind a flag |
+| Renovo's /api/acre router (server-side key) | Tested | suite: against Acre's API over HTTP |
+| Surface & Water tab inside the Mineral Desk | Implemented | the page cannot run here (Renovo needs PostGIS) |
 | Renovo navigation, homepage, public preview | Not started | Phase 6 |
 
 ## The property workspace

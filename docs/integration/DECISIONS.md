@@ -85,3 +85,11 @@ score would be neither. The Readiness Water component is shown beside the order,
 (a district and its rules as read, aquifers, a brackish study) is evidence; calling a tract a water opportunity
 would be a claim about availability the records cannot make. The answer says what it is not.
 
+**D-22 · Renovo reaches Acre from its server, with a key (2026-12-18).** The Mineral Desk asks Renovo's own
+`/api/acre` routes, which call Acre's integration API with `ACRE_API_KEY`. *Why:* a key in a browser page is a key
+anyone can read; on the server it is Renovo's, and Acre's plans and the key's role still decide what it may read.
+
+**D-23 · A tract matches only within its county (2026-12-18).** Acre's search takes the tract's county FIPS.
+*Why:* survey abstract, block and section numbers repeat from county to county; without the county a Martin
+section could answer for a Midland one.
+

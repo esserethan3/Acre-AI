@@ -3,6 +3,25 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — fourth milestone: Renovo's Surface & Water tab
+
+**Integration suite** — **87 passed, 0 failed**. New checks: Renovo mounts its `/api/acre` router only
+with the flag, Acre's address and a key; with the Acre integration API served over HTTP in a thread, the router
+reads the pilot tract (A-346, Block B, Section 70) with the server's bearer key: matched by survey section,
+638.1 and 625.0 acres, the district, a link to Acre's page, no party name; the same numbers in Midland County
+match nothing; a tract without numbers is refused; a key Acre refuses is reported as such; with Acre unreachable
+the router says so and Renovo keeps answering.
+
+**Not run:** the Mineral Desk page itself (`renovo/web/mineral/index.html`) cannot be served here, since Renovo
+needs its PostGIS database; its script was checked to parse before and after the change.
+
+## 2026-12-18 — the gate for the third milestone
+
+`sh platform/checks.sh --pyright` on 6c93c26b, 11:06:04–11:22:34Z (16.5 min): **all checks passed**; the integration
+suite inside it 82 of 82; Pyright 1.1.408 over 828 files, 791 held clean (search.py among them), 37 on the pending
+list; the six FAIL lines are the delinquency suite's own negative examples. Pushed 11:22:36Z. The browser check, 21
+of 21, was run again after the Renovo-side change.
+
 ## 2026-12-18 — third milestone: project search and the water evidence search
 
 **Integration suite** — **82 passed, 0 failed**. New checks: a project in a sentence through the API

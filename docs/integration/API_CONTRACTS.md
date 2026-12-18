@@ -37,7 +37,8 @@ holds is also a property, `tx:<fips>:cad:<account>`, with the other accounts dra
 dossier holds opens the dossier's property instead. An unknown id is `404`.
 
 ### GET /search — feature `land`
-Query: `county`, `abstract`, `block`, `section`, `account` (at least one of the last four; `422` otherwise).
+Query: `county` (a name) or `county_fips`, `abstract`, `block`, `section`, `account` (at least one of the last
+four; `422` otherwise). An unknown county is `404`.
 `{"query": {...}, "results": [{"uid", "title", "county", "method", "matched", "confidence",
 "needs_review"?, "conflicts"?}], "renovo": {"status"}}`. A survey search matches only when no given part
 conflicts; an account search answers with the crosswalk's own method, confidence and conflicts for that account.
@@ -109,6 +110,20 @@ Body `{"uid", "project_id"?, "min_acres"?, "max_acres"?, "demand"?: {"value", "u
 
 ### GET /property (page)
 The property workspace page (`platform/portal/static/property.html`), served only with the flag on.
+
+## What Renovo asks of Acre (the Mineral Desk's Surface & Water tab)
+
+Renovo mounts `renovo/api/acre_api.py` at `/api/acre` only when `RENOVO_ACRE_INTEGRATION` is on and
+`ACRE_API_URL` and `ACRE_API_KEY` are set. Its routes call Acre's integration API from the server with the key
+(`Authorization: Bearer`); the browser never holds the key.
+
+- `GET /api/acre/status` — `{"enabled": true, "acre": {"status": "available" | "unavailable", ...}}`.
+- `GET /api/acre/tract?county_fips=&abstract=&block=&section=` — `{"status": "matched" | "candidate" |
+  "no_match", "match": {"uid", "method", "confidence", "note"}, "title", "acreage", "surface", "water",
+  "acre_page", "never"}`. Matched only when Acre's search finds the survey section itself (high confidence);
+  otherwise a candidate for a person to confirm. A key Acre refuses is `502` with the reason; Acre unreachable
+  after one retry is `503`. Acre's search takes the tract's `county_fips`, so the same survey numbers in another
+  county never match.
 
 ## What the integration asks of Renovo
 

@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — Acre inside Renovo: the Mineral Desk's Surface & Water tab (Phases 2 and 6)
+
+- The third milestone passed the repository's whole gate and was pushed (6c93c26b).
+- Renovo gains `renovo/api/acre_api.py`, mounted at `/api/acre` only with `RENOVO_ACRE_INTEGRATION`, Acre's
+  address and a key; its routes call Acre's integration API from the server, so the browser never holds the key.
+- The Mineral Desk's tract page gains a "Surface & Water" tab, shown only when that router answers: Acre's
+  acreage, water and surface reading of the tract, how Acre matched it, and a link to Acre's property page.
+- Acre's property search now takes a county FIPS, so a tract never matches a same-numbered survey elsewhere.
+- Tests: suite 87 of 87, including Renovo's router against the real Acre integration API over
+  HTTP. Renovo's page itself cannot run here (it needs its PostGIS database).
+
 ## 2026-12-18 — project search and the water evidence search (Phase 4)
 
 - The second milestone passed the repository's whole gate and was pushed (649b73c1).

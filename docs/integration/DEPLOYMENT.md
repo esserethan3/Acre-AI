@@ -53,13 +53,21 @@ This is `store.ROLLBACK`. Back up first with the portal's own backup script (`de
 
 ## Renovo on its own
 
-Unchanged by this work, and not runnable on this machine. Its own instructions: PostGIS 16/3.4 from its
+Unchanged by this work unless `RENOVO_ACRE_INTEGRATION` is on (then `/api/acre` is mounted; see below), and
+not runnable on this machine. Its own instructions: PostGIS 16/3.4 from its
 `docker-compose.yml`, the schema files in order, its loaders, then `python -m uvicorn api.main:app --port 8000`
 from `renovo/`. Before any shared use: add authentication, change the default database password and stop
 publishing port 5432, set CORS to known origins, stop returning exception text, and remove or protect the SQL
 runner ([01-system-audit.md](01-system-audit.md)).
 
 ## Connecting them
+
+**Acre inside Renovo (the Mineral Desk's Surface & Water tab).** Issue a read key in the Acre portal for a
+workspace whose plan holds `land` and `water.advanced`, then start Renovo with `RENOVO_ACRE_INTEGRATION=on`,
+`ACRE_API_URL` (the portal's address) and `ACRE_API_KEY` (the key). Without all three Renovo mounts nothing and
+shows no tab. The key is read only by Renovo's server.
+
+**Renovo inside Acre.**
 
 Run Renovo on a private network, set `ACRE_INTEGRATION_RENOVO=on` and `RENOVO_API_URL`, and check
 `GET /api/v1/integration/health`: `renovo.status` should read `available`. If Renovo goes down the workspace still

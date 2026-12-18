@@ -17,6 +17,8 @@ flowchart LR
   ACC --> REC
   API --> PIL["pilot.py<br/>25 tracts by rule"]
   API --> LENS["oilfield lens<br/>(platform/etl)"]
+  MD["Renovo Mineral Desk<br/>Surface & Water tab"] --> RA["Renovo /api/acre<br/>(server-side key)"]
+  RA -->|Bearer key| API
   RN -.->|RENOVO_API_URL| RENOVO[(Renovo API<br/>PostGIS)]
   WS --> ID[identity.py crosswalk]
   WS --> AC[acreage.py]

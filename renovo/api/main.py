@@ -48,6 +48,7 @@ import water_api
 import mineral_api
 import well_api
 import legal_api
+import acre_api          # Acre's surface and water reading; mounted only when switched on
 
 app = FastAPI(title="Permian Mineral Platform", version="0.1.0")
 app.add_middleware(
@@ -361,6 +362,8 @@ app.include_router(water_api.router)
 app.include_router(mineral_api.router)
 app.include_router(well_api.router)
 app.include_router(legal_api.router)
+if acre_api.enabled():    # RENOVO_ACRE_INTEGRATION=on with ACRE_API_URL and ACRE_API_KEY; off, nothing changes
+    app.include_router(acre_api.router)
 
 
 # ---------------------------------------------------------------- static web

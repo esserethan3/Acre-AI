@@ -456,6 +456,9 @@ var fmt = function (n) { return n == null ? "—" : Math.round(n).toLocaleString
 var usd = function (n) { return !n ? "—" : "$" + Math.round(n).toLocaleString("en-US"); };
 var dt = function (d) { if (!d) return "—"; var p = String(d).split("-"); return p.length === 3 ? p[1] + "/" + p[2] + "/" + p[0] : d; };
 function get(path) { return fetch(path).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t.slice(0, 200)); }); return r.json(); }); }
+/* Acre's surface and water tab: shown only when the server has the Acre integration switched on (/api/acre). */
+var ACRE_ON = false;
+fetch("/api/acre/status").then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { ACRE_ON = !!(s && s.enabled); }).catch(function () {});
 function send(method, path, body) {
   return fetch(path, { method: method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
 }
@@ -1525,6 +1528,7 @@ function tractPage(v, id, tab) {
   var paint = function (t) {
     var sub = tab; tab = V2ALIAS[tab] || tab;
     var tabs = [["overview", "Overview"], ["summary", "Summary"], ["chain", "Chain of title"], ["wells", "Wells"], ["satellite", "Satellite"]];
+    if (ACRE_ON) tabs.push(["acre", "Surface & Water"]);
     v.innerHTML = '<div class="thead"><div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px">' +
       '<div class="eyebrow">Survey ' + esc(t.abstract_label) + (t.block ? ' · Block ' + esc(t.block) : '') + (t.section ? ' · Section ' + esc(t.section) : '') + ' · ' + esc(t.county_name) + ' County</div>' +
       '<h1>' + esc(t.abstract_label) + ' · ' + esc(t.survey_name || "Survey") + (t.section ? ' Section ' + esc(t.section) : '') + '</h1></div>' +
@@ -1545,13 +1549,30 @@ function tractPage(v, id, tab) {
       var col = r.open ? "#b26a00" : (r.summary && /COMPLETE/.test(r.summary.class) ? "#2e7d32" : "var(--line)");
       box.insertAdjacentHTML("beforeend", ' <a class="covchip no-print" style="border-color:' + col + '" href="#/chain?tract=' + id + '" title="' + esc(r.summary ? (CL[r.summary.class] || r.summary.class) + " · " + r.summary.surface_gaps + " surface gaps (" + r.summary.surface_gaps_no_record + " with no record)" : "") + '">' + esc(lbl) + '</a>');
     }).catch(function () {});
-    ({ overview: tabOverview, summary: tabSummary, chain: tabChain, wells: tabWells, satellite: tabSatellite }[tab] || tabOverview)(el, t, sub);
+    ({ overview: tabOverview, summary: tabSummary, chain: tabChain, wells: tabWells, satellite: tabSatellite, acre: tabAcre }[tab] || tabOverview)(el, t, sub);
   };
   if (TRACT && TRACT.id === id) return paint(TRACT);
   v.innerHTML = '<div class="empty">Loading tract…</div>';
   Promise.all([get("/api/tract/" + id), get("/api/tract/" + id + "/documents?limit=1").catch(function () { return { total: null }; })])
     .then(function (rs) { TRACT = rs[0]; TRACT.doc_total = rs[1].total; paint(TRACT); })
     .catch(function (e) { v.innerHTML = '<div class="err">Could not load the tract: ' + esc(e) + '</div>'; });
+}
+
+function tabAcre(el, t) {
+  el.innerHTML = '<div class="empty">Reading Acre\'s surface and water for this tract…</div>';
+  get("/api/acre/tract?" + qs({ county_fips: t.county_fips, abstract: t.abstract_label, block: t.block, section: t.section })).then(function (a) {
+    if (a.status === "no_match") { el.innerHTML = '<div class="empty">' + esc(a.note) + '</div>'; return; }
+    var ac = a.acreage || {}, w = a.water || {}, n = function (v) { return v == null ? "unknown" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 }); };
+    var li = function (xs) { return (xs || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(""); };
+    var lay = a.surface && a.surface.overlays ? Object.keys(a.surface.overlays).filter(function (k) { return a.surface.overlays[k].inside; }).map(function (k) { return a.surface.overlays[k].what + ": " + a.surface.overlays[k].names.join(", "); }) : [];
+    el.innerHTML = '<div class="card"><p><b>' + esc(a.title || "") + '</b> · matched by Acre ' + esc(a.match.method) + ' (' + esc(a.match.confidence) + ')' + (a.match.note ? ' — ' + esc(a.match.note) : '') + '</p>' +
+      '<h3>Acreage</h3><table class="tbl"><tr><td>Mapped outline</td><td class="m">' + n(ac.mapped_acres) + '</td></tr><tr><td>Appraisal roll</td><td class="m">' + n(ac.appraisal_acres) + '</td></tr>' +
+      '<tr><td>Difference</td><td class="m">' + n(ac.discrepancy_acres) + ' (' + n(ac.discrepancy_pct) + '%)</td></tr></table>' +
+      '<h3>Water</h3><p>' + esc(w.district || "no district") + ' · ' + esc(w.aquifer || "no major aquifer mapped") + ' · Readiness Water ' + esc(w.readiness_water_score == null ? "not scored" : w.readiness_water_score) + ' (' + esc(w.basis || "") + ')</p>' +
+      '<ul>' + li(w.facts) + '</ul><p class="small">To confirm:</p><ul>' + li(w.confirm) + '</ul>' +
+      '<h3>Surface</h3><ul>' + li(lay.length ? lay : ["no constraint layer at the point"]) + '</ul><p class="small muted">Read live elsewhere: ' + esc((a.surface.not_read_here || []).join("; ")) + '</p>' +
+      '<p><b>' + esc(a.never) + '</b></p><p><a class="btn" href="' + esc(a.acre_page) + '" target="_blank" rel="noopener">Open in Acre</a></p></div>';
+  }).catch(function (e) { el.innerHTML = '<div class="err">Acre could not be read: ' + esc(e) + '</div>'; });
 }
 
 function royF(x) { if (x == null) return "—"; var F = [[1,8],[3,16],[1,5],[1,4],[1,6],[3,8],[5,32],[7,32],[1,16],[3,32],[5,16],[3,10],[1,10],[23,128]]; for (var i = 0; i < F.length; i++) if (Math.abs(x - F[i][0] / F[i][1]) < 1e-5) return F[i][0] + "/" + F[i][1]; return (100 * x).toFixed(2).replace(/\.?0+$/, "") + "%"; }

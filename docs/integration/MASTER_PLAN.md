@@ -32,7 +32,8 @@ authorization · Requires additional data.
 - [x] Martin County Abstract 346, unified property details — Verified end to end
 - [x] Acreage reconciliation — Tested
 - [x] First integrated report — Verified end to end
-- [ ] Surface & Water tab inside Renovo's Mineral Desk — Not started
+- [x] Surface & Water tab inside Renovo's Mineral Desk — Implemented (its router tested end to end against
+  Acre's API; the page itself cannot run here)
 
 ### Phase 3 — Mapping and research
 - [ ] Unified map with outlines and layers from both products — In progress (point, wells, laterals; outlines
@@ -61,7 +62,8 @@ authorization · Requires additional data.
 
 ### Phase 6 — Product experience
 - [x] Texas Land Desk property workspace page — Verified end to end
-- [ ] Renovo navigation integration, public preview, website components — Not started
+- [ ] Renovo navigation integration — In progress (the Mineral Desk's tab); public preview, website
+  components — Not started
 - [ ] Coverage explorer page — In progress (API only)
 - [x] Martin County demonstration — Verified end to end
 

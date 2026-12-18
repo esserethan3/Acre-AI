@@ -38,7 +38,7 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 82 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 87 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
@@ -65,7 +65,7 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 
 ## Next steps, in order
 
-1. The Renovo side: a flag-gated "Surface & Water" component for the Mineral Desk that calls this API with a key.
+1. Run the Mineral Desk's Surface & Water tab against a running Renovo (it needs its PostGIS database).
 2. Close the Acre security findings in [01-system-audit.md](01-system-audit.md) that touch the records desk.
 3. Monitoring of a saved property: store its records' dates at save time; report only observed changes.
 4. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
@@ -85,6 +85,7 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 | `platform/integration/accounts.py` | the same workspace for an inventory account without a dossier |
 | `platform/integration/pilot.py` | the 25-tract pilot's rules; `--write` rebuilds the manifest |
 | `platform/integration/search.py` | the project search and the water evidence search |
+| `renovo/api/acre_api.py` | Renovo's router to Acre (off unless switched on), and the Mineral Desk's tab |
 | `data/integration/martin_pilot.json` | the 25 tracts the rules give, with each one's reasons |
 | `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |
 | `platform/integration/store.py` | the two additive tables and their rollback |

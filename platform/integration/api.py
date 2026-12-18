@@ -236,15 +236,19 @@ def _account_hit(uid: str, hit: dict, account: str) -> dict:
 
 @router.get("/search")
 def search(request: Request, response: Response, county: str | None = None, abstract: str | None = None,
-           block: str | None = None, section: str | None = None, account: str | None = None):
+           block: str | None = None, section: str | None = None, account: str | None = None,
+           county_fips: str | None = None):
     _cid(request, response)
     _user(request, "land")
     if not any((abstract, block, section, account)):
         raise HTTPException(422, "search by abstract, block, section or account")
-    want = I.survey_unit(REC.COUNTY_FIPS.get(str(county or "").lower()) if county else None, abstract, block, section)
+    fips = I.norm_fips(county_fips) if county_fips else (REC.county_fips(county) if county else None)
+    if (county or county_fips) and not fips:
+        raise HTTPException(404, "no such county")
+    want = I.survey_unit(fips, abstract, block, section)
     out = []
     for uid, hit in registry().items():
-        if county and hit["county"].lower() != county.strip().lower():
+        if fips and REC.county_fips(hit["county"]) != fips:
             continue
         if account:
             if account.strip() in hit["accounts"]:

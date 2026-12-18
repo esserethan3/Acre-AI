@@ -417,8 +417,10 @@ if MARTIN and os.path.isfile(REGISTER):
                 con.commit()
                 return cur.lastrowid or 0
 
+        KEYS = {"Bearer acre_test_ana": "ana"}            # a bearer key, as Renovo's router sends it
+
         def current(request: Request):
-            who = request.headers.get("x-test-user")
+            who = request.headers.get("x-test-user") or KEYS.get(request.headers.get("authorization") or "")
             if who not in USERS:
                 raise HTTPException(401, "sign in")
             return dict(USERS[who])
@@ -622,6 +624,64 @@ if MARTIN and os.path.isfile(REGISTER):
               and cl.get("/api/v1/integration/water/search?county=Martin&rule=maybe", headers=H("ana")).status_code
               == 422 and cl.get("/api/v1/integration/water/search?county=Nowhere", headers=H("ana")).status_code == 404,
               "the water search needs advanced water, a known rule and a known county")
+
+        print("\nRenovo's Surface & Water router, against the Acre integration API over HTTP")
+        import importlib.util as _ilu
+        import uvicorn
+        _sock = socket.socket()
+        _sock.bind(("127.0.0.1", 0))
+        _port = _sock.getsockname()[1]
+        _sock.close()
+        _srv = uvicorn.Server(uvicorn.Config(appx, host="127.0.0.1", port=_port, log_level="error"))
+        threading.Thread(target=_srv.run, daemon=True).start()
+        for _ in range(100):
+            if _srv.started:
+                break
+            time.sleep(0.05)
+        _spec = _ilu.spec_from_file_location("renovo_acre_api", os.path.join(ROOT, "renovo", "api", "acre_api.py"))
+        assert _spec is not None and _spec.loader is not None
+        RA = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(RA)
+        check(not RA.enabled({}) and not RA.enabled({"RENOVO_ACRE_INTEGRATION": "on", "ACRE_API_URL": "http://x"})
+              and RA.enabled({"RENOVO_ACRE_INTEGRATION": "on", "ACRE_API_URL": "http://x", "ACRE_API_KEY": "k"}),
+              "Renovo mounts the router only with its flag, Acre's address and a key")
+        _env = {k: os.environ.get(k) for k in ("RENOVO_ACRE_INTEGRATION", "ACRE_API_URL", "ACRE_API_KEY")}
+        os.environ.update({"RENOVO_ACRE_INTEGRATION": "on", "ACRE_API_URL": f"http://127.0.0.1:{_port}",
+                           "ACRE_API_KEY": "acre_test_ana"})
+        try:
+            rapp = FastAPI()
+            rapp.include_router(RA.router)
+            rc = TestClient(rapp)
+            st = rc.get("/api/acre/status").json()
+            rt = rc.get("/api/acre/tract", params={"county_fips": "48317", "abstract": "A-346", "block": "B",
+                                                   "section": "70"}).json()
+            check(st["enabled"] and st["acre"]["status"] == "available" and rt["status"] == "matched"
+                  and rt["match"]["uid"] == uid and rt["acreage"]["mapped_acres"] == 638.1
+                  and rt["acreage"]["appraisal_acres"] == 625.0 and rt["water"]["district"] == "Permian Basin UWCD"
+                  and rt["acre_page"].endswith("/property?uid=" + uid) and rt["never"].startswith("Nothing here")
+                  and not leaks(names, json.dumps(rt)),
+                  "the Mineral Desk's tract A-346 Blk B Sec 70 reads Acre's property over HTTP with the server's key: "
+                  "matched by survey section, 638.1 and 625.0 acres, the district, a link to Acre, no party name")
+            other = rc.get("/api/acre/tract", params={"county_fips": "48329", "abstract": "346", "block": "B",
+                                                      "section": "70"}).json()
+            check(other["status"] == "no_match"
+                  and rc.get("/api/acre/tract", params={"county_fips": "9"}).status_code == 422,
+                  "the same survey numbers in another county match nothing; a tract without numbers is refused")
+            os.environ["ACRE_API_KEY"] = "acre_wrong_key"
+            check(rc.get("/api/acre/tract", params={"county_fips": "48317", "abstract": "346", "block": "B",
+                                                    "section": "70"}).status_code == 502,
+                  "a key Acre refuses is said as such, never retried as if Acre were down")
+            os.environ["ACRE_API_URL"] = "http://127.0.0.1:9"
+            down = rc.get("/api/acre/status").json()
+            check(down["enabled"] and down["acre"]["status"] == "unavailable",
+                  "with Acre unreachable the router says so, and Renovo keeps answering")
+        finally:
+            for k, v in _env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            _srv.should_exit = True
 
         print("\nthe portal mounts the integration only when its flag is on")
         env = dict(os.environ)

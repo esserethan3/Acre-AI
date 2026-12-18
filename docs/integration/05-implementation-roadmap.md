@@ -14,11 +14,11 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 6. Outlines read from the portal's cache (none cached here).
 7. Account properties without a dossier, and the 25-tract pilot chosen by rule (suite 78, browser 19).
 8. Project search in a sentence and the water evidence search (suite 82, browser 21).
+9. Renovo's `/api/acre` router and the Mineral Desk's Surface & Water tab (suite 87).
 
 ## Next, in order
 
-1. **Mineral Desk component.** A flag-gated "Surface & Water" panel in Renovo's Mineral Desk that calls this API
-   with a key. Depends on a running Renovo to test against.
+1. **The Mineral Desk tab in a browser,** against a running Renovo with its database.
 2. **Records-desk access controls.** Plan and role checks on the existing records and archive routes, and
    withholding party names there for keys; with tests of their own. Touches existing behaviour, so it is a change
    of its own with its own review.

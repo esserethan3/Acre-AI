@@ -34,8 +34,9 @@ of the work (2026-12-18).
 - **Renovo** — water wells (SDR and GWDB), permits, an injection and disposal reading from lease names.
 - **Integration** — the Water Intelligence tab: the Readiness Water component at the tract's point, a demand
   sized in every unit with a stated peak and wells at a stated yield, and the oilfield lens at the tract's point,
-  apart from the score; a water evidence search over districts and aquifers. Never a statement of availability,
-  yield, right or permit.
+  apart from the score; a water evidence search over districts and aquifers; a supply search around a property, a
+  well or a point, sized to a demand, with questions for the district, a driller and an engineer. Never a
+  statement of availability, yield, right or permit.
 
 ## Minerals and production
 

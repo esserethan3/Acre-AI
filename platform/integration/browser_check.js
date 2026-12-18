@@ -68,6 +68,15 @@ async function context(browser, opts) {
     'water: the oilfield lens opens in its three parts, apart from the Readiness Water score');
   await shot(page, 'show-03-water.png', true);
   check(/Nothing here says water is available/.test(wt) && /Oilfield water intelligence/.test(wt), 'water: the oilfield lens is separate and the never-guarantee line is there');
+  // 4a'. the supply search around the property, from the Water tab's form, sized to the page's demand
+  await page.fill('#pw-near input[name=within_mi]', '10');
+  await page.click('#pw-near button[type=submit]');
+  await page.waitForSelector('#pw-near-table tr:nth-of-type(2)', { timeout: 180000 }).catch(() => {});
+  const nearRows = await page.$$eval('#pw-near-table tr', (t) => t.length).catch(() => 0);
+  const nt = (await page.textContent('#pw-near-out')).replace(/\s+/g, ' ');
+  check(nearRows > 2 && /Nothing here says water is available/.test(nt) && /For the district/.test(nt) && /acre-feet a year/.test(nt),
+    'water: the supply search around the property lists tracts to investigate, sized to the demand, with questions');
+  await shot(page, 'show-03b-near.png', true);
   // 4b. minerals tab: no disputed well is said to be on the tract
   await page.click('#pw-tabs button:nth-of-type(4)');
   await shot(page, 'show-04-minerals.png', true);

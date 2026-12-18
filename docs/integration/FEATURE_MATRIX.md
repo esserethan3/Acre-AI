@@ -70,6 +70,7 @@ Updated 2026-12-18.
 | Project search across Renovo's tracts | Blocked | needs a running Renovo |
 | Project-specific order with reasons | Implemented | a stated order, no score; scoring unchanged |
 | Water evidence search (facts at each tract's point) | Verified end to end | browser and suite |
+| Water supply search near a property, a well or a point | Verified end to end | browser and suite |
 | Parcel assembly with integrated research | Not started | needs outlines |
 | Feasibility: low, base and high scenarios, formulas shown | Verified end to end | browser; suite worked by hand |
 | Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |

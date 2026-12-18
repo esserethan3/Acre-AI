@@ -482,6 +482,22 @@ def linked_documents(county: str, accounts: list[str]) -> dict:
     return out
 
 
+def well_point(county_code: str, number: str) -> dict | None:
+    """A Commission well's surface point by its API number (42-ccc-nnnnn), from the county's well store."""
+    try:
+        with gzip.open(os.path.join(WELLS, f"{county_code}.json.gz"), "rt", encoding="utf-8") as fh:
+            rows = json.load(fh).get("wells") or []
+    except (OSError, ValueError):
+        return None
+    want = f"{county_code}{number}"
+    for w in rows:
+        if (re.sub(r"\D", "", str(w.get("api") or ""))[-8:] == want and w.get("lat") is not None
+                and w.get("lon") is not None):
+            return {"api10": f"42-{county_code}-{number}", "point": (w["lat"], w["lon"]),
+                    "county": county_name(f"48{county_code}")}
+    return None
+
+
 def wells_near(county: str, lat: float, lon: float, radius_m: float = 1609.344) -> dict:
     """The Commission's wells whose surface or bottom hole lies within radius_m of a point, from the county's well
     store: measured from the point, not from the tract, which is not held."""

@@ -2,6 +2,24 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — a water supply search near a place (Phase 4)
+
+- Renovo's tracts in the Minerals tab and the summary's refresh passed the repository's whole gate and were pushed
+  (46ee5cc8, 92f4eb69, 0190479b).
+- The master plan's own example now runs: "potential water supply properties within 10 miles of this lease for a
+  demand of 1 million gallons a day for 90 days". Around a property, a Commission well (by its API number) or a
+  point, every tract within the radius, in any county, is listed in a stated order (over a major aquifer, a minor
+  one only, or neither; then nearest), each with the water facts at its point, Acre's Readiness Water read for the
+  need, the oilfield lens's supply facts for the nearest ten (the drillers' reports filed for oilfield water around
+  it, and the district's own rules on oilfield water), the least line and the wells the peak asks for, and the
+  questions for the district, a driller and an engineer. For the pilot tract: 85 tracts within 10 miles in two
+  counties; 1 MGD for 90 days is 276.2 acre-feet, 1,120.1 acre-feet a year at that rate, 3 wells at 250 gpm.
+- In the Water tab: "Supply to investigate near this property". Found by looking: the evidence sat inside the
+  table and pushed it wider than the tab; each tract's evidence and questions now follow the table.
+- The radius stops at 25 miles (a 50-mile search read 4,049 tracts in 15 counties and took 44 s); the first answer
+  after a start waits about twenty seconds on the lens (D-35).
+- Tests: suite 112 of 112; type check clean; property browser check 27 of 27; preview browser check 11 of 11.
+
 ## 2026-12-18 — Renovo's tracts in the Minerals tab, and links both ways (Phase 6)
 
 - The executive summary passed the repository's whole gate and was pushed (f0bae878).

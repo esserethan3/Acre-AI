@@ -11,6 +11,7 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /search?county=&abstract=&block=&section=&account=&county_fips=
     GET    /projects/search?q=                    land for a project described in a sentence
     GET    /water/search?county=&aquifer=&brackish=&district=&rule=
+    GET    /water/near?uid=|api=|lat=&lon=&within_mi=&demand=&unit=&days=&yield_gpm=&aquifer=   supply to investigate
     GET    /pilot?county=Martin                   the 25 tracts chosen by rule
     GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
     GET    /property/{uid}/oilfield-lens
@@ -350,6 +351,64 @@ def water_search(request: Request, response: Response, county: str, aquifer: str
     out = _cached(key, lambda: SEARCH.water(county, aquifer=(aquifer or None), brackish=brackish,
                                             district=(district or None), rule=(rule or None), acres_min=min_acres,
                                             limit=limit))
+    return {**out, "correlation_id": cid}
+
+
+WELL_API = re.compile(r"^\s*(?:42[- ]?)?(\d{3})[- ]?(\d{5})\s*$")
+
+
+def _near_center(uid: str | None, api: str | None, lat: float | None,
+                 lon: float | None) -> tuple[tuple[float, float], dict, str | None]:
+    """The point a supply search runs around: a property's, a Commission well's, or one given in Texas."""
+    given = [x for x in (uid or None, api or None, (lat, lon) if lat is not None or lon is not None else None) if x]
+    if len(given) != 1:
+        raise HTTPException(422, "give one place: uid, api, or lat and lon")
+    if uid:
+        hit = _resolve(uid)
+        pt = SEARCH.point_of(hit["county"], hit["accounts"])
+        if not pt:
+            raise HTTPException(422, "no point is held for that property")
+        return pt, {"uid": uid, "title": hit.get("title"), "county": hit["county"]}, uid
+    if api:
+        m = WELL_API.match(api)
+        if not m:
+            raise HTTPException(422, "an API number is 42-ccc-nnnnn")
+        w = REC.well_point(m.group(1), m.group(2))
+        if not w:
+            raise HTTPException(404, "no such well in the county's well store")
+        return w["point"], {"api10": w["api10"], "county": w["county"]}, None
+    if lat is None or lon is None or not (25.8 <= lat <= 36.6 and -106.7 <= lon <= -93.5):
+        raise HTTPException(422, "a point is a latitude and longitude in Texas")
+    return (lat, lon), {"given": "a point"}, None
+
+
+@router.get("/water/near")
+def water_near(request: Request, response: Response, uid: str | None = None, api: str | None = None,
+               lat: float | None = None, lon: float | None = None, within_mi: float = 10.0,
+               demand: float | None = None, unit: str = "gpd", days: float | None = None, peak: float | None = None,
+               yield_gpm: float | None = None, aquifer: str | None = None, min_acres: float | None = None,
+               limit: int = 25):
+    """Tracts within a radius of a property, a well or a point, as places to investigate for a supply of the
+    stated demand: the evidence at each and the questions to ask, never a supply claim."""
+    cid = _cid(request, response)
+    _user(request, "water.advanced")
+    if not 0 < within_mi <= SEARCH.MAX_MI:
+        raise HTTPException(422, f"within_mi is above nought and at most {SEARCH.MAX_MI:g}")
+    if min_acres is not None and not 0 <= min_acres <= 1e7:
+        raise HTTPException(422, "min_acres is out of range")
+    dem = _params(None, None, demand, unit, days, peak, yield_gpm)["demand"]
+    center, about, exclude = _near_center(uid, api, lat, lon)
+    lim = max(1, min(limit, 50))
+    key = ("near", round(center[0], 6), round(center[1], 6), exclude, within_mi, json.dumps(dem, sort_keys=True),
+           (aquifer or "")[:60], min_acres, lim)
+    try:
+        out = _cached(key, lambda: SEARCH.water_near(center, within_mi=within_mi, demand=dem,
+                                                     aquifer=aquifer[:60] if aquifer else None,
+                                                     acres_min=min_acres, limit=lim, exclude_uid=exclude,
+                                                     exclude_point=exclude is not None))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    out["center"].update(about)
     return {**out, "correlation_id": cid}
 
 

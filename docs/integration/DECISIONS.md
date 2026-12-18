@@ -157,3 +157,12 @@ a tract whose every label agrees; Renovo's Surface & Water tab already links to 
 plan's navigation between the products, without letting a link stand for a match (D-05). The link uses
 `RENOVO_WEB_URL`, an http or https address of its own, since `RENOVO_API_URL` is a server's private address.
 
+**D-35 · The supply search sorts on evidence it can state, and asks rather than answers (2026-12-18).** Tracts
+within a radius of a place are ordered by what is mapped under them (a major aquifer, a minor one only, neither)
+and then by distance, with Acre's Readiness Water component shown beside the order, not folded into it. The
+supporting well evidence is the oilfield lens's own supply facts, read again for each tract rather than from the
+raw registers, which name people. Each tract carries questions for the district, a driller and an engineer, sized
+to the demand. *Why:* the master plan's water opportunity search, without a new score, a duplicated reader or a
+claim that water is there. The radius stops at 25 miles: a wider one reads too many counties' tracts for an answer
+someone waits on.
+

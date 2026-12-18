@@ -79,6 +79,7 @@ function renderTabs() {
   $('#pw-panel').innerHTML = (RENDER[TAB] || (() => ''))(WS.tabs[TAB] || {});
   if (TAB === 'risks') { bindReviews(); loadChecks(WS.uid); }
   if (TAB === 'water' && WS.tabs.water.oilfield_water.route) loadLens(WS.uid);
+  if (TAB === 'water') bindNear(WS.uid);
   if (TAB === 'activity') loadWatch(WS.uid);
   if (TAB === 'financial') loadFeas(WS.uid);
 }
@@ -180,6 +181,42 @@ function feasOut(r, uid) {
 }
 
 const LENS = {};
+// The supply search around the property: the demand is the page's own; each tract opens as a property.
+function bindNear(uid) {
+  const f = $('#pw-near'); if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = $('#pw-near-out');
+    box.innerHTML = '<p class="mute">Reading the tracts around it (the first read takes about half a minute)…</p>';
+    const v = Object.fromEntries(new FormData(f)), p = {uid, within_mi: v.within_mi, aquifer: v.aquifer};
+    for (const k of ['demand', 'unit', 'days', 'peak', 'yield_gpm']) if (PARAMS[k] !== undefined && PARAMS[k] !== '') p[k] = PARAMS[k];
+    let r; try { r = await api(`${API}/water/near?${qs(p)}`); } catch (err) { box.innerHTML = `<p class="mute">${esc(err.message)}</p>`; return; }
+    if (!$('#pw-near-out') || WS.uid !== uid) return;
+    $('#pw-near-out').innerHTML = nearOut(r);
+  });
+}
+function nearOut(r) {
+  const c = r.counts, d = r.demand;
+  const head = `<p>${esc(plural(r.results.length, 'tract'))} shown of ${esc(c.matched)} within ${esc(r.within_mi)} miles (${esc(plural(c.counties, 'county', 'counties'))} read). Order: ${esc(r.order)}.</p>`
+    + (d ? `<p class="small">Sized for ${num(r.need_afy)} acre-feet a year (${num(d.average.gpm, 0)} gpm on average, ${num(d.peak.gpm, 0)} gpm at the peak)${d.period ? `, ${num(d.period.acre_feet)} acre-feet over ${esc(d.period.days)} days` : ''}.</p>`
+      : '<p class="small mute">No demand entered above: the tracts are listed without sizing.</p>');
+  const aq = x => [...x.facts.major_aquifers, ...x.facts.minor_aquifers].join(', ') || 'none mapped';
+  const name = x => x.kind === 'dossier' ? x.uid : x.accounts[0];
+  const row = x => `<tr><td class="n">${num(x.distance_mi, 1)}</td><td class="mono"><a href="?${qs({...PARAMS, uid: x.uid})}">${esc(name(x))}</a><div class="small mute">${esc(x.county)} County</div></td>
+    <td class="n">${x.appraisal_acres == null ? '' : num(x.appraisal_acres, 1)}</td><td>${esc(x.facts.district)}</td><td>${esc(aq(x))}</td>
+    <td class="n">${esc(x.readiness_water.score ?? '')}</td><td class="n">${x.infrastructure.wells_at_yield == null ? '' : esc(x.infrastructure.wells_at_yield)}</td></tr>`;
+  return head + `<div class="tbl"><table id="pw-near-table"><tr><th class="n">Miles</th><th>Tract (account)</th><th class="n">Roll acres</th><th>District</th><th>Aquifers</th><th class="n">Readiness Water</th><th class="n">Wells</th></tr>${r.results.map(row).join('')}</table></div>`
+    + `<h3>Evidence and questions, tract by tract</h3>${r.results.map(x => `<details><summary>${esc(name(x))}, ${num(x.distance_mi, 1)} miles</summary>${nearDetail(x)}</details>`).join('')}`
+    + `<h3>Limits</h3><ul>${r.limitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Next steps</h3><ol>${r.next_steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p><b>${esc(r.never)}</b></p>`;
+}
+function nearDetail(x) {
+  const ev = x.supply_evidence, q = x.questions;
+  const facts = ev.read ? `<ul class="lens">${ev.facts.map(f => `<li class="${f.said ? '' : 'silent'}">${esc(f.text)}</li>`).join('')}</ul>`
+    : `<p class="small mute">${esc(ev.note || (ev.availability || {}).reason || '')}</p>`;
+  const ask = (k, t) => `<h4>${t}</h4><ul>${q[k].map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  return `<p class="small">${esc(x.tier)}; read at the tract's centroid; a line of at least ${num(x.infrastructure.line_mi_at_least, 1)} miles ${basis('estimated')}.</p>${facts}`
+    + ask('district', 'For the district') + ask('driller', 'For a driller') + ask('engineer', 'For an engineer');
+}
 async function loadLens(uid) {
   try { LENS[uid] = LENS[uid] || await api(`${API}/property/${encodeURIComponent(uid)}/oilfield-lens`); }
   catch (err) { if ($('#pw-lens')) $('#pw-lens').innerHTML = `<p class="mute">${esc(err.message)}</p>`; return; }
@@ -234,7 +271,10 @@ const RENDER = {
       <h3>To confirm</h3><ul>${lines('confirm')}</ul><h3>Penalties</h3><ul>${lines('penalties') || '<li class="mute">none</li>'}</ul>` : unavailable(w.availability)}
       ${dem}<h2>Oilfield water intelligence</h2><div id="pw-lens">${t.oilfield_water.route
         ? '<p class="mute">Reading the oilfield lens at the tract\'s point (about twenty seconds the first time)…</p>'
-        : unavailable(t.oilfield_water.availability)}</div><p><b>${esc(t.never)}</b></p>`;
+        : unavailable(t.oilfield_water.availability)}</div><p><b>${esc(t.never)}</b></p>
+      <h2>Supply to investigate near this property</h2><form id="pw-near" class="row"><label>Within <input name="within_mi" type="number" min="1" max="25" step="1" value="10"> miles</label>
+      <label>Aquifer <input name="aquifer" placeholder="any" size="12"></label><button type="submit">Find tracts to investigate</button></form>
+      <div id="pw-near-out"><p class="small mute">The tracts around this property to investigate for the demand above: the evidence at each and the questions to ask. Never a supply finding.</p></div>`;
   },
   minerals(t) {
     if (t.availability) return unavailable(t.availability);

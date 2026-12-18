@@ -134,6 +134,23 @@ present value and internal rate of return. Sensitivity: each money input of the 
 way, ranked by its swing in the net present value (or the total cost). Every figure is `estimated`; the formulas
 are returned with it and printed in the report.
 
+## Supply search near a place (platform/integration/search.py, water_near)
+
+| Field | Meaning |
+|---|---|
+| `distance_mi` | great-circle miles from the place's point to the tract's centroid (measured between points) |
+| `tier` | over a mapped major aquifer, over a minor aquifer only, or over no aquifer mapped at the point |
+| `readiness_water` | Acre's Readiness Water component read at the centroid for the stated need: score, confidence, |
+| | what to confirm, penalties (estimated) |
+| `supply_evidence` | the oilfield lens's supply facts at the centroid for the nearest ten: drillers' reports, |
+| | brackish studies, desalination plants, University Lands, the district's own rules (reported); the |
+| | later tracts say why they are not read |
+| `infrastructure` | `line_mi_at_least` (the straight line, the shortest a line could run) and `wells_at_yield` (the |
+| | wells the demand's peak asks for at the stated yield), both estimated |
+| `questions` | for the district, a driller and an engineer: questions sized to the demand, never answers |
+
+The order is stated, not scored: tier, then distance. Nothing in the answer says water can be produced (D-35).
+
 ## Coverage (platform/integration/coverage.py)
 
 Each kind's parts, and the store each part is counted from:

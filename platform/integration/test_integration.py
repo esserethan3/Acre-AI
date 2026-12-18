@@ -896,6 +896,38 @@ if MARTIN and os.path.isfile(REGISTER):
               and cl.get("/api/v1/integration/water/search?county=Martin&rule=maybe", headers=H("ana")).status_code
               == 422 and cl.get("/api/v1/integration/water/search?county=Nowhere", headers=H("ana")).status_code == 404,
               "the water search needs advanced water, a known rule and a known county")
+        SR = IAPI.SEARCH
+        nr = cl.get(f"/api/v1/integration/water/near?uid={uid}&within_mi=10&demand=1&unit=mgd&days=90&yield_gpm=250"
+                    "&limit=12", headers=H("vic")).json()
+        _res, _dm = nr["results"], nr["demand"]
+        _key = [(SR.TIERS.index(r["tier"]), r["distance_mi"]) for r in _res]
+        check(len(_res) == 12 and _key == sorted(_key) and all(r["distance_mi"] <= 10 for r in _res)
+              and uid not in {r["uid"] for r in _res} and nr["counts"]["matched"] >= 12
+              and round(nr["need_afy"], 1) == 1120.1 and round(_dm["period"]["acre_feet"], 1) == 276.2
+              and round(_dm["average"]["gpm"], 1) == 694.4 and _dm["wells_at_yield"]["wells"] == 3
+              and all(r["infrastructure"]["wells_at_yield"] == 3 for r in _res)
+              and [r["supply_evidence"]["read"] for r in _res] == [True] * 10 + [False] * 2
+              and all(r["questions"]["district"] and r["questions"]["driller"] and r["questions"]["engineer"]
+                      for r in _res)
+              and "1,120.1 acre-feet a year" in _res[0]["questions"]["district"][0]
+              and "276.2 acre-feet over 90 days" in _res[0]["questions"]["district"][0]
+              and nr["never"].startswith("Nothing here says water is available") and nr["center"]["uid"] == uid,
+              f"the supply search around the pilot tract: {nr['counts']['matched']} tracts within 10 miles; a 1 MGD "
+              "need for 90 days sized (1,120.1 acre-feet a year, 276.2 in all, 3 wells at 250 gpm); aquifer, then "
+              "distance; the lens for the nearest ten; questions for each; what it is not; a viewer may read it")
+        _wl = cl.get("/api/v1/integration/water/near?api=42-317-41506&within_mi=5&limit=3", headers=H("ana"))
+        _bad = [cl.get(f"/api/v1/integration/water/near?{q_}", headers=H(who)).status_code for q_, who in (
+            (f"uid={uid}&within_mi=0", "ana"), (f"uid={uid}&within_mi=26", "ana"),
+            (f"uid={uid}&api=42-317-41506", "ana"), ("api=42-317-00000", "ana"), ("api=hello", "ana"),
+            ("lat=40&lon=-100", "ana"), ("lat=32.4", "ana"),
+            (f"uid={uid}", "land"))]
+        check(_wl.status_code == 200 and _wl.json()["center"]["api10"] == "42-317-41506"
+              and all(r["distance_mi"] <= 5 for r in _wl.json()["results"])
+              and _bad == [422, 422, 422, 404, 422, 422, 422, 403]
+              and len(SR.counties_near(nr["center"]["point"][0], nr["center"]["point"][1], 25)) > 2,
+              "the search runs around a Commission well by its API number too, reads every county a radius reaches, "
+              "and refuses a radius over 25 miles, two places at once, an unknown well, a point outside Texas, and a "
+              "plan without advanced water")
 
         print("\nRenovo's Surface & Water router, against the Acre integration API over HTTP")
         import importlib.util as _ilu

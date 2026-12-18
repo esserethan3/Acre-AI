@@ -104,6 +104,18 @@ Query: `county` (required), `aquifer` (part of a major or minor aquifer's name),
 "brackish_studied", "gma", "planning_region"}, "read_at"}], "order", "never", "sources"}`. An unknown county is
 `404`; an unknown rule `422`. Both searches are cached for ten minutes.
 
+### GET /water/near — feature `water.advanced`
+One place: `uid` (a property; its own outline is left out), `api` (a Commission well, `42-ccc-nnnnn`), or `lat` and
+`lon` (in Texas). Query: `within_mi` (above 0, at most 25; default 10), the property's demand fields (`demand`,
+`unit`, `days`, `peak`, `yield_gpm`), `aquifer` (part of a name), `min_acres`, `limit` (1–50, default 25).
+`{"center": {"point", "district", "aquifers", "uid"? | "api10"? | "given"?}, "within_mi", "demand", "need_afy",
+"counts": {"counties", "considered", "within", "matched"}, "order", "results": [{"uid", "county", "kind",
+"accounts", "point", "distance_mi", "tier", "mapped_acres", "appraisal_acres", "facts", "readiness_water",
+"supply_evidence", "infrastructure", "questions": {"district", "driller", "engineer"}}], "limitations",
+"next_steps", "never", "read_at", "sources"}`. Two places, a radius out of range, a point outside Texas or a bad API
+number is `422`; an unknown well or property `404`. Cached for ten minutes; the first answer after a start waits
+about twenty seconds on the oilfield lens.
+
 ### GET /pilot?county=Martin — feature `land`
 The 25 Martin County tracts chosen by rule: `{"county", "rules", "built", "tracts": [{"uid", "accounts",
 "point", "roll_acres", "drawn_acres", "discrepancy_pct", "pieces", "links", "wells_within_a_mile",

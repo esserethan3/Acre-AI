@@ -3,6 +3,31 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — twelfth milestone: a water supply search near a place
+
+**Integration suite** — **112 passed, 0 failed**. New checks: around the pilot tract within 10 miles for
+1 MGD over 90 days at 250 gpm a well, twelve of 85 tracts, in tier and then distance order, none farther than 10
+miles and not the tract itself; the need sized (1,120.1 acre-feet a year, 276.2 in all, 694.4 gpm, 3 wells); the
+lens's supply facts for the nearest ten and not the other two; questions for each, the district's naming the need;
+the never-line; a viewer may read it. Around a Commission well by its API number; a 25-mile radius reaching more
+than two counties; and `422` for a radius of 0 or 26 miles, two places at once, a bad API number, a point outside
+Texas or half a point, `404` for an unknown well, `403` for a plan without advanced water.
+
+**Property browser check** — **27 passed, 0 failed**. New check: the Water tab's form lists tracts to
+investigate around the property, sized to the page's demand, with the questions. **Preview browser check** — **11
+passed, 0 failed**.
+
+**Timings** (the search module on this machine, the pilot's point): 10 miles 24.7 s first (the lens's first read)
+and 3.3 s after; 25 miles 7.5 s; 50 miles 43.6 s (4,049 tracts in 15 counties), which is why the radius stops at 25.
+
+## 2026-12-18 — the gate for the Renovo-tracts milestone and the summary's refresh
+
+`sh platform/checks.sh --pyright` on 0190479b (Renovo's tracts in the Minerals tab, 46ee5cc8, and the summary's
+refresh, 92f4eb69 and 0190479b), 14:49:21–15:06:05Z (16.7 min): **all checks passed**; the integration suite inside
+it 110 of 110; Pyright 1.1.408 over 834 files, 797 held clean, 37 on the pending list; the six FAIL lines are the
+delinquency suite's own negative examples. Pushed 15:06:07Z. A run begun on 92f4eb69 at 14:48:34Z was stopped by
+hand in its first minute, to add 0190479b's wording fixes first; it finished nothing and pushed nothing.
+
 ## 2026-12-18 — eleventh milestone: Renovo's tracts in the Minerals tab
 
 **Integration suite** — **110 passed, 0 failed**. New checks: `RENOVO_WEB_URL` is used only with the

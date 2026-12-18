@@ -51,13 +51,13 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 110 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 112 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
 
 With the portal running as above, the browser check drives the page in headless Chromium (every host but the
-portal's is blocked) and prints 26 PASS lines:
+portal's is blocked) and prints 27 PASS lines:
 
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
@@ -101,7 +101,7 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/preview_check.js http://
 | `platform/integration/workspace.py` | the twelve-tab property workspace and its checklist |
 | `platform/integration/accounts.py` | the same workspace for an inventory account without a dossier |
 | `platform/integration/pilot.py` | the 25-tract pilot's rules; `--write` rebuilds the manifest |
-| `platform/integration/search.py` | the project search and the water evidence search |
+| `platform/integration/search.py` | the project search, the water evidence search and the supply search near a place |
 | `renovo/api/acre_api.py` | Renovo's router to Acre (off unless switched on), and the Mineral Desk's tab |
 | `data/integration/martin_pilot.json` | the 25 tracts the rules give, with each one's reasons |
 | `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |

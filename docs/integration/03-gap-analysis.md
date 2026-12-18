@@ -52,7 +52,8 @@ and the party names for keys remain for that change.
 - **Boundary:** the outline cache reader — Tested; no outline is cached here — Requires additional data.
 - **Renovo:** cannot run here — Blocked; authentication — Requires external authorization.
 - **Renovo UI:** the Surface & Water tab — Implemented (its router tested against Acre's API; the page not run).
-- **Water:** the oilfield lens in the workspace and the water evidence search — Verified end to end.
+- **Water:** the oilfield lens in the workspace, the water evidence search and the supply search near a place —
+  Verified end to end.
 - **Minerals:** production, held by production and opportunity — Blocked (Renovo).
 - **Title:** the register shown as of both dates — Verified end to end; a rebuilt register — Not started; the four
   instruments and open citations — Blocked (the volumes are unread and OCR was declined); a person's review —

@@ -93,6 +93,18 @@ def at_point(lat: float, lon: float) -> dict:
                                            if missing else "").to_dict()}
 
 
+def aquifers_at(lat: float, lon: float) -> tuple[list[str], list[str]]:
+    """The major and minor aquifers mapped at a point, and nothing else: what a radius search sorts on."""
+    ov = _overlays()
+    have = set(ov.layer_names())
+    out = []
+    for layer in ("aquifers", "minor_aquifers"):
+        keys = CONTEXT[layer][1]
+        hits = ov.hits(lat, lon, layer) if layer in have else []
+        out.append(sorted({n for n in (_name(h, keys) for h in hits) if n}))
+    return out[0], out[1]
+
+
 def stamps(lat: float, lon: float) -> dict:
     """The portal's groundwater stamps at a point (parcel.gcd, parcel.major_aquifer, and the Edwards zone and PGMA
     where they apply), made by the same function the statewide index uses."""

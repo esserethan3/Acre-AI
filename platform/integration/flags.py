@@ -3,7 +3,8 @@
 Every flag is off unless set. With ACRE_INTEGRATION off, the portal mounts no integration route, serves no property
 workspace page, and creates no integration table: both products behave exactly as before. The Renovo adapter makes
 no call unless ACRE_INTEGRATION_RENOVO is on and RENOVO_API_URL is set. Party names from recorded instruments stay
-withheld unless ACRE_INTEGRATION_PARTY_NAMES is on and the workspace is entitled to them (entitlements.py).
+withheld unless ACRE_INTEGRATION_PARTY_NAMES is on and the workspace is entitled to them (entitlements.py). The
+public preview (preview.py), which answers without a sign-in, is served only when ACRE_INTEGRATION_PREVIEW is on.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ FLAGS = {
     "ACRE_INTEGRATION": "the integration layer: its API routes, tables and the property workspace page",
     "ACRE_INTEGRATION_RENOVO": "calls to a Renovo API at RENOVO_API_URL",
     "ACRE_INTEGRATION_PARTY_NAMES": "party names of recorded instruments, for a workspace entitled to title.parties",
+    "ACRE_INTEGRATION_PREVIEW": "the public preview's routes and its /preview page, which answer without a sign-in",
 }
 
 
@@ -44,6 +46,11 @@ def renovo_url(env: Mapping[str, str] | None = None) -> str | None:
 
 def party_names(env: Mapping[str, str] | None = None) -> bool:
     return enabled(env) and on("ACRE_INTEGRATION_PARTY_NAMES", env)
+
+
+def preview(env: Mapping[str, str] | None = None) -> bool:
+    """The public preview: only with the integration and its own flag both on."""
+    return enabled(env) and on("ACRE_INTEGRATION_PREVIEW", env)
 
 
 def snapshot(env: Mapping[str, str] | None = None) -> dict:

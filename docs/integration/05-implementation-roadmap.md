@@ -19,6 +19,8 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
     browser 22).
 11. The records desk's three write routes need a writer (suite 92).
 12. The coverage explorer: 254 counties, seven kinds each, counted from the stores held here.
+13. The public preview (check, find, the demonstration, coverage, a request), its analytics, and the component to
+    embed on a website (suite 103, preview check 11).
 
 ## Next, in order
 

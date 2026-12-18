@@ -10,6 +10,9 @@ What the integration may show, to whom, and what stays open for a decision. Noth
   names are read past, not passed on. Renovo answers pass through `strip_names`, which keeps only counts. The
   suite reads the register's party strings in memory and checks that none appears in any answer or export.
 - **Lease and operator numbers may be kept** (the Commission's lease and P-5 numbers); names never.
+- **The public preview shows holdings, not readings.** Without a sign-in it says whether a tract is held and what
+  is held for it, as counts, dates and public names; the one tract it reads in full is the Martin pilot tract.
+  Its events keep no address, agent or name; only a random session token the visitor's own browser makes.
 - **Account properties read no party field.** The documents an account's links point to are read from the
   archive's own files for their kind, type, filing date and volume and page only; the links' own text, the index's
   grantors and grantees and the names on a page are never read out. Links made on names alone are counted and
@@ -39,6 +42,9 @@ What the integration may show, to whom, and what stays open for a decision. Noth
    encrypted file). Status: Requires external authorization.
 5. **Record text sent to a model API.** Renovo's lease and index readers send page text and images to a paid
    model API. Any customer use needs that disclosed. Status: Requires external authorization.
+6. **How long demonstration requests are kept.** A request holds the address the visitor gave to be answered,
+   for the operator's workspace alone; nothing is sent. Its retention and the notice on the request form need a
+   decision before the preview is switched on publicly. Status: Requires external authorization.
 
 ## The Renovo import
 

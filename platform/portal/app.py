@@ -6266,6 +6266,11 @@ if _integration_flags.enabled():
     def integration_property_page():
         return _static("property.html")
 
+    if _integration_flags.preview():
+        @app.get("/preview", response_class=HTMLResponse)
+        def integration_preview_page():
+            return _static("preview.html")
+
 
 # --------------------------------------------------------------------- pages --
 

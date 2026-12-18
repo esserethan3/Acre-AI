@@ -399,7 +399,9 @@ if MARTIN and os.path.isfile(REGISTER):
                  "vic": {"id": 2, "workspace_id": 1, "role": "viewer", "workspace": {"plan": "pilot"}},
                  "oth": {"id": 3, "workspace_id": 2, "role": "analyst", "workspace": {"plan": "pilot"}},
                  "land": {"id": 4, "workspace_id": 3, "role": "analyst", "workspace": {"plan": "land"}},
-                 "trial": {"id": 5, "workspace_id": 4, "role": "analyst", "workspace": {"plan": "trial"}}}
+                 "trial": {"id": 5, "workspace_id": 4, "role": "analyst", "workspace": {"plan": "trial"}},
+                 "adm": {"id": 6, "workspace_id": 1, "role": "admin",
+                         "workspace": {"plan": "pilot", "slug": "acre-demo"}}}
         LOG = []
 
         def q(sql, args=()):
@@ -675,6 +677,111 @@ if MARTIN and os.path.isfile(REGISTER):
               == 422
               and cl.get("/api/v1/integration/projects/search?county=Martin", headers=H("ana")).status_code == 422,
               "a project search without a county, or without an acreage, is refused with the reason")
+
+        print("\nthe public preview (no sign-in; counts and dates only; events, requests and analytics)")
+        from integration import preview as PRV  # noqa: E402
+        check(cl.get("/api/v1/integration/preview/coverage").status_code == 404
+              and cl.get("/api/v1/integration/preview/check?county=Martin&abstract=346").status_code == 404,
+              "the public preview answers nothing while its flag is off")
+        env_was = {k: os.environ.get(k) for k in ("ACRE_INTEGRATION", "ACRE_INTEGRATION_PREVIEW",
+                                                  "ACRE_PREVIEW_WORKSPACE", "ACRE_PREVIEW_ORIGINS")}
+        os.environ.update({"ACRE_INTEGRATION": "on", "ACRE_INTEGRATION_PREVIEW": "on",
+                           "ACRE_PREVIEW_ORIGINS": "https://www.example.com"})
+        os.environ.pop("ACRE_PREVIEW_WORKSPACE", None)
+        PRV._hits.clear()
+        try:
+            sess = "test-session-0001"
+            PV = "/api/v1/integration/preview"
+            pc = cl.get(f"{PV}/check", params={"county": "martin", "abstract": "346", "block": "B", "section": "70",
+                                                "session": sess})
+            pcj = pc.json()
+            nf = cl.get(f"{PV}/check", params={"county": "Martin", "abstract": "346", "block": "B", "section": "999",
+                                                "session": "test-session-0002"}).json()
+            check(pc.status_code == 200 and pcj["found"] and pcj["tract"]["kind"] == "researched"
+                  and pcj["county"] == "Martin" and any("125 recorded instruments" in h for h in pcj["holds"])
+                  and not any(s in pc.text for s in ("638.1", "625.0", "unresolved", "doc_id", "volume"))
+                  and not leaks(names, pc.text) and not nf["found"] and nf["holds"] == []
+                  and nf["kinds"]["clerk indexes"] == "available"
+                  and cl.get("/api/v1/integration/preview/check?county=Nowhere&abstract=1").status_code == 404
+                  and cl.get("/api/v1/integration/preview/check?county=Martin").status_code == 422,
+                  "check a tract: held or not, and what is held as counts, dates and public names, without a sign-in; "
+                  "no acreage figure, verdict, document reference or party name")
+            pf = cl.get(f"{PV}/find", params={"q": "600 to 700 acres in Martin County for a 1 MGD project",
+                                               "session": sess})
+            check(pf.status_code == 200 and pf.json()["counts"] == ps["counts"] and "results" not in pf.json()
+                  and pc.json()["kinds"] and cl.get("/api/v1/integration/preview/find?q=%20").status_code == 422,
+                  f"find land: how many tracts meet a project ({ps['counts']['met']} of {ps['counts']['considered']}), "
+                  f"the same counts as signed in, and never which")
+            pd = cl.get("/api/v1/integration/preview/demo").json()
+            steps = " ".join(s["text"] for s in pd["steps"])
+            check(len(pd["steps"]) == 6 and "638.1" in steps and "625.0" in steps and "630-acre requirement is "
+                  "unresolved" in steps and "125 recorded instruments" in steps and not leaks(names, json.dumps(pd)),
+                  "the Martin demonstration reads the pilot tract step by step from its records: two measures, the "
+                  "630-acre requirement unresolved, the title count, no party name")
+            r0 = cl.post("/api/v1/integration/preview/demo-request", json={"email": "someone@example.com"})
+            os.environ["ACRE_PREVIEW_WORKSPACE"] = "1"
+            r1 = cl.post("/api/v1/integration/preview/demo-request", json={"email": "not-an-address"})
+            r2 = cl.post("/api/v1/integration/preview/demo-request", json={"email": "someone@example.com",
+                                                                          "role": "astronaut"})
+            r4 = cl.post("/api/v1/integration/preview/demo-request", json={
+                "email": "someone@example.com", "role": "developer", "counties": ["Martin"], "use": "a 1 MGD project",
+                "session": sess})
+            r5 = cl.post("/api/v1/integration/preview/demo-request", json={"email": "other@example.com",
+                                                                          "session": "test-session-0003"})
+            r6 = cl.post("/api/v1/integration/preview/demo-request", json={"email": "third@example.com"})
+            rows = q("select * from integ_demo_requests order by id")
+            check(r0.status_code == 503 and [r1.status_code, r2.status_code] == [422, 422]
+                  and r4.status_code == 200 and r4.json()["qualified"] is True and r5.json()["qualified"] is False
+                  and r6.status_code == 429 and r6.headers.get("retry-after")
+                  and len(rows) == 2 and rows[0]["workspace_id"] == 1 and json.loads(rows[0]["counties"]) == ["Martin"]
+                  and PRV.validate_request({"email": "a@example.com", "counties": ["Atlantis"]}, {"martin"})[0] is None,
+                  "a demonstration request needs the operator's workspace and an address to reply to, its role and "
+                  "counties are checked, it is qualified when its session completed a search, an address gets five an "
+                  "hour, and nothing is sent")
+            ev = q("select kind, session, county, outcome from integ_events order by id")
+            cols = [c[1] for c in con.execute("pragma table_info(integ_events)").fetchall()]
+            check([(e["kind"], e["outcome"]) for e in ev]
+                  == [("check", "found"), ("check", "not_found"), ("find", "met")]
+                  and ev[0]["session"] == sess and ev[0]["county"] == "Martin"
+                  and cols == ["id", "at", "kind", "session", "county", "outcome"],
+                  "each preview search is counted with its kind, county, outcome and the visitor's session token, "
+                  "and nothing else: no address, no agent, no name")
+            an = cl.get("/api/v1/integration/preview/analytics", headers=H("adm")).json()
+            check(an["searches"] == 3 and an["completed"] == 2 and an["completion_rate"] == 0.667
+                  and an["demo_requests"] == 2 and an["qualified_requests"] == 1 and an["conversion_rate"] == 1.0
+                  and cl.get("/api/v1/integration/preview/analytics", headers=H("ana")).status_code == 403
+                  and cl.get("/api/v1/integration/preview/analytics", headers=H("oth")).status_code == 403
+                  and cl.get("/api/v1/integration/preview/analytics").status_code == 401
+                  and cl.get("/api/v1/integration/preview/requests", headers=H("adm")).json()["requests"][0]["email"]
+                  == "other@example.com",
+                  "search completion (2 of 3) and qualified requests (1 of 2) are measured for an admin of the "
+                  "operator's workspace alone")
+            co = cl.get("/api/v1/integration/preview/coverage", headers={"Origin": "https://www.example.com"})
+            ce = cl.get("/api/v1/integration/preview/coverage", headers={"Origin": "https://elsewhere.example"})
+            pre = cl.options("/api/v1/integration/preview/demo-request",
+                             headers={"Origin": "https://www.example.com", "Access-Control-Request-Method": "POST"})
+            check(co.status_code == 200 and co.headers.get("access-control-allow-origin") == "https://www.example.com"
+                  and "access-control-allow-origin" not in ce.headers and pre.status_code == 204
+                  and "POST" in pre.headers.get("access-control-allow-methods", "")
+                  and len(co.json()["counties"]) == 254,
+                  "a listed website origin may read the preview from a browser and send it a request; another may not")
+            PRV._hits.clear()
+            codes = [cl.get("/api/v1/integration/preview/coverage").status_code for _ in range(61)]
+            t0 = 1000.0
+            fake = [PRV.limited("1.2.3.4", "request", t0 + i) for i in range(6)] + [PRV.limited("1.2.3.4", "request",
+                                                                                                t0 + 3601)]
+            check(codes[:60] == [200] * 60 and codes[60] == 429 and fake[:5] == [0] * 5 and fake[5] > 0 and fake[6] == 0
+                  and PRV.client({"x-forwarded-for": "6.6.6.6, 10.0.0.9"}, "127.0.0.1") == "10.0.0.9"
+                  and PRV.session("ok-token-123") == "ok-token-123" and PRV.session("<script>") is None,
+                  "an address gets sixty preview reads a minute and five requests an hour, keyed on the address the "
+                  "proxy appended; a session token that is not one is dropped")
+        finally:
+            PRV._hits.clear()
+            for k, v in env_was.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
         ws_ = cl.get("/api/v1/integration/water/search?county=Martin&aquifer=edwards", headers=H("ana")).json()
         check(0 < ws_["counts"]["matched"] <= ws_["counts"]["considered"]
               and all(any("EDWARDS" in n.upper() for n in r["facts"]["major_aquifers"] + r["facts"]["minor_aquifers"])
@@ -794,20 +901,23 @@ if MARTIN and os.path.isfile(REGISTER):
             env[k] = os.path.join(tmp, d)
         env["ACRE_DEMO_PASSWORD"] = "integration-test-pw"
         probe = ("import sys; sys.path.insert(0, %r); import app; ps = app.app.openapi()['paths']; "
-                 "print(sum(1 for p in ps if p.startswith('/api/v1/integration')), '/property' in ps)"
+                 "print(sum(1 for p in ps if p.startswith('/api/v1/integration')), '/property' in ps, '/preview' in ps)"
                  % os.path.join(ROOT, "platform", "portal"))
         res = {}
-        for flag in ("", "on"):
-            e2 = dict(env, ACRE_INTEGRATION=flag)
+        for flag, prev in (("", ""), ("on", ""), ("on", "on")):
+            e2 = dict(env, ACRE_INTEGRATION=flag, ACRE_INTEGRATION_PREVIEW=prev)
             out = subprocess.run([sys.executable, "-c", probe], env=e2, capture_output=True, text=True, timeout=240,
                                  cwd=os.path.join(ROOT, "platform", "portal"))
-            res[flag] = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr[-300:]
-        check(res[""] == "0 False" and res["on"].split()[0] != "0" and res["on"].endswith("True"),
-              f"off: {res['']!r}; on: {res['on']!r} (integration routes and the /property page)")
+            res[flag + prev] = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr[-300:]
+        check(res[""] == "0 False False" and res["on"].split()[0] != "0" and res["on"].endswith("True False")
+              and res["onon"].endswith("True True"),
+              f"off: {res['']!r}; on: {res['on']!r}; with the preview: {res['onon']!r} (integration routes, the "
+              f"/property page, and the /preview page only with its own flag)")
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
-        check(sorted(t[0] for t in tabs) == ["integ_reviews", "integ_saved", "integ_snapshots"],
-              "with the flag on, the portal's database gains the three integration tables and nothing else")
+        check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_reviews", "integ_saved",
+                                             "integ_snapshots"],
+              "with the flag on, the portal's database gains the five integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

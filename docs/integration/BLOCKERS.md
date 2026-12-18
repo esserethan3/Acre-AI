@@ -26,6 +26,9 @@ Everything that stops a feature, why, and what would unblock it. Updated 2026-12
   *Blocked.*
 - **B12 · The archive builds its index on first use.** 98 s for the first document opened. Unblocks with a warm-up,
   or a held index. *In progress.*
+- **B13 · Renovo's homepage source is not in the import.** The website component is built to embed
+  ([EMBED.md](EMBED.md)); placing it on the homepage, and switching the preview on publicly, need the site's source
+  and Ethan's authorization. *Requires external authorization.*
 
 ## Notes
 

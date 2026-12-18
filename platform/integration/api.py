@@ -22,6 +22,11 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /saved/{id}/changes                    what changed in its records since the snapshot
     POST   /saved/{id}/snapshot                   acknowledge: the next check is held against now
     DELETE /saved/{id}
+
+The public preview (ACRE_INTEGRATION_PREVIEW; no sign-in; a per-address allowance; ACRE_PREVIEW_ORIGINS):
+    GET    /preview/coverage | /preview/check | /preview/find | /preview/demo
+    POST   /preview/demo-request                  kept for the operator's workspace (ACRE_PREVIEW_WORKSPACE)
+    GET    /preview/analytics | /preview/requests  for an admin of the operator's workspace
 """
 from __future__ import annotations
 
@@ -43,6 +48,7 @@ from . import flags as F
 from . import identity as I
 from . import monitor as MON
 from . import pilot as PILOT
+from . import preview as PREV
 from . import report as REP
 from . import search as SEARCH
 from . import store
@@ -242,6 +248,15 @@ def search(request: Request, response: Response, county: str | None = None, abst
     _user(request, "land")
     if not any((abstract, block, section, account)):
         raise HTTPException(422, "search by abstract, block, section or account")
+    out = _find(county, abstract, block, section, account, county_fips)
+    return {"query": {"county": county, "abstract": abstract, "block": block, "section": section,
+                      "account": account}, "results": out,
+            "renovo": {"status": "not_configured" if not F.renovo_url() else "not queried"}}
+
+
+def _find(county: str | None, abstract: str | None, block: str | None, section: str | None, account: str | None,
+          county_fips: str | None) -> list[dict]:
+    """The properties a survey unit or an account names: dossiers first, then the inventory's accounts."""
     fips = I.norm_fips(county_fips) if county_fips else (REC.county_fips(county) if county else None)
     if (county or county_fips) and not fips:
         raise HTTPException(404, "no such county")
@@ -275,9 +290,7 @@ def search(request: Request, response: Response, county: str | None = None, abst
                             "county": row["county"], "kind": "account", "method": "exact_identifier",
                             "matched": ["cad_account"], "confidence": "high", "needs_review": False,
                             "conflicts": [], "note": "no research dossier: built from the inventory and the records"})
-    return {"query": {"county": county, "abstract": abstract, "block": block, "section": section,
-                      "account": account}, "results": out,
-            "renovo": {"status": "not_configured" if not F.renovo_url() else "not queried"}}
+    return out
 
 
 _search_cache: dict = {}
@@ -618,3 +631,183 @@ def unsave(request: Request, response: Response, sid: int):
     _h["x"]("delete from integ_snapshots where saved_id=? and workspace_id=?", (sid, u["workspace_id"]))
     _h["log"](u["workspace_id"], u.get("id"), f"integration: removed saved {row['uid']}")
     return {"deleted": sid}
+
+
+# ---- the public preview: no sign-in, a per-address allowance, the website's origins allowed back -------------------
+
+def _preview(request: Request, response: Response, kind: str = "read") -> str:
+    if not F.preview():
+        raise HTTPException(404, "Not Found")
+    cid = _cid(request, response)
+    origin = (request.headers.get("origin") or "").rstrip("/")
+    allow = {"Access-Control-Allow-Origin": origin, "Vary": "Origin"} if origin and origin in PREV.origins() else {}
+    response.headers.update(allow)
+    wait = PREV.limited(PREV.client(request.headers, request.client.host if request.client else None), kind)
+    if wait:
+        raise HTTPException(429, f"too many requests from this address; try again in {wait} s",
+                            headers={"Retry-After": str(wait), **allow})
+    return cid
+
+
+def _event(kind: str, session: str | None, county: str | None, outcome: str) -> None:
+    _h["x"]("insert into integ_events (at, kind, session, county, outcome) values (?,?,?,?,?)",
+            (time.time(), kind, PREV.session(session), (county or "")[:200] or None, outcome))
+
+
+def _operator(u: dict | None = None) -> int | None:
+    """The operator's workspace (ACRE_PREVIEW_WORKSPACE, an id or a slug), which alone keeps demonstration requests;
+    with a user, whether that user is one of its admins."""
+    cfg = os.environ.get("ACRE_PREVIEW_WORKSPACE", "").strip()
+    if not cfg:
+        return None
+    if u is not None:
+        ws = u.get("workspace") or {}
+        mine = str(u.get("workspace_id")) == cfg or ws.get("slug") == cfg
+        return u["workspace_id"] if mine and u.get("role") == "admin" else None
+    if cfg.isdigit():
+        return int(cfg)
+    try:
+        row = _h["q1"]("select id from workspaces where slug=?", (cfg,))
+    except Exception:                                                     # noqa: BLE001 — no such table: not set up
+        row = None
+    return row["id"] if row else None
+
+
+@router.options("/preview/{rest:path}")
+def preview_preflight(request: Request, rest: str):
+    """A browser's preflight from an allowed website origin; anything else gets no allowance."""
+    origin = (request.headers.get("origin") or "").rstrip("/")
+    if not F.preview() or origin not in PREV.origins():
+        return Response(status_code=204)
+    return Response(status_code=204, headers={"Access-Control-Allow-Origin": origin, "Vary": "Origin",
+                                              "Access-Control-Allow-Methods": "GET, POST",
+                                              "Access-Control-Allow-Headers": "Content-Type",
+                                              "Access-Control-Max-Age": "600"})
+
+
+@router.get("/preview/coverage")
+def preview_coverage(request: Request, response: Response):
+    """The coverage explorer, for anyone: each county's seven kinds by status, and the totals."""
+    cid = _preview(request, response)
+    sw = COV.statewide()
+    return {k: sw[k] for k in ("categories", "counties", "totals", "note")} | {"correlation_id": cid}
+
+
+@router.get("/preview/check")
+def preview_check(request: Request, response: Response, county: str, abstract: str | None = None,
+                  block: str | None = None, section: str | None = None, account: str | None = None,
+                  session: str | None = None):
+    """Check a tract: whether it is held, and what is held for it and its county, as counts and dates."""
+    cid = _preview(request, response)
+    one = COV.county(county)
+    if one is None:
+        raise HTTPException(404, f"{county.strip()[:60]!r} is not a Texas county")
+    if not any((abstract, block, section, account)):
+        raise HTTPException(422, "name the tract by abstract, block and section, or by appraisal account")
+    hits = _find(one["county"], abstract, block, section, account, None)
+    out = {"county": one["county"], "found": bool(hits),
+           "kinds": {k: v["status"] for k, v in one["categories"].items()}, "next": PREV.NEXT, "not": PREV.NOT_A}
+    if hits:
+        h = hits[0]
+        ws = _workspace(_resolve(h["uid"]), _params(None, None, None, "gpd", None, None, None))
+        out["tract"] = {"title": h["title"], "kind": "account" if h.get("kind") == "account" else "researched"}
+        out["holds"] = PREV.holds(ws)
+    else:
+        out["holds"] = []
+        out["note"] = "no tract with those numbers is held here; the county's kinds say what is"
+    _event("check", session, one["county"], "found" if hits else "not_found")
+    return out | {"correlation_id": cid}
+
+
+@router.get("/preview/find")
+def preview_find(request: Request, response: Response, q: str, session: str | None = None):
+    """Find land for a project: what the sentence was read as, and how many tracts meet it; never which."""
+    cid = _preview(request, response)
+    text = (q or "").strip()[:500]
+    if not text:
+        raise HTTPException(422, "describe the project in a sentence")
+    try:
+        res = _cached(("project", text, (), None, None, None, 25),
+                      lambda: SEARCH.project(text, counties=None, acres_min=None, acres_max=None, water_afy=None,
+                                             limit=25))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    c = res.get("counts") or {}
+    _event("find", session, ",".join((res.get("query") or {}).get("counties") or []), "met" if c.get("met") else "none")
+    return {"understood": res.get("understood") or [], "query": res.get("query"), "counts": c,
+            "note": "how many tracts meet the project by the acreage measures held for them; which ones, and why, "
+                    "is read signed in", "next": PREV.NEXT_FIND, "correlation_id": cid}
+
+
+@router.get("/preview/demo")
+def preview_demo(request: Request, response: Response):
+    """The Martin County demonstration: the pilot tract read step by step from its records."""
+    cid = _preview(request, response)
+    man = PILOT.manifest() or {}
+    uid = ((man.get("tracts") or [{}])[0]).get("uid") or next(iter(registry()), None)
+    if not uid:
+        raise HTTPException(404, "no demonstration tract is held here")
+    ws = _workspace(_resolve(uid), _params(PREV.DEMO_ACRES, None, None, "gpd", None, None, None))
+    return PREV.demonstration(ws) | {"correlation_id": cid}
+
+
+@router.post("/preview/demo-request")
+async def preview_demo_request(request: Request, response: Response):
+    """A demonstration request, kept for the operator's workspace; nothing is sent from here."""
+    cid = _preview(request, response, "request")
+    ws_id = _operator()
+    if ws_id is None:
+        raise HTTPException(503, "demonstration requests are not taken here yet")
+    try:
+        d = await request.json()
+    except ValueError:
+        d = None
+    if not isinstance(d, dict):
+        raise HTTPException(422, "a JSON object is expected")
+    got, why = PREV.validate_request(d, {c["county"].lower() for c in COV.counties()})
+    if got is None:
+        raise HTTPException(422, why)
+    done = _h["q1"]("select 1 as y from integ_events where session=? and outcome in ('found', 'met') limit 1",
+                    (got["session"],)) if got["session"] else None
+    rid = _h["x"]("insert into integ_demo_requests (workspace_id, at, session, email, role, organisation, use, "
+                  "counties, note, qualified) values (?,?,?,?,?,?,?,?,?,?)",
+                  (ws_id, time.time(), got["session"], got["email"], got["role"], got["organisation"], got["use"],
+                   json.dumps(got["counties"]), got["note"], 1 if done else 0))
+    _h["log"](ws_id, None, "integration: a demonstration request from the preview")
+    return {"received": True, "id": rid, "qualified": bool(done),
+            "note": "kept for the team; no message is sent from here", "correlation_id": cid}
+
+
+def _operator_admin(request: Request) -> dict:
+    u = _h["current"](request) if _h else None
+    if u is None or _operator(u) is None:
+        raise HTTPException(403, "the preview's figures belong to the operator's workspace")
+    return u
+
+
+@router.get("/preview/analytics")
+def preview_analytics(request: Request, response: Response, days: int = 30):
+    """Search completion and qualified demonstration requests over the last days (an operator admin's)."""
+    cid = _cid(request, response)
+    if not F.preview():
+        raise HTTPException(404, "Not Found")
+    u = _operator_admin(request)
+    since = time.time() - max(1, min(days, 3650)) * 86400
+    ev = _h["q"]("select at, kind, session, outcome from integ_events where at >= ?", (since,))
+    rq = _h["q"]("select at, session from integ_demo_requests where workspace_id=? and at >= ?",
+                 (u["workspace_id"], since))
+    return PREV.analytics(ev, rq) | {"days": days, "correlation_id": cid}
+
+
+@router.get("/preview/requests")
+def preview_requests(request: Request, response: Response):
+    """The demonstration requests kept for the operator's workspace, newest first (an operator admin's)."""
+    cid = _cid(request, response)
+    if not F.preview():
+        raise HTTPException(404, "Not Found")
+    u = _operator_admin(request)
+    rows = _h["q"]("select id, at, email, role, organisation, use, counties, note, qualified from "
+                   "integ_demo_requests where workspace_id=? order by at desc, id desc limit 500", (u["workspace_id"],))
+    for r in rows:
+        r["counties"] = json.loads(r["counties"] or "[]")
+    return {"requests": rows, "correlation_id": cid}

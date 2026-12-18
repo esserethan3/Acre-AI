@@ -126,6 +126,11 @@ unavailable *not here*, not_configured *not connected*. A zero is an absence of 
 created_by, at)` and `integ_snapshots(id, workspace_id, saved_id, uid, taken_by, at, snapshot_json)`, each
 indexed by workspace. Times are Unix seconds.
 
+The public preview adds `integ_events(id, at, kind ∈ {check, find}, session, county, outcome ∈ {found, not_found,
+met, none})`, with no address, agent or name, and `integ_demo_requests(id, workspace_id, at, session, email, role,
+organisation, use, counties, note, qualified)`, kept for the operator's workspace. A search is complete when its
+outcome is `found` or `met`; a request is qualified when its session completed a search before it.
+
 A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
 `taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
 register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked

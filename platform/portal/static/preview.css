@@ -1,0 +1,20 @@
+/* The public preview's components (preview.js). Every class starts acp- so a website can place them without clashes;
+   the portal's tokens (app.css) colour them on the portal's own /preview page, and a website may restyle them. */
+#acp-top{display:flex;align-items:center;gap:18px;padding:10px 22px;background:var(--rail,#14262b);color:var(--rail-ink,#e6eef0)}
+.acp-brand{font-weight:700;letter-spacing:.16em;font-size:13px;color:#fff}.acp-brand span{color:#6fb3bf;letter-spacing:.04em;font-weight:600}
+.acp-sub{font-size:12px;color:var(--rail-mute,#a9bcc0);flex:1}.acp-in{color:#9fd0d8;font-size:13px}
+#acp-main{max-width:1100px;margin:0 auto;padding:18px 22px 60px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#acp-main>section{min-width:0}
+#acp-main h2{margin:0 0 6px}
+.acp-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.acp-form label{display:flex;flex-direction:column;font-size:11px;color:var(--mute,#5b6b70);gap:2px}
+.acp-form.acp-col{flex-direction:column;align-items:flex-start}
+.acp-grow{flex:1;min-width:240px}.acp-grow input{width:100%}
+.acp-out{margin-top:8px}.acp-mute{color:var(--mute,#5b6b70)}.acp-small{font-size:12px}.acp-bad{color:var(--nogo,#a3341f)}
+.acp-chip{display:inline-block;border:1px solid var(--line,#d6dfe1);border-radius:10px;padding:1px 8px;font-size:11.5px}
+.acp-chip.acp-available{border-color:#8cc5a5}.acp-chip.acp-incomplete{border-color:#e6c98c;color:var(--inv,#8a5a00)}
+.acp-chip.acp-unavailable,.acp-chip.acp-not_configured,.acp-chip.acp-restricted{border-color:#e0b4ae;color:var(--nogo,#a3341f)}
+.acp-kinds{columns:2;padding-left:18px}.acp-steps li{margin:6px 0}
+.acp-tbl{overflow-x:auto;max-height:420px;overflow-y:auto}.acp-tbl table{border-collapse:collapse;font-size:12.5px}
+.acp-tbl th,.acp-tbl td{padding:4px 8px;border-bottom:1px solid var(--line2,#e7eeef);text-align:left;white-space:nowrap}
+@media (max-width:640px){#acp-top{flex-wrap:wrap}.acp-kinds{columns:1}}

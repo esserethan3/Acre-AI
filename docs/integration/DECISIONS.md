@@ -113,3 +113,22 @@ date. *Why:* "verifying actual dataset coverage" means a count from the data, no
 could hold; one status for a county would hide that, say, its water evidence is rich while its clerk index is
 absent. A zero is an absence of records here, never a finding about the land or its water.
 
+**D-27 · The public preview shows what is held, not the reading (2026-12-18).** Without a sign-in a visitor learns
+whether a tract is held, what is held for it as counts, dates and public names, and how many tracts a project
+meets; the one tract read in full is the Martin pilot tract, as a demonstration. *Why:* the master plan asks for a
+preview that demonstrates the platform "without exposing restricted records or paid functionality"; the reading
+of a tract (its acreage verdict, its documents) is what a plan pays for, and parties are never shown.
+
+**D-28 · The preview's analytics keep no personal data (2026-12-18).** Searches are counted with their kind, time,
+county, outcome and a random token the visitor's browser makes; no address, agent or name is stored, and the
+rate limit's addresses live in memory only. *Why:* completion and conversion need a session, not a person.
+
+**D-29 · Demonstration requests belong to one operator workspace, and nothing is sent (2026-12-18).**
+`ACRE_PREVIEW_WORKSPACE` names it; without it requests are refused. *Why:* the portal has no staff role, and a
+request kept in any customer's workspace would hand one customer another's leads; and no real notification may be
+sent during development.
+
+**D-30 · A component to embed, since Renovo's homepage source is not here (2026-12-18).** *Why:* the master plan's
+section 20 asks for flagged changes to the homepage if its source is available, and otherwise for a reusable
+component; `renovo/web/index.html` is Renovo's analyst map, not the homepage. Nothing was published.
+

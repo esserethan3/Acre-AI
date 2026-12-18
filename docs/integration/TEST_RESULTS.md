@@ -3,6 +3,38 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — seventh milestone: the public preview
+
+**Integration suite** — **103 passed, 0 failed**. New checks: the preview answers nothing with its flag off;
+checking a tract needs no sign-in and answers with counts, dates and public names, never an acreage figure, a
+verdict, a document reference or a party name; a tract not held says so; an unknown county is `404`, a check
+without numbers `422`; finding land gives the signed-in search's counts (216 of 375) and never the tracts; the
+demonstration's six steps hold 638.1 and 625.0 acres and the 630-acre requirement unresolved; a demonstration
+request needs the operator's workspace (`503` without) and an address (`422`), checks its role and counties, is
+qualified when its session completed a search, and an address gets five an hour (the sixth is `429` with
+`Retry-After`); the events table holds kind, county, outcome and session only (its columns are checked); the
+analytics give 2 of 3 searches completed and 1 of 2 requests qualified, to the operator's admin alone (`403` for
+others, `401` signed out); a listed origin gets `Access-Control-Allow-Origin` and a preflight answer, another
+does not; sixty reads a minute, then `429`; the address is the proxy's last; a token that is not one is dropped;
+the portal mounts `/preview` only with its own flag; five tables with the flag on.
+
+**Preview browser check** (`platform/integration/preview_check.js`) — **11 passed, 0 failed**: the page opens
+signed out; the pilot tract is held, with counts and dates and no reading; a tract not held is said to be; finding
+land gives 216 tracts and no list; the demonstration's six steps; the coverage table's 254 counties and its filter;
+a request is received and nothing is sent; no cookie goes with the preview's calls; signed in as the operator's
+admin, the analytics read 3 searches, 2 completed, 1 qualified request, and the request itself; no sideways
+scroll at 400 px; no script errors. Found by the check: the page scrolled sideways at 400 px, the coverage table
+widening the page's grid column (fixed with a bounded column). Found by looking at the screenshot: a doubled colon
+in the requirement step, and "sign in to read the tract" under a count of tracts (both fixed).
+
+**Property browser check** — **23 passed, 0 failed**, on the same portal with the preview on.
+
+## 2026-12-18 — the gate for the sixth milestone
+
+`sh platform/checks.sh --pyright` on 6d7cfe36 (the coverage explorer), 12:28:31–12:45:53Z (17.4 min): **all checks
+passed**; the integration suite inside it 94 of 94; Pyright 1.1.408 over 831 files, 794 held clean, 37 on the
+pending list; the six FAIL lines are the delinquency suite's own negative examples. Pushed 12:45:55Z.
+
 ## 2026-12-18 — the routes' times on this machine
 
 `python3 platform/integration/timing.py http://127.0.0.1:8311 --runs 5`, against the portal started fresh on

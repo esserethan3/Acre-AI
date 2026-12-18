@@ -29,7 +29,9 @@ Updated 2026-12-18.
 | Renovo sections in the Minerals tab | Blocked | needs a running Renovo (PostGIS, schema 046/058) |
 | Renovo's /api/acre router (server-side key) | Tested | suite: against Acre's API over HTTP |
 | Surface & Water tab inside the Mineral Desk | Implemented | the page cannot run here (Renovo needs PostGIS) |
-| Renovo navigation, homepage, public preview | Not started | Phase 6 |
+| Public preview: check, find, demonstration, coverage, request | Verified end to end | preview_check.js; suite |
+| Website components to embed ([EMBED.md](EMBED.md)) | Implemented | Renovo's homepage source is not in the import |
+| Preview analytics: search completion, qualified requests | Verified end to end | browser, signed in as the operator |
 
 ## The property workspace
 

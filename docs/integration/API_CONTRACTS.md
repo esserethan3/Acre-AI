@@ -132,6 +132,26 @@ Acknowledge the records as they are now: a new snapshot, against which the next 
 ### GET /property (page)
 The property workspace page (`platform/portal/static/property.html`), served only with the flag on.
 
+## The public preview (ACRE_INTEGRATION_PREVIEW)
+
+No sign-in. Off, every route below is `404`. Each client address gets sixty reads a minute and five requests an
+hour (`429` with `Retry-After`). A browser at an origin in `ACRE_PREVIEW_ORIGINS` gets
+`Access-Control-Allow-Origin`; `OPTIONS` answers its preflight. `session` is the visitor's random token, kept only
+when it is 8 to 64 letters, digits, `-` or `_`. Embedding: [EMBED.md](EMBED.md).
+
+- `GET /preview/coverage` — the statewide coverage, statuses only.
+- `GET /preview/check?county=&abstract=&block=&section=&account=&session=` — `{"county", "found", "tract":
+  {"title", "kind"}?, "holds": [sentences], "kinds": {<kind>: <status>}, "next", "not"}`. An unknown county is
+  `404`; no tract numbers, `422`. Counts, dates and public names only.
+- `GET /preview/find?q=&session=` — `{"understood", "query", "counts", "note", "next"}`: never the tracts.
+- `GET /preview/demo` — `{"title", "uid", "steps": [{"step", "basis", "text"}], "note"}`: the pilot tract held
+  to a 630-acre requirement, from its records.
+- `POST /preview/demo-request` — body `{"email", "organisation"?, "role"?, "counties"?, "use"?, "note"?,
+  "session"?}`. `{"received", "id", "qualified", "note"}`. `503` without an operator workspace
+  (`ACRE_PREVIEW_WORKSPACE`); `422` for a bad address, role or county. Nothing is sent.
+- `GET /preview/analytics?days=30` and `GET /preview/requests` — signed in, an admin of the operator's workspace
+  only (`403` otherwise).
+
 ## What Renovo asks of Acre (the Mineral Desk's Surface & Water tab)
 
 Renovo mounts `renovo/api/acre_api.py` at `/api/acre` only when `RENOVO_ACRE_INTEGRATION` is on and

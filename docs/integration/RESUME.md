@@ -24,6 +24,9 @@ Read this file first; it says where the work stands and what to do next without 
 - **Records desk:** its three write routes now need a writer; its plan checks and party names for keys remain.
 - **Coverage:** "Coverage by county" on the page says what this machine holds for each of the 254 counties in
   seven kinds, each counted from a store held here (`platform/integration/coverage.py`).
+- **Public preview:** off unless `ACRE_INTEGRATION_PREVIEW` is on; `/preview` and a component to embed on a
+  website ([EMBED.md](EMBED.md), `platform/integration/preview.py`). It shows holdings, never readings, except the
+  Martin demonstration tract; requests go to the operator's workspace and nothing is sent.
 - **Not yet built:** see [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (statuses) and [BLOCKERS.md](BLOCKERS.md).
 
 ## Run it
@@ -32,6 +35,7 @@ Read this file first; it says where the work stands and what to do next without 
 # the portal on a throwaway database with the integration on (port 8311)
 export ACRE_PORTAL_DB=/tmp/acre-int/portal.sqlite ACRE_INTEGRATION=on ACRE_DEMO_PASSWORD=<pick one>
 python3 platform/portal/app.py --port 8311
+# with ACRE_INTEGRATION_PREVIEW=on ACRE_PREVIEW_WORKSPACE=acre-demo as well, the public preview is at /preview
 # sign in at http://127.0.0.1:8311/ with the demo account the portal prints at start-up, then open
 # http://127.0.0.1:8311/property?uid=tx:48317:a346:bB:s70&min_acres=630&demand=1&unit=mgd&days=90&yield_gpm=250
 ```
@@ -43,7 +47,7 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 94 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 103 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
@@ -54,6 +58,7 @@ portal's is blocked) and prints 23 PASS lines:
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
 ACRE_DEMO_PASSWORD=<the same> python3 platform/integration/timing.py http://127.0.0.1:8311   # the routes' times
+ACRE_DEMO_PASSWORD=<the same> node platform/integration/preview_check.js http://127.0.0.1:8311  # the preview, 11
 ```
 
 ## Rules that hold everywhere in this work
@@ -99,6 +104,9 @@ ACRE_DEMO_PASSWORD=<the same> python3 platform/integration/timing.py http://127.
 | `platform/integration/monitor.py` | snapshots of a saved property's record facts, and what changed |
 | `platform/integration/coverage.py` | what this machine holds per county, in seven kinds |
 | `platform/integration/timing.py` | the routes' times against a running portal |
+| `platform/integration/preview.py` | the public preview: allowances, origins, events, analytics, the demo |
+| `platform/portal/static/preview.*` | the `/preview` page and the component a website embeds |
+| `platform/integration/preview_check.js` | the preview's browser check |
 | `platform/integration/store.py` | the three additive tables and their rollback |
 | `platform/integration/entitlements.py` | features by workspace plan |
 | `platform/integration/api.py` | the router mounted under `/api/v1/integration` |

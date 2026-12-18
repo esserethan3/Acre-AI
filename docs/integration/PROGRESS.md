@@ -2,6 +2,21 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — the public preview and its website component (Phase 6)
+
+- The coverage explorer passed the repository's whole gate and was pushed (6d7cfe36).
+- A public preview, off unless `ACRE_INTEGRATION_PREVIEW` is on. Without a sign-in a visitor can check a tract
+  (whether it is held, and what is held for it, as counts and dates), describe a project (how many tracts meet
+  it, never which), read the Martin County demonstration in six steps, browse the coverage explorer and request a
+  demonstration. The reading of any other tract stays behind the sign-in, and no party is named.
+- Each search is counted with its kind, county, outcome and a random token the visitor's browser makes. Requests
+  are kept for the operator's workspace (`ACRE_PREVIEW_WORKSPACE`) alone, and nothing is sent; an admin there
+  reads search completion and qualified requests.
+- Renovo's homepage source is not in the import, so the preview is also a component any site can embed
+  ([EMBED.md](EMBED.md)): one script, five components, browsers allowed by `ACRE_PREVIEW_ORIGINS`.
+- Found by the browser check: the page scrolled sideways at 400 px, the coverage table widening its grid; fixed.
+- Tests: suite 103 of 103; type check clean; preview browser check 11 of 11; property browser check 23 of 23.
+
 ## 2026-12-18 — the coverage explorer, and the routes' times (Phases 6 and 7)
 
 - Monitoring and the records desk's write routes passed the repository's whole gate and were pushed (665d6a8f).

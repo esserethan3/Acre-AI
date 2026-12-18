@@ -62,8 +62,9 @@ authorization · Requires additional data.
 
 ### Phase 6 — Product experience
 - [x] Texas Land Desk property workspace page — Verified end to end
-- [ ] Renovo navigation integration — In progress (the Mineral Desk's tab); public preview, website
-  components — Not started
+- [ ] Renovo navigation integration — In progress (the Mineral Desk's tab)
+- [x] Public preview, its analytics, and website components to embed ([EMBED.md](EMBED.md); Renovo's homepage
+  source is not in the import) — Verified end to end on the portal's own `/preview` page
 - [x] Coverage explorer (254 counties, seven kinds, each county's parts) — Verified end to end
 - [x] Martin County demonstration — Verified end to end
 

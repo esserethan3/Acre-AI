@@ -6,7 +6,7 @@ each milestone after the repository's whole gate passed. No pull request was ope
 
 The other documents in this folder hold the detail: [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (live statuses),
 [TEST_RESULTS.md](TEST_RESULTS.md) (every run), [BLOCKERS.md](BLOCKERS.md), [DATA_RIGHTS.md](DATA_RIGHTS.md),
-[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-37) and [RESUME.md](RESUME.md).
+[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-38) and [RESUME.md](RESUME.md).
 
 ## In one paragraph
 
@@ -55,7 +55,7 @@ wells reader, a CAD loader and a clerk pipeline, on different stacks (files and 
 
 ## 2. What was implemented
 
-Fifteen milestone commits, each pushed after the repository's whole gate passed on it or on a later commit
+Sixteen milestone commits, each pushed after the repository's whole gate passed on it or on a later commit
 pushed with it (706f2402 went out with 665d6a8f):
 
 | Commit | Milestone |
@@ -75,6 +75,7 @@ pushed with it (706f2402 went out with 665d6a8f):
 | e2726a97 | A water supply search around a property, a well or a point, sized to a demand |
 | 60480c39 | The report as PDF, an Excel workbook and KML |
 | cb902619 | Properties side by side, from their own workspaces, with no combined score |
+| 3bdf826d | Saved searches, checked again for the tracts entering or leaving their matches |
 
 What they add, by part (`platform/integration/` unless said otherwise):
 
@@ -83,7 +84,7 @@ What they add, by part (`platform/integration/` unless said otherwise):
   confidence, evidence, conflicts and review), `provenance.py` (measured, reported, estimated, inferred,
   unverified; available, stale, incomplete, unavailable, restricted, not_configured), `acreage.py` (outlines
   grouped so nothing is counted twice; a requirement is met, not met or unresolved), `water_demand.py` (a demand
-  in every unit, a stated peak, wells at a stated yield), `entitlements.py` (features by plan), `store.py` (six
+  in every unit, a stated peak, wells at a stated yield), `entitlements.py` (features by plan), `store.py` (seven
   additive tables and their rollback).
 - **Adapters** (`sources/`): the county records and dossier (`acre_records.py`), the overlays, Readiness Water
   and the oilfield lens (`acre_land.py`), document links (`acre_links.py`), the outline cache
@@ -98,13 +99,13 @@ What they add, by part (`platform/integration/` unless said otherwise):
   `feasibility.py`, `preview.py`, `report.py` (Markdown, HTML and PDF, an Excel workbook, instruments CSV without
   parties, places GeoJSON and KML).
 - **API:** `api.py`, mounted at `/api/v1/integration` (search, property, lens, reviews, saved, snapshots and
-  changes, requests, feasibility, report, pilot, coverage, project and water searches, health, the preview);
-  every answer carries a correlation id ([API_CONTRACTS.md](API_CONTRACTS.md)).
+  changes, requests, feasibility, report, pilot, coverage, comparison, project and water searches, saved
+  searches, health, the preview); every answer carries a correlation id ([API_CONTRACTS.md](API_CONTRACTS.md)).
 - **Pages:** `/property` (`platform/portal/static/property.*`) and `/preview` (`preview.*`, also the component a
   website embeds, [EMBED.md](EMBED.md)).
 - **Renovo side:** `renovo/api/acre_api.py` (`/api/acre/status`, `/api/acre/tract`) and a Surface & Water tab in
   the Mineral Desk, both shown only when switched on.
-- **Tests:** `test_integration.py` (114 checks), `browser_check.js` (31), `preview_check.js` (11), `timing.py`.
+- **Tests:** `test_integration.py` (117 checks), `browser_check.js` (33), `preview_check.js` (11), `timing.py`.
 - **Documents:** this folder, 20 files.
 
 ## 3. What was reused
@@ -167,7 +168,7 @@ flowchart LR
 
 ## 6. Workflows that work end to end
 
-Verified in headless Chromium against the running portal (`browser_check.js`, 31 checks; `preview_check.js`, 11):
+Verified in headless Chromium against the running portal (`browser_check.js`, 33 checks; `preview_check.js`, 11):
 
 1. Search by survey unit (A-346, Block B, Section 70) or by appraisal account, and open the property.
 2. The twelve tabs render; the 630-acre requirement is **unresolved** (mapped 638.1 ac meets it, the roll's
@@ -181,7 +182,8 @@ Verified in headless Chromium against the running portal (`browser_check.js`, 31
 8. Infrastructure measured from the tract's point; financial scenarios worked on both acreage measures.
 9. Save to a project; the Activity tab watches it and reports only observed changes.
 10. Exports: Markdown, HTML, PDF, an Excel workbook, instruments CSV, and the places as GeoJSON and KML.
-11. A project described in a sentence; the water evidence search over an aquifer.
+11. A project described in a sentence; the water evidence search over an aquifer, kept, checked again from Saved
+    searches and removed.
 12. The 25-tract pilot list, two of its tracts compared side by side; an account property without a dossier
     (Section 69's account).
 13. The coverage explorer for all 254 counties.
@@ -196,15 +198,15 @@ itself has not been run, since Renovo cannot start here.
 
 ## 7. Tests that passed
 
-Final runs on the code of cb902619 (2026-12-18):
+Final runs on the code of 3bdf826d (2026-12-18):
 
-- **Integration suite** — 114 passed, 0 failed (`python3 platform/integration/test_integration.py`).
-- **Property browser check** — 31 passed, 0 failed.
-- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 16:18:53–16:19:10Z).
+- **Integration suite** — 117 passed, 0 failed (`python3 platform/integration/test_integration.py`).
+- **Property browser check** — 33 passed, 0 failed.
+- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 16:45:04–16:45:21Z).
 - **Type check** — `pyright platform/integration`: 0 errors.
 - **The repository's whole gate** (`sh platform/checks.sh --pyright`: every suite, the portal's browser smoke,
   the integration suite and Pyright over the held files) passed before every push, the integration suite inside
-  it growing from 64 checks to 114; each run, with its times, is in [TEST_RESULTS.md](TEST_RESULTS.md).
+  it growing from 64 checks to 117; each run, with its times, is in [TEST_RESULTS.md](TEST_RESULTS.md).
 - **Route timings** on this machine (`timing.py`, a fresh portal at 6d7cfe36): first answers up to 17.7 s (the
   oilfield lens), the pilot property 9.0 s first and 0.011 s cached, statewide coverage 0.27 s.
 
@@ -330,7 +332,8 @@ With the portal running as above and signed in:
 10. **Save** to a project; the **Activity** tab watches it. **Reports:** the HTML report, its PDF, the workbook.
 11. **Martin County pilot** button: the 25 tracts and why each was chosen; tick two and compare them side by side;
     open Section 69's account.
-12. **Find land:** type "600 to 700 acres in Martin County for a 1 MGD project"; then "Coverage by county".
+12. **Find land:** type "600 to 700 acres in Martin County for a 1 MGD project", keep the search from under its
+    results, and check it again from **Saved searches**; then "Coverage by county".
 13. With the preview on, open `/preview` signed out: check a tract, the six-step demonstration, a request.
 
 [MARTIN_PILOT.md](MARTIN_PILOT.md) lists the pilot's twenty steps: 11 verified end to end, 7 tested, the
@@ -368,7 +371,7 @@ boundary waiting on an outline and the surface constraints in progress.
 
 ## File-change summary
 
-Against `main` at 5327d2ec, at cb902619: **63 files, 11,734 lines added, 5 removed**; 58 new, 5 changed.
+Against `main` at 5327d2ec, at 3bdf826d: **63 files, 12,167 lines added, 5 removed**; 58 new, 5 changed.
 Rebuilt from `git diff --numstat` at that commit.
 
 **Changed (5):** `platform/checks.sh` (+1), `platform/portal/app.py` (+26 −2), `platform/qa/type_ratchet.py`
@@ -380,36 +383,36 @@ Rebuilt from `git diff --numstat` at that commit.
 |---|---|---|---|
 | `__init__.py` | 11 | `provenance.py` | 91 |
 | `accounts.py` | 264 | `report.py` | 464 |
-| `acreage.py` | 129 | `search.py` | 434 |
-| `api.py` | 1,054 | `sources/__init__.py` | 7 |
-| `browser_check.js` | 244 | `sources/acre_infra.py` | 158 |
+| `acreage.py` | 129 | `search.py` | 444 |
+| `api.py` | 1,258 | `sources/__init__.py` | 7 |
+| `browser_check.js` | 263 | `sources/acre_infra.py` | 158 |
 | `compare.py` | 102 | `sources/acre_land.py` | 175 |
 | `coverage.py` | 251 | `sources/acre_links.py` | 28 |
 | `entitlements.py` | 49 | `sources/acre_outline.py` | 72 |
 | `feasibility.py` | 223 | `sources/acre_records.py` | 531 |
 | `flags.py` | 70 | `sources/renovo.py` | 140 |
-| `identity.py` | 270 | `store.py` | 48 |
-| `monitor.py` | 64 | `test_integration.py` | 1,106 |
+| `identity.py` | 270 | `store.py` | 55 |
+| `monitor.py` | 64 | `test_integration.py` | 1,170 |
 | `pilot.py` | 243 | `timing.py` | 78 |
 | `preview.py` | 188 | `water_demand.py` | 77 |
 | `preview_check.js` | 101 | `workspace.py` | 385 |
 
 **New — pages (`platform/portal/static/`, 6):** `preview.css` (20), `preview.html` (49), `preview.js` (148),
-`property.css` (41), `property.html` (94), `property.js` (511).
+`property.css` (41), `property.html` (95), `property.js` (562).
 
 **New — Renovo (1):** `renovo/api/acre_api.py` (114).
 
 **New — data (1):** `data/integration/martin_pilot.json` (862), the 25 tracts the pilot's rules give.
 
 **New — documents (`docs/integration/`, 20):** 01-system-audit (102), 02-feature-inventory (71),
-03-gap-analysis (66), 04-architecture (122), 05-implementation-roadmap (47), API_CONTRACTS (222), ARCHITECTURE
-(14), BLOCKERS (43), DATA_DICTIONARY (200), DATA_RIGHTS (75), DECISIONS (181), DEPLOYMENT (101), EMBED (80),
-EXECUTIVE_SUMMARY (490), FEATURE_MATRIX (85), MARTIN_PILOT (94), MASTER_PLAN (90), PROGRESS (199), RESUME
-(123), TEST_RESULTS (377).
+03-gap-analysis (66), 04-architecture (123), 05-implementation-roadmap (48), API_CONTRACTS (245), ARCHITECTURE
+(14), BLOCKERS (43), DATA_DICTIONARY (206), DATA_RIGHTS (75), DECISIONS (187), DEPLOYMENT (102), EMBED (80),
+EXECUTIVE_SUMMARY (495), FEATURE_MATRIX (86), MARTIN_PILOT (94), MASTER_PLAN (92), PROGRESS (209), RESUME
+(123), TEST_RESULTS (398).
 
 ## Feature completion matrix
 
-60 features: 28 verified end to end, 20 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked, 3
+61 features: 29 verified end to end, 20 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked, 3
 requiring additional data and 1 requiring external authorization. The live matrix, with the evidence for each
 row, is [FEATURE_MATRIX.md](FEATURE_MATRIX.md); this is its state when the summary was last brought up to
 date.
@@ -488,6 +491,7 @@ date.
 | Coverage explorer: 254 counties, seven kinds each | Verified end to end | browser: the table, Martin's parts |
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
 | Properties side by side (two to six), no combined score | Verified end to end | browser and suite |
+| Saved searches: kept, checked again for tracts entering or leaving | Verified end to end | browser and suite |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
 | Records-desk write routes need a writer | Tested | suite: a read-only key gets 403; pricing stays a read |
 | Records-desk plan checks and party names for keys | Not started | changes what customers see; its own change |

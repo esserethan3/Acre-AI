@@ -67,7 +67,7 @@ Updated 2026-12-18.
 | Water evidence search (facts at each tract's point) | Verified end to end | browser and suite |
 | Parcel assembly with integrated research | Not started | needs outlines |
 | Development feasibility and scenarios | Not started | Acre's underwriting exists; not joined |
-| Watchlists and change monitoring for properties | Not started | Phase 5; only observed changes |
+| Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |
 | Verification requests from the workspace | Not started | Acre's research flow exists |
 | Coverage explorer | In progress | `/coverage` answers per county; no page yet |
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |

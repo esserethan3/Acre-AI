@@ -63,6 +63,27 @@ function renderTabs() {
   $('#pw-panel').innerHTML = (RENDER[TAB] || (() => ''))(WS.tabs[TAB] || {});
   if (TAB === 'risks') bindReviews();
   if (TAB === 'water' && WS.tabs.water.oilfield_water.route) loadLens(WS.uid);
+  if (TAB === 'activity') loadWatch(WS.uid);
+}
+
+async function loadWatch(uid) {
+  const box = () => $('#pw-watch');
+  try {
+    const s = ((await api(`${API}/saved`)).saved || []).filter(r => r.uid === uid);
+    if (!box()) return;
+    if (!s.length) { box().innerHTML = '<p class="mute">Not saved here. Save it to a project to watch its records.</p>'; return; }
+    const c = await api(`${API}/saved/${s[0].id}/changes`);
+    if (!box()) return;
+    const saved = new Date(s[0].at * 1000).toISOString().slice(0, 10), note = c.note || '';
+    // a property saved before monitoring existed has no snapshot: say so, never "no change"
+    box().innerHTML = (!c.since ? `<p>Saved ${esc(saved)}.</p><button class="sm" id="pw-ack">Take a snapshot to watch it</button>`
+      : `<p>Saved ${esc(saved)}; records as of the snapshot of ${esc(c.since)}, checked ${esc(c.checked || '')}.</p>`
+      + (c.changes.length ? `<table><tr><th>What changed</th><th>Before</th><th>Now</th></tr>${c.changes.map(x => `<tr><td>${esc(x.what)}</td><td>${esc(x.before)}</td><td>${esc(x.after)}</td></tr>`).join('')}</table>
+        <button class="sm" id="pw-ack">Acknowledge these changes</button>` : '<p class="mute">No change observed in the records since the snapshot.</p>'))
+      + `<p class="small mute">${esc(note.charAt(0).toUpperCase() + note.slice(1))}.</p>`;
+    const ack = $('#pw-ack');
+    if (ack) ack.onclick = async () => { try { await api(`${API}/saved/${s[0].id}/snapshot`, {method: 'POST'}); loadWatch(uid); } catch (err) { toast(err.message); } };
+  } catch (err) { if (box()) box().innerHTML = `<p class="mute">${esc(err.message)}</p>`; }
 }
 
 const LENS = {};
@@ -172,7 +193,8 @@ const RENDER = {
   },
   activity(t) {
     return `<h2>Records and their dates</h2><dl class="kv">${Object.entries(t.snapshot).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || 'unknown')}</dd>`).join('')}
-      <dt>Built</dt><dd>${esc(t.built)}</dd></dl><p class="mute">Monitoring reports only changes observed in a later read of these records.</p>`;
+      <dt>Built</dt><dd>${esc(t.built)}</dd></dl><p class="mute">Monitoring reports only changes observed in a later read of these records.</p>
+      <h2>Saved in this workspace</h2><div id="pw-watch"><p class="mute">Reading…</p></div>`;
   },
   reports() {
     const q = qs(PARAMS), u = encodeURIComponent(WS.uid);

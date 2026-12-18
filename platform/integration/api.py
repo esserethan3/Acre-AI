@@ -33,6 +33,7 @@ from . import accounts as ACC
 from . import entitlements as E
 from . import flags as F
 from . import identity as I
+from . import monitor as MON
 from . import pilot as PILOT
 from . import report as REP
 from . import search as SEARCH
@@ -549,8 +550,58 @@ async def save(request: Request, response: Response):
                   "demand_json, note, created_by, at) values (?,?,?,?,?,?,?,?,?,?)",
                   (u["workspace_id"], pid, uid, hit["county"], hit["dossier"], json.dumps(req or None),
                    json.dumps(dem), str(body.get("note") or "")[:2000], u.get("id"), time.time()))
+    _snap(u, sid, uid, hit)
     _h["log"](u["workspace_id"], u.get("id"), f"integration: saved {uid}" + (f" to project {pid}" if pid else ""))
     return {"id": sid, "uid": uid, "project_id": pid}
+
+
+def _snap(u: dict, sid: int, uid: str, hit: dict) -> dict:
+    """Keep what the saved property's records say now, for a later check to be held against."""
+    snap = MON.snapshot(_workspace(hit, _params(None, None, None, "gpd", None, None, None)))
+    _h["x"]("insert into integ_snapshots (workspace_id, saved_id, uid, taken_by, at, snapshot_json) "
+            "values (?,?,?,?,?,?)", (u["workspace_id"], sid, uid, u.get("id"), time.time(), json.dumps(snap)))
+    return snap
+
+
+def _saved_row(u: dict, sid: int) -> dict:
+    row = _h["q1"]("select * from integ_saved where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such saved property")
+    if u.get("role") == "external" and not (row.get("project_id") and _allowed_project(u, row["project_id"])):
+        raise HTTPException(404, "no such saved property")
+    return row
+
+
+@router.get("/saved/{sid}/changes")
+def saved_changes(request: Request, response: Response, sid: int):
+    """What has changed in a saved property's records since its snapshot: each fact that differs, before and after.
+    Only changes observed in the records held here are reported, and nothing is sent anywhere."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    row = _saved_row(u, sid)
+    last = _h["q1"]("select * from integ_snapshots where workspace_id=? and saved_id=? order by at desc, id desc",
+                    (u["workspace_id"], sid))
+    hit = _resolve(row["uid"])
+    now = MON.snapshot(_workspace(hit, _params(None, None, None, "gpd", None, None, None)))
+    if not last:
+        return {"saved_id": sid, "uid": row["uid"], "since": None, "changes": [], "current": now,
+                "note": "no snapshot was kept for this saved property; take one to watch it", "correlation_id": cid}
+    before = json.loads(last["snapshot_json"])
+    return {"saved_id": sid, "uid": row["uid"], "since": before.get("taken"), "changes": MON.compare(before, now),
+            "checked": now["taken"], "correlation_id": cid,
+            "note": "only changes observed between two reads of the records held here; nothing is sent"}
+
+
+@router.post("/saved/{sid}/snapshot")
+def saved_snapshot(request: Request, response: Response, sid: int):
+    """Acknowledge the saved property's records as they are now: the next check is held against this read."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _saved_row(u, sid)
+    snap = _snap(u, sid, row["uid"], _resolve(row["uid"]))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: snapshot of saved {row['uid']}")
+    return {"saved_id": sid, "taken": snap["taken"], "correlation_id": cid}
 
 
 @router.delete("/saved/{sid}")
@@ -564,5 +615,7 @@ def unsave(request: Request, response: Response, sid: int):
     if row.get("project_id"):
         _h["project_for"](u, row["project_id"])
     _h["x"]("delete from integ_saved where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    # its snapshots go with it: SQLite gives a freed id to the next saved row, which must not inherit them
+    _h["x"]("delete from integ_snapshots where saved_id=? and workspace_id=?", (sid, u["workspace_id"]))
     _h["log"](u["workspace_id"], u.get("id"), f"integration: removed saved {row['uid']}")
     return {"deleted": sid}

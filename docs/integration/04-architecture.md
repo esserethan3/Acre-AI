@@ -23,7 +23,7 @@ flowchart LR
   WS --> ID[identity.py crosswalk]
   WS --> AC[acreage.py]
   WS --> WD[water_demand.py]
-  API --> STORE[("integ_reviews<br/>integ_saved<br/>(portal SQLite)")]
+  API --> STORE[("integ_reviews<br/>integ_saved<br/>integ_snapshots<br/>(portal SQLite)")]
   API --> REP[report.py exports]
 ```
 
@@ -31,7 +31,7 @@ flowchart LR
 
 | Flag | Default | Effect |
 |---|---|---|
-| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the two tables |
+| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the three tables |
 | `ACRE_INTEGRATION_RENOVO` | off | allows the Renovo client (also needs `RENOVO_API_URL`) |
 | `ACRE_INTEGRATION_PARTY_NAMES` | off | reserved; nothing reads names yet, and no plan has `title.parties` |
 
@@ -96,10 +96,11 @@ answers `not_configured`. The workspace builds the same way whatever Renovo answ
 
 ## Storage
 
-Two additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
-`integ_reviews` (workspace, match, property, decision, reviewer, note, time) and `integ_saved` (workspace,
-project, property, county, dossier, requirement, demand, note, creator, time). Rollback is
-`drop table if exists integ_reviews; drop table if exists integ_saved;`. No existing table is altered.
+Three additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
+`integ_reviews` (workspace, match, property, decision, reviewer, note, time), `integ_saved` (workspace,
+project, property, county, dossier, requirement, demand, note, creator, time) and `integ_snapshots` (workspace,
+saved row, property, taker, time, the snapshot of record facts that monitoring compares against). Rollback is
+`store.ROLLBACK`, which drops the three. No existing table is altered.
 
 ## Access
 

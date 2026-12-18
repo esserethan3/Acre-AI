@@ -32,8 +32,9 @@ for updated findings to be told apart from it.
 acreage (638.1) meets 630 and its roll acreage (625.0) does not; calling it a match would be a claim the records
 do not support.
 
-**D-08 · Two additive tables in the portal's database (2026-12-18).** *Why:* the portal is one SQLite file; new
+**D-08 · Additive tables in the portal's database (2026-12-18).** *Why:* the portal is one SQLite file; new
 tables with a one-line rollback alter nothing that exists. A separate database would need its own backups.
+Monitoring added a third table (D-24).
 
 **D-09 · Entitlements by plan, in the integration only (2026-12-18).** *Why:* the portal shows plans but never
 enforced them; enforcing them on existing routes would change behaviour the untouched suites hold. The
@@ -92,4 +93,11 @@ anyone can read; on the server it is Renovo's, and Acre's plans and the key's ro
 **D-23 · A tract matches only within its county (2026-12-18).** Acre's search takes the tract's county FIPS.
 *Why:* survey abstract, block and section numbers repeat from county to county; without the county a Martin
 section could answer for a Midland one.
+
+**D-24 · Monitoring reports what two reads observed, and sends nothing (2026-12-18).** Saving a property keeps a
+snapshot of its record facts; a check reads the property again and lists each fact that differs, before and now;
+a person acknowledges, which takes a new snapshot. *Why:* the master plan allows change notices only from
+observed changes and no real notification during development. A count or a date that moved is observed; a
+claim that something "may have changed" is not, so none is made. A snapshot holds no party's name, and removing
+a saved property removes its snapshots (SQLite would give its id to the next saved row).
 

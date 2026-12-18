@@ -15,6 +15,8 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 7. Account properties without a dossier, and the 25-tract pilot chosen by rule (suite 78, browser 19).
 8. Project search in a sentence and the water evidence search (suite 82, browser 21).
 9. Renovo's `/api/acre` router and the Mineral Desk's Surface & Water tab (suite 87).
+10. Monitoring of saved properties: a snapshot at save, observed changes on request, nothing sent (suite 91,
+    browser 22).
 
 ## Next, in order
 
@@ -23,9 +25,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
    withholding party names there for keys; with tests of their own. Touches existing behaviour, so it is a change
    of its own with its own review.
 3. **Project search across Renovo's tracts**, when Renovo runs. Scoring stays unchanged and explainable.
-4. **Monitoring.** Store a property's record dates and counts at save time; report only observed changes on a
-   later read. No notification is sent during development.
-5. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
+4. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
 
 ## External dependencies
 

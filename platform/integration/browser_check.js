@@ -107,6 +107,14 @@ async function context(browser, opts) {
   const sv = await (await ctx.request.get(`${API}/saved`)).json();
   console.log('saved:', JSON.stringify(sv).slice(0, 300));
   check((sv.saved || []).some((s) => s.uid === UID && String(s.project_id) === opts[1]), 'the property is saved to the project with its requirement');
+  // 7b. the saved property is watched: its Activity tab reports no change since the snapshot
+  await page.click('#pw-tabs button:nth-of-type(11)');
+  await page.waitForFunction(() => /No change observed|What changed/.test(document.querySelector('#pw-watch').textContent),
+    null, { timeout: 60000 }).catch(() => {});
+  const watch = (await page.textContent('#pw-watch')).replace(/\s+/g, ' ');
+  check(/No change observed in the records since the snapshot/.test(watch) && /nothing is sent/.test(watch),
+    'the saved property is watched: no change observed since its snapshot, and nothing is sent');
+  await shot(page, 'show-11-activity.png', true);
   // 8. the four exports
   for (const [f, type, must] of [['report.md', 'text/markdown', /Requirement of 630 acres: unresolved/],
     ['report.html', 'text/html', /unresolved/], ['instruments.csv', 'text/csv', /filed/],

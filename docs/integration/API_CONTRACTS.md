@@ -106,7 +106,20 @@ Body `{"uid", "project_id"?, "min_acres"?, "max_acres"?, "demand"?: {"value", "u
 `project_id` must be a project the user may open. `{"id", "uid", "project_id"}`. Logged.
 
 ### DELETE /saved/{id} — feature `land`, role admin or analyst
-`{"deleted": id}`; `404` for a row outside the workspace. Logged.
+`{"deleted": id}`; `404` for a row outside the workspace. The row's snapshots go with it. Logged.
+
+### GET /saved/{id}/changes — feature `land`
+What has changed in a saved property's records since its last snapshot (one is kept when it is saved):
+`{"saved_id", "uid", "since", "checked", "changes": [{"what", "before", "after"}], "note"}`. A change is a fact
+that differs between the snapshot and a read made now (a record's date, an instrument or document count, the
+located instruments, open citations, acreage by each measure, wells listed and disputed, the district, aquifer
+and Readiness Water score, each source's availability). Nothing else is reported and nothing is sent. A row saved
+before monitoring existed has no snapshot: `since` is `null`, `changes` is empty and the note says to take one.
+`404` for a row outside the workspace (an external user sees only rows of projects shared with them).
+
+### POST /saved/{id}/snapshot — feature `land`, role admin or analyst
+Acknowledge the records as they are now: a new snapshot, against which the next check is held.
+`{"saved_id", "taken"}`. Logged.
 
 ### GET /property (page)
 The property workspace page (`platform/portal/static/property.html`), served only with the flag on.

@@ -577,6 +577,39 @@ if MARTIN and os.path.isfile(REGISTER):
             check(fresh["tracts"] == man["tracts"],
                   "the pilot's manifest is what the rules give from the records today (rebuild it with "
                   "python3 platform/integration/pilot.py --write)")
+        sv = cl.post("/api/v1/integration/saved", json={"uid": uid, "project_id": 7, "min_acres": 630},
+                     headers=H("ana")).json()
+        ch = cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("ana")).json()
+        snap_rows = q("select * from integ_snapshots where saved_id=?", (sv["id"],))
+        orphans = q("select id from integ_snapshots where saved_id not in (select id from integ_saved)")
+        check(ch["changes"] == [] and ch["since"] and len(snap_rows) == 1 and not orphans
+              and not leaks(names, snap_rows[0]["snapshot_json"])
+              and json.loads(snap_rows[0]["snapshot_json"])["title"]["instruments"] == 125,
+              "saving a property keeps a snapshot of its records (125 instruments, no party name), and a check at once "
+              "observes no change; a removed saved property leaves no snapshot behind")
+        old = json.loads(snap_rows[0]["snapshot_json"])
+        old["title"]["located_now"] = 120
+        old["records"]["reconcile"] = "2026-10-01"
+        x("update integ_snapshots set snapshot_json=? where id=?", (json.dumps(old), snap_rows[0]["id"]))
+        ch2 = cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("ana")).json()
+        check(sorted(c["what"] for c in ch2["changes"]) == ["records.reconcile", "title.located_now"]
+              and {c["what"]: (c["before"], c["after"]) for c in ch2["changes"]}["title.located_now"] == (120, 121)
+              and "nothing is sent" in ch2["note"],
+              "when the records read differently from the snapshot, exactly those facts are reported, before and now, "
+              "and nothing is sent")
+        ack = cl.post(f"/api/v1/integration/saved/{sv['id']}/snapshot", headers=H("ana"))
+        ch3 = cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("ana")).json()
+        check(ack.status_code == 200 and ch3["changes"] == []
+              and cl.post(f"/api/v1/integration/saved/{sv['id']}/snapshot", headers=H("vic")).status_code == 403
+              and cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("oth")).status_code == 404,
+              "acknowledging takes a new snapshot; a viewer cannot, and another workspace cannot see the property")
+        x("delete from integ_snapshots where saved_id=?", (sv["id"],))       # as for a row saved before monitoring
+        ch4 = cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("ana")).json()
+        cl.post(f"/api/v1/integration/saved/{sv['id']}/snapshot", headers=H("ana"))
+        ch5 = cl.get(f"/api/v1/integration/saved/{sv['id']}/changes", headers=H("ana")).json()
+        check(ch4["since"] is None and ch4["changes"] == [] and "take one" in ch4["note"]
+              and ch5["since"] and ch5["changes"] == [],
+              "a saved property without a snapshot says so, never \"no change\"; taking one starts the watch")
         hl = cl.get("/api/v1/integration/health", headers=H("ana")).json()
         check(hl["sources"]["renovo"]["status"] == "not_configured" and "flags" in hl,
               "health reports the flags and that Renovo is not configured")
@@ -705,8 +738,8 @@ if MARTIN and os.path.isfile(REGISTER):
               f"off: {res['']!r}; on: {res['on']!r} (integration routes and the /property page)")
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
-        check(sorted(t[0] for t in tabs) == ["integ_reviews", "integ_saved"],
-              "with the flag on, the portal's database gains the two integration tables and nothing else")
+        check(sorted(t[0] for t in tabs) == ["integ_reviews", "integ_saved", "integ_snapshots"],
+              "with the flag on, the portal's database gains the three integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

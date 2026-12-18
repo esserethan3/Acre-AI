@@ -54,7 +54,7 @@ authorization · Requires additional data.
 
 ### Phase 5 — Customer workflows
 - [x] Save a property to a project — Verified end to end
-- [ ] Watchlists and monitoring — Not started
+- [x] Watchlists and monitoring (a snapshot at save; only observed changes; nothing sent) — Verified end to end
 - [ ] Verification requests — Not started
 - [x] Review decisions per workspace (collaboration) — Verified end to end
 - [x] Professional exports — Verified end to end

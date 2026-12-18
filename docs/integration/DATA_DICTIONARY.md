@@ -103,6 +103,14 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 
 ## Stored tables (portal SQLite, created only with the flag on)
 
-`integ_reviews(id, workspace_id, match_id, uid, decision ∈ {confirm, reject}, reviewer_id, note, at)` and
+`integ_reviews(id, workspace_id, match_id, uid, decision ∈ {confirm, reject}, reviewer_id, note, at)`,
 `integ_saved(id, workspace_id, project_id, uid, county, dossier, requirement_json, demand_json, note,
-created_by, at)`, each indexed by workspace. Times are Unix seconds.
+created_by, at)` and `integ_snapshots(id, workspace_id, saved_id, uid, taken_by, at, snapshot_json)`, each
+indexed by workspace. Times are Unix seconds.
+
+A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
+`taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
+register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked
+documents and the links' date), `wells` (listed, the date retrieved, disputed), `water` (district, major aquifer,
+Readiness Water score) and `availability` (each source's status). It holds no party's name. A change is a
+flattened key whose value differs between two snapshots, such as `title.located_now`.

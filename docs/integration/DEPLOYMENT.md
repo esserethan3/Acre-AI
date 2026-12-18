@@ -13,7 +13,7 @@ page.
 
 | Variable | Purpose |
 |---|---|
-| `ACRE_INTEGRATION` | `on` mounts `/api/v1/integration` and `/property`, and creates the two tables |
+| `ACRE_INTEGRATION` | `on` mounts `/api/v1/integration` and `/property`, and creates the three tables |
 | `ACRE_INTEGRATION_RENOVO` | `on` allows the Renovo client |
 | `RENOVO_API_URL` | Renovo's base URL, e.g. `http://renovo.internal:8000` (both Renovo variables are needed) |
 | `ACRE_INTEGRATION_PARTY_NAMES` | reserved; leave off |
@@ -38,8 +38,10 @@ repository checkout; nothing else is needed.
 ## Database migration and rollback
 
 **Migration.** With the flag on, the portal calls `store.ensure()` at start-up, which runs
-`create table if not exists` for `integ_reviews` and `integ_saved` and their indexes. It alters no existing table
-and is safe to run repeatedly.
+`create table if not exists` for `integ_reviews`, `integ_saved` and `integ_snapshots` and their indexes. It alters no
+existing table and is safe to run repeatedly. A deployment that ran an earlier version of this branch gains
+`integ_snapshots` at its next start; its saved rows have no snapshot until one is taken (the Activity tab offers
+it).
 
 **Rollback.** Switch the flag off and restart: the routes and page disappear and the tables are left untouched.
 To remove the data as well (after a backup):
@@ -47,6 +49,7 @@ To remove the data as well (after a backup):
 ```sql
 drop table if exists integ_reviews;
 drop table if exists integ_saved;
+drop table if exists integ_snapshots;
 ```
 
 This is `store.ROLLBACK`. Back up first with the portal's own backup script (`deploy/backup.sh`).
@@ -80,5 +83,5 @@ builds and says `unavailable`; after three failures the client waits a minute be
 - [ ] Renovo behind authentication if it is connected
 - [ ] The integration's routes load-tested against the statewide index where it is held
 - [ ] Error monitoring and alerting on the integration's routes (the activity log records writes only)
-- [ ] A restore from backup rehearsed with the two tables present
+- [ ] A restore from backup rehearsed with the three tables present
 - [ ] Sign-off from Ethan

@@ -71,7 +71,7 @@ Updated 2026-12-18.
 | Parcel assembly with integrated research | Not started | needs outlines |
 | Feasibility: low, base and high scenarios, formulas shown | Verified end to end | browser; suite worked by hand |
 | Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |
-| Verification requests from the workspace | Not started | Acre's research flow exists |
+| Verification requests: checklist items tracked to verified | Verified end to end | browser and suite |
 | Coverage explorer: 254 counties, seven kinds each | Verified end to end | browser: the table, Martin's parts |
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |

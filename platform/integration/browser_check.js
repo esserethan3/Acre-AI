@@ -99,6 +99,17 @@ async function context(browser, opts) {
   check(dec.length === had + 1 && dec.every((m) => m.decided_by && m.decided_at),
     'the decision is stored with its reviewer and time');
   await shot(page, 'show-10-risks.png', true);
+  // 6b. track a checklist item and move it to requested (the risks tab is open)
+  await page.click('#pw-tabs button:nth-of-type(10)');
+  await page.waitForSelector('#pw-checks button[data-track]', { timeout: 60000 });
+  await page.click('#pw-checks tr:nth-of-type(2) button[data-track]');
+  await page.waitForSelector('#pw-checks tr:nth-of-type(2) button[data-move="requested"]', { timeout: 30000 });
+  await page.click('#pw-checks tr:nth-of-type(2) button[data-move="requested"]');
+  await page.waitForFunction(() => /requested/.test((document.querySelector('#pw-checks tr:nth-of-type(2) td:nth-of-type(3)') || {}).textContent || ''),
+    null, { timeout: 30000 }).catch(() => {});
+  const tracked = (await (await ctx.request.get(`${API}/property/${encodeURIComponent(UID)}/requests`)).json()).requests || [];
+  check(tracked.length === 1 && tracked[0].status === 'requested',
+    'a checklist item is tracked from the page and marked requested, and nothing is sent');
   // 7. save to the first project
   const opts = await page.$$eval('#pw-project option', (o) => o.map((x) => x.value));
   await page.selectOption('#pw-project', opts[1]);

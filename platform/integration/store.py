@@ -5,9 +5,10 @@
     integ_snapshots what a saved property's records said when it was saved or last acknowledged (monitor.py)
     integ_events    a public preview search: its kind, time, county, outcome and the visitor's random session token
     integ_demo_requests a demonstration request from the preview, kept for the operator's workspace alone
+    integ_requests  a checklist item a workspace tracks from open to verified, with its note and source
 
 Additive only: nothing here alters or reads another table's rows except to check a project belongs to the caller's
-workspace. Rollback: store.ROLLBACK drops the five tables, which removes the integration's data and nothing else,
+workspace. Rollback: store.ROLLBACK drops the six tables, which removes the integration's data and nothing else,
 and the portal runs as before.
 """
 from __future__ import annotations
@@ -31,10 +32,15 @@ create table if not exists integ_demo_requests (id integer primary key, workspac
     at real not null, session text, email text not null, role text, organisation text, use text, counties text,
     note text, qualified integer not null default 0);
 create index if not exists integ_demo_requests_ws on integ_demo_requests (workspace_id, at);
+create table if not exists integ_requests (id integer primary key, workspace_id integer not null, uid text not null,
+    item text not null, why text, kind text,
+    status text not null check (status in ('open', 'requested', 'received', 'verified')),
+    note text, source text, created_by integer, created real not null, updated real not null);
+create index if not exists integ_requests_ws on integ_requests (workspace_id, uid);
 """
 ROLLBACK = ("drop table if exists integ_reviews; drop table if exists integ_saved; "
             "drop table if exists integ_snapshots; drop table if exists integ_events; "
-            "drop table if exists integ_demo_requests;")
+            "drop table if exists integ_demo_requests; drop table if exists integ_requests;")
 
 
 def ensure(con) -> None:

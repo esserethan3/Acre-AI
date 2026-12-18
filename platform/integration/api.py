@@ -20,6 +20,9 @@ new one). A source that cannot be read makes its section unavailable, with the r
     POST   /reviews/{match_id}                    {"uid", "decision": "confirm" | "reject", "note"}
     GET    /saved                                 properties saved in the workspace
     POST   /saved                                 {"uid", "project_id", "min_acres", "max_acres", "demand", "note"}
+    GET    /property/{uid}/requests               the checklist items this workspace tracks, and their states
+    POST   /property/{uid}/requests               {"item"}: track a checklist item (open)
+    PATCH  /requests/{id}                         {"status", "note", "source"}: open, requested, received, verified
     GET    /saved/{id}/changes                    what changed in its records since the snapshot
     POST   /saved/{id}/snapshot                   acknowledge: the next check is held against now
     DELETE /saved/{id}
@@ -444,12 +447,94 @@ def _report_ws(request: Request, uid: str, lens: bool = False) -> tuple[dict, di
     ws = _restrict(_with_reviews(_workspace(hit, p), u["workspace_id"]), plan)
     if lens and E.allowed(plan, "water.advanced"):
         ws["tabs"]["water"]["oilfield_lens"] = _lens(hit)
+    tracked = {r["item"]: r["status"] for r in _tracked(u["workspace_id"], uid)}
+    for c in ws.get("checklist") or []:
+        if c["item"] in tracked:
+            c["tracked"] = tracked[c["item"]]
     if lens:
         fz = _feasibility(qp, ws)
         if fz["scenarios"]:
             ws["tabs"]["financial"]["feasibility"] = fz
     _h["log"](u["workspace_id"], u.get("id"), f"integration report of {uid}")
     return u, ws
+
+
+REQUEST_MOVES = {"open": ("requested",), "requested": ("received", "open"), "received": ("verified", "requested"),
+                 "verified": ("received",)}
+
+
+def _tracked(workspace_id: int, uid: str) -> list[dict]:
+    return _h["q"]("select id, item, why, kind, status, note, source, created, updated from integ_requests "
+                   "where workspace_id=? and uid=? order by id", (workspace_id, uid))
+
+
+@router.get("/property/{uid}/requests")
+def property_requests(request: Request, response: Response, uid: str):
+    """The checklist items this workspace tracks for the property, each with its state, note and source."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _resolve(uid)
+    return {"uid": uid, "requests": _tracked(u["workspace_id"], uid), "moves": REQUEST_MOVES,
+            "note": "tracked here only: nothing is sent, and a request is verified only with the source named",
+            "correlation_id": cid}
+
+
+@router.post("/property/{uid}/requests")
+async def property_request_add(request: Request, response: Response, uid: str, min_acres: float | None = None,
+                               max_acres: float | None = None, demand: float | None = None, unit: str = "gpd",
+                               days: float | None = None, peak: float | None = None,
+                               yield_gpm: float | None = None):
+    """Track one item of the property's checklist (as read with the page's parameters), starting open."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    try:
+        d = await request.json()
+    except ValueError:
+        d = None
+    item = str((d or {}).get("item") or "").strip() if isinstance(d, dict) else ""
+    ws = _workspace(_resolve(uid), _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm))
+    row = next((c for c in ws.get("checklist") or [] if c["item"] == item), None)
+    if row is None:
+        raise HTTPException(422, "that is not an item of this property's checklist")
+    if _h["q1"]("select id from integ_requests where workspace_id=? and uid=? and item=?",
+                (u["workspace_id"], uid, item)):
+        raise HTTPException(409, "that item is already tracked")
+    now = time.time()
+    rid = _h["x"]("insert into integ_requests (workspace_id, uid, item, why, kind, status, created_by, created, "
+                  "updated) values (?,?,?,?,?,?,?,?,?)", (u["workspace_id"], uid, item, row.get("why"),
+                                                          row.get("kind"), "open", u.get("id"), now, now))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: tracking a checklist item of {uid}")
+    return {"id": rid, "uid": uid, "item": item, "status": "open", "correlation_id": cid}
+
+
+@router.patch("/requests/{rid}")
+async def request_move(request: Request, response: Response, rid: int):
+    """Move a tracked item along (open, requested, received, verified, and back a step), with a note; verified
+    needs the source the answer came from."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _h["q1"]("select * from integ_requests where id=? and workspace_id=?", (rid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such request")
+    try:
+        d = await request.json()
+    except ValueError:
+        d = None
+    d = d if isinstance(d, dict) else {}
+    status = d.get("status") or row["status"]
+    if status != row["status"] and status not in REQUEST_MOVES[row["status"]]:
+        raise HTTPException(422, f"a request that is {row['status']} moves to "
+                                 f"{' or '.join(REQUEST_MOVES[row['status']])}")
+    note = str(d["note"])[:2000] if "note" in d else row.get("note")
+    source = str(d["source"]).strip()[:500] if "source" in d else row.get("source")
+    if status == "verified" and not (source or "").strip():
+        raise HTTPException(422, "a request is verified only with the source the answer came from")
+    _h["x"]("update integ_requests set status=?, note=?, source=?, updated=? where id=? and workspace_id=?",
+            (status, note, source, time.time(), rid, u["workspace_id"]))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: a checklist item of {row['uid']} is {status}")
+    return {"id": rid, "status": status, "note": note, "source": source, "correlation_id": cid}
 
 
 def _feasibility(qp, ws: dict) -> dict:

@@ -151,6 +151,10 @@ met, none})`, with no address, agent or name, and `integ_demo_requests(id, works
 organisation, use, counties, note, qualified)`, kept for the operator's workspace. A search is complete when its
 outcome is `found` or `met`; a request is qualified when its session completed a search before it.
 
+Verification requests add `integ_requests(id, workspace_id, uid, item, why, kind, status ∈ {open, requested,
+received, verified}, note, source, created_by, created, updated)`, indexed by workspace. An item is the
+checklist's own wording, so a request follows the item while the records keep it on the checklist.
+
 A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
 `taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
 register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked

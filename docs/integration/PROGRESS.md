@@ -2,6 +2,15 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — verification requests (Phase 5)
+
+- Infrastructure near the tract passed the repository's whole gate and was pushed (27de074a).
+- Each item of a property's due diligence checklist can be tracked by a workspace: open, requested, received,
+  verified, one step at a time and back a step, with a note; it is verified only with the source of its answer.
+  The Risks & Verification tab shows each item's state with its next steps, and the report ticks a verified item.
+- Nothing is sent from here. Acre's own request flow reads the statewide parcel index, not held here (D-33).
+- Tests: suite 107 of 107; type check clean; property browser check 26 of 26.
+
 ## 2026-12-18 — infrastructure near the tract (Phase 3)
 
 - Feasibility passed the repository's whole gate and was pushed (e6eb6d16).

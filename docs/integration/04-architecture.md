@@ -23,7 +23,7 @@ flowchart LR
   WS --> ID[identity.py crosswalk]
   WS --> AC[acreage.py]
   WS --> WD[water_demand.py]
-  API --> STORE[("integ_reviews<br/>integ_saved<br/>integ_snapshots<br/>(portal SQLite)")]
+  API --> STORE[("six integ_ tables<br/>(portal SQLite)")]
   API --> REP[report.py exports]
 ```
 
@@ -31,9 +31,10 @@ flowchart LR
 
 | Flag | Default | Effect |
 |---|---|---|
-| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the three tables |
+| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the six tables |
 | `ACRE_INTEGRATION_RENOVO` | off | allows the Renovo client (also needs `RENOVO_API_URL`) |
 | `ACRE_INTEGRATION_PARTY_NAMES` | off | reserved; nothing reads names yet, and no plan has `title.parties` |
+| `ACRE_INTEGRATION_PREVIEW` | off | serves the public preview and `/preview` without a sign-in ([EMBED.md](EMBED.md)) |
 
 `flags.on()` accepts 1, true, on, yes (any case) and refuses an unknown flag name. `flags.snapshot()` reports
 the switches without any URL.
@@ -96,11 +97,14 @@ answers `not_configured`. The workspace builds the same way whatever Renovo answ
 
 ## Storage
 
-Three additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
+Six additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
 `integ_reviews` (workspace, match, property, decision, reviewer, note, time), `integ_saved` (workspace,
-project, property, county, dossier, requirement, demand, note, creator, time) and `integ_snapshots` (workspace,
-saved row, property, taker, time, the snapshot of record facts that monitoring compares against). Rollback is
-`store.ROLLBACK`, which drops the three. No existing table is altered.
+project, property, county, dossier, requirement, demand, note, creator, time), `integ_snapshots` (workspace,
+saved row, property, taker, time, the snapshot of record facts that monitoring compares against),
+`integ_requests` (workspace, property, checklist item, state, note, source, creator, times), and the public
+preview's `integ_events` (kind, time, the browser's random session token, county, outcome; no address or name)
+and `integ_demo_requests` (a demonstration request, kept for the operator's workspace alone). Rollback is
+`store.ROLLBACK`, which drops the six. No existing table is altered.
 
 ## Access
 

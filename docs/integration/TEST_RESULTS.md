@@ -3,6 +3,23 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — tenth milestone: verification requests
+
+**Integration suite** — **107 passed, 0 failed**. New check: tracking the pilot tract's survey item
+(once: a second time is `409`; an item not on the checklist `422`; a viewer `403`); moving it straight to verified
+is refused, then requested (with a note), received, verified without a source (refused) and with one; another
+workspace neither moves (`404`) nor sees it; the report ticks it and says "verified"; the database gains six
+tables with the flag on.
+
+**Property browser check** — **26 passed, 0 failed**. New check: an item tracked from the Risks &
+Verification tab and marked requested, read back from the API.
+
+## 2026-12-18 — the gate for the ninth milestone
+
+`sh platform/checks.sh --pyright` on 27de074a (infrastructure), 13:41:42–13:58:43Z (17.0 min): **all checks
+passed**; the integration suite inside it 106 of 106; Pyright 1.1.408 over 834 files, 797 held clean, 37 on the
+pending list; the six FAIL lines are the delinquency suite's own negative examples. Pushed 13:58:46Z.
+
 ## 2026-12-18 — ninth milestone: infrastructure near the tract
 
 **Integration suite** — **106 passed, 0 failed**. New check: the pilot tract's infrastructure from the

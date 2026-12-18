@@ -95,6 +95,12 @@ def _feasibility_lines(fz: dict | None) -> list[str]:
     return out + ["", "### Formulas", ""] + [f"- {f}" for f in fz["formulas"]] + [""]
 
 
+def _check_line(c: dict) -> str:
+    """A checklist item, ticked when this workspace has verified it, with its tracked state."""
+    st = c.get("tracked")
+    return f"- [{'x' if st == 'verified' else ' '}] {c['item']} — {c['why']}" + (f" ({st})" if st else "")
+
+
 def _infra_lines(inf: dict | None) -> list[str]:
     """Infrastructure near the tract: the nearest of each kind, the counts within a radius, the territories at the
     point, and what is not held."""
@@ -196,7 +202,7 @@ def _rest(ws: dict) -> list[str]:
     if "availability" in ti:
         L += [f"Not in this report: {ti['availability'].get('reason', 'restricted')}.", "", "## Risks", ""]
         L += [f"- {r['risk']} ({r['basis']})" for r in t["risks"]["risks"]]
-        L += ["", "## Due diligence checklist", ""] + [f"- [ ] {c['item']} — {c['why']}" for c in ws["checklist"]]
+        L += ["", "## Due diligence checklist", ""] + [_check_line(c) for c in ws["checklist"]]
         return L
     if ti.get("source") == "links":
         tot = {s: sum(c.get(s, 0) for c in ti["counts"].values()) for s in
@@ -215,7 +221,7 @@ def _rest(ws: dict) -> list[str]:
             L.append(f"\n{len(ti['documents']) - 60} more in the instruments CSV.")
         L += ["", "Parties are not listed in this report.", "", "## Risks", ""]
         L += [f"- {r['risk']} ({r['basis']})" for r in t["risks"]["risks"]]
-        L += ["", "## Due diligence checklist", ""] + [f"- [ ] {c['item']} — {c['why']}" for c in ws["checklist"]]
+        L += ["", "## Due diligence checklist", ""] + [_check_line(c) for c in ws["checklist"]]
         return L
     L += [f"{len(ti['instruments'])} instruments from {ti['index_entries']} index entries "
           f"({ti['index_entries_by_source'].get('index books', 0)} from the index books, "
@@ -233,7 +239,7 @@ def _rest(ws: dict) -> list[str]:
           + ".", "", "Parties are not listed in this report.", "", "## Risks", ""]
     L += [f"- {r['risk']} ({r['basis']})" for r in t["risks"]["risks"]]
     L += ["", "## Due diligence checklist", ""]
-    L += [f"- [ ] {c['item']} — {c['why']}" for c in ws["checklist"]]
+    L += [_check_line(c) for c in ws["checklist"]]
     L += ["", "## Not read here", ""]
     L += [f"- {m}" for m in o["missing"]]
     for name, av in ws["availability"].items():

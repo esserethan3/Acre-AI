@@ -8,7 +8,7 @@ The architecture is written once, in [04-architecture.md](04-architecture.md). I
   Renovo over HTTP when `ACRE_INTEGRATION_RENOVO` is on and `RENOVO_API_URL` is set.
 - A canonical property id, a crosswalk of matches with evidence and review, and a basis and availability on every
   figure tie the sources together without merging uncertain records.
-- Three additive SQLite tables hold review decisions, saved properties and their monitoring snapshots; dropping
-  them is the rollback.
+- Six additive SQLite tables hold review decisions, saved properties, their monitoring snapshots, verification
+  requests, and the public preview's events and demonstration requests; dropping them is the rollback.
 
 Decisions behind this shape are in [DECISIONS.md](DECISIONS.md); the API is in [API_CONTRACTS.md](API_CONTRACTS.md).

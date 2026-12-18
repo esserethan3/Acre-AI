@@ -116,6 +116,19 @@ review, and every match this workspace has decided. With `uid`, one property (`4
 Body `{"uid", "decision": "confirm" | "reject", "note"?}`. `{"id", "match_id", "decision"}`. The decision applies
 to this workspace's answers from then on; the latest decision for a match wins. Logged.
 
+### GET /property/{uid}/requests — feature `land`
+`{"uid", "requests": [{"id", "item", "why", "kind", "status", "note", "source", "created", "updated"}], "moves",
+"note"}`: the checklist items this workspace tracks for the property.
+
+### POST /property/{uid}/requests — feature `land`, role admin or analyst
+Body `{"item"}`, an item of the property's checklist as read with the query's workspace parameters. Starts
+`open`. `422` for an item not on the checklist; `409` when it is already tracked. Logged.
+
+### PATCH /requests/{id} — feature `land`, role admin or analyst
+Body `{"status"?, "note"?, "source"?}`. A request moves one step: open → requested → received → verified, or
+back one. `verified` needs a `source` (where the answer came from). `422` for any other move; `404` outside the
+workspace. Nothing is sent anywhere. Logged. The report ticks a verified item and gives each tracked item's state.
+
 ### GET /saved — feature `land`
 `{"saved": [{"id", "workspace_id", "project_id", "uid", "county", "dossier", "requirement", "demand", "note",
 "created_by", "at"}]}`, newest first.

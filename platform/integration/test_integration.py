@@ -693,6 +693,32 @@ if MARTIN and os.path.isfile(REGISTER):
               and cl.get("/api/v1/integration/projects/search?county=Martin", headers=H("ana")).status_code == 422,
               "a project search without a county, or without an acreage, is refused with the reason")
 
+        print("\nverification requests: a checklist item tracked from open to verified; nothing is sent")
+        rq_url = f"/api/v1/integration/property/{uid}/requests"
+        survey = "Order a boundary survey of the tract"
+        t1 = cl.post(rq_url, params={"min_acres": 630}, json={"item": survey}, headers=H("ana"))
+        rid_ = t1.json().get("id")
+        mv = lambda body, who="ana": cl.patch(f"/api/v1/integration/requests/{rid_}", json=body,  # noqa: E731
+                                               headers=H(who)).status_code
+        codes_ = [cl.post(rq_url, params={"min_acres": 630}, json={"item": survey}, headers=H("ana")).status_code,
+                  cl.post(rq_url, json={"item": "Buy the tract"}, headers=H("ana")).status_code,
+                  cl.post(rq_url, json={"item": survey}, headers=H("vic")).status_code,
+                  mv({"status": "verified", "source": "x"}), mv({"status": "requested", "note": "asked a surveyor"}),
+                  mv({"status": "received"}), mv({"status": "verified"}),
+                  mv({"status": "verified", "source": "the survey plat of 2026-12-20"}),
+                  mv({"status": "requested"}, "oth"), mv({"status": "received"}, "vic")]
+        listed = cl.get(rq_url, headers=H("ana")).json()["requests"]
+        rmd2 = cl.get(f"/api/v1/integration/property/{uid}/report.md", params={"min_acres": 630},
+                      headers=H("ana")).text
+        check(t1.status_code == 200 and codes_ == [409, 422, 403, 422, 200, 200, 422, 200, 404, 403]
+              and len(listed) == 1 and listed[0]["status"] == "verified" and listed[0]["note"] == "asked a surveyor"
+              and listed[0]["source"] == "the survey plat of 2026-12-20"
+              and f"- [x] {survey} — " in rmd2 and "(verified)" in rmd2
+              and cl.get(rq_url, headers=H("oth")).json()["requests"] == [],
+              "a checklist item is tracked once, moves open → requested → received → verified one step at a "
+              "time, is verified only with its source, a viewer cannot move it, another workspace cannot see it, "
+              "and the report ticks it")
+
         print("\nfeasibility: the user's scenarios through stated formulas")
         from integration import feasibility as FZ  # noqa: E402
         sc_, probs_ = FZ.parse({"base.price_per_acre": "1000", "base.well_drilling": "100000",
@@ -969,9 +995,9 @@ if MARTIN and os.path.isfile(REGISTER):
               f"/property page, and the /preview page only with its own flag)")
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
-        check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_reviews", "integ_saved",
-                                             "integ_snapshots"],
-              "with the flag on, the portal's database gains the five integration tables and nothing else")
+        check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_requests", "integ_reviews",
+                                             "integ_saved", "integ_snapshots"],
+              "with the flag on, the portal's database gains the six integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

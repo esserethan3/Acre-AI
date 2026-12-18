@@ -61,7 +61,7 @@ function renderTabs() {
   $('#pw-tabs').innerHTML = TABS.map(([k, label]) => `<button role="tab" aria-selected="${k === TAB}" data-tab="${k}">${esc(label)}</button>`).join('');
   $('#pw-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { TAB = b.dataset.tab; renderTabs(); });
   $('#pw-panel').innerHTML = (RENDER[TAB] || (() => ''))(WS.tabs[TAB] || {});
-  if (TAB === 'risks') bindReviews();
+  if (TAB === 'risks') { bindReviews(); loadChecks(WS.uid); }
   if (TAB === 'water' && WS.tabs.water.oilfield_water.route) loadLens(WS.uid);
   if (TAB === 'activity') loadWatch(WS.uid);
   if (TAB === 'financial') loadFeas(WS.uid);
@@ -85,6 +85,35 @@ async function loadWatch(uid) {
     const ack = $('#pw-ack');
     if (ack) ack.onclick = async () => { try { await api(`${API}/saved/${s[0].id}/snapshot`, {method: 'POST'}); loadWatch(uid); } catch (err) { toast(err.message); } };
   } catch (err) { if (box()) box().innerHTML = `<p class="mute">${esc(err.message)}</p>`; }
+}
+
+// verification requests: each checklist item tracked from open to verified; nothing is sent from here
+const MOVE_WORD = {requested: 'Mark requested', received: 'Mark received', verified: 'Mark verified', open: 'Back to open'};
+async function loadChecks(uid) {
+  let r;
+  try { r = await api(`${API}/property/${encodeURIComponent(uid)}/requests`); } catch (err) { return; }
+  if (WS.uid !== uid || TAB !== 'risks' || !$('#pw-checks')) return;
+  const by = {};
+  r.requests.forEach(q => { by[q.item] = q; });
+  $('#pw-checks').querySelectorAll('td[data-i]').forEach(td => {
+    const c = WS.checklist[Number(td.dataset.i)], q = by[c.item];
+    td.innerHTML = !q ? `<button class="sm" data-track="1">Track</button>`
+      : `<span class="chip ${q.status === 'verified' ? 'available' : 'incomplete'}">${esc(q.status)}</span>${q.source ? ` <span class="small mute">${esc(q.source)}</span>` : ''}
+        ${(r.moves[q.status] || []).map(m => `<button class="sm" data-move="${esc(m)}">${esc(MOVE_WORD[m] || m)}</button>`).join(' ')}
+        ${(r.moves[q.status] || []).includes('verified') ? `<input class="sm" data-src size="18" placeholder="source of the answer">` : ''}`;
+    const tb = td.querySelector('button[data-track]');
+    if (tb) tb.onclick = async () => {
+      try { await api(`${API}/property/${encodeURIComponent(uid)}/requests?${qs(PARAMS)}`, {method: 'POST', body: {item: c.item}}); loadChecks(uid); }
+      catch (err) { toast(err.message); }
+    };
+    td.querySelectorAll('button[data-move]').forEach(b => b.onclick = async () => {
+      const src = td.querySelector('input[data-src]');
+      const body = {status: b.dataset.move};
+      if (b.dataset.move === 'verified') body.source = src ? src.value : '';
+      try { await api(`${API}/requests/${q.id}`, {method: 'PATCH', body}); loadChecks(uid); }
+      catch (err) { toast(err.message); }
+    });
+  });
 }
 
 // the feasibility scenarios: the user's inputs, kept while the page is open, worked through by the API's formulas
@@ -247,7 +276,8 @@ const RENDER = {
     return `<h2>Risks</h2><ul>${t.risks.map(r => `<li>${esc(r.risk)} ${basis(r.basis)}</li>`).join('')}</ul>
       <h2>Identity matches for review</h2><p class="small mute">An uncertain match is never merged on its own. Geographic overlap is evidence, not proof.</p>
       <div class="tbl"><table><tr><th>Kind</th><th>Value</th><th>Method</th><th>Confidence</th><th>Conflicts</th><th></th></tr>${rows}</table></div>
-      <h2>Due diligence checklist</h2><ul>${WS.checklist.map(c => `<li><input type="checkbox" disabled> ${esc(c.item)} <span class="small mute">${esc(c.why)}</span></li>`).join('')}</ul>`;
+      <h2>Due diligence checklist</h2><p class="small mute">Track an item to follow it from open to verified. Nothing is sent from here; an item is verified only with the source of its answer.</p>
+      <div class="tbl"><table id="pw-checks"><tr><th>Item</th><th>Why</th><th>State</th></tr>${WS.checklist.map((c, i) => `<tr><td>${esc(c.item)}</td><td class="small mute">${esc(c.why)}</td><td data-i="${i}"><span class="mute small">reading…</span></td></tr>`).join('')}</table></div>`;
   },
   activity(t) {
     return `<h2>Records and their dates</h2><dl class="kv">${Object.entries(t.snapshot).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || 'unknown')}</dd>`).join('')}

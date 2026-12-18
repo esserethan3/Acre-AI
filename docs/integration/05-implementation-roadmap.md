@@ -24,6 +24,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 14. Feasibility: the user's low, base and high scenarios through stated formulas, in the Financial tab and the
     report (suite 105, browser 24).
 15. Infrastructure near the tract from the held statewide layers, in the tab and the report (suite 106, browser 25).
+16. Verification requests: checklist items tracked to verified, with their sources (suite 107, browser 26).
 
 ## Next, in order
 

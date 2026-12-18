@@ -145,3 +145,9 @@ freight terminals, wind and solar projects, dams and restricted bridges, with th
 undersold what this machine can say. The outline is not held, so distances run from the point; a road's presence
 is not access, and a territory is not service. Transmission, substations and pipelines stay "not held".
 
+**D-33 · Verification requests are tracked here and sent nowhere (2026-12-18).** A checklist item moves open →
+requested → received → verified, one step at a time, and is verified only with the source of its answer. *Why:*
+Acre's own request and research flow reads the statewide parcel index, which is not on this machine, so it could
+not be joined and tested here; and nothing real may be sent during development. The states match the research
+flow's, so the two can be joined where the index is held.
+

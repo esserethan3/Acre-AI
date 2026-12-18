@@ -6259,7 +6259,7 @@ from integration import flags as _integration_flags                       # noqa
 if _integration_flags.enabled():
     from integration import api as _integration_api                       # noqa: E402
     _integration_api.bind(q=q, q1=q1, x=x, log=lambda ws, uid, text: db.log(_dbcon, ws, uid, text),
-                          current=current, require=require, project_for=project_for, con=_dbcon)
+                          current=current, require=require, project_for=project_for, con=_dbcon, chrome=CHROME)
     app.include_router(_integration_api.router)
 
     @app.get("/property", response_class=HTMLResponse)

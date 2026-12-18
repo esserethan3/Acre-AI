@@ -66,6 +66,6 @@ of the work (2026-12-18).
 - **Integration** — the Parcel Assembly tab says why it is unavailable here (no outlines); Financial Analysis
   shows the roll's reported value and works the user's own low, base and high scenarios through stated formulas;
   Activity & Monitoring keeps a snapshot of a saved property and lists only observed changes; Risks &
-  Verification tracks checklist items to verified; Reports exports Markdown, HTML, an instruments CSV without
-  parties, and a places GeoJSON. Saved properties, review decisions and verification requests are kept per
-  workspace.
+  Verification tracks checklist items to verified; Reports exports Markdown, HTML and PDF, an Excel workbook, an
+  instruments CSV without parties, and the places as GeoJSON and KML. Saved properties, review decisions and
+  verification requests are kept per workspace.

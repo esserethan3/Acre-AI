@@ -61,7 +61,7 @@ authorization · Requires additional data.
 - [x] Watchlists and monitoring (a snapshot at save; only observed changes; nothing sent) — Verified end to end
 - [x] Verification requests (a checklist item tracked from open to verified, with its source) — Verified end to end
 - [x] Review decisions per workspace (collaboration) — Verified end to end
-- [x] Professional exports — Verified end to end
+- [x] Professional exports (Markdown, HTML, PDF, CSV, GeoJSON, KML, Excel) — Verified end to end
 - [x] Product entitlements for the integration's routes — Tested
 
 ### Phase 6 — Product experience

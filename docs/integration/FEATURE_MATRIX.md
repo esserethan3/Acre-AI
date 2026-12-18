@@ -59,7 +59,7 @@ Updated 2026-12-18.
 | Financial: reported value, and the user's scenarios | Verified end to end | no cost or price is supplied here |
 | Due diligence checklist | Verified end to end | browser: the Risks tab's table, an item tracked |
 | Save to a project | Verified end to end | browser |
-| Exports: Markdown, HTML, CSV, GeoJSON | Verified end to end | browser |
+| Exports: Markdown, HTML, PDF, CSV, GeoJSON, KML, Excel | Verified end to end | browser and suite |
 | Phone-width layout | Verified end to end | browser at 400 px |
 
 ## Larger features

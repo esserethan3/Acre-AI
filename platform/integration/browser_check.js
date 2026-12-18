@@ -168,15 +168,16 @@ async function context(browser, opts) {
     && /The report with these scenarios/.test(feas),
     'feasibility: a base scenario on both acreage measures ($638,100 and $625,000 of land), with its formulas and report');
   await shot(page, 'show-09-financial.png', true);
-  // 8. the four exports
+  // 8. the seven exports (the workbook and the PDF are read as bytes: they begin PK and %PDF)
   for (const [f, type, must] of [['report.md', 'text/markdown', /Requirement of 630 acres: unresolved/],
     ['report.html', 'text/html', /unresolved/], ['instruments.csv', 'text/csv', /filed/],
-    ['places.geojson', 'json', /FeatureCollection/]]) {
+    ['places.geojson', 'json', /FeatureCollection/], ['places.kml', 'kml', /<kml xmlns/],
+    ['workbook.xlsx', 'spreadsheetml', /^PK/], ['report.pdf', 'application/pdf', /^%PDF/]]) {
     const r = await ctx.request.get(`${API}/property/${UID}/${f}?${PQ}`);
     const body = await r.text();
     console.log(f, r.status(), r.headers()['content-type'], body.length, 'bytes');
     check(r.status() === 200 && (r.headers()['content-type'] || '').includes(type) && must.test(body), `export ${f}`);
-    if (OUT) fs.writeFileSync(`${OUT}/export-${f}`, body);
+    if (OUT) fs.writeFileSync(`${OUT}/export-${f}`, await r.body());
   }
   // 9. the printable report rendered
   const rp = await ctx.newPage();

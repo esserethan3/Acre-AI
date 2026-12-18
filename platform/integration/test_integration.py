@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import http.server
+import io
 import json
 import os
 import re
@@ -472,8 +473,10 @@ if MARTIN and os.path.isfile(REGISTER):
                 raise HTTPException(404, "no such project")
             return {"id": 7}
 
+        CHROME = next((c for c in (os.environ.get("ACRE_CHROME"), "/opt/pw-browsers/chromium") if c
+                       and os.path.exists(c)), None)
         IAPI.bind(q=q, q1=q1, x=x, log=lambda ws_, u_, t_: LOG.append((ws_, t_)), current=current, require=require,
-                  project_for=project_for, con=con)
+                  project_for=project_for, con=con, chrome=CHROME)
         appx = FastAPI()
         appx.include_router(IAPI.router)
         cl = TestClient(appx)
@@ -548,6 +551,32 @@ if MARTIN and os.path.isfile(REGISTER):
               and "Requirement of 630 acres: unresolved" in rm.text and rg.json()["type"] == "FeatureCollection"
               and not leaks(names, rm.text + rh.text + rcsv.text + rg.text),
               "the four exports answer, and none carries a party name")
+        rk = cl.get(f"/api/v1/integration/property/{uid}/places.kml", headers=H("ana"))
+        rx = cl.get(f"/api/v1/integration/property/{uid}/workbook.xlsx?min_acres=630&demand=1&unit=mgd&days=90",
+                    headers=H("ana"))
+        rp = cl.get(f"/api/v1/integration/property/{uid}/report.pdf", headers=H("ana"))
+        import openpyxl  # noqa: E402
+        wbk = openpyxl.load_workbook(io.BytesIO(rx.content))
+        cells = " ".join(str(c.value) for sh in wbk.worksheets for row in sh.iter_rows() for c in row
+                         if c.value is not None)
+        summ = {r[0].value: r[1].value for r in wbk["Summary"].iter_rows(min_row=2)}
+        check(rk.status_code == 200 and "kml" in rk.headers["content-type"]
+              and rk.text.count("<Placemark>") == len(rg.json()["features"])
+              and rx.status_code == 200 and rx.content[:2] == b"PK"
+              and wbk.sheetnames == ["Summary", "Instruments", "Wells", "Checklist", "Demand"]
+              and wbk["Instruments"].max_row == len(list(csv.reader(io.StringIO(rcsv.text))))
+              and summ["Mapped acres"] == 638.1 and summ["Appraisal acres"] == 625.0
+              and summ["Requirement of 630 acres"] == "unresolved"
+              and (rp.status_code == 200 and rp.content[:4] == b"%PDF" if CHROME else rp.status_code == 501)
+              and not leaks(names, rk.text + cells)
+              and REP._cell("=HYPERLINK(1)") == "'=HYPERLINK(1)" and REP._cell("-1") == "'-1" and REP._cell(5) == 5
+              and REP._inline("**a** *b* `c` <d> 3 * 4") == "<b>a</b> <i>b</i> <code>c</code> &lt;d&gt; 3 * 4"
+              and f"<code>{uid}</code>" in rh.text and "<i>A research workspace" in rh.text
+              and all(cl.get(f"/api/v1/integration/property/{uid}/{f_}", headers=H("trial")).status_code == 403
+                      for f_ in ("places.kml", "workbook.xlsx", "report.pdf")),
+              "the places as KML (a placemark a feature), the workbook (summary, instruments, wells, checklist, "
+              "demand) and the PDF the portal's browser prints; no party in any; no cell starts a formula; a plan "
+              "without reports gets none")
         cov = cl.get("/api/v1/integration/coverage?county=Martin", headers=H("ana")).json()
         fam = cov["families"]
         mineral = {p["name"]: p["status"] for p in fam["mineral data"]["parts"]}

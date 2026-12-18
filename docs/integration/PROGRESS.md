@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — the report as PDF, an Excel workbook and KML (Phase 5)
+
+- The supply search passed the repository's whole gate and was pushed (e2726a97, f6b468fe).
+- Three more exports in the Reports tab: the report as PDF (printed from the HTML by the portal's own headless
+  browser: fourteen pages for the pilot tract, the oilfield lens included), an Excel workbook (Summary, Instruments,
+  Wells, Checklist, and Demand and Feasibility when asked for: 125 instruments, 18 wells and 14 checklist items
+  for the pilot), and the places as KML. No party is in any of them, and no workbook cell starts a formula.
+- Found by looking at the PDF: the printable report showed the Markdown's emphasis as raw asterisks; it now
+  renders bold, italic and code.
+- Tests: suite 113 of 113; type check clean; property browser check 30 of 30.
+
 ## 2026-12-18 — a water supply search near a place (Phase 4)
 
 - Renovo's tracts in the Minerals tab and the summary's refresh passed the repository's whole gate and were pushed

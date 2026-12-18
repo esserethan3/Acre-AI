@@ -50,7 +50,7 @@ running portal; "Tested" means the suite asserts it and the page renders it.
 | 17 | Index coverage gaps | the dossier's search limits by years | Tested |
 | 18 | Due diligence checklist | fourteen items with reasons, each tracked to verified | Verified end to end |
 | 19 | Save to a project | Save to a project; stored with requirement and demand | Verified end to end |
-| 20 | Export a report | Markdown, HTML, instruments CSV, places GeoJSON | Verified end to end |
+| 20 | Export a report | Markdown, HTML, PDF, workbook, instruments CSV, GeoJSON, KML | Verified end to end |
 
 Step 14 opened the 1948 lease in the records desk from the Title tab's link in a signed-in browser. The first
 document opened after a portal start took 98 seconds (the archive's text index is built on first use); later

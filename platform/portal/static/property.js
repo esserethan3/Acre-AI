@@ -342,7 +342,7 @@ const RENDER = {
   },
   reports() {
     const q = qs(PARAMS), u = encodeURIComponent(WS.uid);
-    return `<h2>Exports</h2><ul>${[['report.html', 'Printable report (HTML)'], ['report.md', 'Report (Markdown)'], ['instruments.csv', 'Instruments (CSV, no parties)'], ['places.geojson', 'Places (GeoJSON)']]
+    return `<h2>Exports</h2><ul>${[['report.html', 'Printable report (HTML)'], ['report.pdf', 'Report (PDF)'], ['report.md', 'Report (Markdown)'], ['workbook.xlsx', 'Workbook (Excel: summary, instruments, wells, checklist)'], ['instruments.csv', 'Instruments (CSV, no parties)'], ['places.geojson', 'Places (GeoJSON)'], ['places.kml', 'Places (KML)']]
       .map(([f, l]) => `<li><a href="${API}/property/${u}/${f}?${q}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>`;
   },
 };

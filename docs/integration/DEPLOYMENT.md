@@ -25,7 +25,9 @@ page.
 
 The portal's own variables still apply (`ACRE_PORTAL_DB`, `ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`,
 `ACRE_AERIALS`, `ACRE_OUTLINES`, `ACRE_REQUEST_FILES`, `ACRE_GEOMETRY`, `ACRE_CHANGES`, `ACRE_DOCS`,
-`ACRE_DEMO_PASSWORD`). For local work, point them all at one throwaway folder:
+`ACRE_DEMO_PASSWORD`). The PDF export is printed by the browser the portal prints its own reports with
+(`ACRE_CHROME`, or Playwright's Chromium at `/opt/pw-browsers`; `ACRE_CHROME_SANDBOX=1` keeps its sandbox where the
+host allows); without one it answers `501`. For local work, point them all at one throwaway folder:
 
 ```sh
 T=/tmp/acre-int; mkdir -p $T

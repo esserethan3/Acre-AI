@@ -166,3 +166,10 @@ to the demand. *Why:* the master plan's water opportunity search, without a new 
 claim that water is there. The radius stops at 25 miles: a wider one reads too many counties' tracts for an answer
 someone waits on.
 
+**D-36 · The other formats come from the same report, with the portal's own tools (2026-12-18).** The PDF is the
+printable HTML printed by the headless browser the portal already prints its shared reports with, handed to the
+integration through `bind()`; the workbook uses openpyxl, which the portal's exports already use, and keeps their
+rule that no cell starts a formula; the KML is the places file's features, with the same notes. *Why:* the master
+plan's professional formats, without a new dependency or a second source of figures. The printable HTML now
+renders the Markdown's emphasis, which the PDF showed as raw asterisks.
+

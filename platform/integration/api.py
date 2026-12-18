@@ -16,7 +16,8 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
     GET    /property/{uid}/oilfield-lens
     GET    /property/{uid}/feasibility?base.price_per_acre=&...  the user's scenarios through stated formulas
-    GET    /property/{uid}/report.md | report.html | instruments.csv | places.geojson
+    GET    /property/{uid}/report.md | report.html | report.pdf | instruments.csv | places.geojson | places.kml
+                                                  | workbook.xlsx
     GET    /reviews                               the identity matches waiting for a person, with decisions made
     POST   /reviews/{match_id}                    {"uid", "decision": "confirm" | "reject", "note"}
     GET    /saved                                 properties saved in the workspace
@@ -71,10 +72,15 @@ CACHE_SECONDS = 600
 UNITS = ("gpm", "gpd", "bbl_per_day", "afy", "mgd")
 
 
-def bind(*, q, q1, x, log, current, require, project_for, con) -> None:
-    """The portal's helpers: queries through its lock, its activity log, and its access checks."""
+def bind(*, q, q1, x, log, current, require, project_for, con, chrome: str | None = None) -> None:
+    """The portal's helpers: queries through its lock, its activity log, and its access checks; and the headless
+    browser the portal prints its reports with, where it has one."""
     _h.update(q=q, q1=q1, x=x, log=log, current=current, require=require, project_for=project_for)
+    _printer["chrome"] = chrome
     store.ensure(con)
+
+
+_printer: dict[str, str | None] = {"chrome": None}     # the portal's headless browser, for the PDF
 
 
 def _user(request: Request, feature: str) -> dict:
@@ -488,9 +494,11 @@ def property_oilfield_lens(request: Request, response: Response, uid: str):
     return {"uid": uid, **_lens(hit), "correlation_id": cid}
 
 
-def _report_ws(request: Request, uid: str, lens: bool = False) -> tuple[dict, dict]:
+def _report_ws(request: Request, uid: str, lens: bool = False,
+               scenarios: bool = False) -> tuple[dict, dict]:
     """The workspace a report is written from; lens: the written reports carry the oilfield lens (when the plan
-    has advanced water), the CSV and the places file do not wait for it."""
+    has advanced water), the CSV and the places file do not wait for it; scenarios: the user's feasibility
+    scenarios are worked in (the written reports and the workbook)."""
     u = _user(request, "reports")
     hit = _resolve(uid)
     qp = request.query_params
@@ -510,7 +518,7 @@ def _report_ws(request: Request, uid: str, lens: bool = False) -> tuple[dict, di
     for c in ws.get("checklist") or []:
         if c["item"] in tracked:
             c["tracked"] = tracked[c["item"]]
-    if lens:
+    if lens or scenarios:
         fz = _feasibility(qp, ws)
         if fz["scenarios"]:
             ws["tabs"]["financial"]["feasibility"] = fz
@@ -643,6 +651,49 @@ def report_geojson(request: Request, response: Response, uid: str):
     _cid(request, response)
     _, ws = _report_ws(request, uid)
     return PlainTextResponse(REP.geojson(ws), media_type="application/geo+json", headers=dict(response.headers))
+
+
+@router.get("/property/{uid}/places.kml")
+def report_kml(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid)
+    return Response(REP.kml(ws), media_type="application/vnd.google-earth.kml+xml",
+                    headers={**dict(response.headers), "content-disposition": 'attachment; filename="places.kml"'})
+
+
+@router.get("/property/{uid}/workbook.xlsx")
+def report_xlsx(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid, scenarios=True)
+    return Response(REP.workbook(ws),
+                    media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={**dict(response.headers), "content-disposition": 'attachment; filename="property.xlsx"'})
+
+
+@router.get("/property/{uid}/report.pdf")
+def report_pdf(request: Request, response: Response, uid: str):
+    """The printable report printed to PDF by the headless browser the portal prints its own reports with."""
+    _cid(request, response)
+    chrome = _printer["chrome"]
+    if not chrome:
+        raise HTTPException(501, "no headless browser on this host: print the HTML report from a browser")
+    _, ws = _report_ws(request, uid, lens=True)
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "report.html"), os.path.join(d, "report.pdf")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(REP.to_html(ws))
+        flags = ["--headless=new", "--disable-gpu", "--no-pdf-header-footer"] + (
+            [] if os.environ.get("ACRE_CHROME_SANDBOX") == "1" else ["--no-sandbox"])
+        subprocess.run([chrome, *flags, f"--print-to-pdf={out}", "file://" + src], check=False, timeout=120,
+                       capture_output=True)
+        if not os.path.exists(out):
+            raise HTTPException(500, "the browser did not produce a PDF")
+        with open(out, "rb") as fh:
+            body = fh.read()
+    return Response(body, media_type="application/pdf",
+                    headers={**dict(response.headers), "content-disposition": 'inline; filename="report.pdf"'})
 
 
 def _crosswalk(uid: str, hit: dict) -> dict:

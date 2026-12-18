@@ -64,10 +64,12 @@ The Minerals tab's `renovo` is `{"availability", "candidates": [{"renovo_tract",
 "method", "acres", "wells", "hbp", "opportunity", "mineral_desk"}]}`; `mineral_desk` is a link into Renovo's
 Mineral Desk when `RENOVO_WEB_URL` is set and every label agrees, otherwise null.
 
-### GET /property/{uid}/report.md | report.html | instruments.csv | places.geojson — feature `reports`
-The same query as the property. Markdown and HTML reports; the instruments as CSV without party columns; the
-property's point, well surfaces (with `placement` and `placement_note`) and surface-to-bottom lines as GeoJSON
-(`application/geo+json`). Each export is logged in the activity log.
+### GET /property/{uid}/report.{md,html,pdf}, instruments.csv, places.{geojson,kml}, workbook.xlsx — `reports`
+The same query as the property. Markdown and HTML reports; the HTML printed to PDF by the portal's headless
+browser (`501` where the host has none); the instruments as CSV without party columns; the property's point, well
+surfaces (with `placement` and `placement_note`) and surface-to-bottom lines as GeoJSON (`application/geo+json`)
+and as KML, a placemark a feature; and an Excel workbook (Summary, Instruments, Wells, Checklist, and Demand and
+Feasibility when asked for), in which no cell starts a formula. Each export is logged in the activity log.
 
 ### GET /property/{uid}/oilfield-lens — feature `water.advanced`
 The oilfield water lens at the property's point (`platform/etl/oilfieldlens.py`, as the portal's oilfield

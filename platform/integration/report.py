@@ -1,5 +1,6 @@
 """The integrated property report: the workspace as a document a landman, an acquisition team or an investor can
-review, in Markdown, printable HTML, a CSV of the instruments and GeoJSON of the places.
+review, in Markdown, printable HTML (and PDF, printed from it by the portal's browser), a CSV of the instruments,
+the places as GeoJSON and KML, and an Excel workbook of the same figures.
 
 Every figure in it comes from the workspace, with the dates of the records it was read from. It names no party:
 the instruments are listed by recording reference, date and kind. Each section says what it could not read.
@@ -10,6 +11,7 @@ import csv
 import html
 import io
 import json
+import re
 
 from .provenance import plural
 
@@ -250,6 +252,13 @@ def _rest(ws: dict) -> list[str]:
     return L
 
 
+def _inline(s: str) -> str:
+    """A line's Markdown emphasis as HTML, after escaping it: **bold**, *italic* and `code`."""
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(s))
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    return re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<i>\1</i>", s)
+
+
 def to_html(ws: dict) -> str:
     """Printable HTML of the report: the Markdown's content, escaped, with plain tables."""
     out = ["<!doctype html><html><head><meta charset='utf-8'><title>" + html.escape(ws["title"]) + "</title>",
@@ -267,9 +276,9 @@ def to_html(ws: dict) -> str:
             if not table:
                 out.append("<table>")
                 table = True
-                out.append("<tr>" + "".join(f"<th>{html.escape(c)}</th>" for c in cells) + "</tr>")
+                out.append("<tr>" + "".join(f"<th>{_inline(c)}</th>" for c in cells) + "</tr>")
             else:
-                out.append("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in cells) + "</tr>")
+                out.append("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in cells) + "</tr>")
             continue
         if table:
             out.append("</table>")
@@ -281,28 +290,32 @@ def to_html(ws: dict) -> str:
         elif line.startswith("### "):
             out.append(f"<h3>{html.escape(line[4:])}</h3>")
         elif line.startswith("- "):
-            out.append(f"<p>• {html.escape(line[2:])}</p>")
+            out.append(f"<p>• {_inline(line[2:])}</p>")
         elif line.strip():
-            out.append(f"<p>{html.escape(line)}</p>")
+            out.append(f"<p>{_inline(line)}</p>")
     if table:
         out.append("</table>")
     out.append("</body></html>")
     return "\n".join(out)
 
 
-def instruments_csv(ws: dict) -> str:
+def _instrument_rows(ws: dict) -> tuple[tuple, list[list]]:
+    """The instruments' columns and rows, with no party: the CSV's and the workbook's."""
+    ti = ws["tabs"]["title"]
+    if ti.get("source") == "links":
+        lcols = ("doc_id", "filed", "type", "series", "volume", "page", "instrument", "link", "kind")
+        return lcols, [[d.get(c) for c in lcols] for d in ti.get("documents") or []]
     cols = ("ref", "filed", "type", "lane", "part_of_section", "located", "read", "machine_checked", "tied", "doc_id")
+    return cols + ("index_entries",), [[i.get(c) for c in cols] + [";".join(i.get("index_entries") or [])]
+                                       for i in ti.get("instruments") or []]
+
+
+def instruments_csv(ws: dict) -> str:
+    cols, rows = _instrument_rows(ws)
     buf = io.StringIO()
     w = csv.writer(buf)
-    if ws["tabs"]["title"].get("source") == "links":
-        lcols = ("doc_id", "filed", "type", "series", "volume", "page", "instrument", "link", "kind")
-        w.writerow(lcols)
-        for d in ws["tabs"]["title"].get("documents") or []:
-            w.writerow([d.get(c) for c in lcols])
-        return buf.getvalue()
-    w.writerow(cols + ("index_entries",))
-    for i in ws["tabs"]["title"].get("instruments") or []:
-        w.writerow([i.get(c) for c in cols] + [";".join(i.get("index_entries") or [])])
+    w.writerow(cols)
+    w.writerows(rows)
     return buf.getvalue()
 
 
@@ -332,3 +345,120 @@ def geojson(ws: dict) -> str:
                 "properties": {"kind": "surface to bottom hole", "api": x["api10"],
                                "note": "a straight line between the two ends, not the drilled path"}})
     return json.dumps({"type": "FeatureCollection", "features": feats})
+
+
+def _x(v) -> str:
+    return html.escape(str(v), quote=True)
+
+
+def kml(ws: dict) -> str:
+    """The places file as KML, for Google Earth and the like: the same features as the GeoJSON, with the same
+    notes (a centroid, not an outline; a straight line, not the drilled path)."""
+    def coords(pts) -> str:
+        return " ".join(f"{p[0]},{p[1]},0" for p in pts)
+    marks = []
+    for f in json.loads(geojson(ws))["features"]:
+        g, p = f["geometry"], f["properties"]
+        name = p.get("api") or p.get("title") or p.get("kind")
+        desc = "\n".join(f"{k}: {', '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in p.items()
+                         if v not in (None, "", []))
+        if g["type"] == "Point":
+            geo = f"<Point><coordinates>{coords([g['coordinates']])}</coordinates></Point>"
+        elif g["type"] == "LineString":
+            geo = f"<LineString><coordinates>{coords(g['coordinates'])}</coordinates></LineString>"
+        else:
+            rings = g["coordinates"]
+            geo = ("<Polygon><outerBoundaryIs><LinearRing><coordinates>" + coords(rings[0])
+                   + "</coordinates></LinearRing></outerBoundaryIs>"
+                   + "".join("<innerBoundaryIs><LinearRing><coordinates>" + coords(r)
+                             + "</coordinates></LinearRing></innerBoundaryIs>" for r in rings[1:]) + "</Polygon>")
+        label = f"{p.get('kind')}: {name}"
+        marks.append(f"<Placemark><name>{_x(label)}</name><description>{_x(desc)}</description>{geo}</Placemark>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+            f"<name>{_x(ws['title'])}</name><description>{_x(ws['disclaimer'])}</description>"
+            + "".join(marks) + "</Document></kml>\n")
+
+
+def _cell(v):
+    """A workbook cell never starts a formula (= + - @, a tab or a return are quoted, as the portal's exports do),
+    and a list is joined."""
+    if isinstance(v, (list, tuple)):
+        v = "; ".join(map(str, v))
+    elif isinstance(v, dict):
+        v = json.dumps(v)
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
+
+
+def _summary_rows(ws: dict) -> list[list]:
+    t, o = ws["tabs"], ws["tabs"]["overview"]
+    ac, req = o["acreage"], o.get("requirement")
+    w = (t.get("water") or {}).get("readiness_water") or {}
+    wells = (t.get("minerals") or {}).get("wells") or {}
+    rows = [["Property", ws["title"], ""], ["Property id", ws["uid"], ""], ["County", ws["county"], ""],
+            ["Built", (t.get("activity") or {}).get("built"), ""],
+            ["Mapped acres", ac.get("mapped_acres"), "measured (parcel layer polygon)"],
+            ["Appraisal acres", ac.get("appraisal_acres"), "reported (the accounts' legal acres)"],
+            ["Difference (acres)", ac.get("discrepancy_acres"), "measured"]]
+    if req:
+        rows.append([f"Requirement of {req['requirement_acres']} acres", req["status"].replace("_", " "),
+                     req["reason"]])
+    if w.get("stamps"):
+        rows += [["Groundwater district", w["stamps"].get("parcel.gcd"), "reported (TWDB's map at the point)"],
+                 ["Readiness Water score", w.get("score"), "estimated (Acre's component, at the point)"]]
+    if "wells_on_tract" in wells:
+        rows.append(["Wells mapped on the tract", wells.get("wells_on_tract"), "reported (the Commission's map)"])
+    return rows + [["Parties", "withheld", "no party is named in this workbook"],
+                   ["About", ws["disclaimer"], ""], ["Water", (t.get("water") or {}).get("never"), ""]]
+
+
+def workbook(ws: dict) -> bytes:
+    """The report's figures as an Excel workbook: Summary, Instruments, Wells, Checklist, and Demand and
+    Feasibility where they were asked for. A restricted tab gives no rows; no party is in it."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font
+    from openpyxl.utils import get_column_letter
+    t = ws["tabs"]
+    sheets = [("Summary", ("Field", "Value", "Basis"), _summary_rows(ws)), ("Instruments", *_instrument_rows(ws))]
+    wl = [] if "availability" in t["minerals"] else (t["minerals"].get("wells") or {}).get("wells") or []
+    sheets.append(("Wells", ("API", "Placement", "Where (Commission map; permit)", "Horizontal", "Total depth (ft)",
+                             "Completed"),
+                   [[x["api10"], (x.get("placement") or {}).get("kind"), (x.get("placement") or {}).get("say"),
+                     "yes" if x.get("horizontal") else "no", x.get("total_depth_ft"), x.get("completed")]
+                    for x in wl]))
+    sheets.append(("Checklist", ("Item", "Why", "Kind", "Tracked here"),
+                   [[c["item"], c.get("why"), c.get("kind"), c.get("tracked") or ""]
+                    for c in ws.get("checklist") or []]))
+    dem = (t.get("water") or {}).get("demand")
+    if dem:
+        rows = [[k, dem[k]["gpm"], dem[k]["gpd"], dem[k]["bbl_per_day"], dem[k]["afy"]] for k in ("average", "peak")]
+        if dem.get("period"):
+            rows.append([f"over {dem['period']['days']:g} days", None, dem["period"]["gallons"], None,
+                         dem["period"]["acre_feet"]])
+        sheets.append(("Demand", ("Rate", "gpm", "gpd (gallons for a period)", "bbl/day", "acre-ft/yr (acre-ft)"),
+                       rows))
+    fz = (t.get("financial") or {}).get("feasibility")
+    if fz and fz.get("scenarios"):
+        rows = [[s["scenario"], m, label, s["by_measure"][m]["figures"].get(key), unit]
+                for s in fz["scenarios"] for m in s["by_measure"] for key, label, unit in FIGURES]
+        rows += [["formula", "", f, None, ""] for f in fz["formulas"]]
+        sheets.append(("Feasibility", ("Scenario", "Acreage measure", "Figure", "Value", "Unit"), rows))
+    wb = Workbook()
+    for i, (name, cols, rows) in enumerate(sheets):
+        sh = wb.active if i == 0 and wb.active is not None else wb.create_sheet()
+        sh.title = name
+        sh.append([_cell(c) for c in cols])
+        for c in sh[1]:
+            c.font = Font(bold=True)
+        for r in rows:
+            sh.append([_cell(v) for v in r])
+        for j, col in enumerate(sh.columns, 1):
+            sh.column_dimensions[get_column_letter(j)].width = min(60, max(10, *(len(str(c.value or "")) + 2
+                                                                                  for c in col[:200])))
+            for c in col[1:]:
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+        sh.freeze_panes = "A2"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()

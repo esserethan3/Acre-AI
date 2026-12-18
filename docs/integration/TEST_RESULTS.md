@@ -3,6 +3,24 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — thirteenth milestone: the report as PDF, an Excel workbook and KML
+
+**Integration suite** — **113 passed, 0 failed**. New check: the places as KML, a placemark for each of
+the GeoJSON's features; the workbook's five sheets for a demand without scenarios, its Instruments sheet the CSV's
+rows, its Summary's 638.1 and 625.0 acres and the unresolved 630-acre requirement; the PDF printed by the browser
+(`%PDF`); no party name in the KML or any cell; no cell that starts a formula; the printable report's emphasis
+rendered; and `403` for all three for a plan without reports.
+
+**Property browser check** — **30 passed, 0 failed**: the export loop now reads seven exports (the
+workbook and the PDF by their first bytes).
+
+## 2026-12-18 — the gate for the supply-search milestone
+
+`sh platform/checks.sh --pyright` on f6b468fe (the supply search, e2726a97, and the summary's refresh),
+15:29:27–15:47:38Z (18.2 min): **all checks passed**; the integration suite inside it 112 of 112; Pyright 1.1.408
+over 834 files, 797 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own negative
+examples. Pushed 15:48:05Z.
+
 ## 2026-12-18 — twelfth milestone: a water supply search near a place
 
 **Integration suite** — **112 passed, 0 failed**. New checks: around the pilot tract within 10 miles for

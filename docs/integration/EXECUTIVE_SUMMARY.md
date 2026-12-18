@@ -6,20 +6,19 @@ each milestone after the repository's whole gate passed. No pull request was ope
 
 The other documents in this folder hold the detail: [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (live statuses),
 [TEST_RESULTS.md](TEST_RESULTS.md) (every run), [BLOCKERS.md](BLOCKERS.md), [DATA_RIGHTS.md](DATA_RIGHTS.md),
-[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-33) and [RESUME.md](RESUME.md).
+[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-34) and [RESUME.md](RESUME.md).
 
 ## In one paragraph
 
 Acre's portal now has an integration layer, off unless `ACRE_INTEGRATION` is on, that opens a researched tract,
 or any Martin County tract in the large-tract inventory, as one property workspace: surface, water, minerals,
 ownership, title, infrastructure, financial scenarios, risks and monitoring together, every figure with its
-basis and date, and no party named. The pilot
-tract (Section 70, Block B, Bauer & Cockrell Survey, Abstract 346) works end to end in a browser, and so do the
-25-tract pilot, a project search in a sentence, a water evidence search, a coverage explorer for all 254 counties
-and a public preview behind its own switch. Renovo is reached only over HTTP in both directions, and neither
-product imports the other's code. Renovo cannot run on this machine (no PostGIS, no database, two schema files
-and its loaders never imported), so everything that needs Renovo's own data is built, tested against a stand-in
-server, and marked `not_configured` or Blocked rather than shown.
+basis and date, and no party named. The pilot tract (Section 70, Block B, Bauer & Cockrell Survey, Abstract 346)
+works end to end in a browser, and so do the 25-tract pilot, a project search in a sentence, a water evidence
+search, a coverage explorer for all 254 counties and a public preview behind its own switch. Renovo is reached
+only over HTTP in both directions, and neither product imports the other's code. Renovo cannot run on this machine
+(no PostGIS, no database, two schema files and its loaders never imported), so everything that needs Renovo's own
+data is built, tested against a stand-in server, and marked `not_configured` or Blocked rather than shown.
 
 ## 1. What existed before integration
 
@@ -224,7 +223,7 @@ Not run, and why:
 
 | Feature | Status | Why |
 |---|---|---|
-| Renovo's sections in the Minerals tab | Blocked | needs a running Renovo with its database |
+| Renovo's per-tract sections (production, leases, water) | Blocked | needs a running Renovo with its database |
 | Project search across Renovo's tracts | Blocked | as above |
 | Surface & Water tab inside the Mineral Desk | Implemented | the page cannot run here |
 | Website components | Implemented | Renovo's homepage source is not in the import; nothing placed on a site |
@@ -292,8 +291,8 @@ python3 platform/portal/app.py --port 8311
 Sign in at `http://127.0.0.1:8311/` with the demo account the portal prints at start-up, then open `/property`.
 To connect a running Renovo, add `ACRE_INTEGRATION_RENOVO=on RENOVO_API_URL=http://<renovo>:8000` (and
 `RENOVO_WEB_URL` for links into its Mineral Desk) and check `GET /api/v1/integration/health`. To show Acre
-inside Renovo, issue a read key in the portal and start Renovo
-with `RENOVO_ACRE_INTEGRATION=on ACRE_API_URL=http://<acre>:8311 ACRE_API_KEY=<the key>`.
+inside Renovo, issue a read key in the portal and start Renovo with `RENOVO_ACRE_INTEGRATION=on`,
+`ACRE_API_URL=http://<acre>:8311` and `ACRE_API_KEY=<the key>`.
 
 Tests: `python3 platform/integration/test_integration.py`, `pyright platform/integration`, and with the portal
 running `ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311` (and

@@ -28,6 +28,8 @@ new one). A source that cannot be read makes its section unavailable, with the r
     PATCH  /requests/{id}                         {"status", "note", "source"}: open, requested, received, verified
     GET    /saved/{id}/changes                    what changed in its records since the snapshot
     POST   /saved/{id}/snapshot                   acknowledge: the next check is held against now
+    PATCH  /saved/{id}                            {"stage", "reason"}: move it along the portal's pipeline stages
+    GET    /saved/{id}/history                    saved, its snapshots and its moves, newest first
     DELETE /saved/{id}
     GET    /searches                              searches kept in the workspace, each with its matches' count
     POST   /searches                              {"kind": project | water | near, "name", "params", "project_id"}
@@ -792,6 +794,21 @@ async def decide(request: Request, response: Response, match_id: str):
     return {"id": rid, "match_id": match_id, "decision": decision}
 
 
+# the portal's own pipeline stages (platform/portal/db.py STAGES; the suite holds them equal), in its own words
+STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "rejected", "closed")
+STAGE_LABEL = {"identified": "identified", "viewed": "viewed", "contacted": "contacted",
+               "interested": "owner interested", "loi": "LOI", "diligence": "diligence", "rejected": "rejected",
+               "closed": "closed"}
+
+
+def _last_moves(workspace_id: int) -> dict:
+    """Each saved property's latest move along the pipeline in the workspace, by saved id."""
+    out = {}
+    for m in _h["q"]("select * from integ_stage_moves where workspace_id=? order by at, id", (workspace_id,)):
+        out[m["saved_id"]] = m
+    return out
+
+
 @router.get("/saved")
 def saved(request: Request, response: Response):
     _cid(request, response)
@@ -799,10 +816,15 @@ def saved(request: Request, response: Response):
     rows = _h["q"]("select * from integ_saved where workspace_id=? order by at desc", (u["workspace_id"],))
     if u.get("role") == "external":
         rows = [r for r in rows if r.get("project_id") and _allowed_project(u, r["project_id"])]
+    moves = _last_moves(u["workspace_id"])
     for r in rows:
         for k in ("requirement_json", "demand_json"):
             r[k.removesuffix("_json")] = json.loads(r.pop(k) or "null")
-    return {"saved": rows}
+        m = moves.get(r["id"])
+        r["stage"] = m["to_stage"] if m else "identified"
+        r["stage_at"] = m["at"] if m else r["at"]
+        r["stage_reason"] = m["reason"] if m else None
+    return {"saved": rows, "stages": [{"id": s, "label": STAGE_LABEL[s]} for s in STAGES]}
 
 
 def _allowed_project(u: dict, pid: int) -> bool:
@@ -886,6 +908,59 @@ def saved_snapshot(request: Request, response: Response, sid: int):
     return {"saved_id": sid, "taken": snap["taken"], "correlation_id": cid}
 
 
+@router.patch("/saved/{sid}")
+async def saved_stage(request: Request, response: Response, sid: int):
+    """Move a saved property along the pipeline: to any of the portal's stages, saying why (which rejecting or
+    closing it needs). Each move is kept; nothing is sent."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _saved_row(u, sid)
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(422, "a move is an object")
+    stage = body.get("stage")
+    if stage not in STAGES:
+        raise HTTPException(422, f"stage is one of {', '.join(STAGES)}")
+    reason = " ".join(str(body.get("reason") or "").split())[:500]
+    if stage in ("rejected", "closed") and not reason:
+        raise HTTPException(422, f"say why it was {stage}")
+    last = _h["q1"]("select to_stage from integ_stage_moves where workspace_id=? and saved_id=? "
+                    "order by at desc, id desc", (u["workspace_id"], sid))
+    was = last["to_stage"] if last else "identified"
+    if stage == was:
+        raise HTTPException(409, f"it is already {STAGE_LABEL[stage]}")
+    t = time.time()
+    _h["x"]("insert into integ_stage_moves (workspace_id, saved_id, at, user_id, from_stage, to_stage, reason) "
+            "values (?,?,?,?,?,?,?)", (u["workspace_id"], sid, t, u.get("id"), was, stage, reason or None))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: saved {row['uid']} moved {was} to {stage}")
+    return {"saved_id": sid, "from": was, "stage": stage, "reason": reason or None, "at": t, "correlation_id": cid}
+
+
+@router.get("/saved/{sid}/history")
+def saved_history(request: Request, response: Response, sid: int):
+    """A saved property's history, newest first, from its own rows: when it was saved, each snapshot of its records
+    kept, and each move along the pipeline. No one is named: each entry is the caller's own or another member's."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    row = _saved_row(u, sid)
+    me = u.get("id")
+    ev: list[dict] = [{"at": row["at"], "kind": "saved", "to": "identified", "by_you": row.get("created_by") == me}]
+    ev += [{"at": s["at"], "kind": "snapshot", "by_you": s.get("taken_by") == me}
+           for s in _h["q"]("select at, taken_by from integ_snapshots where workspace_id=? and saved_id=?",
+                            (u["workspace_id"], sid))]
+    ev += [{"at": m["at"], "kind": "stage", "from": m["from_stage"], "to": m["to_stage"], "reason": m["reason"],
+            "by_you": m.get("user_id") == me}
+           for m in _h["q"]("select * from integ_stage_moves where workspace_id=? and saved_id=? order by at, id",
+                            (u["workspace_id"], sid))]
+    rank = {"saved": 0, "snapshot": 1, "stage": 2}
+    ev.sort(key=lambda e: (e["at"], rank[e["kind"]]), reverse=True)
+    stage = next(e["to"] for e in ev if e["kind"] in ("stage", "saved"))
+    return {"saved_id": sid, "uid": row["uid"], "stage": stage, "events": ev, "labels": STAGE_LABEL,
+            "note": "from this workspace's own rows; each time is when it was done here; nothing is sent",
+            "correlation_id": cid}
+
+
 @router.delete("/saved/{sid}")
 def unsave(request: Request, response: Response, sid: int):
     _cid(request, response)
@@ -897,8 +972,9 @@ def unsave(request: Request, response: Response, sid: int):
     if row.get("project_id"):
         _h["project_for"](u, row["project_id"])
     _h["x"]("delete from integ_saved where id=? and workspace_id=?", (sid, u["workspace_id"]))
-    # its snapshots go with it: SQLite gives a freed id to the next saved row, which must not inherit them
+    # its snapshots and moves go with it: SQLite gives a freed id to the next saved row, which must not inherit them
     _h["x"]("delete from integ_snapshots where saved_id=? and workspace_id=?", (sid, u["workspace_id"]))
+    _h["x"]("delete from integ_stage_moves where saved_id=? and workspace_id=?", (sid, u["workspace_id"]))
     _h["log"](u["workspace_id"], u.get("id"), f"integration: removed saved {row['uid']}")
     return {"deleted": sid}
 

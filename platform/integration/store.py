@@ -8,9 +8,10 @@
     integ_requests  a checklist item a workspace tracks from open to verified, with its note and source
     integ_searches  a search a workspace keeps: its kind and parameters, and the tracts it matched when last
                     acknowledged, which the next check is held against
+    integ_stage_moves a saved property's move along the pipeline (the portal's own stages): from, to, why, by, when
 
 Additive only: nothing here alters or reads another table's rows except to check a project belongs to the caller's
-workspace. Rollback: store.ROLLBACK drops the seven tables, which removes the integration's data and nothing else,
+workspace. Rollback: store.ROLLBACK drops the eight tables, which removes the integration's data and nothing else,
 and the portal runs as before.
 """
 from __future__ import annotations
@@ -43,11 +44,15 @@ create table if not exists integ_searches (id integer primary key, workspace_id 
     kind text not null check (kind in ('project', 'water', 'near')), name text not null, params_json text not null,
     created_by integer, at real not null, checked_at real, uids_json text, counts_json text);
 create index if not exists integ_searches_ws on integ_searches (workspace_id, at);
+create table if not exists integ_stage_moves (id integer primary key, workspace_id integer not null,
+    saved_id integer not null, at real not null, user_id integer, from_stage text not null, to_stage text not null,
+    reason text);
+create index if not exists integ_stage_moves_saved on integ_stage_moves (workspace_id, saved_id, at);
 """
 ROLLBACK = ("drop table if exists integ_reviews; drop table if exists integ_saved; "
             "drop table if exists integ_snapshots; drop table if exists integ_events; "
             "drop table if exists integ_demo_requests; drop table if exists integ_requests; "
-            "drop table if exists integ_searches;")
+            "drop table if exists integ_searches; drop table if exists integ_stage_moves;")
 
 
 def ensure(con) -> None:

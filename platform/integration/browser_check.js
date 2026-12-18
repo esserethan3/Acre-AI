@@ -134,7 +134,22 @@ async function context(browser, opts) {
   const watch = (await page.textContent('#pw-watch')).replace(/\s+/g, ' ');
   check(/No change observed in the records since the snapshot/.test(watch) && /nothing is sent/.test(watch),
     'the saved property is watched: no change observed since its snapshot, and nothing is sent');
+  // 7b'. the saved property moves along the pipeline, and its history keeps the move as the user's own
+  await page.selectOption('#pw-stage select[name=stage]', 'viewed').catch(() => {});
+  await page.fill('#pw-stage input[name=reason]', 'first look at the records').catch(() => {});
+  await page.click('#pw-stage button[type=submit]').catch(() => {});
+  await page.waitForFunction(() => /identified → viewed/.test((document.querySelector('#pw-hist') || {}).textContent || ''),
+    null, { timeout: 30000 }).catch(() => {});
+  const hist = (await page.textContent('#pw-watch')).replace(/\s+/g, ' ');
+  check(/Stage: viewed since/.test(hist) && /identified → viewed: first look at the records \(you\)/.test(hist)
+    && /Saved \(identified\)/.test(hist), 'the saved property moves to viewed with its reason, and its history keeps the move as yours');
   await shot(page, 'show-11-activity.png', true);
+  // 7b''. the saved properties by stage
+  await page.click('#pw-sp-open');
+  await page.waitForFunction(() => /Saved properties, by stage/.test(document.querySelector('#pw-results').textContent), null,
+    { timeout: 30000 }).catch(() => {});
+  const spText = (await page.textContent('#pw-results')).replace(/\s+/g, ' ');
+  check(/viewed \(1\)/.test(spText) && spText.includes(UID), 'the saved properties are listed by stage, the tract under viewed');
   // 7c. the coverage explorer: every county, kind by kind, and one county's parts
   await page.click('#pw-cov-open');
   await page.waitForSelector('#pw-cov tr[data-c]', { timeout: 30000 });

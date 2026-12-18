@@ -79,6 +79,7 @@ Updated 2026-12-18.
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
 | Properties side by side (two to six), no combined score | Verified end to end | browser and suite |
 | Saved searches: kept, checked again for tracts entering or leaving | Verified end to end | browser and suite |
+| Saved properties in a pipeline of the portal's stages, with a history | Verified end to end | browser and suite |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
 | Records-desk write routes need a writer | Tested | suite: a read-only key gets 403; pricing stays a read |
 | Records-desk plan checks and party names for keys | Not started | changes what customers see; its own change |

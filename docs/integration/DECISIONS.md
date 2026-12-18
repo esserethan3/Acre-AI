@@ -185,3 +185,10 @@ the first page it shows, so no tract is said to have entered or left because ano
 order; its times are when the search ran. *Why:* the master plan's saved searches, and its rules that a change is
 reported only when observed and that refresh dates stay apart from event dates.
 
+**D-39 · A saved property's pipeline is the portal's own (2026-12-18).** The stages are those of the portal's site
+pipeline, held equal to them by the suite; rejecting or closing needs a reason, as in the portal; each move is kept
+with its time, its reason and the member's id. A history is built from the workspace's own rows (the saved row,
+its snapshots, its moves) and names no one: an entry is the caller's own or another member's. *Why:* the master
+plan's saved properties, acquisition pipelines and project history, in one vocabulary across both products, and
+without reading the portal's people or showing a name.
+

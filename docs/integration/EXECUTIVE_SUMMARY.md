@@ -343,9 +343,9 @@ boundary waiting on an outline and the surface constraints in progress.
 
 - **Acre alone:** unchanged, `python3 platform/portal/app.py` or `deploy/docker-compose.yml`. Leave
   `ACRE_INTEGRATION` unset and nothing of the integration is mounted or created.
-- **Acre with the integration:** set `ACRE_INTEGRATION=on`; the seven tables are created at start-up by
+- **Acre with the integration:** set `ACRE_INTEGRATION=on`; the eight tables are created at start-up by
   `create table if not exists`. Rollback: switch it off and restart (data kept), or after a backup run
-  `store.ROLLBACK` (seven `drop table if exists`). The preview stays off unless `ACRE_INTEGRATION_PREVIEW=on`.
+  `store.ROLLBACK` (eight `drop table if exists`). The preview stays off unless `ACRE_INTEGRATION_PREVIEW=on`.
 - **Renovo alone:** unchanged; PostGIS from its `docker-compose.yml`, its schema in order, its loaders, then
   `python -m uvicorn api.main:app --port 8000` from `renovo/`. Without `RENOVO_ACRE_INTEGRATION` it mounts
   nothing of Acre's and shows no tab. Before any shared use it needs the fixes in section 11.

@@ -155,14 +155,15 @@ workspace. Nothing is sent anywhere. Logged. The report ticks a verified item an
 
 ### GET /saved — feature `land`
 `{"saved": [{"id", "workspace_id", "project_id", "uid", "county", "dossier", "requirement", "demand", "note",
-"created_by", "at"}]}`, newest first.
+"created_by", "at", "stage", "stage_at", "stage_reason"}], "stages": [{"id", "label"}]}`, newest first. A row
+not yet moved stands at `identified` since it was saved; `stages` are the portal's own, in its order.
 
 ### POST /saved — feature `land`, role admin or analyst
 Body `{"uid", "project_id"?, "min_acres"?, "max_acres"?, "demand"?: {"value", "unit", "days"}, "note"?}`.
 `project_id` must be a project the user may open. `{"id", "uid", "project_id"}`. Logged.
 
 ### DELETE /saved/{id} — feature `land`, role admin or analyst
-`{"deleted": id}`; `404` for a row outside the workspace. The row's snapshots go with it. Logged.
+`{"deleted": id}`; `404` for a row outside the workspace. The row's snapshots and moves go with it. Logged.
 
 ### GET /saved/{id}/changes — feature `land`
 What has changed in a saved property's records since its last snapshot (one is kept when it is saved):
@@ -176,6 +177,17 @@ before monitoring existed has no snapshot: `since` is `null`, `changes` is empty
 ### POST /saved/{id}/snapshot — feature `land`, role admin or analyst
 Acknowledge the records as they are now: a new snapshot, against which the next check is held.
 `{"saved_id", "taken"}`. Logged.
+
+### PATCH /saved/{id} — feature `land`, role admin or analyst
+Body `{"stage", "reason"?}`: move the saved property to any of the portal's pipeline stages (identified, viewed,
+contacted, interested, loi, diligence, rejected, closed). Rejecting or closing needs a reason (`422` without one);
+the stage it is at already is `409`. Each move is kept. `{"saved_id", "from", "stage", "reason", "at"}`. Logged;
+nothing is sent.
+
+### GET /saved/{id}/history — feature `land`
+`{"saved_id", "uid", "stage", "events": [{"at", "kind": "saved" | "snapshot" | "stage", "from"?, "to"?,
+"reason"?, "by_you"}], "labels", "note"}`, newest first, built from the workspace's own rows: the saved row, its
+snapshots and its moves. No one is named: `by_you` says whether the caller did it.
 
 ### GET /searches — feature `land`
 `{"searches": [{"id", "kind", "name", "params", "project_id", "at", "checked_at", "matched", "counts"}]}`, newest

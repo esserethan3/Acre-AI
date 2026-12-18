@@ -30,6 +30,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 19. The report as PDF, an Excel workbook and KML (suite 113, browser 30).
 20. Properties side by side from the pilot list, no combined score (suite 114, browser 31).
 21. Saved searches, checked again for the tracts that entered or left (suite 117, browser 33).
+22. A pipeline of the portal's own stages for saved properties, and each one's history (suite 119, browser 35).
 
 ## Next, in order
 

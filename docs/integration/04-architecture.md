@@ -31,7 +31,7 @@ flowchart LR
 
 | Flag | Default | Effect |
 |---|---|---|
-| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the seven tables |
+| `ACRE_INTEGRATION` | off | mounts the router and `/property`; creates the eight tables |
 | `ACRE_INTEGRATION_RENOVO` | off | allows the Renovo client (also needs `RENOVO_API_URL`) |
 | `ACRE_INTEGRATION_PARTY_NAMES` | off | reserved; nothing reads names yet, and no plan has `title.parties` |
 | `ACRE_INTEGRATION_PREVIEW` | off | serves the public preview and `/preview` without a sign-in ([EMBED.md](EMBED.md)) |
@@ -97,15 +97,16 @@ answers `not_configured`. The workspace builds the same way whatever Renovo answ
 
 ## Storage
 
-Seven additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
+Eight additive tables in the portal's own SQLite database, created by `store.ensure()` when the flag is on:
 `integ_reviews` (workspace, match, property, decision, reviewer, note, time), `integ_saved` (workspace,
 project, property, county, dossier, requirement, demand, note, creator, time), `integ_snapshots` (workspace,
 saved row, property, taker, time, the snapshot of record facts that monitoring compares against),
 `integ_requests` (workspace, property, checklist item, state, note, source, creator, times), and the public
 preview's `integ_events` (kind, time, the browser's random session token, county, outcome; no address or name)
-and `integ_demo_requests` (a demonstration request, kept for the operator's workspace alone); and `integ_searches`
-(workspace, project, kind, name, parameters, creator, times, the tracts matched when last acknowledged).
-Rollback is `store.ROLLBACK`, which drops the seven. No existing table is altered.
+and `integ_demo_requests` (a demonstration request, kept for the operator's workspace alone); `integ_searches`
+(workspace, project, kind, name, parameters, creator, times, the tracts matched when last acknowledged); and
+`integ_stage_moves` (workspace, saved row, time, the member's id, from, to, why). Rollback is `store.ROLLBACK`,
+which drops the eight. No existing table is altered.
 
 ## Access
 

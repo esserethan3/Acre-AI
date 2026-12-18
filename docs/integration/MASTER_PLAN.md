@@ -65,6 +65,8 @@ authorization · Requires additional data.
   to end
 - [x] Saved searches: the three searches kept, and checked again for the tracts entering or leaving their matches —
   Verified end to end
+- [x] Acquisition pipeline: saved properties moved along the portal's own stages, each move kept, and each one's
+  history — Verified end to end
 - [x] Professional exports (Markdown, HTML, PDF, CSV, GeoJSON, KML, Excel) — Verified end to end
 - [x] Product entitlements for the integration's routes — Tested
 

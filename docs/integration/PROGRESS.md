@@ -2,6 +2,16 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — a pipeline and a history for saved properties (Phase 5)
+
+- The saved searches passed the repository's whole gate and were pushed (3bdf826d, 62c39180).
+- A saved property moves along the portal's own pipeline stages from its Activity tab; rejecting or closing it
+  needs a reason, and each move is kept (D-39). Its history lists the save, each snapshot of its records and each
+  move, newest first, each marked as the user's own or another member's: no one is named.
+- **Saved properties** lists the workspace's saved properties by stage, the pipeline at a glance.
+- A new additive table, `integ_stage_moves`, in the rollback: eight tables in all.
+- Tests: suite 119 of 119; type check clean; property browser check 35 of 35.
+
 ## 2026-12-18 — saved searches (Phase 5)
 
 - The comparison passed the repository's whole gate and was pushed (cb902619, 76ca4d76).

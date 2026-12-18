@@ -725,6 +725,42 @@ if MARTIN and os.path.isfile(REGISTER):
         check(ch4["since"] is None and ch4["changes"] == [] and "take one" in ch4["note"]
               and ch5["since"] and ch5["changes"] == [],
               "a saved property without a snapshot says so, never \"no change\"; taking one starts the watch")
+        sp_url = f"/api/v1/integration/saved/{sv['id']}"
+        mv2 = lambda body, who="ana": cl.patch(sp_url, json=body, headers=H(who)).status_code  # noqa: E731
+        st_codes = [mv2({"stage": "bought"}), mv2({"stage": "rejected"}), mv2({"stage": "identified"}),
+                    mv2({"stage": "viewed"}, "vic"), mv2({"stage": "viewed"}, "oth"),
+                    mv2({"stage": "viewed", "reason": "  first look at   the records "}),
+                    mv2({"stage": "closed", "reason": "the survey settled the acreage"})]
+        hist_ = cl.get(f"{sp_url}/history", headers=H("vic")).json()
+        listed2 = cl.get("/api/v1/integration/saved", headers=H("ana")).json()
+        row2 = next(r for r in listed2["saved"] if r["id"] == sv["id"])
+        portal_db = open(os.path.join(ROOT, "platform", "portal", "db.py"), encoding="utf-8").read()
+        m_st = re.search(r"(?m)^STAGES = \((.*)\)$", portal_db)
+        portal_stages = re.findall(r'"([a-z]+)"', m_st.group(1)) if m_st else []
+        check(st_codes == [422, 422, 409, 403, 404, 200, 200]
+              and row2["stage"] == "closed" and row2["stage_reason"] == "the survey settled the acreage"
+              and [e["kind"] for e in hist_["events"]] == ["stage", "stage", "snapshot", "saved"]
+              and hist_["events"][1]["reason"] == "first look at the records"
+              and (hist_["events"][1]["from"], hist_["events"][1]["to"]) == ("identified", "viewed")
+              and hist_["stage"] == "closed" and not any(e["by_you"] for e in hist_["events"])
+              and [s["id"] for s in listed2["stages"]] == portal_stages == list(IAPI.STAGES)
+              and cl.get(f"{sp_url}/history", headers=H("oth")).status_code == 404,
+              "a saved property moves along the portal's own stages: an unknown stage, rejecting or closing without "
+              "a reason, the stage it is at, a viewer and another workspace are refused; each move is kept with its "
+              "reason, and its history shows the moves, the snapshot and the save, another member's to a viewer")
+        sv2 = cl.post("/api/v1/integration/saved", json={"uid": uid}, headers=H("ana")).json()
+        cl.patch(f"/api/v1/integration/saved/{sv2['id']}", json={"stage": "loi"}, headers=H("ana"))
+        cl.delete(f"/api/v1/integration/saved/{sv2['id']}", headers=H("ana"))
+        left_ = q("select id from integ_stage_moves where saved_id=?", (sv2["id"],))
+        sv3 = cl.post("/api/v1/integration/saved", json={"uid": uid}, headers=H("ana")).json()
+        row3 = next(r for r in cl.get("/api/v1/integration/saved", headers=H("ana")).json()["saved"]
+                    if r["id"] == sv3["id"])
+        h3 = cl.get(f"/api/v1/integration/saved/{sv3['id']}/history", headers=H("ana")).json()
+        cl.delete(f"/api/v1/integration/saved/{sv3['id']}", headers=H("ana"))
+        check(left_ == [] and row3["stage"] == "identified" and row3["stage_reason"] is None
+              and [e["kind"] for e in h3["events"]] == ["snapshot", "saved"] and all(e["by_you"] for e in h3["events"]),
+              "a removed saved property takes its moves with it, so a later one given its id starts at identified; "
+              "the history of one's own saved property is one's own")
         hl = cl.get("/api/v1/integration/health", headers=H("ana")).json()
         check(hl["sources"]["renovo"]["status"] == "not_configured" and "flags" in hl,
               "health reports the flags and that Renovo is not configured")
@@ -1159,8 +1195,8 @@ if MARTIN and os.path.isfile(REGISTER):
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
         check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_requests", "integ_reviews",
-                                             "integ_saved", "integ_searches", "integ_snapshots"],
-              "with the flag on, the portal's database gains the seven integration tables and nothing else")
+                                             "integ_saved", "integ_searches", "integ_snapshots", "integ_stage_moves"],
+              "with the flag on, the portal's database gains the eight integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

@@ -87,7 +87,7 @@ function renderTabs() {
 async function loadWatch(uid) {
   const box = () => $('#pw-watch');
   try {
-    const s = ((await api(`${API}/saved`)).saved || []).filter(r => r.uid === uid);
+    const all = await api(`${API}/saved`), s = (all.saved || []).filter(r => r.uid === uid);
     if (!box()) return;
     if (!s.length) { box().innerHTML = '<p class="mute">Not saved here. Save it to a project to watch its records.</p>'; return; }
     const c = await api(`${API}/saved/${s[0].id}/changes`);
@@ -101,7 +101,33 @@ async function loadWatch(uid) {
       + `<p class="small mute">${esc(note.charAt(0).toUpperCase() + note.slice(1))}.</p>`;
     const ack = $('#pw-ack');
     if (ack) ack.onclick = async () => { try { await api(`${API}/saved/${s[0].id}/snapshot`, {method: 'POST'}); loadWatch(uid); } catch (err) { toast(err.message); } };
+    const h = await api(`${API}/saved/${s[0].id}/history`);
+    if (!box()) return;
+    box().insertAdjacentHTML('beforeend', pipeline(s[0], all.stages || [], h));
+    bindStage(s[0].id, uid);
   } catch (err) { if (box()) box().innerHTML = `<p class="mute">${esc(err.message)}</p>`; }
+}
+
+// the pipeline: a saved property moved along the portal's own stages, each move kept; no one is named
+const stageWord = (stages, id) => (stages.find(x => x.id === id) || {label: id}).label;
+function pipeline(row, stages, h) {
+  const w = id => esc(stageWord(stages, id));
+  const line = e => e.kind === 'saved' ? `Saved (${w(e.to)})` : e.kind === 'snapshot' ? 'A snapshot of its records kept'
+    : `${w(e.from)} → ${w(e.to)}${e.reason ? ': ' + esc(e.reason) : ''}`;
+  return `<h3>Pipeline</h3><p>Stage: <b>${w(row.stage)}</b> since ${esc(ssWhen(row.stage_at))}${row.stage_reason ? ' (' + esc(row.stage_reason) + ')' : ''}.</p>
+    <form id="pw-stage" class="row"><label>Move to <select name="stage">${stages.filter(x => x.id !== row.stage).map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('')}</select></label>
+      <label class="grow">Why <input name="reason" maxlength="500" placeholder="needed to reject or close it"></label><button class="sm" type="submit">Move</button></form>
+    <h3>History</h3><ul class="pw-hist" id="pw-hist">${h.events.map(e => `<li><span class="small mute">${esc(ssWhen(e.at))}</span> ${line(e)} <span class="small mute">(${e.by_you ? 'you' : 'another member'})</span></li>`).join('')}</ul>
+    <p class="small mute">${esc(h.note.charAt(0).toUpperCase() + h.note.slice(1))}.</p>`;
+}
+function bindStage(sid, uid) {
+  const f = $('#pw-stage'); if (!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    try { await api(`${API}/saved/${sid}`, {method: 'PATCH', body: {stage: v.stage, reason: v.reason}}); toast('Moved'); loadWatch(uid); }
+    catch (err) { toast(err.message); }
+  };
 }
 
 // verification requests: each checklist item tracked from open to verified; nothing is sent from here
@@ -480,6 +506,21 @@ async function showSearches() {
   });
 }
 $('#pw-ss-open').addEventListener('click', showSearches);
+// the saved properties of the workspace, by stage: the pipeline at a glance
+async function showSaved() {
+  $('#pw-err').textContent = '';
+  const box = $('#pw-results');
+  box.innerHTML = '<p class="mute">Reading the saved properties…</p>';
+  let r; try { r = await api(`${API}/saved`); } catch (err) { box.innerHTML = ''; if (err.message !== 'sign in') $('#pw-err').textContent = err.message; return; }
+  const rows = r.saved || [], at = st => rows.filter(x => x.stage === st.id);
+  box.innerHTML = '<h2>Saved properties, by stage</h2>' + (rows.length ? (r.stages || []).filter(st => at(st).length).map(st => `<h3>${esc(st.label)} (${at(st).length})</h3>`
+    + at(st).map(x => `<div class="pw-hit"><div style="flex:1;min-width:0"><b class="mono">${esc(x.uid)}</b>
+      <span class="mute small">${esc(x.county)} County · saved ${esc(ssWhen(x.at))} · ${esc(st.label)} since ${esc(ssWhen(x.stage_at))}${x.stage_reason ? ' · ' + esc(x.stage_reason) : ''}</span></div>
+      <button class="sm pri" data-uid="${esc(x.uid)}">Open</button></div>`).join('')).join('')
+    : '<p class="mute">Nothing saved here yet: open a property and save it to a project.</p>');
+  bindOpen();
+}
+$('#pw-sp-open').addEventListener('click', showSaved);
 $('#pw-find').addEventListener('submit', async e => {
   e.preventDefault(); $('#pw-err').textContent = '';
   const q = new FormData(e.target).get('q');

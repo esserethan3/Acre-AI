@@ -3,6 +3,26 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — sixteenth milestone: a pipeline and a history for saved properties
+
+**Integration suite** — **119 passed, 0 failed**. New checks: the saved pilot tract moved along the
+portal's own stages, which the suite reads from `platform/portal/db.py`; an unknown stage, rejecting or closing
+without a reason, the stage it is at, a viewer and another workspace refused (422, 422, 409, 403, 404); moved to
+viewed and then closed, each with its reason; its history the two moves, the snapshot and the save, newest first,
+another member's to a viewer; and a removed saved property taking its moves with it, so a later one given its id
+starts at identified; the portal's database gains eight tables.
+
+**Property browser check** — **35 passed, 0 failed**. New checks: the saved tract moved to viewed
+from its Activity tab with a reason, its history keeping the move as the user's own; the saved properties listed
+by stage, the tract under viewed.
+
+## 2026-12-18 — the gate for the saved-searches milestone
+
+`sh platform/checks.sh --pyright` on 62c39180 (the saved searches, 3bdf826d, and the summary's refresh),
+16:47:42–17:03:24Z (15.7 min): **all checks passed**; the integration suite inside it 117 of 117; Pyright 1.1.408
+over 835 files, 798 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own negative
+examples. Pushed 17:03:27Z.
+
 ## 2026-12-18 — fifteenth milestone: saved searches
 
 **Integration suite** — **117 passed, 0 failed**. New checks: the project search for 600 to 700 acres

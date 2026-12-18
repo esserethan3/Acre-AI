@@ -198,6 +198,11 @@ holds the search's own route parameters; `uids_json` and `counts_json` hold the 
 its counts, when it was last acknowledged (`checked_at`). A check compares a new run's ids with these; its times
 are when the search ran, not event dates (D-38).
 
+The pipeline adds `integ_stage_moves(id, workspace_id, saved_id, at, user_id, from_stage, to_stage, reason)`,
+indexed by workspace, saved row and time. The stages are the portal's own (`platform/portal/db.py`): identified,
+viewed, contacted, interested (owner interested), loi (LOI), diligence, rejected, closed. A saved row without a
+move stands at identified since it was saved; a history is that row, its snapshots and its moves (D-39).
+
 A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
 `taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
 register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked

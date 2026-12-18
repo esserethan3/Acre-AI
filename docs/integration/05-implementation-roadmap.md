@@ -21,6 +21,8 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 12. The coverage explorer: 254 counties, seven kinds each, counted from the stores held here.
 13. The public preview (check, find, the demonstration, coverage, a request), its analytics, and the component to
     embed on a website (suite 103, preview check 11).
+14. Feasibility: the user's low, base and high scenarios through stated formulas, in the Financial tab and the
+    report (suite 105, browser 24).
 
 ## Next, in order
 

@@ -3,6 +3,25 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — eighth milestone: feasibility
+
+**Integration suite** — **105 passed, 0 failed**. New checks: the formulas worked by hand on one scenario
+(price per acre 1,000 on 638.1 acres; well drilling 100,000 with a 10% contingency; 5% simple financing over ten
+years: total 1,122,150; water 110,000 over 11,200 acre-feet; net present value at 8% matched to the cent; an
+internal rate of return of 15.2382% for 100 against 30 a year for five years, and none for no income); nothing is
+worked without an input; bad inputs are refused with the reason; through the API, the scenarios run on both
+measures ($638,100 and $625,000 of land at 1,000 an acre) and the stated 1 MGD demand, for a viewer too; the
+report carries the section with its formulas.
+
+**Property browser check** — **24 passed, 0 failed**. New check: the Financial tab's form, a base scenario
+entered, the results on both acreage measures with the formulas and a link to the report.
+
+## 2026-12-18 — the gate for the seventh milestone
+
+`sh platform/checks.sh --pyright` on 1ab675c3 (the public preview), 12:57:21–13:14:15Z (16.9 min): **all checks
+passed**; the integration suite inside it 103 of 103; Pyright 1.1.408 over 832 files, 795 held clean, 37 on the
+pending list; the six FAIL lines are the delinquency suite's own negative examples. Pushed 13:14:17Z.
+
 ## 2026-12-18 — seventh milestone: the public preview
 
 **Integration suite** — **103 passed, 0 failed**. New checks: the preview answers nothing with its flag off;

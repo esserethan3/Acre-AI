@@ -132,3 +132,10 @@ sent during development.
 section 20 asks for flagged changes to the homepage if its source is available, and otherwise for a reusable
 component; `renovo/web/index.html` is Renovo's analyst map, not the homepage. Nothing was published.
 
+**D-31 · Feasibility runs on the user's figures, with its formulas shown (2026-12-18).** Every money input is
+entered per scenario; the tract supplies its acreage by each measure and the stated water demand; a figure
+without its inputs is left empty with what it needs. *Why:* the master plan forbids fabricated construction costs
+and market prices and asks for formulas in the exports. Acre's own lot model (`landfinance.py`) was not joined:
+its asking-price bands are for residential lots in thirteen Hill Country and Central Texas counties, none of them
+Martin, and would read as evidence for an industrial project they do not describe.
+

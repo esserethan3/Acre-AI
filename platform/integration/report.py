@@ -41,6 +41,60 @@ def _lens_lines(lz: dict | None) -> list[str]:
     return out + [f"The lens is {lz.get('is_not')}.", ""]
 
 
+FIGURES = (("land_cost", "Land cost", "$"), ("acquisition_total", "Acquisition total", "$"),
+           ("water_development", "Water development", "$"), ("development_total", "Development total", "$"),
+           ("financing", "Financing", "$"), ("total_project_cost", "Total project cost", "$"),
+           ("cost_per_gross_acre", "Cost per gross acre", "$"), ("cost_per_usable_acre", "Cost per usable acre", "$"),
+           ("water_cost_per_acre_foot", "Water cost per acre-foot", "$"),
+           ("water_cost_per_thousand_gallons", "Water cost per 1,000 gallons", "$"),
+           ("operating_total", "Operating total", "$"), ("net_cash_per_year", "Net cash a year", "$"),
+           ("break_even_revenue_per_year", "Break-even revenue a year", "$"),
+           ("years_to_recover", "Years to recover", "yr"), ("return_on_investment", "Return on investment", "%"),
+           ("net_present_value", "Net present value", "$"), ("internal_rate_of_return", "Internal rate of return", "%"))
+
+
+def _figure(v, unit: str) -> str:
+    if v is None:
+        return "needs an input"
+    if unit == "$":
+        return f"${v:,.0f}" if abs(v) >= 100 else f"${v:,.2f}"
+    if unit == "%":
+        return f"{v * 100:.1f}%"
+    return f"{v:,.1f}"
+
+
+def _feasibility_lines(fz: dict | None) -> list[str]:
+    """The user's scenarios as the report's section: the inputs as entered, each figure by scenario and acreage
+    measure, the sensitivity of the base scenario, and every formula used."""
+    if not fz or not fz.get("scenarios"):
+        return []
+    ac, sc = fz["acreage"], fz["scenarios"]
+    out = ["## Financial scenarios (the user's assumptions)", "", f"*{fz['never'][:1].upper() + fz['never'][1:]}.*", "",
+           f"Acreage: the mapped outline's {_n(ac.get('mapped'))} ac (measured) and the roll's "
+           f"{_n(ac.get('appraisal'))} ac (reported)."
+           + (f" Water demand: {fz['water_demand_afy']:,.1f} acre-feet a year." if fz.get("water_demand_afy") else ""),
+           "", "### Inputs", "", "| Input | " + " | ".join(s["scenario"] for s in sc) + " |",
+           "|---" * (len(sc) + 1) + "|"]
+    for k, meta in fz["inputs"].items():
+        if any(k in s["inputs"] for s in sc):
+            out.append(f"| {meta['label']} ({meta['unit']}) | "
+                       + " | ".join(f"{s['inputs'][k]['value']:,.2f}".rstrip("0").rstrip(".") if k in s["inputs"]
+                                    else "" for s in sc) + " |")
+    cols = [(s, m) for s in sc for m in s["by_measure"]]
+    out += ["", "### Results", "", "| Figure | " + " | ".join(f"{s['scenario']}, {m} acres" for s, m in cols) + " |",
+            "|---" * (len(cols) + 1) + "|"]
+    for key, label, unit in FIGURES:
+        out.append(f"| {label} | " + " | ".join(_figure(s["by_measure"][m]["figures"].get(key), unit)
+                                               for s, m in cols) + " |")
+    sens = fz.get("sensitivity") or {}
+    if sens.get("rows"):
+        what = sens["rows"][0]["measure"].replace("_", " ")
+        out += ["", f"### Sensitivity ({sens['scenario']} scenario, {sens['measure']} acres)", "",
+                f"| Input moved 10% either way | Swing in the {what} |", "|---|---|"]
+        out += [f"| {r['input']} | ${r['swing']:,.0f} |" for r in sens["rows"][:10]]
+    return out + ["", "### Formulas", ""] + [f"- {f}" for f in fz["formulas"]] + [""]
+
+
 def markdown(ws: dict) -> str:
     t, o = ws["tabs"], ws["tabs"]["overview"]
     ac, req = o["acreage"], o.get("requirement")
@@ -55,6 +109,7 @@ def markdown(ws: dict) -> str:
     else:
         L += _dossier_dates(snap)
     L += _rest(ws)
+    L += _feasibility_lines((t.get("financial") or {}).get("feasibility"))
     return "\n".join(L) + "\n"
 
 
@@ -196,6 +251,8 @@ def to_html(ws: dict) -> str:
             out.append(f"<h1>{html.escape(line[2:])}</h1>")
         elif line.startswith("## "):
             out.append(f"<h2>{html.escape(line[3:])}</h2>")
+        elif line.startswith("### "):
+            out.append(f"<h3>{html.escape(line[4:])}</h3>")
         elif line.startswith("- "):
             out.append(f"<p>• {html.escape(line[2:])}</p>")
         elif line.strip():

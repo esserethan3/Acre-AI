@@ -74,6 +74,17 @@ presentation reads it): `{"uid", "what", "read_at", "basis": "reported", "distri
 "availability", "correlation_id"}`. Cached for ten minutes; the first read takes about twenty seconds. The
 Markdown and HTML reports carry it for a plan with `water.advanced`; the CSV and the places file do not wait for it.
 
+### GET /property/{uid}/feasibility — feature `land`
+The user's own scenarios worked through stated formulas. Query: the workspace's parameters (for the water
+demand) and up to three scenarios as `low.<input>`, `base.<input>`, `high.<input>`, each input one of
+`purchase_price`, `price_per_acre`, `acquisition_expenses`, `survey_expenses`, `title_expenses`, `well_drilling`,
+`pumping_equipment`, `water_storage`, `pipeline`, `electrical`, `roads`, `site_preparation`, `clearing`, `grading`,
+`permitting`, `contingency_pct`, `financing_rate_pct`, `operating_per_year`, `revenue_per_year`, `hold_years` (a
+whole number), `discount_rate_pct`, `usable_acres`. Answer: `{"acreage", "water_demand_afy", "scenarios":
+[{"scenario", "inputs", "by_measure": {"mapped" | "appraisal": {"figures", "needs"}}}], "sensitivity",
+"formulas", "inputs", "basis": "estimated", "never"}`. A figure whose inputs are missing is `null`, and `needs`
+says what it needs. A bad number is `422`. `report.md` and `report.html` take the same keys and add the section.
+
 ### GET /projects/search — feature `land`
 Query: `q` (a sentence, read by the portal's own parser), or `county` (comma-separated), `min_acres`,
 `max_acres`, `water_afy`; `limit` (1–200, default 25). `{"query", "understood", "order", "counts":

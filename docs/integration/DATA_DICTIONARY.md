@@ -101,6 +101,16 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 | `unresolved_citations` | citations made by read instruments, by status: not located, not read yet, not delivered |
 | `search_limits` | the index's own limits by years, as the dossier records them |
 
+## Feasibility (platform/integration/feasibility.py)
+
+Inputs are the user's alone, per scenario (low, base, high), and the platform supplies none. Figures, each on the
+mapped outline's acres and on the roll's: land cost, acquisition total, water development, development total,
+financing, total project cost, cost per gross and per usable acre, water cost per acre-foot and per thousand
+gallons, operating total, net cash a year, break-even revenue a year, years to recover, return on investment, net
+present value and internal rate of return. Sensitivity: each money input of the base scenario moved 10% either
+way, ranked by its swing in the net present value (or the total cost). Every figure is `estimated`; the formulas
+are returned with it and printed in the report.
+
 ## Coverage (platform/integration/coverage.py)
 
 Each kind's parts, and the store each part is counted from:

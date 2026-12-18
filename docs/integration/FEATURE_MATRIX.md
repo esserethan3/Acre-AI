@@ -53,7 +53,7 @@ Updated 2026-12-18.
 | Ownership with owners withheld | Tested | suite: no party name reaches any answer |
 | Infrastructure layers | Requires additional data | read live per site by the portal, not here |
 | Parcel assembly in the workspace | Requires additional data | StratMap outlines |
-| Financial: reported value and assumptions | Implemented | no costs are supplied by the platform |
+| Financial: reported value, and the user's scenarios | Verified end to end | no cost or price is supplied here |
 | Due diligence checklist | Tested | suite and page |
 | Save to a project | Verified end to end | browser |
 | Exports: Markdown, HTML, CSV, GeoJSON | Verified end to end | browser |
@@ -68,7 +68,7 @@ Updated 2026-12-18.
 | Project-specific order with reasons | Implemented | a stated order, no score; scoring unchanged |
 | Water evidence search (facts at each tract's point) | Verified end to end | browser and suite |
 | Parcel assembly with integrated research | Not started | needs outlines |
-| Development feasibility and scenarios | Not started | Acre's underwriting exists; not joined |
+| Feasibility: low, base and high scenarios, formulas shown | Verified end to end | browser; suite worked by hand |
 | Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |
 | Verification requests from the workspace | Not started | Acre's research flow exists |
 | Coverage explorer: 254 counties, seven kinds each | Verified end to end | browser: the table, Martin's parts |

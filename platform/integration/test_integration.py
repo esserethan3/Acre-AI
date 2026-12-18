@@ -678,6 +678,45 @@ if MARTIN and os.path.isfile(REGISTER):
               and cl.get("/api/v1/integration/projects/search?county=Martin", headers=H("ana")).status_code == 422,
               "a project search without a county, or without an acreage, is refused with the reason")
 
+        print("\nfeasibility: the user's scenarios through stated formulas")
+        from integration import feasibility as FZ  # noqa: E402
+        sc_, probs_ = FZ.parse({"base.price_per_acre": "1000", "base.well_drilling": "100000",
+                                "base.contingency_pct": "10", "base.financing_rate_pct": "5", "base.hold_years": "10",
+                                "base.revenue_per_year": "150000", "base.operating_per_year": "20000",
+                                "base.discount_rate_pct": "8", "low.price_per_acre": "abc", "high.hold_years": "2.5",
+                                "x.y": "1"})
+        one = FZ.compute(sc_["base"], 638.1, 1120.0)["figures"]
+        check(probs_ == ["low price per acre is not a number",
+                         "high holding period is a whole number of years, at least one"]
+              and one["land_cost"] == 638100.0 and one["development_total"] == 110000.0
+              and one["financing"] == round((638100 + 110000) * 0.05 * 10, 4)
+              and one["total_project_cost"] == round(748100 * 1.5, 4)
+              and abs(one["net_present_value"] - (-1122150 + 130000 * sum(1.08 ** -t for t in range(1, 11)))) < 0.01
+              and one["water_cost_per_acre_foot"] == round(110000 / 11200, 4)
+              and FZ.irr(100.0, 30.0, 5) == 0.152382 and FZ.irr(100.0, 0.0, 5) is None
+              and FZ.compute({}, 638.1, None)["figures"]["total_project_cost"] is None,
+              "the feasibility formulas, worked by hand: land by the acre, a contingency, simple-interest financing, "
+              "the cost of water per acre-foot, net present value and internal rate of return; nothing without an "
+              "input")
+        fq = {"min_acres": 630, "demand": 1, "unit": "mgd", "base.price_per_acre": 1000,
+              "base.revenue_per_year": 150000, "base.hold_years": 10, "base.discount_rate_pct": 8,
+              "base.well_drilling": 100000, "low.price_per_acre": 800}
+        fr = cl.get(f"/api/v1/integration/property/{uid}/feasibility", params=fq, headers=H("vic"))
+        frj = fr.json()
+        base_ = next(s for s in frj["scenarios"] if s["scenario"] == "base")
+        rmd = cl.get(f"/api/v1/integration/property/{uid}/report.md", params=fq, headers=H("ana")).text
+        check(fr.status_code == 200 and [s["scenario"] for s in frj["scenarios"]] == ["low", "base"]
+              and base_["by_measure"]["mapped"]["figures"]["land_cost"] == round(638.1 * 1000, 4)
+              and base_["by_measure"]["appraisal"]["figures"]["land_cost"] == 625000.0
+              and 1120 < frj["water_demand_afy"] < 1121 and frj["sensitivity"]["rows"]
+              and "## Financial scenarios (the user's assumptions)" in rmd and "| Total project cost |" in rmd
+              and "net present value = " in rmd
+              and cl.get(f"/api/v1/integration/property/{uid}/feasibility?base.hold_years=0",
+                         headers=H("ana")).status_code == 422
+              and cl.get(f"/api/v1/integration/property/{uid}/feasibility", headers=H("ana")).json()["scenarios"] == [],
+              "the scenarios run on both acreage measures and the stated demand, for a viewer too; the report carries "
+              "them with their formulas; a bad input is refused; with no input nothing is worked out")
+
         print("\nthe public preview (no sign-in; counts and dates only; events, requests and analytics)")
         from integration import preview as PRV  # noqa: E402
         check(cl.get("/api/v1/integration/preview/coverage").status_code == 404

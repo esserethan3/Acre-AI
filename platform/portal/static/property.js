@@ -64,6 +64,7 @@ function renderTabs() {
   if (TAB === 'risks') bindReviews();
   if (TAB === 'water' && WS.tabs.water.oilfield_water.route) loadLens(WS.uid);
   if (TAB === 'activity') loadWatch(WS.uid);
+  if (TAB === 'financial') loadFeas(WS.uid);
 }
 
 async function loadWatch(uid) {
@@ -84,6 +85,53 @@ async function loadWatch(uid) {
     const ack = $('#pw-ack');
     if (ack) ack.onclick = async () => { try { await api(`${API}/saved/${s[0].id}/snapshot`, {method: 'POST'}); loadWatch(uid); } catch (err) { toast(err.message); } };
   } catch (err) { if (box()) box().innerHTML = `<p class="mute">${esc(err.message)}</p>`; }
+}
+
+// the feasibility scenarios: the user's inputs, kept while the page is open, worked through by the API's formulas
+const FEAS_IN = {};
+const FEAS_GROUPS = [['Land', ['purchase_price', 'price_per_acre', 'acquisition_expenses', 'survey_expenses', 'title_expenses', 'usable_acres']],
+  ['Water', ['well_drilling', 'pumping_equipment', 'water_storage', 'pipeline']],
+  ['Site', ['electrical', 'roads', 'site_preparation', 'clearing', 'grading', 'permitting', 'contingency_pct']],
+  ['Money', ['financing_rate_pct', 'operating_per_year', 'revenue_per_year', 'hold_years', 'discount_rate_pct']]];
+const FEAS_FIG = [['land_cost', 'Land cost', '$'], ['acquisition_total', 'Acquisition total', '$'], ['water_development', 'Water development', '$'],
+  ['development_total', 'Development total', '$'], ['financing', 'Financing', '$'], ['total_project_cost', 'Total project cost', '$'],
+  ['cost_per_gross_acre', 'Cost per gross acre', '$'], ['cost_per_usable_acre', 'Cost per usable acre', '$'],
+  ['water_cost_per_acre_foot', 'Water cost per acre-foot', '$'], ['water_cost_per_thousand_gallons', 'Water cost per 1,000 gallons', '$'],
+  ['operating_total', 'Operating total', '$'], ['net_cash_per_year', 'Net cash a year', '$'], ['break_even_revenue_per_year', 'Break-even revenue a year', '$'],
+  ['years_to_recover', 'Years to recover', 'yr'], ['return_on_investment', 'Return on investment', '%'], ['net_present_value', 'Net present value', '$'],
+  ['internal_rate_of_return', 'Internal rate of return', '%']];
+const feasCell = (v, u) => v === null || v === undefined ? '<span class="mute small">needs an input</span>'
+  : u === '$' ? (v < 0 ? '−$' : '$') + num(Math.abs(v), Math.abs(v) >= 100 ? 0 : 2) : u === '%' ? num(v * 100, 1) + '%' : num(v, 1);
+async function loadFeas(uid, inputs) {
+  const box = () => $('#pw-feas');
+  try {
+    const r = await api(`${API}/property/${encodeURIComponent(uid)}/feasibility?${qs(Object.assign({}, PARAMS, inputs || {}))}`);
+    if (!box() || WS.uid !== uid || TAB !== 'financial') return;
+    const meta = r.inputs;
+    box().innerHTML = `<form id="pw-feas-form"><div class="tbl"><table><tr><th>Assumption</th><th>Low</th><th>Base</th><th>High</th></tr>${FEAS_GROUPS.map(([g, keys]) => `<tr><th colspan="4">${esc(g)}</th></tr>`
+        + keys.map(k => `<tr><td>${esc(meta[k].label)} <span class="small mute">${esc(meta[k].unit)}</span></td>${['low', 'base', 'high'].map(s => `<td><input name="${s}.${k}" inputmode="decimal" size="10" value="${esc(FEAS_IN[s + '.' + k] || '')}"></td>`).join('')}</tr>`).join('')).join('')}</table></div>
+      <button class="pri" type="submit">Work it through</button></form><div id="pw-feas-out">${feasOut(r, uid)}</div>`;
+    $('#pw-feas-form').onsubmit = e => {
+      e.preventDefault();
+      Object.keys(FEAS_IN).forEach(k => delete FEAS_IN[k]);
+      new FormData(e.target).forEach((v, k) => { if (String(v).trim() !== '') FEAS_IN[k] = String(v).trim(); });
+      loadFeas(uid, FEAS_IN);
+    };
+  } catch (err) { if (box()) box().innerHTML = `<p class="bad">${esc(err.message)}</p>`; }
+}
+function feasOut(r, uid) {
+  if (!r.scenarios.length) return '<p class="mute">Enter at least one assumption, then work it through.</p>';
+  const cols = [];
+  r.scenarios.forEach(s => Object.keys(s.by_measure).forEach(m => cols.push([s, m])));
+  const needs = cols.map(([s, m]) => Object.entries(s.by_measure[m].needs).map(([f, n]) => `${f}: ${n}`)).flat();
+  const sens = r.sensitivity && r.sensitivity.rows.length ? `<h3>Sensitivity <span class="small mute">${esc(r.sensitivity.scenario)} scenario, ${esc(r.sensitivity.measure)} acres; each input moved 10% either way</span></h3>
+    <div class="tbl"><table><tr><th>Input</th><th class="n">Swing in the ${esc(r.sensitivity.rows[0].measure.replace(/_/g, ' '))}</th></tr>${r.sensitivity.rows.slice(0, 8).map(x => `<tr><td>${esc(x.input)}</td><td class="n">$${num(x.swing, 0)}</td></tr>`).join('')}</table></div>` : '';
+  return `<div class="tbl"><table id="pw-feas-res"><tr><th>Figure</th>${cols.map(([s, m]) => `<th class="n">${esc(s.scenario)}<br><span class="small mute">${esc(m)} acres</span></th>`).join('')}</tr>
+    ${FEAS_FIG.map(([k, l, u]) => `<tr><td>${esc(l)}</td>${cols.map(([s, m]) => `<td class="n">${feasCell(s.by_measure[m].figures[k], u)}</td>`).join('')}</tr>`).join('')}</table></div>
+    ${needs.length ? `<p class="small mute">Not worked out: ${esc([...new Set(needs)].join('; '))}.</p>` : ''}${sens}
+    <h3>Formulas</h3><ul class="small">${r.formulas.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <p class="small mute">${esc(r.never.charAt(0).toUpperCase() + r.never.slice(1))}.</p>
+    <p><a href="${API}/property/${encodeURIComponent(uid)}/report.html?${qs(Object.assign({}, PARAMS, FEAS_IN))}" target="_blank" rel="noopener">The report with these scenarios</a></p>`;
 }
 
 const LENS = {};
@@ -179,7 +227,9 @@ const RENDER = {
   assembly: t => unavailable(t.availability) + `<p class="mute">${esc(t.note)}</p>`,
   financial(t) {
     return `<h2>Reported</h2><p>Roll market value, all accounts: ${t.reported.roll_market_value_total == null ? 'not held' : '$' + num(t.reported.roll_market_value_total, 0)} <span class="small mute">${esc(t.reported.basis)}</span></p>
-      <h2>Assumptions you supply</h2>${list(t.assumptions_needed)}<p class="mute">${esc(t.note)}</p>`;
+      <h2>Assumptions you supply</h2>${list(t.assumptions_needed)}<p class="mute">${esc(t.note)}</p>
+      <h2>Scenarios</h2><p class="small mute">Low, base and high: enter what you know in any of them. Each figure is worked from your inputs and the tract's acreage by each measure; the formulas are listed under the results and in the report.</p>
+      <div id="pw-feas"><p class="mute">Reading…</p></div>`;
   },
   risks(t) {
     const cw = WS.identity.crosswalk;

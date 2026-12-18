@@ -14,6 +14,7 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /pilot?county=Martin                   the 25 tracts chosen by rule
     GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
     GET    /property/{uid}/oilfield-lens
+    GET    /property/{uid}/feasibility?base.price_per_acre=&...  the user's scenarios through stated formulas
     GET    /property/{uid}/report.md | report.html | instruments.csv | places.geojson
     GET    /reviews                               the identity matches waiting for a person, with decisions made
     POST   /reviews/{match_id}                    {"uid", "decision": "confirm" | "reject", "note"}
@@ -44,6 +45,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse
 from . import accounts as ACC
 from . import coverage as COV
 from . import entitlements as E
+from . import feasibility as FEAS
 from . import flags as F
 from . import identity as I
 from . import monitor as MON
@@ -442,8 +444,33 @@ def _report_ws(request: Request, uid: str, lens: bool = False) -> tuple[dict, di
     ws = _restrict(_with_reviews(_workspace(hit, p), u["workspace_id"]), plan)
     if lens and E.allowed(plan, "water.advanced"):
         ws["tabs"]["water"]["oilfield_lens"] = _lens(hit)
+    if lens:
+        fz = _feasibility(qp, ws)
+        if fz["scenarios"]:
+            ws["tabs"]["financial"]["feasibility"] = fz
     _h["log"](u["workspace_id"], u.get("id"), f"integration report of {uid}")
     return u, ws
+
+
+def _feasibility(qp, ws: dict) -> dict:
+    scenarios, problems = FEAS.parse(dict(qp))
+    if problems:
+        raise HTTPException(422, "; ".join(problems))
+    t = ws.get("tabs") or {}
+    dem = (t.get("water") or {}).get("demand") or {}
+    return FEAS.model(scenarios, (t.get("overview") or {}).get("acreage") or {}, (dem.get("average") or {}).get("afy"))
+
+
+@router.get("/property/{uid}/feasibility")
+def property_feasibility(request: Request, response: Response, uid: str, min_acres: float | None = None,
+                         max_acres: float | None = None, demand: float | None = None, unit: str = "gpd",
+                         days: float | None = None, peak: float | None = None, yield_gpm: float | None = None):
+    """The user's own scenarios (low, base, high; keys like base.price_per_acre) worked through stated formulas on
+    the property's acreage by each measure and the project's water demand. The platform supplies no price or cost."""
+    cid = _cid(request, response)
+    _user(request, "land")
+    ws = _workspace(_resolve(uid), _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm))
+    return _feasibility(request.query_params, ws) | {"uid": uid, "correlation_id": cid}
 
 
 @router.get("/property/{uid}/report.md")

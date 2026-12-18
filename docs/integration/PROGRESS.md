@@ -2,6 +2,20 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — development feasibility and financial scenarios (Phase 4)
+
+- The public preview passed the repository's whole gate and was pushed (1ab675c3).
+- The Financial tab takes the user's assumptions for up to three scenarios (low, base, high): purchase price or
+  price per acre, acquisition, survey and title, well drilling, pumping, storage, pipeline, electrical, roads,
+  site work, permitting, contingency, financing, operating costs, revenue, holding period and discount rate. Each
+  scenario is worked on both acreage measures, so a price per acre shows what the 13.1-acre difference costs.
+- Out come the totals, cost per gross and usable acre, the cost of water per acre-foot, break-even revenue, years
+  to recover, return on investment, net present value, internal rate of return and a sensitivity ranking, each
+  with its formula; a figure without its inputs says what it needs. The report carries the same section.
+- No price or cost comes from the platform. Acre's lot-price bands cover thirteen other counties and residential
+  lots, so they were not joined (D-31).
+- Tests: suite 105 of 105; type check clean; property browser check 24 of 24.
+
 ## 2026-12-18 — the public preview and its website component (Phase 6)
 
 - The coverage explorer passed the repository's whole gate and was pushed (6d7cfe36).

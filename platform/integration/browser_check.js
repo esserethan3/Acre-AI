@@ -129,6 +129,18 @@ async function context(browser, opts) {
     && /Document images team only/.test(one) && /Renovo is not connected/.test(one),
     'the coverage explorer lists 254 counties, finds Martin, and tells its kinds apart in words');
   await shot(page, 'show-coverage.png', true);
+  // 7d. feasibility: a base scenario worked through on both acreage measures, with the formulas
+  await page.click('#pw-tabs button:nth-of-type(9)');
+  await page.waitForSelector('#pw-feas-form', { timeout: 60000 });
+  for (const [k, v] of [['price_per_acre', '1000'], ['well_drilling', '100000'], ['revenue_per_year', '150000'],
+    ['hold_years', '10'], ['discount_rate_pct', '8']]) await page.fill(`#pw-feas-form input[name="base.${k}"]`, v);
+  await page.click('#pw-feas-form button[type=submit]');
+  await page.waitForSelector('#pw-feas-res', { timeout: 60000 });
+  const feas = (await page.textContent('#pw-feas-out')).replace(/\s+/g, ' ');
+  check(/\$638,100/.test(feas) && /\$625,000/.test(feas) && /Net present value/.test(feas) && /net present value = /.test(feas)
+    && /The report with these scenarios/.test(feas),
+    'feasibility: a base scenario on both acreage measures ($638,100 and $625,000 of land), with its formulas and report');
+  await shot(page, 'show-09-financial.png', true);
   // 8. the four exports
   for (const [f, type, must] of [['report.md', 'text/markdown', /Requirement of 630 acres: unresolved/],
     ['report.html', 'text/html', /unresolved/], ['instruments.csv', 'text/csv', /filed/],

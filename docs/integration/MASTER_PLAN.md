@@ -50,7 +50,8 @@ authorization · Requires additional data.
 - [x] Project-specific order, stated with each answer, with reasons per tract — Implemented
 - [x] Water opportunity search (evidence only) — Verified end to end
 - [ ] Parcel assembly with integrated research — Requires additional data
-- [ ] Development feasibility and financial scenarios — Not started
+- [x] Development feasibility and financial scenarios (the user's assumptions, low, base and high; formulas in
+  the report) — Verified end to end
 
 ### Phase 5 — Customer workflows
 - [x] Save a property to a project — Verified end to end

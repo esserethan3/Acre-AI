@@ -6094,6 +6094,17 @@ record cites by hash is on `main`.
   suite 52 against 53, the portal suite 119 against 121, the tenancy suite 38 against 42 and the type check 85
   against 92; the checkout took 55 seconds against 68. The job ended 12.4 minutes inside its 30-minute limit. The
   merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-18, #303:* the management zones of sixteen districts, read from their rulebooks, `3f19be53`.
+  `checks.sh` passed in full in 17.6 minutes (08:53 to 09:11 UTC), its ETL suite at 9,502 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3730 (id 50263718274), passed every step from 09:11 to 09:17 UTC, in 6.0
+  minutes, on its first attempt: its checkout took 47 seconds. #303 merged with a merge commit, `5327d2ec`, at
+  09:17 UTC. The push that merged it ran the full job, run 3731 (id 50264762035), from 09:17 to 09:38 UTC: every
+  suite and the type check passed, in 20.9 minutes, against run 3729's 17.6. The ETL suite took 9.7 minutes
+  against 8.3, the app smoke 29 seconds against 33, the presentation suite 59 against 52, the portal suite 153
+  against 119, the tenancy suite 45 against 38 and the type check 117 against 85; the checkout took 57 seconds
+  against 55. The job ended 9.1 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20060,3 +20071,90 @@ are counted as read with none and Culberson County as holding the topic, with no
 sixteen rows; in every held rulebook each quote is the text's own, and the words a field says are absent are
 absent; and the page counts them. The ETL suite passed in full on this machine: 9,502 checks, where it had
 9,498, four more.
+
+## The management zones of twenty-two more districts, read from their rulebooks (2026-12-18)
+
+**Why.** The first reading of management zones took the sixteen districts whose rulebooks, held on this machine,
+left no other topic open. Twenty-three more had management zones open beside curtailment or spacing. Zones come
+first: where a district draws one, its curtailment and spacing rules are read inside it. Twenty-two were read for
+zones through the masked reader, each from the document its oilfield block names. The twenty-third, Calhoun County
+GCD, was read and then left unread: the rulebook held here was superseded on December 9, 2026, and its entry takes
+no reading of superseded rules (the 2026-12-15 reading's rule, which the suite holds).
+
+### What was read
+
+| District | What the rules draw |
+| --- | --- |
+| Edwards Aquifer Authority | two pools, San Antonio and Uvalde, each with stages of its own (Chapter 715) |
+| Headwaters GCD | the East Kerr Management Zone (Rule 1, definition BB; Appendix D) |
+| Central Texas GCD | the Northeast Burnet County Trinity Aquifer Management Zone (§ 4.05) |
+| Goliad County GCD | three zones, north, central and south, that size a well (Rule 12.6(F)) |
+| Kinney County GCD | zones the Board divides the District into (Rule 8.01), none named |
+| Trinity Glen Rose GCD | none: Depletion Management Zones are the District's to designate |
+| Pecan Valley GCD | none: a Production Limitation Management Area only after a hearing |
+| Uvalde County UWCD | none: Rule 17.1(b)'s same management zone is not defined |
+| McMullen, Wintergarden, Sutton County | none: special spacing orders for particular water zones |
+| Menard County, Jeff Davis County | none: the same, by Rules 11.01 and 11.1 |
+| Llano Estacado UWCD, High Plains UWCD No. 1 | none: their rules do not use the word zone |
+| Brewster County, Coastal Bend, Coastal Plains, Kenedy County | none: zone is used of the aquifer and the well |
+| Medina County, Mesquite, Sterling County | none: zone is used of the aquifer and the well |
+
+Every field quotes its rule where a quote says it, and the quote tool holds each quote to the text: 1,326 quotes
+in the 63 rulebooks held here, 9 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Edwards Aquifer Authority.** The pool a well draws from sets its cuts in a critical period. In the San Antonio
+  Pool they follow the flows of Comal and San Marcos Springs and index well J-17, from Stage I at a J-17 level
+  under 660 feet above mean sea level, a 20% cut, to Stage V under 625 feet, 44%. In the Uvalde Pool index well
+  J-27 alone sets them, from Stage II under 850 feet, 5%, to Stage V under 840 feet, 44%. A term permit's
+  interruptions are set pool by pool (§ 711.102(d)). The recharge and contributing zones the rules also map serve
+  water quality (Chapter 713), not production.
+- **Headwaters GCD.** In the East Kerr Management Zone a tract split between June 15, 2022 and August 9, 2023
+  needs seven acres for a well, where five was the minimum elsewhere in the District for a tract split from
+  January 10, 2018 to August 9, 2023; ten acres is the minimum in all of Kerr County for a tract split on or after
+  August 10, 2023. The zone's production cap is 65,000 gallons per acre a year for a new well needing a new
+  Operating Permit and for a tract split after June 15, 2022, against 80,000 for older permits and outside the
+  zone (Rule 7). Rule 7's text dates the zone's cap from June 15, 2002, twenty years before the dates around it.
+- **Central Texas GCD.** The Northeast Burnet County zone's rules reach only wells completed in the Trinity
+  Aquifer. Its spacing is in Appendix A and its production limits in Rule 5.02(c), and after January 23, 2026 a
+  tract of ten acres or less in it may have no more than one Trinity well (§ 4.05(e)(1)).
+- **Goliad County GCD.** For each zone and kind of well a table sets a maximum pumping rate, a maximum yearly
+  volume and a minimum depth to screen. The held text's table does not read in order, so no figure from it is
+  held; the District's own copy is the one to read. Anywhere in the county a well or well system may be drilled
+  and equipped for ten gallons per minute per contiguous acre (Rule 12.6(E)).
+- **Kinney County GCD.** A permit is weighed against the water available in its zone, which the District sets at
+  least every five years, and the Board may cut production proportionally in a zone with less water than is
+  produced (Rules 8.02, 8.03). The rules do not say where the zones are: the District's zone map and each zone's
+  availability are the things to ask for.
+- **The seventeen with none.** One set of rules runs across the district. Where a district keeps the power to draw
+  a zone (Trinity Glen Rose's depletion zones, Pecan Valley's limitation area, the special spacing orders of six
+  more), whether it has used it is not in the rules, and the table says only what they say.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| management zones: held, open, read with none | 13, 59, 29 | 18, 37, 46 |
+| rows with no topic left to read | 37 | 37 |
+
+Each of the 22 rows now names management zones as held or as read with none. No figure, status or date moved in
+the rules store, and no other topic did. The seven golden rows that read the store by hash were stale with no word
+moved, and are stamped again.
+
+### What is not done
+
+- **Curtailment is still open in 21 of the 22 and spacing in 18**, with the permit thresholds of the Edwards
+  Aquifer Authority and Uvalde County UWCD and Llano Estacado UWCD's adopted or amended date. Curtailment is the
+  next reading.
+- **Calhoun County GCD** waits on a text of its rules adopted December 9, 2026: the posted copy is a scan with no
+  text layer, so its open topics stay open.
+- **Six hold a scan without a text layer**, and their open topics stay open until a text of them is held.
+
+### Tests
+
+A new block of four checks: the twenty-two entries say what their rules draw, each from its block's document; the
+seventeen with none are counted as read with none and the five as holding the topic, so no row leaves management
+zones open, and Calhoun County's entry has no reading of its superseded rulebook; in every held rulebook each
+quote is the text's own, and the words a field says are absent, or appear once, are so; and the page counts them.
+The ETL suite passed in full on this machine: 9,506 checks, where it had 9,502, four more.

@@ -55,8 +55,8 @@ wells reader, a CAD loader and a clerk pipeline, on different stacks (files and 
 
 ## 2. What was implemented
 
-Eleven commits, pushed in ten steps, each push after the repository's whole gate passed on the commit pushed
-(706f2402 went out with 665d6a8f):
+Twelve milestone commits, each pushed after the repository's whole gate passed on it or on a later commit
+pushed with it (706f2402 went out with 665d6a8f):
 
 | Commit | Milestone |
 |---|---|
@@ -71,6 +71,7 @@ Eleven commits, pushed in ten steps, each push after the repository's whole gate
 | e6eb6d16 | Feasibility from the user's own low, base and high assumptions, formulas shown |
 | 27de074a | Infrastructure near the tract from the statewide layers the portal holds |
 | d1b86e8a | Verification requests: a checklist item tracked from open to verified, with its source |
+| 46ee5cc8 | Renovo's tracts in the Minerals tab, and links between the products both ways |
 
 What they add, by part (`platform/integration/` unless said otherwise):
 
@@ -83,7 +84,8 @@ What they add, by part (`platform/integration/` unless said otherwise):
   additive tables and their rollback).
 - **Adapters** (`sources/`): the county records and dossier (`acre_records.py`), the overlays, Readiness Water
   and the oilfield lens (`acre_land.py`), document links (`acre_links.py`), the outline cache
-  (`acre_outline.py`), the infrastructure layers (`acre_infra.py`), and the Renovo client (`renovo.py`).
+  (`acre_outline.py`), the infrastructure layers (`acre_infra.py`), and the Renovo client (`renovo.py`), which
+  also gives links into Renovo's Mineral Desk.
 - **Workspaces:** `workspace.py` (the researched tract) and `accounts.py` (any inventory account), twelve tabs:
   overview, surface, water, minerals, ownership, title, infrastructure, assembly, financial, risks, activity,
   reports; a due diligence checklist with reasons.
@@ -97,8 +99,8 @@ What they add, by part (`platform/integration/` unless said otherwise):
   website embeds, [EMBED.md](EMBED.md)).
 - **Renovo side:** `renovo/api/acre_api.py` (`/api/acre/status`, `/api/acre/tract`) and a Surface & Water tab in
   the Mineral Desk, both shown only when switched on.
-- **Tests:** `test_integration.py` (107 checks), `browser_check.js` (26), `preview_check.js` (11), `timing.py`.
-- **Documents:** this folder, 21 files.
+- **Tests:** `test_integration.py` (110 checks), `browser_check.js` (26), `preview_check.js` (11), `timing.py`.
+- **Documents:** this folder, 20 files.
 
 ## 3. What was reused
 
@@ -150,6 +152,9 @@ flowchart LR
 - **Renovo reads Acre** through `renovo/api/acre_api.py` when `RENOVO_ACRE_INTEGRATION=on`, `ACRE_API_URL` and
   `ACRE_API_KEY` are set. The key is a read key issued by Acre's portal for a workspace whose plan holds `land`
   and `water.advanced`; it stays on Renovo's server, and the browser only asks Renovo (D-22).
+- **Links between them:** with Renovo connected, Acre's Minerals tab lists Renovo's tracts for the survey
+  unit, and one whose every label agrees gets "Open in Renovo" into the Mineral Desk (`RENOVO_WEB_URL`, the
+  address browsers reach Renovo at); Renovo's Surface & Water tab has "Open in Acre". A link merges nothing (D-34).
 - **The shared contract** is the canonical property id, the crosswalk (a match is never merged on overlap alone;
   a person confirms or rejects it per workspace), the basis and availability on every figure, and the API in
   [API_CONTRACTS.md](API_CONTRACTS.md).
@@ -182,16 +187,15 @@ itself has not been run, since Renovo cannot start here.
 
 ## 7. Tests that passed
 
-Final runs on the code of d1b86e8a (2026-12-18):
+Final runs on the code of 46ee5cc8 (2026-12-18):
 
-- **Integration suite** — 107 passed, 0 failed (`python3 platform/integration/test_integration.py`).
+- **Integration suite** — 110 passed, 0 failed (`python3 platform/integration/test_integration.py`).
 - **Property browser check** — 26 passed, 0 failed.
-- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 14:23:49–14:24:07Z).
+- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 14:46:43–14:47:01Z).
 - **Type check** — `pyright platform/integration`: 0 errors.
 - **The repository's whole gate** (`sh platform/checks.sh --pyright`: every suite, the portal's browser smoke,
-  the integration suite and Pyright over the held files) passed before each of the ten pushes, the integration
-  suite inside it growing from 64 checks to 107. On d1b86e8a, the last of them: 14:07:06–14:23:18Z (16.2 min),
-  all checks passed, the suite 107 of 107, Pyright 1.1.408 over 834 files with 797 held clean; pushed 14:23:21Z.
+  the integration suite and Pyright over the held files) passed before every push, the integration suite inside
+  it growing from 64 checks to 110; each run, with its times, is in [TEST_RESULTS.md](TEST_RESULTS.md).
 - **Route timings** on this machine (`timing.py`, a fresh portal at 6d7cfe36): first answers up to 17.7 s (the
   oilfield lens), the pilot property 9.0 s first and 0.011 s cached, statewide coverage 0.27 s.
 
@@ -286,8 +290,9 @@ python3 platform/portal/app.py --port 8311
 ```
 
 Sign in at `http://127.0.0.1:8311/` with the demo account the portal prints at start-up, then open `/property`.
-To connect a running Renovo, add `ACRE_INTEGRATION_RENOVO=on RENOVO_API_URL=http://<renovo>:8000` and check
-`GET /api/v1/integration/health`. To show Acre inside Renovo, issue a read key in the portal and start Renovo
+To connect a running Renovo, add `ACRE_INTEGRATION_RENOVO=on RENOVO_API_URL=http://<renovo>:8000` (and
+`RENOVO_WEB_URL` for links into its Mineral Desk) and check `GET /api/v1/integration/health`. To show Acre
+inside Renovo, issue a read key in the portal and start Renovo
 with `RENOVO_ACRE_INTEGRATION=on ACRE_API_URL=http://<acre>:8311 ACRE_API_KEY=<the key>`.
 
 Tests: `python3 platform/integration/test_integration.py`, `pyright platform/integration`, and with the portal
@@ -352,53 +357,51 @@ boundary waiting on an outline and the surface constraints in progress.
 
 ## File-change summary
 
-Against `main` at 5327d2ec, at d1b86e8a: **61 files, 10,141 lines added, 5 removed**; 56 new, 5 changed. This
-summary's own commit adds this file and refreshes eight documents (listed below).
+Against `main` at 5327d2ec, at 46ee5cc8: **62 files, 10,798 lines added, 5 removed**; 57 new, 5 changed.
+Rebuilt from `git diff --numstat` at that commit.
 
-**Changed (5):** `platform/portal/app.py` (+26 −2), `platform/checks.sh` (+1), `platform/qa/type_ratchet.py`
+**Changed (5):** `platform/checks.sh` (+1), `platform/portal/app.py` (+26 −2), `platform/qa/type_ratchet.py`
 (+4 −2), `renovo/api/main.py` (+3), `renovo/web/mineral/index.html` (+22 −1).
 
-**New — the integration package (`platform/integration/`, 27):**
+**New — the integration package (`platform/integration/`, 29):**
 
 | File | Lines | File | Lines |
 |---|---|---|---|
-| `__init__.py` | 11 | `preview.py` | 188 |
-| `accounts.py` | 264 | `preview_check.js` | 101 |
-| `acreage.py` | 129 | `provenance.py` | 91 |
-| `api.py` | 925 | `report.py` | 334 |
-| `browser_check.js` | 224 | `search.py` | 233 |
-| `coverage.py` | 251 | `store.py` | 48 |
-| `entitlements.py` | 49 | `test_integration.py` | 1,007 |
-| `feasibility.py` | 223 | `timing.py` | 78 |
-| `flags.py` | 60 | `water_demand.py` | 77 |
-| `identity.py` | 270 | `workspace.py` | 384 |
-| `monitor.py` | 64 | `sources/__init__.py` | 7 |
-| `pilot.py` | 243 | `sources/acre_infra.py` | 158 |
-| `sources/acre_land.py` | 163 | `sources/acre_links.py` | 28 |
-| `sources/acre_outline.py` | 72 | `sources/acre_records.py` | 515 |
-| `sources/renovo.py` | 122 | | |
+| `__init__.py` | 11 | `report.py` | 334 |
+| `accounts.py` | 264 | `search.py` | 233 |
+| `acreage.py` | 129 | `sources/__init__.py` | 7 |
+| `api.py` | 925 | `sources/acre_infra.py` | 158 |
+| `browser_check.js` | 224 | `sources/acre_land.py` | 163 |
+| `coverage.py` | 251 | `sources/acre_links.py` | 28 |
+| `entitlements.py` | 49 | `sources/acre_outline.py` | 72 |
+| `feasibility.py` | 223 | `sources/acre_records.py` | 515 |
+| `flags.py` | 70 | `sources/renovo.py` | 140 |
+| `identity.py` | 270 | `store.py` | 48 |
+| `monitor.py` | 64 | `test_integration.py` | 1,028 |
+| `pilot.py` | 243 | `timing.py` | 78 |
+| `preview.py` | 188 | `water_demand.py` | 77 |
+| `preview_check.js` | 101 | `workspace.py` | 385 |
+| `provenance.py` | 91 | | |
 
-**New — pages (`platform/portal/static/`, 6):** `property.html` (94), `property.js` (439), `property.css` (41),
-`preview.html` (49), `preview.js` (148), `preview.css` (20).
+**New — pages (`platform/portal/static/`, 6):** `preview.css` (20), `preview.html` (49), `preview.js` (148),
+`property.css` (41), `property.html` (94), `property.js` (455).
 
 **New — Renovo (1):** `renovo/api/acre_api.py` (114).
 
 **New — data (1):** `data/integration/martin_pilot.json` (862), the 25 tracts the pilot's rules give.
 
-**New — documents (`docs/integration/`, 21 with this file):** 01-system-audit (102), 02-feature-inventory (62),
-03-gap-analysis (46), 04-architecture (122), 05-implementation-roadmap (43), API_CONTRACTS (198), ARCHITECTURE
-(14), BLOCKERS (43), DATA_DICTIONARY (163), DATA_RIGHTS (75), DECISIONS (153), DEPLOYMENT (95), EMBED (80),
-FEATURE_MATRIX (81), MARTIN_PILOT (91), MASTER_PLAN (85), PROGRESS (142), RESUME (120), TEST_RESULTS (284), and
-EXECUTIVE_SUMMARY (this file); line counts at d1b86e8a.
-
-**This summary's commit:** `EXECUTIVE_SUMMARY.md` added; 02-feature-inventory, 03-gap-analysis, FEATURE_MATRIX,
-MARTIN_PILOT, MASTER_PLAN, PROGRESS, RESUME and TEST_RESULTS brought up to date.
+**New — documents (`docs/integration/`, 20):** 01-system-audit (102), 02-feature-inventory (70),
+03-gap-analysis (65), 04-architecture (122), 05-implementation-roadmap (44), API_CONTRACTS (201), ARCHITECTURE
+(14), BLOCKERS (43), DATA_DICTIONARY (176), DATA_RIGHTS (75), DECISIONS (159), DEPLOYMENT (99), EMBED (80),
+EXECUTIVE_SUMMARY (477), FEATURE_MATRIX (83), MARTIN_PILOT (94), MASTER_PLAN (87), PROGRESS (162), RESUME
+(122), TEST_RESULTS (315).
 
 ## Feature completion matrix
 
-56 features: 26 verified end to end, 18 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked,
-3 requiring additional data and 1 requiring external authorization. The live matrix, with the evidence for each
-row, is [FEATURE_MATRIX.md](FEATURE_MATRIX.md); this is its state when the summary was written.
+58 features: 26 verified end to end, 20 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked, 3
+requiring additional data and 1 requiring external authorization. The live matrix, with the evidence for each
+row, is [FEATURE_MATRIX.md](FEATURE_MATRIX.md); this is its state when the summary was last brought up to
+date.
 
 ### Foundation
 
@@ -422,6 +425,8 @@ row, is [FEATURE_MATRIX.md](FEATURE_MATRIX.md); this is its state when the summa
 | Renovo HTTP client (timeouts, retry, breaker) | Tested | suite against a stand-in server |
 | Name stripping of Renovo answers | Tested | suite against a stand-in server |
 | Renovo tract lookup by survey unit | Tested | stand-in only; Renovo cannot run here |
+| Renovo's tracts listed in the Minerals tab | Tested | suite; seen in a browser with a stand-in Renovo |
+| Links between the products, both ways | Tested | suite; Renovo's own page not run here |
 | Renovo sections in the Minerals tab | Blocked | needs a running Renovo (PostGIS, schema 046/058) |
 | Renovo's /api/acre router (server-side key) | Tested | suite: against Acre's API over HTTP |
 | Surface & Water tab inside the Mineral Desk | Implemented | the page cannot run here (Renovo needs PostGIS) |

@@ -28,6 +28,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 17. Renovo's tracts in the Minerals tab, and links between the products both ways (suite 110).
 18. A water supply search around a property, a well or a point, sized to a demand (suite 112, browser 27).
 19. The report as PDF, an Excel workbook and KML (suite 113, browser 30).
+20. Properties side by side from the pilot list, no combined score (suite 114, browser 31).
 
 ## Next, in order
 

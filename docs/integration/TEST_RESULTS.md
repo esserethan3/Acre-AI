@@ -3,6 +3,25 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — fourteenth milestone: properties side by side
+
+**Integration suite** — **114 passed, 0 failed**. New check: the pilot tract and Section 69's account
+side by side with a 630-acre requirement, for a viewer: the columns in the order asked; 638.1 and 625.0 acres and
+the unresolved requirement in the pilot's column; a dossier beside an account; 125 instruments beside 171 linked
+documents; five disputed well placements beside "not known (no outline)"; no score anywhere; for a plan without
+minerals, the wells row restricted in both columns; and `422` for one property, the same one twice and seven,
+`404` for an unknown one.
+
+**Property browser check** — **31 passed, 0 failed**. New check: two pilot tracts ticked and
+compared, a row for each fact and a column for each tract.
+
+## 2026-12-18 — the gate for the export-formats milestone
+
+`sh platform/checks.sh --pyright` on 3b4a7227 (the export formats, 60480c39, and the summary's refresh),
+15:57:12–16:13:26Z (16.2 min): **all checks passed**; the integration suite inside it 113 of 113; Pyright 1.1.408
+over 834 files, 797 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own negative
+examples. Pushed 16:13:28Z.
+
 ## 2026-12-18 — thirteenth milestone: the report as PDF, an Excel workbook and KML
 
 **Integration suite** — **113 passed, 0 failed**. New check: the places as KML, a placemark for each of

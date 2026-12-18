@@ -173,3 +173,9 @@ rule that no cell starts a formula; the KML is the places file's features, with 
 plan's professional formats, without a new dependency or a second source of figures. The printable HTML now
 renders the Markdown's emphasis, which the PDF showed as raw asterisks.
 
+**D-37 · A comparison sets facts side by side and ranks nothing (2026-12-18).** Each column is the property's own
+workspace, read with the asking workspace's review decisions and plan, in the order the properties were picked;
+each row names its basis; no total, rank or score is added. *Why:* the master plan's property comparisons, without
+a new score that would mix unrelated measures (its rule for the scoring engine), and with the restrictions of the
+plan kept.
+

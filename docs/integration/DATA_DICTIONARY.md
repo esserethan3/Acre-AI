@@ -151,6 +151,13 @@ are returned with it and printed in the report.
 
 The order is stated, not scored: tier, then distance. Nothing in the answer says water can be produced (D-35).
 
+## Comparison (platform/integration/compare.py)
+
+Seventeen rows, each with its basis: kind, county, accounts on the outline, mapped, appraisal and difference acres,
+the requirement, the groundwater district and major aquifer, the Readiness Water score, the wells, the disputed
+well placements, the records, the nearest state or US highway and rail line (measured from the point), and the
+counts of risks and checklist items. There is no total, rank or score of the comparison's own (D-37).
+
 ## Coverage (platform/integration/coverage.py)
 
 Each kind's parts, and the store each part is counted from:

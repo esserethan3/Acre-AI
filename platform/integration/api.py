@@ -15,6 +15,7 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /pilot?county=Martin                   the 25 tracts chosen by rule
     GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
     GET    /property/{uid}/oilfield-lens
+    GET    /compare?uid=&uid=...                  two to six properties side by side, no combined score
     GET    /property/{uid}/feasibility?base.price_per_acre=&...  the user's scenarios through stated formulas
     GET    /property/{uid}/report.md | report.html | report.pdf | instruments.csv | places.geojson | places.kml
                                                   | workbook.xlsx
@@ -48,6 +49,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, PlainTextResponse
 
 from . import accounts as ACC
+from . import compare as CMP
 from . import coverage as COV
 from . import entitlements as E
 from . import feasibility as FEAS
@@ -452,6 +454,23 @@ def property_workspace(request: Request, response: Response, uid: str, min_acres
     ws = _restrict(ws, (u.get("workspace") or {}).get("plan"))
     ws["correlation_id"] = cid
     return ws
+
+
+@router.get("/compare")
+def compare(request: Request, response: Response, min_acres: float | None = None, max_acres: float | None = None,
+            demand: float | None = None, unit: str = "gpd", days: float | None = None, peak: float | None = None,
+            yield_gpm: float | None = None):
+    """Two to six properties side by side (uid repeated), each read from its own workspace with this workspace's
+    review decisions and plan; the columns keep the order asked."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    uids = list(dict.fromkeys(x for x in request.query_params.getlist("uid") if x))
+    if not 2 <= len(uids) <= 6:
+        raise HTTPException(422, "compare two to six properties: uid=...&uid=...")
+    p = _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm)
+    plan = (u.get("workspace") or {}).get("plan")
+    wss = [_restrict(_with_reviews(_workspace(_resolve(x), p), u["workspace_id"]), plan) for x in uids]
+    return CMP.compare(wss) | {"correlation_id": cid}
 
 
 _lens_cache: dict = {}

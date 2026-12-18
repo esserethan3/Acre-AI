@@ -71,6 +71,13 @@ surfaces (with `placement` and `placement_note`) and surface-to-bottom lines as 
 and as KML, a placemark a feature; and an Excel workbook (Summary, Instruments, Wells, Checklist, and Demand and
 Feasibility when asked for), in which no cell starts a formula. Each export is logged in the activity log.
 
+### GET /compare?uid=&uid=... — feature `land`
+Two to six properties (`uid` repeated; a repeat counts once), with the property's own query (`min_acres`,
+`max_acres`, the demand fields). `{"columns": [{"uid", "title"}], "rows": [{"label", "basis", "values"}], "note"}`:
+each column read from that property's workspace with this workspace's review decisions and plan, in the order
+asked. A fact not held says `not held`; a tab outside the plan says `restricted (not in the plan)`. Fewer than two
+or more than six is `422`; an unknown property `404`.
+
 ### GET /property/{uid}/oilfield-lens — feature `water.advanced`
 The oilfield water lens at the property's point (`platform/etl/oilfieldlens.py`, as the portal's oilfield
 presentation reads it): `{"uid", "what", "read_at", "basis": "reported", "district", "district_from", "basin",

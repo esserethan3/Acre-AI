@@ -577,6 +577,23 @@ if MARTIN and os.path.isfile(REGISTER):
               "the places as KML (a placemark a feature), the workbook (summary, instruments, wells, checklist, "
               "demand) and the PDF the portal's browser prints; no party in any; no cell starts a formula; a plan "
               "without reports gets none")
+        _u69 = "tx:48317:cad:00600-00069-00100-000000"
+        cmp_ = cl.get(f"/api/v1/integration/compare?uid={uid}&uid={_u69}&min_acres=630", headers=H("vic")).json()
+        cmr = {r_["label"]: r_["values"] for r_ in cmp_["rows"]}
+        cmt = cl.get(f"/api/v1/integration/compare?uid={uid}&uid={_u69}", headers=H("trial")).json()
+        check([c_["uid"] for c_ in cmp_["columns"]] == [uid, _u69] and cmr["Mapped acres"][0] == 638.1
+              and cmr["Appraisal acres"][0] == 625.0 and cmr["Requirement"][0] == "630 acres: unresolved"
+              and cmr["Kind"] == ["researched (a dossier)", "an appraisal account (no dossier)"]
+              and cmr["Records"][0].startswith("125 instruments") and "171 documents" in cmr["Records"][1]
+              and cmr["Disputed well placements"] == [5, "not known (no outline)"]
+              and "score" not in json.dumps(cmp_["columns"]) and "no combined score" in cmp_["note"]
+              and {r_["label"]: r_["values"] for r_ in cmt["rows"]}["Wells"] == ["restricted (not in the plan)"] * 2
+              and [cl.get(f"/api/v1/integration/compare?{q_}", headers=H("ana")).status_code for q_ in (
+                  f"uid={uid}", f"uid={uid}&uid={uid}", "&".join(f"uid=tx:48317:cad:x{i}" for i in range(7)),
+                  f"uid={uid}&uid=tx:48317:a1:bB:s1")] == [422, 422, 422, 404],
+              "two properties side by side from their own workspaces, in the order asked: the pilot's 638.1 and 625.0 "
+              "acres and its unresolved requirement beside an account's; no combined score; a restricted tab stays "
+              "restricted; one property, the same twice, seven, or an unknown one are refused")
         cov = cl.get("/api/v1/integration/coverage?county=Martin", headers=H("ana")).json()
         fam = cov["families"]
         mineral = {p["name"]: p["status"] for p in fam["mineral data"]["parts"]}

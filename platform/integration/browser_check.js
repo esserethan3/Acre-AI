@@ -206,6 +206,16 @@ async function context(browser, opts) {
   const pilotHits = await page.$$eval('#pw-results .pw-hit', (h) => h.length);
   check(pilotHits === 25, 'the pilot lists 25 Martin County tracts chosen by rule');
   await shot(page, 'show-pilot.png', true);
+  // 9b'. two pilot tracts side by side
+  const pickBoxes = await page.$$('#pw-results .pw-cmp-pick');
+  await pickBoxes[0].check(); await pickBoxes[1].check();
+  await page.click('#pw-cmp-go');
+  await page.waitForSelector('#pw-cmp-table', { timeout: 120000 }).catch(() => {});
+  const cmpRows = await page.$$eval('#pw-cmp-table tr', (t) => t.map((r) => r.children.length));
+  const cmpText = (await page.textContent('#pw-cmp').catch(() => '')).replace(/\s+/g, ' ');
+  check(cmpRows.length >= 17 && cmpRows.every((n) => n === 3) && /no combined score/.test(cmpText) && /638\.1/.test(cmpText),
+    'two pilot tracts side by side, read from their own workspaces, with no combined score');
+  await shot(page, 'show-compare.png', true);
   await page.goto(`${BASE}/property?uid=tx:48317:cad:00600-00069-00100-000000&min_acres=645`);
   await page.waitForSelector('#pw-tabs button', { timeout: 120000 });
   const ov69 = (await page.textContent('#pw-panel')).replace(/\s+/g, ' ');

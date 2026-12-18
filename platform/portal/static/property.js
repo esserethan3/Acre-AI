@@ -369,14 +369,30 @@ async function showPilot() {
   try {
     const r = await api(`${API}/pilot?county=Martin`);
     $('#pw-results').innerHTML = `<p class="small mute">${esc(r.tracts.length)} Martin County tracts chosen by rule from the records (${esc(r.from)}); ${esc(r.note)}.</p>`
-      + r.tracts.map((t, i) => `<div class="pw-hit"><span class="mono small">${i + 1}</span><b>${esc(t.uid)}</b>
+      + `<p><button type="button" class="sm" id="pw-cmp-go" disabled>Compare the ticked tracts</button> <span class="small mute">two to six, side by side; no combined score</span></p><div id="pw-cmp"></div>`
+      + r.tracts.map((t, i) => `<div class="pw-hit"><input type="checkbox" class="pw-cmp-pick" value="${esc(t.uid)}" aria-label="compare ${esc(t.uid)}"><span class="mono small">${i + 1}</span><b>${esc(t.uid)}</b>
         <span class="small">${t.categories.map(c => `<span class="chip">${esc(c.replace(/_/g, ' '))}</span>`).join('')}</span>
         <span class="mute small">${num(t.roll_acres, 1)} roll ac · ${num(t.drawn_acres, 1)} drawn · ${esc(t.wells_within_a_mile)} wells within a mile</span>
         <button class="sm pri" data-uid="${esc(t.uid)}">Open</button></div>`).join('');
     $('#pw-results').querySelectorAll('button[data-uid]').forEach(b => b.onclick = () => open(b.dataset.uid, {}));
+    const picks = () => [...$('#pw-results').querySelectorAll('.pw-cmp-pick:checked')].map(x => x.value);
+    $('#pw-results').querySelectorAll('.pw-cmp-pick').forEach(x => x.onchange = () => {
+      const n = picks().length; $('#pw-cmp-go').disabled = n < 2 || n > 6; });
+    $('#pw-cmp-go').onclick = () => showCompare(picks());
   } catch (err) { if (err.message !== 'sign in') $('#pw-err').textContent = err.message; }
 }
 $('#pw-pilot').addEventListener('click', showPilot);
+
+// Properties side by side, each from its own workspace; a column opens its property.
+async function showCompare(uids) {
+  const box = $('#pw-cmp'); box.innerHTML = '<p class="mute">Reading each property (the first read of a tract takes a few seconds)…</p>';
+  let r; try { r = await api(`${API}/compare?${uids.map(u => 'uid=' + encodeURIComponent(u)).join('&')}`); }
+  catch (err) { box.innerHTML = `<p class="mute">${esc(err.message)}</p>`; return; }
+  const cell = v => typeof v === 'number' ? `<td class="n">${esc(Number.isInteger(v) ? v : num(v, 1))}</td>` : `<td>${esc(v)}</td>`;
+  box.innerHTML = `<div class="tbl"><table id="pw-cmp-table"><tr><th></th>${r.columns.map(c => `<th><a href="?${qs({uid: c.uid})}">${esc(c.title)}</a></th>`).join('')}</tr>
+    ${r.rows.map(x => `<tr><td><b>${esc(x.label)}</b>${x.basis ? ` <span class="small mute">(${esc(x.basis)})</span>` : ''}</td>${x.values.map(cell).join('')}</tr>`).join('')}</table></div>
+    <p class="small mute">${esc(r.note.charAt(0).toUpperCase() + r.note.slice(1))}.</p>`;
+}
 
 // the coverage explorer: what this machine holds per county, kind by kind, said in words rather than statuses
 const COV_WORD = {available: 'held', incomplete: 'part held', restricted: 'team only', unavailable: 'not here',

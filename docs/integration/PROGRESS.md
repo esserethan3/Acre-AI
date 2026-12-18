@@ -2,6 +2,14 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — properties side by side (Phase 5)
+
+- The export formats passed the repository's whole gate and were pushed (60480c39, 3b4a7227).
+- In the Martin County pilot list, tick two to six tracts and compare them: seventeen facts each, from each
+  tract's own workspace, every row naming its basis, the columns in the order ticked. Nothing is totalled or
+  ranked (D-37); a tab outside the plan stays restricted, and a fact not held says so.
+- Tests: suite 114 of 114; type check clean; property browser check 31 of 31.
+
 ## 2026-12-18 — the report as PDF, an Excel workbook and KML (Phase 5)
 
 - The supply search passed the repository's whole gate and was pushed (e2726a97, f6b468fe).

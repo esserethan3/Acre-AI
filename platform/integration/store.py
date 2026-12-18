@@ -9,9 +9,11 @@
     integ_searches  a search a workspace keeps: its kind and parameters, and the tracts it matched when last
                     acknowledged, which the next check is held against
     integ_stage_moves a saved property's move along the pipeline (the portal's own stages): from, to, why, by, when
+    integ_notices   a notice of a change two reads observed, kept in the workspace's outbox, with what the
+                    configured provider did with it (notify.py)
 
 Additive only: nothing here alters or reads another table's rows except to check a project belongs to the caller's
-workspace. Rollback: store.ROLLBACK drops the eight tables, which removes the integration's data and nothing else,
+workspace. Rollback: store.ROLLBACK drops the nine tables, which removes the integration's data and nothing else,
 and the portal runs as before.
 """
 from __future__ import annotations
@@ -48,11 +50,18 @@ create table if not exists integ_stage_moves (id integer primary key, workspace_
     saved_id integer not null, at real not null, user_id integer, from_stage text not null, to_stage text not null,
     reason text);
 create index if not exists integ_stage_moves_saved on integ_stage_moves (workspace_id, saved_id, at);
+create table if not exists integ_notices (id integer primary key, workspace_id integer not null,
+    kind text not null check (kind in ('saved', 'search')), target_id integer not null, uid text, at real not null,
+    digest text not null, summary text not null, detail_json text not null, provider text not null,
+    status text not null, read_at real);
+create index if not exists integ_notices_ws on integ_notices (workspace_id, at);
+create index if not exists integ_notices_digest on integ_notices (workspace_id, digest);
 """
 ROLLBACK = ("drop table if exists integ_reviews; drop table if exists integ_saved; "
             "drop table if exists integ_snapshots; drop table if exists integ_events; "
             "drop table if exists integ_demo_requests; drop table if exists integ_requests; "
-            "drop table if exists integ_searches; drop table if exists integ_stage_moves;")
+            "drop table if exists integ_searches; drop table if exists integ_stage_moves; "
+            "drop table if exists integ_notices;")
 
 
 def ensure(con) -> None:

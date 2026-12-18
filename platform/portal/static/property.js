@@ -521,6 +521,30 @@ async function showSaved() {
   bindOpen();
 }
 $('#pw-sp-open').addEventListener('click', showSaved);
+// notices: made only from a change two reads observed, kept in the workspace's outbox; nothing is sent from here
+async function showNotices(done) {
+  $('#pw-err').textContent = '';
+  const box = $('#pw-results');
+  box.innerHTML = '<p class="mute">Reading the notices…</p>';
+  let r; try { r = await api(`${API}/notices`); } catch (err) { box.innerHTML = ''; if (err.message !== 'sign in') $('#pw-err').textContent = err.message; return; }
+  box.innerHTML = `<h2>Notices</h2><p class="small">Provider: <b>${esc(r.provider)}</b>; ${esc(plural(r.unread, 'notice'))} unread. A notice is made only when a check observes a change in a saved property's records or in the tracts a kept search matches, and each change once.</p>
+    <p><button type="button" class="sm" id="pw-nt-sweep">Check the saved items now</button></p><div id="pw-nt-out">${done || ''}</div>`
+    + (r.notices.length ? `<ul class="pw-notices">${r.notices.map(n => `<li${n.read_at ? ' class="mute"' : ''}><span class="small mute">${esc(ssWhen(n.at))}</span> ${esc(n.summary)}
+      <span class="small mute">(${esc(n.status)})</span>${n.uid ? ` <button class="sm" data-uid="${esc(n.uid)}">Open</button>` : ''}${n.read_at ? '' : ` <button class="sm" data-nt-read="${n.id}">Mark read</button>`}</li>`).join('')}</ul>`
+      : '<p class="mute">No notice yet.</p>');
+  bindOpen();
+  box.querySelectorAll('button[data-nt-read]').forEach(b => b.onclick = async () => {
+    try { await api(`${API}/notices/${b.dataset.ntRead}/read`, {method: 'POST'}); showNotices(); } catch (err) { toast(err.message); }
+  });
+  $('#pw-nt-sweep').onclick = async () => {
+    $('#pw-nt-out').innerHTML = '<p class="mute small">Checking each saved property and kept search…</p>';
+    try {
+      const s = await api(`${API}/notices/sweep`, {method: 'POST'});
+      showNotices(`<p class="small">Checked ${esc(plural(s.checked.saved, 'saved property', 'saved properties'))} and ${esc(plural(s.checked.searches, 'kept search', 'kept searches'))}: ${esc(plural(s.new.length, 'new notice'))}${s.noticed_before ? `, ${esc(s.noticed_before)} noticed before` : ''}. <span class="mute">${esc(s.note.charAt(0).toUpperCase() + s.note.slice(1))}.</span></p>`);
+    } catch (err) { $('#pw-nt-out').innerHTML = `<p class="small bad">${esc(err.message)}</p>`; }
+  };
+}
+$('#pw-nt-open').addEventListener('click', () => showNotices());
 $('#pw-find').addEventListener('submit', async e => {
   e.preventDefault(); $('#pw-err').textContent = '';
   const q = new FormData(e.target).get('q');

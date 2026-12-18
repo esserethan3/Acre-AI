@@ -80,6 +80,8 @@ Updated 2026-12-18.
 | Properties side by side (two to six), no combined score | Verified end to end | browser and suite |
 | Saved searches: kept, checked again for tracts entering or leaving | Verified end to end | browser and suite |
 | Saved properties in a pipeline of the portal's stages, with a history | Verified end to end | browser and suite |
+| Notices from observed changes, kept in the workspace's outbox | Verified end to end | browser and suite |
+| Webhook notification provider, sending only when switched live | Tested | suite: a stand-in on this machine |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
 | Records-desk write routes need a writer | Tested | suite: a read-only key gets 403; pricing stays a read |
 | Records-desk plan checks and party names for keys | Not started | changes what customers see; its own change |

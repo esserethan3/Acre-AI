@@ -203,6 +203,12 @@ indexed by workspace, saved row and time. The stages are the portal's own (`plat
 viewed, contacted, interested (owner interested), loi (LOI), diligence, rejected, closed. A saved row without a
 move stands at identified since it was saved; a history is that row, its snapshots and its moves (D-39).
 
+Notices add `integ_notices(id, workspace_id, kind ∈ {saved, search}, target_id, uid, at, digest, summary,
+detail_json, provider, status, read_at)`, indexed by workspace and time and by workspace and digest. `detail_json`
+is the observed change (a saved property's differing facts, before and now; or the ids that entered and left a
+kept search's matches); `digest` is a hash of the row, its own time and the change, so a change is noticed once;
+`status` is what the provider did with it, in words (D-40).
+
 A snapshot (`platform/integration/monitor.py`) holds a saved property's record facts as read at one moment:
 `taken` (the date), `records` (each source's date), `acreage` (mapped and appraisal), `title` (instruments,
 register and reconcile dates, located, open citations, lease-release pairs; or, for an account property, linked

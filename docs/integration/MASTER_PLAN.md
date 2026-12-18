@@ -67,6 +67,8 @@ authorization · Requires additional data.
   Verified end to end
 - [x] Acquisition pipeline: saved properties moved along the portal's own stages, each move kept, and each one's
   history — Verified end to end
+- [x] Notification providers behind one interface: notices only from observed changes, each once, kept in the
+  outbox (Verified end to end); a signed webhook that sends only when switched live (Tested on this machine)
 - [x] Professional exports (Markdown, HTML, PDF, CSV, GeoJSON, KML, Excel) — Verified end to end
 - [x] Product entitlements for the integration's routes — Tested
 

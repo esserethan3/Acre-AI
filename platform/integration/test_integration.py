@@ -11,6 +11,8 @@ none reaches a workspace, a report or an API answer. Synthetic names are of the 
 from __future__ import annotations
 
 import csv
+import hashlib
+import hmac
 import http.server
 import io
 import json
@@ -1075,6 +1077,79 @@ if MARTIN and os.path.isfile(REGISTER):
               f"{s3_['matched']} within 10 miles (not the tract it runs around); a kept search is removed by an "
               "analyst of its workspace alone, and once")
 
+        print("\nnotices: made only from observed changes, kept in the outbox, sent only by a live webhook")
+        nt_url = "/api/v1/integration/notices"
+        sw1 = cl.post(f"{nt_url}/sweep", headers=H("ana")).json()
+        snap_row = q1("select * from integ_snapshots where saved_id=? order by at desc, id desc", (sv["id"],)) or {}
+        old_ = json.loads(snap_row["snapshot_json"])
+        old_["title"]["located_now"] = 120
+        x("update integ_snapshots set snapshot_json=? where id=?", (json.dumps(old_), snap_row["id"]))
+        kept_ = json.loads((q1("select uids_json from integ_searches where id=?", (s2_["id"],)) or {})["uids_json"])
+        x("update integ_searches set uids_json=? where id=?", (json.dumps(kept_[1:] + [synthetic_]), s2_["id"]))
+        sw2 = cl.post(f"{nt_url}/sweep", headers=H("ana")).json()
+        sw3 = cl.post(f"{nt_url}/sweep", headers=H("ana")).json()
+        nl = cl.get(nt_url, headers=H("vic")).json()
+        n_saved = next((n for n in sw2["new"] if n["kind"] == "saved"), {})
+        n_search = next((n for n in sw2["new"] if n["kind"] == "search"), {})
+        check(sw1["new"] == [] and sw1["provider"] == "outbox" and sw1["checked"] == {"saved": 1, "searches": 2}
+              and sorted(n["kind"] for n in sw2["new"]) == ["saved", "search"]
+              and all(n["status"] == "kept in the outbox; nothing sent" for n in sw2["new"])
+              and [c["what"] for c in n_saved.get("change") or []] == ["title.located_now"]
+              and n_search.get("change") == {"entered": [kept_[0]], "left": [synthetic_]}
+              and sw3["new"] == [] and sw3["noticed_before"] == 2
+              and nl["unread"] == 2 and len(nl["notices"]) == 2 and not leaks(names, json.dumps(nl))
+              and cl.post(f"{nt_url}/sweep", headers=H("vic")).status_code == 403
+              and cl.get(nt_url, headers=H("oth")).json()["notices"] == [],
+              "with nothing observed a check makes no notice; with a saved property's records and a kept search's "
+              "matches changed, one notice each, kept in the outbox and sent nowhere; the same changes are not "
+              "noticed twice; a viewer may read the notices but not check, another workspace sees none; no party name")
+        hooks_ = []
+
+        class _Hook(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                n_ = int(self.headers.get("content-length") or 0)
+                hooks_.append((self.headers.get("x-acre-signature"), self.rfile.read(n_)))
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        hook_ = http.server.HTTPServer(("127.0.0.1", 0), _Hook)
+        threading.Thread(target=hook_.serve_forever, daemon=True).start()
+        nenv = {"ACRE_INTEGRATION_NOTIFY": "webhook", "ACRE_INTEGRATION_NOTIFY_SECRET": "test-secret",
+                "ACRE_INTEGRATION_NOTIFY_URL": f"http://127.0.0.1:{hook_.server_address[1]}/hook"}
+        nwas = {k: os.environ.get(k) for k in [*nenv, "ACRE_INTEGRATION_NOTIFY_LIVE"]}
+        try:
+            os.environ.update(nenv)
+            os.environ.pop("ACRE_INTEGRATION_NOTIFY_LIVE", None)
+            old_["records"]["reconcile"] = "2026-10-01"
+            x("update integ_snapshots set snapshot_json=? where id=?", (json.dumps(old_), snap_row["id"]))
+            sw4 = cl.post(f"{nt_url}/sweep", headers=H("ana")).json()
+            os.environ["ACRE_INTEGRATION_NOTIFY_LIVE"] = "on"
+            old_["acreage"]["mapped"] = 600.0
+            x("update integ_snapshots set snapshot_json=? where id=?", (json.dumps(old_), snap_row["id"]))
+            sw5 = cl.post(f"{nt_url}/sweep", headers=H("ana")).json()
+        finally:
+            for k, v in nwas.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            hook_.shutdown()
+        sig_ok = bool(hooks_) and hooks_[0][0] == "sha256=" + hmac.new(b"test-secret", hooks_[0][1],
+                                                                        hashlib.sha256).hexdigest()
+        nid_ = nl["notices"][0]["id"]
+        rd_ = [cl.post(f"{nt_url}/{nid_}/read", headers=H(w)).status_code for w in ("vic", "oth", "ana")]
+        check(sw4["provider"] == "webhook" and len(sw4["new"]) == 1
+              and sw4["new"][0]["status"].startswith("not sent: live sending is off") and len(sw5["new"]) == 1
+              and sw5["new"][0]["status"] == "sent: the webhook answered 200" and len(hooks_) == 1 and sig_ok
+              and json.loads(hooks_[0][1])["kind"] == "saved" and not leaks(names, hooks_[0][1].decode())
+              and rd_ == [403, 404, 200] and cl.get(nt_url, headers=H("ana")).json()["unread"] == 3,
+              "the webhook provider records what it would send while its live switch is off, and with it on posts "
+              "the notice once, signed with the key set, to the address set (a stand-in on this machine); a notice "
+              "is marked read by an analyst of its workspace")
+
         print("\nRenovo's Surface & Water router, against the Acre integration API over HTTP")
         import importlib.util as _ilu
         import uvicorn
@@ -1194,9 +1269,10 @@ if MARTIN and os.path.isfile(REGISTER):
               f"/property page, and the /preview page only with its own flag)")
         tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
             "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
-        check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_requests", "integ_reviews",
-                                             "integ_saved", "integ_searches", "integ_snapshots", "integ_stage_moves"],
-              "with the flag on, the portal's database gains the eight integration tables and nothing else")
+        check(sorted(t[0] for t in tabs) == ["integ_demo_requests", "integ_events", "integ_notices", "integ_requests",
+                                             "integ_reviews", "integ_saved", "integ_searches", "integ_snapshots",
+                                             "integ_stage_moves"],
+              "with the flag on, the portal's database gains the nine integration tables and nothing else")
     else:
         print("  (the API checks need fastapi and its test client; skipped)")
 else:

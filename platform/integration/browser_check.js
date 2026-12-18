@@ -233,6 +233,15 @@ async function context(browser, opts) {
   await page.waitForFunction(() => /No saved search yet/.test(document.querySelector('#pw-results').textContent), null,
     { timeout: 60000 }).catch(() => {});
   check(/No saved search yet/.test(await page.textContent('#pw-results')), 'a kept search can be removed');
+  // 9a''. notices: a check of the saved items makes a notice only from an observed change
+  await page.click('#pw-nt-open');
+  await page.waitForSelector('#pw-nt-sweep', { timeout: 30000 }).catch(() => {});
+  await page.click('#pw-nt-sweep').catch(() => {});
+  await page.waitForFunction(() => /new notice/.test((document.querySelector('#pw-nt-out') || {}).textContent || ''), null,
+    { timeout: 120000 }).catch(() => {});
+  const ntText = (await page.textContent('#pw-results')).replace(/\s+/g, ' ');
+  check(/Provider: outbox/.test(ntText) && /Checked 1 saved property and 0 kept searches: 0 new notices/.test(ntText)
+    && /No notice yet/.test(ntText), 'a check of the saved items with nothing changed makes no notice; the provider is the outbox');
   // 9b. the pilot list and an account property without a dossier
   await page.goto(`${BASE}/property`);
   await page.click('#pw-pilot');

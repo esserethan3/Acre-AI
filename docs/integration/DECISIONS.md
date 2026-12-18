@@ -192,3 +192,12 @@ its snapshots, its moves) and names no one: an entry is the caller's own or anot
 plan's saved properties, acquisition pipelines and project history, in one vocabulary across both products, and
 without reading the portal's people or showing a name.
 
+**D-40 · Notices: always the outbox, a webhook only when live (2026-12-18).** A check of the saved items makes a
+notice only of a change two reads observed (a saved property's record facts against its snapshot, or the tracts a
+kept search matches against those acknowledged), and of each change once. Every notice is kept in the
+workspace's outbox; the configured provider decides what leaves the machine. The outbox provider sends nothing;
+the webhook provider posts signed JSON only while `ACRE_INTEGRATION_NOTIFY_LIVE` is on, which needs the operator's
+authorization, and otherwise records what it would have sent. No check runs by itself: a person asks, or a
+scheduler set up later. *Why:* the master plan's notification providers behind configurable interfaces, its rule
+that notices come only from observed changes, and no real external notification during development.
+

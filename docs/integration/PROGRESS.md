@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — notification providers (Phase 5)
+
+- The pipeline passed the repository's whole gate and was pushed (7f794382, cbbf4abc).
+- **Notices** checks every saved property and kept search of the workspace and makes a notice only of a change
+  two reads observed, and of each change once (D-40). Every notice is kept in the workspace's outbox.
+- `notify.py` puts the providers behind one interface: the outbox (the default) sends nothing; the webhook posts
+  signed JSON only while its live switch is on, and otherwise records what it would send. Its live use needs the
+  operator's authorization (B14); it was tested against a stand-in on this machine only.
+- A new additive table, `integ_notices`, in the rollback: nine tables in all.
+- Tests: suite 121 of 121; type check clean; property browser check 36 of 36.
+
 ## 2026-12-18 — a pipeline and a history for saved properties (Phase 5)
 
 - The saved searches passed the repository's whole gate and were pushed (3bdf826d, 62c39180).

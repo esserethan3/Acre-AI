@@ -189,6 +189,21 @@ nothing is sent.
 "reason"?, "by_you"}], "labels", "note"}`, newest first, built from the workspace's own rows: the saved row, its
 snapshots and its moves. No one is named: `by_you` says whether the caller did it.
 
+### POST /notices/sweep — feature `land`, role admin or analyst
+Check every saved property (its records against its last snapshot) and every kept search (its matches against
+those acknowledged) once, and make a notice of each change observed that was not noticed before.
+`{"checked": {"saved", "searches"}, "new": [{"id", "kind", "target_id", "uid", "summary", "change", "at",
+"provider", "status"}], "noticed_before", "provider", "note"}`. Each notice is kept in the workspace's outbox
+and handed to the configured provider (`notify.py`); `status` says what it did. A scheduler may call this with an
+analyst's key; none is set up. Logged.
+
+### GET /notices — feature `land`
+`{"notices": [{"id", "kind", "target_id", "uid", "at", "summary", "change", "provider", "status", "read_at"}],
+"unread", "provider"}`, newest first (the latest 200). An external user sees none.
+
+### POST /notices/{id}/read — feature `land`, role admin or analyst
+Mark a notice read: `{"id"}`; `404` outside the workspace.
+
 ### GET /searches — feature `land`
 `{"searches": [{"id", "kind", "name", "params", "project_id", "at", "checked_at", "matched", "counts"}]}`, newest
 first; `matched` is how many tracts the search matched when it was last acknowledged.

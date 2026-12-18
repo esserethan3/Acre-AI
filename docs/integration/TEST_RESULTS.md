@@ -3,6 +3,26 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — seventeenth milestone: notification providers
+
+**Integration suite** — **121 passed, 0 failed**. New checks: a check with nothing observed makes no
+notice; with the saved tract's snapshot and a kept search's matches altered by hand, one notice each, kept in the
+outbox and sent nowhere, and a second check makes none (both noticed before); a viewer may read notices but not
+check, and another workspace sees none; no party name in any notice; with the webhook provider set and its live
+switch off, a further change is recorded as not sent; with the switch on, the next is posted once to a stand-in
+on this machine, signed with the key set (the signature checked); a notice marked read by an analyst alone; the
+portal's database gains nine tables.
+
+**Property browser check** — **36 passed, 0 failed**. New check: Notices, then a check of the saved
+items with nothing changed: no notice made, and the provider is the outbox.
+
+## 2026-12-18 — the gate for the pipeline milestone
+
+`sh platform/checks.sh --pyright` on cbbf4abc (the pipeline, 7f794382, and the summary's refresh),
+17:09:58–17:25:49Z (15.9 min): **all checks passed**; the integration suite inside it 119 of 119; Pyright 1.1.408
+over 835 files, 798 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own negative
+examples. Pushed 17:25:51Z.
+
 ## 2026-12-18 — sixteenth milestone: a pipeline and a history for saved properties
 
 **Integration suite** — **119 passed, 0 failed**. New checks: the saved pilot tract moved along the

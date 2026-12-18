@@ -36,6 +36,9 @@ new one). A source that cannot be read makes its section unavailable, with the r
     GET    /searches/{id}/changes                 run it again: the tracts that entered or left its matches
     POST   /searches/{id}/snapshot                acknowledge: the next check is held against now
     DELETE /searches/{id}
+    GET    /notices                               the workspace's notices, newest first, and how many are unread
+    POST   /notices/sweep                         check each saved property and kept search; notice what changed
+    POST   /notices/{id}/read
 
 The public preview (ACRE_INTEGRATION_PREVIEW; no sign-in; a per-address allowance; ACRE_PREVIEW_ORIGINS):
     GET    /preview/coverage | /preview/check | /preview/find | /preview/demo
@@ -64,6 +67,7 @@ from . import feasibility as FEAS
 from . import flags as F
 from . import identity as I
 from . import monitor as MON
+from . import notify as NOTIFY
 from . import pilot as PILOT
 from . import preview as PREV
 from . import report as REP
@@ -1152,6 +1156,102 @@ def search_delete(request: Request, response: Response, sid: int):
     _h["x"]("delete from integ_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
     _h["log"](u["workspace_id"], u.get("id"), f"integration: removed the kept search {sid}")
     return {"deleted": sid, "correlation_id": cid}
+
+
+# ---- notices: a change two reads observed, kept in the workspace's outbox and handed to the configured provider ---
+
+SWEEP_NOTE = ("only a change two reads observed makes a notice, and each change once; every notice is kept in the "
+              "outbox, and the provider decides what leaves the machine, which in development is nothing")
+
+
+def _saved_diff(u: dict, row: dict) -> tuple[str | None, list[dict]]:
+    """A saved property's changes observed since its last snapshot; none without a snapshot."""
+    last = _h["q1"]("select * from integ_snapshots where workspace_id=? and saved_id=? order by at desc, id desc",
+                    (u["workspace_id"], row["id"]))
+    if not last:
+        return None, []
+    now = MON.snapshot(_workspace(_resolve(row["uid"]), _params(None, None, None, "gpd", None, None, None)))
+    before = json.loads(last["snapshot_json"])
+    return before.get("taken"), MON.compare(before, now)
+
+
+def _notice(u: dict, kind: str, row: dict, uid: str | None, change, summary: str, prov) -> dict | None:
+    """Keep one notice of an observed change and hand it to the provider, unless the same change of the same row
+    was noticed before (the row's own time is in the digest, so a later row given a freed id starts afresh)."""
+    dg = NOTIFY.digest(kind, row["id"], [row["at"], change])
+    if _h["q1"]("select id from integ_notices where workspace_id=? and digest=?", (u["workspace_id"], dg)):
+        return None
+    t = time.time()
+    body = {"kind": kind, "target_id": row["id"], "uid": uid, "summary": summary, "change": change, "at": t}
+    status = prov.deliver(body)
+    nid = _h["x"]("insert into integ_notices (workspace_id, kind, target_id, uid, at, digest, summary, detail_json, "
+                  "provider, status) values (?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], kind, row["id"], uid, t, dg, summary, json.dumps(change), prov.name, status))
+    return {"id": nid, **body, "provider": prov.name, "status": status}
+
+
+@router.post("/notices/sweep")
+def notices_sweep(request: Request, response: Response):
+    """Check every saved property and kept search of the workspace once, and make a notice of each change observed
+    that was not noticed before. A scheduler may call this with an analyst's key; none is set up here."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    prov = NOTIFY.provider()
+    plan = (u.get("workspace") or {}).get("plan")
+    made: list[dict] = []
+    before_ = 0
+    saved_rows = _h["q"]("select * from integ_saved where workspace_id=? order by id", (u["workspace_id"],))
+    for row in saved_rows:
+        since, changes = _saved_diff(u, row)
+        if not changes:
+            continue
+        n = _notice(u, "saved", row, row["uid"], changes, NOTIFY.saved_summary(row["uid"], since, changes), prov)
+        made += [n] if n else []
+        before_ += 0 if n else 1
+    kept = _h["q"]("select * from integ_searches where workspace_id=? order by id", (u["workspace_id"],))
+    for row in kept:
+        if not E.allowed(plan, SEARCH_KINDS[row["kind"]][0]):
+            continue
+        now = _run_search(row["kind"], json.loads(row["params_json"]))
+        was, got = set(json.loads(row["uids_json"] or "[]")), set(now["matched_uids"])
+        ent, lft = sorted(got - was), sorted(was - got)
+        if not (ent or lft):
+            continue
+        n = _notice(u, "search", row, None, {"entered": ent, "left": lft},
+                    NOTIFY.search_summary(row["name"], ent, lft), prov)
+        made += [n] if n else []
+        before_ += 0 if n else 1
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: notices checked, {len(made)} new by {prov.name}")
+    return {"checked": {"saved": len(saved_rows), "searches": len(kept)}, "new": made, "noticed_before": before_,
+            "provider": prov.name, "note": SWEEP_NOTE, "correlation_id": cid}
+
+
+@router.get("/notices")
+def notices(request: Request, response: Response):
+    """The workspace's notices, newest first (the latest 200), and how many are unread. They are the workspace's
+    own: an external user sees none."""
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    rows = [] if u.get("role") == "external" else _h["q"](
+        "select * from integ_notices where workspace_id=? order by at desc, id desc limit 200", (u["workspace_id"],))
+    out = [{"id": r["id"], "kind": r["kind"], "target_id": r["target_id"], "uid": r["uid"], "at": r["at"],
+            "summary": r["summary"], "change": json.loads(r["detail_json"]), "provider": r["provider"],
+            "status": r["status"], "read_at": r["read_at"]} for r in rows]
+    return {"notices": out, "unread": sum(1 for r in out if not r["read_at"]), "provider": NOTIFY.provider().name,
+            "correlation_id": cid}
+
+
+@router.post("/notices/{nid}/read")
+def notice_read(request: Request, response: Response, nid: int):
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    if not _h["q1"]("select id from integ_notices where id=? and workspace_id=?", (nid, u["workspace_id"])):
+        raise HTTPException(404, "no such notice")
+    _h["x"]("update integ_notices set read_at=coalesce(read_at, ?) where id=? and workspace_id=?",
+            (time.time(), nid, u["workspace_id"]))
+    return {"id": nid, "correlation_id": cid}
 
 
 # ---- the public preview: no sign-in, a per-address allowance, the website's origins allowed back -------------------

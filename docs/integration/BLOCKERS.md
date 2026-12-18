@@ -29,6 +29,10 @@ Everything that stops a feature, why, and what would unblock it. Updated 2026-12
 - **B13 · Renovo's homepage source is not in the import.** The website component is built to embed
   ([EMBED.md](EMBED.md)); placing it on the homepage, and switching the preview on publicly, need the site's source
   and Ethan's authorization. *Requires external authorization.*
+- **B14 · Live notifications need authorization.** Every notice stays in its workspace's outbox; the webhook
+  provider is built and tested against a stand-in on this machine, and sends only when
+  `ACRE_INTEGRATION_NOTIFY_LIVE` is on. Unblocks with the operator's authorization, an address and a signing key.
+  *Requires external authorization.*
 
 ## Notes
 

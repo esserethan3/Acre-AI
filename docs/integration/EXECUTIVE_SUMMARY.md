@@ -267,6 +267,8 @@ Not run, and why:
 - Authentication in Renovo before it is reachable by anyone else (B9).
 - Agency hosts this machine's network rules hold back, for live layers (B11). OCR stays out: its install was
   declined (B10).
+- Authorization before any notice leaves the machine: the webhook provider's live switch, its address and its
+  signing key (B14); until then notices stay in each workspace's outbox.
 - For production: hosting, error monitoring and alerting, backups with a rehearsed restore, and a shared store
   for rate limits if more than one portal runs.
 
@@ -348,9 +350,9 @@ boundary waiting on an outline and the surface constraints in progress.
 
 - **Acre alone:** unchanged, `python3 platform/portal/app.py` or `deploy/docker-compose.yml`. Leave
   `ACRE_INTEGRATION` unset and nothing of the integration is mounted or created.
-- **Acre with the integration:** set `ACRE_INTEGRATION=on`; the eight tables are created at start-up by
+- **Acre with the integration:** set `ACRE_INTEGRATION=on`; the nine tables are created at start-up by
   `create table if not exists`. Rollback: switch it off and restart (data kept), or after a backup run
-  `store.ROLLBACK` (eight `drop table if exists`). The preview stays off unless `ACRE_INTEGRATION_PREVIEW=on`.
+  `store.ROLLBACK` (nine `drop table if exists`). The preview stays off unless `ACRE_INTEGRATION_PREVIEW=on`.
 - **Renovo alone:** unchanged; PostGIS from its `docker-compose.yml`, its schema in order, its loaders, then
   `python -m uvicorn api.main:app --port 8000` from `renovo/`. Without `RENOVO_ACRE_INTEGRATION` it mounts
   nothing of Acre's and shows no tab. Before any shared use it needs the fixes in section 11.

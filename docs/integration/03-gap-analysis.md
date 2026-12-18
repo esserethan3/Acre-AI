@@ -44,3 +44,22 @@ to the records desk the same user can already open. Closing the finding means pl
 routes, which touches suites this work keeps untouched; it is planned as its own change. The role checks on the
 three write routes were added on this branch (2026-12-18), tested from the integration suite; the plan checks
 and the party names for keys remain for that change.
+
+## Where each gap stands at the end of the work (2026-12-18)
+
+- **Identity:** the crosswalk — Tested; county FIPS from the dossier — Tested; outlines — Requires additional
+  data.
+- **Boundary:** the outline cache reader — Tested; no outline is cached here — Requires additional data.
+- **Renovo:** cannot run here — Blocked; authentication — Requires external authorization.
+- **Renovo UI:** the Surface & Water tab — Implemented (its router tested against Acre's API; the page not run).
+- **Water:** the oilfield lens in the workspace and the water evidence search — Verified end to end.
+- **Minerals:** production, held by production and opportunity — Blocked (Renovo).
+- **Title:** the register shown as of both dates — Verified end to end; a rebuilt register — Not started; the four
+  instruments and open citations — Blocked (the volumes are unread and OCR was declined); a person's review —
+  Not started (tracked as a checklist item).
+- **Assembly:** Requires additional data (outlines).
+- **Financial:** the user's own scenarios, formulas shown — Verified end to end.
+- **Monitoring:** snapshots and observed changes, nothing sent — Verified end to end.
+- **Access:** the write routes — Tested; plan checks and party names for keys — Not started.
+- **Pilot:** 25 tracts by rule, 24 as account properties — Verified end to end; their dossiers — In progress.
+- **Scale:** Requires additional data (the statewide index).

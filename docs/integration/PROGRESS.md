@@ -2,6 +2,15 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — the executive summary
+
+- Verification requests passed the repository's whole gate and were pushed (d1b86e8a).
+- [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) answers the master plan's fifteen closing questions, with the
+  file changes and the feature matrix. The feature inventory, the gap analysis and the pilot's page were brought
+  up to date; the pilot's checklist step is now verified end to end (the browser tracks an item from it).
+- Final runs on the code of d1b86e8a: the preview's browser check 11 passed, 0 failed; the suite and the property
+  browser check as recorded for the tenth milestone.
+
 ## 2026-12-18 — verification requests (Phase 5)
 
 - Infrastructure near the tract passed the repository's whole gate and was pushed (27de074a).

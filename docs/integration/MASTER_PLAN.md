@@ -6,7 +6,8 @@ Renovo each keep working on their own. The first proof is a working Martin Count
 after.
 
 Principles: [04-architecture.md](04-architecture.md). Rights: [DATA_RIGHTS.md](DATA_RIGHTS.md). Where things
-stand day to day: [RESUME.md](RESUME.md) and [PROGRESS.md](PROGRESS.md).
+stand day to day: [RESUME.md](RESUME.md) and [PROGRESS.md](PROGRESS.md). The work in brief:
+[EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md).
 
 ## Checklist
 

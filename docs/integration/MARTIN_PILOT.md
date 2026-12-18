@@ -48,7 +48,7 @@ running portal; "Tested" means the suite asserts it and the page renders it.
 | 15 | 1948 lease and 1958 release | the release's own citation, unverified | Verified end to end |
 | 16 | Unresolved references | open citations by status; the four not located | Tested |
 | 17 | Index coverage gaps | the dossier's search limits by years | Tested |
-| 18 | Due diligence checklist | fourteen items with reasons | Tested |
+| 18 | Due diligence checklist | fourteen items with reasons, each tracked to verified | Verified end to end |
 | 19 | Save to a project | Save to a project; stored with requirement and demand | Verified end to end |
 | 20 | Export a report | Markdown, HTML, instruments CSV, places GeoJSON | Verified end to end |
 
@@ -69,8 +69,11 @@ opens took under a second. Whether the archive's pages may be shown to customers
 Start the portal with the integration on ([RESUME.md](RESUME.md)), sign in, open
 `/property?uid=tx:48317:a346:bB:s70&min_acres=630&demand=1&unit=mgd&days=90&yield_gpm=250`, then walk the tabs
 in order: Overview (acreage and the unresolved requirement), Surface, Water, Minerals (the disputed wells in their
-own colour), Ownership, Title (the lease and its release, open citations, search limits), Risks (confirm or
-reject a match), and Reports. Save it to a project from the header.
+own colour), Ownership, Title (the lease and its release, open citations, search limits), Infrastructure,
+Financial (a scenario of your own), Risks (confirm or reject a match; track a checklist item), and Reports. Save
+it to a project from the header and watch it from the Activity tab. The full walk, with the pilot list, the
+project search, the coverage explorer and the public preview, is section 13 of
+[EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md).
 
 ## The 25 tracts
 

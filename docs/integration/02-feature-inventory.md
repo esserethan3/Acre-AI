@@ -1,7 +1,9 @@
 # 02 — Feature inventory
 
 What each product does today, and whether it works on this machine. "Works here" means it was run, not that a
-file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
+file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md). Acre's and
+Renovo's lines describe them before the integration; the integration's lines were brought up to date at the end
+of the work (2026-12-18).
 
 ## Search and discovery
 
@@ -11,7 +13,9 @@ file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEA
 - **Renovo** — tract search by county and text (`/api/tracts`), owner search, ranking (v3 ranking returns an
   empty list without schema 046). Does not run here.
 - **Integration** — property search by county, abstract, block, section or appraisal account over the
-  properties researched in the county records (`/api/v1/integration/search`). Works here.
+  researched properties and the large-tract inventory (`/api/v1/integration/search`); a project described in a
+  sentence, read by Acre's parser, over the inventory's outlines (`/projects/search`); the coverage explorer for
+  the 254 counties. Works here.
 
 ## Surface and development
 
@@ -20,7 +24,8 @@ file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEA
   Floodplain, wetlands, slope and road frontage are read live per site.
 - **Renovo** — CAD values and surface owners per tract; no development analysis.
 - **Integration** — the Surface & Development tab: acreage reconciliation, requirement check, the overlays read
-  at the tract's point, and a list of what is read live elsewhere.
+  at the tract's point, and a list of what is read live elsewhere; the Infrastructure tab, measured from the
+  tract's point against the statewide layers held here.
 
 ## Water
 
@@ -28,8 +33,9 @@ file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEA
   water lens (produced water, disposal, brackish), the district rules store and tables, the water records desk.
 - **Renovo** — water wells (SDR and GWDB), permits, an injection and disposal reading from lease names.
 - **Integration** — the Water Intelligence tab: the Readiness Water component at the tract's point, a demand
-  sized in every unit with a stated peak and wells at a stated yield, and the oilfield lens marked
-  `not_configured` until it is joined. Never a statement of availability, yield, right or permit.
+  sized in every unit with a stated peak and wells at a stated yield, and the oilfield lens at the tract's point,
+  apart from the score; a water evidence search over districts and aquifers. Never a statement of availability,
+  yield, right or permit.
 
 ## Minerals and production
 
@@ -56,7 +62,9 @@ file exists. Statuses for the integrated features are in [FEATURE_MATRIX.md](FEA
   value, underwriting (IRR, NPV, sensitivity); saved searches, alerts, watches, digests and signed webhooks
   (`monitor.py`); memos, packets, PDFs, share links, CSV, GeoJSON, KML and XLSX exports.
 - **Renovo** — chain package PDF, owner CSV export, a cart and credits.
-- **Integration** — the Parcel Assembly and Infrastructure tabs say why they are unavailable here; Financial
-  Analysis shows the roll's reported value and the assumptions a user must supply; Activity & Monitoring shows the
-  records' dates; Reports exports Markdown, HTML, an instruments CSV without parties, and a places GeoJSON.
-  Saving to a project and review decisions are stored per workspace.
+- **Integration** — the Parcel Assembly tab says why it is unavailable here (no outlines); Financial Analysis
+  shows the roll's reported value and works the user's own low, base and high scenarios through stated formulas;
+  Activity & Monitoring keeps a snapshot of a saved property and lists only observed changes; Risks &
+  Verification tracks checklist items to verified; Reports exports Markdown, HTML, an instruments CSV without
+  parties, and a places GeoJSON. Saved properties, review decisions and verification requests are kept per
+  workspace.

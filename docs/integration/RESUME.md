@@ -1,7 +1,8 @@
 # Resume here — Acre AI + Renovo integration
 
 Last updated 2026-12-18 (UTC). Branch `feature/renovo-acre-integration`, cut from `main` at 5327d2ec.
-Read this file first; it says where the work stands and what to do next without repeating the audit.
+Read this file first; it says where the work stands and what to do next without repeating the audit. The
+whole work is summed up, for Ethan and anyone after, in [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md).
 
 ## Where things stand
 

@@ -69,9 +69,10 @@ Updated 2026-12-18.
 | Development feasibility and scenarios | Not started | Acre's underwriting exists; not joined |
 | Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |
 | Verification requests from the workspace | Not started | Acre's research flow exists |
-| Coverage explorer | In progress | `/coverage` answers per county; no page yet |
+| Coverage explorer: 254 counties, seven kinds each | Verified end to end | browser: the table, Martin's parts |
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
 | Records-desk write routes need a writer | Tested | suite: a read-only key gets 403; pricing stays a read |
 | Records-desk plan checks and party names for keys | Not started | changes what customers see; its own change |
+| Route timings on this machine | Tested | `timing.py`: first answers up to 17.7 s, repeats in milliseconds |
 | Production deployment | Requires external authorization | nothing deployed |

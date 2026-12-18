@@ -2,6 +2,19 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — the coverage explorer, and the routes' times (Phases 6 and 7)
+
+- Monitoring and the records desk's write routes passed the repository's whole gate and were pushed (665d6a8f).
+- The coverage explorer ("Coverage by county" on the page; `/coverage` and `/coverage/statewide`) says, for each
+  of the 254 counties, what this machine holds in seven kinds: parcel maps, mineral data, clerk indexes,
+  document images, title research, water evidence and infrastructure data. Each kind is made of parts, and each
+  part is counted from a store held here, with its date. Martin is the one county with a clerk index, title
+  research and the archive's readings; water evidence is held for all 254; no county has its page images, a
+  parcel outline or the statewide parcel index on this machine.
+- `platform/integration/timing.py` times the routes against a running portal. The first answer after a start
+  takes up to 17.7 seconds (the oilfield lens) while caches are built; repeats take milliseconds.
+- Tests: suite 94 of 94; type check clean; browser 23 of 23.
+
 ## 2026-12-18 — monitoring of saved properties, and the records desk's write routes (Phases 5 and 7)
 
 - The fourth milestone passed the repository's whole gate and was pushed (73df795a).

@@ -511,10 +511,41 @@ if MARTIN and os.path.isfile(REGISTER):
               and not leaks(names, rm.text + rh.text + rcsv.text + rg.text),
               "the four exports answer, and none carries a party name")
         cov = cl.get("/api/v1/integration/coverage?county=Martin", headers=H("ana")).json()
-        check(cov["families"]["title research"]["status"] == "available"
-              and cov["families"]["document images"]["status"] == "restricted"
-              and cov["families"]["mineral data"]["status"] == "unavailable",
-              "coverage tells each data family apart: title research held, images restricted, Renovo not connected")
+        fam = cov["families"]
+        mineral = {p["name"]: p["status"] for p in fam["mineral data"]["parts"]}
+        check(fam["title research"]["status"] == "available" and fam["document images"]["status"] == "restricted"
+              and fam["mineral data"]["status"] == "incomplete"
+              and mineral["mineral ownership, leases and title (Renovo)"] == "not_configured"
+              and mineral["wellbores (Railroad Commission)"] == "available",
+              "coverage tells each kind apart: title research held, images for the team only, Renovo not connected "
+              "while the Commission's wellbores are held")
+        from integration import coverage as COVX  # noqa: E402
+        from integration.sources import acre_records as RECX  # noqa: E402
+        parts = {p["name"]: p for k in COVX.CATEGORIES for p in fam[k]["parts"]}
+        books = len([b for b in os.listdir(os.path.join(ROOT, "data", "records", "martin", "index_books"))
+                     if os.path.isdir(os.path.join(ROOT, "data", "records", "martin", "index_books", b))])
+        rec = json.load(open(os.path.join(ROOT, "data", "records", "martin", "reconcile", "summary.json")))
+        check(list(fam) == list(COVX.CATEGORIES) and cov["fips"] == "48317"
+              and parts["county clerk index"]["books"] == books
+              and parts["county clerk index"]["entries"] == rec["index_entries"]
+              and parts["large-tract inventory"]["accounts"] == len(RECX.county_inventory("Martin"))
+              and parts["research dossiers"]["dossiers"] == len(RECX.dossiers("martin"))
+              and parts["statewide parcel index"]["status"] == "unavailable"
+              and parts["page images (the county's delivery)"]["status"] == "unavailable"
+              and not leaks(names, json.dumps(cov)),
+              f"Martin's figures are the stores' own: {books} index books, {rec['index_entries']:,} entries, "
+              f"the inventory's accounts, one dossier; no parcel index or page image on this machine; no party name")
+        sw = cl.get("/api/v1/integration/coverage/statewide", headers=H("vic"))
+        swj = sw.json()
+        check(sw.status_code == 200 and len(swj["counties"]) == 254 and len({c["fips"] for c in swj["counties"]}) == 254
+              and all(sum(swj["totals"][k].values()) == 254 for k in swj["categories"])
+              and swj["totals"]["clerk indexes"].get("available") == 1
+              and swj["totals"]["water evidence"].get("available", 0) > 200
+              and next(c for c in swj["counties"] if c["county"] == "Martin")["status"]["clerk indexes"] == "available"
+              and cl.get("/api/v1/integration/coverage?county=Nowhere", headers=H("ana")).status_code == 404
+              and cl.get("/api/v1/integration/coverage?county=dewitt", headers=H("ana")).json()["county"] == "DeWitt",
+              "statewide coverage lists the 254 counties once each, totals add up in every kind, a viewer may read it, "
+              "a name not a county is not found, and a name in any case finds its county")
         lz = cl.get(f"/api/v1/integration/property/{uid}/oilfield-lens", headers=H("ana"))
         lzj = lz.json()
         facts = [f for p in lzj.get("parts") or [] for f in p["facts"]]

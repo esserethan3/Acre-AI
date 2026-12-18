@@ -6,14 +6,21 @@ admin, and are written to the portal's activity log. Each answer carries an X-Co
 new one). A source that cannot be read makes its section unavailable, with the reason; it never fails the request.
 
     GET    /health                                flags and the sources' availability
-    GET    /coverage?county=                      what each data family holds for a county
-    GET    /search?county=&abstract=&block=&section=&account=
+    GET    /coverage?county=                      what this machine holds for a county, kind by kind
+    GET    /coverage/statewide                    every county's seven kinds, and the totals
+    GET    /search?county=&abstract=&block=&section=&account=&county_fips=
+    GET    /projects/search?q=                    land for a project described in a sentence
+    GET    /water/search?county=&aquifer=&brackish=&district=&rule=
+    GET    /pilot?county=Martin                   the 25 tracts chosen by rule
     GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
+    GET    /property/{uid}/oilfield-lens
     GET    /property/{uid}/report.md | report.html | instruments.csv | places.geojson
     GET    /reviews                               the identity matches waiting for a person, with decisions made
     POST   /reviews/{match_id}                    {"uid", "decision": "confirm" | "reject", "note"}
     GET    /saved                                 properties saved in the workspace
     POST   /saved                                 {"uid", "project_id", "min_acres", "max_acres", "demand", "note"}
+    GET    /saved/{id}/changes                    what changed in its records since the snapshot
+    POST   /saved/{id}/snapshot                   acknowledge: the next check is held against now
     DELETE /saved/{id}
 """
 from __future__ import annotations
@@ -30,6 +37,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, PlainTextResponse
 
 from . import accounts as ACC
+from . import coverage as COV
 from . import entitlements as E
 from . import flags as F
 from . import identity as I
@@ -41,7 +49,6 @@ from . import store
 from . import workspace as WS
 from .sources import acre_land as LAND
 from .sources import acre_records as REC
-from .provenance import plural
 from .sources import renovo as RENOVO
 
 router = APIRouter(prefix="/api/v1/integration", tags=["integration"])
@@ -191,32 +198,24 @@ def health(request: Request, response: Response):
 
 @router.get("/coverage")
 def coverage(request: Request, response: Response, county: str):
-    _cid(request, response)
+    """What this machine holds for one county, kind by kind (parcel maps, mineral data, clerk indexes, document
+    images, title research, water evidence, infrastructure data), each with its status and the parts it is made
+    of. Counts and dates only: no record's content, so no party's name."""
+    cid = _cid(request, response)
     _user(request, "land")
-    c = county.strip().lower()
-    base = os.path.join(REC.RECORDS, c)
-    books = os.path.join(base, "index_books")
-    inv = 0
-    try:
-        import csv
-        import gzip
-        with gzip.open(REC.INVENTORY, "rt", encoding="utf-8") as fh:
-            inv = sum(1 for r in csv.DictReader(fh) if r["county"].strip().lower() == c)
-    except OSError:
-        pass
-    renovo = "not_configured" if not F.renovo_url() else "configured"
-    return {"county": county, "families": {
-        "parcel maps": {"status": "incomplete" if inv else "unavailable",
-                        "detail": f"{inv} large-tract accounts in the inventory; outlines are read live"},
-        "mineral data": {"status": "unavailable" if renovo == "not_configured" else "configured",
-                         "detail": "Renovo's mineral reads, when its API is configured"},
-        "clerk indexes": {"status": "available" if os.path.isdir(books) else "unavailable",
-                          "detail": f"{len(os.listdir(books)) if os.path.isdir(books) else 0} index books read"},
-        "document images": {"status": "restricted", "detail": "page images are not held in the repository"},
-        "title research": {"status": "available" if REC.dossiers(c) else "unavailable",
-                           "detail": plural(len(REC.dossiers(c)), "research dossier")},
-        "water evidence": {"status": "available", "detail": "statewide overlays and the district rules store"},
-        "infrastructure data": {"status": "unavailable", "detail": "read live per tract by the portal"}}}
+    one = COV.county(county)
+    if one is None:
+        raise HTTPException(404, f"{county.strip()[:60]!r} is not a Texas county")
+    return {"county": one["county"], "fips": one["fips"], "families": one["categories"], "note": one["note"],
+            "correlation_id": cid}
+
+
+@router.get("/coverage/statewide")
+def coverage_statewide(request: Request, response: Response):
+    """Every county's seven kinds by status, and how many counties hold each kind at each status."""
+    cid = _cid(request, response)
+    _user(request, "land")
+    return {**COV.statewide(), "correlation_id": cid}
 
 
 def _account_hit(uid: str, hit: dict, account: str) -> dict:

@@ -115,6 +115,20 @@ async function context(browser, opts) {
   check(/No change observed in the records since the snapshot/.test(watch) && /nothing is sent/.test(watch),
     'the saved property is watched: no change observed since its snapshot, and nothing is sent');
   await shot(page, 'show-11-activity.png', true);
+  // 7c. the coverage explorer: every county, kind by kind, and one county's parts
+  await page.click('#pw-cov-open');
+  await page.waitForSelector('#pw-cov tr[data-c]', { timeout: 30000 });
+  const covRows = await page.$$eval('#pw-cov tr[data-c]', (r) => r.length);
+  await page.fill('#pw-cov-q', 'mart');
+  const shown = await page.$$eval('#pw-cov tr[data-c]', (r) => r.filter((x) => !x.hidden).map((x) => x.dataset.c));
+  await page.click('#pw-cov button[data-county="Martin"]');
+  await page.waitForFunction(() => /Martin County/.test((document.querySelector('#pw-cov-one') || {}).textContent || ''),
+    null, { timeout: 30000 }).catch(() => {});
+  const one = (await page.textContent('#pw-cov-one')).replace(/\s+/g, ' ');
+  check(covRows === 254 && shown.length === 1 && shown[0] === 'martin' && /Clerk indexes held/.test(one)
+    && /Document images team only/.test(one) && /Renovo is not connected/.test(one),
+    'the coverage explorer lists 254 counties, finds Martin, and tells its kinds apart in words');
+  await shot(page, 'show-coverage.png', true);
   // 8. the four exports
   for (const [f, type, must] of [['report.md', 'text/markdown', /Requirement of 630 acres: unresolved/],
     ['report.html', 'text/html', /unresolved/], ['instruments.csv', 'text/csv', /filed/],

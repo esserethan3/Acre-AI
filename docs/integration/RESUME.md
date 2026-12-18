@@ -22,6 +22,8 @@ Read this file first; it says where the work stands and what to do next without 
 - **Monitoring:** a saved property keeps a snapshot of its record facts; its Activity tab lists only the facts
   a later read finds different, and nothing is sent (`platform/integration/monitor.py`).
 - **Records desk:** its three write routes now need a writer; its plan checks and party names for keys remain.
+- **Coverage:** "Coverage by county" on the page says what this machine holds for each of the 254 counties in
+  seven kinds, each counted from a store held here (`platform/integration/coverage.py`).
 - **Not yet built:** see [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (statuses) and [BLOCKERS.md](BLOCKERS.md).
 
 ## Run it
@@ -41,16 +43,17 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 92 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 94 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
 
 With the portal running as above, the browser check drives the page in headless Chromium (every host but the
-portal's is blocked) and prints 22 PASS lines:
+portal's is blocked) and prints 23 PASS lines:
 
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
+ACRE_DEMO_PASSWORD=<the same> python3 platform/integration/timing.py http://127.0.0.1:8311   # the routes' times
 ```
 
 ## Rules that hold everywhere in this work
@@ -71,8 +74,8 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 1. Run the Mineral Desk's Surface & Water tab against a running Renovo (it needs its PostGIS database).
 2. The records desk's plan checks and withholding party names from keys ([01-system-audit.md](01-system-audit.md),
    finding 1): a change of its own, since it alters what existing customers see.
-3. A coverage explorer page over `/coverage`, and verification requests from the workspace (Acre's research flow
-   exists).
+3. Verification requests from the workspace. Acre's research flow exists, but it reads the statewide parcel
+   index, which is not on this machine, so the join could not be tested here.
 4. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
    agrees; they are also in git history.
 
@@ -94,6 +97,8 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 | `data/integration/martin_pilot.json` | the 25 tracts the rules give, with each one's reasons |
 | `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |
 | `platform/integration/monitor.py` | snapshots of a saved property's record facts, and what changed |
+| `platform/integration/coverage.py` | what this machine holds per county, in seven kinds |
+| `platform/integration/timing.py` | the routes' times against a running portal |
 | `platform/integration/store.py` | the three additive tables and their rollback |
 | `platform/integration/entitlements.py` | features by workspace plan |
 | `platform/integration/api.py` | the router mounted under `/api/v1/integration` |

@@ -18,6 +18,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 10. Monitoring of saved properties: a snapshot at save, observed changes on request, nothing sent (suite 91,
     browser 22).
 11. The records desk's three write routes need a writer (suite 92).
+12. The coverage explorer: 254 counties, seven kinds each, counted from the stores held here.
 
 ## Next, in order
 

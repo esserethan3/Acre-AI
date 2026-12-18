@@ -101,6 +101,24 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 | `unresolved_citations` | citations made by read instruments, by status: not located, not read yet, not delivered |
 | `search_limits` | the index's own limits by years, as the dossier records them |
 
+## Coverage (platform/integration/coverage.py)
+
+Each kind's parts, and the store each part is counted from:
+
+- **parcel maps:** the statewide parcel index (`cad_local/index`); the large-tract inventory's accounts; the
+  outlines the portal has cached.
+- **mineral data:** Renovo (connected or not); wellbores and frac jobs, from the water coverage store's county
+  counts.
+- **clerk indexes:** index books read and index entries reconciled (`data/records/<county>/`).
+- **document images:** the delivery's manifest (the images themselves); the archive's readings (team only).
+- **title research:** research dossiers; document-to-account links (corroborated and candidate).
+- **water evidence:** `data/water/county_coverage.json`, the datasets with records for the county out of all.
+- **infrastructure data:** the statewide layers held (TxDOT, NBI, NID, CCNs, service territories, FCC, ERCOT);
+  transmission lines, substations and pipelines are not held here.
+
+On the page a status is said in words: available is *held*, incomplete *part held*, restricted *team only*,
+unavailable *not here*, not_configured *not connected*. A zero is an absence of records here, never a finding.
+
 ## Stored tables (portal SQLite, created only with the flag on)
 
 `integ_reviews(id, workspace_id, match_id, uid, decision ∈ {confirm, reject}, reviewer_id, note, at)`,

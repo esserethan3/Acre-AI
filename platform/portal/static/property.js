@@ -234,6 +234,40 @@ async function showPilot() {
 }
 $('#pw-pilot').addEventListener('click', showPilot);
 
+// the coverage explorer: what this machine holds per county, kind by kind, said in words rather than statuses
+const COV_WORD = {available: 'held', incomplete: 'part held', restricted: 'team only', unavailable: 'not here',
+  not_configured: 'not connected'};
+const covChip = s => `<span class="chip ${esc(s)}">${esc(COV_WORD[s] || s)}</span>`;
+const sentence = t => { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+let COV = null;
+async function showCoverage() {
+  $('#pw-err').textContent = '';
+  try {
+    COV = COV || await api(`${API}/coverage/statewide`);
+    const kinds = COV.categories;
+    const order = Object.keys(COV_WORD);                // held, part held, team only, not here, not connected
+    const tot = kinds.map(k => `<li><b>${esc(sentence(k))}</b>: ${Object.entries(COV.totals[k]).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([s, n]) => `${esc(plural(n, 'county', 'counties'))} ${esc(COV_WORD[s] || s)}`).join(', ')}</li>`).join('');
+    $('#pw-results').innerHTML = `<h2>Coverage by county</h2><p class="small mute">What this machine holds for each of the ${esc(COV.counties.length)} Texas counties, kind by kind. ${esc(sentence(COV.note))}.</p>
+      <ul class="small">${tot}</ul>
+      <label class="small">Find a county <input id="pw-cov-q" size="14" placeholder="Martin"></label>
+      <div class="tbl"><table id="pw-cov"><tr><th>County</th>${kinds.map(k => `<th>${esc(sentence(k))}</th>`).join('')}</tr>
+      ${COV.counties.map(c => `<tr data-c="${esc(c.county.toLowerCase())}"><td><button class="sm" data-county="${esc(c.county)}">${esc(c.county)}</button></td>${kinds.map(k => `<td>${covChip(c.status[k])}</td>`).join('')}</tr>`).join('')}
+      </table></div><div id="pw-cov-one"></div>`;
+    $('#pw-cov-q').oninput = e => { const q = e.target.value.trim().toLowerCase(); $('#pw-cov').querySelectorAll('tr[data-c]').forEach(r => { r.hidden = !!q && !r.dataset.c.includes(q); }); };
+    $('#pw-cov').querySelectorAll('button[data-county]').forEach(b => b.onclick = () => showCounty(b.dataset.county));
+  } catch (err) { if (err.message !== 'sign in') $('#pw-err').textContent = err.message; }
+}
+async function showCounty(name) {
+  try {
+    const c = await api(`${API}/coverage?county=${encodeURIComponent(name)}`);
+    $('#pw-cov-one').innerHTML = `<h2>${esc(c.county)} County <span class="mute small">FIPS ${esc(c.fips)}</span></h2>`
+      + Object.entries(c.families).map(([k, f]) => `<h3>${esc(sentence(k))} ${covChip(f.status)}</h3><ul>${(f.parts || []).map(p => `<li>${covChip(p.status)} <b>${esc(p.name)}</b>: ${esc(p.detail)}${p.as_of ? ` <span class="mute small">(as of ${esc(p.as_of)})</span>` : ''}</li>`).join('')}</ul>`).join('')
+      + `<p class="small mute">${esc(sentence(c.note))}.</p>`;
+    $('#pw-cov-one').scrollIntoView({block: 'start'});
+  } catch (err) { $('#pw-err').textContent = err.message; }
+}
+$('#pw-cov-open').addEventListener('click', showCoverage);
+
 const hits = (rows, line) => rows.map((t, i) => `<div class="pw-hit"><span class="mono small">${i + 1}</span><div style="flex:1;min-width:0"><b>${esc(t.uid)}</b>
   ${line(t)}</div><button class="sm pri" data-uid="${esc(t.uid)}">Open</button></div>`).join('');
 function bindOpen() { $('#pw-results').querySelectorAll('button[data-uid]').forEach(b => b.onclick = () => open(b.dataset.uid, {})); }

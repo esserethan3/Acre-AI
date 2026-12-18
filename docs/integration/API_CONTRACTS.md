@@ -27,8 +27,16 @@ off every path below answers 404 and `/property` is not served.
 "renovo": {"status", "source", "reason", ...}}}`. The flags snapshot never includes a URL.
 
 ### GET /coverage?county= — feature `land`
-`{"county", "families": {"parcel maps" | "mineral data" | "clerk indexes" | "document images" |
-"title research" | "water evidence" | "infrastructure data": {"status", "detail"}}}`.
+What this machine holds for one county: `{"county", "fips", "families": {"parcel maps" | "mineral data" |
+"clerk indexes" | "document images" | "title research" | "water evidence" | "infrastructure data": {"status",
+"detail", "parts": [{"name", "status", "detail", "as_of"?, <counts>}]}}, "note"}`. A kind's status comes from its
+parts: `available` when every part is, `incomplete` when some are, `restricted` when a part is held for the team
+only, `not_configured` when its only source is not connected, `unavailable` otherwise. The county is matched by
+name in any case; a name that is not a Texas county is `404`. Counts and dates only, never a record's content.
+
+### GET /coverage/statewide — feature `land`
+`{"categories", "counties": [{"county", "fips", "status": {<kind>: <status>}}], "totals": {<kind>: {<status>:
+<counties>}}, "note", "water_store_built"}` for the 254 counties, read once per start.
 
 ### Property ids
 

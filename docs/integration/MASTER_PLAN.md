@@ -64,14 +64,15 @@ authorization · Requires additional data.
 - [x] Texas Land Desk property workspace page — Verified end to end
 - [ ] Renovo navigation integration — In progress (the Mineral Desk's tab); public preview, website
   components — Not started
-- [ ] Coverage explorer page — In progress (API only)
+- [x] Coverage explorer (254 counties, seven kinds, each county's parts) — Verified end to end
 - [x] Martin County demonstration — Verified end to end
 
 ### Phase 7 — Pilot and validation
 - [x] Expand to 25 Martin County tracts (chosen by rule; account properties without a dossier) — Verified end
   to end
 - [ ] Regression runs of both products — In progress (Acre's gate; Renovo has no tests and no database here)
-- [ ] Performance tests at statewide scale — Requires additional data
+- [ ] Performance tests at statewide scale — Requires additional data (the routes' times on the Martin data
+  are measured: `platform/integration/timing.py`, [TEST_RESULTS.md](TEST_RESULTS.md))
 - [ ] Security controls on existing records routes — In progress (the three write routes need a writer —
   Tested; plan checks and party names for keys — Not started)
 

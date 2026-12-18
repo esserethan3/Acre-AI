@@ -107,3 +107,9 @@ request without keeping it stays a read. *Why:* the audit found a read-only key 
 portal's roles say it may not. This changes no answer a writer gets. The plan checks and withholding party names
 from keys would change what existing customers see, so they wait for a change of their own.
 
+**D-26 · Coverage is counted, kind by kind, from what this machine holds (2026-12-18).** Each of the seven kinds
+the master plan names has its own status, made from parts that are each counted from a store, with the store's
+date. *Why:* "verifying actual dataset coverage" means a count from the data, not a list of what the platform
+could hold; one status for a county would hide that, say, its water evidence is rich while its clerk index is
+absent. A zero is an absence of records here, never a finding about the land or its water.
+

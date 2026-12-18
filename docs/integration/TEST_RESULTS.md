@@ -3,6 +3,48 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — the routes' times on this machine
+
+`python3 platform/integration/timing.py http://127.0.0.1:8311 --runs 5`, against the portal started fresh on
+throwaway state (12:26Z): each route asked once, then five more times. Seconds; one machine, the data held here.
+
+| Route | First | Median of the next five | Slowest of the next five |
+|---|---|---|---|
+| coverage, statewide | 0.266 | 0.005 | 0.007 |
+| coverage, one county | 0.003 | 0.003 | 0.004 |
+| property: the pilot tract | 8.971 | 0.011 | 0.011 |
+| property: an account without a dossier | 3.329 | 0.008 | 0.009 |
+| oilfield water lens | 17.707 | 0.002 | 0.003 |
+| report (HTML) | 2.117 | 0.004 | 0.005 |
+| project search in a sentence | 1.702 | 0.005 | 0.006 |
+| water evidence search | 11.569 | 0.007 | 0.008 |
+| the 25-tract pilot | 0.003 | 0.003 | 0.003 |
+| review queue | 0.493 | 0.481 | 2.862 |
+
+The first answers build the caches (the lens's stores, the county's outlines and water reads); the review queue
+is read afresh each time. Not measured: anything at statewide scale, which needs the statewide parcel index.
+
+## 2026-12-18 — sixth milestone: the coverage explorer
+
+**Integration suite** — **94 passed, 0 failed**. New checks: Martin's coverage tells the seven kinds apart
+(title research held, document images for the team only, mineral data part held: Renovo not connected, the
+Commission's wellbores held); Martin's figures are the stores' own (25 index books, 347,085 entries, the
+inventory's accounts, one dossier; no parcel index or page image here; no party name); the statewide answer
+lists 254 counties once each with totals that add up in every kind, a viewer may read it, a name that is not a
+county is not found, and a name in any case finds its county.
+
+**Browser check** — **23 passed, 0 failed**. New check: "Coverage by county" lists 254 counties, the filter
+finds Martin alone, and Martin's parts are told apart in words (held, team only, not connected). Found by
+looking at the screenshot: the closing note repeated the introduction, and the totals listed statuses in no
+order (both fixed).
+
+## 2026-12-18 — the gate for the fifth milestone
+
+`sh platform/checks.sh --pyright` on 665d6a8f (monitoring, then the records desk's write routes),
+12:05:01–12:21:21Z (16.3 min): **all checks passed**; the integration suite inside it 92 of 92; Pyright 1.1.408
+over 829 files, 792 held clean, 37 on the pending list; the six FAIL lines are the delinquency suite's own
+negative examples. Pushed 12:21:23Z.
+
 ## 2026-12-18 — the records desk's write routes
 
 **Integration suite** — **92 passed, 0 failed**. New check: the portal started on throwaway state with the

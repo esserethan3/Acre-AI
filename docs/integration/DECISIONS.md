@@ -101,3 +101,9 @@ observed changes and no real notification during development. A count or a date 
 claim that something "may have changed" is not, so none is made. A snapshot holds no party's name, and removing
 a saved property removes its snapshots (SQLite would give its id to the next saved row).
 
+**D-25 · A viewer reads the records desk and never writes it (2026-12-18).** Saving a records search, setting a
+note and keeping a copy request now need an admin or analyst, by the portal's own `require`; pricing a copy
+request without keeping it stays a read. *Why:* the audit found a read-only key could write there, which the
+portal's roles say it may not. This changes no answer a writer gets. The plan checks and withholding party names
+from keys would change what existing customers see, so they wait for a change of their own.
+

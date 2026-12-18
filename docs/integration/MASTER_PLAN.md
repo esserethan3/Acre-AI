@@ -72,7 +72,8 @@ authorization · Requires additional data.
   to end
 - [ ] Regression runs of both products — In progress (Acre's gate; Renovo has no tests and no database here)
 - [ ] Performance tests at statewide scale — Requires additional data
-- [ ] Security controls on existing records routes — Not started
+- [ ] Security controls on existing records routes — In progress (the three write routes need a writer —
+  Tested; plan checks and party names for keys — Not started)
 
 ### Phase 8 — Deployment readiness
 - [x] Environment configuration and local instructions ([DEPLOYMENT.md](DEPLOYMENT.md)) — Implemented

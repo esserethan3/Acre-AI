@@ -716,6 +716,43 @@ if MARTIN and os.path.isfile(REGISTER):
                     os.environ[k] = v
             _srv.should_exit = True
 
+        print("\nthe records desk's write routes need a writer (a fix this work made to the portal)")
+        acc = ("import sys, json; sys.path.insert(0, %r); import app\n"
+               "from fastapi.testclient import TestClient\n"
+               "app.bootstrap()\n"
+               "c = TestClient(app.app, raise_server_exceptions=False)\n"
+               "c.post('/api/login', json={'email': 'demo@acreai.com', 'password': 'integration-test-pw'})\n"
+               "rk = c.post('/api/keys', json={'scope': 'read', 'name': 'probe-r'}).json()['key']\n"
+               "wk = c.post('/api/keys', json={'scope': 'write', 'name': 'probe-w'}).json()['key']\n"
+               "t = '/api/records/tract/Martin/00600-00070-00100-000000'\n"
+               "def codes(k):\n"
+               "    h = {'Authorization': 'Bearer ' + k}\n"
+               "    return [c.post('/api/records/searches', json={'name': 'x'}, headers=h).status_code,\n"
+               "            c.post(t + '/notes', json={'id': 'a', 'note': 'n'}, headers=h).status_code,\n"
+               "            c.post(t + '/copy-request', json={'ids': [], 'save': True}, headers=h).status_code,\n"
+               "            c.post(t + '/copy-request', json={'ids': []}, headers=h).status_code]\n"
+               "print(json.dumps({'read': codes(rk), 'write': codes(wk)}))\n"
+               % os.path.join(ROOT, "platform", "portal"))
+        envr = dict(os.environ)
+        tmpr = tempfile.mkdtemp(prefix="acre-roles-")
+        for k, d in (("ACRE_PORTAL_DB", "portal.sqlite"), ("ACRE_REPORTS", "reports"), ("ACRE_INDEX", "index"),
+                     ("ACRE_TILES", "tiles"), ("ACRE_AERIALS", "aerials"), ("ACRE_OUTLINES", "outlines"),
+                     ("ACRE_REQUEST_FILES", "requests"), ("ACRE_GEOMETRY", "geometry"), ("ACRE_CHANGES", "changes"),
+                     ("ACRE_DOCS", "docs")):
+            envr[k] = os.path.join(tmpr, d)
+        envr.update({"ACRE_DEMO_PASSWORD": "integration-test-pw", "ACRE_INTEGRATION": "", "ACRE_INDEX_WARM": "0"})
+        ro = subprocess.run([sys.executable, "-c", acc], env=envr, capture_output=True, text=True, timeout=240,
+                            cwd=os.path.join(ROOT, "platform", "portal"))
+        try:
+            got = json.loads(ro.stdout.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            got = {"error": ro.stderr[-300:]}
+        rd, wr = got.get("read") or [403] * 4, got.get("write") or [403] * 4
+        check(rd[:3] == [403, 403, 403] and rd[3] not in (401, 403) and wr[0] == 200 and not {401, 403} & set(wr),
+              f"a read-only key (a viewer) cannot save a records search, set a note or keep a copy request, but may "
+              f"price one; a writer is not refused by role; the tract routes then stop at this throwaway portal's "
+              f"empty parcel index ({got})")
+
         print("\nthe portal mounts the integration only when its flag is on")
         env = dict(os.environ)
         tmp = tempfile.mkdtemp(prefix="acre-integ-")

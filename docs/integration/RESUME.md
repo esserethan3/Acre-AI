@@ -19,6 +19,9 @@ Read this file first; it says where the work stands and what to do next without 
   (`tx:<fips>:cad:<account>`), and the 25-tract Martin pilot is chosen by rule (`platform/integration/pilot.py`,
   `data/integration/martin_pilot.json`, the "Martin County pilot" button on the page). The Water tab reads the
   oilfield lens; outlines are drawn where the portal has cached them.
+- **Monitoring:** a saved property keeps a snapshot of its record facts; its Activity tab lists only the facts
+  a later read finds different, and nothing is sent (`platform/integration/monitor.py`).
+- **Records desk:** its three write routes now need a writer; its plan checks and party names for keys remain.
 - **Not yet built:** see [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (statuses) and [BLOCKERS.md](BLOCKERS.md).
 
 ## Run it
@@ -38,13 +41,13 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 87 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 92 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
 
 With the portal running as above, the browser check drives the page in headless Chromium (every host but the
-portal's is blocked) and prints 21 PASS lines:
+portal's is blocked) and prints 22 PASS lines:
 
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
@@ -66,8 +69,10 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 ## Next steps, in order
 
 1. Run the Mineral Desk's Surface & Water tab against a running Renovo (it needs its PostGIS database).
-2. Close the Acre security findings in [01-system-audit.md](01-system-audit.md) that touch the records desk.
-3. Monitoring of a saved property: store its records' dates at save time; report only observed changes.
+2. The records desk's plan checks and withholding party names from keys ([01-system-audit.md](01-system-audit.md),
+   finding 1): a change of its own, since it alters what existing customers see.
+3. A coverage explorer page over `/coverage`, and verification requests from the workspace (Acre's research flow
+   exists).
 4. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
    agrees; they are also in git history.
 
@@ -88,7 +93,8 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 | `renovo/api/acre_api.py` | Renovo's router to Acre (off unless switched on), and the Mineral Desk's tab |
 | `data/integration/martin_pilot.json` | the 25 tracts the rules give, with each one's reasons |
 | `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |
-| `platform/integration/store.py` | the two additive tables and their rollback |
+| `platform/integration/monitor.py` | snapshots of a saved property's record facts, and what changed |
+| `platform/integration/store.py` | the three additive tables and their rollback |
 | `platform/integration/entitlements.py` | features by workspace plan |
 | `platform/integration/api.py` | the router mounted under `/api/v1/integration` |
 | `platform/portal/static/property.*` | the property workspace page |

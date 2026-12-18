@@ -41,12 +41,14 @@ research dossier, `dossiers/sec70-blk-b/`. The dossier's exported package (regis
 **Tests and CI** — plain Python scripts with `check()`; `platform/checks.sh` is the local gate (it omits
 `test_archive`); GitHub Actions runs a smoke job per pull request and a full job on `main` and nightly.
 
-**Security findings (open; none introduced by this work)**
+**Security findings (none introduced by this work; the second is fixed on this branch)**
 
 1. The records, archive and dossier routes need only a sign-in: no plan check, reachable by bearer keys, and they
    return the clerk index's party names, which `platform/docs/api.md` says the API does not.
-2. Some write routes have no role check (records notes, copy requests, records saved searches, archive
-   by-index), so a viewer or a read-only key can write.
+2. Fixed on this branch (2026-12-18): three records-desk write routes had no role check, so a viewer or a
+   read-only key could save a records search, set a note on an instrument or keep a copy request. They now need
+   an admin or analyst; pricing a copy request without keeping it stays open to a viewer, as a read. The
+   archive's by-index route, listed here at first, is a lookup that writes nothing.
 3. `/api/site` returns an acquisition summary and other projects' pipeline rows that an external user's
    `/acquisition` call is refused (403).
 4. `/openapi.json` is served without a sign-in.

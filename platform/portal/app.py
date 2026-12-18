@@ -3243,7 +3243,7 @@ def records_searches_list(request: Request):
 
 @app.post("/api/records/searches")
 async def records_search_save(request: Request):
-    u = current(request); d = await body(request)
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)     # a viewer reads, never writes
     name = str(d.get("name") or "").strip()[:120] or "Records search"
     sid = x("insert into records_searches (workspace_id, user_id, name, params_json, created) values (?,?,?,?,?)",
             (u["workspace_id"], u["id"], name, json.dumps(d.get("params") or {}), now()))
@@ -3655,7 +3655,7 @@ def records_notes(request: Request, county: str, apn: str):
 
 @app.post("/api/records/tract/{county}/{apn}/notes")
 async def records_note_set(request: Request, county: str, apn: str):
-    u = current(request); d = await body(request)
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)     # a viewer reads, never writes
     rec = _rec_tract(county, apn)
     iid = str(d.get("id") or "")[:40]
     note = str(d.get("note") or "")[:2000]
@@ -3692,6 +3692,8 @@ def records_runsheet(request: Request, county: str, apn: str, fmt: str, sample: 
 async def records_copy_request(request: Request, county: str, apn: str):
     """The copies to ask the clerk for, priced at the statutory page rate. A draft: nothing is ordered, paid or sent."""
     u = current(request); d = await body(request)
+    if d.get("save"):                                   # pricing a draft is a read; keeping it is a writer's
+        require(u, "admin", "analyst")
     rec = _rec_tract(county, apn)
     t = instruments.for_tract(rec["parcel.county"], apn, bool(d.get("sample")))
     cr = instruments.copy_request(t["instruments"], [str(i) for i in d.get("ids") or []])

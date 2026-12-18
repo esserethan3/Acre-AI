@@ -3,6 +3,35 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — the records desk's write routes
+
+**Integration suite** — **92 passed, 0 failed**. New check: the portal started on throwaway state with the
+integration off, a read-only key and a write key made by the demo admin; the read key is refused (403) saving a
+records search, setting a note and keeping a copy request, and is not refused by role pricing one; the write key
+saves a records search (200) and is refused by role nowhere. The tract routes then stop at the throwaway
+portal's empty parcel index (500), which the check says. Run by hand against the portal before the fix, the
+read key saved a records search (200): the finding was real.
+
+## 2026-12-18 — fifth milestone: monitoring of saved properties
+
+**Integration suite** — **91 passed, 0 failed**. New checks: saving the pilot tract keeps a snapshot (125
+instruments, no party name) and a check at once observes no change; with the snapshot set back (located
+instruments 120, the reconcile date 2026-10-01), exactly those two facts are reported, before and now, and the
+answer says nothing is sent; acknowledging takes a new snapshot; a viewer cannot acknowledge; another workspace
+cannot see the row; no snapshot is left without its saved row; a row without a snapshot says so, never "no
+change", and taking one starts the watch; the portal's database gains three tables with the flag on.
+
+**Browser check** — **22 passed, 0 failed**. New check: after saving, the Activity tab says the records are as
+of the snapshot and no change was observed, and that nothing is sent. Found by the suite: a removed saved
+property left its snapshot, and SQLite gave its id to the next saved row (fixed). Found by looking at the
+screenshot: the tab's closing note began in lower case (fixed).
+
+## 2026-12-18 — the gate for the fourth milestone
+
+`sh platform/checks.sh --pyright` on 73df795a, 11:28:10–11:45:14Z (17.1 min): **all checks passed**; the integration
+suite inside it 87 of 87; Pyright 1.1.408 over 828 files, 791 held clean, 37 on the pending list; the six FAIL lines
+are the delinquency suite's own negative examples. Pushed 11:45:17Z.
+
 ## 2026-12-18 — fourth milestone: Renovo's Surface & Water tab
 
 **Integration suite** — **87 passed, 0 failed**. New checks: Renovo mounts its `/api/acre` router only

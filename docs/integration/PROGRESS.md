@@ -2,6 +2,19 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — monitoring of saved properties, and the records desk's write routes (Phases 5 and 7)
+
+- The fourth milestone passed the repository's whole gate and was pushed (73df795a).
+- Saving a property now keeps a snapshot of its record facts. The Activity tab, and `GET /saved/{id}/changes`,
+  read the property again and list each fact that differs, before and now; a writer acknowledges them, which
+  takes a new snapshot. Nothing is sent anywhere, and a snapshot holds no party's name.
+- Found while testing: a removed saved property left its snapshot behind, and SQLite gave its id to the next
+  saved row, which inherited it. Removing a saved property now removes its snapshots.
+- A read-only key could save a records search, set a note or keep a copy request on the existing records desk
+  (a finding of the audit). Those three routes now need an admin or analyst; pricing a copy request stays a
+  read. The audit's finding is corrected: the archive's by-index route, listed at first, writes nothing.
+- Tests: suite 92 of 92; type check clean; browser 22 of 22.
+
 ## 2026-12-18 — Acre inside Renovo: the Mineral Desk's Surface & Water tab (Phases 2 and 6)
 
 - The third milestone passed the repository's whole gate and was pushed (6c93c26b).

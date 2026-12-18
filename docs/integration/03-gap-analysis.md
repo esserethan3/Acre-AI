@@ -41,4 +41,6 @@ without inventing anything; the rest follow the same way, and synthetic fixtures
 **Security in Acre.** The records desk routes serve the clerk index's party names to any signed-in user and to
 bearer keys. The integration does not widen that: its own answers withhold names, and its document links lead
 to the records desk the same user can already open. Closing the finding means plan and role checks on those
-routes, which touches suites this work keeps untouched; it is planned as its own change.
+routes, which touches suites this work keeps untouched; it is planned as its own change. The role checks on the
+three write routes were added on this branch (2026-12-18), tested from the integration suite; the plan checks
+and the party names for keys remain for that change.

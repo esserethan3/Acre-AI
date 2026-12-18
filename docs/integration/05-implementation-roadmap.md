@@ -17,13 +17,14 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 9. Renovo's `/api/acre` router and the Mineral Desk's Surface & Water tab (suite 87).
 10. Monitoring of saved properties: a snapshot at save, observed changes on request, nothing sent (suite 91,
     browser 22).
+11. The records desk's three write routes need a writer (suite 92).
 
 ## Next, in order
 
 1. **The Mineral Desk tab in a browser,** against a running Renovo with its database.
-2. **Records-desk access controls.** Plan and role checks on the existing records and archive routes, and
-   withholding party names there for keys; with tests of their own. Touches existing behaviour, so it is a change
-   of its own with its own review.
+2. **Records-desk plan checks.** Plan checks on the existing records and archive routes, and withholding party
+   names there for keys; with tests of their own (the role checks on its write routes are done). Touches
+   existing behaviour, so it is a change of its own with its own review.
 3. **Project search across Renovo's tracts**, when Renovo runs. Scoring stays unchanged and explainable.
 4. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
 

@@ -72,5 +72,6 @@ Updated 2026-12-18.
 | Coverage explorer | In progress | `/coverage` answers per county; no page yet |
 | 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
 | Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
-| Records-desk access controls (existing routes) | Not started | planned separately |
+| Records-desk write routes need a writer | Tested | suite: a read-only key gets 403; pricing stays a read |
+| Records-desk plan checks and party names for keys | Not started | changes what customers see; its own change |
 | Production deployment | Requires external authorization | nothing deployed |

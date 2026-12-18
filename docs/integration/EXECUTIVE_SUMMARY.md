@@ -6,7 +6,7 @@ each milestone after the repository's whole gate passed. No pull request was ope
 
 The other documents in this folder hold the detail: [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (live statuses),
 [TEST_RESULTS.md](TEST_RESULTS.md) (every run), [BLOCKERS.md](BLOCKERS.md), [DATA_RIGHTS.md](DATA_RIGHTS.md),
-[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-34) and [RESUME.md](RESUME.md).
+[DEPLOYMENT.md](DEPLOYMENT.md), [DECISIONS.md](DECISIONS.md) (D-01 to D-35) and [RESUME.md](RESUME.md).
 
 ## In one paragraph
 
@@ -14,11 +14,12 @@ Acre's portal now has an integration layer, off unless `ACRE_INTEGRATION` is on,
 or any Martin County tract in the large-tract inventory, as one property workspace: surface, water, minerals,
 ownership, title, infrastructure, financial scenarios, risks and monitoring together, every figure with its
 basis and date, and no party named. The pilot tract (Section 70, Block B, Bauer & Cockrell Survey, Abstract 346)
-works end to end in a browser, and so do the 25-tract pilot, a project search in a sentence, a water evidence
-search, a coverage explorer for all 254 counties and a public preview behind its own switch. Renovo is reached
-only over HTTP in both directions, and neither product imports the other's code. Renovo cannot run on this machine
-(no PostGIS, no database, two schema files and its loaders never imported), so everything that needs Renovo's own
-data is built, tested against a stand-in server, and marked `not_configured` or Blocked rather than shown.
+works end to end in a browser, and so do the 25-tract pilot, a project search in a sentence, the water evidence
+and supply searches, a coverage explorer for all 254 counties and a public preview behind its own switch. Renovo
+is reached only over HTTP in both directions, and neither product imports the other's code. Renovo cannot run on
+this machine (no PostGIS, no database, two schema files and its loaders never imported), so everything that needs
+Renovo's own data is built, tested against a stand-in server, and marked `not_configured` or Blocked rather than
+shown.
 
 ## 1. What existed before integration
 
@@ -54,7 +55,7 @@ wells reader, a CAD loader and a clerk pipeline, on different stacks (files and 
 
 ## 2. What was implemented
 
-Twelve milestone commits, each pushed after the repository's whole gate passed on it or on a later commit
+Thirteen milestone commits, each pushed after the repository's whole gate passed on it or on a later commit
 pushed with it (706f2402 went out with 665d6a8f):
 
 | Commit | Milestone |
@@ -71,6 +72,7 @@ pushed with it (706f2402 went out with 665d6a8f):
 | 27de074a | Infrastructure near the tract from the statewide layers the portal holds |
 | d1b86e8a | Verification requests: a checklist item tracked from open to verified, with its source |
 | 46ee5cc8 | Renovo's tracts in the Minerals tab, and links between the products both ways |
+| e2726a97 | A water supply search around a property, a well or a point, sized to a demand |
 
 What they add, by part (`platform/integration/` unless said otherwise):
 
@@ -88,7 +90,7 @@ What they add, by part (`platform/integration/` unless said otherwise):
 - **Workspaces:** `workspace.py` (the researched tract) and `accounts.py` (any inventory account), twelve tabs:
   overview, surface, water, minerals, ownership, title, infrastructure, assembly, financial, risks, activity,
   reports; a due diligence checklist with reasons.
-- **Features:** `search.py` (project and water evidence searches), `pilot.py` with
+- **Features:** `search.py` (the project, water evidence and supply searches), `pilot.py` with
   `data/integration/martin_pilot.json` (the 25 tracts and each one's reasons), `monitor.py`, `coverage.py`,
   `feasibility.py`, `preview.py`, `report.py` (Markdown, HTML, instruments CSV without parties, places GeoJSON).
 - **API:** `api.py`, mounted at `/api/v1/integration` (search, property, lens, reviews, saved, snapshots and
@@ -98,7 +100,7 @@ What they add, by part (`platform/integration/` unless said otherwise):
   website embeds, [EMBED.md](EMBED.md)).
 - **Renovo side:** `renovo/api/acre_api.py` (`/api/acre/status`, `/api/acre/tract`) and a Surface & Water tab in
   the Mineral Desk, both shown only when switched on.
-- **Tests:** `test_integration.py` (110 checks), `browser_check.js` (26), `preview_check.js` (11), `timing.py`.
+- **Tests:** `test_integration.py` (112 checks), `browser_check.js` (27), `preview_check.js` (11), `timing.py`.
 - **Documents:** this folder, 20 files.
 
 ## 3. What was reused
@@ -160,7 +162,7 @@ flowchart LR
 
 ## 6. Workflows that work end to end
 
-Verified in headless Chromium against the running portal (`browser_check.js`, 26 checks; `preview_check.js`, 11):
+Verified in headless Chromium against the running portal (`browser_check.js`, 27 checks; `preview_check.js`, 11):
 
 1. Search by survey unit (A-346, Block B, Section 70) or by appraisal account, and open the property.
 2. The twelve tabs render; the 630-acre requirement is **unresolved** (mapped 638.1 ac meets it, the roll's
@@ -180,21 +182,23 @@ Verified in headless Chromium against the running portal (`browser_check.js`, 26
 14. The public preview: check a tract, find land for a project, the Martin demonstration, coverage, a
     demonstration request, and the operator's analytics (search completion, qualified requests).
 15. The page at phone width (400 px) without sideways scroll or script errors.
+16. Around the property, the tracts to investigate for a water supply of the page's demand, with the evidence at
+    each and the questions for the district, a driller and an engineer.
 
 Renovo's `/api/acre` router is tested end to end against Acre's API over HTTP in the suite; the Mineral Desk page
 itself has not been run, since Renovo cannot start here.
 
 ## 7. Tests that passed
 
-Final runs on the code of 46ee5cc8 (2026-12-18):
+Final runs on the code of e2726a97 (2026-12-18):
 
-- **Integration suite** — 110 passed, 0 failed (`python3 platform/integration/test_integration.py`).
-- **Property browser check** — 26 passed, 0 failed.
-- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 14:46:43–14:47:01Z).
+- **Integration suite** — 112 passed, 0 failed (`python3 platform/integration/test_integration.py`).
+- **Property browser check** — 27 passed, 0 failed.
+- **Preview browser check** — 11 passed, 0 failed (a fresh portal, 15:25:58–15:26:18Z).
 - **Type check** — `pyright platform/integration`: 0 errors.
 - **The repository's whole gate** (`sh platform/checks.sh --pyright`: every suite, the portal's browser smoke,
   the integration suite and Pyright over the held files) passed before every push, the integration suite inside
-  it growing from 64 checks to 110; each run, with its times, is in [TEST_RESULTS.md](TEST_RESULTS.md).
+  it growing from 64 checks to 112; each run, with its times, is in [TEST_RESULTS.md](TEST_RESULTS.md).
 - **Route timings** on this machine (`timing.py`, a fresh portal at 6d7cfe36): first answers up to 17.7 s (the
   oilfield lens), the pilot property 9.0 s first and 0.011 s cached, statewide coverage 0.27 s.
 
@@ -308,7 +312,8 @@ With the portal running as above and signed in:
 3. **Overview:** 638.1 mapped acres against 625.0 on the roll, 13.1 ac apart; the 630-acre requirement is
    unresolved, with "verify the acreage by survey before relying on it".
 4. **Water:** the Readiness Water component, then the oilfield lens (produced water, disposal, brackish), each
-   with dates; nothing says water is available.
+   with dates; nothing says water is available. Then "Find tracts to investigate": the 85 tracts within 10 miles,
+   sized to 1 MGD for 90 days (276.2 acre-feet, 3 wells at 250 gpm), each with its questions.
 5. **Minerals:** the map with wells and laterals; the disputed wells in their own colour.
 6. **Ownership and Title:** four roll accounts, owner withheld; the register then and now, the 1948 lease and
    the 1958 release, open citations and the index's search limits.
@@ -356,7 +361,7 @@ boundary waiting on an outline and the surface constraints in progress.
 
 ## File-change summary
 
-Against `main` at 5327d2ec, at 46ee5cc8: **62 files, 10,798 lines added, 5 removed**; 57 new, 5 changed.
+Against `main` at 5327d2ec, at e2726a97: **62 files, 11,257 lines added, 5 removed**; 57 new, 5 changed.
 Rebuilt from `git diff --numstat` at that commit.
 
 **Changed (5):** `platform/checks.sh` (+1), `platform/portal/app.py` (+26 −2), `platform/qa/type_ratchet.py`
@@ -367,37 +372,37 @@ Rebuilt from `git diff --numstat` at that commit.
 | File | Lines | File | Lines |
 |---|---|---|---|
 | `__init__.py` | 11 | `report.py` | 334 |
-| `accounts.py` | 264 | `search.py` | 233 |
+| `accounts.py` | 264 | `search.py` | 434 |
 | `acreage.py` | 129 | `sources/__init__.py` | 7 |
-| `api.py` | 925 | `sources/acre_infra.py` | 158 |
-| `browser_check.js` | 224 | `sources/acre_land.py` | 163 |
+| `api.py` | 984 | `sources/acre_infra.py` | 158 |
+| `browser_check.js` | 233 | `sources/acre_land.py` | 175 |
 | `coverage.py` | 251 | `sources/acre_links.py` | 28 |
 | `entitlements.py` | 49 | `sources/acre_outline.py` | 72 |
-| `feasibility.py` | 223 | `sources/acre_records.py` | 515 |
+| `feasibility.py` | 223 | `sources/acre_records.py` | 531 |
 | `flags.py` | 70 | `sources/renovo.py` | 140 |
 | `identity.py` | 270 | `store.py` | 48 |
-| `monitor.py` | 64 | `test_integration.py` | 1,028 |
+| `monitor.py` | 64 | `test_integration.py` | 1,060 |
 | `pilot.py` | 243 | `timing.py` | 78 |
 | `preview.py` | 188 | `water_demand.py` | 77 |
 | `preview_check.js` | 101 | `workspace.py` | 385 |
 | `provenance.py` | 91 | | |
 
 **New — pages (`platform/portal/static/`, 6):** `preview.css` (20), `preview.html` (49), `preview.js` (148),
-`property.css` (41), `property.html` (94), `property.js` (455).
+`property.css` (41), `property.html` (94), `property.js` (495).
 
 **New — Renovo (1):** `renovo/api/acre_api.py` (114).
 
 **New — data (1):** `data/integration/martin_pilot.json` (862), the 25 tracts the pilot's rules give.
 
-**New — documents (`docs/integration/`, 20):** 01-system-audit (102), 02-feature-inventory (70),
-03-gap-analysis (65), 04-architecture (122), 05-implementation-roadmap (44), API_CONTRACTS (201), ARCHITECTURE
-(14), BLOCKERS (43), DATA_DICTIONARY (176), DATA_RIGHTS (75), DECISIONS (159), DEPLOYMENT (99), EMBED (80),
-EXECUTIVE_SUMMARY (477), FEATURE_MATRIX (83), MARTIN_PILOT (94), MASTER_PLAN (87), PROGRESS (162), RESUME
-(122), TEST_RESULTS (315).
+**New — documents (`docs/integration/`, 20):** 01-system-audit (102), 02-feature-inventory (71),
+03-gap-analysis (66), 04-architecture (122), 05-implementation-roadmap (45), API_CONTRACTS (213), ARCHITECTURE
+(14), BLOCKERS (43), DATA_DICTIONARY (193), DATA_RIGHTS (75), DECISIONS (168), DEPLOYMENT (99), EMBED (80),
+EXECUTIVE_SUMMARY (481), FEATURE_MATRIX (84), MARTIN_PILOT (94), MASTER_PLAN (88), PROGRESS (180), RESUME
+(122), TEST_RESULTS (340).
 
 ## Feature completion matrix
 
-58 features: 26 verified end to end, 20 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked, 3
+59 features: 27 verified end to end, 20 tested, 3 implemented, 1 in progress, 2 not started, 2 blocked, 3
 requiring additional data and 1 requiring external authorization. The live matrix, with the evidence for each
 row, is [FEATURE_MATRIX.md](FEATURE_MATRIX.md); this is its state when the summary was last brought up to
 date.
@@ -468,6 +473,7 @@ date.
 | Project search across Renovo's tracts | Blocked | needs a running Renovo |
 | Project-specific order with reasons | Implemented | a stated order, no score; scoring unchanged |
 | Water evidence search (facts at each tract's point) | Verified end to end | browser and suite |
+| Water supply search near a property, a well or a point | Verified end to end | browser and suite |
 | Parcel assembly with integrated research | Not started | needs outlines |
 | Feasibility: low, base and high scenarios, formulas shown | Verified end to end | browser; suite worked by hand |
 | Monitoring of saved properties | Verified end to end | browser: Activity tab; suite: observed changes only |

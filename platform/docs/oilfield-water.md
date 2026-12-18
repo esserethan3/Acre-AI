@@ -6065,9 +6065,21 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
   nothing. Its smoke job, tests run 3722 (id 49706804489), passed every step from 03:04 to 03:09 UTC, in 5.9
   minutes, on its first attempt: its checkout took 55 seconds. #299 merged with a merge commit, `2799810f`, at
-  03:10 UTC. The push that merged it started the full job on main, run 3723 (id 49707695913), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  03:10 UTC. The push that merged it ran the full job, run 3723 (id 49707695913), from 03:10 to 03:26 UTC: every
+  suite and the type check passed, in 16.3 minutes, against run 3721's 19.6. The ETL suite took 6.8 minutes
+  against 9.0, the app smoke 13 seconds against 17, the presentation suite 44 against 57, the portal suite 99
+  against 144, the tenancy suite 35 against 44 and the type check 81 against 107; the checkout took 110 seconds
+  against 63. The job ended 13.7 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-16, #300:* the presentation saying a district's rule without the target's assumed volume, `72dcf36b`.
+  `checks.sh` passed in full in 15.7 minutes (03:31 to 03:46 UTC), its ETL suite at 9,494 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3724 (id 49712885247), passed every step from 03:47 to 03:52 UTC, in 5.6
+  minutes, on its first attempt: its checkout took 57 seconds. The session's work stopped there, and resumed after
+  a restart of its worker: #300 merged with a merge commit, `3dedb76c`, at 04:15 UTC on 2026-12-18. The push that
+  merged it started the full job on main, run 3727 (id 50223348373), which had not ended when this was written:
+  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
+  under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8449,12 +8461,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   same for power, where the portal's own suite pins it: the utility's verified answer verifies every power
   question, the interconnection agreement among them. Nothing was changed here. Whether the plan should follow the
   read, question by question, is Ethan's to say.
-- **The thresholds a need does not reach (from 2026-12-16):** the water read says a district's application
-  threshold only where the target's need reaches it. A land-investment target states no need and is told nothing
-  of them. The developer presentation now says each one it is given as the rule alone, but which ones it is given
-  still follows the volume its target assumes. To do: have the read state every threshold of the district, the
-  ones no need reaches as rules (`threshold_rule` in `readiness.py` says one), so that both read the same whatever
-  is assumed.
+- **The thresholds a need does not reach (from 2026-12-16, settled 2026-12-18):** the water read said a district's
+  application threshold only where the target's need reached it, so a land-investment target, which states no
+  need, was told nothing of them, and the developer presentation said only the ones its hidden volume reached. Now
+  a read with no need states each threshold of the district as its rule, and the presentation adds to a page's
+  water facts the ones its read did not say. Both name every threshold once, whatever is assumed (the section of
+  2026-12-18).
 - **An entry names the rulebook it was read from (from 2026-12-15):** 80 of the 92 entries with an oilfield block
   give the block's document as the source of their base fields, so the quote tool holds both to one text. Twelve
   were made so on 2026-12-15, after Central Texas GCD's and Evergreen UWCD's (the section "Eight more rulebooks
@@ -19926,3 +19938,47 @@ question by well depth, the acreage range, the confirmed volume, the surface-wat
 Permit. The ETL suite passed in full on this machine: 9,494 checks, where it had 9,489, five more. The
 presentation's own suite, the portal's and the sweep tool pass as they are. Pyright finds no error in the two
 modules.
+
+## Every threshold of a district, for a reader with no volume at hand (2026-12-18)
+
+**Why.** The water read says a district's application thresholds of the need at hand: the ones the need reaches,
+"at 1,500 acre-ft/yr an application is over the 150 acre-ft a year at which the rules ask ...". Two readers have
+no need at hand. A land-investment target states none, and was told nothing of a district's thresholds, which
+are what a buyer's application would meet. And the developer presentation hides the volume its target assumes:
+since #300 it says the thresholds that volume reaches as rules, and it said nothing of the others.
+
+Measured on main. Every district's land-investment read stated none of the store's 59 thresholds of 35
+districts. Of 1,960 pages of the presentation, every district on four acreages at no need and at four, 492 said
+fewer thresholds than their district lists: 780 rules unsaid.
+
+### What moved
+
+- **`readiness.py`.** A read with no need states each threshold of its district as the rule it is, among its
+  facts, with `threshold_rule`: "Brazos Valley GCD: of an application over 400 and under 800 acre-ft a year the
+  rules ask ...". A read with a need is as it was, to the byte: on 900 drawn records of the three uses that state
+  one, and 1,568 reads of every district at four needs, the output is the same as main's. On 300 drawn
+  land-investment reads the tree states 167 rules, in 91 reads, and nothing else in any of them moves.
+- **`platform/portal/present.py` and `app.py`.** `threshold_rules(site)` gives the rules of every threshold of a
+  site's district, and `all_thresholds(site)` adds to the water facts those its read did not say. The portal calls
+  it where it builds the presentation's own blocks of a site (`_present_extras`), so the tract page and the fact
+  memo read the same list. A site with no district, a district the store does not hold, or no water section gains
+  nothing. On the tree, all 1,960 pages say their district's whole list.
+
+### What is not done
+
+- **A read with a need still says only the thresholds it reaches**, of the need at hand. The ones it does not
+  reach are said only in the presentation and with no need. Stating them in every read would add at most three
+  lines to a read at 300 acre-feet, all of them about larger applications. Whether a sized read should carry them
+  is a choice for Ethan, not made here.
+- **The earlier block's check was restated, not weakened**: the presentation's facts at every need are held the
+  same but for the rules a read with no need states, and the new block holds those rules to the district's list.
+
+### Tests
+
+A new block of four checks: a land-investment read states every threshold of its district as its rule, in its
+entry's order, on a tract of any acreage or none, and nothing of them among the things to confirm; a read with a
+need is as it was, and the rules stated with no need are facts and nothing more; the presentation says every
+threshold of a page's district once, as its rule, whatever the target assumes; and the portal adds them where it
+builds the presentation's own blocks. One check of #300's block is restated for the rules. The ETL suite passed
+in full on this machine: 9,498 checks, where it had 9,494, four more. The presentation's own suite, the portal's
+and the sweep tool pass as they are. Pyright finds no error in the three modules.

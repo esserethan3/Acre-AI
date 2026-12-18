@@ -974,10 +974,18 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 # A VOLUME AT WHICH THE RULES ASK MORE OF AN APPLICATION (2026-12-14): a hydrogeological test or
                 # report, notice to neighbours, monitoring wells, the Board in place of the General Manager. The
                 # entry lists them in `application_thresholds`, and each one the target's need reaches is said.
+                # WHERE NO NEED IS STATED, EACH IS SAID AS THE RULE IT IS (2026-12-18). A land-investment target
+                # states no need, and was told nothing of a district's thresholds, which are what a buyer's
+                # application would meet. With no need to hold one to, each is a fact of the district with its
+                # citation (threshold_rule). A read with a need is as it was: it says the ones the need reaches.
                 for th in rule.get("application_thresholds") or []:
                     said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)
+                    elif need <= 0:
+                        stated = threshold_rule(name, th)
+                        if stated:
+                            c["facts"].append(stated)
                 # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
                 export = export_statement(rule)
                 if export:

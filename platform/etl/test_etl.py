@@ -55094,6 +55094,107 @@ del (_spmz18, _pmz18, _dtmz18, _rqmz18, _jsmz18, _ymlmz18, _fhmz18, _rumz18, _nm
      _CUmz18, _PBmz18, _GLmz18, _NWmz18, _RDmz18, _NOmz18, _LFmz18, _EVmz18, _hdmz18, _msmz18, _wdmz18, _kmz18,
      _wmz18, _xmz18, _pgmz18, _hmz18, _nnmz18, _dnmz18)
 
+# -------------------- the management zones of twenty-two more districts, read from their rulebooks (2026-12-18)
+# Twenty-two districts whose rulebooks are held here still left management zones open, with curtailment or
+# spacing. Each was read for zones through the masked reader. Seventeen draw none. Five do: the Edwards Aquifer
+# Authority's two pools, Central Texas's Trinity zone in northeast Burnet County, the East Kerr zone of Headwaters
+# GCD, the zones Kinney County's Board divides the district into, and Goliad's three. Calhoun County's rulebook
+# held here was superseded on December 9, 2026, by rules posted as a scan, and is not read for them.
+print("\nthe management zones of twenty-two more districts are read from their rulebooks")
+_spmzb18 = list(sys.path)
+for _pmzb18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pmzb18))
+import district_table as _dtmzb18                                             # noqa: E402
+import rule_quotes_check as _rqmzb18                                          # noqa: E402
+import json as _jsmzb18                                                       # noqa: E402
+import yaml as _ymlmzb18                                                      # noqa: E402
+sys.path[:] = _spmzb18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhmzb18:
+    _rumzb18 = _ymlmzb18.safe_load(_fhmzb18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhmzb18:
+    _nmmzb18 = {_r["rules_key"]: _r["name"] for _r in _jsmzb18.load(_fhmzb18)["districts"] if _r.get("rules_key")}
+_allmzb18 = _dtmzb18.rows()[0]
+_rwmzb18 = {_r["rules_key"]: _r for _r in _allmzb18}
+_MZmzb18 = "management zones"
+_HDmzb18 = {
+    "Edwards Aquifer Authority": "the Uvalde Pool",
+    "Central Texas Groundwater Conservation District": "Northeast Burnet County Trinity Aquifer Management Zone",
+    "Headwaters Groundwater Conservation District": "East Kerr Management Zone",
+    "Kinney County Groundwater Conservation District": "the Board shall divide the District into zones",
+    "Goliad County Groundwater Conservation District":
+        "the maximum allowable well size is based on the location in the county"}
+_NNmzb18 = {
+    "Llano Estacado Underground Water Conservation District":
+        "which use neither the word zone nor the words management area",
+    "Brewster County Groundwater Conservation District": "zone appears once, of the zones of origin",
+    "Coastal Bend Groundwater Conservation District": "Groundwater Management Area 15",
+    "Coastal Plains Groundwater Conservation District": "management area does not appear",
+    "High Plains UWCD No.1": "which do not use the word zone",
+    "Kenedy County Groundwater Conservation District": "Groundwater Management Area 16",
+    "McMullen Groundwater Conservation District": "definition (20) and Rule 23",
+    "Medina County Groundwater Conservation District": "must not commingle in a borehole",
+    "Pecan Valley Groundwater Conservation District": "Production Limitation Management Area",
+    "Sterling County Underground Water Conservation District": "(zones of origin, the undesirable water zones",
+    "Sutton County Underground Water Conservation District": "definition 36 and Chapter 17",
+    "Trinity Glen Rose Groundwater Conservation District": "Depletion Management Zones",
+    "Uvalde County UWCD": "Rule 17.1(b)",
+    "Wintergarden Groundwater Conservation District": "Rule 7.1's reservation of special spacing orders",
+    "Jeff Davis County UWCD": "Due to the lack of scientific study",
+    "Menard County Underground Water District": "Rule 11.01's reservation",
+    "Mesquite GCD": "the non-oil or gas producing zone"}
+_ALmzb18 = {**_HDmzb18, **_NNmzb18}
+check(len(_HDmzb18) == 5 and len(_NNmzb18) == 17 and len(_ALmzb18) == 22
+      and all(_w in str(_rumzb18[_k].get("management_zones") or "") for _k, _w in _ALmzb18.items())
+      and all(_rumzb18[_k]["source_url"] == _rumzb18[_k]["oilfield"]["source_url"] for _k in _ALmzb18),
+      "twenty-two more entries say what their rules draw by way of management zones, each from the document its "
+      "oilfield block names, in the words of its rule")
+_NOmzb18 = [_k for _k in _ALmzb18 if str(_rumzb18[_k]["management_zones"]).startswith(_dtmzb18.NO_ZONES)]
+check(sorted(_NOmzb18) == sorted(_NNmzb18)
+      and all(_MZmzb18 in _rwmzb18[_k]["none"] and not _rwmzb18[_k]["topics"][_MZmzb18] for _k in _NNmzb18)
+      and all(_rwmzb18[_k]["topics"][_MZmzb18] and _MZmzb18 not in _rwmzb18[_k]["none"] for _k in _HDmzb18)
+      and "management_zones" not in _rumzb18["Calhoun County Groundwater Conservation District"],
+      "  seventeen draw none and are counted as read with none, and the five that draw zones hold the topic, so "
+      "none of the twenty-two rows leaves management zones open; Calhoun County's superseded rulebook is not read")
+_Z0mzb18 = ("Llano Estacado Underground Water Conservation District", "High Plains UWCD No.1")
+_Z1mzb18 = ("Brewster County Groundwater Conservation District", "McMullen Groundwater Conservation District",
+            "Mesquite GCD")
+_A0mzb18 = (_Z0mzb18[0], _Z1mzb18[0], _Z1mzb18[2], "Coastal Plains Groundwater Conservation District",
+            "Medina County Groundwater Conservation District")
+_INmzb18 = {"Edwards Aquifer Authority": ("San Antonio Pool", "Uvalde Pool"),
+            "Central Texas Groundwater Conservation District":
+                ("Northeast Burnet County Trinity Aquifer Management Zone",),
+            "Headwaters Groundwater Conservation District": ("East Kerr Management Zone",),
+            "Pecan Valley Groundwater Conservation District": ("Production Limitation Management Area",),
+            "Trinity Glen Rose Groundwater Conservation District": ("Depletion Management Zones",)}
+_hdmzb18, _msmzb18, _wdmzb18 = [], [], []
+for _kmzb18 in _ALmzb18:
+    _wmzb18, _xmzb18 = _rqmzb18.why_not(_nmmzb18.get(_kmzb18) or _kmzb18, _rqmzb18.block_of(_rumzb18[_kmzb18]),
+                                        _REPO)
+    if not _xmzb18:
+        continue
+    _hdmzb18.append(_kmzb18)
+    _msmzb18 += [(_kmzb18, _m) for _m in _rqmzb18.hold(_rumzb18[_kmzb18], _xmzb18)["misses"]]
+    _nzmzb18 = len(_re.findall(r"\bzones?\b", _xmzb18, _re.I))
+    if ((_kmzb18 in _Z0mzb18 and _nzmzb18) or (_kmzb18 in _Z1mzb18 and _nzmzb18 != 1)
+            or (_kmzb18 in _A0mzb18 and _re.search(r"management\s+area", _xmzb18, _re.I))
+            or any(_p not in _rqmzb18.flat(_xmzb18) for _p in _INmzb18.get(_kmzb18, ()))):
+        _wdmzb18.append(_kmzb18)
+check(not _msmzb18 and not _wdmzb18,
+      f"  in the {len(_hdmzb18)} of those rulebooks held on this machine every quoted passage is the text's own; "
+      "two never use the word zone and three use it once, five never say management area, and the zones and areas "
+      "the fields name are named in the text")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhmzb18:
+    _pgmzb18 = _fhmzb18.read()
+_hmzb18 = sum(1 for _r in _allmzb18 if _r["topics"][_MZmzb18])
+_nnmzb18 = sum(1 for _r in _allmzb18 if _MZmzb18 in _r["none"])
+check(f"| {_MZmzb18} | {_hmzb18} | {len(_allmzb18) - _hmzb18 - _nnmzb18} | {_nnmzb18} |" in _pgmzb18
+      and _hmzb18 >= 18 and _nnmzb18 >= 46,
+      f"  the page counts them: {_hmzb18} authorities hold management zones and {_nnmzb18} were read and draw "
+      "none, from 13 and 29")
+del (_spmzb18, _pmzb18, _dtmzb18, _rqmzb18, _jsmzb18, _ymlmzb18, _fhmzb18, _rumzb18, _nmmzb18, _allmzb18, _rwmzb18,
+     _MZmzb18, _HDmzb18, _NNmzb18, _ALmzb18, _NOmzb18, _Z0mzb18, _Z1mzb18, _A0mzb18, _INmzb18, _hdmzb18, _msmzb18,
+     _wdmzb18, _kmzb18, _wmzb18, _xmzb18, _nzmzb18, _pgmzb18, _hmzb18, _nnmzb18)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

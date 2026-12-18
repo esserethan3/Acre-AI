@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property workspace · Acre AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<script src="/vendor/maplibre-gl.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/property.css">
+</head>
+<body>
+<header id="pw-top">
+  <div class="pw-brand">ACRE AI <span>Texas Land Desk</span></div>
+  <div class="pw-sub">Property workspace · land, surface and water from Acre; minerals and title from the county
+    records and, when connected, Renovo</div>
+  <a class="pw-back" href="/">Back to the portal</a>
+</header>
+<main id="pw-main">
+  <section id="pw-search" class="card">
+    <h1>Find a property</h1>
+    <form id="pw-form" class="row">
+      <label>County <input name="county" value="Martin" size="10"></label>
+      <label>Abstract <input name="abstract" placeholder="346" size="6"></label>
+      <label>Block <input name="block" placeholder="B" size="4"></label>
+      <label>Section <input name="section" placeholder="70" size="4"></label>
+      <span class="mute small">or</span>
+      <label>Appraisal account <input name="account" size="24"></label>
+      <button class="pri" type="submit">Search</button>
+    </form>
+    <div id="pw-results"></div>
+    <p id="pw-err" class="bad small" role="alert"></p>
+  </section>
+  <section id="pw-prop" hidden>
+    <div class="pw-head card">
+      <div>
+        <div class="up" id="pw-uid"></div>
+        <h1 id="pw-title"></h1>
+        <div id="pw-avail" class="row small"></div>
+      </div>
+      <form id="pw-params" class="pw-params">
+        <fieldset><legend>Project requirement</legend>
+          <label>Minimum acres <input name="min_acres" type="number" step="any" min="0" size="7"></label>
+          <label>Maximum acres <input name="max_acres" type="number" step="any" min="0" size="7"></label>
+        </fieldset>
+        <fieldset><legend>Water demand</legend>
+          <label>Demand <input name="demand" type="number" step="any" min="0" size="7"></label>
+          <label>Unit <select name="unit"><option value="gpd">gallons/day</option><option value="gpm">gallons/min</option>
+            <option value="bbl_per_day">barrels/day</option><option value="afy">acre-ft/yr</option>
+            <option value="mgd">million gal/day</option></select></label>
+          <label>Days <input name="days" type="number" step="any" min="0" size="5"></label>
+          <label>Peak factor <input name="peak" type="number" step="any" min="1" max="20" size="4"></label>
+          <label>Well yield gpm <input name="yield_gpm" type="number" step="any" min="0" size="5"></label>
+        </fieldset>
+        <div class="row"><button class="pri" type="submit">Read again</button>
+          <button type="button" id="pw-save">Save to a project</button>
+          <select id="pw-project" aria-label="Project"></select></div>
+      </form>
+    </div>
+    <div class="pw-body">
+      <div class="pw-mapcol">
+        <div id="pw-map" aria-label="Map of the property and its wells"></div>
+        <div class="pw-legend small"><span><i class="dot c"></i>property point (the outline is not held here)</span>
+          <span><i class="dot w"></i>well surface on the tract</span><span><i class="dot d"></i>map and permit disagree</span>
+          <span><i class="dot o"></i>surface off the tract, lateral under it</span>
+          <span><i class="ln"></i>straight line, surface to bottom hole (not the drilled path)</span></div>
+      </div>
+      <div class="pw-tabs-wrap">
+        <nav id="pw-tabs" role="tablist"></nav>
+        <div id="pw-panel" class="card" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/static/property.js"></script>
+</body>
+</html>

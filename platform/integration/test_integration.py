@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+"""test_integration — the integration layer between Acre AI and Renovo, on synthetic fixtures and, where the
+county records are on the machine, on the Martin County pilot tract (Section 70, Block B, Abstract 346).
+
+    python3 platform/integration/test_integration.py
+
+The pilot's historical figures (the register of 2026-10-16) are test expectations only: the layer derives every
+figure from the records, and these checks hold it to them. No party name is printed, and the checks assert that
+none reaches a workspace, a report or an API answer. Synthetic names are of the "Jane Example" kind.
+"""
+from __future__ import annotations
+
+import csv
+import http.server
+import json
+import os
+import re
+import socket
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "platform"))
+
+from integration import acreage as A  # noqa: E402
+from integration import entitlements as E  # noqa: E402
+from integration import flags as F  # noqa: E402
+from integration import identity as I  # noqa: E402
+from integration import provenance as P  # noqa: E402
+from integration import water_demand as W  # noqa: E402
+from integration.sources import renovo as RN  # noqa: E402
+
+_fails = 0
+_passes = 0
+
+
+def check(cond, msg):
+    global _fails, _passes
+    print(("  [PASS] " if cond else "  [FAIL] ") + msg)
+    if cond:
+        _passes += 1
+    else:
+        _fails += 1
+
+
+def raises(fn, exc=Exception) -> bool:
+    try:
+        fn()
+    except exc:
+        return True
+    return False
+
+
+print("\nflags: everything off unless switched on")
+check(not F.enabled({}) and not F.party_names({}) and F.renovo_url({}) is None,
+      "with no flag set the integration, party names and the Renovo adapter are all off")
+check(F.enabled({"ACRE_INTEGRATION": "on"}) and F.enabled({"ACRE_INTEGRATION": "TRUE"})
+      and not F.enabled({"ACRE_INTEGRATION": "maybe"}) and not F.enabled({"ACRE_INTEGRATION": "0"}),
+      "a flag is on only for 1, true, on or yes")
+check(F.renovo_url({"ACRE_INTEGRATION": "1", "RENOVO_API_URL": "http://x"}) is None
+      and F.renovo_url({"ACRE_INTEGRATION": "1", "ACRE_INTEGRATION_RENOVO": "1", "RENOVO_API_URL": "http://x/"})
+      == "http://x"
+      and F.renovo_url({"ACRE_INTEGRATION_RENOVO": "1", "RENOVO_API_URL": "http://x"}) is None,
+      "the Renovo adapter needs the integration, its own flag and an address")
+snap = F.snapshot({"ACRE_INTEGRATION": "1", "ACRE_INTEGRATION_RENOVO": "1", "RENOVO_API_URL": "http://secret:9/"})
+check("http" not in json.dumps(snap) and snap["renovo_configured"] is True,
+      "the health snapshot names flags and states, never the address")
+check(raises(lambda: F.on("NOT_A_FLAG", {}), KeyError), "an unknown flag is refused")
+
+print("\nprovenance: a value travels with its basis, and an unknown date stays unknown")
+check(raises(lambda: P.evidence("x", "guessed", "s")) and P.evidence("x", "measured", "s", value=1)["value"] == 1,
+      "evidence refuses a basis outside measured, reported, estimated, inferred and unverified")
+check(raises(lambda: P.Availability("fine", "s")) and P.Availability("stale", "s").usable
+      and not P.Availability("unavailable", "s").usable, "availability has six states, three of them usable")
+import datetime as _dt  # noqa: E402
+check(P.stale(None, 30) is None and P.stale("2026-01-01", 30, _dt.date(2026, 3, 1)) is True
+      and P.stale("2026-02-20", 30, _dt.date(2026, 3, 1)) is False, "an undated source is neither fresh nor stale")
+
+print("\nidentity: normalised identifiers, a canonical id, and matches that never merge on their own")
+check([I.norm_abstract(v) for v in ("A-346", "Abst. 346", "Abstract No. 346", 346)] == ["346"] * 4
+      and I.norm_block("Blk B") == "B" and I.norm_block("Block 35") == "35" and I.norm_section("Sec. 70") == "70"
+      and I.norm_fips(317) == "48317" and I.norm_fips("48317") == "48317" and I.norm_fips("12") == "48012",
+      "abstract, block, section and county are normalised from the ways the sources write them")
+check(I.parse_legal("All of Section 70, Block B, Example Survey, Abstract 346") ==
+      {"section": "70", "block": "B", "abstract": "346"}
+      and I.parse_legal("SW/4 of Sec 70 Blk B A-346") == {"section": "70", "block": "B", "abstract": "346"}
+      and "section" in I.parse_legal("Sections 69 and 70, Block B").get("ambiguous", [])
+      and I.parse_legal("") == {},
+      "a legal description gives the survey unit it names; two sections give neither, and say so")
+u = I.survey_unit(317, "A-346", "B", 70)
+check(I.property_uid(u) == "tx:48317:a346:bB:s70"
+      and I.property_uid({}, county_fips=317, cad_account="00600-00070") == "tx:48317:cad:00600-00070"
+      and raises(lambda: I.property_uid(I.survey_unit(317, None, "B", 70)), ValueError),
+      "a canonical id needs a county and a complete survey section or an account")
+check(I.compare_units(u, I.survey_unit(317, 346, "B", 70))["method"] == "survey_section"
+      and I.compare_units(u, I.survey_unit(317, 346, "B", 69))["conflict"] == ["section"]
+      and I.compare_units(u, I.survey_unit(317, 346, None, None))["method"] == "survey_partial",
+      "two survey units agree in full, in part, or conflict")
+cw = I.Crosswalk()
+m1 = cw.link(I.property_uid(u), I.Identifier("api", "42-317-00001", "test"), "exact_identifier")
+m2 = cw.link(I.property_uid(u), I.Identifier("cad_account", "A-1", "test"), "spatial_overlap")
+m3 = cw.link(I.property_uid(u), I.Identifier("api", "42-317-00002", "test"), "exact_identifier",
+             conflicts=["the permit puts it in Section 76"])
+check(m1.linked and not m1.needs_review and m2.needs_review and m2.confidence == "medium" and not m2.linked
+      and m3.confidence == "low" and m3.needs_review,
+      "an exact identifier links; geographic overlap waits for review; any conflict lowers a match and holds it")
+cw.decide(m2.id, "confirm", "Jane Example", at="2026-12-18T00:00:00+00:00")
+cw.decide(m3.id, "reject", "Jane Example", at="2026-12-18T00:00:00+00:00")
+check(m2.linked and m2.confidence == "high" and not m3.linked and not cw.review_queue()
+      and len(cw.identifiers(I.property_uid(u))) == 2 and m2.evidence[-1]["claim"] == "reviewed: confirm",
+      "a person's decision confirms or rejects a match, keeps its evidence, and empties the queue")
+check(raises(lambda: I.Identifier("nickname", "x", "s")) and raises(lambda: cw.decide(m1.id, "maybe", "x")),
+      "an unknown identifier kind or decision is refused")
+
+print("\nacreage: one outline counted once, the measures kept apart, a requirement never met on a conflict")
+acc = [{"account": "a", "legal_acres": 300.0, "drawn_acres": 640.0, "centroid": (31.0, -102.0)},
+       {"account": "b", "legal_acres": 300.0, "drawn_acres": 640.0, "centroid": (31.0, -102.0)},
+       {"account": "c", "legal_acres": None, "drawn_acres": 80.0, "centroid": (31.1, -102.0)}]
+r = A.reconcile(acc)
+check(r["mapped_acres"] == 720.0 and r["appraisal_acres"] == 600.0 and r["drawn_acres_if_each_account_were_counted"]
+      == 1360.0 and len(r["outlines"]) == 2 and r["appraisal_accounts_missing_acres"] == ["c"]
+      and any("counted once" in f for f in r["flags"]),
+      "two accounts on one outline are counted once; an account without legal acres is named")
+check(A.requirement(r, 700)["status"] == "unresolved" and A.requirement(r, 700)["verify_by_survey"]
+      and A.requirement(r, 500)["status"] == "met" and A.requirement(r, 800)["status"] == "not_met"
+      and A.requirement(r, None, 650)["status"] == "unresolved",
+      "a requirement one measure meets and another fails is unresolved and asks for a survey")
+check(A.requirement(A.reconcile([]), 10)["status"] == "unresolved" and raises(lambda: A.requirement(r)),
+      "with no acreage known a requirement is unresolved; a requirement needs a bound")
+grp = A.outlines([{"account": "x", "drawn_acres": 50.0, "centroid": None},
+                  {"account": "y", "drawn_acres": 50.0, "centroid": (31.0, -102.0)}])
+check(len(grp) == 1 and grp[0]["basis"] == "inferred",
+      "two accounts of the same drawn acreage, one without a centroid, are grouped as inferred, not measured")
+
+print("\nwater demand: fixed conversions, average and peak apart")
+p = W.profile(1, "mgd", days=90, well_yield_gpm=250)
+check(abs(p["average"]["gpm"] - 694.444) < 0.01 and abs(p["average"]["afy"] - 1120.14) < 0.01
+      and abs(p["average"]["bbl_per_day"] - 23809.52) < 0.01 and abs(p["period"]["acre_feet"] - 276.20) < 0.01
+      and p["wells_at_yield"]["wells"] == 3 and p["wells_at_yield"]["basis"] == "estimated",
+      "1 million gallons a day is 694.4 gpm, 1,120.1 acre-ft/yr and 276.2 acre-feet over 90 days")
+p2 = W.profile(500, "gpm", peak_factor=1.5, hours_per_day=12)
+check(abs(p2["peak"]["gpm"] - 750.0) < 1e-6 and abs(p2["pumping_rate_gpm"] - 1500.0) < 1e-6
+      and abs(W.to_gpd(1, "afy") - 892.74) < 0.01 and W.to_gpd(100, "bbl_per_day") == 4200.0,
+      "a peak factor raises the peak, fewer pumping hours raise the pumping rate")
+check(raises(lambda: W.to_gpd(-1, "gpd")) and raises(lambda: W.to_gpd(1, "cfs"))
+      and raises(lambda: W.profile(1, "gpd", peak_factor=0.5)) and raises(lambda: W.profile(1, "gpd", days=0)),
+      "a negative demand, an unknown unit, a peak under one and an empty period are refused")
+
+print("\nentitlements: a plan names its features, and party names are in none by default")
+check(E.allowed("pilot", "land") and not E.allowed("pilot", "title.parties") and not E.allowed("land", "title")
+      and not any("title.parties" in v for v in E.DEFAULT.values()) and raises(lambda: E.allowed("pilot", "x"),
+                                                                              KeyError),
+      "the default plans keep party names out, and an unknown feature is refused")
+os.environ["ACRE_ENTITLEMENTS"] = json.dumps({"pilot": ["land"]})
+check(E.features("pilot") == {"land"}, "a deployment can replace the plans")
+del os.environ["ACRE_ENTITLEMENTS"]
+
+print("\nRenovo adapter: its contract on a stand-in server, and Acre still answers when Renovo does not")
+FIX = {"/healthz": {"ok": True},
+       "/api/tracts": [{"id": 11, "county_fips": "48317", "abstract_label": "A-346", "block": "B", "section": "70",
+                        "acres": 640.0, "wells": 8, "hbp": "HELD", "opp": 41},
+                       {"id": 12, "county_fips": "48317", "abstract_label": "A-346", "block": "B", "section": "71",
+                        "acres": 640.0}],
+       "/api/tract/11": {"id": 11, "owners": ["Jane Example", "John Example"], "mail_address": "1 Example Rd",
+                         "acres": 640.0, "interests": [{"owner": "Jane Example", "nri": 0.0625}]}}
+calls = {"n": 0, "fail": 0}
+
+
+class Stand(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        calls["n"] += 1
+        path = self.path.split("?")[0]
+        if calls["fail"]:
+            calls["fail"] -= 1
+            self.send_response(500)
+            self.end_headers()
+            return
+        if path not in FIX:
+            self.send_response(404)
+            self.end_headers()
+            return
+        body = json.dumps(FIX[path]).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(body)
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Stand)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{srv.server_address[1]}"
+rc = RN.RenovoClient(base, timeout=2.0)
+check(rc.health().status == "available", "a Renovo that answers is available")
+ft = rc.find_tract(u)
+c11 = next(c for c in ft["candidates"] if c["renovo_tract"] == 11)
+c12 = next(c for c in ft["candidates"] if c["renovo_tract"] == 12)
+check(c11["method"] == "survey_section" and c12["method"] is None and c12["conflict"] == ["section"],
+      "Renovo's tracts are compared label by label: the same section matches, another section is a conflict")
+det = rc.tract_section(11, "")
+check("owners" not in det["data"] and det["data"].get("owners_count") == 2 and "mail_address" not in det["data"]
+      and "owner" not in det["data"]["interests"][0] and "Jane" not in json.dumps(det),
+      "owners' names and addresses are removed from Renovo's answers; their count stays")
+calls["fail"] = 1
+check(rc.health().status == "available" and calls["fail"] == 0, "a server error is retried once")
+port = srv.server_address[1]
+srv.shutdown()
+srv.server_close()
+dead = RN.RenovoClient(f"http://127.0.0.1:{port}", timeout=0.5, retries=0, breaker_after=2, breaker_seconds=60)
+a1, a2 = dead.health(), dead.health()
+t0 = time.monotonic()
+a3 = dead.health()
+check(a1.status == "unavailable" and a2.status == "unavailable" and a3.status == "unavailable"
+      and "not called again" in a3.reason and time.monotonic() - t0 < 0.1,
+      "a Renovo that does not answer is unavailable, and after two failures it is not called for a while")
+check(RN.RenovoClient(None).health().status == "not_configured", "with no address the adapter says not configured")
+check(RN.strip_names({"grantors": ["A"], "doc": {"parties": [1, 2], "vol": 3}}) ==
+      {"grantors_count": 1, "doc": {"parties_count": 2, "vol": 3}}, "names are stripped at any depth")
+
+# ---------------------------------------------------------------- the Martin County pilot, on the county records
+MARTIN = os.path.isfile(os.path.join(ROOT, "data", "records", "martin", "dossiers", "sec70-blk-b", "scope.json"))
+REGISTER = os.path.join(ROOT, "docs", "video", "acre-ai-martin", "exports", "register.csv")
+
+
+GENERIC_PARTIES = {"PUBLIC", "THE PUBLIC", "UNKNOWN", "VARIOUS", "SEE RECORD"}
+
+
+def party_strings() -> set[str]:
+    """The register's party names, held in memory only, for the checks that none leaks; never printed. A generic
+    word the register writes where a party would be ("PUBLIC") is not a name, and is left out."""
+    out = set()
+    with open(REGISTER, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            for col in ("grantors", "grantees"):
+                for s in (row.get(col) or "").split(";"):
+                    s = " ".join(s.split()).upper()
+                    if len(s) >= 6 and s not in GENERIC_PARTIES and len(re.findall(r"[A-Z]{2,}", s)) >= 2:
+                        out.add(s)
+    return out
+
+
+def leaks(names: set[str], text: str) -> list[str]:
+    """The party strings found in a text as whole words (never printed: the caller counts them)."""
+    up = " ".join(text.upper().split())
+    return [n for n in names if re.search(r"(?<![A-Z0-9])" + re.escape(n) + r"(?![A-Z0-9])", up)]
+
+
+if MARTIN and os.path.isfile(REGISTER):
+    from integration import report as REP  # noqa: E402
+    from integration import workspace as WSB  # noqa: E402
+    from integration.sources import acre_records as REC  # noqa: E402
+
+    print("\nthe Martin County pilot: Section 70, Block B, Abstract 346, read from the records")
+    t0 = time.time()
+    ws = WSB.build("Martin", "sec70-blk-b", min_acres=630,
+                   demand={"value": 1, "unit": "mgd", "days": 90, "well_yield_gpm": 250},
+                   renovo=RN.RenovoClient(None))
+    built_s = time.time() - t0
+    o, ti = ws["tabs"]["overview"], ws["tabs"]["title"]
+    check(ws["uid"] == "tx:48317:a346:bB:s70" and o["location"]["survey_unit"] == u,
+          "the tract's canonical id comes from the dossier's survey unit")
+    check(o["acreage"]["mapped_acres"] == 638.1 and o["acreage"]["appraisal_acres"] == 625.0
+          and o["acreage"]["discrepancy_acres"] == 13.1
+          and o["acreage"]["drawn_acres_if_each_account_were_counted"] == 2552.4
+          and len(ws["tabs"]["surface"]["acreage"]["outlines"]) == 1
+          and len(ws["tabs"]["surface"]["acreage"]["outlines"][0]["accounts"]) == 4,
+          "four accounts share one outline: 638.1 ac mapped once, 625.0 ac on the roll, 13.1 ac apart")
+    check(o["requirement"]["status"] == "unresolved" and o["requirement"]["verify_by_survey"]
+          and o["requirement"]["by_measure"] == {"mapped": "meets", "appraisal": "fails"}
+          and any("Order a boundary survey" in c["item"] for c in ws["checklist"]),
+          "a 630-acre requirement is unresolved, never a confirmed match, and the checklist asks for a survey")
+    check(any("00600-00070-00100-000006" in r["risk"] and "parcel inventory" in r["risk"]
+              for r in ws["tabs"]["risks"]["risks"])
+          and any("00600-00070-00100-000006" in r["risk"] and "document link" in r["risk"]
+                  for r in ws["tabs"]["risks"]["risks"]),
+          "the account the parcel inventory and the records' links both miss is named")
+    check(len(ti["instruments"]) == 125 and ti["index_entries"] == 131
+          and ti["index_entries_by_source"] == {"index books": 51, "return logs": 80}
+          and ti["then"] == {"located": 23, "read": 23, "machine_checked": 4} and ti["register_as_of"] == "2026-10-16",
+          "the register of 2026-10-16: 125 instruments from 131 index entries, 23 located and read, 4 machine-checked")
+    check(ti["now"]["located"] == 121 and ti["now"]["not_located"] == ["DR 64 p.118", "DR 70 p.162", "DR 78 p.23",
+                                                                       "DR 95 p.493"]
+          and ti["reconcile_as_of"] == "2026-10-21",
+          "the reconcile of 2026-10-21 locates 121 of the 125, and names the four still missing")
+    check(ti["citations_made"] == {"not_delivered": 1, "not_located": 26, "not_read_yet": 30, "other_county": 2,
+                                   "resolved": 64} and len(ti["unresolved_citations"]) == 57,
+          "the read instruments make 123 citations: 64 resolved, 2 to another county, 57 open")
+    lr = ti["lease_release"]
+    check(len(lr) == 1 and lr[0]["lease"]["filed"] == "1948-10-19" and lr[0]["release"]["filed"] == "1958-10-18"
+          and lr[0]["lease"]["doc_id"] == "S2b5bd41d2f0e:d0084" and lr[0]["series_of_the_cited_volume"] == "OGL"
+          and lr[0]["basis"] == "unverified",
+          "the 1948 oil and gas lease is tied to its 1958 release by the release's own citation, as unverified")
+    wl = ws["tabs"]["minerals"]["wells"]
+    check(wl["wells_on_tract"] == 8 and wl["laterals_under"] == 20 and len(wl["wells"]) == 18
+          and all(w["position"] for w in wl["wells"]),
+          "eight wells mapped on the tract, twenty laterals under it, every API placed from the county's store")
+    xw = ws["identity"]["crosswalk"]
+    conf = {m["identifier"]["value"] for m in xw["matches"] if m["identifier"]["kind"] == "api" and m["conflicts"]}
+    check(conf == {"42-317-41506", "42-317-42020"} and len(xw["review_queue"]) == 16
+          and all(not m["linked"] for m in xw["matches"] if m["identifier"]["kind"] == "cad_account"),
+          "two wells whose permits sit in Section 76 conflict; accounts and wells wait for review, none merged")
+    kinds = {}
+    for wx in wl["wells"]:
+        kinds.setdefault(wx["placement"]["kind"], set()).add(wx["api10"])
+    gj = json.loads(REP.geojson(ws))
+    drawn = {f["properties"]["api"]: f["properties"]["placement"] for f in gj["features"]
+             if f["properties"].get("kind") == "well surface"}
+    check(kinds.get("disputed") == {"42-317-41506", "42-317-42020", "42-317-42212", "42-317-42213", "42-317-42214"}
+          and len(kinds.get("on", ())) == 6 and len(kinds.get("off", ())) == 7
+          and all(drawn[a] == "disputed" for a in kinds["disputed"])
+          and not any(wx["placement"]["say"] == "on the tract" for wx in wl["wells"] if wx["placement"]["kind"] != "on")
+          and any("42-317-42214" in c["item"] and "drilled" in c["item"] for c in ws["checklist"]),
+          "where the Commission's map and a permit disagree on a well's section, the well is disputed: never drawn "
+          "or said as on the tract, and the checklist asks where it was drilled")
+    w = ws["tabs"]["water"]["readiness_water"]
+    check(w.get("stamps", {}).get("parcel.gcd") == "Permian Basin UWCD"
+          and w.get("stamps", {}).get("parcel.major_aquifer") == "Ogallala" and w["read_at"] == "centroid"
+          and ws["tabs"]["water"]["oilfield_water"]["availability"]["status"] == "not_configured",
+          "the water read gives the district and aquifer at the centroid, apart from the oilfield water lens")
+    check(ws["availability"]["renovo"]["status"] == "not_configured" and o["minerals"]["wells_on_tract"] == 8,
+          "with Renovo not configured the workspace still builds, and says Renovo is not configured")
+    names = party_strings()
+    md = REP.markdown(ws)
+    leaked = leaks(names, json.dumps(ws)) + leaks(names, md)
+    check(names and not leaked and "grantor" not in md.lower(),
+          f"none of the register's {len(names)} party names reaches the workspace or the report")
+    check("Requirement of 630 acres: unresolved" in md and "| Mapped outline | 638.1 |" in md
+          and REP.instruments_csv(ws).splitlines()[0].count(",") == 10 and "grantor" not in REP.instruments_csv(ws)
+          and len(json.loads(REP.geojson(ws))["features"]) >= 19 and "<table>" in REP.to_html(ws),
+          "the report, the CSV (no party column) and the GeoJSON are written from the workspace")
+    check(built_s < 60, f"the workspace builds in {built_s:.1f} s on this machine")
+
+    print("\nthe API: signed-in, workspace-scoped, plan-checked, and absent when the flag is off")
+    try:
+        from fastapi import FastAPI, HTTPException, Request
+        from fastapi.testclient import TestClient
+        HAVE_API = True
+    except Exception:                                               # noqa: BLE001
+        HAVE_API = False
+    if HAVE_API:
+        from integration import api as IAPI  # noqa: E402
+        con = sqlite3.connect(":memory:", check_same_thread=False)
+        con.row_factory = sqlite3.Row
+        lock = threading.RLock()
+        USERS = {"ana": {"id": 1, "workspace_id": 1, "role": "analyst", "workspace": {"plan": "pilot"}},
+                 "vic": {"id": 2, "workspace_id": 1, "role": "viewer", "workspace": {"plan": "pilot"}},
+                 "oth": {"id": 3, "workspace_id": 2, "role": "analyst", "workspace": {"plan": "pilot"}},
+                 "land": {"id": 4, "workspace_id": 3, "role": "analyst", "workspace": {"plan": "land"}},
+                 "trial": {"id": 5, "workspace_id": 4, "role": "analyst", "workspace": {"plan": "trial"}}}
+        LOG = []
+
+        def q(sql, args=()):
+            with lock:
+                return [dict(r) for r in con.execute(sql, args).fetchall()]
+
+        def q1(sql, args=()):
+            with lock:
+                r = con.execute(sql, args).fetchone()
+                return dict(r) if r else None
+
+        def x(sql, args=()):
+            with lock:
+                cur = con.execute(sql, args)
+                con.commit()
+                return cur.lastrowid or 0
+
+        def current(request: Request):
+            who = request.headers.get("x-test-user")
+            if who not in USERS:
+                raise HTTPException(401, "sign in")
+            return dict(USERS[who])
+
+        def require(uu, *roles):
+            if uu["role"] not in roles:
+                raise HTTPException(403, "role")
+
+        def project_for(uu, pid):
+            if pid != 7 or uu["workspace_id"] != 1:
+                raise HTTPException(404, "no such project")
+            return {"id": 7}
+
+        IAPI.bind(q=q, q1=q1, x=x, log=lambda ws_, u_, t_: LOG.append((ws_, t_)), current=current, require=require,
+                  project_for=project_for, con=con)
+        appx = FastAPI()
+        appx.include_router(IAPI.router)
+        cl = TestClient(appx)
+        H = lambda who: {"x-test-user": who}                         # noqa: E731
+        uid = "tx:48317:a346:bB:s70"
+        check(cl.get("/api/v1/integration/search?abstract=346").status_code == 401,
+              "an unsigned request is refused")
+        rs = cl.get("/api/v1/integration/search?county=Martin&abstract=346", headers=H("ana"))
+        check(rs.status_code == 200 and rs.json()["results"][0]["uid"] == uid and rs.headers.get("x-correlation-id"),
+              "searching Martin County for Abstract 346 finds the tract, and the answer carries a correlation id")
+        ah = cl.get("/api/v1/integration/search?account=00600-00070-00100-000006", headers=H("ana")).json()["results"]
+        check(len(ah) == 1 and ah[0]["method"] == "spatial_overlap" and ah[0]["confidence"] == "low"
+              and ah[0]["needs_review"] and ah[0]["conflicts"]
+              and cl.get("/api/v1/integration/search?county=Martin&section=71&abstract=346", headers=H("ana"))
+              .json()["results"] == []
+              and cl.get("/api/v1/integration/search", headers=H("ana")).status_code == 422,
+              "an account finds its tract by overlap, at the crosswalk's own confidence and open for review; a "
+              "conflicting section finds nothing; an empty search is refused")
+        rp = cl.get(f"/api/v1/integration/property/{uid}?min_acres=630&demand=1&unit=mgd&days=90",
+                    headers={**H("ana"), "x-correlation-id": "corr-1"})
+        jp = rp.json()
+        check(rp.status_code == 200 and jp["tabs"]["overview"]["requirement"]["status"] == "unresolved"
+              and rp.headers["x-correlation-id"] == "corr-1" and jp["correlation_id"] == "corr-1"
+              and abs(jp["tabs"]["water"]["demand"]["average"]["gpm"] - 694.444) < 0.01,
+              "the property answers with the requirement unresolved, the demand sized, and the caller's id")
+        check(cl.get("/api/v1/integration/property/tx:48317:a1:bB:s1", headers=H("ana")).status_code == 404
+              and cl.get(f"/api/v1/integration/property/{uid}?unit=cfs&demand=1", headers=H("ana")).status_code
+              == 422 and cl.get(f"/api/v1/integration/property/{uid}?min_acres=-5", headers=H("ana")).status_code
+              == 422, "an unknown property is 404; a bad unit or a negative acreage is 422")
+        jl = cl.get(f"/api/v1/integration/property/{uid}", headers=H("land")).json()
+        check(jl["tabs"]["title"]["availability"]["status"] == "restricted"
+              and jl["tabs"]["minerals"]["availability"]["status"] == "restricted"
+              and cl.get(f"/api/v1/integration/property/{uid}/report.md", headers=H("trial")).status_code == 403,
+              "a plan without title or minerals gets those tabs restricted, and one without reports gets no report")
+        mid = next(m["id"] for m in jp["identity"]["crosswalk"]["matches"]
+                   if m["identifier"]["value"] == "00600-00070-00100-000000")
+        check(cl.post(f"/api/v1/integration/reviews/{mid}", json={"uid": uid, "decision": "confirm"},
+                      headers=H("vic")).status_code == 403
+              and cl.post(f"/api/v1/integration/reviews/{mid}", json={"uid": uid, "decision": "maybe"},
+                          headers=H("ana")).status_code == 422
+              and cl.post("/api/v1/integration/reviews/nope", json={"uid": uid, "decision": "confirm"},
+                          headers=H("ana")).status_code == 404,
+              "a viewer cannot decide a match; a decision is confirm or reject; an unknown match is 404")
+        rr = cl.post(f"/api/v1/integration/reviews/{mid}", json={"uid": uid, "decision": "confirm", "note": "survey"},
+                     headers=H("ana"))
+        mine = cl.get(f"/api/v1/integration/property/{uid}", headers=H("ana")).json()
+        theirs = cl.get(f"/api/v1/integration/property/{uid}", headers=H("oth")).json()
+        m_mine = next(m for m in mine["identity"]["crosswalk"]["matches"] if m["id"] == mid)
+        m_their = next(m for m in theirs["identity"]["crosswalk"]["matches"] if m["id"] == mid)
+        check(rr.status_code == 200 and m_mine["verification"] == "confirmed" and m_mine["linked"]
+              and m_their["needs_review"] and not m_their["linked"] and mid not in mine["identity"]["crosswalk"]
+              ["review_queue"] and any("integration review: confirm" in t for _, t in LOG),
+              "a confirmation links the account in its own workspace only, and is written to the activity log")
+        sv = cl.post("/api/v1/integration/saved", json={"uid": uid, "project_id": 7, "min_acres": 630},
+                     headers=H("ana"))
+        check(sv.status_code == 200 and cl.post("/api/v1/integration/saved", json={"uid": uid, "project_id": 8},
+                                                headers=H("ana")).status_code == 404
+              and cl.post("/api/v1/integration/saved", json={"uid": uid}, headers=H("vic")).status_code == 403
+              and cl.get("/api/v1/integration/saved", headers=H("oth")).json()["saved"] == []
+              and cl.get("/api/v1/integration/saved", headers=H("ana")).json()["saved"][0]["requirement"]
+              == {"min_acres": 630},
+              "a property saves to the caller's own project only, a viewer cannot save, another workspace sees none")
+        sid = sv.json()["id"]
+        check(cl.delete(f"/api/v1/integration/saved/{sid}", headers=H("oth")).status_code == 404
+              and cl.delete(f"/api/v1/integration/saved/{sid}", headers=H("ana")).status_code == 200,
+              "a saved property is removed only from its own workspace")
+        rm = cl.get(f"/api/v1/integration/property/{uid}/report.md?min_acres=630", headers=H("ana"))
+        rh = cl.get(f"/api/v1/integration/property/{uid}/report.html", headers=H("ana"))
+        rcsv = cl.get(f"/api/v1/integration/property/{uid}/instruments.csv", headers=H("ana"))
+        rg = cl.get(f"/api/v1/integration/property/{uid}/places.geojson", headers=H("ana"))
+        check(rm.status_code == rh.status_code == rcsv.status_code == rg.status_code == 200
+              and "Requirement of 630 acres: unresolved" in rm.text and rg.json()["type"] == "FeatureCollection"
+              and not leaks(names, rm.text + rh.text + rcsv.text + rg.text),
+              "the four exports answer, and none carries a party name")
+        cov = cl.get("/api/v1/integration/coverage?county=Martin", headers=H("ana")).json()
+        check(cov["families"]["title research"]["status"] == "available"
+              and cov["families"]["document images"]["status"] == "restricted"
+              and cov["families"]["mineral data"]["status"] == "unavailable",
+              "coverage tells each data family apart: title research held, images restricted, Renovo not connected")
+        hl = cl.get("/api/v1/integration/health", headers=H("ana")).json()
+        check(hl["sources"]["renovo"]["status"] == "not_configured" and "flags" in hl,
+              "health reports the flags and that Renovo is not configured")
+        rv = cl.get("/api/v1/integration/reviews", headers=H("ana")).json()["matches"]
+        check(any(m["id"] == mid and m["verification"] == "confirmed" and m["decided_by"] and m["decided_at"]
+                  for m in rv)
+              and sum(1 for m in rv if m["needs_review"]) == 15,
+              "the review queue lists the decided match with its decision, reviewer and time, and the fifteen "
+              "still waiting")
+        one = cl.get(f"/api/v1/integration/reviews?uid={uid}", headers=H("ana"))
+        check(one.status_code == 200 and len(one.json()["matches"]) == len(rv)
+              and cl.get("/api/v1/integration/reviews?uid=tx:1:a1", headers=H("ana")).status_code == 404,
+              "the queue can be asked for one property, and an unknown property is not found")
+
+        print("\nthe portal mounts the integration only when its flag is on")
+        env = dict(os.environ)
+        tmp = tempfile.mkdtemp(prefix="acre-integ-")
+        for k, d in (("ACRE_PORTAL_DB", "portal.sqlite"), ("ACRE_REPORTS", "reports"), ("ACRE_INDEX", "index"),
+                     ("ACRE_TILES", "tiles"), ("ACRE_AERIALS", "aerials"), ("ACRE_OUTLINES", "outlines"),
+                     ("ACRE_REQUEST_FILES", "requests"), ("ACRE_GEOMETRY", "geometry"), ("ACRE_CHANGES", "changes"),
+                     ("ACRE_DOCS", "docs")):
+            env[k] = os.path.join(tmp, d)
+        env["ACRE_DEMO_PASSWORD"] = "integration-test-pw"
+        probe = ("import sys; sys.path.insert(0, %r); import app; ps = app.app.openapi()['paths']; "
+                 "print(sum(1 for p in ps if p.startswith('/api/v1/integration')), '/property' in ps)"
+                 % os.path.join(ROOT, "platform", "portal"))
+        res = {}
+        for flag in ("", "on"):
+            e2 = dict(env, ACRE_INTEGRATION=flag)
+            out = subprocess.run([sys.executable, "-c", probe], env=e2, capture_output=True, text=True, timeout=240,
+                                 cwd=os.path.join(ROOT, "platform", "portal"))
+            res[flag] = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr[-300:]
+        check(res[""] == "0 False" and res["on"].split()[0] != "0" and res["on"].endswith("True"),
+              f"off: {res['']!r}; on: {res['on']!r} (integration routes and the /property page)")
+        tabs = sqlite3.connect(env["ACRE_PORTAL_DB"]).execute(
+            "select name from sqlite_master where name like 'integ_%' and type='table'").fetchall()
+        check(sorted(t[0] for t in tabs) == ["integ_reviews", "integ_saved"],
+              "with the flag on, the portal's database gains the two integration tables and nothing else")
+    else:
+        print("  (the API checks need fastapi and its test client; skipped)")
+else:
+    print("\n(the Martin County records are not on this machine: the pilot's checks are skipped)")
+
+print(f"\n{_passes} passed, {_fails} failed")
+sys.exit(1 if _fails else 0)

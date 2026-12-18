@@ -1,0 +1,82 @@
+# Data dictionary
+
+The integration's own vocabulary. Every term here is defined in code under `platform/integration/`.
+
+## Property identity
+
+| Term | Meaning |
+|---|---|
+| `uid` | canonical id: `tx:<fips>:a<abstract>:b<block>:s<section>`, or `tx:<fips>:cad:<account>` |
+| survey unit | `{county_fips, abstract, block, section}`, each normalised; a missing part is null |
+| identifier kinds | county_fips, county, cad_account, parcel_id, geo_id, abstract, survey, block, section, tract, |
+| | legal_description, instrument, volume_page, rrc_lease, api, water_well, mineral_property, |
+| | renovo_tract, acre_site |
+| match | one identifier attached to a property: `id`, `identifier {kind, value, source, as_of}`, `method`, |
+| | `confidence`, `evidence[]`, `conflicts[]`, `source`, `source_date`, `verification`, `needs_review`, |
+| | `linked` |
+| method | exact_identifier, survey_section, user_confirmed (high); survey_partial, legal_description, |
+| | spatial_overlap (medium, review); account_pattern, name_only (low, review) |
+| verification | unverified, machine_checked, human_reviewed, confirmed, rejected |
+| conflict | a stated disagreement between sources; it lowers a match to low confidence and puts it in review |
+| `linked` | true for a match that needs no review, or one a person confirmed; never when rejected |
+
+## Provenance
+
+| Term | Meaning |
+|---|---|
+| basis `measured` | computed from geometry or counted from records held here |
+| basis `reported` | as a source states it (the roll's acres, the Commission's map, a permit) |
+| basis `estimated` | computed from stated assumptions (wells at a yield, a score) |
+| basis `inferred` | drawn from other facts (an outline grouped without a centroid) |
+| basis `unverified` | not checked by a person (machine checks, linked citations) |
+| availability | `available`, `stale`, `incomplete`, `unavailable`, `restricted`, `not_configured`, each |
+| | with `source`, `reason`, `as_of` and `detail` |
+| evidence | `{claim, basis, source, value?, unit?, locator?, as_of?, note?}` |
+
+## Acreage
+
+| Field | Meaning |
+|---|---|
+| `mapped_acres` | the drawn acres of the distinct outlines, each counted once (measured) |
+| `appraisal_acres` | the sum of the accounts' legal acres on the roll (reported) |
+| `discrepancy_acres`, `discrepancy_pct` | mapped minus appraisal, and as a share of the appraisal acres |
+| `drawn_acres_if_each_account_were_counted` | what double counting would give; shown, never used |
+| `outlines[]` | groups of accounts on one outline: `accounts`, `acres`, `grouped_by`, `basis` |
+| requirement `status` | `met`, `not_met`, or `unresolved` when the measures disagree or a figure is missing |
+| `verify_by_survey` | true whenever the requirement is not plainly met by every measure |
+
+## Water demand
+
+`profile(value, unit, days, peak_factor, well_yield_gpm)` gives `average` and `peak` in gpm, gpd, bbl/day, afy
+and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (estimated). 1 acre-foot =
+325,851.43 gallons; 1 barrel = 42 gallons. The tab's `never` line states what the figures do not say.
+
+## Wells
+
+| Field | Meaning |
+|---|---|
+| `api10` | the Commission's API number as `42-ccc-nnnnn` |
+| `on_tract`, `lateral_under` | the dossier's reading of the Commission's map (reported) |
+| `surface_survey` | the drilling permit's surface section, block and abstract (reported) |
+| `placement.kind` | `on` (both sources agree it is on the tract), `off` (a lateral from elsewhere), `disputed` |
+| `placement.say` | the placement in words, naming both sources when they disagree |
+| `position` | surface and bottom-hole coordinates from the county's well store |
+
+## Title
+
+| Field | Meaning |
+|---|---|
+| `register_as_of` | the date the dossier's register was made (the historical snapshot) |
+| `reconcile_as_of` | the date of the later reconciliation of index entries to documents |
+| `then`, `now` | located and read counts as of each date, kept side by side |
+| `instruments[]` | `ref`, `filed`, `type`, `lane`, `part_of_section`, `index_entries`, `index_sources`, `located`, |
+| | `doc_id`, `pdf_pages`, `read`, `machine_checked`, `tied`, `cites`, `cited_by`, `parties` (withheld) |
+| `lease_release[]` | a lease and the release that cites it, with the link's basis and the cited volume's series |
+| `unresolved_citations` | citations made by read instruments, by status: not located, not read yet, not delivered |
+| `search_limits` | the index's own limits by years, as the dossier records them |
+
+## Stored tables (portal SQLite, created only with the flag on)
+
+`integ_reviews(id, workspace_id, match_id, uid, decision ∈ {confirm, reject}, reviewer_id, note, at)` and
+`integ_saved(id, workspace_id, project_id, uid, county, dossier, requirement_json, demand_json, note,
+created_by, at)`, each indexed by workspace. Times are Unix seconds.

@@ -13,7 +13,8 @@ builders, the QA readers) reached main unseen, as the lens's did before Pyright 
 
 SCOPE: each .py file in platform/etl, platform/bulk, platform/portal, platform/qa and platform/qa/clock,
 platform/deeds, platform/delinquency, platform/refresh_audit, platform/export (from 2026-11-12),
-platform/launch_check.py and the modules at the repository's root. Left out: platform/video, the notebooks and
+platform/integration and platform/integration/sources (from 2026-12-18), platform/launch_check.py and the modules
+at the repository's root. Left out: platform/video, the notebooks and
 the docs, which are not the program; and
 platform/etl/test_etl.py, whose 34,000 lines overflow Pyright 1.1.408's stack in its code-flow analysis ("RangeError:
 Maximum call stack size exceeded"), which stops the whole run. Checking a file changes nothing in it: the deed and
@@ -42,7 +43,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 PENDING = "platform/pyright_pending.txt"
 VERSION = "1.1.408"
 FOLDERS = ("platform/etl", "platform/bulk", "platform/portal", "platform/qa", "platform/qa/clock", "platform/deeds",
-           "platform/delinquency", "platform/refresh_audit", "platform/export")
+           "platform/delinquency", "platform/refresh_audit", "platform/export", "platform/integration",
+           "platform/integration/sources")
 FILES = ("platform/launch_check.py",)
 UNCHECKABLE = {"platform/etl/test_etl.py":
                "its 34,000 lines overflow Pyright 1.1.408's stack in the code-flow analysis"}

@@ -1,0 +1,27 @@
+"""The integration layer's own tables in the portal's database, created only when the integration is on.
+
+    integ_reviews   a person's decision on an identity match in the review queue (confirm or reject)
+    integ_saved     a property saved to a workspace, with the requirement and demand it was read against
+
+Additive only: nothing here alters or reads another table's rows except to check a project belongs to the caller's
+workspace. Rollback: `drop table integ_reviews; drop table integ_saved;` removes the integration's data and nothing
+else, and the portal runs as before.
+"""
+from __future__ import annotations
+
+SCHEMA = """
+create table if not exists integ_reviews (id integer primary key, workspace_id integer not null,
+    match_id text not null, uid text not null, decision text not null check (decision in ('confirm', 'reject')),
+    reviewer_id integer, note text, at real not null);
+create index if not exists integ_reviews_ws on integ_reviews (workspace_id, uid);
+create table if not exists integ_saved (id integer primary key, workspace_id integer not null, project_id integer,
+    uid text not null, county text, dossier text, requirement_json text, demand_json text, note text,
+    created_by integer, at real not null);
+create index if not exists integ_saved_ws on integ_saved (workspace_id, uid);
+"""
+ROLLBACK = "drop table if exists integ_reviews; drop table if exists integ_saved;"
+
+
+def ensure(con) -> None:
+    con.executescript(SCHEMA)
+    con.commit()

@@ -1,0 +1,75 @@
+# Master plan
+
+The goal: one land intelligence platform in which a customer describes a project, finds Texas land, and reads
+surface, water, minerals and title together, with every figure's source and certainty shown, while Acre AI and
+Renovo each keep working on their own. The first proof is a working Martin County integration; statewide comes
+after.
+
+Principles: [04-architecture.md](04-architecture.md). Rights: [DATA_RIGHTS.md](DATA_RIGHTS.md). Where things
+stand day to day: [RESUME.md](RESUME.md) and [PROGRESS.md](PROGRESS.md).
+
+## Checklist
+
+Statuses: Not started · In progress · Implemented · Tested · Verified end to end · Blocked · Requires external
+authorization · Requires additional data.
+
+### Phase 0 — Baseline
+- [x] Repository instructions read — Implemented
+- [x] Git status recorded; branch cut from `main` at 5327d2ec with no uncommitted work — Implemented
+- [x] Baseline tests: the repository's gate passed on `main` before the branch (pull request #303) — Tested
+- [x] Environment limits identified ([01-system-audit.md](01-system-audit.md)) — Implemented
+
+### Phase 1 — Architecture and identity
+- [x] System audit, feature inventory, gap analysis — Implemented
+- [x] Integration contracts ([API_CONTRACTS.md](API_CONTRACTS.md)) — Implemented
+- [x] Canonical property model and crosswalk — Tested
+- [x] Provenance and coverage model — Tested
+- [x] Feature flags — Tested
+
+### Phase 2 — First working integration
+- [x] Adapters to Acre's records, overlays, water read and links — Tested
+- [x] Renovo adapter (stand-in tested; Renovo not runnable here) — Tested
+- [x] Martin County Abstract 346, unified property details — Verified end to end
+- [x] Acreage reconciliation — Tested
+- [x] First integrated report — Verified end to end
+- [ ] Surface & Water tab inside Renovo's Mineral Desk — Not started
+
+### Phase 3 — Mapping and research
+- [ ] Unified map with outlines and layers from both products — In progress (point, wells, laterals)
+- [ ] Mineral intelligence from Renovo — Blocked (Renovo cannot run here)
+- [x] Ownership and title workflow for a researched property — Tested
+- [x] Document relationships (lease and release, citations) — Verified end to end
+- [ ] Infrastructure layers in the workspace — Requires additional data
+- [ ] Oilfield water lens joined to the workspace — Not started
+
+### Phase 4 — Project intelligence
+- [ ] Project-based search and plain-English interpretation across both — Not started
+- [ ] Project-specific rankings — Not started
+- [ ] Water opportunity search — Not started
+- [ ] Parcel assembly with integrated research — Requires additional data
+- [ ] Development feasibility and financial scenarios — Not started
+
+### Phase 5 — Customer workflows
+- [x] Save a property to a project — Verified end to end
+- [ ] Watchlists and monitoring — Not started
+- [ ] Verification requests — Not started
+- [x] Review decisions per workspace (collaboration) — Verified end to end
+- [x] Professional exports — Verified end to end
+- [x] Product entitlements for the integration's routes — Tested
+
+### Phase 6 — Product experience
+- [x] Texas Land Desk property workspace page — Verified end to end
+- [ ] Renovo navigation integration, public preview, website components — Not started
+- [ ] Coverage explorer page — In progress (API only)
+- [x] Martin County demonstration — Verified end to end
+
+### Phase 7 — Pilot and validation
+- [ ] Expand to 25 Martin County tracts — Not started
+- [ ] Regression runs of both products — In progress (Acre's gate; Renovo has no tests and no database here)
+- [ ] Performance tests at statewide scale — Requires additional data
+- [ ] Security controls on existing records routes — Not started
+
+### Phase 8 — Deployment readiness
+- [x] Environment configuration and local instructions ([DEPLOYMENT.md](DEPLOYMENT.md)) — Implemented
+- [x] Migration and rollback procedure — Tested
+- [ ] Operational monitoring and production checklist sign-off — Requires external authorization

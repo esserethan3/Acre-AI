@@ -1,0 +1,72 @@
+# Feature matrix
+
+Statuses: Not started · In progress · Implemented · Tested · Verified end to end · Blocked · Requires external
+authorization · Requires additional data. A feature is never marked done because a file or route exists.
+Updated 2026-12-18.
+
+## Foundation
+
+| Feature | Status | Evidence or reason |
+|---|---|---|
+| Feature flags (integration, Renovo, party names) | Tested | suite: flags; mount off and on |
+| Portal unchanged with the flag off | Tested | suite starts the portal both ways |
+| Canonical property id and normalisation | Tested | suite: identity |
+| Identity crosswalk with evidence and review | Verified end to end | browser: confirm a match |
+| Provenance bases and availability | Tested | suite: provenance |
+| Acreage reconciliation without double counting | Tested | suite: acreage and pilot |
+| Water demand in every unit | Tested | suite: water demand |
+| Additive tables and rollback | Tested | suite: tables appear only with the flag |
+| Entitlements by plan | Tested | suite: restricted tabs, 403 for a missing feature |
+| Correlation ids, request validation | Tested | suite: API |
+
+## Integration with Renovo
+
+| Feature | Status | Evidence or reason |
+|---|---|---|
+| Renovo HTTP client (timeouts, retry, breaker) | Tested | suite against a stand-in server |
+| Name stripping of Renovo answers | Tested | suite against a stand-in server |
+| Renovo tract lookup by survey unit | Tested | stand-in only; Renovo cannot run here |
+| Renovo sections in the Minerals tab | Blocked | needs a running Renovo (PostGIS, schema 046/058) |
+| Surface & Water tab inside the Mineral Desk | Not started | next Renovo-side step, behind a flag |
+| Renovo navigation, homepage, public preview | Not started | Phase 6 |
+
+## The property workspace
+
+| Feature | Status | Evidence or reason |
+|---|---|---|
+| Search by survey unit or account | Verified end to end | browser |
+| Twelve-tab property page | Verified end to end | browser: every tab renders |
+| Map: point, wells, laterals, legend | Verified end to end | browser (basemap tiles blocked in tests) |
+| Tract outline on the map | Requires additional data | outline cache or a TxGIO fetch |
+| Surface constraints at the point | In progress | overlays only; live layers not joined |
+| Readiness Water component | Verified end to end | browser: Water tab |
+| Oilfield water lens in the workspace | Not started | separate on purpose; join planned |
+| Wells with placement by two sources | Verified end to end | browser: five disputed, none "on" |
+| Recorded instruments, then and now | Verified end to end | browser: Title tab |
+| Lease-to-release relationship | Verified end to end | browser: 1948 and 1958 |
+| Open documents (records desk link) | Verified end to end | team access; customer use needs the licence |
+| Unresolved citations, search limits | Tested | suite |
+| Ownership with owners withheld | Tested | suite: no party name reaches any answer |
+| Infrastructure layers | Requires additional data | read live per site by the portal, not here |
+| Parcel assembly in the workspace | Requires additional data | StratMap outlines |
+| Financial: reported value and assumptions | Implemented | no costs are supplied by the platform |
+| Due diligence checklist | Tested | suite and page |
+| Save to a project | Verified end to end | browser |
+| Exports: Markdown, HTML, CSV, GeoJSON | Verified end to end | browser |
+| Phone-width layout | Verified end to end | browser at 400 px |
+
+## Larger features
+
+| Feature | Status | Evidence or reason |
+|---|---|---|
+| Plain-English project search across both products | Not started | Acre's search exists; not yet joined |
+| Project-specific ranking with integrated research | Not started | scoring left unchanged |
+| Water opportunity search | Not started | Phase 4 |
+| Parcel assembly with integrated research | Not started | needs outlines |
+| Development feasibility and scenarios | Not started | Acre's underwriting exists; not joined |
+| Watchlists and change monitoring for properties | Not started | Phase 5; only observed changes |
+| Verification requests from the workspace | Not started | Acre's research flow exists |
+| Coverage explorer | In progress | `/coverage` answers per county; no page yet |
+| 25-tract Martin pilot | Not started | one dossier held; Section 69 next |
+| Records-desk access controls (existing routes) | Not started | planned separately |
+| Production deployment | Requires external authorization | nothing deployed |

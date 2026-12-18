@@ -1,0 +1,80 @@
+# API contracts
+
+Base path `/api/v1/integration`, mounted by the Acre portal only when `ACRE_INTEGRATION` is on. With the flag
+off every path below answers 404 and `/property` is not served.
+
+## Common rules
+
+- **Sign-in.** The portal's own: the `acre_session` cookie, or a bearer key `Authorization: Bearer acre_…`.
+  No sign-in gives `401`.
+- **Plan features.** Each route needs a feature of the workspace's plan (`entitlements.py`); a plan without it
+  gives `403` with the feature named. Defaults: `pilot` and `enterprise` have every feature but
+  `title.parties`; `land` has `land` and `reports`; `trial` has `land` and `title`. `ACRE_ENTITLEMENTS`
+  (JSON, plan → features) replaces the defaults.
+- **Roles.** Writes need the `admin` or `analyst` role (`403` otherwise). An `external` user sees only saved
+  properties in projects shared with them.
+- **Workspaces.** Every stored row carries the workspace id; one workspace never reads another's rows or
+  review decisions.
+- **Correlation.** Every answer carries `X-Correlation-ID`: the caller's (up to 64 characters) or a new one.
+- **Errors.** `{"detail": "<a sentence>"}` with `401`, `403`, `404` (no such property, match or saved row),
+  `422` (a value out of range, an unknown unit or decision, an empty search).
+- **Names.** No answer carries a party's, owner's, operator's, lease's or well's name.
+
+## Routes
+
+### GET /health — feature `land`
+`{"flags": {...}, "sources": {"acre.records": {"status"}, "acre.overlays": {"status"},
+"renovo": {"status", "source", "reason", ...}}}`. The flags snapshot never includes a URL.
+
+### GET /coverage?county= — feature `land`
+`{"county", "families": {"parcel maps" | "mineral data" | "clerk indexes" | "document images" |
+"title research" | "water evidence" | "infrastructure data": {"status", "detail"}}}`.
+
+### GET /search — feature `land`
+Query: `county`, `abstract`, `block`, `section`, `account` (at least one of the last four; `422` otherwise).
+`{"query": {...}, "results": [{"uid", "title", "county", "method", "matched", "confidence",
+"needs_review"?, "conflicts"?}], "renovo": {"status"}}`. A survey search matches only when no given part
+conflicts; an account search answers with the crosswalk's own method, confidence and conflicts for that account.
+
+### GET /property/{uid} — feature `land`
+Query: `min_acres`, `max_acres`, `demand`, `unit` (`gpd`, `gpm`, `bbl_per_day`, `afy`, `mgd`), `days`, `peak`
+(1–20), `yield_gpm`. Answers the workspace: `uid`, `title`, `identity` (`unit`, `crosswalk` with `matches` and
+`review_queue`), `availability` per source, `tabs` (twelve: `overview`, `surface`, `water`, `minerals`,
+`ownership`, `title`, `infrastructure`, `assembly`, `financial`, `risks`, `activity`, `reports`), `checklist`,
+`disclaimer`, `correlation_id`. A plan without `minerals` or `title` gets that tab as
+`{"availability": {"status": "restricted", ...}}`. Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+
+### GET /property/{uid}/report.md | report.html | instruments.csv | places.geojson — feature `reports`
+The same query as the property. Markdown and HTML reports; the instruments as CSV without party columns; the
+property's point, well surfaces (with `placement` and `placement_note`) and surface-to-bottom lines as GeoJSON
+(`application/geo+json`). Each export is logged in the activity log.
+
+### GET /reviews?uid= — feature `land`
+`{"matches": [{"uid", "title", "id", "identifier", "method", "confidence", "conflicts", "evidence",
+"verification", "needs_review", "decided_at"?, "decided_by"?, "decision_note"?}]}`: every match waiting for
+review, and every match this workspace has decided. With `uid`, one property (`404` if unknown).
+
+### POST /reviews/{match_id} — feature `reviews.write`, role admin or analyst
+Body `{"uid", "decision": "confirm" | "reject", "note"?}`. `{"id", "match_id", "decision"}`. The decision applies
+to this workspace's answers from then on; the latest decision for a match wins. Logged.
+
+### GET /saved — feature `land`
+`{"saved": [{"id", "workspace_id", "project_id", "uid", "county", "dossier", "requirement", "demand", "note",
+"created_by", "at"}]}`, newest first.
+
+### POST /saved — feature `land`, role admin or analyst
+Body `{"uid", "project_id"?, "min_acres"?, "max_acres"?, "demand"?: {"value", "unit", "days"}, "note"?}`.
+`project_id` must be a project the user may open. `{"id", "uid", "project_id"}`. Logged.
+
+### DELETE /saved/{id} — feature `land`, role admin or analyst
+`{"deleted": id}`; `404` for a row outside the workspace. Logged.
+
+### GET /property (page)
+The property workspace page (`platform/portal/static/property.html`), served only with the flag on.
+
+## What the integration asks of Renovo
+
+Through `RenovoClient` (GET only, JSON, 5-second timeout): `/healthz`, `/api/tracts?county=&q=`,
+`/api/tract/{id}`, `/api/app/tract/{id}/hbp|opportunity|water|permits|payzones`, `/api/title/chain?tract_id=`.
+Name fields in any answer are replaced by counts (`<key>_count`) before use. A candidate tract is reported with
+the parts of the survey unit that agree and conflict; it is never linked without review.

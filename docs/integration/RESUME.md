@@ -1,0 +1,91 @@
+# Resume here — Acre AI + Renovo integration
+
+Last updated 2026-12-18 (UTC). Branch `feature/renovo-acre-integration`, cut from `main` at 5327d2ec.
+Read this file first; it says where the work stands and what to do next without repeating the audit.
+
+## Where things stand
+
+- **Built and tested:** an integration layer in `platform/integration/`, mounted by the Acre portal at
+  `/api/v1/integration` only when `ACRE_INTEGRATION` is on, and a property workspace page at `/property`.
+  With the flag off the portal is unchanged: no route, no table, no page (a suite check proves it).
+- **Martin County pilot:** Section 70, Block B, Bauer & Cockrell Survey, Abstract 346 opens end to end from the
+  county records on the machine. Every figure is derived from the records at request time; none is hard-coded.
+  See [MARTIN_PILOT.md](MARTIN_PILOT.md) for the twenty steps and their status.
+- **Renovo:** reached only through an HTTP adapter (`sources/renovo.py`) with timeouts, one retry, a circuit
+  breaker and name stripping. Renovo itself cannot run on this machine (no PostGIS server, no psycopg, two schema
+  files and its `scripts/` folder were never imported), so the adapter is tested against a stand-in server and
+  every workspace says `renovo: not_configured` until `RENOVO_API_URL` points at a running Renovo.
+- **Not yet built:** see [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (statuses) and [BLOCKERS.md](BLOCKERS.md).
+
+## Run it
+
+```sh
+# the portal on a throwaway database with the integration on (port 8311)
+export ACRE_PORTAL_DB=/tmp/acre-int/portal.sqlite ACRE_INTEGRATION=on ACRE_DEMO_PASSWORD=<pick one>
+python3 platform/portal/app.py --port 8311
+# sign in at http://127.0.0.1:8311/ with the demo account the portal prints at start-up, then open
+# http://127.0.0.1:8311/property?uid=tx:48317:a346:bB:s70&min_acres=630&demand=1&unit=mgd&days=90&yield_gpm=250
+```
+
+The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can point at the same throwaway folder;
+[DEPLOYMENT.md](DEPLOYMENT.md) lists them. Renovo stays off unless `ACRE_INTEGRATION_RENOVO=on` and
+`RENOVO_API_URL` are both set.
+
+## Test it
+
+```sh
+python3 platform/integration/test_integration.py      # 63 checks: units, adapters, pilot, API, mount
+pyright platform/integration                          # 0 errors
+sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
+```
+
+With the portal running as above, the browser check drives the page in headless Chromium (every host but the
+portal's is blocked) and prints 17 PASS lines:
+
+```sh
+ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
+```
+
+## Rules that hold everywhere in this work
+
+- A party's name (grantor, grantee, lessor, lessee, owner, operator, lease or well name) is never returned,
+  printed or stored by the integration. `ACRE_INTEGRATION_PARTY_NAMES` exists and is off; the entitlement
+  `title.parties` is in no plan. The suite scans every answer for the register's party strings.
+- An uncertain identity match is never merged. Overlap is evidence, not proof; a match carries its method,
+  confidence, evidence and conflicts, and waits for a person to confirm or reject it per workspace.
+- Every figure says its basis: measured, reported, estimated, inferred or unverified. A source that could not be
+  read says so (`unavailable`, `not_configured`, `restricted`, `stale`, `incomplete`) with its reason.
+- Nothing says water is available, a yield, a production right or a permit. The Readiness Water score and the
+  oilfield water lens stay separate.
+- Acre and Renovo stay independently operable. Neither imports the other's code.
+
+## Next steps, in order
+
+1. Land and push this milestone (the checks gate runs first), then update [PROGRESS.md](PROGRESS.md).
+2. Join the oilfield water lens into the Water tab for the tract's centroid (now `not_configured`).
+3. Read the tract outline from the portal's outline cache when present (now the centroid only).
+4. The Renovo side: a flag-gated "Surface & Water" component for the Mineral Desk that calls this API.
+5. Close the Acre security findings in [01-system-audit.md](01-system-audit.md) that touch the records desk.
+6. The 25-tract pilot: Section 69 Block B next, from the links and inventory already held.
+7. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
+   agrees; they are also in git history.
+
+## Map of the work
+
+| Path | What it is |
+|---|---|
+| `platform/integration/flags.py` | the three flags and the Renovo URL rule |
+| `platform/integration/identity.py` | canonical ids, identifiers, match methods, the crosswalk |
+| `platform/integration/provenance.py` | bases, availability, evidence, staleness, plurals |
+| `platform/integration/acreage.py` | outline grouping (no double counting), requirement checks |
+| `platform/integration/water_demand.py` | demand in every unit, peak, wells at a stated yield |
+| `platform/integration/sources/` | adapters: county records, land overlays, document links, Renovo |
+| `platform/integration/workspace.py` | the twelve-tab property workspace and its checklist |
+| `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |
+| `platform/integration/store.py` | the two additive tables and their rollback |
+| `platform/integration/entitlements.py` | features by workspace plan |
+| `platform/integration/api.py` | the router mounted under `/api/v1/integration` |
+| `platform/portal/static/property.*` | the property workspace page |
+| `platform/integration/test_integration.py` | the suite |
+| `platform/integration/browser_check.js` | the browser workflow check |
+| `docs/integration/` | these documents |

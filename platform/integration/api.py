@@ -1,0 +1,408 @@
+"""The integration's API, version 1, mounted by the portal at /api/v1/integration when ACRE_INTEGRATION is on.
+
+Every route needs a signed-in user or a bearer key (the portal's own `current`), answers only within the caller's
+workspace, and checks the workspace's plan for the feature it serves (entitlements). Writes need an analyst or an
+admin, and are written to the portal's activity log. Each answer carries an X-Correlation-ID (the caller's, or a
+new one). A source that cannot be read makes its section unavailable, with the reason; it never fails the request.
+
+    GET    /health                                flags and the sources' availability
+    GET    /coverage?county=                      what each data family holds for a county
+    GET    /search?county=&abstract=&block=&section=&account=
+    GET    /property/{uid}?min_acres=&max_acres=&demand=&unit=&days=&peak=&yield_gpm=
+    GET    /property/{uid}/report.md | report.html | instruments.csv | places.geojson
+    GET    /reviews                               the identity matches waiting for a person, with decisions made
+    POST   /reviews/{match_id}                    {"uid", "decision": "confirm" | "reject", "note"}
+    GET    /saved                                 properties saved in the workspace
+    POST   /saved                                 {"uid", "project_id", "min_acres", "max_acres", "demand", "note"}
+    DELETE /saved/{id}
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import uuid
+from typing import Callable
+
+from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse
+
+from . import entitlements as E
+from . import flags as F
+from . import identity as I
+from . import report as REP
+from . import store
+from . import workspace as WS
+from .sources import acre_land as LAND
+from .sources import acre_records as REC
+from .provenance import plural
+from .sources import renovo as RENOVO
+
+router = APIRouter(prefix="/api/v1/integration", tags=["integration"])
+_h: dict[str, Callable] = {}
+_cache: dict = {}
+_cache_lock = threading.Lock()
+CACHE_SECONDS = 600
+UNITS = ("gpm", "gpd", "bbl_per_day", "afy", "mgd")
+
+
+def bind(*, q, q1, x, log, current, require, project_for, con) -> None:
+    """The portal's helpers: queries through its lock, its activity log, and its access checks."""
+    _h.update(q=q, q1=q1, x=x, log=log, current=current, require=require, project_for=project_for)
+    store.ensure(con)
+
+
+def _user(request: Request, feature: str) -> dict:
+    if not _h:
+        raise HTTPException(503, "the integration is not bound to the portal")
+    u = _h["current"](request)
+    plan = (u.get("workspace") or {}).get("plan")
+    if not E.allowed(plan, feature):
+        raise HTTPException(403, f"the workspace's plan does not include {feature}")
+    return u
+
+
+def _cid(request: Request, response: Response) -> str:
+    cid = (request.headers.get("x-correlation-id") or "").strip()[:64] or uuid.uuid4().hex
+    response.headers["X-Correlation-ID"] = cid
+    return cid
+
+
+def registry() -> dict:
+    """Every dossier-backed property on the machine, by canonical id."""
+    out = {}
+    for county in sorted(os.listdir(REC.RECORDS)) if os.path.isdir(REC.RECORDS) else []:
+        for did in REC.dossiers(county):
+            try:
+                sc = REC.scope(county, did)
+                s = sc.get("survey") or {}
+                uid = I.property_uid(I.survey_unit(sc.get("county_fips"), s.get("abstract"), s.get("block"),
+                                                   s.get("section")))
+            except (ValueError, FileNotFoundError):
+                continue
+            out[uid] = {"county": sc.get("county"), "dossier": did, "title": sc.get("title"),
+                        "accounts": [a["apn"] for a in sc.get("accounts") or []]}
+    return out
+
+
+def _resolve(uid: str) -> dict:
+    hit = registry().get(uid)
+    if not hit:
+        raise HTTPException(404, "no such property")
+    return hit
+
+
+def _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm) -> dict:
+    for name, v in (("min_acres", min_acres), ("max_acres", max_acres), ("demand", demand), ("days", days),
+                    ("yield_gpm", yield_gpm)):
+        if v is not None and (v < 0 or v > 1e9):
+            raise HTTPException(422, f"{name} is out of range")
+    if demand is not None and unit not in UNITS:
+        raise HTTPException(422, f"unit is one of {', '.join(UNITS)}")
+    if peak is not None and not 1.0 <= peak <= 20.0:
+        raise HTTPException(422, "peak is a factor from 1 to 20")
+    dem = None
+    if demand:
+        dem = {"value": demand, "unit": unit, "days": days, "peak_factor": peak or 1.0, "well_yield_gpm": yield_gpm}
+    return {"min_acres": min_acres, "max_acres": max_acres, "demand": dem}
+
+
+def _workspace(hit: dict, p: dict) -> dict:
+    key = (hit["county"], hit["dossier"], json.dumps(p, sort_keys=True))
+    with _cache_lock:
+        got = _cache.get(key)
+        if got and time.time() - got[0] < CACHE_SECONDS:
+            return json.loads(got[1])
+    ws = WS.build(hit["county"], hit["dossier"], **p)
+    frozen = json.dumps(ws)
+    with _cache_lock:
+        _cache[key] = (time.time(), frozen)
+        while len(_cache) > 64:
+            _cache.pop(next(iter(_cache)))
+    return json.loads(frozen)
+
+
+def _restrict(ws: dict, plan: str | None) -> dict:
+    """The tabs a plan does not include, replaced by their restriction. Each request has its own copy."""
+    for tab, feature in (("minerals", "minerals"), ("title", "title")):
+        if not E.allowed(plan, feature):
+            ws["tabs"][tab] = {"availability": {"status": "restricted", "reason": "not in the plan"}}
+    return ws
+
+
+def _with_reviews(ws: dict, workspace_id: int) -> dict:
+    """The workspace's crosswalk with this workspace's review decisions applied: a decided match leaves the queue
+    and carries the decision. The decisions are the workspace's own; another workspace's never apply."""
+    rows = _h["q"]("select match_id, decision, note, at, reviewer_id from integ_reviews where workspace_id=? and uid=? "
+                   "order by at", (workspace_id, ws["uid"]))
+    if not rows:
+        return ws
+    last = {r["match_id"]: r for r in rows}
+    cw = ws["identity"]["crosswalk"]
+    for m in cw["matches"]:
+        r = last.get(m["id"])
+        if r:
+            m["verification"] = "confirmed" if r["decision"] == "confirm" else "rejected"
+            m["needs_review"] = False
+            m["linked"] = r["decision"] == "confirm"
+            m["decided_at"] = r["at"]
+            m["decided_by"] = r["reviewer_id"]
+            m["decision_note"] = r["note"] or ""
+    cw["review_queue"] = [m["id"] for m in cw["matches"] if m["needs_review"]]
+    return ws
+
+
+@router.get("/health")
+def health(request: Request, response: Response):
+    _cid(request, response)
+    _user(request, "land")
+    client = RENOVO.RenovoClient(F.renovo_url(), timeout=2.0, retries=0)
+    return {"flags": F.snapshot(), "sources": {
+        "acre.records": {"status": "available" if registry() else "unavailable"},
+        "acre.overlays": {"status": "available" if os.path.isdir(os.path.join(LAND.ROOT, "data", "overlays"))
+                          else "unavailable"},
+        "renovo": client.health().to_dict()}}
+
+
+@router.get("/coverage")
+def coverage(request: Request, response: Response, county: str):
+    _cid(request, response)
+    _user(request, "land")
+    c = county.strip().lower()
+    base = os.path.join(REC.RECORDS, c)
+    books = os.path.join(base, "index_books")
+    inv = 0
+    try:
+        import csv
+        import gzip
+        with gzip.open(REC.INVENTORY, "rt", encoding="utf-8") as fh:
+            inv = sum(1 for r in csv.DictReader(fh) if r["county"].strip().lower() == c)
+    except OSError:
+        pass
+    renovo = "not_configured" if not F.renovo_url() else "configured"
+    return {"county": county, "families": {
+        "parcel maps": {"status": "incomplete" if inv else "unavailable",
+                        "detail": f"{inv} large-tract accounts in the inventory; outlines are read live"},
+        "mineral data": {"status": "unavailable" if renovo == "not_configured" else "configured",
+                         "detail": "Renovo's mineral reads, when its API is configured"},
+        "clerk indexes": {"status": "available" if os.path.isdir(books) else "unavailable",
+                          "detail": f"{len(os.listdir(books)) if os.path.isdir(books) else 0} index books read"},
+        "document images": {"status": "restricted", "detail": "page images are not held in the repository"},
+        "title research": {"status": "available" if REC.dossiers(c) else "unavailable",
+                           "detail": plural(len(REC.dossiers(c)), "research dossier")},
+        "water evidence": {"status": "available", "detail": "statewide overlays and the district rules store"},
+        "infrastructure data": {"status": "unavailable", "detail": "read live per tract by the portal"}}}
+
+
+def _account_hit(uid: str, hit: dict, account: str) -> dict:
+    """A roll account found in a dossier's scope is said the way the property's crosswalk says it: an account sits
+    on the tract by the outline it was drawn on, which is evidence and not proof, so the hit carries the
+    crosswalk's own method, confidence and conflicts, and stays open for review."""
+    sc = REC.scope(hit["county"], hit["dossier"])
+    _, _, cw = WS.identity_for(hit["county"], hit["dossier"], sc, WS._wells_with_surveys(hit["county"], hit["dossier"]))
+    m = next((m for m in cw.to_dict()["matches"]
+              if m["identifier"]["kind"] == "cad_account" and m["identifier"]["value"] == account), None)
+    out = {"uid": uid, "title": hit["title"], "county": hit["county"], "matched": ["cad_account"]}
+    if m is None:
+        return {**out, "method": "spatial_overlap", "confidence": I.METHODS["spatial_overlap"][0],
+                "needs_review": True, "conflicts": []}
+    return {**out, "method": m["method"], "confidence": m["confidence"], "needs_review": m["needs_review"],
+            "conflicts": m["conflicts"]}
+
+
+@router.get("/search")
+def search(request: Request, response: Response, county: str | None = None, abstract: str | None = None,
+           block: str | None = None, section: str | None = None, account: str | None = None):
+    _cid(request, response)
+    _user(request, "land")
+    if not any((abstract, block, section, account)):
+        raise HTTPException(422, "search by abstract, block, section or account")
+    want = I.survey_unit(REC.COUNTY_FIPS.get(str(county or "").lower()) if county else None, abstract, block, section)
+    out = []
+    for uid, hit in registry().items():
+        if county and hit["county"].lower() != county.strip().lower():
+            continue
+        if account:
+            if account.strip() in hit["accounts"]:
+                out.append(_account_hit(uid, hit, account.strip()))
+            continue
+        sc = REC.scope(hit["county"], hit["dossier"])
+        s = sc.get("survey") or {}
+        theirs = I.survey_unit(sc.get("county_fips"), s.get("abstract"), s.get("block"), s.get("section"))
+        cmp = I.compare_units({k: v for k, v in want.items() if v}, theirs)
+        if cmp["conflict"] or not cmp["agree"]:
+            continue
+        given = [k for k in ("abstract", "block", "section") if want.get(k)]
+        if not all(k in cmp["agree"] for k in given):
+            continue
+        out.append({"uid": uid, "title": hit["title"], "county": hit["county"],
+                    "method": cmp["method"] or "survey_partial", "matched": cmp["agree"],
+                    "confidence": "high" if cmp["method"] == "survey_section" else "medium"})
+    return {"query": {"county": county, "abstract": abstract, "block": block, "section": section,
+                      "account": account}, "results": out,
+            "renovo": {"status": "not_configured" if not F.renovo_url() else "not queried"}}
+
+
+@router.get("/property/{uid}")
+def property_workspace(request: Request, response: Response, uid: str, min_acres: float | None = None,
+                       max_acres: float | None = None, demand: float | None = None, unit: str = "gpd",
+                       days: float | None = None, peak: float | None = None, yield_gpm: float | None = None):
+    cid = _cid(request, response)
+    u = _user(request, "land")
+    hit = _resolve(uid)
+    ws = _with_reviews(_workspace(hit, _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm)),
+                       u["workspace_id"])
+    ws = _restrict(ws, (u.get("workspace") or {}).get("plan"))
+    ws["correlation_id"] = cid
+    return ws
+
+
+def _report_ws(request: Request, uid: str) -> tuple[dict, dict]:
+    u = _user(request, "reports")
+    hit = _resolve(uid)
+    qp = request.query_params
+
+    def f(k: str) -> float | None:
+        try:
+            return float(qp[k]) if qp.get(k) else None
+        except ValueError:
+            raise HTTPException(422, f"{k} is a number")
+    p = _params(f("min_acres"), f("max_acres"), f("demand"), qp.get("unit", "gpd"), f("days"), f("peak"),
+                f("yield_gpm"))
+    ws = _restrict(_with_reviews(_workspace(hit, p), u["workspace_id"]), (u.get("workspace") or {}).get("plan"))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration report of {uid}")
+    return u, ws
+
+
+@router.get("/property/{uid}/report.md")
+def report_md(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid)
+    return PlainTextResponse(REP.markdown(ws), media_type="text/markdown", headers=dict(response.headers))
+
+
+@router.get("/property/{uid}/report.html")
+def report_html(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid)
+    return HTMLResponse(REP.to_html(ws), headers=dict(response.headers))
+
+
+@router.get("/property/{uid}/instruments.csv")
+def report_csv(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid)
+    return PlainTextResponse(REP.instruments_csv(ws), media_type="text/csv", headers=dict(response.headers))
+
+
+@router.get("/property/{uid}/places.geojson")
+def report_geojson(request: Request, response: Response, uid: str):
+    _cid(request, response)
+    _, ws = _report_ws(request, uid)
+    return PlainTextResponse(REP.geojson(ws), media_type="application/geo+json", headers=dict(response.headers))
+
+
+def _crosswalk(uid: str, hit: dict) -> dict:
+    """The property's crosswalk alone, without building its workspace: what the review queue needs."""
+    sc = REC.scope(hit["county"], hit["dossier"])
+    _, _, cw = WS.identity_for(hit["county"], hit["dossier"], sc, WS._wells_with_surveys(hit["county"], hit["dossier"]))
+    return {"uid": uid, "identity": {"crosswalk": cw.to_dict()}}
+
+
+@router.get("/reviews")
+def reviews(request: Request, response: Response, uid: str | None = None):
+    _cid(request, response)
+    u = _user(request, "land")
+    queue = []
+    props = registry()
+    if uid is not None:
+        props = {uid: _resolve(uid)}
+    for uid_, hit in props.items():
+        ws = _with_reviews(_crosswalk(uid_, hit), u["workspace_id"])
+        for m in ws["identity"]["crosswalk"]["matches"]:
+            if m["needs_review"] or m.get("decided_at"):
+                queue.append({"uid": uid_, "title": hit["title"], **{k: m[k] for k in (
+                    "id", "identifier", "method", "confidence", "conflicts", "evidence", "verification",
+                    "needs_review")}, **{k: m[k] for k in ("decided_at", "decided_by", "decision_note") if k in m}})
+    return {"matches": queue}
+
+
+@router.post("/reviews/{match_id}")
+async def decide(request: Request, response: Response, match_id: str):
+    _cid(request, response)
+    u = _user(request, "reviews.write")
+    _h["require"](u, "admin", "analyst")
+    body = await request.json()
+    uid, decision = str(body.get("uid") or ""), str(body.get("decision") or "")
+    if decision not in ("confirm", "reject"):
+        raise HTTPException(422, "decision is confirm or reject")
+    hit = _resolve(uid)
+    ws = _crosswalk(uid, hit)
+    if not any(m["id"] == match_id for m in ws["identity"]["crosswalk"]["matches"]):
+        raise HTTPException(404, "no such match for that property")
+    note = str(body.get("note") or "")[:2000]
+    rid = _h["x"]("insert into integ_reviews (workspace_id, match_id, uid, decision, reviewer_id, note, at) "
+                  "values (?,?,?,?,?,?,?)",
+                  (u["workspace_id"], match_id, uid, decision, u.get("id"), note, time.time()))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration review: {decision} match {match_id} of {uid}")
+    return {"id": rid, "match_id": match_id, "decision": decision}
+
+
+@router.get("/saved")
+def saved(request: Request, response: Response):
+    _cid(request, response)
+    u = _user(request, "land")
+    rows = _h["q"]("select * from integ_saved where workspace_id=? order by at desc", (u["workspace_id"],))
+    if u.get("role") == "external":
+        rows = [r for r in rows if r.get("project_id") and _allowed_project(u, r["project_id"])]
+    for r in rows:
+        for k in ("requirement_json", "demand_json"):
+            r[k.removesuffix("_json")] = json.loads(r.pop(k) or "null")
+    return {"saved": rows}
+
+
+def _allowed_project(u: dict, pid: int) -> bool:
+    try:
+        _h["project_for"](u, pid)
+        return True
+    except HTTPException:
+        return False
+
+
+@router.post("/saved")
+async def save(request: Request, response: Response):
+    _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    body = await request.json()
+    uid = str(body.get("uid") or "")
+    hit = _resolve(uid)
+    pid = body.get("project_id")
+    if pid is not None:
+        if not (isinstance(pid, int) and not isinstance(pid, bool)):
+            raise HTTPException(400, "project_id is a project's id")
+        _h["project_for"](u, pid)
+    req = {k: body.get(k) for k in ("min_acres", "max_acres") if body.get(k) is not None}
+    dem = body.get("demand") if isinstance(body.get("demand"), dict) else None
+    sid = _h["x"]("insert into integ_saved (workspace_id, project_id, uid, county, dossier, requirement_json, "
+                  "demand_json, note, created_by, at) values (?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], pid, uid, hit["county"], hit["dossier"], json.dumps(req or None),
+                   json.dumps(dem), str(body.get("note") or "")[:2000], u.get("id"), time.time()))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: saved {uid}" + (f" to project {pid}" if pid else ""))
+    return {"id": sid, "uid": uid, "project_id": pid}
+
+
+@router.delete("/saved/{sid}")
+def unsave(request: Request, response: Response, sid: int):
+    _cid(request, response)
+    u = _user(request, "land")
+    _h["require"](u, "admin", "analyst")
+    row = _h["q1"]("select * from integ_saved where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such saved property")
+    if row.get("project_id"):
+        _h["project_for"](u, row["project_id"])
+    _h["x"]("delete from integ_saved where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    _h["log"](u["workspace_id"], u.get("id"), f"integration: removed saved {row['uid']}")
+    return {"deleted": sid}

@@ -6248,6 +6248,23 @@ async def v1_readiness(request: Request):
     return rd.readiness(rec, target_from(u["workspace"], d))
 
 
+# ------------------------------------------------------------- integration --
+# The integration layer with Renovo (platform/integration), mounted only when ACRE_INTEGRATION is on. With it off the
+# portal answers exactly as before: no route, no table, no page. Its routes use this file's own access checks.
+sys.path.append(os.path.join(ROOT, "platform"))
+from integration import flags as _integration_flags                       # noqa: E402
+
+if _integration_flags.enabled():
+    from integration import api as _integration_api                       # noqa: E402
+    _integration_api.bind(q=q, q1=q1, x=x, log=lambda ws, uid, text: db.log(_dbcon, ws, uid, text),
+                          current=current, require=require, project_for=project_for, con=_dbcon)
+    app.include_router(_integration_api.router)
+
+    @app.get("/property", response_class=HTMLResponse)
+    def integration_property_page():
+        return _static("property.html")
+
+
 # --------------------------------------------------------------------- pages --
 
 _page_cache: dict = {}

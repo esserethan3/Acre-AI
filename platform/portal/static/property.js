@@ -1,0 +1,210 @@
+// The property workspace page (integration layer). It reads /api/v1/integration under the portal's sign-in and
+// renders one property in twelve tabs. Every value it shows comes from the API with its basis and source; a source
+// that could not be read is shown as unavailable, with its reason. No party name is ever part of the payload.
+'use strict';
+const $ = s => document.querySelector(s);
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = (v, d = 1) => v === null || v === undefined ? 'unknown' : Number(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const API = '/api/v1/integration';
+const TABS = [['overview', 'Overview'], ['surface', 'Surface & Development'], ['water', 'Water Intelligence'],
+  ['minerals', 'Minerals & Production'], ['ownership', 'Ownership'], ['title', 'Title & Documents'],
+  ['infrastructure', 'Infrastructure'], ['assembly', 'Parcel Assembly'], ['financial', 'Financial Analysis'],
+  ['risks', 'Risks & Verification'], ['activity', 'Activity & Monitoring'], ['reports', 'Reports']];
+let WS = null, TAB = 'overview', MAP = null, PARAMS = {};
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600); }
+async function api(path, opts = {}) {
+  const r = await fetch(path, {method: opts.method || 'GET', credentials: 'same-origin',
+    headers: opts.body ? {'Content-Type': 'application/json'} : {}, body: opts.body ? JSON.stringify(opts.body) : undefined});
+  if (r.status === 401) { $('#pw-err').innerHTML = 'Sign in at <a href="/">the portal</a> first, then come back.'; throw new Error('sign in'); }
+  if (r.status === 404 && path.startsWith(API)) { const j = await r.json().catch(() => ({})); throw new Error(j.detail || 'not found'); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.detail || r.statusText); }
+  return r.json();
+}
+const chip = (label, av) => `<span class="chip ${esc((av || {}).status)}" title="${esc((av || {}).reason)}">${esc(label)}: ${esc((av || {}).status || 'unknown')}</span>`;
+const basis = b => b ? `<span class="basis ${esc(b)}">${esc(b)}</span>` : '';
+const list = xs => xs && xs.length ? '<ul>' + xs.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<p class="mute">None.</p>';
+const unavailable = av => `<p>${chip('source', av)}</p><p class="mute">${esc((av || {}).reason)}</p>`;
+function qs(o) { return Object.entries(o).filter(([, v]) => v !== '' && v !== null && v !== undefined).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&'); }
+
+$('#pw-form').addEventListener('submit', async e => {
+  e.preventDefault(); $('#pw-err').textContent = '';
+  const f = new FormData(e.target), q = qs(Object.fromEntries(f));
+  try {
+    const r = await api(`${API}/search?${q}`);
+    $('#pw-results').innerHTML = r.results.length ? r.results.map(h => `<div class="pw-hit"><b>${esc(h.title)}</b>
+      <span class="mute small">${esc(h.county)} · ${esc(h.method)} · ${esc(h.confidence)} confidence</span>
+      <button class="sm pri" data-uid="${esc(h.uid)}">Open</button></div>`).join('')
+      : '<p class="mute">No property here matches. Searches reach the properties researched in the county records.</p>';
+    $('#pw-results').querySelectorAll('button[data-uid]').forEach(b => b.onclick = () => open(b.dataset.uid, {}));
+  } catch (err) { if (err.message !== 'sign in') $('#pw-err').textContent = err.message; }
+});
+
+async function open(uid, params) {
+  PARAMS = params; $('#pw-err').textContent = '';
+  try { WS = await api(`${API}/property/${encodeURIComponent(uid)}?${qs(params)}`); }
+  catch (err) { if (err.message !== 'sign in') $('#pw-err').textContent = err.message; return; }
+  history.replaceState(null, '', `?${qs({uid, ...params})}`);
+  $('#pw-prop').hidden = false; $('#pw-uid').textContent = WS.uid; $('#pw-title').textContent = WS.title;
+  $('#pw-avail').innerHTML = Object.entries(WS.availability).map(([k, v]) => chip(k, v)).join(' ');
+  const pf = $('#pw-params'); for (const [k, v] of Object.entries(params)) if (pf.elements[k]) pf.elements[k].value = v;
+  renderTabs(); drawMap(); loadProjects();
+}
+$('#pw-params').addEventListener('submit', e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  if (!f.demand) { delete f.unit; delete f.days; delete f.peak; delete f.yield_gpm; }
+  open(WS.uid, Object.fromEntries(Object.entries(f).filter(([, v]) => v !== '')));
+});
+
+function renderTabs() {
+  $('#pw-tabs').innerHTML = TABS.map(([k, label]) => `<button role="tab" aria-selected="${k === TAB}" data-tab="${k}">${esc(label)}</button>`).join('');
+  $('#pw-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { TAB = b.dataset.tab; renderTabs(); });
+  $('#pw-panel').innerHTML = (RENDER[TAB] || (() => ''))(WS.tabs[TAB] || {});
+  if (TAB === 'risks') bindReviews();
+}
+
+const RENDER = {
+  overview(t) {
+    const a = t.acreage, r = t.requirement;
+    return `<h2>Location</h2><dl class="kv"><dt>County</dt><dd>${esc(t.location.county)} (${esc(t.location.county_fips)})</dd>
+      <dt>Survey unit</dt><dd>Abstract ${esc(t.location.survey_unit.abstract)}, Block ${esc(t.location.survey_unit.block)}, Section ${esc(t.location.survey_unit.section)}</dd>
+      <dt>Point</dt><dd>${t.location.centroid ? esc(t.location.centroid.join(', ')) : 'not held'} <span class="mute small">${esc(t.location.centroid_basis)}</span></dd></dl>
+      <h2>Acreage</h2><table><tr><th>Measure</th><th class="n">Acres</th><th>Basis</th></tr>
+      <tr><td>Mapped outline</td><td class="n">${num(a.mapped_acres)}</td><td>${basis('measured')}</td></tr>
+      <tr><td>Appraisal roll (accounts summed)</td><td class="n">${num(a.appraisal_acres)}</td><td>${basis('reported')}</td></tr>
+      <tr><td>Difference</td><td class="n">${num(a.discrepancy_acres)} (${num(a.discrepancy_pct)}%)</td><td>${basis('measured')}</td></tr>
+      <tr><td class="mute">If each account's drawn acres were added</td><td class="n mute">${num(a.drawn_acres_if_each_account_were_counted)}</td><td class="mute small">not used: one shared outline</td></tr></table>
+      ${r ? `<p>Requirement of ${esc(r.requirement_acres)} acres: <span class="verdict ${esc(r.status)}">${esc(r.status.replace('_', ' '))}</span>. ${esc(r.reason.charAt(0).toUpperCase() + r.reason.slice(1))}.</p>` : '<p class="mute">Enter a minimum or maximum acreage above to test a requirement.</p>'}
+      <h2>At a glance</h2><dl class="kv"><dt>Groundwater district</dt><dd>${esc(t.water.district || 'not read')}</dd>
+      <dt>Major aquifer</dt><dd>${esc(t.water.aquifer || 'not read')}</dd><dt>Readiness Water score</dt><dd>${t.water.readiness_water_score ?? 'not scored'}</dd>
+      <dt>Wells on the tract</dt><dd>${esc(t.minerals.wells_on_tract)} (laterals under it: ${esc(t.minerals.laterals_under)})</dd>
+      <dt>Recorded instruments</dt><dd>${esc(t.title.instruments)} from ${esc(t.title.index_entries)} index entries; located then ${esc(t.title.located_then)}, now ${esc(t.title.located_now)}</dd>
+      <dt>Confidence</dt><dd>${esc(t.confidence)}</dd></dl>
+      <h2>Major risks</h2>${list(t.risks)}<h2>Missing information</h2>${list(t.missing)}<h2>Next actions</h2>${list(t.next_actions)}
+      <p class="mute small">${esc(t.disclaimer)}</p>`;
+  },
+  surface(t) {
+    const lay = (t.overlays || {}).layers || {};
+    const rows = Object.entries(lay).map(([k, v]) => `<tr><td>${esc(v.what)}</td><td>${v.inside ? esc(v.names.join(' / ') || 'inside') : '<span class="mute">none at the point</span>'}</td></tr>`).join('');
+    const groups = (t.acreage.outlines || []).map(g => `<li>${esc(plural(g.accounts.length, 'account'))} on one outline of ${num(g.acres)} ac (${esc(g.grouped_by)}; ${esc(g.basis)})</li>`).join('');
+    return `<h2>Acreage reconciliation</h2><ul>${groups}</ul>${list(t.acreage.flags)}
+      <h2>Overlays at the tract</h2><p class="small mute">Read at the ${esc(t.constraints_read_at || 'point')}: a line crossing the parcel is not seen.</p>
+      <div class="tbl"><table><tr><th>Layer</th><th>At the point</th></tr>${rows}</table></div><h2>Not read here</h2>${list(t.not_read_here)}`;
+  },
+  water(t) {
+    const w = t.readiness_water || {}, d = t.demand;
+    const lines = k => (w[k] || []).map(x => `<li>${esc(x)}</li>`).join('');
+    const dem = d ? `<h2>Demand</h2><table><tr><th></th><th class="n">gpm</th><th class="n">gpd</th><th class="n">bbl/day</th><th class="n">acre-ft/yr</th></tr>
+      ${['average', 'peak'].map(k => `<tr><td>${k}</td><td class="n">${num(d[k].gpm)}</td><td class="n">${num(d[k].gpd, 0)}</td><td class="n">${num(d[k].bbl_per_day, 0)}</td><td class="n">${num(d[k].afy)}</td></tr>`).join('')}</table>
+      ${d.period ? `<p>Over ${esc(d.period.days)} days: ${num(d.period.gallons, 0)} gallons, ${num(d.period.acre_feet)} acre-feet.</p>` : ''}
+      ${d.wells_at_yield ? `<p>At ${esc(d.wells_at_yield.yield_gpm)} gpm a well: ${esc(plural(d.wells_at_yield.wells, 'well'))} ${basis('estimated')} <span class="small mute">${esc(d.wells_at_yield.note)}</span></p>` : ''}`
+      : '<p class="mute">Enter a demand above to size it in every unit.</p>';
+    return `<h2>Readiness Water component</h2>${w.stamps ? `<p>${esc(w.what)}. Score ${esc(w.score)}.</p>
+      <h3>Facts</h3><ul>${lines('facts')}</ul><h3>Estimates</h3><ul>${lines('estimates')}</ul>
+      <h3>To confirm</h3><ul>${lines('confirm')}</ul><h3>Penalties</h3><ul>${lines('penalties') || '<li class="mute">none</li>'}</ul>` : unavailable(w.availability)}
+      ${dem}<h2>Oilfield water intelligence</h2>${unavailable(t.oilfield_water.availability)}<p><b>${esc(t.never)}</b></p>`;
+  },
+  minerals(t) {
+    if (t.availability) return unavailable(t.availability);
+    const wl = (t.wells.wells || []).map(w => `<tr><td class="mono">${esc(w.api10)}</td><td>${esc((w.placement || {}).say || (w.on_tract ? 'on the tract' : 'a lateral under'))}</td><td>${w.horizontal ? 'yes' : 'no'}</td><td class="n">${esc(w.total_depth_ft ?? '')}</td><td>${esc((w.surface_survey || {}).section || '')}</td><td>${esc(w.completed || '')}</td></tr>`).join('');
+    const lanes = Object.entries(t.lease_lanes).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('');
+    return `<h2>Railroad Commission wells</h2><p class="small mute">Retrieved ${esc(t.wells.retrieved)}. Operator, lease and well names are not shown.</p>
+      <div class="tbl"><table><tr><th>API</th><th>Where (Commission map; permit)</th><th>Horizontal</th><th class="n">TD ft</th><th>Permit surface section</th><th>Completed</th></tr>${wl}</table></div>
+      <h2>Renovo</h2>${unavailable(t.renovo.availability)}<h2>Instruments by kind</h2><ul>${lanes}</ul>
+      <p><b>Mineral ownership:</b> ${esc(t.mineral_ownership)}.</p><p class="mute">${esc(t.note)}</p>`;
+  },
+  ownership(t) {
+    return `<h2>Surface accounts on the roll</h2><table><tr><th>Account</th><th class="n">Legal acres</th><th class="n">Market value</th><th>Owner</th></tr>
+      ${t.surface_accounts.map(a => `<tr><td class="mono">${esc(a.account)}</td><td class="n">${num(a.legal_acres, 2)}</td><td class="n">$${num(a.market_value, 0)}</td><td class="mute">${esc(a.owner)}</td></tr>`).join('')}</table>
+      <p class="small mute">${esc(t.appraisal_source)}</p><p><b>Mineral ownership:</b> ${esc(t.mineral_ownership)}.</p><p class="mute">${esc(t.note)}</p>`;
+  },
+  title(t) {
+    if (t.availability) return unavailable(t.availability);
+    const lr = (t.lease_release || []).map(x => `<div class="timeline"><div>${esc(x.lease.filed)} · <b>${esc(x.lease.type)}</b> ${esc(x.lease.ref)} (${esc(x.series_of_the_cited_volume)} records)</div>
+      <div class="link">↑ cited by</div><div>${esc(x.release.filed)} · <b>${esc(x.release.type)}</b> ${esc(x.release.ref)}</div>
+      <div class="small mute">${esc(x.note)} ${basis(x.basis)}</div>
+      <div class="small"><a href="/#/records/archive/${encodeURIComponent(WS.county)}/doc/${encodeURIComponent(x.lease.doc_id)}">Open the lease</a> ·
+      <a href="/#/records/archive/${encodeURIComponent(WS.county)}/doc/${encodeURIComponent(x.release.doc_id)}">Open the release</a> <span class="mute">(in the portal's records desk, where your plan allows)</span></div></div>`).join('');
+    const inst = t.instruments.map(i => `<tr><td>${esc(i.filed || '')}</td><td>${esc(i.type || '')}</td><td>${esc(i.lane || '')}</td><td class="mono">${esc(i.ref)}</td><td>${esc(i.part_of_section || '')}</td><td>${esc(i.located || '')}</td><td>${i.read ? 'read' : ''}${i.machine_checked ? ' · machine-checked' : ''}</td></tr>`).join('');
+    const cm = Object.entries(t.citations_made || {}).map(([k, v]) => `${esc(v)} ${esc(k.replace(/_/g, ' '))}`).join(', ');
+    return `<h2>Instruments</h2><p>${esc(t.instruments.length)} instruments from ${esc(t.index_entries)} index entries. As of ${esc(t.register_as_of)}: ${esc(t.then.located)} located and read,
+      ${esc(t.then.machine_checked)} machine-checked (not human review). As of ${esc(t.reconcile_as_of)}: ${esc(t.now.located)} located; not located: ${esc(t.now.not_located.join(', ') || 'none')}.</p>
+      <h2>Relationships</h2>${lr || '<p class="mute">No release is linked to a lease here.</p>'}
+      <h2>Citations the read instruments make</h2><p>${cm}.</p>
+      <h2>Index coverage limits</h2>${list((t.search_limits || []).map(s => `${s.years}: ${s.detail}`))}
+      <h2>All instruments</h2><p class="small mute">Parties are withheld.</p><div class="tbl"><table><tr><th>Filed</th><th>Type</th><th>Kind</th><th>Reference</th><th>Part</th><th>Located</th><th>Read</th></tr>${inst}</table></div>
+      <p class="small mute">${esc(t.not_a_title_opinion)}</p>`;
+  },
+  infrastructure: t => unavailable(t.availability),
+  assembly: t => unavailable(t.availability) + `<p class="mute">${esc(t.note)}</p>`,
+  financial(t) {
+    return `<h2>Reported</h2><p>Roll market value, all accounts: $${num(t.reported.roll_market_value_total, 0)} <span class="small mute">${esc(t.reported.basis)}</span></p>
+      <h2>Assumptions you supply</h2>${list(t.assumptions_needed)}<p class="mute">${esc(t.note)}</p>`;
+  },
+  risks(t) {
+    const cw = WS.identity.crosswalk;
+    const rows = cw.matches.filter(m => m.needs_review || m.verification === 'confirmed' || m.verification === 'rejected').map(m => `<tr>
+      <td>${esc(m.identifier.kind)}</td><td class="mono">${esc(m.identifier.value)}</td><td>${esc(m.method)}</td><td>${esc(m.confidence)}</td>
+      <td>${esc((m.conflicts || []).join('; '))}</td><td>${m.needs_review ? `<button class="sm" data-m="${esc(m.id)}" data-d="confirm">Confirm</button> <button class="sm" data-m="${esc(m.id)}" data-d="reject">Reject</button>` : esc(m.verification)}</td></tr>`).join('');
+    return `<h2>Risks</h2><ul>${t.risks.map(r => `<li>${esc(r.risk)} ${basis(r.basis)}</li>`).join('')}</ul>
+      <h2>Identity matches for review</h2><p class="small mute">An uncertain match is never merged on its own. Geographic overlap is evidence, not proof.</p>
+      <div class="tbl"><table><tr><th>Kind</th><th>Value</th><th>Method</th><th>Confidence</th><th>Conflicts</th><th></th></tr>${rows}</table></div>
+      <h2>Due diligence checklist</h2><ul>${WS.checklist.map(c => `<li><input type="checkbox" disabled> ${esc(c.item)} <span class="small mute">${esc(c.why)}</span></li>`).join('')}</ul>`;
+  },
+  activity(t) {
+    return `<h2>Records and their dates</h2><dl class="kv">${Object.entries(t.snapshot).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || 'unknown')}</dd>`).join('')}
+      <dt>Built</dt><dd>${esc(t.built)}</dd></dl><p class="mute">Monitoring reports only changes observed in a later read of these records.</p>`;
+  },
+  reports() {
+    const q = qs(PARAMS), u = encodeURIComponent(WS.uid);
+    return `<h2>Exports</h2><ul>${[['report.html', 'Printable report (HTML)'], ['report.md', 'Report (Markdown)'], ['instruments.csv', 'Instruments (CSV, no parties)'], ['places.geojson', 'Places (GeoJSON)']]
+      .map(([f, l]) => `<li><a href="${API}/property/${u}/${f}?${q}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>`;
+  },
+};
+
+function bindReviews() {
+  $('#pw-panel').querySelectorAll('button[data-m]').forEach(b => b.onclick = async () => {
+    try { await api(`${API}/reviews/${encodeURIComponent(b.dataset.m)}`, {method: 'POST', body: {uid: WS.uid, decision: b.dataset.d}}); toast(`Match ${b.dataset.d}ed`); open(WS.uid, PARAMS); }
+    catch (err) { toast(err.message); }
+  });
+}
+
+async function loadProjects() {
+  try {
+    const r = await api('/api/projects'); const ps = Array.isArray(r) ? r : (r.projects || []);
+    $('#pw-project').innerHTML = '<option value="">No project</option>' + ps.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  } catch (err) { $('#pw-project').innerHTML = '<option value="">No project</option>'; }
+}
+$('#pw-save').addEventListener('click', async () => {
+  const pid = $('#pw-project').value;
+  try {
+    await api(`${API}/saved`, {method: 'POST', body: {uid: WS.uid, project_id: pid ? Number(pid) : null,
+      min_acres: PARAMS.min_acres ? Number(PARAMS.min_acres) : null, max_acres: PARAMS.max_acres ? Number(PARAMS.max_acres) : null,
+      demand: PARAMS.demand ? {value: Number(PARAMS.demand), unit: PARAMS.unit || 'gpd', days: PARAMS.days ? Number(PARAMS.days) : null} : null}});
+    toast('Saved');
+  } catch (err) { toast(err.message); }
+});
+
+async function drawMap() {
+  const gj = await fetch(`${API}/property/${encodeURIComponent(WS.uid)}/places.geojson?${qs(PARAMS)}`, {credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!window.maplibregl || !gj) return;
+  if (MAP) MAP.remove();
+  const css = getComputedStyle(document.documentElement), tok = (n, d) => css.getPropertyValue(n).trim() || d;
+  const ACC = tok('--acc', '#1f5560'), ON = tok('--nogo', '#b3261e'), OFF = tok('--est', '#8a5a12'), BG = tok('--tint', '#eef2f4');
+  const DISP = tok('--conf', '#6b3fa0');
+  MAP = new maplibregl.Map({container: 'pw-map', attributionControl: true, style: {version: 8, sources: {
+    base: {type: 'raster', tileSize: 256, maxzoom: 16, tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'], attribution: 'USGS The National Map (public domain)'},
+    places: {type: 'geojson', data: gj}},
+    layers: [{id: 'bg', type: 'background', paint: {'background-color': BG}}, {id: 'base', type: 'raster', source: 'base'},
+      {id: 'paths', type: 'line', source: 'places', filter: ['==', ['geometry-type'], 'LineString'], paint: {'line-color': OFF, 'line-width': 2}},
+      {id: 'wells', type: 'circle', source: 'places', filter: ['==', ['get', 'kind'], 'well surface'], paint: {'circle-radius': 5, 'circle-color': ['match', ['get', 'placement'], 'on', ON, 'disputed', DISP, OFF], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1}},
+      {id: 'centroid', type: 'circle', source: 'places', filter: ['==', ['get', 'kind'], 'property centroid'], paint: {'circle-radius': 8, 'circle-color': ACC, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2}}]}});
+  const pts = gj.features.flatMap(f => f.geometry.type === 'Point' ? [f.geometry.coordinates] : f.geometry.coordinates);
+  if (pts.length) { const b = pts.reduce((a, c) => [[Math.min(a[0][0], c[0]), Math.min(a[0][1], c[1])], [Math.max(a[1][0], c[0]), Math.max(a[1][1], c[1])]], [pts[0], pts[0]]);
+    MAP.fitBounds(b, {padding: 40, maxZoom: 14, duration: 0}); }
+  MAP.on('click', 'wells', e => { const p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`API ${esc(p.api)}<br>${esc(p.placement_note || '')}`).addTo(MAP); });
+}
+
+const start = new URLSearchParams(location.search);
+if (start.get('uid')) { const p = Object.fromEntries(start); delete p.uid; open(start.get('uid'), p); }

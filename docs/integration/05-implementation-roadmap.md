@@ -9,27 +9,25 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 2. The integration package: flags, identity and crosswalk, provenance, acreage, water demand, entitlements,
    the four adapters, the workspace, the exports, the store, the router.
 3. The portal mount behind `ACRE_INTEGRATION`, and the `/property` page.
-4. The Martin pilot end to end, with the suite (64 checks) and the browser check (17 checks).
+4. The Martin pilot end to end, with the suite and the browser check.
+5. The oilfield water lens in the Water tab, on its own route.
+6. Outlines read from the portal's cache (none cached here).
+7. Account properties without a dossier, and the 25-tract pilot chosen by rule (suite 78, browser 19).
 
 ## Next, in order
 
-1. **Oilfield water lens in the Water tab.** Read the lens the portal's oilfield presentation uses, at the
-   tract's point, as its own section beside the Readiness Water component. Depends on nothing outside the repo.
-2. **Outline from the cache.** Read the portal's outline cache when it holds the accounts' outline; otherwise keep
-   the centroid and say so. Depends on an outline having been fetched by the portal elsewhere.
-3. **Section 69, Block B, the second dossier.** Built from the links and inventory already held (account
-   00600-00069-00100-000000; 640.0 legal against 650.5 drawn acres), then more tracts the same way toward
-   twenty-five, with the mix the master plan asks for. Synthetic fixtures only where labelled.
-4. **Mineral Desk component.** A flag-gated "Surface & Water" panel in Renovo's Mineral Desk that calls this API
+1. **Mineral Desk component.** A flag-gated "Surface & Water" panel in Renovo's Mineral Desk that calls this API
    with a key. Depends on a running Renovo to test against.
-5. **Records-desk access controls.** Plan and role checks on the existing records and archive routes, and
+2. **Records-desk access controls.** Plan and role checks on the existing records and archive routes, and
    withholding party names there for keys; with tests of their own. Touches existing behaviour, so it is a change
    of its own with its own review.
-6. **Project search across both products.** Join Acre's plain-English search to researched properties, then to
+3. **Project search across both products.** Join Acre's plain-English search to these properties, then to
    Renovo's tracts when it runs. Scoring stays unchanged and explainable.
-7. **Monitoring.** Store a property's record dates and counts at save time; report only observed changes on a
+4. **Water opportunity search.** Over the inventory, by county: districts, aquifers and the lens's facts, said as
+   facts on record, never as water available.
+5. **Monitoring.** Store a property's record dates and counts at save time; report only observed changes on a
    later read. No notification is sent during development.
-8. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
+6. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
 
 ## External dependencies
 

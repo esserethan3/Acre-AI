@@ -30,11 +30,19 @@ off every path below answers 404 and `/property` is not served.
 `{"county", "families": {"parcel maps" | "mineral data" | "clerk indexes" | "document images" |
 "title research" | "water evidence" | "infrastructure data": {"status", "detail"}}}`.
 
+### Property ids
+
+A researched property is `tx:<fips>:a<abstract>:b<block>:s<section>`. Any account the large-tract inventory
+holds is also a property, `tx:<fips>:cad:<account>`, with the other accounts drawn on its outline; an account a
+dossier holds opens the dossier's property instead. An unknown id is `404`.
+
 ### GET /search — feature `land`
 Query: `county`, `abstract`, `block`, `section`, `account` (at least one of the last four; `422` otherwise).
 `{"query": {...}, "results": [{"uid", "title", "county", "method", "matched", "confidence",
 "needs_review"?, "conflicts"?}], "renovo": {"status"}}`. A survey search matches only when no given part
 conflicts; an account search answers with the crosswalk's own method, confidence and conflicts for that account.
+An account no dossier holds is looked up in the inventory (in the county given, or in every county) and answers
+`kind: "account"`, exact and high: the property is keyed by that account, with no survey unit claimed.
 
 ### GET /property/{uid} — feature `land`
 Query: `min_acres`, `max_acres`, `demand`, `unit` (`gpd`, `gpm`, `bbl_per_day`, `afy`, `mgd`), `days`, `peak`
@@ -48,6 +56,20 @@ Query: `min_acres`, `max_acres`, `demand`, `unit` (`gpd`, `gpm`, `bbl_per_day`, 
 The same query as the property. Markdown and HTML reports; the instruments as CSV without party columns; the
 property's point, well surfaces (with `placement` and `placement_note`) and surface-to-bottom lines as GeoJSON
 (`application/geo+json`). Each export is logged in the activity log.
+
+### GET /property/{uid}/oilfield-lens — feature `water.advanced`
+The oilfield water lens at the property's point (`platform/etl/oilfieldlens.py`, as the portal's oilfield
+presentation reads it): `{"uid", "what", "read_at", "basis": "reported", "district", "district_from", "basin",
+"parts": [{"part": "supply" | "demand" | "disposal", "title", "about", "facts": [{"row", "reach", "text" |
+"silence", "stores", "read", "read_last"}], "not_held"}], "is_not", "facts", "silent", "read_from", "read_to",
+"availability", "correlation_id"}`. Cached for ten minutes; the first read takes about twenty seconds. The
+Markdown and HTML reports carry it for a plan with `water.advanced`; the CSV and the places file do not wait for it.
+
+### GET /pilot?county=Martin — feature `land`
+The 25 Martin County tracts chosen by rule: `{"county", "rules", "built", "tracts": [{"uid", "accounts",
+"point", "roll_acres", "drawn_acres", "discrepancy_pct", "pieces", "links", "wells_within_a_mile",
+"aquifers", "surface", "chosen_by", "categories", ...}], "covered", "short", "note", "from"}`, read from
+`data/integration/martin_pilot.json` when it is there, computed otherwise. Another county is `404`.
 
 ### GET /reviews?uid= — feature `land`
 `{"matches": [{"uid", "title", "id", "identifier", "method", "confidence", "conflicts", "evidence",

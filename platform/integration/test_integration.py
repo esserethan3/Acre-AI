@@ -252,6 +252,46 @@ def leaks(names: set[str], text: str) -> list[str]:
     return [n for n in names if re.search(r"(?<![A-Z0-9])" + re.escape(n) + r"(?![A-Z0-9])", up)]
 
 
+print("\nthe county's inventory: outlines, accounts and the archive's links, without a dossier")
+from integration.sources import acre_records as RECX  # noqa: E402
+check(RECX.county_fips("Martin") == "48317" and RECX.county_fips("midland") == "48329"
+      and RECX.county_name("48317") == "Martin" and RECX.county_fips("Nowhere") is None,
+      "a county's FIPS and name come from the state's county boundaries")
+_g70 = [r["account"] for r in RECX.outline_group("Martin", "00600-00070-00100-000002")]
+check(_g70 == ["00600-00070-00100-000000", "00600-00070-00100-000002", "00600-00070-00100-000008"]
+      and RECX.outline_group("Martin", "00600-00070-00100-000006") == []
+      and len(RECX.outline_group("Martin", "00600-00069-00100-000000")) == 1,
+      "the inventory draws three of Section 70's accounts on one outline and lacks the fourth; Section 69's account "
+      "is alone on its own")
+_ld = RECX.linked_documents("Martin", ["00600-00069-00100-000000"])
+_c69 = _ld["counts"]["00600-00069-00100-000000"]
+check(_ld["available"] and _c69["corroborated"] == 31 and _c69["candidate"] == 140 and len(_ld["documents"]) == 171
+      and _ld["links_as_of"] == "2026-10-21" and all(d["parties"] == "withheld" for d in _ld["documents"])
+      and not any(k in d for d in _ld["documents"] for k in ("grantors", "grantees", "names_on_page", "text")),
+      "Section 69's account: 31 corroborated and 140 candidate documents read from the archive by kind, date and "
+      "volume, with no party field and no link text; names-only links are counted, never used")
+
+print("\nthe tract's outline, read only from the portal's cache")
+from integration.sources import acre_outline as OUTL  # noqa: E402
+_acc = ["00600-00070-00100-000000", "00600-00070-00100-000002", "00600-00070-00100-000006",
+        "00600-00070-00100-000008"]
+_tmpo = tempfile.mkdtemp(prefix="acre-outline-test-")
+os.makedirs(os.path.join(_tmpo, "Martin"))
+_ring = [[-101.90, 32.42], [-101.88, 32.42], [-101.88, 32.44], [-101.90, 32.44], [-101.90, 32.42]]
+for _a in _acc[:2]:                     # a SYNTHETIC test outline, labelled as one: no real polygon is written here
+    with open(os.path.join(_tmpo, "Martin", _a + ".json"), "w", encoding="utf-8") as _fh:
+        json.dump({"prop_id": "SYNTHETIC-1", "rings": [_ring], "tax_year": "2026", "fetched": "2026-12-18",
+                   "synthetic": True}, _fh)
+_got = OUTL.for_accounts("Martin", _acc, root=_tmpo)
+check(len(_got["outlines"]) == 1 and _got["outlines"][0]["accounts"] == _acc[:2] and _got["outlines"][0]["synthetic"]
+      and (_got["outlines"][0]["drawn_acres"] or 0) > 0 and _got["availability"]["status"] == "incomplete"
+      and _got["missing_accounts"] == _acc[2:],
+      "a cached outline is kept once for the accounts drawn on it, the accounts without one are named, and a synthetic "
+      "test outline says it is one")
+_none = OUTL.for_accounts("Martin", _acc, root=tempfile.mkdtemp(prefix="acre-outline-empty-"))
+check(_none["availability"]["status"] == "unavailable" and _none["outlines"] == [],
+      "with no outline cached the read says so, and nothing is fetched")
+
 if MARTIN and os.path.isfile(REGISTER):
     from integration import report as REP  # noqa: E402
     from integration import workspace as WSB  # noqa: E402
@@ -319,10 +359,16 @@ if MARTIN and os.path.isfile(REGISTER):
           and any("42-317-42214" in c["item"] and "drilled" in c["item"] for c in ws["checklist"]),
           "where the Commission's map and a permit disagree on a well's section, the well is disputed: never drawn "
           "or said as on the tract, and the checklist asks where it was drilled")
+    _ol = ws["tabs"]["overview"]["location"]["outline"]
+    _polys = [f for f in json.loads(REP.geojson(ws))["features"] if f["geometry"]["type"] == "Polygon"]
+    check(_ol["availability"]["status"] in ("available", "incomplete", "unavailable")
+          and len(_polys) == len(_ol["outlines"]) and all("rings" not in p for p in _ol["outlines"]),
+          f"the overview says whether an outline is held ({_ol['availability']['status']} here), and the places file "
+          "draws each held polygon once")
     w = ws["tabs"]["water"]["readiness_water"]
     check(w.get("stamps", {}).get("parcel.gcd") == "Permian Basin UWCD"
           and w.get("stamps", {}).get("parcel.major_aquifer") == "Ogallala" and w["read_at"] == "centroid"
-          and ws["tabs"]["water"]["oilfield_water"]["availability"]["status"] == "not_configured",
+          and ws["tabs"]["water"]["oilfield_water"]["route"] == "oilfield-lens",
           "the water read gives the district and aquifer at the centroid, apart from the oilfield water lens")
     check(ws["availability"]["renovo"]["status"] == "not_configured" and o["minerals"]["wells_on_tract"] == 8,
           "with Renovo not configured the workspace still builds, and says Renovo is not configured")
@@ -467,6 +513,68 @@ if MARTIN and os.path.isfile(REGISTER):
               and cov["families"]["document images"]["status"] == "restricted"
               and cov["families"]["mineral data"]["status"] == "unavailable",
               "coverage tells each data family apart: title research held, images restricted, Renovo not connected")
+        lz = cl.get(f"/api/v1/integration/property/{uid}/oilfield-lens", headers=H("ana"))
+        lzj = lz.json()
+        facts = [f for p in lzj.get("parts") or [] for f in p["facts"]]
+        check(lz.status_code == 200 and [p["part"] for p in lzj["parts"]] == ["supply", "demand", "disposal"]
+              and lzj["district"] == "Permian Basin UWCD" and lzj["read_at"] == "centroid"
+              and "no part of the Readiness Water score" in lzj["is_not"]
+              and lzj["availability"]["status"] in ("available", "incomplete") and len(facts) == lzj["facts"] > 0
+              and all(f.get("text") or f.get("silence") for f in facts) and all(f.get("reach") for f in facts),
+              f"the oilfield lens reads at the tract's point in three parts, {lzj.get('facts')} facts each with its "
+              "reach and an absence said as one, apart from the Readiness Water score")
+        check(cl.get(f"/api/v1/integration/property/{uid}/oilfield-lens", headers=H("land")).status_code == 403
+              and not leaks(names, json.dumps(lzj)),
+              "a plan without advanced water gets no lens, and the lens carries no party name")
+        md = cl.get(f"/api/v1/integration/property/{uid}/report.md", headers=H("ana")).text
+        check("## Oilfield water lens" in md and "### Supply" in md and "### Disposal" in md
+              and "no part of the Readiness Water score" in md
+              and "## Oilfield water lens" not in cl.get(f"/api/v1/integration/property/{uid}/report.md",
+                                                         headers=H("land")).text,
+              "the report carries the lens for a plan with advanced water, and leaves it out otherwise")
+        u69 = "tx:48317:cad:00600-00069-00100-000000"
+        r69 = cl.get(f"/api/v1/integration/property/{u69}?min_acres=645", headers=H("ana"))
+        j69 = r69.json()
+        ac69 = j69["tabs"]["overview"]["acreage"]
+        check(r69.status_code == 200 and j69["kind"] == "account" and j69["uid"] == u69
+              and ac69["appraisal_acres"] == 640.0 and abs(ac69["mapped_acres"] - 650.5) < 0.1
+              and j69["tabs"]["overview"]["requirement"]["status"] == "unresolved"
+              and j69["tabs"]["title"]["source"] == "links" and len(j69["tabs"]["title"]["documents"]) == 171
+              and j69["tabs"]["minerals"]["wells"]["wells"]
+              and all(w["placement"]["kind"] == "near" for w in j69["tabs"]["minerals"]["wells"]["wells"])
+              and not leaks(names, json.dumps(j69)),
+              "an account with no dossier opens from the inventory and the records: 640.0 roll and 650.5 drawn "
+              "acres, a 645-acre requirement unresolved, 171 linked documents, wells near the point never called on "
+              "the tract, and no party name")
+        red = cl.get("/api/v1/integration/property/tx:48317:cad:00600-00070-00100-000002", headers=H("ana")).json()
+        s69 = cl.get("/api/v1/integration/search?county=Martin&account=00600-00069-00100-000000",
+                     headers=H("ana")).json()["results"]
+        check(red["uid"] == uid and s69 and s69[0]["uid"] == u69 and s69[0]["kind"] == "account"
+              and s69[0]["confidence"] == "high"
+              and cl.get("/api/v1/integration/property/tx:48317:cad:NO-SUCH", headers=H("ana")).status_code == 404,
+              "an account a dossier holds opens the dossier's property; an inventory account is found by search; an "
+              "unknown one is not found")
+        md69 = cl.get(f"/api/v1/integration/property/{u69}/report.md", headers=H("ana")).text
+        csv69 = cl.get(f"/api/v1/integration/property/{u69}/instruments.csv", headers=H("ana")).text
+        check("No research dossier" in md69 and "| Filed | Type | Reference | Link |" in md69
+              and csv69.splitlines()[0] == "doc_id,filed,type,series,volume,page,instrument,link,kind"
+              and len(csv69.splitlines()) == 172 and not leaks(names, md69 + csv69),
+              "the account's report and CSV list its linked documents without parties")
+        pl = cl.get("/api/v1/integration/pilot", headers=H("ana")).json()
+        cats = set(c for t in pl["tracts"] for c in t["categories"])
+        check(len(pl["tracts"]) == 25 and pl["tracts"][0]["uid"] == uid and len({t["uid"] for t in pl["tracts"]}) == 25
+              and cats >= {"researched", "adjoining", "overlapping_accounts", "conflicting_acreage", "incomplete_title",
+                           "incomplete_match", "mineral_activity", "water_questions", "surface_constraints"}
+              and all(t["chosen_by"] for t in pl["tracts"]),
+              f"the pilot holds 25 tracts chosen by rule, the researched one first, every category of the mix covered "
+              f"({pl.get('from')})")
+        from integration import pilot as PILOTX  # noqa: E402
+        man = PILOTX.manifest()
+        if man:
+            fresh = PILOTX.select("Martin")
+            check(fresh["tracts"] == man["tracts"],
+                  "the pilot's manifest is what the rules give from the records today (rebuild it with "
+                  "python3 platform/integration/pilot.py --write)")
         hl = cl.get("/api/v1/integration/health", headers=H("ana")).json()
         check(hl["sources"]["renovo"]["status"] == "not_configured" and "flags" in hl,
               "health reports the flags and that Renovo is not configured")

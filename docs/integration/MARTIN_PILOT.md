@@ -33,7 +33,7 @@ running portal; "Tested" means the suite asserts it and the page renders it.
 |---|---|---|---|
 | 1 | Search for Abstract 346 | search form; survey match, high | Verified end to end |
 | 2 | Open the property | `/property?uid=…`, twelve tabs | Verified end to end |
-| 3 | Display its boundary | the outline's centroid only; outline not held | Requires additional data |
+| 3 | Display its boundary | drawn from the portal's outline cache; none cached here | Requires additional data |
 | 4 | Display the appraisal accounts | Ownership tab, four accounts, owner withheld | Tested |
 | 5 | Prevent duplicate acreage | one outline counted once; 2,552.4 ac shown as "not used" | Tested |
 | 6 | Highlight the discrepancy | 13.1 ac (2.1%) measured, as a risk | Tested |
@@ -41,7 +41,7 @@ running portal; "Tested" means the suite asserts it and the page renders it.
 | 8 | A 630-acre requirement | the requirement form; `unresolved` | Verified end to end |
 | 9 | Flag for acreage verification | "verify the acreage by survey"; checklist item | Tested |
 | 10 | Surface constraints | overlays at the point; floodplain, wetlands, slope read live | In progress |
-| 11 | Groundwater evidence | Readiness Water at the point: district, aquifer, GMA, score | Verified end to end |
+| 11 | Groundwater evidence | Readiness Water, then the oilfield lens's 29 dated facts | Verified end to end |
 | 12 | Oil and gas wells | Minerals tab and map, placement by map and permit | Verified end to end |
 | 13 | Recorded instruments | Title tab, 125 instruments, then and now | Verified end to end |
 | 14 | Open documents where authorized | links into the records desk (team access) | Verified end to end |
@@ -71,3 +71,21 @@ Start the portal with the integration on ([RESUME.md](RESUME.md)), sign in, open
 in order: Overview (acreage and the unresolved requirement), Surface, Water, Minerals (the disputed wells in their
 own colour), Ownership, Title (the lease and its release, open citations, search limits), Risks (confirm or
 reject a match), and Reports. Save it to a project from the header.
+
+## The 25 tracts
+
+`data/integration/martin_pilot.json` holds the 25, chosen by the rules in `platform/integration/pilot.py` from
+the records: the researched tract first; its three nearest neighbours by centroid; the three outlines carrying
+the most accounts; the three largest drawn-against-roll disagreements of 100 roll acres or more; three tracts no
+document is linked to; three linked only as candidates; the two with the most Commission wells within a mile and
+the one with the fewest; three over two major aquifers; then surface constraints (University Lands, a public
+water capture zone, outlines in several pieces). The suite holds the file to what the rules give today
+(`python3 platform/integration/pilot.py --write` rebuilds it).
+
+Every category the master plan names is covered: researched 1, adjoining 3 (by centroid; adjacency itself needs
+outlines), overlapping accounts 5, conflicting acreage 6, incomplete title 3, incomplete match 3, mineral activity
+25 (every Martin tract has wells within a mile), water questions 4, surface constraints 9. Each of the 24 tracts
+without a dossier opens as an account property: the inventory's acres, the overlays, the water read and the lens
+at its point, the wells within a mile (never called on the tract), and the documents the archive's links tie to
+its accounts, with the link status of each and no party field.
+

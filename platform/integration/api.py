@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import uuid
@@ -28,9 +29,11 @@ from typing import Callable
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, PlainTextResponse
 
+from . import accounts as ACC
 from . import entitlements as E
 from . import flags as F
 from . import identity as I
+from . import pilot as PILOT
 from . import report as REP
 from . import store
 from . import workspace as WS
@@ -86,11 +89,29 @@ def registry() -> dict:
     return out
 
 
+CAD_UID = re.compile(r"^tx:(48\d{3}):cad:([A-Za-z0-9.-]+)$")
+
+
 def _resolve(uid: str) -> dict:
-    hit = registry().get(uid)
-    if not hit:
-        raise HTTPException(404, "no such property")
-    return hit
+    """A researched property by its canonical id; or a property known by an appraisal account
+    ('tx:48317:cad:<account>'), built from the inventory. An account a dossier holds resolves to the dossier."""
+    reg = registry()
+    hit = reg.get(uid)
+    if hit:
+        return hit
+    m = CAD_UID.match(uid or "")
+    county = REC.county_name(m.group(1)) if m else None
+    if m and county:
+        account = m.group(2)
+        for duid, d in reg.items():
+            if d["county"].lower() == county.lower() and account in d["accounts"]:
+                return dict(d, uid=duid)
+        group = REC.outline_group(county, account)
+        if group:
+            accounts = [account] + [r["account"] for r in group if r["account"] != account]
+            return {"county": county, "dossier": None, "kind": "account", "accounts": accounts, "uid": uid,
+                    "title": f"Appraisal account {account}, {county} County"}
+    raise HTTPException(404, "no such property")
 
 
 def _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm) -> dict:
@@ -109,12 +130,13 @@ def _params(min_acres, max_acres, demand, unit, days, peak, yield_gpm) -> dict:
 
 
 def _workspace(hit: dict, p: dict) -> dict:
-    key = (hit["county"], hit["dossier"], json.dumps(p, sort_keys=True))
+    key = (hit["county"], hit.get("dossier") or ",".join(hit["accounts"]), json.dumps(p, sort_keys=True))
     with _cache_lock:
         got = _cache.get(key)
         if got and time.time() - got[0] < CACHE_SECONDS:
             return json.loads(got[1])
-    ws = WS.build(hit["county"], hit["dossier"], **p)
+    ws = (WS.build(hit["county"], hit["dossier"], **p) if hit.get("dossier")
+          else ACC.build(hit["county"], hit["accounts"], **p))
     frozen = json.dumps(ws)
     with _cache_lock:
         _cache[key] = (time.time(), frozen)
@@ -239,9 +261,40 @@ def search(request: Request, response: Response, county: str | None = None, abst
         out.append({"uid": uid, "title": hit["title"], "county": hit["county"],
                     "method": cmp["method"] or "survey_partial", "matched": cmp["agree"],
                     "confidence": "high" if cmp["method"] == "survey_section" else "medium"})
+    if account and not out:
+        for row in REC.find_account(account, county):
+            fips = REC.county_fips(row["county"])
+            if fips:
+                out.append({"uid": I.property_uid(county_fips=fips, cad_account=row["account"]),
+                            "title": f"Appraisal account {row['account']}, {row['county']} County",
+                            "county": row["county"], "kind": "account", "method": "exact_identifier",
+                            "matched": ["cad_account"], "confidence": "high", "needs_review": False,
+                            "conflicts": [], "note": "no research dossier: built from the inventory and the records"})
     return {"query": {"county": county, "abstract": abstract, "block": block, "section": section,
                       "account": account}, "results": out,
             "renovo": {"status": "not_configured" if not F.renovo_url() else "not queried"}}
+
+
+_pilot_cache: dict = {}
+
+
+@router.get("/pilot")
+def pilot(request: Request, response: Response, county: str = "Martin"):
+    """The pilot's tracts, chosen by rule from the records, with the reason each was chosen."""
+    _cid(request, response)
+    _user(request, "land")
+    if county.strip().lower() != "martin":
+        raise HTTPException(404, "the pilot is of Martin County")
+    man = PILOT.manifest()
+    if man:
+        return {**man, "from": "data/integration/martin_pilot.json"}
+    with _cache_lock:
+        got = _pilot_cache.get("martin")
+    if not got or time.time() - got[0] > CACHE_SECONDS:
+        got = (time.time(), PILOT.select("Martin"))
+        with _cache_lock:
+            _pilot_cache["martin"] = got
+    return {**got[1], "from": "computed now"}
 
 
 @router.get("/property/{uid}")
@@ -258,7 +311,49 @@ def property_workspace(request: Request, response: Response, uid: str, min_acres
     return ws
 
 
-def _report_ws(request: Request, uid: str) -> tuple[dict, dict]:
+_lens_cache: dict = {}
+
+
+def _lens(hit: dict) -> dict:
+    """The oilfield lens at the tract's point, cached like the workspace. The point and the district stamp are the
+    ones the workspace reads: the parcel inventory's centroid of the accounts' outline, stamped where it lies."""
+    key = (hit["county"], hit.get("dossier") or ",".join(hit["accounts"]))
+    with _cache_lock:
+        got = _lens_cache.get(key)
+        if got and time.time() - got[0] < CACHE_SECONDS:
+            return json.loads(got[1])
+    if hit.get("dossier"):
+        cen = next((a["centroid"] for a in REC.accounts_for_acreage(hit["county"], hit["dossier"])
+                    if a.get("centroid")), None)
+    else:
+        cen = next(((r["lat"], r["lon"]) for r in REC.outline_group(hit["county"], hit["accounts"][0])
+                    if r["lat"] is not None), None)
+    gcd = None
+    if cen:
+        try:
+            gcd = LAND.stamps(cen[0], cen[1]).get("parcel.gcd")
+        except Exception:                                           # noqa: BLE001
+            gcd = None
+    out = LAND.oilfield_lens(cen[0] if cen else None, cen[1] if cen else None, hit["county"], gcd)
+    frozen = json.dumps(out)
+    with _cache_lock:
+        _lens_cache[key] = (time.time(), frozen)
+        while len(_lens_cache) > 64:
+            _lens_cache.pop(next(iter(_lens_cache)))
+    return json.loads(frozen)
+
+
+@router.get("/property/{uid}/oilfield-lens")
+def property_oilfield_lens(request: Request, response: Response, uid: str):
+    cid = _cid(request, response)
+    _user(request, "water.advanced")
+    hit = _resolve(uid)
+    return {"uid": uid, **_lens(hit), "correlation_id": cid}
+
+
+def _report_ws(request: Request, uid: str, lens: bool = False) -> tuple[dict, dict]:
+    """The workspace a report is written from; lens: the written reports carry the oilfield lens (when the plan
+    has advanced water), the CSV and the places file do not wait for it."""
     u = _user(request, "reports")
     hit = _resolve(uid)
     qp = request.query_params
@@ -270,7 +365,10 @@ def _report_ws(request: Request, uid: str) -> tuple[dict, dict]:
             raise HTTPException(422, f"{k} is a number")
     p = _params(f("min_acres"), f("max_acres"), f("demand"), qp.get("unit", "gpd"), f("days"), f("peak"),
                 f("yield_gpm"))
-    ws = _restrict(_with_reviews(_workspace(hit, p), u["workspace_id"]), (u.get("workspace") or {}).get("plan"))
+    plan = (u.get("workspace") or {}).get("plan")
+    ws = _restrict(_with_reviews(_workspace(hit, p), u["workspace_id"]), plan)
+    if lens and E.allowed(plan, "water.advanced"):
+        ws["tabs"]["water"]["oilfield_lens"] = _lens(hit)
     _h["log"](u["workspace_id"], u.get("id"), f"integration report of {uid}")
     return u, ws
 
@@ -278,14 +376,14 @@ def _report_ws(request: Request, uid: str) -> tuple[dict, dict]:
 @router.get("/property/{uid}/report.md")
 def report_md(request: Request, response: Response, uid: str):
     _cid(request, response)
-    _, ws = _report_ws(request, uid)
+    _, ws = _report_ws(request, uid, lens=True)
     return PlainTextResponse(REP.markdown(ws), media_type="text/markdown", headers=dict(response.headers))
 
 
 @router.get("/property/{uid}/report.html")
 def report_html(request: Request, response: Response, uid: str):
     _cid(request, response)
-    _, ws = _report_ws(request, uid)
+    _, ws = _report_ws(request, uid, lens=True)
     return HTMLResponse(REP.to_html(ws), headers=dict(response.headers))
 
 
@@ -305,6 +403,8 @@ def report_geojson(request: Request, response: Response, uid: str):
 
 def _crosswalk(uid: str, hit: dict) -> dict:
     """The property's crosswalk alone, without building its workspace: what the review queue needs."""
+    if not hit.get("dossier"):
+        return {"uid": uid, "identity": {"crosswalk": ACC.crosswalk(hit["county"], hit["accounts"])[1].to_dict()}}
     sc = REC.scope(hit["county"], hit["dossier"])
     _, _, cw = WS.identity_for(hit["county"], hit["dossier"], sc, WS._wells_with_surveys(hit["county"], hit["dossier"]))
     return {"uid": uid, "identity": {"crosswalk": cw.to_dict()}}

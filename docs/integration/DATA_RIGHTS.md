@@ -10,6 +10,10 @@ What the integration may show, to whom, and what stays open for a decision. Noth
   names are read past, not passed on. Renovo answers pass through `strip_names`, which keeps only counts. The
   suite reads the register's party strings in memory and checks that none appears in any answer or export.
 - **Lease and operator numbers may be kept** (the Commission's lease and P-5 numbers); names never.
+- **Account properties read no party field.** The documents an account's links point to are read from the
+  archive's own files for their kind, type, filing date and volume and page only; the links' own text, the index's
+  grantors and grantees and the names on a page are never read out. Links made on names alone are counted and
+  never used.
 - **Owner shown as "withheld."** The Ownership tab lists roll accounts, legal acres and market values; the owner
   column says `withheld`. Mineral ownership is `not determined`; current ownership is not inferred from
   historical deeds.

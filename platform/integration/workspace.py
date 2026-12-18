@@ -29,6 +29,7 @@ from . import provenance as P
 from . import water_demand as W
 from .sources import acre_land as LAND
 from .sources import acre_links as LINKS
+from .sources import acre_outline as OUTLINE
 from .sources import acre_records as REC
 from .sources import renovo as RENOVO
 
@@ -151,6 +152,7 @@ def build(county: str, did: str, *, min_acres: float | None = None, max_acres: f
     finds = REC.findings(county, did)
     gaps = REC.gaps(county, did)
     centroid = next((a["centroid"] for a in accts if a.get("centroid")), None)
+    outl = OUTLINE.for_accounts(sc.get("county") or county, [a["apn"] for a in sc.get("accounts") or []])
     renovo = renovo or RENOVO.RenovoClient(F.renovo_url())
     ren = renovo.find_tract(unit)
 
@@ -234,6 +236,9 @@ def build(county: str, did: str, *, min_acres: float | None = None, max_acres: f
     tabs = {
         "overview": {
             "location": {"county": sc.get("county"), "county_fips": unit["county_fips"], "survey_unit": unit,
+                         "outline": {"availability": outl["availability"],
+                                     "outlines": [{k: v for k, v in p.items() if k != "rings"}
+                                                  for p in outl.get("outlines") or []]},
                          "title": sc.get("title"), "centroid": centroid, "centroid_basis": "the parcel inventory's "
                          "centroid of the accounts' shared outline; the outline itself is not held here"},
             "acreage": {k: recon[k] for k in ("mapped_acres", "appraisal_acres", "discrepancy_acres",
@@ -251,16 +256,14 @@ def build(county: str, did: str, *, min_acres: float | None = None, max_acres: f
             "confidence": "low: the acreage measures disagree and no record here is human-reviewed"
                           if req and req["status"] == "unresolved" else "medium",
             "disclaimer": DISCLAIMER},
-        "surface": {"acreage": recon, "requirement": req, "overlays": overlays,
+        "surface": {"acreage": recon, "requirement": req, "overlays": overlays, "outline": outl,
                     "constraints_read_at": "centroid" if centroid else None,
                     "not_read_here": ["floodplain (FEMA, live per tract)", "wetlands (live)", "slope and relief "
                                       "(3DEP, live)", "road frontage and access (live)",
                                       "the parcel outline (TxGIO, live)"]},
         "water": {"readiness_water": water, "demand": dem,
-                  "oilfield_water": {"availability": P.Availability(
-                      "not_configured", "acre.oilfield_lens",
-                      "the oilfield water lens is read for a tract in the portal's oilfield presentation; it is "
-                      "not joined to this workspace yet").to_dict()},
+                  "oilfield_water": {"route": "oilfield-lens", "basis": "reported",
+                                     "note": "read on its own route; kept apart from the Readiness Water score"},
                   "never": "Nothing here says water is available, a yield, a production right or a permit."},
         "minerals": {"wells": wells, "renovo": ren,
                      "lease_lanes": {lane: sum(1 for i in reg["instruments"] if i["lane"] == lane)

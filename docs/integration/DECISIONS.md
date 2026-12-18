@@ -51,3 +51,28 @@ for an account the crosswalk holds at "overlap, low, in review" would contradict
 
 **D-13 · No OCR, no new dependency (2026-12-18).** *Why:* installing an OCR engine was declined for this machine,
 and the master plan asks for no unnecessary dependencies. The integration uses only what the portal already has.
+
+**D-14 · The oilfield lens on its own route (2026-12-18).** The lens takes about twenty seconds the first time;
+the workspace takes about eight. *Why:* the page should open at once and read the lens when its tab opens, and
+the CSV and the places file need not wait for it. The written reports carry it.
+
+**D-15 · The lens reads the record the index would hold (2026-12-18).** It is handed the tract's point, county
+and groundwater-district stamp, the stamp made by the same function the statewide index uses. *Why:* the lens then
+reads here exactly as it reads in the portal's oilfield presentation, with no second engine.
+
+**D-16 · Read outlines only from the portal's cache (2026-12-18).** *Why:* the portal already fetches and caches
+an outline, without its owner fields, when a site page opens; the integration fetching on its own would be a
+second fetcher outside the network rules this machine keeps. Where none is cached, the workspace says so.
+
+**D-17 · Any inventory account is a property (2026-12-18).** `tx:<fips>:cad:<account>`, with the accounts on its
+outline. *Why:* most land has no research dossier, and the inventory, the overlays, the wells and the archive's
+links say a good deal without one. The workspace says plainly what a dossier would add, and claims no survey unit.
+
+**D-18 · Use only corroborated and candidate links (2026-12-18).** Links on names alone, on the survey alone, or in
+conflict are counted and shown as counts, never used. *Why:* a name match is not land, and a survey match alone
+does not place a document on the account's part of the survey.
+
+**D-19 · Choose the pilot by rule, and keep the rule's answer in the repository (2026-12-18).** *Why:* a pilot
+picked by hand cannot be checked; one picked by written rules from the records can, and the suite holds the file
+to what the rules give today.
+

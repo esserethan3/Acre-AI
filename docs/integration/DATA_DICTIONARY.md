@@ -45,6 +45,25 @@ The integration's own vocabulary. Every term here is defined in code under `plat
 | requirement `status` | `met`, `not_met`, or `unresolved` when the measures disagree or a figure is missing |
 | `verify_by_survey` | true whenever the requirement is not plainly met by every measure |
 
+## Account properties (no dossier)
+
+| Field | Meaning |
+|---|---|
+| `kind` | `account` for a property known by its appraisal accounts; a dossier's workspace has no `kind` |
+| outline group | accounts the inventory draws on one outline: the same centroid, drawn acres within 0.05 ac |
+| link status | the archive's tie of a document to an account: `corroborated`, `candidate` (used); |
+| | `same_survey_only`, `names_only`, `conflict` (counted, never used) |
+| `documents[]` | `doc_id`, `link`, `kind`, `type`, `filed`, `series`, `volume`, `page`, `ref`, `instrument`, |
+| | `parties` (withheld); read from the archive's own document files |
+| `links_as_of` | the date the archive's links were built (their own summary) |
+
+## The pilot manifest
+
+`data/integration/martin_pilot.json`: `rules` (the rules' version), `built`, `tracts[]` with `uid`, `accounts`,
+`point`, `roll_acres`, `drawn_acres`, `discrepancy_pct`, `pieces`, `links` (counts by status),
+`wells_within_a_mile`, `aquifers`, `surface` (overlay layers at the point), `chosen_by`, `categories`, and
+`covered` (tracts per category) and `short` (a category the records could not fill).
+
 ## Water demand
 
 `profile(value, unit, days, peak_factor, well_yield_gpm)` gives `average` and `peak` in gpm, gpd, bbl/day, afy
@@ -58,9 +77,16 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 | `api10` | the Commission's API number as `42-ccc-nnnnn` |
 | `on_tract`, `lateral_under` | the dossier's reading of the Commission's map (reported) |
 | `surface_survey` | the drilling permit's surface section, block and abstract (reported) |
-| `placement.kind` | `on` (both sources agree it is on the tract), `off` (a lateral from elsewhere), `disputed` |
+| `placement.kind` | `on` (both sources agree it is on the tract), `off` (a lateral from elsewhere), `disputed`, |
+| | `near` (an account property's well within a mile of the point; on or off is not known) |
 | `placement.say` | the placement in words, naming both sources when they disagree |
 | `position` | surface and bottom-hole coordinates from the county's well store |
+
+## Outline
+
+`location.outline` and `tabs.surface.outline`: `availability` and `outlines[]`, each `accounts`, `prop_id`,
+`drawn_acres` (measured from the rings), `gis_acres`, `legal_acres`, `tax_year`, `fetched`, `synthetic`, `source`
+(and `rings` in the surface tab and the places file). Read only from the portal's outline cache; never fetched.
 
 ## Title
 

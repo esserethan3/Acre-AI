@@ -34,13 +34,14 @@ Updated 2026-12-18.
 
 | Feature | Status | Evidence or reason |
 |---|---|---|
-| Search by survey unit or account | Verified end to end | browser |
+| Search by survey unit or account (dossiers, then the inventory) | Verified end to end | browser and suite |
 | Twelve-tab property page | Verified end to end | browser: every tab renders |
 | Map: point, wells, laterals, legend | Verified end to end | browser (basemap tiles blocked in tests) |
-| Tract outline on the map | Requires additional data | outline cache or a TxGIO fetch |
+| Tract outline from the portal's cache | Tested | suite: a synthetic cached outline; none cached here |
+| Tract outline on this machine | Requires additional data | no outline is cached here; never fetched |
 | Surface constraints at the point | In progress | overlays only; live layers not joined |
 | Readiness Water component | Verified end to end | browser: Water tab |
-| Oilfield water lens in the workspace | Not started | separate on purpose; join planned |
+| Oilfield water lens in the Water tab | Verified end to end | browser: three parts, apart from the score |
 | Wells with placement by two sources | Verified end to end | browser: five disputed, none "on" |
 | Recorded instruments, then and now | Verified end to end | browser: Title tab |
 | Lease-to-release relationship | Verified end to end | browser: 1948 and 1958 |
@@ -67,6 +68,7 @@ Updated 2026-12-18.
 | Watchlists and change monitoring for properties | Not started | Phase 5; only observed changes |
 | Verification requests from the workspace | Not started | Acre's research flow exists |
 | Coverage explorer | In progress | `/coverage` answers per county; no page yet |
-| 25-tract Martin pilot | Not started | one dossier held; Section 69 next |
+| 25-tract Martin pilot, chosen by rule | Verified end to end | browser: the list; suite: manifest = rules |
+| Properties by appraisal account (no dossier) | Verified end to end | browser: Section 69's account |
 | Records-desk access controls (existing routes) | Not started | planned separately |
 | Production deployment | Requires external authorization | nothing deployed |

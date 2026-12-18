@@ -15,6 +15,10 @@ Read this file first; it says where the work stands and what to do next without 
   breaker and name stripping. Renovo itself cannot run on this machine (no PostGIS server, no psycopg, two schema
   files and its `scripts/` folder were never imported), so the adapter is tested against a stand-in server and
   every workspace says `renovo: not_configured` until `RENOVO_API_URL` points at a running Renovo.
+- **Beyond the pilot tract:** any large-tract inventory account opens as a property without a dossier
+  (`tx:<fips>:cad:<account>`), and the 25-tract Martin pilot is chosen by rule (`platform/integration/pilot.py`,
+  `data/integration/martin_pilot.json`, the "Martin County pilot" button on the page). The Water tab reads the
+  oilfield lens; outlines are drawn where the portal has cached them.
 - **Not yet built:** see [FEATURE_MATRIX.md](FEATURE_MATRIX.md) (statuses) and [BLOCKERS.md](BLOCKERS.md).
 
 ## Run it
@@ -34,13 +38,13 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 63 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 78 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```
 
 With the portal running as above, the browser check drives the page in headless Chromium (every host but the
-portal's is blocked) and prints 17 PASS lines:
+portal's is blocked) and prints 19 PASS lines:
 
 ```sh
 ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://127.0.0.1:8311
@@ -61,13 +65,12 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 
 ## Next steps, in order
 
-1. Land and push this milestone (the checks gate runs first), then update [PROGRESS.md](PROGRESS.md).
-2. Join the oilfield water lens into the Water tab for the tract's centroid (now `not_configured`).
-3. Read the tract outline from the portal's outline cache when present (now the centroid only).
-4. The Renovo side: a flag-gated "Surface & Water" component for the Mineral Desk that calls this API.
-5. Close the Acre security findings in [01-system-audit.md](01-system-audit.md) that touch the records desk.
-6. The 25-tract pilot: Section 69 Block B next, from the links and inventory already held.
-7. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
+1. The Renovo side: a flag-gated "Surface & Water" component for the Mineral Desk that calls this API with a key.
+2. Project search across both: Acre's plain-English search joined to these properties, scoring unchanged.
+3. A water opportunity search over the inventory: districts, aquifers, the lens's facts, by county.
+4. Close the Acre security findings in [01-system-audit.md](01-system-audit.md) that touch the records desk.
+5. Monitoring of a saved property: store its records' dates at save time; report only observed changes.
+6. Scrub the names the Renovo import sweep missed (files listed in [DATA_RIGHTS.md](DATA_RIGHTS.md)) once Ethan
    agrees; they are also in git history.
 
 ## Map of the work
@@ -81,6 +84,9 @@ ACRE_DEMO_PASSWORD=<the same> node platform/integration/browser_check.js http://
 | `platform/integration/water_demand.py` | demand in every unit, peak, wells at a stated yield |
 | `platform/integration/sources/` | adapters: county records, land overlays, document links, Renovo |
 | `platform/integration/workspace.py` | the twelve-tab property workspace and its checklist |
+| `platform/integration/accounts.py` | the same workspace for an inventory account without a dossier |
+| `platform/integration/pilot.py` | the 25-tract pilot's rules; `--write` rebuilds the manifest |
+| `data/integration/martin_pilot.json` | the 25 tracts the rules give, with each one's reasons |
 | `platform/integration/report.py` | Markdown, HTML, instruments CSV and places GeoJSON exports |
 | `platform/integration/store.py` | the two additive tables and their rollback |
 | `platform/integration/entitlements.py` | features by workspace plan |

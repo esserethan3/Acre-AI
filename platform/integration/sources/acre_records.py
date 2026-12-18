@@ -23,8 +23,10 @@ A record is never edited here, and nothing is fetched: what is not on the machin
 from __future__ import annotations
 
 import csv
+import glob
 import gzip
 import json
+import math
 import os
 import re
 
@@ -301,3 +303,213 @@ def wells(county: str, did: str) -> dict:
                     "position": pos.get(re.sub(r"\D", "", api10)[-8:])})
     return {"available": True, "retrieved": r.get("retrieved"), "wells": out,
             "wells_on_tract": sum(1 for w in out if w["on_tract"]), "laterals_under": r.get("laterals_under")}
+
+
+# ------------------------------------------------------------------------- accounts without a dossier
+BOUNDARIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
+LINK_STATUSES = ("corroborated", "candidate", "same_survey_only", "names_only", "conflict")
+USED_LINKS = ("corroborated", "candidate")         # names-only, same-survey-only and conflicting links are not used
+_fips: dict | None = None
+_inventory: dict = {}
+_linked: dict = {}
+
+
+def county_fips(county: str | None) -> str | None:
+    """The county's five-digit FIPS ('48317' for Martin), from the state's county boundaries."""
+    global _fips
+    c = _county(county or "")
+    if c in COUNTY_FIPS:
+        return COUNTY_FIPS[c]
+    if _fips is None:
+        try:
+            with open(BOUNDARIES, encoding="utf-8") as fh:
+                _fips = {str(f["properties"]["name"]).lower(): str(f["properties"]["fips"])
+                         for f in json.load(fh)["features"]}
+        except (OSError, ValueError, KeyError):
+            _fips = {}
+    f = _fips.get(c)
+    return f.zfill(5) if f and len(f) >= 3 else None
+
+
+def county_inventory(county: str) -> list[dict]:
+    """Every account the large-tract inventory holds in a county: the roll's legal acres, the drawn polygon's
+    acres, their difference, the number of pieces, the centroid and the roll year (read once, then cached)."""
+    c = _county(county)
+    if c not in _inventory:
+        rows = []
+
+        def f(v):
+            try:
+                return float(v) if v not in ("", None) else None
+            except ValueError:
+                return None
+        try:
+            with gzip.open(INVENTORY, "rt", encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    if r["county"].strip().lower() == c:
+                        rows.append({"account": r["apn"], "legal_acres": f(r["legal_acres"]),
+                                     "polygon_acres": f(r["polygon_acres"]), "discrepancy_pct": f(r["discrepancy_pct"]),
+                                     "pieces": int(f(r["pieces"]) or 1), "lat": f(r["lat"]), "lon": f(r["lon"]),
+                                     "tax_year": r.get("tax_year") or None,
+                                     "acquisition_basis": r.get("acquisition_basis") or None})
+        except OSError:
+            rows = []
+        _inventory[c] = rows
+    return _inventory[c]
+
+
+def county_name(fips: str | None) -> str | None:
+    """The county's name for its FIPS ('Martin' for 48317)."""
+    county_fips("")
+    f = str(fips or "").zfill(5)
+    return next((n.title() for n, v in (_fips or {}).items() if v.zfill(5) == f),
+                next((n.title() for n, v in COUNTY_FIPS.items() if v == f), None))
+
+
+def county_outlines(county: str) -> list[list[dict]]:
+    """The county's accounts grouped by the outline they are drawn on: the same centroid and drawn acres within
+    0.05 ac of the group's first account. Each group is sorted by account; an account without a point is alone."""
+    buckets: dict = {}
+    for r in sorted(county_inventory(county), key=lambda r: r["account"]):
+        if r["lat"] is None or r["lon"] is None:
+            buckets.setdefault(("alone", r["account"]), []).append([r])
+            continue
+        groups = buckets.setdefault((r["lat"], r["lon"]), [])
+        for g in groups:
+            a, b = g[0]["polygon_acres"], r["polygon_acres"]
+            if a is None or b is None or abs(a - b) <= 0.05:
+                g.append(r)
+                break
+        else:
+            groups.append([r])
+    return [g for groups in buckets.values() for g in groups]
+
+
+def outline_group(county: str, account: str) -> list[dict]:
+    """The account and every other account the inventory draws on the same outline; empty when the inventory
+    lacks the account."""
+    return next((g for g in county_outlines(county) if any(r["account"] == account for r in g)), [])
+
+
+def find_account(account: str, county: str | None = None) -> list[dict]:
+    """The inventory's rows for an account number, in one county or in all (the numbers are each county's own)."""
+    want = str(account or "").strip()
+    if county:
+        return [dict(r, county=str(county).strip().title()) for r in county_inventory(county) if r["account"] == want]
+    out = []
+    try:
+        with gzip.open(INVENTORY, "rt", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["apn"] == want:
+                    out.append({"account": want, "county": r["county"].strip().title()})
+    except OSError:
+        pass
+    return out
+
+
+def _iso(d) -> str | None:
+    m = re.match(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(d or ""))
+    if m:
+        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    m = re.match(r"^\s*(\d{4})-(\d{2})-(\d{2})", str(d or ""))
+    return m.group(0).strip() if m else None
+
+
+def linked_documents(county: str, accounts: list[str]) -> dict:
+    """The archive's documents the links tie to the accounts: how many by link status, and for the corroborated and
+    candidate links each document's kind, type, filing date and volume and page, read from the archive's own document
+    files. The links' words and every party field are left unread here; names-only links are counted, never used."""
+    key = (_county(county), tuple(sorted(accounts)))
+    if key in _linked:
+        return json.loads(_linked[key])
+    base = os.path.join(RECORDS, key[0])
+    path = os.path.join(base, "links", "tracts.jsonl.gz")
+    want = set(accounts)
+    counts = {a: {s: 0 for s in LINK_STATUSES} for a in accounts}
+    status_of: dict = {}
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                o = json.loads(line)
+                a = o.get("apn")
+                if a not in want:
+                    continue
+                s = o.get("status")
+                if s in counts[a]:
+                    counts[a][s] += 1
+                if s in USED_LINKS and o.get("doc_id"):
+                    rank = USED_LINKS.index(s)
+                    prev = status_of.get(o["doc_id"])
+                    if prev is None or rank < USED_LINKS.index(prev):
+                        status_of[o["doc_id"]] = s
+    except OSError:
+        return {"available": False, "counts": counts, "documents": []}
+    summary = _json(os.path.join(base, "links", "summary.json"), {}) or {}
+    links_date = str(summary.get("built") or "")[:10] or None
+    by_src: dict = {}
+    for d in status_of:
+        by_src.setdefault(d.split(":")[0], set()).add(d)
+    files = {os.path.basename(p).split(".")[0]: p for p in glob.glob(os.path.join(base, "docs", "*", "*.jsonl.gz"))}
+    docs = []
+    for src, ids in sorted(by_src.items()):
+        p = files.get(src)
+        if not p:
+            continue
+        try:
+            with gzip.open(p, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    o = json.loads(line)
+                    if o.get("doc_id") not in ids:
+                        continue
+                    ix = (o.get("index") or [{}])[0]
+                    vol, page = ix.get("volume"), ix.get("page")
+                    series = ix.get("series") or os.path.basename(os.path.dirname(p)).replace("_", " ")
+                    docs.append({"doc_id": o["doc_id"], "link": status_of[o["doc_id"]], "kind": o.get("kind"),
+                                 "type": ix.get("type") or None, "filed": _iso(ix.get("filed")),
+                                 "series": series, "volume": vol, "page": page,
+                                 "ref": " ".join(str(x) for x in (series, vol and f"Vol {vol}", page and f"p.{page}")
+                                                 if x),
+                                 "instrument": ix.get("inst_no") or None, "parties": "withheld"})
+        except (OSError, ValueError):
+            continue
+    docs.sort(key=lambda d: (d["filed"] or "9999", d["doc_id"]))
+    out = {"available": True, "counts": counts, "documents": docs, "links_as_of": links_date,
+           "note": summary.get("note") or "a link is a lead with its evidence, not a title finding",
+           "not_found_in_archive": sorted(set(status_of) - {d["doc_id"] for d in docs})}
+    _linked[key] = json.dumps(out)
+    if len(_linked) > 256:
+        _linked.pop(next(iter(_linked)))
+    return out
+
+
+def wells_near(county: str, lat: float, lon: float, radius_m: float = 1609.344) -> dict:
+    """The Commission's wells whose surface or bottom hole lies within radius_m of a point, from the county's well
+    store: measured from the point, not from the tract, which is not held."""
+    fips = county_fips(county) or ""
+    try:
+        with gzip.open(os.path.join(WELLS, f"{fips[-3:]}.json.gz"), "rt", encoding="utf-8") as fh:
+            rows = json.load(fh).get("wells") or []
+    except (OSError, ValueError):
+        return {"available": False, "wells": []}
+
+    def dist(a, b):
+        if a is None or b is None:
+            return None
+        dy = (a - lat) * 110540.0
+        dx = (b - lon) * 111320.0 * math.cos(math.radians(lat))
+        return math.hypot(dx, dy)
+    out = []
+    for w in rows:
+        ds = [d for d in (dist(w.get("lat"), w.get("lon")), dist(w.get("blat"), w.get("blon"))) if d is not None]
+        if ds and min(ds) <= radius_m:
+            digits = re.sub(r"\D", "", str(w.get("api") or ""))[-8:]
+            api10 = f"42-{digits[:3]}-{digits[3:]}" if len(digits) == 8 else str(w.get("api"))
+            out.append({"api10": api10, "distance_m": round(min(ds)), "on_tract": False, "lateral_under": False,
+                        "horizontal": bool(w.get("horizontal")), "total_depth_ft": w.get("td"),
+                        "completed": w.get("compl"), "plugged": w.get("plugged"), "surface_survey": {},
+                        "position": {k: w.get(k) for k in ("lat", "lon", "blat", "blon")},
+                        "placement": {"kind": "near", "say": f"within {round(min(ds))} m of the point (surface or "
+                                      "bottom hole); the tract's outline is not held, so on or off it is not known",
+                                      "basis": "measured"}})
+    out.sort(key=lambda w: w["distance_m"])
+    return {"available": True, "radius_m": radius_m, "wells": out}

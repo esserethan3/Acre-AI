@@ -28,6 +28,7 @@
       <span class="mute small">or</span>
       <label>Appraisal account <input name="account" size="24"></label>
       <button class="pri" type="submit">Search</button>
+      <button type="button" id="pw-pilot">Martin County pilot: 25 tracts</button>
     </form>
     <div id="pw-results"></div>
     <p id="pw-err" class="bad small" role="alert"></p>
@@ -61,9 +62,11 @@
     <div class="pw-body">
       <div class="pw-mapcol">
         <div id="pw-map" aria-label="Map of the property and its wells"></div>
-        <div class="pw-legend small"><span><i class="dot c"></i>property point (the outline is not held here)</span>
+        <div class="pw-legend small"><span><i class="sq"></i>parcel outline, where cached</span>
+          <span><i class="dot c"></i>property point</span>
           <span><i class="dot w"></i>well surface on the tract</span><span><i class="dot d"></i>map and permit disagree</span>
           <span><i class="dot o"></i>surface off the tract, lateral under it</span>
+          <span><i class="dot n"></i>well within a mile of the point (no outline held)</span>
           <span><i class="ln"></i>straight line, surface to bottom hole (not the drilled path)</span></div>
       </div>
       <div class="pw-tabs-wrap">

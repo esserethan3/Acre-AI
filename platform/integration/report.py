@@ -18,6 +18,29 @@ def _n(v, fmt="{:,.1f}") -> str:
     return "unknown" if v is None else fmt.format(v)
 
 
+def _lens_lines(lz: dict | None) -> list[str]:
+    """The oilfield lens as the report's section: each part, each fact with its reach and when its stores were read,
+    an absence as an absence, and what the lens is not."""
+    if not lz:
+        return []
+    out = ["## Oilfield water lens", ""]
+    if (lz.get("availability") or {}).get("status") not in ("available", "incomplete"):
+        return out + [f"Not read: {(lz.get('availability') or {}).get('reason') or 'unavailable'}.", ""]
+    out += [f"Read at the tract's centroid. District: {lz.get('district') or 'none'} ({lz.get('district_from')}).",
+            ""]
+    if (lz.get("basin") or {}).get("label"):
+        out += [f"Basin: {lz['basin']['label']}.", ""]
+    for p in lz.get("parts") or []:
+        out += [f"### {p['title']}", "", p["about"][:1].upper() + p["about"][1:] + ".", ""]
+        for f in p["facts"]:
+            when = ("" if not f.get("read") else f" (read {f['read']})" if f["read"] == f.get("read_last")
+                    else f" (read {f['read']} to {f['read_last']})")
+            said = f["text"] if f.get("text") else f"nothing on record — {f.get('silence')}"
+            out.append(f"- *{f['reach']}*{when}: {said}")
+        out.append("")
+    return out + [f"The lens is {lz.get('is_not')}.", ""]
+
+
 def markdown(ws: dict) -> str:
     t, o = ws["tabs"], ws["tabs"]["overview"]
     ac, req = o["acreage"], o.get("requirement")
@@ -25,11 +48,27 @@ def markdown(ws: dict) -> str:
          f"Property id `{ws['uid']}` · {ws['county']} County · built {t['activity']['built']}", "",
          "## Records and their dates", ""]
     snap = t["activity"]["snapshot"]
-    L += [f"- Recorded instruments register: as of {snap.get('register') or 'unknown'}",
+    if ws.get("kind") == "account":
+        L += [f"- Large-tract inventory: roll of {snap.get('inventory roll') or 'unknown'}",
+              f"- The archive's document links: as of {snap.get('links') or 'not held'}",
+              "- No research dossier: no register, no located instruments, no review", ""]
+    else:
+        L += _dossier_dates(snap)
+    L += _rest(ws)
+    return "\n".join(L) + "\n"
+
+
+def _dossier_dates(snap: dict) -> list[str]:
+    return [f"- Recorded instruments register: as of {snap.get('register') or 'unknown'}",
           f"- Index reconciliation: as of {snap.get('reconcile') or 'unknown'}",
           f"- Railroad Commission wells: retrieved {snap.get('railroad_commission') or 'unknown'}",
-          f"- Appraisal roll: tax year {snap.get('roll') or 'unknown'} (surface only)", ""]
-    L += ["## Acreage", "", "| Measure | Acres | Basis |", "|---|---:|---|",
+            f"- Appraisal roll: tax year {snap.get('roll') or 'unknown'} (surface only)", ""]
+
+
+def _rest(ws: dict) -> list[str]:
+    t, o = ws["tabs"], ws["tabs"]["overview"]
+    ac, req = o["acreage"], o.get("requirement")
+    L = ["## Acreage", "", "| Measure | Acres | Basis |", "|---|---:|---|",
           f"| Mapped outline | {_n(ac['mapped_acres'])} | measured (parcel layer polygon) |",
           f"| Appraisal roll | {_n(ac['appraisal_acres'])} | reported (sum of the accounts' legal acres) |",
           f"| Difference | {_n(ac['discrepancy_acres'])} ({_n(ac['discrepancy_pct'])}%) | measured |",
@@ -67,7 +106,8 @@ def markdown(ws: dict) -> str:
             wy = dem["wells_at_yield"]
             L.append(f"\nAt {wy['yield_gpm']:g} gpm a well: {plural(wy['wells'], 'well')} "
                      f"({wy['basis']}; {wy['note']}).")
-    L += ["", t["water"]["never"], "", "## Wells (Railroad Commission)", ""]
+    L += ["", t["water"]["never"], ""] + _lens_lines(t["water"].get("oilfield_lens"))
+    L += ["## Wells (Railroad Commission)", ""]
     if "availability" in t["minerals"]:
         L.append(f"Not in this report: {t['minerals']['availability'].get('reason', 'restricted')}.")
     else:
@@ -81,7 +121,26 @@ def markdown(ws: dict) -> str:
         L += [f"Not in this report: {ti['availability'].get('reason', 'restricted')}.", "", "## Risks", ""]
         L += [f"- {r['risk']} ({r['basis']})" for r in t["risks"]["risks"]]
         L += ["", "## Due diligence checklist", ""] + [f"- [ ] {c['item']} — {c['why']}" for c in ws["checklist"]]
-        return "\n".join(L) + "\n"
+        return L
+    if ti.get("source") == "links":
+        tot = {s: sum(c.get(s, 0) for c in ti["counts"].values()) for s in
+               ("corroborated", "candidate", "same_survey_only", "names_only", "conflict")}
+        L += [f"No research dossier. The archive's links (as of {ti.get('links_as_of') or 'unknown'}) tie "
+              f"{len(ti['documents'])} documents to the accounts: {tot['corroborated']} corroborated and "
+              f"{tot['candidate']} candidate links. Not used: {tot['same_survey_only']} on the survey alone, "
+              f"{tot['names_only']} on names alone, {tot['conflict']} in conflict. {ti.get('note') or ''}.", ""]
+        for lr in ti["lease_release"]:
+            L.append(f"- The lease {lr['lease']['ref']} (filed {lr['lease']['filed']}) is released by "
+                     f"{lr['release']['ref']} (filed {lr['release']['filed']}), which cites it. {lr['note']}.")
+        L += ["", "| Filed | Type | Reference | Link |", "|---|---|---|---|"]
+        L += [f"| {d.get('filed') or ''} | {d.get('type') or ''} | {d.get('ref') or ''} | {d['link']} |"
+              for d in ti["documents"][:60]]
+        if len(ti["documents"]) > 60:
+            L.append(f"\n{len(ti['documents']) - 60} more in the instruments CSV.")
+        L += ["", "Parties are not listed in this report.", "", "## Risks", ""]
+        L += [f"- {r['risk']} ({r['basis']})" for r in t["risks"]["risks"]]
+        L += ["", "## Due diligence checklist", ""] + [f"- [ ] {c['item']} — {c['why']}" for c in ws["checklist"]]
+        return L
     L += [f"{len(ti['instruments'])} instruments from {ti['index_entries']} index entries "
           f"({ti['index_entries_by_source'].get('index books', 0)} from the index books, "
           f"{ti['index_entries_by_source'].get('return logs', 0)} from the return logs).",
@@ -106,7 +165,7 @@ def markdown(ws: dict) -> str:
             L.append(f"- {name}: {(av or {}).get('status')} — {(av or {}).get('reason', '')}")
     L += ["", "## Search limits of the indexes", ""]
     L += [f"- {s.get('years')}: {s.get('detail')}" for s in ti.get("search_limits") or []]
-    return "\n".join(L) + "\n"
+    return L
 
 
 def to_html(ws: dict) -> str:
@@ -151,6 +210,12 @@ def instruments_csv(ws: dict) -> str:
     cols = ("ref", "filed", "type", "lane", "part_of_section", "located", "read", "machine_checked", "tied", "doc_id")
     buf = io.StringIO()
     w = csv.writer(buf)
+    if ws["tabs"]["title"].get("source") == "links":
+        lcols = ("doc_id", "filed", "type", "series", "volume", "page", "instrument", "link", "kind")
+        w.writerow(lcols)
+        for d in ws["tabs"]["title"].get("documents") or []:
+            w.writerow([d.get(c) for c in lcols])
+        return buf.getvalue()
     w.writerow(cols + ("index_entries",))
     for i in ws["tabs"]["title"].get("instruments") or []:
         w.writerow([i.get(c) for c in cols] + [";".join(i.get("index_entries") or [])])
@@ -159,6 +224,11 @@ def instruments_csv(ws: dict) -> str:
 
 def geojson(ws: dict) -> str:
     feats = []
+    for p in (ws["tabs"]["surface"].get("outline") or {}).get("outlines") or []:
+        feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": p["rings"]},
+                      "properties": {"kind": "parcel outline", "accounts": p["accounts"], "prop_id": p["prop_id"],
+                                     "drawn_acres": p["drawn_acres"], "tax_year": p["tax_year"],
+                                     "fetched": p["fetched"], "synthetic": p["synthetic"], "source": p["source"]}})
     cen = ws["tabs"]["overview"]["location"].get("centroid")
     if cen:
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [cen[1], cen[0]]},

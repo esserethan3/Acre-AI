@@ -2,6 +2,19 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — the lens, outlines, account properties and the 25-tract pilot (Phases 3 and 7)
+
+- The first milestone passed the repository's whole gate and was pushed (feeb9376).
+- The Water tab now reads the oilfield water lens at the tract's point, on its own route: supply, demand and
+  disposal, 29 dated facts for the pilot tract, kept apart from the Readiness Water score.
+- The boundary is drawn wherever the portal has cached the tract's outline; nothing is fetched. None is cached on
+  this machine, so the pilot tract still shows its point (tested with a synthetic outline, labelled as one).
+- Any account in the large-tract inventory now opens as a property without a dossier: acres, overlays, the water
+  read and the lens, wells within a mile of its point, and the documents the archive's links tie to it.
+- The 25-tract Martin pilot is chosen by written rules from the records, kept in
+  `data/integration/martin_pilot.json` and listed on the page; every category of the mix is covered.
+- Tests: suite 78 of 78; type check clean; browser 19 of 19.
+
 ## 2026-12-18 — the first working integration (Phases 0–2)
 
 - Branch `feature/renovo-acre-integration` cut from `main` at 5327d2ec, at Ethan's request.

@@ -10,12 +10,12 @@ Everything that stops a feature, why, and what would unblock it. Updated 2026-12
   with the two folders. *Requires additional data.*
 - **B4 · Renovo's database not held (25–31 GB).** No tract, production or title data from Renovo. Unblocks with a
   dump, or a rebuild from its loaders. *Requires additional data.*
-- **B5 · No tract outline held.** The boundary is shown as a point. Unblocks with the outline cache, or a TxGIO
-  fetch. *Requires additional data.*
+- **B5 · No tract outline cached here.** The boundary is shown as a point; the outline is drawn wherever the
+  portal has cached it (the reader is built and tested). *Requires additional data.*
 - **B6 · The statewide parcel index is not held.** No statewide search or scale test. Unblocks with the licensed
   index. *Requires additional data.*
-- **B7 · One research dossier.** The 25-tract pilot is not built. Unblocks with dossiers from the links already
-  held. *Not started.*
+- **B7 · One research dossier.** For the pilot, 24 tracts open as account properties without one; a
+  dossier for each would still add a register, located instruments and a review. *In progress.*
 - **B8 · The archive's licence for customers is unknown.** Document access stays with the team. Unblocks with
   Ethan's decision. *Requires external authorization.*
 - **B9 · Renovo serves personal data without a sign-in.** It cannot be exposed. Unblocks with authentication in
@@ -33,7 +33,8 @@ Everything that stops a feature, why, and what would unblock it. Updated 2026-12
   `renovo: not_configured` until a real Renovo is reachable. Nothing is claimed about Renovo's answers.
 - **B5.** The portal fetches outlines per site from TxGIO; this machine's network rules do not allow that
   fetch, so the safe interface is to read the outline cache when it exists.
-- **B7.** Section 69, Block B is the next tract; the links and inventory to build it are held.
+- **B7.** A dossier for each pilot tract would still add a register, located instruments and a review; the
+  account properties say so on their Title tab.
 - **B12.** The portal's document archive builds its text index on first use after a start. It is the existing
   records desk's behaviour, not the integration's; a warm-up at start-up would change portal behaviour, so it is
   left for a change of its own.

@@ -62,6 +62,11 @@ async function context(browser, opts) {
   await page.click('#pw-tabs button:nth-of-type(3)');
   await shot(page, 'show-03-water.png', true);
   const wt = (await page.textContent('#pw-panel')).replace(/\s+/g, ' ');
+  await page.waitForSelector('#pw-lens .lens-part', { timeout: 120000 }).catch(() => {});
+  const lt = (await page.textContent('#pw-lens')).replace(/\s+/g, ' ');
+  check(/Supply/.test(lt) && /Demand/.test(lt) && /Disposal/.test(lt) && /no part of the Readiness Water score/.test(lt),
+    'water: the oilfield lens opens in its three parts, apart from the Readiness Water score');
+  await shot(page, 'show-03-water.png', true);
   check(/Nothing here says water is available/.test(wt) && /Oilfield water intelligence/.test(wt), 'water: the oilfield lens is separate and the never-guarantee line is there');
   // 4b. minerals tab: no disputed well is said to be on the tract
   await page.click('#pw-tabs button:nth-of-type(4)');
@@ -116,6 +121,22 @@ async function context(browser, opts) {
   const rp = await ctx.newPage();
   await rp.goto(`${API}/property/${UID}/report.html?${PQ}`);
   await shot(rp, 'show-report.png');
+  // 9b. the pilot list and an account property without a dossier
+  await page.goto(`${BASE}/property`);
+  await page.click('#pw-pilot');
+  await page.waitForSelector('#pw-results .pw-hit', { timeout: 120000 }).catch(() => {});
+  const pilotHits = await page.$$eval('#pw-results .pw-hit', (h) => h.length);
+  check(pilotHits === 25, 'the pilot lists 25 Martin County tracts chosen by rule');
+  await shot(page, 'show-pilot.png', true);
+  await page.goto(`${BASE}/property?uid=tx:48317:cad:00600-00069-00100-000000&min_acres=645`);
+  await page.waitForSelector('#pw-tabs button', { timeout: 120000 });
+  const ov69 = (await page.textContent('#pw-panel')).replace(/\s+/g, ' ');
+  await page.click('#pw-tabs button:nth-of-type(6)');
+  const t69 = (await page.textContent('#pw-panel')).replace(/\s+/g, ' ');
+  const docRows = await page.$$eval('#pw-panel table tr', (r) => r.length - 1);
+  check(/not established/.test(ov69) && /unresolved/i.test(ov69) && /No research dossier/.test(t69) && docRows === 171,
+    'an account without a dossier opens: no survey unit claimed, the 645-acre requirement unresolved, 171 linked documents');
+  await shot(page, 'show-account-title.png', true);
   // 10. phone width
   const ph = await browser.newContext({ viewport: { width: 400, height: 860 }, deviceScaleFactor: 1 });
   await ph.route('**/*', (route) => (new URL(route.request().url()).hostname === HOST) ? route.continue() : route.abort());

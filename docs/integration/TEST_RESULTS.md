@@ -3,6 +3,42 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — second milestone: the oilfield lens, outlines, account properties, the 25-tract pilot
+
+**Integration suite** — **78 passed, 0 failed** (about a minute). New checks: county FIPS and names from the
+boundaries; the inventory's outline groups (three of Section 70's accounts on one outline, the fourth absent;
+Section 69's account alone); Section 69's linked documents (31 corroborated, 140 candidate, links of
+2026-10-21, no party field, no link text); the outline cache read with a synthetic outline labelled as one, and
+nothing fetched without one; the overview's outline status; the oilfield lens (three parts, 29 facts, each with
+its reach, an absence said as one, apart from the Readiness Water score); no lens for a plan without advanced
+water, and no party name in it; the written report carries the lens for such a plan only; Section 69 as an
+account property (640.0 roll and 650.5 drawn acres, a 645-acre requirement unresolved, 171 documents, wells near
+the point never called on the tract, no party name); an account a dossier holds opens the dossier; inventory
+search; the account's report and CSV; the pilot (25 tracts, the researched one first, every category covered);
+and the committed manifest equal to what the rules give today.
+
+The changes were first applied and tested in a shadow copy of the tree in the session's scratch folder (symlinks
+to the data, a copy of the code) while the gate below ran, then applied to the repository unchanged and tested
+again there.
+
+**Type check** — `pyright platform/integration`: **0 errors, 0 warnings** after fixing ten (an optional county
+code, an unannotated dict, an optional manifest).
+
+**Browser check** — **19 passed, 0 failed** on a fresh database (54 s), then again after two fixes found by
+looking at the screenshots: the places file waited on the lens, so an account's map was still empty when captured
+(the CSV and the places file no longer wait for it), and wells near an account's point were drawn in the colour of
+laterals from off the tract (they have their own colour and legend line now). New checks: the Water tab's lens in
+its three parts; the pilot's list of 25; Section 69's account opening with no survey unit claimed, the 645-acre
+requirement unresolved and its 171 documents.
+
+## 2026-12-18 — the gate for the first milestone
+
+`sh platform/checks.sh --pyright` on feeb9376, 10:10:36–10:27:55Z (17.3 min): **all checks passed**; the
+integration suite inside it 64 of 64; Pyright 1.1.408 over 824 files, 787 held clean (the integration package
+among them), 37 on the pending list; the six FAIL lines in the log are the delinquency suite's own negative
+examples, as in every run. Pushed 10:28:25Z. A first run of the gate was cut off when the machine restarted
+during the ETL suite; it was run again from the start.
+
 ## 2026-12-18 — first milestone (branch `feature/renovo-acre-integration`)
 
 **Integration suite** — `python3 platform/integration/test_integration.py` (Python 3, FastAPI 0.141.1):
@@ -40,8 +76,7 @@ index's parties.
 inputs ignored their size; API numbers wrapped; counts read "4 account(s)"; a reason began in lower case after
 a full stop. All fixed and seen fixed in screenshots.
 
-**The repository's gate** — `sh platform/checks.sh --pyright`, with the integration suite added after the land
-records suite: runs before this milestone is pushed; its result is recorded in the next update here.
+**The repository's gate** — see "the gate for the first milestone" above.
 
 ## Not run, and why
 

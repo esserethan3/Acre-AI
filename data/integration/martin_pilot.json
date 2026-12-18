@@ -1,0 +1,862 @@
+{
+ "county": "Martin",
+ "rules": "2026-12-18",
+ "built": "2026-12-18",
+ "tracts": [
+  {
+   "accounts": [
+    "00600-00070-00100-000000",
+    "00600-00070-00100-000002",
+    "00600-00070-00100-000006",
+    "00600-00070-00100-000008"
+   ],
+   "point": [
+    32.42992,
+    -101.890252
+   ],
+   "roll_acres": 625.0,
+   "drawn_acres": 638.116,
+   "discrepancy_pct": 2.1,
+   "pieces": 1,
+   "links": {
+    "corroborated": 159,
+    "candidate": 450,
+    "same_survey_only": 222,
+    "names_only": 22,
+    "conflict": 12
+   },
+   "wells_within_a_mile": 63,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "researched",
+   "categories": [
+    "researched",
+    "overlapping_accounts",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:a346:bB:s70"
+  },
+  {
+   "accounts": [
+    "00600-00069-00100-000000"
+   ],
+   "point": [
+    32.433454,
+    -101.873664
+   ],
+   "roll_acres": 640.0,
+   "drawn_acres": 650.5,
+   "discrepancy_pct": 1.6,
+   "pieces": 1,
+   "links": {
+    "corroborated": 31,
+    "candidate": 140,
+    "same_survey_only": 250,
+    "names_only": 28,
+    "conflict": 6
+   },
+   "wells_within_a_mile": 57,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "adjoining",
+   "categories": [
+    "adjoining",
+    "mineral_activity"
+   ],
+   "centroid_distance_to_researched_m": 1607,
+   "uid": "tx:48317:cad:00600-00069-00100-000000"
+  },
+  {
+   "accounts": [
+    "00363-00019-00100-000000",
+    "00363-00019-00200-000000"
+   ],
+   "point": [
+    32.415172,
+    -101.886114
+   ],
+   "roll_acres": 634.0,
+   "drawn_acres": 644.597,
+   "discrepancy_pct": 1.7,
+   "pieces": 1,
+   "links": {
+    "corroborated": 502,
+    "candidate": 652,
+    "same_survey_only": 566,
+    "names_only": 964,
+    "conflict": 16
+   },
+   "wells_within_a_mile": 74,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "adjoining",
+   "categories": [
+    "adjoining",
+    "overlapping_accounts",
+    "mineral_activity"
+   ],
+   "centroid_distance_to_researched_m": 1676,
+   "uid": "tx:48317:cad:00363-00019-00100-000000"
+  },
+  {
+   "accounts": [
+    "00363-00030-00100-000000"
+   ],
+   "point": [
+    32.418775,
+    -101.869661
+   ],
+   "roll_acres": 717.0,
+   "drawn_acres": 693.963,
+   "discrepancy_pct": -3.2,
+   "pieces": 1,
+   "links": {
+    "corroborated": 66,
+    "candidate": 150,
+    "same_survey_only": 303,
+    "names_only": 18,
+    "conflict": 7
+   },
+   "wells_within_a_mile": 63,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "adjoining",
+   "categories": [
+    "adjoining",
+    "mineral_activity"
+   ],
+   "centroid_distance_to_researched_m": 2294,
+   "uid": "tx:48317:cad:00363-00030-00100-000000"
+  },
+  {
+   "accounts": [
+    "00372-00030-00100-000000",
+    "00372-00030-00100-000001",
+    "00372-00030-00101-000000",
+    "00372-00030-00105-000000",
+    "00372-00030-00150-000000",
+    "00372-00030-00200-000000",
+    "00372-00030-00300-000000"
+   ],
+   "point": [
+    32.280175,
+    -101.949087
+   ],
+   "roll_acres": 647.28,
+   "drawn_acres": 658.754,
+   "discrepancy_pct": 1.8,
+   "pieces": 1,
+   "links": {
+    "corroborated": 966,
+    "candidate": 574,
+    "same_survey_only": 1582,
+    "names_only": 1821,
+    "conflict": 7
+   },
+   "wells_within_a_mile": 120,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "overlapping_accounts",
+   "categories": [
+    "overlapping_accounts",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00372-00030-00100-000000"
+  },
+  {
+   "accounts": [
+    "00342-00009-00100-000000",
+    "00342-00009-00205-000000",
+    "00342-00009-00211-000000",
+    "4422"
+   ],
+   "point": [
+    32.410989,
+    -101.705908
+   ],
+   "roll_acres": 540.0,
+   "drawn_acres": 536.362,
+   "discrepancy_pct": -0.7,
+   "pieces": 1,
+   "links": {
+    "corroborated": 116,
+    "candidate": 172,
+    "same_survey_only": 388,
+    "names_only": 1512,
+    "conflict": 12
+   },
+   "wells_within_a_mile": 90,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "overlapping_accounts",
+   "categories": [
+    "overlapping_accounts",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00342-00009-00100-000000"
+  },
+  {
+   "accounts": [
+    "00351-00013-00100-000000",
+    "00351-00013-00100-000003",
+    "00351-00013-00100-000004",
+    "00351-00013-00100-000005"
+   ],
+   "point": [
+    32.272934,
+    -101.714912
+   ],
+   "roll_acres": 253.81,
+   "drawn_acres": 633.024,
+   "discrepancy_pct": 149.4,
+   "pieces": 1,
+   "links": {
+    "corroborated": 304,
+    "candidate": 496,
+    "same_survey_only": 1060,
+    "names_only": 1932,
+    "conflict": 12
+   },
+   "wells_within_a_mile": 82,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "overlapping_accounts",
+   "categories": [
+    "overlapping_accounts",
+    "conflicting_acreage",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00351-00013-00100-000000"
+  },
+  {
+   "accounts": [
+    "00890-00254-00100-000001"
+   ],
+   "point": [
+    32.433024,
+    -102.03379
+   ],
+   "roll_acres": 563.0,
+   "drawn_acres": 5667.609,
+   "discrepancy_pct": 906.7,
+   "pieces": 1,
+   "links": {
+    "corroborated": 375,
+    "candidate": 423,
+    "same_survey_only": 131,
+    "names_only": 690,
+    "conflict": 31
+   },
+   "wells_within_a_mile": 73,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "conflicting_acreage",
+   "categories": [
+    "conflicting_acreage",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00890-00254-00100-000001"
+  },
+  {
+   "accounts": [
+    "00381-00015-00100-000000"
+   ],
+   "point": [
+    32.186231,
+    -102.027914
+   ],
+   "roll_acres": 114.4,
+   "drawn_acres": 1048.404,
+   "discrepancy_pct": 816.4,
+   "pieces": 2,
+   "links": {
+    "corroborated": 62,
+    "candidate": 78,
+    "same_survey_only": 135,
+    "names_only": 100,
+    "conflict": 3
+   },
+   "wells_within_a_mile": 28,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "conflicting_acreage",
+   "categories": [
+    "conflicting_acreage",
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00381-00015-00100-000000"
+  },
+  {
+   "accounts": [
+    "00361-00010-00100-000000"
+   ],
+   "point": [
+    32.264437,
+    -101.836921
+   ],
+   "roll_acres": 160.0,
+   "drawn_acres": 802.483,
+   "discrepancy_pct": 401.6,
+   "pieces": 3,
+   "links": {
+    "corroborated": 75,
+    "candidate": 128,
+    "same_survey_only": 235,
+    "names_only": 104,
+    "conflict": 2
+   },
+   "wells_within_a_mile": 71,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "conflicting_acreage",
+   "categories": [
+    "conflicting_acreage",
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00361-00010-00100-000000"
+  },
+  {
+   "accounts": [
+    "00700-00002-00100-000000"
+   ],
+   "point": [
+    32.272693,
+    -102.163219
+   ],
+   "roll_acres": 704.0,
+   "drawn_acres": 698.72,
+   "discrepancy_pct": -0.7,
+   "pieces": 3,
+   "links": {
+    "corroborated": 0,
+    "candidate": 0,
+    "same_survey_only": 15,
+    "names_only": 6,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 66,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_title",
+   "categories": [
+    "incomplete_title",
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00700-00002-00100-000000"
+  },
+  {
+   "accounts": [
+    "00770-00040-00100-000000"
+   ],
+   "point": [
+    32.34271,
+    -102.201026
+   ],
+   "roll_acres": 643.3,
+   "drawn_acres": 615.161,
+   "discrepancy_pct": -4.4,
+   "pieces": 1,
+   "links": {
+    "corroborated": 0,
+    "candidate": 0,
+    "same_survey_only": 9,
+    "names_only": 0,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 54,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [
+    "university_lands"
+   ],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_title",
+   "categories": [
+    "incomplete_title",
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00770-00040-00100-000000"
+  },
+  {
+   "accounts": [
+    "00760-00015-00100-000000"
+   ],
+   "point": [
+    32.50818,
+    -102.200736
+   ],
+   "roll_acres": 640.0,
+   "drawn_acres": 644.116,
+   "discrepancy_pct": 0.6,
+   "pieces": 1,
+   "links": {
+    "corroborated": 0,
+    "candidate": 0,
+    "same_survey_only": 0,
+    "names_only": 0,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 72,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [
+    "university_lands"
+   ],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_title",
+   "categories": [
+    "incomplete_title",
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00760-00015-00100-000000"
+  },
+  {
+   "accounts": [
+    "00392-05002-00100-000000"
+   ],
+   "point": [
+    32.22863,
+    -102.165627
+   ],
+   "roll_acres": 641.0,
+   "drawn_acres": 625.358,
+   "discrepancy_pct": -2.4,
+   "pieces": 1,
+   "links": {
+    "corroborated": 0,
+    "candidate": 20,
+    "same_survey_only": 33,
+    "names_only": 6,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 45,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_match",
+   "categories": [
+    "incomplete_match",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00392-05002-00100-000000"
+  },
+  {
+   "accounts": [
+    "00381-05001-00100-000000"
+   ],
+   "point": [
+    32.21037,
+    -102.053058
+   ],
+   "roll_acres": 640.0,
+   "drawn_acres": 609.229,
+   "discrepancy_pct": -4.8,
+   "pieces": 1,
+   "links": {
+    "corroborated": 0,
+    "candidate": 21,
+    "same_survey_only": 25,
+    "names_only": 6,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 106,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_match",
+   "categories": [
+    "incomplete_match",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00381-05001-00100-000000"
+  },
+  {
+   "accounts": [
+    "00381-05003-00100-000000"
+   ],
+   "point": [
+    32.22004,
+    -102.073642
+   ],
+   "roll_acres": 640.0,
+   "drawn_acres": 603.882,
+   "discrepancy_pct": -5.6,
+   "pieces": 1,
+   "links": {
+    "corroborated": 0,
+    "candidate": 13,
+    "same_survey_only": 21,
+    "names_only": 6,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 112,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "incomplete_match",
+   "categories": [
+    "incomplete_match",
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00381-05003-00100-000000"
+  },
+  {
+   "accounts": [
+    "00392-05018-00100-000000"
+   ],
+   "point": [
+    32.22099,
+    -102.198635
+   ],
+   "roll_acres": 640.0,
+   "drawn_acres": 641.892,
+   "discrepancy_pct": 0.3,
+   "pieces": 1,
+   "links": {
+    "corroborated": 1,
+    "candidate": 11,
+    "same_survey_only": 35,
+    "names_only": 6,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 191,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "mineral_activity",
+   "categories": [
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00392-05018-00100-000000"
+  },
+  {
+   "accounts": [
+    "00391-00016-00100-000000"
+   ],
+   "point": [
+    32.141035,
+    -102.154662
+   ],
+   "roll_acres": 326.0,
+   "drawn_acres": 646.533,
+   "discrepancy_pct": 98.3,
+   "pieces": 1,
+   "links": {
+    "corroborated": 22,
+    "candidate": 35,
+    "same_survey_only": 58,
+    "names_only": 20,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 155,
+   "aquifers": [
+    "Edwards-Trinity",
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "mineral_activity",
+   "categories": [
+    "conflicting_acreage",
+    "mineral_activity",
+    "water_questions"
+   ],
+   "uid": "tx:48317:cad:00391-00016-00100-000000"
+  },
+  {
+   "accounts": [
+    "00350-01040-00100-000000"
+   ],
+   "point": [
+    32.094544,
+    -101.712626
+   ],
+   "roll_acres": 584.0,
+   "drawn_acres": 562.564,
+   "discrepancy_pct": -3.7,
+   "pieces": 1,
+   "links": {
+    "corroborated": 51,
+    "candidate": 92,
+    "same_survey_only": 205,
+    "names_only": 436,
+    "conflict": 2
+   },
+   "wells_within_a_mile": 14,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "mineral_activity_fewest",
+   "categories": [
+    "mineral_activity"
+   ],
+   "uid": "tx:48317:cad:00350-01040-00100-000000"
+  },
+  {
+   "accounts": [
+    "00371-00042-00100-000000"
+   ],
+   "point": [
+    32.151967,
+    -101.979888
+   ],
+   "roll_acres": 673.0,
+   "drawn_acres": 663.017,
+   "discrepancy_pct": -1.5,
+   "pieces": 1,
+   "links": {
+    "corroborated": 65,
+    "candidate": 74,
+    "same_survey_only": 188,
+    "names_only": 43,
+    "conflict": 7
+   },
+   "wells_within_a_mile": 122,
+   "aquifers": [
+    "Edwards-Trinity",
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "water_questions",
+   "categories": [
+    "mineral_activity",
+    "water_questions"
+   ],
+   "uid": "tx:48317:cad:00371-00042-00100-000000"
+  },
+  {
+   "accounts": [
+    "00370-01006-00100-000000"
+   ],
+   "point": [
+    32.12374,
+    -101.970926
+   ],
+   "roll_acres": 670.3,
+   "drawn_acres": 657.982,
+   "discrepancy_pct": -1.8,
+   "pieces": 1,
+   "links": {
+    "corroborated": 82,
+    "candidate": 244,
+    "same_survey_only": 287,
+    "names_only": 339,
+    "conflict": 4
+   },
+   "wells_within_a_mile": 81,
+   "aquifers": [
+    "Edwards-Trinity",
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "water_questions",
+   "categories": [
+    "mineral_activity",
+    "water_questions"
+   ],
+   "uid": "tx:48317:cad:00370-01006-00100-000000"
+  },
+  {
+   "accounts": [
+    "00370-01008-00100-000000"
+   ],
+   "point": [
+    32.109118,
+    -101.952892
+   ],
+   "roll_acres": 664.6,
+   "drawn_acres": 312.504,
+   "discrepancy_pct": -53.0,
+   "pieces": 3,
+   "links": {
+    "corroborated": 48,
+    "candidate": 74,
+    "same_survey_only": 231,
+    "names_only": 41,
+    "conflict": 3
+   },
+   "wells_within_a_mile": 107,
+   "aquifers": [
+    "Edwards-Trinity",
+    "Ogallala"
+   ],
+   "surface": [],
+   "tax_year": "2026",
+   "chosen_by": "water_questions",
+   "categories": [
+    "conflicting_acreage",
+    "mineral_activity",
+    "water_questions",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00370-01008-00100-000000"
+  },
+  {
+   "accounts": [
+    "00660-00006-00100-000000"
+   ],
+   "point": [
+    32.394608,
+    -102.150086
+   ],
+   "roll_acres": 742.0,
+   "drawn_acres": 698.18,
+   "discrepancy_pct": -5.9,
+   "pieces": 1,
+   "links": {
+    "corroborated": 30,
+    "candidate": 106,
+    "same_survey_only": 25,
+    "names_only": 19,
+    "conflict": 3
+   },
+   "wells_within_a_mile": 98,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [
+    "capture_zones"
+   ],
+   "tax_year": "2026",
+   "chosen_by": "surface_constraints",
+   "categories": [
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00660-00006-00100-000000"
+  },
+  {
+   "accounts": [
+    "00770-00029-00100-000000"
+   ],
+   "point": [
+    32.38209,
+    -102.160199
+   ],
+   "roll_acres": 643.7,
+   "drawn_acres": 642.315,
+   "discrepancy_pct": -0.2,
+   "pieces": 1,
+   "links": {
+    "corroborated": 2,
+    "candidate": 4,
+    "same_survey_only": 35,
+    "names_only": 0,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 121,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [
+    "university_lands"
+   ],
+   "tax_year": "2026",
+   "chosen_by": "surface_constraints",
+   "categories": [
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00770-00029-00100-000000"
+  },
+  {
+   "accounts": [
+    "00770-00030-00100-000000"
+   ],
+   "point": [
+    32.378325,
+    -102.176838
+   ],
+   "roll_acres": 643.7,
+   "drawn_acres": 641.607,
+   "discrepancy_pct": -0.3,
+   "pieces": 1,
+   "links": {
+    "corroborated": 2,
+    "candidate": 4,
+    "same_survey_only": 31,
+    "names_only": 0,
+    "conflict": 0
+   },
+   "wells_within_a_mile": 127,
+   "aquifers": [
+    "Ogallala"
+   ],
+   "surface": [
+    "university_lands"
+   ],
+   "tax_year": "2026",
+   "chosen_by": "surface_constraints",
+   "categories": [
+    "mineral_activity",
+    "surface_constraints"
+   ],
+   "uid": "tx:48317:cad:00770-00030-00100-000000"
+  }
+ ],
+ "covered": {
+  "researched": 1,
+  "adjoining": 3,
+  "overlapping_accounts": 5,
+  "conflicting_acreage": 6,
+  "incomplete_title": 3,
+  "incomplete_match": 3,
+  "mineral_activity": 25,
+  "water_questions": 4,
+  "surface_constraints": 9
+ },
+ "short": {},
+ "note": "chosen by rule from the records held here; nothing is invented, and a category the records cannot fill is left short"
+}

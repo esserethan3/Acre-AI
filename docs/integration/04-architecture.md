@@ -12,6 +12,11 @@ flowchart LR
   WS --> LAND["sources/acre_land<br/>overlays + Readiness Water"]
   WS --> LINKS["sources/acre_links<br/>document links"]
   WS --> RN["sources/renovo<br/>HTTP client"]
+  WS --> OUT["sources/acre_outline<br/>portal's outline cache"]
+  API --> ACC["accounts.py<br/>account properties"]
+  ACC --> REC
+  API --> PIL["pilot.py<br/>25 tracts by rule"]
+  API --> LENS["oilfield lens<br/>(platform/etl)"]
   RN -.->|RENOVO_API_URL| RENOVO[(Renovo API<br/>PostGIS)]
   WS --> ID[identity.py crosswalk]
   WS --> AC[acreage.py]
@@ -64,6 +69,14 @@ Accounts that share one outline (same geometry id, or the same drawn acres withi
 25 m) are grouped and the outline is counted once. The mapped acreage, the appraisal roll's acreage and their
 difference are reported with their bases; a requirement is `met`, `not_met` or `unresolved`, and it is
 unresolved whenever the measures disagree about it, with "verify by survey".
+
+## Properties without a dossier
+
+`accounts.py` builds the same twelve tabs for any account the large-tract inventory holds, with the accounts the
+inventory draws on its outline: the roll's and the drawn acres, the overlays and the water read at the outline's
+centroid, the oilfield lens there, the Commission's wells within a mile of it (placement `near`: on or off the tract
+is not known without the outline), and the documents the archive's links tie to the accounts (corroborated and
+candidate links; the others counted, never used). It claims no survey unit; the property keeps its account id.
 
 ## Wells and placement
 

@@ -35,12 +35,13 @@ authorization · Requires additional data.
 - [ ] Surface & Water tab inside Renovo's Mineral Desk — Not started
 
 ### Phase 3 — Mapping and research
-- [ ] Unified map with outlines and layers from both products — In progress (point, wells, laterals)
+- [ ] Unified map with outlines and layers from both products — In progress (point, wells, laterals; outlines
+  drawn when the portal has cached them)
 - [ ] Mineral intelligence from Renovo — Blocked (Renovo cannot run here)
 - [x] Ownership and title workflow for a researched property — Tested
 - [x] Document relationships (lease and release, citations) — Verified end to end
 - [ ] Infrastructure layers in the workspace — Requires additional data
-- [ ] Oilfield water lens joined to the workspace — Not started
+- [x] Oilfield water lens joined to the workspace — Verified end to end
 
 ### Phase 4 — Project intelligence
 - [ ] Project-based search and plain-English interpretation across both — Not started
@@ -64,7 +65,8 @@ authorization · Requires additional data.
 - [x] Martin County demonstration — Verified end to end
 
 ### Phase 7 — Pilot and validation
-- [ ] Expand to 25 Martin County tracts — Not started
+- [x] Expand to 25 Martin County tracts (chosen by rule; account properties without a dossier) — Verified end
+  to end
 - [ ] Regression runs of both products — In progress (Acre's gate; Renovo has no tests and no database here)
 - [ ] Performance tests at statewide scale — Requires additional data
 - [ ] Security controls on existing records routes — Not started

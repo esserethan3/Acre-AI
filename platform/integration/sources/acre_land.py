@@ -19,6 +19,7 @@ from .. import provenance as P
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SOURCE = "acre.overlays"
 WATER_SOURCE = "acre.readiness.water"
+LENS_SOURCE = "acre.oilfield_lens"
 # overlay -> (what it says, the property that names it)
 CONTEXT = {
     "gcd": ("groundwater conservation district", ("DISTNAME", "SHORTNAM", "NAME")),
@@ -126,3 +127,37 @@ def water_read(lat: float, lon: float, county: str, acres: float | None, need_af
             "score": comp.get("score"), "confidence": comp.get("confidence"),
             "basis": "estimated", "read_at": "centroid",
             "availability": P.Availability("available", WATER_SOURCE).to_dict()}
+
+
+def oilfield_lens(lat: float | None, lon: float | None, county: str | None, gcd: str | None = None) -> dict:
+    """The oilfield water lens at a point (platform/etl/oilfieldlens.py), the one the portal's oilfield presentation
+    opens on: supply, demand and disposal, each fact a site line's own sentence with its reach and the dates its
+    stores were read, and an absence said as an absence within its reach. The record handed to it is the one the
+    statewide index would hold for the tract's point (its location, county and groundwater-district stamp), so the
+    lens reads here exactly as it reads in the portal. It is no part of the Readiness Water score and says so."""
+    if lat is None or lon is None:
+        return {"availability": P.Availability("unavailable", LENS_SOURCE, "no point is held for the tract").to_dict()}
+    etl = os.path.join(ROOT, "platform", "etl")
+    if etl not in sys.path:
+        sys.path.insert(0, etl)
+    try:
+        import oilfieldlens
+        rec = {"location.lat": lat, "location.lon": lon, "parcel.county": county}
+        if gcd:
+            rec["parcel.gcd"] = gcd
+        lz = oilfieldlens.lens(rec)
+    except Exception as exc:                                        # noqa: BLE001
+        return {"availability": P.Availability("unavailable", LENS_SOURCE,
+                                               f"the lens could not be read: {type(exc).__name__}").to_dict()}
+    facts = [f for p in lz["parts"] for f in p["facts"]]
+    dates = sorted(d for f in facts for d in (f.get("read"), f.get("read_last")) if d)
+    unbuilt = [f["row"] for f in facts if str(f.get("silence") or "").startswith("not yet held")]
+    reason = ("stores not built here for: " + ", ".join(unbuilt)) if unbuilt else "read at the tract's point"
+    av = P.Availability("incomplete" if unbuilt else "available", LENS_SOURCE, reason,
+                        as_of=dates[-1] if dates else None)
+    return {"what": "the oilfield water lens, read at the tract's centroid", "read_at": "centroid", "basis": "reported",
+            "district": lz.get("district"), "district_from": lz.get("district_from"), "basin": lz.get("basin"),
+            "parts": lz["parts"], "is_not": lz["is_not"], "facts": len(facts),
+            "silent": sum(1 for f in facts if not f.get("text")),
+            "read_from": dates[0] if dates else None, "read_to": dates[-1] if dates else None,
+            "availability": av.to_dict()}

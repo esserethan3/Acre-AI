@@ -76,3 +76,12 @@ does not place a document on the account's part of the survey.
 picked by hand cannot be checked; one picked by written rules from the records can, and the suite holds the file
 to what the rules give today.
 
+**D-20 · The project search has no score of its own (2026-12-18).** It holds each outline to the requirement by
+both measures, returns the met and the unresolved, and orders them by a rule it states with every answer. *Why:*
+the master plan asks that scoring stay explainable and that existing scoring not change silently; a new composite
+score would be neither. The Readiness Water component is shown beside the order, never folded into it.
+
+**D-21 · The water search returns facts, not opportunities (2026-12-18).** *Why:* what the records hold at a point
+(a district and its rules as read, aquifers, a brackish study) is evidence; calling a tract a water opportunity
+would be a claim about availability the records cannot make. The answer says what it is not.
+

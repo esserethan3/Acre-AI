@@ -37,3 +37,5 @@ body{background:var(--paper)}
 #pw-panel td.mono{white-space:nowrap}
 ul.lens{padding-left:18px}ul.lens li{margin:6px 0}ul.lens li.silent{color:var(--ink2)}.lens-part h3{margin-top:16px}
 .pw-legend .sq{width:12px;height:10px;border:2px solid var(--acc);display:inline-block;background:color-mix(in srgb, var(--acc) 10%, transparent)}
+.pw-find{margin-top:10px}.pw-find label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:2px}.pw-find label.grow{flex:1 1 360px}.pw-find label.grow input{width:100%}.pw-find label.chk{flex-direction:row;align-items:center;gap:6px;font-size:12px}
+.pw-why{margin:2px 0 0 0;padding-left:18px;font-size:12px;color:var(--ink2)}

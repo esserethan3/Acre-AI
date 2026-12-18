@@ -44,9 +44,10 @@ authorization · Requires additional data.
 - [x] Oilfield water lens joined to the workspace — Verified end to end
 
 ### Phase 4 — Project intelligence
-- [ ] Project-based search and plain-English interpretation across both — Not started
-- [ ] Project-specific rankings — Not started
-- [ ] Water opportunity search — Not started
+- [x] Project-based search and plain-English interpretation (Acre's parser, over the inventory) — Verified end
+  to end; across Renovo's tracts — Blocked
+- [x] Project-specific order, stated with each answer, with reasons per tract — Implemented
+- [x] Water opportunity search (evidence only) — Verified end to end
 - [ ] Parcel assembly with integrated research — Requires additional data
 - [ ] Development feasibility and financial scenarios — Not started
 

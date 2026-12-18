@@ -60,9 +60,10 @@ Updated 2026-12-18.
 
 | Feature | Status | Evidence or reason |
 |---|---|---|
-| Plain-English project search across both products | Not started | Acre's search exists; not yet joined |
-| Project-specific ranking with integrated research | Not started | scoring left unchanged |
-| Water opportunity search | Not started | Phase 4 |
+| Project search in a sentence (Acre's parser) over the inventory | Verified end to end | browser and suite |
+| Project search across Renovo's tracts | Blocked | needs a running Renovo |
+| Project-specific order with reasons | Implemented | a stated order, no score; scoring unchanged |
+| Water evidence search (facts at each tract's point) | Verified end to end | browser and suite |
 | Parcel assembly with integrated research | Not started | needs outlines |
 | Development feasibility and scenarios | Not started | Acre's underwriting exists; not joined |
 | Watchlists and change monitoring for properties | Not started | Phase 5; only observed changes |

@@ -65,6 +65,22 @@ presentation reads it): `{"uid", "what", "read_at", "basis": "reported", "distri
 "availability", "correlation_id"}`. Cached for ten minutes; the first read takes about twenty seconds. The
 Markdown and HTML reports carry it for a plan with `water.advanced`; the CSV and the places file do not wait for it.
 
+### GET /projects/search — feature `land`
+Query: `q` (a sentence, read by the portal's own parser), or `county` (comma-separated), `min_acres`,
+`max_acres`, `water_afy`; `limit` (1–200, default 25). `{"query", "understood", "order", "counts":
+{"considered", "met", "unresolved", "not_met"}, "returned", "results": [{"uid", "county", "accounts", "point",
+"dossier", "kind", "requirement", "met_by_both", "mapped_acres", "appraisal_acres", "discrepancy_pct", "links", "why",
+"water"?}], "note"}`. No county or no acreage is `422`. The order is stated in `order`; there is no score of the
+search's own. With a water need each returned tract carries the Readiness Water component read at its point.
+
+### GET /water/search — feature `water.advanced`
+Query: `county` (required), `aquifer` (part of a major or minor aquifer's name), `brackish` (true or false),
+`district` (part of a name, or `none`), `rule` (`no_cap` or `cap`), `min_acres`, `limit` (1–500, default 100).
+`{"county", "filters", "counts": {"considered", "matched"}, "results": [{"uid", "accounts", "point", "kind",
+"mapped_acres", "appraisal_acres", "facts": {"district", "district_rules", "major_aquifers", "minor_aquifers",
+"brackish_studied", "gma", "planning_region"}, "read_at"}], "order", "never", "sources"}`. An unknown county is
+`404`; an unknown rule `422`. Both searches are cached for ten minutes.
+
 ### GET /pilot?county=Martin — feature `land`
 The 25 Martin County tracts chosen by rule: `{"county", "rules", "built", "tracts": [{"uid", "accounts",
 "point", "roll_acres", "drawn_acres", "discrepancy_pct", "pieces", "links", "wells_within_a_mile",

@@ -13,6 +13,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 5. The oilfield water lens in the Water tab, on its own route.
 6. Outlines read from the portal's cache (none cached here).
 7. Account properties without a dossier, and the 25-tract pilot chosen by rule (suite 78, browser 19).
+8. Project search in a sentence and the water evidence search (suite 82, browser 21).
 
 ## Next, in order
 
@@ -21,13 +22,10 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
 2. **Records-desk access controls.** Plan and role checks on the existing records and archive routes, and
    withholding party names there for keys; with tests of their own. Touches existing behaviour, so it is a change
    of its own with its own review.
-3. **Project search across both products.** Join Acre's plain-English search to these properties, then to
-   Renovo's tracts when it runs. Scoring stays unchanged and explainable.
-4. **Water opportunity search.** Over the inventory, by county: districts, aquifers and the lens's facts, said as
-   facts on record, never as water available.
-5. **Monitoring.** Store a property's record dates and counts at save time; report only observed changes on a
+3. **Project search across Renovo's tracts**, when Renovo runs. Scoring stays unchanged and explainable.
+4. **Monitoring.** Store a property's record dates and counts at save time; report only observed changes on a
    later read. No notification is sent during development.
-6. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
+5. **Deployment.** Production checklist, monitoring and sign-off; nothing is deployed without authorization.
 
 ## External dependencies
 

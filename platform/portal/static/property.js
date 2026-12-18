@@ -212,6 +212,39 @@ async function showPilot() {
 }
 $('#pw-pilot').addEventListener('click', showPilot);
 
+const hits = (rows, line) => rows.map((t, i) => `<div class="pw-hit"><span class="mono small">${i + 1}</span><div style="flex:1;min-width:0"><b>${esc(t.uid)}</b>
+  ${line(t)}</div><button class="sm pri" data-uid="${esc(t.uid)}">Open</button></div>`).join('');
+function bindOpen() { $('#pw-results').querySelectorAll('button[data-uid]').forEach(b => b.onclick = () => open(b.dataset.uid, {})); }
+$('#pw-find').addEventListener('submit', async e => {
+  e.preventDefault(); $('#pw-err').textContent = '';
+  const q = new FormData(e.target).get('q');
+  $('#pw-results').innerHTML = '<p class="mute">Reading the county\'s outlines…</p>';
+  try {
+    const r = await api(`${API}/projects/search?${qs({q})}`);
+    $('#pw-results').innerHTML = `<p class="small">Understood: ${esc(r.understood.join('; '))}. ${esc(r.counts.considered)} outlines considered:
+      ${esc(r.counts.met)} meet the requirement by both measures, ${esc(r.counts.unresolved)} are unresolved, ${esc(r.counts.not_met)} do not meet it.</p>
+      <p class="small mute">Order: ${esc(r.order)}. ${esc(r.note)}.</p>`
+      + hits(r.results, t => `<span class="chip">${esc(t.requirement)}</span><span class="chip">${esc(t.kind)}</span>
+        <span class="mute small">${num(t.mapped_acres)} drawn · ${num(t.appraisal_acres)} roll ac${t.water ? ` · Readiness Water ${esc(t.water.readiness_water_score)} (${esc(t.water.district)})` : ''}</span>
+        <ul class="pw-why">${t.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`);
+    bindOpen();
+  } catch (err) { if (err.message !== 'sign in') { $('#pw-results').innerHTML = ''; $('#pw-err').textContent = err.message; } }
+});
+$('#pw-water').addEventListener('submit', async e => {
+  e.preventDefault(); $('#pw-err').textContent = '';
+  const f = Object.fromEntries(new FormData(e.target)), county = new FormData($('#pw-form')).get('county') || 'Martin';
+  $('#pw-results').innerHTML = '<p class="mute">Reading the facts at each tract\'s point…</p>';
+  try {
+    const r = await api(`${API}/water/search?${qs({county, aquifer: f.aquifer, rule: f.rule, brackish: f.brackish})}`);
+    $('#pw-results').innerHTML = `<p class="small">${esc(r.counts.matched)} of ${esc(r.counts.considered)} ${esc(r.county)} County outlines match. Order: ${esc(r.order)}.</p>
+      <p class="small"><b>${esc(r.never)}</b></p>`
+      + hits(r.results, t => `<span class="mute small">${num(t.appraisal_acres)} roll ac · ${esc(t.facts.district)}${t.facts.district_rules ? ` (rules: ${esc(t.facts.district_rules.status)}${t.facts.district_rules.as_of ? ', as of ' + esc(t.facts.district_rules.as_of) : ''})` : ''}
+        · aquifers ${esc(t.facts.major_aquifers.join(', ') || 'none mapped')}${t.facts.minor_aquifers.length ? ' · minor ' + esc(t.facts.minor_aquifers.join(', ')) : ''}
+        · brackish studied: ${esc(t.facts.brackish_studied.join(', ') || 'no')}</span>`);
+    bindOpen();
+  } catch (err) { if (err.message !== 'sign in') { $('#pw-results').innerHTML = ''; $('#pw-err').textContent = err.message; } }
+});
+
 function bindReviews() {
   $('#pw-panel').querySelectorAll('button[data-m]').forEach(b => b.onclick = async () => {
     try { await api(`${API}/reviews/${encodeURIComponent(b.dataset.m)}`, {method: 'POST', body: {uid: WS.uid, decision: b.dataset.d}}); toast(`Match ${b.dataset.d}ed`); open(WS.uid, PARAMS); }

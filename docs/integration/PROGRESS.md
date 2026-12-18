@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — project search and the water evidence search (Phase 4)
+
+- The second milestone passed the repository's whole gate and was pushed (649b73c1).
+- A project can be described in a sentence ("600 to 700 acres in Martin County for a 1 MGD project"): the
+  portal's own parser reads it, every outline the county's inventory draws is held to the acreage by both
+  measures (375 considered: 216 met, 81 unresolved, 78 not met), and the answer is
+  ordered by a rule it states, each tract with why, the water need read beside the order.
+- The water evidence search lists what the records say at each tract's point, narrowed by aquifer, brackish study,
+  district and the district's rule (79 Martin outlines over the Edwards-Trinity), and says what it is not.
+- Tests: suite 82 of 82; type check clean; browser 21 of 21.
+
 ## 2026-12-18 — the lens, outlines, account properties and the 25-tract pilot (Phases 3 and 7)
 
 - The first milestone passed the repository's whole gate and was pushed (feeb9376).

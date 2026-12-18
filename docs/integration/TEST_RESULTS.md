@@ -3,6 +3,27 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — third milestone: project search and the water evidence search
+
+**Integration suite** — **82 passed, 0 failed**. New checks: a project in a sentence through the API
+(375 outlines held to 600–700 acres by both measures: 216 met, 81 unresolved, 78 not
+met; the researched tract first; every result with why; met before unresolved; the water need read at each);
+refusals without a county or an acreage; the water evidence search over the Edwards-Trinity (79 Martin
+outlines, each with its district's rules) and its refusals (no advanced water, an unknown rule, an unknown county).
+
+**Browser check** — **21 passed, 0 failed**. New checks: a project typed into the page lists the tracts
+that meet it, the researched one first, each with why; the water evidence search lists the tracts over the
+Edwards-Trinity and says what it is not. Found by looking at the screenshot: a tract with no roll acreage was
+said to meet the requirement "by both measures"; the search now gives the requirement's own reason ("every known
+measure meets it, and one measure is unknown") and ranks such tracts after those met by both, which the suite
+now holds.
+
+## 2026-12-18 — the gate for the second milestone
+
+`sh platform/checks.sh --pyright` on 649b73c1, 10:40:38–10:57:02Z (16.4 min): **all checks passed**; the integration
+suite inside it 78 of 78; Pyright 1.1.408 over 827 files, 790 held clean, 37 on the pending list; the six FAIL lines
+are the delinquency suite's own negative examples. Pushed 10:57:05Z.
+
 ## 2026-12-18 — second milestone: the oilfield lens, outlines, account properties, the 25-tract pilot
 
 **Integration suite** — **78 passed, 0 failed** (about a minute). New checks: county FIPS and names from the

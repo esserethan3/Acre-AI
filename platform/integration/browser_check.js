@@ -121,6 +121,22 @@ async function context(browser, opts) {
   const rp = await ctx.newPage();
   await rp.goto(`${API}/property/${UID}/report.html?${PQ}`);
   await shot(rp, 'show-report.png');
+  // 9a. a project in a sentence, and the water evidence search
+  await page.goto(`${BASE}/property`);
+  await page.fill('#pw-find input[name=q]', '600 to 700 acres in Martin County for a 1 MGD project');
+  await page.click('#pw-find button[type=submit]');
+  await page.waitForSelector('#pw-results .pw-why', { timeout: 120000 }).catch(() => {});
+  const proj = await page.$$eval('#pw-results .pw-hit', (h) => h.map((x) => x.textContent.replace(/\s+/g, ' ')));
+  check(proj.length > 0 && /tx:48317:a346:bB:s70/.test(proj[0]) && /met/.test(proj[0]),
+    'a project in a sentence lists the tracts that meet it, the researched one first, each with why');
+  await shot(page, 'show-project.png', true);
+  await page.fill('#pw-water input[name=aquifer]', 'edwards');
+  await page.click('#pw-water button[type=submit]');
+  await page.waitForFunction(() => /outlines match/.test(document.querySelector('#pw-results').textContent), null,
+    { timeout: 120000 }).catch(() => {});
+  const wtext = (await page.textContent('#pw-results')).replace(/\s+/g, ' ');
+  check(/outlines match/.test(wtext) && /EDWARDS/i.test(wtext) && /Nothing here says water is available/.test(wtext),
+    'the water evidence search lists tracts over the Edwards-Trinity and says what it is not');
   // 9b. the pilot list and an account property without a dossier
   await page.goto(`${BASE}/property`);
   await page.click('#pw-pilot');

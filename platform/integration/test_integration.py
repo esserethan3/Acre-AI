@@ -589,6 +589,40 @@ if MARTIN and os.path.isfile(REGISTER):
               and cl.get("/api/v1/integration/reviews?uid=tx:1:a1", headers=H("ana")).status_code == 404,
               "the queue can be asked for one property, and an unknown property is not found")
 
+        ps = cl.get("/api/v1/integration/projects/search",
+                    params={"q": "600 to 700 acres in Martin County for a 1 MGD project"}, headers=H("ana")).json()
+        c = ps["counts"]
+        check(c["considered"] == c["met"] + c["unresolved"] + c["not_met"] and ps["returned"] == len(ps["results"]) > 0
+              and ps["results"][0]["uid"] == uid and ps["results"][0]["requirement"] == "met"
+              and all(r["requirement"] in ("met", "unresolved") and r["why"] for r in ps["results"])
+              and [r["requirement"] for r in ps["results"]] == sorted((r["requirement"] for r in ps["results"]),
+                                                                      key=lambda s: s != "met")
+              and all(r["why"][0].startswith(r["requirement"] + ":") for r in ps["results"])
+              and [r["met_by_both"] for r in ps["results"]] == sorted((r["met_by_both"] for r in ps["results"]),
+                                                                      reverse=True)
+              and all((r.get("water") or {}).get("district") == "Permian Basin UWCD" for r in ps["results"])
+              and "Martin County" in " ".join(ps["understood"]) and "order" in ps,
+              f"a project in a sentence: {c['considered']} outlines held to 600-700 acres by both measures, {c['met']} "
+              f"met, {c['unresolved']} unresolved, {c['not_met']} not; the researched tract first, each with why, the "
+              "water need read beside the order")
+        check(cl.get("/api/v1/integration/projects/search", params={"q": "600 acres"}, headers=H("ana")).status_code
+              == 422
+              and cl.get("/api/v1/integration/projects/search?county=Martin", headers=H("ana")).status_code == 422,
+              "a project search without a county, or without an acreage, is refused with the reason")
+        ws_ = cl.get("/api/v1/integration/water/search?county=Martin&aquifer=edwards", headers=H("ana")).json()
+        check(0 < ws_["counts"]["matched"] <= ws_["counts"]["considered"]
+              and all(any("EDWARDS" in n.upper() for n in r["facts"]["major_aquifers"] + r["facts"]["minor_aquifers"])
+                      for r in ws_["results"])
+              and ws_["never"].startswith("Nothing here says water is available")
+              and all(r["facts"]["district_rules"]["status"] for r in ws_["results"]),
+              f"the water evidence search keeps the {ws_['counts']['matched']} of {ws_['counts']['considered']} Martin "
+              "outlines over the Edwards-Trinity, each with its district's rules as the store reads them, and says "
+              "what it is not")
+        check(cl.get("/api/v1/integration/water/search?county=Martin", headers=H("land")).status_code == 403
+              and cl.get("/api/v1/integration/water/search?county=Martin&rule=maybe", headers=H("ana")).status_code
+              == 422 and cl.get("/api/v1/integration/water/search?county=Nowhere", headers=H("ana")).status_code == 404,
+              "the water search needs advanced water, a known rule and a known county")
+
         print("\nthe portal mounts the integration only when its flag is on")
         env = dict(os.environ)
         tmp = tempfile.mkdtemp(prefix="acre-integ-")

@@ -30,6 +30,17 @@
       <button class="pri" type="submit">Search</button>
       <button type="button" id="pw-pilot">Martin County pilot: 25 tracts</button>
     </form>
+    <form id="pw-find" class="row pw-find">
+      <label class="grow">Describe the project <input name="q" placeholder="600 to 700 acres in Martin County for a 1 MGD project"></label>
+      <button class="pri" type="submit">Find land</button>
+    </form>
+    <form id="pw-water" class="row pw-find">
+      <label>Aquifer <input name="aquifer" placeholder="Ogallala" size="12"></label>
+      <label>District rule <select name="rule"><option value="">any</option><option value="no_cap">no production cap</option>
+        <option value="cap">a per-acre cap</option></select></label>
+      <label class="chk"><input type="checkbox" name="brackish" value="true"> brackish water studied here</label>
+      <button type="submit">Search water evidence</button>
+    </form>
     <div id="pw-results"></div>
     <p id="pw-err" class="bad small" role="alert"></p>
   </section>

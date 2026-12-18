@@ -35,6 +35,7 @@ from . import flags as F
 from . import identity as I
 from . import pilot as PILOT
 from . import report as REP
+from . import search as SEARCH
 from . import store
 from . import workspace as WS
 from .sources import acre_land as LAND
@@ -273,6 +274,61 @@ def search(request: Request, response: Response, county: str | None = None, abst
     return {"query": {"county": county, "abstract": abstract, "block": block, "section": section,
                       "account": account}, "results": out,
             "renovo": {"status": "not_configured" if not F.renovo_url() else "not queried"}}
+
+
+_search_cache: dict = {}
+
+
+def _cached(key: tuple, fn):
+    with _cache_lock:
+        got = _search_cache.get(key)
+    if got and time.time() - got[0] < CACHE_SECONDS:
+        return json.loads(got[1])
+    out = fn()
+    with _cache_lock:
+        _search_cache[key] = (time.time(), json.dumps(out))
+        while len(_search_cache) > 64:
+            _search_cache.pop(next(iter(_search_cache)))
+    return out
+
+
+@router.get("/projects/search")
+def project_search(request: Request, response: Response, q: str | None = None, county: str | None = None,
+                   min_acres: float | None = None, max_acres: float | None = None, water_afy: float | None = None,
+                   limit: int = 25):
+    """A project's requirement, in a sentence or in fields, held against every outline of the named counties."""
+    cid = _cid(request, response)
+    _user(request, "land")
+    for name, v in (("min_acres", min_acres), ("max_acres", max_acres), ("water_afy", water_afy)):
+        if v is not None and (v < 0 or v > 1e9):
+            raise HTTPException(422, f"{name} is out of range")
+    counties = [c for c in (county or "").split(",") if c.strip()] or None
+    key = ("project", (q or "")[:500], tuple(counties or ()), min_acres, max_acres, water_afy, max(1, min(limit, 200)))
+    try:
+        out = _cached(key, lambda: SEARCH.project((q or "")[:500] or None, counties=counties, acres_min=min_acres,
+                                                  acres_max=max_acres, water_afy=water_afy, limit=limit))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    return {**out, "correlation_id": cid}
+
+
+@router.get("/water/search")
+def water_search(request: Request, response: Response, county: str, aquifer: str | None = None,
+                 brackish: bool | None = None, district: str | None = None, rule: str | None = None,
+                 min_acres: float | None = None, limit: int = 100):
+    """The water evidence at each outline's point in a county, narrowed by its facts: never a supply claim."""
+    cid = _cid(request, response)
+    _user(request, "water.advanced")
+    if rule not in (None, "", "no_cap", "cap"):
+        raise HTTPException(422, "rule is no_cap or cap")
+    if not REC.county_fips(county):
+        raise HTTPException(404, "no such county")
+    key = ("water", county.strip().lower(), (aquifer or "")[:60], brackish, (district or "")[:80], rule or None,
+           min_acres, max(1, min(limit, 500)))
+    out = _cached(key, lambda: SEARCH.water(county, aquifer=(aquifer or None), brackish=brackish,
+                                            district=(district or None), rule=(rule or None), acres_min=min_acres,
+                                            limit=limit))
+    return {**out, "correlation_id": cid}
 
 
 _pilot_cache: dict = {}

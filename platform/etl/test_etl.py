@@ -55003,6 +55003,97 @@ del (_rdth16, _prth16, _isruleth16, _LANDth16, _wrongth16, _rulesth16, _withth16
      _sizedth16, _movedth16, _nth16, _n, _with, _keep, _bare, _pbadth16, _preadsth16, _paddedth16, _psizedth16, _want,
      _site, _before, _shown, _said, _srcth16, _extth16, _emptyth16, _twoth16)
 
+# -------------------- the management zones of sixteen districts, read from their rulebooks (2026-12-18)
+# Sixteen districts whose rulebooks are held here had every topic read but one: management zones. Each was read
+# for it through the masked reader. Fifteen draw none, some keeping the power to draw one for the Board, and
+# Culberson County's rules draw three aquifers by map. Each field quotes its rule where a quote says it, and the
+# quote tool holds every quote to the text.
+print("\nthe management zones of sixteen districts are read from their rulebooks")
+_spmz18 = list(sys.path)
+for _pmz18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pmz18))
+import district_table as _dtmz18                                              # noqa: E402
+import rule_quotes_check as _rqmz18                                           # noqa: E402
+import json as _jsmz18                                                        # noqa: E402
+import yaml as _ymlmz18                                                       # noqa: E402
+sys.path[:] = _spmz18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhmz18:
+    _rumz18 = _ymlmz18.safe_load(_fhmz18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhmz18:
+    _nmmz18 = {_r["rules_key"]: _r["name"] for _r in _jsmz18.load(_fhmz18)["districts"] if _r.get("rules_key")}
+_allmz18 = _dtmz18.rows()[0]
+_rwmz18 = {_r["rules_key"]: _r for _r in _allmz18}
+_MZmz18 = "management zones"
+_CUmz18 = "Culberson County GCD"
+_PBmz18 = "Permian Basin Underground Water Conservation District"
+_GLmz18 = "Glasscock Groundwater Conservation District"
+_NWmz18 = ("Hickory Underground Water Conservation District No. 1", "Southeast Texas Groundwater Conservation District",
+           "Wes-Tex Groundwater Conservation District", "Irion County Water Conservation District")
+_RDmz18 = {
+    "Bee Groundwater Conservation District": "to enter special orders increasing or decreasing distances",
+    "Corpus Christi ASRCD": "within one mile of the boundaries of the demarcated aquifer storage area",
+    _CUmz18: "apply only within the Wild Horse Flat, Lobo Flat and Michigan Flat Aquifers",
+    _GLmz18: "to adopt a special spacing rule",
+    _NWmz18[0]: "a well must not let mix",
+    "Hill Country UWCD": "the Board may declare the area a Critical Groundwater Depletion Area",
+    _NWmz18[3]: "a well is cased and plugged against",
+    "Panola County Groundwater Conservation District": "Rule 12.2 lets the Board cut production",
+    _PBmz18: "which do not use the word zone",
+    "Presidio County Underground Water Conservation District": "Rule 11.1(b)",
+    "Real-Edwards C and R District": "Critical Alluvial Management Area",
+    "Rusk County Groundwater Conservation District": "Depletion Management Zones",
+    "Santa Rita Underground Water Conservation District": "Zone appears in Rule 7 on spacing",
+    _NWmz18[1]: "the water-bearing zone an application describes",
+    "Terrell County Groundwater Conservation District": "Rule 12.1(a)",
+    _NWmz18[2]: "a water table zone"}
+check(len(_RDmz18) == 16
+      and all(_w in str(_rumz18[_k].get("management_zones") or "") for _k, _w in _RDmz18.items())
+      and all(_rumz18[_k]["source_url"] == _rumz18[_k]["oilfield"]["source_url"] for _k in _RDmz18),
+      "sixteen entries say what their rules draw by way of management zones, each from the document its oilfield "
+      "block names, in the words of its rule")
+_NOmz18 = [_k for _k in _RDmz18 if str(_rumz18[_k]["management_zones"]).startswith(_dtmz18.NO_ZONES)]
+_LFmz18 = [(_k, _t) for _k in _RDmz18 for _t, _v in _rwmz18[_k]["topics"].items()
+           if not _v and _t not in _rwmz18[_k]["none"]]
+_EVmz18 = [_k for _k in _RDmz18 if _rwmz18[_k]["next"].startswith("every topic is read")]
+check(len(_NOmz18) == 15 and _CUmz18 not in _NOmz18
+      and all(_MZmz18 in _rwmz18[_k]["none"] and not _rwmz18[_k]["topics"][_MZmz18] for _k in _NOmz18)
+      and _rwmz18[_CUmz18]["topics"][_MZmz18] and _MZmz18 not in _rwmz18[_CUmz18]["none"]
+      and not _LFmz18 and len(_EVmz18) == 14
+      and sorted(set(_RDmz18) - set(_EVmz18)) == sorted([_CUmz18, "Hill Country UWCD"])
+      and all(_rwmz18[_k]["status"] == "PARTIAL" for _k in (_CUmz18, "Hill Country UWCD")),
+      "  fifteen draw none and are counted as read with none, Culberson County draws three aquifers by map and "
+      "holds the topic, and none of the sixteen rows has a topic left open: fourteen say every topic is read, and "
+      "the two PARTIAL rows keep the next step their figure asks")
+_hdmz18, _msmz18, _wdmz18 = [], [], []
+for _kmz18 in _RDmz18:
+    _wmz18, _xmz18 = _rqmz18.why_not(_nmmz18.get(_kmz18) or _kmz18, _rqmz18.block_of(_rumz18[_kmz18]), _REPO)
+    if not _xmz18:
+        continue
+    _hdmz18.append(_kmz18)
+    _msmz18 += [(_kmz18, _m) for _m in _rqmz18.hold(_rumz18[_kmz18], _xmz18)["misses"]]
+    if ((_kmz18 == _PBmz18 and _re.search(r"\bzones?\b", _xmz18, _re.I))
+            or (_kmz18 in _NWmz18 and _re.search(r"management\s+zone", _xmz18, _re.I))
+            or (_kmz18 in (_GLmz18,) + _NWmz18[:3] and _re.search(r"management\s+area", _xmz18, _re.I))
+            or (_kmz18 == _CUmz18 and "apply only within the Wild Horse Flat, Lobo Flat and Michigan Flat "
+                "Aquifers" not in _rqmz18.flat(_xmz18))):
+        _wdmz18.append(_kmz18)
+check(not _msmz18 and not _wdmz18,
+      f"  in the {len(_hdmz18)} of those rulebooks held on this machine every quoted passage is the text's own. "
+      "Permian Basin UWCD's text does not use the word zone, four others never say management zone and Glasscock "
+      "GCD's never management area, and Culberson County's confines its production rules to the three aquifers")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhmz18:
+    _pgmz18 = _fhmz18.read()
+_hmz18 = sum(1 for _r in _allmz18 if _r["topics"][_MZmz18])
+_nnmz18 = sum(1 for _r in _allmz18 if _MZmz18 in _r["none"])
+_dnmz18 = sum(1 for _r in _allmz18 if _r["next"].startswith("every topic is read"))
+check(f"| {_MZmz18} | {_hmz18} | {len(_allmz18) - _hmz18 - _nnmz18} | {_nnmz18} |" in _pgmz18
+      and _hmz18 >= 13 and _nnmz18 >= 29 and _dnmz18 >= 37,
+      f"  the page counts them: {_hmz18} authorities hold management zones and {_nnmz18} were read and draw "
+      f"none, from 12 and 14, and {_dnmz18} rows have no topic left to read, from 23")
+del (_spmz18, _pmz18, _dtmz18, _rqmz18, _jsmz18, _ymlmz18, _fhmz18, _rumz18, _nmmz18, _allmz18, _rwmz18, _MZmz18,
+     _CUmz18, _PBmz18, _GLmz18, _NWmz18, _RDmz18, _NOmz18, _LFmz18, _EVmz18, _hdmz18, _msmz18, _wdmz18, _kmz18,
+     _wmz18, _xmz18, _pgmz18, _hmz18, _nnmz18, _dnmz18)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

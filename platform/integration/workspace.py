@@ -129,9 +129,10 @@ def _wells_with_surveys(county: str, did: str) -> dict:
 
 def build(county: str, did: str, *, min_acres: float | None = None, max_acres: float | None = None,
           demand: dict | None = None, renovo: RENOVO.RenovoClient | None = None,
-          today: _dt.date | None = None) -> dict:
+          today: _dt.date | None = None, renovo_web: str | None = None) -> dict:
     """The workspace of a dossier-backed property. min_acres/max_acres: a project's acreage requirement. demand:
-    {"value": .., "unit": "gpm|gpd|bbl_per_day|afy|mgd", "days": .., "peak_factor": .., "well_yield_gpm": ..}."""
+    {"value": .., "unit": "gpm|gpd|bbl_per_day|afy|mgd", "days": .., "peak_factor": .., "well_yield_gpm": ..}.
+    renovo_web: Renovo's address for a browser's links (RENOVO_WEB_URL when not given)."""
     av_rec = REC.availability(county, did)
     if av_rec.status == "unavailable":
         raise FileNotFoundError(av_rec.reason)
@@ -155,7 +156,7 @@ def build(county: str, did: str, *, min_acres: float | None = None, max_acres: f
     centroid = next((a["centroid"] for a in accts if a.get("centroid")), None)
     outl = OUTLINE.for_accounts(sc.get("county") or county, [a["apn"] for a in sc.get("accounts") or []])
     renovo = renovo or RENOVO.RenovoClient(F.renovo_url())
-    ren = renovo.find_tract(unit)
+    ren = RENOVO.mineral_desk(renovo_web if renovo_web is not None else F.renovo_web_url(), renovo.find_tract(unit))
 
     # ---- title: instruments, then, and now
     by_doc = {i["doc_id"]: i for i in reg["instruments"] if i.get("doc_id")}

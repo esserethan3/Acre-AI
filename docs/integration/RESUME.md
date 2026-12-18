@@ -15,7 +15,8 @@ whole work is summed up, for Ethan and anyone after, in [EXECUTIVE_SUMMARY.md](E
 - **Renovo:** reached only through an HTTP adapter (`sources/renovo.py`) with timeouts, one retry, a circuit
   breaker and name stripping. Renovo itself cannot run on this machine (no PostGIS server, no psycopg, two schema
   files and its `scripts/` folder were never imported), so the adapter is tested against a stand-in server and
-  every workspace says `renovo: not_configured` until `RENOVO_API_URL` points at a running Renovo.
+  every workspace says `renovo: not_configured` until `RENOVO_API_URL` points at a running Renovo. When it
+  answers, the Minerals tab lists its tracts, with links into its Mineral Desk where `RENOVO_WEB_URL` is set.
 - **Beyond the pilot tract:** any large-tract inventory account opens as a property without a dossier
   (`tx:<fips>:cad:<account>`), and the 25-tract Martin pilot is chosen by rule (`platform/integration/pilot.py`,
   `data/integration/martin_pilot.json`, the "Martin County pilot" button on the page). The Water tab reads the
@@ -50,7 +51,7 @@ The other state paths (`ACRE_REPORTS`, `ACRE_INDEX`, `ACRE_TILES`, ...) can poin
 ## Test it
 
 ```sh
-python3 platform/integration/test_integration.py      # 107 checks: units, adapters, pilot, API, mount
+python3 platform/integration/test_integration.py      # 110 checks: units, adapters, pilot, API, mount
 pyright platform/integration                          # 0 errors
 sh platform/checks.sh                                 # the repository's whole gate (the suite is in it)
 ```

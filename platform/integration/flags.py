@@ -5,6 +5,7 @@ workspace page, and creates no integration table: both products behave exactly a
 no call unless ACRE_INTEGRATION_RENOVO is on and RENOVO_API_URL is set. Party names from recorded instruments stay
 withheld unless ACRE_INTEGRATION_PARTY_NAMES is on and the workspace is entitled to them (entitlements.py). The
 public preview (preview.py), which answers without a sign-in, is served only when ACRE_INTEGRATION_PREVIEW is on.
+RENOVO_WEB_URL, where set, is the address a person's browser reaches Renovo at, for links into its Mineral Desk.
 """
 from __future__ import annotations
 
@@ -40,6 +41,15 @@ def renovo_url(env: Mapping[str, str] | None = None) -> str | None:
     """The Renovo API's base address, only when the integration and its Renovo adapter are both on."""
     url = str(_env(env).get("RENOVO_API_URL", "")).strip().rstrip("/")
     if not url or not enabled(env) or not on("ACRE_INTEGRATION_RENOVO", env):
+        return None
+    return url
+
+
+def renovo_web_url(env: Mapping[str, str] | None = None) -> str | None:
+    """Renovo's address as a person's browser reaches it (RENOVO_WEB_URL), for links into its Mineral Desk: only
+    while the Renovo adapter is on, and only an http or https address."""
+    url = str(_env(env).get("RENOVO_WEB_URL", "")).strip().rstrip("/")
+    if not url or renovo_url(env) is None or not url.lower().startswith(("http://", "https://")):
         return None
     return url
 

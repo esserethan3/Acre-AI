@@ -32,6 +32,24 @@ NAME_KEYS = {"owner", "owners", "owner_name", "owner_names", "mail_address", "ma
              "operator_name", "contact", "email", "phone"}
 
 
+def _tract_id(v) -> int | None:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def mineral_desk(web_url: str | None, found: dict) -> dict:
+    """Give each candidate whose labels agree with the survey unit a link to its page in Renovo's Mineral Desk
+    (`<web>/mineral/#/tract/<id>/overview`); a candidate with a conflict, or with no whole-number id, gets none. A
+    link opens Renovo's own reading of its tract; it merges nothing into the property."""
+    for c in found.get("candidates") or []:
+        tid = _tract_id(c.get("renovo_tract"))
+        c["mineral_desk"] = (f"{web_url}/mineral/#/tract/{tid}/overview"
+                             if web_url and tid is not None and not c.get("conflict") else None)
+    return found
+
+
 def strip_names(obj, keep_counts: bool = True):
     """A copy of a Renovo payload with every name-bearing field removed; a list of names becomes its count."""
     if isinstance(obj, dict):

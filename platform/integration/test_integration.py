@@ -221,6 +221,17 @@ check(a1.status == "unavailable" and a2.status == "unavailable" and a3.status ==
       and "not called again" in a3.reason and time.monotonic() - t0 < 0.1,
       "a Renovo that does not answer is unavailable, and after two failures it is not called for a while")
 check(RN.RenovoClient(None).health().status == "not_configured", "with no address the adapter says not configured")
+_on = {"ACRE_INTEGRATION": "on", "ACRE_INTEGRATION_RENOVO": "on", "RENOVO_API_URL": "http://renovo.internal:8000"}
+check(F.renovo_web_url(dict(_on, RENOVO_WEB_URL="https://renovo.example/")) == "https://renovo.example"
+      and F.renovo_web_url(_on) is None
+      and F.renovo_web_url(dict(_on, RENOVO_WEB_URL="javascript:alert(1)")) is None
+      and F.renovo_web_url({"ACRE_INTEGRATION": "on", "RENOVO_WEB_URL": "https://renovo.example"}) is None,
+      "Renovo's address for a browser is used only with the adapter on, and only as an http or https address")
+_link = "https://renovo.example/mineral/#/tract/11/overview"
+_md = RN.mineral_desk("https://renovo.example", {"candidates": [dict(c11), dict(c12), {"renovo_tract": "1/../x"}]})
+check([c["mineral_desk"] for c in _md["candidates"]] == [_link, None, None]
+      and all(c["mineral_desk"] is None for c in RN.mineral_desk(None, {"candidates": [dict(c11)]})["candidates"]),
+      "a Mineral Desk link only for a tract whose labels agree; none for a conflict, a bad id or no address")
 check(RN.strip_names({"grantors": ["A"], "doc": {"parties": [1, 2], "vol": 3}}) ==
       {"grantors_count": 1, "doc": {"parties_count": 2, "vol": 3}}, "names are stripped at any depth")
 
@@ -303,6 +314,16 @@ if MARTIN and os.path.isfile(REGISTER):
                    demand={"value": 1, "unit": "mgd", "days": 90, "well_yield_gpm": 250},
                    renovo=RN.RenovoClient(None))
     built_s = time.time() - t0
+
+    class _Answering(RN.RenovoClient):          # Renovo answering with the stand-in's two tracts, without a server
+        def find_tract(self, unit: dict) -> dict:
+            return {"availability": P.Availability("available", "renovo", "a stand-in").to_dict(),
+                    "candidates": [dict(c11), dict(c12)]}
+    _wr = WSB.build("Martin", "sec70-blk-b", min_acres=630, renovo=_Answering(None),
+                    renovo_web="https://renovo.example")["tabs"]["minerals"]["renovo"]
+    check([c["mineral_desk"] for c in _wr["candidates"]] == [_link, None]
+          and _wr["availability"]["status"] == "available",
+          "with Renovo answering, the Minerals tab lists its tracts, with a link only for the one that agrees")
     o, ti = ws["tabs"]["overview"], ws["tabs"]["title"]
     check(ws["uid"] == "tx:48317:a346:bB:s70" and o["location"]["survey_unit"] == u,
           "the tract's canonical id comes from the dossier's survey unit")

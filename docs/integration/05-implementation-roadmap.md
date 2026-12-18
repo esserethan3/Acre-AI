@@ -25,6 +25,7 @@ The order of work and what each step depends on. Statuses live in [MASTER_PLAN.m
     report (suite 105, browser 24).
 15. Infrastructure near the tract from the held statewide layers, in the tab and the report (suite 106, browser 25).
 16. Verification requests: checklist items tracked to verified, with their sources (suite 107, browser 26).
+17. Renovo's tracts in the Minerals tab, and links between the products both ways (suite 110).
 
 ## Next, in order
 

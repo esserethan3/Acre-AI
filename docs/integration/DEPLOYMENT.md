@@ -16,6 +16,7 @@ page.
 | `ACRE_INTEGRATION` | `on` mounts `/api/v1/integration` and `/property`, and creates the six tables |
 | `ACRE_INTEGRATION_RENOVO` | `on` allows the Renovo client |
 | `RENOVO_API_URL` | Renovo's base URL, e.g. `http://renovo.internal:8000` (both Renovo variables are needed) |
+| `RENOVO_WEB_URL` | optional: Renovo's address as a browser reaches it, for links into its Mineral Desk |
 | `ACRE_INTEGRATION_PARTY_NAMES` | reserved; leave off |
 | `ACRE_INTEGRATION_PREVIEW` | `on` serves the public preview and `/preview` without a sign-in: off unless authorized |
 | `ACRE_PREVIEW_WORKSPACE` | the operator's workspace (id or slug) that keeps demonstration requests |
@@ -80,7 +81,10 @@ shows no tab. The key is read only by Renovo's server.
 
 Run Renovo on a private network, set `ACRE_INTEGRATION_RENOVO=on` and `RENOVO_API_URL`, and check
 `GET /api/v1/integration/health`: `renovo.status` should read `available`. If Renovo goes down the workspace still
-builds and says `unavailable`; after three failures the client waits a minute before trying again.
+builds and says `unavailable`; after three failures the client waits a minute before trying again. The
+Minerals tab then lists Renovo's tracts for the survey unit; with `RENOVO_WEB_URL` set (the address people's
+browsers reach Renovo at, which may differ from the private `RENOVO_API_URL`), a tract whose labels all agree
+gets an "Open in Renovo" link into the Mineral Desk.
 
 ## Before production (not yet done)
 

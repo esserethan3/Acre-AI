@@ -65,7 +65,8 @@ authorization · Requires additional data.
 
 ### Phase 6 — Product experience
 - [x] Texas Land Desk property workspace page — Verified end to end
-- [ ] Renovo navigation integration — In progress (the Mineral Desk's tab)
+- [x] Renovo navigation integration: the Mineral Desk's tab, Renovo's tracts listed in Acre's Minerals tab, and
+  links both ways — Tested (against a stand-in Renovo; not run against a running one)
 - [x] Public preview, its analytics, and website components to embed ([EMBED.md](EMBED.md); Renovo's homepage
   source is not in the import) — Verified end to end on the portal's own `/preview` page
 - [x] Coverage explorer (254 counties, seven kinds, each county's parts) — Verified end to end

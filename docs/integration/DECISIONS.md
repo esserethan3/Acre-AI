@@ -151,3 +151,9 @@ Acre's own request and research flow reads the statewide parcel index, which is 
 not be joined and tested here; and nothing real may be sent during development. The states match the research
 flow's, so the two can be joined where the index is held.
 
+**D-34 · A link to the other product opens its own reading; it merges nothing (2026-12-18).** Acre's Minerals
+tab lists Renovo's tracts for the survey unit, as Renovo reports them, and gives an "Open in Renovo" link only to
+a tract whose every label agrees; Renovo's Surface & Water tab already links to Acre's property. *Why:* the master
+plan's navigation between the products, without letting a link stand for a match (D-05). The link uses
+`RENOVO_WEB_URL`, an http or https address of its own, since `RENOVO_API_URL` is a server's private address.
+

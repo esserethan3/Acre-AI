@@ -26,6 +26,22 @@ const chip = (label, av) => `<span class="chip ${esc((av || {}).status)}" title=
 const basis = b => b ? `<span class="basis ${esc(b)}">${esc(b)}</span>` : '';
 const list = xs => xs && xs.length ? '<ul>' + xs.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<p class="mute">None.</p>';
 const unavailable = av => `<p>${chip('source', av)}</p><p class="mute">${esc((av || {}).reason)}</p>`;
+// Renovo's tracts for the survey unit, as Renovo reports them: a candidate is never merged into the property.
+function renovoTracts(r) {
+  const av = (r || {}).availability || {}, cs = (r || {}).candidates || [];
+  if (av.status !== 'available') return unavailable(av);
+  if (!cs.length) return `<p>${chip('source', av)}</p><p class="mute">Renovo holds no tract for this survey unit.</p>`;
+  const unit = l => [l.abstract && 'A-' + l.abstract, l.block && 'Blk ' + l.block, l.section && 'Sec ' + l.section]
+    .filter(Boolean).join(' · ');
+  const how = c => c.conflict && c.conflict.length ? 'differs on ' + c.conflict.join(', ') : (c.method || 'compared').replace(/_/g, ' ');
+  const open = c => c.mineral_desk ? `<div><a href="${esc(c.mineral_desk)}" target="_blank" rel="noopener">Open in Renovo</a></div>` : '';
+  const rows = cs.map(c => `<tr><td><span class="mono">${esc(c.renovo_tract)}</span>${open(c)}</td><td>${esc(unit(c.labels || {}))}</td>
+    <td>${esc(how(c))}</td><td class="n">${c.acres == null ? '' : num(c.acres, 1)}</td><td class="n">${esc(c.wells ?? '')}</td>
+    <td>${esc(c.hbp ?? '')}</td><td class="n">${esc(c.opportunity ?? '')}</td></tr>`).join('');
+  return `<p>${chip('source', av)}</p><div class="tbl"><table id="pw-renovo"><tr><th>Renovo tract</th><th>Survey unit</th><th>Compared</th>
+    <th class="n">Acres</th><th class="n">Wells</th><th>Held by production</th><th class="n">Opportunity</th></tr>${rows}</table></div>
+    <p class="small mute">As Renovo reports them, unverified here. A candidate is not this property until a person confirms it; owners are withheld.</p>`;
+}
 function qs(o) { return Object.entries(o).filter(([, v]) => v !== '' && v !== null && v !== undefined).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&'); }
 
 $('#pw-form').addEventListener('submit', async e => {
@@ -226,7 +242,7 @@ const RENDER = {
     const lanes = Object.entries(t.lease_lanes).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('');
     return `<h2>Railroad Commission wells</h2><p class="small mute">${t.wells.retrieved ? 'Retrieved ' + esc(t.wells.retrieved) : 'Read within ' + num((t.wells.radius_m || 0) / 1609.344, 0) + ' mile of the point, from the county\'s well store'}. Operator, lease and well names are not shown.</p>
       <div class="tbl"><table><tr><th>API</th><th>Where (Commission map; permit)</th><th>Horizontal</th><th class="n">TD ft</th><th>Permit surface section</th><th>Completed</th></tr>${wl}</table></div>
-      <h2>Renovo</h2>${unavailable(t.renovo.availability)}<h2>Instruments by kind</h2><ul>${lanes}</ul>
+      <h2>Renovo</h2>${renovoTracts(t.renovo)}<h2>Instruments by kind</h2><ul>${lanes}</ul>
       <p><b>Mineral ownership:</b> ${esc(t.mineral_ownership)}.</p><p class="mute">${esc(t.note)}</p>`;
   },
   ownership(t) {

@@ -60,6 +60,9 @@ Query: `min_acres`, `max_acres`, `demand`, `unit` (`gpd`, `gpm`, `bbl_per_day`, 
 `ownership`, `title`, `infrastructure`, `assembly`, `financial`, `risks`, `activity`, `reports`), `checklist`,
 `disclaimer`, `correlation_id`. A plan without `minerals` or `title` gets that tab as
 `{"availability": {"status": "restricted", ...}}`. Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+The Minerals tab's `renovo` is `{"availability", "candidates": [{"renovo_tract", "labels", "agree", "conflict",
+"method", "acres", "wells", "hbp", "opportunity", "mineral_desk"}]}`; `mineral_desk` is a link into Renovo's
+Mineral Desk when `RENOVO_WEB_URL` is set and every label agrees, otherwise null.
 
 ### GET /property/{uid}/report.md | report.html | instruments.csv | places.geojson — feature `reports`
 The same query as the property. Markdown and HTML reports; the instruments as CSV without party columns; the

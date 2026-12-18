@@ -3,6 +3,27 @@
 Every result here was produced by running the command named, on this machine, on the date given. Nothing is
 recorded as passing that was not run. Newest first.
 
+## 2026-12-18 — eleventh milestone: Renovo's tracts in the Minerals tab
+
+**Integration suite** — **110 passed, 0 failed**. New checks: `RENOVO_WEB_URL` is used only with the
+Renovo adapter on and only as an http or https address; a Mineral Desk link only for a tract whose labels agree
+(none for a conflict, an id that is not a whole number, or no address); and, with Renovo answering, the pilot's
+Minerals tab lists both of the stand-in's tracts with the link on the agreeing one alone.
+
+**Property browser check** — **26 passed, 0 failed** (Renovo not configured, as before).
+
+**A look with a stand-in Renovo** — the portal run from a scratch copy of this change, pointed at a
+stand-in Renovo with two synthetic tracts for A-346, Block B (Section 70, which agrees, and Section 71, which
+differs), with `RENOVO_WEB_URL` set: the Minerals tab listed both, with "Open in Renovo" on Section 70 alone,
+pointing at its Mineral Desk page, and no script error. Found by looking: the link's column was pushed past the
+tab's edge; the link now sits under the tract's id. The preview's browser check on this code: 11 of 11.
+
+## 2026-12-18 — the gate for the executive summary
+
+`sh platform/checks.sh --pyright` on f0bae878 (the executive summary), 14:25:48–14:41:59Z (16.2 min): **all
+checks passed**; the integration suite inside it 107 of 107; Pyright 1.1.408 over 834 files, 797 held clean, 37 on
+the pending list; the six FAIL lines are the delinquency suite's own negative examples. Pushed 14:42:02Z.
+
 ## 2026-12-18 — the preview's browser check on the final code
 
 `node platform/integration/preview_check.js` against a fresh portal on the code of d1b86e8a: **11 passed, 0 failed**.

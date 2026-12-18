@@ -26,6 +26,8 @@ Updated 2026-12-18.
 | Renovo HTTP client (timeouts, retry, breaker) | Tested | suite against a stand-in server |
 | Name stripping of Renovo answers | Tested | suite against a stand-in server |
 | Renovo tract lookup by survey unit | Tested | stand-in only; Renovo cannot run here |
+| Renovo's tracts listed in the Minerals tab | Tested | suite; seen in a browser with a stand-in Renovo |
+| Links between the products, both ways | Tested | suite; Renovo's own page not run here |
 | Renovo sections in the Minerals tab | Blocked | needs a running Renovo (PostGIS, schema 046/058) |
 | Renovo's /api/acre router (server-side key) | Tested | suite: against Acre's API over HTTP |
 | Surface & Water tab inside the Mineral Desk | Implemented | the page cannot run here (Renovo needs PostGIS) |

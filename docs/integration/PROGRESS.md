@@ -2,6 +2,17 @@
 
 A dated log of milestones, newest first. Statuses per feature are in [FEATURE_MATRIX.md](FEATURE_MATRIX.md).
 
+## 2026-12-18 — Renovo's tracts in the Minerals tab, and links both ways (Phase 6)
+
+- The executive summary passed the repository's whole gate and was pushed (f0bae878).
+- With Renovo connected, the Minerals tab now lists Renovo's tracts for the property's survey unit, each with how
+  its labels compare, and Renovo's acres, wells, held-by-production reading and opportunity as Renovo reports
+  them. Before, the workspace read them and the page showed only whether Renovo answered.
+- A tract whose every label agrees gets an "Open in Renovo" link into the Mineral Desk, from `RENOVO_WEB_URL`; a
+  conflicting tract gets none. With Renovo's existing "Open in Acre", the products now link both ways (D-34).
+- Tests: suite 110 of 110; type check clean; property browser check 26 of 26; the Minerals tab seen in a browser
+  with a stand-in Renovo.
+
 ## 2026-12-18 — the executive summary
 
 - Verification requests passed the repository's whole gate and were pushed (d1b86e8a).

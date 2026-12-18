@@ -82,6 +82,19 @@ and mgd, the `period` volume in gallons and acre-feet, and `wells_at_yield` (est
 | `placement.say` | the placement in words, naming both sources when they disagree |
 | `position` | surface and bottom-hole coordinates from the county's well store |
 
+## Renovo's tracts (the Minerals tab)
+
+| Field | Meaning |
+|---|---|
+| `renovo_tract` | Renovo's survey-tract id |
+| `labels` | Renovo's county, abstract, block and section for it, normalised as Acre's are |
+| `agree`, `conflict` | the parts that agree with the property's survey unit, and those that differ |
+| `method` | what a match would be: `survey_section` (all agree), `survey_partial`, or none (a conflict) |
+| `acres`, `wells`, `hbp`, `opportunity` | as Renovo reports them; unverified here |
+| `mineral_desk` | `<RENOVO_WEB_URL>/mineral/#/tract/<id>/overview`, only when every label agrees |
+
+A candidate is never merged into the property: it is listed, and a person decides (D-05, D-34).
+
 ## Outline
 
 `location.outline` and `tabs.surface.outline`: `availability` and `outlines[]`, each `accounts`, `prop_id`,

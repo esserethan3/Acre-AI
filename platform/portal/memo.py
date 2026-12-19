@@ -378,8 +378,12 @@ def _aerial_figure(site: dict) -> str:
     with open(m["png"], "rb") as fh:
         b64 = base64.b64encode(fh.read()).decode("ascii")
     alt = aerial.alt_text(m, site.get("county") or "", site.get("apn") or "", o.get("acres"))
+    ac = _n(o.get("acres"))
+    circle = ("the circle is the parcel's own area on its centroid" if ac is not None and ac > 0
+              else "the circle marks the centroid: the roll gives no acreage")
     return (f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:640px;border:1px solid #ccc'>"
-            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, about {_rd.figure(m.get('side_m'))} m across; the circle is the parcel's own area on its centroid — "
+            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, "
+            f"about {_rd.figure(m.get('side_m'))} m across; {circle} — "
             "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
 
 

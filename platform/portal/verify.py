@@ -19,6 +19,7 @@ public layer holds.
 from __future__ import annotations
 import time
 import readiness as _rd
+import research as _rs                                  # a portal module that imports nothing of this one
 
 KINDS = {
     "power": {"label": "Utility capacity request", "result_fields": [("mw", "MW available", "number"), ("station", "Substation", "text"), ("in_service", "In service by", "text"), ("cost", "Customer cost (if quoted)", "text"), ("note", "Note", "text")]},
@@ -112,6 +113,38 @@ def plan(site: dict) -> list[dict]:
     return out
 
 
+# THE DISTRICT'S OWN QUESTIONS (2026-12-19). The inquiry letter to a groundwater district asked what any district
+# could be asked: the permit class, the spacing rule, any moratorium or management-zone limit. The water read asks
+# more of this tract, from the district's rules as the store holds them: which management zone it lies in, whether a
+# cut is in force, the application step a need reaches, what moving water out takes. The research plan sends each of
+# those to the district. The letter now lists them, after its general asks, each without the district's name the read
+# opens it with. The general permit question the letter already asks is not repeated, and a site with no water read
+# beside it (a letter drafted from the overview alone) is asked as before.
+GENERAL_PERMIT = "the operating permit itself — spacing, tract size and the volume the board grants"
+
+
+def district_questions(site: dict, authority: str) -> list[str]:
+    """The questions a site's water read sends to its groundwater district (research.classify), in the read's order,
+    each without the district's name before it; none where the site carries no water read."""
+    o = site.get("overview") or {}
+    confirm = ((site.get("sections") or {}).get("water") or {}).get("confirm") or []
+    rule = _rd.district_rule(o.get("gcd")) if _named(o.get("gcd")) else None
+    names = [str(n) for n in (o.get("gcd"), rule[0] if rule else None) if n]
+    out: list[str] = []
+    for line in (str(x) for x in confirm):
+        c = _rs.classify(line, o, "water")
+        if (c["method"], c["request_kind"], c["authority"]) != ("ask", "water", authority):
+            continue
+        for n in names:
+            if line.startswith(f"{n}: "):
+                line = line[len(n) + 2:]
+                break
+        line = line.rstrip(". ")
+        if line and line != GENERAL_PERMIT and line not in out:
+            out.append(line)
+    return out
+
+
 def _station(o: dict) -> str:
     sub_m = _n(o.get("substation_m"))
     return f"the nearest substation ({sub_m / 1609.344:.1f} mi)" if sub_m is not None else "the nearest substation"
@@ -154,7 +187,12 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
     lines = [f"To: {authority}", f"Re: {KINDS[kind]['label']} — {where}", "",
              f"We are evaluating this tract for {prog}. We ask for the following in writing:", ""]
     lines += [f"  {i}. {a}." for i, a in enumerate(asks, 1)]
-    lines += ["", f"Specifically: {question}.", "",
+    lines += ["", f"Specifically: {question}.", ""]
+    own = district_questions(site, authority) if kind == "water" else []
+    if own:
+        lines += ["From the district's rules as we have read them, we ask you to confirm or answer:", ""]
+        lines += [f"  {chr(ord('a') + i)}. {q}." for i, q in enumerate(own[:26])] + [""]
+    lines += [
               "Attached: the parcel outline and coordinates, the site summary from the Acre Site Intelligence page, and the program description.",
               "A written response, with the date and the name of the person answering, lets us carry your answer as a fact with its provenance.", "",
               f"{sender or 'Acre AI — acquisitions'}", f"{time.strftime('%Y-%m-%d')}"]

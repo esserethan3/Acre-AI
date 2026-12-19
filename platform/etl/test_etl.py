@@ -56318,6 +56318,48 @@ check(not _noncv19,
       f"scan ({_noncv19 or 'none'})")
 del _spcv19, _rdcv19, _wcv19, _hcv19, _dcv19, _noncv19
 
+# -------------------- the district's own questions in its inquiry letter (2026-12-19)
+# The letter to a groundwater district asked what any district could be asked. The water read asks more of a tract,
+# from the district's rules as the store holds them (its zone, whether a cut is in force, the application step a need
+# reaches, what moving water out takes), and the research plan sends each to the district. The letter now lists them
+# after its general asks, each without the district's name, leaving out the general permit question it already asks.
+# A site with no water read beside it is asked as before.
+print("\nthe district's own questions in its inquiry letter")
+_spvl19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdvl19                                                   # noqa: E402
+import verify as _vfvl19                                                      # noqa: E402
+sys.path[:] = _spvl19
+_tvl19 = dict(_rdvl19.TARGETS["data_center"], use="data_center")
+_ovl19 = {"gcd": "Clearwater UWCD", "water_ccn": "EXAMPLE WSC", "acres": 200.0, "lat": 31.05, "lon": -97.46}
+_wvl19 = _rdvl19.water_readiness({"parcel.gcd": "Clearwater UWCD", "parcel.county": "Bell", "parcel.gross_acres": 200.0,
+                                  "parcel.major_aquifer": "TRINITY", "parcel.water_ccn": "EXAMPLE WSC"}, _tvl19)
+_svl19 = {"county": "Bell", "apn": "R000", "target": _tvl19, "overview": _ovl19,
+          "sections": {"water": {"confirm": list(_wvl19["confirm"])}}}
+_qvl19 = _vfvl19.district_questions(_svl19, "Clearwater UWCD")
+_lvl19 = _vfvl19.letter("water", _svl19, "Clearwater UWCD", "a question")
+_bvl19 = {_r["kind"]: _r["body"] for _r in _vfvl19.plan(_svl19)}
+check(len(_qvl19) == 4 and not any(_q.startswith("Clearwater UWCD") for _q in _qvl19)
+      and _qvl19[1].startswith("which of its five management zones this tract lies in")
+      and _qvl19[2] == ("whether proportional adjustment regulations are in force in the management zone this "
+                        "tract lies in")
+      and _vfvl19.GENERAL_PERMIT not in _qvl19 and not any("will-serve" in _q for _q in _qvl19)
+      and "From the district's rules as we have read them, we ask you to confirm or answer:" in _lvl19
+      and f"  b. {_qvl19[1]}." in _lvl19.split("\n")
+      and _lvl19.index("Specifically: a question.") < _lvl19.index("confirm or answer") < _lvl19.index("Attached:")
+      and "confirm or answer" in _bvl19["water"] and "confirm or answer" not in _bvl19["water_ccn"],
+      f"the inquiry letter lists the {len(_qvl19)} questions the read sends to the district, its zone and whether a "
+      "cut is in force among them, without the district's name and without the general permit question, and the "
+      "will-serve letter none")
+_nvl19 = dict(_svl19)
+_nvl19.pop("sections")
+check(_vfvl19.district_questions(_nvl19, "Clearwater UWCD") == []
+      and "confirm or answer" not in _vfvl19.letter("water", _nvl19, "Clearwater UWCD", "a question")
+      and _vfvl19.district_questions(_svl19, "Some Other District") == [],
+      "  a site with no water read beside it, or a letter to another authority, is asked as before")
+del (_spvl19, _rdvl19, _vfvl19, _tvl19, _ovl19, _wvl19, _svl19, _qvl19, _lvl19, _bvl19, _nvl19)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

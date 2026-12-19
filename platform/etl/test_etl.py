@@ -52530,14 +52530,19 @@ check(_Lxl15[-1] <= 270 and _stxl15.median(_Lxl15) <= 180
       "word of the store's about how a rule was read")
 _NWxl15 = [_k for _k in _lnxl15 if _k.startswith(("Panhandle", "Rusk County", "Bee ", "Hudspeth County"))]
 _SIxl15 = [_k for _k in _lnxl15 if _ruxl15[_k]["oilfield"][_Qxl15].get("value") == "SILENT"]
-check(len(_NWxl15) == 4 and all("moving water out of the district needs a permit (" in _lnxl15[_k]
-                                and "permit" not in str(_ruxl15[_k].get("export") or "").lower() for _k in _NWxl15)
+# Restated 2026-12-19: Panhandle GCD's export field, which said the definitions read did not state the rule, states
+# Rule 4.7(a)'s transport permit now, read from the rulebook its block names. The line still prints the permit.
+check(len(_NWxl15) == 4 and all("moving water out of the district needs a permit (" in _lnxl15[_k] for _k in _NWxl15)
+      and all("permit" not in str(_ruxl15[_k].get("export") or "").lower()
+              for _k in _NWxl15 if not _k.startswith("Panhandle"))
+      and str(_ruxl15["Panhandle GCD"].get("export")).startswith("a transport permit is required (Rule 4.7(a))")
       and len(_SIxl15) >= 6 and all(_rdxl15.EXPORT_SILENT in _lnxl15[_k] for _k in _SIxl15)
       and sum(1 for _k in _lnxl15 if "permit" not in str(_ruxl15[_k].get("export") or "").lower()
               and _ruxl15[_k]["oilfield"][_Qxl15].get("value") in ("YES", "CONDITIONAL", "WITHIN_PERMIT")) >= 12,
       "  Panhandle, Rusk County and Bee GCDs and Hudspeth County UWCD No. 1 print that export needs a permit: their "
-      "blocks found the rule, their export field is absent or names no permit, and a parcel's reader was told "
-      f"nothing. The {len(_SIxl15)} entries whose rules are silent say so, since silence is not an exemption")
+      "blocks found the rule, and a parcel's reader was told nothing where the export field is absent or names no "
+      "permit, as three still do; Panhandle GCD's states the permit now. The "
+      f"{len(_SIxl15)} entries whose rules are silent say so, since silence is not an exemption")
 del (_doxl15, _rdxl15, _stxl15, _ymlxl15, _fhxl15, _ruxl15, _Qxl15, _Vxl15, _STxl15, _NTxl15, _lnxl15, _badxl15,
      _nonexl15, _revxl15, _supxl15, _kxl15, _exl15, _wxl15, _cxl15, _axl15, _vxl15, _sxl15, _Lxl15, _WDxl15, _NWxl15,
      _SIxl15)
@@ -55448,6 +55453,100 @@ check(f"| {_PTth19} | {_hth19} | {len(_allth19) - _hth19 - _nnth19} | {_nnth19} 
       f"  the page counts them: {_hth19} authorities hold a permit threshold, from 89")
 del (_spth19, _pth19, _dtth19, _rqth19, _jsth19, _ymlth19, _fhth19, _ruth19, _nmth19, _allth19, _rwth19, _PTth19,
      _EAth19, _UVth19, _LEth19, _eath19, _uvth19, _OPth19, _msth19, _kth19, _wth19, _xth19, _pgth19, _hth19, _nnth19)
+
+# -------------------- the open topics of five districts whose rulebooks were not held here (2026-12-19)
+# Twenty-one oilfield blocks named a rulebook this machine did not hold. Three of them, North Plains', Panhandle's
+# and Pineywoods GCDs', are archived in the repository under sources/districts/, the same bytes by sha256. Held from
+# those copies, they are read for the topics their rows left open, and North Plains' and Panhandle's entries name
+# the rulebook now, so their base fields are held to it too. Rolling Plains GCD's came from its site by the rules
+# reader's route, the bytes of its block. Neches and Trinity Valleys GCD's management zones are read from the text
+# layer of its rules that the repository archives. Nothing here is bound only for a rulebook held on this machine.
+print("\nthe open topics of five districts whose rulebooks were not held here are read")
+_spnh19 = list(sys.path)
+for _pnh19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pnh19))
+import district_table as _dtnh19                                              # noqa: E402
+import rule_quotes_check as _rqnh19                                           # noqa: E402
+import json as _jsnh19                                                        # noqa: E402
+import yaml as _ymlnh19                                                       # noqa: E402
+import hashlib as _hlnh19                                                     # noqa: E402
+sys.path[:] = _spnh19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhnh19:
+    _runh19 = _ymlnh19.safe_load(_fhnh19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhnh19:
+    _nmnh19 = {_r["rules_key"]: _r["name"] for _r in _jsnh19.load(_fhnh19)["districts"] if _r.get("rules_key")}
+_allnh19 = _dtnh19.rows()[0]
+_rwnh19 = {_r["rules_key"]: _r for _r in _allnh19}
+_NPnh19, _PHnh19, _PWnh19 = "North Plains GCD", "Panhandle GCD", "Pineywoods GCD"
+_NTnh19 = "Neches and Trinity Valleys Groundwater Conservation District"
+_RPnh19 = "Rolling Plains GCD"
+_ARnh19 = {_NPnh19: "north-plains-gcd-rules-effective-2025-09-01.pdf",
+           _PHnh19: "panhandle-gcd-rules-approved-2026-07-09.pdf",
+           _PWnh19: "pineywoods-gcd-rules-effective-2026-03-23.pdf"}
+_shnh19 = {}
+for _knh19, _fnnh19 in _ARnh19.items():
+    with open(os.path.join(_REPO, "sources", "districts", _fnnh19), "rb") as _fhnh19:
+        _shnh19[_knh19] = _hlnh19.sha256(_fhnh19.read()).hexdigest()
+check(all(_shnh19[_k] == _runh19[_k]["oilfield"]["source_sha256"] for _k in _ARnh19),
+      "the three rulebooks the repository archives under sources/districts/ are the documents North Plains', "
+      "Panhandle's and Pineywoods GCDs' oilfield blocks name, by sha256")
+_npnh19, _phnh19, _pwnh19, _ntnh19, _rpnh19 = (_runh19[_k] for _k in (_NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19))
+_NZnh19 = _dtnh19.NO_ZONES
+check("(class S), 50 and 17" in _npnh19["spacing"] and "greater than 801 (D), 500 and 100" in _npnh19["spacing"]
+      and "Management Zone 1, Dallam, Hartley, Sherman and Moore Counties" in _npnh19["management_zones"]
+      and _npnh19["moratorium"].startswith("no moratorium or drought stage appears") and "(Rule 8.4)"
+      in _npnh19["moratorium"] and all(_runh19[_k]["source_url"] == _runh19[_k]["oilfield"]["source_url"]
+                                       for _k in (_NPnh19, _PHnh19)),
+      "  North Plains GCD: Rule 3.1's spacing by pumping class, two management zones by county under Rule 8.1, and "
+      "no moratorium but a cut to the production limit by zone (Rule 8.4); it and Panhandle GCD name the rulebook")
+check("1-inch 50 and 25" in _phnh19["spacing"] and "14-inch or larger 1,250 and 750" in _phnh19["spacing"]
+      and _phnh19["moratorium"].startswith("no moratorium, drought stage or curtailment schedule appears")
+      and _phnh19["management_zones"].startswith(_NZnh19)
+      and _phnh19["export"].startswith("a transport permit is required (Rule 4.7(a))"),
+      "  Panhandle GCD: Rule 8.1's spacing by pump size, no moratorium or curtailment schedule, no management zone, "
+      "and its export note said again from Rule 4.7(a), where it had said the definitions read did not state it")
+check("Rule 17.1(d)" in _pwnh19["moratorium"] and "Rule 5.15" in _pwnh19["moratorium"]
+      and _pwnh19["management_zones"].startswith(_NZnh19)
+      and "Depletion Management Zones" in _pwnh19["management_zones"]
+      and "'District rules are available" not in _pwnh19["why_this_was_unread_until_now"]
+      and "'Proposed Policy" not in _pwnh19["earlier_versions_are_published_beside_it_and_are_not_read_as_current"],
+      "  Pineywoods GCD: the curtailment of Rule 17.1(d)'s DFC Threshold Level 3 and Rule 5.15's large projects, "
+      "zones held back for a time of decline, and two passages of other documents out of quote marks")
+with open(os.path.join(_REPO, "sources", "districts", "ntvgcd-rules-2026-10-15.txt"), encoding="utf-8") as _fhnh19:
+    _ttnh19 = " ".join(_fhnh19.read().split())
+_qqnh19 = _rqnh19.quoted(_ntnh19["management_zones"])
+check(_ntnh19["management_zones"].startswith(_NZnh19) and len(_qqnh19) == 1 and all(_q in _ttnh19 for _q in _qqnh19),
+      "  Neches and Trinity Valleys GCD: no management zone is drawn, and the power its § 5.101(d) holds is quoted "
+      "as the text layer the repository archives has it")
+check(_rpnh19["management_zones"].startswith(_NZnh19) and "'In no case" not in _rpnh19["export_fee_ceiling"]
+      and "'The district's boundaries" not in _rpnh19["counties"],
+      "  Rolling Plains GCD: no management zone is drawn, and a passage of its 2020 copy and one of its enabling "
+      "statute are out of quote marks, as its 2024 rulebook does not have them")
+check(all(_rwnh19[_k]["next"].startswith("every topic is read")
+          for _k in (_NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19))
+      and _rwnh19[_NPnh19]["topics"]["management zones"]
+      and all("management zones" in _rwnh19[_k]["none"] for _k in (_PHnh19, _PWnh19, _NTnh19, _RPnh19)),
+      "  all five rows leave no topic open; North Plains GCD's holds management zones, the other four read none")
+_msnh19 = []
+for _knh19 in (_NPnh19, _PHnh19, _PWnh19, _RPnh19):
+    _wnh19, _xnh19 = _rqnh19.why_not(_nmnh19.get(_knh19) or _knh19, _rqnh19.block_of(_runh19[_knh19]), _REPO)
+    if _xnh19:
+        _msnh19 += [(_knh19, _m) for _m in _rqnh19.hold(_runh19[_knh19], _xnh19)["misses"]]
+check(not _msnh19, "  every passage the four entries quote is the text's own, where the rulebooks are held")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhnh19:
+    _pgnh19 = _fhnh19.read()
+_lnnh19 = []
+for _tnh19 in ("spacing / tract size", "curtailment / moratorium", "management zones"):
+    _hnh19 = sum(1 for _r in _allnh19 if _r["topics"][_tnh19])
+    _nnnh19 = sum(1 for _r in _allnh19 if _tnh19 in _r["none"])
+    _lnnh19.append((f"| {_tnh19} | {_hnh19} | {len(_allnh19) - _hnh19 - _nnnh19} | {_nnnh19} |", _hnh19, _nnnh19))
+check(all(_l in _pgnh19 for _l, _h, _n in _lnnh19) and _lnnh19[0][1] >= 86 and _lnnh19[1][1] >= 78
+      and _lnnh19[2][1] >= 19 and _lnnh19[2][2] >= 50,
+      f"  the page counts them: spacing held by {_lnnh19[0][1]} authorities, curtailment by {_lnnh19[1][1]}, "
+      f"management zones by {_lnnh19[2][1]} and read with none by {_lnnh19[2][2]}")
+del (_spnh19, _pnh19, _dtnh19, _rqnh19, _jsnh19, _ymlnh19, _hlnh19, _fhnh19, _runh19, _nmnh19, _allnh19, _rwnh19,
+     _NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19, _ARnh19, _shnh19, _knh19, _fnnh19, _npnh19, _phnh19, _pwnh19,
+     _ntnh19, _rpnh19, _NZnh19, _ttnh19, _qqnh19, _msnh19, _wnh19, _xnh19, _pgnh19, _lnnh19, _tnh19, _hnh19, _nnnh19)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

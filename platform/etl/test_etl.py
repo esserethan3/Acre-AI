@@ -55294,6 +55294,100 @@ del (_spcu18, _pcu18, _dtcu18, _rqcu18, _jscu18, _ymlcu18, _fhcu18, _rucu18, _nm
      _MOcu18, _NOcu18, _RDcu18, _N0cu18, _W0cu18, _hdcu18, _mscu18, _wdcu18, _kcu18, _wcu18, _xcu18, _pgcu18, _hcu18,
      _nncu18, _dncu18)
 
+# -------------------- spacing in eighteen districts, read from their rulebooks (2026-12-18)
+# Eighteen districts whose rulebooks are held here still left spacing open after their zones and curtailment were
+# read. Each was read for it through the masked reader: the distances a well keeps from property lines and from other
+# wells, by its rate, its casing or its yearly permit, and the tract it needs. The Edwards Aquifer Authority sets no
+# spacing at all, only water-quality setbacks. Every quote is held to the text, and nothing here is bound only for a
+# rulebook held on this machine, so the block runs as well on CI's runner, which holds none.
+print("\nspacing in eighteen districts is read from their rulebooks")
+_spsp18 = list(sys.path)
+for _psp18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _psp18))
+import district_table as _dtsp18                                              # noqa: E402
+import rule_quotes_check as _rqsp18                                           # noqa: E402
+import json as _jssp18                                                        # noqa: E402
+import yaml as _ymlsp18                                                       # noqa: E402
+sys.path[:] = _spsp18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhsp18:
+    _rusp18 = _ymlsp18.safe_load(_fhsp18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhsp18:
+    _nmsp18 = {_r["rules_key"]: _r["name"] for _r in _jssp18.load(_fhsp18)["districts"] if _r.get("rules_key")}
+_allsp18 = _dtsp18.rows()[0]
+_rwsp18 = {_r["rules_key"]: _r for _r in _allsp18}
+_SPsp18 = "spacing / tract size"
+_EAsp18 = "Edwards Aquifer Authority"
+_LEsp18 = "Llano Estacado Underground Water Conservation District"
+_RDsp18 = {
+    _EAsp18: "and 50 feet from any property line provided the well is located",
+    _LEsp18: "no closer than 300 feet to any property line",
+    "Brewster County Groundwater Conservation District":
+        "the smaller of 750 feet or the distance equal to the radius of influence",
+    "Central Texas Groundwater Conservation District": "a tract of 10 acres if platted after January 23, 2026",
+    "Coastal Bend Groundwater Conservation District": "creates a permanent, maximum permit amount",
+    "Coastal Plains Groundwater Conservation District":
+        "a minimum of 2,500 feet from any other permitted or registered well",
+    "Headwaters Groundwater Conservation District": "determines the maximum gallons per minute allowed",
+    "High Plains UWCD No.1": "the point(s) at which the Well is screened",
+    "Kenedy County Groundwater Conservation District": "5 feet per every gallon per minute",
+    "Kinney County Groundwater Conservation District":
+        "must not be within three hundred (300) yards of a neighboring property line",
+    "McMullen Groundwater Conservation District":
+        "Wells may not be drilled within one hundred (100) feet of any property line",
+    "Medina County Groundwater Conservation District":
+        "A new well may not be drilled within 50 feet from the property line of any adjoining landowner",
+    "Pecan Valley Groundwater Conservation District":
+        "2 foot for every gallon per minute (gpm) of the permitted groundwater production",
+    "Sterling County Underground Water Conservation District":
+        "No more than a cumulative total of four (4) non-exempt wells for any aquifer",
+    "Sutton County Underground Water Conservation District":
+        "In no event shall a spacing distance of more than 1,500 feet be required",
+    "Trinity Glen Rose Groundwater Conservation District":
+        "Only wells registered or permitted with the District have the protection of the spacing",
+    "Wintergarden Groundwater Conservation District":
+        "No well shall be drilled such that the well is located closer than one hundred feet to the property line",
+    "Goliad County Groundwater Conservation District":
+        "may not be drilled within 135 feet from the property line or water rights line of any adjoining landowner"}
+check(len(_RDsp18) == 18
+      and all(_p in str(_rusp18[_k].get("spacing") or "") for _k, _p in _RDsp18.items())
+      and all(_rusp18[_k]["source_url"] == _rusp18[_k]["oilfield"]["source_url"] for _k in _RDsp18),
+      "eighteen entries say what their rules set by way of spacing, each from the document its oilfield block names, "
+      "in the words of its rule")
+_OPsp18 = {_k: [_t for _t, _v in _rwsp18[_k]["topics"].items() if not _v and _t not in _rwsp18[_k]["none"]]
+           for _k in _RDsp18}
+check(all(_rwsp18[_k]["topics"][_SPsp18] for _k in _RDsp18)
+      and {_k: _v for _k, _v in _OPsp18.items() if _v}
+      == {_EAsp18: ["permit threshold"], _LEsp18: ["adopted / amended"]}
+      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 16
+      and "spacing" not in _rusp18["Calhoun County Groundwater Conservation District"],
+      "  the eighteen hold the topic, and sixteen of their rows now say every topic is read; the Edwards Aquifer "
+      "Authority still leaves its permit threshold and Llano Estacado UWCD its adopted date, and Calhoun County's "
+      "superseded rulebook is not read")
+_hdsp18, _mssp18, _wdsp18 = [], [], []
+for _ksp18 in _RDsp18:
+    _wsp18, _xsp18 = _rqsp18.why_not(_nmsp18.get(_ksp18) or _ksp18, _rqsp18.block_of(_rusp18[_ksp18]), _REPO)
+    if not _xsp18:
+        continue
+    _hdsp18.append(_ksp18)
+    _mssp18 += [(_ksp18, _m) for _m in _rqsp18.hold(_rusp18[_ksp18], _xsp18)["misses"]]
+    if _ksp18 == _EAsp18 and _re.search(r"spacing", _xsp18, _re.I):
+        _wdsp18.append(_ksp18)
+check(not _mssp18 and not _wdsp18,
+      f"  in the {len(_hdsp18)} of those rulebooks held on this machine every quoted passage is the text's own, and "
+      "the Edwards Aquifer Authority's does not use the word spacing")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp18:
+    _pgsp18 = _fhsp18.read()
+_hsp18 = sum(1 for _r in _allsp18 if _r["topics"][_SPsp18])
+_nnsp18 = sum(1 for _r in _allsp18 if _SPsp18 in _r["none"])
+_dnsp18 = sum(1 for _r in _allsp18 if _r["next"].startswith("every topic is read"))
+check(f"| {_SPsp18} | {_hsp18} | {len(_allsp18) - _hsp18 - _nnsp18} | {_nnsp18} |" in _pgsp18
+      and _hsp18 >= 84 and _dnsp18 >= 55,
+      f"  the page counts them: {_hsp18} authorities hold spacing, from 66, and {_dnsp18} rows have no topic left to "
+      "read, from 39")
+del (_spsp18, _psp18, _dtsp18, _rqsp18, _jssp18, _ymlsp18, _fhsp18, _rusp18, _nmsp18, _allsp18, _rwsp18, _SPsp18,
+     _EAsp18, _LEsp18, _RDsp18, _OPsp18, _hdsp18, _mssp18, _wdsp18, _ksp18, _wsp18, _xsp18, _pgsp18, _hsp18, _nnsp18,
+     _dnsp18)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

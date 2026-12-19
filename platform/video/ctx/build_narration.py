@@ -64,6 +64,12 @@ def ac(v):
     return f"{v:,.0f}" if v >= 100 else f"{v:,.1f}"
 
 
+def acre_feet(v):
+    """A volume as the page prints it, with its noun: "1 acre-foot", "about 1 acre-foot", and acre-feet for any other
+    figure, "0.50" and "under 0.01" among them (2026-12-19)."""
+    return f"{v} acre-foot" if str(v).split()[-1] == "1" else f"{v} acre-feet"
+
+
 def named(v):
     return None if v in (None, "", "NONE") else v
 
@@ -76,6 +82,12 @@ def title(v):                                            # "KEMPNER WSC" as a na
             return w.lower()
         return "-".join(p.capitalize() for p in w.split("-"))
     return " ".join(word(w, i == 0) for i, w in enumerate(str(v).split()))
+
+
+# The water read's cap sentence, its figure an acre and the tract's volume as the page prints them: whole from one
+# acre-foot up, to two decimals below it, or "under 0.01" (readiness._afy). The volume was read as a whole number
+# alone, so a tract under one acre-foot got no narrated line of the cap (2026-12-19).
+CAP = re.compile(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ((?:under )?[\d,.]+) acre-ft/yr")
 
 
 def L(cap, do=None, then=None, say=None):
@@ -253,21 +265,31 @@ def walkthrough(n, c, a, label, sub, deep=True):
     wf = (f["site"].get("sections") or {}).get("water", {}).get("facts") or []
     cap = next((x for x in wf if "cap production" in x or "acre-ft per" in x), None)
     if cap and deep:
-        m = re.search(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ([\d,]+) acre-ft/yr", cap)
+        m = CAP.search(cap)
         if m:
             # a figure the district counts for each aquifer layer is said so, as the page says it (McMullen GCD)
             each = " for each aquifer layer under it" if ", for each aquifer layer under the land" in cap else ""
-            lines.append(L(f"The district's rules cap production at {m.group(1)} acre-feet per contiguous acre a "
-                           f"year: about {m.group(2)} acre-feet on this tract{each}. The page cites the rules and "
-                           "their date.",
+            # a volume under one acre-foot is said as the page prints it, where the pattern read whole numbers alone
+            # and the line went unsaid, and a figure of one is one acre-foot (2026-12-19)
+            on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"
+            lines.append(L(f"The district's rules cap production at {acre_feet(m.group(1))} per contiguous acre a "
+                           f"year: {acre_feet(on)} on this tract{each}. The page cites the rules and their date.",
                            then=[{"hl": "#waterCard li|cap production"}]))
     if deep:
         sm = (f["wat"] or {}).get("summary") or {}
         lines.append(L("The water desk adds the drillers' reports around the tract.",
                        do=[{"unhl": 1}, {"go": f"#/records/tract/{c.replace(' ', '%20')}/{a}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.5}], then=[{"hl": "#wtTiles"}]))
         if sm.get("supply_wells"):
-            lines.append(L(f"{sm['supply_wells']} water wells on record within {(f['wat'] or {}).get('radius_mi', 2):g} miles: median depth {sm['median_depth_ft']:,.0f} feet, water found at a median {sm['median_level_ft']:,.0f} feet while drilling"
-                           + (f", median reported yield {sm['median_yield_gpm']:g} gallons a minute." if sm.get("median_yield_gpm") is not None else "."), then=[{"hl": "#wtChart"}]))
+            # one well is said as one, with its own depth, level and yield, where it read "1 water wells" and a median
+            # of one (2026-12-19)
+            one = sm["supply_wells"] == 1
+            med = "" if one else "median "
+            lines.append(L(f"{sm['supply_wells']} water {'well' if one else 'wells'} on record within "
+                           f"{(f['wat'] or {}).get('radius_mi', 2):g} miles: {med}depth "
+                           f"{sm['median_depth_ft']:,.0f} feet, water found at {'' if one else 'a median '}"
+                           f"{sm['median_level_ft']:,.0f} feet while drilling"
+                           + (f", {med}reported yield {sm['median_yield_gpm']:g} gallons a minute."
+                              if sm.get("median_yield_gpm") is not None else "."), then=[{"hl": "#wtChart"}]))
         groups = ((f["wat"] or {}).get("availability") or {}).get("groups") or []
         trend = next((i["head"] for g_ in groups for i in g_["items"] if "depth to water has" in i["head"]), None)
         if trend:

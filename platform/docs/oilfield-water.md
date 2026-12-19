@@ -6309,10 +6309,21 @@ record cites by hash is on `main`.
   minutes (13:07 to 13:32 UTC), its ETL suite at 9,574 checks on this machine. Its runner-parity stage ran the
   source a change to `platform/etl` reaches, the earthquakes, which passed in 168 seconds. Its smoke job, tests run
   3770 (id 50493562905), passed every step from 13:32 to 13:39 UTC, in 6.1 minutes, on its first attempt: its
-  checkout took 58 seconds. #323 merged with a merge commit, `29a1dec7`, at 13:39 UTC. The push that merged it
-  started the full job on main, run 3771 (id 50494205526), which had not ended when this was written: its figures
-  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
-  commit's `checks.sh`.
+  checkout took 58 seconds. #323 merged with a merge commit, `29a1dec7`, at 13:39 UTC. The push that merged it ran
+  the full job, run 3771 (id 50494205526), from 13:39 to 13:59 UTC: every suite and the type check passed, in 20.1
+  minutes, against run 3769's 18.4. The ETL suite took 9.9 minutes against 8.6, the app smoke 13 seconds against
+  35, the presentation suite 57 against 54, the portal suite 142 against 123, the tenancy suite 43 against 39 and
+  the type check 105 against 94; the checkout took 51 seconds against 66. The job ended 9.9 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-19, #324:* twenty more districts' spacing rules in brief, `0203f28d`. `checks.sh` passed in full in 23.4
+  minutes (14:01 to 14:24 UTC), its ETL suite at 9,576 checks on this machine. Its runner-parity stage found no
+  builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3772
+  (id 50498643606), passed every step from 14:25 to 14:31 UTC, in 6.2 minutes, on its first attempt: its checkout
+  took 62 seconds. #324 merged with a merge commit, `58684cfd`, at 14:31 UTC. The push that merged it started the
+  full job on main, run 3773 (id 50499287131), which had not ended when this was written: its figures are owed to
+  the next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8685,6 +8696,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   under an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is
   known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
   says "1 supply wells".
+  The narration builder's two were mended on 2026-12-19 ("The narration builder says one well and one acre-foot,
+  and a volume under one", at the end of this file).
 - **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
   the district's or the water utility's, the research plan marks every question of both their kinds verified, the
   district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
@@ -21223,3 +21236,24 @@ spacing, a second sentence. A new block of two checks holds the twenty briefs an
 either side of 58.42 acres; the first block's loop already holds each brief's one fact, its unmoved score and the
 oilfield lens's sentence, for all forty. The ETL suite passed in full on this machine: 9,576 checks, where it had
 9,574.
+
+## The narration builder says one well and one acre-foot, and a volume under one (2026-12-19)
+
+The sweep of 2026-12-15 left two faults in the video's narration builder, `platform/video/ctx/build_narration.py`
+("The sweep, for what is not yet swept", under Still to do). It read the water read's cap sentence by a pattern of
+its own that took the tract's volume as a whole number alone. Since the water read says a volume under one
+acre-foot to two decimals, or as under 0.01 (`readiness._afy`), a tract whose volume is under one acre-foot got no
+narrated line of the cap. It said a count of one well as "1 water wells on record", with a median depth, level and
+yield of the one, and a figure of one as "1 acre-feet".
+
+The builder's pattern is now a constant, `CAP`, the read's own pattern widened at the volume: it reads "0.50" and
+"under 0.01" as the page prints them. The line says the figure and the volume with their noun (`acre_feet`): one
+acre-foot as one, a volume about as before, and one under 0.01 without the about. One well is said as one, with its
+own depth, the level its water was found at and its yield.
+
+The builder runs against a live portal and is not imported by the suite. A new block of two checks reads its
+pattern and its `acre_feet` out of its source and runs them on the read's own sentences of McMullen GCD's cap, of
+200 acres, of 1 acre and of a sliver of 0.002 acres, and holds the wells line's words. Two checks that held the
+builder to the read's own pattern hold it to that pattern widened at the volume (the blocks of Middle Trinity GCD's
+zones and of Lost Pines GCD's aquifer units). The video is not made again here, and the memos and narration already
+delivered stand as dated. The ETL suite passed in full on this machine: 9,578 checks, where it had 9,576.

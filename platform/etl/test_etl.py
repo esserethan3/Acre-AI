@@ -56924,6 +56924,28 @@ check(_rsud19[_LEud19]["none"][-1] == "adopted / amended" and not _rsud19[_LEud1
       "such entry, and its next step asks the District for it; the five open are the districts nobody has read")
 del _pathud19, _dtud19, _rsud19, _LEud19, _mdud19
 
+# -------------------- the film says whose acreage the net line's second figure is (2026-12-19)
+# A short tract's lines say its acreage once, by the roll or by the mapped polygon, and then "Net developable:
+# 3,714.9 of 3,737.6 acres": the second figure is the drawn outline's, and only where the two differ by 5% or more,
+# or the outline alone puts the tract over the ask, does a line between say so. Kimble County's tract was said as
+# 3,723 acres and then 3,737.6, Burnet County's as 3,882 and then 3,870.9. The net line now says "of the drawn
+# outline's 3,737.6 acres" where no line has.
+print("\nthe film says whose acreage the net line's second figure is")
+_srcac19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsac19 = {}
+for _nac19 in ("n1", "outline_of"):
+    exec(_re.search(r"^def " + _nac19 + r"\(.*?(?=^\S)", _srcac19, _re.M | _re.S).group(0), _nsac19)
+_ofac19 = _nsac19["outline_of"]
+check(_ofac19(3723.0, 3737.6, False) == "the drawn outline's 3,737.6 acres"
+      and _ofac19(3882.0, 3870.9, False) == "the drawn outline's 3,870.9 acres"
+      and _ofac19(2499.5, 2541.3, True) == "2,541.3 acres" and _ofac19(3459.4, 3459.4, False) == "3,459.4 acres"
+      and "told = roll < MIN <= (g.get(\"gross_acres\") or 0) or gap >= 5" in _srcac19
+      and "{outline_of(roll, g['gross_acres'], told)}" in _srcac19,
+      "the net line says the drawn outline's acreage as the outline's where the tract was said by another figure and "
+      "no line said whose the second is, Kimble's 3,737.6 after 3,723 and Burnet's 3,870.9 after 3,882; as a bare "
+      "figure where a line said it, or where the two are one")
+del _srcac19, _nsac19, _nac19, _ofac19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

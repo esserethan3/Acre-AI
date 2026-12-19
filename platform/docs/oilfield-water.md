@@ -6299,9 +6299,20 @@ record cites by hash is on `main`.
   stage ran the source a change to `platform/etl` reaches, the earthquakes, which passed in 150 seconds. Its smoke
   job, tests run 3768 (id 50488659056), passed every step from 12:41 to 12:47 UTC, in 6.1 minutes, on its first
   attempt: its checkout took 63 seconds. #322 merged with a merge commit, `67fcff21`, at 12:49 UTC. The push that
-  merged it started the full job on main, run 3769 (id 50489405025), which had not ended when this was written: its
-  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
-  that commit's `checks.sh`.
+  merged it ran the full job, run 3769 (id 50489405025), from 12:49 to 13:08 UTC: every suite and the type check
+  passed, in 18.4 minutes, against run 3767's 14.8. The ETL suite took 8.6 minutes against 7.3, the app smoke 35
+  seconds against 16, the presentation suite 54 against 43, the portal suite 123 against 96, the tenancy suite 39
+  against 35 and the type check 94 against 61; the checkout took 66 seconds against 58. The job ended 11.6 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #323:* twenty districts' spacing rules in brief, `009d1e2c`. `checks.sh` passed in full in 24.7
+  minutes (13:07 to 13:32 UTC), its ETL suite at 9,574 checks on this machine. Its runner-parity stage ran the
+  source a change to `platform/etl` reaches, the earthquakes, which passed in 168 seconds. Its smoke job, tests run
+  3770 (id 50493562905), passed every step from 13:32 to 13:39 UTC, in 6.1 minutes, on its first attempt: its
+  checkout took 58 seconds. #323 merged with a merge commit, `29a1dec7`, at 13:39 UTC. The push that merged it
+  started the full job on main, run 3771 (id 50494205526), which had not ended when this was written: its figures
+  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21184,3 +21195,31 @@ Sixty entries still hold their spacing only in the reading, for the next batches
 of three checks holds the twenty briefs, the read of a small Sterling County tract either side of 7.85 acres, and
 each entry's one fact, its one question at most, its unmoved score and the lens's sentence. The ETL suite passed in
 full on this machine: 9,574 checks, where it had 9,571.
+
+## Twenty more districts' spacing rules in brief (2026-12-19)
+
+The next twenty entries in the store's order that hold a spacing reading, Central Texas GCD to Hemphill County
+UWCD, hold it in `spacing_in_brief` as the section before describes, each written from the entry's own reading.
+Fourteen give the one distance from every property line the rules ask of a well they name: 50 feet at most of them,
+100 at Wintergarden, McMullen, Kenedy County and Coastal Plains GCDs (Coastal Plains asks it of a well with a
+casing of 7 inches or more), 300 at Llano Estacado UWCD, of a permitted well, and 300 yards at Kinney County GCD,
+which a non-exempt well keeps from a neighbouring line unless the neighbour files a statement of no objection. Six
+give none. Victoria County, Refugio and Texana GCDs set a well back from the boundary of its tract by its rate, a
+foot for each gallon a minute, and Sutton County UWCD and Coastal Bend GCD space a well from other wells by its
+rate or its permitted volume and leave the line to the state's rules. Colorado County GCD lets a well come within
+five feet of the line, cemented as its rule sets out. None leaves a figure to the district, so none adds a question
+of its own.
+
+A circle of 300 yards is 58.42 acres. The read of a Kinney County tract of 50 acres asks the District whether it
+would grant an exception to its spacing rule, since were the tract one circle its centre would lie 832 feet from
+the edge; of 58.4 acres it asks the same at 899 feet, and of 58.5 acres nothing. Llano Estacado UWCD's 300 feet is
+6.49 acres.
+
+Forty entries hold their spacing in brief now, and forty only in the reading. The first spacing block's check of
+the briefs is held to the first twenty. Central Texas GCD's fact count, restated twice the same day for its zone
+and its curtailment, is restated for its spacing: five facts, the two counted being the others. The oilfield lens
+block's check of the Edwards Aquifer Authority, whose entry held only its pools in brief, is restated for its
+spacing, a second sentence. A new block of two checks holds the twenty briefs and the read of a Kinney County tract
+either side of 58.42 acres; the first block's loop already holds each brief's one fact, its unmoved score and the
+oilfield lens's sentence, for all forty. The ETL suite passed in full on this machine: 9,576 checks, where it had
+9,574.

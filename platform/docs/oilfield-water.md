@@ -6163,6 +6163,14 @@ record cites by hash is on `main`.
   against 33 and the type check 108 against 60; the checkout took 49 seconds against 49. The job ended 9.9 minutes
   inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
   commit's `checks.sh`.
+- *2026-12-19, #310:* Plum Creek CD's rules, read from the copy the repository archives, `5ae2510d`. `checks.sh`
+  passed in full in 17.9 minutes (02:40 to 02:58 UTC), its ETL suite at 9,533 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3743 (id 50434836153), passed every step from 02:59 to 03:05 UTC, in 6.3 minutes, on its
+  first attempt: its checkout took 52 seconds. #310 merged with a merge commit, `21df5dd9`, at 03:05 UTC. The push
+  that merged it started the full job on main, run 3744 (id 50435530920), which had not ended when this was written:
+  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
+  under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20554,3 +20562,52 @@ now), and the two entries holding figures by aquifer in the older form (three no
 `platform/docs/water-coverage.md`, carries the new arithmetic, 96 held + 5 unread + 0 incomplete = 101, and its
 split brought up to the table's. The ETL suite passed in full on this machine: 9,533 checks, where it had 9,527, six
 more.
+
+## Comal Trinity GCD's management zones, and its Chapter 8 of November 2026 (2026-12-19)
+
+**Why.** Comal Trinity GCD files its rules a chapter to a file, and management zones was the one topic its row left
+open. Its rules page was asked once by the rules reader's route, robots.txt first, and the fourteen files it links,
+the eleven chapters among them, were fetched once each with a pause between. No refusal was recorded.
+
+### What was read
+
+- **Management zones: none.** No chapter uses the words management zone. A Management Area is defined, as one the
+  Texas Water Development Board designates under Water Code chapter 35 (Chapter 4, definition (28)), and Chapter 1
+  recounts that the District was created after the state designated the Trinity Aquifer in western Comal County a
+  Priority Groundwater Management Area.
+- **Chapter 8, revised November 9, 2026.** Chapter 8, Procedural Rules, now reads "Revised November 9, 2026 by Board
+  Order; effective November 9, 2026", after the entry was read. It holds hearings, notice, emergency rules and a
+  petition by which a person with a real property interest in groundwater in the District may ask it to adopt or
+  change a rule, answered within 90 days. No other chapter carries a revision after October 19, 2020, and Chapter
+  11, the oilfield block's document, is the same file by sha256, so the entry's readings and its date stand, and a
+  field of the entry says why.
+
+The copies were read outside the repository and none of them is kept in it.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| management zones: held, open, read with none | 20, 31, 50 | 20, 30, 51 |
+| rows with no topic left to read | 62 | 63 |
+
+The seven golden rows that read the store by hash were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of two checks: the entry's reading of management zones and its note of Chapter 8, with the block's
+document unchanged by sha256 and the entry's date kept, and its row leaving no topic open. The ETL suite passed in
+full on this machine: 9,535 checks, where it had 9,533, two more.
+
+## Upper Trinity GCD's date: its rules' adoption, not the day they were read (2026-12-19)
+
+A sweep of every entry's date against the dates its source title names found one apart. Upper Trinity GCD's entry
+said 2026-09-17, the day its rules were read, and its title gave only the page count. The rulebook it was read from,
+the same document as its oilfield block's by address and held here, says "As Adopted on August 27, 2026", which the
+block's own reading already gave. The entry now dates itself August 27, 2026 and its title says so. One other
+entry's title and date only looked apart: Coastal Plains GCD's title gives its document's date as 4/8/2025, which is
+its date.
+
+A new block of one check holds Upper Trinity GCD's date to its rulebook, where the text is held, and holds every
+entry to a date that is not the day it was read. The ETL suite passed in full on this machine: 9,536 checks, where
+it had 9,535, one more.

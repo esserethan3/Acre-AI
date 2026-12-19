@@ -1091,9 +1091,9 @@ districts:
     figure_range:
       most_afy_per_acre: 0.7672
       turns_on: the aquifer a well here is completed in and its thickness at the tract
-    source_title: "Upper Trinity Groundwater Conservation District Rules, 146 pages as read here (the earlier reading used the rules as adopted 22 February 2021)"
+    source_title: "Upper Trinity Groundwater Conservation District Rules, as adopted August 27, 2026, 146 pages (the earlier reading used the rules as adopted 22 February 2021)"
     source_url: "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
-    as_of: "2026-09-17"
+    as_of: "2026-08-27"
     read_on: "2026-09-17"
     status: PARTIAL
     # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
@@ -3456,6 +3456,8 @@ districts:
     district_context: "created in 2015 after TCEQ designated the Trinity Aquifer in western Comal County a Priority Groundwater Management Area. A PGMA designation is a reason to expect production rules, and their absence from an eleven-chapter set is a finding rather than an oversight in the reading"
     how_the_full_set_was_located: "the district publishes each chapter as a separate PDF under /_files/ugd/ on a Wix site whose rules page is served at the mangled path /rules-f4x40, which is why an earlier crawl reached only Chapters 1 and 8 and the entry sat at SOURCE_INCOMPLETE. The rules page was found by listing the site's own page paths from its home page, and all eleven chapters downloaded and read from it"
     what_changed_from_source_incomplete: "SOURCE_INCOMPLETE meant part of the rule set was held and that part could not answer the production question. The remaining chapters are now held and read, and the answer they give is that the rules set no production limit — which is NO_CAP. The status moved because the evidence did, not because the threshold did"
+    management_zones: "none is drawn in the rules: none of the eleven chapters uses the words management zone. A Management Area is defined, as an area the Texas Water Development Board designates and delineates under Water Code chapter 35 (Chapter 4, definition (28)), and Chapter 1 recounts that the District was created in response to the designation of the Trinity Aquifer in western Comal County as a Priority Groundwater Management Area, which was the state's designation, not a zone of the District's own"
+    later_chapter_revision: "Chapter 8, Procedural Rules, is marked revised November 9, 2026 by Board Order and effective that day, after the rest of this entry was read. All eleven chapters were read again on 2026-12-19 as the rules page links them: Chapter 8 holds hearings, notice, emergency rules and a petition by which a person with a real property interest in groundwater in the District may ask it to adopt or change a rule, answered within 90 days. No other chapter carries a revision later than October 19, 2020, and Chapter 11, the oilfield block's document, is the same file by sha256, so the readings here stand"
     source_title: "District Rules, Comal Trinity Groundwater Conservation District, Chapters 1-11 (complete set, adopted revisions October 19 2020)"
     source_url: "https://www.comaltrinitygcd.com/rules-f4x40"
     as_of: "2020-10-19"

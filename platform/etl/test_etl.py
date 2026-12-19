@@ -55630,6 +55630,60 @@ del (_sppc19, _ppc19, _dtpc19, _rqpc19, _rdpc19, _jspc19, _ymlpc19, _hlpc19, _sh
      _SHpc19, _fhpc19, _rupc19, _epc19, _hpc19, _dipc19, _rwpc19, _wpc19, _lspc19, _txpc19, _hdpc19, _pgpc19, _vpc19,
      _npc19)
 
+# -------------------- Comal Trinity GCD's management zones, and its Chapter 8 of November 2026 (2026-12-19)
+# Comal Trinity GCD files its rules a chapter to a file, and management zones was the one topic its row left open.
+# All eleven chapters were fetched again on 2026-12-19 from the links of its rules page: none draws a management
+# zone. Chapter 8 carries a revision of November 9, 2026, procedural, and no other chapter one after October 19, 2020.
+print("\nComal Trinity GCD's management zones are read, and its Chapter 8 of November 2026 is noted")
+_spct19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtct19                                              # noqa: E402
+import yaml as _ymlct19                                                       # noqa: E402
+sys.path[:] = _spct19
+_KYct19 = "Comal Trinity Groundwater Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhct19:
+    _ect19 = _ymlct19.safe_load(_fhct19)["districts"][_KYct19]
+_rwct19 = next(_r for _r in _dtct19.rows()[0] if _r["rules_key"] == _KYct19)
+check(str(_ect19.get("management_zones")).startswith(_dtct19.NO_ZONES)
+      and "(Chapter 4, definition (28))" in str(_ect19.get("management_zones"))
+      and "revised November 9, 2026" in str(_ect19.get("later_chapter_revision"))
+      and "is the same file by sha256" in str(_ect19.get("later_chapter_revision"))
+      and _ect19["oilfield"]["source_sha256"].startswith("3bbf4cd916a8d5ee")
+      and _ect19.get("as_of") == "2020-10-19",
+      "Comal Trinity GCD's rules draw no management zone in any of the eleven chapters, and Chapter 8's revision of "
+      "November 9, 2026 is noted, the readings standing on chapters last revised October 19, 2020")
+check(_rwct19["next"].startswith("every topic is read") and "management zones" in _rwct19["none"],
+      "  its row leaves no topic open, management zones read with none")
+del _spct19, _dtct19, _ymlct19, _KYct19, _fhct19, _ect19, _rwct19
+
+# -------------------- an entry's date is its rules' date, not the day they were read (2026-12-19)
+# A sweep of every entry's as_of against the dates its source title names found one apart: Upper Trinity GCD's said
+# 2026-09-17, the day its rules were read, and the rulebook it was read from, the same document as its oilfield
+# block's by address, says "As Adopted on August 27, 2026". No entry's date is now the day it was read.
+print("\nan entry's date is its rules' date, not the day they were read")
+_sput19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import rule_quotes_check as _rqut19                                           # noqa: E402
+import yaml as _ymlut19                                                       # noqa: E402
+import json as _jsut19                                                        # noqa: E402
+sys.path[:] = _sput19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhut19:
+    _ruut19 = _ymlut19.safe_load(_fhut19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhut19:
+    _nmut19 = {_r["rules_key"]: _r["name"] for _r in _jsut19.load(_fhut19)["districts"] if _r.get("rules_key")}
+_eut19 = _ruut19["Upper Trinity GCD"]
+_wut19, _xut19 = _rqut19.why_not(_nmut19.get("Upper Trinity GCD") or "Upper Trinity GCD",
+                                 _rqut19.block_of(_eut19), _REPO)
+check(_eut19.get("as_of") == "2026-08-27" and "as adopted August 27, 2026" in str(_eut19.get("source_title"))
+      and _eut19.get("source_url") == _eut19["oilfield"]["source_url"]
+      and "as adopted on August 27, 2026" in str(_eut19["oilfield"].get("read_from"))
+      and (not _xut19 or "As Adopted on August 27, 2026" in " ".join(_xut19.split()))
+      and not [_k for _k, _e in _ruut19.items() if isinstance(_e, dict) and _e.get("as_of")
+               and str(_e.get("as_of")) == str(_e.get("read_on"))],
+      "Upper Trinity GCD's date is its rules' adoption, August 27, 2026, as the rulebook says where it is held here, "
+      "and no entry's date is the day it was read")
+del _sput19, _rqut19, _ymlut19, _jsut19, _fhut19, _ruut19, _nmut19, _eut19, _wut19, _xut19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

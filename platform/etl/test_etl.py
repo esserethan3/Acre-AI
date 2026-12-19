@@ -55953,6 +55953,46 @@ check(_baq19 == _cqaq19["facts"] and _wsaq19["confirm"] == _cqaq19["confirm"]
       "same parcel with no minor aquifer mapped: the line is said beside them and changes nothing else")
 del _spaq19, _rdaq19, _waq19, _saq19, _wsaq19, _s2aq19, _paq19, _maq19, _naq19, _wnaq19, _kaq19, _baq19, _cqaq19
 
+# -------------------- four site lines an exploratory sweep found printing a missing value (2026-12-19)
+# The site page's 143 lines were read over drawn records, by hand and not in the suite: the draws took a field's kind
+# from the readiness engine's demonstration record, which holds few of the site page's fields, so most of what the
+# sweep showed was its own draws. Four were the lines' own. The stream line said "unnamed stream stream" of a stream
+# the record gives no kind. The power line's ERCOT queue said "1 projects", and "0 projects" and "0 MW with a signed
+# agreement" of a count or a figure the record lacks. And the planned transmission project said "planned: None" of a
+# project ERCOT's plan gives no name.
+print("\nfour site lines an exploratory sweep found printing a missing value")
+_spsl19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import sitelines as _slsl19                                                   # noqa: E402
+sys.path[:] = _spsl19
+_st0sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 14.0, "parcel.stream_checked_m": 5000.0}) or ""
+_st1sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 14.0, "parcel.stream_name": "Example Creek"}) or ""
+_st2sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 610.0, "parcel.stream_kind": "ephemeral"}) or ""
+check(_st0sl19.startswith("unnamed stream 14 m") and "stream stream" not in _st0sl19
+      and _st1sl19.startswith("Example Creek 14 m") and "(None)" not in _st1sl19
+      and _st2sl19.startswith("unnamed ephemeral stream 610 m"),
+      "the stream line says a stream the record gives no kind once, where it read 'unnamed stream stream', and names a "
+      "named one with no kind in brackets; one with a kind reads as it did")
+_q1sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 300.0, "parcel.ercot_queue_n": 1.0,
+                              "parcel.ercot_queue_ia_mw": 0.0}) or ""
+_q2sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 300.0}) or ""
+_q3sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 8503.0, "parcel.ercot_queue_n": 41.0,
+                              "parcel.ercot_queue_ia_mw": 5180.0}) or ""
+check("ERCOT queue in the county: 300 MW in 1 project, 0 MW with a signed agreement" in _q1sl19
+      and "ERCOT queue in the county: 300 MW (" in _q2sl19 and "0 projects" not in _q2sl19
+      and "signed agreement" not in _q2sl19
+      and "ERCOT queue in the county: 8,503 MW in 41 projects, 5,180 MW with a signed agreement" in _q3sl19,
+      "the power line's ERCOT queue says one project as one, where it said '1 projects', and leaves out a count or a "
+      "signed-agreement figure the record lacks, where it said 0 of each; a signed figure of nought is said")
+_u1sl19 = _slsl19.upgrade_clause({"parcel.grid_upgrade_asof": "2026-11", "parcel.grid_upgrade_m": 2000.0}) or ""
+_u2sl19 = _slsl19.upgrade_clause({"parcel.grid_upgrade_asof": "2026-11", "parcel.grid_upgrade_m": 2000.0,
+                                  "parcel.grid_upgrade": "Example 138-kV line"}) or ""
+check(_u1sl19.startswith("planned: an unnamed project ") and "None" not in _u1sl19
+      and _u2sl19.startswith("planned: Example 138-kV line ") and _u2sl19.endswith("(ERCOT TPIT 2026-11)"),
+      "the planned transmission project says a project ERCOT's plan gives no name is unnamed, where it read "
+      "'planned: None'; a named one reads as it did")
+del _spsl19, _slsl19, _st0sl19, _st1sl19, _st2sl19, _q1sl19, _q2sl19, _q3sl19, _u1sl19, _u2sl19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -6200,9 +6200,20 @@ record cites by hash is on `main`.
   runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 151 seconds,
   passing. Its smoke job, tests run 3749 (id 50447240535), passed every step from 05:09 to 05:14 UTC, in 5.4 minutes,
   on its first attempt: its checkout took 58 seconds. #313 merged with a merge commit, `d4a8af9d`, at 05:15 UTC. The
-  push that merged it started the full job on main, run 3750 (id 50447816658), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit after
-  it, under that commit's `checks.sh`.
+  push that merged it ran the full job, run 3750 (id 50447816658), from 05:15 to 05:35 UTC: every suite and the type
+  check passed, in 19.8 minutes, against run 3748's 16.7. The ETL suite took 9.7 minutes against 8.1, the app smoke 7
+  seconds against 7, the presentation suite 57 against 51, the portal suite 146 against 115, the tenancy suite 44
+  against 38 and the type check 105 against 81; the checkout took 48 seconds against 62. The job ended 10.2 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #314:* the aquifers a district's rules list, and those TWDB's maps place under the parcel, `4cfc6abf`.
+  `checks.sh` passed in full in 18.1 minutes (05:27 to 05:45 UTC), its ETL suite at 9,550 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3751 (id 50450583914), passed every step from 05:45 to 05:51 UTC, in 5.3 minutes, on its first
+  attempt: its checkout took 77 seconds. #314 merged with a merge commit, `6590b716`, at 05:51 UTC. The push that
+  merged it started the full job on main, run 3752 (id 50451083663), which had not ended when this was written: its
+  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20775,3 +20786,40 @@ an acre, against 0.5 for the others.
 A new block of three checks: the words read for each aquifer, the line for four districts with acres and without, in
 the rule's two forms, and the rest of the read unchanged beside it, its score among them. The ETL suite passed in full
 on this machine: 9,550 checks, where it had 9,547, three more.
+
+## Four site lines an exploratory sweep found printing a missing value (2026-12-19)
+
+**Why.** The engine, the memos and the letters are swept over drawn records for a line that prints a missing value;
+the site page's 143 lines are not. They were swept once by hand, over 30 drawn records at the middle of 30 counties.
+The draws took a field's kind from the readiness engine's demonstration record, which holds few of the site page's
+fields, so a field the page reads as a name was drawn as a number and most of what the sweep showed was its own
+draws. Four things it showed were the lines' own.
+
+| Line | What was said | Of | Now |
+|---|---|---|---|
+| streams | "unnamed stream stream 14 m" | a stream the record gives no kind | "unnamed stream 14 m" |
+| power | "in 1 projects" | a county with one project queued | "in 1 project" |
+| power | "in 0 projects, 0 MW with a signed agreement" | a count and a figure the record lacks | left out |
+| power | "planned: None 1.2 mi away" | a planned project ERCOT's plan gives no name | "planned: an unnamed project" |
+
+A signed-agreement figure of nought on the record is still said, as it is.
+
+### What moved
+
+- **`platform/etl/sitelines.py`.** `streams_line` says a stream with no kind once, and a named one with no kind
+  without brackets. `power_line`'s ERCOT queue counts one project as one and leaves out a count or a figure the
+  record lacks. `upgrade_clause` says a project with no name is unnamed.
+
+### What is not done
+
+- **The sweep is not in the suite.** To be worth running, its draws need each field's kind as the index holds it,
+  and no record of the index is on this machine. The sweep's script was not put in the repository.
+- **What else it showed was read and left:** a source's own words printed as they are (a measured value written
+  ".062", FEMA's revalidation status "None" quoted as FEMA's), real noughts (a projected demand of nought in 2080, an
+  aquifer's modelled availability of nought), and the draws' own numbers where the page reads a name.
+
+### Tests
+
+A new block of three checks: the stream line, the queue, and the planned project, each with the figure missing and
+with it on the record. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,553 checks, where
+it had 9,550, three more.

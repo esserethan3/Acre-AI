@@ -1087,6 +1087,17 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 # application would meet. With no need to hold one to, each is a fact of the district with its
                 # citation (threshold_rule). A read with a need is as it was: it says the ones the need reaches.
                 for th in rule.get("application_thresholds") or []:
+                    # A RULE THAT REACHES A USE AT ANY VOLUME (2026-12-19). Evergreen UWCD's Rule 7.13 asks a well
+                    # for monitoring of a permit over 4,000 acre-feet a year, and of any permit for power generation
+                    # or a data or computing center. The read held a need to the volume alone, and a data center's
+                    # 1,500 acre-feet was told nothing of it. An item names the target uses it reaches whatever their
+                    # volume in `at_any_volume_for`, and a target of such a use is told so, in place of the line its
+                    # need would bring.
+                    uses = th.get("at_any_volume_for") if isinstance(th, dict) else None
+                    if isinstance(uses, list) and str(target.get("use") or "") in uses and th.get("asks"):
+                        c["confirm"].append(f"{name}: the rules ask {th['asks']} of any permit for {as_a(target)}, "
+                                            f"whatever its volume ({th.get('rule') or cite})")
+                        continue
                     said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)

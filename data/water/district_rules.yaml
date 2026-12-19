@@ -226,6 +226,11 @@
 #                                  one a target's need reaches. A threshold is a
 #                                  step in an application, never a ceiling or a
 #                                  grant, and it moves no score
+#                                  at_any_volume_for: the target uses whose
+#                                  permit an item reaches whatever its volume
+#                                  (Evergreen UWCD's Rule 7.13: a data or
+#                                  computing center), each told so whatever
+#                                  its need
 #   one_formation_at_most_afy_per_acre
 #                                  where the scalar is a TOTAL for all the
 #                                  formations under a tract and each formation
@@ -909,6 +914,7 @@ districts:
         asks: a well provided to the District for monitoring
         counted: asked under a permit for a new well, or an amendment raising production, granted after April 25, 2025, and at any volume of a permit for power generation or a data or computing center, with telemetry and at the expense of the permittee
         rule: Rule 7.13
+        at_any_volume_for: [data_center]
       - volume: 5000
         unit: afy
         reached_when: above

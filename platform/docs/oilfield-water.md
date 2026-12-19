@@ -6451,9 +6451,21 @@ record cites by hash is on `main`.
   on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
   and ran nothing. Its smoke job, tests run 3792 (id 50541362029), passed every step from 21:22 to 21:28 UTC, in
   6.2 minutes, on its first attempt: its checkout took 68 seconds. #334 merged with a merge commit, `ecccb1dc`, at
-  21:28 UTC. The push that merged it started the full job on main, run 3793 (id 50541993260), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  21:28 UTC. The push that merged it ran the full job, run 3793 (id 50541993260), from 21:28 to 21:50 UTC: every
+  suite and the type check passed, in 21.6 minutes, against run 3791's 20.6. The ETL suite took 10.9 minutes
+  against 10.1, the app smoke 14 seconds against 22, the presentation suite 59 against 57, the portal suite 155
+  against 145, the tenancy suite 47 against 44 and the type check 111 against 107; the checkout took 47 seconds
+  against 59. The job ended 8.4 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #335:* the film's counts of one and an empty checklist said as they are, and the roll's value by its
+  own name, `e7572e67`. Its first land was refused for three builder lines over 120 bytes, which were wrapped, with
+  the block's checks of them, before it landed. `checks.sh` passed in full in 19.6 minutes (21:30 to 21:49 UTC),
+  its ETL suite at 9,597 checks on this machine. Its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3794 (id 50544087756), passed every step
+  from 21:50 to 21:54 UTC, in 4.6 minutes, on its first attempt: its checkout took 57 seconds. #335 merged with a
+  merge commit, `e5c639f3`, at 21:55 UTC. The push that merged it started the full job on main, run 3795 (id
+  50544588209), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21663,3 +21675,20 @@ script, `narration.json`, keeps its lines.
 **What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the two helpers
 on counts of none, one and seven and on values above and below a million under each name, with what they hand the
 speech helper, the four places that call them or changed, and the card's line.
+
+## The county's population change is said over its own years, 2020 to 2024 (2026-12-19)
+
+**What was wrong.** The roll's county growth field, `parcel.county_growth_5yr_pct`, is the Census's population
+estimate for July 2024 against its estimate for July 2020, four years, as `growth_bulk.py` says where it writes the
+field: the name keeps the horizon the scoring model expects. The site's growth line says it as "2020–24". The
+presentation's card said "+3.4% over five years", the county brief "Population grew 3.4% over five years", which of a
+county that lost people would have read "grew -1.2%", and the briefs' comparison table headed the row "Population
+growth, 5 years".
+
+**The change.** The card reads "+3.4% from 2020". The county brief's new `_growth_said` says "The county's population
+rose 3.4% from 2020 to 2024, by the Census's estimates", or "fell", or that it was about the same, and the table's row
+is "Population change, 2020 to 2024", signed. The field keeps its name.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on a
+rise, a fall, no change and an empty field; the builder's two estimate columns; the brief's call and the table's
+row; and the card's row, the old wording gone from both files.

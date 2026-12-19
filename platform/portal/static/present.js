@@ -277,7 +277,7 @@
           <div>City of 50,000+</div><div>${su.city_50k ? esc(su.city_50k) + ', ' : ''}${mi(su.city_50k_m ?? o.city_50k_m)}</div>
           <div>Hospital (HIFLD layer)</div><div>${su.hospital ? esc(su.hospital) + ', ' + mi(su.hospital_m) : o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : 'not read for this tract'}</div>
           <div>Fire and EMS (HIFLD layer)</div><div>${su.fire_station ? esc(su.fire_station) + ', ' + mi(su.fire_station_m) : 'not read for this tract'}</div>
-          ${su.county_pop_2024 ? `<div>County population</div><div>${fmt(su.county_pop_2024)} (2024)${su.county_growth_5yr_pct != null ? `, ${su.county_growth_5yr_pct > 0 ? '+' : ''}${fmt(su.county_growth_5yr_pct, 1)}% over five years` : ''} (Census)</div>` : ''}</div>
+          ${su.county_pop_2024 ? `<div>County population</div><div>${fmt(su.county_pop_2024)} (2024)${su.county_growth_5yr_pct != null ? `, ${su.county_growth_5yr_pct > 0 ? '+' : ''}${fmt(su.county_growth_5yr_pct, 1)}% from 2020` : ''} (Census)</div>` : ''}</div>
           <p class="small mute">Distances are straight-line from the tract's centroid unless a drive time is shown.</p>
           ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
         <section class="card" id="marketCard"><h2 style="margin:0 0 6px">Market and values</h2>

@@ -3062,6 +3062,24 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     of 12-09. Twenty-two searches from 12-13 found nothing: nineteen by sender, four domains or office mailboxes
     at a time, one for delivery notices and two by words. A control search found Lone Star's thread. Nothing was
     logged, drafted or sent. `water_freshness.py --check --as-of 2026-12-22` finds nothing STALE.
+- *2026-12-19, a Saturday:* two slots fell between 11:47 UTC on 12-18 and 11:47 UTC on 12-19, and both ran by their
+  own schedule and passed. The conditions at 13:07 on 12-18 ran as run 136 (id 50302649289, started 13:14) and
+  opened #304; the earthquakes at 11:17 on 12-19 ran as run 137 (id 50481083591, started 11:21) and updated #301.
+  No slot was dropped, and nothing was dispatched for one. The nightly tests run, 3761, started at 09:26 and
+  passed.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-26` finds four stores STALE from 12-26:
+    `drought.json`, `reservoirs.json` and the gauge conditions with their rows, main's copies of 12-11. #304, built
+    on 12-18, carries all four, and Tuesday's merge on 12-22 lands it before then.
+  - *plan-reviews* was dispatched again on `main` at 18:25 UTC, after the check-in. It ran as run 138 (id
+    50523329518), its refresh step from 18:26 to 18:51 UTC, and failed as runs 127 and 132 had: every request to
+    TCEQ's Water District Database host answered HTTP 522, and nothing was read. The run added a comment to issue
+    #258. No store moved. The store is due, and stale from 2027-01-01, a day before its own slot: a later check-in
+    dispatches it again before the merge of 12-29.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids, and none holds a
+    message newer than Lone Star GCD's of 12-09. Twenty searches by sender from 12-18, four domains or office
+    mailboxes at a time, one for delivery notices and two by words found nothing from an office; the broader word
+    search found four notices that have nothing to do with the requests. A control search found Lone Star's thread.
+    Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6370,6 +6388,14 @@ record cites by hash is on `main`.
   minutes inside its 30-minute limit. The merge commit went to the working branch on its own, under its own
   `checks.sh`, which passed in full in 20.7 minutes (17:44 to 18:04 UTC), its ETL suite at 9,582 checks and its
   runner-parity stage running nothing.
+- *2026-12-19, #329:* whose Census median it is, said in the film's market line and the presentation's market card,
+  `3c885c82`. `checks.sh` passed in full in 26.9 minutes (18:22 to 18:49 UTC), its ETL suite at 9,586 checks on
+  this machine. Its runner-parity stage ran the source a change to `platform/etl` reaches, the earthquakes, which
+  passed in 173 seconds. Its smoke job, tests run 3782 (id 50525926127), passed every step from 18:50 to 18:56 UTC,
+  in 6.2 minutes, on its first attempt: its checkout took 62 seconds. #329 merged with a merge commit, `cd310b7f`,
+  at 18:56 UTC. The push that merged it started the full job on main, run 3783 (id 50526595969), which had not
+  ended when this was written: its figures are owed to the next record. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21420,3 +21446,26 @@ narration builder's block of the same day holds unchanged.
 2026, and still holds the three lines. The film says them until it is built and recorded again from a running portal,
 which needs the county rolls and the demonstration login, neither on this machine ("Still to do"). The portal's own
 housing line (`app.js`) already named the level, and said a top-coded value as "$2M+".
+
+## The house-price index says whose it is and which years, and fiber at nought (2026-12-19)
+
+**What was wrong.** The film said FHFA's five-year change as "FHFA's index is up 68% over five years", and the
+presentation's market card as "House prices +67.8% over five years, +28.5% over one (FHFA, 2025)". The figure is
+census tract 48281950302's series, from 2020 to 2025; Lampasas County's own is +63.2%. A census tract's series can
+stop early: Dallas County's census tract 48113007604's ends in 2021, and its "over five years" is 2016 to 2021. And a
+fiber distance of nought, a provider in the census block at the tract's centre, read "0.0 mi away" on the card, and
+the film would have said "0.0 miles away".
+
+**The change.**
+- The narration builder's market line says "FHFA's house price index for this land's census tract rose 68% from 2020
+  to 2025", or "for Lampasas County", and a fall as "fell".
+- The card's house-price row reads "Census tract house prices" or "County house prices": "+67.8% over 2020–2025,
+  +28.5% in 2025 (FHFA)".
+- The card's internet row and the builder's new `internet_line` say a provider at nought as "in the census block at
+  the tract's centre", as the site lines say "fiber to the premises in this census block".
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the builder's
+market line on the store's own FHFA rows for Lampasas's census tract (68%), the county (63%) and the Dallas census
+tract (24%, from 2016 to 2021); the internet line at nought and at two miles, and nothing without a provider; and the
+card's source. The first check of the block of "The film's market line and the presentation's market card say whose
+median it is" is restated for the new wording.

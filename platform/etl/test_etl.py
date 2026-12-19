@@ -56758,15 +56758,16 @@ _dlmk19, _cnmk19 = _mkmk19.summary("48113007604", "Dallas")["acs"], _mkmk19.summ
 _mlmk19 = _nsmk19["market_line"]
 check(_lamk19["level"] == "tract" and (_lamk19["median_value"], _lamk19["median_rent"]) == (335800, 1250)
       and _lcmk19["level"] == "county" and (_lcmk19["median_value"], _lcmk19["median_rent"]) == (250400, 1059)
-      and _mlmk19("Lampasas", _lamk19, {"chg_5y": 31.2})
+      # Restated 2026-12-19: FHFA's index is said with the census tract or county it is of and its years
+      and _mlmk19("Lampasas", _lamk19, {"level": "tract", "year": 2025, "chg_5y": 31.2})
       == "Market: the Census puts the median home value in this land's census tract at $335,800 and the median rent "
-         "at $1,250 a month; FHFA's index is up 31% over five years."
-      and _mlmk19("Lampasas", _lcmk19, {"chg_5y": -3.4})
+         "at $1,250 a month; FHFA's house price index for this land's census tract rose 31% from 2020 to 2025."
+      and _mlmk19("Lampasas", _lcmk19, {"level": "county", "year": 2025, "chg_5y": -3.4})
       == "Market: the Census puts the median home value in Lampasas County at $250,400 and the median rent at $1,059 "
-         "a month; FHFA's index is down 3% over five years."
+         "a month; FHFA's house price index for Lampasas County fell 3% from 2020 to 2025."
       and "County's median home value" not in _srcmk19 and "market_line(c, hm[\"acs\"], hm.get(\"hpi\"))" in _srcmk19,
       "the film says Lampasas's census tract median, $335,800, as the census tract's and the county's, $250,400, as "
-      "the county's, where it called the tract's figure the county's; a fall in FHFA's index is said down")
+      "the county's, where it called the tract's figure the county's; a fall in FHFA's index is said as one")
 check(_dlmk19["value_coded"] == "$2,000,000 or more" and _dlmk19["median_rent"] is None
       and _dlmk19["rent_coded"] is None and _cnmk19["rent_coded"] == "$3,500 or more"
       and _cnmk19["value_coded"] is None and _lamk19["value_coded"] is None and _lamk19["rent_coded"] is None
@@ -56797,6 +56798,55 @@ check(_wlmk19({"supply_wells": 12, "median_depth_ft": 310.0, "median_level_ft": 
       "  the wells line says the depth, level and yield the drillers' reports give, and leaves out a median they do "
       "not, where a missing depth or level stopped the build")
 del _srcmk19, _nsmk19, _nmk19, _pathmk19, _mkmk19, _lamk19, _lcmk19, _dlmk19, _cnmk19, _mlmk19, _srcpj19, _wlmk19
+
+# -------------------- the house-price index says whose it is and which years, and fiber at nought (2026-12-19)
+# The film and the presentation's market card said FHFA's five-year change as "up 68% over five years" and "House
+# prices +67.8% over five years", without saying it is census tract 48281950302's series and that its five years
+# are 2020 to 2025: a tract's series can end early, Dallas County's census tract 48113007604's in 2021. Both now say
+# the census tract or county the index is of, and its years. A fiber distance of nought, a provider in the census
+# block at the tract's centre, read "0.0 mi away" on the card and "0.0 miles away" in the film.
+print("\nthe house-price index says whose it is and which years, and fiber at nought")
+_srcfh19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsfh19 = {}
+for _nfh19 in ("market_line", "internet_line"):
+    exec(_re.search(r"^def " + _nfh19 + r"\(.*?(?=^\S)", _srcfh19, _re.M | _re.S).group(0), _nsfh19)
+_pathfh19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import market as _mkfh19                                                      # noqa: E402
+sys.path[:] = _pathfh19
+_lafh19, _lcfh19 = _mkfh19.summary("48281950302", "Lampasas"), _mkfh19.summary(None, "Lampasas")
+_dlfh19 = _mkfh19.summary("48113007604", "Dallas")
+_mlfh19, _ilfh19 = _nsfh19["market_line"], _nsfh19["internet_line"]
+check((_lafh19["hpi"]["level"], _lafh19["hpi"]["year"]) == ("tract", 2025)
+      and (_lcfh19["hpi"]["level"], _lcfh19["hpi"]["year"]) == ("county", 2025)
+      and (_dlfh19["hpi"]["level"], _dlfh19["hpi"]["year"]) == ("tract", 2021)
+      and _mlfh19("Lampasas", _lafh19["acs"], _lafh19["hpi"]).endswith(
+          "; FHFA's house price index for this land's census tract rose 68% from 2020 to 2025.")
+      and _mlfh19("Lampasas", _lcfh19["acs"], _lcfh19["hpi"]).endswith(
+          "; FHFA's house price index for Lampasas County rose 63% from 2020 to 2025.")
+      and _mlfh19("Dallas", _dlfh19["acs"], _dlfh19["hpi"])
+      == "Market: the Census puts the median home value in this land's census tract at $2,000,000 or more; FHFA's "
+         "house price index for this land's census tract rose 24% from 2016 to 2021."
+      and _mlfh19("Lampasas", _lcfh19["acs"], {"level": "county", "chg_5y": 5.0}).endswith("$1,059 a month."),
+      "the film says FHFA's five-year change of Lampasas's census tract and of the county as each one's, from 2020 to "
+      "2025, and of a Dallas census tract whose series ends early as 2016 to 2021, where it said over five years")
+check(_ilfh19({"fiber_provider": "Example Fiber", "fiber_m": 0.0})
+      == "Internet: fiber is offered by Example Fiber in the census block at this land's centre, by the FCC's map."
+      and _ilfh19({"fiber_provider": "Example Fiber", "fiber_m": 3218.7})
+      == "Internet: fiber is offered by Example Fiber 2.0 miles away, by the FCC's map."
+      and _ilfh19({"fiber_m": 0.0}) is None
+      and "lines.append(L(internet_line(su) or" in _srcfh19 and "su.get('fiber_m', 0) / 1609.344" not in _srcfh19,
+      "  and fiber at a distance of nought as a provider in the census block at the land's centre, not 0.0 miles away")
+_srcpjfh19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("<div>${acsWhere(hm.hpi)} house prices</div><div>${hpiText(hm.hpi)}</div>" in _srcpjfh19
+      and "% over ${h.year - 5}–${h.year}" in _srcpjfh19 and "% in ${h.year}" in _srcpjfh19
+      and "<div>House prices</div>" not in _srcpjfh19 and "'% over five years'" not in _srcpjfh19
+      and "const CENTRE_BLOCK = \"in the census block at the tract's centre\";" in _srcpjfh19
+      and "${su.fiber_m === 0 ? CENTRE_BLOCK : mi(su.fiber_m) + ' away'}" in _srcpjfh19
+      and "o.fiber_m === 0 ? 'fiber ' + CENTRE_BLOCK" in _srcpjfh19,
+      "  the market card's house-price row names the census tract or county and its years, and the internet row says "
+      "fiber at nought in the census block at the tract's centre")
+del _srcfh19, _nsfh19, _nfh19, _pathfh19, _mkfh19, _lafh19, _lcfh19, _dlfh19, _mlfh19, _ilfh19, _srcpjfh19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

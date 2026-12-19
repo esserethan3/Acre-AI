@@ -55890,6 +55890,69 @@ check({_k: len(_v) for _k, _v in _scet19.items()}
 del (_spet19, _jset19, _shet19, _tfet19, _eset19, _rvet19, _slet19, _owet19, _nfet19, _tdet19, _rpet19, _fhet19,
      _pathet19, _r0et19, _r1et19, _fcet19, _realet19, _w10et19, _g10et19, _crset19, _n1et19, _n2et19, _n3et19, _scet19)
 
+# -------------------- the aquifers a district's rules list, and those TWDB's maps place under the parcel (2026-12-19)
+# Nine districts give a per-acre figure aquifer by aquifer, and the water read asked which of the aquifers listed lie
+# under the tract. The record carries TWDB's major and minor aquifer maps in TWDB's names. The read now says which of
+# those the maps place under the parcel, and which of the aquifers the rules list lie within them, by the words each
+# goes by: the Carrizo, the Wilcox and its Simsboro, Calvert Bluff and Hooper within the Carrizo-Wilcox, a subdivision
+# of the Hickory within the Hickory. A rule's catch-all names none, nor does a formation the maps do not show. The
+# read's figures, its scores and what it asks are as they were: the maps place an aquifer, and a well's depth decides
+# which one it produces from.
+print("\nthe aquifers a district's rules list, and those TWDB's maps place under the parcel")
+_spaq19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdaq19                                                   # noqa: E402
+sys.path[:] = _spaq19
+check(_rdaq19.aquifers_named("Carrizo deeper than 800 feet") == ["carrizo-wilcox"]
+      and _rdaq19.aquifers_named("Simsboro") == ["carrizo-wilcox"]
+      and _rdaq19.aquifers_named("EDWARDS-TRINITY (PLATEAU)") == ["edwards-trinity"]
+      and _rdaq19.aquifers_named("Edwards (BFZ)") == ["edwards"]
+      and _rdaq19.aquifers_named("YEGUA JACKSON") == ["yegua-jackson"]
+      and _rdaq19.aquifers_named("Hickory subdivision") == ["hickory"]
+      and _rdaq19.aquifers_named("Trinity, Marble Falls or Ellenburger-San Saba subdivision")
+      == ["trinity", "marble falls", "ellenburger-san saba"]
+      and _rdaq19.aquifers_named("any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel") == []
+      and _rdaq19.aquifers_named("Alluvium") == [] and _rdaq19.aquifers_named("Reklaw") == [],
+      "a rule's words for an aquifer are read for the aquifers of TWDB's maps they name, the Edwards-Trinity as itself "
+      "and not as the Edwards or the Trinity; a catch-all and a formation the maps do not show name none")
+
+
+def _waq19(gcd, major, minor, acres=200.0):
+    """The water read's facts that say which listed aquifers lie under a made-up parcel."""
+    rec = {"parcel.gcd": gcd, "parcel.major_aquifer": major, "parcel.minor_aquifer": minor}
+    if acres:
+        rec["parcel.gross_acres"] = acres
+    w = _rdaq19.water_readiness(rec, {"water_afy": 300.0})
+    return [_f for _f in w["facts"] if _f.startswith("TWDB's aquifer maps place")], w
+
+
+_saq19, _wsaq19 = _waq19("Saratoga UWCD", "NONE", "HICKORY")
+_s2aq19, _ = _waq19("Saratoga UWCD", "TRINITY", "HICKORY", None)
+_paq19, _ = _waq19("Plum Creek CD", "CARRIZO", "QUEEN CITY")
+_maq19, _ = _waq19("Medina County GCD", "EDWARDS (BFZ)", "NONE")
+_naq19, _wnaq19 = _waq19("Saratoga UWCD", "NONE", "NONE")
+_kaq19, _ = _waq19("Clearwater UWCD", "TRINITY", "NONE")
+check(len(_saq19) == 1 and _saq19[0].startswith("TWDB's aquifer maps place the Hickory aquifer under this parcel; ")
+      and _saq19[0].endswith("the Hickory subdivision lies within them")
+      and len(_s2aq19) == 1 and _s2aq19[0].startswith("TWDB's aquifer maps place the Trinity and Hickory aquifers")
+      and _s2aq19[0].endswith("subdivision and Hickory subdivision lie within them")
+      and len(_paq19) == 1 and _paq19[0].endswith("the Wilcox, Carrizo and Queen City lie within them")
+      and len(_maq19) == 1 and _maq19[0].endswith("rules list by name lies within them")
+      and _maq19[0].startswith("TWDB's aquifer maps place the Edwards aquifer under this parcel; none of the aquifers")
+      and not _naq19 and not _kaq19,
+      "the water read says which aquifers TWDB's maps place under the parcel, and which of those a district's rules "
+      "list lie within them, with acres on the record and without, in the newer form of the rule and the older; a "
+      "record that maps none says nothing of it, nor does a district whose rules give one figure")
+_baq19 = [_f for _f in _wsaq19["facts"] if not _f.startswith("TWDB's aquifer maps place")]
+_cqaq19 = _rdaq19.water_readiness({"parcel.gcd": "Saratoga UWCD", "parcel.major_aquifer": "NONE",
+                                   "parcel.minor_aquifer": "NONE", "parcel.gross_acres": 200.0}, {"water_afy": 300.0})
+check(_baq19 == _cqaq19["facts"] and _wsaq19["confirm"] == _cqaq19["confirm"]
+      and _wsaq19["penalties"] == _cqaq19["penalties"] and _wsaq19["estimates"] == _cqaq19["estimates"]
+      and _wsaq19["score"] == _cqaq19["score"],
+      "the read's other facts, what it asks, its estimates, its penalties and its score are what they are for the "
+      "same parcel with no minor aquifer mapped: the line is said beside them and changes nothing else")
+del _spaq19, _rdaq19, _waq19, _saq19, _wsaq19, _s2aq19, _paq19, _maq19, _naq19, _wnaq19, _kaq19, _baq19, _cqaq19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

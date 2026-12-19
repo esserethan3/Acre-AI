@@ -327,6 +327,83 @@ def _afy(v: float) -> str:
     return f"{v:,.2f}" if 0 < v < 1 else f"{v:,.0f}"
 
 
+# THE AQUIFERS A RULE LISTS, AND THOSE TWDB'S MAPS PLACE UNDER A PARCEL (2026-12-19). Nine districts give a per-acre
+# figure aquifer by aquifer, and the read asked which of them lie under the tract. The record carries TWDB's major and
+# minor aquifer maps in parcel.major_aquifer and parcel.minor_aquifer, in TWDB's names; a district's rules name an
+# aquifer in their own words, a formation or a subdivision of it. The words each mapped aquifer goes by, the longer
+# first, so that the Edwards-Trinity is not read as the Edwards or the Trinity. A rule's catch-all ("any other
+# aquifer", "any aquifer other than ...") names none, and a formation TWDB does not map (an alluvium, the Reklaw)
+# names none either: the maps neither place it nor rule it out.
+AQUIFER_WORDS = (
+    ("edwards-trinity", ("edwards-trinity", "edwards trinity")),
+    ("carrizo-wilcox", ("carrizo", "wilcox", "simsboro", "calvert bluff", "hooper")),
+    ("gulf coast", ("gulf coast",)), ("edwards", ("edwards",)), ("trinity", ("trinity",)), ("ogallala", ("ogallala",)),
+    ("pecos valley", ("pecos valley",)), ("seymour", ("seymour",)), ("hueco-mesilla bolsons", ("hueco", "mesilla")),
+    ("queen city", ("queen city",)), ("sparta", ("sparta",)), ("yegua-jackson", ("yegua-jackson", "yegua jackson")),
+    ("hickory", ("hickory",)), ("marble falls", ("marble falls",)), ("ellenburger-san saba", ("ellenburger",)),
+    ("igneous", ("igneous",)), ("west texas bolsons", ("west texas bolsons", "redford bolson")),
+    ("rustler", ("rustler",)), ("woodbine", ("woodbine",)), ("nacatoch", ("nacatoch",)), ("blossom", ("blossom",)),
+    ("brazos river alluvium", ("brazos river alluvium",)), ("dockum", ("dockum",)), ("capitan reef", ("capitan reef",)),
+    ("lipan", ("lipan",)), ("blaine", ("blaine",)), ("marathon", ("marathon",)), ("cross timbers", ("cross timbers",)),
+    ("rita blanca", ("rita blanca",)), ("bone spring-victorio peak", ("bone spring", "victorio peak")),
+)
+
+
+def aquifers_named(text) -> list[str]:
+    """The aquifers of TWDB's maps a name or a rule's words name, by AQUIFER_WORDS, in its order; none for a rule's
+    catch-all."""
+    s = " ".join(str(text or "").lower().replace("_", " ").split())
+    if s.startswith("any "):
+        return []
+    out: list[str] = []
+    for aq, words in AQUIFER_WORDS:
+        for w in words:
+            if w in s:
+                if aq not in out:
+                    out.append(aq)
+                s = s.replace(w, " ")
+    return out
+
+
+def aquifers_under(listed, rec: dict) -> tuple[list[str], list[str]]:
+    """(the aquifers TWDB's maps place under the parcel, as named in AQUIFER_WORDS or else as the record has them;
+    the keys of a rule's list that name one of them). Both empty where the record maps none."""
+    mapped: list[str] = []
+    for f in ("parcel.major_aquifer", "parcel.minor_aquifer"):
+        for a in str(rec.get(f) or "").split(" / "):
+            a = " ".join(a.split())
+            if not a or a.upper() == "NONE":
+                continue
+            for x in aquifers_named(a) or [a.lower()]:
+                if x not in mapped:
+                    mapped.append(x)
+    hit = [str(k) for k in listed if set(aquifers_named(k)) & set(mapped)] if mapped else []
+    return mapped, hit
+
+
+def _aquifer_title(a: str) -> str:
+    """An aquifer's name as a sentence gives it: each word capitalised, hyphenated parts too."""
+    return " ".join("-".join(p[:1].upper() + p[1:] for p in w.split("-")) for w in a.split())
+
+
+def _the_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def aquifers_under_line(name: str, listed, rec: dict) -> str | None:
+    """The fact of which aquifers a district's rules list TWDB's maps place under the parcel, or None where the record
+    maps none."""
+    mapped, hit = aquifers_under(listed, rec)
+    if not mapped:
+        return None
+    maps = _the_list([_aquifer_title(a) for a in mapped])
+    head = f"TWDB's aquifer maps place the {maps} aquifer{'s' if len(mapped) > 1 else ''} under this parcel"
+    if hit:
+        return (f"{head}; of the aquifers {name}'s rules list, the {_the_list(hit)} "
+                f"{'lies' if len(hit) == 1 else 'lie'} within them")
+    return f"{head}; none of the aquifers {name}'s rules list by name lies within them"
+
+
 def water_shortfall(penalties) -> str | None:
     """Of a water read's penalties, the first that says the target's need is over what the district's rules allow
     the tract, or over what the district or the utility confirmed: the one a what-if table flags as water short.
@@ -568,6 +645,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                                  + f"{said} — a ceiling on a permit, not a grant ({cite})")
                     if rule.get("where_the_cap_does_not_reach"):
                         cases.append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
+                # which of the aquifers listed TWDB's maps place under the parcel, said beside the figures (2026-12-19)
+                under_line = aquifers_under_line(name, list(by_aq or rule.get("by_aquifer_afy_per_acre") or {}), rec)
+                if by_aq and under_line:
+                    cases.append(under_line)
                 # A FIGURE COUNTED FOR EACH AQUIFER (2026-12-15). Two districts count their per-acre figure aquifer by
                 # aquifer, and their entries say so in `per_aquifer_layer`. McMullen GCD's half acre-foot is 'per
                 # aquifer layer' (Rule 11(b)), so a tract drawing from two layers may be permitted it twice: a need
@@ -767,6 +848,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
                     by = rule["by_aquifer_afy_per_acre"]
                     c["facts"].append(f"{name} caps production by aquifer: " + ", ".join(f"{k} {v:g} af/ac" for k, v in by.items()) + f" ({cite})")
+                    if under_line:
+                        c["facts"].append(under_line)
                     if need > 0:
                         best = max(by.values())
                         if best * acres < need:
@@ -797,6 +880,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     else:
                         listed = ", ".join(f"{k} {v:g} af/ac" for k, v in rule["by_aquifer_afy_per_acre"].items())
                         c["facts"].append(f"{name} caps production by aquifer: {listed} ({cite})")
+                        if under_line:
+                            c["facts"].append(under_line)
                     ask(f"{name}: the acres of this tract — the record gives none, and the rules "
                         "count the figure on them")
                 elif rule.get("production_rule_in_brief"):

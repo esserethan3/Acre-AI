@@ -20246,11 +20246,14 @@ if _st:
     check("not a cap" in (_st.get("permit_threshold_means") or ""),
           "and the field says plainly that a threshold is not a cap")
 # a gallons-per-acre rule converted to acre-feet keeps its arithmetic honest
+# Restated 2026-12-19: the entry's figure is the East Kerr Management Zone's 65,000 gallons, the lower of its two, and
+# the 80,000 of the rest of Kerr County is under figure_by_management_zone.
 _hw = _ruls.get("Headwaters Groundwater Conservation District")
 if _hw:
-    check(abs(_hw["production_limit_afy_per_acre"] - 80000.0 / 325851.0) < 0.001,
-          f"Headwaters' 80,000 gallons per acre per year is {_hw['production_limit_afy_per_acre']} af/ac, "
-          "the conversion the basis shows")
+    check(abs(_hw["production_limit_afy_per_acre"] - 65000.0 / 325851.0) < 0.001
+          and abs(_hw["figure_by_management_zone"]["most_afy_per_acre"] - 80000.0 / 325851.0) < 0.001,
+          f"Headwaters' 65,000 and 80,000 gallons per acre per year are {_hw['production_limit_afy_per_acre']} and "
+          f"{_hw['figure_by_management_zone']['most_afy_per_acre']} af/ac, the conversions the basis shows")
     check("80,000 gallons per acre per year" in _hw["basis"],
           "with the district's own figure and unit kept beside the converted one")
     check("do not automatically receive the maximum" in (_hw.get("not_an_entitlement") or ""),
@@ -53210,11 +53213,12 @@ check(not _thcc15(_wcc15(325.0, 2000.0)) and len(_t326cc15) == 1
       and len(_t1251cc15) == 2 and "is over the 1,250 acre-ft a year" in _t1251cc15[1]
       and "of a permit in Management Zone 1, where the District may require them" in _t1251cc15[1]
       and _t1251cc15[1].endswith("(Rule 3.4.5(a))")
-      and not [_k for _k, _e in _rucc15.items() if isinstance(_e, dict) and _k != _CCcc15
-               and _e.get("figure_by_management_zone")],
+      # Restated 2026-12-19: Headwaters GCD's East Kerr zone holds a figure by management zone too
+      and [_k for _k, _e in _rucc15.items() if isinstance(_e, dict) and _k != _CCcc15
+           and _e.get("figure_by_management_zone")] == ["Headwaters Groundwater Conservation District"],
       "  a need of 326 acre-feet a year is told of the reports Management Zone 2 requires and 325 is not, and 1,251 "
-      "is told as well of those the District may require in Management Zone 1. Colorado County GCD's is the one "
-      "entry that holds a figure by management zone")
+      "is told as well of those the District may require in Management Zone 1. Colorado County GCD's and Headwaters "
+      "GCD's are the entries that hold a figure by management zone")
 _bcc15 = _dofcc15.blocks().get(_CCcc15) or {}
 _mcc15, _xcc15 = _bcc15.get("meter_or_report") or {}, _bcc15.get("export_permit_required") or {}
 _clcc15 = _dofcc15.clause("Colorado County GCD")
@@ -56044,17 +56048,19 @@ _dmz19 = _rdmz19.district_rules()
 _bmz19 = {_k: _v["zones_in_brief"] for _k, _v in _dmz19.items() if isinstance(_v.get("zones_in_brief"), dict)}
 # the entries whose rules draw zones, or make them the frame of permitting, and hold no brief: the read already turns
 # a figure on the zones of two, and Red River's rules only let the Board create zones, and the entry records none
+# Restated 2026-12-19: Headwaters GCD's figure turns on its East Kerr zone now, and its brief went (the next block).
 _LEFTmz19 = {"Middle Trinity GCD": "production_limit_by_county_afy_per_acre",
              "Colorado County Groundwater Conservation District": "figure_by_management_zone",
+             "Headwaters Groundwater Conservation District": "figure_by_management_zone",
              "Red River Groundwater Conservation District": None}
 _drawnmz19 = {_k for _k, _v in _dmz19.items() if _v.get("management_zones")
               and not str(_v["management_zones"]).lstrip().startswith("none is drawn in the rules")}
-check(len(_bmz19) == 17 and set(_bmz19) == _drawnmz19 - set(_LEFTmz19)
+check(len(_bmz19) == 16 and set(_bmz19) == _drawnmz19 - set(_LEFTmz19)
       and all(_k in _drawnmz19 and (_f is None or _dmz19[_k].get(_f)) for _k, _f in _LEFTmz19.items())
       and all(_v.get("says") and not str(_v["says"]).endswith(".") for _v in _bmz19.values())
       and all(set(_v) <= {"says", "by_county", "otherwise", "in_counties", "ask"} for _v in _bmz19.values()),
-      f"every entry whose rules draw management zones holds them in brief ({len(_bmz19)}), but the two whose figures "
-      "the read already turns on a zone and one whose rules only reserve the power")
+      f"every entry whose rules draw management zones holds them in brief ({len(_bmz19)}), but the three whose "
+      "figures the read already turns on a zone and one whose rules only reserve the power")
 
 
 def _wmz19(gcd, county=None, acres=200.0):
@@ -56126,6 +56132,63 @@ check(not _nomz19,
 del (_spmz19, _rdmz19, _rsmz19, _dmz19, _bmz19, _LEFTmz19, _drawnmz19, _wmz19, _npmz19, _npcmz19, _np2mz19,
      _np2cmz19, _npxmz19, _npxcmz19, _eamz19, _eaumz19, _lpmz19, _lpcmz19, _lplmz19, _lplcmz19, _kwmz19, _kwcmz19,
      _vcmz19, _vccmz19, _nomz19, _k, _r, _with, _orig, _without, _extra, _ask, _route, _placed)
+
+# -------------------- Headwaters GCD's figure held to its East Kerr zone (2026-12-19)
+# Headwaters GCD's rules cap a new Operating Permit at up to 65,000 gallons an acre a year in the East Kerr Management
+# Zone, mapped in Appendix D of the rules, and at up to 80,000 in the rest of Kerr County (Rules 7.A.1 and 7.A.3). The
+# entry held the 80,000 as its figure, and the read multiplied it out on every Kerr County tract, so a need between
+# the two was called supported where the tract may lie in the zone. The entry now holds the zone's figure, with the
+# rest of the county's beside it in the form Colorado County GCD's two zones take: a need between the two turns on the
+# zone, which the read asks of the District. Its brief of the zone went, since the figure asks for the zone itself.
+print("\nHeadwaters GCD's figure held to its East Kerr zone")
+_sphw19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdhw19                                                   # noqa: E402
+sys.path[:] = _sphw19
+_nmhw19 = "Headwaters Groundwater Conservation District"
+_ehw19 = _rdhw19.district_rules()[_nmhw19]
+_zhw19 = _ehw19["figure_by_management_zone"]
+check(abs(_ehw19["production_limit_afy_per_acre"] - 65000.0 / 325851.0) < 0.001
+      and abs(_zhw19["most_afy_per_acre"] - 80000.0 / 325851.0) < 0.001
+      and _zhw19["scalar_in"] == "the East Kerr Management Zone" and _zhw19["most_in"] == "the rest of Kerr County"
+      and "zones_in_brief" not in _ehw19 and "65,000 / 325,851 = 0.199" in _ehw19["basis"]
+      and "'The Production Cap for all of Kerr County outside the East Kerr Management Zone is up to a maximum of "
+          "80,000 gallons per acre per year'" in _ehw19["basis"],
+      "the entry's figure is the East Kerr zone's 65,000 gallons an acre a year, 0.199 acre-feet, with the 80,000 of "
+      "the rest of Kerr County beside it, and the basis keeps its quotations")
+
+
+def _whw19(need, acres=200.0):
+    """The water read of a made-up Kerr County tract in the District."""
+    return _rdhw19.water_readiness({"parcel.gcd": _nmhw19, "parcel.county": "Kerr", "parcel.gross_acres": acres,
+                                    "parcel.major_aquifer": "EDWARDS-TRINITY (PLATEAU)"}, {"water_afy": need})
+
+
+_lohw19, _midhw19, _hihw19 = _whw19(30.0), _whw19(45.0), _whw19(60.0)
+_caphw19 = [_f for _f in _lohw19["facts"] if "rules cap production at" in _f]
+check(len(_caphw19) == 1
+      and _caphw19[0].startswith(f"{_nmhw19}'s rules cap production at 0.199 acre-ft per contiguous acre a year — 40 "
+                                 "acre-ft/yr on this tract's 200 acres, the figure of the East Kerr Management Zone; "
+                                 "in the rest of Kerr County it is 0.245, 49 acre-ft/yr on this tract, and the record "
+                                 "does not place the tract in a zone (")
+      and any(_x.startswith(f"{_nmhw19}: which management zone the tract lies in decides the figure: up to 65,000 "
+                            "gallons an acre a year") for _x in _lohw19["confirm"])
+      and not any("management zones: " in _f for _f in _lohw19["facts"]),
+      "the read multiplies out the zone's figure and says the rest of the county's beside it, and asks the District "
+      "which zone the tract lies in")
+check(_lohw19["estimates"].count("the district's per-acre rule supports 30 acre-ft/yr on this acreage alone; the "
+                                 "permit is still the board's decision") == 1
+      and "45 acre-ft/yr is over the 40 the rules allow this acreage in the East Kerr Management Zone and within the "
+          "49 they allow it in the rest of Kerr County: it turns on which zone the tract lies in"
+      in _midhw19["estimates"]
+      and not any("supports 45" in _x for _x in _midhw19["estimates"])
+      and _midhw19["score"] == _lohw19["score"] - 8.0
+      and any(_p.startswith("district cap short of the target in either zone: 49 acre-ft/yr allowed on 200 acres in "
+                            "the rest of Kerr County and 40 in the East Kerr Management Zone, against 60 needed")
+              for _p in _hihw19["penalties"]),
+      "on 200 acres a need of 30 acre-feet is within the zone's figure, one of 45 turns on the zone where it was "
+      "called supported, and one of 60 is short in either zone")
+del _sphw19, _rdhw19, _nmhw19, _ehw19, _zhw19, _whw19, _lohw19, _midhw19, _hihw19, _caphw19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

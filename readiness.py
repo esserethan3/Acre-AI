@@ -1138,7 +1138,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         c["confirm"].append(f"{name}: {cut['ask']}")
                 # A DISTRICT'S SPACING RULES IN BRIEF (2026-12-19). Eighty entries hold, in `spacing`, a reading of
                 # how far a new well stands from the property lines and from other wells, and the read said none of
-                # it: it asked for the spacing with the rest of the operating permit. Seventy now hold
+                # it: it asked for the spacing with the rest of the operating permit. Seventy-one now hold
                 # `spacing_in_brief`, one sentence of the rule (`says`) and, where the rules leave the figure to the
                 # district, what to ask it (`ask`). Where the rules ask one distance from every property line of the
                 # well `line_for` names (`line_ft`, the least they set where it grows with a well's size), a tract

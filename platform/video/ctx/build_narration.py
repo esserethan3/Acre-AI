@@ -141,6 +141,16 @@ def internet_line(su):
     return f"Internet: fiber is offered by {fp} {where}, by the FCC's map."
 
 
+def outline_of(roll, gross, told):
+    """The drawn outline's acreage as the net line says it: "the drawn outline's 3,737.6 acres" where the tract was
+    said by another figure, Kimble County's 3,723 acres by the mapped polygon, and no line between said whose the
+    second figure is, where the film said "3,714.9 of 3,737.6 acres" after it (2026-12-19); "3,737.6 acres" where a
+    line said it, or where the two are one figure."""
+    if told or abs((gross or 0) - (roll or 0)) < 0.05:
+        return f"{n1(gross)} acres"
+    return f"the drawn outline's {n1(gross)} acres"
+
+
 def named(v):
     return None if v in (None, "", "NONE") else v
 
@@ -505,6 +515,7 @@ for j, t in enumerate(tour):
         lines.append(L(f"The checklist: {len(conf)} items need confirmation" + (f"; missing: {'; '.join(x.lower().replace(' researched', '') for x in miss)}." if miss else ", and none is missing."),
                        do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]))
     gap = abs((g.get("gross_acres") or 0) - roll) / (roll or 1) * 100
+    told = roll < MIN <= (g.get("gross_acres") or 0) or gap >= 5
     if roll < MIN <= (g.get("gross_acres") or 0):
         lines.append(L(f"Its own drawn outline measures {n1(g['gross_acres'])} acres, which is what puts it over {MIN:,}: the page measures the outline and shows both figures.",
                        do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
@@ -512,7 +523,8 @@ for j, t in enumerate(tour):
         lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both.",
                        do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
     t_ = taken(cons)
-    lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {n1(g['gross_acres'])} acres" + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
+    lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {outline_of(roll, g['gross_acres'], told)}"
+                   + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
     w = (f"Water: inside {title(wccn)}'s service area" if wccn else "Water: no certificated provider" if o.get("water_ccn") == "NONE" else "Water: the service area was not read")

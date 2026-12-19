@@ -6415,9 +6415,23 @@ record cites by hash is on `main`.
   9,591 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
   requirements change, and ran nothing. Its smoke job, tests run 3786 (id 50531746435), passed every step from
   19:47 to 19:52 UTC, in 5.4 minutes, on its first attempt: its checkout took 72 seconds. #331 merged with a merge
-  commit, `9411cd3e`, at 19:52 UTC. The push that merged it started the full job on main, run 3787 (id
-  50532334889), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  commit, `9411cd3e`, at 19:52 UTC. The push that merged it ran the full job, run 3787 (id 50532334889), from 19:52
+  to 20:07 UTC: every suite and the type check passed, in 14.7 minutes, against run 3785's 18.8. The ETL suite took
+  7.1 minutes against 8.8, the app smoke 15 seconds against 26, the presentation suite 42 against 56, the portal
+  suite 95 against 123, the tenancy suite 33 against 42 and the type check 68 against 100; the checkout took 56
+  seconds against 61. The job ended 15.3 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #332:* a rulebook with no date counted as read for its date in the districts table, and the open
+  counts refreshed, `549ef89c`. Its first `checks.sh`, on `f429ae30` from 19:54 to 20:05 UTC, stopped in the ETL
+  suite on one check of the districts-table reading of 2026-12-15, which drew a read district's next step without
+  the date. The check was restated, and the batch, not yet pushed, landed again as one commit. `checks.sh` then
+  passed in full in 19.4 minutes (20:07 to 20:26 UTC), its ETL suite at 9,592 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3788 (id 50535816519), passed every step from 20:27 to 20:32 UTC, in 5.3 minutes, on its
+  first attempt: its checkout took 56 seconds. #332 merged with a merge commit, `58a63928`, at 20:32 UTC. The push
+  that merged it started the full job on main, run 3789 (id 50536407223), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8773,30 +8787,35 @@ line that needs another of the parcel's fields stays silent there, which is not 
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
 - **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score, the
-  verification letters and the memos as rendered are swept in the suite by `platform/qa/engine_sweep.py`, for
-  lines that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the
-  line linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number
-  said as it is", "The verification letters say what the record holds", "The memo's own sentences say what the
-  record holds" and "The memos' heads say what the record holds"). The oilfield lens's rows have the linter
-  itself, and a scratch sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The
-  memos' html beyond their heads, the portal's other renderers, the project and county memos, the exports and the
-  video's narration builder are not swept. A scan of the source lists 13 f-string fields that still print a nought
-  where a value is missing, looked at on 2026-12-16 and left: the aerial photograph's alternate text (3), four
-  lines of the lot score, two ranked lists of a search's results, a table of the video's deliverables (2), and two
-  counts that may be nought. The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The
-  narration builder says "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a
-  whole number of acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
+  verification letters and the memos as rendered are swept in the suite by `platform/qa/engine_sweep.py`, for lines
+  that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the line
+  linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number said
+  as it is", "The verification letters say what the record holds", "The memo's own sentences say what the record
+  holds" and "The memos' heads say what the record holds"). The oilfield lens's rows have the linter itself, and a
+  scratch sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The memos' html
+  beyond their heads, the portal's other renderers, the project and county memos, the exports and the video's
+  narration builder are not swept. A scan of the source lists 13 f-string fields that still print a nought where a
+  value is missing, looked at on 2026-12-16 and left: the aerial photograph's alternate text (3), four lines of the
+  lot score, two ranked lists of a search's results, a table of the video's deliverables (2), and two counts that
+  may be nought. The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The narration
+  builder says "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a whole
+  number of acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
   (`platform/video/ctx/build_narration.py`). Two more things are not mended. The engines print a nought they are
   given for a quantity that cannot be nought, other than a voltage: an elevation model at 0 m, a well field of
-  median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract
-  under an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is
-  known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
-  says "1 supply wells".
-  The narration builder's two were mended on 2026-12-19 ("The narration builder says one well and one acre-foot,
-  and a volume under one", at the end of this file). Its wells line, which stopped the build where the drillers'
-  reports give no depth or depth to water, and its market line, which said a census tract's median as the county's
-  and a coded one as dollars, were mended the same day ("The film's market line and the presentation's market card
-  say whose median it is"). Its other lines are not swept.
+  median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract under
+  an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is known
+  to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/` says "1
+  supply wells". The narration builder's two were mended on 2026-12-19 ("The narration builder says one well and
+  one acre-foot, and a volume under one", at the end of this file). Its wells line, which stopped the build where
+  the drillers' reports give no depth or depth to water, and its market line, which said a census tract's median as
+  the county's and a coded one as dollars, were mended the same day ("The film's market line and the presentation's
+  market card say whose median it is"). So were its house-price line, which named neither whose index it read nor
+  which years, and its internet line, which would have said a provider in the tract's own census block as 0.0 miles
+  away ("The house-price index says whose it is and which years, and fiber at nought"); its plan line, which said
+  the 2022 plan's figures as the State Water Plan's and left out the 2027 cycle's ("The film names each water plan,
+  and the readiness text says a target as it states it"); and its net line, which gave a short tract's outline
+  acreage after another figure without saying whose it is ("The film says whose acreage the net line's second
+  figure is"). Its other lines are not swept.
 - **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
   the district's or the water utility's, the research plan marks every question of both their kinds verified, the
   district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
@@ -21545,3 +21564,18 @@ row, the one such entry, its words, its next step and the table's count. Three c
 spacing reading of 2026-12-18 and the threshold reading of 2026-12-19, that held its date open, and one of the
 districts-table reading of 2026-12-15 that drew a read district's next step without the date. The to-do note on the
 topics the table still shows open gives the counts as they stand.
+
+## The film says whose acreage the net line's second figure is (2026-12-19)
+
+**What was wrong.** A short tract's lines in the film say its acreage once, by the roll or by the mapped polygon,
+and then "Net developable: 3,714.9 of 3,737.6 acres". The second figure is the drawn outline's. A line between says
+so only where the two differ by 5% or more, or where the outline alone puts the tract over the ask, as at Mason and
+Blanco. Kimble County's tract was said as 3,723 acres by the mapped polygon and then 3,737.6, and Burnet County's as
+3,882 acres on the roll and then 3,870.9, with nothing to say they are two measures.
+
+**The change.** The narration builder's net line says the outline's acreage from a helper, `outline_of`: "of the
+drawn outline's 3,737.6 acres" where the tract was said by another figure and no line between said whose the second
+is, and the bare figure where a line said it, or where the two are one figure. The recorded film keeps its lines.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`) runs the helper
+on Kimble's and Burnet's figures, on Mason's, which its own line explains, and on one figure said twice.

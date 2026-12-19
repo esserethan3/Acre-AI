@@ -6341,10 +6341,20 @@ record cites by hash is on `main`.
   19.2 minutes (15:40 to 15:59 UTC), its ETL suite at 9,580 checks on this machine. Its runner-parity stage found
   no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3776
   (id 50508174555), passed every step from 16:00 to 16:06 UTC, in 6.2 minutes, on its first attempt: its checkout
-  took 46 seconds. #326 merged with a merge commit, `8b1e7370`, at 16:07 UTC. The push that merged it started the
-  full job on main, run 3777 (id 50508979569), which had not ended when this was written: its figures are owed to
-  the next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  took 46 seconds. #326 merged with a merge commit, `8b1e7370`, at 16:07 UTC. The push that merged it ran the full
+  job, run 3777 (id 50508979569), from 16:07 to 16:25 UTC: every suite and the type check passed, in 17.9 minutes,
+  against run 3775's 14.5. The ETL suite took 8.8 minutes against 7.3, the app smoke 14 seconds against 5, the
+  presentation suite 50 against 42, the portal suite 119 against 92, the tenancy suite 38 against 34 and the type
+  check 84 against 61; the checkout took 68 seconds against 57. The job ended 12.1 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #327:* a data center told of Evergreen UWCD's monitoring well at any volume, `10415975`. `checks.sh`
+  passed in full in 18.7 minutes (16:34 to 16:53 UTC), its ETL suite at 9,581 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3778 (id 50513725722), passed every step from 16:53 to 16:59 UTC, in 6.1 minutes, on its
+  first attempt: its checkout took 52 seconds. #327 merged with a merge commit, `e4beacf9`, at 17:00 UTC. The push
+  that merged it started the full job on main, run 3779 (id 50514388205), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21326,3 +21336,21 @@ A new block of one check holds the item, the line for a data center of 1,500 and
 once, the industrial site's line by its volume, and the question's route. The check that holds every application
 threshold to its form is restated to admit the field, a list of the portal's target uses. The ETL suite passed in
 full on this machine: 9,581 checks, where it had 9,580.
+
+## Uvalde County UWCD's spacing, read from its Rule 12.1 (2026-12-19)
+
+Uvalde County UWCD's entry said that Rule 12 governs spacing and production together and that its distances were
+not extracted, the one entry short of a brief whose rules are held as text. Its rules as revised November 28, 2023
+are held, and Rule 12.1 was read the same day into the entry's `spacing` and in brief. A new or re-equipped well
+applied for on or after December 10, 2002 stands from the nearest existing well, in any formation, one foot for
+each gallon a minute of the combined production rate of the two wells, never more than 1,500 feet, and the owner
+may lower either rate to meet it. Older wells are exempt unless re-drilled or re-equipped, the Board may enter
+special orders, and a voluntary subdivision gets no exception to prevent confiscation. Rule 12.1 sets no distance
+from a property line, so the brief gives none.
+
+Seventy-one entries hold their spacing in brief. The nine left are the scans: Garza County, Lone Wolf, Plateau, Red
+River, Red Sands, Coke County, Southern Trinity, Clear Fork and Starr County. Three checks of the day's spacing
+blocks are restated for it: the first block's check holds its first twenty, the second block's count is forty-one
+of the first forty-three, and the last block's list of the entries left is the nine. A new block of one check holds
+the reading, the brief and the read's line. The ETL suite passed in full on this machine: 9,582 checks, where it had
+9,581.

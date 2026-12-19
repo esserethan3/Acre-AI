@@ -56444,7 +56444,8 @@ _firstsp19 = [_k for _k, _v in _ensp19.items() if _v.get("spacing")][:23]
 _STsp19 = "Sterling County Underground Water Conservation District"
 # Restated 2026-12-19: twenty more entries hold a brief (the block after the next), and this check holds the
 # first twenty
-_onesp19 = {_k: _v for _k, _v in _brsp19.items() if _k in _firstsp19}
+# Restated again the same day: Uvalde County UWCD's brief came after the rest (its own block, at the end)
+_onesp19 = {_k: _v for _k, _v in _brsp19.items() if _k in _firstsp19 and _k != "Uvalde County UWCD"}
 check(list(_onesp19) == [_k for _k in _firstsp19
                         if _k not in ("Garza County UWCD", "Lone Wolf GCD", "Uvalde County UWCD")]
       and len(_onesp19) == 20
@@ -56547,10 +56548,10 @@ check(len(_nextsb19) == 20 and _nextsb19[0] == "Central Texas Groundwater Conser
       and max(_v.get("line_ft", 0) for _v in _brsb19.values()) == 900 == _brsb19[_KIsb19]["line_ft"]
       # Restated 2026-12-19: thirty more hold a brief (the last spacing block), and forty of the first forty-three
       and sum(isinstance(_ensb19[_k].get("spacing_in_brief"), dict)
-              for _k in [_k for _k, _v in _ensb19.items() if _v.get("spacing")][:43]) == 40,
+              for _k in [_k for _k, _v in _ensb19.items() if _v.get("spacing")][:43]) == 41,
       "the next twenty entries in the store's order hold their spacing reading in brief, fourteen with a distance from "
-      "every property line, Kinney County GCD's 300 yards the largest, and six with none: forty of the first "
-      "forty-three")
+      "every property line, Kinney County GCD's 300 yards the largest, and six with none: forty-one of the first "
+      "forty-three, Uvalde County UWCD's among them since")
 
 
 def _rdsb(acres):
@@ -56631,7 +56632,8 @@ _ensc19 = _rdsc19.district_rules()
 _spsc19 = [_k for _k, _v in _ensc19.items() if _v.get("spacing")]
 _brsc19 = {_k: _ensc19[_k].get("spacing_in_brief") for _k in _spsc19[43:]}
 _GLsc19 = "Glasscock Groundwater Conservation District"
-_LEFTsc19 = ["Garza County UWCD", "Uvalde County UWCD", "Lone Wolf GCD",
+# Restated again the same day: Uvalde County UWCD's spacing is read and in brief (its own block, at the end)
+_LEFTsc19 = ["Garza County UWCD", "Lone Wolf GCD",
              "Plateau Underground Water Conservation and Supply District",
              "Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District",
              "Coke County UWCD", "Southern Trinity Groundwater Conservation District", "Clear Fork GCD",
@@ -56649,8 +56651,7 @@ check(len(_spsc19) == 80 and [_k for _k in _spsc19 if not isinstance(_ensc19[_k]
       and max(_v.get("line_ft", 0) for _v in _brsc19.values() if isinstance(_v, dict)) == 660
       == _brsc19[_GLsc19]["line_ft"],
       "thirty more entries hold their spacing reading in brief, seventy of the eighty in all, twenty-five with a "
-      "distance from every property line, Glasscock GCD's 660 feet the largest; the ten left are nine scans and one "
-      "whose distances were not extracted")
+      "distance from every property line, Glasscock GCD's 660 feet the largest; the nine left are scans")
 
 
 def _rdsc(acres):
@@ -56710,6 +56711,31 @@ check(_anyev19 == [("Evergreen UWCD", _anyev19[0][1])] and _anyev19[0][1]["at_an
       "1,500 acre-feet a year and, once only, at 6,000, an industrial site of 6,000 by its volume as before, and the "
       "research plan sends the question to the district")
 del _pathev19, _rdev19, _rsev19, _anyev19, _rdev, _lnev19, _dcev19, _dc6ev19, _inev19
+
+# -------------------- Uvalde County UWCD's spacing, read from its Rule 12.1 (2026-12-19)
+# Uvalde County UWCD's entry said that Rule 12 governs spacing and production together and that its distances were not
+# extracted. Its rules are held as text, and Rule 12.1 is read into the entry and in brief: a new or re-equipped well
+# stands from the nearest existing well a foot for each gallon a minute of the two wells' rates together, never more
+# than 1,500 feet, and the rule sets no distance from a property line. Seventy-one entries hold their spacing in brief,
+# and the nine left are the scans.
+print("\nUvalde County UWCD's spacing, read from its Rule 12.1")
+_pathuv19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rduv19                                                   # noqa: E402
+sys.path[:] = _pathuv19
+_enuv19 = _rduv19.district_rules()["Uvalde County UWCD"]
+_rdgv19 = _rduv19.water_readiness({"parcel.gcd": "Uvalde County UWCD", "parcel.gross_acres": 200.0},
+                                  {"water_afy": 300.0})
+check("not extracted" not in _enuv19["spacing"] and _enuv19["spacing"].startswith("Rule 12.1(a): a new or re-equipped")
+      and "no spacing of more than 1,500 feet" in _enuv19["spacing"]
+      and set(_enuv19["spacing_in_brief"]) == {"says"}
+      and "never more than 1,500 feet" in _enuv19["spacing_in_brief"]["says"]
+      and any(_f.startswith("Uvalde County UWCD's rules on spacing: a new or re-equipped well applied for on or after "
+                            "December 10, 2002") for _f in _rdgv19["facts"])
+      and sum(isinstance(_v.get("spacing_in_brief"), dict) for _v in _rduv19.district_rules().values()) == 71,
+      "Uvalde County UWCD's spacing is read from its Rule 12.1 and said in brief, a foot a gallon a minute of the two "
+      "rates together up to 1,500 feet and no distance from the line: seventy-one entries in all")
+del _pathuv19, _rduv19, _enuv19, _rdgv19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

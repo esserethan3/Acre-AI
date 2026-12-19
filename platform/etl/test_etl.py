@@ -51298,11 +51298,14 @@ check(_wnlp15["penalties"] == ["district cap short of the target: at most 320 ac
       and not any("allow together" in e for e in _wnlp15["estimates"])
       and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("per_aquifer_layer"))
       == ["Lost Pines GCD", "McMullen Groundwater Conservation District"]
+      # Restated 2026-12-19: Plum Creek CD's entry holds its figures in the older form too, whose plain wording fits
+      # a table the Board may depart from (its Rule 19.H), where the newer form says a lesser-of ceiling.
       and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("by_aquifer_afy_per_acre"))
-      == ["Jeff Davis County UWCD", "Presidio County Underground Water Conservation District"]
+      == ["Jeff Davis County UWCD", "Plum Creek Conservation District",
+          "Presidio County Underground Water Conservation District"]
       and any("caps production by aquifer: Igneous Aquifer 2 af/ac" in f for f in _prlp15["facts"]),
       "  the same six figures without the entry's word that acreage is counted unit by unit hold 700 to the best "
-      "one and call it short: two entries carry that word, and the two that hold figures by aquifer in the older "
+      "one and call it short: two entries carry that word, and the three that hold figures by aquifer in the older "
       "form are read as they were")
 _MMlp15 = "McMullen Groundwater Conservation District"
 
@@ -52247,10 +52250,11 @@ _nxnr15 = sum(1 for _r in _rwnr15 if "export" in _r["none"])
 _htnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["permit threshold"])
 _rdnr15 = [_k for _k in _OPnr15 if _bknr15[_k]["status"] in ("VERIFIED", "NO_CAP") and not _ennr15(_k).get("next_step")]
 # Restated 2026-12-19: 91 where 90. The Edwards Aquifer Authority's and Uvalde County UWCD's thresholds are read,
-# and the two entries still noted as not read would carry the count past it if they were credited.
+# and the two entries still noted as not read would carry the count past it if they were credited. Restated again
+# the same day: 92, as Plum Creek CD's entry, read from its archived rules, holds a threshold of its own.
 check(f"| export | {_hxnr15} | {len(_rwnr15) - _hxnr15 - _nxnr15} | {_nxnr15} |" in _pgnr15
       and f"| permit threshold | {_htnr15} | {len(_rwnr15) - _htnr15} | 0 |" in _pgnr15
-      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 91
+      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 92
       and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15 + _SYnr15)
       and all("export" in _clnr15[_bknr15[_k]["name"]][2].split(", ") for _k in _BLnr15)
       and all("export" in _bknr15[_k]["next"] for _k in _rdnr15),
@@ -52504,7 +52508,9 @@ for _kxl15, _exl15 in _ruxl15.items():
     _axl15 = (_exl15.get("oilfield") or {}).get(_Qxl15)
     if not isinstance(_axl15, dict):
         _nonexl15.append(_kxl15)
-        _badxl15 += [_kxl15] if _cxl15 else []
+        # Restated 2026-12-19: an entry with no block prints its own export field where the field names a permit,
+        # the fallback above. Plum Creek CD's, read with no block from a copy that has no public address, does.
+        _badxl15 += [_kxl15] if _cxl15 and "permit" not in str(_exl15.get("export") or "").lower() else []
         continue
     _vxl15 = str(_axl15.get("value"))
     _sxl15 = (_rdxl15.EXPORT_SILENT if _vxl15 == "SILENT"
@@ -52519,8 +52525,8 @@ for _kxl15, _exl15 in _ruxl15.items():
     _revxl15 += [_kxl15] if _rdxl15.EXPORT_REVISED in _lnxl15[_kxl15] else []
 check(not _badxl15 and len(_lnxl15) >= 90 and len(_nonexl15) <= 6 and _revxl15 == _supxl15,
       f"  each of the {len(_lnxl15)} entries whose block answers on export prints exactly the statement built from "
-      f"its answer and rule, the {len(_nonexl15)} with no such answer print none, and a line says the rules were "
-      f"since revised just where the block is superseded ({len(_supxl15)})")
+      f"its answer and rule, the {len(_nonexl15)} with no such answer print none unless their export field names a "
+      f"permit, and a line says the rules were since revised just where the block is superseded ({len(_supxl15)})")
 _Lxl15 = sorted(len(_v) for _v in _lnxl15.values()) or [0]
 _WDxl15 = ("not read", "Read on 20", "oilfield", "OCR", "CORRECTED", "this pass", "page images")
 check(_Lxl15[-1] <= 270 and _stxl15.median(_Lxl15) <= 180
@@ -55547,6 +55553,82 @@ check(all(_l in _pgnh19 for _l, _h, _n in _lnnh19) and _lnnh19[0][1] >= 86 and _
 del (_spnh19, _pnh19, _dtnh19, _rqnh19, _jsnh19, _ymlnh19, _hlnh19, _fhnh19, _runh19, _nmnh19, _allnh19, _rwnh19,
      _NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19, _ARnh19, _shnh19, _knh19, _fnnh19, _npnh19, _phnh19, _pwnh19,
      _ntnh19, _rpnh19, _NZnh19, _ttnh19, _qqnh19, _msnh19, _wnh19, _xnh19, _pgnh19, _lnnh19, _tnh19, _hnh19, _nnnh19)
+
+# -------------------- Plum Creek CD's rules, read from the copy the repository archives (2026-12-19)
+# Plum Creek CD's row said NOT_RESEARCHED: its site answers this reader HTTP 406. But the repository has archived its
+# rules since 2026-09-02, read then for Caldwell County's record only, and TWDB's copy of its amended management plan
+# of December 8, 2023 names the revision effective December 16, 2018 as the latest. So the entry is read from that copy.
+# It has no oilfield block: a block names its document's address, which the quarterly change check asks, and this
+# copy has none the reader may ask. Its quotes are held to the archived PDF's text wherever pdftotext is on the
+# machine.
+print("\nPlum Creek CD's rules are read from the copy the repository archives")
+_sppc19 = list(sys.path)
+for _ppc19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _ppc19))
+import district_table as _dtpc19                                              # noqa: E402
+import rule_quotes_check as _rqpc19                                           # noqa: E402
+import readiness as _rdpc19                                                   # noqa: E402
+import json as _jspc19                                                        # noqa: E402
+import yaml as _ymlpc19                                                       # noqa: E402
+import hashlib as _hlpc19                                                     # noqa: E402
+import shutil as _shpc19                                                      # noqa: E402
+import subprocess as _sbpc19                                                  # noqa: E402
+sys.path[:] = _sppc19
+_KYpc19 = "Plum Creek Conservation District"
+_PFpc19 = os.path.join(_REPO, "sources", "districts", "plum-creek-cd-rules-amended-2018-11-20.pdf")
+_SHpc19 = "a5397093ef2c87ed564391332a7c0245c9da0ea6153c6ef9300174e227301028"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhpc19:
+    _rupc19 = _ymlpc19.safe_load(_fhpc19)["districts"]
+_epc19 = _rupc19.get(_KYpc19) or {}
+with open(_PFpc19, "rb") as _fhpc19:
+    _hpc19 = _hlpc19.sha256(_fhpc19.read()).hexdigest()
+check(_hpc19 == _SHpc19 and _SHpc19 in str(_epc19.get("read_from_copy"))
+      and "sources/districts/plum-creek-cd-rules-amended-2018-11-20.pdf" in str(_epc19.get("read_from_copy"))
+      and _epc19.get("status") == "VERIFIED" and _epc19.get("as_of") == "2018-11-20"
+      and "effective December 16, 2018" in str(_epc19.get("source_title")) and "oilfield" not in _epc19
+      and str(_epc19.get("oilfield_note")).startswith("read from the rules, with no oilfield block"),
+      "Plum Creek CD's entry is read from the rules adopted November 20, 2018 that the repository archives, by their "
+      "sha256, VERIFIED, with no oilfield block and the oilfield rules said in a note")
+check(_epc19.get("by_aquifer_afy_per_acre") == {"Alluvium": 0.5, "Leona": 0.5, "Wilcox": 0.5, "Carrizo": 1,
+                                                "Reklaw": 0.5, "Queen City": 0.5}
+      and _epc19.get("production_limit_afy_per_acre") is None and _epc19.get("exempt_gpd") == 25000
+      and "Tier I: 50 feet from the lines" in str(_epc19.get("spacing"))
+      and "Rule 19.L: 'Water wells drilled after December 31, 2003" in str(_epc19.get("spacing"))
+      and str(_epc19.get("management_zones")).startswith("Rule 19.P draws one")
+      and str(_epc19.get("moratorium")).startswith("no moratorium appears in the rules; production may be cut by study")
+      and [_t.get("volume") for _t in _epc19.get("application_thresholds") or []] == [300],
+      "  Rule 19's limits by aquifer (half an acre-foot, the Carrizo's one), its spacing tables and the hydrocarbon "
+      "well's spacing, a brackish and saline management zone, study-area cuts, and the 300 acre-foot Tier II line")
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhpc19:
+    _dipc19 = next(_d for _d in _jspc19.load(_fhpc19)["districts"] if _d.get("name") == _KYpc19)
+_rwpc19 = next(_r for _r in _dtpc19.rows()[0] if _r["rules_key"] == _KYpc19)
+check(_dipc19.get("rules_key") == _KYpc19 and _dipc19.get("rules_status") == "VERIFIED"
+      and _rwpc19["next"].startswith("every topic is read") and _rwpc19["topics"]["management zones"],
+      "  the directory restamped finds the entry, and its row on the districts page leaves no topic open")
+_wpc19 = _rdpc19.water_readiness({"parcel.gcd": _KYpc19, "parcel.gross_acres": 200.0}, {"water_afy": 500.0})
+_lspc19 = [_x for _k in ("facts", "confirm", "penalties", "estimates") for _x in _wpc19.get(_k) or []]
+check(any(_x.startswith(f"{_KYpc19} caps production by aquifer: Alluvium 0.5 af/ac") for _x in _lspc19)
+      and f"{_KYpc19}: {_epc19.get('export')} — only if water leaves the district" in _wpc19["confirm"]
+      and not [_x for _x in _lspc19 if "not researched" in _x.lower()],
+      "  a parcel in the District reads its limits by aquifer and its transport permit, and nothing says the rules "
+      "were not researched")
+_txpc19 = None
+if _shpc19.which("pdftotext"):
+    _txpc19 = _sbpc19.run(["pdftotext", "-layout", _PFpc19, "-"], capture_output=True, text=True, timeout=300).stdout
+_hdpc19 = _rqpc19.hold(dict(_epc19, oilfield={"source_url": "-"}, source_url="-"), _txpc19) if _txpc19 else {}
+check(not _hdpc19.get("misses") and (not _txpc19 or _hdpc19.get("quotes", 0) >= 12),
+      "  every passage the entry quotes is the archived rulebook's own words, where pdftotext is on the machine "
+      f"({_hdpc19.get('quotes', 0)} quotes held)")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhpc19:
+    _pgpc19 = _fhpc19.read()
+_vpc19 = sum(1 for _r in _dtpc19.rows()[0] if _r["status"] == "VERIFIED")
+_npc19 = sum(1 for _r in _dtpc19.rows()[0] if _r["status"] == "NOT_RESEARCHED")
+check(f"| VERIFIED | {_vpc19} |" in _pgpc19 and f"| NOT_RESEARCHED | {_npc19} |" in _pgpc19 and _vpc19 >= 46
+      and _npc19 <= 5,
+      f"  the page counts {_vpc19} authorities VERIFIED and {_npc19} not researched, where it counted 45 and 6")
+del (_sppc19, _ppc19, _dtpc19, _rqpc19, _rdpc19, _jspc19, _ymlpc19, _hlpc19, _shpc19, _sbpc19, _KYpc19, _PFpc19,
+     _SHpc19, _fhpc19, _rupc19, _epc19, _hpc19, _dipc19, _rwpc19, _wpc19, _lspc19, _txpc19, _hdpc19, _pgpc19, _vpc19,
+     _npc19)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

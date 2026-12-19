@@ -6044,8 +6044,8 @@
     "square_miles":331.9,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=336697792002006&rn=RN101215747"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Plum Creek Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://www.pccd.org/"
@@ -8695,9 +8695,9 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":95,
+  "rules_held":96,
   "rules_matching_no_authority":[],
-  "rules_restamped":"2026-12-15",
+  "rules_restamped":"2026-12-19",
   "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{

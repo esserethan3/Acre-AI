@@ -6146,9 +6146,23 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
   Its smoke job, tests run 3739 (id 50420364135), passed every step from 00:45 to 00:51 UTC, in 6.1 minutes, on its
   first attempt: its checkout took 61 seconds. #308 merged with a merge commit, `47d055b6`, at 00:52 UTC. The push
-  that merged it started the full job on main, run 3740 (id 50421210901), which had not ended when this was written:
-  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
-  under that commit's `checks.sh`.
+  that merged it ran the full job, run 3740 (id 50421210901), from 00:52 to 01:06 UTC: every suite and the type
+  check passed, in 14.2 minutes, against run 3738's 17.6. The ETL suite took 6.9 minutes against 8.4, the app smoke
+  14 seconds against 23, the presentation suite 42 against 51, the portal suite 94 against 129, the tenancy suite 33
+  against 39 and the type check 60 against 82; the checkout took 49 seconds against 56. The job ended 15.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #309:* the open topics of five districts whose rulebooks were not held here, `cb614fcf`. `checks.sh`
+  passed in full in 18.4 minutes (01:26 to 01:45 UTC), its ETL suite at 9,527 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3741 (id 50427292065), passed every step from 01:45 to 01:50 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 63 seconds. #309 merged with a merge commit, `4fe9ee51`, at 01:50 UTC. The push
+  that merged it ran the full job, run 3742 (id 50427848941), from 01:50 to 02:10 UTC: every suite and the type
+  check passed, in 20.1 minutes, against run 3740's 14.2. The ETL suite took 9.6 minutes against 6.9, the app smoke
+  23 seconds against 14, the presentation suite 59 against 42, the portal suite 145 against 94, the tenancy suite 44
+  against 33 and the type check 108 against 60; the checkout took 49 seconds against 49. The job ended 9.9 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20469,3 +20483,74 @@ readings, from the fields that hold them; Neches and Trinity Valleys GCD's quote
 which CI's runner has too; all five rows leaving no topic open; every quote the held texts' own; and the page's
 counts. The block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's
 runner. The ETL suite passed in full on this machine: 9,527 checks, where it had 9,518, nine more.
+
+## Plum Creek CD's rules, read from the copy the repository archives (2026-12-19)
+
+**Why.** Plum Creek CD's row on the districts page said NOT_RESEARCHED: its site answers the reader HTTP 406. Yet
+the repository has held the District's rules since 2026-09-02, at
+`sources/districts/plum-creek-cd-rules-amended-2018-11-20.pdf` (sha256 `a5397093…`), when one rule of them was read
+for Caldwell County's record and nothing else. The District takes in 14,746 of that county's 24,988 parcels.
+
+**Is it the current rulebook?** Its Rule 34 says the rules were adopted on November 20, 2018 and took effect on
+December 16, 2018. The District's site cannot be asked, but TWDB publishes its management plans. TWDB's copy of the
+amended plan approved on December 8, 2023 (sha256 `0dbfcb58…`), fetched once by the rules reader's route, says the
+District recently revised its rules, the latest revision effective December 16, 2018. The amended plan of January
+2019, fetched the same way, does not carry the rules. So the archived copy is the District's rulebook as of December
+2023, and the entry says that a later revision cannot be seen from here. Neither plan is kept.
+
+### What was read
+
+- **Limits by aquifer (Rule 19).** A Tier I permit, 300 acre-feet a year or less and not for municipal use, and a
+  Tier II permit, more than 300 or any municipal well, are held to half an acre-foot per acre a year in the
+  Alluvium, Leona, Wilcox, Reklaw and Queen City, and one in the Carrizo, where a Tier I Carrizo well of 200 gallons
+  a minute is held to half. The figures are presumptive and a test well can change them; a Tier II permit's limits
+  are set on its test well. Water of 1,000 mg/L or more of dissolved solids may use the Brackish-Saline table
+  instead, set wholly on drawdown tests. A non-exempt agricultural well may hold 100 acre-feet a year on 200 acres
+  or more, or half an acre-foot per acre on a smaller tract (Rule 5).
+- **Spacing.** Setbacks from the property lines and distances between wells by aquifer and tier: in Tier I, 50 feet
+  from the lines everywhere and 100 to 450 feet between wells; in Tier II, 100 to 500 feet from the lines. A water
+  well drilled after 2003 for hydrocarbon production meets the spacing unless no space is available within 300 feet
+  of the production well or the central injection station (Rule 19.L).
+- **Exemptions.** A domestic well held to 25,000 gallons a day, but not one serving a subdivision that needs a plat
+  under Local Government Code chapter 232; a livestock or poultry well on more than ten acres; and a rig supply well
+  on the same lease or in the same field as the rig. Each is registered.
+- **Export.** A transport permit before water leaves the District for customers outside it (Rule 23.A), none for
+  treatment or temporary storage (Rule 23.C).
+- **Curtailment.** No moratorium. Where monitor wells show average drawdown of a quarter of the aquifer thickness,
+  or permitted wells half the column between the aquifer bottom and their first level, the Board may draw a study
+  area and, after a hearing, limit pumping in its permits (Rule 20).
+- **Management zones.** Rule 19.P draws one: the brackish and saline zone, from the Edwards Aquifer's bad water line
+  down gradient to the District's southern boundary.
+
+**No oilfield block.** A block names its document's address and hash, and the refresh workflow's quarterly change
+check asks that address. This copy has none the reader may ask: the District's site is on the record of refusals. So
+the oilfield rules go in a note: the rig supply exemption of Rule 10.D, and Rule 10.D.3's promise that a permit is
+not denied only because its water is for hydrocarbon production. A block can follow when the District's rules can be
+read where it posts them, or it sends them. Its export field is kept short, as the water read prints an entry's own
+export field where no block answers.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| VERIFIED, NOT_RESEARCHED | 45, 6 | 46, 5 |
+| authorities whose rules are held | 95 | 96 |
+| production limit, spacing, permit threshold held | 54, 86, 91 | 55, 87, 92 |
+| curtailment, export, management zones, adopted date held | 78, 85, 19, 94 | 79, 86, 20, 95 |
+| rows with no topic left to read | 61 | 62 |
+
+The directory is restamped from the store, so Plum Creek CD's row carries the entry's key and status. The seven
+golden rows that read the store by hash were stale with no word moved, and are stamped again: none of them reads the
+District.
+
+### Tests
+
+A new block of six checks: the entry against the archived PDF's sha256, its readings, the directory and its row on
+the page, a parcel's water read, every quote held to the PDF's text where pdftotext is on the machine (the text is
+made in memory, and none of it is kept), and the page's counts. Three checks of 2026-12-15 held the state this entry
+changes, and are restated with their reasons: that an entry without a block prints no export line (one prints its
+own export field where the field names a permit, as the read was built to), the cap of 91 permit thresholds held (92
+now), and the two entries holding figures by aquifer in the older form (three now). The hand-kept coverage page,
+`platform/docs/water-coverage.md`, carries the new arithmetic, 96 held + 5 unread + 0 incomplete = 101, and its
+split brought up to the table's. The ETL suite passed in full on this machine: 9,533 checks, where it had 9,527, six
+more.

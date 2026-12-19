@@ -6288,10 +6288,20 @@ record cites by hash is on `main`.
   19.5 minutes (11:34 to 11:53 UTC), its ETL suite at 9,569 checks on this machine. Its runner-parity stage found
   no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3766
   (id 50484169721), passed every step from 11:54 to 12:00 UTC, in 5.6 minutes, on its first attempt: its checkout
-  took 62 seconds. #321 merged with a merge commit, `9f00c590`, at 12:00 UTC. The push that merged it started the
-  full job on main, run 3767 (id 50484714810), which had not ended when this was written: its figures are owed to
-  the next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  took 62 seconds. #321 merged with a merge commit, `9f00c590`, at 12:00 UTC. The push that merged it ran the full
+  job, run 3767 (id 50484714810), from 12:00 to 12:15 UTC: every suite and the type check passed, in 14.8 minutes,
+  against run 3765's 20.8. The ETL suite took 7.3 minutes against 10.3, the app smoke 16 seconds against 6, the
+  presentation suite 43 against 63, the portal suite 96 against 137, the tenancy suite 35 against 53 and the type
+  check 61 against 101; the checkout took 58 seconds against 65. The job ended 15.2 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #322:* a district's zones and curtailment rules in the oilfield lens, `bc1a958d`. `checks.sh` passed
+  in full in 23.7 minutes (12:17 to 12:41 UTC), its ETL suite at 9,571 checks on this machine. Its runner-parity
+  stage ran the source a change to `platform/etl` reaches, the earthquakes, which passed in 150 seconds. Its smoke
+  job, tests run 3768 (id 50488659056), passed every step from 12:41 to 12:47 UTC, in 6.1 minutes, on its first
+  attempt: its checkout took 63 seconds. #322 merged with a merge commit, `67fcff21`, at 12:49 UTC. The push that
+  merged it started the full job on main, run 3769 (id 50489405025), which had not ended when this was written: its
+  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21139,3 +21149,38 @@ A new block of two checks: Clearwater UWCD's two facts in the supply part, with 
 place, whether or not the supply row speaks; and none for a dissolved district or one the store does not hold, and
 one for the Edwards Aquifer Authority, whose entry holds its pools and no curtailment brief. The ETL suite passed in
 full on this machine: 9,571 checks, where it had 9,569, two more.
+
+## A district's spacing rules in brief, in the water read and the oilfield lens (2026-12-19)
+
+Eighty entries of `district_rules.yaml` hold, in `spacing`, a reading of how far a new well stands from the
+property lines and from other wells. The water read said none of it: it asked the district for the spacing with the
+rest of the operating permit. Twenty now hold `spacing_in_brief`: the first twenty in the store's order that hold a
+reading, but Garza County UWCD's and Lone Wolf GCD's, whose rules are scans, and Uvalde County UWCD's, whose
+distances were not extracted. Each says the rule in one sentence written from the entry's own reading (`says`),
+with no word the developer presentation drops. Sixteen give the one distance from every property line the rules ask
+of a well they name (`line_ft`, with `line_for`), the least they set where it grows with a well's size: from 50
+feet, at North Texas, Prairielands, Upper Trinity, Post Oak Savannah and Brazos Valley GCDs and Evergreen UWCD, to
+330, at Sterling County UWCD outside the City of Sterling City. Four give none: Middle Trinity GCD's distance from
+the line turns on the management zone, Trinity Glen Rose GCD lets a pressure-cemented well come nearer, and
+Bluebonnet GCD and Clearwater UWCD state no figure in text. Three ask the district what the rules leave to it:
+Bluebonnet GCD the spacing it would set from an application's report, Clearwater UWCD the figures of its three
+images, and Prairielands GCD the distance its formula gives a larger well.
+
+The water read says the rule as a fact of the district, after its management zones and its rules on curtailment. A
+tract smaller than a circle whose radius is that distance has no point that far from all its lines, whatever its
+shape: were it one circle, its centre would lie nearer the edge. The read then asks whether the district would
+grant an exception to its spacing rule. Of a Sterling County tract of 5 acres it says that, were the tract one
+circle, its centre would lie 263 feet from the edge, short of the 330 feet the rules ask; a circle of 330 feet is
+7.85 acres. The research plan sends the question to the district, and so the inquiry letter asks it. No score,
+penalty or estimate moves.
+
+The oilfield lens's supply part says the same sentence, dated as the district's other rules are
+(`districtoilfield.briefs`). Clearwater UWCD's facts there are now three, its zones, its curtailment and its
+spacing, and the lens block's check is restated for the third. The inquiry letter to Clearwater UWCD asks five of
+the district's own questions where it asked four, the figures of its spacing images the fourth, and the letter
+block's check is restated for it.
+
+Sixty entries still hold their spacing only in the reading, for the next batches in the store's order. A new block
+of three checks holds the twenty briefs, the read of a small Sterling County tract either side of 7.85 acres, and
+each entry's one fact, its one question at most, its unmoved score and the lens's sentence. The ETL suite passed in
+full on this machine: 9,574 checks, where it had 9,571.

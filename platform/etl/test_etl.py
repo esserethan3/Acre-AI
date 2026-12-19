@@ -56340,7 +56340,9 @@ _svl19 = {"county": "Bell", "apn": "R000", "target": _tvl19, "overview": _ovl19,
 _qvl19 = _vfvl19.district_questions(_svl19, "Clearwater UWCD")
 _lvl19 = _vfvl19.letter("water", _svl19, "Clearwater UWCD", "a question")
 _bvl19 = {_r["kind"]: _r["body"] for _r in _vfvl19.plan(_svl19)}
-check(len(_qvl19) == 4 and not any(_q.startswith("Clearwater UWCD") for _q in _qvl19)
+# Restated 2026-12-19: Clearwater UWCD's spacing question is a fifth (the spacing block, at the end)
+check(len(_qvl19) == 5 and not any(_q.startswith("Clearwater UWCD") for _q in _qvl19)
+      and _qvl19[3].startswith("the spacing, column pipe size, tract size and property-line setback that Figures")
       and _qvl19[1].startswith("which of its five management zones this tract lies in")
       and _qvl19[2] == ("whether proportional adjustment regulations are in force in the management zone this "
                         "tract lies in")
@@ -56385,9 +56387,11 @@ _bflz19 = [_f for _f in _cwlz19 if _f["row"] == "district_rules_in_brief"]
 _rowslz19 = [_f["row"] for _f in _cwlz19]
 _spklz19 = [_f for _f in _suplz19("Clearwater UWCD", {_ollz19.PARTS[0][3][0][0]: "the supply row speaks"})
             if _f["row"] == "district_rules_in_brief"]
-check(_dolz19.briefs("Clearwater UWCD") == [_f["text"] for _f in _bflz19] and len(_bflz19) == 2
+# Restated 2026-12-19: Clearwater UWCD's spacing in brief is a third fact (the spacing block below)
+check(_dolz19.briefs("Clearwater UWCD") == [_f["text"] for _f in _bflz19] and len(_bflz19) == 3
       and _bflz19[0]["text"].startswith("Clearwater UWCD's management zones: five, drawn in the rules")
       and _bflz19[1]["text"].startswith("Clearwater UWCD's rules on curtailment: by proportional adjustment")
+      and _bflz19[2]["text"].startswith("Clearwater UWCD's rules on spacing: a non-exempt well drilled since")
       and all(_f["reach"].startswith("Clearwater UWCD, the parcel's groundwater district") for _f in _bflz19)
       and all(set(_f["stores"]) == {"data/water/district_rules.yaml", "data/overlays/gcd.geojson"} for _f in _bflz19)
       and [_f["text"] for _f in _spklz19] == [_f["text"] for _f in _bflz19]
@@ -56402,6 +56406,99 @@ check(_dolz19.briefs("Starr County GCD") == [] and _dolz19.briefs("Example GCD")
       and len(_dolz19.briefs("Edwards Aquifer Authority")) == 1,
       "  none for a dissolved district or one the store does not hold, and one where the entry holds only its zones")
 del _splz19, _dolz19, _ollz19, _suplz19, _cwlz19, _bflz19, _rowslz19, _spklz19
+
+# -------------------- a district's spacing rules in brief, said in the water read (2026-12-19)
+# Eighty entries hold, in `spacing`, a reading of how far a new well stands from the property lines and from other
+# wells, and the water read said none of it: it asked for the spacing with the rest of the operating permit. Twenty
+# now hold `spacing_in_brief`, the first twenty in the store's order but two whose rules are scans and one whose
+# distances were not extracted: one sentence of the rule, the one distance from every property line the rules ask of
+# a well they name, where they ask one, and what to ask the district where the rules leave the figure to it. The read
+# says the rule as a fact of the district. A tract smaller than a circle of that radius has no point that far from
+# all its lines, whatever its shape, and the read asks whether the district would grant an exception. No score
+# moves, and the oilfield lens says the same sentence in its supply part.
+print("\na district's spacing rules in brief, said in the water read")
+_pathsp19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import readiness as _rdsp19                                                   # noqa: E402
+import research as _rssp19                                                    # noqa: E402
+import present as _prsp19                                                     # noqa: E402
+import districtoilfield as _dosp19                                            # noqa: E402
+sys.path[:] = _pathsp19
+_ensp19 = _rdsp19.district_rules()
+_brsp19 = {_k: _v["spacing_in_brief"] for _k, _v in _ensp19.items() if isinstance(_v.get("spacing_in_brief"), dict)}
+_firstsp19 = [_k for _k, _v in _ensp19.items() if _v.get("spacing")][:23]
+_STsp19 = "Sterling County Underground Water Conservation District"
+check(list(_brsp19) == [_k for _k in _firstsp19
+                        if _k not in ("Garza County UWCD", "Lone Wolf GCD", "Uvalde County UWCD")]
+      and len(_brsp19) == 20
+      and all(set(_v) <= {"says", "line_ft", "line_for", "ask"} and _v.get("says")
+              and not str(_v["says"]).endswith(".") and ("line_ft" in _v) == ("line_for" in _v)
+              and ("line_ft" not in _v or (type(_v["line_ft"]) is int and _v["line_ft"] > 0))
+              and not _prsp19.OILGAS.search(str(_v["says"])) for _v in _brsp19.values())
+      and sorted(_k for _k, _v in _brsp19.items() if "line_ft" not in _v)
+      == ["Bluebonnet GCD", "Clearwater UWCD", "Middle Trinity GCD",
+          "Trinity Glen Rose Groundwater Conservation District"]
+      and sorted(_k for _k, _v in _brsp19.items() if _v.get("ask"))
+      == ["Bluebonnet GCD", "Clearwater UWCD", "Prairielands GCD"]
+      and max(_v.get("line_ft", 0) for _v in _brsp19.values()) == 330 == _brsp19[_STsp19]["line_ft"],
+      "twenty entries hold their spacing reading in brief, the first twenty in the store's order but two scans and "
+      "one not extracted: a sentence with no word the developer presentation drops, a distance from every property "
+      "line with the well it is asked of where the rules ask one, and a question where they leave it to the district")
+
+
+def _rdsp(gcd, acres=200.0, bare=False):
+    """The water read of a made-up parcel in a district; bare, with the district's entry read without its brief."""
+    rd = lambda: _rdsp19.water_readiness({"parcel.gcd": gcd, "parcel.county": "Nowhere",   # noqa: E731
+                                          "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres},
+                                         {"water_afy": 300.0})
+    if not bare:
+        return rd()
+    r = {_k: _v for _k, _v in _ensp19[gcd].items() if _k != "spacing_in_brief"}
+    orig = _rdsp19.district_rule
+    _rdsp19.district_rule = lambda g: (gcd, r)
+    try:
+        return rd()
+    finally:
+        _rdsp19.district_rule = orig
+
+
+_smsp19, _edsp19, _owsp19 = _rdsp(_STsp19, 5.0), _rdsp(_STsp19, 7.8), _rdsp(_STsp19, 7.9)
+_exsp19 = [_x for _x in _smsp19["confirm"] if "exception to its spacing rule" in _x]
+check([_f for _f in _smsp19["facts"] if "'s rules on spacing: " in _f][0].startswith(
+          f"{_STsp19}'s rules on spacing: no new well is drilled closer than 330 feet to any property line, except "
+          "within the City of Sterling City (Rule 5.102(b)); a non-exempt well stands 660 feet")
+      and _exsp19 == [f"{_STsp19}: whether it would grant an exception to its spacing rule for a well on this "
+                      "tract — were its 5.0 acres one circle, the centre would lie 263 feet from the edge, short of "
+                      "the 330 feet the rules ask of a new well outside the City of Sterling City"]
+      and any("the centre would lie 328 feet from the edge, short of the 330 feet" in _x for _x in _edsp19["confirm"])
+      and not any("exception to its spacing rule" in _x for _x in _owsp19["confirm"])
+      and all((_c["method"], _c["request_kind"], _c["authority"]) == ("ask", "water", _STsp19)
+              for _c in [_rssp19.classify(_exsp19[0], {"gcd": _STsp19}, "water")])
+      and all(_smsp19[_x] == _rdsp(_STsp19, 5.0, bare=True)[_x] for _x in ("score", "penalties", "estimates")),
+      "the read says Sterling County UWCD's spacing, and of 5 acres, or 7.8, that were the tract one circle its centre "
+      "would lie short of the 330 feet the rules ask, so it asks the district for an exception, which the research "
+      "plan sends to the district; of 7.9 acres it asks nothing, a circle of 330 feet being 7.85 acres")
+_dfsp19 = []
+for _k in sorted(_brsp19):
+    _with, _without = _rdsp(_k), _rdsp(_k, bare=True)
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rssp19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or len(_extra) != 1
+            or not _extra[0].startswith(f"{_k}'s rules on spacing: {_brsp19[_k]['says']} (")
+            or _ask != ([f"{_k}: {_brsp19[_k]['ask']}"] if _brsp19[_k].get("ask") else [])
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)
+            or _dosp19.briefs(_k)[-1] != f"{_k}'s rules on spacing: {_brsp19[_k]['says']}"):
+        _dfsp19.append(_k)
+check(not _dfsp19,
+      f"  each of the {len(_brsp19)} entries adds its one fact to the read of 200 acres and at most its one question, "
+      "which the research plan sends to the district, moves no score, penalty or estimate, and gives the oilfield "
+      f"lens the same sentence ({_dfsp19 or 'none differs'})")
+del (_pathsp19, _rdsp19, _rssp19, _prsp19, _dosp19, _ensp19, _brsp19, _firstsp19, _STsp19, _rdsp, _smsp19, _edsp19,
+     _owsp19, _exsp19, _dfsp19, _k, _with, _without, _extra, _ask, _route)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

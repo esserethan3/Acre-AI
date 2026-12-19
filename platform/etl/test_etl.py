@@ -56848,6 +56848,55 @@ check("<div>${acsWhere(hm.hpi)} house prices</div><div>${hpiText(hm.hpi)}</div>"
       "fiber at nought in the census block at the tract's centre")
 del _srcfh19, _nsfh19, _nfh19, _pathfh19, _mkfh19, _lafh19, _lcfh19, _dlfh19, _mlfh19, _ilfh19, _srcpjfh19
 
+# -------------------- the film names each water plan, and the readiness text a target as it states (2026-12-19)
+# The film's water line said "the State Water Plan projects Lampasas County's demand at 5,427 acre-feet a year in
+# 2030": the 2022 plan's figure, where the page holds beside it the 2027 cycle's, from the regional plans adopted in
+# 2026, 6,230. Loving County's is 7,542 in the one and 12,050 in the other. The builder's line names the 2022 plan and
+# gives the 2027 cycle's 2030 demand, read from the line's whole text, since the card's head stops at its first dash.
+# The readiness text said "0 MW · 0 acre-ft/yr" of a land investment, which states neither; it says only what a
+# target states now, and the sweep holds the text's target line, which none of its lists held.
+print("\nthe film names each water plan, and the readiness text a target as it states")
+_srcpl19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nspl19 = {"re": _re}
+exec(_re.search(r"^PLAN = re\.compile\(.*?(?=^def )", _srcpl19, _re.M | _re.S).group(0), _nspl19)
+exec(_re.search(r"^def plan_line\(.*?(?=^\S)", _srcpl19, _re.M | _re.S).group(0), _nspl19)
+_pathpl19 = list(sys.path)
+sys.path[:0] = [_REPO, os.path.join(_REPO, "platform", "etl"), os.path.join(_REPO, "platform", "qa")]
+import sitelines as _slpl19                                                   # noqa: E402
+import waterplan as _wppl19                                                   # noqa: E402
+import readiness as _rdpl19                                                   # noqa: E402
+import engine_sweep as _espl19                                                # noqa: E402
+sys.path[:] = _pathpl19
+_plpl19 = _nspl19["plan_line"]
+_lapl19 = _plpl19("Lampasas", _slpl19.water_plan_line({"parcel.county": "Lampasas"}))
+_lvpl19 = _plpl19("Loving", _slpl19.water_plan_line({"parcel.county": "Loving"}))
+_d27pl19 = {_c: f"{_wppl19.cycle(_c, '2027')['demand']['2030']:,.0f}" for _c in ("Lampasas", "Loving")}
+_hdpl19 = ("state water plan: Lampasas County's water user groups project demand of 5,427 acre-ft/yr in 2030 and "
+           "6,419 in 2070 against existing supply of 4,442 in 2030; identified needs")
+check(_lapl19 == "And the region: the 2022 State Water Plan projects Lampasas County's demand at 5,427 acre-feet a "
+                 "year in 2030 and 6,419 in 2070, against 4,442 of existing supply in 2030; the regional plans "
+                 f"adopted in 2026 for the 2027 plan put its 2030 demand at {_d27pl19['Lampasas']}."
+      and _lvpl19.startswith("And the region: the 2022 State Water Plan projects Loving County's demand at 7,542 ")
+      and _lvpl19.endswith(f"put its 2030 demand at {_d27pl19['Loving']}.")
+      and _plpl19("Lampasas", _hdpl19) == "And the region: the State Water Plan projects Lampasas County's demand at "
+                                         "5,427 acre-feet a year in 2030 and 6,419 in 2070, against 4,442 of existing "
+                                         "supply in 2030."
+      and _plpl19("Lampasas", "no figures here") is None
+      and "said = plan_line(c, plan.get(\"text\") or plan[\"head\"]) if plan else None" in _srcpl19,
+      "the film names the 2022 State Water Plan beside its figures and gives the 2027 cycle's 2030 demand, "
+      f"{_d27pl19['Lampasas']} acre-feet in Lampasas County and {_d27pl19['Loving']} in Loving County; from the "
+      "card's head alone it names no plan")
+_tlpl19 = _rdpl19.readiness_text(_rdpl19.readiness({"parcel.gross_acres": 300.0}, "land")).split("\n")[1]
+_tdpl19 = _rdpl19.readiness_text(_rdpl19.readiness({"parcel.gross_acres": 300.0}, "data_center")).split("\n")[1]
+check(_tlpl19 == "target: land investment · 100–5,000 acres"
+      and _tdpl19 == "target: data center · 150 MW · 1,500 acre-ft/yr · 200–600 acres"
+      and not _espl19.defects(_tlpl19) and _espl19.defects("target: land investment · 0 MW · 0 acre-ft/yr")
+      and "hits += defects(text.split(\"\\n\")[1])" in open(_espl19.__file__, encoding="utf-8").read(),
+      "  and the readiness text says a land investment's target with no load or need and a data center's with both; "
+      "the sweep holds that line, and would have caught the noughts")
+del _srcpl19, _nspl19, _pathpl19, _slpl19, _wppl19, _rdpl19, _espl19, _plpl19, _lapl19, _lvpl19, _d27pl19, _hdpl19
+del _tlpl19, _tdpl19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

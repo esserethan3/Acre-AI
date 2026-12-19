@@ -6233,9 +6233,22 @@ record cites by hash is on `main`.
   runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 141 seconds,
   passing. Its smoke job, tests run 3755 (id 50457562711), passed every step from 07:02 to 07:08 UTC, in 5.7
   minutes, on its first attempt: its checkout took 53 seconds. #316 merged with a merge commit, `36e1b946`, at
-  07:08 UTC. The push that merged it started the full job on main, run 3756 (id 50458136266), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  07:08 UTC. The push that merged it ran the full job, run 3756 (id 50458136266), from 07:08 to 07:29 UTC: every
+  suite and the type check passed, in 20.7 minutes, against run 3754's 15.1. The ETL suite took 9.8 minutes against
+  7.4, the app smoke 17 seconds against 15, the presentation suite 58 against 43, the portal suite 144 against 97,
+  the tenancy suite 44 against 35 and the type check 104 against 71; the checkout took 83 seconds against 54. The
+  job ended 9.3 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #317:* the management zones a district's rules draw, said in the water read, `46f31637`. A first run
+  of `checks.sh`, on an earlier form of that commit, started at 07:40 UTC and stopped at 08:00 in its type check:
+  Pyright found `zone_placed` reading a mapping it had not narrowed to one, and nothing was pushed. Started again
+  on the commit that narrows it, `checks.sh` passed in full in 19.3 minutes (08:03 to 08:22 UTC), its ETL suite at
+  9,559 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3757 (id 50464861218), passed every step from
+  08:22 to 08:28 UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #317 merged with a merge
+  commit, `93c58abe`, at 08:30 UTC. The push that merged it started the full job on main, run 3758 (id
+  50465583979), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20910,3 +20923,39 @@ the district, with the score, the penalties and the estimates as they were witho
 on this machine: 9,559 checks, where it had 9,555, four more. One older check is restated: Central Texas GCD's read
 had two facts and has three, and the check counts the other two. The seven golden rows that read the store by hash
 were stale with no word moved, and are stamped again.
+
+## Headwaters GCD's figure held to its East Kerr zone (2026-12-19)
+
+**Why.** Headwaters GCD's rules cap a new Operating Permit at up to 65,000 gallons an acre a year in the East Kerr
+Management Zone, mapped in Appendix D of the rules, and at up to 80,000 in the rest of Kerr County (Rules 7.A.1 and
+7.A.3). The entry held the 80,000, 0.245 acre-feet, as its figure, and the water read multiplied it out on every Kerr
+County tract. A need between the two figures was called supported, and scored so, on a tract that may lie in the zone.
+The section above left this as the next step.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** The entry's figure is the zone's 65,000 gallons, 0.199 acre-feet, the lower
+  of the two, and `figure_by_management_zone` holds the 80,000 of the rest of Kerr County beside it, with the
+  sentence and the rules that set them: the form Colorado County GCD's two zones take. The basis keeps its
+  quotations and adds a sentence saying which figure the scalar is. The entry's `zones_in_brief` went: the figure
+  asks for the zone itself, and would have asked twice.
+- **What the read says.** The tract's figure is multiplied out at the zone's figure, the rest of the county's beside
+  it, and the District is asked which zone the tract lies in. On 200 acres, 40 acre-feet a year in the zone and 49
+  outside it: a need of 30 is supported, as before; one of 45 now turns on the zone, where it was called supported,
+  and scores eight points less; one of 60 is short in either zone.
+
+### What is not done
+
+- **No zone is mapped here.** A Kerr County tract's zone is on the District's map, and the read asks for it.
+- **Stored text keeps the older figure.** The Hill Country video's stored reads (its `properties.json`) say 0.245
+  of one Kerr County tract, until that script is next run against the portal.
+- **The rest of Rule 7** is as it was read: permits issued in the zone before June 15, 2022 keep 80,000 gallons,
+  and the read speaks of a new permit.
+
+### Tests
+
+A new block of three checks: the entry's two figures and its basis, the read's cap sentence and its question, and
+the read at three needs on 200 acres. Three older checks are restated: the conversion check holds both figures, the
+zones block counts sixteen briefs, Headwaters GCD now among the districts whose figure turns on a zone, and
+Colorado County GCD's block allows a second entry with a figure by zone. The ETL suite passed in full on this
+machine: 9,562 checks, where it had 9,559, three more.

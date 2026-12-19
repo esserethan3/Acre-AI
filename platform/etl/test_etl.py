@@ -51341,7 +51341,8 @@ check(len(_fmlp15) == 1 and " — 100 acre-ft/yr on this tract's 200 acres, for 
       # Restated 2026-12-19: the builder's pattern reads a volume under an acre-foot too (the narration block)
       and _rxlp15.pattern.replace("([\\d,]+)", "((?:under )?[\\d,.]+)") in _nrlp15
       and '", for each aquifer layer under the land" in cap' in _nrlp15
-      and "on this tract{each}." in _nrlp15
+      # Restated 2026-12-19: a figure set by management zone is said between the tract and the layers (the zone block)
+      and "on this tract{zone_said(cap)}{each}." in _nrlp15
       and any("supports 80 acre-ft/yr on this acreage alone" in e for e in _m8lp15["estimates"])
       and _m8lp15["score"] - _m0lp15["score"] == 8.0,
       "McMullen GCD's half acre-foot is said for each aquifer layer under the land, in the water read and by the "
@@ -56603,7 +56604,8 @@ check([_capnr19.search(_f).groups() for _f in _capsnr19] == [("0.5", "100"), ("0
           "about 1,000 acre-feet"]
       and 'on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"' in _srcnr19
       and "{acre_feet(m.group(1))} per contiguous acre" in _srcnr19
-      and "{acre_feet(on)} on this tract{each}." in _srcnr19
+      # Restated 2026-12-19: a figure set by management zone is said between the tract and the layers (the zone block)
+      and "{acre_feet(on)} on this tract{zone_said(cap)}{each}." in _srcnr19
       and "m = CAP.search(cap)" in _srcnr19 and "acre-ft/yr\", cap)" not in _srcnr19,
       "the narration builder's own pattern reads McMullen GCD's cap sentence of 200 acres, of 1 acre at 0.50 acre-feet "
       "and of a sliver at under 0.01, where it read the first alone; it says one acre-foot as one and the rest with "
@@ -57093,6 +57095,41 @@ check("the tract's median household income $64,250 (ACS 5-year)" in _l1in19
       "the growth line names the census tract whose median household income it gives, says the survey, and says the "
       "Census's top code in its words, never as dollars")
 del _slin19, _l1in19, _l2in19
+
+# -------------------- the film says a figure set by management zone as the page says it (2026-12-19)
+# Two districts set their production figure by management zone, and the record does not place a tract in a zone: the
+# page gives the lower figure, names its zone, and gives the other's beside it. The film's cap line read only the
+# first figure: of a Colorado County GCD tract it would have said 1 acre-foot an acre, Management Zone 2's, and left
+# out Management Zone 1's 10.5 acre-feet as an average over three years.
+print("\nthe film says a figure set by management zone as the page says it")
+_srccz19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nscz19 = {"re": _re}
+for _ncz19 in ("acre_feet", "zone_said"):
+    exec(_re.search(r"^def " + _ncz19 + r"\(.*?(?=^\S)", _srccz19, _re.M | _re.S).group(0), _nscz19)
+_zscz19 = _nscz19["zone_said"]
+_rdcz19 = open(os.path.join(_REPO, "readiness.py"), encoding="utf-8").read()
+_f1cz19 = ("Colorado County Groundwater Conservation District's rules cap production at 1 acre-ft per "
+           "contiguous acre a year \u2014 3,000 acre-ft/yr on this tract's 3,000 acres, the figure of "
+           "Management Zone 2; in Management Zone 1 it is 10.5 as an average over three years, 31,500 "
+           "acre-ft/yr on this tract, and the record does not place the tract in a zone (Rule 3.4.7)")
+_f2cz19 = ("Headwaters Groundwater Conservation District's rules cap production at 0.199 acre-ft per "
+           "contiguous acre a year \u2014 597 acre-ft/yr on this tract's 3,000 acres, the figure of the "
+           "East Kerr Management Zone; in the rest of Kerr County it is 0.245, 735 acre-ft/yr on this "
+           "tract, and the record does not place the tract in a zone")
+check(_zscz19(_f1cz19) == ", the figure of Management Zone 2; in Management Zone 1 they allow 10.5 "
+      "acre-feet an acre as an average over three years, about 31,500 acre-feet on this tract, and the "
+      "record does not place the tract in a zone"
+      and _zscz19(_f2cz19) == ", the figure of the East Kerr Management Zone; in the rest of Kerr County "
+      "they allow 0.245 acre-feet an acre, about 735 acre-feet on this tract, and the record does not place "
+      "the tract in a zone"
+      and _zscz19("X's rules cap production at 2 acre-ft per contiguous acre a year \u2014 6,000 acre-ft/yr "
+                  "on this tract's 3,000 acres") == "" and _zscz19(None) == ""
+      and ", the figure of {zone_low}; in {zone_high} it is {zone_most:g}{counted}, " in _rdcz19
+      and "acre-ft/yr on this tract, and the record does not " in _rdcz19
+      and "on this tract{zone_said(cap)}{each}." in _srccz19,
+      "the film's cap line says a figure set by management zone with the other zone's beside it, as the "
+      "page does, and nothing more where the district sets one figure")
+del _srccz19, _nscz19, _ncz19, _zscz19, _rdcz19, _f1cz19, _f2cz19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

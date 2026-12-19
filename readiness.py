@@ -404,6 +404,29 @@ def aquifers_under_line(name: str, listed, rec: dict) -> str | None:
     return f"{head}; none of the aquifers {name}'s rules list by name lies within them"
 
 
+def zone_placed(brief: dict, county) -> str | None:
+    """Where the record's county settles which of a district's management zones a tract lies in, the sentence that
+    says so: the zone whose whole counties hold it (by_county, with otherwise for the district's other counties), or
+    that it lies in none where every zone lies in other counties (in_counties). None where the county does not settle
+    it, or the record names no county."""
+    named = " ".join(str(county or "").split())
+    if not named:
+        return None
+    key = named.lower()
+    by_county = brief.get("by_county")
+    by_county = by_county if isinstance(by_county, dict) else {}
+    for zone, counties in by_county.items():
+        if key in {" ".join(str(c).lower().split()) for c in counties or []}:
+            return f"the record's county, {named}, places the tract in {zone}"
+    if by_county and brief.get("otherwise"):
+        return f"the record's county, {named}, places the tract in {brief['otherwise']}"
+    inside = [str(c) for c in brief.get("in_counties") or []]
+    if inside and key not in {" ".join(c.lower().split()) for c in inside}:
+        return (f"the record's county, {named}, is outside every zone the rules draw, all of which lie in "
+                + _the_list(inside) + (" County" if len(inside) == 1 else " Counties"))
+    return None
+
+
 def water_shortfall(penalties) -> str | None:
     """Of a water read's penalties, the first that says the target's need is over what the district's rules allow
     the tract, or over what the district or the utility confirmed: the one a what-if table flags as water short.
@@ -1071,6 +1094,23 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         stated = threshold_rule(name, th)
                         if stated:
                             c["facts"].append(stated)
+                # THE MANAGEMENT ZONES A DISTRICT'S RULES DRAW (2026-12-19). Seventeen entries hold, in
+                # `management_zones`, the zones their rules draw: lines on a map, groups of whole counties, aquifers,
+                # kinds of water. What turns on the zone differs from one district to the next (a figure, a spacing,
+                # a cut in drought), and the read said none of it. Such an entry holds `zones_in_brief`: what the
+                # zones are and what turns on them, and where the record's county settles the zone, the counties.
+                # The zones are said as a fact of the district; the tract's zone is named where its county settles
+                # it, and asked of the district where it does not. Nothing is scored: the figures the read
+                # multiplies out are as they were, and two districts whose figure turns on a zone (Middle Trinity's
+                # counties and Colorado County's line) hold no brief, since the read says their zones already.
+                brief = rule.get("zones_in_brief")
+                if isinstance(brief, dict) and brief.get("says"):
+                    c["facts"].append(f"{name}'s management zones: {brief['says']} ({cite})")
+                    placed = zone_placed(brief, rec.get("parcel.county"))
+                    if placed:
+                        c["facts"].append(placed)
+                    elif brief.get("ask"):
+                        c["confirm"].append(f"{name}: {brief['ask']}")
                 # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
                 export = export_statement(rule)
                 if export:

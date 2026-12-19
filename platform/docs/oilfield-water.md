@@ -6220,11 +6220,22 @@ record cites by hash is on `main`.
 - *2026-12-19, #315:* four site lines an exploratory sweep found printing a missing value, `f27531e2`. `checks.sh`
   passed in full in 21.5 minutes (06:02 to 06:24 UTC), its ETL suite at 9,553 checks on this machine. Its
   runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 146 seconds,
-  passing. Its smoke job, tests run 3753 (id 50454121664), passed every step from 06:24 to 06:29 UTC, in 5.2 minutes,
-  on its first attempt: its checkout took 51 seconds. #315 merged with a merge commit, `4441f238`, at 06:30 UTC. The
-  push that merged it started the full job on main, run 3754 (id 50454647809), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit after
-  it, under that commit's `checks.sh`.
+  passing. Its smoke job, tests run 3753 (id 50454121664), passed every step from 06:24 to 06:29 UTC, in 5.2
+  minutes, on its first attempt: its checkout took 51 seconds. #315 merged with a merge commit, `4441f238`, at
+  06:30 UTC. The push that merged it ran the full job, run 3754 (id 50454647809), from 06:30 to 06:45 UTC: every
+  suite and the type check passed, in 15.1 minutes, against run 3752's 17.3. The ETL suite took 7.4 minutes against
+  8.2, the app smoke 15 seconds against 19, the presentation suite 43 against 50, the portal suite 97 against 115,
+  the tenancy suite 35 against 38 and the type check 71 against 81; the checkout took 54 seconds against 77. The
+  job ended 14.9 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #316:* two more site lines a typed sweep found printing a missing value, `a7bcb8d3`. `checks.sh`
+  passed in full in 20.7 minutes (06:41 to 07:02 UTC), its ETL suite at 9,555 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 141 seconds,
+  passing. Its smoke job, tests run 3755 (id 50457562711), passed every step from 07:02 to 07:08 UTC, in 5.7
+  minutes, on its first attempt: its checkout took 53 seconds. #316 merged with a merge commit, `36e1b946`, at
+  07:08 UTC. The push that merged it started the full job on main, run 3756 (id 50458136266), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20855,3 +20866,47 @@ plural that a count of one would have made singular.
 A new block of two checks: the enforcement line at one quarter and at three, and the groundwater evidence line with
 a vintage and without. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,555 checks, where
 it had 9,553, two more.
+
+## The management zones a district's rules draw, said in the water read (2026-12-19)
+
+**Why.** Seventy-one entries of the rules store say, in `management_zones`, whether a district's rules draw zones,
+and the districts table showed only that the topic was read. Nineteen districts' rules draw zones, or make them the
+frame of permitting. What turns on the zone differs: a production figure, a well's spacing and tract size, a cut in
+drought, or which rules apply at all. The water read said the zones of two, whose figures turn on them: Middle
+Trinity GCD's two counties and Colorado County GCD's line. Of the other seventeen it said nothing.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Seventeen entries hold `zones_in_brief`: one sentence, `says`, of what the
+  zones are and what turns on them, written from the entry's own `management_zones`; where the record's county
+  settles the zone, `by_county` (each zone's whole counties) with `otherwise` (the zone of the district's other
+  counties), or `in_counties` (the only counties a zone lies in); and `ask`, what to ask the district where the
+  county does not settle it. The header lists the field. Red River GCD's rules only let the Board create zones,
+  and its entry records none, so it holds no brief.
+- **`readiness.py`.** The water read says the zones as a fact of the district. `zone_placed` names the tract's zone
+  where its county settles it: North Plains GCD's Management Zone 1 or 2, each a group of whole counties, and the
+  Edwards Aquifer Authority's Uvalde Pool or San Antonio Pool, whose critical-period cuts differ. A tract in Bastrop
+  County is said to lie outside Lost Pines GCD's GMZ 1, which is drawn only in Lee County. Elsewhere the read asks
+  the district which zone the tract lies in, and the research plan sends the question to the district. A zone of
+  kind (Victoria County's and Texana's deep-saline zones) is said and not asked: it turns on what lies beneath the
+  tract, which no layer here holds.
+
+### What is not done
+
+- **No figure moves, and no score.** Headwaters GCD's East Kerr Management Zone caps a new permit at 65,000 gallons
+  an acre a year against 80,000 elsewhere in Kerr County. The read still multiplies out the higher figure, the
+  entry's scalar, and now says the lower one beside it. Giving that entry the form Colorado County's has, with the
+  zone as the thing a need between the two figures turns on, is the next step.
+- **Spacing and curtailment** are still shown only in the districts table, and the read still asks the district
+  about spacing in general words: the fields are long readings, not sentences for a parcel.
+- **No zone is mapped here.** Where a zone is a line on a district's map, the read asks for it.
+
+### Tests
+
+A new block of four checks: the entries that hold a brief against those whose rules draw zones, the zone named from
+the county in two districts and asked for without one, a county outside every zone, a zone the county does not
+settle and a zone of kind, and each of the seventeen entries adding its fact and its zone or question, routed to
+the district, with the score, the penalties and the estimates as they were without it. The ETL suite passed in full
+on this machine: 9,559 checks, where it had 9,555, four more. One older check is restated: Central Texas GCD's read
+had two facts and has three, and the check counts the other two. The seven golden rows that read the store by hash
+were stale with no word moved, and are stamped again.

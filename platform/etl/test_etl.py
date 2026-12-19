@@ -37865,9 +37865,13 @@ check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penal
       and any("needs a permit, outside the cases the rules except (Rule 3-1.3.1(A), (B)" in c
               and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
       "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
+# Restated 2026-12-19: Central Texas GCD's entry holds its management zone in brief, and the read says it as a fact
+# of its own after the cap. The two facts counted are the others.
 _wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
-check(len(_wc276["facts"]) == 2 and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _wc276["facts"][1]
-      and "the rule states it as" not in _wc276["facts"][1],
+_fc276 = [_f for _f in _wc276["facts"] if "District's management zones: " not in _f]
+check(len(_fc276) == 2 and len(_wc276["facts"]) == 3
+      and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _fc276[1]
+      and "the rule states it as" not in _fc276[1],
       "  and a district whose entry names neither reads as it did")
 
 # the directory of authorities and the table made from it
@@ -37878,7 +37882,7 @@ with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), e
 check(len(_gd276) == 1 and _gd276[0]["rules_status"] == "VERIFIED" and len(_gt276) == 1 and "| VERIFIED |" in _gt276[0]
       and "Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf" in _gt276[0] and "production limit" in _gt276[0],
       "the directory of authorities and its table give the District's rules as VERIFIED, with a production limit, from the amended edition")
-del _od276, _gd276, _gt276, _w276, _wc276
+del _od276, _gd276, _gt276, _w276, _wc276, _fc276
 release_stores()
 # ---------------------------------------------------------------- the dossier reads the utility, rail, a counted road, the highway and posted bridges at the wells' point (2026-11-11)
 print("\noil dossier: the utility's territory, rail, the nearest counted road, the nearest state highway and the posted bridges measured at the wells' point from the layers held, and what cannot be measured there said")
@@ -56020,6 +56024,108 @@ check("nearby wells, not this parcel; TWDB GWDB, well locations unverified by TW
       "the groundwater evidence line leaves out a GWDB vintage the record lacks at its end, as its other ending does, "
       "where it read 'TWDB GWDB , well locations'")
 del _spsx19, _slsx19, _e1sx19, _e3sx19, _gwsx19, _g0sx19, _g1sx19
+
+# -------------------- the management zones a district's rules draw, said in the water read (2026-12-19)
+# Seventy-one entries say in `management_zones` whether the rules draw zones, and the districts table showed only that
+# the topic was read. Of the nineteen whose rules draw them, or make them the frame of permitting, the water read said
+# the zones of two, whose figures turn on them: Middle Trinity's two counties and Colorado County's line. The other
+# seventeen hold `zones_in_brief`, one sentence of what the zones are and what turns on them, and the read says it.
+# Where the record's county settles the zone (North Plains' two groups of counties, the Edwards Aquifer Authority's
+# Uvalde Pool) the read names it, and where no zone reaches the county (Lost Pines' GMZ 1 lies in Lee County) it
+# says so; otherwise it asks the district. No score moves.
+print("\nthe management zones a district's rules draw, said in the water read")
+_spmz19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdmz19                                                   # noqa: E402
+import research as _rsmz19                                                    # noqa: E402
+sys.path[:] = _spmz19
+_dmz19 = _rdmz19.district_rules()
+_bmz19 = {_k: _v["zones_in_brief"] for _k, _v in _dmz19.items() if isinstance(_v.get("zones_in_brief"), dict)}
+# the entries whose rules draw zones, or make them the frame of permitting, and hold no brief: the read already turns
+# a figure on the zones of two, and Red River's rules only let the Board create zones, and the entry records none
+_LEFTmz19 = {"Middle Trinity GCD": "production_limit_by_county_afy_per_acre",
+             "Colorado County Groundwater Conservation District": "figure_by_management_zone",
+             "Red River Groundwater Conservation District": None}
+_drawnmz19 = {_k for _k, _v in _dmz19.items() if _v.get("management_zones")
+              and not str(_v["management_zones"]).lstrip().startswith("none is drawn in the rules")}
+check(len(_bmz19) == 17 and set(_bmz19) == _drawnmz19 - set(_LEFTmz19)
+      and all(_k in _drawnmz19 and (_f is None or _dmz19[_k].get(_f)) for _k, _f in _LEFTmz19.items())
+      and all(_v.get("says") and not str(_v["says"]).endswith(".") for _v in _bmz19.values())
+      and all(set(_v) <= {"says", "by_county", "otherwise", "in_counties", "ask"} for _v in _bmz19.values()),
+      f"every entry whose rules draw management zones holds them in brief ({len(_bmz19)}), but the two whose figures "
+      "the read already turns on a zone and one whose rules only reserve the power")
+
+
+def _wmz19(gcd, county=None, acres=200.0):
+    """The water read of a made-up parcel in a district, and its lines on the district's management zones."""
+    rec = {"parcel.gcd": gcd, "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres}
+    if county:
+        rec["parcel.county"] = county
+    w = _rdmz19.water_readiness(rec, {"water_afy": 300.0})
+    return ([_f for _f in w["facts"] if "management zones: " in _f or _f.startswith("the record's county, ")],
+            [_x for _x in w["confirm"] if any(_x.endswith(": " + str(_v.get("ask"))) for _v in _bmz19.values())], w)
+
+
+_npmz19, _npcmz19, _ = _wmz19("North Plains GCD", "Moore")
+_np2mz19, _np2cmz19, _ = _wmz19("North Plains GCD", "Lipscomb")
+_npxmz19, _npxcmz19, _ = _wmz19("North Plains GCD")
+_eamz19, _, _ = _wmz19("Edwards Aquifer Authority", "Bexar")
+_eaumz19, _, _ = _wmz19("Edwards Aquifer Authority", "Uvalde")
+check(len(_npmz19) == 2 and _npmz19[0].startswith("North Plains GCD's management zones: two, for the Ogallala and Rita "
+                                                  "Blanca Aquifers, each a group of whole counties")
+      and _npmz19[1] == "the record's county, Moore, places the tract in Management Zone 1" and not _npcmz19
+      and _np2mz19[1] == "the record's county, Lipscomb, places the tract in Management Zone 2" and not _np2cmz19
+      and len(_npxmz19) == 1 and _npxcmz19 == ["North Plains GCD: which of its two management zones this tract lies "
+                                              "in — each is a group of whole counties"]
+      and _eamz19[1] == "the record's county, Bexar, places the tract in the San Antonio Pool"
+      and _eaumz19[1] == "the record's county, Uvalde, places the tract in the Uvalde Pool"
+      and "from 20% at Stage I to 44% at Stage V in the San Antonio Pool" in _eamz19[0],
+      "the water read names the zone a tract lies in where its zones are whole counties, the North Plains GCD's two "
+      "and the Edwards Aquifer Authority's two pools, and asks for it where the record names no county")
+_lpmz19, _lpcmz19, _ = _wmz19("Lost Pines GCD", "Bastrop")
+_lplmz19, _lplcmz19, _ = _wmz19("Lost Pines GCD", "Lee")
+_kwmz19, _kwcmz19, _ = _wmz19("Clearwater UWCD", "Bell")
+_vcmz19, _vccmz19, _ = _wmz19("Victoria County GCD", "Victoria")
+check(_lpmz19[1] == "the record's county, Bastrop, is outside every zone the rules draw, all of which lie in Lee "
+                    "County" and not _lpcmz19
+      and len(_lplmz19) == 1 and len(_lplcmz19) == 1 and _lplcmz19[0].startswith("Lost Pines GCD: whether this tract "
+                                                                                "lies inside GMZ 1")
+      and len(_kwmz19) == 1 and _kwcmz19 == ["Clearwater UWCD: which of its five management zones this tract lies in, "
+                                             "on the map in Figures 1 and 2 of its rules — the zone sets a well's "
+                                             "spacing, tract size and column pipe size"]
+      and len(_vcmz19) == 1 and "zones of kind, not of place" in _vcmz19[0] and not _vccmz19,
+      "a county no zone reaches is said to be outside them (Lost Pines' GMZ 1 lies in Lee County), a zone the county "
+      "does not settle is asked of the district, and a zone of kind is said and not asked")
+_nomz19 = []
+for _k in sorted(_bmz19):
+    _r = dict(_dmz19[_k])
+    _r.pop("zones_in_brief")
+    _with = _wmz19(_k, "Nowhere", 200.0)[2]
+    _orig = _rdmz19.district_rule
+    _rdmz19.district_rule = lambda g, _k=_k, _r=_r: (_k, _r)
+    try:
+        _without = _rdmz19.water_readiness({"parcel.gcd": _k, "parcel.major_aquifer": "TRINITY",
+                                            "parcel.gross_acres": 200.0, "parcel.county": "Nowhere"},
+                                           {"water_afy": 300.0})
+    finally:
+        _rdmz19.district_rule = _orig
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rsmz19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    _placed = _rdmz19.zone_placed(_bmz19[_k], "Nowhere")
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or _extra[1:] != ([_placed] if _placed else [])
+            or not _extra or not _extra[0].startswith(f"{_k}'s management zones: ")
+            or len(_ask) != (1 if _bmz19[_k].get("ask") and not _placed else 0)
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)):
+        _nomz19.append(_k)
+check(not _nomz19,
+      f"  each of the {len(_bmz19)} entries adds its fact, and the tract's zone or one question, which the research "
+      f"plan sends to the district, and moves no score, penalty or estimate ({_nomz19 or 'none differs'})")
+del (_spmz19, _rdmz19, _rsmz19, _dmz19, _bmz19, _LEFTmz19, _drawnmz19, _wmz19, _npmz19, _npcmz19, _np2mz19,
+     _np2cmz19, _npxmz19, _npxcmz19, _eamz19, _eaumz19, _lpmz19, _lpcmz19, _lplmz19, _lplcmz19, _kwmz19, _kwcmz19,
+     _vcmz19, _vccmz19, _nomz19, _k, _r, _with, _orig, _without, _extra, _ask, _route, _placed)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

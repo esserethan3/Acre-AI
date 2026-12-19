@@ -6331,9 +6331,20 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3774 (id 50503429180), passed every step from 15:13 to 15:19 UTC, in 6.4 minutes, on its
   first attempt: its checkout took 53 seconds. #325 merged with a merge commit, `549709bb`, at 15:20 UTC. The push
-  that merged it started the full job on main, run 3775 (id 50504140388), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
-  after it, under that commit's `checks.sh`.
+  that merged it ran the full job, run 3775 (id 50504140388), from 15:20 to 15:34 UTC: every suite and the type
+  check passed, in 14.5 minutes, against run 3773's 16.3. The ETL suite took 7.3 minutes against 7.8, the app smoke
+  5 seconds against 14, the presentation suite 42 against 46, the portal suite 92 against 109, the tenancy suite 34
+  against 39 and the type check 61 against 81; the checkout took 57 seconds against 61. The job ended 15.5 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #326:* the rest of the districts' spacing rules in brief, `47ab0dfa`. `checks.sh` passed in full in
+  19.2 minutes (15:40 to 15:59 UTC), its ETL suite at 9,580 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3776
+  (id 50508174555), passed every step from 16:00 to 16:06 UTC, in 6.2 minutes, on its first attempt: its checkout
+  took 46 seconds. #326 merged with a merge commit, `8b1e7370`, at 16:07 UTC. The push that merged it started the
+  full job on main, run 3777 (id 50508979569), which had not ended when this was written: its figures are owed to
+  the next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8659,6 +8670,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   at any volume. The water read holds a need to volumes and is told no use. It says the requirement where a need
   passes the 4,000 acre-feet a year of the same rule, and not below. When the read is given what a target is for,
   say it at any volume.
+  The read is given the target's use, and says the rule to a data center at any volume since 2026-12-19 ("A rule
+  that reaches a data center at any volume", at the end of this file).
 - **A figure set by well depth (from 2026-12-15):** the water read says Evergreen UWCD's figures by depth and
   cannot apply them: the record does not say how deep a well on a tract would be screened. It names the Gulf Coast
   and the Yegua-Jackson where the record maps them. The Cook Mountain and the rule's other minor aquifers are not
@@ -21293,3 +21306,23 @@ the read of a Glasscock County tract either side of 31.42 acres; the first spaci
 one fact, its unmoved score and the oilfield lens's sentence, for all seventy. The second block's count of forty is
 held to the first forty-three entries. The ETL suite passed in full on this machine: 9,580 checks, where it had
 9,578.
+
+## A rule that reaches a data center at any volume: Evergreen UWCD's Rule 7.13 (2026-12-19)
+
+"A use the rules single out", under Still to do, said that Evergreen UWCD's Rule 7.13 asks a monitoring well of any
+permit for power generation or a data or computing center, at any volume, and that the water read, told no use,
+said the requirement only where a need passed the rule's 4,000 acre-feet a year. The read is told the target's use:
+the portal's targets carry it, and `as_a` says it. A data center's assumed 1,500 acre-feet a year was told nothing
+of the rule.
+
+The rule's item in `application_thresholds` now names the uses it reaches whatever their volume,
+`at_any_volume_for: [data_center]`, and the store's header documents the field. A target of such a use is told so
+in place of the line its need would bring: "Evergreen UWCD: the rules ask a well provided to the District for
+monitoring of any permit for a data center, whatever its volume (Rule 7.13)". The research plan sends the question
+to the District, and so the inquiry letter asks it. An industrial site of 6,000 acre-feet a year is told of the
+rule by its volume, as before. No target is a power plant, so the rule's other use has no target to reach.
+
+A new block of one check holds the item, the line for a data center of 1,500 and of 6,000 acre-feet a year, said
+once, the industrial site's line by its volume, and the question's route. The check that holds every application
+threshold to its form is restated to admit the field, a list of the portal's target uses. The ETL suite passed in
+full on this machine: 9,581 checks, where it had 9,580.

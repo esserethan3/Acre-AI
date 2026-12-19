@@ -50743,6 +50743,8 @@ _itth14 = [t for v in _withth14.values() for t in v]
 # above nought and no longer a whole one: eight entries and eleven items. An entry read later may list its own (Post
 # Oak Savannah GCD did the same day), so these eight and their eleven are held as the least there is, and every item
 # of every entry to the same form.
+# Restated 2026-12-19: an item may name the target uses it reaches at any volume (Evergreen UWCD's Rule
+# 7.13, the block of that date at the end)
 check({"Blanco-Pedernales Groundwater Conservation District",
        "Hickory Underground Water Conservation District No. 1", "Lower Trinity Groundwater Conservation District",
        "Middle Pecos Groundwater Conservation District", "Pecan Valley Groundwater Conservation District",
@@ -50752,7 +50754,9 @@ check({"Blanco-Pedernales Groundwater Conservation District",
       and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS
               and isinstance(t.get("volume"), (int, float)) and not isinstance(t.get("volume"), bool)
               and t["volume"] > 0 and t.get("asks") and t.get("rule") and t.get("reached_when") in (None, "above")
-              and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule"}
+              and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule",
+                             "at_any_volume_for"}
+              and all(_u in _rdth14.TARGETS for _u in t.get("at_any_volume_for") or [])
               for t in _itth14)
       and not any(ch in str(t.get(f) or "") for t in _itth14 for f in ("asks", "counted", "rule") for ch in ";'\""),
       f"{len(_withth14)} entries list {len(_itth14)} application thresholds, the eight of 2026-12-15 among them, each "
@@ -56667,6 +56671,45 @@ check(_exsc19[0] == [f"{_GLsc19}: whether it would grant an exception to its spa
       "of 30 acres, or 31.4, Glasscock GCD is asked for an exception, a circle of 660 feet being 31.42 acres; of 31.5 "
       "it is not, and the research plan sends the question to the district")
 del _pathsc19, _rdsc19, _rssc19, _prsc19, _ensc19, _spsc19, _brsc19, _GLsc19, _LEFTsc19, _rdsc, _exsc19
+
+# -------------------- a rule that reaches a data center at any volume (2026-12-19)
+# Evergreen UWCD's Rule 7.13 asks a well for monitoring of a permit over 4,000 acre-feet a year, and of any permit
+# for power generation or a data or computing center: 'Monitoring wells shall be required for permits for power
+# generation and/or data/computing centers'. The water read held a need to the volume alone, so a data center's
+# assumed 1,500 acre-feet a year was told nothing of it. The item names the uses it reaches whatever their volume, and
+# a target of such a use is told so, in place of the line its need would bring.
+print("\na rule that reaches a data center at any volume")
+_pathev19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdev19                                                   # noqa: E402
+import research as _rsev19                                                    # noqa: E402
+sys.path[:] = _pathev19
+_anyev19 = [(_k, _t) for _k, _v in _rdev19.district_rules().items() for _t in _v.get("application_thresholds") or []
+            if isinstance(_t, dict) and "at_any_volume_for" in _t]
+
+
+def _rdev(use, need):
+    """The water read of a made-up 200-acre parcel in Evergreen UWCD, for a target of a use and a need."""
+    return _rdev19.water_readiness({"parcel.gcd": "Evergreen UWCD", "parcel.county": "Nowhere",
+                                    "parcel.gross_acres": 200.0},
+                                   dict(_rdev19.TARGETS[use], use=use, water_afy=need))
+
+
+_lnev19 = ("Evergreen UWCD: the rules ask a well provided to the District for monitoring of any permit for a data "
+           "center, whatever its volume (Rule 7.13)")
+_dcev19, _dc6ev19, _inev19 = _rdev("data_center", 1500.0), _rdev("data_center", 6000.0), _rdev("industrial", 6000.0)
+check(_anyev19 == [("Evergreen UWCD", _anyev19[0][1])] and _anyev19[0][1]["at_any_volume_for"] == ["data_center"]
+      and _anyev19[0][1]["rule"] == "Rule 7.13"
+      and _lnev19 in _dcev19["confirm"] and not any("Rule 7.13" in _x and _x != _lnev19 for _x in _dcev19["confirm"])
+      and [_x for _x in _dc6ev19["confirm"] if "Rule 7.13" in _x] == [_lnev19]
+      and [_x for _x in _inev19["confirm"] if "Rule 7.13" in _x] != [] and _lnev19 not in _inev19["confirm"]
+      and (lambda _c: (_c["method"], _c["request_kind"], _c["authority"]))(
+          _rsev19.classify(_lnev19, {"gcd": "Evergreen UWCD"}, "water")) == ("ask", "water", "Evergreen UWCD"),
+      "Evergreen UWCD's Rule 7.13 is the one item that names a use; a data center is told of its monitoring well at "
+      "1,500 acre-feet a year and, once only, at 6,000, an industrial site of 6,000 by its volume as before, and the "
+      "research plan sends the question to the district")
+del _pathev19, _rdev19, _rsev19, _anyev19, _rdev, _lnev19, _dcev19, _dc6ev19, _inev19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

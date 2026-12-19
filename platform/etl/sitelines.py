@@ -303,9 +303,11 @@ def streams_line(r: dict) -> str | None:
         assert checked is not None  # the guard above returned when both were missing
         bits = [f"no mapped stream within {checked / 1000:,.0f} km"]
     else:
-        kind = r.get("parcel.stream_kind") or "stream"
+        kind = r.get("parcel.stream_kind")
         name = r.get("parcel.stream_name")
-        bits = [f"{name} ({kind}) {_dist(m)}" if name else f"unnamed {kind} stream {_dist(m)}"]
+        # a stream the record gives no kind is a stream, said once: it read "unnamed stream stream" (2026-12-19)
+        bits = [(f"{name} ({kind}) {_dist(m)}" if kind else f"{name} {_dist(m)}") if name
+                else f"unnamed {kind + ' ' if kind else ''}stream {_dist(m)}"]
         pm = _num(r.get("parcel.perennial_m"))
         if pm is not None:
             bits.append(f"nearest perennial water {r.get('parcel.perennial_name') or 'unnamed'} {_dist(pm)}")
@@ -1585,10 +1587,14 @@ def power_line(r: dict) -> str | None:
     if qmw is not None:
         # energy_bulk (ERCOT GIS report): the county's interconnection queue,
         # by county because ERCOT locates a project by its substation, not a coordinate
-        qia = _num(r.get("parcel.ercot_queue_ia_mw")) or 0
-        qn = _num(r.get("parcel.ercot_queue_n")) or 0
+        qia = _num(r.get("parcel.ercot_queue_ia_mw"))
+        qn = _num(r.get("parcel.ercot_queue_n"))
         if qmw > 0:
-            bits.append(f"ERCOT queue in the county: {qmw:,.0f} MW in {qn:,.0f} projects, {qia:,.0f} MW with a signed agreement"
+            # one project is one, and a count or a figure the record lacks is left out, where they read "1 projects",
+            # "0 projects" and "0 MW with a signed agreement" (2026-12-19)
+            n_said = "" if qn is None else f" in {qn:,.0f} project{'' if qn == 1 else 's'}"
+            ia_said = "" if qia is None else f", {qia:,.0f} MW with a signed agreement"
+            bits.append(f"ERCOT queue in the county: {qmw:,.0f} MW{n_said}{ia_said}"
                         + (f" — largest {r['parcel.ercot_queue_top']}" if r.get("parcel.ercot_queue_top") else "")
                         + f" ({r.get('parcel.ercot_queue_asof') or 'ERCOT'}; a queue is a request, not a build)")
         else:
@@ -1621,7 +1627,10 @@ def upgrade_clause(r: dict) -> str | None:
     if m is None:
         return f"no planned ERCOT transmission project within 15 mi (TPIT {asof})"
     n = _num(r.get("parcel.grid_upgrades_10mi"))
-    return f"planned: {r.get('parcel.grid_upgrade')} {_dist(m)} away" + (f"; {n:,.0f} project terminals within 10 mi" if n and n >= 2 else "") + f" (ERCOT TPIT {asof})"
+    # a project the plan gives no name is said so, where it read "planned: None" (2026-12-19)
+    what = r.get("parcel.grid_upgrade") or "an unnamed project"
+    return (f"planned: {what} {_dist(m)} away" + (f"; {n:,.0f} project terminals within 10 mi" if n and n >= 2 else "")
+            + f" (ERCOT TPIT {asof})")
 
 
 def fiber_line(r: dict) -> str | None:

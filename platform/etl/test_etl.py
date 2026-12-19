@@ -56946,6 +56946,47 @@ check(_ofac19(3723.0, 3737.6, False) == "the drawn outline's 3,737.6 acres"
       "figure where a line said it, or where the two are one")
 del _srcac19, _nsac19, _nac19, _ofac19
 
+# -------------------- the film and the card say whose risk rating it is, and the tornadoes' own years (2026-12-19)
+# FEMA's National Risk Index rates census tracts and counties, and the hazards store gives a parcel its census tract's
+# rating where the release holds the tract, the county's otherwise, with the level beside it. The film said every
+# rating as the county's: Lampasas County's tract, relatively low, where the county's own is very low. The card read
+# "county level" of every one. And the tornado count is every track since 1950, said by both under the hail record's
+# years: Bell County's 18 tracks since 1950, 9 of them since 1996, were said as 18 since 1996.
+print("\nthe film and the card say whose risk rating it is, and the tornadoes' own years")
+_srcnr19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsnr19 = {}
+for _nnr19 in ("tornadoes", "hazards_line"):
+    exec(_re.search(r"^def " + _nnr19 + r"\(.*?(?=^\S)", _srcnr19, _re.M | _re.S).group(0), _nsnr19)
+_hlnr19, _tonr19 = _nsnr19["hazards_line"], _nsnr19["tornadoes"]
+_svnr19 = {"radius_mi": 10, "since": 1996, "hail_1in": 37, "tornado": 4, "tornado_since": 3, "tornado_from": 1950}
+check(_hlnr19("Lampasas", {"nri": {"level": "tract", "risk": "Relatively Low"}, "severe": _svnr19})
+      == "Hazards: FEMA's National Risk Index rates this land's census tract relatively low. Within 10 miles, NOAA "
+         "records 37 reports of inch-or-larger hail since 1996, and 4 tornadoes since 1950, 3 of them since 1996."
+      and _hlnr19("Lampasas", {"nri": {"level": "county", "risk": "Very Low"}, "severe": _svnr19}).startswith(
+          "Hazards: FEMA's National Risk Index rates Lampasas County very low. ")
+      and _hlnr19("Bell", {"nri": {"level": "tract", "risk": "Relatively Moderate"},
+                           "severe": dict(_svnr19, hail_1in=1, tornado=1, tornado_since=1)}).endswith(
+          "NOAA records 1 report of inch-or-larger hail since 1996, and 1 tornado since 1950, in 1996 or later.")
+      and _tonr19(6, 1, 1950, 1996) == "6 tornadoes since 1950, 1 of them since 1996"
+      and _tonr19(18, 18, 1950, 1996) == "18 tornadoes since 1950, all since 1996"
+      and _tonr19(2, 0, 1950, 1996) == "2 tornadoes since 1950, none since 1996"
+      and _tonr19(0, 0, 1950, 1996) == "no tornado since 1950"
+      and _tonr19(3, None, None, 1996) == "3 tornadoes on record"
+      and _hlnr19("Kerr", {"nri": {"level": "tract", "risk": None}, "severe": _svnr19}) is None
+      and _hlnr19("Kerr", {"nri": None, "severe": _svnr19}) is None
+      and "said = hazards_line(c, site.get(\"hazards\") or {})" in _srcnr19
+      and "rates the county {hz['nri']['risk'].lower()}" not in _srcnr19,
+      "the film's hazards line names the census tract or the county FEMA's rating is of, counts the tornadoes from "
+      "1950 with how many came since the hail record's start, and says one as one; it says nothing without a rating")
+_srcpjnr19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("const nriWhere = n => [n.level === 'tract' ? 'census tract level' : 'county level'" in _srcpjnr19
+      and "(${nriWhere(hz.nri)})" in _srcpjnr19 and "(county level, ${esc(hz.nri.version || '')})" not in _srcpjnr19
+      and "<div>${severeText(hz.severe)}</div>" in _srcpjnr19 and "const severeText = v => {" in _srcpjnr19
+      and "${fmt(hz.severe.tornado)} tornadoes (${hz.severe.since}" not in _srcpjnr19,
+      "  the presentation's card names the level of FEMA's rating, and gives the tornadoes from 1950 with how many "
+      "came since the hail record's start")
+del _srcnr19, _nsnr19, _nnr19, _hlnr19, _tonr19, _svnr19, _srcpjnr19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

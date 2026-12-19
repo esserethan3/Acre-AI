@@ -6429,9 +6429,20 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3788 (id 50535816519), passed every step from 20:27 to 20:32 UTC, in 5.3 minutes, on its
   first attempt: its checkout took 56 seconds. #332 merged with a merge commit, `58a63928`, at 20:32 UTC. The push
-  that merged it started the full job on main, run 3789 (id 50536407223), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
-  after it, under that commit's `checks.sh`.
+  that merged it ran the full job, run 3789 (id 50536407223), from 20:32 to 20:53 UTC: every suite and the type
+  check passed, in 20.5 minutes, against run 3787's 14.7. The ETL suite took 10.1 minutes against 7.1, the app
+  smoke 17 seconds against 15, the presentation suite 58 against 42, the portal suite 146 against 95, the tenancy
+  suite 44 against 33 and the type check 108 against 68; the checkout took 44 seconds against 56. The job ended 9.5
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #333:* the film's net line says whose acreage its second figure is, `b55d48ef`. `checks.sh` passed
+  in full in 20.8 minutes (20:33 to 20:54 UTC), its ETL suite at 9,593 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3790 (id 50538573126), passed every step from 20:54 to 21:01 UTC, in 6.5 minutes, on its first attempt:
+  its checkout took 71 seconds. #333 merged with a merge commit, `847fef24`, at 21:01 UTC. The push that merged it
+  started the full job on main, run 3791 (id 50539263615), which had not ended when this was written: its figures
+  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -9009,6 +9020,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   whose median it is; the film says it right only once it is built and recorded again, from a running portal with
   the county rolls, which is his to decide ("The film's market line and the presentation's market card say whose
   median it is", at the end of this file).
+- **For Ethan, 2026-12-19: the film's three hazards lines.** The same film says two census tracts' FEMA ratings as
+  their counties': "FEMA's National Risk Index rates the county relatively low" of Lampasas County, whose own rating
+  is very low, and "relatively moderate" of Gillespie County, whose own is relatively low. Each rating said is the
+  census tract's in the store held here. All three lines say the whole tornado record, from 1950, as "since 1996":
+  4 tornadoes at Lampasas, 3 of them since 1996; 18 at Bell, 9 since 1996; and 6 at Gillespie, 1 since 1996, as the
+  memos delivered with the film give them. The builder and the presentation's card now say each as the store holds
+  it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The film and the
+  card say whose risk rating it is, and the tornadoes' own years", at the end of this file).
 - **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
   Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
   wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
@@ -21579,3 +21598,34 @@ is, and the bare figure where a line said it, or where the two are one figure. T
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`) runs the helper
 on Kimble's and Burnet's figures, on Mason's, which its own line explains, and on one figure said twice.
+
+## The film and the card say whose risk rating it is, and the tornadoes' own years (2026-12-19)
+
+**What was wrong.** FEMA's National Risk Index rates census tracts and counties. The hazards store gives a parcel its
+census tract's rating where the release holds the tract, and its county's otherwise, with the level beside it. The
+film's hazards line said every rating as the county's: "FEMA's National Risk Index rates the county relatively low"
+of the Lampasas County tract, where that is census tract 48281950302's rating and the county's own is very low, and
+"relatively moderate" of the Gillespie County tract, census tract 48171950200's, where the county's is relatively
+low. The presentation's card read "county level" of every rating. And the store's tornado count is every track since
+1950, the start of NOAA's tornado record, where the film said it under the hail record's start, "within 10 miles
+since 1996", and the card under the hail record's years, "(1996–2025, NOAA)". Bell County's 18 tracks since 1950, 9
+of them since 1996, were said as 18 since 1996, Lampasas County's 4 (3 since 1996) as 4, and Gillespie County's 6 (1
+since 1996) as 6. The memos delivered with the film give both counts. A count of one would have been said "1
+reports" and "1 tornadoes", a rating the release leaves out would have stopped the build, and a record with no end
+year would have printed "1996–null" on the card.
+
+**The change.**
+- The narration builder's new `hazards_line` says "FEMA's National Risk Index rates this land's census tract
+  relatively low", or "rates Lampasas County very low", and "Within 10 miles, NOAA records 37 reports of
+  inch-or-larger hail since 1996, and 4 tornadoes since 1950, 3 of them since 1996". Its helper `tornadoes` says
+  "all since 1996", "none since 1996" or "in 1996 or later" where the counts call for it, and one as one. The line is
+  left out where FEMA gives no rating.
+- The card's FEMA row reads "Relatively Low (census tract level, December 2025)", or "(county level, …)", and its
+  severe-weather row "37 hail reports of 1 in or more (1996–2025), 4 tornadoes since 1950, 3 of them since 1996
+  (NOAA)", one said as one, and a record with no end year said from its start.
+- The portal's comparison table already gives "tornado tracks 4 since 1950", and is not changed. The recorded
+  film's script, `narration.json`, keeps its lines.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the builder's
+helpers on Lampasas's figures by tract and by county, on counts of one, on each case of the tornado clause and on a
+missing rating, and the card's two rows in `present.js`.

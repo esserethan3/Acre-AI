@@ -141,6 +141,39 @@ def internet_line(su):
     return f"Internet: fiber is offered by {fp} {where}, by the FCC's map."
 
 
+def tornadoes(n, ts, tf, since):
+    """NOAA's tornado tracks over their own years: the count from the tornado record's start, 1950, and how many of
+    them since the hail record's start, where the film said the whole count as "since 1996": Bell County's 18 tracks
+    since 1950, 9 of them since 1996, were said as 18 since 1996 (2026-12-19). One said as one."""
+    start = f"since {tf}" if tf else "on record"
+    if not n:
+        return f"no tornado {start}"
+    head = f"{n} {'tornado' if n == 1 else 'tornadoes'} {start}"
+    if ts is None or not tf:
+        return head
+    if ts == n:
+        return head + (f", all since {since}" if n > 1 else f", in {since} or later")
+    return head + (f", none since {since}" if ts == 0 else f", {ts} of them since {since}")
+
+
+def hazards_line(c, hz):
+    """FEMA's rating and NOAA's counts as the page holds them. The rating is the census tract's where the store rates
+    the tract and the county's otherwise, where the film said a tract's as the county's: Lampasas County's tract was
+    said as "relatively low", the county's rating being very low (2026-12-19). The hail is counted from the hail
+    record's start, the tornadoes as `tornadoes` says, and a count of one is one. None where either is not held, or
+    FEMA gives no rating."""
+    nri, sv = hz.get("nri"), hz.get("severe")
+    if not (nri and sv and nri.get("risk")):
+        return None
+    whose = "this land's census tract" if nri.get("level") == "tract" else f"{c} County"
+    hail = sv["hail_1in"]
+    said = ("no report of inch-or-larger hail" if not hail else
+            f"{hail} {'report' if hail == 1 else 'reports'} of inch-or-larger hail")
+    return (f"Hazards: FEMA's National Risk Index rates {whose} {nri['risk'].lower()}. Within {sv['radius_mi']} miles, "
+            f"NOAA records {said} since {sv['since']}, and "
+            f"{tornadoes(sv['tornado'], sv.get('tornado_since'), sv.get('tornado_from'), sv['since'])}.")
+
+
 def outline_of(roll, gross, told):
     """The drawn outline's acreage as the net line says it: "the drawn outline's 3,737.6 acres" where the tract was
     said by another figure, Kimble County's 3,723 acres by the mapped polygon, and no line between said whose the
@@ -394,10 +427,9 @@ def more(c, a, k, full=True, net=True):
     if m1 and m2:
         lines.append(L(f"Soils: the soil survey rates the dominant map unit {m1.group(1).strip().lower()} for septic fields and {m2.group(1).strip().lower()} for slab foundations, for {m2.group(2)}. A rating of the map unit, not a site evaluation.",
                        then=[{"hl": "#wwCard li|SSURGO"}]))
-    hz = site.get("hazards") or {}
-    if hz.get("nri") and hz.get("severe"):
-        sv = hz["severe"]
-        lines.append(L(f"Hazards: FEMA's National Risk Index rates the county {hz['nri']['risk'].lower()}; NOAA records {sv['hail_1in']} reports of inch-or-larger hail and {sv['tornado']} tornadoes within {sv['radius_mi']} miles since {sv['since']}."))
+    said = hazards_line(c, site.get("hazards") or {})
+    if said:
+        lines.append(L(said))
     eu = named(o.get("electric_utility"))
     euname = lambda e: re.sub(r"\bAssn\b", "Association", re.sub(r"\bElec\b", "Electric", re.sub(r"\bCoop\b", "Cooperative", e.replace(" / ", " and ").replace(", Inc", "").replace(" Inc", "").replace(" LLC", ""))))
     lines.append(L((f"Electric service: the retail territory of {euname(eu)}. Extending lines to lots is the provider's to price, under its tariff."

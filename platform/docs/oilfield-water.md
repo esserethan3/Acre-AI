@@ -6278,9 +6278,20 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
   Its smoke job, tests run 3764 (id 50479976770), passed every step from 11:08 to 11:14 UTC, in 6.2 minutes, on its
   first attempt: its checkout took 52 seconds. #320 merged with a merge commit, `dacf88f3`, at 11:14 UTC. The push
-  that merged it started the full job on main, run 3765 (id 50480570463), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
-  after it, under that commit's `checks.sh`.
+  that merged it ran the full job, run 3765 (id 50480570463), from 11:15 to 11:35 UTC: every suite and the type
+  check passed, in 20.8 minutes, against run 3763's 15.8. The ETL suite took 10.3 minutes against 7.2, the app
+  smoke 6 seconds against 18, the presentation suite 63 against 44, the portal suite 137 against 98, the tenancy
+  suite 53 against 34 and the type check 101 against 76; the checkout took 65 seconds against 80. The job ended 9.2
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #321:* the district's own questions in its inquiry letter, `279d1d1c`. `checks.sh` passed in full in
+  19.5 minutes (11:34 to 11:53 UTC), its ETL suite at 9,569 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3766
+  (id 50484169721), passed every step from 11:54 to 12:00 UTC, in 5.6 minutes, on its first attempt: its checkout
+  took 62 seconds. #321 merged with a merge commit, `9f00c590`, at 12:00 UTC. The push that merged it started the
+  full job on main, run 3767 (id 50484714810), which had not ended when this was written: its figures are owed to
+  the next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21102,3 +21113,29 @@ A new block of two checks: the Clearwater UWCD letter's four questions, in order
 the general permit question, placed between the letter's own asks and its attachments, and none in the will-serve
 letter; and a site with no water read, or a letter to another authority, asked as before. The ETL suite passed in full
 on this machine: 9,569 checks, where it had 9,567, two more.
+
+## A district's zones and curtailment rules in the oilfield lens (2026-12-19)
+
+**Why.** The oilfield lens's supply part is "water an oilfield draws near here, and the rules on drawing it". It said
+a district's own oilfield rules, its enabling law and its records. The rules store now holds, for a great many
+districts, what their management zones decide and how their rules can cut a permit's volume or halt new permits, and
+the water read says both. They are rules on drawing water as much as the oilfield block's, and a frac-water supply
+well is held to them like any other permitted well.
+
+### What moved
+
+- **`platform/etl/districtoilfield.py`.** `briefs` gives a district's management zones and its rules on
+  curtailment, each in the one sentence its entry holds it in, framed as the water read frames them, and nothing for
+  a district the store does not hold or one that was dissolved.
+- **`platform/etl/oilfieldlens.py`.** The supply part says them, one fact each (row `district_rules_in_brief`), for
+  each district the point lies in, dated as the district's other rules are, beside TWDB's district map. They come
+  after the district's oilfield rules and before its enabling law and its records. Unlike the oilfield rules, they
+  are said whether or not the supply row speaks of the district: the row does not carry them. The module's own
+  account of the facts it adds says so.
+
+### Tests
+
+A new block of two checks: Clearwater UWCD's two facts in the supply part, with their reach, their stores and their
+place, whether or not the supply row speaks; and none for a dissolved district or one the store does not hold, and
+one for the Edwards Aquifer Authority, whose entry holds its pools and no curtailment brief. The ETL suite passed in
+full on this machine: 9,571 checks, where it had 9,569, two more.

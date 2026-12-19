@@ -6393,9 +6393,20 @@ record cites by hash is on `main`.
   this machine. Its runner-parity stage ran the source a change to `platform/etl` reaches, the earthquakes, which
   passed in 173 seconds. Its smoke job, tests run 3782 (id 50525926127), passed every step from 18:50 to 18:56 UTC,
   in 6.2 minutes, on its first attempt: its checkout took 62 seconds. #329 merged with a merge commit, `cd310b7f`,
-  at 18:56 UTC. The push that merged it started the full job on main, run 3783 (id 50526595969), which had not
-  ended when this was written: its figures are owed to the next record. The merge commit went to the working branch
-  with the commit after it, under that commit's `checks.sh`.
+  at 18:56 UTC. The push that merged it ran the full job, run 3783 (id 50526595969), from 18:56 to 19:11 UTC: every
+  suite and the type check passed, in 15.4 minutes, against run 3781's 20.9. The ETL suite took 7.3 minutes against
+  10.0, the app smoke 17 seconds against 17, the presentation suite 45 against 57, the portal suite 100 against
+  145, the tenancy suite 35 against 44 and the type check 77 against 106; the checkout took 61 seconds against 80.
+  The job ended 14.6 minutes inside its 30-minute limit. The merge commit went to the working branch with the
+  commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #330:* whose house-price index it is and its years, and fiber at nought, in the film and the market
+  card, `a1a96264`. `checks.sh` passed in full in 23.1 minutes (18:57 to 19:20 UTC), its ETL suite at 9,589 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3784 (id 50529116691), passed every step from 19:21 to 19:26 UTC, in
+  5.5 minutes, on its first attempt: its checkout took 62 seconds. #330 merged with a merge commit, `4e1107e5`, at
+  19:26 UTC. The push that merged it started the full job on main, run 3785 (id 50529709013), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21469,3 +21480,35 @@ market line on the store's own FHFA rows for Lampasas's census tract (68%), the 
 tract (24%, from 2016 to 2021); the internet line at nought and at two miles, and nothing without a provider; and the
 card's source. The first check of the block of "The film's market line and the presentation's market card say whose
 median it is" is restated for the new wording.
+
+## The film names each water plan, and the readiness text says a target as it states it (2026-12-19)
+
+**What was wrong.** The film's water line says "the State Water Plan projects Lampasas County's demand at 5,427
+acre-feet a year in 2030 and 6,419 in 2070, against 4,442 of existing supply in 2030". Those are the 2022 plan's
+figures. The page's line gives them under that plan's name, and adds the 2027 cycle's from the workbook read on
+2026-11-01, which the regional plans the Board adopted in 2026 make up: 6,230 acre-feet in 2030. The builder reads
+the card's head, which stops at the line's first dash, so it never saw the plan's name or the later figure. The gap
+matters most in the oilfield: Loving County's 2030 demand is 7,542 acre-feet in the 2022 plan and 12,050 in the
+2027 cycle. The film was recorded on 18 October, before the 2027 workbook was held, and said the latest figures
+then held; a film built now would have said the older plan's as "the State Water Plan". Separately, the readiness
+engine's text, the command line's read, said "0 MW · 0 acre-ft/yr" of a land investment, which states no load or
+need. The sweep held every line of the engine's lists but not the text's own line of the target.
+
+**The change.**
+- The narration builder's new `plan_line` reads the line's whole text and says "the 2022 State Water Plan projects
+  Lampasas County's demand at 5,427 acre-feet a year in 2030 ... ; the regional plans adopted in 2026 for the 2027
+  plan put its 2030 demand at 6,230". From the head alone it names no plan, as before.
+- `readiness_text` says a target's load and need only where the target states them, as the memo's head does:
+  "target: land investment · 100–5,000 acres".
+- `engine_sweep.sweep_readiness` holds the text's target line to the same tests as every other line.
+
+**The other defaults looked at.** A scan of the f-string fields that print `.get(key, 0)`, which the nought scan
+does not read, found 94 in 33 modules. Those looked at are written together with the field the line tests, so the
+default is never reached: a well test's rate in the drillers' reports, the water plan's decades, the evaporation
+quads, the memo's and geometry's net acres, a road's frontage, a pad's acres, the slope pass's three figures. Most of
+the rest are counts that are nought when nothing is counted. The scan is not added to the suite.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the builder's
+plan line on the site line of Lampasas County and of Loving County, the 2027 figures read from the store so the
+workbook's next refresh does not break it, on the card's head alone, and on a line with no figures; and the text's
+target line for a land investment and a data center, which the sweep's tests pass and would have failed as it was.

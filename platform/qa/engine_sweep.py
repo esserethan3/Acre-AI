@@ -265,6 +265,9 @@ def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> 
                 hits += defects(str(line))
         if re.search(r"\bNone\b|\bnan\b", text):
             hits.append(("a missing value", "the text of a read"))
+        # the text's own line of the target, which no list above holds: it said "0 MW · 0 acre-ft/yr" of a land
+        # investment (2026-12-19)
+        hits += defects(text.split("\n")[1])
     return {"fields": len(keys), "records": records, "lines": said, "hits": hits,
             "districts": len(values.get("parcel.gcd") or [])}
 

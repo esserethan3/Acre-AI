@@ -1717,9 +1717,12 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
 
 def readiness_text(r: dict) -> str:
     t = r["target"]
+    # a target's load and need as it states them, and nothing of one it does not have, as the memo's head says them:
+    # a land investment read "0 MW · 0 acre-ft/yr" (2026-12-19)
+    load, need = float(t.get("load_mw") or 0), float(t.get("water_afy") or 0)
+    figs = (f" · {load:,.10g} MW" if load > 0 else "") + (f" · {_afy(need)} acre-ft/yr" if need > 0 else "")
     out = [f"ACRE SITE READINESS: {r['readiness'] if r['readiness'] is not None else '—'}/100 — {r['verdict']}",
-           f"target: {t.get('label') or t.get('use')} · {t.get('load_mw', 0):,.0f} MW · "
-           f"{_afy(float(t.get('water_afy') or 0))} acre-ft/yr · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
+           f"target: {t.get('label') or t.get('use')}{figs} · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
            "why: " + "; ".join(r["reasons"])]
     for k, c in r["detail"].items():
         sc = c["score"]

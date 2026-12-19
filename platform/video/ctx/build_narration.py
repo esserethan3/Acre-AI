@@ -108,6 +108,27 @@ def market_line(c, acs, hpi):
                f"{yr - 5} to {yr}." if chg is not None and yr else "."))
 
 
+PLAN = re.compile(r"project demand of ([\d,]+) acre-ft/yr in 2030 and ([\d,]+) in 2070 against existing supply of "
+                  r"([\d,]+) in 2030")
+
+
+def plan_line(c, text):
+    """The county's planning figures as the page's line holds them, each plan named: the 2022 State Water Plan's
+    demand and existing supply, and the 2027 cycle's demand in 2030 where the line carries it. The film said "the
+    State Water Plan" of the 2022 plan's figures, the 2027 cycle's held beside them: Loving County's 2030 demand is
+    7,542 acre-feet in the one and 12,050 in the other (2026-12-19). None where the pattern finds no figures."""
+    m = PLAN.search(text)
+    if not m:
+        return None
+    yr = re.search(r"\(TWDB (\d{4}) State Water Plan\b", text)
+    plan = f"the {yr.group(1)} State Water Plan" if yr else "the State Water Plan"
+    nxt = re.search(r"; 2027 cycle \(.*?\): demand ([\d,]+) acre-ft/yr in 2030", text)
+    return (f"And the region: {plan} projects {c} County's demand at {m.group(1)} acre-feet a year in 2030 and "
+            f"{m.group(2)} in 2070, against {m.group(3)} of existing supply in 2030"
+            + (f"; the regional plans adopted in 2026 for the 2027 plan put its 2030 demand at {nxt.group(1)}."
+               if nxt else "."))
+
+
 def internet_line(su):
     """The FCC's fiber as the page shows it: a provider in the census block at the land's centre said so, where a
     distance of nought was said as 0.0 miles away. None where the map names no provider (2026-12-19)."""
@@ -338,12 +359,11 @@ def walkthrough(n, c, a, label, sub, deep=True):
             if m:
                 lines.append(L(f"Across the county, {m.group(1)} wells with a long record show the depth to water {m.group(2).lower()} by a median {m.group(3)} feet a year.",
                                then=[{"scroll": ".wt-group[data-g]|What the aquifer allows", "off": 90}, {"hl": ".wt-group[data-g]|What the aquifer allows"}]))
-        plan = next((i["head"] for g_ in groups for i in g_["items"] if i["head"].startswith("state water plan")), None)
-        if plan:
-            m = re.search(r"project demand of ([\d,]+) acre-ft/yr in 2030 and ([\d,]+) in 2070 against existing supply of ([\d,]+) in 2030", plan)
-            if m:
-                lines.append(L(f"And the region: the State Water Plan projects {c} County's demand at {m.group(1)} acre-feet a year in 2030 and {m.group(2)} in 2070, against {m.group(3)} of existing supply in 2030.",
-                               then=[{"scroll": ".wt-group[data-g]|What the region plans", "off": 90}, {"hl": ".wt-group[data-g]|What the region plans"}]))
+        plan = next((i for g_ in groups for i in g_["items"] if i["head"].startswith("state water plan")), None)
+        said = plan_line(c, plan.get("text") or plan["head"]) if plan else None
+        if said:
+            lines.append(L(said, then=[{"scroll": ".wt-group[data-g]|What the region plans", "off": 90},
+                                       {"hl": ".wt-group[data-g]|What the region plans"}]))
         lines.append(L("Each line names its source and date, so it can be checked."))
     scenes.append({"id": f"{k}_water", "tag": [f"LIVE · {c.upper()} COUNTY · TWDB · PUC", True], "lines": lines})
     return f

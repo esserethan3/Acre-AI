@@ -6486,9 +6486,20 @@ record cites by hash is on `main`.
   this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
   and ran nothing. Its smoke job, tests run 3798 (id 50549628636), passed every step from 22:45 to 22:50 UTC, in
   5.0 minutes, on its first attempt: its checkout took 49 seconds. #337 merged with a merge commit, `5ac83bfa`, at
-  22:50 UTC. The push that merged it started the full job on main, run 3799 (id 50550144892), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  22:50 UTC. The push that merged it ran the full job, run 3799 (id 50550144892), from 22:50 to 23:06 UTC: every
+  suite and the type check passed, in 15.8 minutes, against run 3797's 16.6. The ETL suite took 7.4 minutes against
+  7.9, the app smoke 14 seconds against 16, the presentation suite 44 against 48, the portal suite 100 against 111,
+  the tenancy suite 34 against 38 and the type check 75 against 89; the checkout took 66 seconds against 53. The
+  job ended 14.2 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #338:* the growth line says whose median household income it gives, and the Census's top code in
+  words, `269d56d9`. `checks.sh` passed in full in 22.3 minutes (22:51 to 23:13 UTC), its ETL suite at 9,600 checks
+  on this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the
+  runner's terms, which passed in 151 seconds. Its smoke job, tests run 3800 (id 50552406329), passed every step
+  from 23:13 to 23:19 UTC, in 6.1 minutes, on its first attempt: its checkout took 46 seconds. #338 merged with a
+  merge commit, `c35d4662`, at 23:20 UTC. The push that merged it started the full job on main, run 3801 (id
+  50553039041), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21767,3 +21778,25 @@ with its margin, and says the top code in words; the two could read as one figur
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the line on an
 income and on the top code.
+
+## The film says a figure set by management zone as the page says it (2026-12-19)
+
+**What was wrong.** Two districts set their production figure by management zone: Colorado County GCD allows 1
+acre-foot a contiguous acre a year in Management Zone 2 and 10.5 as an average over three years in Management Zone 1,
+and Headwaters GCD 0.199 acre-feet in the East Kerr Management Zone and 0.245 in the rest of Kerr County. Where the
+record does not place a tract in a zone, the readiness engine's fact gives the lower figure, names its zone, and
+gives the other zone's figure beside it ("Headwaters GCD's figure held to its East Kerr zone"). The film's cap line
+read only the first figure, and would have said a Colorado County tract's cap as 1 acre-foot an acre, a tenth of what
+Management Zone 1 allows, with nothing to say the tract might lie there. No tract in the recorded film is in either
+district, and its script says no cap line.
+
+**The change.** The narration builder's new `zone_said` reads the zone clause of the fact and the cap line adds it:
+"…: about 3,000 acre-feet on this tract, the figure of Management Zone 2; in Management Zone 1 they allow 10.5
+acre-feet an acre as an average over three years, about 31,500 acre-feet on this tract, and the record does not place
+the tract in a zone." A district with one figure is said as before.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on
+both districts' facts in the engine's form and on a fact with one figure, the engine's own clause held in its source,
+and the call in the cap line. Two checks that held the cap line's source to "on this tract{each}", McMullen GCD's of
+2026-12-15 and the narration builder's of 2026-12-19, are restated to the line with the zone clause; the batch's
+first `checks.sh` stopped on them.

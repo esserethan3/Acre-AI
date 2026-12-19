@@ -70,6 +70,20 @@ def acre_feet(v):
     return f"{v} acre-foot" if str(v).split()[-1] == "1" else f"{v} acre-feet"
 
 
+def zone_said(fact):
+    """A figure the district sets by management zone, said as the page says it where the record does not place the
+    tract in a zone, where the film would have said the lower zone's alone: Colorado County GCD's 1 acre-foot an acre
+    is Management Zone 2's, and Management Zone 1 allows 10.5 as an average over three years (2026-12-19). Empty
+    where the fact names no zones."""
+    z = re.search(r", the figure of (.+?); in (.+?) it is ([\d.]+)((?: [^,]+)?), ((?:under )?[\d,.]+) acre-ft/yr on "
+                  r"this tract, and the record does not place the tract in a zone", fact or "")
+    if not z:
+        return ""
+    on = z.group(5) if z.group(5).startswith("under") else f"about {z.group(5)}"
+    return (f", the figure of {z.group(1)}; in {z.group(2)} they allow {acre_feet(z.group(3))} an acre{z.group(4)}, "
+            f"{acre_feet(on)} on this tract, and the record does not place the tract in a zone")
+
+
 def wells_line(sm, radius):
     """The water desk's wells from its summary: one well said as one, with its own depth, level and yield, and a
     median the drillers' reports do not give left unsaid, where a missing depth or level stopped the build
@@ -439,7 +453,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
             # and the line went unsaid, and a figure of one is one acre-foot (2026-12-19)
             on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"
             lines.append(L(f"The district's rules cap production at {acre_feet(m.group(1))} per contiguous acre a "
-                           f"year: {acre_feet(on)} on this tract{each}. The page cites the rules and their date.",
+                           f"year: {acre_feet(on)} on this tract{zone_said(cap)}{each}. The page cites the rules "
+                           "and their date.",
                            then=[{"hl": "#waterCard li|cap production"}]))
     if deep:
         sm = (f["wat"] or {}).get("summary") or {}

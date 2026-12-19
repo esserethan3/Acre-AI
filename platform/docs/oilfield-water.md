@@ -6211,9 +6211,20 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3751 (id 50450583914), passed every step from 05:45 to 05:51 UTC, in 5.3 minutes, on its first
   attempt: its checkout took 77 seconds. #314 merged with a merge commit, `6590b716`, at 05:51 UTC. The push that
-  merged it started the full job on main, run 3752 (id 50451083663), which had not ended when this was written: its
-  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
-  that commit's `checks.sh`.
+  merged it ran the full job, run 3752 (id 50451083663), from 05:51 to 06:08 UTC: every suite and the type check
+  passed, in 17.3 minutes, against run 3750's 19.8. The ETL suite took 8.2 minutes against 9.7, the app smoke 19
+  seconds against 7, the presentation suite 50 against 57, the portal suite 115 against 146, the tenancy suite 38
+  against 44 and the type check 81 against 105; the checkout took 77 seconds against 48. The job ended 12.7 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #315:* four site lines an exploratory sweep found printing a missing value, `f27531e2`. `checks.sh`
+  passed in full in 21.5 minutes (06:02 to 06:24 UTC), its ETL suite at 9,553 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 146 seconds,
+  passing. Its smoke job, tests run 3753 (id 50454121664), passed every step from 06:24 to 06:29 UTC, in 5.2 minutes,
+  on its first attempt: its checkout took 51 seconds. #315 merged with a merge commit, `4441f238`, at 06:30 UTC. The
+  push that merged it started the full job on main, run 3754 (id 50454647809), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit after
+  it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20823,3 +20834,24 @@ A signed-agreement figure of nought on the record is still said, as it is.
 A new block of three checks: the stream line, the queue, and the planned project, each with the figure missing and
 with it on the record. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,553 checks, where
 it had 9,550, three more.
+
+## Two more site lines a typed sweep found printing a missing value (2026-12-19)
+
+The sweep of the site page's lines was run again by hand, over 40 drawn records, with each field drawn as the line's
+own code reads it: a number where the code reads one, a name where it reads a name, and a field the code does not
+show drawn by its name's ending. Two more things it showed were the lines' own.
+
+| Line | What was said | Of | Now |
+|---|---|---|---|
+| enforcement | "1 quarters out of compliance" | a facility out of compliance for one quarter | "1 quarter" |
+| groundwater evidence | "TWDB GWDB , well locations" | a record with no GWDB vintage | "TWDB GWDB, well locations" |
+
+The groundwater evidence line's other ending, for a tract with no observation well near it, already left the vintage
+out. What else the sweep showed was its own draws: a count drawn as 1.2, which no record holds, printed "1" beside a
+plural that a count of one would have made singular.
+
+### Tests
+
+A new block of two checks: the enforcement line at one quarter and at three, and the groundwater evidence line with
+a vintage and without. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,555 checks, where
+it had 9,553, two more.

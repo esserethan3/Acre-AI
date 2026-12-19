@@ -55993,6 +55993,34 @@ check(_u1sl19.startswith("planned: an unnamed project ") and "None" not in _u1sl
       "'planned: None'; a named one reads as it did")
 del _spsl19, _slsl19, _st0sl19, _st1sl19, _st2sl19, _q1sl19, _q2sl19, _q3sl19, _u1sl19, _u2sl19
 
+# -------------------- two more site lines a typed sweep found printing a missing value (2026-12-19)
+# The same sweep, run again by hand with each field drawn as the line's own code reads it (a number where the code
+# reads one, a name where it reads a name), showed two more of the lines' own: the enforcement line's "1 quarters out
+# of compliance", and the groundwater evidence line's "TWDB GWDB , well locations" of a record with no GWDB vintage,
+# which the line's other ending already leaves out. What else it showed was a count drawn as 1.2, a fraction no
+# record holds, printed "1" beside a plural that a count of one would have made singular.
+print("\ntwo more site lines a typed sweep found printing a missing value")
+_spsx19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import sitelines as _slsx19                                                   # noqa: E402
+sys.path[:] = _spsx19
+_e1sx19 = _slsx19.enforcement_line({"parcel.enforce_m": 800.0, "parcel.enforce_qtrs_nc": 1.0}) or ""
+_e3sx19 = _slsx19.enforcement_line({"parcel.enforce_m": 800.0, "parcel.enforce_qtrs_nc": 3.0}) or ""
+check("1 quarter out of compliance" in _e1sx19 and "1 quarters" not in _e1sx19
+      and "3 quarters out of compliance" in _e3sx19,
+      "the enforcement line says one quarter out of compliance as one, where it read '1 quarters'")
+_gwsx19 = {"parcel.gw_checked_m": 3200.0, "parcel.gw_evidence": "level", "parcel.gw_level_ft": 120.0,
+           "parcel.gw_level_date": "2024-03-01", "parcel.gw_level_well_m": 900.0, "parcel.gw_level_same_aquifer": True,
+           "parcel.gw_level_aquifer": "Trinity"}
+_g0sx19 = _slsx19.groundwater_evidence_line(_gwsx19) or ""
+_g1sx19 = _slsx19.groundwater_evidence_line(dict(_gwsx19, **{"parcel.gw_source_vintage": "2026-11"})) or ""
+check("nearby wells, not this parcel; TWDB GWDB, well locations unverified by TWDB" in _g0sx19
+      and "GWDB ," not in _g0sx19
+      and "nearby wells, not this parcel; TWDB GWDB 2026-11, well locations unverified by TWDB" in _g1sx19,
+      "the groundwater evidence line leaves out a GWDB vintage the record lacks at its end, as its other ending does, "
+      "where it read 'TWDB GWDB , well locations'")
+del _spsx19, _slsx19, _e1sx19, _e3sx19, _gwsx19, _g0sx19, _g1sx19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -268,17 +268,19 @@ def test_phrase(w: dict) -> str | None:
     gas = f"{_n(t['gas_mcfd'])} mcf/d of gas" if t.get("gas_mcfd") is not None else None
     if t.get("form") == "G-10" and t.get("gas_mcfd") and not t.get("water_bpd") and not t.get("oil_bpd"):
         return f"latest test (G-10, {t['date']}): {gas}, no condensate or water reported"
+    oil = t.get("oil_bpd")      # a figure the test did not report is left out, where it printed 0.0
     if t.get("form") == "G-10":                 # the form's own columns: a gas well reports its gas and condensate
-        made = [x for x in (gas, f"{t.get('oil_bpd') or 0:,.1f} bbl/d of condensate") if x]
+        made = [x for x in (gas, None if oil is None else f"{oil:,.1f} bbl/d of condensate") if x]
         ratio = (f" ({t['water_gas_ratio']:,.0f} bbl of water a million cubic feet)"
                  if t.get("water_gas_ratio") is not None else "")
         basis = "its water/gas ratio"
     else:
-        made = [x for x in (f"{t.get('oil_bpd') or 0:,.1f} bbl/d of oil", gas) if x]
+        made = [x for x in (None if oil is None else f"{oil:,.1f} bbl/d of oil", gas) if x]
         ratio = (f" ({t['water_oil_ratio']:,.1f} bbl of water a barrel of oil)"
                  if t.get("water_oil_ratio") is not None else "")
         basis = "its water/oil ratio"
-    s = f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water with " + " and ".join(made) + ratio
+    s = (f"latest test ({t['form']}, {t['date']}): {_n(t['water_bpd'])} bbl/d of water"
+         + (" with " + " and ".join(made) if made else "") + ratio)
     if w.get("water_estimate_bbl"):
         s += f"; roughly {_big(w['water_estimate_bbl'], 'bbl')} of water to date at {basis} (an estimate, not a measurement)"
     of = (w.get("production") or {}).get("own_from") or {}

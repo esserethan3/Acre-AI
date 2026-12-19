@@ -137,8 +137,11 @@ def standing(c: dict) -> str:
     if c.get("crs_class") is not None:
         cls = f"Community Rating System class {c['crs_class']}" + (f" since {c['crs_since']}" if c.get("crs_since") else "")
         s, o = c.get("sfha_discount_pct"), c.get("non_sfha_discount_pct")
-        if s or o:
-            cls += f": NFIP premiums {s or 0}% lower inside the Special Flood Hazard Area, {o or 0}% outside"
+        if s is not None and o is not None and (s or o):
+            cls += f": NFIP premiums {s}% lower inside the Special Flood Hazard Area, {o}% outside"
+        elif s or o:                    # a side with no figure is said so, where it printed 0% (2026-12-19)
+            side, other, pct = ("inside", "outside", s) if s else ("outside", "inside", o)
+            cls += f": NFIP premiums {pct}% lower {side} the Special Flood Hazard Area; no figure is given {other} it"
         else:
             cls += ": no premium discount"
         bits.append(cls)

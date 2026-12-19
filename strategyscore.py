@@ -305,7 +305,10 @@ def next_steps(p: dict) -> list:
         out.append("Confirm legal access with a title commitment and survey: road frontage has not been measured.")
     a = p.get("acreage") or {}
     if a.get("material_discrepancy"):
-        out.append(f"Order a boundary survey to settle the acreage: {a.get('legal_acres') or 0:,.1f} legal acres against a {a.get('polygon_acres') or 0:,.1f}-acre mapped outline.")
+        lg, pg = a.get("legal_acres"), a.get("polygon_acres")
+        out.append("Order a boundary survey to settle the acreage: " + (
+            f"{lg:,.1f} legal acres against a {pg:,.1f}-acre mapped outline." if lg is not None and pg is not None
+            else "the record's two figures disagree, and one of them is not held here."))
     fl = _ev(p, "1% floodplain share")
     if fl and fl.get("status") == "unknown":
         out.append("Floodplain: FEMA has not mapped this tract. Commission a flood study before laying out lots.")
@@ -340,10 +343,14 @@ def memo_lines(p: dict) -> list:
            + ("" if p["gates_passed"] else " — BLOCKED: " + "; ".join(g["reason"] for g in p["blocking"]))]
     a = p.get("acreage") or {}
     if a:
-        out.append(f"  acreage: acquisition {a['acquisition_acres'] or 0:,.1f} ac ({a['acquisition_basis']}); mapped polygon "
-                   f"{a['polygon_acres'] or 0:,.1f} ac" + (f"; district legal {a['legal_acres']:,.1f} ac" if a.get("legal_acres") else "")
+        acq, poly = a.get("acquisition_acres"), a.get("polygon_acres")
+        out.append("  acreage: " + (f"acquisition {acq:,.1f} ac ({a['acquisition_basis']})" if acq is not None
+                                    else "no acquisition acreage on the record")
+                   + "; " + (f"mapped polygon {poly:,.1f} ac" if poly is not None else "no mapped polygon measured")
+                   + (f"; district legal {a['legal_acres']:,.1f} ac" if a.get("legal_acres") else "")
                    + (f"; MATERIAL DISCREPANCY {a['discrepancy_pct']:.0f}%" if a.get("material_discrepancy") else "")
-                   + (f"; net developable {a['net_developable_acres']:,.0f} ac (estimated)" if a.get("net_developable_acres") else ""))
+                   + (f"; net developable {a['net_developable_acres']:,.0f} ac (estimated)"
+                      if a.get("net_developable_acres") else ""))
     for k, c in p["components"].items():
         v = f"{c['used']:.0f}" + (" (IMPUTED placeholder — insufficient evidence, not a finding)" if c["imputed"] else "")
         out.append(f"  {k:<12} weight {c['weight']:.2f}  {v}  confidence {c['confidence']:.2f}")

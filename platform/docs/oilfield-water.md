@@ -6168,9 +6168,20 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3743 (id 50434836153), passed every step from 02:59 to 03:05 UTC, in 6.3 minutes, on its
   first attempt: its checkout took 52 seconds. #310 merged with a merge commit, `21df5dd9`, at 03:05 UTC. The push
-  that merged it started the full job on main, run 3744 (id 50435530920), which had not ended when this was written:
-  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
-  under that commit's `checks.sh`.
+  that merged it ran the full job, run 3744 (id 50435530920), from 03:05 to 03:26 UTC: every suite and the type check
+  passed, in 20.1 minutes, against run 3742's 20.1. The ETL suite took 9.7 minutes against 9.6, the app smoke 15
+  seconds against 23, the presentation suite 57 against 59, the portal suite 145 against 145, the tenancy suite 44
+  against 44 and the type check 109 against 108; the checkout took 45 seconds against 49. The job ended 9.9 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #311:* Comal Trinity GCD's management zones, and Upper Trinity GCD's date, `96654760`. `checks.sh`
+  passed in full in 17.9 minutes (03:34 to 03:52 UTC), its ETL suite at 9,536 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3745 (id 50440101927), passed every step from 03:53 to 03:58 UTC, in 5.5 minutes, on its first
+  attempt: its checkout took 59 seconds. #311 merged with a merge commit, `a7b391b3`, at 03:58 UTC. The push that
+  merged it started the full job on main, run 3746 (id 50440612536), which had not ended when this was written: its
+  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20611,3 +20622,54 @@ its date.
 A new block of one check holds Upper Trinity GCD's date to its rulebook, where the text is held, and holds every
 entry to a date that is not the day it was read. The ETL suite passed in full on this machine: 9,536 checks, where
 it had 9,535, one more.
+
+## The fields the nought scan left, each said as missing (2026-12-19)
+
+**Why.** The memo-heads batch of 2026-12-16 scanned the source for an f-string field that prints a nought where a
+value is missing, `{x or 0:,.1f}`, and left 13 it had looked at. Twelve of them said a figure the record lacked as
+nought, and the image they describe said the same in its own label.
+
+| What was said | Of | Now |
+|---|---|---|
+| "0 ac", in a search's two ranked lists | a tract with no acreage on the roll | "no acreage on the roll" |
+| "0 ac", in the same | a tract of 0.4 acres | "0.40 acres" |
+| "readiness None", in the lot score's list | a tract not scored | "readiness not scored" |
+| "about 0 m across", in the aerial's alternate text | an image whose record lacks its size | left out |
+| "(0 acres, radius 0 m)", in the same | a parcel with no acreage on the roll | "a circle drawn on its centroid" |
+| "the parcel's area", in the image and the memo's caption | the same parcel's 15 m circle | "the centroid" |
+| "0.0", in the video's coverage table | an acreage the portal's response does not hold | "—" |
+| "acquisition 0.0 ac; mapped polygon 0.0 ac" | a lot score with neither on the record | each said to be missing |
+| "0.0 legal acres against a 420.1-acre outline" | a discrepancy, one figure missing | that one of them is not held |
+| "over 0 days", of an offer's rounds | a first round with no date | the days left out |
+
+### What moved
+
+- **`criteria.py`.** The two ranked lists give a tract's acres as the land score's `acres_phrase` says them, and the
+  lot score's list says a readiness that was not scored.
+- **`platform/portal/aerial.py`.** `alt_text` leaves out a size the image's record lacks, and says of a parcel the
+  roll gives no acreage that its circle is drawn on the centroid and is not the parcel's area. `render` takes
+  `area`, and the label drawn on a new image calls such a circle the centroid; `fetch` passes it.
+- **`platform/portal/memo.py`.** The memo's caption of the same image says the same.
+- **`platform/video/ctx/deliverables.py`.** The coverage table's three acreage cells go through one helper, which
+  gives a dash where the portal's response holds no figure. Where the roll held none, its own cell would
+  have stopped the script.
+- **`strategyscore.py`.** The memo line says an acquisition acreage and a mapped polygon the record lacks, and the
+  boundary-survey step names the two figures only where both are held.
+- **`platform/portal/offers.py`.** An offer's rounds leave out the days where the first round has no date, and say
+  one day as one.
+
+### What is not done
+
+- **One field was looked at and left:** the count of a county's recorded instruments in the presentation's records
+  paragraph (`present.py`), which belongs to the clerk-records work, paused. The scan pins it, so a new field fails
+  until it is looked at.
+- **An image already drawn keeps its label,** and a document the video's script already wrote keeps its table: the
+  new wording comes when an image is next fetched and the script is next run against the portal.
+
+### Tests
+
+A new block of seven checks: the two ranked lists, the alternate text, the memo's caption, the coverage table's cells
+(read from the script's source, which needs a running portal to run), the lot score's two lines, an offer's rounds,
+and the scan, which finds one field where it found 13. The 2026-12-16 block's check of the scan is restated: it
+pinned 13 fields in six modules, and pins the one left. The ETL suite passed in full on this machine: 9,543 checks,
+where it had 9,536, seven more.

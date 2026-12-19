@@ -33,6 +33,13 @@ MIN = SEL.get("min_acres", 2500)
 ASK = (f"residential subdivision of {MIN:,} acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, "
        "Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie counties")
 
+
+def _ac1(v) -> str:
+    """An acreage cell of the coverage table: to one decimal, or a dash where the portal's response holds none,
+    where the outline's and the net developable figure printed 0.0 of a tract that had none."""
+    return f"{v:,.1f}" if isinstance(v, (int, float)) and not isinstance(v, bool) else "—"
+
+
 s = requests.Session()
 r = s.post(B + "/api/login", json={"email": os.environ.get("ACRE_DEMO_EMAIL", "demo@acreai.com"), "password": os.environ["ACRE_DEMO_PASSWORD"]})
 r.raise_for_status()
@@ -168,8 +175,11 @@ for x in rows:
     if x["tract"] == "none":
         md.append(f"| {x['county']} | {x['tracts_in_index']} | {x['meeting_the_search']} | none: {x['why_this_tract']} | — | — | — | — | — | — | {x['in_the_films']} |")
         continue
-    md.append(f"| {x['county']} | {x['tracts_in_index']} | {x['meeting_the_search']} | {x['tract']}{' (walkthrough)' if x['deep_walkthrough'] else ''} | "
-              f"{x['acres_roll']:,.1f} / {x['acres_outline'] or 0:,.1f} | {x['net_developable'] or 0:,.1f} | {x['water_ccn']} | {x['groundwater_district']} | {x['jurisdiction']} | {x['layers_not_measured']} | {x['in_the_films']} |")
+    walk = " (walkthrough)" if x["deep_walkthrough"] else ""
+    md.append(f"| {x['county']} | {x['tracts_in_index']} | {x['meeting_the_search']} | {x['tract']}{walk} | "
+              f"{_ac1(x['acres_roll'])} / {_ac1(x['acres_outline'])} | {_ac1(x['net_developable'])} | "
+              f"{x['water_ccn']} | {x['groundwater_district']} | {x['jurisdiction']} | {x['layers_not_measured']} | "
+              f"{x['in_the_films']} |")
 md += ["", f"The search: \"{ASK}\" — {search.get('matched')} tracts meet it, listed by county and acreage with no ranking.",
        "", "Every tract's point lies inside the county its appraisal district names on the Census Bureau's county boundaries (`miles_from_county_line` in the CSV).",
        "", f"The index holds the large tracts (500 acres and more) the state's parcel layer carries; this demonstration takes those of {MIN:,} acres or more by the roll's acreage or the tract's own drawn outline (an outline more than half again the roll's figure is not counted). It is not a full county parcel inventory.",

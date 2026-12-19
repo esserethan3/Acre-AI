@@ -849,12 +849,16 @@ def funnel_text(f: dict) -> str:
     if f.get("note"):
         out.append("note: " + f["note"])
     for x in f["tier1"]:
+        # A tract's acres as the land score says them, where they printed "0 ac" of a tract with none on the roll
+        head = f"  {x['rank']:>2}. {x['county']} {x['apn']}  {rd.acres_phrase(x['acres'])}"
         if f.get("strategy"):
             lo, hi = x["strategy_band"]
-            out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  {f['strategy_label']} {x['strategy_score']:.1f} "
-                       f"(heuristic range {lo:.1f}–{hi:.1f}, {x['strategy_version']})  financial {x['strategy_financial'] or '—'}  readiness {x['readiness'] if x['readiness'] is None else round(x['readiness'])}")
+            rs = "not scored" if x["readiness"] is None else round(x["readiness"])
+            out.append(f"{head}  {f['strategy_label']} {x['strategy_score']:.1f} (heuristic range {lo:.1f}–{hi:.1f}, "
+                       f"{x['strategy_version']})  financial {x['strategy_financial'] or '—'}  readiness {rs}")
             continue
-        out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  readiness {x['readiness']:,.0f}  {x['verdict']}  top {x['top_pct']:.3f}%  — {x['highlights'][0] if x['highlights'] else ''}")
+        top = x["highlights"][0] if x["highlights"] else ""
+        out.append(f"{head}  readiness {x['readiness']:,.0f}  {x['verdict']}  top {x['top_pct']:.3f}%  — {top}")
     return "\n".join(out)
 
 

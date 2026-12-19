@@ -54619,14 +54619,15 @@ check(_acrehd16({"acres": 150.4})
       "the roll holds none, or neither. It said 'roll acreage 0.0 ac; no drawn outline held' of the last two")
 _scanhd16 = {_k: len(_v) for _k, _v in _eshd16.nought_for_missing(_REPO).items()}
 _smhd16 = _eshd16.sweep_memo(60)
-check(_scanhd16 == {"criteria.py": 2, "platform/portal/aerial.py": 3, "platform/portal/offers.py": 1,
-                    "platform/portal/present.py": 1, "platform/video/ctx/deliverables.py": 2, "strategyscore.py": 4}
+# Restated 2026-12-19: twelve of the 13 fields it listed are said as missing now (the block of that date near the
+# end of the file), and the one left is the count of a county's recorded instruments.
+check(_scanhd16 == {"platform/portal/present.py": 1}
       and _smhd16["records"] == 60 and _smhd16["lines"] > 2000 and not _smhd16["hits"]
       and _eshd16.self_test(quiet=True) == 0,
       "  a scan of the source lists every f-string field that prints a nought where a value is missing: none in the "
-      f"memo builder, the letters or the evidence register, and {sum(_scanhd16.values())} elsewhere that were looked "
-      "at and left (an alternate text, two ranked lists, a table, four lines of the lot score, and two counts that "
-      "may be nought). A new one fails here until it is looked at. The sweep reads the memos as rendered: "
+      f"memo builder, the letters or the evidence register, and {sum(_scanhd16.values())} elsewhere, looked at and "
+      "left: the count of a county's recorded instruments (the others it listed on 2026-12-16 are said as missing "
+      "since 2026-12-19). A new one fails here until it is looked at. The sweep reads the memos as rendered: "
       f"{_smhd16['lines']:,} lines of {_smhd16['records']} drawn records here, and the block above at its default size")
 del (_rdhd16, _crhd16, _eshd16, _evhd16, _mhd16, _NOAChd16, _NOXYhd16, _tfhd16, _Thd16, _sitehd16, _WShd16, _mdhd16,
      _md0hd16, _fmhd16, _fm0hd16, _achd16, _acrehd16, _scanhd16, _smhd16)
@@ -55683,6 +55684,128 @@ check(_eut19.get("as_of") == "2026-08-27" and "as adopted August 27, 2026" in st
       "Upper Trinity GCD's date is its rules' adoption, August 27, 2026, as the rulebook says where it is held here, "
       "and no entry's date is the day it was read")
 del _sput19, _rqut19, _ymlut19, _jsut19, _fhut19, _ruut19, _nmut19, _eut19, _wut19, _xut19
+
+# -------------------- the fields the nought scan left, each said as missing (2026-12-19)
+# The scan of 2026-12-16 left 13 f-string fields that print a nought where a value is missing. Twelve are now said as
+# missing or left out. The two ranked lists of a search (criteria.py) say a tract with no acreage on the roll as such,
+# and one under an acre to two decimals, where both printed "0 ac". The aerial's alternate text leaves out a size its
+# image's record lacks and says a parcel with no acreage has none, where it said 0 acres, 0 m across and a radius of
+# 0 m; the memo's caption of the same image says its circle then marks the centroid, not the parcel's area. The video's
+# coverage table gives a dash for an acreage the portal's response does not hold, where it printed 0.0. The lot
+# score's memo line and its boundary-survey step say which acreage is missing, where they printed 0.0 ac. An offer's
+# rounds leave out the days where the first round has no date, where they said "over 0 days". One is left: the count
+# of a county's recorded instruments in the presentation's records paragraph, which the paused clerk-records work keeps.
+print("\nthe fields the nought scan left, each said as missing")
+_spnm19 = list(sys.path)
+sys.path[:0] = [_REPO, os.path.join(_REPO, "platform", "portal"), os.path.join(_REPO, "platform", "qa")]
+import ast as _astnm19                                                        # noqa: E402
+import criteria as _crnm19                                                    # noqa: E402
+import aerial as _aenm19                                                      # noqa: E402
+import strategyscore as _ssnm19                                               # noqa: E402
+import offers as _ofnm19                                                      # noqa: E402
+import memo as _mnm19                                                         # noqa: E402
+import engine_sweep as _esnm19                                                # noqa: E402
+import shutil as _shnm19                                                      # noqa: E402
+import tempfile as _tfnm19                                                    # noqa: E402
+sys.path[:] = _spnm19
+
+
+def _xnm19(rank, acres, readiness=61.2):
+    """A made-up row of a search's Tier 1."""
+    return {"rank": rank, "county": "Kendall", "apn": f"X-{rank}", "acres": acres, "readiness": readiness,
+            "verdict": "go", "top_pct": 1.5, "highlights": ["a highlight"], "strategy_band": (50.0, 60.0),
+            "strategy_score": 55.0, "strategy_version": "dsl-2", "strategy_financial": None}
+
+
+_fnm19 = {"profile": {"understood": ["acres"], "ignored": []}, "analysed": 10, "matched": 3, "qualified": 3,
+          "tier1": [_xnm19(1, None), _xnm19(2, 0.4), _xnm19(3, 423.2)]}
+_l1nm19 = _crnm19.funnel_text(_fnm19).split("\n")[2:]
+_l2nm19 = _crnm19.funnel_text(dict(_fnm19, strategy=True, strategy_label="Lot score",
+                                   tier1=[_xnm19(1, None, None), _xnm19(2, 1.0)])).split("\n")[2:]
+check(len(_l1nm19) == 3 and "X-1  no acreage on the roll  readiness 61" in _l1nm19[0]
+      and "X-2  0.40 acres  readiness" in _l1nm19[1] and "X-3  423 acres  readiness" in _l1nm19[2]
+      and "X-1  no acreage on the roll  Lot score 55.0" in _l2nm19[0] and _l2nm19[0].endswith("readiness not scored")
+      and "X-2  1 acre  Lot score" in _l2nm19[1] and not [_y for _y in _l1nm19 + _l2nm19 if " 0 ac" in _y],
+      "a search's two ranked lists say a tract with no acreage on the roll as such, one under an acre to two "
+      "decimals and one acre as one, where both printed 0 ac; the lot score's list says a readiness not scored, "
+      "where it printed None")
+_mtnm19 = {"date": "2024-10-01", "gsd_m": 0.6, "side_m": 900, "radius_m": 280, "outline": True}
+_a1nm19 = _aenm19.alt_text(_mtnm19, "Kendall", "X-1", 60)
+_a2nm19 = _aenm19.alt_text(dict(_mtnm19, radius_m=15, outline=False), "Kendall", "X-1", None)
+_a3nm19 = _aenm19.alt_text({}, "Kendall", "X-1", None)
+check("about 900 m across" in _a1nm19 and "(60 acres, radius 280 m) drawn on it and the parcel's outline" in _a1nm19
+      and "a circle drawn on its centroid (radius 15 m); the roll gives no acreage, so the circle is not the "
+      "parcel's area; what the camera saw" in _a2nm19
+      and " m across" not in _a3nm19 and "radius" not in _a3nm19 and "0 acres" not in _a3nm19
+      and "(0.40 acres, radius 15 m)" in _aenm19.alt_text({"radius_m": 15}, "Kendall", "X-1", 0.4)
+      and "(1 acre, radius 15 m)" in _aenm19.alt_text({"radius_m": 15}, "Kendall", "X-1", 1)
+      and not [_y for _y in (_a1nm19, _a2nm19, _a3nm19) if " 0 " in _y],
+      "the aerial's alternate text leaves out a size its image's record lacks, and says of a parcel with no acreage "
+      "on the roll that its circle marks the centroid, where it said 0 acres, 0 m across and a radius of 0 m")
+_tdnm19 = _tfnm19.mkdtemp()
+_pngnm19 = os.path.join(_tdnm19, "aerial.png")
+with open(_pngnm19, "wb") as _fhnm19:
+    _fhnm19.write(b"\x89PNG\r\n\x1a\n")
+_cachednm19 = _mnm19.aerial.cached
+setattr(_mnm19.aerial, "cached", lambda _c, _a: {"date": "2024-10-01", "gsd_m": 0.6, "side_m": 900, "radius_m": 15,
+                                                 "png": _pngnm19})
+try:
+    _g0nm19 = _mnm19._aerial_figure({"county": "Kendall", "apn": "X-1", "overview": {"acres": None}})
+    _g1nm19 = _mnm19._aerial_figure({"county": "Kendall", "apn": "X-1", "overview": {"acres": 60.0}})
+finally:
+    setattr(_mnm19.aerial, "cached", _cachednm19)
+    _shnm19.rmtree(_tdnm19, ignore_errors=True)
+check("; the circle marks the centroid: the roll gives no acreage — " in _g0nm19
+      and "about 900 m across; the circle is the parcel's own area on its centroid — " in _g1nm19
+      and "own area" not in _g0nm19,
+      "the memo's caption of the aerial says the circle marks the centroid where the roll gives no acreage, and is "
+      "the parcel's own area only where the roll gives one")
+with open(os.path.join(_REPO, "platform", "video", "ctx", "deliverables.py"), encoding="utf-8") as _fhnm19:
+    _tnm19 = _astnm19.parse(_fhnm19.read())
+_dfnm19 = [_n for _n in _tnm19.body if isinstance(_n, _astnm19.FunctionDef) and _n.name == "_ac1"]
+_rtnm19 = _dfnm19[0].body[-1] if _dfnm19 else None
+_clnm19 = sorted(_astnm19.unparse(_n.args[0]) for _n in _astnm19.walk(_tnm19)
+                 if isinstance(_n, _astnm19.Call) and isinstance(_n.func, _astnm19.Name) and _n.func.id == "_ac1")
+check(isinstance(_rtnm19, _astnm19.Return) and isinstance(_rtnm19.value, _astnm19.IfExp)
+      and isinstance(_rtnm19.value.orelse, _astnm19.Constant) and _rtnm19.value.orelse.value == "—"
+      and _clnm19 == ["x['acres_outline']", "x['acres_roll']", "x['net_developable']"],
+      "the video's coverage table puts its three acreage cells through one helper, which gives a dash where the "
+      "portal's response holds no figure, where the outline's and the net developable acres printed 0.0 (read from "
+      "the script's source: it needs a running portal to run)")
+_pnm19 = {"score": 61.2, "band": (55.0, 67.0), "model_version": "dsl-2", "gates_passed": True, "blocking": [],
+          "components": {}, "lots": {}, "deductions": [], "missing_data": [],
+          "acreage": {"acquisition_acres": None, "acquisition_basis": "mapped polygon", "legal_acres": None,
+                      "polygon_acres": None, "discrepancy_pct": None, "material_discrepancy": False,
+                      "net_developable_acres": None}}
+_m1nm19 = _ssnm19.memo_lines(_pnm19)[1]
+_pnm19["acreage"].update(acquisition_acres=423.0, acquisition_basis="roll", polygon_acres=420.1, legal_acres=310.0,
+                         discrepancy_pct=35.5, material_discrepancy=True, net_developable_acres=300.2)
+_m2nm19 = _ssnm19.memo_lines(_pnm19)[1]
+_s2nm19 = [_y for _y in _ssnm19.next_steps(_pnm19) if "boundary survey" in _y]
+_pnm19["acreage"]["legal_acres"] = None
+_s3nm19 = [_y for _y in _ssnm19.next_steps(_pnm19) if "boundary survey" in _y]
+check(_m1nm19 == "  acreage: no acquisition acreage on the record; no mapped polygon measured"
+      and _m2nm19.startswith("  acreage: acquisition 423.0 ac (roll); mapped polygon 420.1 ac; district legal 310.0 ac")
+      and _s2nm19 == ["Order a boundary survey to settle the acreage: 310.0 legal acres against a 420.1-acre "
+                      "mapped outline."]
+      and _s3nm19 == ["Order a boundary survey to settle the acreage: the record's two figures disagree, and one "
+                      "of them is not held here."],
+      "the lot score's memo line says an acquisition acreage and a mapped polygon the record lacks, where it printed "
+      "0.0 ac of each, and its boundary-survey step names the two figures only where both are held")
+check(_ofnm19.facts({"n": 2, "days": None}) == ["2 round(s)."]
+      and _ofnm19.facts({"n": 3, "days": 19, "comms": 1}) == ["3 round(s) over 19 days; 1 communication(s) logged."]
+      and _ofnm19.facts({"n": 1, "days": 1}) == ["1 round(s) over 1 day."],
+      "an offer's rounds leave out the days where the first round has no date, where they said over 0 days, and "
+      "say one day as one")
+_scnm19 = _esnm19.nought_for_missing(_REPO)
+check({_k: len(_v) for _k, _v in _scnm19.items()} == {"platform/portal/present.py": 1}
+      and _scnm19["platform/portal/present.py"][0][1] == "ix.get('instruments') or 0",
+      "the source scan finds one field that prints a nought where a value is missing, where it found 13: the count of "
+      "a county's recorded instruments in the presentation's records paragraph, which the paused clerk-records work "
+      "keeps")
+del (_spnm19, _astnm19, _crnm19, _aenm19, _ssnm19, _ofnm19, _mnm19, _esnm19, _shnm19, _tfnm19, _xnm19, _fnm19,
+     _l1nm19, _l2nm19, _mtnm19, _a1nm19, _a2nm19, _a3nm19, _tdnm19, _pngnm19, _fhnm19, _cachednm19, _g0nm19, _g1nm19,
+     _tnm19, _dfnm19, _rtnm19, _clnm19, _pnm19, _m1nm19, _m2nm19, _s2nm19, _s3nm19, _scnm19)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

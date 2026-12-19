@@ -280,7 +280,10 @@ def facts(h: dict | None) -> list[str]:
     elif h.get("rejected"):
         out.append(f"{h['rejected']} round(s) rejected.")
     if h.get("n"):
-        out.append(f"{h['n']} round(s) over {h['days'] or 0} days" + (f"; {h['comms']} communication(s) logged" if h.get("comms") else "") + ".")
+        d = h.get("days")
+        over = "" if d is None else f" over {d} day" + ("" if d == 1 else "s")
+        logged = f"; {h['comms']} communication(s) logged" if h.get("comms") else ""
+        out.append(f"{h['n']} round(s){over}{logged}.")
     if h.get("open_tasks"):
         out.append(f"{h['open_tasks']} task(s) open" + (f", {h['overdue']} overdue" if h.get("overdue") else "") + (f"; next: {h['next_due']['title']} by {h['next_due']['date']}" if h.get("next_due") else "") + ".")
     return out

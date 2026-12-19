@@ -6246,9 +6246,20 @@ record cites by hash is on `main`.
   9,559 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
   requirements change, and ran nothing. Its smoke job, tests run 3757 (id 50464861218), passed every step from
   08:22 to 08:28 UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #317 merged with a merge
-  commit, `93c58abe`, at 08:30 UTC. The push that merged it started the full job on main, run 3758 (id
-  50465583979), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  commit, `93c58abe`, at 08:30 UTC. The push that merged it ran the full job, run 3758 (id 50465583979), from 08:30
+  to 08:51 UTC: every suite and the type check passed, in 20.4 minutes, against run 3756's 20.7. The ETL suite took
+  9.9 minutes against 9.8, the app smoke 26 seconds against 17, the presentation suite 58 against 58, the portal
+  suite 147 against 144, the tenancy suite 44 against 44 and the type check 110 against 104; the checkout took 45
+  seconds against 83. The job ended 9.6 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #318:* Headwaters GCD's figure held to its East Kerr zone, `547f0e64`. `checks.sh` passed in full in
+  20.1 minutes (08:57 to 09:17 UTC), its ETL suite at 9,562 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3759
+  (id 50469902472), passed every step from 09:18 to 09:24 UTC, in 6.5 minutes, on its first attempt: its checkout
+  took 63 seconds. #318 merged with a merge commit, `29b519c4`, at 09:25 UTC. The push that merged it started the
+  full job on main, run 3760 (id 50470608091), which had not ended when this was written: its figures are owed to
+  the next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20959,3 +20970,47 @@ the read at three needs on 200 acres. Three older checks are restated: the conve
 zones block counts sixteen briefs, Headwaters GCD now among the districts whose figure turns on a zone, and
 Colorado County GCD's block allows a second entry with a figure by zone. The ETL suite passed in full on this
 machine: 9,562 checks, where it had 9,559, three more.
+
+## How a district's rules can cut permitted production, said in the water read (2026-12-19)
+
+**Why.** A permit's volume is the board's to cut. Rules do it by threshold levels of drawdown, by proportional
+adjustment within a zone, in a declared depletion area or drought, or permit by permit after a hearing, and a
+drought stage can halt new permits. Fifteen entries hold a reading of how in `curtailment`, and others in their
+`moratorium` reading, where the two topics were read under one field. The districts table showed only that the
+topic was read, and the water read said none of it: a buyer counting on a permit's volume was told the ceiling
+and not how it can come down.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Twenty-seven entries hold `curtailment_in_brief`. `says` is one sentence of
+  how a cut comes, written from the entry's own reading: fourteen of the fifteen `curtailment` readings, and
+  thirteen `moratorium` readings that describe a cut (Brazos Valley GCD's and Pineywoods GCD's threshold levels,
+  Rusk County GCD's ladder, Barton Springs/Edwards Aquifer CD's drought-stage cuts of 20 and 30 percent,
+  Southwestern Travis County GCD's halt on new wells and permits in D-4 Exceptional Drought, Duval County's and
+  Kenedy County's drought emergencies, and others). `ask` is what to ask the district: whether a cut is in force,
+  since an order, a resolution or a declared stage is outside the rules. Mid-East Texas GCD's rules cut permit by
+  permit after a hearing, so its entry asks nothing. The Edwards Aquifer Authority's critical-period cuts are said
+  with its two pools (the section before last). The header lists the field.
+- **`readiness.py`.** The water read states the brief as a fact of the district ("…'s rules on curtailment: …")
+  and asks the district its question, which the research plan sends there. The question is not one a written
+  volume answers, so it is not among the sized questions a volume on file closes. No score moves.
+- **A word the presentation leaves out.** Hemphill County UWCD's reading says its depletion orders reach rig supply
+  wells. The developer presentation drops a line with an oilfield word in it, so the brief says "wells that need no
+  production permit", which is what a rig supply well is there, and the line is kept.
+
+### What is not done
+
+- **The rest of the readings.** About fifteen more `moratorium` readings describe something short of a schedule, a
+  drought plan outside the rules, a reserved power or a review: Panhandle GCD's 50/50 standard, Coastal Plains' and
+  Coastal Bend's Palmer stages, Hudspeth County UWCD's allocation that falls with the aquifer, Culberson County
+  GCD's proportional reduction and others. They are left for a batch of their own.
+- **Whether a cut is in force** is not known here for any district: the read asks.
+
+### Tests
+
+A new block of three checks: the entries that hold a brief against the readings they are written from, the read's
+fact and its question in three districts, one of them Southwestern Travis County GCD's drought halt and one that
+asks nothing, and each of the twenty-seven entries adding its one fact and at most one question, routed to the
+district, with the score, the penalties and the estimates as they were without it. The ETL suite passed in full on
+this machine: 9,565 checks, where it had 9,562, three more. One older check is restated again: Central Texas GCD's
+read has four facts now, its zone and its curtailment after the cap, and the check counts the other two.

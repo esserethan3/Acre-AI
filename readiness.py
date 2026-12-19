@@ -1111,6 +1111,20 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         c["facts"].append(placed)
                     elif brief.get("ask"):
                         c["confirm"].append(f"{name}: {brief['ask']}")
+                # HOW THE RULES CAN CUT PRODUCTION, OR HALT NEW PERMITS (2026-12-19). A permit's volume is the
+                # board's to cut: by threshold levels of drawdown, by proportional adjustment, in a declared
+                # depletion area or drought, or permit by permit after a hearing; and a drought stage can halt new
+                # permits. The entries hold readings of it in `curtailment` and in `moratorium`, and the read said
+                # none of it. Twenty-seven now hold `curtailment_in_brief`, one sentence of how a cut comes (`says`)
+                # and, where one could be in force, what to ask the district (`ask`): the rules cannot say whether
+                # it is. The Edwards Aquifer Authority's critical-period cuts are said with its pools
+                # (zones_in_brief). It is a fact of the district and a question, and it moves no score. The question
+                # is not one a written volume answers, so it is not asked through ask().
+                cut = rule.get("curtailment_in_brief")
+                if isinstance(cut, dict) and cut.get("says"):
+                    c["facts"].append(f"{name}'s rules on curtailment: {cut['says']} ({cite})")
+                    if cut.get("ask"):
+                        c["confirm"].append(f"{name}: {cut['ask']}")
                 # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
                 export = export_statement(rule)
                 if export:

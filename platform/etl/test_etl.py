@@ -37868,11 +37868,12 @@ check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penal
       and any("needs a permit, outside the cases the rules except (Rule 3-1.3.1(A), (B)" in c
               and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
       "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
-# Restated 2026-12-19: Central Texas GCD's entry holds its management zone in brief, and the read says it as a fact
-# of its own after the cap. The two facts counted are the others.
+# Restated 2026-12-19: Central Texas GCD's entry holds its management zone and its curtailment in brief, and the read
+# says each as a fact of its own after the cap. The two facts counted are the others.
 _wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
-_fc276 = [_f for _f in _wc276["facts"] if "District's management zones: " not in _f]
-check(len(_fc276) == 2 and len(_wc276["facts"]) == 3
+_fc276 = [_f for _f in _wc276["facts"] if "District's management zones: " not in _f
+          and "District's rules on curtailment: " not in _f]
+check(len(_fc276) == 2 and len(_wc276["facts"]) == 4
       and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _fc276[1]
       and "the rule states it as" not in _fc276[1],
       "  and a district whose entry names neither reads as it did")
@@ -56189,6 +56190,92 @@ check(_lohw19["estimates"].count("the district's per-acre rule supports 30 acre-
       "on 200 acres a need of 30 acre-feet is within the zone's figure, one of 45 turns on the zone where it was "
       "called supported, and one of 60 is short in either zone")
 del _sphw19, _rdhw19, _nmhw19, _ehw19, _zhw19, _whw19, _lohw19, _midhw19, _hihw19, _caphw19
+
+# -------------------- how a district's rules can cut permitted production, said in the water read (2026-12-19)
+# Fifteen entries hold a reading, in `curtailment`, of how the district's rules can cut production a permit already
+# allows: threshold levels of drawdown, proportional adjustment, a declared depletion area or drought, or a cut
+# permit by permit after a hearing. Others hold it in their `moratorium` reading, where that topic was read under one
+# field. The water read said none of it. Twenty-seven now hold `curtailment_in_brief`, one sentence written from the
+# reading and what to ask the district, since the rules cannot say whether a cut is in force: fourteen of the fifteen,
+# the Edwards Aquifer Authority's critical-period cuts being said with its two pools, and thirteen read from
+# `moratorium`. The read says it as a fact of the district and asks, and no score moves.
+print("\nhow a district's rules can cut permitted production, said in the water read")
+_spcu19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdcu19                                                   # noqa: E402
+import research as _rscu19                                                    # noqa: E402
+sys.path[:] = _spcu19
+_dcu19 = _rdcu19.district_rules()
+_bcu19 = {_k: _v["curtailment_in_brief"] for _k, _v in _dcu19.items()
+          if isinstance(_v.get("curtailment_in_brief"), dict)}
+_readcu19 = {_k for _k, _v in _dcu19.items() if _v.get("curtailment")}
+_MORcu19 = {"Brazos Valley GCD", "Duval County Groundwater Conservation District",
+            "Trinity Glen Rose Groundwater Conservation District", "Central Texas Groundwater Conservation District",
+            "Brewster County Groundwater Conservation District", "Victoria County Groundwater Conservation District",
+            "Texana Groundwater Conservation District", "Kenedy County Groundwater Conservation District",
+            "Barton Springs/Edwards Aquifer Conservation District", "Rusk County Groundwater Conservation District",
+            "Saratoga Underground Water Conservation District", "Pineywoods GCD",
+            "Southwestern Travis County Groundwater Conservation District"}
+check(len(_bcu19) == 27 and set(_bcu19) == (_readcu19 - {"Edwards Aquifer Authority"}) | _MORcu19
+      and not _readcu19 & _MORcu19 and all(_dcu19[_k].get("moratorium") for _k in _MORcu19)
+      and "critical period" in _dcu19["Edwards Aquifer Authority"]["zones_in_brief"]["says"]
+      and all(set(_v) <= {"says", "ask"} and _v.get("says") and not str(_v["says"]).endswith(".")
+              and ": " not in str(_v["says"]) for _v in _bcu19.values())
+      and [_k for _k, _v in _bcu19.items()
+           if not _v.get("ask")] == ["Mid-East Texas Groundwater Conservation District"],
+      f"every entry with a reading of its curtailment rules holds it in brief, and thirteen whose moratorium reading "
+      f"describes a cut ({len(_bcu19)}), but the Edwards Aquifer Authority, whose cuts are said with its pools; each "
+      "asks the district whether a cut is in force, but the one whose rules cut permit by permit")
+
+
+def _wcu19(gcd, county="Nowhere"):
+    """The water read of a made-up 200-acre parcel in a district."""
+    return _rdcu19.water_readiness({"parcel.gcd": gcd, "parcel.county": county, "parcel.major_aquifer": "TRINITY",
+                                    "parcel.gross_acres": 200.0}, {"water_afy": 300.0})
+
+
+_kwcu19 = _wcu19("Clearwater UWCD", "Bell")
+_mecu19 = _wcu19("Mid-East Texas GCD")
+_fcu19 = [_f for _f in _kwcu19["facts"] if "'s rules on curtailment: " in _f]
+_stcu19 = _wcu19("Southwestern Travis County GCD", "Travis")
+check(len(_fcu19) == 1 and _fcu19[0].startswith("Clearwater UWCD's rules on curtailment: by proportional adjustment, "
+                                                "where production from an aquifer in a management zone exceeds")
+      and any(_f.startswith("Southwestern Travis County Groundwater Conservation District's rules on curtailment: in "
+                            "D-4 Exceptional Drought no new well may be drilled") for _f in _stcu19["facts"])
+      and "Southwestern Travis County Groundwater Conservation District: whether the District is in D-4 Exceptional "
+          "Drought" in _stcu19["confirm"]
+      and "Clearwater UWCD: whether proportional adjustment regulations are in force in the management zone this "
+          "tract lies in" in _kwcu19["confirm"]
+      and len([_f for _f in _mecu19["facts"] if "'s rules on curtailment: " in _f]) == 1
+      and not any("in force" in _x for _x in _mecu19["confirm"]),
+      "the water read says how a district's rules can cut permitted production or halt new permits, from either "
+      "reading, and asks whether a cut is in force, but not of a district whose rules cut permit by permit")
+_nocu19 = []
+for _k in sorted(_bcu19):
+    _r = dict(_dcu19[_k])
+    _r.pop("curtailment_in_brief")
+    _with = _wcu19(_k)
+    _orig = _rdcu19.district_rule
+    _rdcu19.district_rule = lambda g, _k=_k, _r=_r: (_k, _r)
+    try:
+        _without = _wcu19(_k)
+    finally:
+        _rdcu19.district_rule = _orig
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rscu19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or len(_extra) != 1
+            or not _extra[0].startswith(f"{_k}'s rules on curtailment: ")
+            or _ask != ([f"{_k}: {_bcu19[_k]['ask']}"] if _bcu19[_k].get("ask") else [])
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)):
+        _nocu19.append(_k)
+check(not _nocu19,
+      f"  each of the {len(_bcu19)} entries adds its one fact and at most one question, which the research plan sends "
+      f"to the district, and moves no score, penalty or estimate ({_nocu19 or 'none differs'})")
+del (_spcu19, _rdcu19, _rscu19, _dcu19, _bcu19, _readcu19, _MORcu19, _wcu19, _kwcu19, _mecu19, _fcu19, _stcu19,
+     _nocu19, _k, _r, _with, _orig, _without, _extra, _ask, _route)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

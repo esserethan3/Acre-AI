@@ -1469,7 +1469,9 @@ def groundwater_evidence_line(r: dict) -> str | None:
             bits.append(cc.lstrip("; "))
     if not bits:
         return None
-    return " · ".join(bits) + (f" — nearby wells, not this parcel; TWDB GWDB {vintage}, well locations unverified by TWDB; "
+    # a vintage the record lacks is left out, as the line above does, where it read "TWDB GWDB , well" (2026-12-19)
+    gwdb = f"TWDB GWDB {vintage}" if vintage else "TWDB GWDB"
+    return " · ".join(bits) + (f" — nearby wells, not this parcel; {gwdb}, well locations unverified by TWDB; "
                                "standards are EPA's for public systems, none applies to a private well by law")
 
 
@@ -1791,8 +1793,8 @@ def enforcement_line(r: dict) -> str | None:
     if pens:
         amount = f" totalling ${usd:,.0f}" if usd else ""
         bits.append(f"{pens:,.0f} penalt{'ies' if pens != 1 else 'y'}{amount}")
-    if qtrs:
-        bits.append(f"{qtrs:,.0f} quarters out of compliance")
+    if qtrs:                        # one quarter is one, where it read "1 quarters" (2026-12-19)
+        bits.append(f"{qtrs:,.0f} quarter{'' if round(qtrs) == 1 else 's'} out of compliance")
     if r.get("parcel.enforce_last"):
         bits.append(f"last action {r['parcel.enforce_last']}")
     n = _num(r.get("parcel.enforce_1km"))

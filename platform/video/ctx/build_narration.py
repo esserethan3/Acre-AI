@@ -174,6 +174,38 @@ def hazards_line(c, hz):
             f"{tornadoes(sv['tornado'], sv.get('tornado_since'), sv.get('tornado_from'), sv['since'])}.")
 
 
+def trend_line(text):
+    """The water-level trend as the page holds it, where the film said every one "across the county". A trend in the
+    aquifer mapped under the land is said as that aquifer's, with the county's wells in every aquifer together beside
+    it, and a median the page calls a disagreement, its middle half of wells straddling zero, is said as one: the film
+    said Lampasas County's 4 Trinity wells, 2 falling and 2 rising, as the county's trend, where the county's 7 wells
+    together are rising (2026-12-19). None where the page fits no trend."""
+    m = re.search(r"(in the (.+?) mapped under this parcel|across the county, in every aquifer together), (\d+) "
+                  r"wells? with a fitted record show that the depth to water has (GROWN|SHRUNK) by a median ([\d.]+) "
+                  r"ft/yr — the level is (?:falling|rising), with (\d+) falling and (\d+) rising", text or "")
+    if not m:
+        return None
+    n, down, v, fal, ris = int(m.group(3)), m.group(4) == "GROWN", m.group(5), m.group(6), m.group(7)
+    where = (f"In the {m.group(2)} aquifer under this land" if m.group(2)
+             else "Across the county, in every aquifer together")
+    wells = f"{n} {'well' if n == 1 else 'wells'} with a long record"
+    depth = f"the depth to water {'growing' if down else 'shrinking'} by a median {v} feet a year"
+    if "rather than a trend" in text[m.end():].split(". ", 1)[0]:
+        said = (f"{where}, {wells} {'puts' if n == 1 else 'put'} {depth}, but they split, {fal} falling and {ris} "
+                "rising: a disagreement, not a trend.")
+    else:
+        said = (f"{where}, {wells} {'shows' if n == 1 else 'show'} the level {'falling' if down else 'rising'}, "
+                f"{depth}; {fal} falling and {ris} rising.")
+    c = re.search(r"Across every aquifer in the county together, (\d+) wells give a median ([\d.]+) ft/yr "
+                  r"\((falling|rising|flat)\)", text)
+    if m.group(2) and c:
+        said += (f" Across every aquifer in the county, {c.group(1)} wells give a median of no change."
+                 if c.group(3) == "flat" else
+                 f" Across every aquifer in the county, {c.group(1)} wells give a median change of {c.group(2)} feet "
+                 f"a year, {c.group(3)}.")
+    return said
+
+
 def outline_of(roll, gross, told):
     """The drawn outline's acreage as the net line says it: "the drawn outline's 3,737.6 acres" where the tract was
     said by another figure, Kimble County's 3,723 acres by the mapped polygon, and no line between said whose the
@@ -416,12 +448,12 @@ def walkthrough(n, c, a, label, sub, deep=True):
         if sm.get("supply_wells"):
             lines.append(L(wells_line(sm, (f["wat"] or {}).get("radius_mi", 2)), then=[{"hl": "#wtChart"}]))
         groups = ((f["wat"] or {}).get("availability") or {}).get("groups") or []
-        trend = next((i["head"] for g_ in groups for i in g_["items"] if "depth to water has" in i["head"]), None)
-        if trend:
-            m = re.search(r"(\d+) wells with a fitted record show that the depth to water has (GROWN|SHRUNK|\w+) by a median ([\d.]+) ft/yr", trend)
-            if m:
-                lines.append(L(f"Across the county, {m.group(1)} wells with a long record show the depth to water {m.group(2).lower()} by a median {m.group(3)} feet a year.",
-                               then=[{"scroll": ".wt-group[data-g]|What the aquifer allows", "off": 90}, {"hl": ".wt-group[data-g]|What the aquifer allows"}]))
+        trend = next((i.get("text") or i["head"] for g_ in groups for i in g_["items"]
+                      if "depth to water has" in i["head"]), None)
+        said = trend_line(trend)
+        if said:
+            lines.append(L(said, then=[{"scroll": ".wt-group[data-g]|What the aquifer allows", "off": 90},
+                                       {"hl": ".wt-group[data-g]|What the aquifer allows"}]))
         plan = next((i for g_ in groups for i in g_["items"] if i["head"].startswith("state water plan")), None)
         said = plan_line(c, plan.get("text") or plan["head"]) if plan else None
         if said:

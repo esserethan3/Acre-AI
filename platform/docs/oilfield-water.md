@@ -6463,9 +6463,22 @@ record cites by hash is on `main`.
   its ETL suite at 9,597 checks on this machine. Its runner-parity stage found no builder, builder module, refresh
   driver or requirements change, and ran nothing. Its smoke job, tests run 3794 (id 50544087756), passed every step
   from 21:50 to 21:54 UTC, in 4.6 minutes, on its first attempt: its checkout took 57 seconds. #335 merged with a
-  merge commit, `e5c639f3`, at 21:55 UTC. The push that merged it started the full job on main, run 3795 (id
-  50544588209), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  merge commit, `e5c639f3`, at 21:55 UTC. The push that merged it ran the full job, run 3795 (id 50544588209), from
+  21:55 to 22:14 UTC: every suite and the type check passed, in 19.1 minutes, against run 3793's 21.6. The ETL
+  suite took 9.2 minutes against 10.9, the app smoke 20 seconds against 14, the presentation suite 54 against 59,
+  the portal suite 125 against 155, the tenancy suite 42 against 47 and the type check 95 against 111; the checkout
+  took 71 seconds against 47. The job ended 10.9 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #336:* the county's population change said as 2020 to 2024, not five years, in the card and the
+  county brief, `9d12849a`. Its first `checks.sh` stopped when this machine's container restarted at 21:59 UTC,
+  partway through the ETL suite, and was run again from the start. `checks.sh` then passed in full in 19.5 minutes
+  (21:59 to 22:19 UTC), its ETL suite at 9,598 checks on this machine. Its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3796 (id
+  50547062490), passed every step from 22:19 to 22:24 UTC, in 5.2 minutes, on its first attempt: its checkout took
+  57 seconds. #336 merged with a merge commit, `6a5e2593`, at 22:25 UTC. The push that merged it started the full
+  job on main, run 3797 (id 50547646238), which had not ended when this was written: its figures are owed to the
+  next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -9051,6 +9064,14 @@ line that needs another of the parcel's fields stays silent there, which is not 
   memos delivered with the film give them. The builder and the presentation's card now say each as the store holds
   it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The film and the
   card say whose risk rating it is, and the tornadoes' own years", at the end of this file).
+- **For Ethan, 2026-12-19: the film's three water-level trend lines.** The same film says each deep tract's
+  water-level trend "across the county", where the figures are those of the aquifer mapped under the tract: at
+  Lampasas, the Trinity's 4 wells, 2 falling and 2 rising, which the page calls a disagreement rather than a trend,
+  while the county's 7 wells in every aquifer together are rising; at Bell, the Trinity's 48 wells, falling 4.42 feet
+  a year, against the county's 73 at 2.63; and at Gillespie, the Hickory's 20 wells, 12 falling and 8 rising, a
+  disagreement on the page, against the county's 138 at 0.23 feet a year, falling. The builder now says each as the
+  page holds it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The
+  film says the water-level trend as the aquifer's under the land", at the end of this file).
 - **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
   Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
   wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
@@ -21692,3 +21713,33 @@ is "Population change, 2020 to 2024", signed. The field keeps its name.
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on a
 rise, a fall, no change and an empty field; the builder's two estimate columns; the brief's call and the table's
 row; and the card's row, the old wording gone from both files.
+
+## The film says the water-level trend as the aquifer's under the land (2026-12-19)
+
+**What was wrong.** The page's aquifer condition leads with the trend in the aquifer mapped under the land, where
+enough of that aquifer's wells in the county hold a long record, and gives the county's wells in every aquifer
+together beside it; where the middle half of the wells straddle zero, it says the median is "the middle of a
+disagreement rather than a trend". The film's water line took the lead's well count and median and said them "across
+the county", every time, and dropped the disagreement. Of the three deep tracts, as the memos delivered with the film
+give them:
+- Lampasas County: "Across the county, 4 wells with a long record show the depth to water grown by a median 0.03
+  feet a year". Those are the Trinity aquifer's wells under the tract, 2 falling and 2 rising, which the page calls a
+  disagreement; the county's 7 wells in every aquifer together give a median of 0.02 feet a year, rising.
+- Bell County: 48 wells, a median of 4.42 feet a year, said as the county's: the Trinity's wells under the tract, 47
+  of them falling; the county's 73 wells give 2.63 feet a year, falling.
+- Gillespie County: 20 wells, 0.11 feet a year, said as the county's: the Hickory aquifer's wells, 12 falling and 8
+  rising, a disagreement on the page; the county's 138 wells give 0.23 feet a year, falling.
+
+**The change.** The narration builder's new `trend_line` reads the item's whole text, not the head the water desk
+cuts at the first dash, and says "In the Trinity aquifer under this land, 48 wells with a long record show the level
+falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising", then "Across every
+aquifer in the county, 73 wells give a median change of 2.63 feet a year, falling". A median the page calls a
+disagreement is said as one: "4 wells with a long record put the depth to water growing by a median 0.03 feet a
+year, but they split, 2 falling and 2 rising: a disagreement, not a trend". Where the page leads with the county, the
+line says "Across the county, in every aquifer together". The recorded film's script, `narration.json`, keeps its
+lines.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on
+texts made by the page's own phrase function, `aquifercondition._phrase`, for an aquifer lead that disagrees, an
+aquifer lead that agrees and a county lead, on no text and on a flat median, with the page's county sentence held in
+its source.

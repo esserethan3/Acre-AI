@@ -6189,9 +6189,20 @@ record cites by hash is on `main`.
   in 18.6 minutes (04:09 to 04:28 UTC), its ETL suite at 9,543 checks on this machine. Its runner-parity stage found
   no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3747
   (id 50443443393), passed every step from 04:28 to 04:35 UTC, in 6.5 minutes, on its first attempt: its checkout
-  took 65 seconds. #312 merged with a merge commit, `a4e03716`, at 04:35 UTC. The push that merged it started the
-  full job on main, run 3748 (id 50444132775), which had not ended when this was written: its figures are owed to the
-  next record. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  took 65 seconds. #312 merged with a merge commit, `a4e03716`, at 04:35 UTC. The push that merged it ran the full
+  job, run 3748 (id 50444132775), from 04:35 to 04:52 UTC: every suite and the type check passed, in 16.7 minutes,
+  against run 3746's 16.2. The ETL suite took 8.1 minutes against 7.3, the app smoke 7 seconds against 25, the
+  presentation suite 51 against 45, the portal suite 115 against 100, the tenancy suite 38 against 34 and the type
+  check 81 against 75; the checkout took 62 seconds against 70. The job ended 13.3 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #313:* a flood-control lake's missing volume, and the ETL readers scanned for a nought, `38b47e38`.
+  `checks.sh` passed in full in 21.8 minutes (04:47 to 05:09 UTC), its ETL suite at 9,547 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 151 seconds,
+  passing. Its smoke job, tests run 3749 (id 50447240535), passed every step from 05:09 to 05:14 UTC, in 5.4 minutes,
+  on its first attempt: its checkout took 58 seconds. #313 merged with a merge commit, `d4a8af9d`, at 05:15 UTC. The
+  push that merged it started the full job on main, run 3750 (id 50447816658), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit after
+  it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8633,7 +8644,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   case and multiplies out only the total for a tract.
 - **A figure by aquifer for a Lampasas County tract (from 2026-12-14):** Saratoga UWCD's limits are 0.5 acre-foot
   an acre over the Trinity, Marble Falls or Ellenburger-San Saba subdivision and 0.1 over the Hickory. The water
-  read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel.
+  read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel. Since
+  2026-12-19 the read says which of the aquifers listed the layers place under the parcel ("The aquifers a
+  district's rules list, and those TWDB's maps place under the parcel", at the end of this file); it does not
+  choose the figure by them.
 - **For Ethan from the readings of 2026-12-14:** the test job's limit of 30 minutes had 8.1 minutes to spare on
   run 3648, on a slow runner, and a checkout like the one #260's smoke job met would have used them. Raising
   `timeout-minutes` in `.github/workflows/tests.yml` is his to make.
@@ -20724,3 +20738,40 @@ A new block of four checks: the reservoir line, on two made-up lakes and on the 
 well test's phrase; the NFIP clause; and the scan of the ETL readers, which finds the two left, while the scan of
 the portal's modules still finds its one. The ETL suite passed in full on this machine: 9,547 checks, where it had
 9,543, four more.
+
+## The aquifers a district's rules list, and those TWDB's maps place under the parcel (2026-12-19)
+
+**Why.** Nine districts give a per-acre figure aquifer by aquifer, and the water read asked which of the aquifers
+listed lie under the tract. Part of the answer is on the record: TWDB's major and minor aquifer maps, which the
+record carries in TWDB's names. A district's rules name an aquifer in their own words, a formation or a subdivision
+of it, and a well's depth decides which one it produces from.
+
+### What moved
+
+- **`readiness.py`.** `AQUIFER_WORDS` gives each aquifer of TWDB's maps the words a district's rules use for it, the
+  longer first, so that the Edwards-Trinity is not read as the Edwards or the Trinity: the Carrizo, the Wilcox and
+  its Simsboro, Calvert Bluff and Hooper within the Carrizo-Wilcox, a subdivision of the Hickory within the Hickory.
+  `aquifers_named` reads a name or a rule's words for them; a catch-all ("any other aquifer", "any aquifer other
+  than ...") names none, nor does a formation the maps do not show (an alluvium, the Reklaw). The water read of a
+  district that lists its figures by aquifer now says which aquifers the maps place under the parcel, and which of
+  the aquifers the rules list lie within them, beside the figures, with acres on the record and without, in the
+  rule's newer form and its older.
+
+For a parcel in Lost Pines GCD over the Carrizo-Wilcox, the Queen City and the Sparta, the read says that the
+Calvert Bluff, Simsboro, Hooper, Queen City, Sparta and Carrizo of the District's six units lie within them. For one
+in Saratoga UWCD over the Hickory alone, it says the Hickory subdivision does: the one the rules give 0.1 acre-foot
+an acre, against 0.5 for the others.
+
+### What is not done
+
+- **The figures, the scores and what the read asks are as they were.** The maps place an aquifer under a parcel;
+  they do not say a well there would reach it, and a formation they do not show may still be there. Narrowing the
+  figure a read multiplies out to the aquifers mapped is a step further, and is not taken.
+- **A record that maps no aquifer** says nothing of it, and the read asks, as it did, which aquifers lie under
+  the tract.
+
+### Tests
+
+A new block of three checks: the words read for each aquifer, the line for four districts with acres and without, in
+the rule's two forms, and the rest of the read unchanged beside it, its score among them. The ETL suite passed in full
+on this machine: 9,550 checks, where it had 9,547, three more.

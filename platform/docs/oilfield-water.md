@@ -6179,9 +6179,19 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3745 (id 50440101927), passed every step from 03:53 to 03:58 UTC, in 5.5 minutes, on its first
   attempt: its checkout took 59 seconds. #311 merged with a merge commit, `a7b391b3`, at 03:58 UTC. The push that
-  merged it started the full job on main, run 3746 (id 50440612536), which had not ended when this was written: its
-  figures are owed to the next record. The merge commit went to the working branch with the commit after it, under
-  that commit's `checks.sh`.
+  merged it ran the full job, run 3746 (id 50440612536), from 03:58 to 04:15 UTC: every suite and the type check
+  passed, in 16.2 minutes, against run 3744's 20.1. The ETL suite took 7.3 minutes against 9.7, the app smoke 25
+  seconds against 15, the presentation suite 45 against 57, the portal suite 100 against 145, the tenancy suite 34
+  against 44 and the type check 75 against 109; the checkout took 70 seconds against 45. The job ended 13.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #312:* the fields the nought scan left, each said as missing, `f0f66dda`. `checks.sh` passed in full
+  in 18.6 minutes (04:09 to 04:28 UTC), its ETL suite at 9,543 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3747
+  (id 50443443393), passed every step from 04:28 to 04:35 UTC, in 6.5 minutes, on its first attempt: its checkout
+  took 65 seconds. #312 merged with a merge commit, `a4e03716`, at 04:35 UTC. The push that merged it started the
+  full job on main, run 3748 (id 50444132775), which had not ended when this was written: its figures are owed to the
+  next record. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20673,3 +20683,44 @@ A new block of seven checks: the two ranked lists, the alternate text, the memo'
 and the scan, which finds one field where it found 13. The 2026-12-16 block's check of the scan is restated: it
 pinned 13 fields in six modules, and pins the one left. The ETL suite passed in full on this machine: 9,543 checks,
 where it had 9,536, seven more.
+
+## The ETL readers scanned for a nought printed for a missing value (2026-12-19)
+
+**Why.** The scan of the source for an f-string field that prints a nought where a value is missing read the portal's
+modules, the engines and the video's builders. It now takes its globs, and the suite runs it over the ETL readers
+(`platform/etl/*.py`) too. It found five fields in four readers. Each was looked at with the store it reads.
+
+| Reader | What was said | Of | In the store | Now |
+|---|---|---|---|---|
+| the reservoir line | "0 acre-ft held" | a flood-control lake with no reading | 2 of 37 such | "no volume reading" |
+| a well test's phrase | "0.0 bbl/d of oil" or "of condensate" | a test reporting none | no test of 255,816 | left out |
+| the NFIP clause | "0%" on one side | a discount listed for one side only | no community of 81 | that side named |
+| the W-3 zones | "0–b ft" | a zone with no top | none: the surface is written 0 | left as it is |
+| a deeds layout | a record length of 0 | a layout that gives none | not looked at | left as it is |
+
+### What moved
+
+- **`platform/etl/sitelines.py`.** The reservoir line says a flood-control lake TWDB gave no volume reading for has
+  none. Two of the store's 37 flood-control lakes have none, and parcels near them read "0 acre-ft held".
+- **`platform/etl/oilwells.py`.** A well test's phrase leaves out an oil or condensate figure the test did not
+  report, and says water alone where it reports nothing else. No test in the wells store lacks one, so no line
+  changes; one that does will not read as nought.
+- **`platform/etl/nfip_communities.py`.** A Community Rating System discount listed for one side of the Special
+  Flood Hazard Area only is said with no figure for the other. No community's row lacks one today.
+- **`platform/qa/engine_sweep.py`.** `nought_for_missing` takes the globs it scans, the same three as before
+  unless others are given.
+
+### What is not done
+
+- **Two fields were looked at and left.** A W-3 zone's top: the protection-depths store writes the surface as 0
+  and leaves no top empty, so "0–b ft" is the surface. And a field of the deeds reader, which the deeds work keeps,
+  and which was not opened.
+- **The bulk builders were not scanned.** Their fields print to the console of a run, and a change to a builder
+  sends the gate's runner-parity stage to fetch its source again.
+
+### Tests
+
+A new block of four checks: the reservoir line, on two made-up lakes and on the store's two without a reading; a
+well test's phrase; the NFIP clause; and the scan of the ETL readers, which finds the two left, while the scan of
+the portal's modules still finds its one. The ETL suite passed in full on this machine: 9,547 checks, where it had
+9,543, four more.

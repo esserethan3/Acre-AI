@@ -2677,7 +2677,9 @@ def reservoir_line(r: dict) -> str | None:
     if pf is not None and cc:
         bits.append(f"{pf:g}% of conservation storage on {day or 'an undated day'} ({cs:,.0f} of {cc:,.0f} acre-ft)")
     elif v.get("flood_control_lake"):
-        bits.append(f"a flood-control lake, normally empty — {v.get('volume', 0) or 0:,.0f} acre-ft held on {day or 'an undated day'}")
+        vol = v.get("volume")                # none read is said so, where it printed 0 acre-ft (2026-12-19)
+        held = f"{vol:,.0f} acre-ft held" if isinstance(vol, (int, float)) else "no volume reading"
+        bits.append(f"a flood-control lake, normally empty — {held} on {day or 'an undated day'}")
     else:
         bits.append(f"no percent-full reading on {day or 'an undated day'}")
     purpose = []

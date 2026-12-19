@@ -55807,6 +55807,89 @@ del (_spnm19, _astnm19, _crnm19, _aenm19, _ssnm19, _ofnm19, _mnm19, _esnm19, _sh
      _l1nm19, _l2nm19, _mtnm19, _a1nm19, _a2nm19, _a3nm19, _tdnm19, _pngnm19, _fhnm19, _cachednm19, _g0nm19, _g1nm19,
      _tnm19, _dfnm19, _rtnm19, _clnm19, _pnm19, _m1nm19, _m2nm19, _s2nm19, _s3nm19, _scnm19)
 
+# -------------------- the ETL readers scanned for a nought printed for a missing value (2026-12-19)
+# The scan of the portal's modules, the engines and the video's builders now takes its globs, and reads the ETL
+# readers too. Three said a figure nobody reported as nought. The reservoir line said a flood-control lake held 0
+# acre-ft where TWDB gave no volume reading, as it gives none for two of the store's 37 flood-control lakes. A well
+# test's phrase said 0.0 bbl/d of oil or condensate where the test reported none (no test in the wells store does),
+# and the NFIP clause said a discount of 0% on a side the list gives no figure for (no community's row lacks one).
+# Two are left: a deeds layout's record length, in the deeds work, which is left alone, and a W-3 zone's top, which
+# the protection-depths store writes as 0 for the surface and never leaves empty.
+print("\nthe ETL readers scanned for a nought printed for a missing value")
+_spet19 = list(sys.path)
+sys.path[:0] = [os.path.join(_REPO, "platform", "etl"), os.path.join(_REPO, "platform", "qa")]
+import json as _jset19                                                        # noqa: E402
+import shutil as _shet19                                                      # noqa: E402
+import tempfile as _tfet19                                                    # noqa: E402
+import engine_sweep as _eset19                                                # noqa: E402
+import reservoirs as _rvet19                                                  # noqa: E402
+import sitelines as _slet19                                                   # noqa: E402
+import oilwells as _owet19                                                    # noqa: E402
+import nfip_communities as _nfet19                                            # noqa: E402
+sys.path[:] = _spet19
+_tdet19 = _tfet19.mkdtemp()
+_rpet19 = os.path.join(_tdet19, "reservoirs.json")
+with open(_rpet19, "w", encoding="utf-8") as _fhet19:
+    _jset19.dump({"meta": {"retrieved": "2026-12-01"}, "reservoirs": [
+        {"key": "Example Dry", "full_name": "Example Dry Lake", "lat": 30.0, "lon": -97.0, "timestamp": "2026-12-01",
+         "flood_control_lake": True, "flood_control": True},
+        {"key": "Example Held", "full_name": "Example Held Lake", "lat": 32.0, "lon": -99.0, "timestamp": "2026-12-01",
+         "flood_control_lake": True, "flood_control": True, "volume": 1234.4}]}, _fhet19)
+_pathet19 = _rvet19.PATH
+_rvet19.PATH = _rpet19
+_rvet19.reload()
+try:
+    _r0et19 = _slet19.reservoir_line({"location.lat": 30.0, "location.lon": -97.0}) or ""
+    _r1et19 = _slet19.reservoir_line({"location.lat": 32.0, "location.lon": -99.0}) or ""
+finally:
+    _rvet19.PATH = _pathet19
+    _rvet19.reload()
+    _shet19.rmtree(_tdet19, ignore_errors=True)
+_fcet19 = [_v for _v in _rvet19._load().get("reservoirs") or [] if _v.get("flood_control_lake")
+           and _v.get("volume") is None and _v.get("percent_full") is None]
+_realet19 = [_slet19.reservoir_line({"location.lat": _v["lat"], "location.lon": _v["lon"]}) or "" for _v in _fcet19]
+check("a flood-control lake, normally empty — no volume reading on 2026-12-01" in _r0et19
+      and "a flood-control lake, normally empty — 1,234 acre-ft held on 2026-12-01" in _r1et19
+      and " 0 acre-ft" not in _r0et19
+      and all("no volume reading" in _y and " 0 acre-ft" not in _y for _y in _realet19),
+      f"the reservoir line says a flood-control lake TWDB gave no volume reading for has none, where it said 0 "
+      f"acre-ft held, and gives one that has a reading as it was ({len(_fcet19)} such lakes in the store here)")
+_w10et19 = {"form": "W-10", "date": "2026-07-29", "water_bpd": 6, "oil_bpd": None, "gas_mcfd": 33,
+            "water_oil_ratio": None}
+_g10et19 = {"form": "G-10", "date": "2026-07-29", "water_bpd": 5, "oil_bpd": None, "gas_mcfd": 100,
+            "water_gas_ratio": None}
+check(_owet19.test_phrase({"test": _w10et19})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water with 33 mcf/d of gas"
+      and _owet19.test_phrase({"test": _g10et19})
+      == "latest test (G-10, 2026-07-29): 5 bbl/d of water with 100 mcf/d of gas"
+      and _owet19.test_phrase({"test": dict(_w10et19, gas_mcfd=None)})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water"
+      and _owet19.test_phrase({"test": dict(_w10et19, oil_bpd=3.1, water_oil_ratio=1.9)})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water with 3.1 bbl/d of oil and 33 mcf/d of gas (1.9 bbl of water "
+         "a barrel of oil)",
+      "a well test's phrase leaves out an oil or condensate figure the test did not report, where it said 0.0 bbl/d, "
+      "and says one the test reports as it did")
+_crset19 = {"participating": True, "program": "regular", "joined": "1980-01-01", "crs_class": 7}
+_n1et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=15, non_sfha_discount_pct=None))
+_n2et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=None, non_sfha_discount_pct=5))
+_n3et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=15, non_sfha_discount_pct=5))
+check(_n1et19.endswith("NFIP premiums 15% lower inside the Special Flood Hazard Area; no figure is given outside it")
+      and _n2et19.endswith("NFIP premiums 5% lower outside the Special Flood Hazard Area; no figure is given inside it")
+      and _n3et19.endswith("NFIP premiums 15% lower inside the Special Flood Hazard Area, 5% outside")
+      and "0%" not in _n1et19 + _n2et19,
+      "the NFIP clause says a discount the list gives for one side only, and no figure for the other, where it said "
+      "0%; a discount on both sides reads as it did")
+_scet19 = _eset19.nought_for_missing(_REPO, ("platform/etl/*.py",))
+check({_k: len(_v) for _k, _v in _scet19.items()}
+      == {"platform/etl/deeds_refs.py": 1, "platform/etl/protectiondepths.py": 1}
+      and _scet19["platform/etl/protectiondepths.py"][0][1] == "t or 0"
+      and {_k: len(_v) for _k, _v in _eset19.nought_for_missing(_REPO).items()} == {"platform/portal/present.py": 1},
+      "the ETL readers hold two fields that print a nought where a value is missing, looked at and left: a deeds "
+      "layout's record length, in the deeds work, and a W-3 zone's top, which the store writes as 0 for the surface; "
+      "the portal's modules, the engines and the video's builders still hold one")
+del (_spet19, _jset19, _shet19, _tfet19, _eset19, _rvet19, _slet19, _owet19, _nfet19, _tdet19, _rpet19, _fhet19,
+     _pathet19, _r0et19, _r1et19, _fcet19, _realet19, _w10et19, _g10et19, _crset19, _n1et19, _n2et19, _n3et19, _scet19)
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

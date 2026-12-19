@@ -182,6 +182,13 @@
   // its table in the Census's words, never as dollars; one it does not publish said so (2026-12-19)
   const acsWhere = a => a.level === 'tract' ? 'Census tract' : 'County';
   const acsMoney = (v, coded, per) => coded ? coded + per : v == null ? 'not published' : money(v) + per;
+  // FHFA's index as the store holds it, the census tract's series where it has one and the county's otherwise, its
+  // years said, where the row read "House prices +67.8% over five years" of a tract's series (2026-12-19)
+  const hpiText = h => [h.chg_5y != null ? `${h.chg_5y > 0 ? '+' : ''}${fmt(h.chg_5y, 1)}% over ${h.year - 5}–${h.year}` : null,
+    h.chg_1y != null ? `${h.chg_1y > 0 ? '+' : ''}${fmt(h.chg_1y, 1)}% in ${h.year}` : null].filter(Boolean).join(', ')
+    .replace(/^$/, `no change computed to ${h.year}`) + ' (FHFA)';
+  // a fiber distance of nought is a provider in the census block at the tract's centre, where it read "0.0 mi away"
+  const CENTRE_BLOCK = "in the census block at the tract's centre";
   const lotCard = lot => {
     if (!lot) return '<p class="small mute">No lot arithmetic for this tract.</p>';
     const walk = (lot.walk || []).map(w => `<tr><td>${esc(w.step)}</td><td class="n">${w.pct != null ? fmt(w.pct, 1) + '%' : ac(w.acres)}${w.pieces ? `<div class="mute">${fmt(w.pieces)} pieces</div>` : ''}</td><td class="mute">${esc(w.basis || '')}</td></tr>`).join('');
@@ -245,7 +252,7 @@
         <section class="card" id="powerCard"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
           <div>Electric provider</div><div>${esc(none(o.electric_utility, 'not read'))}</div>
           <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV line ' + mi(o.grid_hv_m) + ' away' : '—'} · substation ${mi(o.substation_m)} — distribution to lots is the provider's question</div>
-          <div>Internet</div><div>${su.fiber_provider ? `fiber offered by ${esc(su.fiber_provider)} ${mi(su.fiber_m)} away (FCC)` : o.fiber_m != null ? mi(o.fiber_m) + ' to the nearest census block with fiber (FCC)' : 'not read for this tract — the FCC broadband layer is not on this host'}</div>
+          <div>Internet</div><div>${su.fiber_provider ? `fiber offered by ${esc(su.fiber_provider)} ${su.fiber_m === 0 ? CENTRE_BLOCK : mi(su.fiber_m) + ' away'} (FCC)` : o.fiber_m === 0 ? 'fiber ' + CENTRE_BLOCK + ' (FCC)' : o.fiber_m != null ? mi(o.fiber_m) + ' to the nearest census block with fiber (FCC)' : 'not read for this tract — the FCC broadband layer is not on this host'}</div>
           <div>Roads</div><div>highway ${mi(o.highway_m)} · interstate ${mi(o.interstate_m)}${o.drive_exit_min != null ? ` · exit ${fmt(o.drive_exit_min)} min drive` : ''}</div>
           <div>Rail / airport</div><div>${mi(o.rail_m)} / ${mi(o.airport_m)}</div></div>
           ${(s.geometry_facts || []).filter(f => /frontage/.test(f)).map(f => `<p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(f)}</p>`).join('')}${tiers(sec.transportation)}${tiers(sec.power)}</section>
@@ -259,7 +266,7 @@
           <p class="small mute">Distances are straight-line from the tract's centroid unless a drive time is shown.</p>
           ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
         <section class="card" id="marketCard"><h2 style="margin:0 0 6px">Market and values</h2>
-          ${hm.acs ? `<div class="kv"><div>${acsWhere(hm.acs)} median home value</div><div>${acsMoney(hm.acs.median_value, hm.acs.value_coded, '')} (Census ACS)</div><div>${acsWhere(hm.acs)} median rent</div><div>${acsMoney(hm.acs.median_rent, hm.acs.rent_coded, ' a month')} (ACS)</div>${hm.hpi ? `<div>House prices</div><div>${hm.hpi.chg_5y != null ? (hm.hpi.chg_5y > 0 ? '+' : '') + fmt(hm.hpi.chg_5y, 1) + '% over five years' : ''}${hm.hpi.chg_1y != null ? `, ${(hm.hpi.chg_1y > 0 ? '+' : '') + fmt(hm.hpi.chg_1y, 1)}% over one (FHFA, ${hm.hpi.year})` : ''}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
+          ${hm.acs ? `<div class="kv"><div>${acsWhere(hm.acs)} median home value</div><div>${acsMoney(hm.acs.median_value, hm.acs.value_coded, '')} (Census ACS)</div><div>${acsWhere(hm.acs)} median rent</div><div>${acsMoney(hm.acs.median_rent, hm.acs.rent_coded, ' a month')} (ACS)</div>${hm.hpi ? `<div>${acsWhere(hm.hpi)} house prices</div><div>${hpiText(hm.hpi)}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
           ${tiers(sec.commercial)}${valuesHtml(s)}<div id="marketBox"></div></section>
         ${evidenceCard(s)}
       </div>

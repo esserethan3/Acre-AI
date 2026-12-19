@@ -91,7 +91,8 @@ def market_line(c, acs, hpi):
     """The Census medians as the page shows them: the census tract's where the parcel's tract is in the file and the
     county's otherwise, where every one was said as the county's; a median the Census codes at the top or bottom of
     its table in the Census's words; one it does not publish left unsaid. None where it publishes neither
-    (2026-12-19). FHFA's index is said down where it fell, where a fall was said as up by a negative figure."""
+    (2026-12-19). FHFA's index is said with the census tract or county it is of and its years, where it said "up 68%
+    over five years" of a tract's series, and a fall as a fall, where it said up by a negative figure."""
     where = "this land's census tract" if acs.get("level") == "tract" else f"{c} County"
     value = acs.get("value_coded") or (f"${acs['median_value']:,}" if acs.get("median_value") is not None else None)
     rent = acs.get("rent_coded") or (f"${acs['median_rent']:,}" if acs.get("median_rent") is not None else None)
@@ -99,10 +100,24 @@ def market_line(c, acs, hpi):
         [f"the median rent{'' if value else ' in ' + where} at {rent} a month"] if rent else [])
     if not said:
         return None
-    chg = (hpi or {}).get("chg_5y")
+    hp = hpi or {}
+    chg, yr = hp.get("chg_5y"), hp.get("year")
+    hwhere = "this land's census tract" if hp.get("level") == "tract" else f"{c} County"
     return (f"Market: the Census puts {' and '.join(said)}"
-            + (f"; FHFA's index is {'up' if chg >= 0 else 'down'} {abs(chg):.0f}% over five years."
-               if chg is not None else "."))
+            + (f"; FHFA's house price index for {hwhere} {'rose' if chg >= 0 else 'fell'} {abs(chg):.0f}% from "
+               f"{yr - 5} to {yr}." if chg is not None and yr else "."))
+
+
+def internet_line(su):
+    """The FCC's fiber as the page shows it: a provider in the census block at the land's centre said so, where a
+    distance of nought was said as 0.0 miles away. None where the map names no provider (2026-12-19)."""
+    fp = su.get("fiber_provider")
+    if not fp:
+        return None
+    d = su.get("fiber_m")
+    where = ("in the census block at this land's centre" if d == 0
+             else f"{d / 1609.344:.1f} miles away" if d is not None else "near this land")
+    return f"Internet: fiber is offered by {fp} {where}, by the FCC's map."
 
 
 def named(v):
@@ -360,7 +375,7 @@ def more(c, a, k, full=True, net=True):
                    do=[{"unhl": 1}, {"scroll": "#powerCard", "off": 70}], then=[{"hl": "#powerCard"}]))
     fp = su.get("fiber_provider")
     if (full and net) or fp:
-        lines.append(L(f"Internet: fiber is offered by {fp} {su.get('fiber_m', 0) / 1609.344:.1f} miles away, by the FCC's map." if fp else
+        lines.append(L(internet_line(su) or
                        "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."))
     if full:
         sd = named(su.get("school_district"))

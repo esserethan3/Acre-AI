@@ -57079,6 +57079,21 @@ check(_tlaq19(_x1aq19) == "In the Trinity aquifer under this land, 4 wells with 
       "it, says a median the page calls a disagreement as one, and the county's trend as the county's")
 del _srcaq19, _nsaq19, _tlaq19, _acaq19, _t1aq19, _t2aq19, _x1aq19, _x2aq19, _x3aq19, _srcacaq19
 
+# -------------------- the growth line says whose median household income it gives (2026-12-19)
+# The growth line printed "median household income $64,250" with no owner, beside the census tract's jobs, and would
+# have printed the Census's top code for the tract, 250,001, as dollars. The figure is the tract's ACS 5-year median
+# (B19013), stamped by the growth pass.
+print("\nthe growth line says whose median household income it gives")
+import sitelines as _slin19                                         # noqa: E402
+_l1in19 = _slin19.growth_line({"parcel.area_income": 64250, "parcel.tract_jobs_per_sqmi": 120.0})
+_l2in19 = _slin19.growth_line({"parcel.area_income": 250001, "parcel.growth_score": 61})
+check("the tract's median household income $64,250 (ACS 5-year)" in _l1in19
+      and "the tract's median household income $250,000 or more (ACS 5-year)" in _l2in19
+      and "250,001" not in _l2in19 and "· median household income" not in _l1in19,
+      "the growth line names the census tract whose median household income it gives, says the survey, and says the "
+      "Census's top code in its words, never as dollars")
+del _slin19, _l1in19, _l2in19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

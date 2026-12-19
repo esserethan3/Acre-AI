@@ -6475,10 +6475,20 @@ record cites by hash is on `main`.
   (21:59 to 22:19 UTC), its ETL suite at 9,598 checks on this machine. Its runner-parity stage found no builder,
   builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3796 (id
   50547062490), passed every step from 22:19 to 22:24 UTC, in 5.2 minutes, on its first attempt: its checkout took
-  57 seconds. #336 merged with a merge commit, `6a5e2593`, at 22:25 UTC. The push that merged it started the full
-  job on main, run 3797 (id 50547646238), which had not ended when this was written: its figures are owed to the
-  next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  57 seconds. #336 merged with a merge commit, `6a5e2593`, at 22:25 UTC. The push that merged it ran the full job,
+  run 3797 (id 50547646238), from 22:25 to 22:42 UTC: every suite and the type check passed, in 16.6 minutes,
+  against run 3795's 19.1. The ETL suite took 7.9 minutes against 9.2, the app smoke 16 seconds against 20, the
+  presentation suite 48 against 54, the portal suite 111 against 125, the tenancy suite 38 against 42 and the type
+  check 89 against 95; the checkout took 53 seconds against 71. The job ended 13.4 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #337:* the film's water-level trend said as the aquifer's under the land, with the county's beside
+  it, `1074dc91`. `checks.sh` passed in full in 19.5 minutes (22:25 to 22:45 UTC), its ETL suite at 9,599 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3798 (id 50549628636), passed every step from 22:45 to 22:50 UTC, in
+  5.0 minutes, on its first attempt: its checkout took 49 seconds. #337 merged with a merge commit, `5ac83bfa`, at
+  22:50 UTC. The push that merged it started the full job on main, run 3799 (id 50550144892), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21743,3 +21753,17 @@ lines.
 texts made by the page's own phrase function, `aquifercondition._phrase`, for an aquifer lead that disagrees, an
 aquifer lead that agrees and a county lead, on no text and on a flat median, with the page's county sentence held in
 its source.
+
+## The growth line says whose median household income it gives (2026-12-19)
+
+**What was wrong.** The growth line printed "median household income $64,250" with no owner, beside "jobs/sq mi in
+the tract", and credited "Census PEP and LODES". The figure is the census tract's median household income from the
+American Community Survey's 5-year estimates (table B19013), stamped by the growth pass, and the survey's top code for
+a tract, 250,001, would have printed as "$250,001". The housing line gives the tract's median from the later survey,
+with its margin, and says the top code in words; the two could read as one figure that disagrees with itself.
+
+**The change.** The growth line says "the tract's median household income $64,250 (ACS 5-year)", and the top code as
+"$250,000 or more". It names no vintage, since two passes have stamped the field from two surveys.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the line on an
+income and on the top code.

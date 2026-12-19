@@ -6267,7 +6267,18 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
   Its smoke job, tests run 3762 (id 50475882834), passed every step from 10:23 to 10:27 UTC, in 4.5 minutes, on its
   first attempt: its checkout took 55 seconds. #319 merged with a merge commit, `747a8c69`, at 10:31 UTC. The push
-  that merged it started the full job on main, run 3763 (id 50476591698), which had not ended when this was
+  that merged it ran the full job, run 3763 (id 50476591698), from 10:31 to 10:47 UTC: every suite and the type
+  check passed, in 15.8 minutes, against run 3760's 20.2. The ETL suite took 7.2 minutes against 9.9, the app smoke
+  18 seconds against 15, the presentation suite 44 against 59, the portal suite 98 against 145, the tenancy suite
+  34 against 45 and the type check 76 against 103; the checkout took 80 seconds against 55. The job ended 14.2
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #320:* ten more readings of how a district can cut production, said in the water read, `22319ffa`.
+  `checks.sh` passed in full in 20.7 minutes (10:47 to 11:08 UTC), its ETL suite at 9,567 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3764 (id 50479976770), passed every step from 11:08 to 11:14 UTC, in 6.2 minutes, on its
+  first attempt: its checkout took 52 seconds. #320 merged with a merge commit, `dacf88f3`, at 11:14 UTC. The push
+  that merged it started the full job on main, run 3765 (id 50480570463), which had not ended when this was
   written: its figures are owed to the next record. The merge commit went to the working branch with the commit
   after it, under that commit's `checks.sh`.
 
@@ -21059,3 +21070,35 @@ The water read says each, as it says the twenty-seven before them, and no score 
 A new block of two checks: the read's fact and question for Hudspeth County UWCD No. 1 and Bee GCD, and no brief
 where a reading orders nothing or the rulebook is a scan. The block above is restated to count thirty-seven briefs.
 The ETL suite passed in full on this machine: 9,567 checks, where it had 9,565, two more.
+
+## The district's own questions in its inquiry letter (2026-12-19)
+
+**Why.** The Verification card drafts a letter to the tract's groundwater district. It asked what any district could
+be asked: whether the volume is permittable, the permit class, the spacing rule, any moratorium, management-zone limit
+or desired-future-condition constraint, and the application steps. The water read now asks more of the tract, from
+the district's rules as the store holds them. It asks which management zone the tract lies in, whether a cut is in
+force, which application step a need reaches, and what moving water out takes, and the research plan sends each of
+those to the district. The letter did not carry them, so the district was asked generically about what the read
+could ask specifically.
+
+### What moved
+
+- **`platform/portal/verify.py`.** `district_questions` takes the confirm lines of the site's water read that the
+  research plan sends to the district (`research.classify`, the same routing), in the read's order, each without
+  the district's name the read opens it with. The letter lists them after its general asks, under "From the
+  district's rules as we have read them, we ask you to confirm or answer", lettered a, b, c. The read's general
+  permit question ("the operating permit itself — spacing, tract size and the volume the board grants") is left
+  out: the letter's general asks cover it. For a 200-acre Bell County tract in Clearwater UWCD at a data center's
+  1,500 acre-feet, the letter asks four things in particular. It asks about the Well Completion Report the rules
+  ask from 5 acre-feet a year, which of the District's five management zones the tract lies in, whether
+  proportional adjustment regulations are in force in that zone, and how moving water out is permitted.
+- **What stays.** A letter drafted for a site with no water read beside it, or addressed to another authority, is
+  as it was, and the will-serve letter to a CCN holder is unchanged. Nothing is sent: a letter is a draft on the
+  card until someone sends it.
+
+### Tests
+
+A new block of two checks: the Clearwater UWCD letter's four questions, in order, without the district's name or
+the general permit question, placed between the letter's own asks and its attachments, and none in the will-serve
+letter; and a site with no water read, or a letter to another authority, asked as before. The ETL suite passed in full
+on this machine: 9,569 checks, where it had 9,567, two more.

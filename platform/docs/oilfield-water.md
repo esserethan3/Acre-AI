@@ -6404,9 +6404,20 @@ record cites by hash is on `main`.
   on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
   and ran nothing. Its smoke job, tests run 3784 (id 50529116691), passed every step from 19:21 to 19:26 UTC, in
   5.5 minutes, on its first attempt: its checkout took 62 seconds. #330 merged with a merge commit, `4e1107e5`, at
-  19:26 UTC. The push that merged it started the full job on main, run 3785 (id 50529709013), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  19:26 UTC. The push that merged it ran the full job, run 3785 (id 50529709013), from 19:26 to 19:45 UTC: every
+  suite and the type check passed, in 18.8 minutes, against run 3783's 15.4. The ETL suite took 8.8 minutes against
+  7.3, the app smoke 26 seconds against 17, the presentation suite 56 against 45, the portal suite 123 against 100,
+  the tenancy suite 42 against 35 and the type check 100 against 77; the checkout took 61 seconds against 61. The
+  job ended 11.2 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #331:* each water plan named in the film's plan line, and a target said as it states in the
+  readiness text, `f7b514ad`. `checks.sh` passed in full in 19.4 minutes (19:27 to 19:46 UTC), its ETL suite at
+  9,591 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3786 (id 50531746435), passed every step from
+  19:47 to 19:52 UTC, in 5.4 minutes, on its first attempt: its checkout took 72 seconds. #331 merged with a merge
+  commit, `9411cd3e`, at 19:52 UTC. The push that merged it started the full job on main, run 3787 (id
+  50532334889), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8832,18 +8843,22 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics (the five sections of 2026-12-15 from "The districts table: a topic read and absent" on). Of the 84
-  districts whose rules are read, 62 have management zones still to read, 37 curtailment or a moratorium, 30
-  spacing, 5 a permit threshold and 3 export. None of those rulebooks is on this machine: every rulebook held here
-  is read for all seven topics, but Calhoun County GCD's, which later rules posted as a scan supersede and which
-  needs OCR or a text copy from the District. Refugio GCD's rules page is to be looked at again by January 31,
-  2027. Clearwater UWCD's spacing, tract size and column pipe figures for a permitted well are in three images of
-  its rules, by management zone: read them from the District's page or ask the District. The table counts a
-  curtailment field as held even where it says the rules set no stage, since each says how a cut comes: a column
-  for curtailment read and absent would need the entries to say so in one form of words. Red River GCD's
+  topics (the five sections of 2026-12-15 from "The districts table: a topic read and absent" on). Since the
+  readings of 2026-12-18 and 12-19, 25 of the 96 authorities whose entries count as rules held leave a topic open
+  (counted 2026-12-19): 25 management zones, 17 curtailment or a moratorium, 9 spacing, 4 a permit threshold, 4
+  export and 2 a production limit. One of their rulebooks is held as text: Calhoun County GCD's, which later rules
+  posted as a scan supersede and which needs OCR or a text copy from the District. Llano Estacado UWCD's text
+  carries no date anywhere (the entry's `undated`): the table counts its date read and absent since 2026-12-19, and
+  its next step asks the District for it. Six are scans held without a text: Garza County UWCD's, Lone Wolf GCD's,
+  Plateau UWC and Supply District's, Coke County UWCD's, Southern Trinity GCD's and Clear Fork GCD's. The other
+  eighteen are not on this machine. Refugio GCD's rules page is to be looked at again by January 31, 2027.
+  Clearwater UWCD's spacing, tract size and column pipe figures for a permitted well are in three images of its
+  rules, by management zone: read them from the District's page or ask the District. The table counts a curtailment
+  field as held even where it says the rules set no stage, since each says how a cut comes: a column for
+  curtailment read and absent would need the entries to say so in one form of words. Red River GCD's
   management-zones field states a power of the Board to create zones and records none as created, and the table
-  counts it as held, where 13 entries say in the table's words that none is drawn. Its rules are a scan that is
-  not on this machine: say it in the table's words when they are read again.
+  counts it as held, where 13 entries say in the table's words that none is drawn. Its rules are a scan that is not
+  on this machine: say it in the table's words when they are read again.
 - **What the water read's export line leaves out (from 2026-12-15):** the line is one statement from the oilfield
   block and its rule (the section "The water read's export line, built from the oilfield block"). The terms are
   not in it: an export fee, the cases a conditional rule excepts, how long a permit runs. They stay in the entry's
@@ -21512,3 +21527,21 @@ the rest are counts that are nought when nothing is counted. The scan is not add
 plan line on the site line of Lampasas County and of Loving County, the 2027 figures read from the store so the
 workbook's next refresh does not break it, on the card's head alone, and on a line with no figures; and the text's
 target line for a land investment and a data center, which the sweep's tests pass and would have failed as it was.
+
+## A rulebook that carries no date counts its date as read in the districts table (2026-12-19)
+
+**What was wrong.** Llano Estacado UWCD's rules are held as text and read for every topic, but they carry no
+adoption, amendment or effective date anywhere, as the entry says in `undated`. The districts table showed the date
+open for good, with the next step "read the remaining topic, or say the rules have none: adopted / amended", though no
+reading of the held text could close it.
+
+**The change.** `district_table.none_of` counts the date read and absent where an entry says in `undated` that its
+rules carry none and holds no `as_of`, as it counts a rulebook that draws no management zone. The row says it in the
+table's words, "no date in the rules (read)", and its next step asks the District for the date. The table's count for
+the topic is 95 held, 5 open and 1 read with none; the 5 open are the authorities nobody here has read.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): Llano Estacado's
+row, the one such entry, its words, its next step and the table's count. Three checks are restated: two, of the
+spacing reading of 2026-12-18 and the threshold reading of 2026-12-19, that held its date open, and one of the
+districts-table reading of 2026-12-15 that drew a read district's next step without the date. The to-do note on the
+topics the table still shows open gives the counts as they stand.

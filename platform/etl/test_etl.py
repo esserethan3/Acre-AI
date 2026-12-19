@@ -56737,6 +56737,67 @@ check("not extracted" not in _enuv19["spacing"] and _enuv19["spacing"].startswit
       "rates together up to 1,500 feet and no distance from the line: seventy-one entries in all")
 del _pathuv19, _rduv19, _enuv19, _rdgv19
 
+# -------------------- the film's market line says the census tract's figures as the tract's (2026-12-19)
+# The Central Texas film said "the Census puts Lampasas County's median home value at $335,800": that is census tract
+# 48281950302's median, and the county's is $250,400. The presentation's market card labelled every median the
+# county's, though the summary holds the census tract's wherever the parcel's tract is in the file, and printed a
+# median the Census codes at the top or bottom of its table as dollars, $2,000,001 for "$2,000,000 or more". The
+# builder's wells line stopped the build where the drillers' reports give no depth or level. Both of its lines are
+# helpers now, read out of its source and run here, and the summary carries the Census's words for a coded median.
+print("\nthe film's market line says the census tract's figures as the tract's")
+_srcmk19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsmk19 = {}
+for _nmk19 in ("wells_line", "market_line"):
+    exec(_re.search(r"^def " + _nmk19 + r"\(.*?(?=^\S)", _srcmk19, _re.M | _re.S).group(0), _nsmk19)
+_pathmk19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import market as _mkmk19                                                      # noqa: E402
+sys.path[:] = _pathmk19
+_lamk19, _lcmk19 = _mkmk19.summary("48281950302", "Lampasas")["acs"], _mkmk19.summary(None, "Lampasas")["acs"]
+_dlmk19, _cnmk19 = _mkmk19.summary("48113007604", "Dallas")["acs"], _mkmk19.summary("48085030302", "Collin")["acs"]
+_mlmk19 = _nsmk19["market_line"]
+check(_lamk19["level"] == "tract" and (_lamk19["median_value"], _lamk19["median_rent"]) == (335800, 1250)
+      and _lcmk19["level"] == "county" and (_lcmk19["median_value"], _lcmk19["median_rent"]) == (250400, 1059)
+      and _mlmk19("Lampasas", _lamk19, {"chg_5y": 31.2})
+      == "Market: the Census puts the median home value in this land's census tract at $335,800 and the median rent "
+         "at $1,250 a month; FHFA's index is up 31% over five years."
+      and _mlmk19("Lampasas", _lcmk19, {"chg_5y": -3.4})
+      == "Market: the Census puts the median home value in Lampasas County at $250,400 and the median rent at $1,059 "
+         "a month; FHFA's index is down 3% over five years."
+      and "County's median home value" not in _srcmk19 and "market_line(c, hm[\"acs\"], hm.get(\"hpi\"))" in _srcmk19,
+      "the film says Lampasas's census tract median, $335,800, as the census tract's and the county's, $250,400, as "
+      "the county's, where it called the tract's figure the county's; a fall in FHFA's index is said down")
+check(_dlmk19["value_coded"] == "$2,000,000 or more" and _dlmk19["median_rent"] is None
+      and _dlmk19["rent_coded"] is None and _cnmk19["rent_coded"] == "$3,500 or more"
+      and _cnmk19["value_coded"] is None and _lamk19["value_coded"] is None and _lamk19["rent_coded"] is None
+      and _mlmk19("Dallas", _dlmk19, None)
+      == "Market: the Census puts the median home value in this land's census tract at $2,000,000 or more."
+      and _mlmk19("Collin", dict(_cnmk19, median_value=None), {"chg_5y": None})
+      == "Market: the Census puts the median rent in this land's census tract at $3,500 or more a month."
+      and _mlmk19("Kerr", {"level": "county", "median_value": None, "median_rent": None}, {"chg_5y": 5}) is None,
+      "  and says a coded median in the Census's words, $2,000,000 or more and $3,500 or more a month, never as "
+      "dollars; leaves out a median not published, and says nothing where neither is")
+_srcpj19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("const acsWhere = a => a.level === 'tract' ? 'Census tract' : 'County';" in _srcpj19
+      and "${acsWhere(hm.acs)} median home value" in _srcpj19 and "${acsWhere(hm.acs)} median rent" in _srcpj19
+      and "acsMoney(hm.acs.median_value, hm.acs.value_coded, '')" in _srcpj19
+      and "acsMoney(hm.acs.median_rent, hm.acs.rent_coded, ' a month')" in _srcpj19
+      and "<div>County median home value</div>" not in _srcpj19,
+      "  the presentation's market card names the census tract or the county the medians are of, and prints a coded "
+      "median in the Census's words and an unpublished one as not published")
+_wlmk19 = _nsmk19["wells_line"]
+check(_wlmk19({"supply_wells": 12, "median_depth_ft": 310.0, "median_level_ft": 120.0, "median_yield_gpm": 15.0}, 2)
+      == "12 water wells on record within 2 miles: median depth 310 feet, water found at a median 120 feet while "
+         "drilling, median reported yield 15 gallons a minute."
+      and _wlmk19({"supply_wells": 1, "median_depth_ft": 310.0, "median_level_ft": None,
+                   "median_yield_gpm": None}, 2) == "1 water well on record within 2 miles: depth 310 feet."
+      and _wlmk19({"supply_wells": 3, "median_depth_ft": None, "median_level_ft": None,
+                   "median_yield_gpm": None}, 2.5) == "3 water wells on record within 2.5 miles."
+      and "lines.append(L(wells_line(sm, (f[\"wat\"] or {}).get(\"radius_mi\", 2))" in _srcmk19,
+      "  the wells line says the depth, level and yield the drillers' reports give, and leaves out a median they do "
+      "not, where a missing depth or level stopped the build")
+del _srcmk19, _nsmk19, _nmk19, _pathmk19, _mkmk19, _lamk19, _lcmk19, _dlmk19, _cnmk19, _mlmk19, _srcpj19, _wlmk19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

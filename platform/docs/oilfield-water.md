@@ -6352,9 +6352,24 @@ record cites by hash is on `main`.
   runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
   smoke job, tests run 3778 (id 50513725722), passed every step from 16:53 to 16:59 UTC, in 6.1 minutes, on its
   first attempt: its checkout took 52 seconds. #327 merged with a merge commit, `e4beacf9`, at 17:00 UTC. The push
-  that merged it started the full job on main, run 3779 (id 50514388205), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
-  after it, under that commit's `checks.sh`.
+  that merged it ran the full job, run 3779 (id 50514388205), from 17:00 to 17:16 UTC: every suite and the type
+  check passed, in 16.2 minutes, against run 3777's 17.9. The ETL suite took 7.5 minutes against 8.8, the app smoke
+  21 seconds against 14, the presentation suite 45 against 50, the portal suite 102 against 119, the tenancy suite
+  35 against 38 and the type check 78 against 84; the checkout took 76 seconds against 68. The job ended 13.8
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #328:* Uvalde County UWCD's spacing, read from its Rule 12.1 and said in brief, `f3d943c2`.
+  `checks.sh` passed in full in 19.9 minutes (17:17 to 17:36 UTC), its ETL suite at 9,582 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3780 (id 50518331028), passed every step from 17:37 to 17:42 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 60 seconds. #328 merged with a merge commit, `2f9e0547`, at 17:43 UTC. The push
+  that merged it ran the full job, run 3781 (id 50518927589), from 17:43 to 18:04 UTC: every suite and the type
+  check passed, in 20.9 minutes, against run 3779's 16.2. The ETL suite took 10.0 minutes against 7.5, the app
+  smoke 17 seconds against 21, the presentation suite 57 against 45, the portal suite 145 against 102, the tenancy
+  suite 44 against 35 and the type check 106 against 78; the checkout took 80 seconds against 76. The job ended 9.1
+  minutes inside its 30-minute limit. The merge commit went to the working branch on its own, under its own
+  `checks.sh`, which passed in full in 20.7 minutes (17:44 to 18:04 UTC), its ETL suite at 9,582 checks and its
+  runner-parity stage running nothing.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8730,7 +8745,10 @@ line that needs another of the parcel's fields stays silent there, which is not 
   known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
   says "1 supply wells".
   The narration builder's two were mended on 2026-12-19 ("The narration builder says one well and one acre-foot,
-  and a volume under one", at the end of this file).
+  and a volume under one", at the end of this file). Its wells line, which stopped the build where the drillers'
+  reports give no depth or depth to water, and its market line, which said a census tract's median as the county's
+  and a coded one as dollars, were mended the same day ("The film's market line and the presentation's market card
+  say whose median it is"). Its other lines are not swept.
 - **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
   the district's or the water utility's, the research plan marks every question of both their kinds verified, the
   district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
@@ -8913,6 +8931,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells store's
   builder reads the same download and refuses to build without it, and the protection depths wait for the wells
   store (next), so this one download now holds back three refreshes.
+- **For Ethan, 2026-12-19: the film's three market lines.** The Central Texas film recorded on 18 October 2026 says
+  three census tracts' medians as their counties': "the Census puts Lampasas County's median home value at $335,800
+  and median rent at $1,250 a month", where the county's are $250,400 and $1,059, and the same of Bell County and
+  Gillespie County. `narration.json` keeps the script as recorded. The builder and the presentation's card now say
+  whose median it is; the film says it right only once it is built and recorded again, from a running portal with
+  the county rolls, which is his to decide ("The film's market line and the presentation's market card say whose
+  median it is", at the end of this file).
 - **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
   Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
   wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
@@ -21354,3 +21379,44 @@ blocks are restated for it: the first block's check holds its first twenty, the 
 of the first forty-three, and the last block's list of the entries left is the nine. A new block of one check holds
 the reading, the brief and the read's line. The ETL suite passed in full on this machine: 9,582 checks, where it had
 9,581.
+
+## The film's market line and the presentation's market card say whose median it is (2026-12-19)
+
+**What was wrong.** The Central Texas film says of its Lampasas County tract: "Market: the Census puts Lampasas
+County's median home value at $335,800 and median rent at $1,250 a month". Those are the medians of census tract
+48281950302, the only one of the county's six with them; the county's are $250,400 and $1,059. Its Bell County and
+Gillespie County lines are the same: $311,200 and $1,083 are census tract 48027023404's, against Bell County's
+$241,000 and $1,224, and $368,600 and $1,276 are census tract 48171950200's, against Gillespie County's $460,700 and
+$1,340. The housing summary (`market.summary`) holds the census tract's medians wherever the parcel's tract is in the
+Census store, the county's only where it is not, and says which in its `level`. The narration builder
+(`platform/video/ctx/build_narration.py`) and the presentation's market card (`platform/portal/static/present.js`)
+called every one the county's. The card also printed a median the Census codes at the top or bottom of its table as
+dollars: $2,000,001 for "$2,000,000 or more", which 11 of the store's 6,896 tracts hold for the home value, and
+$3,501 a month for "$3,500 or more", which 39 hold for the rent. And the builder's wells line formatted the water
+desk's median depth and depth to water without a check, so a tract whose drillers' reports give neither stopped the
+build.
+
+**The change.**
+- `market.summary` carries the Census's own words for a coded median beside the figure, `value_coded` and
+  `rent_coded`, from the store's table of coded values: "$2,000,000 or more" and "$9,999 or less" for the home value,
+  "$3,500 or more" and "$99 or less" for the rent. `top_coded_value` stays.
+- The presentation's market card names the census tract or the county the medians are of ("Census tract median home
+  value"), prints a coded median in the Census's words, and says a median the Census does not publish (the home value
+  of 380 tracts, the rent of 443) as not published, where it printed a dash.
+- The narration builder says its market line from a helper, `market_line`: "the median home value in this land's
+  census tract" or "in Lampasas County", a coded median in the Census's words, a median not published left out, no
+  line where neither is, and FHFA's five-year change down where it fell, where a fall was said as up by a negative
+  figure. Its wells line is a helper too, `wells_line`: it says the depth, the depth to water and the yield the
+  reports give, and leaves out a median they do not.
+
+**What the suite holds.** A block of four checks (this section's title, at the end of `test_etl.py`) reads both
+helpers out of the builder's source and runs them: Lampasas's census tract and county medians, each said as its own;
+a fall in FHFA's index said down; Dallas County's census tract 48113007604 at "$2,000,000 or more" and Collin
+County's 48085030302 at "$3,500 or more" a month; nothing said where neither median is published; and wells with
+every median, one well with a depth alone, and wells with none. It holds the card's source to its new labels. The
+narration builder's block of the same day holds unchanged.
+
+**What is not changed.** `platform/video/ctx/narration.json` is the film's script as it was recorded on 18 October
+2026, and still holds the three lines. The film says them until it is built and recorded again from a running portal,
+which needs the county rolls and the demonstration login, neither on this machine ("Still to do"). The portal's own
+housing line (`app.js`) already named the level, and said a top-coded value as "$2M+".

@@ -177,6 +177,11 @@
       <p class="small mute">Official Public Records hold the deeds, easements, plats, restrictions, liens and releases recorded against land. ${r.documents_held ? 'Each instrument linked to a tract carries its page and the basis of the link — a lead for the title company, not a title opinion.' : 'Until this county is acquired and linked, the access, utility, restriction and lien questions on this page stay open for the title company.'}</p>
       <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/documents">Land records desk →</a></p></section>`; };
   const ac = v => v == null ? '—' : fmt(v, 1);
+  // the Census medians as the store holds them: the census tract's where the parcel's tract is in the file and the
+  // county's otherwise, where every one was labelled the county's; a median the Census codes at the top or bottom of
+  // its table in the Census's words, never as dollars; one it does not publish said so (2026-12-19)
+  const acsWhere = a => a.level === 'tract' ? 'Census tract' : 'County';
+  const acsMoney = (v, coded, per) => coded ? coded + per : v == null ? 'not published' : money(v) + per;
   const lotCard = lot => {
     if (!lot) return '<p class="small mute">No lot arithmetic for this tract.</p>';
     const walk = (lot.walk || []).map(w => `<tr><td>${esc(w.step)}</td><td class="n">${w.pct != null ? fmt(w.pct, 1) + '%' : ac(w.acres)}${w.pieces ? `<div class="mute">${fmt(w.pieces)} pieces</div>` : ''}</td><td class="mute">${esc(w.basis || '')}</td></tr>`).join('');
@@ -254,7 +259,7 @@
           <p class="small mute">Distances are straight-line from the tract's centroid unless a drive time is shown.</p>
           ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
         <section class="card" id="marketCard"><h2 style="margin:0 0 6px">Market and values</h2>
-          ${hm.acs ? `<div class="kv"><div>County median home value</div><div>${money(hm.acs.median_value)} (Census ACS)</div><div>County median rent</div><div>${money(hm.acs.median_rent)} a month (ACS)</div>${hm.hpi ? `<div>House prices</div><div>${hm.hpi.chg_5y != null ? (hm.hpi.chg_5y > 0 ? '+' : '') + fmt(hm.hpi.chg_5y, 1) + '% over five years' : ''}${hm.hpi.chg_1y != null ? `, ${(hm.hpi.chg_1y > 0 ? '+' : '') + fmt(hm.hpi.chg_1y, 1)}% over one (FHFA, ${hm.hpi.year})` : ''}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
+          ${hm.acs ? `<div class="kv"><div>${acsWhere(hm.acs)} median home value</div><div>${acsMoney(hm.acs.median_value, hm.acs.value_coded, '')} (Census ACS)</div><div>${acsWhere(hm.acs)} median rent</div><div>${acsMoney(hm.acs.median_rent, hm.acs.rent_coded, ' a month')} (ACS)</div>${hm.hpi ? `<div>House prices</div><div>${hm.hpi.chg_5y != null ? (hm.hpi.chg_5y > 0 ? '+' : '') + fmt(hm.hpi.chg_5y, 1) + '% over five years' : ''}${hm.hpi.chg_1y != null ? `, ${(hm.hpi.chg_1y > 0 ? '+' : '') + fmt(hm.hpi.chg_1y, 1)}% over one (FHFA, ${hm.hpi.year})` : ''}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
           ${tiers(sec.commercial)}${valuesHtml(s)}<div id="marketBox"></div></section>
         ${evidenceCard(s)}
       </div>

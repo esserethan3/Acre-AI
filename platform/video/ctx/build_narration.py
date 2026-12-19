@@ -70,6 +70,41 @@ def acre_feet(v):
     return f"{v} acre-foot" if str(v).split()[-1] == "1" else f"{v} acre-feet"
 
 
+def wells_line(sm, radius):
+    """The water desk's wells from its summary: one well said as one, with its own depth, level and yield, and a
+    median the drillers' reports do not give left unsaid, where a missing depth or level stopped the build
+    (2026-12-19)."""
+    one = sm["supply_wells"] == 1
+    med = "" if one else "median "
+    said = []
+    if sm.get("median_depth_ft") is not None:
+        said.append(f"{med}depth {sm['median_depth_ft']:,.0f} feet")
+    if sm.get("median_level_ft") is not None:
+        said.append(f"water found at {'' if one else 'a median '}{sm['median_level_ft']:,.0f} feet while drilling")
+    if sm.get("median_yield_gpm") is not None:
+        said.append(f"{med}reported yield {sm['median_yield_gpm']:g} gallons a minute")
+    return (f"{sm['supply_wells']} water {'well' if one else 'wells'} on record within {radius:g} miles"
+            + (": " + ", ".join(said) if said else "") + ".")
+
+
+def market_line(c, acs, hpi):
+    """The Census medians as the page shows them: the census tract's where the parcel's tract is in the file and the
+    county's otherwise, where every one was said as the county's; a median the Census codes at the top or bottom of
+    its table in the Census's words; one it does not publish left unsaid. None where it publishes neither
+    (2026-12-19). FHFA's index is said down where it fell, where a fall was said as up by a negative figure."""
+    where = "this land's census tract" if acs.get("level") == "tract" else f"{c} County"
+    value = acs.get("value_coded") or (f"${acs['median_value']:,}" if acs.get("median_value") is not None else None)
+    rent = acs.get("rent_coded") or (f"${acs['median_rent']:,}" if acs.get("median_rent") is not None else None)
+    said = ([f"the median home value in {where} at {value}"] if value else []) + (
+        [f"the median rent{'' if value else ' in ' + where} at {rent} a month"] if rent else [])
+    if not said:
+        return None
+    chg = (hpi or {}).get("chg_5y")
+    return (f"Market: the Census puts {' and '.join(said)}"
+            + (f"; FHFA's index is {'up' if chg >= 0 else 'down'} {abs(chg):.0f}% over five years."
+               if chg is not None else "."))
+
+
 def named(v):
     return None if v in (None, "", "NONE") else v
 
@@ -280,16 +315,7 @@ def walkthrough(n, c, a, label, sub, deep=True):
         lines.append(L("The water desk adds the drillers' reports around the tract.",
                        do=[{"unhl": 1}, {"go": f"#/records/tract/{c.replace(' ', '%20')}/{a}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.5}], then=[{"hl": "#wtTiles"}]))
         if sm.get("supply_wells"):
-            # one well is said as one, with its own depth, level and yield, where it read "1 water wells" and a median
-            # of one (2026-12-19)
-            one = sm["supply_wells"] == 1
-            med = "" if one else "median "
-            lines.append(L(f"{sm['supply_wells']} water {'well' if one else 'wells'} on record within "
-                           f"{(f['wat'] or {}).get('radius_mi', 2):g} miles: {med}depth "
-                           f"{sm['median_depth_ft']:,.0f} feet, water found at {'' if one else 'a median '}"
-                           f"{sm['median_level_ft']:,.0f} feet while drilling"
-                           + (f", {med}reported yield {sm['median_yield_gpm']:g} gallons a minute."
-                              if sm.get("median_yield_gpm") is not None else "."), then=[{"hl": "#wtChart"}]))
+            lines.append(L(wells_line(sm, (f["wat"] or {}).get("radius_mi", 2)), then=[{"hl": "#wtChart"}]))
         groups = ((f["wat"] or {}).get("availability") or {}).get("groups") or []
         trend = next((i["head"] for g_ in groups for i in g_["items"] if "depth to water has" in i["head"]), None)
         if trend:
@@ -351,10 +377,9 @@ def more(c, a, k, full=True, net=True):
 def econ(c, a, k, first=True):
     f = tract(c, a); site = f["site"]; hm = site.get("housing_market") or {}; lot = site.get("lot_scenarios") or {}
     lines = []
-    if hm.get("acs"):
-        lines.append(L(f"Market: the Census puts {c} County's median home value at ${hm['acs']['median_value']:,} and median rent at ${hm['acs']['median_rent']:,} a month"
-                       + (f"; FHFA's index is up {hm['hpi']['chg_5y']:.0f}% over five years." if (hm.get("hpi") or {}).get("chg_5y") is not None else "."),
-                       do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
+    said = market_line(c, hm["acs"], hm.get("hpi")) if hm.get("acs") else None
+    if said:
+        lines.append(L(said, do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
     av = next((e for e in (site.get("values") or {}).get("entries") or [] if e["kind"] == "assessed"), None)
     if av:
         tail = " Texas discloses no sale price, and the value ledger keeps each kind of figure apart." if first else " It is not a price."

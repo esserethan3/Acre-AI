@@ -56987,6 +56987,37 @@ check("const nriWhere = n => [n.level === 'tract' ? 'census tract level' : 'coun
       "came since the hail record's start")
 del _srcnr19, _nsnr19, _nnr19, _hlnr19, _tonr19, _svnr19, _srcpjnr19
 
+# -------------------- the film's counts of one, an empty checklist, and the roll's value by its own name (2026-12-19)
+# The film's lines said a count as a plural whatever it was, "1 items need confirmation" and "1 cited items", and a
+# deep tract's checklist read "Needing confirmation: ." where nothing needed it. Its value line called the first
+# assessed figure in the ledger the roll's land value, which is the appraiser's market value of the open-space land
+# where the roll gives no land value, and would have said a value under $50,000 as "$0.0 million".
+print("\nthe film's counts of one, an empty checklist, and the roll's value by its own name")
+_srccl19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nscl19 = {"speak": lambda _s: "<" + _s + ">"}
+for _ncl19 in ("need_line", "roll_value"):
+    exec(_re.search(r"^def " + _ncl19 + r"\(.*?(?=^\S)", _srccl19, _re.M | _re.S).group(0), _nscl19)
+_nlcl19, _rvcl19 = _nscl19["need_line"], _nscl19["roll_value"]
+check(_nlcl19(0) == "no item needs confirmation" and _nlcl19(1) == "1 item needs confirmation"
+      and _nlcl19(7) == "7 items need confirmation"
+      and _rvcl19({"label": "Assessed land value", "value": 12345678})
+      == ("The appraisal roll's land value, $12.3 million", "The appraisal roll's land value, <12.3> million dollars")
+      and _rvcl19({"label": "District market value (open-space land)", "value": 840000})
+      == ("The appraisal district's market value of the open-space land, $840,000",
+          "<The appraisal district's market value of the open-space land, $840,000>")
+      and _rvcl19({"label": "Assessed land value", "value": 45500})[0] == "The appraisal roll's land value, $45,500"
+      and "if conf\n" in _srccl19 and "else \"Nothing on this tract needs confirmation.\"" in _srccl19
+      and "noun, each = (\"item\", \"with\") if g[\"n\"] == 1 else (\"items\", \"each with\")" in _srccl19
+      and "cited {noun} for {c} County, " in _srccl19 and "The checklist: {need_line(len(conf))}" in _srccl19
+      and "vc, vs = roll_value(av)" in _srccl19 and "${av['value'] / 1e6:.1f} million" not in _srccl19,
+      "the film says one checklist item, one cited rule item and none as such, says so where nothing needs "
+      "confirmation, and names the roll's figure it says, in dollars under a million")
+_srcpjcl19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("${s.gates.n} cited rule ${s.gates.n === 1 ? 'item' : 'items'} for" in _srcpjcl19
+      and "${s.gates.n} cited rule items for" not in _srcpjcl19,
+      "  the presentation's rules card says one cited rule item as one")
+del _srccl19, _nscl19, _ncl19, _nlcl19, _rvcl19, _srcpjcl19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

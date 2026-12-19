@@ -6440,9 +6440,20 @@ record cites by hash is on `main`.
   stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
   tests run 3790 (id 50538573126), passed every step from 20:54 to 21:01 UTC, in 6.5 minutes, on its first attempt:
   its checkout took 71 seconds. #333 merged with a merge commit, `847fef24`, at 21:01 UTC. The push that merged it
-  started the full job on main, run 3791 (id 50539263615), which had not ended when this was written: its figures
-  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
-  commit's `checks.sh`.
+  ran the full job, run 3791 (id 50539263615), from 21:01 to 21:22 UTC: every suite and the type check passed, in
+  20.6 minutes, against run 3789's 20.5. The ETL suite took 10.1 minutes against 10.1, the app smoke 22 seconds
+  against 17, the presentation suite 57 against 58, the portal suite 145 against 146, the tenancy suite 44 against
+  44 and the type check 107 against 108; the checkout took 59 seconds against 44. The job ended 9.4 minutes inside
+  its 30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-19, #334:* FEMA's rating said as the census tract's or the county's, and the tornadoes over their own
+  years, `9cd9d1a8`. `checks.sh` passed in full in 19.8 minutes (21:02 to 21:22 UTC), its ETL suite at 9,595 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3792 (id 50541362029), passed every step from 21:22 to 21:28 UTC, in
+  6.2 minutes, on its first attempt: its checkout took 68 seconds. #334 merged with a merge commit, `ecccb1dc`, at
+  21:28 UTC. The push that merged it started the full job on main, run 3793 (id 50541993260), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21629,3 +21640,26 @@ year would have printed "1996–null" on the card.
 **What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the builder's
 helpers on Lampasas's figures by tract and by county, on counts of one, on each case of the tornado clause and on a
 missing rating, and the card's two rows in `present.js`.
+
+## The film's counts of one, an empty checklist, and the roll's value by its own name (2026-12-19)
+
+**What was wrong.** Three lines said a count as a plural whatever it was: the film's tour would have said "1 items
+need confirmation", its rules line "1 cited items for Lampasas County, each with its status and date", and the
+presentation's rules card "1 cited rule items". A deep tract's checklist read "Needing confirmation: ." where nothing
+needed it. The film's value line took the first assessed figure in the value ledger and called it "the appraisal
+roll's land value": where the roll gives no land value, that figure is the appraiser's market value of the
+open-space land. And it said every value in millions, so a value under $50,000 would have read "$0.0 million". The
+recorded film says none of these where it can be checked: its counts are all above one, each deep tract has items
+needing confirmation, and its three values are in millions. Whether each was the roll's land value cannot be checked
+here, since the county rolls are not on this machine.
+
+**The change.** The narration builder's new `need_line` says "1 item needs confirmation" and "no item needs
+confirmation"; the rules line says "1 cited item for Lampasas County, with its status and date"; a deep tract's
+checklist says "Nothing on this tract needs confirmation." where nothing does; and the new `roll_value` names the
+figure it says, "The appraisal roll's land value" or "The appraisal district's market value of the open-space land",
+in millions from a million up and in dollars below. The card's rules line says one item as one. The recorded film's
+script, `narration.json`, keeps its lines.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the two helpers
+on counts of none, one and seven and on values above and below a million under each name, with what they hand the
+speech helper, the four places that call them or changed, and the card's line.

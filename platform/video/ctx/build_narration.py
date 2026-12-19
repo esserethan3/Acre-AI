@@ -184,6 +184,25 @@ def outline_of(roll, gross, told):
     return f"the drawn outline's {n1(gross)} acres"
 
 
+def need_line(n):
+    """How many checklist items need confirmation, one said as one and none as none, where a count of one would have
+    read "1 items need confirmation" (2026-12-19)."""
+    return "no item needs confirmation" if not n else f"{n} {'item needs' if n == 1 else 'items need'} confirmation"
+
+
+def roll_value(e):
+    """The roll's figure by its own name, as written and as said: the land value, or the appraiser's market value of
+    the open-space land where the roll gives no land value, which the film would have called the land value; a
+    million and more in millions, and less in dollars, where a value under $50,000 would have read "$0.0 million"
+    (2026-12-19)."""
+    name = ("The appraisal roll's land value" if e.get("label") == "Assessed land value"
+            else "The appraisal district's market value of the open-space land")
+    v = e["value"]
+    if v >= 1e6:
+        return f"{name}, ${v / 1e6:.1f} million", f"{name}, " + speak(f"{v / 1e6:.1f}") + " million dollars"
+    return f"{name}, ${v:,.0f}", speak(f"{name}, ${v:,.0f}")
+
+
 def named(v):
     return None if v in (None, "", "NONE") else v
 
@@ -362,7 +381,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
         miss = [i for i, x in ck.items() if x["status"] == "missing"]
         semi = lambda xs: "; ".join(x.lower().replace(" researched", "") for x in xs)
         lines.append(L(f"Documented here: {semi(docd)}." if docd else "Nothing on this tract is documented beyond the public layers."))
-        lines.append(L(f"Needing confirmation: {semi(conf)}."))
+        lines.append(L(f"Needing confirmation: {semi(conf)}." if conf
+                       else "Nothing on this tract needs confirmation."))
         if miss:
             lines.append(L(f"Missing: {semi(miss)}. Nobody has ordered them yet."))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
@@ -457,11 +477,12 @@ def econ(c, a, k, first=True):
     said = market_line(c, hm["acs"], hm.get("hpi")) if hm.get("acs") else None
     if said:
         lines.append(L(said, do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
-    av = next((e for e in (site.get("values") or {}).get("entries") or [] if e["kind"] == "assessed"), None)
+    av = next((e for e in (site.get("values") or {}).get("entries") or []
+               if e["kind"] == "assessed" and e.get("value")), None)
     if av:
         tail = " Texas discloses no sale price, and the value ledger keeps each kind of figure apart." if first else " It is not a price."
-        lines.append(L(f"The appraisal roll's land value, ${av['value'] / 1e6:.1f} million, is a value for taxation." + tail,
-                       say="The appraisal roll's land value, " + speak(f"{av['value'] / 1e6:.1f}") + " million dollars, is a value for taxation." + tail,
+        vc, vs = roll_value(av)
+        lines.append(L(vc + ", is a value for taxation." + tail, say=vs + ", is a value for taxation." + tail,
                        then=[{"hl": "#marketCard table"}]))
     prods = lot.get("products") or []
     if prods:
@@ -479,7 +500,9 @@ def econ(c, a, k, first=True):
                        do=[{"unhl": 1}, {"scroll": "#tlCard", "off": 70}], then=[{"hl": "#tlCard"}]))
     g = site.get("gates") or {}
     if g.get("n"):
-        lines.append(L(f"And the county's subdivision rules on file: {g['n']} cited items for {c} County, each with its status and date.",
+        noun, each = ("item", "with") if g["n"] == 1 else ("items", "each with")
+        lines.append(L(f"And the county's subdivision rules on file: {g['n']} cited {noun} for {c} County, "
+                       f"{each} its status and date.",
                        do=[{"unhl": 1}, {"scroll": "#rulesCard", "off": 70}], then=[{"hl": "#rulesCard"}]))
     scenes.append({"id": f"{k}_econ", "tag": [f"LIVE · {c.upper()} COUNTY · ACRE ARITHMETIC", True], "lines": lines})
 
@@ -544,7 +567,9 @@ for j, t in enumerate(tour):
     conf = [i for i, x in ck.items() if x["status"] == "needs confirmation"]
     miss = [i for i, x in ck.items() if x["status"] == "missing"]
     if ck:
-        lines.append(L(f"The checklist: {len(conf)} items need confirmation" + (f"; missing: {'; '.join(x.lower().replace(' researched', '') for x in miss)}." if miss else ", and none is missing."),
+        gone = "; ".join(x.lower().replace(" researched", "") for x in miss)
+        lines.append(L(f"The checklist: {need_line(len(conf))}"
+                       + (f"; missing: {gone}." if miss else ", and none is missing."),
                        do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]))
     gap = abs((g.get("gross_acres") or 0) - roll) / (roll or 1) * 100
     told = roll < MIN <= (g.get("gross_acres") or 0) or gap >= 5

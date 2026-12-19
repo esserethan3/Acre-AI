@@ -57018,6 +57018,30 @@ check("${s.gates.n} cited rule ${s.gates.n === 1 ? 'item' : 'items'} for" in _sr
       "  the presentation's rules card says one cited rule item as one")
 del _srccl19, _nscl19, _ncl19, _nlcl19, _rvcl19, _srcpjcl19
 
+# -------------------- the county's population change is said over its own years, 2020 to 2024 (2026-12-19)
+# The roll's county growth field is the Census's estimate for July 2024 against July 2020 (growth_bulk.py), four
+# years, where the presentation's card said "+3.4% over five years", the county brief "Population grew 3.4% over five
+# years" and would have said a fall as growth, and the briefs' comparison table headed it "Population growth, 5 years".
+print("\nthe county's population change is said over its own years, 2020 to 2024")
+_srcgr19 = open(os.path.join(_REPO, "platform", "portal", "memo.py"), encoding="utf-8").read()
+_nsgr19 = {}
+exec(_re.search(r"^def _growth_said\(.*?(?=^\S)", _srcgr19, _re.M | _re.S).group(0), _nsgr19)
+_gsgr19 = _nsgr19["_growth_said"]
+_bugr19 = open(os.path.join(_REPO, "platform", "bulk", "growth_bulk.py"), encoding="utf-8").read()
+_pjgr19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(_gsgr19(3.41) == " The county's population rose 3.4% from 2020 to 2024, by the Census's estimates."
+      and _gsgr19(-1.26) == " The county's population fell 1.3% from 2020 to 2024, by the Census's estimates."
+      and _gsgr19(0.02) == " The county's population was about the same in 2024 as in 2020, by the Census's estimates."
+      and _gsgr19(None) == ""
+      and 'row.get("POPESTIMATE2020")' in _bugr19 and 'row.get("POPESTIMATE2024")' in _bugr19
+      and "+ _growth_said(f.get(\"growth_5yr_pct\"))" in _srcgr19
+      and "(\"Population change, 2020 to 2024\", lambda c: c[\"facts\"][\"growth_5yr_pct\"]," in _srcgr19
+      and "}% over five years" not in _srcgr19 and "Population growth, 5 years" not in _srcgr19
+      and "${fmt(su.county_growth_5yr_pct, 1)}% from 2020`" in _pjgr19 and "% over five years`" not in _pjgr19,
+      "the county's population change, the Census's July 2020 to July 2024 estimates, is said from 2020 to 2024 in "
+      "the county brief, its comparison table and the presentation's card, never over five years, and a fall as one")
+del _srcgr19, _nsgr19, _gsgr19, _bugr19, _pjgr19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -56217,16 +56217,21 @@ _MORcu19 = {"Brazos Valley GCD", "Duval County Groundwater Conservation District
             "Barton Springs/Edwards Aquifer Conservation District", "Rusk County Groundwater Conservation District",
             "Saratoga Underground Water Conservation District", "Pineywoods GCD",
             "Southwestern Travis County Groundwater Conservation District"}
-check(len(_bcu19) == 27 and set(_bcu19) == (_readcu19 - {"Edwards Aquifer Authority"}) | _MORcu19
+# Restated 2026-12-19: ten more moratorium readings hold a brief (the next block), each short of a schedule
+_MORcu19 |= {"Panhandle GCD", "Sutton County Underground Water Conservation District",
+             "Medina County Groundwater Conservation District", "Coastal Bend Groundwater Conservation District",
+             "Corpus Christi ASRCD", "Menard County Underground Water District", "Plum Creek Conservation District",
+             "Hudspeth County UWCD No. 1", "Culberson County GCD", "Bee Groundwater Conservation District"}
+check(len(_bcu19) == 37 and set(_bcu19) == (_readcu19 - {"Edwards Aquifer Authority"}) | _MORcu19
       and not _readcu19 & _MORcu19 and all(_dcu19[_k].get("moratorium") for _k in _MORcu19)
       and "critical period" in _dcu19["Edwards Aquifer Authority"]["zones_in_brief"]["says"]
       and all(set(_v) <= {"says", "ask"} and _v.get("says") and not str(_v["says"]).endswith(".")
               and ": " not in str(_v["says"]) for _v in _bcu19.values())
       and [_k for _k, _v in _bcu19.items()
            if not _v.get("ask")] == ["Mid-East Texas Groundwater Conservation District"],
-      f"every entry with a reading of its curtailment rules holds it in brief, and thirteen whose moratorium reading "
-      f"describes a cut ({len(_bcu19)}), but the Edwards Aquifer Authority, whose cuts are said with its pools; each "
-      "asks the district whether a cut is in force, but the one whose rules cut permit by permit")
+      f"every entry with a reading of its curtailment rules holds it in brief, and twenty-three whose moratorium "
+      f"reading describes a cut ({len(_bcu19)}), but the Edwards Aquifer Authority, whose cuts are said with its "
+      "pools; each asks the district whether a cut is in force, but the one whose rules cut permit by permit")
 
 
 def _wcu19(gcd, county="Nowhere"):
@@ -56276,6 +56281,42 @@ check(not _nocu19,
       f"to the district, and moves no score, penalty or estimate ({_nocu19 or 'none differs'})")
 del (_spcu19, _rdcu19, _rscu19, _dcu19, _bcu19, _readcu19, _MORcu19, _wcu19, _kwcu19, _mecu19, _fcu19, _stcu19,
      _nocu19, _k, _r, _with, _orig, _without, _extra, _ask, _route)
+
+# -------------------- ten more readings of how a district can cut production, said in the water read (2026-12-19)
+# Of the moratorium readings left after the block above, ten describe a cut or a halt short of a schedule: a review
+# against the desired future conditions (Panhandle GCD), a drought plan outside the rules (Sutton County UWCD, Medina
+# County GCD), a depletion area (Coastal Bend GCD), a reserved power to pro-rate (Corpus Christi ASRCD), a cut of
+# transport wells at a falling water level (Menard County UWD), a study area (Plum Creek CD), an allocation that falls
+# with the aquifer (Hudspeth County UWCD No. 1), a proportional reduction (Culberson County GCD) and a ceiling on new
+# permits (Bee GCD). Each holds `curtailment_in_brief` now. Those whose readings say nothing orders a cut, and the
+# two whose rulebooks are scans, hold none.
+print("\nten more readings of how a district can cut production, said in the water read")
+_spcv19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdcv19                                                   # noqa: E402
+sys.path[:] = _spcv19
+_wcv19 = {_g: _rdcv19.water_readiness({"parcel.gcd": _g, "parcel.county": "Nowhere", "parcel.gross_acres": 200.0,
+                                       "parcel.major_aquifer": "TRINITY"}, {"water_afy": 300.0})
+          for _g in ("Hudspeth County UWCD No. 1", "Bee GCD")}
+_hcv19 = _wcv19["Hudspeth County UWCD No. 1"]
+check(any(_f.startswith("Hudspeth County UWCD No. 1's rules on curtailment: no drought stage, but the allocation "
+                        "itself falls as the measured aquifer elevation falls") for _f in _hcv19["facts"])
+      and "Hudspeth County UWCD No. 1: the aquifer elevation it last measured, and the Water Allocation now in force"
+      in _hcv19["confirm"]
+      and any("new permits stop once permitted production reaches the modeled available groundwater" in _f
+              for _f in _wcv19["Bee GCD"]["facts"]),
+      "the read says a falling allocation and a ceiling on new permits as the district's rules on curtailment, and "
+      "asks for the allocation in force")
+_dcv19 = _rdcv19.district_rules()
+_noncv19 = [_k for _k in ("Coastal Plains Groundwater Conservation District",
+                          "Sterling County Underground Water Conservation District",
+                          "Mesa Underground Water Conservation District", "Red Sands Groundwater Conservation District",
+                          "Plateau Underground Water Conservation and Supply District")
+            if _k not in _dcv19 or "curtailment_in_brief" in _dcv19[_k]]
+check(not _noncv19,
+      "  and no brief is written where the reading says nothing in the rules orders a cut, or where the rulebook is a "
+      f"scan ({_noncv19 or 'none'})")
+del _spcv19, _rdcv19, _wcv19, _hcv19, _dcv19, _noncv19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

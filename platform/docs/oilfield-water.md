@@ -6256,10 +6256,20 @@ record cites by hash is on `main`.
   20.1 minutes (08:57 to 09:17 UTC), its ETL suite at 9,562 checks on this machine. Its runner-parity stage found
   no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3759
   (id 50469902472), passed every step from 09:18 to 09:24 UTC, in 6.5 minutes, on its first attempt: its checkout
-  took 63 seconds. #318 merged with a merge commit, `29b519c4`, at 09:25 UTC. The push that merged it started the
-  full job on main, run 3760 (id 50470608091), which had not ended when this was written: its figures are owed to
-  the next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  took 63 seconds. #318 merged with a merge commit, `29b519c4`, at 09:25 UTC. The push that merged it ran the full
+  job, run 3760 (id 50470608091), from 09:25 to 09:46 UTC: every suite and the type check passed, in 20.2 minutes,
+  against run 3758's 20.4. The ETL suite took 9.9 minutes against 9.9, the app smoke 15 seconds against 26, the
+  presentation suite 59 against 58, the portal suite 145 against 147, the tenancy suite 45 against 44 and the type
+  check 103 against 110; the checkout took 55 seconds against 45. The job ended 9.8 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #319:* how a district's rules can cut permitted production, said in the water read, `6a11654c`.
+  `checks.sh` passed in full in 19.3 minutes (10:03 to 10:23 UTC), its ETL suite at 9,565 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3762 (id 50475882834), passed every step from 10:23 to 10:27 UTC, in 4.5 minutes, on its
+  first attempt: its checkout took 55 seconds. #319 merged with a merge commit, `747a8c69`, at 10:31 UTC. The push
+  that merged it started the full job on main, run 3763 (id 50476591698), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21014,3 +21024,38 @@ asks nothing, and each of the twenty-seven entries adding its one fact and at mo
 district, with the score, the penalties and the estimates as they were without it. The ETL suite passed in full on
 this machine: 9,565 checks, where it had 9,562, three more. One older check is restated again: Central Texas GCD's
 read has four facts now, its zone and its curtailment after the cap, and the check counts the other two.
+
+## Ten more readings of how a district can cut production, said in the water read (2026-12-19)
+
+**Why.** The section above left the `moratorium` readings that describe a cut or a halt short of a schedule. Ten of
+them describe one plainly enough to say: a review against the desired future conditions, a drought plan outside the
+rules, a depletion area, a reserved power to pro-rate, a cut of transport wells at a falling water level, a study
+area, an allocation that falls with the aquifer, a proportional reduction, and a ceiling on new permits.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Ten more entries hold `curtailment_in_brief`, each written from its own
+  `moratorium` reading, with what to ask the district: Panhandle GCD (its 50/50 Standard, the five-year review of
+  the maximum allowable production and the power to amend every permit), Sutton County UWCD and Medina County GCD
+  (drought plans outside the rules), Coastal Bend GCD (a Critical Groundwater Depletion Area, where its drought
+  stages only encourage cuts), Corpus Christi ASRCD (a reserved power to pro-rate), Menard County UWD (transport
+  wells cut at 85 percent of their static levels), Plum Creek CD (study areas), Hudspeth County UWCD No. 1 (an
+  allocation that falls as the aquifer falls, to nought for Operating Permits at 3,580.0 feet), Culberson County GCD
+  (a proportional reduction, permits not for historic use first) and Bee GCD (new permits stop at the modeled
+  available groundwater).
+
+The water read says each, as it says the twenty-seven before them, and no score moves.
+
+### What is not done
+
+- **Readings that order nothing** hold no brief: Coastal Plains GCD's drought stages only encourage cuts, Sterling
+  County UWCD's monitoring only notifies, and Mesa UWCD's study areas measure. Nor do Red Sands GCD and Plateau
+  UWCSD, whose rulebooks are scans this machine holds no text of.
+- **The rest** are readings of an absence, a power the rules reserve without a mechanism, or a plan the applicant
+  files, and say nothing a parcel's read needs.
+
+### Tests
+
+A new block of two checks: the read's fact and question for Hudspeth County UWCD No. 1 and Bee GCD, and no brief
+where a reading orders nothing or the rulebook is a scan. The block above is restated to count thirty-seven briefs.
+The ETL suite passed in full on this machine: 9,567 checks, where it had 9,565, two more.

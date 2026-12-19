@@ -6320,10 +6320,20 @@ record cites by hash is on `main`.
   minutes (14:01 to 14:24 UTC), its ETL suite at 9,576 checks on this machine. Its runner-parity stage found no
   builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3772
   (id 50498643606), passed every step from 14:25 to 14:31 UTC, in 6.2 minutes, on its first attempt: its checkout
-  took 62 seconds. #324 merged with a merge commit, `58684cfd`, at 14:31 UTC. The push that merged it started the
-  full job on main, run 3773 (id 50499287131), which had not ended when this was written: its figures are owed to
-  the next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  took 62 seconds. #324 merged with a merge commit, `58684cfd`, at 14:31 UTC. The push that merged it ran the full
+  job, run 3773 (id 50499287131), from 14:31 to 14:47 UTC: every suite and the type check passed, in 16.3 minutes,
+  against run 3771's 20.1. The ETL suite took 7.8 minutes against 9.9, the app smoke 14 seconds against 13, the
+  presentation suite 46 against 57, the portal suite 109 against 142, the tenancy suite 39 against 43 and the type
+  check 81 against 105; the checkout took 61 seconds against 51. The job ended 13.7 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #325:* the narration builder's one well, one acre-foot and volume under one, `aa98265e`. `checks.sh`
+  passed in full in 23.9 minutes (14:48 to 15:12 UTC), its ETL suite at 9,578 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3774 (id 50503429180), passed every step from 15:13 to 15:19 UTC, in 6.4 minutes, on its
+  first attempt: its checkout took 53 seconds. #325 merged with a merge commit, `549709bb`, at 15:20 UTC. The push
+  that merged it started the full job on main, run 3775 (id 50504140388), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21257,3 +21267,29 @@ pattern and its `acre_feet` out of its source and runs them on the read's own se
 builder to the read's own pattern hold it to that pattern widened at the volume (the blocks of Middle Trinity GCD's
 zones and of Lost Pines GCD's aquifer units). The video is not made again here, and the memos and narration already
 delivered stand as dated. The ETL suite passed in full on this machine: 9,578 checks, where it had 9,576.
+
+## The rest of the districts' spacing rules in brief: seventy of eighty (2026-12-19)
+
+Every entry after the second batch in the store's order that holds a spacing reading now holds it in
+`spacing_in_brief`, but the seven whose rules are scans: thirty more, Barton Springs/Edwards Aquifer CD to
+Culberson County GCD, seventy of the eighty in all. Twenty-five give the one distance from every property line the
+rules ask of a well they name: most 50 or 100 feet, 135 at Goliad County GCD, of an exempt domestic well short of a
+variance, 150 at Permian Basin UWCD and Pineywoods GCD, 300 at Wes-Tex GCD and at Mesa UWCD, which asks it of a new
+permitted well short of the neighbour's waiver, and 660 at Glasscock GCD, of a well drilled since April 15, 1986.
+Five give none. Northern Trinity GCD spaces a well from registered wells alone, and Culberson County GCD by a
+quarter mile from any well its permittee does not own, a rule keyed to ownership and not to the property line. Rusk
+County GCD sets a well back by its rate, Crockett County GCD lets a pressure-cemented well come nearer the line,
+and Southeast Texas GCD leaves the distances to the state's rules. Guadalupe County GCD's Carrizo wells are spaced
+by an ellipse along the beds, and its brief says so; the read holds a tract only to its line of at least 100 feet.
+
+A circle of 660 feet is 31.42 acres. The read of a Glasscock County tract of 30 acres asks the District whether it
+would grant an exception to its spacing rule, since were the tract one circle its centre would lie 644 feet from
+the edge; of 31.4 acres it asks the same at 659 feet, and of 31.5 acres nothing.
+
+The ten entries that keep their spacing only in the reading are the nine whose rules are scans, Garza County, Lone
+Wolf, Plateau, Red River, Red Sands, Coke County, Southern Trinity, Clear Fork and Starr County, and Uvalde County
+UWCD's, whose distances were not extracted. A new block of two checks holds the thirty briefs, the ten left, and
+the read of a Glasscock County tract either side of 31.42 acres; the first spacing block's loop holds each brief's
+one fact, its unmoved score and the oilfield lens's sentence, for all seventy. The second block's count of forty is
+held to the first forty-three entries. The ETL suite passed in full on this machine: 9,580 checks, where it had
+9,578.

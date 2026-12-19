@@ -50405,8 +50405,9 @@ check(_CAPmz14.format(1) + _ONmz14.format(200) + ", the figure of the Bosque Cou
       "and in Coryell County its half, 100, each saying whom the figure is for and that an earlier well keeps three")
 check([_RXmz14.search(f).groups() for f in (_fbmz14, _fcmz14, _femz14, _fnmz14)]
       == [("1", "200"), ("0.5", "100"), ("3", "600"), ("3", "600")]
-      and _RXmz14.pattern in open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"),
-                                  encoding="utf-8").read(),
+      # Restated 2026-12-19: the builder's pattern reads a volume under an acre-foot too (the narration block)
+      and _RXmz14.pattern.replace("([\\d,]+)", "((?:under )?[\\d,.]+)")
+      in open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read(),
       "  each sentence still opens with the two figures the narration builder reads out of it, by its own pattern")
 check(_CAPmz14.format(3) + _ONmz14.format(600) + " (" in _femz14
       and "Management Zone" not in _femz14 and "names no county" not in _femz14
@@ -51333,7 +51334,9 @@ with open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"),
     _nrlp15 = _fhlp15.read()
 check(len(_fmlp15) == 1 and " — 100 acre-ft/yr on this tract's 200 acres, for each aquifer layer under the land ("
       in _fmlp15[0] and _rxlp15.search(_fmlp15[0]).groups() == ("0.5", "100")
-      and _rxlp15.pattern in _nrlp15 and '", for each aquifer layer under the land" in cap' in _nrlp15
+      # Restated 2026-12-19: the builder's pattern reads a volume under an acre-foot too (the narration block)
+      and _rxlp15.pattern.replace("([\\d,]+)", "((?:under )?[\\d,.]+)") in _nrlp15
+      and '", for each aquifer layer under the land" in cap' in _nrlp15
       and "on this tract{each}." in _nrlp15
       and any("supports 80 acre-ft/yr on this acreage alone" in e for e in _m8lp15["estimates"])
       and _m8lp15["score"] - _m0lp15["score"] == 8.0,
@@ -56561,6 +56564,44 @@ check(_exsb19[0] == [f"{_KIsb19}: whether it would grant an exception to its spa
       "of 50 acres, or 58.4, Kinney County GCD is asked for an exception, a circle of 900 feet being 58.42 acres; of "
       "58.5 it is not, and the research plan sends the question to the district")
 del _pathsb19, _rdsb19, _rssb19, _prsb19, _ensb19, _nextsb19, _brsb19, _KIsb19, _rdsb, _exsb19
+
+# -------------------- the narration builder says one well and one acre-foot, and a volume under one (2026-12-19)
+# The video's narration builder reads the water read's cap sentence by a pattern of its own, which took the tract's
+# volume as a whole number alone. The water read says a volume under one acre-foot to two decimals, or as under 0.01,
+# and such a tract got no narrated line of the cap. The builder said a figure of one as "1 acre-feet", and a count of
+# one well as "1 water wells on record" with a median of one. It runs against a live portal and is not imported
+# here: its pattern and its acre_feet helper are read out of its source and run on the read's own sentences.
+print("\nthe narration builder says one well and one acre-foot, and a volume under one")
+_srcnr19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_capnr19 = _re.compile(_re.search(r'^CAP = re\.compile\(r"(.+)"\)$', _srcnr19, _re.M).group(1))
+_nsnr19 = {}
+exec(_re.search(r"^def acre_feet\(v\):.*?(?=^\S)", _srcnr19, _re.M | _re.S).group(0), _nsnr19)
+_pathnr19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdnr19                                                   # noqa: E402
+sys.path[:] = _pathnr19
+_MCnr19 = "McMullen Groundwater Conservation District"
+_capsnr19 = [next(_f for _f in _rdnr19.water_readiness({"parcel.gcd": _MCnr19, "parcel.gross_acres": _a},
+                                                       {"water_afy": 300.0})["facts"] if "cap production at" in _f)
+             for _a in (200.0, 1.0, 0.002)]
+check([_capnr19.search(_f).groups() for _f in _capsnr19] == [("0.5", "100"), ("0.5", "0.50"), ("0.5", "under 0.01")]
+      and [_nsnr19["acre_feet"](_v) for _v in ("1", "about 1", "0.5", "about 0.50", "under 0.01", "about 1,000")]
+      == ["1 acre-foot", "about 1 acre-foot", "0.5 acre-feet", "about 0.50 acre-feet", "under 0.01 acre-feet",
+          "about 1,000 acre-feet"]
+      and 'on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"' in _srcnr19
+      and "{acre_feet(m.group(1))} per contiguous acre" in _srcnr19
+      and "{acre_feet(on)} on this tract{each}." in _srcnr19
+      and "m = CAP.search(cap)" in _srcnr19 and "acre-ft/yr\", cap)" not in _srcnr19,
+      "the narration builder's own pattern reads McMullen GCD's cap sentence of 200 acres, of 1 acre at 0.50 acre-feet "
+      "and of a sliver at under 0.01, where it read the first alone; it says one acre-foot as one and the rest with "
+      "their noun, and a volume under 0.01 without an about")
+check("one = sm[\"supply_wells\"] == 1" in _srcnr19
+      and "{sm['supply_wells']} water {'well' if one else 'wells'} on record within" in _srcnr19
+      and "{med}depth" in _srcnr19 and "{'' if one else 'a median '}" in _srcnr19 and "{med}reported yield" in _srcnr19
+      and "water wells on record within" not in _srcnr19,
+      "  and a count of one water well as one, with its own depth, level and yield, where it said 1 water wells and a "
+      "median of one")
+del _srcnr19, _capnr19, _nsnr19, _pathnr19, _rdnr19, _MCnr19, _capsnr19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

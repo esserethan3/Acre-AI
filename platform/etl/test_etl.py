@@ -57042,6 +57042,43 @@ check(_gsgr19(3.41) == " The county's population rose 3.4% from 2020 to 2024, by
       "the county brief, its comparison table and the presentation's card, never over five years, and a fall as one")
 del _srcgr19, _nsgr19, _gsgr19, _bugr19, _pjgr19
 
+# -------------------- the film says the water-level trend as the aquifer's under the land (2026-12-19)
+# The page leads its aquifer condition with the trend in the aquifer mapped under the land where enough of its wells
+# hold a record, and gives the county's wells in every aquifer together beside it. The film said every lead "across
+# the county", and dropped the page's word where the wells disagree: Lampasas County's 4 Trinity wells, 2 falling and 2
+# rising, the middle half straddling zero, were said as the county's trend, where the county's 7 wells are rising.
+print("\nthe film says the water-level trend as the aquifer's under the land")
+_srcaq19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsaq19 = {"re": _re}
+exec(_re.search(r"^def trend_line\(.*?(?=^\S)", _srcaq19, _re.M | _re.S).group(0), _nsaq19)
+_tlaq19 = _nsaq19["trend_line"]
+import aquifercondition as _acaq19                                  # noqa: E402
+_t1aq19 = {"median_depth_change_ft_yr": 0.03, "wells": 4, "wells_falling": 2, "wells_rising": 2,
+           "agree_with_median": 0.5, "p25_ft_yr": -0.08, "p75_ft_yr": 0.09}
+_t2aq19 = {"median_depth_change_ft_yr": 4.42, "wells": 48, "wells_falling": 47, "wells_rising": 1,
+           "agree_with_median": 0.98, "p25_ft_yr": 2.65, "p75_ft_yr": 6.14}
+_x1aq19 = ("Aquifer condition across Lampasas County: " + _acaq19._phrase(_t1aq19, "in the Trinity mapped under this "
+           "parcel") + ". Across every aquifer in the county together, 7 wells give a median 0.02 ft/yr (rising).")
+_x2aq19 = ("Aquifer condition across Bell County: " + _acaq19._phrase(_t2aq19, "in the Trinity mapped under this "
+           "parcel") + ". Across every aquifer in the county together, 73 wells give a median 2.63 ft/yr (falling).")
+_x3aq19 = ("Aquifer condition across Bell County: " + _acaq19._phrase(_t2aq19, "across the county, in every aquifer "
+           "together") + ".")
+_srcacaq19 = open(os.path.join(_REPO, "platform", "etl", "aquifercondition.py"), encoding="utf-8").read()
+check(_tlaq19(_x1aq19) == "In the Trinity aquifer under this land, 4 wells with a long record put the depth to water "
+      "growing by a median 0.03 feet a year, but they split, 2 falling and 2 rising: a disagreement, not a trend. "
+      "Across every aquifer in the county, 7 wells give a median change of 0.02 feet a year, rising."
+      and _tlaq19(_x2aq19) == "In the Trinity aquifer under this land, 48 wells with a long record show the level "
+      "falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising. Across every aquifer "
+      "in the county, 73 wells give a median change of 2.63 feet a year, falling."
+      and _tlaq19(_x3aq19) == "Across the county, in every aquifer together, 48 wells with a long record show the "
+      "level falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising."
+      and _tlaq19(None) is None and _tlaq19("the median change in depth to water is zero") is None
+      and "Across every aquifer in the county together, {ct['wells']} wells give a median " in _srcacaq19
+      and "said = trend_line(trend)" in _srcaq19 and "Across the county, {m.group(1)} wells" not in _srcaq19,
+      "the film says a trend in the aquifer under the land as that aquifer's, with the county's wells together beside "
+      "it, says a median the page calls a disagreement as one, and the county's trend as the county's")
+del _srcaq19, _nsaq19, _tlaq19, _acaq19, _t1aq19, _t2aq19, _x1aq19, _x2aq19, _x3aq19, _srcacaq19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

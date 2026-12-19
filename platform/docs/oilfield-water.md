@@ -6135,9 +6135,20 @@ record cites by hash is on `main`.
   machine just started. Its runner-parity stage found no builder, builder module, refresh driver or requirements
   change, and ran nothing. Its smoke job, tests run 3737 (id 50414575699), passed every step from 23:59 to 00:05
   UTC, in 5.6 minutes, on its first attempt: its checkout took 62 seconds. #307 merged with a merge commit,
-  `ad349d77`, at 00:05 UTC on 2026-12-19. The push that merged it started the full job on main, run 3738 (id
-  50415395682), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  `ad349d77`, at 00:05 UTC on 2026-12-19. The push that merged it ran the full job, run 3738 (id 50415395682), from
+  00:05 to 00:23 UTC: every suite and the type check passed, in 17.6 minutes, against run 3736's 19.4. The ETL suite
+  took 8.4 minutes against 9.1, the app smoke 23 seconds against 20, the presentation suite 51 against 58, the
+  portal suite 129 against 130, the tenancy suite 39 against 44 and the type check 82 against 105; the checkout took
+  56 seconds against 61. The job ended 12.4 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #308:* the permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD, `26758d67`.
+  `checks.sh` passed in full in 20.9 minutes (00:23 to 00:44 UTC), its ETL suite at 9,518 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3739 (id 50420364135), passed every step from 00:45 to 00:51 UTC, in 6.1 minutes, on its
+  first attempt: its checkout took 61 seconds. #308 merged with a merge commit, `47d055b6`, at 00:52 UTC. The push
+  that merged it started the full job on main, run 3740 (id 50421210901), which had not ended when this was written:
+  its figures are owed to the next record. The merge commit went to the working branch with the commit after it,
+  under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20390,3 +20401,71 @@ table check that held the Authority's threshold open, the 2026-12-15 count of th
 not read (two now) and its cap of 90 thresholds held (91), and the 2026-12-18 spacing block's open topics. The new
 block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner. The
 ETL suite passed in full on this machine: 9,518 checks, where it had 9,514, four more.
+
+## The open topics of five districts whose rulebooks were not held here (2026-12-19)
+
+**Why.** After the permit thresholds, twenty-one oilfield blocks still named a rulebook this machine did not hold,
+and seventeen of their rows left topics open. Their documents were looked for here before any site was asked again.
+
+**How the rulebooks came.** The machine was searched by sha256 for all twenty-one. Three are archived in the
+repository under `sources/districts/`, the same bytes as their blocks name: North Plains GCD's rules effective
+September 1, 2025, Panhandle GCD's approved July 9, 2026 and Pineywoods GCD's effective March 23, 2026. They are
+held from those copies, each text made by the rules reader's own converter (84, 71 and 47 pages). The reader's
+route, robots.txt first, was tried once for two documents whose hosts had never refused a reader: Rolling Plains
+GCD's rules revised June 25, 2024 came, the bytes of its block's sha256 (67 pages), and Hudspeth County UWCD No. 1's
+robots.txt could not be reached again, so its document was not asked for. No refusal was recorded. Neches and
+Trinity Valleys GCD's PDF is not on this machine, but the repository archives its text layer
+(`sources/districts/ntvgcd-rules-2026-10-15.txt`, the document of the block's sha256), and its one open topic is
+read from that.
+
+**Not asked.** Four documents sit on hosts on the record of refusals (Reeves County, South Plains, Cow Creek and
+Middle Pecos GCDs'). A robots.txt disallows the reader eight (Gateway, Live Oak, San Patricio County, North Texas,
+Gonzales County, Brazoria County, Guadalupe County and Mesa's). Crockett County GCD's address redirects to a host on
+the record, Lipan-Kickapoo WCD's site answered the reader with a challenge, and Comal Trinity GCD files its rules a
+chapter to a file. Twelve of these rows keep topics open, which their districts' own copies would settle.
+
+### What was read
+
+- **North Plains GCD.** Spacing by pumping class (Rule 3.1): from 50 yards to the nearest permitted well and 17 to
+  the property line for 17 gallons a minute or less, to 500 and 100 above 801; 50 yards from an existing domestic or
+  livestock well (Rule 3.2). Two management zones by county, each with its own desired future condition (Rule 8.1).
+  No moratorium or drought stage: the production limit is cut by zone where its production runs above the modeled
+  available groundwater (Rules 8.4 to 8.6).
+- **Panhandle GCD.** Spacing by pump size (Rule 8.1), from 50 yards to the nearest well of the same size and 25 to
+  the line for a 1-inch pump to 1,250 and 750 for a 14-inch or larger. No moratorium, drought stage or curtailment
+  schedule: the 50/50 Standard, a five-year review of the allowable volume, and amendments the District may initiate
+  to enforce the desired future conditions. No management zone. Its export note, which said the definitions were
+  silent, now states Rule 4.7(a)'s transport permit.
+- **Pineywoods GCD.** A curtailment schedule (Rule 17.1(d)): three DFC Threshold Levels at 65, 80 and 90 per cent of
+  the drawdown adopted as a desired future condition, and at Level 3 all production reduced at once by a pro rata
+  formula, wells registered or permitted before March 23, 2026 spared or reduced less, registered exempt wells not
+  reduced. Rule 5.15 suspends or reduces a permit over 1,500 acre-feet a year whose monitor wells fall 50 feet below
+  their baseline for three months. Depletion Management Zones may be drawn at Level 2 or 3, and none is drawn.
+- **Neches and Trinity Valleys GCD.** No management zone: § 5.101(d) lets the board designate aquifer management
+  zones, and the rules designate none.
+- **Rolling Plains GCD.** No management zone: the words appear nowhere in its rules.
+
+**What the texts corrected.** Four passages quoted another document and lose their marks: Pineywoods GCD's
+management plan and a link's label on its rules page, and in Rolling Plains GCD's entry its 2020 copy's fee ceiling
+and its enabling statute. North Plains and Panhandle GCDs' entries name their rulebook now, so the tool holds their
+base fields to it too. It holds 1,440 quotes in 67 rulebooks, where it held 1,383 in 63, and none misses.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| spacing / tract size: held, open | 84, 17 | 86, 15 |
+| curtailment / moratorium: held, open | 75, 26 | 78, 23 |
+| management zones: held, open, read with none | 18, 37, 46 | 19, 32, 50 |
+| rows with no topic left to read | 56 | 61 |
+
+All five rows now have every topic read. No other topic moved. The seven golden rows that read the store by hash
+were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of nine checks: the three archived rulebooks are their blocks' documents by sha256; each district's
+readings, from the fields that hold them; Neches and Trinity Valleys GCD's quote held to the archived text layer,
+which CI's runner has too; all five rows leaving no topic open; every quote the held texts' own; and the page's
+counts. The block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's
+runner. The ETL suite passed in full on this machine: 9,527 checks, where it had 9,518, nine more.

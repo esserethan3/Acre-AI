@@ -49814,14 +49814,17 @@ check(_vctp13["deep_saline_limits_afy_per_acre"] == {"slightly saline": 6, "mode
       "and drawdown figures, and a figure Texana's rule prints two ways taken neither way")
 _trtp13 = {r["name"]: r for r in _tbtp13.rows()[0]}
 _thtp13 = lambda n: _trtp13[n]["topics"]["permit threshold"]                                       # noqa: E731
+# Restated 2026-12-19: the Edwards Aquifer Authority's permit threshold, held open here while its exemptions were
+# not read, is read from § 711.20 of its own rules, and the table holds it.
 check(_thtp13("Kenedy County Groundwater Conservation District")
       and _thtp13("Bluebonnet Groundwater Conservation District")
-      and _thtp13("Mesa Underground Water Conservation District") and not _thtp13("Edwards Aquifer Authority")
+      and _thtp13("Mesa Underground Water Conservation District") and _thtp13("Edwards Aquifer Authority")
       and _trtp13["Brazos Valley Groundwater Conservation District"]["status"] == "PARTIAL"
       and _trtp13["Brazos Valley Groundwater Conservation District"]["topics"]["production limit"]
       and "no single per-acre figure is true" in _trtp13["Brazos Valley Groundwater Conservation District"]["next"],
-      "the districts table counts a permit threshold read and found to be by use, with no volume, as read, leaves "
-      "the Edwards Aquifer Authority's open, and shows Brazos Valley GCD's production limit as held by formula")
+      "the districts table counts a permit threshold read and found to be by use, with no volume, as read, holds "
+      "the Edwards Aquifer Authority's as read from its own rules, and shows Brazos Valley GCD's production limit "
+      "as held by formula")
 _tdtp13 = _tftp13.mkdtemp()
 _dptp13, _optp13 = os.path.join(_tdtp13, "directory.json"), os.path.join(_tdtp13, "docs.json")
 _e1tp13 = {"kind": "k", "rules_status": "VERIFIED", "website": "https://x.org", "contact_list": None,
@@ -52224,10 +52227,12 @@ _STnr15 = [_k for _k in _BLnr15 + _SInr15 if _dtnr15.says_not_read(_ennr15(_k).g
 _THnr15 = [_k for _k in _bknr15 if _dtnr15.says_not_read(_ennr15(_k).get("exempt_gpd"))]
 # Restated 2026-12-15: 4 where 13. The export notes of thirteen of these entries were said again from their blocks
 # the same day, so a base field holds their finding now, and four entries are credited from a block alone.
+# Restated 2026-12-19: 2 where 3. Uvalde County UWCD's threshold, noted as not read in a first pass, is read
+# from its Rule 5.1.
 check(len(_BLnr15) >= 4 and all(_bknr15[_k]["topics"]["export"] for _k in _BLnr15)
       and all("export" in _bknr15[_k]["none"] and not _bknr15[_k]["topics"]["export"] for _k in _SInr15)
       and not any(_bknr15[_k]["topics"]["export"] or "export" in _bknr15[_k]["none"] for _k in _OPnr15)
-      and len(_OPnr15) <= 10 and len(_THnr15) == 3
+      and len(_OPnr15) <= 10 and len(_THnr15) == 2
       and not any(_bknr15[_k]["topics"]["permit threshold"] for _k in _THnr15),
       f"  of the entries with no export finding in a base field, {len(_BLnr15)} hold one in their oilfield block "
       f"and are credited, {len(_SInr15)} have a block that is silent and are counted as read with none, and "
@@ -52241,9 +52246,11 @@ _hxnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["export"])
 _nxnr15 = sum(1 for _r in _rwnr15 if "export" in _r["none"])
 _htnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["permit threshold"])
 _rdnr15 = [_k for _k in _OPnr15 if _bknr15[_k]["status"] in ("VERIFIED", "NO_CAP") and not _ennr15(_k).get("next_step")]
+# Restated 2026-12-19: 91 where 90. The Edwards Aquifer Authority's and Uvalde County UWCD's thresholds are read,
+# and the two entries still noted as not read would carry the count past it if they were credited.
 check(f"| export | {_hxnr15} | {len(_rwnr15) - _hxnr15 - _nxnr15} | {_nxnr15} |" in _pgnr15
       and f"| permit threshold | {_htnr15} | {len(_rwnr15) - _htnr15} | 0 |" in _pgnr15
-      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 90
+      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 91
       and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15 + _SYnr15)
       and all("export" in _clnr15[_bknr15[_k]["name"]][2].split(", ") for _k in _BLnr15)
       and all("export" in _bknr15[_k]["next"] for _k in _rdnr15),
@@ -55356,13 +55363,12 @@ check(len(_RDsp18) == 18
 _OPsp18 = {_k: [_t for _t, _v in _rwsp18[_k]["topics"].items() if not _v and _t not in _rwsp18[_k]["none"]]
            for _k in _RDsp18}
 check(all(_rwsp18[_k]["topics"][_SPsp18] for _k in _RDsp18)
-      and {_k: _v for _k, _v in _OPsp18.items() if _v}
-      == {_EAsp18: ["permit threshold"], _LEsp18: ["adopted / amended"]}
-      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 16
+      and {_k: _v for _k, _v in _OPsp18.items() if _v} == {_LEsp18: ["adopted / amended"]}
+      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 17
       and "spacing" not in _rusp18["Calhoun County Groundwater Conservation District"],
-      "  the eighteen hold the topic, and sixteen of their rows now say every topic is read; the Edwards Aquifer "
-      "Authority still leaves its permit threshold and Llano Estacado UWCD its adopted date, and Calhoun County's "
-      "superseded rulebook is not read")
+      "  the eighteen hold the topic, and seventeen of their rows now say every topic is read, the Edwards Aquifer "
+      "Authority's since its threshold was read on 2026-12-19; Llano Estacado UWCD still leaves its adopted date, "
+      "and Calhoun County's superseded rulebook is not read")
 _hdsp18, _mssp18, _wdsp18 = [], [], []
 for _ksp18 in _RDsp18:
     _wsp18, _xsp18 = _rqsp18.why_not(_nmsp18.get(_ksp18) or _ksp18, _rqsp18.block_of(_rusp18[_ksp18]), _REPO)
@@ -55387,6 +55393,61 @@ check(f"| {_SPsp18} | {_hsp18} | {len(_allsp18) - _hsp18 - _nnsp18} | {_nnsp18} 
 del (_spsp18, _psp18, _dtsp18, _rqsp18, _jssp18, _ymlsp18, _fhsp18, _rusp18, _nmsp18, _allsp18, _rwsp18, _SPsp18,
      _EAsp18, _LEsp18, _RDsp18, _OPsp18, _hdsp18, _mssp18, _wdsp18, _ksp18, _wsp18, _xsp18, _pgsp18, _hsp18, _nnsp18,
      _dnsp18)
+
+# -------------------- the permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD (2026-12-19)
+# Two thresholds were left open among the districts read on 2026-12-18: the Authority's, held open while its
+# exemptions were not read, and Uvalde County UWCD's, noted as not read in a first pass. Both are read from the
+# rulebooks their oilfield blocks name, and both are 25,000 gallons a day of domestic or livestock use. Llano
+# Estacado UWCD's adopted date stays open: its held text states none. Nothing here is bound only for a rulebook
+# held on this machine.
+print("\nthe permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD are read")
+_spth19 = list(sys.path)
+for _pth19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pth19))
+import district_table as _dtth19                                              # noqa: E402
+import rule_quotes_check as _rqth19                                           # noqa: E402
+import json as _jsth19                                                        # noqa: E402
+import yaml as _ymlth19                                                       # noqa: E402
+sys.path[:] = _spth19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhth19:
+    _ruth19 = _ymlth19.safe_load(_fhth19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhth19:
+    _nmth19 = {_r["rules_key"]: _r["name"] for _r in _jsth19.load(_fhth19)["districts"] if _r.get("rules_key")}
+_allth19 = _dtth19.rows()[0]
+_rwth19 = {_r["rules_key"]: _r for _r in _allth19}
+_PTth19 = "permit threshold"
+_EAth19, _UVth19 = "Edwards Aquifer Authority", "Uvalde County UWCD"
+_LEth19 = "Llano Estacado Underground Water Conservation District"
+_eath19, _uvth19 = _ruth19[_EAth19], _ruth19[_UVth19]
+check(_eath19.get("exempt_gpd") == 25000 == _uvth19.get("exempt_gpd")
+      and "not Water Code Chapter 36" in str(_eath19.get("exempt_note"))
+      and "(1) capable of producing no more than 25,000 gallons of water a day" in str(_eath19.get("exempt_note"))
+      and "does not produce more than 1.4 acre-feet of water in a calendar year" in str(_eath19.get("exempt_note"))
+      and "incapable of producing more than twenty-five thousand (25,000) gallons" in str(_uvth19.get("exempt_note"))
+      and all(_ruth19[_k]["source_url"] == _ruth19[_k]["oilfield"]["source_url"] for _k in (_EAth19, _UVth19)),
+      "the Edwards Aquifer Authority's and Uvalde County UWCD's permit thresholds are read from the documents their "
+      "oilfield blocks name: 25,000 gallons a day of domestic or livestock use, the Authority's by its own § 711.20")
+_OPth19 = {_k: [_t for _t, _v in _rwth19[_k]["topics"].items() if not _v and _t not in _rwth19[_k]["none"]]
+           for _k in (_EAth19, _UVth19, _LEth19)}
+check(all(_rwth19[_k]["topics"][_PTth19] for _k in (_EAth19, _UVth19))
+      and _OPth19 == {_EAth19: [], _UVth19: [], _LEth19: ["adopted / amended"]}
+      and _rwth19[_EAth19]["next"].startswith("every topic is read") and _ruth19[_LEth19].get("as_of") is None,
+      "  both rows hold the topic and leave none open, the Authority's now saying every topic is read; Llano "
+      "Estacado UWCD's adopted date stays open, as its held text states none")
+_msth19 = []
+for _kth19 in (_EAth19, _UVth19):
+    _wth19, _xth19 = _rqth19.why_not(_nmth19.get(_kth19) or _kth19, _rqth19.block_of(_ruth19[_kth19]), _REPO)
+    if _xth19:
+        _msth19 += [(_kth19, _m) for _m in _rqth19.hold(_ruth19[_kth19], _xth19)["misses"]]
+check(not _msth19, "  every passage the two notes quote is the text's own, where the rulebooks are held")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhth19:
+    _pgth19 = _fhth19.read()
+_hth19 = sum(1 for _r in _allth19 if _r["topics"][_PTth19])
+_nnth19 = sum(1 for _r in _allth19 if _PTth19 in _r["none"])
+check(f"| {_PTth19} | {_hth19} | {len(_allth19) - _hth19 - _nnth19} | {_nnth19} |" in _pgth19 and _hth19 >= 91,
+      f"  the page counts them: {_hth19} authorities hold a permit threshold, from 89")
+del (_spth19, _pth19, _dtth19, _rqth19, _jsth19, _ymlth19, _fhth19, _ruth19, _nmth19, _allth19, _rwth19, _PTth19,
+     _EAth19, _UVth19, _LEth19, _eath19, _uvth19, _OPth19, _msth19, _kth19, _wth19, _xth19, _pgth19, _hth19, _nnth19)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

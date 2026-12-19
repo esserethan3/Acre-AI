@@ -6122,10 +6122,22 @@ record cites by hash is on `main`.
   checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
   change, and ran nothing. Its smoke job, tests run 3735 (id 50408442298), passed every step from 23:13 to 23:19
   UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #306 merged with a merge commit,
-  `b296f0b9`, at 23:19 UTC. The push that merged it started the full job on main, run 3736 (id 50409339679), at
-  23:20 UTC: its ETL suite passed in 9.1 minutes (23:21 to 23:30), so the fix holds on the runner, past the step
-  that failed in run 3734. The job had not ended when this was written, and its other figures are owed to the next
-  record. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  `b296f0b9`, at 23:19 UTC. The push that merged it ran the full job, run 3736 (id 50409339679), from 23:20 to
+  23:39 UTC: every suite and the type check passed, in 19.4 minutes, against run 3731's 20.9, so the fix holds on
+  the runner and main is green again. The ETL suite took 9.1 minutes against 9.7, the app smoke 20 seconds against
+  29, the presentation suite 58 against 59, the portal suite 130 against 153, the tenancy suite 44 against 45 and
+  the type check 105 against 117; the checkout took 61 seconds against 57. The job ended 10.6 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-18, #307:* spacing in eighteen districts, read from their rulebooks, `f35bc909`. Its first run of
+  `checks.sh` was cut off in the ETL suite when the session's machine restarted at about 23:35 UTC; the second
+  passed in full in 21.3 minutes (23:37 to 23:58 UTC), its ETL suite at 9,514 checks on this machine, slower on a
+  machine just started. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3737 (id 50414575699), passed every step from 23:59 to 00:05
+  UTC, in 5.6 minutes, on its first attempt: its checkout took 62 seconds. #307 merged with a merge commit,
+  `ad349d77`, at 00:05 UTC on 2026-12-19. The push that merged it started the full job on main, run 3738 (id
+  50415395682), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -20334,3 +20346,47 @@ named, and Calhoun County's superseded rulebook is not read; in every held ruleb
 and the Edwards Aquifer Authority's does not use the word spacing; and the page counts them. The block binds
 nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner, before this
 landed. The ETL suite passed in full on this machine: 9,514 checks, where it had 9,510, four more.
+
+## The permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD (2026-12-19)
+
+**Why.** After the spacing reading two permit thresholds were left open among the districts read on 2026-12-18.
+The Edwards Aquifer Authority's had been held open on purpose: the Authority is not a Water Code Chapter 36
+district, the statute's 25,000 gallons a day is not its rule, and its own exemptions had not been read. Uvalde
+County UWCD's carried the note of a first pass. Both are read now from the rulebooks their oilfield blocks name.
+
+### What was read
+
+- **Edwards Aquifer Authority, § 711.20(a).** A well qualifies for exempt well status if it is capable of
+  producing no more than 25,000 gallons of water a day, used solely for domestic or livestock use, and not serving
+  a subdivision requiring platting, or is a federal facility's well under (a)(4). An exempt well may not be built
+  to meet a use a retail public utility connection already meets (§ 711.20(c)), and it is registered (§ 711.21). A
+  limited production well, one producing no more than 1.4 acre-feet a year, needs no withdrawal permit either.
+- **Uvalde County UWCD, Rule 5.1.** No permit is needed for a domestic or livestock well drilled, completed or
+  equipped so that it cannot produce more than 25,000 gallons a day, nor for a rig supply, mining or test well; an
+  exempt well is still built by a licensed driller, meets the spacing rules and is registered, and loses the
+  exemption if its use changes or it is made able to produce more.
+
+Each entry's `exempt_gpd` is 25,000 and its `exempt_note` quotes the rule; the quote tool holds every quote to the
+text, 1,383 in the 63 rulebooks held here, 4 more. Llano Estacado UWCD's adopted date stays open: its held text
+states no date of adoption or amendment anywhere.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| permit threshold: held, open | 89, 12 | 91, 10 |
+| rows with no topic left to read | 55 | 56 |
+
+The Edwards Aquifer Authority's row now has every topic read; Uvalde County UWCD's, PARTIAL, keeps the next step
+its figure asks. No other topic moved. The seven golden rows that read the store by hash were stale with no word
+moved, and are stamped again.
+
+### Tests
+
+A new block of four checks: the two thresholds and their notes, from their blocks' documents; both rows holding
+the topic and leaving none open, and Llano Estacado UWCD's date open; every quote the text's own; and the page's
+count. Four older checks held the state these readings change, and are restated with their reasons: the 2026-12-13
+table check that held the Authority's threshold open, the 2026-12-15 count of three entries whose threshold was
+not read (two now) and its cap of 90 thresholds held (91), and the 2026-12-18 spacing block's open topics. The new
+block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner. The
+ETL suite passed in full on this machine: 9,518 checks, where it had 9,514, four more.

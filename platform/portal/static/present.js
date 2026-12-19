@@ -187,6 +187,21 @@
   const hpiText = h => [h.chg_5y != null ? `${h.chg_5y > 0 ? '+' : ''}${fmt(h.chg_5y, 1)}% over ${h.year - 5}–${h.year}` : null,
     h.chg_1y != null ? `${h.chg_1y > 0 ? '+' : ''}${fmt(h.chg_1y, 1)}% in ${h.year}` : null].filter(Boolean).join(', ')
     .replace(/^$/, `no change computed to ${h.year}`) + ' (FHFA)';
+  // FEMA's rating as the store holds it, the census tract's or the county's, where every one read "county level"
+  // (2026-12-19)
+  const nriWhere = n => [n.level === 'tract' ? 'census tract level' : 'county level', n.version ? esc(n.version) : null]
+    .filter(Boolean).join(', ');
+  // NOAA's counts over their own years: the hail from the hail record's start, the tornadoes from the tornado
+  // record's, 1950, with how many since the hail's start, where the row gave the whole tornado record under the
+  // hail's years (2026-12-19); one said as one, and a record with no end year said from its start
+  const severeText = v => {
+    const n = v.tornado, ts = v.tornado_since, tf = v.tornado_from, from = tf ? `since ${tf}` : 'on record';
+    const tor = !n ? `no tornado ${from}` : `${fmt(n)} ${n === 1 ? 'tornado' : 'tornadoes'} ${from}` + (ts == null || !tf ? ''
+      : ts === n ? (n === 1 ? `, in ${v.since} or later` : `, all since ${v.since}`)
+      : ts === 0 ? `, none since ${v.since}` : `, ${fmt(ts)} of them since ${v.since}`);
+    return `${fmt(v.hail_1in)} hail ${v.hail_1in === 1 ? 'report' : 'reports'} of 1 in or more `
+      + `(${v.through ? v.since + '–' + v.through : 'since ' + v.since}), ${tor} (NOAA)`;
+  };
   // a fiber distance of nought is a provider in the census block at the tract's centre, where it read "0.0 mi away"
   const CENTRE_BLOCK = "in the census block at the tract's centre";
   const lotCard = lot => {
@@ -246,8 +261,8 @@
         <section class="card" id="wwCard"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
           <div>Sewer service area</div><div>${esc(none(o.sewer_ccn, 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>
           <div>Flood</div><div>${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '% in the 1% annual-chance floodplain' : 'not measured'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'} (FEMA NFHL)</div>
-          ${hz.nri ? `<div>FEMA National Risk Index</div><div>${esc(hz.nri.risk || '—')} (county level, ${esc(hz.nri.version || '')})</div>` : ''}
-          ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${fmt(hz.severe.hail_1in)} hail reports of 1 in or more, ${fmt(hz.severe.tornado)} tornadoes (${hz.severe.since}–${hz.severe.through}, NOAA)</div>` : ''}
+          ${hz.nri ? `<div>FEMA National Risk Index</div><div>${esc(hz.nri.risk || 'not rated')} (${nriWhere(hz.nri)})</div>` : ''}
+          ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${severeText(hz.severe)}</div>` : ''}
           ${hz.radon ? `<div>Radon zone</div><div>EPA zone ${esc(hz.radon.zone)} (county)</div>` : ''}</div>${tiers(sec.development)}${lines(sec.development && sec.development.lines)}</section>
         <section class="card" id="powerCard"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
           <div>Electric provider</div><div>${esc(none(o.electric_utility, 'not read'))}</div>

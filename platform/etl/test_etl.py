@@ -56541,9 +56541,12 @@ check(len(_nextsb19) == 20 and _nextsb19[0] == "Central Texas Groundwater Conser
           "Refugio Groundwater Conservation District", "Sutton County Underground Water Conservation District",
           "Texana Groundwater Conservation District", "Victoria County Groundwater Conservation District"]
       and max(_v.get("line_ft", 0) for _v in _brsb19.values()) == 900 == _brsb19[_KIsb19]["line_ft"]
-      and sum(isinstance(_v.get("spacing_in_brief"), dict) for _v in _ensb19.values()) == 40,
+      # Restated 2026-12-19: thirty more hold a brief (the last spacing block), and forty of the first forty-three
+      and sum(isinstance(_ensb19[_k].get("spacing_in_brief"), dict)
+              for _k in [_k for _k, _v in _ensb19.items() if _v.get("spacing")][:43]) == 40,
       "the next twenty entries in the store's order hold their spacing reading in brief, fourteen with a distance from "
-      "every property line, Kinney County GCD's 300 yards the largest, and six with none: forty in all")
+      "every property line, Kinney County GCD's 300 yards the largest, and six with none: forty of the first "
+      "forty-three")
 
 
 def _rdsb(acres):
@@ -56602,6 +56605,68 @@ check("one = sm[\"supply_wells\"] == 1" in _srcnr19
       "  and a count of one water well as one, with its own depth, level and yield, where it said 1 water wells and a "
       "median of one")
 del _srcnr19, _capnr19, _nsnr19, _pathnr19, _rdnr19, _MCnr19, _capsnr19
+
+# -------------------- the rest of the districts' spacing rules in brief (2026-12-19)
+# Every entry after the second batch in the store's order that holds a spacing reading holds it in brief, but the
+# seven whose rules are scans: thirty more, seventy in all. Twenty-five ask one distance from every property line of
+# a well they name, Glasscock GCD's 660 feet the largest: a tract under 31.42 acres has no point that far from all
+# its lines. Five give none: Northern Trinity GCD and Culberson County GCD space a well from other wells alone,
+# Culberson County's by a quarter mile from any well its permittee does not own; Rusk County GCD sets a well back by
+# its rate; Crockett County GCD lets a pressure-cemented well come nearer; Southeast Texas GCD leaves it to the state.
+# The ten entries that keep their spacing only in the reading are the nine whose rules are scans and Uvalde County
+# UWCD's, whose distances were not extracted.
+print("\nthe rest of the districts' spacing rules in brief")
+_pathsc19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdsc19                                                   # noqa: E402
+import research as _rssc19                                                    # noqa: E402
+import present as _prsc19                                                     # noqa: E402
+sys.path[:] = _pathsc19
+_ensc19 = _rdsc19.district_rules()
+_spsc19 = [_k for _k, _v in _ensc19.items() if _v.get("spacing")]
+_brsc19 = {_k: _ensc19[_k].get("spacing_in_brief") for _k in _spsc19[43:]}
+_GLsc19 = "Glasscock Groundwater Conservation District"
+_LEFTsc19 = ["Garza County UWCD", "Uvalde County UWCD", "Lone Wolf GCD",
+             "Plateau Underground Water Conservation and Supply District",
+             "Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District",
+             "Coke County UWCD", "Southern Trinity Groundwater Conservation District", "Clear Fork GCD",
+             "Starr County GCD"]
+check(len(_spsc19) == 80 and [_k for _k in _spsc19 if not isinstance(_ensc19[_k].get("spacing_in_brief"), dict)]
+      == _LEFTsc19
+      and all(set(_v) <= {"says", "line_ft", "line_for"} and _v.get("says")
+              and not str(_v["says"]).endswith(".") and ("line_ft" in _v) == ("line_for" in _v)
+              and ("line_ft" not in _v or (type(_v["line_ft"]) is int and _v["line_ft"] > 0))
+              and not _prsc19.OILGAS.search(str(_v["says"])) for _v in _brsc19.values() if isinstance(_v, dict))
+      and len([_v for _v in _brsc19.values() if isinstance(_v, dict)]) == 30
+      and sorted(_k for _k, _v in _brsc19.items() if isinstance(_v, dict) and "line_ft" not in _v)
+      == ["Crockett County GCD", "Culberson County GCD", "Northern Trinity Groundwater Conservation District",
+          "Rusk County Groundwater Conservation District", "Southeast Texas Groundwater Conservation District"]
+      and max(_v.get("line_ft", 0) for _v in _brsc19.values() if isinstance(_v, dict)) == 660
+      == _brsc19[_GLsc19]["line_ft"],
+      "thirty more entries hold their spacing reading in brief, seventy of the eighty in all, twenty-five with a "
+      "distance from every property line, Glasscock GCD's 660 feet the largest; the ten left are nine scans and one "
+      "whose distances were not extracted")
+
+
+def _rdsc(acres):
+    """The water read of a made-up parcel in Glasscock GCD."""
+    return _rdsc19.water_readiness({"parcel.gcd": _GLsc19, "parcel.county": "Nowhere",
+                                    "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres},
+                                   {"water_afy": 300.0})
+
+
+_exsc19 = [[_x for _x in _rdsc(_a)["confirm"] if "exception to its spacing rule" in _x] for _a in (30.0, 31.4, 31.5)]
+check(_exsc19[0] == [f"{_GLsc19}: whether it would grant an exception to its spacing rule for a well on this tract — "
+                     "were its 30 acres one circle, the centre would lie 644 feet from the edge, short of the 660 feet "
+                     "the rules ask of a well drilled since April 15, 1986"]
+      and len(_exsc19[1]) == 1 and "the centre would lie 659 feet from the edge, short of the 660" in _exsc19[1][0]
+      and _exsc19[2] == []
+      and (lambda _c: (_c["method"], _c["request_kind"], _c["authority"]))(
+          _rssc19.classify(_exsc19[0][0], {"gcd": _GLsc19}, "water")) == ("ask", "water", _GLsc19),
+      "of 30 acres, or 31.4, Glasscock GCD is asked for an exception, a circle of 660 feet being 31.42 acres; of 31.5 "
+      "it is not, and the research plan sends the question to the district")
+del _pathsc19, _rdsc19, _rssc19, _prsc19, _ensc19, _spsc19, _brsc19, _GLsc19, _LEFTsc19, _rdsc, _exsc19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -1125,6 +1125,27 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     c["facts"].append(f"{name}'s rules on curtailment: {cut['says']} ({cite})")
                     if cut.get("ask"):
                         c["confirm"].append(f"{name}: {cut['ask']}")
+                # A DISTRICT'S SPACING RULES IN BRIEF (2026-12-19). Eighty entries hold, in `spacing`, a reading of
+                # how far a new well stands from the property lines and from other wells, and the read said none of
+                # it: it asked for the spacing with the rest of the operating permit. Twenty now hold
+                # `spacing_in_brief`, one sentence of the rule (`says`) and, where the rules leave the figure to the
+                # district, what to ask it (`ask`). Where the rules ask one distance from every property line of the
+                # well `line_for` names (`line_ft`, the least they set where it grows with a well's size), a tract
+                # smaller than a circle of that radius has no point that far from all its lines, whatever its shape:
+                # were it one circle, its centre would be nearer the edge. The read then asks whether the district
+                # would grant an exception. It is a fact of the district and a question, and it moves no score.
+                spaced = rule.get("spacing_in_brief")
+                if isinstance(spaced, dict) and spaced.get("says"):
+                    c["facts"].append(f"{name}'s rules on spacing: {spaced['says']} ({cite})")
+                    line = _num(spaced.get("line_ft")) or 0.0
+                    if line > 0 and 0 < acres and acres * 43560.0 < math.pi * line * line:
+                        centre = math.floor(math.sqrt(acres * 43560.0 / math.pi))
+                        c["confirm"].append(f"{name}: whether it would grant an exception to its spacing rule for a "
+                                            f"well on this tract — were its {_acres(acres)} one circle, the centre "
+                                            f"would lie {centre:,} feet from the edge, short of the {line:,.0f} feet "
+                                            f"the rules ask of {spaced.get('line_for') or 'a well'}")
+                    if spaced.get("ask"):
+                        c["confirm"].append(f"{name}: {spaced['ask']}")
                 # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
                 export = export_statement(rule)
                 if export:

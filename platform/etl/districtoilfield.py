@@ -116,17 +116,18 @@ def record(district) -> tuple[str, dict] | None:
 
 
 def briefs(district) -> list[str]:
-    """The district's management zones and its rules on curtailment, each in the one sentence its entry holds it in
-    (zones_in_brief, curtailment_in_brief), framed as the water read frames them; [] where the entry holds neither, or
-    the district was dissolved (gcdnames.succeeded_by)."""
+    """The district's management zones, its rules on curtailment and its rules on spacing, each in the one sentence its
+    entry holds it in (zones_in_brief, curtailment_in_brief, spacing_in_brief), framed as the water read frames them;
+    [] where the entry holds none, or the district was dissolved (gcdnames.succeeded_by)."""
     ds = _load()
     k = gcdnames.match(district, ds) if ds else None
     if not k or gcdnames.succeeded_by(district) or gcdnames.succeeded_by(k):
         return []
     e = ds[k] if isinstance(ds[k], dict) else {}
-    zones, cut = e.get("zones_in_brief"), e.get("curtailment_in_brief")
-    return ([f"{k}'s management zones: {zones['says']}"] if isinstance(zones, dict) and zones.get("says") else []) + (
-        [f"{k}'s rules on curtailment: {cut['says']}"] if isinstance(cut, dict) and cut.get("says") else [])
+    framed = (("zones_in_brief", "management zones"), ("curtailment_in_brief", "rules on curtailment"),
+              ("spacing_in_brief", "rules on spacing"))
+    return [f"{k}'s {what}: {e[field]['says']}" for field, what in framed
+            if isinstance(e.get(field), dict) and e[field].get("says")]
 
 
 def responses(o: dict) -> list[dict]:

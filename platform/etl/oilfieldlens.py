@@ -15,8 +15,8 @@ a rules file's own date, or the day a district's answer to a records request was
 oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
-that district's own rules where the supply row is silent, its management zones and rules on curtailment in brief
-(districtoilfield.briefs), what its enabling law says of oilfield water (districtlaws.py:
+that district's own rules where the supply row is silent, its management zones and rules on curtailment and on
+spacing in brief (districtoilfield.briefs), what its enabling law says of oilfield water (districtlaws.py:
 wells the Railroad Commission permits, water leaving the district and the chapter's own lines on oil and gas in the
 supply part, its standing before the Commission on an injection well in the disposal part),
 what its own records give of what it has permitted and what was used, in the groundwater line's own words, in the
@@ -403,10 +403,11 @@ def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str
 
 
 def _brief_facts(district: str, known_by: str) -> list[dict]:
-    """The district's management zones and its rules on curtailment, as its entry holds them in brief (2026-12-19): the
-    rules on drawing water a well here is held to beside its oilfield rules, which zone decides what, and how a permit's
-    volume can be cut or new permits halted. One fact each, for each district the point lies in, dated as the district's
-    other rules are, beside TWDB's district map. The water read says the same sentences."""
+    """The district's management zones and its rules on curtailment and on spacing, as its entry holds them in brief
+    (2026-12-19): the rules on drawing water a well here is held to beside its oilfield rules, which zone decides what,
+    how a permit's volume can be cut or new permits halted, and how far a well stands from the property lines and from
+    other wells. One fact each, for each district the point lies in, dated as the district's other rules are, beside
+    TWDB's district map. The water read says the same sentences."""
     out = []
     for name in district.split(" / "):
         dated = {"data/water/district_rules.yaml": store_date("data/water/district_rules.yaml", name),

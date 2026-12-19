@@ -56360,6 +56360,49 @@ check(_vfvl19.district_questions(_nvl19, "Clearwater UWCD") == []
       "  a site with no water read beside it, or a letter to another authority, is asked as before")
 del (_spvl19, _rdvl19, _vfvl19, _tvl19, _ovl19, _wvl19, _svl19, _qvl19, _lvl19, _bvl19, _nvl19)
 
+# -------------------- a district's zones and curtailment rules in the oilfield lens (2026-12-19)
+# The oilfield lens's supply part says a district's own oilfield rules, its enabling law and its records. The rules
+# store now holds, for many districts, what their management zones decide and how their rules can cut a permit's
+# volume or halt new permits, and the water read says both. They are rules on drawing water too, and the lens says
+# them in its supply part, one fact each, dated as the district's other rules are, before its law and its records,
+# and whether or not the supply row speaks of the district's oilfield rules.
+print("\na district's zones and curtailment rules in the oilfield lens")
+_splz19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import districtoilfield as _dolz19                                            # noqa: E402
+import oilfieldlens as _ollz19                                                # noqa: E402
+sys.path[:] = _splz19
+
+
+def _suplz19(gcd, lines=None):
+    """The supply part's facts of the lens for a parcel stamped with a district."""
+    lz = _ollz19.lens({"parcel.gcd": gcd}, lines=lines if lines is not None else {})
+    return next(p for p in lz["parts"] if p["part"] == "supply")["facts"]
+
+
+_cwlz19 = _suplz19("Clearwater UWCD")
+_bflz19 = [_f for _f in _cwlz19 if _f["row"] == "district_rules_in_brief"]
+_rowslz19 = [_f["row"] for _f in _cwlz19]
+_spklz19 = [_f for _f in _suplz19("Clearwater UWCD", {_ollz19.PARTS[0][3][0][0]: "the supply row speaks"})
+            if _f["row"] == "district_rules_in_brief"]
+check(_dolz19.briefs("Clearwater UWCD") == [_f["text"] for _f in _bflz19] and len(_bflz19) == 2
+      and _bflz19[0]["text"].startswith("Clearwater UWCD's management zones: five, drawn in the rules")
+      and _bflz19[1]["text"].startswith("Clearwater UWCD's rules on curtailment: by proportional adjustment")
+      and all(_f["reach"].startswith("Clearwater UWCD, the parcel's groundwater district") for _f in _bflz19)
+      and all(set(_f["stores"]) == {"data/water/district_rules.yaml", "data/overlays/gcd.geojson"} for _f in _bflz19)
+      and [_f["text"] for _f in _spklz19] == [_f["text"] for _f in _bflz19]
+      and all(_rowslz19.index("district_rules_in_brief") < _rowslz19.index(_r)
+              for _r in ("district_enabling_law", "district_water_records") if _r in _rowslz19),
+      "the lens's supply part says a district's management zones and its rules on curtailment, one fact each with the "
+      "store's date, whether or not the supply row speaks, before the district's law and records")
+check(_dolz19.briefs("Starr County GCD") == [] and _dolz19.briefs("Example GCD") == []
+      and not [_f for _f in _suplz19("Example GCD") if _f["row"] == "district_rules_in_brief"]
+      and _dolz19.briefs("Edwards Aquifer Authority")[0].startswith("Edwards Aquifer Authority's management zones: two "
+                                                                     "pools")
+      and len(_dolz19.briefs("Edwards Aquifer Authority")) == 1,
+      "  none for a dissolved district or one the store does not hold, and one where the entry holds only its zones")
+del _splz19, _dolz19, _ollz19, _suplz19, _cwlz19, _bflz19, _rowslz19, _spklz19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

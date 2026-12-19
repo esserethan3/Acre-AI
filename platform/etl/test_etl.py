@@ -52044,8 +52044,11 @@ with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="
 # Restated the same day: an entry that states its own next step keeps it, as the builder says. Two read districts
 # have one since: Calhoun County, whose later rules are a scan, and Refugio, whose revision is pending.
 _owtb15 = [_r["name"] for _r in _rdtb15 if (_rutb15.get(_r["rules_key"]) or {}).get("next_step")]
+# Restated 2026-12-19: a rulebook that carries no date anywhere has its date counted as read, and once every other
+# topic is read its row asks the District when the rules were adopted or last amended, as the builder says.
 check(all(_r["next"] == ((_rutb15.get(_r["rules_key"]) or {}).get("next_step")
-                         or _dttb15.next_for(_r["topics"], _r["none"])) for _r in _rdtb15)
+                         or _dttb15.next_for(_r["topics"], _r["none"], "adopted / amended" in _r["none"]))
+          for _r in _rdtb15)
       and not any(_r["next"] == "read the remaining topics" for _r in _rwtb15)
       and len(_fltb15) >= 9 and all(_cltb15[_n][4].startswith("every topic is read") for _n in _fltb15)
       and sum(1 for _c in _cltb15.values() if _c[4].startswith("every topic is read")) == len(_fltb15),
@@ -55392,12 +55395,13 @@ check(len(_RDsp18) == 18
 _OPsp18 = {_k: [_t for _t, _v in _rwsp18[_k]["topics"].items() if not _v and _t not in _rwsp18[_k]["none"]]
            for _k in _RDsp18}
 check(all(_rwsp18[_k]["topics"][_SPsp18] for _k in _RDsp18)
-      and {_k: _v for _k, _v in _OPsp18.items() if _v} == {_LEsp18: ["adopted / amended"]}
-      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 17
+      # Restated 2026-12-19: Llano Estacado UWCD's rulebook, which carries no date, counts its date read and absent
+      and {_k: _v for _k, _v in _OPsp18.items() if _v} == {}
+      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 18
       and "spacing" not in _rusp18["Calhoun County Groundwater Conservation District"],
-      "  the eighteen hold the topic, and seventeen of their rows now say every topic is read, the Edwards Aquifer "
-      "Authority's since its threshold was read on 2026-12-19; Llano Estacado UWCD still leaves its adopted date, "
-      "and Calhoun County's superseded rulebook is not read")
+      "  the eighteen hold the topic, and all eighteen rows now say every topic is read, the Edwards Aquifer "
+      "Authority's since its threshold was read and Llano Estacado UWCD's since its missing date counts as read, on "
+      "2026-12-19; Calhoun County's superseded rulebook is not read")
 _hdsp18, _mssp18, _wdsp18 = [], [], []
 for _ksp18 in _RDsp18:
     _wsp18, _xsp18 = _rqsp18.why_not(_nmsp18.get(_ksp18) or _ksp18, _rqsp18.block_of(_rusp18[_ksp18]), _REPO)
@@ -55459,10 +55463,11 @@ check(_eath19.get("exempt_gpd") == 25000 == _uvth19.get("exempt_gpd")
 _OPth19 = {_k: [_t for _t, _v in _rwth19[_k]["topics"].items() if not _v and _t not in _rwth19[_k]["none"]]
            for _k in (_EAth19, _UVth19, _LEth19)}
 check(all(_rwth19[_k]["topics"][_PTth19] for _k in (_EAth19, _UVth19))
-      and _OPth19 == {_EAth19: [], _UVth19: [], _LEth19: ["adopted / amended"]}
+      # Restated 2026-12-19: Llano Estacado UWCD's rulebook, which carries no date, counts its date read and absent
+      and _OPth19 == {_EAth19: [], _UVth19: [], _LEth19: []}
       and _rwth19[_EAth19]["next"].startswith("every topic is read") and _ruth19[_LEth19].get("as_of") is None,
       "  both rows hold the topic and leave none open, the Authority's now saying every topic is read; Llano "
-      "Estacado UWCD's adopted date stays open, as its held text states none")
+      "Estacado UWCD's date, which its held text states nowhere, counts as read and absent")
 _msth19 = []
 for _kth19 in (_EAth19, _UVth19):
     _wth19, _xth19 = _rqth19.why_not(_nmth19.get(_kth19) or _kth19, _rqth19.block_of(_ruth19[_kth19]), _REPO)
@@ -56896,6 +56901,28 @@ check(_tlpl19 == "target: land investment · 100–5,000 acres"
       "the sweep holds that line, and would have caught the noughts")
 del _srcpl19, _nspl19, _pathpl19, _slpl19, _wppl19, _rdpl19, _espl19, _plpl19, _lapl19, _lvpl19, _d27pl19, _hdpl19
 del _tlpl19, _tdpl19
+
+# -------------------- a rulebook that carries no date counts its date as read in the districts table (2026-12-19)
+# Llano Estacado UWCD's rules are held as text and read for every topic, but they carry no adoption, amendment or
+# effective date anywhere, which the entry says in `undated`. The table showed the date open for good, with the next
+# step "read the remaining topic, or say the rules have none". It now counts the date read and absent, as it counts a
+# rulebook that draws no management zone, and the next step asks the District for the date.
+print("\na rulebook that carries no date counts its date as read in the districts table")
+_pathud19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtud19                                              # noqa: E402
+sys.path[:] = _pathud19
+_rsud19 = {_r["rules_key"]: _r for _r in _dtud19.rows()[0]}
+_LEud19 = "Llano Estacado Underground Water Conservation District"
+_mdud19 = open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8").read()
+check(_rsud19[_LEud19]["none"][-1] == "adopted / amended" and not _rsud19[_LEud19]["topics"]["adopted / amended"]
+      and _rsud19[_LEud19]["next"].startswith("every topic is read, but the rules carry no date anywhere: ask the ")
+      and [_k for _k, _r in _rsud19.items() if "adopted / amended" in _r["none"]] == [_LEud19]
+      and _dtud19.NONE_WORDS["adopted / amended"] == "no date in the rules (read)"
+      and "| adopted / amended | 95 | 5 | 1 |" in _mdud19 and "no date in the rules (read)" in _mdud19,
+      "Llano Estacado UWCD's date, which its rules state nowhere, is read and absent in the districts table, the one "
+      "such entry, and its next step asks the District for it; the five open are the districts nobody has read")
+del _pathud19, _dtud19, _rsud19, _LEud19, _mdud19
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

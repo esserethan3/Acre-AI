@@ -1152,7 +1152,11 @@ def growth_line(r: dict) -> str | None:
     if jobs is not None:
         bits.append(f"{jobs:,.0f} jobs/sq mi in the tract")
     if inc is not None:
-        bits.append(f"median household income ${inc:,.0f}")
+        # growth_bulk: the census tract's ACS 5-year median household income (B19013), where the line said it with no
+        # owner beside the tract's jobs, and would have said the Census's top code, 250,001, as dollars; the housing
+        # line gives the later survey's with its margin (2026-12-19)
+        bits.append("the tract's median household income "
+                    + ("$250,000 or more" if inc >= 250001 else f"${inc:,.0f}") + " (ACS 5-year)")
     if g is not None:
         bits.append(f"growth {g:.0f}/100")
     roll = roll_clause(r)

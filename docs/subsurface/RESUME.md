@@ -5,7 +5,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Where it stands
 
-- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (205 checks), its browser check (54 checks).
+- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (212 checks), its browser check (56 checks).
 - Surveys (GEOMETRY_ENGINE.md): `surveys.py` and the Surveys tab; one table, `subsurface_surveys`, per workspace.
 - Production (PRODUCTION_ENGINE.md): `prodmonthly.py` reads an area's months from the held dump into
   `data/subsurface/production/martin-sec70.json.gz`; `production.py` reads figures, fits, allocations, groups.
@@ -28,7 +28,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Next steps
 
-1. County-scale tiles; leases and units from the county research.
+1. Basin scale (several counties tiled by view); leases and units from the county research.
 2. Articles and alerts read after each store refresh; infrastructure in the alerts' priority.
 3. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.
 
@@ -50,6 +50,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 | `platform/subsurface/economics.py` | well, new-well and water-supply scenarios on stated inputs |
 | `platform/subsurface/articles.py` | activity drafts from the records, checked, revised, never published |
 | `platform/subsurface/alerts.py` | a saved water supply's nearby permits, demand range and priority |
+| `platform/subsurface/county.py` | every bore of a county as overview sticks |
 | `platform/subsurface/measure.py` | distances, separation, footage |
 | `platform/subsurface/rrcgis.py` | the map-service read |
 | `platform/subsurface/test_subsurface.py` | the suite |

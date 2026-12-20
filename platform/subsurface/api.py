@@ -8,6 +8,7 @@ scene. Nothing here writes to the portal's database.
     GET  /properties                               the researched properties a scene can open, with their polygons held
     GET  /scene?pid=&radius_mi=                    the property's scene (scene.py)
     GET  /scene/point?lat=&lon=&radius_mi=&county= a scene round any place the wells store covers
+    GET  /county?pid=                              every bore of the property's county as overview sticks (county.py)
     GET  /well/{api}?pid=                          one well as the scene holds it, with its events
     GET  /measure?pid=&a=&b=                       two wells: minimum separation, and spacing for two horizontals
     GET  /water/demand?pid=&lateral_ft=&wells=&since=   the area's reported intensity, and an estimate
@@ -51,7 +52,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
-from . import surveys as SV
+from . import county as CO, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -154,6 +155,21 @@ def properties(request: Request):
 def scene(request: Request, pid: str, radius_mi: float | None = None):
     u = _user(request)
     return scene_for(pid, _radius(radius_mi), u)
+
+
+@router.get("/county")
+def county_overview(request: Request, pid: str, radius_mi: float | None = None):
+    """The property's county at once: every bore the store holds, as overview sticks in the scene's own frame."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    fips = str((sc.get("property") or {}).get("fips") or "")
+    if len(fips) != 5:
+        raise HTTPException(422, "the property's county is not known")
+    fr = sc["frame"]
+    try:
+        return CO.overview(fips[2:], fr["lat0"], fr["lon0"])
+    except LookupError as e:
+        raise HTTPException(404, str(e))
 
 
 @router.get("/scene/point")

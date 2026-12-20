@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
@@ -366,7 +366,7 @@ function applyLayers() {
 }
 
 function rebuild() {
-  buildGrid(); buildBoundary(); buildFormations(); buildWater(); buildWells(); updateClip(); drawMeasure();
+  buildGrid(); buildBoundary(); buildFormations(); buildWater(); buildWells(); buildCounty(); updateClip(); drawMeasure();
 }
 
 // --------------------------------------------------------------------------------------------- the camera ---
@@ -723,6 +723,11 @@ function legend() {
     const within = g === 'scene' ? `percentile among ${vals.length} wells` : `percentile within each ${{ landing: 'landing unit', vintage: 'completion year', lateral: 'lateral band' }[g]}: ${Object.keys(gs).length} groups of ${Object.values(gs).join(', ')}`;
     el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">${esc(within)}</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span><span class="k muted">${esc(what)}</span>` : `<span class="k">no well has this value</span><span class="k muted">${esc(what)}</span>`;
   }
+  if (state.countyOn && state.county) {
+    const d = state.county;
+    el.innerHTML += `<span class="k muted">County overview, ${esc(d.county)}:</span>` + d.kind_names.map((k, i) => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(k)} (${fmt(d.kinds[k])})</span>`).join('') +
+      `<span class="k muted">${esc(d.said_as)}</span>`;
+  }
 }
 
 // --------------------------------------------------------------------------------------------- timeline ---
@@ -1066,6 +1071,54 @@ function drawMap(cv, d) {
     const v = (m.g.z[j] || [])[i];
     $('#fmHover').textContent = v === undefined || v === null ? `${fmt(x)} ft east, ${fmt(y)} ft north: not mapped here` : `${fmt(x)} ft east, ${fmt(y)} ft north: ${fmt(v)} ${unit}`;
   };
+}
+
+// ------------------------------------------------------------------------------------------------ county scale ---
+const COUNTY_COLORS = ['#ffb648', '#9aa6b4', '#c25555', '#b48cff', '#56606c'];   // horizontal, other, plugged, permitted, location
+const LOD_FT = 60000;     // farther than this from the target, only the horizontals and permits are drawn
+function buildCounty() {
+  clearGroup(groups.county);
+  const d = state.county; if (!d || !state.countyOn) return;
+  const c = d.columns, H = state.half, far = [], farC = [], near = [], nearC = [], pts = [], ptC = [];
+  for (let i = 0; i < c.api8.length; i++) {
+    const sx = c.sx[i], sy = c.sy[i];
+    if (Math.abs(sx) <= H && Math.abs(sy) <= H) continue;      // the scene draws its own wells in detail
+    const k = c.kind[i], col = new THREE.Color(COUNTY_COLORS[k]);
+    if (k === 4) { const v = W(sx, sy, c.z0[i]); pts.push(v.x, v.y, v.z); ptC.push(col.r, col.g, col.b); continue; }
+    const nearOnly = k === 1 || k === 2, arr = nearOnly ? near : far, ac = nearOnly ? nearC : farC;
+    const a = W(sx, sy, c.z0[i]), b = W(sx, sy, c.zd[i]);
+    arr.push(a.x, a.y, a.z, b.x, b.y, b.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b);
+    if (c.bx[i] !== sx || c.by[i] !== sy) { const e = W(c.bx[i], c.by[i], c.zd[i]); arr.push(b.x, b.y, b.z, e.x, e.y, e.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b); }
+  }
+  const mk = (p, cl) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); return g; };
+  const lf = new THREE.LineSegments(mk(far, farC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
+  const ln = new THREE.LineSegments(mk(near, nearC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
+  const pt = new THREE.Points(mk(pts, ptC), new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true }));
+  ln.userData.lod = pt.userData.lod = 'near';
+  groups.county.add(lf, ln, pt);
+  state.countySegs = (far.length + near.length) / 6;
+}
+function countyLod() {
+  if (!state.countyOn) return;
+  const far = camera.position.distanceTo(controls.target) > LOD_FT;
+  groups.county.children.forEach(o => { if (o.userData.lod === 'near') o.visible = !far; });
+  state.countyFar = far;
+}
+async function toggleCounty() {
+  const btn = $('#btnCounty');
+  if (state.countyOn) { state.countyOn = false; clearGroup(groups.county); btn.setAttribute('aria-pressed', 'false'); legend(); setView('iso'); flash('Back to the property scene.'); return; }
+  btn.setAttribute('aria-pressed', 'true'); flash('Reading the county…');
+  if (!state.county) {
+    const r = await fetch(`${API}/county?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { btn.setAttribute('aria-pressed', 'false'); flash(d.detail || 'The county could not be read.'); return; }
+    state.county = d;
+  }
+  state.countyOn = true; buildCounty(); legend();
+  const b = new THREE.Box3().setFromObject(groups.county), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(s.x, s.z) * 0.8;
+  flyTo(new THREE.Vector3(c.x + r * 0.6, c.y + r * 0.7, c.z + r * 0.9), c, 900);
+  const d = state.county, k = d.kinds;
+  flash(`${d.county} County: ${fmt(d.bores)} bores as overview sticks (${fmt(k.horizontal)} horizontal, ${fmt(k.other)} other, ${fmt(k.plugged)} plugged, ${fmt(k.permitted)} permitted, ${fmt(k.location)} locations only). Zoomed out, only horizontals and permits are drawn.`);
 }
 
 // ------------------------------------------------------------------------------------- opportunity alerts ---
@@ -1421,6 +1474,7 @@ function wire() {
   $('#btnShot').onclick = () => { renderer.render(scene3, camera); const a = document.createElement('a'); a.href = renderer.domElement.toDataURL('image/png'); a.download = `subsurface_${PID.replace(/:/g, '_')}.png`; a.click(); };
   $('#btnShare').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); flash('The link to this view is copied.'); } catch (e) { flash('Copy the address bar: it holds this view.'); } };
   $('#btnSave').onclick = () => { writeHash(); const v = savedViews(); v.unshift({ name: `View ${v.length + 1}${state.selected !== null ? ' · ' + state.sc.wells[state.selected].api : ''}`, at: new Date().toISOString().slice(0, 16).replace('T', ' '), s: readHash() }); try { localStorage.setItem('subsurface.views.' + PID, JSON.stringify(v.slice(0, 30))); flash('Saved in this browser (Stories tab).'); } catch (e) { flash('This browser would not keep it.'); } };
+  $('#btnCounty').onclick = toggleCounty;
   $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
   $('#tl').oninput = e => setTime(+e.target.value);
   $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
@@ -1493,7 +1547,7 @@ async function boot() {
   formationControls(); rebuild(); inspector();
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
-  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups };
+  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty };
 }
 
 function frame(now) {
@@ -1501,6 +1555,7 @@ function frame(now) {
   if (tween) tween(now);
   playStep(now);
   controls.update();
+  countyLod();
   renderer.render(scene3, camera);
   if (state.sc) hud();
 }

@@ -16,6 +16,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          prodmonthly.py an area's months read from the held production dump, kept small
          surveys.py    a person's directional survey: read, checked against the records, reviewed, then class A
          alerts.py     a saved water supply: the permits near it, their demand range, a research priority
+         county.py     every bore of a county as overview sticks in the scene's frame, depth errors set aside
          articles.py   activity drafts from the records by fixed templates; each fact checked again before
                        approval; revisions for corrections; never published
          economics.py  a well's fitted months, a new well on the type curve, or a water supply, priced on stated
@@ -70,6 +71,14 @@ Approval keeps an article in its workspace; nothing publishes, sends or posts. T
 
 ## Scale
 
-At property scale (a few hundred wells) every path is drawn as a tube with its perforations. County and basin scale
-need tiled, aggregated answers (level of detail, instancing); the store's per-county files and the scene's radius
-limit (3 miles) are the boundary today, said in FEATURE_MATRIX.md.
+At property scale (a few hundred wells) every path is drawn as a tube with its perforations. At county scale
+(`county.py`, `GET /county`, the County button) every bore the store holds for the property's county is drawn as an
+overview stick in the scene's own frame: from its surface location straight down to its depth, then straight to its
+bottom-hole spot. Where the wells are and how deep and long they run, never their paths; the property's scene keeps
+its detailed paths inside its square. Depths a filing error gives are set aside and counted (a horizontal's depth at
+or past its heel's measured depth, a depth outside nought to 30,000 ft, a horizontal permit deeper than 1.25 times
+the county's drilled horizontals' 99th percentile), as are elevations 1,500 ft from the county's median. Two levels
+of detail: farther than 60,000 ft from the target only the horizontals and permits are drawn. Martin County: 17,445
+bores, 22,164 segments, built in about a second, about 1.1 MB of columns (320 KB compressed); on this machine's
+software renderer 12.7 frames a second zoomed out and 8.5 zoomed in. A GPU was not available to measure. Basin
+scale (many counties) would tile the same columns by county and load them by view.

@@ -11,6 +11,9 @@ Each route, its parameters, then what it answers:
 - `GET /properties`: the areas read from the map service, and the demonstration properties.
 - `GET /scene?pid=&radius_mi=`: the scene (DATA_DICTIONARY.md); `radius_mi` 0.25-3, default 1.5; cached 15 minutes.
 - `GET /scene/point?lat=&lon=&radius_mi=&county=`: the scene round a place in Texas (no property polygon).
+- `GET /county?pid=`: every bore of the property's county as overview sticks in the scene's frame: `columns`
+  (`api8`, surface and bottom-hole `sx sy bx by`, ground `z0`, depth `zd`, `kind`, `year`), `kinds`,
+  `depths_set_aside` with why, `elevation`, `said_as`. 422 when the property's county is not known.
 - `GET /well/{api}?pid=`: one well as its scene holds it.
 - `GET /measure?pid=&a=&b=`:
   - `separation`: 3D, across, vertical, and the closest points;

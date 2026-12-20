@@ -71,6 +71,10 @@
   permits marked seen, notes and a follow-up status. The operator filter is said not to apply (the held permit
   record carries no operator number). Nothing is sent. Suite 205 of 205; browser check 54 of 54.
 
+- County scale: `county.py`, `GET /county` and the County button. Martin County's 17,445 bores as overview sticks in
+  the scene's own frame (22,164 segments; 214 depths set aside as filing errors, counted with why), two levels of
+  detail by camera distance; 12.7 frames a second zoomed out and 8.5 zoomed in on software rendering.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

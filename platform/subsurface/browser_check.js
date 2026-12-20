@@ -198,6 +198,19 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => /three demand cases/.test(document.querySelector('#ecOut').textContent), null, { timeout: 60000 });
   const ew = (await page.textContent('#ecOut')).replace(/\s+/g, ' ');
   check(/Break-even price a barrel/.test(ew) && /records/.test(ew), 'economics: a water scenario, its lift from the drillers\' reports said as records');
+  // county scale: every bore of the county as overview sticks, two levels of detail
+  await page.click('.tabs button[data-view=viewer]');
+  await page.click('#btnCounty');
+  await page.waitForFunction(() => window.__subsurface.state.countyOn && window.__subsurface.groups.county.children.length === 3, null, { timeout: 60000 });
+  await page.waitForTimeout(1200);
+  const cfps = await page.evaluate(() => new Promise((res) => { let n = 0; const t = performance.now();
+    const f = () => { n++; if (performance.now() - t < 2000) requestAnimationFrame(f); else res(n / ((performance.now() - t) / 1000)); };
+    requestAnimationFrame(f); }));
+  const cs = await page.evaluate(() => ({ segs: window.__subsurface.state.countySegs, far: window.__subsurface.state.countyFar }));
+  check(cs.segs > 10000 && cs.far && /not their paths/.test(await page.textContent('#legend')), `the county at once: ${cs.segs} stick segments, zoomed out (${cfps.toFixed(1)} frames a second, software)`);
+  await shot(page, 'sub-15-county.png');
+  await page.click('#btnCounty');
+  check(!(await page.evaluate(() => window.__subsurface.state.countyOn)), 'back from the county to the property scene');
   // water opportunity alerts: a supply saved, the permits near it read from the records, nothing sent
   await page.click('.tabs button[data-view=water]');
   await page.waitForSelector('#alForm button[type=submit]', { timeout: 60000 });

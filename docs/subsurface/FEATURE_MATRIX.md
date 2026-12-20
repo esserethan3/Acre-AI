@@ -58,5 +58,6 @@ it in a running portal with real records.
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF, LAS | Not started |
 | Product | flag, brand, plan limits, property page action | Tested |
-| Scale | county and basin scale (tiles, level of detail, instancing) | Not started |
+| Scale | county scale: every bore as overview sticks, two levels of detail | Verified end to end (software) |
+| Scale | basin scale (many counties, tiled by view); a GPU measurement | Not started |
 | Deployment | push and merge of this branch | Requires authorization |

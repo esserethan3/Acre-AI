@@ -1161,6 +1161,33 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"the water alerts ({type(exc).__name__}: {exc})")
 
 
+# ---------------------------------------------------------------------------------------------- county scale --
+print("county scale")
+from subsurface import county as CO  # noqa: E402
+
+
+def _county() -> None:
+    """Every bore of Martin County as overview sticks: counted by kind, with depths a filing error cannot reach."""
+    o = CO.overview("317", 32.429671, -101.890383)
+    cols = o["columns"]
+    n = len(cols["api8"])
+    check(n == o["bores"] > 10000 and all(len(v) == n for v in cols.values())
+          and sum(o["kinds"].values()) == n, f"the county's {n:,} bores as columns of equal length, counted by kind")
+    deep = [z0 - zd for z0, zd in zip(cols["z0"], cols["zd"])]
+    check(all(0 <= d <= CO.MAX_DEPTH_FT for d in deep), "no stick deeper than a well can be, none above its ground")
+    loc = CO.KINDS.index("location")
+    check(all(d == 0 for d, k in zip(deep, cols["kind"]) if k == loc)
+          and all(d > 0 for d, k in zip(deep, cols["kind"]) if k != loc), "a location only has no depth; the others do")
+    hz = sorted(d for d, k in zip(deep, cols["kind"]) if k == CO.KINDS.index("horizontal"))
+    check(hz and hz[-1] < 15000, f"no drilled horizontal is drawn at a measured depth (deepest {hz[-1]:,} ft)")
+    sa = o["depths_set_aside"]
+    check(sa["measured_depth"] > 0 and "measured depth" in sa["why"], "depths set aside are counted, with why")
+    check("not their paths" in o["said_as"], "the sticks are said to be an overview, not paths")
+
+
+_county()
+
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402
@@ -1211,6 +1238,10 @@ try:
     check(r.status_code == 200 and r.json()["operators"], "the operators by number")
     r = cl.get("/api/v1/subsurface/production/area", params={"pid": pid})
     check(r.status_code == 200 and r.json()["wells"], "every well's months, compactly")
+    r = cl.get("/api/v1/subsurface/county", params={"pid": pid})
+    j = r.json()
+    check(r.status_code == 200 and j["county"] == "Martin" and j["bores"] > 10000
+          and j["frame"]["lat0"] == sc["frame"]["lat0"], "the county overview in the scene's own frame")
     r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
     check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
     r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Dean"})

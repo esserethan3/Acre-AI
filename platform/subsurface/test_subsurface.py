@@ -1188,6 +1188,97 @@ def _county() -> None:
 _county()
 
 
+# ---------------------------------------------------------------------------------------------- basin scale --
+print("basin scale")
+
+
+def _basin() -> None:
+    """The counties round a property by their outlines, nearest first; distances out of range refused."""
+    from subsurface import basin as BA
+
+    rows = BA.near(32.42992, -101.890252, 25.0)
+    codes = [r["code"] for r in rows]
+    check(codes[0] == "317" and rows[0]["distance_mi"] == 0 and {"115", "227", "329"} <= set(codes)
+          and all(a["distance_mi"] <= b["distance_mi"] for a, b in zip(rows, rows[1:]))
+          and all(r["distance_mi"] <= 25 for r in rows) and all(r["bores"] for r in rows),
+          f"the counties within 25 miles by their outlines, nearest first ({len(rows)}, the property's own first)")
+    for bad in (0, -1, 61):
+        try:
+            BA.near(32.42992, -101.890252, bad)
+            ok = False
+        except ValueError:
+            ok = True
+        check(ok, f"a basin distance out of range is refused ({bad})")
+
+
+_basin()
+
+
+# ------------------------------------------------------------------------------------- development corridors --
+print("development corridors")
+
+
+def _corridors() -> None:
+    """Corridors in a square worked out by hand; the real section's units; what is refused; what it never says."""
+    from shapely.geometry import LineString, Polygon
+
+    from subsurface import api as API, inventory as INV, scene as SCN
+
+    sq = Polygon([(0, 0), (10000, 0), (10000, 10000), (0, 10000)])
+    kept, aside, _ = INV.corridors(sq, 0.0, 1000.0, 10000.0, 5000.0, 0.0, [], 1000.0)
+    check(len(kept) == 10 and all(c["length_ft"] == 10000 for c in kept) and not aside,
+          "a 10,000 ft square, north-south at 1,000 ft: ten corridors of 10,000 ft, none set aside")
+    ob = [LineString([(5000, 0), (5000, 10000)])]
+    kept, aside, _ = INV.corridors(sq, 0.0, 1000.0, 10000.0, 5000.0, 0.0, ob, 1000.0)
+    check(len(kept) == 8 and len(aside) == 2 and all("within 1,000 ft" in s["why"] for s in aside),
+          "an existing lateral down the middle sets aside the two corridors within the clearance")
+    kept, aside, inner = INV.corridors(sq, 0.0, 1000.0, 9000.0, 5000.0, 500.0, [], 1000.0)
+    check(all(c["length_ft"] == 9000 for c in kept) and abs(inner.area - 9000.0 ** 2) < 1 and len(kept) == 9,
+          "a 500 ft buffer: the area 9,000 ft square, nine corridors of 9,000 ft")
+    kept, aside, _ = INV.corridors(sq, 0.0, 1000.0, 12000.0, 11000.0, 0.0, [], 1000.0)
+    check(not kept and all(s["why"] == "shorter than the least length" for s in aside),
+          "room shorter than the least length is set aside, said why")
+    k90, _, _ = INV.corridors(sq, 90.0, 1000.0, 10000.0, 5000.0, 0.0, [], 1000.0)
+    check(len(k90) == 10 and all(abs(c["ends"][0][1] - c["ends"][1][1]) < 1 for c in k90),
+          "east-west corridors run east-west")
+    sc = API.scene_for("tx:48317:a346:bB:s70", SCN.DEFAULT_RADIUS_MI)
+    r = INV.evaluate(sc, INV.check_inputs({"unit": "Wolfcamp"}, sc))
+    e = r["existing"]
+    check(e["unit_laterals_in_scene"] >= 20 and e["spacing_median_ft"] and "same bench" in r["inputs"]["sources"]
+          ["spacing_ft"] and r["inputs"]["sources"]["azimuth_deg"] == "the unit's existing laterals' median"
+          and len(r["uncertainties"]) == 10 and "not evidence of reserves" in r["is_not"],
+          f"the section's Wolfcamp: {e['unit_laterals_in_scene']} laterals, same-bench spacing "
+          f"{e['spacing_median_ft']} ft read from them, {len(r['corridors'])} corridors kept, ten uncertainties")
+    s = INV.evaluate(sc, INV.check_inputs({"unit": "Strawn", "spacing_ft": 880}, sc))
+    check(s["existing"]["unit_laterals_in_scene"] == 0 and "none lands in the unit" in s["inputs"]["sources"]
+          ["azimuth_deg"] and s["corridors"] and all(c["unit_top_depth_ft"][1] for c in s["corridors"]),
+          "a unit with no laterals: the scene's horizontals' orientation, said so; corridors at its interpolated top")
+    for bad, why in (({"unit": "Granite Wash"}, "unit"), ({"unit": "Dean", "spacing_ft": 50}, "spacing_ft"),
+                     ({"unit": "Dean", "lateral_ft": 3000, "min_lateral_ft": 4000}, "min_lateral_ft"),
+                     ({"unit": "Dean", "buffer_ft": True}, "buffer_ft")):
+        try:
+            INV.check_inputs(bad, sc)
+            ok = False
+        except ValueError as ex:
+            ok = why in str(ex)
+        check(ok, f"a scenario stated wrongly is refused, and says why ({why})")
+    try:
+        INV.evaluate(sc, INV.check_inputs({"unit": "Strawn"}, sc))
+        ok = False
+    except ValueError as ex:
+        ok = "no spacing stated" in str(ex)
+    check(ok, "no spacing stated and none to read: refused, never assumed")
+    words = json.dumps(r).lower() + INV.markdown(r, "t").lower()
+    check(not any(w in words for w in ("kickoff", "build rate", "casing", "mud", "target tvd")),
+          "no drilling step anywhere in the scenario or its report")
+    md = INV.markdown(s, "Section 70")
+    check("not evidence of reserves" in md and "## What the records cannot settle" in md and "- Corridor " in md
+          and "Statewide Rule 37" in md, "the research report says what a corridor is not and what is unsettled")
+
+
+_corridors()
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 
@@ -1560,6 +1651,26 @@ def _api_extra(cl, pid: str, sc: dict) -> None:
     j = r.json()
     check(r.status_code == 200 and j["county"] == "Martin" and j["bores"] > 10000
           and j["frame"]["lat0"] == sc["frame"]["lat0"], "the county overview in the scene's own frame")
+    r = cl.post("/api/v1/subsurface/inventory", json={"pid": pid, "unit": "Strawn", "spacing_ft": 880})
+    j = r.json()
+    check(r.status_code == 200 and j["corridors"] and j["inputs"]["sources"]["spacing_ft"] == "stated",
+          "the corridors route on a stated spacing")
+    r = cl.post("/api/v1/subsurface/inventory", json={"pid": pid, "unit": "Strawn", "spacing_ft": 880, "format": "md"})
+    check(r.status_code == 200 and r.headers["content-type"].startswith("text/markdown")
+          and "research only" in r.text, "the research report as Markdown")
+    check(cl.post("/api/v1/subsurface/inventory", json={"pid": pid, "unit": "Nowhere"}).status_code == 422,
+          "an unmapped unit is refused")
+    r = cl.get("/api/v1/subsurface/basin", params={"pid": pid})
+    j = r.json()
+    check(r.status_code == 200 and j["tiles"][0]["code"] == "317" and j["budget_segments"] > 0,
+          "the basin's tiles round the property, nearest first, with the drawing budget")
+    r = cl.get("/api/v1/subsurface/county", params={"pid": pid, "code": "227"})
+    j = r.json()
+    check(r.status_code == 200 and j["county"] == "Howard" and j["frame"]["lat0"] == sc["frame"]["lat0"]
+          and j["bores"] > 10000, "a neighbouring county's tile in the property scene's own frame")
+    check(cl.get("/api/v1/subsurface/county", params={"pid": pid, "code": "001"}).status_code == 422
+          and cl.get("/api/v1/subsurface/basin", params={"pid": pid, "miles": 500}).status_code == 422,
+          "a county beyond the basin's reach, and a basin wider than it, are refused")
     r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Dean"})
     j = r.json()
     check(r.status_code == 200 and j["lower"] and j["contours"]["lines"] and j["stats"]["crossed_nodes"] is not None

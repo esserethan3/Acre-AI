@@ -66,3 +66,22 @@ boundary (it may sit at the base of the unit above). More than 500 ft below the 
 read. A well whose two TVD records disagree by more than 300 ft gets no bench. Every reading is labelled an
 inference from filed tops, never a log pick. The Wolfcamp's benches (A, B, C) are almost never filed separately, so
 a Wolfcamp landing is said as the Wolfcamp with its depth below the filed top.
+
+## Development corridors (`platform/subsurface/inventory.py`, the Inventory tab)
+
+Brief section 16, as research: room in plan for parallel laterals in one landing unit inside the property's survey
+polygon, at a spacing and an orientation a person states (or the unit's own existing figures, said so), kept a
+stated buffer from the polygon's edge and a clearance from the unit's existing laterals and permits (a permit whose
+landing unit is not read counts unless the person says not). Corridors are drawn dashed at the unit's interpolated
+top; nothing chooses a landing depth or any drilling step.
+
+The unit's existing spacing is each lateral's plan distance to its nearest neighbour in the same bench (within 15
+degrees and 150 ft in depth), so stacked laterals do not read as close spacing. Section 70: the Wolfcamp's 30
+laterals give 661 ft, and at that spacing the section has no Wolfcamp room left (0 corridors); the Strawn, with no
+laterals of its own, at a stated 880 ft gives 2 corridors of about 5,320 ft at the unit's top, 10,240 to 10,456 ft
+deep.
+
+The report lists what the records cannot settle: reservoir quality, drainage, pressure depletion, parent and child
+wells (the store's classes are counted), interference, geological continuity, ownership, lease rights (lease and
+unit boundaries are not held), permitting (a field's rules or Statewide Rule 37 are not read) and economic
+viability. A corridor is not evidence of reserves, drillable inventory, a right to drill or a permit.

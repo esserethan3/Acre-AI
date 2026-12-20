@@ -18,6 +18,8 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          alerts.py     a saved water supply: the permits near it, their demand range, a research priority
          county.py     every bore of a county as overview sticks in the scene's frame, depth errors set aside
          gltf.py       the scene as binary glTF, built by hand (no library), checked by the Khronos validator
+         basin.py      the counties within a distance of a property by their outlines, for basin tiles
+         inventory.py  hypothetical development corridors in a landing unit; never a drilling design
          operators.py  every operator number statewide from the held stores: profiles, bores, transfers;
                        the workspace's followed numbers
          notices.py    one sweep of what a workspace follows: a notice of each change, once, through the
@@ -86,4 +88,12 @@ the county's drilled horizontals' 99th percentile), as are elevations 1,500 ft f
 of detail: farther than 60,000 ft from the target only the horizontals and permits are drawn. Martin County: 17,445
 bores, 22,164 segments, built in about a second, about 1.1 MB of columns (320 KB compressed); on this machine's
 software renderer 12.7 frames a second zoomed out and 8.5 zoomed in. A GPU was not available to measure. Basin
-scale (many counties) would tile the same columns by county and load them by view.
+scale is below.
+
+Basin scale (`basin.py`, `GET /basin`, `GET /county?code=`, the Basin button): the counties whose outline lies
+within 25 miles of the property (by the portal's county map, in the scene's frame), nearest first, each a tile of
+the same overview sticks, read one at a time until a drawing budget of 250,000 segments, the counties left out
+named. A tile farther than 90,000 ft from the camera draws only its horizontals and permits. Section 70: 8 counties
+(Martin, Dawson, Howard, Borden, Andrews, Gaines, Midland, Glasscock), 109,220 bores, 113,281 segments, read in 8.6
+the first time (3.5 once the server holds the tiles) s; 12.5 to 14.6 frames a second on this machine's software
+renderer. A GPU was not available to measure.

@@ -65,5 +65,9 @@ it in a running portal with real records.
 | Reports | LAS | Blocked by missing data (no log curves are held) |
 | Product | flag, brand, plan limits, property page action | Tested |
 | Scale | county scale: every bore as overview sticks, two levels of detail | Verified end to end (software) |
-| Scale | basin scale (many counties, tiled by view); a GPU measurement | Not started |
+| Scale | basin scale: counties within 25 miles as tiles, nearest first, in a drawing budget | Verified end to end |
+| Scale | a GPU measurement of the county and basin scales | Blocked by external infrastructure (no GPU here) |
 | Deployment | push and merge of this branch | Requires authorization |
+| Inventory | hypothetical development corridors in a unit, at a stated or existing spacing | Verified end to end |
+| Inventory | the development opportunity research report, with ten uncertainties | Tested |
+| Inventory | lease and unit boundaries, regulatory spacing in the corridors | Blocked by missing data (not held) |

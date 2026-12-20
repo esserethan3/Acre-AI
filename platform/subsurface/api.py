@@ -8,7 +8,9 @@ scene. Nothing here writes to the portal's database.
     GET  /properties                               the researched properties a scene can open, with their polygons held
     GET  /scene?pid=&radius_mi=                    the property's scene (scene.py)
     GET  /scene/point?lat=&lon=&radius_mi=&county= a scene round any place the wells store covers
-    GET  /county?pid=                              every bore of the property's county as overview sticks (county.py)
+    GET  /county?pid=&code=                        every bore of the property's county, or a county within the basin's
+                                                   reach, as overview sticks in the scene's frame (county.py)
+    GET  /basin?pid=&miles=                        the counties within miles of the property, nearest first (basin.py)
     GET  /well/{api}?pid=                          one well as the scene holds it, with its events
     GET  /measure?pid=&a=&b=                       two wells: minimum separation, and spacing for two horizontals
     GET  /water/demand?pid=&lateral_ft=&wells=&since=   the area's reported intensity, and an estimate
@@ -27,6 +29,7 @@ scene. Nothing here writes to the portal's database.
     POST /operators/watch    {"operator_no", ...}  follow a number; nothing is sent
     POST /operators/watch/{id}/seen|remove         keep what is listed now as seen; stop following
     GET  /operators/{no}?pid=                      a number's profile, statewide, and its bores in the scene
+    POST /inventory {"pid", "unit", ...}           hypothetical development corridors, research only (inventory.py)
     POST /sweep                                    check what the workspace follows, once; notices of what is new
     GET  /notices, POST /notices/{id}/read         the workspace's notices (notices.py); nothing is sent
     GET  /formations/map?pid=&kind=&unit=&lower=   a unit's structure, the interval to a deeper top, or the distance to
@@ -60,7 +63,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
-from . import county as CO, gltf as GL, notices as NO, operators as OP, surveys as SV
+from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -168,18 +171,41 @@ def scene(request: Request, pid: str, radius_mi: float | None = None):
 
 
 @router.get("/county")
-def county_overview(request: Request, pid: str, radius_mi: float | None = None):
-    """The property's county at once: every bore the store holds, as overview sticks in the scene's own frame."""
+def county_overview(request: Request, pid: str, radius_mi: float | None = None, code: str | None = None):
+    """The property's county at once, or with code a county within the basin's reach: every bore the store holds,
+    as overview sticks in the scene's own frame."""
     u = _user(request)
     sc = scene_for(pid, _radius(radius_mi), u)
     fips = str((sc.get("property") or {}).get("fips") or "")
-    if len(fips) != 5:
-        raise HTTPException(422, "the property's county is not known")
     fr = sc["frame"]
+    if code is not None:
+        if code not in {t["code"] for t in BA.near(fr["lat0"], fr["lon0"], BA.MAX_MILES)}:
+            raise HTTPException(422, f"county {code} is not within {BA.MAX_MILES:g} miles of the property")
+        cc = code
+    elif len(fips) == 5:
+        cc = fips[2:]
+    else:
+        raise HTTPException(422, "the property's county is not known")
     try:
-        return CO.overview(fips[2:], fr["lat0"], fr["lon0"])
+        return CO.overview(cc, fr["lat0"], fr["lon0"])
     except LookupError as e:
         raise HTTPException(404, str(e))
+
+
+@router.get("/basin")
+def basin_tiles(request: Request, pid: str, miles: float = BA.DEFAULT_MILES, radius_mi: float | None = None):
+    """The counties within miles of the property, nearest first: a tile a county for the viewer's basin scale, each
+    read with /county?code=, and the drawing budget the viewer keeps to."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    fr = sc["frame"]
+    try:
+        tiles = BA.near(fr["lat0"], fr["lon0"], float(miles))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    return {"tiles": tiles, "miles": miles, "frame": fr, "budget_segments": BA.BUDGET_SEGMENTS,
+            "said_as": "a tile a county, read nearest first until the drawing budget; the distance is to the county's "
+            "outline from the scene's centre; overview sticks, not paths"}
 
 
 @router.get("/scene/point")
@@ -621,6 +647,30 @@ def operator_profile(request: Request, no: str, pid: str | None = None, radius_m
                          "under_property": sum(1 for w in ws if ((w.get("relation") or {})
                                                                  .get("path_under_property_plan_ft") or 0) > 0)}
     return p
+
+
+# ------------------------------------------------------------------------------------------- the inventory --
+@router.post("/inventory")
+async def inventory(request: Request):
+    """Hypothetical development corridors in one landing unit inside the property, on the person's stated spacing,
+    orientation, buffer and clearance (or the unit's own existing figures, said so), with the unit's development and
+    what the records cannot settle. Research only, never a drilling design; "format": "md" gives the research
+    report as Markdown."""
+    u = _user(request)
+    d = await _body(request, "pid, unit, and optionally lateral_ft, min_lateral_ft, azimuth_deg, spacing_ft, "
+                    "buffer_ft, clearance_ft, exclude_unread_permits, format")
+    pid = str(d.get("pid") or "")
+    sc = scene_for(pid, _radius(d.get("radius_mi")), u)
+    try:
+        r = INV.evaluate(sc, INV.check_inputs(d, sc))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    if d.get("format") == "md":
+        title = ((sc.get("property") or {}).get("dossier") or {}).get("title") or pid
+        return PlainTextResponse(INV.markdown(r, title), media_type="text/markdown; charset=utf-8")
+    return r
 
 
 # ------------------------------------------------------------------------------------------------- notices --

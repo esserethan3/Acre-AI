@@ -98,6 +98,14 @@
   default; the route, the command a scheduler would run, and the Activity tab's list. One table,
   `subsurface_notices`. Suite 253 of 253; browser check 66 of 66.
 
+- Basin scale: the counties within 25 miles as tiles, nearest first, inside a drawing budget (8 counties, 113,281
+  segments, 12.5 to 14.6 frames a second on software rendering). Development corridors (brief section 16):
+  hypothetical room in a landing unit, its research report and ten uncertainties, the Inventory tab. Suite 277 of
+  277; browser check 70 of 70.
+
+- The gate on 0dd405ce (09:38 to 10:03 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

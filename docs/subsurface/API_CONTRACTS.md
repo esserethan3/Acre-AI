@@ -73,6 +73,13 @@ Each route, its parameters, then what it answers:
   supplies not closed, the properties it has drafts for); `checked` counts, the `new` notices with their items, the
   provider. `GET /notices`: the workspace's notices, newest first, with `unread`. `POST /notices/{id}/read`. Nothing
   is sent by the default provider.
+- `GET /basin?pid=&miles=`: the counties within miles (at most 60) of the property, nearest first, with their bore
+  counts and the drawing budget; `GET /county?pid=&code=` reads one as a tile in the scene's frame (422 for a county
+  beyond 60 miles).
+- `POST /inventory` with `{"pid", "unit", "lateral_ft", "min_lateral_ft", "azimuth_deg", "spacing_ft", "buffer_ft",
+  "clearance_ft", "exclude_unread_permits", "format"}`: the corridors kept and set aside with why, the area, the
+  unit's development, the inputs with their sources and ten uncertainties; `format` md gives the research report.
+  422 for an unmapped unit, a number out of range, or no spacing to state or read.
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

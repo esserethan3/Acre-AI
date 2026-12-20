@@ -50,7 +50,7 @@ def _year(r: dict):
     return int(v) if v.isdigit() else 0
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=16)
 def overview(code: str, lat0: float, lon0: float) -> dict:
     """Every bore of a county as columns, in the frame centred at (lat0, lon0)."""
     recs = [r for r in store.county(code).values() if r.get("lat") is not None and r.get("lon") is not None]

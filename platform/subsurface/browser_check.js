@@ -244,6 +244,29 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await shot(page, 'sub-15-county.png');
   await page.click('#btnCounty');
   check(!(await page.evaluate(() => window.__subsurface.state.countyOn)), 'back from the county to the property scene');
+  // development corridors: hypothetical room in a unit, drawn dashed in 3D, never a drilling design
+  await page.click('.tabs button[data-view=inventory]');
+  await page.waitForFunction(() => /Corridors kept/.test((document.querySelector('#invOut') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => null);
+  await page.selectOption('#invUnit', 'Strawn'); await page.fill('#invSp', '880');
+  await page.click('#invForm button[type=submit]');
+  await page.waitForFunction(() => /Corridors kept: [1-9]/.test(document.querySelector('#invOut').textContent), null, { timeout: 60000 }).catch(() => null);
+  const ivt = await page.textContent('#invOut');
+  check(/Corridors kept: [1-9]/.test(ivt) && /not evidence of reserves/.test(ivt) && /What the records cannot settle/.test(ivt), 'corridors: room in the Strawn at a stated 880 ft, said not to be reserves, with what is unsettled');
+  await shot(page, 'sub-18-corridors.png');
+  await page.click('#invShow');
+  await page.waitForFunction(() => document.querySelector('#tableView').hidden, null, { timeout: 30000 });
+  check((await page.evaluate(() => window.__subsurface.corridors())) > 0 && /hypothetical corridor/.test(await page.textContent('#legend')), 'corridors: drawn dashed in 3D and named hypothetical in the legend');
+  // basin scale: the counties round the property, a tile each, nearest first, within the drawing budget
+  await page.click('#btnBasin');
+  await page.waitForFunction(() => window.__subsurface.state.basinOn && !window.__subsurface.state.basinBusy, null, { timeout: 300000 });
+  await page.waitForTimeout(1500);
+  const bfps = await page.evaluate(() => new Promise((res) => { let n = 0; const t = performance.now(); const f = () => { n++; if (performance.now() - t < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t) / 1000)); }; requestAnimationFrame(f); }));
+  const bsc = await page.evaluate(() => { const b = window.__subsurface.state.basin; return { n: b.read.length, segs: b.segs, left: b.left.length, ms: b.ms, far: window.__subsurface.state.basinFar, inView: window.__subsurface.basinInView() }; });
+  console.log(`basin: ${bsc.n} counties, ${bsc.segs} segments, read in ${bsc.ms} ms, ${bfps.toFixed(1)} fps (software), ${bsc.far} tiles far`);
+  check(bsc.n >= 5 && bsc.inView === bsc.n && bsc.segs > 50000 && /Basin, \d+ counties/.test(await page.textContent('#legend')), `basin: ${bsc.n} counties, ${bsc.segs} stick segments, read in ${bsc.ms} ms (${bfps.toFixed(1)} frames a second, software)`);
+  await shot(page, 'sub-17-basin.png');
+  await page.click('#btnBasin');
+  check(!(await page.evaluate(() => window.__subsurface.state.basinOn)) && (await page.evaluate(() => window.__subsurface.groups.basin.children.length)) === 0, 'back from the basin to the property scene');
   // water opportunity alerts: a supply saved, the permits near it read from the records, nothing sent
   await page.click('.tabs button[data-view=water]');
   await page.waitForSelector('#alForm button[type=submit]', { timeout: 60000 });

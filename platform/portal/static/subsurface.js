@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
@@ -752,6 +752,14 @@ function legend() {
     const within = g === 'scene' ? `percentile among ${vals.length} wells` : `percentile within each ${{ landing: 'landing unit', vintage: 'completion year', lateral: 'lateral band' }[g]}: ${Object.keys(gs).length} groups of ${Object.values(gs).join(', ')}`;
     el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">${esc(within)}</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span><span class="k muted">${esc(what)}</span>` : `<span class="k">no well has this value</span><span class="k muted">${esc(what)}</span>`;
   }
+  if (state.inventory && state.inventory.corridors.length) {
+    el.innerHTML += `<span class="k"><i style="background:repeating-linear-gradient(90deg,${INV_COLOR} 0 5px,transparent 5px 8px)"></i>hypothetical corridor, ${esc(state.inventory.inputs.unit)} (${state.inventory.corridors.length}; research only, not a drilling design)</span>`;
+  }
+  if (state.basinOn && state.basin) {
+    const b = state.basin;
+    el.innerHTML += `<span class="k muted">Basin, ${b.read.length} count${b.read.length === 1 ? 'y' : 'ies'} (${esc(b.read.map(t => t.name).join(', '))}):</span>` + KINDS_SHOWN.map(i => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(['horizontal', 'other', 'plugged', 'permitted'][i])}</span>`).join('') +
+      `<span class="k muted">${esc(b.said)}</span>`;
+  }
   if (state.countyOn && state.county) {
     const d = state.county;
     el.innerHTML += `<span class="k muted">County overview, ${esc(d.county)}:</span>` + d.kind_names.map((k, i) => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(k)} (${fmt(d.kinds[k])})</span>`).join('') +
@@ -1115,6 +1123,8 @@ async function showView(v) {
     queue();
   } else if (v === 'economics') {
     await economicsView(el);
+  } else if (v === 'inventory') {
+    await inventoryView(el);
   } else if (v === 'activity') {
     await activityView(el);
   } else if (v === 'stories') {
@@ -1219,7 +1229,8 @@ function drawMap(cv, d) {
 }
 
 // ------------------------------------------------------------------------------------------------ county scale ---
-const COUNTY_COLORS = ['#ffb648', '#9aa6b4', '#c25555', '#b48cff', '#56606c'];   // horizontal, other, plugged, permitted, location
+const COUNTY_COLORS = ['#ffb648', '#9aa6b4', '#c25555', '#b48cff', '#56606c'];
+const KINDS_SHOWN = [0, 1, 2, 3];   // horizontal, other, plugged, permitted, location
 const LOD_FT = 60000;     // farther than this from the target, only the horizontals and permits are drawn
 function buildCounty() {
   clearGroup(groups.county);
@@ -1249,8 +1260,78 @@ function countyLod() {
   groups.county.children.forEach(o => { if (o.userData.lod === 'near') o.visible = !far; });
   state.countyFar = far;
 }
+// The basin: the counties round the property, a tile each, read nearest first until the drawing budget. A tile far
+// from the camera draws only its horizontals and permits.
+function tileOf(d, skipScene) {
+  const c = d.columns, H = state.half, far = [], farC = [], near = [], nearC = [];
+  let sx0 = 0, sy0 = 0;
+  for (let i = 0; i < c.api8.length; i++) {
+    const sx = c.sx[i], sy = c.sy[i], k = c.kind[i];
+    sx0 += sx; sy0 += sy;
+    if ((skipScene && Math.abs(sx) <= H && Math.abs(sy) <= H) || k === 4) continue;
+    const col = new THREE.Color(COUNTY_COLORS[k]), nearOnly = k === 1 || k === 2, arr = nearOnly ? near : far, ac = nearOnly ? nearC : farC;
+    const a = W(sx, sy, c.z0[i]), b = W(sx, sy, c.zd[i]);
+    arr.push(a.x, a.y, a.z, b.x, b.y, b.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b);
+    if (c.bx[i] !== sx || c.by[i] !== sy) { const e = W(c.bx[i], c.by[i], c.zd[i]); arr.push(b.x, b.y, b.z, e.x, e.y, e.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b); }
+  }
+  const mk = (p, cl) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); return g; };
+  const grp = new THREE.Group();
+  const lf = new THREE.LineSegments(mk(far, farC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
+  const ln = new THREE.LineSegments(mk(near, nearC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
+  ln.userData.lod = 'near';
+  grp.add(lf, ln);
+  const n = c.api8.length || 1;
+  grp.userData = { code: d.code, county: d.county, bores: d.bores, segs: (far.length + near.length) / 6, centre: W(sx0 / n, sy0 / n, state.ground) };
+  return grp;
+}
+function basinFar(on) {   // a basin is wider than the property scene's far plane: lengthen it while the basin is shown
+  const f = on ? 2000000 : 400000;
+  persp.far = f; persp.updateProjectionMatrix(); ortho.near = -f; ortho.far = f; ortho.updateProjectionMatrix();
+}
+function basinInView() {   // the tiles inside the camera's view: a basin read but drawn out of sight is not shown
+  camera.updateMatrixWorld();
+  const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  return groups.basin.children.filter(g => { const b = new THREE.Box3().setFromObject(g); return !b.isEmpty() && fr.intersectsBox(b); }).length;
+}
+function basinLod() {
+  if (!state.basinOn) return;
+  let far = 0;
+  groups.basin.children.forEach(g => { const f = camera.position.distanceTo(g.userData.centre) > LOD_FT * 1.5; far += f ? 1 : 0; g.children.forEach(o => { if (o.userData.lod === 'near') o.visible = !f; }); });
+  state.basinFar = far;
+}
+async function toggleBasin() {
+  const btn = $('#btnBasin');
+  if (state.basinOn || state.basinBusy) { state.basinOn = false; state.basinStop = true; groups.basin.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose(); }); groups.basin.clear(); basinFar(false); btn.setAttribute('aria-pressed', 'false'); legend(); setView('iso'); flash('Back to the property scene.'); return; }
+  if (state.countyOn) await toggleCounty();
+  btn.setAttribute('aria-pressed', 'true'); flash('Reading the counties round the property…');
+  const q = `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
+  const r = await fetch(`${API}/basin?${q}`); const d = await r.json().catch(() => ({}));
+  if (!r.ok) { btn.setAttribute('aria-pressed', 'false'); flash(d.detail || 'The basin could not be read.'); return; }
+  state.basinOn = true; state.basinBusy = true; state.basinStop = false; basinFar(true);
+  const b = state.basin = { tiles: d.tiles, read: [], left: [], segs: 0, budget: d.budget_segments, said: d.said_as, t0: performance.now() };
+  const home = (state.sc.property || {}).fips ? String(state.sc.property.fips).slice(2) : '';
+  for (const [i, t] of d.tiles.entries()) {
+    if (state.basinStop) break;
+    if (!t.bores || b.segs >= b.budget) { b.left.push(t); continue; }
+    flash(`Reading ${t.name} County, ${i + 1} of ${d.tiles.length} (${fmt(t.distance_mi, 1)} mi)…`);
+    const rr = await fetch(`${API}/county?${q}&code=${encodeURIComponent(t.code)}`); const dd = await rr.json().catch(() => ({}));
+    if (!rr.ok || state.basinStop) { b.left.push(t); continue; }
+    const g = tileOf(dd, dd.code === home);
+    groups.basin.add(g); b.read.push({ ...t, segs: g.userData.segs, kinds: dd.kinds }); b.segs += g.userData.segs;
+    if (b.read.length === 1) { const bx = new THREE.Box3().setFromObject(groups.basin), c = bx.getCenter(new THREE.Vector3()), s = bx.getSize(new THREE.Vector3()), rr2 = Math.max(s.x, s.z) * 0.9; flyTo(new THREE.Vector3(c.x + rr2 * 0.6, c.y + rr2 * 0.8, c.z + rr2 * 0.9), c, 600); }
+  }
+  state.basinBusy = false;
+  if (!state.basinOn) return;
+  b.ms = Math.round(performance.now() - b.t0);
+  const bx = new THREE.Box3().setFromObject(groups.basin), c = bx.getCenter(new THREE.Vector3()), s = bx.getSize(new THREE.Vector3()), rr3 = Math.max(s.x, s.z) * 1.0;
+  flyTo(new THREE.Vector3(c.x + rr3 * 0.6, c.y + rr3 * 0.7, c.z + rr3 * 0.9), c, 900);
+  legend();
+  const nc = n => `${n} count${n === 1 ? 'y' : 'ies'}`;
+  flash(`${nc(b.read.length)} as overview sticks: ${b.read.map(t => t.name).join(', ')}; ${fmt(b.segs)} stick segments.` + (b.left.length ? ` Left out at the drawing budget or without bores: ${b.left.map(t => t.name).join(', ')}.` : ''));
+}
 async function toggleCounty() {
   const btn = $('#btnCounty');
+  if (state.basinOn) await toggleBasin();
   if (state.countyOn) { state.countyOn = false; clearGroup(groups.county); btn.setAttribute('aria-pressed', 'false'); legend(); setView('iso'); flash('Back to the property scene.'); return; }
   btn.setAttribute('aria-pressed', 'true'); flash('Reading the county…');
   if (!state.county) {
@@ -1348,6 +1429,75 @@ const FACT_HOW = { count: 'counted', min: 'the least of', max: 'the most of', co
   units: 'landing units inferred against the filed tops', own_count: 'wells reporting their own production', own_liquids: 'their own oil and condensate to date',
   water_bbl: 'FracFocus base water, summed, in barrels', water_estimate: 'the comparables\' intensity times each lateral', comparables: 'disclosed completions in the scene',
   own_first: 'the first month of their own production', older_permits: 'older open permits left out' };
+// ---------------------------------------------------------------------------------- development corridors ---
+const INV_COLOR = '#ff4fd8';
+function buildInventory() {
+  groups.inventory.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose(); }); groups.inventory.clear();
+  const r = state.inventory; if (!r) return;
+  for (const c of r.corridors) {
+    const z = c.unit_top_subsea_ft, z0 = z[0] ?? z[1] ?? z[2], z1 = z[2] ?? z[1] ?? z[0];
+    if (z0 === null || z0 === undefined) continue;
+    const g = new THREE.BufferGeometry().setFromPoints([W(c.ends[0][0], c.ends[0][1], z0), W(c.ends[1][0], c.ends[1][1], z1)]);
+    const l = new THREE.Line(g, new THREE.LineDashedMaterial({ color: INV_COLOR, dashSize: 220, gapSize: 160, linewidth: 2 }));
+    l.computeLineDistances(); l.userData.corridor = c.id; groups.inventory.add(l);
+  }
+}
+async function inventoryView(el) {
+  const sc = state.sc, units = Object.keys((sc.formations || {}).surfaces || {});
+  const def = (state.invUnit && units.includes(state.invUnit)) ? state.invUnit : units.includes('Spraberry') ? 'Spraberry' : units[0];
+  el.innerHTML = `<h2>Development corridors, research only</h2>
+    <p class="note"><b>Hypothetical.</b> Room in plan for parallel laterals in one landing unit inside the property's survey polygon, at a spacing and orientation you state, kept your buffer from its edge and your clearance from the unit's existing laterals and permits. Room between wells is not evidence of reserves, of drillable inventory, of a right to drill or of a permit, and nothing here is a drilling design. Lease-line and between-well rules (a field's own rules, or the Commission's Statewide Rule 37) are not read here: the buffer and the spacing are yours. Leave a box empty to read it from the unit's existing laterals.</p>
+    <form id="invForm" class="row artools">
+      <label>Unit <select id="invUnit">${units.map(u => `<option ${u === def ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+      <label>Lateral, ft <input id="invLat" type="number" min="2000" max="20000" step="100" value="10000"></label>
+      <label>Least, ft <input id="invMin" type="number" min="1000" max="20000" step="100" value="5000"></label>
+      <label>Azimuth, degrees <input id="invAz" type="number" min="0" max="180" step="1" placeholder="existing"></label>
+      <label>Spacing, ft <input id="invSp" type="number" min="200" max="5000" step="10" placeholder="existing"></label>
+      <label>Buffer, ft <input id="invBuf" type="number" min="0" max="3000" step="10" value="0"></label>
+      <label>Clearance, ft <input id="invCl" type="number" min="0" max="5000" step="10" placeholder="the spacing"></label>
+      <label><input id="invPerm" type="checkbox" checked> Count permits whose unit is not read</label>
+      <button type="submit">Find room</button></form>
+    <div id="invOut" class="muted">Reading…</div>`;
+  const val = s => $(s).value === '' ? null : +$(s).value;
+  const body = () => ({ pid: PID, radius_mi: RADIUS ? +RADIUS : null, unit: $('#invUnit').value, lateral_ft: val('#invLat'), min_lateral_ft: val('#invMin'),
+    azimuth_deg: val('#invAz'), spacing_ft: val('#invSp'), buffer_ft: val('#invBuf'), clearance_ft: val('#invCl'), exclude_unread_permits: $('#invPerm').checked });
+  const run = async () => {
+    state.invUnit = $('#invUnit').value;
+    const r = await fetch(`${API}/inventory`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body()) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#invOut').innerHTML = `<p class="note">${esc(d.detail || r.statusText)}</p>`; state.inventory = null; buildInventory(); legend(); return; }
+    state.inventory = d; buildInventory(); legend();
+    const i = d.inputs, a = d.area, e = d.existing, why = {};
+    d.set_aside.forEach(s => { const k = s.why.replace(/ \(.*\)$/, ''); why[k] = (why[k] || 0) + 1; });
+    const depth = c => { const v = c.unit_top_depth_ft.filter(x => x !== null); return v.length ? `${fmt(Math.min(...v))} to ${fmt(Math.max(...v))}` : 'not interpolated here'; };
+    $('#invOut').innerHTML = `<p class="note">${esc(d.is_not[0].toUpperCase() + d.is_not.slice(1))}.</p>` +
+      table([
+        ['Area', `${esc(a.what)}: ${fmt(a.acres, 1)} acres; ${fmt(a.acres_inside_the_buffer, 1)} inside the buffer; ${fmt(a.acres_beyond_half_a_spacing_of_existing, 1)} beyond half a spacing of the unit's laterals and permits. Not held: ${esc(a.not_held)}.`],
+        ['Azimuth', `${fmt(i.azimuth_deg, 1)} degrees <span class="muted">${esc(i.sources.azimuth_deg)}</span>`],
+        ['Spacing', `${fmt(i.spacing_ft)} ft <span class="muted">${esc(i.sources.spacing_ft)}</span>`],
+        ['Clearance', `${fmt(i.clearance_ft)} ft <span class="muted">${esc(i.sources.clearance_ft)}</span>`],
+        ['Buffer', `${fmt(i.buffer_ft)} ft <span class="muted">${esc(i.sources.buffer_ft)}</span>`],
+        ['The unit now', `${fmt(e.unit_laterals_in_scene)} laterals in the scene, ${fmt(e.crossing_the_area)} crossing the area (${e.per_640_acres_crossing ?? '—'} a 640 acres); ${fmt(e.permits_in_unit)} permits in the unit, ${fmt(e.permits_unit_not_read)} whose unit is not read${e.permits_unit_not_read_counted ? ' (counted)' : ' (not counted)'}`],
+        ['Completed by year', Object.entries(e.completed_by_year).map(([y, n]) => `${y}: ${n}`).join(', ') || '—'],
+        ['First 12 months a 1,000 ft, own lease', e.first_12_liquids_per_1000_ft.n ? `${fmt(e.first_12_liquids_per_1000_ft.p50)} bbl <span class="muted">(${fmt(e.first_12_liquids_per_1000_ft.p90)} to ${fmt(e.first_12_liquids_per_1000_ft.p10)}, n ${e.first_12_liquids_per_1000_ft.n})</span>` : '—'],
+        ['Parent and child classes', Object.entries(e.parent_child).map(([k, n]) => `${esc(k)} ${n}`).join(', ') || '—']],
+        [['', x => `<span class="muted">${esc(x[0])}</span>`], ['', x => x[1]]]) +
+      `<h3>Corridors kept: ${fmt(d.corridors.length)}</h3>` + (d.corridors.length ? table(d.corridors, [['Corridor', c => c.id], ['Length, ft', c => c.length_ft],
+        ['Nearest existing, ft', c => c.nearest_existing_ft ?? 'none'], ['Unit top, ft deep', c => depth(c)]]) : '<p class="muted">No room at these settings.</p>') +
+      `<p class="muted small">Set aside: ${Object.entries(why).map(([k, n]) => `${n} ${esc(k)}`).join('; ') || 'none'}.</p>
+      <p class="row"><button type="button" id="invShow">Show the corridors in 3D</button><button type="button" id="invMd">The research report (Markdown)</button></p>
+      <h3>What the records cannot settle</h3><ul>${d.uncertainties.map(x => `<li><b>${esc(x.what)}</b>: ${esc(x.here)}</li>`).join('')}</ul>
+      <p class="muted small">${esc(d.said_as)}.</p>`;
+    $('#invShow').onclick = () => showView('viewer');
+    $('#invMd').onclick = async () => {
+      const rr = await fetch(`${API}/inventory`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body(), format: 'md' }) });
+      const blob = new Blob([await rr.text()], { type: 'text/markdown' }), a2 = document.createElement('a');
+      a2.href = URL.createObjectURL(blob); a2.download = `corridors-${$('#invUnit').value.replace(/\W+/g, '-').toLowerCase()}.md`; a2.click(); setTimeout(() => URL.revokeObjectURL(a2.href), 2000);
+    };
+  };
+  $('#invForm').onsubmit = e => { e.preventDefault(); run(); };
+  await run();
+}
 async function renderNotices() {
   const el = $('#ntBox'); if (!el) return;
   const r = await fetch(`${API}/notices`); const d = await r.json().catch(() => ({}));
@@ -1638,6 +1788,7 @@ function wire() {
   $('#btnShare').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); flash('The link to this view is copied.'); } catch (e) { flash('Copy the address bar: it holds this view.'); } };
   $('#btnSave').onclick = () => { writeHash(); const v = savedViews(); v.unshift({ name: `View ${v.length + 1}${state.selected !== null ? ' · ' + state.sc.wells[state.selected].api : ''}`, at: new Date().toISOString().slice(0, 16).replace('T', ' '), s: readHash() }); try { localStorage.setItem('subsurface.views.' + PID, JSON.stringify(v.slice(0, 30))); flash('Saved in this browser (Stories tab).'); } catch (e) { flash('This browser would not keep it.'); } };
   $('#btnCounty').onclick = toggleCounty;
+  $('#btnBasin').onclick = toggleBasin;
   $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
   $('#tl').oninput = e => setTime(+e.target.value);
   $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
@@ -1712,7 +1863,8 @@ async function boot() {
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
-    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer };
+    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView,
+    corridors: () => groups.inventory.children.length };
 }
 
 function frame(now) {
@@ -1720,7 +1872,7 @@ function frame(now) {
   if (tween) tween(now);
   playStep(now);
   controls.update();
-  countyLod();
+  countyLod(); basinLod();
   renderer.render(scene3, camera);
   if (state.sc) hud();
 }

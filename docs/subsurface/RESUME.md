@@ -13,6 +13,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
   `ACRE_SUBSURFACE` is on; `platform/app/vendor/three`: three.js 0.160.0 (VENDOR.md).
 - `data/subsurface/rrcgis/martin-sec70.json`: the map-service read round Section 70.
 - The Martin County demonstration runs end to end on real records (DEPLOYMENT.md has the five steps).
+- FINAL_REPORT.md answers the brief's nineteen questions; FEATURE_MATRIX.md is the state of every feature.
 
 ## Rules that hold here
 

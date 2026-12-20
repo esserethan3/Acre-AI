@@ -42,6 +42,8 @@
   documents checked) and opens the property workspace for the minerals, ownership and title tabs. Caught on the way:
   the research scope's prose names the survey (a grantee's name); it is not read, and the suite now checks the name
   reaches nothing. Suite 132; browser check 43.
+- 07:35 UTC. The gate on fb09f7ce: the three inherited ETL failures, every later block passing. The build report
+  written (FINAL_REPORT.md, and a page with the screenshots).
 
 ## Next
 

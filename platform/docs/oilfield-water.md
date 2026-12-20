@@ -6532,9 +6532,20 @@ record cites by hash is on `main`.
   this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
   terms, which passed in 143 seconds. Its smoke job, tests run 3806 (id 50560941638), passed every step from 00:44
   to 00:50 UTC, in 6.2 minutes, on its first attempt: its checkout took 49 seconds. #341 merged with a merge
-  commit, `0e65e0e2`, at 00:51 UTC. The push that merged it started the full job on main, run 3807 (id
-  50561645068), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  commit, `0e65e0e2`, at 00:51 UTC. The push that merged it ran the full job, run 3807 (id 50561645068), from 00:51
+  to 01:11 UTC: every suite and the type check passed, in 20.3 minutes, against run 3805's 20.1. The ETL suite took
+  10.0 minutes against 9.3, the app smoke 26 seconds against 37, the presentation suite 56 against 56, the portal
+  suite 144 against 128, the tenancy suite 43 against 43 and the type check 106 against 98; the checkout took 46
+  seconds against 62. The job ended 9.7 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #342:* the comparison table says a severe-weather record with no end year from its start,
+  `3fc23708`. `checks.sh` passed in full in 18.5 minutes (00:52 to 01:11 UTC), its ETL suite at 9,604 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3808 (id 50563520124), passed every step from 01:11 to 01:16 UTC, in
+  5.0 minutes, on its first attempt: its checkout took 62 seconds. #342 merged with a merge commit, `4c0ba056`, at
+  01:17 UTC. The push that merged it started the full job on main, run 3809 (id 50564107132), which had not ended
+  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
+  the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -9132,6 +9143,12 @@ line that needs another of the parcel's fields stays silent there, which is not 
   disagreement on the page, against the county's 138 at 0.23 feet a year, falling. The builder now says each as the
   page holds it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The
   film says the water-level trend as the aquifer's under the land", at the end of this file).
+- **For Ethan, 2026-12-20: the film's Bell County water line.** The same film says of the Bell County tract "It
+  sits over the Edwards / Trinity aquifer, in the Clearwater UWCD.", and the voice reads it "the Edwards or Trinity
+  aquifer". TWDB's major-aquifer map places both under the tract, one above the other, and the caption reads as one
+  aquifer by a name close to the Edwards-Trinity's, which the film says of the Gillespie County tract. The builder
+  now says "the Edwards and Trinity aquifers"; the film says it right only once it is built and recorded again,
+  which is Ethan's to decide ("The film says two aquifers under a tract as two", at the end of this file).
 - **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
   Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
   wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
@@ -21890,3 +21907,23 @@ desk's head.
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the table's row
 in `app.js`.
+
+## The film says two aquifers under a tract as two (2026-12-20)
+
+**What was wrong.** The parcel's major-aquifer field joins every aquifer TWDB's major-aquifer map places at its
+point, and at the Bell County tract of the Central Texas film it reads "Edwards / Trinity": the Edwards and the
+Trinity, one above the other. The narration builder said it as one aquifer, "It sits over the Edwards / Trinity
+aquifer", a name close to the Edwards-Trinity's, which the film says of the Gillespie County tract; and the voice,
+which reads " / " as "or", said "the Edwards or Trinity aquifer", one or the other, where the map places both. The
+line of every county and the short film's water line said the field the same way, and the short film's line for a
+tract with no certificated provider would have said a missing aquifer or district as it is stored, "None" or "NONE".
+
+**The change.** The builder says each aquifer the field names: "It sits over the Edwards and Trinity aquifers, in
+the Clearwater UWCD.", and one as before, "the Trinity aquifer". A point inside two districts on TCEQ's layer, the
+Edwards Aquifer Authority's and another's, is in both, and the short film's line leaves out an aquifer or a district
+the record does not hold. The film recorded on 18 October 2026 keeps its line, and a note for Ethan in the to-do list
+says so ("For Ethan, 2026-12-20: the film's Bell County water line").
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the aquifers
+said from the field, two as two and one by its own name; a pair of districts said as both; and the three water lines
+saying them through the builder's helpers.

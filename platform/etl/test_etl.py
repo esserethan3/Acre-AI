@@ -57195,6 +57195,34 @@ check("(${v.through ? v.since + '\u2013' + v.through : 'since ' + v.since})" in 
       "start where it does not")
 del _srcsn19
 
+# -------------------- the film says two aquifers under a tract as two (2026-12-20)
+# The parcel's major-aquifer field joins every aquifer TWDB's map places at its point: "Edwards / Trinity" at the Bell
+# County tract of the Central Texas film. The builder said it as one aquifer, "It sits over the Edwards / Trinity
+# aquifer", and the voice, which reads " / " as "or", said "the Edwards or Trinity aquifer". It now says "the Edwards
+# and Trinity aquifers", and a point inside two districts on TCEQ's layer is in both.
+print("\nthe film says two aquifers under a tract as two")
+_srcaq20 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsaq20 = {}
+for _naq20 in ("named", "join", "parts", "aquifers_said", "districts_said"):
+    exec(_re.search(r"^def " + _naq20 + r"\(.*?(?=^\S)", _srcaq20, _re.M | _re.S).group(0), _nsaq20)
+_asaq20, _dsaq20 = _nsaq20["aquifers_said"], _nsaq20["districts_said"]
+check(_asaq20("Edwards / Trinity") == "the Edwards and Trinity aquifers"
+      and _asaq20("Trinity") == "the Trinity aquifer" and _asaq20("Edwards-Trinity") == "the Edwards-Trinity aquifer"
+      and _asaq20("NONE") is None and _asaq20(None) is None and _asaq20("") is None,
+      "the film says each aquifer TWDB's map places under a tract, two as two, and one by its own name")
+check(_dsaq20("Clearwater UWCD") == "the Clearwater UWCD"
+      and _dsaq20("Edwards Aquifer Authority / Uvalde County UWCD")
+      == "the Edwards Aquifer Authority and the Uvalde County UWCD" and _dsaq20("NONE") is None,
+      "the film says a point inside two districts is in both")
+check('f" over {aquifers_said(aq)}" if aq else ""' in _srcaq20
+      and 'f", over {aquifers_said(aq)}." if aq else "."' in _srcaq20
+      and 'k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))' in _srcaq20
+      and "{ko.get('aquifer')}" not in _srcaq20 and "{ko.get('gcd')}" not in _srcaq20
+      and '"It sits over the " + aq' not in _srcaq20,
+      "the walkthrough, every county and the short film's water lines say the aquifers and districts through the "
+      "helpers, never the joined field as it stands")
+del _srcaq20, _nsaq20, _naq20, _asaq20, _dsaq20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

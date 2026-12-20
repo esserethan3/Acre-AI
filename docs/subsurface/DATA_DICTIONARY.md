@@ -70,3 +70,5 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `recent` | transfers [lease, month, in or out, other number] and completions [api, date, horizontal] |
 | `bores/<county>.json.gz` | `now` and `last`: {api8: number} |
 | table `subsurface_operator_watch` | workspace, number, since, items seen, note, user id, when |
+| table `subsurface_notices` | workspace, kind (operator, alert, article), what it concerns, the items it reports, |
+| | its summary, the provider and what became of it there, when it was read |

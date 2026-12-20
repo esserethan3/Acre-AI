@@ -270,6 +270,11 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const dec = await page.$('.arBody [data-dec=approve]');
   if (dec) { await dec.click(); await page.waitForFunction(() => /approved/.test(document.querySelector('#arList').textContent), null, { timeout: 60000 }); }
   check(/approved/.test(await page.textContent('#arList')), 'activity: an administrator approves a draft; it stays in the workspace');
+  // notices: one sweep over what the workspace follows; each change kept once in the workspace, nothing sent
+  await page.click('#ntSweep');
+  await page.waitForFunction(() => /new notice/.test(document.querySelector('#arMsg').textContent), null, { timeout: 120000 }).catch(() => null);
+  const ntm = (await page.textContent('#arMsg')).trim(), ntb = await page.textContent('#ntBox');
+  check(/^Checked .*new notices?\.$/.test(ntm) && /Provider: outbox/.test(ntb) && /Nothing is sent/.test(ntb), `notices: a sweep of what the workspace follows (${ntm})`);
   await page.click('.tabs button[data-view=viewer]');
   // layer order: the first in the panel is drawn over the rest where they are see-through; kept in the address
   for (let i = 0; i < 12; i++) await page.click('#layerList [data-up="forms"]');

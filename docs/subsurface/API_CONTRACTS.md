@@ -69,6 +69,10 @@ Each route, its parameters, then what it answers:
 - `GET /operators/watch`, `POST /operators/watch` with `{"operator_no", "since", "note"}` (analyst or administrator;
   409 if followed already, 422 for a start before 2000), `POST /operators/watch/{id}/seen`, `/remove`: the
   workspace's followed numbers with what the stores list since the date, new or seen. Nothing is sent.
+- `POST /sweep` (analyst or administrator): one check of what the workspace follows (operator numbers, saved
+  supplies not closed, the properties it has drafts for); `checked` counts, the `new` notices with their items, the
+  provider. `GET /notices`: the workspace's notices, newest first, with `unread`. `POST /notices/{id}/read`. Nothing
+  is sent by the default provider.
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

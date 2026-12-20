@@ -62,6 +62,9 @@ permits seen (only later ones are new), adds notes (research tasks, calls made) 
 2025-11-08: 25 permits, 327,744 ft of planned lateral, 12.9 to 18.5 million barrels at the 565 nearby completions'
 intensity.
 
+A sweep (`POST /sweep`, or `notices.py` for a scheduler) keeps a notice of the permits near each saved supply that
+were neither acknowledged nor noticed before, once each; nothing is sent by default.
+
 ## Not yet built
 
 Aquifer tops and bases as surfaces; groundwater district boundaries in 3D (the integration's Water tab reads them

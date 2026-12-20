@@ -1348,12 +1348,28 @@ const FACT_HOW = { count: 'counted', min: 'the least of', max: 'the most of', co
   units: 'landing units inferred against the filed tops', own_count: 'wells reporting their own production', own_liquids: 'their own oil and condensate to date',
   water_bbl: 'FracFocus base water, summed, in barrels', water_estimate: 'the comparables\' intensity times each lateral', comparables: 'disclosed completions in the scene',
   own_first: 'the first month of their own production', older_permits: 'older open permits left out' };
+async function renderNotices() {
+  const el = $('#ntBox'); if (!el) return;
+  const r = await fetch(`${API}/notices`); const d = await r.json().catch(() => ({}));
+  if (!r.ok) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="arhead"><h3>Notices <span class="muted small">${fmt(d.unread)} unread</span></h3><button type="button" id="ntSweep">Check what this workspace follows now</button></div>
+    <p class="muted small">${esc(d.said_as)} Provider: ${esc(d.provider)}.</p>` + (d.notices.length ? `<ul class="ntlist">${d.notices.slice(0, 30).map(n => `<li class="${n.read_at ? 'muted' : ''}" data-nid="${n.id}"><span class="pill">${esc(n.kind)}</span> ${esc(n.summary)} <span class="muted small">${esc(new Date(n.at * 1000).toISOString().slice(0, 16).replace('T', ' '))} UTC · ${esc(n.status)}</span>${n.read_at ? '' : ` <button type="button" data-nread="${n.id}">Mark read</button>`}</li>`).join('')}</ul>` : '<p class="muted small">No notice yet: follow an operator number or save a water supply, then check.</p>');
+  $('#ntSweep').onclick = async () => {
+    $('#ntSweep').disabled = true; $('#ntSweep').textContent = 'Checking…';
+    const rr = await fetch(`${API}/sweep`, { method: 'POST' }); const dd = await rr.json().catch(() => ({}));
+    await renderNotices();
+    const pl = (n, one, many) => `${fmt(n)} ${n === 1 ? one : (many || one + 's')}`;
+    const m = $('#arMsg'); if (m) m.textContent = rr.ok ? `Checked ${pl(dd.checked.operators, 'operator number')}, ${pl(dd.checked.alerts, 'supply', 'supplies')} and ${pl(dd.checked.properties, 'property', 'properties')}: ${pl(dd.new.length, 'new notice')}.` : (dd.detail || rr.statusText);
+  };
+  $$('[data-nread]', el).forEach(b => b.onclick = async () => { await fetch(`${API}/notices/${b.dataset.nread}/read`, { method: 'POST' }); renderNotices(); });
+}
 async function activityView(el) {
   el.innerHTML = `<h2>Activity</h2>
     <p class="note"><b>Drafts from the records, held for review.</b> Each article is set from fixed sentences; every figure in it is a fact worked out from the wells it names, and is worked out again before an administrator can approve it. Operators appear only as Commission numbers. Approval keeps an article in this workspace: nothing here is published, sent or posted.</p>
     <form id="arGen" class="row artools"><label>New since <input id="arSince" type="date"></label><button type="submit">Generate drafts from the records</button>
       <label>Show <select id="arStatus"><option value="">all but superseded</option><option value="draft">drafts</option><option value="approved">approved</option><option value="rejected">rejected</option><option value="superseded">superseded</option></select></label></form>
-    <div id="arMsg" class="muted small">&nbsp;</div><div id="arList" class="arlist">Reading…</div>`;
+    <div id="arMsg" class="muted small">&nbsp;</div><div id="ntBox" class="ntbox"></div><div id="arList" class="arlist">Reading…</div>`;
+  renderNotices();
   const list = async () => {
     const st = $('#arStatus').value;
     const r = await fetch(`${API}/articles${st ? '?status=' + st : ''}`); const d = await r.json().catch(() => ({}));

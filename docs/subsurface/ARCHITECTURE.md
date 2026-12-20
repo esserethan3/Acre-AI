@@ -20,6 +20,8 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          gltf.py       the scene as binary glTF, built by hand (no library), checked by the Khronos validator
          operators.py  every operator number statewide from the held stores: profiles, bores, transfers;
                        the workspace's followed numbers
+         notices.py    one sweep of what a workspace follows: a notice of each change, once, through the
+                       portal's provider (the outbox unless sending is set up and switched on)
          articles.py   activity drafts from the records by fixed templates; each fact checked again before
                        approval; revisions for corrections; never published
          economics.py  a well's fitted months, a new well on the type curve, or a water supply, priced on stated

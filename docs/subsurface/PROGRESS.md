@@ -93,6 +93,11 @@
   order is the draw order (the first drawn over the rest where they are see-through), kept in the address and saved
   views, with a way back to the default. Browser check 65 of 65.
 
+- Notices (`notices.py`): one sweep of what a workspace follows (operator numbers, saved supplies, the properties it
+  drafts articles for) keeps a notice of each change once, through the portal's provider, which sends nothing by
+  default; the route, the command a scheduler would run, and the Activity tab's list. One table,
+  `subsurface_notices`. Suite 253 of 253; browser check 66 of 66.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

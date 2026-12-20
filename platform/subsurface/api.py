@@ -27,6 +27,8 @@ scene. Nothing here writes to the portal's database.
     POST /operators/watch    {"operator_no", ...}  follow a number; nothing is sent
     POST /operators/watch/{id}/seen|remove         keep what is listed now as seen; stop following
     GET  /operators/{no}?pid=                      a number's profile, statewide, and its bores in the scene
+    POST /sweep                                    check what the workspace follows, once; notices of what is new
+    GET  /notices, POST /notices/{id}/read         the workspace's notices (notices.py); nothing is sent
     GET  /formations/map?pid=&kind=&unit=&lower=   a unit's structure, the interval to a deeper top, or the distance to
                                                    the nearest pick, gridded, with contours and the picks
     POST /articles/generate  {"pid", "since"}      drafts from the records round a property; never published
@@ -58,7 +60,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
-from . import county as CO, gltf as GL, operators as OP, surveys as SV
+from . import county as CO, gltf as GL, notices as NO, operators as OP, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -76,6 +78,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
         AR.ensure(con)
         AL.ensure(con)
         OP.ensure(con)
+        NO.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -618,6 +621,42 @@ def operator_profile(request: Request, no: str, pid: str | None = None, radius_m
                          "under_property": sum(1 for w in ws if ((w.get("relation") or {})
                                                                  .get("path_under_property_plan_ft") or 0) > 0)}
     return p
+
+
+# ------------------------------------------------------------------------------------------------- notices --
+@router.post("/sweep")
+def notices_sweep(request: Request):
+    """Check once what the workspace follows (operator numbers, saved water supplies, the properties it drafts
+    articles for) and keep a notice of each change not noticed before. A scheduler may call this after the stores
+    are refreshed, or run notices.py; none is set up here."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    q, q1, x = _db()
+    return NO.sweep(u["workspace_id"], q, q1, x, user_id=u.get("id"),
+                    scene_for=lambda pid: scene_for(pid, ARTICLE_RADIUS_MI, u))
+
+
+@router.get("/notices")
+def notices_list(request: Request):
+    u = _user(request)
+    q, _q1, _x = _db()
+    rows = q("select * from subsurface_notices where workspace_id=? order by at desc, id desc limit 200",
+             (u["workspace_id"],))
+    out = [NO.row_to_notice(r) for r in rows]
+    return {"notices": out, "unread": sum(1 for n in out if not n["read_at"]), "provider": NO.provider().name,
+            "said_as": NO.SAID_AS}
+
+
+@router.post("/notices/{nid}/read")
+def notice_read(request: Request, nid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, q1, x = _db()
+    if not q1("select id from subsurface_notices where id=? and workspace_id=?", (nid, u["workspace_id"])):
+        raise HTTPException(404, "no such notice in this workspace")
+    x("update subsurface_notices set read_at=coalesce(read_at, ?) where id=? and workspace_id=?",
+      (time.time(), nid, u["workspace_id"]))
+    return {"id": nid}
 
 
 # ------------------------------------------------------------------------------------------- the formation maps --

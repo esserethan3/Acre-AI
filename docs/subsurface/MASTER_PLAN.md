@@ -30,8 +30,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Activity articles, water alerts and the operator profiles worked out after each store refresh (the readers
-   and the builder exist; the job does not).
+1. A scheduler to run `operators.py --build` and `notices.py --db` after each store refresh: both exist and are
+   tested; none is set up, which is a deployment decision.
 2. Infrastructure and district rules in the alerts' priority, once they can be read for a place.
 3. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.
 4. Basin-scale tiles for counties at a time (aggregated draw, level of detail); leases and units from the county

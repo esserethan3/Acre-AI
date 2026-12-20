@@ -1422,6 +1422,128 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"the operators ({type(exc).__name__}: {exc})")
 
 
+# ------------------------------------------------------------------------------------------------- notices --
+print("notices")
+
+
+def _notices() -> None:
+    """A sweep over what a workspace follows: a notice of each change two reads observed, once; nothing sent by the
+    default provider; the routes, another workspace, and the command a scheduler would run."""
+    import sqlite3
+    import tempfile
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, notices as NO
+
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "viewer": {"id": 2, "role": "viewer", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    cl = TestClient(app)
+    b = "/api/v1/subsurface"
+    for k in ("ACRE_INTEGRATION_NOTIFY", "ACRE_INTEGRATION_NOTIFY_LIVE"):
+        os.environ.pop(k, None)
+    w = cl.post(f"{b}/operators/watch", json={"operator_no": "217012", "since": "2025-06-01"}).json()
+    a = cl.post(f"{b}/alerts", json={"label": "a test supply", "lat": 32.42992, "lon": -101.890252, "max_miles": 6,
+                                      "supply_bpd": 20000}).json()
+    s1 = cl.post(f"{b}/sweep").json()
+    kinds = {n["kind"]: n for n in s1["new"]}
+    check(set(kinds) == {"operator", "alert"} and len(kinds["operator"]["items"]) == w["activity"]["listed"]
+          and len(kinds["alert"]["items"]) == a["evaluation"]["count"],
+          "a sweep: a notice for the followed number's listed items and one for the supply's new permits")
+    check(all(n["provider"] == "outbox" and "nothing sent" in n["status"] for n in s1["new"]),
+          "the default provider keeps notices in the outbox and sends nothing")
+    check(not cl.post(f"{b}/sweep").json()["new"], "a second sweep finds nothing it has not noticed before")
+    x("update subsurface_notices set items_json=? where kind='operator'", (json.dumps(kinds["operator"]["items"][1:]),))
+    s3 = cl.post(f"{b}/sweep").json()["new"]
+    check(len(s3) == 1 and s3[0]["items"] == kinds["operator"]["items"][:1],
+          "an item not noticed before is noticed alone, not the list again")
+    cl.post(f"{b}/operators/watch/{w['id']}/seen")
+    cl.post(f"{b}/alerts/{a['id']}/acknowledge")
+    x("delete from subsurface_notices")
+    check(not cl.post(f"{b}/sweep").json()["new"], "items marked seen, and permits acknowledged, make no notice")
+    pid = "tx:48317:a346:bB:s70"
+    g = cl.post(f"{b}/articles/generate", json={"pid": pid}).json()
+    n0 = len(cl.post(f"{b}/sweep").json()["new"])
+    x("delete from subsurface_articles where id=?", (g["created"][0],))
+    s4 = cl.post(f"{b}/sweep").json()
+    check(n0 == 0 and s4["checked"]["properties"] == 1 and len(s4["new"]) == 1 and s4["new"][0]["kind"] == "article"
+          and "nothing is published" in s4["new"][0]["summary"],
+          "a property's drafts: none to notice while the records stand; a story made again is noticed for review")
+    lst = cl.get(f"{b}/notices").json()
+    nid = lst["notices"][0]["id"]
+    check(lst["unread"] == len(lst["notices"]) > 0 and lst["provider"] == "outbox",
+          "the workspace's notices, newest first, unread")
+    check(cl.post(f"{b}/notices/{nid}/read", headers={"x-test-user": "viewer"}).status_code == 403
+          and cl.post(f"{b}/notices/{nid}/read").status_code == 200
+          and cl.get(f"{b}/notices").json()["unread"] == lst["unread"] - 1
+          and not cl.get(f"{b}/notices", headers={"x-test-user": "other"}).json()["notices"]
+          and cl.post(f"{b}/sweep", headers={"x-test-user": "viewer"}).status_code == 403,
+          "marked read by an analyst; a viewer can neither sweep nor mark; another workspace sees none")
+    os.environ["ACRE_INTEGRATION_NOTIFY"] = "webhook"
+    try:
+        st = NO.provider().deliver({"kind": "operator"})
+    finally:
+        os.environ.pop("ACRE_INTEGRATION_NOTIFY", None)
+    check(st.startswith("not sent"), f"a webhook provider without its address and live switch sends nothing ({st})")
+    with tempfile.TemporaryDirectory() as tmp:
+        db = os.path.join(tmp, "portal.sqlite3")
+        c2 = sqlite3.connect(db)
+        from subsurface import operators as OP
+
+        OP.ensure(c2)
+        c2.execute("insert into subsurface_operator_watch (workspace_id, operator_no, since, seen_json, created_at) "
+                   "values (7, '217012', '2025-06-01', '[]', 0)")
+        c2.commit()
+        c2.close()
+        import contextlib
+        import io
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = NO.main(["--db", db])
+        c3 = sqlite3.connect(db)
+        n = c3.execute("select count(*) from subsurface_notices where workspace_id=7").fetchone()[0]
+        c3.close()
+        check(rc == 0 and n == 1 and "workspace 7: 1 new notice by outbox" in buf.getvalue(),
+              "the command a scheduler would run sweeps every workspace in a portal database")
+    con.executescript(NO.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_notices'"), "the rollback drops the table")
+
+
+try:
+    _notices()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the notices ({type(exc).__name__}: {exc})")
+
+
 def _api_extra(cl, pid: str, sc: dict) -> None:
     """The routes added since the first commit: the glTF export, the county, the formation maps, the economics."""
     r = cl.get("/api/v1/subsurface/export", params={"pid": pid, "fmt": "glb"})

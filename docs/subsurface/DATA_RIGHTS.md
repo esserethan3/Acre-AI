@@ -33,6 +33,10 @@
   the bores' own figures from the held stores, and no operator, lease, field or well name is read, kept or returned;
   a filed formation name is read through the crosswalk into a unit and never kept as filed. A workspace's followed
   numbers stay in its own table (`subsurface_operator_watch`), with user ids only; nothing is sent from it.
+- **Notices** are kept in the workspace's own table (`subsurface_notices`): a summary and the items (API numbers,
+  lease and operator numbers, article ids) of what the records added. They leave the machine only through the
+  portal's notice provider when the deployment sets one to send and switches it on, which needs the operator's
+  authorization; by default nothing is sent.
 - **Shared views** carry the camera, layers and selection in the address; they open only for a signed-in user of a
   workspace on a plan with the module, so a shared link exposes nothing to anyone else.
 - **Ownership.** A well under a tract is not an interest in it; footage under a tract is not a production

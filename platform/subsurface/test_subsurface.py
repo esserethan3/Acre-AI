@@ -476,6 +476,16 @@ try:
     check(names and not any(n in blob for n in names if len(n) > 3), "no operator or lease name reaches the scene")
     blob_r = REP.html(sc).upper() + REP.markdown(sc).upper() + REP.wells_csv(sc).upper()
     check(not any(n in blob_r for n in names if len(n) > 3), "nor the report or its exports")
+    scope_p = os.path.join(SC.RECORDS, "martin", "dossiers", "sec70-blk-b", "scope.json")
+    scope = json.load(open(scope_p, encoding="utf-8"))
+    sv_name = str((scope.get("survey") or {}).get("survey") or "").strip().upper()
+    check(len(sv_name) > 3 and sv_name not in blob and sv_name not in blob_r
+          and sv_name not in REP.months_csv(sc).upper(),
+          "the survey's name (a grantee's) reaches neither the scene nor the report and exports")
+    res = (sc["property"]["dossier"] or {}).get("research") or {}
+    check(res.get("collections_searched") and res.get("workspace", "").startswith("/property?uid=")
+          and all(not isinstance(v, str) or k in ("workspace", "said_as") for k, v in res.items()),
+          "the county research is linked by its counts and the property workspace, never by its prose")
     q = REP.questions(sc)
     check(
         any("does not name" in x for x in q),

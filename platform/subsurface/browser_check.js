@@ -106,6 +106,10 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     const body = await r.text();
     check(r.status() === 200 && re.test(body), `${q} answers`);
   }
+  // the land research: counts and the property workspace, never the research's own prose
+  await page.evaluate(() => window.__subsurface.select(null));
+  const land = await page.evaluate(() => ({ text: document.querySelector('#inspector').innerText, href: (document.querySelector('#inspector a.btnlink') || {}).getAttribute ? document.querySelector('#inspector a.btnlink').getAttribute('href') : '' }));
+  check(/land, minerals and title research/i.test(land.text) && /^\/property\?uid=/.test(land.href), 'the property card links the county research and the property workspace');
   // production: a well's own months with fitted curves, a shared lease with its modelled allocation, the tab
   const picks = await page.evaluate(() => {
     const ws = window.__subsurface.state.sc.wells, mo = w => ((w.production || {}).monthly || {});

@@ -221,12 +221,33 @@ def resolve(pid: str) -> dict:
             }
         except Exception:  # noqa: BLE001
             pass
+        dossier["research"] = _research(AR, county, did, pid)
     if not out["boundaries"]:
         out["notes"].append("no polygon for this survey unit is held: run platform/subsurface/rrcgis.py for its area")
     return out
 
 
 P16_TRACT_KEYS = ("tract", "id", "beginning_acres", "allocated_acres")
+
+
+def _research(AR, county: str, did: str, pid: str) -> dict:
+    """What the county research holds, by count only: its findings quote documents, its checks name who read them,
+    and its scope's prose names the survey (a grantee's name), so none of them is read into a scene. The research
+    itself is the property workspace's (integration)."""
+    d = AR.dossier_dir(county, did)
+    sc = AR._json(os.path.join(d, "scope.json"), {}) or {}
+    findings = AR._json(os.path.join(d, "findings.json"), []) or []
+    checks = AR._json(os.path.join(d, "checks.json"), {}) or {}
+    docs = [k for k in checks if k != "privacy_boxes"]
+    return {
+        "collections_searched": len(sc.get("collections") or []),
+        "findings": len(findings) if isinstance(findings, list) else None,
+        "documents_checked": len(docs),
+        "search_limits": len(sc.get("search_limits") or []),
+        "workspace": f"/property?uid={pid}",
+        "said_as": "the county's deed, lease and title research for the tract: its findings, documents, ownership and "
+        "minerals tabs are in the property workspace. Nothing here determines a mineral or leasehold interest.",
+    }
 
 
 def _p16(p) -> dict | None:

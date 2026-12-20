@@ -681,6 +681,13 @@ function propertyCard() {
   h += '<h4>The wells</h4>' + dl([['Well bores in the scene', fmt(c.wells)], ['Horizontal', fmt(c.horizontal)], ['Paths under the property', fmt(c.under_property)],
     ['Surface locations on it', fmt(c.surface_on_property)], ...Object.entries(c.by_class).sort().map(([k, v]) => [`Class ${k}`, fmt(v)])]);
   h += `<div class="note">${esc(sc.store.store)}, production to ${esc(sc.store.production_latest_month)}; the scene built ${esc(sc.built)}.</div>`;
+  const rs = (p.dossier || {}).research;
+  if (rs) {
+    const p16 = sc.wells.filter(w => (w.relation || {}).p16_tracts).length;
+    h += '<h4>Land, minerals and title research</h4>' + dl([['Collections searched', fmt(rs.collections_searched)], ['Findings', fmt(rs.findings)],
+      ['Documents checked', fmt(rs.documents_checked)], ['Wells with P-16 acreage tracts', fmt(p16)]]) +
+      `<div class="note">${esc(rs.said_as)}</div><p><a class="btnlink" href="${esc(rs.workspace)}">Open the property workspace (minerals, ownership, title)</a></p>`;
+  }
   h += '<h4>Limitations</h4><ul>' + (sc.limitations || []).map(l => `<li>${esc(l)}</li>`).join('') + '</ul>';
   return h;
 }

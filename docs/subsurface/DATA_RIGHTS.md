@@ -12,7 +12,9 @@
   name from the dossier's export reaches the production figures. A person who wants a number's name looks it up in
   the Commission's organization query; nothing here does.
 - **Titles.** A property's title is built from its numbers (section, block, abstract, county), never from a survey's
-  name.
+  name. The county research's scope describes its search in prose that names the survey, its findings quote
+  documents and its checks record who read them: the scene takes only their counts, and links the property workspace
+  for the rest. The suite reads the survey's name from the dossier and checks it reaches no scene, report or export.
 - **Public records.** The Railroad Commission's, TWDB's and FracFocus's records are public; FracFocus's trade names,
   suppliers and ingredient lists are not kept. The map-service reads are small, robots-checked and recorded.
 - **Parcel outlines** stay in the portal's cache (`cad_local/outlines`), never in git, without owner fields.

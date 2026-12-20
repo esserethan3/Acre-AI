@@ -42,7 +42,8 @@ it in a running portal with real records.
 | Operators | profiles and comparison by P-5 number (numbers only) | Verified end to end |
 | Operators | watchlist | Not started |
 | Land | survey polygon, roll and drawn acreage, footage under, P-16 tracts' acres | Verified end to end |
-| Land | leases, units, depth-limited interests from the county research | Not started (integration holds instruments) |
+| Land | the county research linked: counts on the property card, a link to the workspace | Verified end to end |
+| Land | leases, units, depth-limited interests drawn in 3D | Not started (needs mapped instruments) |
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |

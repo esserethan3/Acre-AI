@@ -38,6 +38,10 @@
 - Phase 3, surveys: a person's directional survey as text, read, computed and checked against the records, held for
   an administrator other than the uploader; once accepted the well is class A in that workspace alone. One table,
   `subsurface_surveys`, created on bind; `surveys.ROLLBACK` removes it. Suite 130 of 130; browser check 42 of 42.
+- Phase 6, land: the property card links the county research by its counts (6 collections searched, 5 findings, 6
+  documents checked) and opens the property workspace for the minerals, ownership and title tabs. Caught on the way:
+  the research scope's prose names the survey (a grantee's name); it is not read, and the suite now checks the name
+  reaches nothing. Suite 132; browser check 43.
 
 ## Next
 

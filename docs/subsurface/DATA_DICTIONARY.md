@@ -11,6 +11,8 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `ground_ft`, `ground_basis` | the wells' median filed elevation; the ground is drawn flat at it |
 | `property` | `pid`, `unit`, `county`, `dossier`, `accounts[]`, `acreage`, `notes` |
 | `property.dossier` | the title, built from numbers; the Commission list's ids and acres only |
+| `property.dossier.research` | the county research by count only (collections, findings, documents checked) |
+| | and the property workspace's address; never its findings' quotes, its checkers or its scope's prose |
 | `property.accounts[]` | number, roll acres, drawn acres, whether in the parcel inventory |
 | `boundaries[]` | `kind` (survey, appraisal), `rings` (local), `rings_wgs84`, `acres` (measured), `source`, `read` |
 | `wells[]` | see below |

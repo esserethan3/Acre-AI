@@ -4,22 +4,23 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-130 of 130 checks passed (78 at the first commit, b7af74ed; 26 added with production; 8 with the report's
-production section, the months CSV, the workbook, the PDF route and the fit grades; 18 with the survey queue: a
-synthetic survey made in the test, read, refused without a header or with one station, computed against its own
-columns to 0.01 ft, ending at the bottom-hole spot, refused as magnetic without a declination or as grid without a
-system, a state plane convergence, and the upload, the four-eyes decision, class A in one workspace and not in
-another, the queue and the rollback). The production checks: Arps'
-curves against their formulas; the hyperbolic tending to the exponential and equal to the harmonic at b of one; the
-modified hyperbolic continuous where it turns exponential, at its terminal decline; a synthetic hyperbolic recovered
-by the fit (qi to 1 per cent, Di to 2, b to 0.03, R² above 0.999) and preferred to the exponential by AIC; a
-forecast said not to be reserves; a month with no report kept apart from a filed nought; too few months not fitted;
-a shared lease neither fitted nor given a per-foot figure; the extract's keys and operator runs; the months held
-against the wells store's own sums (210 identical, 1 within 1 per cent, none apart); an allocation adding back to its
-lease by every rule; a bore's share ending when it moves to a lease of its own; a well on production before 1993
-given no first months and no fit; the scene's figures, fits and allocations; groups counted by basis; an operator's
-leases summed once and the operator a number; the type curve's percentiles in order; no dossier name in the
-production figures; the five new routes and their refusals.
+132 of 132 checks passed (the last two: the survey's name, read from the dossier, reaches no scene, report or
+export; the county research is linked by its counts and the property workspace). Before them, 130 (78 at the first
+commit, b7af74ed; 26 added with production; 8 with the report's production section, the months CSV, the workbook,
+the PDF route and the fit grades; 18 with the survey queue: a synthetic survey made in the test, read, refused
+without a header or with one station, computed against its own columns to 0.01 ft, ending at the bottom-hole spot,
+refused as magnetic without a declination or as grid without a system, a state plane convergence, and the upload,
+the four-eyes decision, class A in one workspace and not in another, the queue and the rollback). The production
+checks: Arps' curves against their formulas; the hyperbolic tending to the exponential and equal to the harmonic at
+b of one; the modified hyperbolic continuous where it turns exponential, at its terminal decline; a synthetic
+hyperbolic recovered by the fit (qi to 1 per cent, Di to 2, b to 0.03, R² above 0.999) and preferred to the
+exponential by AIC; a forecast said not to be reserves; a month with no report kept apart from a filed nought; too
+few months not fitted; a shared lease neither fitted nor given a per-foot figure; the extract's keys and operator
+runs; the months held against the wells store's own sums (210 identical, 1 within 1 per cent, none apart); an
+allocation adding back to its lease by every rule; a bore's share ending when it moves to a lease of its own; a well
+on production before 1993 given no first months and no fit; the scene's figures, fits and allocations; groups
+counted by basis; an operator's leases summed once and the operator a number; the type curve's percentiles in order;
+no dossier name in the production figures; the five new routes and their refusals.
 
 The first commit's 78: minimum curvature (exact vertical, straight and circular-arc cases; a point between
 stations on the arc; the 359-to-1 turn; the small-dogleg series; three surveys against wellpathpy 0.5.0 to a
@@ -43,7 +44,8 @@ was 2.7e-12 ft. (wellpathpy was installed in a scratch environment, not as a dep
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-42 of 42 checks passed with the survey queue (an analyst's upload waits; the Surveys tab shows the form and
+43 of 43 checks passed with the property card's research block and its link to the property workspace;
+before it, 42 of 42 with the survey queue (an analyst's upload waits; the Surveys tab shows the form and
 the queue; an administrator rejects it there, leaving the scene as it was). Before it, 39 of 39 with production
 (2026-12-20, about 07:00 UTC): the 32 below and seven more: a fitted well of
 its own lease and a shared-lease allocation in the scene; the first drawn with four curves said to be modelled; the

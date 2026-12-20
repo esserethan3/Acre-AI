@@ -137,3 +137,5 @@ canvas.chart.wide { height: 260px; max-width: 900px; }
 .svform .wide { grid-column: 1 / -1; } .svform textarea { font: 12px/1.4 var(--mono); background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
 .svform input, .svform select { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; }
 .svform label.row { flex-direction: row; align-items: center; gap: 6px; }
+a.btnlink { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; text-decoration: none; }
+a.btnlink:hover { border-color: var(--accent); }

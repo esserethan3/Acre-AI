@@ -57312,6 +57312,41 @@ check(_nsdp20["_both"]("Edwards / Trinity") == "Edwards and Trinity" and _nsdp20
       "districts or two aquifers as both")
 del _rdp20, _lndp20, _pAdp20, _pBdp20, _ln1dp20, _wdp20, _mmdp20, _nsdp20, _ajdp20, _pjdp20
 
+# -------------------- the Edwards Aquifer Authority's rules reach the Edwards alone (2026-12-20)
+# The Authority's rules apply to "the Edwards Aquifer within the Authority's boundaries" (its entry's applies_to), and
+# its boundaries take in whole counties where TWDB's maps place other aquifers under much of the land. A parcel
+# stamped "Edwards Aquifer Authority / Medina County GCD" was read by the Authority's rules, the first held, wherever
+# it lay. Where no Edwards is mapped under it, the water read, the presentation's thresholds and the letters' district
+# questions now read the other district.
+print("\nthe Edwards Aquifer Authority's rules reach the Edwards alone")
+import readiness as _rdea20                                          # noqa: E402
+_stea20 = "Edwards Aquifer Authority / Medina County GCD"
+_pkea20 = lambda aq: (_rdea20.district_rule(_stea20, {"parcel.major_aquifer": aq}) or ("",))[0]  # noqa: E731
+check((_rdea20.district_rule(_stea20) or ("",))[0] == "Edwards Aquifer Authority"
+      and _pkea20("Trinity") == "Medina County Groundwater Conservation District"
+      and _pkea20("Edwards-Trinity (Plateau)") == "Medina County Groundwater Conservation District"
+      and _pkea20("Edwards / Trinity") == "Edwards Aquifer Authority" and _pkea20("NONE") == "Edwards Aquifer Authority"
+      and _pkea20(None) == "Edwards Aquifer Authority"
+      and (_rdea20.district_rule("Comal Trinity GCD / Edwards Aquifer Authority", {"parcel.major_aquifer": "Trinity"})
+           or ("",))[0] == "Comal Trinity Groundwater Conservation District",
+      "with no Edwards mapped under the parcel the Authority is passed over for the other district; with the Edwards "
+      "mapped, or nothing mapped, or no record given, the first district held is read as before")
+_wea20 = _rdea20.water_readiness({"parcel.gcd": _stea20, "parcel.major_aquifer": "Trinity", "parcel.county": "Medina"},
+                                 {"water_afy": 0})
+check("the Edwards Aquifer Authority's rules apply to the Edwards Aquifer within its boundaries, and TWDB's maps "
+      "place no Edwards aquifer under the parcel" in _wea20["facts"]
+      and "of the two districts, this read follows Medina County Groundwater Conservation District's rules"
+      in _wea20["facts"]
+      and not any(x.startswith("which of ") for x in _wea20["confirm"]),
+      "the water read says why the Authority's rules do not reach the parcel, follows the other district's, and asks "
+      "nothing of which permits a well")
+_prea20 = open(os.path.join(_REPO, "platform", "portal", "present.py"), encoding="utf-8").read()
+_vfea20 = open(os.path.join(_REPO, "platform", "portal", "verify.py"), encoding="utf-8").read()
+check('readiness.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")})' in _prea20
+      and '_rd.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")})' in _vfea20,
+      "the presentation's thresholds and the letters' district questions pick the district as the water read does")
+del _rdea20, _stea20, _pkea20, _wea20, _prea20, _vfea20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

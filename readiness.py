@@ -193,15 +193,38 @@ def export_statement(rule) -> str:
     return export if export and not export.startswith(NO_EXPORT_RULE) and "permit" in export.lower() else ""
 
 
-def district_rule(gcd) -> tuple[str, dict] | None:
+def _eaa(name) -> bool:
+    return " ".join(str(name).lower().split()) == "edwards aquifer authority"
+
+
+def edwards_absent(rec: dict) -> bool:
+    """Whether the record maps aquifers under the parcel and the Edwards (Balcones Fault Zone) is not among them: the
+    Edwards Aquifer Authority's rules apply to "the Edwards Aquifer within the Authority's boundaries" (its entry's
+    applies_to), and those boundaries take in land where TWDB's maps place no Edwards (2026-12-20)."""
+    mapped, _ = aquifers_under([], rec)
+    return bool(mapped) and "edwards" not in mapped
+
+
+def stamp_read(gcd, rec: dict | None = None) -> str:
+    """A district stamp as the rules are read from it: with the parcel's record, a stamp that pairs the Edwards Aquifer
+    Authority with another district drops the Authority where TWDB's maps place no Edwards aquifer under the parcel."""
+    names = [n.strip() for n in str(gcd).split(" / ")]
+    if rec is not None and len(names) > 1 and edwards_absent(rec):
+        names = [n for n in names if not _eaa(n)] or names
+    return " / ".join(names)
+
+
+def district_rule(gcd, rec: dict | None = None) -> tuple[str, dict] | None:
     """The first district on the parcel ("A / B" where boundaries overlap)
     with an entry in the rules file, by its own name or through the
-    directory's crosswalk; the name returned is the rules file's."""
+    directory's crosswalk; the name returned is the rules file's. Given the
+    parcel's record, a stamp that pairs the Edwards Aquifer Authority with
+    another district passes over the Authority where TWDB's maps place no
+    Edwards aquifer under the parcel (2026-12-20)."""
     if not gcd or str(gcd).upper() in ("NONE", "NULL"):
         return None
     rules, keys = district_rules(), rules_keys()
-    for name in str(gcd).split(" / "):
-        name = name.strip()
+    for name in stamp_read(gcd, rec).split(" / "):
         key = name if name in rules else keys.get(name)
         if key and key in rules:
             return key, rules[key]
@@ -630,16 +653,24 @@ def water_readiness(rec: dict, target: dict) -> dict:
             gds = [x.strip() for x in str(gcd).split(" / ") if x.strip()] or [str(gcd)]
             c["facts"].append(f"{_the_list(gds)} permit{'s' if len(gds) == 1 else ''} wells here (TWDB district "
                               "boundaries)")
-            if len(gds) > 1:
+            # THE AUTHORITY'S RULES REACH THE EDWARDS ALONE (2026-12-20). A parcel stamped with the Edwards Aquifer
+            # Authority and one other district, and no Edwards mapped under it, is read by the other district's rules,
+            # and which of them permits a well is no longer a thing to confirm.
+            eaa_out = len(gds) > 1 and any(_eaa(x) for x in gds) and edwards_absent(rec)
+            if eaa_out:
+                c["facts"].append("the Edwards Aquifer Authority's rules apply to the Edwards Aquifer within its "
+                                  "boundaries, and TWDB's maps place no Edwards aquifer under the parcel")
+            if len(gds) > 1 and not (eaa_out and len([x for x in gds if not _eaa(x)]) == 1):
                 c["confirm"].append(f"which of {_the_list(gds)} permits a well here, for the aquifer it would draw "
                                     "from")
-            dr = district_rule(gcd)
+            # one argument, the stamp as read, so a lookup stood in for by a caller takes what it always took
+            dr = district_rule(stamp_read(gcd, rec) if eaa_out else gcd)
             acres = _num(rec.get("parcel.gross_acres")) or 0.0
             if dr:
                 name, rule = dr
                 if len(gds) > 1:
                     c["facts"].append(f"of the {({2: 'two', 3: 'three'}).get(len(gds), len(gds))} districts, this read "
-                                      f"follows {name}'s rules, the first of them held here")
+                                      f"follows {name}'s rules" + ("" if eaa_out else ", the first of them held here"))
                 cap = _num(rule.get("production_limit_afy_per_acre"))
                 # A rulebook that prints no date is cited as undated (2026-12-15): the read said "as of None" of
                 # Llano Estacado UWCD's, whose entry says in `undated` that the document carries no year at all.

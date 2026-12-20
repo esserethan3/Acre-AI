@@ -6581,9 +6581,20 @@ record cites by hash is on `main`.
   Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
   Its smoke job, tests run 3814 (id 50570601111), passed every step from 02:29 to 02:34 UTC, in 5.0 minutes, on its
   first attempt: its checkout took 54 seconds. #345 merged with a merge commit, `3f66af7d`, at 02:34 UTC. The push
-  that merged it started the full job on main, run 3815 (id 50571100510), which had not ended when this was
-  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
-  after it, under that commit's `checks.sh`.
+  that merged it ran the full job, run 3815 (id 50571100510), from 02:35 to 02:50 UTC: every suite and the type
+  check passed, in 15.2 minutes, against run 3813's 15.6. The ETL suite took 7.3 minutes against 7.5, the app smoke
+  11 seconds against 21, the presentation suite 44 against 45, the portal suite 99 against 99, the tenancy suite 33
+  against 37 and the type check 70 against 73; the checkout took 55 seconds against 56. The job ended 14.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-20, #346:* each of two overlapping districts gets its own part of the groundwater line, `1ce7b82d`.
+  `checks.sh` passed in full in 21.4 minutes (02:35 to 02:57 UTC), its ETL suite at 9,615 checks on this machine.
+  Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's terms, which
+  passed in 144 seconds. Its smoke job, tests run 3816 (id 50572998211), passed every step from 02:57 to 03:03 UTC,
+  in 6.2 minutes, on its first attempt: its checkout took 61 seconds. #346 merged with a merge commit, `dbc0fd9d`,
+  at 03:04 UTC. The push that merged it started the full job on main, run 3817 (id 50573625032), which had not
+  ended when this was written: its figures are owed to the next record. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22037,3 +22048,26 @@ settle.
 **What the suite holds.** A block of five checks (this section's title, at the end of `test_etl.py`): the
 two-district line with each district's part and the aquifers said; a one-district line as before; the water read's
 facts and its thing to confirm; the industrial card; and the memo's, the portal's and the presentation's rows.
+
+## The Edwards Aquifer Authority's rules reach the Edwards alone (2026-12-20)
+
+**What was wrong.** The rules store gives the Edwards Aquifer Authority's rules as applying to "the Edwards Aquifer
+within the Authority's boundaries", and those boundaries take in whole counties where TWDB's maps place other
+aquifers under much of the land. A parcel stamped with the Authority and another district, "Edwards Aquifer
+Authority / Medina County GCD", was read by the first of them whose rules are held here, the Authority wherever its
+name sorts first: a parcel over the Trinity alone was held to rules that reach no well it could drill there, and not
+to Medina County GCD's, which do. The presentation's thresholds and the district questions of the verification
+letters picked the district the same way.
+
+**The change.** `readiness.district_rule` takes the parcel's record. Where the stamp pairs the Authority with
+another district, and the record maps aquifers under the parcel with no Edwards among them, it passes over the
+Authority; the Edwards-Trinity, a different aquifer, is not the Edwards. With the Edwards mapped, with nothing
+mapped, or with no record given, the first district held is read as before. The water read then says "the Edwards
+Aquifer Authority's rules apply to the Edwards Aquifer within its boundaries, and TWDB's maps place no Edwards
+aquifer under the parcel", follows the other district's rules, and no longer asks which of the two permits a well.
+The presentation's thresholds and the letters' district questions pick the district as the water read does, from
+the aquifer the site's overview carries.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the district
+picked with the Trinity, the Edwards-Trinity, the Edwards, nothing and no record mapped; the water read's facts and
+its things to confirm; and the presentation's and the letters' picks.

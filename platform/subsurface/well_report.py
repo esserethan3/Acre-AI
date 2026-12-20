@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html as _html
 
+from .protection import IS_NOT as PROTECTION_IS_NOT
 from .report import _fmt
 
 CHECK_FT = 50.0  # two records of one depth further apart than this are raised as an open question
@@ -19,9 +20,10 @@ STANDING = {"now": "the number of record now", "last": "the last number of recor
 
 
 def facts(sc: dict, w: dict, *, tract: dict | None = None, operator: tuple | None = None,
-          nearest_disposal_ft: float | None = None) -> dict:
-    """The report's facts for well w of scene sc; the surface tract, the operator's number ((number, now or last))
-    and the distance to the nearest disposal well come from the caller, which reads them from their own stores."""
+          nearest_disposal_ft: float | None = None, protection: dict | None = None) -> dict:
+    """The report's facts for well w of scene sc; the surface tract, the operator's number ((number, now or last)),
+    the distance to the nearest disposal well and the protection figures (protection.for_scene's record of the well)
+    come from the caller, which reads them from their own stores."""
     p = w.get("production") or {}
     mon = p.get("monthly") or {}
     leases = mon.get("leases") or []
@@ -69,7 +71,7 @@ def facts(sc: dict, w: dict, *, tract: dict | None = None, operator: tuple | Non
         "production": prod,
         "relation": {"path_under_property_plan_ft": rel.get("path_under_property_plan_ft"),
                      "surface_on_property": rel.get("surface_on_property"), "p16_tracts": tracts},
-        "parent_child": w.get("parent_child"), "nearest_disposal_ft": nearest_disposal_ft,
+        "parent_child": w.get("parent_child"), "nearest_disposal_ft": nearest_disposal_ft, "protection": protection,
         "documents": [{k: d.get(k) for k in ("kind", "label", "url", "how")} for d in w.get("documents") or []],
         "assumptions": w.get("assumptions") or [], "limitations": w.get("limitations") or [],
         "questions": questions(w),
@@ -193,6 +195,60 @@ def _formations(f: dict) -> list:
     return [("Landing (inferred)", first)] + tops
 
 
+def _years(ys: list | None) -> str:
+    if not ys:
+        return "undated"
+    return str(ys[0]) if ys[0] == ys[1] else f"{ys[0]}–{ys[1]}"
+
+
+def _string(s: dict) -> str:
+    size = f"{s['size_in']:g} in" if isinstance(s.get("size_in"), (int, float)) else "size not given"
+    bits = [f"{size} to {_fmt(s.get('depth_ft'), 'ft')}"]
+    bits += [f"{_fmt(s[k])} {u}" for k, u in (("sacks", "sacks"),) if s.get(k) is not None]
+    if isinstance(s.get("hole_in"), (int, float)):
+        bits.append(f"{s['hole_in']:g} in hole")
+    if s.get("cement_top_ft") is not None:
+        bits.append(f"top of cement {_fmt(s['cement_top_ft'], 'ft')}")
+    return ", ".join(bits)
+
+
+def _plugs(plugs: list) -> str:
+    def end(v):
+        return "?" if v is None else f"{v:,}"
+    got = [f"{end(t)}–{end(b)}" for t, b in plugs]
+    return (", ".join(got[:-1]) + " and " + got[-1] if len(got) > 1 else got[0]) + " ft" if got else "none with a depth"
+
+
+def _protection(f: dict) -> list:
+    p = f.get("protection")
+    if not p:
+        return [("Records", "none of this well's protection records is held here")]
+    let, sh, ag, sep, h, w3 = (p.get(k) for k in ("letter", "shoe", "against", "separation", "h15", "w3"))
+    rows = [("Protection depth (its letters)", f"{let['depth_ft']:,} ft below the ground, letters of "
+             f"{_years(let['years'])}" + ("; field rules apply" if let.get("field_rules") else "")
+             if let else "no letter on file"),
+            ("Surface shoe (the casing store)", f"{sh['depth_ft']:,} ft, completed {sh['completion_year']}" if sh else
+             "not in the casing store, which holds wells completed since 2014"),
+            ("Against the shoe", ag["said"] if ag else "not read: it takes both figures")]
+    if p.get("dates_note"):
+        rows.append(("Dates", p["dates_note"]))
+    rows.append(("Casing strings, as filed", "; ".join(_string(s) for s in p.get("strings") or []) or "none on file"))
+    rows.append(("H-15, the latest", f"base of usable water {h['base_ft']:,} ft; {h['said']}" if h else "none on file"))
+    if w3:
+        t = (f"of {w3.get('date') or 'no date'}; its usable-water depth {_fmt(w3.get('usable_water_ft'), 'ft')}; "
+             f"plugs reported {_plugs(w3.get('plugs') or [])}; against its depth: {w3['against_its_depth']}")
+        if w3.get("letter_depth_ft"):
+            t += f"; against the letters' {w3['letter_depth_ft']:,} ft: {w3['against_the_letter']}"
+        rows.append(("W-3, the latest plugging record", t))
+    if sep:
+        tops = ", ".join(f"{x['unit']} ({x['depth_ft']:,} ft)" for x in sep["tops_between"]) or "none mapped"
+        rows.append(("Down to the completed interval", f"{sep['distance_ft']:,} ft from the protection depth to "
+                     f"{sep['to']} at {sep['interval_top_tvd_ft']:,} ft TVD ({sep['how']}); interpolated tops "
+                     f"between: {tops}"))
+    rows.append(("What these are not", PROTECTION_IS_NOT))
+    return rows
+
+
 def _place(f: dict) -> list:
     r, pc = f["relation"], f.get("parent_child") or {}
     under = _fmt(r.get("path_under_property_plan_ft"), "ft") + " (on the constructed path: a research figure, " \
@@ -212,7 +268,7 @@ def _rows(f: dict) -> list:
     return [("Identification", _ident(f)), ("Geometry", _geometry(f)), ("Dates", dates),
             ("Completion (FracFocus disclosure)", _completion(f)),
             ("Production, on its reporting basis", _production(f)), ("Formations", _formations(f)),
-            ("The property and round it", _place(f))]
+            ("Groundwater protection, as filed", _protection(f)), ("The property and round it", _place(f))]
 
 
 FOOT = ("Research and screening only: not a title opinion, an engineering design, a reserves estimate or "

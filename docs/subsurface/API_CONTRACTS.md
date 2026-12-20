@@ -35,10 +35,11 @@ Each route, its parameters, then what it answers:
   `section`, `block` and `abstract` take a tract round the property on the Commission's survey drawing (a well whose
   surface lies in it or whose path crosses it in plan); rows gain `surface_tract` and the CSV its three numbers.
 - `GET /stories?pid=`, `GET /stories/{id}`: a workspace's own stories over a property, each `steps[]` of a `view`
-  (camera, target, exaggeration, colouring, layers and their order, formation tops shown, selected well, timeline)
-  and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST /stories/{id}` with `{title, steps}`
-  and `POST /stories/{id}/remove` for analysts and administrators; 422 for a story stated wrongly; 404 from
-  another workspace. A step keeps only the viewer's keys, each checked; formation tops by the crosswalk's names.
+  (camera, target, exaggeration, colouring, layers and their order, formation tops shown, selected well, timeline,
+  depth window) and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST /stories/{id}` with
+  `{title, steps}` and `POST /stories/{id}/remove` for analysts and administrators; 422 for a story stated wrongly;
+  404 from another workspace. A step keeps only the viewer's keys, each checked; formation tops by the crosswalk's
+  names.
 - `GET /report/well?pid=&api=&fmt=html|md|json|pdf`: one well's report from the scene's record of it: its numbers
   (API, P-5, the lease's Commission id, the field number, the surface tract), geometry and how the path was built,
   dates, completion, production on its basis with any fit said to be modelled, the tops filed nearby and the
@@ -49,6 +50,15 @@ Each route, its parameters, then what it answers:
   in, inferred; the permitted rate and pressure; what the H-10 reports carried in the store's window), `counts`,
   `window`, `is_not`. Numbers only. The screener's `max_from_disposal_ft` takes the distance from a well's surface
   to the nearest disposal well (UIC types 1 and 2); rows and the CSV gain `nearest_disposal_ft`.
+- `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
+  digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
+  (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the
+  depth lies against the shoe: `within` the 200 ft above it, `above` it by more, or `below` it, with the difference
+  and a sentence), `dates_note`, `strings` (the casing rows as filed), `h15`, `w3` (the latest plugging record, where
+  its plugs lie against its own usable-water depth and the letters'), `separation` (from the protection depth down to
+  the completed interval, with the interpolated tops between); `summary`, `rule`, `sources`, `injection[]` (each UIC
+  well's own letter against its permitted interval) and `is_not`. Numbers only. The well report carries the same
+  figures in its own section.
 - `GET /tracts?pid=`: the tracts round the property by section, block and abstract, with their outlines in the
   scene's frame; `is_not` says the drawing is not a survey on the ground. A survey's name is never read.
 - `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,

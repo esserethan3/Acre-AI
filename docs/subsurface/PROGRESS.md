@@ -145,6 +145,15 @@
   questions, as a page, Markdown, JSON or PDF, linked from the inspector. Suite 336 of 336; browser check
   86 of 86.
 
+- Groundwater protection at each well (brief section 19, `protection.py`, `GET /protection`): the protection depth
+  its letters set and its surface shoe, read against Rule 13's 200 ft; its casing strings, latest H-15 and W-3 as
+  filed; and the distance down to its completed interval with the interpolated tops between: rings on each well's
+  path, the inspector, the well report and the Water tab. Round Section 70: 91 letters, 65 shoes, 64 read against each
+  other (24 within the 200 ft above the shoe, 39 more than 200 ft above it, 1 below it). Filed figures, never a
+  finding. And a depth window in the viewer, from and to in feet with a Shallow preset (the surface to 3,000 ft at 4×
+  or more), clipped both ways, the formation surfaces wholly outside it not drawn, kept in views and stories. Suite
+  351 of 351; browser check 90 of 90.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

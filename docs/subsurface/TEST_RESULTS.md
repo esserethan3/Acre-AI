@@ -4,92 +4,99 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-336 of 336 checks passed. The 5 added with one well's report: its operator, lease and field by number, its surface
-tract and nearest disposal well; its production on its basis, the decline said to be modelled, the survey on file
-and a disagreement between two records raised; no operator, lease or survey name; a permit's missing figures said to
-be not on file; the route's page, Markdown, refusals. Before them, 331 of 331 checks passed. The 13 added with the
-stories: a step kept to the viewer's keys, each checked, its formation tops by the crosswalk's names; six stories
-stated wrongly refused; one kept, listed, changed; a member plays it, a viewer cannot keep one, another workspace
-finds none; the route's refusal; removal; the rollback. Before them, 318 of 318 checks passed. The 8 added with the
-injection and disposal wells: a store worked out by hand (the wells in the square nearest first, an interval stated
-upside down set aside and said so, a missing reported volume kept missing); round Section 70, four wells, three
-disposal and one recovery, with no name; two disposal intervals read in the San Andres as an inference; one below
-the deepest mapped top given no unit, with why; the screener's distance from a disposal well (45 wells within a
-mile, worked out again); each row's distance, and the filter refused where none is held; the route. Before them, 310
-of 310 checks passed. The 8 added with the tracts round the property: the 56 of the survey drawing, by number only;
-Section 70, Block B, and Abstract 346 holding the 24 wells under the property or on it; a neighbouring tract,
-Section 73, Block B, holding 26 wells, worked out again from its outline; a tract not held and an abstract stated
-wrongly, refused; no tract screened where no outlines are held; each row's surface tract (the 9 surfaces on the
-property read as Section 70); and the route, by number only. Before them, 302 of 302 checks passed. The 4 added with
-the lease and field numbers: a lease id written whole, as district and number, and as the number (3 bores on one
-lease); a field number (87 bores) and its first five digits; a lease and a field stated wrongly, refused. Before
-them, 298 of 298 checks passed. The 21 added with the screener: by operator number and county code; by permit date,
-API number and play; by depth, a well without one left out and said so; by oil to date and disclosed water; a water
-minimum of nought keeping the 73 wells with a disclosure, not the 39 without; by distance from the property's
-polygon and from a point; the property's own outline drawn as an area holding the 24 wells under it or on it; four
-filters stated wrongly refused; the CSV, numbers and codes only, and the route's CSV as a file; an area in longitude
-and latitude; the route's refusal; a screen saved, a well that entered listed, marked seen, a name and the role
-needed, another workspace seeing none, removal and the rollback. Before them, 277 of 277 checks passed. The 24 added
-with the basin and the corridors: the counties within 25 miles by their outlines and distances refused; the basin
-and county routes; corridors in a square worked out by hand (ten, two set aside by an existing lateral, a buffer, a
-least length, east-west); the section's Wolfcamp read from its own laterals; a unit with none; five refusals; no
-drilling step in the scenario or its report; the report's wording; the route as JSON and Markdown. Before them, 253
-of 253 checks passed. The 11 added with the notices: a sweep's notices for a followed number and a saved supply; the
-outbox sending nothing; a second sweep finding nothing new; an item not noticed before noticed alone; seen items and
-acknowledged permits making none; a property's drafts noticed only when the records make one; the list, marking
-read, roles and another workspace; a webhook without its address and switch sending nothing; the command a scheduler
-would run; the rollback. Before them, 242 of 242 checks passed. The 29 added with the operator profiles: the builder
-on stores worked out by hand (a lease that changes hands mid-year credits each number its own months; standing
-current and historical; a month not filed is not credited; years before 2005 summed apart; bores now and last, none
-for a bore on no lease; landing only where the filing brackets the depth; per-foot figures only on a lease of its
-own; expansion and recent completions; no name written; a rebuild is the same bytes; a differing figure reported by
-its number; new and seen items; a bore's number from any API form; four malformed numbers refused); the statewide
-build (8,453 numbers' twelve months equal the operator store's, none differ); a real profile; the area extract's
-agreement (92 of 93, the one apart explained); the routes (profile, 422 and 404, comparison, follow, refusals, seen,
-another workspace, removal, rollback). Before them, 213 of 213 checks passed. The one added with the glTF export:
-the scene as binary glTF, every well a node named by its API number only, in metres, its chunks in order. Before it,
-212 of 212 checks passed. The 7 added with the county scale: Martin County's 17,445 bores as columns of equal length
-counted by kind, no stick deeper than a well can be or above its ground, a location only without depth, no drilled
-horizontal at a measured depth, the depths set aside counted with why, the sticks said to be an overview, and the
-route in the scene's own frame. Before them, 205 of 205 checks passed. The 18 added with the water alerts: five
-statements refused with their reasons, the permits near a supply on the real records with a demand range, each
-within the distance and since the date and new until acknowledged, an acknowledged alert no longer due, a least
-demand keeping it from being due, the operator filter said not to apply, no supply rate leaving that factor
-unscored, the unscorable listed, and the routes: save, a place outside Texas refused, a note, a follow-up and the
-permits marked seen, an unknown status refused, another workspace refused, the rollback. Before them, 187 of 187
-checks passed. The 15 added with the articles: pads by surface location, the compass point, one permit said as one,
-drafts from the real records, no duplicate on generating again, the queue, every fact holding, no operator or lease
-name in any article, an analyst refused approval, an administrator's approval, no second decision, a fact that no
-longer holds stopping approval and saying which, the changed story as revision 2 with its correction, another
-workspace seeing none, and the rollback. Before them, 172 of 172 checks passed. The 12 added with the formation
-maps: a plane's contour where it should be, a cone's one closed ring at its radius, none where the surface is
-missing, a saddle's two lines, the round interval, an isopach by hand with a crossing left empty and counted, two
-grids refused, the coverage distances, every real surface carrying its contours, and the map route's isopach,
-refusal and coverage. Before them, 160 of 160 checks passed. The 28 added with the economics: an unknown input, one
-out of range and one not a number refused; each input's source said (stated, example, statute, records, not stated);
-a month worked by hand (gross, net revenue interest, taxes, ad valorem, costs) and a royalty's month; the economic
-limit; a rate of return of ten per cent by hand; a synthetic decline (made in the test) priced on exactly its
-forecast's months; three cases in order; the gas-oil ratio from the bore's own months; with an outlay, a rate of
-return, a payout and a break-even price at which the present value is nought; the sensitivity's order; a weak fit
-and a royalty without its decimal refused; a type curve's months and its refusal with too few bores; the lift from
-reports; the water's served volume, energy and break-even by hand; no lift refused and an unstated source rate said;
-and the four routes on Section 70's own wells. Before them, 132 of 132 (the last two: the survey's name, read from
-the dossier, reaches no scene, report or export; the county research is linked by its counts and the property
-workspace). Before them, 130 (78 at the first commit, b7af74ed; 26 added with production; 8 with the report's
-production section, the months CSV, the workbook, the PDF route and the fit grades; 18 with the survey queue: a
-synthetic survey made in the test, read, refused without a header or with one station, computed against its own
-columns to 0.01 ft, ending at the bottom-hole spot, refused as magnetic without a declination or as grid without a
-system, a state plane convergence, and the upload, the four-eyes decision, class A in one workspace and not in
-another, the queue and the rollback). The production checks: Arps' curves against their formulas; the hyperbolic
-tending to the exponential and equal to the harmonic at b of one; the modified hyperbolic continuous where it turns
-exponential, at its terminal decline; a synthetic hyperbolic recovered by the fit (qi to 1 per cent, Di to 2, b to
-0.03, R² above 0.999) and preferred to the exponential by AIC; a forecast said not to be reserves; a month with no
-report kept apart from a filed nought; too few months not fitted; a shared lease neither fitted nor given a per-foot
-figure; the extract's keys and operator runs; the months held against the wells store's own sums (210 identical, 1
-within 1 per cent, none apart); an allocation adding back to its lease by every rule; a bore's share ending when it
-moves to a lease of its own; a well on production before 1993 given no first months and no fit; the scene's figures,
-fits and allocations; groups counted by basis; an operator's leases summed once and the operator a number; the type
-curve's percentiles in order; no dossier name in the production figures; the five new routes and their refusals.
+351 of 351 checks passed. The 15 added with groundwater protection and the depth window: a depth against a shoe at
+the 200 ft edge, beyond it and below it; a letter dated after the completion said so; casing strings as filed, a
+blank kept blank; the distance down to the shallowest perforation and the tops between; a permit's landing said
+estimated; the summary; round Section 70 the counts `protectiondepths.against_casing` gives over the same wells; a
+well with no letter or no shoe read against nothing; one well worked out again from its path; no name; the report's
+section; the route; a story's depth window kept with an open end, and one with its top below its bottom or with no
+end refused. Before them, 336 of 336 checks passed. The 5 added with one well's report: its operator, lease and
+field by number, its surface tract and nearest disposal well; its production on its basis, the decline said to be
+modelled, the survey on file and a disagreement between two records raised; no operator, lease or survey name; a
+permit's missing figures said to be not on file; the route's page, Markdown, refusals. Before them, 331 of 331
+checks passed. The 13 added with the stories: a step kept to the viewer's keys, each checked, its formation tops by
+the crosswalk's names; six stories stated wrongly refused; one kept, listed, changed; a member plays it, a viewer
+cannot keep one, another workspace finds none; the route's refusal; removal; the rollback. Before them, 318 of 318
+checks passed. The 8 added with the injection and disposal wells: a store worked out by hand (the wells in the
+square nearest first, an interval stated upside down set aside and said so, a missing reported volume kept missing);
+round Section 70, four wells, three disposal and one recovery, with no name; two disposal intervals read in the San
+Andres as an inference; one below the deepest mapped top given no unit, with why; the screener's distance from a
+disposal well (45 wells within a mile, worked out again); each row's distance, and the filter refused where none is
+held; the route. Before them, 310 of 310 checks passed. The 8 added with the tracts round the property: the 56 of
+the survey drawing, by number only; Section 70, Block B, and Abstract 346 holding the 24 wells under the property or
+on it; a neighbouring tract, Section 73, Block B, holding 26 wells, worked out again from its outline; a tract not
+held and an abstract stated wrongly, refused; no tract screened where no outlines are held; each row's surface tract
+(the 9 surfaces on the property read as Section 70); and the route, by number only. Before them, 302 of 302 checks
+passed. The 4 added with the lease and field numbers: a lease id written whole, as district and number, and as the
+number (3 bores on one lease); a field number (87 bores) and its first five digits; a lease and a field stated
+wrongly, refused. Before them, 298 of 298 checks passed. The 21 added with the screener: by operator number and
+county code; by permit date, API number and play; by depth, a well without one left out and said so; by oil to date
+and disclosed water; a water minimum of nought keeping the 73 wells with a disclosure, not the 39 without; by
+distance from the property's polygon and from a point; the property's own outline drawn as an area holding the 24
+wells under it or on it; four filters stated wrongly refused; the CSV, numbers and codes only, and the route's CSV
+as a file; an area in longitude and latitude; the route's refusal; a screen saved, a well that entered listed,
+marked seen, a name and the role needed, another workspace seeing none, removal and the rollback. Before them, 277
+of 277 checks passed. The 24 added with the basin and the corridors: the counties within 25 miles by their outlines
+and distances refused; the basin and county routes; corridors in a square worked out by hand (ten, two set aside by
+an existing lateral, a buffer, a least length, east-west); the section's Wolfcamp read from its own laterals; a unit
+with none; five refusals; no drilling step in the scenario or its report; the report's wording; the route as JSON
+and Markdown. Before them, 253 of 253 checks passed. The 11 added with the notices: a sweep's notices for a followed
+number and a saved supply; the outbox sending nothing; a second sweep finding nothing new; an item not noticed
+before noticed alone; seen items and acknowledged permits making none; a property's drafts noticed only when the
+records make one; the list, marking read, roles and another workspace; a webhook without its address and switch
+sending nothing; the command a scheduler would run; the rollback. Before them, 242 of 242 checks passed. The 29
+added with the operator profiles: the builder on stores worked out by hand (a lease that changes hands mid-year
+credits each number its own months; standing current and historical; a month not filed is not credited; years before
+2005 summed apart; bores now and last, none for a bore on no lease; landing only where the filing brackets the
+depth; per-foot figures only on a lease of its own; expansion and recent completions; no name written; a rebuild is
+the same bytes; a differing figure reported by its number; new and seen items; a bore's number from any API form;
+four malformed numbers refused); the statewide build (8,453 numbers' twelve months equal the operator store's, none
+differ); a real profile; the area extract's agreement (92 of 93, the one apart explained); the routes (profile, 422
+and 404, comparison, follow, refusals, seen, another workspace, removal, rollback). Before them, 213 of 213 checks
+passed. The one added with the glTF export: the scene as binary glTF, every well a node named by its API number
+only, in metres, its chunks in order. Before it, 212 of 212 checks passed. The 7 added with the county scale: Martin
+County's 17,445 bores as columns of equal length counted by kind, no stick deeper than a well can be or above its
+ground, a location only without depth, no drilled horizontal at a measured depth, the depths set aside counted with
+why, the sticks said to be an overview, and the route in the scene's own frame. Before them, 205 of 205 checks
+passed. The 18 added with the water alerts: five statements refused with their reasons, the permits near a supply on
+the real records with a demand range, each within the distance and since the date and new until acknowledged, an
+acknowledged alert no longer due, a least demand keeping it from being due, the operator filter said not to apply,
+no supply rate leaving that factor unscored, the unscorable listed, and the routes: save, a place outside Texas
+refused, a note, a follow-up and the permits marked seen, an unknown status refused, another workspace refused, the
+rollback. Before them, 187 of 187 checks passed. The 15 added with the articles: pads by surface location, the
+compass point, one permit said as one, drafts from the real records, no duplicate on generating again, the queue,
+every fact holding, no operator or lease name in any article, an analyst refused approval, an administrator's
+approval, no second decision, a fact that no longer holds stopping approval and saying which, the changed story as
+revision 2 with its correction, another workspace seeing none, and the rollback. Before them, 172 of 172 checks
+passed. The 12 added with the formation maps: a plane's contour where it should be, a cone's one closed ring at its
+radius, none where the surface is missing, a saddle's two lines, the round interval, an isopach by hand with a
+crossing left empty and counted, two grids refused, the coverage distances, every real surface carrying its
+contours, and the map route's isopach, refusal and coverage. Before them, 160 of 160 checks passed. The 28 added
+with the economics: an unknown input, one out of range and one not a number refused; each input's source said
+(stated, example, statute, records, not stated); a month worked by hand (gross, net revenue interest, taxes, ad
+valorem, costs) and a royalty's month; the economic limit; a rate of return of ten per cent by hand; a synthetic
+decline (made in the test) priced on exactly its forecast's months; three cases in order; the gas-oil ratio from the
+bore's own months; with an outlay, a rate of return, a payout and a break-even price at which the present value is
+nought; the sensitivity's order; a weak fit and a royalty without its decimal refused; a type curve's months and its
+refusal with too few bores; the lift from reports; the water's served volume, energy and break-even by hand; no lift
+refused and an unstated source rate said; and the four routes on Section 70's own wells. Before them, 132 of 132
+(the last two: the survey's name, read from the dossier, reaches no scene, report or export; the county research is
+linked by its counts and the property workspace). Before them, 130 (78 at the first commit, b7af74ed; 26 added with
+production; 8 with the report's production section, the months CSV, the workbook, the PDF route and the fit grades;
+18 with the survey queue: a synthetic survey made in the test, read, refused without a header or with one station,
+computed against its own columns to 0.01 ft, ending at the bottom-hole spot, refused as magnetic without a
+declination or as grid without a system, a state plane convergence, and the upload, the four-eyes decision, class A
+in one workspace and not in another, the queue and the rollback). The production checks: Arps' curves against their
+formulas; the hyperbolic tending to the exponential and equal to the harmonic at b of one; the modified hyperbolic
+continuous where it turns exponential, at its terminal decline; a synthetic hyperbolic recovered by the fit (qi to 1
+per cent, Di to 2, b to 0.03, R² above 0.999) and preferred to the exponential by AIC; a forecast said not to be
+reserves; a month with no report kept apart from a filed nought; too few months not fitted; a shared lease neither
+fitted nor given a per-foot figure; the extract's keys and operator runs; the months held against the wells store's
+own sums (210 identical, 1 within 1 per cent, none apart); an allocation adding back to its lease by every rule; a
+bore's share ending when it moves to a lease of its own; a well on production before 1993 given no first months and
+no fit; the scene's figures, fits and allocations; groups counted by basis; an operator's leases summed once and the
+operator a number; the type curve's percentiles in order; no dossier name in the production figures; the five new
+routes and their refusals.
 
 The first commit's 78: minimum curvature (exact vertical, straight and circular-arc cases; a point between
 stations on the arc; the 359-to-1 turn; the small-dogleg series; three surveys against wellpathpy 0.5.0 to a
@@ -116,7 +123,10 @@ a scratch folder and not as a dependency: no error, warning, info or hint.
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-86 of 86 checks passed with one well's report, linked from the inspector, with its open questions and no name.
+90 of 90 checks passed with groundwater protection (rings on the wells' own paths, the inspector's figures for one
+well, the Water tab's list of the wells with both figures) and the depth window (the surface to 3,000 ft at 4×, the
+surfaces wholly below it not drawn, kept in the address; a top below its bottom refused; all depths again). Before
+it, 86 of 86 checks passed with one well's report, linked from the inspector, with its open questions and no name.
 Before it, 85 of 85 checks passed with a person's own story (two steps kept in the workspace; opened by its link and
 played step by step, the well selected again, the words shown as written, never as markup). Before it, 83 of 83
 checks passed with the injection and disposal wells (drawn with their permitted intervals and inspected; the Water

@@ -76,3 +76,18 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | | point), the API numbers matched when saved or last marked seen, user id, when, when seen |
 | table `subsurface_stories` | workspace, property id, title, steps (each a view and the author's words), user id, |
 | | when made and changed |
+
+## Groundwater protection at a well (`GET /protection`, `protection.py`)
+
+| Field | Meaning |
+|---|---|
+| `letter` | `depth_ft` (the latest dated letter's, else the deepest), `years` [first, last] or none, `field_rules` |
+| `shoe` | the casing store's surface shoe `depth_ft` and `completion_year`; none before 2014 or without a record |
+| `against` | `class` (within, above, below), `shoe_below_depth_ft` (shoe less depth), `said`; with both only |
+| `dates_note` | a letter dated after the completion year, or undated letters, said so |
+| `strings[]` | size in, weight lb/ft, depth set ft, stage tool ft, sacks, hole in, top of cement ft, as filed |
+| `h15` | the latest H-15: `date`, `base_ft` (its base of usable water), `said` (its test) |
+| `w3` | the latest W-3: date, its usable-water depth, total depth, plugs [top, bottom], where they lie against |
+| | its own depth and the letters' (`against_its_depth`, `against_the_letter`), two flags, zones |
+| `separation` | `to`, `how`, `interval_top_tvd_ft`, `distance_ft`, `tops_between[]` {unit, depth_ft}, `basis` |
+| `injection[]` | a UIC well's `depth_ft` and `years` from its own letter, its interval's top and the distance |

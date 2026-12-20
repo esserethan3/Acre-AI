@@ -49,6 +49,7 @@
       <label data-ord="perfs"><input type="checkbox" data-layer="perfs" checked> Perforated intervals</label>
       <label data-ord="water"><input type="checkbox" data-layer="water" checked> Water wells (driller's reports)</label>
       <label data-ord="uic"><input type="checkbox" data-layer="uic"> Injection and disposal wells (UIC)</label>
+      <label data-ord="prot"><input type="checkbox" data-layer="prot"> Protection depths and surface shoes</label>
       <label data-ord="picks"><input type="checkbox" data-layer="picks"> Formation picks</label>
       <label data-ord="contours"><input type="checkbox" data-layer="contours"> Structure contours (interpolated)</label>
       <label data-ord="forms"><span class="muted">Formation surfaces (each unit below)</span></label>
@@ -96,6 +97,12 @@
       <label>Underground opacity <output id="ugOut">70%</output><input id="ug" type="range" min="10" max="100" step="5" value="70"></label>
       <label>Surface opacity <output id="sfOut">35%</output><input id="sf" type="range" min="0" max="100" step="5" value="35"></label>
       <label>Depth slice (keep above) <output id="sliceOut">off</output><input id="slice" type="range" min="0" max="100" step="1" value="100"></label>
+      <div class="dwin"><span>Depth window, ft below the ground</span>
+        <label>from <input id="dwFrom" type="number" min="0" max="40000" step="50" placeholder="0"></label>
+        <label>to <input id="dwTo" type="number" min="0" max="40000" step="50" placeholder="all"></label>
+        <button id="dwShallow" type="button" title="The surface to 3,000 ft at 4× vertical exaggeration or more: the water wells, the protection depths and the surface casing">Shallow</button>
+        <button id="dwAll" type="button">All depths</button>
+        <output id="dwOut">all depths</output></div>
       <label>Section along <select id="secAz"><option value="">off</option><option value="0">north–south</option><option value="90">east–west</option><option value="lat">the selected lateral</option></select></label>
       <label>Section corridor <output id="secWOut">1,000 ft</output><input id="secW" type="range" min="200" max="6000" step="100" value="1000"></label>
       <div class="row"><label><input type="radio" name="proj" value="persp" checked> Perspective</label><label><input type="radio" name="proj" value="ortho"> Orthographic</label></div>

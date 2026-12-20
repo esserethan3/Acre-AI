@@ -21,6 +21,7 @@ scene. Nothing here writes to the portal's database.
     POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
     GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
     GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
+    GET  /protection?pid=                          each well's protection depth, shoe, H-15 and W-3, as filed
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -74,7 +75,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
-from . import stories as ST, uic as UIC, well_report as WR
+from . import protection as PROT, stories as ST, uic as UIC, well_report as WR
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -372,7 +373,8 @@ def report_well(request: Request, pid: str, api: str, fmt: str = "html", radius_
     except Exception:  # noqa: BLE001 -- a store not built here leaves the number empty, not guessed
         op = None
     f = WR.facts(sc, w, tract=SCR._surface_tracts([w], tr).get(w["api"]) if tr else None, operator=op,
-                 nearest_disposal_ft=SCR._nearest(w, SCR._disposal(_injection(sc))))
+                 nearest_disposal_ft=SCR._nearest(w, SCR._disposal(_injection(sc))),
+                 protection=PROT.for_scene(sc)["wells"].get(str(w.get("api8") or "")))
     if fmt == "json":
         return f
     if fmt == "md":
@@ -906,6 +908,18 @@ def uic_get(request: Request, pid: str, radius_mi: float | None = None):
     interval, rate and pressure, what the H-10 reports carried, and the unit each interval lies in (inferred)."""
     u = _user(request)
     return _injection(scene_for(pid, _radius(radius_mi), u))
+
+
+@router.get("/protection")
+def protection_get(request: Request, pid: str, radius_mi: float | None = None):
+    """Groundwater protection at each well as the Commission's records give it: the depth its letters set, the
+    surface shoe, the casing strings, the latest H-15 and W-3, and the distance down to the completed interval; and
+    each injection well's own letter against its permitted interval. Filed figures side by side, never a finding."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    out = PROT.for_scene(sc)
+    out["injection"] = PROT.for_uic(_injection(sc)["wells"])
+    return out
 
 
 @router.get("/tracts")

@@ -36,6 +36,38 @@ against a permitted one is a ratio, never spare capacity. The injection well's o
 interval hangs from the scene's ground, said so. Nearness proves nothing about connection, integrity or
 contamination. The screener takes a distance from a disposal well.
 
+## Groundwater protection at the wells (`platform/subsurface/protection.py`)
+
+Each well's own records side by side (`GET /protection`): the depth to which usable-quality water must be protected,
+as the Groundwater Advisory Unit's letters set it (the latest dated letter's, with the letters' years and whether
+field rules apply); the surface shoe from the casing store, which holds wells completed since 2014 and picks the
+surface string by its own stated rule; the casing strings as filed; the latest H-15's base of usable water and test;
+and a plugged bore's latest W-3, with where its plugs lie against its own usable-water depth and the letters'. With
+a shoe and a depth both on file, where the depth lies against the shoe under Statewide Rule 13's 200 ft (16 TAC
+3.13(b)(1)(B)(i)): within the 200 ft above it, more than 200 ft above it, or below it, the classes
+`protectiondepths.against_casing` counts. No well completed before 2014 is read against the rule, which applies from
+that year; a letter dated after the completion is said so. And the distance from the protection depth down to the
+completed interval (the shallowest perforation, placed on the path by measured depth, or a horizontal's landing,
+estimated for a permit), with the interpolated tops between. The Layers panel draws the depth (blue) and the shoe
+(amber) as rings on each well's own path; the inspector, the well report and the Water tab carry the figures. Round
+Section 70: 91 letters (300 to 1,600 ft, median 350), 65 shoes, 64 read against each other: 24 within the 200 ft
+above the shoe, 39 more than 200 ft above it, 1 below it; 8 H-15s and 17 W-3s; the completed intervals lie 6,851 ft
+or more below the protection depth (median 8,436 ft, 84 wells); one disposal well's own letter lies 3,900 ft above
+its permitted interval.
+
+These are filed figures side by side, never a finding about a well. A protection depth is what the letter of its
+date found: not today's determination, which can deepen, nor the base of fresh water, nor a measurement of the
+aquifer. A shoe is the depth its operator reported, and the district director can approve a deeper one. A depth
+below the shoe is not a finding that water is unprotected (a deeper string can cover it), nor is a depth within the
+200 ft a finding that it is protected. A W-3 is the operator's report of the plugs set, not a test of them. The
+distance to the completed interval is arithmetic on filed and inferred depths, not a measure of isolation,
+connection, contamination or integrity.
+
+For work near the surface the viewer keeps a depth window: from and to, in feet below the scene's ground, with a
+Shallow preset from the surface to 3,000 ft at 4× vertical exaggeration or more (the water wells, the protection
+depths and the surface casing). It clips the scene both ways and leaves undrawn the formation surfaces lying wholly
+outside it; it is kept in saved views, links and stories.
+
 ## Water-supply scenarios (`POST /economics/water`)
 
 Preliminary revenue and costs for a source serving the area's completions, in three cases: the demand's low, median

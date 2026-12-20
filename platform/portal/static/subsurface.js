@@ -16,8 +16,8 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, picks: false, contours: false, grid: true },
-  formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, secAz: '', secW: 1000, filters: {},
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, picks: false, contours: false, grid: true },
+  formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
 
@@ -36,14 +36,17 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts', 'uic']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts', 'uic', 'prot']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
 // (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
-const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'picks', 'contours', 'forms', 'grid'];
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
+// the depth window: keep from a depth below the scene's ground (y at or below -from·ve) to a deeper one (at or above -to·ve)
+const clipTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), clipBot = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const SHALLOW_FT = 3000, SHALLOW_VE = 4;   // the shallow preset: the surface to 3,000 ft, at 4x exaggeration or more
 renderer.clippingPlanes = [];
 const pickables = [];
 
@@ -302,7 +305,7 @@ function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
   for (const [unit, s] of Object.entries(fs)) {
-    if (state.formOn[unit] === false) continue;
+    if (state.formOn[unit] === false || outsideWindow(s)) continue;
     const g = s.grid, pos = [], idx = [];
     const id = (i, j) => j * g.nx + i;
     for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
@@ -330,7 +333,7 @@ function buildFormations() {
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
   groups.picks.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: 5, sizeAttenuation: false, vertexColors: true })));
   for (const [unit, s] of Object.entries(fs)) {     // structure contours: each level drawn where the surface crosses it
-    if (state.formOn[unit] === false || !s.contours) continue;
+    if (state.formOn[unit] === false || !s.contours || outsideWindow(s)) continue;
     const seg = [], H = state.half;
     for (const ln of s.contours.lines) for (const path of ln.paths) for (let k = 1; k < path.length; k++) {
       const a = path[k - 1], b = path[k];
@@ -397,6 +400,8 @@ function applyLayers() {
 
 function rebuild() {
   buildGrid(); buildBoundary(); buildFormations(); buildWater(); buildWells(); buildCounty(); updateClip(); drawMeasure();
+  if (state.uic) buildUic();
+  if (state.prot) buildProt();
 }
 
 // --------------------------------------------------------------------------------------------- the camera ---
@@ -467,7 +472,35 @@ function updateClip() {
     clipB.normal.copy(n).negate(); clipB.constant = n.dot(c) + state.secW / 2;
     planes.push(clipA, clipB);
   }
+  const d = state.dwin;
+  if (d.from !== null) { clipTop.constant = -d.from * state.ve; planes.push(clipTop); }
+  if (d.to !== null) { clipBot.constant = d.to * state.ve; planes.push(clipBot); }
+  const out = Object.values(((state.sc || {}).formations || {}).surfaces || {}).filter(outsideWindow).length;
+  $('#dwOut').textContent = dwOn() ? `${fmt(d.from || 0)} to ${d.to === null ? 'the deepest' : fmt(d.to)} ft below the scene's ground${out ? `; ${out} formation surface${out === 1 ? '' : 's'} wholly outside it, not drawn` : ''}` : 'all depths';
   renderer.clippingPlanes = planes;
+}
+function dwOn() { return state.dwin.from !== null || state.dwin.to !== null; }
+function outsideWindow(s) {   // a formation surface lying wholly above or below the depth window
+  const d = state.dwin; if (!dwOn() || !s.grid) return false;
+  let lo = Infinity, hi = -Infinity;
+  for (const row of s.grid.z) for (const z of row) if (z !== null) { if (z < lo) lo = z; if (z > hi) hi = z; }
+  if (hi === -Infinity) return false;
+  return (d.to !== null && hi < state.ground - d.to) || (d.from !== null && lo > state.ground - d.from);
+}
+function cleanWindow(from, to) {
+  const n = v => (v === '' || v === null || v === undefined || !isFinite(+v)) ? null : Math.max(0, Math.min(40000, Math.round(+v)));
+  const f = n(from) || null, t = n(to);
+  return f !== null && t !== null && f >= t ? null : { from: f, to: t };
+}
+function setDepthWindow(from, to, fly = false) {
+  const w = cleanWindow(from, to);
+  if (!w) { flash('The depth window\'s top must lie above its bottom.'); $('#dwFrom').value = state.dwin.from ?? ''; $('#dwTo').value = state.dwin.to ?? ''; return; }
+  state.dwin = w; $('#dwFrom').value = w.from ?? ''; $('#dwTo').value = w.to ?? '';
+  buildFormations(); updateClip(); writeHash();
+  if (fly) {
+    if (state.ve < SHALLOW_VE) { state.ve = SHALLOW_VE; $('#ve').value = SHALLOW_VE; $('#veOut').textContent = SHALLOW_VE + '×'; rebuild(); }
+    setView('shallow');
+  }
 }
 
 // ------------------------------------------------------------------------------------------------- HUD ---
@@ -516,6 +549,8 @@ renderer.domElement.addEventListener('pointermove', ev => {
     if (u.well !== undefined) {
       const w = state.sc.wells[u.well];
       tip.innerHTML = `<b>${esc(w.api)}</b> <span class="badge ${w.class}" style="color:#0d1117">${w.class}</span><br>${esc(w.status)}<br>${w.horizontal ? 'horizontal' : 'vertical'}${w.landing && w.landing.unit ? ' · landing ' + esc(w.landing.unit) : ''}${u.perf ? '<br>perforated interval' : ''}`;
+    } else if (u.prot !== undefined) {
+      tip.innerHTML = protTip(u.prot, u.kind);
     } else if (u.uic !== undefined) {
       tip.innerHTML = uicTip(state.uic.wells[u.uic]);
     } else if (u.water) {
@@ -534,6 +569,7 @@ renderer.domElement.addEventListener('pointerup', ev => {
   const h = pick(ev);
   if (state.measure) { if (h) addMeasure(h); return; }
   if (h && h.object.userData.uic !== undefined) { showUic(h.object.userData.uic); return; }
+  if (h && h.object.userData.prot !== undefined) { select(h.object.userData.prot); return; }
   if (h && h.object.userData.well !== undefined) select(h.object.userData.well); else if (!h) select(null);
 });
 
@@ -620,6 +656,86 @@ function showUic(i) {
     ['H-10 reports', (() => { const wn = state.uic.window || {}, span = `${esc(wn.first || '')} to ${esc(wn.last || '')}`; return (rp.months ? `${fmt(rp.bbl)} bbl over ${rp.months} month${rp.months === 1 ? '' : 's'} of the window, ${span}; highest ${rp.max_psi === null || rp.max_psi === undefined ? 'pressure not reported' : fmt(rp.max_psi) + ' psi'}` : `no month reported in the window, ${span}`) + (rp.latest ? `; its latest report ${esc(rp.latest)}` : ''); })()],
     ['Dates', esc(Object.entries(q.dates || {}).filter(([, v]) => v).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' · ') || '—')],
     ['From the scene\'s centre', `${fmt(q.distance_ft)} ft`]]) + `<p class="muted small">${esc(state.uic.source || '')}. ${esc(state.uic.unit_basis || '')}.</p>`;
+}
+
+// ------------------------------------------------------------------------- groundwater protection, as filed ---
+// Each well's protection depth (the Groundwater Advisory Unit's letters) and surface shoe (the casing store: wells
+// completed since 2014) as rings on its own path; the rest in the inspector and the Water tab. Figures side by side,
+// never a finding about a well.
+function loadProtection() {
+  if (!state.protLoading) state.protLoading = (async () => {
+    try { const r = await fetch(`${API}/protection?${OPQ()}`); state.prot = r.ok ? await r.json() : { wells: {}, summary: null }; }
+    catch (e) { state.prot = { wells: {}, summary: null }; }
+    buildProt(); applyLayers();
+    if (state.selected !== null) inspector();
+  })();
+  return state.protLoading;
+}
+function protFlash() {
+  if (state.layers.prot) flash('Each well\'s protection depth from its letters (blue ring) and its surface shoe from the casing store (amber ring), on its own path. Figures side by side, never a finding about a well; the shallow view shows them best.');
+}
+const PROT_COL = { letter: 0x4aa3ff, shoe: 0xffb020 };
+const PROT_CLS = { within: 'within the 200 ft above the shoe', above: 'more than 200 ft above the shoe', below: 'below the shoe' };
+const yrs = y => !y ? 'no date' : y[0] === y[1] ? String(y[0]) : `${y[0]}–${y[1]}`;
+function pathAtDepth(w, depth) {   // the point on a well's own path at a depth below its own ground
+  const p = w.path || [], z0 = (w.surface || {}).z;
+  if (!p.length || z0 === undefined || z0 === null) return null;
+  const z = z0 - depth;
+  for (let k = 1; k < p.length; k++) {
+    const a = p[k - 1], b = p[k];
+    if ((a[2] - z) * (b[2] - z) <= 0 && a[2] !== b[2]) { const f = (a[2] - z) / (a[2] - b[2]); return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), z]; }
+  }
+  return null;
+}
+function buildProt() {
+  clearGroup(groups.prot);
+  for (let k = pickables.length - 1; k >= 0; k--) if (!pickables[k].parent) pickables.splice(k, 1);
+  const P = (state.prot || {}).wells || {};
+  state.sc.wells.forEach((w, i) => {
+    const r = P[w.api8]; if (!r) return;
+    for (const [kind, d] of [['letter', r.letter && r.letter.depth_ft], ['shoe', r.shoe && r.shoe.depth_ft]]) {
+      const at = d ? pathAtDepth(w, d) : null; if (!at) continue;
+      const m = new THREE.Mesh(new THREE.TorusGeometry(kind === 'shoe' ? 120 : 90, 14, 6, 28), new THREE.MeshStandardMaterial({ color: PROT_COL[kind], emissive: PROT_COL[kind], emissiveIntensity: 0.35 }));
+      m.rotation.x = Math.PI / 2; m.position.copy(W(at[0], at[1], at[2])); m.userData = { prot: i, kind };
+      groups.prot.add(m); pickables.push(m);
+    }
+  });
+}
+function protTip(i, kind) {
+  const w = state.sc.wells[i], r = ((state.prot || {}).wells || {})[w.api8] || {}, L = r.letter, S = r.shoe;
+  const what = kind === 'shoe' && S ? `surface shoe ${fmt(S.depth_ft)} ft (completed ${S.completion_year}; the casing store)` : L ? `protection depth ${fmt(L.depth_ft)} ft (letters of ${esc(yrs(L.years))})` : '';
+  return `<b>${esc(w.api)}</b><br>${what}${r.against ? '<br>' + esc(r.against.said) : ''}<br><span class="muted">as filed, not a finding about the well</span>`;
+}
+const casingText = s => `${s.size_in ?? '?'} in to ${fmt(s.depth_ft)} ft${s.sacks !== null ? ', ' + fmt(s.sacks) + ' sacks' : ''}${s.hole_in !== null ? ', ' + s.hole_in + ' in hole' : ''}${s.cement_top_ft !== null ? ', top of cement ' + fmt(s.cement_top_ft) + ' ft' : ''}`;
+function protHtml(w) {
+  const head = '<h4>Groundwater protection, as filed</h4>';
+  if (state.prot === undefined) { loadProtection(); return head + '<p class="muted">Reading the protection records…</p>'; }
+  const r = (state.prot.wells || {})[w.api8];
+  if (!r) return head + '<p class="muted">None of this well\'s protection records is held here.</p>';
+  const L = r.letter, S = r.shoe, H = r.h15, P = r.w3, X = r.separation;
+  return head + dl([
+    ['Protection depth (its letters)', L ? `${fmt(L.depth_ft)} ft below the ground, letters of ${esc(yrs(L.years))}${L.field_rules ? '; field rules apply' : ''}` : 'no letter on file'],
+    ['Surface shoe (the casing store)', S ? `${fmt(S.depth_ft)} ft, completed ${S.completion_year}` : '<span class="muted">not in the casing store, which holds wells completed since 2014</span>'],
+    ['Against the shoe', r.against ? esc(r.against.said) : '<span class="muted">not read: it takes both figures</span>'],
+    r.dates_note && ['Dates', esc(r.dates_note)],
+    ['Casing strings, as filed', (r.strings || []).length ? esc(r.strings.map(casingText).join('; ')) : 'none on file'],
+    ['H-15, the latest', H ? `base of usable water ${fmt(H.base_ft)} ft; ${esc(H.said)}` : 'none on file'],
+    P && ['W-3, the latest', esc(`of ${P.date || 'no date'}; its usable-water depth ${P.usable_water_ft ? P.usable_water_ft.toLocaleString() + ' ft' : 'not given'}; against it: ${P.against_its_depth}`) + (P.letter_depth_ft ? esc(`; against the letters' ${P.letter_depth_ft.toLocaleString()} ft: ${P.against_the_letter}`) : '')],
+    X && ['Down to the completed interval', `${fmt(X.distance_ft)} ft to ${esc(X.to)} at ${fmt(X.interval_top_tvd_ft)} ft TVD <span class="muted">(${esc(X.how)})</span>; tops between, interpolated: ${esc(X.tops_between.map(t => t.unit).join(', ') || 'none mapped')}`]]) +
+    `<div class="note">${esc(state.prot.is_not || '')}.</div>`;
+}
+function protWaterHtml() {
+  const ps = (state.prot || {}).summary;
+  if (!ps) return '<h2 style="margin-top:18px">Groundwater protection at the wells</h2><p class="muted">The protection records are not held here.</p>';
+  const ord = { below: 0, above: 1, within: 2 };
+  const rows = Object.entries(state.prot.wells || {}).filter(([, r]) => r.against).map(([a, r]) => ({ a, r }))
+    .sort((x, y) => ord[x.r.against.class] - ord[y.r.against.class] || x.r.against.shoe_below_depth_ft - y.r.against.shoe_below_depth_ft);
+  const d = ps.depth_ft, sep = ps.separation_ft, inj = state.prot.injection || [];
+  let h = `<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p>Of ${ps.wells} wells, <b>${ps.with_letter}</b> carry a protection depth from the Groundwater Advisory Unit's letters${d ? ` (median ${fmt(d.median)} ft; ${fmt(d.shallowest)} to ${fmt(d.deepest)} ft)` : ''}${ps.letters ? `, letters of ${ps.letters[0]} to ${ps.letters[1]}` : ''}, and <b>${ps.with_shoe}</b> a surface shoe in the casing store (wells completed since 2014). Of the ${ps.with_both} with both, the protection depth lies within the 200 ft above the shoe at <b>${ps.against.within}</b>, more than 200 ft above it at <b>${ps.against.above}</b> and below it at <b>${ps.against.below}</b>. ${ps.h15} carry an H-15 and ${ps.w3} a W-3 plugging record.${sep ? ` From the protection depth down to the completed interval: ${fmt(sep.least)} ft at the least, median ${fmt(sep.median)} ft, over ${sep.wells} wells.` : ''}</p><p class="muted">${esc(state.prot.is_not || '')}.</p>`;
+  h += table(rows, [['API', x => `<a href="#" data-psel="${esc(x.a)}">${esc(x.r.api)}</a>`], ['Protection depth ft', x => x.r.letter.depth_ft], ['Letters', x => esc(yrs(x.r.letter.years))],
+    ['Shoe ft', x => x.r.shoe.depth_ft], ['Completed', x => esc(x.r.shoe.completion_year)], ['Shoe below the depth, ft', x => x.r.against.shoe_below_depth_ft], ['Where the depth lies', x => esc(PROT_CLS[x.r.against.class])]]);
+  if (inj.length) h += '<p>Injection wells with a letter of their own: ' + inj.map(q => esc(`UIC ${q.uic}: protection depth ${q.depth_ft.toLocaleString()} ft; the permitted interval's top ${q.interval_top_ft === null ? 'not on file' : `${q.interval_top_ft.toLocaleString()} ft, ${q.distance_ft.toLocaleString()} ft below it`}`)).join('; ') + '.</p>';
+  return h;
 }
 
 // ------------------------------------------------------------------------------- the tracts round the property ---
@@ -746,6 +862,7 @@ function inspector() {
   h += productionHtml(w);
   const tops = (w.formations || {}).tops || [];
   if (tops.length) h += '<h4>Formation tops filed</h4>' + dl(tops.map(t => [t.unit, t.depth_ft ? `${fmt(t.depth_ft)} ft${t.subsea_ft !== null ? ' (' + fmt(t.subsea_ft) + ' subsea)' : ''}` : 'no depth'])) + `<div class="note">${esc(w.formations.basis)}${w.formations.names_not_read ? '; ' + w.formations.names_not_read + ' name(s) not read' : ''}.</div>`;
+  h += protHtml(w);
   h += '<h4>The property</h4>' + dl([['Surface location on it', rel.surface_on_property === undefined ? '—' : rel.surface_on_property ? 'yes' : 'no'],
     ['Path under it (plan)', fmt(rel.path_under_property_plan_ft, 0, 'ft')], ['Perforated under it', fmt(rel.perforated_under_property_ft, 0, 'ft')],
     ['In the county research', rel.in_dossier ? 'yes' : 'no'],
@@ -938,7 +1055,7 @@ function viewState() {    // what a saved view, the address and a story's step k
     cb: state.colorBy, sel: state.selected !== null ? state.sc.wells[state.selected].api8 : null, o: camera === ortho ? 1 : 0,
     L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
     lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined,
-    f: Object.keys(state.formOn).filter(k => state.formOn[k]) };
+    f: Object.keys(state.formOn).filter(k => state.formOn[k]), dw: dwOn() ? [state.dwin.from, state.dwin.to] : undefined };
 }
 function writeHash() {
   history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(viewState()))));
@@ -1219,8 +1336,15 @@ async function showView(v) {
       (uw.length ? table(uw, [['UIC', r => esc(r.uic)], ['API', r => esc(r.api || '—')], ['Type', r => esc(r.type_label || r.type || '—')], ['Permit', r => r.active === null ? '—' : r.active ? 'active' : 'not active'],
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
-    el.innerHTML = h + alertsHtml();
+    // after the alerts: the protection records can arrive late, and nothing above should move when they do
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div>`;
     wireAlerts();
+    const fillProt = () => {
+      const pw = $('#protWater'); if (!pw) return;
+      pw.innerHTML = protWaterHtml();
+      $$('[data-psel]', pw).forEach(a => a.onclick = e => { e.preventDefault(); const i = state.sc.wells.findIndex(w => w.api8 === a.dataset.psel); if (i >= 0) { showView('viewer'); select(i); } });
+    };
+    if (state.prot === undefined) loadProtection().then(fillProt); else fillProt();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -1965,6 +2089,7 @@ function stories() {
     { text: `Completion water. Each horizontal's water per perforated foot as reported to FracFocus: reported figures, coloured, never estimates.`, view: 'iso', color: 'intensity', time: 1000 },
     { text: `Groundwater. ${wws.length} water well${wws.length === 1 ? '' : 's'} from the drillers' reports in the scene, drawn to their depths with their screens and levels. Nearness proves nothing about supply or connection.`, view: 'shallow', color: 'intensity', time: 1000, layers: { water: true } },
     { text: `Disposal. ${state.uic ? `${state.uic.wells.length} injection or disposal well${state.uic.wells.length === 1 ? '' : 's'}` : 'The injection and disposal wells'} held round the property (UIC), each permitted interval drawn below the ground: a permit, not what was injected.`, view: 'east', color: 'class', time: 1000, layers: { uic: true } },
+    { text: `Protection. Each well's protection depth from the Groundwater Advisory Unit's letters (blue) and its surface shoe from the casing store (amber), on its own path. Figures side by side, never a finding about a well.`, view: 'shallow', color: 'class', time: 1000, layers: { uic: false, prot: true } },
   ] }];
 }
 function storiesHtml() {
@@ -1982,6 +2107,7 @@ function storyStep() {
   else {
     if (st.layers) for (const [k, v] of Object.entries(st.layers)) { state.layers[k] = v; const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = v; }
     if (st.layers && st.layers.uic) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
+    if (st.layers && st.layers.prot && state.prot === undefined) loadProtection();
     applyLayers(); state.colorBy = st.color; $('#colorBy').value = st.color; setTime(st.time); setView(st.view);
   }
   b.hidden = false;
@@ -2063,10 +2189,13 @@ function restore(s, ms = 0) {
   if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; }
   if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
   if (Array.isArray(s.lo)) { const o = s.lo.filter(k => ORDER0.includes(k)); ORDER0.forEach(k => { if (!o.includes(k)) o.push(k); }); state.order = o; applyOrder(); }
+  state.dwin = (Array.isArray(s.dw) && cleanWindow(s.dw[0], s.dw[1])) || { from: null, to: null };
+  $('#dwFrom').value = state.dwin.from ?? ''; $('#dwTo').value = state.dwin.to ?? '';
   if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
   else if (ms && camera === ortho) { useCamera('persp'); $('input[name=proj][value=persp]').checked = true; }
   rebuild();
   if (s.L && s.L.includes('uic')) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
+  if (s.L && s.L.includes('prot')) { if (state.prot === undefined) loadProtection(); else if (!groups.prot.children.length) buildProt(); }
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
   else if (ms && state.selected !== null) select(null);
   if (s.tl !== undefined) setTime(s.tl);
@@ -2075,12 +2204,15 @@ function restore(s, ms = 0) {
 
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
-  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } applyLayers(); writeHash(); });
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } applyLayers(); writeHash(); });
   layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
   $('#sf').oninput = e => { state.sf = +e.target.value / 100; $('#sfOut').textContent = e.target.value + '%'; buildGrid(); buildBoundary(); applyLayers(); };
   $('#slice').oninput = e => { state.slice = +e.target.value / 100; updateClip(); };
+  $('#dwFrom').onchange = $('#dwTo').onchange = () => setDepthWindow($('#dwFrom').value, $('#dwTo').value);
+  $('#dwShallow').onclick = () => setDepthWindow(0, SHALLOW_FT, true);
+  $('#dwAll').onclick = () => setDepthWindow(null, null);
   $('#secAz').onchange = e => { state.secAz = e.target.value; updateClip(); if (state.secAz !== '') faceSection(); };
   $('#secW').oninput = e => { state.secW = +e.target.value; $('#secWOut').textContent = fmt(state.secW) + ' ft'; updateClip(); };
   $('#colorBy').onchange = async e => { state.colorBy = e.target.value; if (state.colorBy === 'month_oil') await loadArea(); buildWells(); writeHash(); };
@@ -2180,6 +2312,8 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
+    prot: () => groups.prot.children.length, loadProtection, setDepthWindow,
+    depthWindow: () => ({ ...state.dwin, planes: renderer.clippingPlanes.length, forms: groups.forms.children.length, ve: state.ve }),
     corridors: () => groups.inventory.children.length };
 }
 

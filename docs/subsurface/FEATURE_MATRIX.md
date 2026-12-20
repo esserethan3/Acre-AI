@@ -14,6 +14,8 @@ it in a running portal with real records.
 | Viewer | PNG image, share link, saved views (in the browser) | Verified end to end |
 | Viewer | selection, hover, isolation by dimming, layer toggles and formation opacity | Verified end to end |
 | Viewer | depth slice, cross-section along N-S, E-W or a selected lateral with corridor width | Verified end to end |
+| Viewer | a depth window in feet, clipped both ways, surfaces wholly outside it not drawn | Verified end to end |
+| Viewer | the shallow view: the surface to 3,000 ft at 4× or more, kept in views and stories | Verified end to end |
 | Viewer | layer reordering: the panel's order is the draw order, kept in the address | Verified end to end |
 | Geometry | minimum curvature engine, validation, derived points | Tested (exact and independent references) |
 | Geometry | class A paths from a survey a person uploads, after review, per workspace | Verified end to end |
@@ -55,6 +57,10 @@ it in a running portal with real records.
 | Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |
 | Water | injection and disposal wells (UIC) in 3D: each permitted interval, its unit inferred | Verified end to end |
 | Water | the UIC wells in the Water tab: permit, interval, rate, H-10 reports | Verified end to end |
+| Water | each well's protection depth and surface shoe, read against Rule 13's 200 ft | Verified end to end |
+| Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |
+| Water | from the protection depth down to the completed interval, the interpolated tops between | Tested |
+| Water | an injection well's own letter against its permitted interval | Tested |
 | Screener | structured filters, sorts, sentence to editable filters | Verified end to end |
 | Screener | operator number, county, play, API, status, permit date, depth, oil, water, distance | Tested |
 | Screener | filters combined with an area drawn on the ground in 3D; shown alone in 3D; CSV | Verified end to end |

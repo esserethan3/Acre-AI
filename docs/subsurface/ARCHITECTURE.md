@@ -30,6 +30,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
                        inputs: three cases, sensitivity, break-evens; never a valuation
          screen.py     structured filters, a drawn area, tracts by number, saved screens, CSV, the sentence reader
          uic.py        the injection and disposal wells round a property from the held UIC store: numbers only
+         protection.py each well's protection depth, surface shoe, casing, H-15 and W-3 side by side
          stories.py    a person's own stories: steps of views and words, checked, kept in the workspace
          well_report.py  one well's report from the scene's record of it: numbers, never names
          report.py     the report (HTML, Markdown) and exports (CSV, GeoJSON, KML, model points)

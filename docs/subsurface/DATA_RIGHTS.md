@@ -19,6 +19,9 @@
   kept by the crosswalk's unit names, never as filed.
 - **Injection wells.** The UIC store reads no operator, lease or field name, nor their numbers (its `not_read`);
   `uic.py` passes on numbers, permits, intervals and reported volumes only, and says a permit is not an injection.
+- **Protection figures.** Neither store reads an operator, lease or field name; `protection.py` passes on depths,
+  years, casing figures and plug depths by API number alone, and says with every answer that they are filed figures
+  side by side, never a finding about a well.
 - **Titles.** A property's title is built from its numbers (section, block, abstract, county), never from a survey's
   name. The county research's scope describes its search in prose that names the survey, its findings quote
   documents and its checks record who read them: the scene takes only their counts, and links the property workspace

@@ -1547,11 +1547,15 @@ def _stories() -> None:
     check(title == "A walk" and steps[0]["text"] == "The land." and "junk" not in v
           and v["f"] == ["Spraberry", "Wolfcamp"] and v["sel"] == "31743576" and v["o"] == 0,
           "a step keeps the viewer's keys, each checked; formation tops by the crosswalk's names; the rest dropped")
+    dw = ST.clean({"title": "x", "steps": [{"view": {**view, "dw": [None, 3000]}}]})[1][0]["view"]["dw"]
+    check(dw == [None, 3000.0] and "dw" not in v, "a depth window kept with an open end, and none where none was set")
     for bad, why in (({"title": "", "steps": [{"view": view}]}, "a title"), ({"title": "x", "steps": []}, "from 1 to"),
                      ({"title": "x", "steps": [{"view": {**view, "c": [1, 2]}}]}, "three numbers"),
                      ({"title": "x", "steps": [{"view": {**view, "sel": "abc"}}]}, "eight-digit"),
                      ({"title": "x", "steps": [{"view": view, "text": "w" * 1201}]}, "at most 1200"),
-                     ({"title": "x", "steps": [{"view": {**view, "ve": 99}}]}, "0.1 to 20")):
+                     ({"title": "x", "steps": [{"view": {**view, "ve": 99}}]}, "0.1 to 20"),
+                     ({"title": "x", "steps": [{"view": {**view, "dw": [3000, 1000]}}]}, "top lies above"),
+                     ({"title": "x", "steps": [{"view": {**view, "dw": [None, None]}}]}, "has an end")):
         try:
             ST.clean(bad)
             msg = ""
@@ -1676,6 +1680,119 @@ try:
     _well_report()
 except Exception as exc:  # noqa: BLE001
     check(False, f"the well report ({type(exc).__name__}: {exc})")
+
+
+# ---------------------------------------------------------------------------------- groundwater protection --
+print("groundwater protection, as filed")
+
+
+def _protection() -> None:
+    """Each rule on figures worked out by hand (fixtures, not records), then the real stores round Section 70,
+    held to the readers' own functions."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, protection as PROT, scene as SCN, well_report as WR
+
+    a = [PROT.against(d, s) for d, s in ((350, 507), (307, 507), (306, 507), (507, 507), (600, 507))]
+    check([x["class"] for x in a] == ["within", "within", "above", "within", "below"]
+          and [x["shoe_below_depth_ft"] for x in a] == [157, 200, 201, 0, -93]
+          and "at the shoe" in a[3]["said"] and "93 ft below the shoe" in a[4]["said"],
+          "a protection depth against a shoe: within the 200 ft above it at its edge, more than 200 ft, below it")
+    check(PROT._dates_note([2021, 2021], 2022) is None and "every letter" in PROT._dates_note([2023, 2024], 2022)
+          and "latest letter on file (2023)" in PROT._dates_note([2018, 2023], 2022)
+          and "no date" in PROT._dates_note(None, 2022) and PROT._dates_note([2021, 2021], None) is None,
+          "a letter dated after the completion is said so; undated letters are said undated")
+    s = PROT.strings({"casing": [[9.625, None, 6915, None, 390, 12.25, "4918"], [None] * 7,
+                                 [13.375, 54.5, 507, None, 515, 17.5, "0"]]})
+    check([x["depth_ft"] for x in s] == [507, 6915, None] and s[0]["cement_top_ft"] == 0
+          and s[0]["weight_lb_ft"] == 54.5 and s[2]["size_in"] is None and s[2]["sacks"] is None
+          and PROT.strings(None) == [], "casing strings as filed, shallowest first; a blank stays blank")
+    w = {"md": [0.0, 1000.0, 2000.0], "path": [[0, 0, 2700.0], [0, 0, 1700.0], [100, 0, 700.0]],
+         "surface": {"x": 0.0, "y": 0.0, "z": 2700.0}, "perforations": [{"md_top": 1800.0}, {"md_top": 1500.0}],
+         "class": "B", "horizontal": False}
+    flat = {"x0": -1000.0, "y0": -1000.0, "dx": 1000.0, "dy": 1000.0, "nx": 3, "ny": 3}
+    surf = {"Upper": {"grid": {**flat, "z": [[2500.0] * 3] * 3}}, "Middle": {"grid": {**flat, "z": [[2000.0] * 3] * 3}},
+            "Deep": {"grid": {**flat, "z": [[500.0] * 3] * 3}}}
+    sep = PROT.separation(w, 300, surf)
+    check(PROT._tvd_at_md(w, 1500.0) == 1500.0 and PROT._tvd_at_md(w, 2500.0) is None
+          and sep["interval_top_tvd_ft"] == 1500 and sep["distance_ft"] == 1200
+          and [t["unit"] for t in sep["tops_between"]] == ["Middle"] and sep["tops_between"][0]["depth_ft"] == 700
+          and sep["to"] == "the shallowest perforation",
+          "down to the completed interval: the shallowest perforation by measured depth, and the tops between")
+    d = dict(w, perforations=[], horizontal=True, heel={"z": 0.0}, **{"class": "D"})
+    sd = PROT.separation(d, 300, None)
+    check(sd["to"] == "the landing" and "estimated" in sd["how"] and sd["distance_ft"] == 2400
+          and PROT.separation(dict(w, perforations=[]), 300, None) is None,
+          "a permit's landing is said estimated; a vertical well with no perforation on file gives none")
+    rows = {"1": {"letter": {"depth_ft": 300, "years": [2020, 2020]}, "shoe": {"depth_ft": 450}, "strings": [],
+                  "against": PROT.against(300, 450), "separation": {"distance_ft": 7000}, "h15": None, "w3": None},
+            "2": {"letter": None, "shoe": None, "against": None, "strings": [{}], "separation": None, "h15": None,
+                  "w3": {"date": None}}}
+    sm = PROT.summary(rows)
+    check(sm["with_letter"] == 1 and sm["with_shoe"] == 1 and sm["against"] == {"within": 1, "above": 0, "below": 0}
+          and sm["w3"] == 1 and sm["separation_ft"] == {"wells": 1, "least": 7000, "median": 7000}
+          and sm["letters"] == [2020, 2020], "the summary counts what is on file and leaves the rest uncounted")
+
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    out = PROT.for_scene(sc)
+    PD, CS = PROT._etl()
+    recs = out["wells"]
+    both = [(int(k), r["shoe"]["depth_ft"]) for k, r in recs.items() if r["shoe"]]
+    ac = PD.against_casing([k for k, _ in both], [s for _, s in both]) or {}
+    sm = out["summary"]
+    letters = [k for k, r in recs.items() if r["letter"]]
+    dep = PD.depths([int(k) for k in letters])
+    check(sm["wells"] == len(sc["wells"]) and sm["with_letter"] > 0 and sm["with_shoe"] > 0
+          and sm["with_both"] == ac.get("n") and sm["against"] == {c: ac.get(c) for c in PROT.CLASSES}
+          and [r["letter"]["depth_ft"] for k, r in recs.items() if r["letter"]] == [int(x) for x in dep],
+          f"round Section 70: {sm['with_letter']} letters, {sm['with_shoe']} shoes, {sm['with_both']} read against "
+          "each other, the counts protectiondepths.against_casing gives over the same wells")
+    none = [r for r in recs.values() if not r["letter"]]
+    check(none and all(r["against"] is None and r["separation"] is None for r in none)
+          and all(r["against"] is None for r in recs.values() if not r["shoe"]),
+          "a well with no letter or no shoe is read against nothing: missing, never nought")
+    w = API._well(sc, "42-317-43576")
+    r = recs["31743576"]
+    top = min(p["md_top"] for p in w["perforations"])
+    k = next(i for i, m in enumerate(w["md"]) if m >= top)
+    z = w["path"][k - 1][2] + (top - w["md"][k - 1]) / (w["md"][k] - w["md"][k - 1]) * (w["path"][k][2]
+                                                                                         - w["path"][k - 1][2])
+    check(r["shoe"]["depth_ft"] == r["strings"][0]["depth_ft"] and r["against"]["shoe_below_depth_ft"]
+          == r["shoe"]["depth_ft"] - r["letter"]["depth_ft"]
+          and r["separation"]["distance_ft"] == round(w["surface"]["z"] - z) - r["letter"]["depth_ft"]
+          and all(t["unit"] in sc["formations"]["surfaces"] for t in r["separation"]["tops_between"]),
+          "42-317-43576: its shoe is its shallowest string as filed, and its distance to the perforations worked "
+          "out again from its path")
+    rrc = json.load(open(os.path.join(SCN.RECORDS, "martin", "dossiers", "sec70-blk-b", "rrc.json"), encoding="utf-8"))
+    names = {str(x.get(k)).strip().upper() for x in rrc["wells"] for k in ("operator", "lease") if x.get(k)}
+    blob = json.dumps(out).upper()
+    check(names and not any(n in blob for n in names if len(n) > 3) and "NEVER A FINDING" in blob,
+          "no operator or lease name in the protection figures, and every answer says what they are not")
+    f = WR.facts(sc, w, protection=r)
+    md = WR.markdown(f)
+    check("## Groundwater protection, as filed" in md and "within the 200 ft above the shoe" in md
+          and "What these are not" in md and "none of this well's protection records is held here"
+          in WR.markdown(WR.facts(sc, w)), "the well report's protection section, and a report without the records")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    got = cl.get(f"/api/v1/subsurface/protection?pid={pid}")
+    j = got.json() if got.status_code == 200 else {}
+    inj = j.get("injection") or []
+    check(got.status_code == 200 and j.get("summary") == json.loads(json.dumps(sm))
+          and all(q["distance_ft"] is None or q["distance_ft"] == q["interval_top_ft"] - q["depth_ft"] for q in inj)
+          and "Groundwater protection" in cl.get(f"/api/v1/subsurface/report/well?pid={pid}&api=42-317-43576").text,
+          f"the route, with {len(inj)} injection well{'' if len(inj) == 1 else 's'} read against a letter of its own; "
+          "the report carries it")
+
+
+try:
+    _protection()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"groundwater protection ({type(exc).__name__}: {exc})")
 
 
 # ----------------------------------------------------------------------------------- operators, statewide --

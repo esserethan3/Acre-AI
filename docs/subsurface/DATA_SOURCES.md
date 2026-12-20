@@ -11,6 +11,12 @@ Each record, where it comes from, how it is reached, and its state here:
 - **Injection and disposal wells.** RRC-UIC well locations and H-10 injection monitoring (the state's open data
   portal), built by `platform/bulk/build_uic.py` into `data/water/uic_wells.json.gz`: permits, intervals, rates,
   pressures and twelve months of reports, with no name. Read round a property by `uic.py`. State: in use.
+- **Protection depths and surface shoes.** The Commission's Full Wellbore file (the WBFRESH letters, each bore's
+  latest W-3 and H-15), built by `platform/bulk/build_protection_depths.py` into
+  `data/water/protection_depths.json.gz`, and RRC-Wellbore Casing, built by `build_surface_casing.py` into
+  `data/water/surface_casing.json.gz` (wells completed since 2014, its own pick of the surface string); read by the
+  ETL readers `protectiondepths.py` and `surfacecasing.py`, and set side by side at each well of a scene by
+  `protection.py`. State: in use.
 - **Bottom-hole spots.** RRC open data (Well Bottom Location): `data/water/rrc_wellbores.json.gz`; in the store.
   State: in use.
 - **Completion water, proppant, TVD.** FracFocus registry download: bulk; in the store. State: in use.

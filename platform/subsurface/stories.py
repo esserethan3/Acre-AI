@@ -79,7 +79,22 @@ def clean_view(v) -> dict:
         if not isinstance(v["f"], list) or len(v["f"]) > 20:
             raise ValueError("the formation tops shown are a list")
         out["f"] = sorted({u for u in (F.read_name(str(n)) for n in v["f"]) if u})
+    if v.get("dw") is not None:
+        out["dw"] = _window(v["dw"])
     return out
+
+
+def _window(w) -> list:
+    """A depth window [from, to] in feet below the scene's ground: an end may be open (None), not both, and its top
+    lies above its bottom."""
+    if not (isinstance(w, list) and len(w) == 2):
+        raise ValueError("the depth window is [from, to]")
+    a, b = (None if x is None else _num(x, "a depth window's end", 0, 40000) for x in w)
+    if a is None and b is None:
+        raise ValueError("a depth window has an end")
+    if a is not None and b is not None and a >= b:
+        raise ValueError("the depth window's top lies above its bottom")
+    return [a, b]
 
 
 def clean(d: dict) -> tuple[str, list]:

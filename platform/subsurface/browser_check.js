@@ -313,7 +313,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
   check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
   await page.click('#layerReset');
-  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,13', 'layer order: back to the default');
+  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,14', 'layer order: back to the default');
   // the screener: an area drawn on the ground in 3D, the wells it holds screened, shown alone, saved, given as CSV
   await page.selectOption('#secAz', ''); await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(600);
   await page.click('#btnArea');
@@ -412,6 +412,39 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await shot(page, 'sub-22-uic.png');
   for (const k of ['wellsB', 'wellsC', 'wellsD', 'water']) await page.check(`[data-layer="${k}"]`);
   await page.uncheck('[data-layer="uic"]');
+  // groundwater protection as filed: each well's protection depth and surface shoe as rings on its own path
+  await page.check('[data-layer="prot"]');
+  await page.waitForFunction(() => window.__subsurface.prot() > 0, null, { timeout: 90000 }).catch(() => null);
+  const npr = await page.evaluate(() => window.__subsurface.prot());
+  const psm = await page.evaluate(async (pid) => (await (await fetch(`/api/v1/subsurface/protection?pid=${encodeURIComponent(pid)}`)).json()).summary, PID);
+  await page.evaluate(() => { const s = window.__subsurface; s.select(s.state.sc.wells.findIndex(w => w.api8 === '31743576')); s.setView('shallow', false); });
+  await page.waitForFunction(() => /Against the shoe/.test(document.querySelector('#inspector').textContent), null, { timeout: 30000 }).catch(() => null);
+  const pin = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
+  check(npr > 0 && psm && npr <= psm.with_letter + psm.with_shoe && /Groundwater protection, as filed/.test(pin) && /within the 200 ft above the shoe/.test(pin) && /never a finding/.test(pin),
+    `groundwater protection: ${npr} rings (letters and shoes) on the wells' own paths, the well's figures in the inspector, never a finding`);
+  await shot(page, 'sub-24-protection.png');
+  await page.click('.tabs button[data-view=water]');
+  await page.waitForFunction(() => document.querySelector('[data-psel]'), null, { timeout: 90000 }).catch(() => null);
+  const pwt = await page.evaluate(() => [document.querySelectorAll('[data-psel]').length, (document.querySelector('#protWater') || {}).textContent || '']);
+  check(psm && pwt[0] === psm.with_both && /below it at/.test(pwt[1]) && /never a finding/.test(pwt[1]), `the Water tab: the ${pwt[0]} wells with both figures listed, with what they are not`);
+  await page.click('.tabs button[data-view=viewer]');
+  // the depth window: the surface to 3,000 ft, the formation surfaces wholly below it not drawn, kept in the address
+  const f0 = await page.evaluate(() => window.__subsurface.depthWindow().forms);
+  await page.click('#dwShallow'); await page.waitForTimeout(1600);
+  const dwv = await page.evaluate(() => { let h = null; try { h = JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))).dw; } catch (e) { h = null; } return [window.__subsurface.depthWindow(), h, document.querySelector('#dwOut').textContent]; });
+  check(dwv[0].from === null && dwv[0].to === 3000 && dwv[0].ve >= 4 && dwv[0].forms < f0 && dwv[0].planes >= 1 && JSON.stringify(dwv[1]) === '[null,3000]' && /not drawn/.test(dwv[2]),
+    `the shallow view: the surface to 3,000 ft at ${dwv[0].ve}x, ${f0 - dwv[0].forms} formation surfaces wholly below it not drawn, kept in the address`);
+  await shot(page, 'sub-25-shallow.png');
+  await page.evaluate(() => { const a = document.querySelector('#dwFrom'), b = document.querySelector('#dwTo'); a.value = '4000'; b.value = '1000'; b.dispatchEvent(new Event('change')); });
+  await page.waitForTimeout(300);
+  const dwr = await page.evaluate(() => [window.__subsurface.depthWindow(), document.querySelector('#banner').textContent, document.querySelector('#dwFrom').value + '/' + document.querySelector('#dwTo').value]);
+  await page.click('#dwAll'); await page.waitForTimeout(500);
+  const dwa = await page.evaluate(() => window.__subsurface.depthWindow());
+  await page.evaluate(() => { const v = document.querySelector('#ve'); v.value = 1; v.dispatchEvent(new Event('input')); }); await page.waitForTimeout(600);
+  check(dwr[0].to === 3000 && /must lie above its bottom/.test(dwr[1]) && dwr[2] === '/3000' && dwa.from === null && dwa.to === null && dwa.forms === f0,
+    'the depth window: a top below its bottom refused, said so; all depths again draws every surface');
+  await page.uncheck('[data-layer="prot"]');
+  await page.evaluate(() => window.__subsurface.select(null));
   // stories: a person's own, kept in the workspace, opened by its link and played step by step with smooth moves
   await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(300);
   await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('#stAdd');

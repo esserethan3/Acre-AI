@@ -2275,11 +2275,13 @@ def groundwater_planning_line(r: dict) -> str | None:
     matched = [a for a in s["aquifers"] if a["keys"] & mine]
     others = [a for a in s["aquifers"] if not (a["keys"] & mine)]
 
-    def fmt(a, full=True):
+    def fmt(a):
+        # every figure with its years, the county's other aquifers too, where they were said as the first decade's
+        # figure alone: Bailey County's Ogallala and Edwards-Trinity (High Plains), 65,138 acre-ft/yr in 2030 and
+        # 32,675 in 2080, read "65,138 acre-ft/yr" (2026-12-19)
         first = f"{a['first_af']:,.0f}"
-        if a["constant"] or not full:
-            span = f" ({a['first_year']}–{a['last_year']})" if full else ""
-            return f"{a['group']} {first} acre-ft/yr{span}"
+        if a["constant"]:
+            return f"{a['group']} {first} acre-ft/yr ({a['first_year']}–{a['last_year']})"
         return f"{a['group']} {first} acre-ft/yr in {a['first_year']} → {a['last_af']:,.0f} in {a['last_year']}"
 
     pa = rainfall.planning_area(r.get("location.lat"), r.get("location.lon")) if r.get("location.lat") is not None else None
@@ -2293,7 +2295,7 @@ def groundwater_planning_line(r: dict) -> str | None:
     elif mine:
         bits.append("none of the county's planned aquifers is the one mapped under this parcel")
     if others:
-        shown = ", ".join(fmt(a, full=False) for a in others[:5])
+        shown = ", ".join(fmt(a) for a in others[:5])
         more = f" and {len(others) - 5} more" if len(others) > 5 else ""
         bits.append(("other aquifers planned in the county: " if matched or mine else "planned aquifers in the county: ") + shown + more)
     noted = sorted({g for a in matched for g in a["noted_gmas"]}, key=int)

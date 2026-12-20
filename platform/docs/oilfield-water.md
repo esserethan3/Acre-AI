@@ -6510,9 +6510,20 @@ record cites by hash is on `main`.
   checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
   change, and ran nothing. Its smoke job, tests run 3802 (id 50555958449), passed every step from 23:51 to 23:56
   UTC, in 5.1 minutes, on its first attempt: its checkout took 62 seconds. #339 merged with a merge commit,
-  `1548738c`, at 23:56 UTC. The push that merged it started the full job on main, run 3803 (id 50556466966), which
-  had not ended when this was written: its figures are owed to the next record. The merge commit went to the
-  working branch with the commit after it, under that commit's `checks.sh`.
+  `1548738c`, at 23:56 UTC. The push that merged it ran the full job, run 3803 (id 50556466966), from 23:56 to
+  00:15 UTC: every suite and the type check passed, in 19.4 minutes, against run 3801's 16.0. The ETL suite took
+  9.3 minutes against 7.5, the app smoke 19 seconds against 14, the presentation suite 54 against 45, the portal
+  suite 130 against 99, the tenancy suite 40 against 34 and the type check 105 against 77; the checkout took 64
+  seconds against 75. The job ended 10.6 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #340:* the water desk's closed head says where the wells disagree, `9e150000`. `checks.sh` passed in
+  full in 18.6 minutes (23:56 to 00:15 UTC), its ETL suite at 9,602 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3804 (id 50558279542), passed every step from 00:15 to 00:21 UTC, in 5.9 minutes, on its first attempt: its
+  checkout took 67 seconds. #340 merged with a merge commit, `d0954c1e`, at 00:22 UTC. The push that merged it
+  started the full job on main, run 3805 (id 50558862058), which had not ended when this was written: its figures
+  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21831,3 +21842,22 @@ its head as it was, and the line itself is not changed.
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the desk's head
 of a line made by the page's own phrase function for wells that disagree and for wells that agree.
+
+## The county's other planned aquifers are said with their years (2026-12-19)
+
+**What was wrong.** The groundwater planning line gives the modeled available groundwater of TWDB's 2021 joint
+planning. It says the aquifer mapped under the parcel with its years, "Dockum 949 acre-ft/yr (2030–2080)", or a
+changing figure from its first decade to its last, and listed the county's other planned aquifers by their first
+decade's figure alone. Bailey County's Ogallala and Edwards-Trinity (High Plains) are planned at 65,138 acre-feet a
+year in 2030 and 32,675 in 2080, half as much, and the line read "65,138 acre-ft/yr" with no year; a constant figure,
+Bell County's Edwards (Balcones Fault Zone) 6,469, carried no years either. Of the counties in the table, 58 hold at
+least one changing figure beside a constant one.
+
+**The change.** The list says each of the county's other aquifers as the line says the one under the parcel:
+"Ogallala and Edwards-Trinity (High Plains) 65,138 acre-ft/yr in 2030 → 32,675 in 2080", and "Edwards (Balcones
+Fault Zone) 6,469 acre-ft/yr (2030–2080)". It still lists five at most.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the line for a
+Bailey County parcel over the Dockum and a Bell County parcel over the Trinity, read from the planning table held in
+the repository. The older check that a county's planned aquifers are listed where the one under the parcel is not
+planned ("MAG: TWDB's planning quantity, read as a county table and said as one") holds as it was.

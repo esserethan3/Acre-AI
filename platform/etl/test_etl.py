@@ -57164,6 +57164,25 @@ check(_h1wd19["head"] == "Aquifer condition across Lampasas County: in the Trini
       "disagreement, early enough for the card to show it, and keeps the claim of wells that agree")
 del _wdwd19, _acwd19, _t1wd19, _t2wd19, _hdwd19, _h1wd19, _h2wd19
 
+# -------------------- the county's other planned aquifers are said with their years (2026-12-19)
+# The groundwater planning line says the aquifer mapped under the parcel with its years, and listed the county's other
+# planned aquifers by their first decade's figure alone: Bailey County's Ogallala and Edwards-Trinity (High Plains),
+# 65,138 acre-ft/yr in 2030 and 32,675 in 2080, read "65,138 acre-ft/yr", and a constant figure carried no years.
+print("\nthe county's other planned aquifers are said with their years")
+import sitelines as _slmg19                                         # noqa: E402
+_b1mg19 = _slmg19.LINES["groundwater_planning"]({"parcel.county": "Bailey", "parcel.gma": "2",
+                                                 "parcel.major_aquifer": "NONE", "parcel.minor_aquifer": "DOCKUM"})
+_b2mg19 = _slmg19.LINES["groundwater_planning"]({"parcel.county": "Bell", "parcel.gma": "8",
+                                                 "parcel.major_aquifer": "TRINITY", "parcel.minor_aquifer": "NONE"})
+check("for the aquifer mapped here \u2014 Dockum 949 acre-ft/yr (2030\u20132080)" in _b1mg19
+      and "other aquifers planned in the county: Ogallala and Edwards-Trinity (High Plains) 65,138 acre-ft/yr in 2030 "
+      "\u2192 32,675 in 2080" in _b1mg19
+      and "other aquifers planned in the county: Edwards (Balcones Fault Zone) 6,469 acre-ft/yr (2030\u20132080)"
+      in _b2mg19,
+      "the groundwater planning line says the county's other planned aquifers with their years, a changing figure "
+      "from its first decade to its last and a constant one with its span, as it says the aquifer under the parcel")
+del _slmg19, _b1mg19, _b2mg19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -213,6 +213,13 @@
   comparison group, the wells without a value hidden and said so, kept in views and stories. A view or step coloured
   by a month now loads the months it needs. Suite 372 of 372; browser check 101 of 101.
 
+- The gate on b75285e9 (14:44 to 15:08 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- The build report (FINAL_REPORT.md and its page) refreshed a seventh time: the cross-sections and their export,
+  where a point lies, footage by tract, gas colouring and the top or bottom kept alone, a new image of a section,
+  thirty-five commits, suite 372 and browser check 101.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -161,6 +161,26 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     check(st.status === 'rejected', 'an administrator rejects it from the queue; the well stays as its records draw it');
   }
   await shot(page, 'sub-11-surveys.png');
+  // economics: a new well on the type curve with a stated cost, then a water scenario; every input says its source
+  await page.click('.tabs button[data-view=economics]');
+  await page.waitForSelector('#ecForm button[type=submit]', { timeout: 30000 });
+  await page.check('input[name=emode][value=typecurve]');
+  await page.fill('#ew_capex_usd', '7500000');
+  await page.click('#ecForm button[type=submit]');
+  await page.waitForSelector('#ecChart', { timeout: 60000 });
+  const ec = (await page.textContent('#ecOut')).replace(/\s+/g, ' ');
+  check(/Present value at 10/.test(ec) && /Low.*Base.*High/.test(ec) && /stated/.test(ec) && /example/.test(ec) && /statute/.test(ec),
+    'economics: three cases on a new well, each input said as stated, an example or statute');
+  check(/not a valuation/.test(ec) && /not reserves|not a forecast of any permit/.test(ec), 'economics: said to be a research scenario, never a valuation');
+  await page.evaluate(() => { const o = document.querySelector('#ecOut'); document.querySelector('#tableView').scrollTop = o.offsetTop - 10; });
+  await shot(page, 'sub-12-economics.png');
+  await page.check('input[name=emode][value=water]');
+  await page.waitForSelector('#ecDem');
+  await page.fill('#ex_supply_bpd', '5000');
+  await page.click('#ecForm button[type=submit]');
+  await page.waitForFunction(() => /three demand cases/.test(document.querySelector('#ecOut').textContent), null, { timeout: 60000 });
+  const ew = (await page.textContent('#ecOut')).replace(/\s+/g, ' ');
+  check(/Break-even price a barrel/.test(ew) && /records/.test(ew), 'economics: a water scenario, its lift from the drillers\' reports said as records');
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

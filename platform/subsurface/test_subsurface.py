@@ -779,6 +779,123 @@ try:
 except Exception as exc:  # noqa: BLE001
     check(False, f"the survey queue ({type(exc).__name__}: {exc})")
 
+# -------------------------------------------------------------------------------------------------- economics --
+print("economics")
+from subsurface import economics as EC  # noqa: E402
+
+
+def _economics() -> None:
+    """The economics: inputs and their sources, a month by hand, the limit, the rate of return, a synthetic well, a
+    type curve and the water. Synthetic series here are for the test only."""
+
+    try:
+        EC.resolve(EC.WELL_INPUTS, {"oil_price": 70})
+        _ok = False
+    except ValueError as e:
+        _ok = "unknown inputs" in str(e)
+    check(_ok, "an unknown input is refused")
+    for _bad in ({"royalty": 1.2}, {"oil_price_usd_bbl": -5}, {"discount_rate": True}, {"opex_usd_month": "lots"}):
+        try:
+            EC.resolve(EC.WELL_INPUTS, _bad)
+            _ok = False
+        except ValueError:
+            _ok = True
+        check(_ok, f"an input out of its range, or not a number, is refused: {_bad}")
+    ev, esaid = EC.resolve(EC.WELL_INPUTS, {"oil_price_usd_bbl": 65})
+    esrc = {r["input"]: r["source"] for r in esaid}
+    check(esrc["oil_price_usd_bbl"] == "stated" and esrc["gas_price_usd_mcf"] == "example"
+          and esrc["oil_tax"] == "statute" and esrc["decimal"] == "not stated" and ev["decimal"] is None,
+          "each input says where it comes from: stated, an example to replace, statute; a royalty's decimal is never "
+          "assumed")
+    ev = dict(ev, oil_price_usd_bbl=70.0, gor_scf_bbl=1000.0)
+    erows, _end = EC.months([("m1", 1000.0)], ev, "working")
+    _want = (69500 * 0.75 - (68000 * 0.046 + 1500 * 0.075) * 0.75 - 69500 * 0.75 * 0.025
+             - (6000 + 4 * (1000 + 1000 / 6) + 0.4 * 1000))
+    check(close(erows[0]["gross_revenue"], 69500, 1e-6) and close(erows[0]["net_revenue"], 52125, 1e-6)
+          and close(erows[0]["net_cash_flow"], _want, 1e-6),
+          f"a month by hand: gross, net revenue interest, taxes, ad valorem, costs ({erows[0]['net_cash_flow']:,.2f})")
+    erows, _end = EC.months([("m1", 1000.0)], dict(ev, decimal=0.01), "royalty")
+    check(close(erows[0]["net_revenue"], 695, 1e-6) and erows[0]["operating_costs"] == 0
+          and close(erows[0]["net_cash_flow"], 695 - (68000 * 0.046 + 1500 * 0.075) * 0.01 - 695 * 0.025, 1e-6),
+          "a royalty takes its decimal of the gross and bears no cost")
+    erows, _end = EC.months([("a", 1000.0), ("b", 10.0), ("c", 1000.0)], ev, "working")
+    check(len(erows) == 1 and _end == "economic limit",
+          "the months end at the first that does not cover the operator's costs")
+    _fl = [(0.0, -100.0), (12.0, 110.0)]
+    check(close(EC.irr(_fl), 0.10, 1e-6) and close(EC.npv(_fl, 0.10), 0.0, 1e-6),
+          "the rate of return: 110 a year after 100 is ten per cent")
+    # a synthetic decline, for the test only: a known hyperbolic with gas at 1,500 scf a barrel
+    esyn = _synthetic(36, lambda t: float(PR.rate("hyperbolic", [t], 600.0, 1.5, 0.9)[0]))
+    ew = EC.well(esyn)
+    _mh = PR.fit(esyn, models=["modified_hyperbolic"])["models"]["modified_hyperbolic"]
+    check(ew["volumes"]["oil_bbl"] == _mh["forecast"]["modelled_remaining_bbl"],
+          "the economics price exactly the months the fit's forecast counts")
+    _sc3 = ew["scenarios"]
+    check(_sc3["low"]["pv"] < _sc3["base"]["pv"] < _sc3["high"]["pv"] and _sc3["base"]["irr"] is None
+          and "not a valuation" in ew["is_not"] and "oil_price_usd_bbl" in ew["examples_in_use"],
+          "low, base and high; no outlay, no rate of return; never a valuation; the examples in use are listed")
+    _g = {r["input"]: r for r in ew["inputs"]}["gor_scf_bbl"]
+    check(_g["source"] == "records" and _g["value"] == 1500,
+          "the gas-oil ratio is the bore's own last twelve months', said so")
+    ew2 = EC.well(esyn, inputs={"capex_usd": 1_000_000})
+    _bb = ew2["scenarios"]["base"]
+    _be = _bb["break_even"]["for_outlay_usd_bbl"]
+    ew3 = EC.well(esyn, inputs={"capex_usd": 1_000_000, "oil_price_usd_bbl": _be})
+    check(_bb["irr"] is not None and _bb["payout_months"] and abs(ew3["scenarios"]["base"]["pv"]) < 2000,
+          f"with an outlay: a rate of return, a payout, and an oil price (${_be}) at which the present value is nought")
+    check([r["input"] for r in ew2["sensitivity"]["rows"]][:1] in (["oil_price_usd_bbl"], ["volume_multiplier"]),
+          "the sensitivity ranks what moves the present value most")
+    try:
+        EC.well(_synthetic(30, lambda t: 300.0 * (1.0 if int(round(t * 12)) % 2 else 0.2)))
+        _ok = False
+    except ValueError as e:
+        _ok = "weak" in str(e)
+    check(_ok, "a weak fit is not priced: economics on it would mislead")
+    try:
+        EC.well(esyn, interest="royalty")
+        _ok = False
+    except ValueError as e:
+        _ok = "never assumed" in str(e)
+    check(_ok, "a royalty without its stated decimal is refused")
+    _tcs = {"per_1000_ft": True, "bores": 10,
+            "curve": [{"month": i + 1, "n": 10, "p50": 1500 if i == 0 else round(3000 * math.exp(-0.06 * i))}
+                      for i in range(36)]}
+    _tv = EC.typecurve_volumes(_tcs, 10000)
+    check(_tv["peak_month"] == 2 and _tv["volumes"][0] == ("month 1", 15000.0) and _tv["fit"]["quality"] == "good",
+          "a type curve's months before its peak as given, then its curve fitted from the peak")
+    try:
+        EC.typecurve_volumes(dict(_tcs, curve=[dict(c, n=3) for c in _tcs["curve"]]), 10000)
+        _ok = False
+    except ValueError:
+        _ok = True
+    check(_ok, "a type curve with too few bores a month is not fitted")
+    _lift = EC.lift_evidence([
+        {"levels": [{"ft_below_surface": 80, "date": "2001"}, {"ft_below_surface": 100, "date": "2010"}],
+         "tests": [{"drawdown_ft": 20}]},
+        {"levels": [{"ft_below_surface": 120, "date": "2005"}]},
+    ])
+    check(_lift is not None and _lift["level_ft"] == 110 and _lift["drawdown_ft"] == 20 and _lift["lift_ft"] == 130,
+          "the lift: the reports' latest levels' median plus their drawdowns' median")
+    _wc = EC.water({"low": 800000, "median": 1000000, "high": 1200000, "basis": "stated"},
+                   inputs={"supply_bpd": 1000, "share_supplied": 0.5, "lift_ft": 100})["cases"]["base"]
+    _kwh = 0.158987294928 * 1000 * 9.80665 * 30.48 / 0.6 / 3.6e6
+    check(_wc["served_bbl"] == 365000 and _wc["limited_by"] == "the source's stated rate"
+          and close(_wc["energy_kwh_per_bbl"], round(_kwh, 4), 1e-9) and _wc["gross_revenue"] == 182500
+          and close(_wc["break_even_price_usd_bbl"], round(_kwh * 0.1 + 0.1, 4), 1e-9),
+          "the water: the stated rate limits the share served; energy from the lift; the break-even price")
+    try:
+        EC.water({"low": 1, "median": 1, "high": 1})
+        _ok = False
+    except ValueError as e:
+        _ok = "lift_ft" in str(e)
+    check(_ok, "no lift stated and no report's level: refused, never a lift of nought")
+    _w2 = EC.water({"low": 1e5, "median": 2e5, "high": 3e5}, inputs={"lift_ft": 50})["cases"]["base"]
+    check(not _w2["capacity_checked"] and "checked against no supply" in _w2["capacity_said_as"],
+          "an unstated source rate is said to be unstated, never assumed")
+
+
+_economics()
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402
@@ -831,6 +948,33 @@ try:
     check(r.status_code == 200 and r.json()["wells"], "every well's months, compactly")
     r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
     check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
+    _eapi = next(w["api"] for w in sc["wells"]
+                 if ((w.get("production") or {}).get("monthly") or {}).get("basis") == "well"
+                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("quality")
+                 in ("good", "fair")
+                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("months_forecast"))
+    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi,
+                                                           "inputs": {"oil_price_usd_bbl": 65}})
+    j = r.json()
+    check(r.status_code == 200 and j["scenarios"]["base"]["months"] > 0
+          and {x["input"]: x["source"] for x in j["inputs"]}["oil_price_usd_bbl"] == "stated",
+          "a real well's economics on a stated price, the other inputs said as examples")
+    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi, "interest": "royalty"})
+    check(r.status_code == 422 and "never assumed" in r.json()["detail"],
+          "the route refuses a royalty without a decimal")
+    r = cl.post("/api/v1/subsurface/economics/typecurve",
+                json={"pid": pid, "lateral_ft": 10000, "inputs": {"capex_usd": 7.5e6}})
+    j = r.json()
+    check(r.status_code == 200 and j["scenarios"]["base"]["irr"] is not None and j["volumes"]["bores"] >= 5,
+          "a new well on the area's type curve, with a stated development cost")
+    r = cl.post("/api/v1/subsurface/economics/water",
+                json={"pid": pid, "demand": {"from": "permits"}, "inputs": {"supply_bpd": 5000}})
+    j = r.json()
+    check(r.status_code == 200 and set(j["cases"]) == {"low", "base", "high"}
+          and j["cases"]["low"]["demand_bbl"] <= j["cases"]["high"]["demand_bbl"],
+          "a water scenario on the permits' demand: three cases")
+    r = cl.post("/api/v1/subsurface/economics/water", json={"pid": pid, "demand": {"from": "wishes"}})
+    check(r.status_code == 422, "an unknown demand source is refused")
     API.bind(current=lambda req: {"workspace": {"plan": "basic"}, "id": 1})
     os.environ["SUBSURFACE_PLANS"] = "pro"
     check(cl.get("/api/v1/subsurface/health").status_code == 403, "a plan without the module is refused")

@@ -903,6 +903,7 @@ def _monthly_all(wells: list[dict], raw_by_api: dict) -> dict:
                     "r2_log": mm["r2_log"],
                     "months_fitted": f["months_fitted"],
                     "modelled_recovery_bbl": mm["forecast"]["modelled_recovery_bbl"],
+                    "months_forecast": mm["forecast"]["months_forecast"],
                     "quality": mm["quality"],
                     "at_bound": mm["at_bound"],
                     "said_as": "modelled: a curve fitted to the reported months, a research estimate, not reserves",

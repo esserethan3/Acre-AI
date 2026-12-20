@@ -131,6 +131,38 @@ or a lateral band, with the group sizes on the legend; shared-lease wells are co
 only when the viewer asks. The production tab holds the groups, the type curve, the operators and every well's
 figures on its own basis.
 
+## Economics on stated assumptions (`platform/subsurface/economics.py`)
+
+A research scenario, never a valuation, a reserves report, an offer or engineering-certified economics. Every price,
+differential, cost, interest and rate is an input the person states; one left blank takes a labelled example, and the
+result lists the examples still in use. Two defaults rest on something else and say so: Texas's production-tax rates
+(4.6% of oil's market value, Tax Code 202.052; 7.5% of gas's, 201.052), and the gas-oil ratio, the bore's own over
+its last twelve reported months (a type curve's: its comparables' median over their first twelve).
+
+- **A well on production** (`POST /economics/well`): the fitted modified hyperbolic's months from the month after
+  the last on file, exactly the months the fit's forecast counts. Only a well-basis bore whose fit is not weak and
+  is still above its rate limit is priced; a shared lease is never fitted, so never priced.
+- **A new well** (`POST /economics/typecurve`): the area's type curve (P50 by month from first production, a
+  1,000 completed ft's, months with five or more bores reporting) scaled to a stated lateral; the months before its
+  peak as given, then a curve fitted from the peak to the rate limit or the horizon. Without a stated development
+  cost the result says it leaves one out.
+- **Interests**: a working interest's net revenue interest is WI x (1 - royalty - override), and it bears its share
+  of the costs and the outlay; a royalty is the owner's stated decimal, cost-free, and is refused without it. No
+  interest is ever assumed or read from the land records.
+- **Month by month**: gross revenue at price plus differential; production taxes and ad valorem on the net revenue;
+  operating costs a month and a barrel of oil equivalent (6 Mcf), oil transport, gas gathering. The months end at
+  the economic limit, the first month whose 8/8ths operating cash flow is below nought (the operator's limit, which
+  ends a royalty's income too). Discounting: the stated annual rate, monthly, at mid-month; month 0 undiscounted.
+- **Results**: present value at the stated rate and at 0 to 25%; undiscounted; the rate of return and payout where
+  there is an outlay; the oil price that repays the outlay; the first month's operating break-even; low, base and
+  high (unstated, the oil and gas prices a quarter below and above the base); each input moved 20% either side; the
+  base by year and, on request, every case by month.
+- **Left out, and said so**: income tax, depreciation and depletion, hedges, the Commission's regulatory fees,
+  severance exemptions and reduced rates, workovers, and escalation of prices or costs.
+
+The Economics tab holds the three forms (a well, a new well, water supply), each input with its source tag, the
+three cases, the cumulative cash flow, what moves the present value, the base by year and the method.
+
 ## Limits
 
 - No produced water volumes: Texas production reports carry none. Water cut is a test's.

@@ -23,8 +23,21 @@ and the Water view. A driller's report gives depths below land surface and no el
 scene's ground level, said so. Nothing here infers sustainable supply, a water right, contamination or any
 connection between a water well and an oil or gas well from proximity.
 
+## Water-supply scenarios (`POST /economics/water`)
+
+Preliminary revenue and costs for a source serving the area's completions, in three cases: the demand's low, median
+and high. The demand is the permits here with no completion on file at the comparables' intensity, a stated lateral
+and well count, or a figure the person states. The volume served is the demand times a stated share, no more than
+the source's stated deliverable rate over the delivery window; that rate is never assumed, and where it is not stated
+the result says the volume is checked against no supply. Energy is the lift over the pump's efficiency at a stated
+power cost; the lift is stated, or the drillers' reports' median latest level plus their median test drawdown, said
+as a reference and not any source's pumping level (with no drawdown reported, said to be too low). Transfer,
+trucking, pipeline, storage and operating expense are stated or labelled examples. The answer: gross revenue, net
+cash flow (undiscounted), the break-even price a barrel and the break-even volume. Never a contract, a quote, a
+supply commitment, or evidence that the water exists, may lawfully be produced, or would be bought.
+
 ## Not yet built
 
 Aquifer tops and bases as surfaces; groundwater district boundaries in 3D (the integration's Water tab reads them
 in plan); surface casing against the deepest water well (the casing strings are in each well's record); supply
-property search near planned activity (the integration's water search answers in plan).
+property search near planned activity (the integration's water search answers in plan); opportunity alerts.

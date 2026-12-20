@@ -3,7 +3,7 @@
 Mounted by the portal only when `ACRE_SUBSURFACE` is on. Every route needs the portal's session or bearer key and a
 workspace on a plan the module is open to (`SUBSURFACE_PLANS`; all plans when unset): 401 without, 403 for a plan
 without it. Errors: 422 for a malformed input (with the reason), 404 for an unknown property or a well not in the
-scene. Nothing here writes to the portal's database.
+scene. Only the survey queue writes to the portal's database (one table); the economics compute and keep nothing.
 
 Each route, its parameters, then what it answers:
 
@@ -38,6 +38,20 @@ Each route, its parameters, then what it answers:
 - `GET /production/typecurve?pid=&unit=&since=&until=&min_lateral_ft=&max_lateral_ft=&months=&per_1000_ft=`: the
   curve by month from first production, with n each month; `months` 6 to 120, else 422.
 - `GET /operators?pid=`: the wells by the P-5 number their lease reports under now; numbers only.
+- `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
+  default's source (`example`, `statute`, `records`, `not stated`).
+- `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",
+  "monthly"}`: the bore's fitted months priced and costed (economics.py): `volumes`, `inputs` (each with its value
+  and source), `examples_in_use`, `scenarios` (low, base, high: present value and its profile, undiscounted,
+  `irr`, `payout_months`, `break_even`, totals, the base by year), `sensitivity`, `method`, `is_not`. 404 for a well
+  no extract holds; 422 for an unknown or out-of-range input, a royalty without its `decimal`, a weak fit, a shared
+  lease (never fitted) or a curve already below its rate limit.
+- `POST /economics/typecurve` with `{"pid", "lateral_ft", "unit", "since", "until", "min_lateral_ft",
+  "max_lateral_ft", "interest", "inputs", "low", "high", "monthly"}`: a new well on the area's type curve; the same
+  answer, with the type curve's bores and fit; 422 for fewer than twelve months with five bores reporting.
+- `POST /economics/water` with `{"pid", "demand": {"from": "permits|lateral|stated", ...}, "inputs", "low",
+  "high"}`: three demand cases' served volume, revenue, costs, net cash flow and break-evens; 422 for an unknown
+  demand source, no permit to size from, or no lift (stated or from a driller's report).
 - `POST /surveys` with `{"api", "text", "azimuth_reference": "true|grid|magnetic", "declination_deg", "grid_crs",
   "depth_reference_ft", "depth_reference_point", "metres", "source_note"}`: an analyst or administrator gives a
   survey's stations as text; it is read, computed and checked, and kept `pending`. 422 for what cannot be read (no

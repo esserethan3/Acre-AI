@@ -20,6 +20,10 @@ scene. Nothing here writes to the portal's database.
     GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
     GET  /production/typecurve?pid=&unit=&...      P90, P50 and P10 by month since first production
     GET  /operators?pid=                           the wells by operator number (P-5), numbers only
+    GET  /economics/inputs                         the economics' inputs: units, ranges, defaults and their sources
+    POST /economics/well     {"pid", "api", ...}   a well's fitted months priced on stated inputs (economics.py)
+    POST /economics/typecurve {"pid", "lateral_ft"} a new well from the area's type curve, on stated inputs
+    POST /economics/water    {"pid", "demand"}     a water-supply scenario's preliminary revenue and costs
     POST /surveys        {"api", "text", ...}      a person's directional survey: read, validated, held for review
     GET  /surveys?status=                          the workspace's review queue
     GET  /surveys/{id}                             one upload with its evaluation
@@ -29,6 +33,7 @@ scene. Nothing here writes to the portal's database.
 from __future__ import annotations
 
 import json
+import statistics
 import threading
 import time
 
@@ -36,7 +41,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
-from . import geodesy, production as PR, surveys as SV
+from . import economics as EC, geodesy, production as PR, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -390,25 +395,11 @@ def production_compare(request: Request, pid: str, by: str = "landing", horizont
         raise HTTPException(422, str(e).strip("'\""))
 
 
-@router.get("/production/typecurve")
-def production_typecurve(
-    request: Request,
-    pid: str,
-    unit: str | None = None,
-    since: str | None = None,
-    until: str | None = None,
-    min_lateral_ft: float | None = None,
-    max_lateral_ft: float | None = None,
-    months: int = 36,
-    per_1000_ft: bool = True,
-    radius_mi: float | None = None,
-):
-    u = _user(request)
-    if not 6 <= months <= 120:
-        raise HTTPException(422, "months is from 6 to 120")
-    sc = scene_for(pid, _radius(radius_mi), u)
-    items = []
-    picked = []
+def _tc_items(sc: dict, unit: str | None = None, since: str | None = None, until: str | None = None,
+              min_lateral_ft: float | None = None, max_lateral_ft: float | None = None) -> tuple[list, list, list]:
+    """The scene's drilled horizontals that a type curve's filters keep: [(series, completed ft)], their APIs, and
+    their series."""
+    items, picked, series = [], [], []
     for w in sc["wells"]:
         if not w.get("horizontal") or w.get("class") not in ("A", "B"):
             continue
@@ -430,6 +421,28 @@ def production_typecurve(
         ft, _b = SC.completed_length(w)
         items.append((s, ft))
         picked.append(w["api"])
+        series.append(s)
+    return items, picked, series
+
+
+@router.get("/production/typecurve")
+def production_typecurve(
+    request: Request,
+    pid: str,
+    unit: str | None = None,
+    since: str | None = None,
+    until: str | None = None,
+    min_lateral_ft: float | None = None,
+    max_lateral_ft: float | None = None,
+    months: int = 36,
+    per_1000_ft: bool = True,
+    radius_mi: float | None = None,
+):
+    u = _user(request)
+    if not 6 <= months <= 120:
+        raise HTTPException(422, "months is from 6 to 120")
+    sc = scene_for(pid, _radius(radius_mi), u)
+    items, picked, _s = _tc_items(sc, unit, since, until, min_lateral_ft, max_lateral_ft)
     out = PR.type_curve(items, months=months, per_1000_ft=per_1000_ft)
     out["filters"] = {"unit": unit, "since": since, "until": until, "min_lateral_ft": min_lateral_ft,
                       "max_lateral_ft": max_lateral_ft}
@@ -441,6 +454,143 @@ def production_typecurve(
 def operators(request: Request, pid: str, radius_mi: float | None = None):
     u = _user(request)
     return PR.operators(scene_for(pid, _radius(radius_mi), u)["wells"])
+
+
+# -------------------------------------------------------------------------------------------- the economics --
+async def _body(request: Request, what: str) -> dict:
+    try:
+        d = await request.json()
+    except ValueError:
+        raise HTTPException(422, f"send JSON: {what}")
+    if not isinstance(d, dict):
+        raise HTTPException(422, f"send a JSON object: {what}")
+    return d
+
+
+def _num(v) -> float:
+    """A JSON number (or its text) as a float; anything else, nought included only when given, is refused."""
+    if v is None or isinstance(v, bool):
+        raise ValueError("not a number")
+    return float(v)
+
+
+def _obj(d: dict, k: str) -> dict | None:
+    v = d.get(k)
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        raise HTTPException(422, f"{k} is an object of inputs")
+    return v
+
+
+@router.get("/economics/inputs")
+def economics_inputs(request: Request):
+    _user(request)
+    return {"well": EC.spec_rows(EC.WELL_INPUTS), "water": EC.spec_rows(EC.WATER_INPUTS), "is_not": EC.IS_NOT,
+            "examples": "a default marked example is a placeholder to replace: no price, cost or interest here is a "
+            "quote, a forecast or anyone's"}
+
+
+@router.post("/economics/well")
+async def economics_well(request: Request):
+    """A well on production: its fitted curve's remaining months priced and costed on stated inputs."""
+    u = _user(request)
+    d = await _body(request, "pid, api, interest (working or royalty), inputs, and optional low and high")
+    sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
+    w = _well(sc, str(d.get("api") or ""))
+    try:
+        out = EC.well(_months_or_none(w), interest=str(d.get("interest") or "working"), inputs=_obj(d, "inputs"),
+                      low=_obj(d, "low"), high=_obj(d, "high"), model=str(d.get("model") or "modified_hyperbolic"),
+                      monthly=bool(d.get("monthly")))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    out["api"] = w["api"]
+    out["basis"] = ((w.get("production") or {}).get("monthly") or {}).get("basis")
+    return out
+
+
+@router.post("/economics/typecurve")
+async def economics_typecurve(request: Request):
+    """A new well from the area's type curve, scaled to a stated lateral."""
+    u = _user(request)
+    d = await _body(request, "pid, lateral_ft, the type curve's filters, interest, inputs, and optional low and high")
+    sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
+    try:
+        lateral = _num(d.get("lateral_ft"))
+    except (TypeError, ValueError):
+        raise HTTPException(422, "lateral_ft is the new well's completed lateral, in feet")
+    f = {k: (None if d.get(k) in (None, "") else d.get(k)) for k in ("unit", "since", "until", "min_lateral_ft",
+                                                                    "max_lateral_ft")}
+    for k in ("since", "until", "unit"):
+        f[k] = None if f[k] is None else str(f[k])
+    try:
+        for k in ("min_lateral_ft", "max_lateral_ft"):
+            f[k] = None if f[k] is None else _num(f[k])
+    except (TypeError, ValueError):
+        raise HTTPException(422, "min_lateral_ft and max_lateral_ft are in feet")
+    items, picked, series = _tc_items(sc, f["unit"] or None, f["since"], f["until"], f["min_lateral_ft"],
+                                      f["max_lateral_ft"])
+    tc = PR.type_curve(items, months=120, per_1000_ft=True)
+    gors = [g["scf_per_bbl"] for g in (PR.gor(s, "first", 12) for s in series if s["basis"] == "well") if g]
+    ev = {"scf_per_bbl": round(statistics.median(gors)) if gors else None, "bores": len(gors)}
+    try:
+        out = EC.typecurve(tc, lateral, gor_evidence=ev, interest=str(d.get("interest") or "working"),
+                           inputs=_obj(d, "inputs"), low=_obj(d, "low"), high=_obj(d, "high"),
+                           monthly=bool(d.get("monthly")))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    out["filters"] = f
+    out["wells"] = picked
+    return out
+
+
+@router.post("/economics/water")
+async def economics_water(request: Request):
+    """A water-supply scenario: the area's demand estimate, the share a source would serve, stated prices and
+    costs."""
+    u = _user(request)
+    d = await _body(request, "pid, demand ({from: permits | lateral | stated}), inputs, and optional low and high")
+    sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
+    dem = _obj(d, "demand") or {"from": "permits"}
+    since = dem.get("since")
+    ints = W.intensity(sc["wells"], int(since) if since else None)
+    kind = str(dem.get("from") or "permits")
+    if kind == "permits":
+        pl = W.planned(sc["wells"], ints)
+        if not pl.get("available") or not pl.get("count"):
+            raise HTTPException(422, "no permit without a completion on file here to size a demand from: state one")
+        demand = {k: pl["total"][k]["bbl"] for k in ("low", "median", "high")}
+        demand.update(basis=pl["basis"], permits=pl["count"], comparables=ints.get("n"))
+    elif kind == "lateral":
+        try:
+            lat, n = _num(dem.get("lateral_ft")), int(_num(dem.get("wells") or 1))
+        except (TypeError, ValueError):
+            raise HTTPException(422, "a lateral demand states lateral_ft and wells")
+        if not 500 <= lat <= 30000 or not 1 <= n <= 200:
+            raise HTTPException(422, "lateral_ft is from 500 to 30,000 and wells from 1 to 200")
+        e = W.estimate(lat, ints, n)
+        if not e.get("available"):
+            raise HTTPException(422, "no comparable completion with a disclosure here: state the demand")
+        demand = {k: e[k]["bbl"] for k in ("low", "median", "high")}
+        demand.update(basis=e["basis"], lateral_ft=lat, wells=n, comparables=ints.get("n"))
+    elif kind == "stated":
+        try:
+            vals = {k: float(dem[k] if dem.get(k) is not None else dem["bbl"]) for k in ("low", "median", "high")}
+        except (KeyError, TypeError, ValueError):
+            raise HTTPException(422, "a stated demand gives bbl, or low, median and high, in barrels")
+        if any(not 0 < x <= 1e10 for x in vals.values()):
+            raise HTTPException(422, "a stated demand is above nought")
+        demand = dict(vals, basis="stated by the person")
+    else:
+        raise HTTPException(422, "demand.from is permits, lateral or stated")
+    try:
+        out = EC.water(demand, inputs=_obj(d, "inputs"), low=_obj(d, "low"), high=_obj(d, "high"),
+                       lift=EC.lift_evidence((sc.get("water") or {}).get("wells") or []))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------- the surveys --

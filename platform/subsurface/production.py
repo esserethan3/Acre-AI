@@ -323,6 +323,18 @@ def _gas(m) -> int:
     return m[2] + m[4]
 
 
+def gor(s: dict, which: str = "last", months: int = 12) -> dict | None:
+    """The bore's gas-oil ratio, standard cubic feet a barrel, over its first or last `months` reported months with
+    oil or condensate: all its gas (gas-well gas and casinghead) over its liquids. None with no such month."""
+    ms = [m for m in s["months"] if _liquids(m) > 0]
+    if not ms:
+        return None
+    use = ms[:months] if which == "first" else ms[-months:]
+    oil = sum(_liquids(m) for m in use)
+    return {"scf_per_bbl": round(sum(_gas(m) for m in use) * 1000.0 / oil), "months": len(use),
+            "from": ym_str(use[0][0]), "to": ym_str(use[-1][0]), "which": which}
+
+
 def metrics(s: dict, *, completed_ft: float | None = None, completed_basis: str | None = None,
             test: dict | None = None) -> dict:
     """The figures read from a bore's months. Per-foot figures only on a "well" basis and a known completed length."""
@@ -462,12 +474,66 @@ def _fit_points(s: dict) -> tuple[np.ndarray, np.ndarray, int, int] | None:
     return t, q, pk[0], len(pts)
 
 
+def fit_curve(t: np.ndarray, q: np.ndarray, model: str,
+              dmin: float = D_MIN) -> tuple[dict, tuple[float, float, float] | None]:
+    """One of Arps' curves fitted to rates q (barrels a day) at t (years from the first), on the logarithm of the rate:
+    its parameters, their standard errors and the fit's quality; and the unrounded (qi, di, b), or None on failure."""
+    from scipy.optimize import least_squares
+
+    n = len(q)
+    lq = np.log(q)
+    sst = float(np.sum((lq - lq.mean()) ** 2))
+    q0 = float(q[0])
+    nb = model in ("hyperbolic", "modified_hyperbolic")
+
+    def resid(p):
+        qi, di = math.exp(p[0]), p[1]
+        b = p[2] if nb else (1.0 if model == "harmonic" else 0.0)
+        return np.log(np.maximum(rate(model, t, qi, di, b, dmin), 1e-9)) - lq
+
+    x0 = [math.log(q0), 1.0] + ([1.0] if nb else [])
+    lo = [math.log(q0) - 3, 1e-4] + ([0.01] if nb else [])
+    hi = [math.log(q0) + 3, 50.0] + ([2.0] if nb else [])
+    try:
+        r = least_squares(resid, x0, bounds=(lo, hi), method="trf")
+    except (ValueError, FloatingPointError) as e:
+        return {"state": "failed", "reason": str(e)}, None
+    k = len(x0)
+    sse = float(np.sum(r.fun ** 2))
+    p = r.x
+    qi, di = math.exp(p[0]), float(p[1])
+    b = float(p[2]) if nb else (1.0 if model == "harmonic" else 0.0)
+    se = None
+    try:
+        jtj = r.jac.T @ r.jac
+        cov = np.linalg.inv(jtj) * (sse / max(1, n - k))
+        se = [float(math.sqrt(max(0.0, c))) for c in np.diag(cov)]
+    except np.linalg.LinAlgError:
+        se = None
+    rec = {
+        "state": "fitted",
+        "qi_bpd": round(qi, 1),
+        "di_nominal_a_year": round(di, 4),
+        "b": round(b, 3),
+        "first_year_decline": round(effective_decline(model, di, b, dmin), 3),
+        "r2_log": round(1 - sse / sst, 4) if sst > 0 else None,
+        "rmse_log": round(math.sqrt(sse / n), 4),
+        "typical_miss": f"{(math.exp(math.sqrt(sse / n)) - 1) * 100:.0f}% of a month's rate",
+        "quality": None,
+        "aic": round(n * math.log(max(sse, 1e-12) / n) + 2 * k, 2),
+        "standard_errors": None if se is None else {
+            "ln_qi": round(se[0], 4), "di": round(se[1], 4), **({"b": round(se[2], 4)} if nb else {})},
+        "at_bound": [name for name, v, a, z in zip(("qi", "di", "b"), p, lo, hi) if abs(v - a) < 1e-6
+                     or abs(v - z) < 1e-6],
+    }
+    rec["quality"] = fit_quality(rec)
+    return rec, (qi, di, b)
+
+
 def fit(s: dict, models: Iterable[str] = MODELS, dmin: float = D_MIN) -> dict:
     """Arps' four curves fitted to the bore's oil and condensate from its peak month, on the logarithm of the monthly
     average daily rate (a month's error is a share of it). Only a "well" basis is fitted: a lease's months mix its
     bores' declines."""
-    from scipy.optimize import least_squares
-
     out: dict = {
         "assumptions": {
             "fitted_to": "oil and condensate, the month's volume over its days, from the best of the first twelve "
@@ -494,56 +560,11 @@ def fit(s: dict, models: Iterable[str] = MODELS, dmin: float = D_MIN) -> dict:
         out["reason"] += f"{MIN_FIT_MONTHS} are needed)"
         return out
     t, q, start, n = pts
-    lq = np.log(q)
-    sst = float(np.sum((lq - lq.mean()) ** 2))
-    q0 = float(q[0])
     res: dict = {}
     for model in models:
-        nb = model in ("hyperbolic", "modified_hyperbolic")
-
-        def resid(p, model=model, nb=nb):
-            qi, di = math.exp(p[0]), p[1]
-            b = p[2] if nb else (1.0 if model == "harmonic" else 0.0)
-            return np.log(np.maximum(rate(model, t, qi, di, b, dmin), 1e-9)) - lq
-
-        x0 = [math.log(q0), 1.0] + ([1.0] if nb else [])
-        lo = [math.log(q0) - 3, 1e-4] + ([0.01] if nb else [])
-        hi = [math.log(q0) + 3, 50.0] + ([2.0] if nb else [])
-        try:
-            r = least_squares(resid, x0, bounds=(lo, hi), method="trf")
-        except (ValueError, FloatingPointError) as e:
-            res[model] = {"state": "failed", "reason": str(e)}
-            continue
-        k = len(x0)
-        sse = float(np.sum(r.fun ** 2))
-        p = r.x
-        qi, di = math.exp(p[0]), float(p[1])
-        b = float(p[2]) if nb else (1.0 if model == "harmonic" else 0.0)
-        se = None
-        try:
-            jtj = r.jac.T @ r.jac
-            cov = np.linalg.inv(jtj) * (sse / max(1, n - k))
-            se = [float(math.sqrt(max(0.0, c))) for c in np.diag(cov)]
-        except np.linalg.LinAlgError:
-            se = None
-        rec = {
-            "state": "fitted",
-            "qi_bpd": round(qi, 1),
-            "di_nominal_a_year": round(di, 4),
-            "b": round(b, 3),
-            "first_year_decline": round(effective_decline(model, di, b, dmin), 3),
-            "r2_log": round(1 - sse / sst, 4) if sst > 0 else None,
-            "rmse_log": round(math.sqrt(sse / n), 4),
-            "typical_miss": f"{(math.exp(math.sqrt(sse / n)) - 1) * 100:.0f}% of a month's rate",
-            "quality": None,
-            "aic": round(n * math.log(max(sse, 1e-12) / n) + 2 * k, 2),
-            "standard_errors": None if se is None else {
-                "ln_qi": round(se[0], 4), "di": round(se[1], 4), **({"b": round(se[2], 4)} if nb else {})},
-            "at_bound": [name for name, v, a, z in zip(("qi", "di", "b"), p, lo, hi) if abs(v - a) < 1e-6
-                         or abs(v - z) < 1e-6],
-        }
-        rec["forecast"] = forecast(s, model, qi, di, b, start, dmin)
-        rec["quality"] = fit_quality(rec)
+        rec, params = fit_curve(t, q, model, dmin)
+        if params is not None:
+            rec["forecast"] = forecast(s, model, *params, start, dmin)
         res[model] = rec
     fitted = {m: v for m, v in res.items() if v.get("state") == "fitted"}
     out.update(
@@ -575,32 +596,41 @@ def effective_decline(model: str, di: float, b: float, dmin: float = D_MIN) -> f
     return float(1.0 - rate(model, np.array([1.0]), 1.0, di, b, dmin)[0])
 
 
+def forecast_months(s: dict, model: str, qi: float, di: float, b: float, start: int,
+                    dmin: float = D_MIN) -> tuple[list, str]:
+    """The curve's months from the month after the last on file, [[yyyymm, barrels]], until the rate falls to the
+    limit or the horizon from first production ends; and which of the two stopped it."""
+    ms = s["months"]
+    prod = [m for m in ms if _liquids(m) or _gas(m)]
+    last = ms[-1][0] if ms else start
+    end = ym_add(prod[0][0], HORIZON_YEARS * 12) if prod else ym_add(start, HORIZON_YEARS * 12)
+    ym = ym_add(last, 1)
+    out: list = []
+    while ym <= end:
+        tm = (ym_diff(start, ym)) / 12.0
+        qv = float(rate(model, np.array([tm]), qi, di, b, dmin)[0])
+        if qv < Q_LIMIT_BPD:
+            return out, "rate limit"
+        out.append([ym, qv * days_in(ym)])
+        ym = ym_add(ym, 1)
+    return out, "horizon"
+
+
 def forecast(s: dict, model: str, qi: float, di: float, b: float, start: int, dmin: float = D_MIN) -> dict:
     """Reported to date plus the curve's months from the month after the last on file, until the rate falls to the
     limit or the horizon ends: the modelled recovery, a research estimate."""
     ms = s["months"]
     prod = [m for m in ms if _liquids(m) or _gas(m)]
     to_date = sum(_liquids(m) for m in ms if m[0] >= prod[0][0]) if prod else 0
-    last = ms[-1][0] if ms else start
-    end = ym_add(prod[0][0], HORIZON_YEARS * 12) if prod else ym_add(start, HORIZON_YEARS * 12)
-    ym = ym_add(last, 1)
+    months, stop = forecast_months(s, model, qi, di, b, start, dmin)
     rem = 0.0
-    stop = "horizon"
-    months_out = 0
-    while ym <= end:
-        tm = (ym_diff(start, ym)) / 12.0
-        qv = float(rate(model, np.array([tm]), qi, di, b, dmin)[0])
-        if qv < Q_LIMIT_BPD:
-            stop = "rate limit"
-            break
-        rem += qv * days_in(ym)
-        months_out += 1
-        ym = ym_add(ym, 1)
+    for _ym, v in months:
+        rem += v
     return {
         "reported_to_date_bbl": to_date,
         "modelled_remaining_bbl": round(rem),
         "modelled_recovery_bbl": round(to_date + rem),
-        "months_forecast": months_out,
+        "months_forecast": len(months),
         "stopped_by": stop,
         "said_as": "modelled: reported months plus the fitted curve, a research estimate and not reserves",
     }

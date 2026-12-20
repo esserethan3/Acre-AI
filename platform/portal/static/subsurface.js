@@ -765,12 +765,16 @@ function drawChart(cv, lines, o = {}) {
   if (!pts.length) { g.fillStyle = tk.muted; g.fillText(o.empty || 'nothing to draw', L, T + 18); cv.__chart = null; return; }
   let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])); if (x1 === x0) x1 = x0 + 1;
   let y0 = 0, y1 = niceMax(Math.max(...pts.map(p => p[1])));
+  const yMin = Math.min(...pts.map(p => p[1])), yMax = Math.max(...pts.map(p => p[1]));
+  let ticks = null;   // below nought (a cash flow after an outlay): round steps through nought; else as before
+  if (!log && yMin < 0) { const st = niceMax((Math.max(yMax, 0) - yMin) / 4); y0 = -Math.ceil(-yMin / st) * st; y1 = Math.max(st, Math.ceil(Math.max(yMax, 0) / st) * st); ticks = []; for (let v = y0; v <= y1 + st / 2; v += st) ticks.push(v); }
   if (log) { y0 = Math.pow(10, Math.floor(Math.log10(Math.min(...pts.map(p => p[1]))))); y1 = Math.pow(10, Math.ceil(Math.log10(Math.max(...pts.map(p => p[1]))))); if (y1 <= y0) y1 = y0 * 10; }
   const X = x => L + (x - x0) / (x1 - x0) * (Wd - L - R);
-  const Y = y => log ? T + (1 - (Math.log10(y) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0))) * (Ht - T - Bm) : T + (1 - y / y1) * (Ht - T - Bm);
+  const Y = y => log ? T + (1 - (Math.log10(y) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0))) * (Ht - T - Bm) : T + (1 - (y - y0) / ((y1 - y0) || 1)) * (Ht - T - Bm);
   g.strokeStyle = tk.line; g.fillStyle = tk.muted; g.lineWidth = 1;
-  const yt = log ? (() => { const a = []; for (let v = y0; v <= y1 * 1.0001; v *= 10) a.push(v); return a; })() : [0, 0.25, 0.5, 0.75, 1].map(f => f * y1);
-  yt.forEach(v => { const y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(Wd - R, y); g.stroke(); g.fillText(v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v % 1e3 ? 1 : 0) + 'k' : String(+v.toPrecision(3)), 4, y + 3); });
+  const yt = log ? (() => { const a = []; for (let v = y0; v <= y1 * 1.0001; v *= 10) a.push(v); return a; })() : ticks || [0, 0.25, 0.5, 0.75, 1].map(f => y0 + f * (y1 - y0));
+  const short = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1e6 ? s + (a / 1e6).toFixed(a % 1e6 ? 1 : 0) + 'M' : a >= 1e3 ? s + (a / 1e3).toFixed(a % 1e3 ? 1 : 0) + 'k' : String(+v.toPrecision(3)); };
+  yt.forEach(v => { const y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(Wd - R, y); g.stroke(); g.fillText(short(v), 4, y + 3); });
   const nx = Math.min(6, Math.max(2, Math.floor((Wd - L) / 70)));
   for (let k = 0; k <= nx; k++) { const xv = x0 + (x1 - x0) * k / nx, x = X(xv); g.fillText(o.months ? String(Math.round(xv)) : mLabel(Math.round(xv)), x - 16, Ht - Bm + 14); }
   if (o.xlabel) g.fillText(o.xlabel, L, Ht - 4);
@@ -945,6 +949,8 @@ async function showView(v) {
       queue();
     };
     queue();
+  } else if (v === 'economics') {
+    await economicsView(el);
   } else if (v === 'stories') {
     el.innerHTML = storiesHtml();
     $$('[data-story]', el).forEach(b => b.onclick = () => { showView('viewer'); playStory(+b.dataset.story); });
@@ -963,6 +969,152 @@ async function showView(v) {
       <li><a href="${API}/report?${q}&fmt=pdf" target="_blank">The report as a PDF (printed by the portal's browser)</a></li></ul>
       <p class="muted">A PNG of the current view: the PNG button on the viewer.</p>`;
   }
+}
+
+// -------------------------------------------------------------------------------------------- economics ---
+const ECON_LABEL = { oil_price_usd_bbl: 'Oil price', oil_diff_usd_bbl: 'Oil differential', gas_price_usd_mcf: 'Gas price', gas_diff_usd_mcf: 'Gas differential',
+  gor_scf_bbl: 'Gas-oil ratio', volume_multiplier: 'Volume multiplier', royalty: 'Royalty burden', override: 'Override burden', working_interest: 'Working interest',
+  decimal: "Royalty owner's decimal", oil_tax: 'Oil production tax', gas_tax: 'Gas production tax', ad_valorem: 'Ad valorem', opex_usd_month: 'Operating cost a month',
+  opex_usd_boe: 'Operating cost a boe', oil_transport_usd_bbl: 'Oil transport', gas_gathering_usd_mcf: 'Gas gathering', capex_usd: 'Development cost (8/8ths)',
+  price_paid_usd: 'Price paid', plugging_usd: 'Plugging (8/8ths)', discount_rate: 'Discount rate', price_usd_bbl: 'Price a barrel', share_supplied: 'Share of the demand served',
+  supply_bpd: "Source's deliverable rate", delivery_days: 'Delivery window', lift_ft: 'Pumping lift', pump_efficiency: 'Pump efficiency', electricity_usd_kwh: 'Power cost',
+  transfer_usd_bbl: 'Transfer', trucking_usd_bbl: 'Trucking', pipeline_miles: 'Pipeline length', pipeline_usd_mile: 'Pipeline a mile', storage_usd: 'Storage built' };
+function num4(v) { return v === null || v === undefined ? '—' : Number(v).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function money(v) { return v === null || v === undefined ? '—' : (v < 0 ? '−$' : '$') + fmt(Math.abs(v)); }
+function srcTag(s) { return `<span class="src src-${esc(String(s).split(' ')[0])}">${esc(s)}</span>`; }
+function econFields(rows, prefix) {
+  return rows.map(r => `<label title="${esc(r.said_as)}">${esc(ECON_LABEL[r.input] || r.input)} <span class="muted">${esc(r.unit)}</span>
+    <input id="${prefix}${r.input}" type="number" step="any" min="${r.lowest}" max="${r.highest}" placeholder="${r.default === null ? '' : r.default}" aria-describedby="${prefix}${r.input}_s">
+    <span id="${prefix}${r.input}_s" class="small">${srcTag(r.default === null ? r.source : r.source + ': ' + r.default)}</span></label>`).join('');
+}
+function econRead(rows, prefix) { const o = {}; rows.forEach(r => { const e = $('#' + prefix + r.input); if (e && e.value !== '') o[r.input] = +e.value; }); return o; }
+function econCases(lowP, highP) {
+  const pick = (a, b) => { const o = {}; if ($(a).value !== '') o.oil_price_usd_bbl = +$(a).value; if ($(b).value !== '') o.gas_price_usd_mcf = +$(b).value; return Object.keys(o).length ? o : null; };
+  return { low: pick(lowP[0], lowP[1]), high: pick(highP[0], highP[1]) };
+}
+function econWellHtml(d) {
+  const S = d.scenarios, ks = ['low', 'base', 'high'];
+  const row = (label, f) => `<tr><td class="rh">${label}</td>${ks.map(k => `<td class="n">${f(S[k])}</td>`).join('')}</tr>`;
+  const vo = d.volumes;
+  let h = `<h3>${d.kind === 'well' ? 'Well ' + esc(d.api) : `A new well of ${fmt(vo.lateral_ft)} ft on the type curve`}: ${d.interest === 'royalty' ? 'a royalty, cost-free' : 'the working interest'}</h3>`;
+  h += `<p class="muted small">${esc(vo.said_as)}. ${fmt(vo.months)} months, ${fmt(vo.oil_bbl)} bbl of oil and condensate before the multiplier and the economic limit${vo.as_of ? ', from ' + esc(vo.as_of) : ''}; the curve's fit is ${esc(vo.fit_quality || 'not graded')}${vo.bores ? `, from ${vo.bores} bores` : ''}; the curve ends by its ${esc(vo.curve_ended_by)}.</p>`;
+  h += `<p class="note small">Examples still in use (replace them with your own): ${esc(d.examples_in_use.map(k => ECON_LABEL[k] || k).join(', ') || 'none')}.</p>`;
+  h += '<div class="tw"><table class="econ"><tr><th></th><th>Low</th><th>Base</th><th>High</th></tr>' +
+    row('Oil, gas price', s => `$${fmt(s.deck.oil_price_usd_bbl, 2)} · $${fmt(s.deck.gas_price_usd_mcf, 2)}`) +
+    row(`Present value at ${fmt(S.base.pv_rate * 100, 1)}%`, s => `<b>${money(s.pv)}</b>`) + row('Undiscounted', s => money(s.undiscounted)) +
+    row('Rate of return (IRR)', s => s.irr === null ? '—' : fmt(s.irr * 100, 1) + '%') + row('Payout', s => s.payout_months ? s.payout_months + ' months' : '—') +
+    row('Months to the limit', s => `${fmt(s.months)} <span class="muted">${esc(s.ended_by)}</span>`) +
+    row('Net oil, bbl', s => fmt(s.totals.net_oil_bbl)) + row('Net gas, Mcf', s => fmt(s.totals.net_gas_mcf)) + row('Net revenue', s => money(s.totals.net_revenue)) +
+    row('Taxes and ad valorem', s => money(s.totals.taxes + s.totals.ad_valorem)) + row('Operating costs', s => money(s.totals.operating_costs)) +
+    row('Outlay at month 0', s => money(s.outlay)) +
+    row('Oil price that repays the outlay', s => s.break_even.for_outlay_usd_bbl === undefined ? '—' : s.break_even.for_outlay_usd_bbl === null ? 'not reached' : '$' + fmt(s.break_even.for_outlay_usd_bbl, 2)) +
+    row('Operating break-even, first month', s => s.break_even.operating_usd_bbl === undefined ? '—' : '$' + fmt(s.break_even.operating_usd_bbl, 2)) + '</table></div>';
+  h += `<p class="small muted">Low: ${esc(S.low.deck.how)}. High: ${esc(S.high.deck.how)}.</p>`;
+  h += '<canvas id="ecChart" class="chart wide" role="img" aria-label="Cumulative net cash flow by month, three cases"></canvas><div id="ecKey"></div><div id="ecHover" class="muted small">&nbsp;</div>';
+  const sv = d.sensitivity, mx = Math.max(1, ...sv.rows.map(r => Math.max(Math.abs(r.pv_at_low - sv.base_pv), Math.abs(r.pv_at_high - sv.base_pv))));
+  const bar = (v, cls) => `<i class="${cls}" style="left:${50 + Math.min(0, v)}%;width:${Math.abs(v)}%"></i>`;
+  h += `<h3>What moves the base present value</h3><p class="muted small">${esc(sv.said_as)}. Base ${money(sv.base_pv)}.</p><div class="tornado">` + sv.rows.map(r =>
+    `<div class="trow"><span class="tl">${esc(ECON_LABEL[r.input] || r.input)}</span><span class="tb">${bar((r.pv_at_low - sv.base_pv) / mx * 50, 'lo')}${bar((r.pv_at_high - sv.base_pv) / mx * 50, 'hi')}</span><span class="tv">${money(r.pv_at_low)} · ${money(r.pv_at_high)}</span></div>`).join('') +
+    `</div><p class="small muted"><i class="key lo"></i>the input ${fmt(sv.swing * 100)}% lower <i class="key hi"></i>${fmt(sv.swing * 100)}% higher</p>`;
+  h += '<h3>The base case by year</h3>' + table(S.base.annual || [], [['Year', r => esc(r.year)], ['Months', r => r.months], ['Oil bbl, 8/8ths', r => r.oil_bbl], ['Gas Mcf, 8/8ths', r => r.gas_mcf],
+    ['Net revenue $', r => r.net_revenue], ['Taxes and ad valorem $', r => r.taxes + r.ad_valorem], ['Operating costs $', r => r.operating_costs], ['Net cash flow $', r => r.net_cash_flow], ['Cumulative $', r => r.cumulative_net_cash_flow]]);
+  h += '<h3>The inputs</h3>' + table(d.inputs, [['Input', r => esc(ECON_LABEL[r.input] || r.input)], ['Value', r => num4(r.value)],
+    ['Unit', r => esc(r.unit)], ['Source', r => srcTag(r.source)], ['What it is', r => esc(r.said_as)]]);
+  h += '<h3>How it is worked</h3>' + dl(Object.entries(d.method).map(([k, v]) => [k.replace(/_/g, ' '), esc(v)])) + `<p class="note small">${esc(d.is_not)}.</p>`;
+  return h;
+}
+function econWellChart(d) {
+  const S = d.scenarios, cum = s => { let c = -s.outlay; const pts = [[0, c]]; (s.monthly || []).forEach(r => { c += r.net_cash_flow; pts.push([r.t, c]); }); if (s.plugging && pts.length > 1) pts[pts.length - 1][1] -= s.plugging; return pts; };
+  const lines = [{ name: 'low', color: '#9aa6b4', dash: true, width: 1.2, pts: cum(S.low) }, { name: 'base', color: '#f2b33d', pts: cum(S.base) }, { name: 'high', color: '#38c6d9', dash: true, width: 1.2, pts: cum(S.high) }];
+  drawChart($('#ecChart'), lines, { months: true, xlabel: 'months from month 0, cumulative net cash flow, undiscounted ($)', empty: 'no month covers its costs' });
+  $('#ecKey').innerHTML = chartLegend(lines); chartHover($('#ecChart'), $('#ecHover'));
+}
+function econWaterHtml(d) {
+  const C = d.cases, ks = ['low', 'base', 'high'];
+  const row = (label, f) => `<tr><td class="rh">${label}</td>${ks.map(k => `<td class="n">${f(C[k])}</td>`).join('')}</tr>`;
+  let h = `<h3>Water supply, three demand cases</h3><p class="muted small">Demand: ${esc(d.demand.basis)}${d.demand.permits ? ` (${d.demand.permits} permits, ${d.demand.comparables} comparable completions)` : ''}.</p>`;
+  h += `<p class="note small">Examples still in use (replace them with your own): ${esc(d.examples_in_use.map(k => ECON_LABEL[k] || k).join(', ') || 'none')}.</p>`;
+  h += '<div class="tw"><table class="econ"><tr><th></th><th>Low demand</th><th>Median</th><th>High demand</th></tr>' +
+    row('Demand, bbl', c => fmt(c.demand_bbl)) + row('Served, bbl', c => `${fmt(c.served_bbl)} <span class="muted">${esc(c.limited_by)}</span>`) +
+    row('Gross revenue', c => `<b>${money(c.gross_revenue)}</b>`) + row('Energy', c => `${money(c.energy_cost)} <span class="muted">${fmt(c.energy_kwh_per_bbl, 3)} kWh/bbl</span>`) +
+    row('Transfer', c => money(c.transfer_cost)) + row('Trucking', c => money(c.trucking_cost)) + row('Operating expense', c => money(c.operating_expense)) +
+    row('Capital', c => money(c.capital)) + row('Net cash flow, undiscounted', c => `<b>${money(c.net_cash_flow)}</b>`) +
+    row('Break-even price a barrel', c => c.break_even_price_usd_bbl === null ? '—' : '$' + fmt(c.break_even_price_usd_bbl, 3)) +
+    row('Break-even volume', c => c.break_even_volume_bbl === null ? esc(c.break_even_volume_said_as || '—') : fmt(c.break_even_volume_bbl) + ' bbl') + '</table></div>';
+  if (C.base.capacity_said_as) h += `<p class="note small">${esc(C.base.capacity_said_as)}.</p>`;
+  h += '<h3>The inputs</h3>' + table(d.inputs, [['Input', r => esc(ECON_LABEL[r.input] || r.input)], ['Value', r => num4(r.value)],
+    ['Unit', r => esc(r.unit)], ['Source', r => srcTag(r.source)], ['What it is', r => esc(r.said_as)]]);
+  h += '<h3>How it is worked</h3>' + dl(Object.entries(d.method).map(([k, v]) => [k.replace(/_/g, ' '), esc(v)])) + `<p class="note small">${esc(d.is_not)}.</p>`;
+  return h;
+}
+async function economicsView(el) {
+  const sc = state.sc;
+  el.innerHTML = '<h2>Economics</h2><p class="muted">Reading the inputs…</p>';
+  if (!state.econSpec) {
+    const r = await fetch(`${API}/economics/inputs`);
+    if (!r.ok) { el.innerHTML = '<h2>Economics</h2><p class="note">The economics are not available here.</p>'; return; }
+    state.econSpec = await r.json();
+  }
+  const spec = state.econSpec;
+  const fitted = sc.wells.filter(w => mon(w).basis === 'well' && mon(w).decline && mon(w).decline.quality !== 'weak' && mon(w).decline.months_forecast !== 0);
+  const cur = state.selected !== null ? sc.wells[state.selected] : null;
+  const units = [...new Set(sc.wells.map(w => (w.landing || {}).unit).filter(Boolean))].sort();
+  const mode = state.econMode || (cur && fitted.includes(cur) ? 'well' : 'typecurve');
+  el.innerHTML = `<h2>Economics</h2>
+    <p class="note"><b>A research scenario on stated assumptions.</b> ${esc(spec.is_not)}. Each input says where it comes from: ${srcTag('stated')} by you, an ${srcTag('example')} placeholder to replace, ${srcTag('statute')} (cited), or this area's ${srcTag('records')}. A well's volumes are its fitted decline curve's, a research estimate and not reserves.</p>
+    <div class="row econmode" role="radiogroup" aria-label="What to price">
+      <label><input type="radio" name="emode" value="well"${mode === 'well' ? ' checked' : ''}> A well on production</label>
+      <label><input type="radio" name="emode" value="typecurve"${mode === 'typecurve' ? ' checked' : ''}> A new well on the area's type curve</label>
+      <label><input type="radio" name="emode" value="water"${mode === 'water' ? ' checked' : ''}> Water supply</label></div>
+    <form id="ecForm" class="svform econform"></form><div id="ecOut"></div>`;
+  const q = { pid: PID, radius_mi: RADIUS || null };
+  const cases = `<fieldset class="wide cases"><legend>Low and high cases (unstated: the oil and gas prices a quarter below and above the base)</legend>
+    <label>Low oil $/bbl <input id="ecLo" type="number" step="any" min="0"></label><label>Low gas $/Mcf <input id="ecLoG" type="number" step="any" min="0"></label>
+    <label>High oil $/bbl <input id="ecHi" type="number" step="any" min="0"></label><label>High gas $/Mcf <input id="ecHiG" type="number" step="any" min="0"></label></fieldset>`;
+  const interest = `<label>Interest <select id="ecInt"><option value="working">working interest</option><option value="royalty">royalty (cost-free; state the decimal)</option></select></label>`;
+  const draw = m => {
+    state.econMode = m;
+    const f = $('#ecForm');
+    if (m === 'well') {
+      f.innerHTML = fitted.length ? `<label>Well <select id="ecApi">${fitted.map(w => `<option value="${esc(w.api)}"${w === cur ? ' selected' : ''}>${esc(w.api)} · ${esc((w.landing || {}).unit || 'unit not read')} · a ${esc(mon(w).decline.quality)} fit</option>`).join('')}</select></label>${interest}${econFields(spec.well, 'ew_')}${cases}<button type="submit">Price it</button>`
+        : '<p class="note wide">No well here reports its own months with a fitted curve that is not weak and still above its rate limit: a shared lease is never fitted. Try a new well on the type curve.</p>';
+    } else if (m === 'typecurve') {
+      f.innerHTML = `<label>Landing unit <select id="ecUnit"><option value="">any</option>${units.map(u => `<option${u === 'Wolfcamp' ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+        <label>Completed since <input id="ecSince" type="number" min="1990" max="2100" placeholder="year"></label>
+        <label>Completed lateral, ft <input id="ecLat" type="number" min="1000" max="30000" step="any" value="10000" required></label>${interest}${econFields(spec.well, 'ew_')}${cases}<button type="submit">Price it</button>`;
+    } else {
+      f.innerHTML = `<label>Demand <select id="ecDem"><option value="permits">the permits here with no completion on file</option><option value="lateral">a lateral length and a number of wells</option><option value="stated">a figure I state</option></select></label>
+        <label>Lateral ft (lateral) <input id="ecDLat" type="number" min="500" max="30000" step="any" value="10000"></label><label>Wells (lateral) <input id="ecDN" type="number" min="1" max="200" value="1"></label>
+        <label>Demand bbl (stated) <input id="ecDBbl" type="number" min="1" step="any"></label>${econFields(spec.water, 'ex_')}
+        <fieldset class="wide cases"><legend>Low and high cases: the demand's own low and high; state a price to change it too</legend><label>Low price $/bbl <input id="ecLo" type="number" step="any" min="0"></label><label>High price $/bbl <input id="ecHi" type="number" step="any" min="0"></label></fieldset><button type="submit">Work it out</button>`;
+    }
+    $('#ecOut').innerHTML = '';
+    f.onsubmit = async e => {
+      e.preventDefault();
+      let url, body;
+      if (m === 'water') {
+        const dem = { from: $('#ecDem').value };
+        if (dem.from === 'lateral') { dem.lateral_ft = +$('#ecDLat').value; dem.wells = +$('#ecDN').value; }
+        if (dem.from === 'stated') dem.bbl = +$('#ecDBbl').value;
+        const lo = $('#ecLo').value !== '' ? { price_usd_bbl: +$('#ecLo').value } : null, hi = $('#ecHi').value !== '' ? { price_usd_bbl: +$('#ecHi').value } : null;
+        url = `${API}/economics/water`; body = { ...q, demand: dem, inputs: econRead(spec.water, 'ex_'), low: lo, high: hi };
+      } else {
+        const c = econCases(['#ecLo', '#ecLoG'], ['#ecHi', '#ecHiG']);
+        body = { ...q, interest: $('#ecInt').value, inputs: econRead(spec.well, 'ew_'), low: c.low, high: c.high, monthly: true };
+        if (m === 'well') { url = `${API}/economics/well`; body.api = $('#ecApi').value; }
+        else { url = `${API}/economics/typecurve`; body.lateral_ft = +$('#ecLat').value; body.unit = $('#ecUnit').value || null; body.since = $('#ecSince').value || null; }
+      }
+      $('#ecOut').innerHTML = '<p class="muted">Working it out…</p>';
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { $('#ecOut').innerHTML = `<p class="note"><b>Not worked out:</b> ${esc(d.detail || r.statusText)}</p>`; return; }
+      state.econLast = d;
+      if (m === 'water') $('#ecOut').innerHTML = econWaterHtml(d);
+      else { $('#ecOut').innerHTML = econWellHtml(d); econWellChart(d); }
+    };
+  };
+  $$('input[name=emode]', el).forEach(i => i.onchange = () => draw(i.value));
+  draw(mode);
 }
 
 // ---------------------------------------------------------------------------------------------- stories ---

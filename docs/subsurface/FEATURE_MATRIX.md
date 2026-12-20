@@ -51,7 +51,8 @@ it in a running portal with real records.
 | Screener | structured filters, sorts, sentence to editable filters | Verified end to end |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
 | Articles | activity feed with review queue | Not started |
-| Economics | well and water scenarios | Not started |
+| Economics | a well's fitted months, or a new well on the type curve: three cases, sensitivity | Verified end to end |
+| Economics | water supply: volume served, revenue, costs, break-evens, three demand cases | Verified end to end |
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |

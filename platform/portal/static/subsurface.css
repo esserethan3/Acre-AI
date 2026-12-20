@@ -139,3 +139,28 @@ canvas.chart.wide { height: 260px; max-width: 900px; }
 .svform label.row { flex-direction: row; align-items: center; gap: 6px; }
 a.btnlink { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; text-decoration: none; }
 a.btnlink:hover { border-color: var(--accent); }
+
+/* economics: inputs with their sources, three cases, and what moves the result */
+.econmode { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 10px; }
+.econform fieldset.cases { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; }
+.econform fieldset.cases legend { font-size: 11.5px; color: var(--muted); padding: 0 4px; }
+.econform button[type=submit] { justify-self: start; align-self: end; }
+.src { display: inline-block; font-size: 10.5px; line-height: 1.5; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.src-stated { color: var(--A); border-color: var(--A); }
+.src-example { color: var(--amber); border-color: var(--amber); }
+.src-statute { color: var(--accent); border-color: var(--accent); }
+.src-records { color: var(--D); border-color: var(--D); }
+.src-not, .src-required { color: var(--danger); border-color: var(--danger); }
+table.econ td.rh { font-weight: 500; color: var(--muted); }
+.tornado { display: grid; gap: 4px; max-width: 900px; margin: 6px 0; }
+.trow { display: grid; grid-template-columns: minmax(120px, 190px) minmax(120px, 1fr) minmax(140px, 220px); gap: 8px; align-items: center; font-size: 12px; }
+.trow .tb { position: relative; height: 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; }
+.trow .tb::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--muted); }
+.trow .tb i { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+.trow .tb i.lo, i.key.lo { background: #9aa6b4; }
+.trow .tb i.hi, i.key.hi { background: var(--amber); }
+.trow .tv { color: var(--muted); font-variant-numeric: tabular-nums; }
+i.key { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: middle; }
+@media (max-width: 640px) { .trow { grid-template-columns: 1fr; } }
+.overlay-view dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 3px 14px; max-width: 900px; }
+.overlay-view dt { color: var(--muted); } .overlay-view dd { margin: 0; }

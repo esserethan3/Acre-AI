@@ -45,6 +45,14 @@
 - 07:35 UTC. The gate on fb09f7ce: the three inherited ETL failures, every later block passing. The build report
   written (FINAL_REPORT.md, and a page with the screenshots).
 
+- Economics (brief section 25): `economics.py` prices a well's fitted months, a new well on the area's type curve
+  (a stated lateral and cost), or a water supply (the permits' demand, a stated share and rate). Every input is
+  stated or a labelled example; the production-tax rates are cited; the gas-oil ratio and the lift come from the
+  records and say so. Low, base and high, what moves the present value, break-evens, the base by year; refused
+  for a weak fit, a shared lease, a royalty without its decimal, a curve already spent. The fit's code was split
+  so the economics price exactly the forecast's months (all 1,203 bores' fits identical before and after). Suite
+  160 of 160; browser check 46 of 46; pyright 0 errors.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -181,7 +181,14 @@ Performance on that software renderer (no GPU in this environment): the scene re
 9 to 13 frames a second while idle-rendering. A machine with a GPU renders the same scene at display rate; this was
 not measured here. The scene answer is about 1.3 MB of JSON, built in about 1.8 to 2.6 s, cached 15 minutes.
 
-## The repository's gate on the latest commit, dd04b922
+## The repository's gate on the latest commit, 37429023
+
+Run 2026-12-20 13:30 to 13:56 UTC: the same three inherited ETL failures and nothing else; every later block run on
+its own passed, 21 of 21 (golden parcels, refresh driver cases, both runner parity steps, earthquake reader, map
+build, missing intermediates, presentation, app smoke, engine regression, dsl-2, the three deed suites, tax
+delinquency, portal, tenancy, land records, integration, subsurface 355 of 355, portal browser smoke).
+
+## The repository's gate on dd04b922
 
 Run 2026-12-20 12:47 to 13:10 UTC: the same three inherited ETL failures and nothing else; every later block run on
 its own passed, 21 of 21 (golden parcels, refresh driver cases, both runner parity steps, earthquake reader, map

@@ -178,6 +178,13 @@
   with every record, and the legend counts the kinds at the year and says the colours are each bore's kind today.
   Browser check 96 of 96.
 
+- The gate on 37429023 (13:30 to 13:56 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- The build report (FINAL_REPORT.md and its page) refreshed a sixth time: the timeline, the period compared and the
+  operator changes, the overviews drawn to the timeline's year, a new screenshot of the period, thirty commits,
+  suite 355 and browser check 96.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

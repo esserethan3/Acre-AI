@@ -27,6 +27,7 @@ scene. Nothing here writes to the portal's database.
     GET  /point?pid=&x=&y=&z=&api=                 where a point lies: depth, property edge, tract, unit, thickness
     GET  /aquifers?pid=&within_mi=                 aquifer tops interpolated from TWDB BRACS picks, with their error
     GET  /groundwater?pid=&within_mi=&fmt=json|csv TWDB GWDB wells round the property: levels over time, samples
+    GET  /districts?pid=&within_mi=                the groundwater districts round the property (TCEQ's layer)
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -81,7 +82,7 @@ from . import flags as FL, measure as M, report as REP, scene as SC, screen as S
 from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
-from . import groundwater as GW
+from . import districts as GCD, groundwater as GW
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -94,6 +95,10 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
     """The portal's helpers: its user, role check and headless browser; and, where given, its database through its
     lock, in which the survey review queue keeps its one table (surveys.py)."""
     _h.update(current=current, require=require, chrome=chrome, q=q, q1=q1, x=x)
+    # TCEQ's district layer takes about two seconds to read: read it once, off the request path, while the portal starts
+    if not _h.get("gcd_warm"):
+        _h["gcd_warm"] = True
+        threading.Thread(target=GCD._load, name="gcd-layer", daemon=True).start()
     if con is not None:
         SV.ensure(con)
         AR.ensure(con)
@@ -314,6 +319,16 @@ def groundwater(request: Request, pid: str, within_mi: float = GW.RADIUS_MI, fmt
         return PlainTextResponse(GW.csv_text(d), media_type="text/csv",
                                  headers={"Content-Disposition": 'attachment; filename="groundwater-levels.csv"'})
     return d
+
+
+@router.get("/districts")
+def districts(request: Request, pid: str, within_mi: float = GCD.RADIUS_MI, radius_mi: float | None = None):
+    """The groundwater conservation districts whose polygons reach within_mi of the property on TCEQ's layer:
+    the one the property lies in first, each with its boundary inside the square as lines in the scene's frame."""
+    u = _user(request)
+    if not 2 <= within_mi <= GCD.MAX_MI:
+        raise HTTPException(422, f"within_mi is from 2 to {GCD.MAX_MI:g}")
+    return GCD.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
 
 
 @router.get("/water/demand")

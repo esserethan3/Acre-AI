@@ -145,3 +145,13 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `quality.tds_class` | the latest measured total dissolved solids in TWDB's class (BRACS lookup) |
 | `quality.above[]` | a measured latest value above EPA's standard, with the standard and what it is |
 | `summary.windows[]` | the change at wells read in both years: median, range, deeper at, shallower at |
+
+## Groundwater districts (`GET /districts`, `districts.py`)
+
+| Field | Meaning |
+|---|---|
+| `lies_in` | the districts whose polygons hold the property's centre on TCEQ's layer; empty outside them all |
+| `property[].share` | the share of the property's drawing inside each district |
+| `districts[].edge_ft`, `edge_bearing` | the nearest point of a district's boundary from the centre |
+| `districts[].lines` | its boundary inside the square, in the scene's frame (feet), thinned 50 ft to draw |
+| `vintage` | the layer as read, and the newest boundary change recorded on it |

@@ -78,6 +78,12 @@ Each route, its parameters, then what it answers:
   `summary[]` (`unit`, `said`, `picks`, `cross_validation_mae_ft`, `at_origin_elevation_ft`,
   `at_origin_below_ground_ft`, `elevation_range_ft`), `wells[]` by BRACS number only, `nearest_mi`, `source`,
   `is_not`.
+- `GET /districts?pid=&within_mi=`: the groundwater conservation districts whose polygons reach within `within_mi`
+  (2 to 60, default 20) on TCEQ's layer: `lies_in` (the districts holding the property's centre), `property` (each
+  district's share of the property's drawing), `outside_every_district`, `districts[]` (the holding district first,
+  then by nearest edge: `name`, `number`, `established`, `boundary_type`, `square_miles`, `counties`, `home_page`,
+  `holds_centre`, `property_share`, `edge_ft`, `edge_bearing`, `lines` in the scene's frame), `source`, `vintage`,
+  `is_not`. 422 for a radius outside 2 to 60 miles.
 - `GET /groundwater?pid=&within_mi=&fmt=`: the water wells TWDB's Groundwater Database holds within `within_mi` (2
   to 15, default 10), nearest first, by state well number: each well's place in the frame, `distance_mi`, `aquifer`,
   `use`, `depth_ft`, `land_surface_ft` and how it was found, `located_by`, `levels` (`readings`, `usable`,

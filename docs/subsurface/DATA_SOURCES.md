@@ -46,6 +46,10 @@ Each record, where it comes from, how it is reached, and its state here:
   git-ignored), cut round a place into `data/subsurface/groundwater/NAME.json.gz` by `groundwater.py`, with the zip's
   hash and dates. The owner, the driller, other well numbers and the remarks are not kept. TWDB's disclaimer travels
   with it: most well locations are not verified by state staff. State: in use.
+- **Groundwater district boundaries.** TCEQ's layer of the groundwater conservation districts (its map service's
+  Public/GCDs, read 2026-11-06 by the water work into `data/overlays/gcd.geojson`, never simplified; the newest
+  boundary change on it is of 2025-12-17). Read by `districts.py`; the lines are thinned by 50 ft for drawing only.
+  State: in use.
 - **County research for the tract.** The Martin dossier: `data/records/martin` (read only), through
   `platform/integration`. State: in use.
 

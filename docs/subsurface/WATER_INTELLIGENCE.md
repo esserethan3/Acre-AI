@@ -173,8 +173,23 @@ oil or gas well is hydraulically connected with, or has affected, a water well. 
 verified by state staff and may be inaccurate. Another place needs its own extract: `python3
 platform/subsurface/groundwater.py --name NAME --lat .. --lon .. --miles 15`.
 
+## Groundwater districts (`platform/subsurface/districts.py`)
+
+The groundwater conservation districts whose polygons reach within 20 miles of the property, from TCEQ's layer of
+the districts (`data/overlays/gcd.geojson`, read from TCEQ's map service on 2026-11-06 by the water work; the newest
+boundary change recorded on it is of 2025-12-17): which district holds the property's centre and what share of the
+property's drawing each holds, each district's nearest edge from the centre, and each boundary inside the square as
+lines in the scene's own frame, drawn on the ground so the county and basin overviews sit over them. Round Section
+70: wholly in Permian Basin UWCD; its edge, where Mesa UWCD begins, 6.5 miles north; three districts within 20 miles
+and eight within 40.
+
+TCEQ's drawing, not a survey; districts change by election and statute. Which rules apply to a well is the
+district's to say, and what a district's rules say about oilfield water is the water work's, read in the property
+workspace's water read. A place outside every district on the layer is still under the Commission's and TCEQ's
+rules.
+
 ## Not yet built
 
-Groundwater district boundaries in 3D (the integration's Water tab reads them in plan); surface casing against the
-deepest water well (the casing strings are in each well's record); supply property search near planned activity (the
-integration's water search answers in plan); infrastructure and district rules in the alerts' priority.
+Surface casing against the deepest water well (the casing strings are in each well's record); supply property search
+near planned activity (the integration's water search answers in plan); infrastructure and district rules in the
+alerts' priority.

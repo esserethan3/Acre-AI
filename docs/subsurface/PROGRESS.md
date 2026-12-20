@@ -242,6 +242,12 @@
   saline. A layer in the viewer, and a Water tab section with a hydrograph and every reading as CSV; never the
   property's water, a supply, or a connection with any oil or gas well. Suite 381 of 381; browser check 106 of 106.
 
+- Groundwater districts (brief section 19; `GET /districts`, `districts.py`): the districts whose polygons reach
+  within 20 miles on TCEQ's layer, the one holding the property first, each with its nearest edge and its boundary
+  drawn on the ground in the scene's frame, under the county and basin overviews. Section 70 lies wholly in Permian
+  Basin UWCD; Mesa UWCD begins 6.5 miles north. A layer, and a Water tab section with the layer's vintage; a drawing,
+  not a survey, and never a place freed of rules. Suite 384 of 384; browser check 108 of 108.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

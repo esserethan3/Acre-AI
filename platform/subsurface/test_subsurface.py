@@ -2190,6 +2190,65 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"groundwater observations ({type(exc).__name__}: {exc})")
 
 
+def _districts() -> None:
+    """Groundwater districts round a property: worked out by hand on three squares, then Section 70 on TCEQ's layer."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from shapely.geometry import box as _box
+
+    from subsurface import api as API, districts as GCD, geodesy, scene as SCN
+
+    fr = geodesy.Frame(32.0, -102.0)
+
+    def sq(x0, y0, x1, y1):
+        a, b = fr.to_geo(x0, y0)
+        c, d = fr.to_geo(x1, y1)
+        return _box(a, b, c, d)
+
+    feats = [({"name": "A"}, sq(-5280, -5280, 5280, 5280)), ({"name": "B"}, sq(-5280, 5280, 5280, 3 * 5280)),
+             ({"name": "C"}, sq(30 * 5280, 30 * 5280, 32 * 5280, 32 * 5280))]
+    ring = [[-500, 4780], [500, 4780], [500, 5780], [-500, 5780], [-500, 4780]]
+    ds = GCD.districts_in(feats, fr, 5, [ring])
+    by = {d["name"]: d for d in ds}
+    check([d["name"] for d in ds] == ["A", "B"] and by["A"]["holds_centre"] and not by["B"]["holds_centre"]
+          and abs(by["A"]["edge_ft"] - 5280) < 5 and by["A"]["edge_bearing"] in ("N", "E", "S", "W")
+          and abs(by["A"]["property_share"] - 0.5) < 0.01 and abs(by["B"]["property_share"] - 0.5) < 0.01
+          and by["B"]["edge_bearing"] == "N" and by["A"]["lines"] and by["B"]["lines"],
+          "districts by hand: the one holding the centre first, a property astride two boundaries half in each, the "
+          "nearest edge a mile off, a district beyond the square left out, each boundary drawn inside the square")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    d = GCD.for_scene(sc, 20)
+    names = [x["name"] for x in d["districts"]]
+    mesa = next((x for x in d["districts"] if x["name"] == "Mesa UWCD"), {})
+    keys = {k for x in d["districts"] for k in x}
+    check(d["held"] and d["lies_in"] == ["Permian Basin UWCD"] and d["property"] == [{"name": "Permian Basin UWCD",
+                                                                                     "share": 1.0}]
+          and names[0] == "Permian Basin UWCD" and mesa.get("edge_bearing") == "N" and 5 < mesa["edge_ft"] / 5280 < 8
+          and all(x["lines"] for x in d["districts"]) and "TCEQ" in d["source"] and "2025-12-17" in d["vintage"]
+          and keys <= {"name", "number", "established", "boundary_type", "square_miles", "counties", "home_page",
+                       "holds_centre", "property_share", "edge_ft", "edge_bearing", "lines"},
+          f"Section 70 on TCEQ's layer: wholly in Permian Basin UWCD, Mesa UWCD's edge "
+          f"{round(mesa.get('edge_ft', 0) / 5280, 1)} mi north, {len(names)} districts within 20 mi, the layer's "
+          "vintage said")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/districts?pid={pid}&within_mi=20")
+    check(r.status_code == 200 and r.json()["lies_in"] == d["lies_in"] and "not a survey" in r.json()["is_not"]
+          and "still under" in r.json()["is_not"]
+          and cl.get(f"/api/v1/subsurface/districts?pid={pid}&within_mi=100").status_code == 422,
+          "the route gives the same districts, said to be TCEQ's drawing and never to free a place of rules; a "
+          "radius past 60 mi refused")
+
+
+try:
+    _districts()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"groundwater districts ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

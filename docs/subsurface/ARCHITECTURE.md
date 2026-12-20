@@ -33,6 +33,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          protection.py each well's protection depth, surface shoe, casing, H-15 and W-3 side by side
          aquifers.py   aquifer tops interpolated from TWDB BRACS picks round a scene, with their error
          groundwater.py  TWDB GWDB wells round a scene: water levels over the years and quality samples
+         districts.py  the groundwater districts round a scene on TCEQ's layer, their boundaries in its frame
          xsection.py   a vertical section along a line: wells clipped to a corridor and projected, tops, tracts
          stories.py    a person's own stories: steps of views and words, checked, kept in the workspace
          well_report.py  one well's report from the scene's record of it: numbers, never names

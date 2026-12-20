@@ -533,6 +533,8 @@ function inspector() {
   const p = w.production, c = w.completion || {}, f = c.frac || {};
   let h = `<h2>${esc(w.api)}</h2><div class="sub"><span class="badge ${w.class}">${w.class} · ${esc(w.class_name)}</span> ${esc(w.status)}</div>`;
   h += `<div class="note">${esc(cls.what || '')}. ${esc(w.construction)}.</div>`;
+  if (w.survey) h += `<div class="note"><b>Survey ${w.survey.id}</b>: ${w.survey.stations} stations, accepted ${esc(new Date(w.survey.accepted_at * 1000).toISOString().slice(0, 10))} by a workspace administrator (user ${esc(w.survey.accepted_by)}), uploaded by user ${esc(w.survey.uploaded_by)}. ${esc(w.survey.source_note || '')}</div>`;
+  else if (w.class !== 'A') h += `<div class="note"><a href="#" id="btnSurvey">Upload this well's directional survey</a> to have it reviewed and drawn as surveyed.</div>`;
   h += '<h4>Identification</h4>' + dl([['API', esc(w.api)], ['Well id', `<code>${esc(w.uid)}</code>`], ['Play', esc(w.play || '—')],
     ['Operator', '<span class="muted">not shown (data rules)</span>'], ['Lease', '<span class="muted">not shown (data rules)</span>']]);
   h += '<h4>Geometry</h4>' + dl([
@@ -574,6 +576,7 @@ function inspector() {
   h += `<p><button id="btnSecLat">Section along this lateral</button> <button id="btnClear">Clear selection</button></p>`;
   el.innerHTML = h;
   loadProduction(w);
+  const bs = $('#btnSurvey'); if (bs) bs.onclick = e => { e.preventDefault(); state.surveyApi = w.api; showView('surveys'); };
   $('#btnClear').onclick = () => select(null);
   $('#btnSecLat').onclick = () => { $('#secAz').value = 'lat'; state.secAz = 'lat'; updateClip(); faceSection(); };
 }
@@ -890,6 +893,51 @@ async function showView(v) {
       ['Water level ft below surface', r => r.levels.length ? r.levels[0].ft_below_surface : null], ['Level date', r => esc(r.levels.length ? r.levels[0].date || '' : '')],
       ['Test gpm', r => r.tests.length ? r.tests[0].gpm : null]]);
     el.innerHTML = h;
+  } else if (v === 'surveys') {
+    el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
+      <h3>Upload</h3><form id="svForm" class="svform">
+      <label>Well API <input id="svApi" required value="${esc(state.surveyApi || '')}" placeholder="42-317-44895"></label>
+      <label>Azimuths are <select id="svRef"><option value="true">true north</option><option value="grid">grid north</option><option value="magnetic">magnetic north</option></select></label>
+      <label>Declination, degrees east (magnetic) <input id="svDec" type="number" step="0.01"></label>
+      <label>Grid system (grid), e.g. EPSG:32139 <input id="svCrs"></label>
+      <label>Depths measured from, ft above sea level (blank: the filed elevation) <input id="svRefFt" type="number" step="0.1"></label>
+      <label>Depth reference point <input id="svRefPt" placeholder="KB"></label>
+      <label class="row"><input id="svM" type="checkbox"> depths in metres</label>
+      <label>Where the survey came from <input id="svSrc" placeholder="operator's survey report, run date"></label>
+      <label class="wide">Stations: a header naming MD, INC and AZI (TVD, N/S and E/W if the survey has them), then one row a station <textarea id="svText" rows="8" required></textarea></label>
+      <button type="submit">Read and check</button></form><div id="svOut"></div>
+      <h3>The queue</h3><div id="svQueue" class="muted">Reading…</div>`;
+    const queue = async () => {
+      const r = await fetch(`${API}/surveys`); const d = r.ok ? await r.json() : { surveys: [] };
+      if (!r.ok) { $('#svQueue').textContent = (await r.json().catch(() => ({}))).detail || 'The queue is not available here.'; return; }
+      $('#svQueue').innerHTML = d.surveys.length ? table(d.surveys, [
+        ['#', s => s.id], ['Well', s => esc(s.api10)], ['Status', s => `<b>${esc(s.status)}</b>`], ['Stations', s => s.stations],
+        ['Uploaded', s => esc(new Date(s.uploaded_at * 1000).toISOString().slice(0, 16).replace('T', ' '))],
+        ['Questions', s => esc((s.questions || []).join('; ') || 'none')],
+        ['', s => s.status === 'pending' ? `<button data-dec="accept" data-id="${s.id}">Accept</button> <button data-dec="reject" data-id="${s.id}">Reject</button>` : esc(s.decision_note || '')]]) : '<p class="muted">Nothing uploaded yet.</p>';
+      $$('[data-dec]', $('#svQueue')).forEach(b => b.onclick = async () => {
+        const note = b.dataset.dec === 'reject' ? 'rejected after review' : 'accepted after review';
+        const r2 = await fetch(`${API}/surveys/${b.dataset.id}/decision`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision: b.dataset.dec, note }) });
+        const j = await r2.json().catch(() => ({}));
+        flash(r2.ok ? `Survey ${b.dataset.id} ${j.status}. Reload the scene to see it drawn.` : (j.detail || 'The decision was refused.'));
+        queue();
+      });
+    };
+    $('#svForm').onsubmit = async e => {
+      e.preventDefault();
+      const num = s => $(s).value === '' ? null : +$(s).value;
+      const body = { api: $('#svApi').value, text: $('#svText').value, azimuth_reference: $('#svRef').value, declination_deg: num('#svDec'),
+        grid_crs: $('#svCrs').value || null, depth_reference_ft: num('#svRefFt'), depth_reference_point: $('#svRefPt').value || null,
+        metres: $('#svM').checked, source_note: $('#svSrc').value || null };
+      const r = await fetch(`${API}/surveys`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { $('#svOut').innerHTML = `<p class="note"><b>Not read:</b> ${esc(j.detail || r.statusText)}</p>`; return; }
+      $('#svOut').innerHTML = `<p><b>Survey ${j.id}: ${esc(j.status)}</b>, ${j.stations} stations read${j.rows_left_out ? `, ${j.rows_left_out} rows left out` : ''}. ${esc(j.next)}.</p>` +
+        table(j.checks, [['Check', c => esc(c.what)], ['Result', c => esc(Object.entries(c).filter(([k]) => k !== 'what').map(([k, v]) => `${k.replace(/_/g, ' ')} ${typeof v === 'number' ? fmt(v, 1) : Array.isArray(v) ? v.map(z => fmt(z)).join('–') : v}`).join(', '))]]) +
+        ((j.issues || []).length ? '<ul>' + j.issues.map(i => `<li>${esc(i.level)}: ${esc(i.message)}</li>`).join('') + '</ul>' : '');
+      queue();
+    };
+    queue();
   } else if (v === 'stories') {
     el.innerHTML = storiesHtml();
     $$('[data-story]', el).forEach(b => b.onclick = () => { showView('viewer'); playStory(+b.dataset.story); });

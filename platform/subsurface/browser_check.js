@@ -138,6 +138,25 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(tab.groups > 0 && tab.ops > 0 && tab.tc, `the production tab: ${tab.groups} groups, ${tab.ops} operators, a type curve`);
   check(tab.codes.length > 0 && tab.codes.every(c => /^\d+$/.test(c)), 'operators are numbers, never names');
   await shot(page, 'sub-10-production-tab.png');
+  // the survey queue: an analyst's upload of a short SYNTHETIC survey waits; an administrator rejects it here, so the
+  // scene is left as it was (an accepted survey would make the well class A in this throwaway database)
+  const an = await browser.newContext();
+  const al = await an.request.post(BASE + '/api/login', { data: { email: 'analyst@acreai.com', password: PASSWORD } });
+  const up = al.status() === 200 ? await an.request.post(`${BASE}/api/v1/subsurface/surveys`, { data: { api: '42-317-44895', azimuth_reference: 'true', source_note: 'synthetic, the browser check', text: 'MD,INC,AZI\n0,0,0\n1000,0.5,10\n2000,1.0,20\n' } }) : null;
+  const uj = up ? await up.json() : {};
+  check(!!up && up.status() === 200 && uj.status === 'pending', 'an analyst uploads a survey and it waits for review');
+  await an.close();
+  await page.click('.tabs button[data-view=surveys]');
+  await page.waitForFunction((id) => !!document.querySelector(`#svQueue [data-id="${id}"][data-dec="reject"]`), uj.id, { timeout: 20000 }).catch(() => null);
+  const queued = await page.evaluate(() => ({ form: !!document.querySelector('#svForm textarea'), rows: document.querySelectorAll('#svQueue tr').length - 1 }));
+  check(queued.form && queued.rows >= 1, `the Surveys tab: the upload form and the queue (${queued.rows} in it)`);
+  if (uj.id) {
+    await page.click(`#svQueue [data-id="${uj.id}"][data-dec="reject"]`);
+    await page.waitForFunction((id) => !document.querySelector(`#svQueue [data-id="${id}"]`), uj.id, { timeout: 20000 }).catch(() => null);
+    const st = await (await ctx.request.get(`${BASE}/api/v1/subsurface/surveys/${uj.id}`)).json();
+    check(st.status === 'rejected', 'an administrator rejects it from the queue; the well stays as its records draw it');
+  }
+  await shot(page, 'sub-11-surveys.png');
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

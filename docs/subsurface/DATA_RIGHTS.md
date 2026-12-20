@@ -18,6 +18,10 @@
 - **Parcel outlines** stay in the portal's cache (`cad_local/outlines`), never in git, without owner fields.
 - **Documents.** The Commission's completion packets are linked for a person to open; nothing here reads them, and
   no scanned page is read by OCR.
+- **Uploaded surveys** belong to the workspace that uploaded them: they are kept in the portal's database
+  (`subsurface_surveys`), never shared with another workspace, and record who uploaded and who decided by user id
+  only, never a name. The uploader says where the survey came from; a survey used under a vendor's licence stays
+  under that licence's terms, which is the uploader's to keep.
 - **Shared views** carry the camera, layers and selection in the address; they open only for a signed-in user of a
   workspace on a plan with the module, so a shared link exposes nothing to anyone else.
 - **Ownership.** A well under a tract is not an interest in it; footage under a tract is not a production

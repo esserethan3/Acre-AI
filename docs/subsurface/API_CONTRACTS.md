@@ -38,6 +38,14 @@ Each route, its parameters, then what it answers:
 - `GET /production/typecurve?pid=&unit=&since=&until=&min_lateral_ft=&max_lateral_ft=&months=&per_1000_ft=`: the
   curve by month from first production, with n each month; `months` 6 to 120, else 422.
 - `GET /operators?pid=`: the wells by the P-5 number their lease reports under now; numbers only.
+- `POST /surveys` with `{"api", "text", "azimuth_reference": "true|grid|magnetic", "declination_deg", "grid_crs",
+  "depth_reference_ft", "depth_reference_point", "metres", "source_note"}`: an analyst or administrator gives a
+  survey's stations as text; it is read, computed and checked, and kept `pending`. 422 for what cannot be read (no
+  header, one station, a grid survey without its system), 404 for a well not in the store.
+- `GET /surveys?status=&api=`, `GET /surveys/{id}`: the workspace's queue and one upload with its stations.
+- `POST /surveys/{id}/decision` with `{"decision": "accept|reject", "note"}`: an administrator who is not the
+  uploader; 403 otherwise, 409 for a survey already decided, 422 to accept one that did not compute. An accepted
+  survey makes the well class A in that workspace's scenes; nothing is shared between workspaces.
 
 Sorts: `cum_oil`, `first12_oil`, `lateral`, `completed`, `under_ft`, `water`, with `-` for descending; a well without
 the value is listed last, never as nought.

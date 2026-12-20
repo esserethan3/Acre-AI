@@ -5,7 +5,8 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Where it stands
 
-- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (104 checks), its browser check (39 checks).
+- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (130 checks), its browser check (42 checks).
+- Surveys (GEOMETRY_ENGINE.md): `surveys.py` and the Surveys tab; one table, `subsurface_surveys`, per workspace.
 - Production (PRODUCTION_ENGINE.md): `prodmonthly.py` reads an area's months from the held dump into
   `data/subsurface/production/martin-sec70.json.gz`; `production.py` reads figures, fits, allocations, groups.
 - `platform/portal/static/subsurface.*`: the viewer at `/subsurface?pid=...`, mounted with the API only when
@@ -24,10 +25,9 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Next steps
 
-1. A survey upload and review queue (stations keyed or uploaded by a person) to make class A paths.
-2. County-scale tiles; formation thickness and contours; leases and units from the county research.
-3. Activity articles held for review; water opportunity alerts; economics scenarios on the fitted curves.
-4. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.
+1. County-scale tiles; formation thickness and contours; leases and units from the county research.
+2. Activity articles held for review; water opportunity alerts; economics scenarios on the fitted curves.
+3. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.
 
 ## Map
 
@@ -43,6 +43,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 | `platform/subsurface/water.py` | completion water |
 | `platform/subsurface/prodmonthly.py` | an area's months from the held production dump |
 | `platform/subsurface/production.py` | figures, decline fits, allocation, groups, type curves, operators |
+| `platform/subsurface/surveys.py` | a person's survey: read, checked, reviewed, drawn as class A |
 | `platform/subsurface/measure.py` | distances, separation, footage |
 | `platform/subsurface/rrcgis.py` | the map-service read |
 | `platform/subsurface/test_subsurface.py` | the suite |

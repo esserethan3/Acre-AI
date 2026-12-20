@@ -32,6 +32,12 @@
 - Found on the way: the Commission restated 42-317-44896's months onto a lease of its own between the two dumps,
   which the store (older) does not show; a well on production before 1993 has no first months in the dump.
 - Tests: the suite 104 of 104; pyright 0 errors; the browser check 39 of 39.
+- Reports: production in the report (operators by P-5, groups, fits with their grade); the months CSV, an Excel
+  workbook and a PDF printed by the portal's headless browser. Each fit graded weak, fair or good; weak fits are shown
+  and left out of colours and group figures (Section 70: 8 good, 8 fair, 2 weak). Committed 6bed6f80.
+- Phase 3, surveys: a person's directional survey as text, read, computed and checked against the records, held for
+  an administrator other than the uploader; once accepted the well is class A in that workspace alone. One table,
+  `subsurface_surveys`, created on bind; `surveys.ROLLBACK` removes it. Suite 130 of 130; browser check 42 of 42.
 
 ## Next
 

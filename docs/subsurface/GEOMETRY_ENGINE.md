@@ -46,3 +46,17 @@ differs by -298 to +221 ft (1 to 1.5 per cent of 19,000 to 20,600 ft) and the se
 Depths are placed against sea level from the filing's elevation point. An elevation more than 300 ft from the
 area's median filed elevation is taken as a filing error (one in Section 70's area files 247 ft KB in country at
 2,700 ft) and the area's level is used, said on the well.
+
+## Class A from an uploaded survey (`platform/subsurface/surveys.py`)
+
+A survey's text is read from its header (measured depth, inclination, azimuth; its own TVD, north and east where it
+has them); rows that are not all numbers are left out and counted, and nothing is guessed. Azimuths are turned to
+true north: magnetic by the stated declination, grid by the convergence of the projected system the uploader states
+the survey used, at the well (pyproj; on EPSG:32139, NAD83 Texas Central, it is 0.80 degrees at Section 70). The
+path is computed by minimum curvature from the well's surface location and its depth reference (the stated one, else
+the filed elevation), then turned onto the scene's frame by the frame's convergence at the well, and recomputed in
+whatever frame a scene uses. It is checked against the records it did not come from: the bottom-hole spot (250 ft in
+plan), the vertical depth on file (150 ft at the landing), the perforations' measured depths, the record-built
+path's largest distance from it, and the survey's own columns (5 ft). An administrator other than the uploader
+accepts it; the well is then class A in that workspace, with its perforations placed on the survey by measured depth
+and no part of its path estimated.

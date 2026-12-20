@@ -641,6 +641,134 @@ try:
 except Exception as exc:  # noqa: BLE001
     check(False, f"the scene's production figures ({type(exc).__name__}: {exc})")
 
+# ---------------------------------------------------------------------------------------------------- surveys --
+print("surveys")
+try:
+    import sqlite3
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, store as STORE, surveys as SV
+
+    API._cache.clear()
+    rec = STORE.well("31744895")
+    assert rec is not None
+    fr = geodesy.Frame(round(rec["lat"], 6), round(rec["lon"], 6))
+    azi = fr.azimuth((rec["lon"], rec["lat"]), (rec["blon"], rec["blat"]))
+    land = float((rec.get("frac") or {}).get("tvd") or rec["td"])
+    R = 18000.0 / math.pi / 10.0  # a 10 degree per 100 ft build
+    kop = land - R
+    reach = geodesy.geodesic_ft((rec["lon"], rec["lat"]), (rec["blon"], rec["blat"]))
+    # A SYNTHETIC survey, made here for the test only: straight down, a 10 degree build to horizontal, then a lateral
+    # on the azimuth from the surface location to the bottom-hole spot. It is not this well's survey.
+    st = [mc.Station(0.0, 0.0, 0.0), mc.Station(kop, 0.0, azi)]
+    md = kop
+    while md < kop + R * math.pi / 2 - 1e-6:
+        md = min(md + 100.0, kop + R * math.pi / 2)
+        st.append(mc.Station(md, (md - kop) / R * 180 / math.pi, azi))
+    end_md = md + reach - R
+    while md < end_md - 1e-6:
+        md = min(md + 100.0, end_md)
+        st.append(mc.Station(md, 90.0, azi))
+    tj = mc.compute(st)
+    txt = "Synthetic survey for the suite\nMD,INC,AZI,TVD,NS,EW\n" + "\n".join(
+        f"{p.md:.2f},{p.inc:.4f},{p.azi:.4f},{p.tvd:.2f},{p.north:.2f},{p.east:.2f}" for p in tj.points)
+    pz = SV.parse(txt)
+    check(len(pz["stations"]) == len(st) and pz["header_row"] == 2 and pz["own_columns"],
+          "a survey's text is read from its header: measured depth, inclination, azimuth and its own columns")
+    for bad, why in (("depth,angle\n1,2", "no header"), ("MD,INC,AZI\n100,0,0", "one station")):
+        try:
+            SV.parse(bad)
+            check(False, f"a survey with {why} is refused")
+        except ValueError:
+            check(True, f"a survey with {why} is refused, not guessed")
+    ev = SV.evaluate(rec, fr, pz, azimuth_reference="true")
+    by = {c["what"]: c for c in ev["checks"]}
+    own_c = by["the survey's own TVD, north and east against this computation"]
+    check(ev["fit_for_review"] and own_c["largest_ft"] < 0.05,
+          f"the stations compute, and agree with the survey's own columns ({own_c['largest_ft']} ft)")
+    bhl = by["the last station against the bottom-hole spot on file, in plan"]
+    check(bhl["distance_ft"] < 300, f"the synthetic lateral ends near the bottom-hole spot ({bhl['distance_ft']} ft)")
+    evm = SV.evaluate(rec, fr, pz, azimuth_reference="magnetic")
+    check(not evm["fit_for_review"], "a magnetic survey without its declination does not compute")
+    try:
+        SV.evaluate(rec, fr, pz, azimuth_reference="grid")
+        check(False, "a grid survey needs its projected system")
+    except ValueError:
+        check(True, "a grid survey without its projected system is refused")
+    cg = SV.grid_convergence("EPSG:32139", rec["lon"], rec["lat"])
+    check(abs(cg) < 3, f"the grid convergence of a Texas state plane zone at the well ({cg:.3f} degrees)")
+
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    SV.ensure(con)
+
+    def _sq(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def _sq1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def _sx(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "admin": {"id": 2, "role": "admin", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def req_roles(u, *roles):
+        from fastapi import HTTPException
+
+        if u["role"] not in roles:
+            raise HTTPException(403, "role")
+
+    app2 = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=req_roles, q=_sq, q1=_sq1,
+             x=_sx, con=con)
+    app2.include_router(API.router)
+    c2 = TestClient(app2)
+    body = {"api": "42-317-44895", "text": txt, "azimuth_reference": "true", "source_note": "synthetic, the suite"}
+    r1 = c2.post("/api/v1/subsurface/surveys", json=body, headers={"x-test-user": "analyst"})
+    j1 = r1.json()
+    check(r1.status_code == 200 and j1["status"] == "pending", "an analyst's upload waits in the queue")
+    r2 = c2.post(f"/api/v1/subsurface/surveys/{j1['id']}/decision", json={"decision": "accept"},
+                 headers={"x-test-user": "analyst"})
+    check(r2.status_code == 403, "an analyst cannot accept a survey")
+    r3 = c2.post("/api/v1/subsurface/surveys", json=body, headers={"x-test-user": "admin"})
+    r4 = c2.post(f"/api/v1/subsurface/surveys/{r3.json()['id']}/decision", json={"decision": "accept"},
+                 headers={"x-test-user": "admin"})
+    check(r4.status_code == 403, "nobody accepts their own upload")
+    pid = "tx:48317:a346:bB:s70"
+    before = c2.get("/api/v1/subsurface/scene", params={"pid": pid}, headers={"x-test-user": "admin"}).json()
+    r5 = c2.post(f"/api/v1/subsurface/surveys/{j1['id']}/decision", json={"decision": "accept", "note": "checked"},
+                 headers={"x-test-user": "admin"})
+    check(r5.status_code == 200 and r5.json()["status"] == "accepted", "an administrator accepts another's upload")
+    r6 = c2.post(f"/api/v1/subsurface/surveys/{j1['id']}/decision", json={"decision": "reject"},
+                 headers={"x-test-user": "admin"})
+    check(r6.status_code == 409, "a decided survey is not decided again")
+    after = c2.get("/api/v1/subsurface/scene", params={"pid": pid}, headers={"x-test-user": "admin"}).json()
+    wa = next(w for w in after["wells"] if w["api8"] == "31744895")
+    wb = next(w for w in before["wells"] if w["api8"] == "31744895")
+    check(wb["class"] == "B" and wa["class"] == "A" and wa["survey"]["id"] == j1["id"]
+          and after["counts"]["class_a"] == 1 and before["counts"]["class_a"] == 0,
+          "once accepted, the well is drawn as surveyed in that workspace, with where the survey came from")
+    check(wa["perforations"] and all(not sg["estimated"] for sg in wa["segments"]),
+          "its perforations sit on the survey, and no part of its path is estimated")
+    other = c2.get("/api/v1/subsurface/scene", params={"pid": pid}, headers={"x-test-user": "other"}).json()
+    wo = next(w for w in other["wells"] if w["api8"] == "31744895")
+    check(wo["class"] == "B" and other["counts"]["class_a"] == 0, "another workspace still sees the record-built path")
+    lst = c2.get("/api/v1/subsurface/surveys", params={"status": "pending"}, headers={"x-test-user": "admin"}).json()
+    check(len(lst["surveys"]) == 1 and lst["surveys"][0]["id"] == r3.json()["id"], "the queue lists what waits")
+    con.executescript(SV.ROLLBACK)
+    check(not _sq("select name from sqlite_master where name='subsurface_surveys'"), "the rollback drops the table")
+    API._cache.clear()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the survey queue ({type(exc).__name__}: {exc})")
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402

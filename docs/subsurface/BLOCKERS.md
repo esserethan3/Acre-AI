@@ -2,9 +2,11 @@
 
 Each item says what is blocked, why, and what would clear it.
 
-- **Class A (surveyed) paths.** Directional surveys are filed inside completion packets on `webapps.rrc.texas.gov`,
-  whose robots.txt bars automated retrieval. What would clear it: a person downloads a well's survey and uploads it
-  (a review queue to build), a licensed data vendor's survey file, or the operator's.
+- **Class A (surveyed) paths for every well.** Directional surveys are filed inside completion packets on
+  `webapps.rrc.texas.gov`, whose robots.txt bars automated retrieval. Cleared well by well: a workspace member who
+  holds a survey uploads its stations (the Surveys tab), the module checks them against the records, and an
+  administrator other than the uploader accepts them; the well is then class A in that workspace. What would clear
+  it for every well: a licensed data vendor's survey file, or the operators'.
 - **Reading scanned surveys, plats, logs.** Installing an OCR engine was declined in this session. What would clear
   it: a person keys or uploads the stations; text-based PDFs can be read without OCR once a person supplies them.
 - **Produced water volumes.** Texas production reports carry no water; a well's water cut is read from its latest

@@ -16,10 +16,13 @@ it in a running portal with real records.
 | Viewer | depth slice, cross-section along N-S, E-W or a selected lateral with corridor width | Verified end to end |
 | Viewer | layer reordering | Not started |
 | Geometry | minimum curvature engine, validation, derived points | Tested (exact and independent references) |
-| Geometry | class A paths | Blocked by external infrastructure (surveys not retrievable) |
+| Geometry | class A paths from a survey a person uploads, after review, per workspace | Verified end to end |
+| Geometry | class A paths for every well | Blocked by external infrastructure (surveys not retrievable) |
 | Geometry | class B constructions with checks; class C; class D | Verified end to end |
 | Geometry | sidetracks, multiple laterals, survey revisions | Implemented in the id scheme; no data held |
-| Surveys | document extraction, OCR, review queue | Blocked (OCR declined; retrieval barred) |
+| Surveys | upload as text, validation, checks against the records, review queue (four eyes) | Verified end to end |
+| Surveys | true, grid (state plane convergence) and magnetic references; metres or feet | Tested |
+| Surveys | reading scanned documents (OCR) | Blocked (OCR declined in this session) |
 | Formations | crosswalk (Midland, Delaware), picks, surfaces, cross-validation, set-aside picks | Verified end to end |
 | Formations | landing bench by depth, near-boundary and unread cases | Tested |
 | Formations | thickness maps, structure contours | Not started |

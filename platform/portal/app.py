@@ -6279,7 +6279,7 @@ from subsurface import flags as _subsurface_flags                          # noq
 
 if _subsurface_flags.enabled():
     from subsurface import api as _subsurface_api                          # noqa: E402
-    _subsurface_api.bind(current=current, require=require, chrome=CHROME)
+    _subsurface_api.bind(current=current, require=require, chrome=CHROME, q=q, q1=q1, x=x, con=_dbcon)
     app.include_router(_subsurface_api.router)
 
     @app.get("/subsurface", response_class=HTMLResponse)

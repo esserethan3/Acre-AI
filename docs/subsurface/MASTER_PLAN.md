@@ -19,7 +19,7 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 | 0 | baseline, audit, plan | done (REPOSITORY_AUDIT.md) |
 | 1 | identity, classes, minimum curvature, frames, adapters, API contract | done, tested |
 | 2 | 3D viewer, inspector, layers, the Martin demonstration | done, browser-tested |
-| 3 | surveys and completions | engine ready; stations blocked (BLOCKERS.md); perforations, casing, frac in |
+| 3 | surveys and completions | done: a person's upload, checks, four-eyes review, class A; perforations, casing, frac |
 | 4 | formations: crosswalk, picks, surfaces, cross-validation, sections, measurements | done |
 | 5 | production and operators | done: months, figures, four fits, allocation (modelled), groups, type curves, P-5 |
 | 6 | minerals and land | survey polygon, acreage, footage under, P-16 tracts, county research link |
@@ -30,8 +30,7 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Survey stations by a person's upload (a review queue), since automated retrieval is barred.
-2. Basin-scale tiles for counties at a time (aggregated draw, level of detail).
-3. Activity articles from the store's new permits and completions, held for review, never published.
-4. Economics scenarios on the fitted curves, every input stated, never called verified.
-5. Formation thickness and structure contours; leases and units from the county research.
+1. Basin-scale tiles for counties at a time (aggregated draw, level of detail).
+2. Activity articles from the store's new permits and completions, held for review, never published.
+3. Economics scenarios on the fitted curves, every input stated, never called verified.
+4. Formation thickness and structure contours; leases and units from the county research.

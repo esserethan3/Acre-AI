@@ -622,6 +622,7 @@ def build(
     county: str | None = None,
     with_formations: bool = True,
     with_water: bool = True,
+    surveys: dict | None = None,
 ) -> dict:
     lon0, lat0 = center_lonlat
     frame = geodesy.Frame(round(lat0, 6), round(lon0, 6))
@@ -651,8 +652,11 @@ def build(
         b["acres"] = round(Polygon(b["rings"][0], b["rings"][1:]).area / units.SQFT_PER_ACRE, 1)
     lines = _rrc_lines(lon0, lat0)
     wells = []
+    from . import surveys as SV
+
     for r in raw:
-        g = T.build(r, frame, default_ground=ground)
+        acc = (surveys or {}).get(wellid.STATE_TX + r["api"])
+        g = SV.geometry(r, frame, acc, default_ground=ground) if acc else T.build(r, frame, default_ground=ground)
         pts = [[g["surface"]["x"], g["surface"]["y"]]] if g.get("surface") else []
         pts += [[p[0], p[1]] for p in g["path"]]
         if g.get("bottom"):
@@ -760,6 +764,7 @@ def build(
                     "inclination_report": bool(r.get("w12")),
                     "held_here": False,
                 },
+                "survey": g.get("survey"),
                 "production": _production(r),
                 "completion": _completion(r),
                 "formations": _formations_of(r, basin),
@@ -812,9 +817,16 @@ def build(
     if with_water and ground is not None:
         scene["water"] = _water_wells(county, frame, half, ground)
     scene["production"] = _monthly_all(wells, {r["api"]: r for r in raw})
+    n_a = scene["counts"]["class_a"]
     scene["limitations"] = [
-        "No directional survey is held for any well here: no path is class A. The Commission's completion packets, "
-        "where surveys are filed, bar automated retrieval (robots.txt); a person can open them from each well's links.",
+        (
+            f"{n_a} well{'s are' if n_a != 1 else ' is'} drawn from directional surveys accepted in this workspace "
+            "(surveys.py); every other path is built from records. "
+            if n_a
+            else "No directional survey is held for any well here: no path is class A. "
+        )
+        + "The Commission's completion packets, where surveys are filed, bar automated retrieval (robots.txt); a "
+        "person can open them from each well's links and upload a survey for review.",
         "Class B paths are constructions from the records (trajectory.py): their kickoffs, curves and lateral courses "
         "are estimated, and each well says which parts are.",
         "Operator, lease and well names are not stored or shown (docs/subsurface/DATA_RIGHTS.md).",

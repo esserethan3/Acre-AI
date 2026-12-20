@@ -14,6 +14,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          production.py a well's months on its basis, figures, four decline fits, allocation (modelled), groups,
                        type curves, operators by number
          prodmonthly.py an area's months read from the held production dump, kept small
+         surveys.py    a person's directional survey: read, checked against the records, reviewed, then class A
          screen.py     structured filters and the sentence reader
          report.py     the report (HTML, Markdown) and exports (CSV, GeoJSON, KML, model points)
          geodesy.py    the local frame (transverse Mercator on the origin, feet)

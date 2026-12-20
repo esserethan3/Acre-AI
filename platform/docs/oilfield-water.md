@@ -6606,9 +6606,21 @@ record cites by hash is on `main`.
   stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
   tests run 3818 (id 50576287405), passed every step from 03:34 to 03:40 UTC, in 6.3 minutes, on its first attempt:
   its checkout took 65 seconds. #347 merged with a merge commit, `b5e7f757`, at 03:40 UTC. The push that merged it
-  started the full job on main, run 3819 (id 50576857696), which had not ended when this was written: its figures
-  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
-  commit's `checks.sh`.
+  ran the full job, run 3819 (id 50576857696), from 03:41 to 03:56 UTC: every suite and the type check passed, in
+  15.4 minutes, against run 3817's 15.4. The ETL suite took 7.7 minutes against 7.2, the app smoke 4 seconds
+  against 16, the presentation suite 46 against 43, the portal suite 102 against 99, the tenancy suite 37 against
+  33 and the type check 63 against 76; the checkout took 65 seconds against 59. The job ended 14.6 minutes inside
+  its 30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #348:* the timeline names the district that would permit a well, and the water-quality clause reads
+  each district of a two-district stamp, `e7a953cd`. `checks.sh` passed in full in 21.1 minutes (03:41 to 04:02
+  UTC), its ETL suite at 9,621 checks on this machine. Its runner-parity stage found the change reaches the
+  earthquake source and ran it on the runner's terms, which passed in 147 seconds. Its smoke job, tests run 3820
+  (id 50578714668), passed every step from 04:03 to 04:08 UTC, in 5.3 minutes, on its first attempt: its checkout
+  took 58 seconds. #348 merged with a merge commit, `a23176ee`, at 04:09 UTC. The push that merged it started the
+  full job on main, run 3821 (id 50579234230), which had not ended when this was written: its figures are owed to
+  the next record. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22104,3 +22116,22 @@ reads as before. The water-quality clause reads each district of the stamp.
 **What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the step for
 the Trinity, for the Edwards and the Trinity, and for one district; the timeline passing over the Authority on the
 same aquifers as the water read, seven of them tried; and the clause from a two-district stamp.
+
+## A two-district stamp is said as two in the other places that printed it (2026-12-20)
+
+**What was wrong.** Six more places printed a two-district stamp, "Edwards Aquifer Authority / Medina County GCD",
+as one name: the energy score's penalty ("... regulates production — permit required"), the energy leads export's
+district column, the springs line ("the district here is ..."), the memo's action ("Ask ... about permitted
+production"), the offers card's water path ("a permit path from ...") and the presentation's note on a lot's well
+("each lot's well under ...'s rules").
+
+**The change.** Each says the districts as two: "Edwards Aquifer Authority and Medina County GCD regulate
+production", "the districts here are ...". Where a permit is meant, the memo's action, the offers card and the lot
+note name the district that would permit the well, passing over the Authority where no Edwards is mapped under the
+parcel as the water read does, or both: "Ask Edwards Aquifer Authority or Medina County GCD, whichever permits the
+well, about permitted production". `readiness.names_said` lists names with "and" or "or". One district reads as
+before everywhere.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the energy
+score's penalty for two districts and for one; the list and the offers card's permit path; and the leads export, the
+springs line, the memo's action and the lot note.

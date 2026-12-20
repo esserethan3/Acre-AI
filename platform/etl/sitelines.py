@@ -3201,7 +3201,8 @@ def springs_line(r: dict) -> str | None:
     aq = f", USGS local aquifer {sp['aquifer']} ({sp['aquifer_cd']})" if sp.get("aquifer") else (f", USGS local aquifer code {sp['aquifer_cd']}" if sp.get("aquifer_cd") else "")
     more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
     gcd = r.get("parcel.gcd")
-    who = f" — the district here is {gcd}" if _named(gcd) else ""
+    who = ((f" — the district here is {_parts(gcd)[0]}" if len(_parts(gcd)) == 1 else
+            f" — the districts here are {_names_said(_parts(gcd))}") if _named(gcd) else "")
     flow = flowstats.clause(sp.get("no"), "this spring")
     visits = springmeasure.clause(lat, lon, sp.get("no"))   # USGS's field measurements at this spring, else the nearest measured spring within 10 mi (springmeasure.py)
     daily = springflow.clause(lat, lon, sp.get("no"))       # the nearest GAUGED spring's daily record (springflow.py), which may be another spring

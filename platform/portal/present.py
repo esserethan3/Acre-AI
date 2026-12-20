@@ -822,6 +822,15 @@ def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
         notes.append(f"{sc} holds the sewer service area — capacity and the route to it unconfirmed")
     if w == "individual_well":
         gcd = _named(o.get("gcd"))
+        if gcd:
+            # a two-district stamp: each lot's well under the rules of the district that would permit it (2026-12-20)
+            try:
+                import readiness
+                gcd = readiness.stamp_read(gcd, {"parcel.major_aquifer": o.get("aquifer")})
+            except ImportError:                            # the engine is not on the path: the stamp as it stands
+                pass
+            gs = [x.strip() for x in str(gcd).split(" / ") if x.strip()]
+            gcd = gs[0] if len(gs) == 1 else ", ".join(f"{g}'s" for g in gs[:-1]) + f" or {gs[-1]}"
         notes.append((f"each lot's well under {gcd}'s rules" if gcd else
                       "each lot's well with no groundwater district at the tract (the rule of capture: no district permit, and no district limit on a neighbour's pumping)")
                      + "; the county must certify groundwater availability for the plat")

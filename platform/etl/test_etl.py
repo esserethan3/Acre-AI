@@ -57382,6 +57382,40 @@ check(_dqtl20.county_clause("Edwards Aquifer Authority / Evergreen UWCD", "Atasc
       "the district water-quality clause reaches Evergreen UWCD's county sampling from a two-district stamp")
 del _tltl20, _dqtl20, _rdtl20, _sttl20, _gptl20, _t1tl20, _t2tl20, _t3tl20
 
+# -------------------- a two-district stamp is said as two in the other places that printed it (2026-12-20)
+# Six more places printed a two-district stamp, "Edwards Aquifer Authority / Medina County GCD", as one name: the
+# energy score's penalty, the energy leads export's district column, the springs line's district, the memo's action,
+# the offers card's water path and the presentation's lot note. Each says the districts as two, and where a permit is
+# meant, the district that would permit the well, passing over the Authority where no Edwards is mapped.
+print("\na two-district stamp is said as two in the other places that printed it")
+import energyscore as _esjs20                                        # noqa: E402
+import readiness as _rdjs20                                          # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import offers as _ofjs20                                             # noqa: E402
+_pnjs20 = _esjs20.score_water({"parcel.gcd": "Edwards Aquifer Authority / Medina County GCD",
+                                "parcel.aquifers": ["Trinity"]}).penalties
+check("Edwards Aquifer Authority and Medina County GCD regulate production — permit required" in _pnjs20
+      and "Medina County GCD regulates production — permit required"
+      in _esjs20.score_water({"parcel.gcd": "Medina County GCD", "parcel.aquifers": ["Trinity"]}).penalties,
+      "the energy score says two regulators as two, and one as one")
+_twjs20 = "Edwards Aquifer Authority / Medina County GCD"
+check(_rdjs20.names_said(["A"]) == "A" and _rdjs20.names_said(["A", "B"], "or") == "A or B"
+      and _rdjs20.names_said(["A", "B", "C"]) == "A, B and C" and _rdjs20.names_said([]) == ""
+      and _ofjs20.permit_from({"gcd": _twjs20, "aquifer": "Trinity"}) == "Medina County GCD"
+      and _ofjs20.permit_from({"gcd": _twjs20, "aquifer": "Edwards / Trinity"})
+      == "Edwards Aquifer Authority or Medina County GCD"
+      and _ofjs20.permit_from({"gcd": "Medina County GCD"}) == "Medina County GCD",
+      "the offers card's permit path names the district that would permit the well, or both, as the water read does")
+_srcjs20 = {n: open(os.path.join(_REPO, *p), encoding="utf-8").read() for n, p in (
+    ("leads", ("platform", "etl", "export_energy_leads.py")), ("lines", ("platform", "etl", "sitelines.py")),
+    ("memo", ("platform", "portal", "memo.py")), ("present", ("platform", "portal", "present.py")))}
+check('" and ".join(x.strip() for x in str(gcd).split(" / ")) + " — permit required to pump"' in _srcjs20["leads"]
+      and 'f" — the districts here are {_names_said(_parts(gcd))}"' in _srcjs20["lines"]
+      and "Ask {_rd.names_said(gs, 'or')}" in _srcjs20["memo"] and "Ask {o['gcd']}" not in _srcjs20["memo"]
+      and 'gcd = readiness.stamp_read(gcd, {"parcel.major_aquifer": o.get("aquifer")})' in _srcjs20["present"],
+      "the leads export, the springs line, the memo's action and the presentation's lot note say the districts as two")
+del _esjs20, _rdjs20, _ofjs20, _pnjs20, _twjs20, _srcjs20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

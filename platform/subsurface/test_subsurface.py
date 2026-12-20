@@ -706,6 +706,11 @@ try:
     mc_csv = REP.months_csv(sc)
     check("## Production" in md and "not reserves" in md and "| P-5 |" in md,
           "the report carries production on its basis, the operators by number and the fits as modelled")
+    check("## Water round the property" in md and "lies in Permian Basin UWCD" in md
+          and "not the property's water" in md and "never a finding about a well" in md
+          and "Water round the property" in REP.html(sc),
+          "the report carries the water round the property: the district, TWDB's wells and readings, the aquifer "
+          "tops and the protection figures, each said as what it is")
     lines = mc_csv.splitlines()
     kinds = {ln.split(",")[0] for ln in lines[1:]}
     check(len(lines) > 1000 and kinds <= {"well", "lease"} and "lease" in kinds,

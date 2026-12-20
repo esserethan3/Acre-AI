@@ -95,6 +95,7 @@ it in a running portal with real records.
 | Reports | one well's report: page, Markdown, JSON, PDF; linked from the inspector | Verified end to end |
 | Reports | a section's drawing (SVG), CSV, JSON: wells projected, each off-plane distance said | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
+| Reports | the water round the property in the report: district, TWDB wells, aquifer tops, protection | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |
 | Reports | LAS | Blocked by missing data (no log curves are held) |

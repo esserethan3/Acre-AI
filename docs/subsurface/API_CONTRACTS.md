@@ -112,7 +112,9 @@ Each route, its parameters, then what it answers:
 - `POST /screen/parse` with `{"q": "..."}`: `filters`, `understood`, `not_understood`, `notes`. The sentence is read
   into filters, never answered.
 - `GET /report?pid=&fmt=html|md|json|pdf`: the report; the PDF is printed by the portal's headless browser, and a
-  host without one answers 501 with the way round it (print the HTML).
+  host without one answers 501 with the way round it (print the HTML). Its "Water round the property" section
+  says the district on TCEQ's layer, TWDB's water wells and their readings, the aquifer tops and the protection
+  figures, one sentence each from the module that holds it (`report.water_lines`).
 - `GET /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb`: the wells table; paths and polygons in 3D; model
   points (never survey stations); every well's months on its basis (a shared lease once); a workbook (About, Wells,
   Production months, Fits, Operators, Groups, Formations; no name, no formula); the scene as binary glTF (one

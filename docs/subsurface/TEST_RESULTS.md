@@ -4,87 +4,89 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-386 of 386 checks passed. The 2 added with each shoe beside the deepest water well: by hand (the deepest within a
-mile, a deeper one beyond it left out, the shoe 750 ft below it; none within a mile said as none; a water well
-reaching below the shoe as a negative); round Section 70, 52 of the 65 shoes with a water well within a mile, none
-reaching below a shoe. Before them, 384 of 384 checks passed. The 3 added with the groundwater districts: by hand on
-three squares (the district holding the centre first, a property astride a boundary half in each, the nearest edge a
-mile off, a district beyond the square left out, each boundary drawn inside the square); Section 70 on TCEQ's layer
-wholly in Permian Basin UWCD with Mesa UWCD's edge about 6.5 miles north and the layer's vintage said; the route,
-and a radius past 60 miles refused. Before them, 381 of 381 checks passed. The 5 added with the groundwater
-observations: a well's readings by hand (a row with no measurement counted and never read as nought, a reading with
-a remark and a questionable one set aside, 10 ft deeper over 20 years); changes across wells over common years by
-hand (a well read in one year only left out, nothing said from fewer than three wells); a sample by hand (nitrate as
-NO3 turned to nitrogen, a less-than kept as its limit and never compared with a standard, a non-detect kept as that,
-TDS in TWDB's class, only measured values above a standard); round Section 70 the wells within 10 miles by state
-well number with no owner or driller, TWDB's location disclaimer and what the readings are not; the route with every
-reading as CSV, and a radius past 15 miles or another format refused. Before them, 376 of 376 checks passed. The 3
-added with the aquifer tops: worked out by hand on six wells (a top at the land surface and a well with no elevation
-left out, a unit of five picks not drawn, the surfaces shallowest first, 2,900 ft and the six bases' mean at the
-centre); round Section 70 the Upper and Lower Dockum and the Dockum's base in order down from 29 BRACS wells, each
-within 100 ft by cross-validation, wells by number only; the route, and a radius past 30 miles refused. Before them,
-373 of 373 checks passed. The 1 added with water by landing unit and operator number, and pads: worked out by hand
-(two units; the operator number of record in the job's month, the first after it, and none on file; a pad of three
-read from surface locations within 300 ft, its reported water and its permit's estimate, the far well on no pad).
-Before it, 372 of 372 checks passed. The 2 added with the top or bottom of a colouring: the top tenth kept in a
-story's step, and a choice not among the four refused. Before them, 370 of 370 checks passed. The 3 added with where
-a point lies: worked out by hand on a small scene (9,500 ft below the ground, inside the property 500 ft from its
-edge, the tract by number, in the Wolfcamp 500 ft below its top and the Wolfcamp 1,000 ft thick there; a point
-outside, and one above every top); the middle of 42-317-43576's lateral through the route, read in the unit and at
-the depth below its top that the scene's landing gives; coordinates stated wrongly refused and a well not in the
-scene not found. Before them, 367 of 367 checks passed. The 9 added with the cross-section: worked out by hand on a
-small scene (a vertical well 100 ft right of the line, a permitted lateral clipped to the corridor and said planned,
-a lateral along the line with its landing, a well of locations only, two wells beyond the corridor left out); the
-tops sampled along the line, a gap kept where a surface is not held; the line's tracts by number and the property's
-stretch; the drawing's labels and what it is not, the CSV numbers only; a north-south line through Section 70 (every
-drawn point within the corridor, the property's stretch Section 70's); the route as JSON, SVG narrowed to a depth
-range and CSV, and four requests stated wrongly refused; a section kept in a story's step and two refused. Before
-them, 358 of 358 checks passed. The 3 added with a path by tract: worked out by hand on two squares (1,000 and 500
-ft, each with its perforated part; a vertical path crossing none); 42-317-43576 against the survey drawing, its
-tracts' footage adding up and numbers only; the route and the well report giving the same tracts, each said by its
-class (a permitted path as planned, a well of locations only as none), a well not in the scene not found. Before
-them, 355 of 355 checks passed. The 4 added with the timeline: a period compared from a month kept in a story, and
-one from a day not the first of a month refused; a change of number on a lease's months one event, dated its first
-month, and a run of the same number none; round Section 70 the operator changes on the wells' leases, numbers only,
-as many as the leases' runs give, listed by the well report. Before them, 351 of 351 checks passed. The 15 added
-with groundwater protection and the depth window: a depth against a shoe at the 200 ft edge, beyond it and below it;
-a letter dated after the completion said so; casing strings as filed, a blank kept blank; the distance down to the
-shallowest perforation and the tops between; a permit's landing said estimated; the summary; round Section 70 the
-counts `protectiondepths.against_casing` gives over the same wells; a well with no letter or no shoe read against
-nothing; one well worked out again from its path; no name; the report's section; the route; a story's depth window
-kept with an open end, and one with its top below its bottom or with no end refused. Before them, 336 of 336 checks
-passed. The 5 added with one well's report: its operator, lease and field by number, its surface tract and nearest
-disposal well; its production on its basis, the decline said to be modelled, the survey on file and a disagreement
-between two records raised; no operator, lease or survey name; a permit's missing figures said to be not on file;
-the route's page, Markdown, refusals. Before them, 331 of 331 checks passed. The 13 added with the stories: a step
-kept to the viewer's keys, each checked, its formation tops by the crosswalk's names; six stories stated wrongly
-refused; one kept, listed, changed; a member plays it, a viewer cannot keep one, another workspace finds none; the
-route's refusal; removal; the rollback. Before them, 318 of 318 checks passed. The 8 added with the injection and
-disposal wells: a store worked out by hand (the wells in the square nearest first, an interval stated upside down
-set aside and said so, a missing reported volume kept missing); round Section 70, four wells, three disposal and one
-recovery, with no name; two disposal intervals read in the San Andres as an inference; one below the deepest mapped
-top given no unit, with why; the screener's distance from a disposal well (45 wells within a mile, worked out
-again); each row's distance, and the filter refused where none is held; the route. Before them, 310 of 310 checks
-passed. The 8 added with the tracts round the property: the 56 of the survey drawing, by number only; Section 70,
-Block B, and Abstract 346 holding the 24 wells under the property or on it; a neighbouring tract, Section 73, Block
-B, holding 26 wells, worked out again from its outline; a tract not held and an abstract stated wrongly, refused; no
-tract screened where no outlines are held; each row's surface tract (the 9 surfaces on the property read as Section
-70); and the route, by number only. Before them, 302 of 302 checks passed. The 4 added with the lease and field
-numbers: a lease id written whole, as district and number, and as the number (3 bores on one lease); a field number
-(87 bores) and its first five digits; a lease and a field stated wrongly, refused. Before them, 298 of 298 checks
-passed. The 21 added with the screener: by operator number and county code; by permit date, API number and play; by
-depth, a well without one left out and said so; by oil to date and disclosed water; a water minimum of nought
-keeping the 73 wells with a disclosure, not the 39 without; by distance from the property's polygon and from a
-point; the property's own outline drawn as an area holding the 24 wells under it or on it; four filters stated
-wrongly refused; the CSV, numbers and codes only, and the route's CSV as a file; an area in longitude and latitude;
-the route's refusal; a screen saved, a well that entered listed, marked seen, a name and the role needed, another
-workspace seeing none, removal and the rollback. Before them, 277 of 277 checks passed. The 24 added with the basin
-and the corridors: the counties within 25 miles by their outlines and distances refused; the basin and county
-routes; corridors in a square worked out by hand (ten, two set aside by an existing lateral, a buffer, a least
-length, east-west); the section's Wolfcamp read from its own laterals; a unit with none; five refusals; no drilling
-step in the scenario or its report; the report's wording; the route as JSON and Markdown. Before them, 253 of 253
-checks passed. The 11 added with the notices: a sweep's notices for a followed number and a saved supply; the outbox
-sending nothing; a second sweep finding nothing new; an item not noticed before noticed alone; seen items and
+387 of 387 checks passed. The 1 added with the water round the property in the report: its section in the Markdown
+and the page, the district, TWDB's wells and readings, the aquifer tops and the protection figures each said as what
+it is. Before it, 386 of 386 checks passed. The 2 added with each shoe beside the deepest water well: by hand (the
+deepest within a mile, a deeper one beyond it left out, the shoe 750 ft below it; none within a mile said as none; a
+water well reaching below the shoe as a negative); round Section 70, 52 of the 65 shoes with a water well within a
+mile, none reaching below a shoe. Before them, 384 of 384 checks passed. The 3 added with the groundwater districts:
+by hand on three squares (the district holding the centre first, a property astride a boundary half in each, the
+nearest edge a mile off, a district beyond the square left out, each boundary drawn inside the square); Section 70
+on TCEQ's layer wholly in Permian Basin UWCD with Mesa UWCD's edge about 6.5 miles north and the layer's vintage
+said; the route, and a radius past 60 miles refused. Before them, 381 of 381 checks passed. The 5 added with the
+groundwater observations: a well's readings by hand (a row with no measurement counted and never read as nought, a
+reading with a remark and a questionable one set aside, 10 ft deeper over 20 years); changes across wells over
+common years by hand (a well read in one year only left out, nothing said from fewer than three wells); a sample by
+hand (nitrate as NO3 turned to nitrogen, a less-than kept as its limit and never compared with a standard, a
+non-detect kept as that, TDS in TWDB's class, only measured values above a standard); round Section 70 the wells
+within 10 miles by state well number with no owner or driller, TWDB's location disclaimer and what the readings are
+not; the route with every reading as CSV, and a radius past 15 miles or another format refused. Before them, 376 of
+376 checks passed. The 3 added with the aquifer tops: worked out by hand on six wells (a top at the land surface and
+a well with no elevation left out, a unit of five picks not drawn, the surfaces shallowest first, 2,900 ft and the
+six bases' mean at the centre); round Section 70 the Upper and Lower Dockum and the Dockum's base in order down from
+29 BRACS wells, each within 100 ft by cross-validation, wells by number only; the route, and a radius past 30 miles
+refused. Before them, 373 of 373 checks passed. The 1 added with water by landing unit and operator number, and
+pads: worked out by hand (two units; the operator number of record in the job's month, the first after it, and none
+on file; a pad of three read from surface locations within 300 ft, its reported water and its permit's estimate, the
+far well on no pad). Before it, 372 of 372 checks passed. The 2 added with the top or bottom of a colouring: the top
+tenth kept in a story's step, and a choice not among the four refused. Before them, 370 of 370 checks passed. The 3
+added with where a point lies: worked out by hand on a small scene (9,500 ft below the ground, inside the property
+500 ft from its edge, the tract by number, in the Wolfcamp 500 ft below its top and the Wolfcamp 1,000 ft thick
+there; a point outside, and one above every top); the middle of 42-317-43576's lateral through the route, read in
+the unit and at the depth below its top that the scene's landing gives; coordinates stated wrongly refused and a
+well not in the scene not found. Before them, 367 of 367 checks passed. The 9 added with the cross-section: worked
+out by hand on a small scene (a vertical well 100 ft right of the line, a permitted lateral clipped to the corridor
+and said planned, a lateral along the line with its landing, a well of locations only, two wells beyond the corridor
+left out); the tops sampled along the line, a gap kept where a surface is not held; the line's tracts by number and
+the property's stretch; the drawing's labels and what it is not, the CSV numbers only; a north-south line through
+Section 70 (every drawn point within the corridor, the property's stretch Section 70's); the route as JSON, SVG
+narrowed to a depth range and CSV, and four requests stated wrongly refused; a section kept in a story's step and
+two refused. Before them, 358 of 358 checks passed. The 3 added with a path by tract: worked out by hand on two
+squares (1,000 and 500 ft, each with its perforated part; a vertical path crossing none); 42-317-43576 against the
+survey drawing, its tracts' footage adding up and numbers only; the route and the well report giving the same
+tracts, each said by its class (a permitted path as planned, a well of locations only as none), a well not in the
+scene not found. Before them, 355 of 355 checks passed. The 4 added with the timeline: a period compared from a
+month kept in a story, and one from a day not the first of a month refused; a change of number on a lease's months
+one event, dated its first month, and a run of the same number none; round Section 70 the operator changes on the
+wells' leases, numbers only, as many as the leases' runs give, listed by the well report. Before them, 351 of 351
+checks passed. The 15 added with groundwater protection and the depth window: a depth against a shoe at the 200 ft
+edge, beyond it and below it; a letter dated after the completion said so; casing strings as filed, a blank kept
+blank; the distance down to the shallowest perforation and the tops between; a permit's landing said estimated; the
+summary; round Section 70 the counts `protectiondepths.against_casing` gives over the same wells; a well with no
+letter or no shoe read against nothing; one well worked out again from its path; no name; the report's section; the
+route; a story's depth window kept with an open end, and one with its top below its bottom or with no end refused.
+Before them, 336 of 336 checks passed. The 5 added with one well's report: its operator, lease and field by number,
+its surface tract and nearest disposal well; its production on its basis, the decline said to be modelled, the
+survey on file and a disagreement between two records raised; no operator, lease or survey name; a permit's missing
+figures said to be not on file; the route's page, Markdown, refusals. Before them, 331 of 331 checks passed. The 13
+added with the stories: a step kept to the viewer's keys, each checked, its formation tops by the crosswalk's names;
+six stories stated wrongly refused; one kept, listed, changed; a member plays it, a viewer cannot keep one, another
+workspace finds none; the route's refusal; removal; the rollback. Before them, 318 of 318 checks passed. The 8 added
+with the injection and disposal wells: a store worked out by hand (the wells in the square nearest first, an
+interval stated upside down set aside and said so, a missing reported volume kept missing); round Section 70, four
+wells, three disposal and one recovery, with no name; two disposal intervals read in the San Andres as an inference;
+one below the deepest mapped top given no unit, with why; the screener's distance from a disposal well (45 wells
+within a mile, worked out again); each row's distance, and the filter refused where none is held; the route. Before
+them, 310 of 310 checks passed. The 8 added with the tracts round the property: the 56 of the survey drawing, by
+number only; Section 70, Block B, and Abstract 346 holding the 24 wells under the property or on it; a neighbouring
+tract, Section 73, Block B, holding 26 wells, worked out again from its outline; a tract not held and an abstract
+stated wrongly, refused; no tract screened where no outlines are held; each row's surface tract (the 9 surfaces on
+the property read as Section 70); and the route, by number only. Before them, 302 of 302 checks passed. The 4 added
+with the lease and field numbers: a lease id written whole, as district and number, and as the number (3 bores on
+one lease); a field number (87 bores) and its first five digits; a lease and a field stated wrongly, refused. Before
+them, 298 of 298 checks passed. The 21 added with the screener: by operator number and county code; by permit date,
+API number and play; by depth, a well without one left out and said so; by oil to date and disclosed water; a water
+minimum of nought keeping the 73 wells with a disclosure, not the 39 without; by distance from the property's
+polygon and from a point; the property's own outline drawn as an area holding the 24 wells under it or on it; four
+filters stated wrongly refused; the CSV, numbers and codes only, and the route's CSV as a file; an area in longitude
+and latitude; the route's refusal; a screen saved, a well that entered listed, marked seen, a name and the role
+needed, another workspace seeing none, removal and the rollback. Before them, 277 of 277 checks passed. The 24 added
+with the basin and the corridors: the counties within 25 miles by their outlines and distances refused; the basin
+and county routes; corridors in a square worked out by hand (ten, two set aside by an existing lateral, a buffer, a
+least length, east-west); the section's Wolfcamp read from its own laterals; a unit with none; five refusals; no
+drilling step in the scenario or its report; the report's wording; the route as JSON and Markdown. Before them, 253
+of 253 checks passed. The 11 added with the notices: a sweep's notices for a followed number and a saved supply; the
+outbox sending nothing; a second sweep finding nothing new; an item not noticed before noticed alone; seen items and
 acknowledged permits making none; a property's drafts noticed only when the records make one; the list, marking
 read, roles and another workspace; a webhook without its address and switch sending nothing; the command a scheduler
 would run; the rollback. Before them, 242 of 242 checks passed. The 29 added with the operator profiles: the builder

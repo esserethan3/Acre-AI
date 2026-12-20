@@ -262,6 +262,12 @@
   below it, none reaching below a shoe. In the Water tab's protection section; reported depths side by side, never a
   finding about a well's casing, cement or integrity. Suite 386 of 386; browser check 109 of 109.
 
+- The water round the property in the property report (brief section 29; `report.water_lines`): the district on
+  TCEQ's layer, TWDB's water wells with the change at the wells read in both years and the latest salinity classes,
+  the Dockum's base from the BRACS picks, and the protection figures with the shoes beside the water wells, one
+  sentence each, each said as what it is; in the Markdown, the page and the PDF. Suite 387 of 387; browser check 109
+  of 109.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

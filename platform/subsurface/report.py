@@ -209,6 +209,78 @@ def facts(sc: dict) -> dict:
     }
 
 
+def water_lines(sc: dict) -> list[str]:
+    """The water round the property in plain sentences, each from the module that holds it and said as what it is:
+    the groundwater district on TCEQ's layer, TWDB's water wells and their readings, the aquifer tops interpolated from
+    BRACS picks, and the protection figures as filed. A part not held says so; none is a finding."""
+    from . import aquifers as AQ, districts as GCD, groundwater as GW, protection as PROT
+
+    out: list[str] = []
+    try:
+        d = GCD.for_scene(sc, GCD.RADIUS_MI)
+        if d.get("held"):
+            other = next((x for x in d["districts"] if not x["holds_centre"]), None)
+            vint = str(d.get("vintage") or "").replace("TCEQ's layer as read", "as read")
+            out.append((f"On TCEQ's district layer ({vint}) the property lies in "
+                        f"{' and '.join(d['lies_in'])}" if d["lies_in"] else
+                        "On TCEQ's district layer the property lies outside every groundwater district")
+                       + (f"; the nearest other district, {other['name']}, begins "
+                          f"{other['edge_ft'] / 5280:.1f} mi {other['edge_bearing']} of the centre" if other else "")
+                       + ". A drawing, not a survey.")
+    except Exception:  # noqa: BLE001
+        out.append("The groundwater district layer could not be read here.")
+    try:
+        g = GW.for_scene(sc, GW.RADIUS_MI)
+        if g.get("held"):
+            s = g["summary"]
+            w = next((x for x in s.get("windows") or [] if x["to"] - x["from"] == 10), None)
+            by = s.get("tds_class_of_latest") or {}
+            order = ["Fresh", "Slightly Saline", "Moderately Saline", "Very Saline", "Brine"]
+            cls = ", ".join(f"{by[c]} {c.lower()}" for c in sorted(by, key=lambda c: order.index(c) if c in order
+                                                                      else len(order)))
+
+            def said(v: float) -> str:
+                return "unchanged" if not v else f"{abs(v):.1f} ft {'deeper' if v > 0 else 'shallower'}"
+
+            out.append(f"TWDB's Groundwater Database holds {s['wells']} water wells within {g['within_mi']:g} mi, "
+                       f"water levels at {s['with_levels']} and samples at {s['with_samples']}"
+                       + (f"; at the {w['wells']} read in both {w['from']} and {w['to']} the water stood a median "
+                          f"{abs(w['median_ft']):.1f} ft {'deeper' if w['median_ft'] > 0 else 'shallower'} "
+                          f"(from {said(w['least_ft'])} to {said(w['most_ft'])})" if w else "")
+                       + (f"; the latest total dissolved solids by TWDB's classes: {cls}, sampled "
+                          f"{str(s.get('oldest_latest_sample'))[:4]} to {str(s.get('newest_sample'))[:4]}"
+                          if cls else "")
+                       + ". Measured at those wells: not the property's water, nor a supply.")
+        else:
+            out.append("No groundwater observations are held for this place.")
+    except Exception:  # noqa: BLE001
+        out.append("The groundwater observations could not be read here.")
+    try:
+        a = AQ.for_scene(sc)
+        base = next((r for r in a.get("summary") or [] if "Dockum's base" in r["said"]), None)
+        if base and base.get("at_origin_below_ground_ft") is not None:
+            out.append(f"Interpolated from TWDB BRACS picks at {len(a.get('wells') or [])} wells, the Dockum's base "
+                       f"(the Permian redbeds' top) lies about {base['at_origin_below_ground_ft']:,.0f} ft below the "
+                       f"scene's ground at its centre, within about {base['cross_validation_mae_ft']:.0f} ft by "
+                       "cross-validation: an interpolation, not the base of usable-quality water.")
+    except Exception:  # noqa: BLE001
+        out.append("The aquifer tops could not be read here.")
+    try:
+        p = PROT.for_scene(sc)
+        ps, bw = p["summary"], p.get("beside_water_wells") or {}
+        dep = ps.get("depth_ft") or {}
+        out.append(f"Of {ps['wells']} wells, {ps['with_letter']} carry a protection depth from the Groundwater "
+                   f"Advisory Unit's letters" + (f" (median {dep['median']:,.0f} ft)" if dep else "")
+                   + f" and {ps['with_shoe']} a surface shoe on file"
+                   + (f"; {bw['with_a_water_well']} of those shoes have a water well within a mile, the shoe a "
+                      f"median {bw['shoe_below_it_ft']['median']:,.0f} ft below the deepest"
+                      if bw.get("shoe_below_it_ft") else "")
+                   + ". Filed figures side by side, never a finding about a well.")
+    except Exception:  # noqa: BLE001
+        out.append("The protection records could not be read here.")
+    return out
+
+
 def markdown(sc: dict) -> str:
     f = facts(sc)
     L = [
@@ -254,6 +326,7 @@ def markdown(sc: dict) -> str:
             f"- {u}: {s['picks']} picks, leave-one-out mean error {_fmt(s['mae_ft'], 'ft')}, "
             f"{s['set_aside']} set aside"
         )
+    L += ["", "## Water round the property", ""] + [f"- {q}" for q in water_lines(sc)]
     L += ["", "## Open questions", ""] + [f"- {q}" for q in f["questions"]]
     L += ["", "## Limitations", ""] + [f"- {q}" for q in f["limitations"] or []]
     L += [
@@ -466,6 +539,7 @@ def html(sc: dict) -> str:
         for u, s in f["formations"].items()
     )
     qs = "".join(f"<li>{e(q)}</li>" for q in f["questions"])
+    wat = "".join(f"<li>{e(q)}</li>" for q in water_lines(sc))
     lim = "".join(f"<li>{e(q)}</li>" for q in f["limitations"] or [])
     c = f["counts"]
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
@@ -496,6 +570,7 @@ path under the property; {c["surface_on_property"]} with a surface location on i
 constructed path in plan: a research figure, not a production allocation.</p>
 {_production_html(f["production"], e)}
 <h2>The formations</h2><ul>{forms}</ul>
+<h2>Water round the property</h2><ul>{wat}</ul>
 <h2>Open questions</h2><ul>{qs}</ul>
 <h2>Limitations</h2><ul>{lim}</ul>
 <p class=note>Research and screening only: not a title opinion, an engineering design, a reserves estimate or

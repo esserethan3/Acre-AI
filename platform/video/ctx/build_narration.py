@@ -313,6 +313,26 @@ def join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
 
 
+def parts(v):
+    # the parcel's field joins what a layer places at its point: TWDB's major-aquifer map put the Edwards and the
+    # Trinity under the Bell County tract, one above the other, and the field reads "Edwards / Trinity"
+    return [x.strip() for x in str(v).split(" / ") if x.strip()] if named(v) else []
+
+
+def aquifers_said(v):
+    # said as one aquifer, "the Edwards / Trinity aquifer" read as a name close to the Edwards-Trinity's, which the
+    # film says of the Gillespie County tract, and the voice, which reads " / " as "or", said "the Edwards or Trinity
+    # aquifer" (2026-12-20)
+    ns = parts(v)
+    return f"the {join(ns)} aquifer" + ("s" if len(ns) > 1 else "") if ns else None
+
+
+def districts_said(v):
+    # a point inside two districts on TCEQ's layer, the Edwards Aquifer Authority's and another's, is in both
+    ns = parts(v)
+    return join([f"the {x}" for x in ns]) if ns else None
+
+
 SITE_WAIT = "#checkCard"
 AERIAL = "js:document.querySelector('#aerialCard:not([hidden])')"
 
@@ -438,7 +458,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
     elif o.get("water_ccn") == "NONE":
         wl.append("No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.")
     if gcd or aq:
-        wl.append(("It sits over the " + aq + " aquifer" if aq else "It sits") + (f", in the {gcd}." if gcd else "."))
+        over = f" over {aquifers_said(aq)}" if aq else ""
+        wl.append(f"It sits{over}" + (("," if over else "") + f" in {districts_said(gcd)}." if gcd else "."))
     lines.append(L("Water. " + wl[0], do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]))
     for x in wl[1:]:
         lines.append(L(x))
@@ -632,7 +653,7 @@ for j, t in enumerate(tour):
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
     w = (f"Water: inside {title(wccn)}'s service area" if wccn else "Water: no certificated provider" if o.get("water_ccn") == "NONE" else "Water: the service area was not read")
-    w += (f"; {gcd}" if gcd else "") + (f", over the {aq} aquifer." if aq else ".")
+    w += (f"; {join(parts(gcd))}" if gcd else "") + (f", over {aquifers_said(aq)}." if aq else ".")
     fr = frontage(f["gf"])
     lines.append(L(w + (f" Frontage: {fr[0][0]} feet on {fr[0][1].strip()}." if fr else " No mapped road beside the boundary."),
                    do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]))
@@ -701,6 +722,7 @@ print("full:", len(scenes), "scenes,", sum(len(x["lines"]) for x in scenes), "li
 c0, a0 = DEEP[0]
 kf = tract(c0, a0); ko, kg = kf["o"], kf["g"]
 k_ccn = named(ko.get("water_ccn"))
+k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))
 
 
 def one_liner(c, a):
@@ -739,8 +761,11 @@ short = [
           if frontage(kf["gf"]) else "No mapped public road runs beside the boundary: legal access is the title company's question.",
           then=[{"hl": "#geomBody li|road frontage"} if frontage(kf["gf"]) else {"hl": "#geomBody .t"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
-        L((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a commitment to this tract; the {ko.get('aquifer')} aquifer underneath." if k_ccn else
-           f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page."),
+        L(((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a "
+            "commitment to this tract" + (f"; {k_aq} underneath." if k_aq else ".")) if k_ccn else
+           ("Water: no certificated provider here" + (f"; {k_aq}" if k_aq else "")
+            + (f", in {k_gcd}, whose rules and drillers' reports are on the page." if k_gcd
+               else "; the drillers' reports are on the page."))),
           do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]),
         L("The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
           do=[{"unhl": 1}, {"go": f"#/records/tract/{c0.replace(' ', '%20')}/{a0}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),

@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: forty-eight commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+1. Push: fifty-one commits, this report's the last, sit on the local branch; the brief forbids pushing without the
 go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
@@ -36,7 +36,7 @@ none differs.
 under Rule 13's 200 ft, filed figures and never a finding.
 - 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
 read in both 2016 and 2026: measurements at those wells, never the property's water.
-- 397 / 113: suite and browser checks passing; the only red is inherited (below).
+- 405 / 115: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -135,7 +135,18 @@ name: drawn on the ground by commodity, the nearest line in service of each (gas
 an interstate highly volatile liquid line lies 2.25 mi SE), the 10 lines crossing the property's drawing by T-4
 permit and P-5 number, a screen's distance from a line in service, a section in the property report, and the nearest
 lines beside each alert, never scored. A map-scale drawing, not a survey or a locate; no water line is on the layer,
-and nearness is not capacity or a right to connect.
+and nearness is not capacity or a right to connect. Then supply leads near planned activity: the 56 tracts of the
+survey drawing round Section 70 by number, each with the horizontal permits within 6 mi of its centre and the demand
+they would carry, its TWDB wells and drillers' reports, its district and the nearest pipeline in service, sorted by
+that demand and never scored, with five questions and five things to verify for every lead. And where the completion
+water comes from: FracFocus 4.0's water-source tables, weighted by each job's water, show Martin County's 2025 jobs
+filing a table took 67.1% produced water and 32.0% groundwater under 1,000 TDS (387 of 656 filed one; the rest are
+said as unknown, never as fresh); near Section 70 the tables since 2017 come to 52.1% groundwater under 1,000 TDS
+and 47.9% produced water. The planned demand within 6 mi is set out in the 2025 mix as an estimate, and the sources
+round the property are kept apart: 376 drillers' reports for rig and fracking supply within 5 mi, 14 disposal wells
+within 5 mi reporting through TexNet (43,790,625 bbl from August 2025 to July 2026), two outfalls within 25 mi with
+their reported discharge, one pending produced-water discharge application and University Lands' published charge.
+None is a supply, a price paid or water available.
 
 ## 3. What was reused rather than rebuilt
 
@@ -146,10 +157,10 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 
 ## 4. What is new
 
-`platform/subsurface/`: 38 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
+`platform/subsurface/`: 40 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
 report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
-pipelines, api and the rest); about 20,900 lines with the viewer and its browser check. The viewer:
+pipelines, supply, sources, api and the rest); about 21,700 lines with the viewer and its browser check. The viewer:
 `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
 `data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
@@ -157,9 +168,9 @@ each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys
 `subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
 `subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Forty-seven local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 9451d3e8): 331 files
-(257 of them the operator profiles data), about 25,100 lines added. Existing files touched: the portal's mount of
-the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
+Fifty local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to dd475ce5): 333 files (257
+of them the operator profiles data), about 26,000 lines added. Existing files touched: the portal's mount of the
+module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
 ## 5. What data is available
@@ -186,6 +197,12 @@ Groundwater round Section 70: TWDB's Groundwater Database (the nightly zip of 20
 within 15 miles, with 6,928 water-level readings at 240 of them and 269 samples at 180, cut into a 75 KB extract
 with the zip's hash; TWDB's BRACS release of 2026-10-28 gives picks at 29 wells within 15 miles; TCEQ's district
 layer (read 2026-11-06) puts the property in Permian Basin UWCD.
+
+Completion water's sources: FracFocus 4.0 water-source tables on 11,935 of the 122,084 Texas jobs in the held
+registry download (1,028 in Martin County, 933 of them from 2024 on); a job without a table is unknown. Round the
+property the stores the parcel lines read: TWDB drillers' reports for rig and fracking supply, TexNet's reported
+disposal, TCEQ's mapped outfalls with EPA's discharge monitoring reports, TCEQ's pending produced-water discharge
+applications and University Lands' published schedule.
 
 ## 6. Directional survey coverage: none held, by rule, with a reviewed way in
 
@@ -216,7 +233,8 @@ Commission list, and two it puts on the tract pass nowhere under it.
 
 Class B paths (kickoff, curve and lateral course); landing benches; footage under the property (on the constructed
 path, never an allocation); the allocation of a shared lease (three rules, their spread shown); decline curves and
-modelled recovery (graded fits; never reserves); water demand estimates.
+modelled recovery (graded fits; never reserves); water demand estimates and their split in a year's filed source mix
+(an illustration, never a forecast or a purchase).
 
 ## 10. What remains blocked
 
@@ -230,7 +248,7 @@ held). A scheduler for the builds and notices, and pushing and deploying (author
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 397 of 397; the browser check, 113 of 113 against a running portal with software
+Passed: the subsurface suite, 405 of 405; the browser check, 115 of 115 against a running portal with software
 WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
 every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
 tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
@@ -239,7 +257,7 @@ export: no errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on 9451d3e8 (18:40 to 19:02 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on dd475ce5 (19:54 to 20:17 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -296,12 +314,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 77 of 107 verified end to end, 19 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 81 of 111 verified end to end, 19 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty-eight commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (fifty-one commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
@@ -315,6 +333,8 @@ and setting one up is a deployment decision.
 once a source is agreed; pits and transfer routes once a layer of them is held.
 7. Another place's pipelines: pipelines.py reads the Commission's layer for any place under robots.txt; the
 screener's distance from a pipeline works wherever a read is held.
+8. Reuse authorisations: TCEQ does not publish who holds a Chapter 210 reuse authorisation; with a register of them,
+the outfalls round a property could be read against it. None is held, so none is shown.
 
 ## Screenshots
 
@@ -365,14 +385,23 @@ drawing of the lines the Commission permits: not a survey or a locate, and no wa
 pipelines section: lines, miles and status by commodity; the nearest line in service of each (crude and gas lines
 cross the property; the nearest highly volatile liquid line, interstate, 2.25 mi SE); the 10 lines crossing the
 property's drawing by T-4 permit and P-5 number; the operator numbers, each the operator index holds linked to its
-profile. Never a name. An injection well inspected by its UIC number: the permitted interval drawn below the ground
-and read against the interpolated tops, said to be a permit and not what was injected; a cancellation on file is
-said beside the permit's flag. The 56 tracts of the Commission's survey drawing round the property, by number; the
-one under the cursor read as Section 73, Block B, Abstract 349. Survey names are not kept. A person's own story,
-opened by its link and played to its second step: the selected well restored, the words shown as written, never as
-markup. Development corridors in the Strawn at a stated 880 ft: hypothetical room in plan, said not to be reserves
-or a drilling design, with the ten things the records cannot settle. The survey queue: a person's upload, checked
-against the records, waits for an administrator other than the uploader. The viewer at phone width.
+profile. Never a name. The Water tab's supply leads near planned activity: the tracts of the Commission's survey
+drawing round Section 70 by number, sorted by the demand the horizontal permits within 6 mi of each would carry,
+with the TWDB wells, the district and the nearest pipeline in service; the property's own row; the five questions
+every lead still needs. Research leads, never a supply, a seller or a price. Where the completion water comes from:
+the share of the tabled water in each FracFocus 4.0 category, Martin County by year and within 6 mi (2025: 387 of
+656 jobs filed a table, 67.1% produced water, 32.0% groundwater under 1,000 TDS); the planned demand set out in that
+mix as an estimate, with 41.0% of jobs filing no table said as unknown; then the drillers' reports for rig and
+fracking supply, the disposal reported through TexNet, the outfalls' reported discharge, a discharge application and
+University Lands' published charge, each kind apart and by number only. An injection well inspected by its UIC
+number: the permitted interval drawn below the ground and read against the interpolated tops, said to be a permit
+and not what was injected; a cancellation on file is said beside the permit's flag. The 56 tracts of the
+Commission's survey drawing round the property, by number; the one under the cursor read as Section 73, Block B,
+Abstract 349. Survey names are not kept. A person's own story, opened by its link and played to its second step: the
+selected well restored, the words shown as written, never as markup. Development corridors in the Strawn at a stated
+880 ft: hypothetical room in plan, said not to be reserves or a drilling design, with the ten things the records
+cannot settle. The survey queue: a person's upload, checked against the records, waits for an administrator other
+than the uploader. The viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

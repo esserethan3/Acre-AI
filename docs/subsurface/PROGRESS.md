@@ -311,6 +311,11 @@
   University Lands' published charge. The Water tab's section, its CSV and JSON. Suite 405 of 405; browser check 115
   of 115.
 
+- The gate on dd475ce5 (19:54 to 20:17 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+- The build report refreshed an eleventh time: the supply leads near planned activity and where the completion
+  water comes from, with two figures; the counts brought to dd475ce5 (suite 405, browser check 115).
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

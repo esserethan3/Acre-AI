@@ -80,6 +80,10 @@
   in the extras. Section 70: 823 KB, 121 nodes; the Khronos glTF validator (2.0.0-dev.3.10, in a scratch folder)
   reports no error, warning, info or hint. LAS stays blocked: no log curve is held.
 
+- The gate on eb59ad93 (08:44 to 09:09 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21. The build report (FINAL_REPORT.md and its page) refreshed with the economics, maps, activity,
+  alerts, county scale and glTF work, five new screenshots and the new counts.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

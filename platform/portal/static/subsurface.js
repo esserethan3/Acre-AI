@@ -1025,12 +1025,19 @@ function legend() {
   if (state.basinOn && state.basin) {
     const b = state.basin;
     el.innerHTML += `<span class="k muted">Basin, ${b.read.length} count${b.read.length === 1 ? 'y' : 'ies'} (${esc(b.read.map(t => t.name).join(', '))}):</span>` + KINDS_SHOWN.map(i => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(['horizontal', 'other', 'plugged', 'permitted'][i])}</span>`).join('') +
-      `<span class="k muted">${esc(b.said)}</span>`;
+      `<span class="k muted">${esc(b.said)}${ovYear() !== null ? `; on record by ${ovYear()}, by completion or permit year; colours are each bore's kind today` : ''}</span>`;
   }
   if (state.countyOn && state.county) {
     const d = state.county;
-    el.innerHTML += `<span class="k muted">County overview, ${esc(d.county)}:</span>` + d.kind_names.map((k, i) => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(k)} (${fmt(d.kinds[k])})</span>`).join('') +
-      `<span class="k muted">${esc(d.said_as)}</span>`;
+    const y = ovYear(), c = d.columns, yr = c.year || [];
+    let cnt = d.kinds, note = d.said_as;
+    if (y !== null) {
+      cnt = Object.fromEntries(d.kind_names.map(k => [k, 0])); let und = 0;
+      for (let i = 0; i < c.api8.length; i++) { if (!yr[i]) und++; else if (yr[i] <= y) cnt[d.kind_names[c.kind[i]]]++; }
+      note = `${d.said_as}; on record by ${y}, by completion or permit year; colours are each bore's kind today; ${und} without a year drawn only with every record`;
+    }
+    el.innerHTML += `<span class="k muted">County overview, ${esc(d.county)}:</span>` + d.kind_names.map((k, i) => `<span class="k"><i style="background:${COUNTY_COLORS[i]}"></i>${esc(k)} (${fmt(cnt[k])})</span>`).join('') +
+      `<span class="k muted">${esc(note)}</span>`;
   }
 }
 
@@ -1047,7 +1054,7 @@ function tlToDate(v) {
 function setTime(v) {
   $('#tl').value = v; state.time = tlToDate(v);
   $('#tlDate').textContent = state.time ? state.time : 'all records';
-  buildWells();
+  buildWells(); applyOverviewTime();
 }
 function monthEnd(ym) { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
 function setTimeDate(iso) {   // the timeline at a date; the slider set as near as its thousand steps allow
@@ -1055,7 +1062,7 @@ function setTimeDate(iso) {   // the timeline at a date; the slider set as near 
   if (iso >= r[1]) { setTime(1000); return; }
   const t = iso < r[0] ? r[0] : iso, a = Date.parse(r[0]), b = Date.parse(r[1]);
   $('#tl').value = Math.max(0, Math.min(999, Math.round((Date.parse(t) - a) / (b - a) * 1000)));
-  state.time = t; $('#tlDate').textContent = t; buildWells();
+  state.time = t; $('#tlDate').textContent = t; buildWells(); applyOverviewTime();
 }
 function stepYear(d) {      // a year back or forward from the timeline's date (the latest record's when it shows all)
   const r = state.dateRange; if (!r) return;
@@ -1545,27 +1552,54 @@ function drawMap(cv, d) {
 const COUNTY_COLORS = ['#ffb648', '#9aa6b4', '#c25555', '#b48cff', '#56606c'];
 const KINDS_SHOWN = [0, 1, 2, 3];   // horizontal, other, plugged, permitted, location
 const LOD_FT = 60000;     // farther than this from the target, only the horizontals and permits are drawn
+// The county and basin overviews follow the timeline: each tile's sticks are drawn in order of the bore's year (its
+// completion's, else its permit's), and the draw range stops at the timeline's year; a bore with no year is drawn only
+// with every record. The colour is each bore's kind as the records stand today.
+function ovYear() { return state.time ? +state.time.slice(0, 4) : null; }
+function stick(c, i, col) {   // a bore's stick: [positions, colours], with its lateral where its bottom lies elsewhere
+  const sx = c.sx[i], sy = c.sy[i], a = W(sx, sy, c.z0[i]), b = W(sx, sy, c.zd[i]);
+  const p = [a.x, a.y, a.z, b.x, b.y, b.z], cl = [col.r, col.g, col.b, col.r, col.g, col.b];
+  if (c.bx[i] !== sx || c.by[i] !== sy) { const e = W(c.bx[i], c.by[i], c.zd[i]); p.push(b.x, b.y, b.z, e.x, e.y, e.z); cl.push(col.r, col.g, col.b, col.r, col.g, col.b); }
+  return [p, cl];
+}
+function yearGeo(items) {     // items [year, positions, colours], drawn oldest first; cum: [year, vertices through it]
+  items.sort((a, b) => (a[0] || 1e9) - (b[0] || 1e9));
+  const p = [], cl = [], cum = [];
+  for (const [y, ps, cs] of items) {
+    for (let j = 0; j < ps.length; j++) { p.push(ps[j]); cl.push(cs[j]); }
+    const yy = y || 1e9, n = p.length / 3;
+    if (cum.length && cum[cum.length - 1][0] === yy) cum[cum.length - 1][1] = n; else cum.push([yy, n]);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
+  g.userData.cum = cum; return g;
+}
+function applyOverviewTime() {
+  const y = ovYear();
+  for (const grp of [groups.county, groups.basin]) grp.traverse(o => {
+    const cum = o.geometry && o.geometry.userData.cum; if (!cum) return;
+    let n = 0;
+    if (y === null) n = Infinity; else for (const [yy, k] of cum) { if (yy <= y) n = k; else break; }
+    o.geometry.setDrawRange(0, n);
+  });
+}
 function buildCounty() {
   clearGroup(groups.county);
   const d = state.county; if (!d || !state.countyOn) return;
-  const c = d.columns, H = state.half, far = [], farC = [], near = [], nearC = [], pts = [], ptC = [];
+  const c = d.columns, H = state.half, far = [], near = [], pts = [], yr = c.year || [];
   for (let i = 0; i < c.api8.length; i++) {
     const sx = c.sx[i], sy = c.sy[i];
     if (Math.abs(sx) <= H && Math.abs(sy) <= H) continue;      // the scene draws its own wells in detail
     const k = c.kind[i], col = new THREE.Color(COUNTY_COLORS[k]);
-    if (k === 4) { const v = W(sx, sy, c.z0[i]); pts.push(v.x, v.y, v.z); ptC.push(col.r, col.g, col.b); continue; }
-    const nearOnly = k === 1 || k === 2, arr = nearOnly ? near : far, ac = nearOnly ? nearC : farC;
-    const a = W(sx, sy, c.z0[i]), b = W(sx, sy, c.zd[i]);
-    arr.push(a.x, a.y, a.z, b.x, b.y, b.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b);
-    if (c.bx[i] !== sx || c.by[i] !== sy) { const e = W(c.bx[i], c.by[i], c.zd[i]); arr.push(b.x, b.y, b.z, e.x, e.y, e.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b); }
+    if (k === 4) { const v = W(sx, sy, c.z0[i]); pts.push([yr[i], [v.x, v.y, v.z], [col.r, col.g, col.b]]); continue; }
+    (k === 1 || k === 2 ? near : far).push([yr[i], ...stick(c, i, col)]);
   }
-  const mk = (p, cl) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); return g; };
-  const lf = new THREE.LineSegments(mk(far, farC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
-  const ln = new THREE.LineSegments(mk(near, nearC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
-  const pt = new THREE.Points(mk(pts, ptC), new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true }));
+  const lf = new THREE.LineSegments(yearGeo(far), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
+  const ln = new THREE.LineSegments(yearGeo(near), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
+  const pt = new THREE.Points(yearGeo(pts), new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true }));
   ln.userData.lod = pt.userData.lod = 'near';
   groups.county.add(lf, ln, pt);
-  state.countySegs = (far.length + near.length) / 6;
+  state.countySegs = (lf.geometry.attributes.position.count + ln.geometry.attributes.position.count) / 2;
+  applyOverviewTime();
 }
 function countyLod() {
   if (!state.countyOn) return;
@@ -1576,25 +1610,21 @@ function countyLod() {
 // The basin: the counties round the property, a tile each, read nearest first until the drawing budget. A tile far
 // from the camera draws only its horizontals and permits.
 function tileOf(d, skipScene) {
-  const c = d.columns, H = state.half, far = [], farC = [], near = [], nearC = [];
+  const c = d.columns, H = state.half, far = [], near = [], yr = c.year || [];
   let sx0 = 0, sy0 = 0;
   for (let i = 0; i < c.api8.length; i++) {
     const sx = c.sx[i], sy = c.sy[i], k = c.kind[i];
     sx0 += sx; sy0 += sy;
     if ((skipScene && Math.abs(sx) <= H && Math.abs(sy) <= H) || k === 4) continue;
-    const col = new THREE.Color(COUNTY_COLORS[k]), nearOnly = k === 1 || k === 2, arr = nearOnly ? near : far, ac = nearOnly ? nearC : farC;
-    const a = W(sx, sy, c.z0[i]), b = W(sx, sy, c.zd[i]);
-    arr.push(a.x, a.y, a.z, b.x, b.y, b.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b);
-    if (c.bx[i] !== sx || c.by[i] !== sy) { const e = W(c.bx[i], c.by[i], c.zd[i]); arr.push(b.x, b.y, b.z, e.x, e.y, e.z); ac.push(col.r, col.g, col.b, col.r, col.g, col.b); }
+    (k === 1 || k === 2 ? near : far).push([yr[i], ...stick(c, i, new THREE.Color(COUNTY_COLORS[k]))]);
   }
-  const mk = (p, cl) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); return g; };
   const grp = new THREE.Group();
-  const lf = new THREE.LineSegments(mk(far, farC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
-  const ln = new THREE.LineSegments(mk(near, nearC), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
+  const lf = new THREE.LineSegments(yearGeo(far), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
+  const ln = new THREE.LineSegments(yearGeo(near), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }));
   ln.userData.lod = 'near';
   grp.add(lf, ln);
   const n = c.api8.length || 1;
-  grp.userData = { code: d.code, county: d.county, bores: d.bores, segs: (far.length + near.length) / 6, centre: W(sx0 / n, sy0 / n, state.ground) };
+  grp.userData = { code: d.code, county: d.county, bores: d.bores, segs: (lf.geometry.attributes.position.count + ln.geometry.attributes.position.count) / 2, centre: W(sx0 / n, sy0 / n, state.ground) };
   return grp;
 }
 function basinFar(on) {   // a basin is wider than the property scene's far plane: lengthen it while the basin is shown
@@ -1630,7 +1660,7 @@ async function toggleBasin() {
     const rr = await fetch(`${API}/county?${q}&code=${encodeURIComponent(t.code)}`); const dd = await rr.json().catch(() => ({}));
     if (!rr.ok || state.basinStop) { b.left.push(t); continue; }
     const g = tileOf(dd, dd.code === home);
-    groups.basin.add(g); b.read.push({ ...t, segs: g.userData.segs, kinds: dd.kinds }); b.segs += g.userData.segs;
+    groups.basin.add(g); applyOverviewTime(); b.read.push({ ...t, segs: g.userData.segs, kinds: dd.kinds }); b.segs += g.userData.segs;
     if (b.read.length === 1) { const bx = new THREE.Box3().setFromObject(groups.basin), c = bx.getCenter(new THREE.Vector3()), s = bx.getSize(new THREE.Vector3()), rr2 = Math.max(s.x, s.z) * 0.9; flyTo(new THREE.Vector3(c.x + rr2 * 0.6, c.y + rr2 * 0.8, c.z + rr2 * 0.9), c, 600); }
   }
   state.basinBusy = false;
@@ -2360,6 +2390,7 @@ async function boot() {
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
     prot: () => groups.prot.children.length, loadProtection, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
+    ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },
     depthWindow: () => ({ ...state.dwin, planes: renderer.clippingPlanes.length, forms: groups.forms.children.length, ve: state.ve }),
     corridors: () => groups.inventory.children.length };

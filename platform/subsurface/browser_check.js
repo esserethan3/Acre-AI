@@ -247,6 +247,11 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const cs = await page.evaluate(() => ({ segs: window.__subsurface.state.countySegs, far: window.__subsurface.state.countyFar }));
   check(cs.segs > 10000 && cs.far && /not their paths/.test(await page.textContent('#legend')), `the county at once: ${cs.segs} stick segments, zoomed out (${cfps.toFixed(1)} frames a second, software)`);
   await shot(page, 'sub-15-county.png');
+  await page.evaluate(() => window.__subsurface.setTimeDate('2010-12-31')); await page.waitForTimeout(400);
+  const cy = await page.evaluate(() => [window.__subsurface.ovDrawn('county'), document.querySelector('#legend').textContent]);
+  await page.evaluate(() => window.__subsurface.setTime(1000)); await page.waitForTimeout(400);
+  const ca = await page.evaluate(() => window.__subsurface.ovDrawn('county'));
+  check(cy[0] > 0 && cy[0] < ca && ca === cs.segs && /on record by 2010/.test(cy[1]), `the county overview follows the timeline: ${cy[0]} of ${ca} segments on record by 2010`);
   await page.click('#btnCounty');
   check(!(await page.evaluate(() => window.__subsurface.state.countyOn)), 'back from the county to the property scene');
   // development corridors: hypothetical room in a unit, drawn dashed in 3D, never a drilling design
@@ -270,6 +275,11 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   console.log(`basin: ${bsc.n} counties, ${bsc.segs} segments, read in ${bsc.ms} ms, ${bfps.toFixed(1)} fps (software), ${bsc.far} tiles far`);
   check(bsc.n >= 5 && bsc.inView === bsc.n && bsc.segs > 50000 && /Basin, \d+ counties/.test(await page.textContent('#legend')), `basin: ${bsc.n} counties, ${bsc.segs} stick segments, read in ${bsc.ms} ms (${bfps.toFixed(1)} frames a second, software)`);
   await shot(page, 'sub-17-basin.png');
+  await page.evaluate(() => window.__subsurface.setTimeDate('2010-12-31')); await page.waitForTimeout(600);
+  const by = await page.evaluate(() => [window.__subsurface.ovDrawn('basin'), document.querySelector('#legend').textContent]);
+  await page.evaluate(() => window.__subsurface.setTime(1000)); await page.waitForTimeout(600);
+  const ba = await page.evaluate(() => window.__subsurface.ovDrawn('basin'));
+  check(by[0] > 0 && by[0] < ba && /on record by 2010/.test(by[1]), `the basin follows the timeline: ${by[0]} of ${ba} segments on record by 2010`);
   await page.click('#btnBasin');
   check(!(await page.evaluate(() => window.__subsurface.state.basinOn)) && (await page.evaluate(() => window.__subsurface.groups.basin.children.length)) === 0, 'back from the basin to the property scene');
   // water opportunity alerts: a supply saved, the permits near it read from the records, nothing sent

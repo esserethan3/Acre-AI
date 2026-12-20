@@ -126,46 +126,47 @@ a scratch folder and not as a dependency: no error, warning, info or hint.
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-94 of 94 checks passed with the timeline (a month chosen goes to its last day, a step goes one year, the period from
-2022-01 to the latest record counted by event date and by arrival, and cleared), the two demonstration stories
-played through their disposal and protection steps, and a redraw of the wells keeping the water wells, injection
-wells and rings pickable. Before it, 90 of 90 checks passed with groundwater protection (rings on the wells' own
-paths, the inspector's figures for one well, the Water tab's list of the wells with both figures) and the depth
-window (the surface to 3,000 ft at 4×, the surfaces wholly below it not drawn, kept in the address; a top below its
-bottom refused; all depths again). Before it, 86 of 86 checks passed with one well's report, linked from the
-inspector, with its open questions and no name. Before it, 85 of 85 checks passed with a person's own story (two
-steps kept in the workspace; opened by its link and played step by step, the well selected again, the words shown as
-written, never as markup). Before it, 83 of 83 checks passed with the injection and disposal wells (drawn with their
-permitted intervals and inspected; the Water tab's table, a permit and not what was injected). Before them, 81 of 81
-checks passed with the tracts round the property (a neighbouring tract, Section 73, Block B, screened as the route
-counts it; the tracts drawn and the one under the cursor read by number) and the inspector's numbers (operator,
-lease and field, and the surface tract). Before them, 78 of 78 checks passed with a lease id screened within the
-drawn area, as the route counts them. Before it, 77 of 77 checks passed with the screener (an area of about 826
-acres drawn on the ground in 3D with four clicks; the 30 wells it holds screened, as many as the route counts;
-combined with a status, as the route counts; shown alone in 3D and every well back; saved, with none entered or
-left; the CSV, numbers and codes, no name). Before it, 70 of 70 checks passed with the corridors (room in the Strawn
-at a stated 880 ft, drawn dashed and named hypothetical) and the basin (8 counties, 113,281 segments, 12.5 to 14.6
-frames a second on software rendering, and back). Before them, 66 of 66 checks passed with the notices (a sweep from
-the Activity tab, kept in the workspace, the provider the outbox, nothing sent). Before them, 65 of 65 checks passed
-with the layer order (the formation surfaces moved to the top are drawn over the rest; the order kept in the address
-and restored; back to the default). Before it, 62 of 62 checks passed with the operators (a number's profile from
-the production tab; two compared; followed, marked seen and no longer followed; its 35 bores alone in 3D and every
-well back). Before them, 56 of 56 checks passed with the county scale (22,164 stick segments, 13.0 frames a second
-zoomed out on software rendering; back to the property). Before it, 54 of 54 with the water alerts (a supply saved,
-the permits near it with their demand range and timing said unverified; the priority with its weights and what is
-not scored). Before them, 52 of 52 with the Activity tab (drafts generated, nothing published or sent; an article's
-facts, each with how it was worked out, holding against the records; an administrator's approval). Before it, 49 of
-49 with the formation maps (a structure map said not to be a geological model; a thickness map with its crossings
-counted and its error an indication; 653 contour segments drawn on the surfaces in 3D). Before them, 46 of 46 with
-the Economics tab (a new well on the type curve with a stated cost: three cases, each input said as stated, an
-example or statute, said never to be a valuation; a water scenario with its lift said as the records'). Before it,
-43 of 43 with the property card's research block and its link to the property workspace; before it, 42 of 42 with
-the survey queue (an analyst's upload waits; the Surveys tab shows the form and the queue; an administrator rejects
-it there, leaving the scene as it was). Before it, 39 of 39 with production (2026-12-20, about 07:00 UTC): the 32
-below and seven more: a fitted well of its own lease and a shared-lease allocation in the scene; the first drawn
-with four curves said to be modelled; the second with the lease's months and its share drawn as a model; per-foot
-colour said to be a well's own; modelled recovery said not to be reserves; the production tab's groups, operators
-and type curve; operators shown as numbers only.
+96 of 96 checks passed with the county and basin overviews following the timeline (at 2010 fewer sticks than with
+every record, and the legend counting at that year). Before it, 94 of 94 checks passed with the timeline (a month
+chosen goes to its last day, a step goes one year, the period from 2022-01 to the latest record counted by event
+date and by arrival, and cleared), the two demonstration stories played through their disposal and protection steps,
+and a redraw of the wells keeping the water wells, injection wells and rings pickable. Before it, 90 of 90 checks
+passed with groundwater protection (rings on the wells' own paths, the inspector's figures for one well, the Water
+tab's list of the wells with both figures) and the depth window (the surface to 3,000 ft at 4×, the surfaces wholly
+below it not drawn, kept in the address; a top below its bottom refused; all depths again). Before it, 86 of 86
+checks passed with one well's report, linked from the inspector, with its open questions and no name. Before it, 85
+of 85 checks passed with a person's own story (two steps kept in the workspace; opened by its link and played step
+by step, the well selected again, the words shown as written, never as markup). Before it, 83 of 83 checks passed
+with the injection and disposal wells (drawn with their permitted intervals and inspected; the Water tab's table, a
+permit and not what was injected). Before them, 81 of 81 checks passed with the tracts round the property (a
+neighbouring tract, Section 73, Block B, screened as the route counts it; the tracts drawn and the one under the
+cursor read by number) and the inspector's numbers (operator, lease and field, and the surface tract). Before them,
+78 of 78 checks passed with a lease id screened within the drawn area, as the route counts them. Before it, 77 of 77
+checks passed with the screener (an area of about 826 acres drawn on the ground in 3D with four clicks; the 30 wells
+it holds screened, as many as the route counts; combined with a status, as the route counts; shown alone in 3D and
+every well back; saved, with none entered or left; the CSV, numbers and codes, no name). Before it, 70 of 70 checks
+passed with the corridors (room in the Strawn at a stated 880 ft, drawn dashed and named hypothetical) and the basin
+(8 counties, 113,281 segments, 12.5 to 14.6 frames a second on software rendering, and back). Before them, 66 of 66
+checks passed with the notices (a sweep from the Activity tab, kept in the workspace, the provider the outbox,
+nothing sent). Before them, 65 of 65 checks passed with the layer order (the formation surfaces moved to the top are
+drawn over the rest; the order kept in the address and restored; back to the default). Before it, 62 of 62 checks
+passed with the operators (a number's profile from the production tab; two compared; followed, marked seen and no
+longer followed; its 35 bores alone in 3D and every well back). Before them, 56 of 56 checks passed with the county
+scale (22,164 stick segments, 13.0 frames a second zoomed out on software rendering; back to the property). Before
+it, 54 of 54 with the water alerts (a supply saved, the permits near it with their demand range and timing said
+unverified; the priority with its weights and what is not scored). Before them, 52 of 52 with the Activity tab
+(drafts generated, nothing published or sent; an article's facts, each with how it was worked out, holding against
+the records; an administrator's approval). Before it, 49 of 49 with the formation maps (a structure map said not to
+be a geological model; a thickness map with its crossings counted and its error an indication; 653 contour segments
+drawn on the surfaces in 3D). Before them, 46 of 46 with the Economics tab (a new well on the type curve with a
+stated cost: three cases, each input said as stated, an example or statute, said never to be a valuation; a water
+scenario with its lift said as the records'). Before it, 43 of 43 with the property card's research block and its
+link to the property workspace; before it, 42 of 42 with the survey queue (an analyst's upload waits; the Surveys
+tab shows the form and the queue; an administrator rejects it there, leaving the scene as it was). Before it, 39 of
+39 with production (2026-12-20, about 07:00 UTC): the 32 below and seven more: a fitted well of its own lease and a
+shared-lease allocation in the scene; the first drawn with four curves said to be modelled; the second with the
+lease's months and its share drawn as a model; per-foot colour said to be a well's own; modelled recovery said not
+to be reserves; the production tab's groups, operators and type curve; operators shown as numbers only.
 
 At the first commit, 32 of 32 checks passed against a portal on a throwaway database with `ACRE_SUBSURFACE=on`,
 headless Chromium with

@@ -172,6 +172,12 @@
   row wraps where it runs out of width, so the legend never covers one of its controls. Suite 355 of 355; browser
   check 94 of 94.
 
+- The county and basin overviews follow the timeline (brief section 17, a county's or a basin's development
+  watched): each tile's sticks are drawn in order of the bore's year (its completion's, else its permit's) and the
+  draw range stops at the timeline's year, so playing the timeline adds no work; a bore with no year is drawn only
+  with every record, and the legend counts the kinds at the year and says the colours are each bore's kind today.
+  Browser check 96 of 96.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

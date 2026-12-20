@@ -54,6 +54,7 @@ it in a running portal with real records.
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |
 | Timeline | a month chosen, a year a step, and what happened between two dates | Verified end to end |
 | Timeline | operator changes as events: a lease's number changing on its filed months | Verified end to end |
+| Timeline | the county and basin overviews replay by each bore's completion or permit year | Verified end to end |
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |
 | Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |

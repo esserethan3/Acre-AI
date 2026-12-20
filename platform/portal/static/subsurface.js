@@ -16,7 +16,7 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, picks: false, contours: false, grid: true },
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, picks: false, contours: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, secAz: '', secW: 1000, filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
@@ -36,12 +36,12 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts', 'uic']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
 // (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
-const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'forms', 'grid'];
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
 renderer.clippingPlanes = [];
@@ -516,6 +516,8 @@ renderer.domElement.addEventListener('pointermove', ev => {
     if (u.well !== undefined) {
       const w = state.sc.wells[u.well];
       tip.innerHTML = `<b>${esc(w.api)}</b> <span class="badge ${w.class}" style="color:#0d1117">${w.class}</span><br>${esc(w.status)}<br>${w.horizontal ? 'horizontal' : 'vertical'}${w.landing && w.landing.unit ? ' · landing ' + esc(w.landing.unit) : ''}${u.perf ? '<br>perforated interval' : ''}`;
+    } else if (u.uic !== undefined) {
+      tip.innerHTML = uicTip(state.uic.wells[u.uic]);
     } else if (u.water) {
       const ww = state.sc.water.wells.find(x => x.id === u.water);
       tip.innerHTML = `<b>Water well</b> (driller's report)<br>depth ${fmt(ww.depth_ft)} ft${ww.levels.length ? '<br>water at ' + fmt(ww.levels[0].ft_below_surface) + ' ft below surface (' + esc(ww.levels[0].date || 'undated') + ')' : ''}${ww.tests.length ? '<br>test ' + fmt(ww.tests[0].gpm) + ' gpm (' + esc(ww.tests[0].type || '') + ')' : ''}`;
@@ -531,6 +533,7 @@ renderer.domElement.addEventListener('pointerup', ev => {
   if (state.drawing) { const p = groundPoint(ev); if (p) { state.area.push([Math.round(p.x), Math.round(p.y)]); drawArea(); } return; }
   const h = pick(ev);
   if (state.measure) { if (h) addMeasure(h); return; }
+  if (h && h.object.userData.uic !== undefined) { showUic(h.object.userData.uic); return; }
   if (h && h.object.userData.well !== undefined) select(h.object.userData.well); else if (!h) select(null);
 });
 
@@ -570,6 +573,53 @@ function toggleArea() {
 function toScreen(x, y) {
   const v = W(x, y, state.ground).project(camera), r = renderer.domElement.getBoundingClientRect();
   return { left: r.left + (v.x + 1) / 2 * r.width, top: r.top + (1 - v.y) / 2 * r.height };
+}
+
+// ------------------------------------------------------------------- injection and disposal wells (UIC) ---
+// The Commission's UIC records round the property: a permit's interval, rate and pressure, never what was injected,
+// drawn below the scene's ground (the injection well's own ground is not held). Numbers only.
+async function loadUic() {
+  try { const r = await fetch(`${API}/uic?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`); state.uic = r.ok ? await r.json() : { wells: [] }; }
+  catch (e) { state.uic = { wells: [] }; }
+  buildUic(); applyLayers(); uicFlash();
+}
+function uicFlash() {
+  const n = ((state.uic || {}).wells || []).length;
+  if (state.layers.uic) flash(n ? `${n} injection or disposal well${n === 1 ? '' : 's'} (UIC) round the property, each permitted interval drawn below the scene's ground: orange disposal, green recovery. A permit, not what was injected.` : 'No injection or disposal well (UIC) is held round this property.');
+}
+const UIC_COL = t => (t === '1' || t === '2') ? 0xff7a45 : t === '3' ? 0x45d483 : 0x9aa4b2;
+function buildUic() {
+  clearGroup(groups.uic);
+  ((state.uic || {}).wells || []).forEach((q, i) => {
+    const col = UIC_COL(q.type), top = W(q.x, q.y, state.ground);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(45, 110, 8), new THREE.MeshStandardMaterial({ color: col }));
+    cap.position.copy(top); cap.position.y += 55; cap.userData = { uic: i }; groups.uic.add(cap); pickables.push(cap);
+    if (!q.interval) return;
+    const a = W(q.x, q.y, state.ground - q.interval.top_ft), b = W(q.x, q.y, state.ground - q.interval.bottom_ft);
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([top, a]), new THREE.LineDashedMaterial({ color: col, dashSize: 120, gapSize: 80 }));
+    line.computeLineDistances(); groups.uic.add(line);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, Math.max(6, a.distanceTo(b)), 10), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.3 }));
+    m.position.copy(a).lerp(b, 0.5); m.userData = { uic: i }; groups.uic.add(m); pickables.push(m);
+  });
+}
+const uicLine = q => `UIC ${q.uic}${q.api ? ' · API ' + q.api : ''}`;
+const unitOf = u => u ? (u.unit ? `${esc(u.unit)} <span class="muted">(inferred from the interpolated tops)</span>` : `<span class="muted">${esc(u.why || 'not read')}</span>`) : '—';
+function uicTip(q) {
+  const iv = q.interval, ut = iv && iv.unit_at_top && iv.unit_at_top.unit;
+  return `<b>${esc(uicLine(q))}</b><br>${esc(q.type_label || 'type ' + q.type)}${q.active === false ? ' (permit not active)' : ''}<br>${iv ? `permitted ${fmt(iv.top_ft)}–${fmt(iv.bottom_ft)} ft${ut ? ' · its top in the ' + esc(ut) + ' (inferred)' : ''}` : esc(q.interval_set_aside || 'no permitted interval')}`;
+}
+function showUic(i) {
+  const q = state.uic.wells[i], iv = q.interval, rp = q.reported || {}, pm = q.permitted || {};
+  $('#inspector').innerHTML = `<h3>${esc(uicLine(q))}</h3><p class="muted">${esc(q.type_label || '')}. ${esc(state.uic.is_not || '')}.</p>` + dl([
+    ['Permit', (q.active === null ? 'not stated' : q.active ? 'active, by the record\'s flag' : 'not active, by the record\'s flag') + ((q.dates || {}).canceled ? `; a cancellation dated ${esc(q.dates.canceled)} is on file` : '') + ((q.dates || {}).plugged ? `; plugged ${esc(q.dates.plugged)} on file` : '')],
+    ['Commercial on an H-10', q.commercial === null ? '—' : q.commercial ? 'yes' : 'no'],
+    ['Permitted interval', iv ? `${fmt(iv.top_ft)} to ${fmt(iv.bottom_ft)} ft below the ground` : esc(q.interval_set_aside || 'not on file')],
+    ['Its top lies in', iv ? unitOf(iv.unit_at_top) : '—'], ['Its bottom lies in', iv ? unitOf(iv.unit_at_bottom) : '—'],
+    ['Permitted rate', pm.max_bbl_day ? `${fmt(pm.max_bbl_day)} bbl/day <span class="muted">(a permit, not a volume injected)</span>` : '—'],
+    ['Permitted pressure', pm.max_psi ? `${fmt(pm.max_psi)} psi` : '—'],
+    ['H-10 reports', (() => { const wn = state.uic.window || {}, span = `${esc(wn.first || '')} to ${esc(wn.last || '')}`; return (rp.months ? `${fmt(rp.bbl)} bbl over ${rp.months} month${rp.months === 1 ? '' : 's'} of the window, ${span}; highest ${rp.max_psi === null || rp.max_psi === undefined ? 'pressure not reported' : fmt(rp.max_psi) + ' psi'}` : `no month reported in the window, ${span}`) + (rp.latest ? `; its latest report ${esc(rp.latest)}` : ''); })()],
+    ['Dates', esc(Object.entries(q.dates || {}).filter(([, v]) => v).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' · ') || '—')],
+    ['From the scene\'s centre', `${fmt(q.distance_ft)} ft`]]) + `<p class="muted small">${esc(state.uic.source || '')}. ${esc(state.uic.unit_basis || '')}.</p>`;
 }
 
 // ------------------------------------------------------------------------------- the tracts round the property ---
@@ -1159,6 +1209,12 @@ async function showView(v) {
       ['Report', r => esc(r.id)], ['Depth ft', r => r.depth_ft], ['Screens', r => esc(r.screens.map(s => `${fmt(s.top_ft)}–${fmt(s.bottom_ft)}`).join(', '))],
       ['Water level ft below surface', r => r.levels.length ? r.levels[0].ft_below_surface : null], ['Level date', r => esc(r.levels.length ? r.levels[0].date || '' : '')],
       ['Test gpm', r => r.tests.length ? r.tests[0].gpm : null]]);
+    if (!state.uic) { try { const r = await fetch(`${API}/uic?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`); state.uic = r.ok ? await r.json() : { wells: [] }; } catch (e) { state.uic = { wells: [] }; } }
+    const uw = state.uic.wells || [];
+    h += `<h2 style="margin-top:18px">Injection and disposal wells round the property (${uw.length})</h2><p class="muted">${esc(state.uic.source || '')}. ${esc(state.uic.is_not || '')}. Turn on the layer to draw each permitted interval in 3D.</p>` +
+      (uw.length ? table(uw, [['UIC', r => esc(r.uic)], ['API', r => esc(r.api || '—')], ['Type', r => esc(r.type_label || r.type || '—')], ['Permit', r => r.active === null ? '—' : r.active ? 'active' : 'not active'],
+        ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
+        ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     el.innerHTML = h + alertsHtml();
     wireAlerts();
   } else if (v === 'surveys') {
@@ -1932,7 +1988,7 @@ function restore(s) {
 
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
-  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); applyLayers(); writeHash(); });
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } applyLayers(); writeHash(); });
   layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
@@ -2030,9 +2086,10 @@ async function boot() {
   loadOperatorBores();
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
+  if (state.layers.uic) loadUic();
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
-    area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt,
+    area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic,
     corridors: () => groups.inventory.children.length };
 }
 

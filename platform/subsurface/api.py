@@ -20,6 +20,7 @@ scene. Nothing here writes to the portal's database.
     POST /screens, GET /screens                    saved screens: what entered and left since last marked seen
     POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
     GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
+    GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
     GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb   wells, paths, points, months, workbook, model
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
@@ -70,6 +71,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
+from . import uic as UIC
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -688,6 +690,12 @@ def _tracts(sc: dict):
     return None
 
 
+def _injection(sc: dict) -> dict:
+    """The UIC wells in the scene's square, each interval read against the scene's interpolated tops."""
+    return UIC.near(float(sc["frame"]["lat0"]), float(sc["frame"]["lon0"]), float(sc["radius_mi"]) * 5280.0 * 1.15,
+                    ground_ft=sc.get("ground_ft"), surfaces=(sc.get("formations") or {}).get("surfaces"))
+
+
 def _screen_filters(d: dict, sc: dict) -> dict:
     """The filters as stated, with a drawn area and a point turned into the scene's frame."""
     if not isinstance(d.get("filters") or {}, dict):
@@ -718,7 +726,7 @@ async def screen_post(request: Request):
     sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
     try:
         out = SCR.run(sc["wells"], _screen_filters(d, sc), limit=int(d.get("limit") or 500), rings=_rings(sc),
-                      tracts=_tracts(sc))
+                      tracts=_tracts(sc), injection=_injection(sc))
     except (ValueError, TypeError) as e:
         raise HTTPException(422, str(e))
     if d.get("fmt") == "csv":
@@ -730,7 +738,8 @@ async def screen_post(request: Request):
 def _screen_view(u: dict, row) -> dict:
     s = SCR.row_to_screen(row)
     sc = scene_for(s["pid"], _radius(s["body"].get("radius_mi")), u)
-    out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc), tracts=_tracts(sc))
+    out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc), tracts=_tracts(sc),
+                  injection=_injection(sc))
     now, was = set(out["apis"]), set(s["apis"])
     return {**{k: s[k] for k in ("id", "name", "pid", "body", "created_at", "seen_at")}, "count": out["count"],
             "entered": sorted(now - was), "left": sorted(was - now),
@@ -759,7 +768,8 @@ async def screens_save(request: Request):
     sc = scene_for(pid, _radius(d.get("radius_mi")), u)
     body = {k: d[k] for k in ("filters", "polygon", "polygon_lonlat", "near", "radius_mi") if d.get(k) is not None}
     try:
-        out = SCR.run(sc["wells"], _screen_filters(body, sc), limit=0, rings=_rings(sc), tracts=_tracts(sc))
+        out = SCR.run(sc["wells"], _screen_filters(body, sc), limit=0, rings=_rings(sc), tracts=_tracts(sc),
+                      injection=_injection(sc))
     except (ValueError, TypeError) as e:
         raise HTTPException(422, str(e))
     sid = x("insert into subsurface_screens (workspace_id, name, pid, body_json, apis_json, created_by, created_at) "
@@ -788,6 +798,14 @@ def screens_seen(request: Request, sid: int):
     x("update subsurface_screens set apis_json=?, seen_at=? where id=? and workspace_id=?",
       (json.dumps(now), time.time(), sid, u["workspace_id"]))
     return _screen_view(u, _screen_row(u, sid))
+
+
+@router.get("/uic")
+def uic_get(request: Request, pid: str, radius_mi: float | None = None):
+    """Injection and disposal wells round the property from the Commission's UIC records: numbers, the permitted
+    interval, rate and pressure, what the H-10 reports carried, and the unit each interval lies in (inferred)."""
+    u = _user(request)
+    return _injection(scene_for(pid, _radius(radius_mi), u))
 
 
 @router.get("/tracts")

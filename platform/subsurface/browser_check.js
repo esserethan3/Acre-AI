@@ -91,7 +91,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     await page.click(`.tabs button[data-view="${v}"]`); await page.waitForTimeout(v === 'water' ? 2500 : 500);
     const txt = (await page.textContent('#tableView')).replace(/\s+/g, ' ');
     check(txt.length > 80, `the ${v} view answers`);
-    if (v === 'water') { check(/gal per perforated foot/.test(txt), 'water: reported intensity per perforated foot'); await shot(page, 'sub-06-water.png'); }
+    if (v === 'water') { check(/gal per perforated foot/.test(txt), 'water: reported intensity per perforated foot'); check(/Injection and disposal wells round the property \(\d+\)/.test(txt) && /not what was injected/.test(txt), 'water: the injection and disposal wells round the property, a permit and not what was injected'); await shot(page, 'sub-06-water.png'); }
     if (v === 'production') check(/never split/.test(txt), 'production: a lease\'s oil is never split');
   }
   await page.click('.tabs button[data-view="viewer"]');
@@ -309,7 +309,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
   check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
   await page.click('#layerReset');
-  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,12', 'layer order: back to the default');
+  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,13', 'layer order: back to the default');
   // the screener: an area drawn on the ground in 3D, the wells it holds screened, shown alone, saved, given as CSV
   await page.selectOption('#secAz', ''); await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(600);
   await page.click('#btnArea');
@@ -395,6 +395,19 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(nt >= 50 && /Section 73, Block B/.test(trTxt), `the tracts round the property drawn (${nt}), and the one under the cursor read by number`);
   await shot(page, 'sub-21-tracts.png');
   await page.click('#btnTracts');
+  // injection and disposal wells (UIC): each permitted interval drawn below the ground, inspected by number
+  await page.check('[data-layer="uic"]');
+  await page.waitForFunction(() => window.__subsurface.uic() > 0, null, { timeout: 60000 }).catch(() => null);
+  const nu = await page.evaluate(() => window.__subsurface.uic());
+  const ur = await page.evaluate(async (pid) => (await (await fetch(`/api/v1/subsurface/uic?pid=${encodeURIComponent(pid)}`)).json()).wells.length, PID);
+  for (const k of ['wellsB', 'wellsC', 'wellsD', 'water']) await page.uncheck(`[data-layer="${k}"]`);
+  await page.evaluate(() => window.__subsurface.setView('east', false)); await page.waitForTimeout(700);
+  await page.evaluate(() => window.__subsurface.showUic(0)); await page.waitForTimeout(200);
+  const uin = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
+  check(nu > 0 && ur > 0 && /Permitted interval/.test(uin) && /not what was injected/.test(uin), `injection and disposal wells: ${ur} round the property, drawn with their permitted intervals and inspected`);
+  await shot(page, 'sub-22-uic.png');
+  for (const k of ['wellsB', 'wellsC', 'wellsD', 'water']) await page.check(`[data-layer="${k}"]`);
+  await page.uncheck('[data-layer="uic"]');
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

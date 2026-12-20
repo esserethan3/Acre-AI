@@ -34,6 +34,11 @@ Each route, its parameters, then what it answers:
   Both are read as the monthly extract files them for each bore; rows and the CSV gain `lease_ids` and `field_nos`.
   `section`, `block` and `abstract` take a tract round the property on the Commission's survey drawing (a well whose
   surface lies in it or whose path crosses it in plan); rows gain `surface_tract` and the CSV its three numbers.
+- `GET /uic?pid=`: the injection and disposal wells round the property from the Commission's UIC records:
+  `wells[]` (UIC and API numbers, type, permit, dates, the permitted interval with the unit its top and bottom lie
+  in, inferred; the permitted rate and pressure; what the H-10 reports carried in the store's window), `counts`,
+  `window`, `is_not`. Numbers only. The screener's `max_from_disposal_ft` takes the distance from a well's surface
+  to the nearest disposal well (UIC types 1 and 2); rows and the CSV gain `nearest_disposal_ft`.
 - `GET /tracts?pid=`: the tracts round the property by section, block and abstract, with their outlines in the
   scene's frame; `is_not` says the drawing is not a survey on the ground. A survey's name is never read.
 - `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,

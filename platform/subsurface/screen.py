@@ -115,6 +115,19 @@ def _lease_hit(key: tuple, lease: dict) -> bool:
     return num == (p[2].lstrip("0") or "0") and dist in (None, p[1]) and kind in (None, p[0])
 
 
+def _disposal(injection: dict | None) -> list:
+    """The disposal wells (UIC types 1 and 2) round the property, as points of the scene's frame."""
+    return [(q["x"], q["y"]) for q in (injection or {}).get("wells") or [] if q.get("type") in ("1", "2")]
+
+
+def _nearest(w: dict, pts: list):
+    """Feet from a well's surface location to the nearest of the points, or None where either is missing."""
+    s = w.get("surface") or {}
+    if s.get("x") is None or not pts:
+        return None
+    return round(min(math.hypot(s["x"] - x, s["y"] - y) for x, y in pts))
+
+
 def _touches(w: dict, poly) -> bool:
     """A well's surface location in the polygon, or its path crossing it in plan."""
     from shapely.geometry import LineString, Point
@@ -173,9 +186,11 @@ def _unit_of(w: dict) -> set[str]:
     return out
 
 
-def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None, tracts: list | None = None) -> dict:
+def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None, tracts: list | None = None,
+        injection: dict | None = None) -> dict:
     """The scene's wells through the filters; rings are the property's survey polygon in the scene's frame, for a
-    distance from the property; tracts are the survey drawing's tracts round it ({section, block, abstract, ring})."""
+    distance from the property; tracts are the survey drawing's tracts round it ({section, block, abstract, ring});
+    injection is the UIC wells round it (uic.near), for a distance from a disposal well."""
     notes = []
     sel = list(wells)
     if f.get("operator"):
@@ -256,6 +271,14 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None,
         sel = [w for w in sel if (w.get("surface") or {}).get("x") is not None
                and poly.distance(Point(w["surface"]["x"], w["surface"]["y"])) <= v]
         notes.append("distance from the property is from the well's surface location to the survey polygon")
+    disp = _disposal(injection)
+    v = _number(f, "max_from_disposal_ft")
+    if v is not None:
+        if not disp:
+            raise ValueError("no disposal well is held round this property: no distance from one")
+        sel = [w for w in sel if _within(_nearest(w, disp), None, v)]
+        notes.append(f"distance from a disposal well is from the well's surface location to the nearest of the "
+                     f"{len(disp)} disposal wells (UIC types 1 and 2) held round the property, surface to surface")
     area = f.get("polygon")
     if area:
         try:
@@ -361,6 +384,7 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None,
             "lease_ids": [L["lease"] for L in _leases(w) if L.get("lease")],
             "field_nos": sorted({str(L["field_no"]) for L in _leases(w) if L.get("field_no")}),
             "surface_tract": tract_of.get(w["api"]),
+            "nearest_disposal_ft": _nearest(w, disp),
         }
         for w in sel[:limit]
     ]
@@ -378,7 +402,8 @@ def _operator(w: dict):
 
 CSV_COLUMNS = ("api", "class", "horizontal", "status", "landing", "permit_issued", "completed", "lateral_ft",
                "depth_ft", "under_property_ft", "cum_oil_bbl", "production_basis", "water_gal", "play", "county",
-               "operator_no", "lease_ids", "field_nos", "surface_section", "surface_block", "surface_abstract")
+               "operator_no", "lease_ids", "field_nos", "surface_section", "surface_block", "surface_abstract",
+               "nearest_disposal_ft")
 
 
 def _cell(r: dict, c: str):

@@ -23,6 +23,19 @@ and the Water view. A driller's report gives depths below land surface and no el
 scene's ground level, said so. Nothing here infers sustainable supply, a water right, contamination or any
 connection between a water well and an oil or gas well from proximity.
 
+## Injection and disposal wells (`platform/subsurface/uic.py`)
+
+The Commission's UIC records round the property (`GET /uic`): each well's UIC and API numbers, its type (disposal
+into a nonproductive or a productive zone, secondary recovery, storage), its permit's dates, the permitted
+interval, rate and pressure, and what its H-10 reports carried in the store's twelve-month window. The Layers
+panel draws each permitted interval below the scene's ground (orange disposal, green recovery), and the unit its
+top and bottom lie in is read against the interpolated formation tops, an inference. Round Section 70: four wells,
+two disposing into the San Andres, one below the deepest mapped top, one recovery injector across the Spraberry
+and Wolfcamp. A permit is not an injection: a permitted rate is not a volume injected, and a reported volume
+against a permitted one is a ratio, never spare capacity. The injection well's own ground is not held, so its
+interval hangs from the scene's ground, said so. Nearness proves nothing about connection, integrity or
+contamination. The screener takes a distance from a disposal well.
+
 ## Water-supply scenarios (`POST /economics/water`)
 
 Preliminary revenue and costs for a source serving the area's completions, in three cases: the demand's low, median

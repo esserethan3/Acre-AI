@@ -8,6 +8,9 @@ Each record, where it comes from, how it is reached, and its state here:
   summaries in the store; an area's months extracted by `prodmonthly.py` into `data/subsurface/production`
   (numbers only). State: in use.
 - **Horizontal drilling permits.** RRC DAF318: bulk download; in the store. State: in use.
+- **Injection and disposal wells.** RRC-UIC well locations and H-10 injection monitoring (the state's open data
+  portal), built by `platform/bulk/build_uic.py` into `data/water/uic_wells.json.gz`: permits, intervals, rates,
+  pressures and twelve months of reports, with no name. Read round a property by `uic.py`. State: in use.
 - **Bottom-hole spots.** RRC open data (Well Bottom Location): `data/water/rrc_wellbores.json.gz`; in the store.
   State: in use.
 - **Completion water, proppant, TVD.** FracFocus registry download: bulk; in the store. State: in use.

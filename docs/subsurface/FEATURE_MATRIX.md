@@ -53,6 +53,8 @@ it in a running portal with real records.
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |
 | Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |
+| Water | injection and disposal wells (UIC) in 3D: each permitted interval, its unit inferred | Verified end to end |
+| Water | the UIC wells in the Water tab: permit, interval, rate, H-10 reports | Verified end to end |
 | Screener | structured filters, sorts, sentence to editable filters | Verified end to end |
 | Screener | operator number, county, play, API, status, permit date, depth, oil, water, distance | Tested |
 | Screener | filters combined with an area drawn on the ground in 3D; shown alone in 3D; CSV | Verified end to end |
@@ -60,7 +62,8 @@ it in a running portal with real records.
 | Screener | a lease by the Commission's id, as the monthly extract files it for each bore | Verified end to end |
 | Screener | a field by its number, or its first five digits for every reservoir of the field | Tested |
 | Screener | a section, block or abstract round the property, on the Commission's survey drawing | Verified end to end |
-| Screener | distance from infrastructure (pipelines, disposal wells) | Not started (no such layer in the scene) |
+| Screener | distance from a disposal well (UIC types 1 and 2), surface to surface | Tested |
+| Screener | distance from pipelines | Blocked by missing data (no pipeline layer held) |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
 | Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |
 | Notices | a sweep of followed numbers, supplies and drafted properties; each change once | Verified end to end |

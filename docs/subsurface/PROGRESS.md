@@ -130,6 +130,11 @@
   tract; a Tracts button draws them and reads the one under the cursor; the inspector gives a bore's operator,
   lease and field by number and its surface tract. Suite 310 of 310; browser check 81 of 81.
 
+- Injection and disposal wells (`uic.py`, from the held UIC store, numbers only): each permitted interval drawn
+  below the scene's ground with the unit its top and bottom lie in (inferred), a hover and an inspector, the
+  Water tab's table, and the screener's distance from a disposal well. Round Section 70: four wells, two
+  disposing into the San Andres. Suite 318 of 318; browser check 83 of 83.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

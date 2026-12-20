@@ -1436,6 +1436,8 @@ def _screener() -> None:
           and not cl.get(f"{b}/screens", headers={"x-test-user": "other"}).json()["screens"],
           "a screen needs a name and the role; another workspace sees none")
     cl.post(f"{b}/screens/{s['id']}/remove")
+    uj = cl.get(f"{b}/uic?pid={pid}").json()
+    check(len(uj["wells"]) == 4 and "not what was injected" in uj["is_not"], "the UIC route, with what it is not")
     tj = cl.get(f"{b}/tracts?pid={pid}").json()
     check(tj["count"] == 56 and all(set(t) == {"section", "block", "abstract", "ring"} for t in tj["tracts"])
           and "not kept" in tj["is_not"], "the tracts route: by number only, said not to be a survey on the ground")
@@ -1448,6 +1450,81 @@ try:
     _screener()
 except Exception as exc:  # noqa: BLE001
     check(False, f"the screener ({type(exc).__name__}: {exc})")
+
+
+# ------------------------------------------------------------------------------ injection and disposal wells --
+print("injection and disposal wells (UIC)")
+
+
+def _uic() -> None:
+    """A store worked out by hand (a test fixture, not records), then the real store round Section 70."""
+    import gzip
+    import tempfile
+
+    from subsurface import api as API, scene as SCN, screen as SCR, uic as UIC
+
+    meta = {"type_codes": {"1": "disposal into a nonproductive zone (W-14)", "3": "secondary or tertiary recovery"},
+            "h10_window": {"first": "2024-09", "last": "2025-08"}, "not_read": ["operator_number", "lease_name"]}
+
+    def row(uic, a8, t, lat, lon, top, bot, bbl=None, months=0):
+        return [uic, a8, t, 1, "2019-01-01", None, None, None, 5000, 1500, top, bot, lat, lon, 0, months, bbl, None,
+                "2025-08" if months else None]
+
+    rows = [row("000001", "31700001", "1", 32.001, -102.001, 4500, 5200, 120000, 12),
+            row("000002", "31700000", "3", 31.999, -101.999, 8000, 7900),
+            row("000003", "31700003", "1", 32.5, -102.0, 4000, 4100),
+            row("000004", "31700004", "1", None, None, 4000, 4100)]
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "uic.json.gz")
+        with gzip.open(p, "wt", encoding="utf-8") as fh:
+            json.dump({"meta": meta, "wells": rows}, fh)
+        out = UIC.near(32.0, -102.0, 5280.0, path=p)
+    ws = out["wells"]
+    check([w["uic"] for w in ws] == ["000001", "000002"] and ws[0]["api"] == "42-317-00001"
+          and ws[0]["interval"] == {"top_ft": 4500, "bottom_ft": 5200} and ws[1]["interval"] is None
+          and "upside down" in (ws[1]["interval_set_aside"] or "") and out["counts"]["interval_set_aside"] == 1,
+          "a fixture store: the wells in the square, nearest first; an interval stated upside down set aside, said so")
+    check(ws[0]["reported"] == {"months": 12, "bbl": 120000, "max_psi": None, "latest": "2025-08"}
+          and ws[1]["reported"]["bbl"] is None and ws[0]["type_label"].startswith("disposal") and ws[1]["api"] is None,
+          "what the H-10 reports carried, as carried: a missing volume stays missing, never nought; an API of five "
+          "noughts is the store's blank, kept blank")
+    sc = API.scene_for("tx:48317:a346:bB:s70", SCN.DEFAULT_RADIUS_MI)
+    inj = API._injection(sc)
+    ws = inj["wells"]
+    keys = {k for w in ws for k in w}
+    check(len(ws) == 4 and all(w["interval"] for w in ws) and not any("name" in k for k in keys)
+          and inj["counts"]["disposal"] == 3 and inj["counts"]["recovery"] == 1,
+          "round Section 70: 4 UIC wells (3 disposal, 1 recovery), each with its permitted interval; no name held")
+    sa = [w for w in ws if (w["interval"].get("unit_at_top") or {}).get("unit") == "San Andres"]
+    deep = [w for w in ws if w["interval"]["top_ft"] >= 11000]
+    check(len(sa) == 2 and all(w["type"] == "1" for w in sa)
+          and "inference" in (sa[0]["interval"]["unit_at_top"].get("basis") or ""),
+          "two disposal intervals read in the San Andres, an inference from the interpolated tops")
+    check(len(deep) == 1 and deep[0]["interval"]["unit_at_top"]["unit"] is None
+          and deep[0]["interval"]["unit_at_top"].get("why"), "a disposal interval below the deepest mapped top is "
+          "given no unit, and says why")
+    disp = [(w["x"], w["y"]) for w in ws if w["type"] in ("1", "2")]
+    near1 = {w["api"] for w in sc["wells"] if (w.get("surface") or {}).get("x") is not None
+             and min(math.hypot(w["surface"]["x"] - x, w["surface"]["y"] - y) for x, y in disp) <= 5280}
+    o = SCR.run(sc["wells"], {"max_from_disposal_ft": 5280}, rings=API._rings(sc), injection=inj)
+    check(set(o["apis"]) == near1 and "surface to surface" in o["notes"][-1],
+          f"by distance from a disposal well: {len(near1)} wells within a mile, worked out again")
+    try:
+        SCR.run(sc["wells"], {"max_from_disposal_ft": 100}, injection={"wells": []})
+        msg = ""
+    except ValueError as e:
+        msg = str(e)
+    rows2 = SCR.run(sc["wells"], {}, injection=inj, limit=500)["wells"]
+    check("no disposal well is held" in msg and all(r["nearest_disposal_ft"] is None or r["nearest_disposal_ft"] >= 0
+                                                    for r in rows2)
+          and "nearest_disposal_ft" in SCR.to_csv({"wells": rows2}).splitlines()[0],
+          "each row's distance to the nearest disposal well; none held, the filter is refused")
+
+
+try:
+    _uic()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"injection and disposal wells ({type(exc).__name__}: {exc})")
 
 
 # ----------------------------------------------------------------------------------- operators, statewide --

@@ -24,7 +24,7 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 
 | Question | Decision | Where it shows |
 |---|---|---|
-| The FracFocus download | **Ethan downloaded it** in a browser, which accepts FracFocus's terms (option A above): `FracFocusCSV.zip`, the SQL Server copy `fracfocusdata.zip`, and the two non-oil-and-gas zips, which hold only their readmes. He put them in his Google Drive and **turns on link sharing for `FracFocusCSV.zip` alone** so this session can fetch it, then sets it back to Restricted. The SQL Server copy is not needed | §6 below |
+| The FracFocus download | **Ethan downloaded it** in a browser, which accepts FracFocus's terms (option A above): `FracFocusCSV.zip`, the SQL Server copy `fracfocusdata.zip`, and the two non-oil-and-gas zips, which hold only their readmes. Ethan put them in Ethan's Google Drive and **turns on link sharing for `FracFocusCSV.zip` alone** so this session can fetch it, then sets it back to Restricted. The SQL Server copy is not needed | §6 below |
 | The 32 frac letters and Duval's | **Reword every letter to ask only for existing records, and ready the oil set**: a send checklist for the eight districts with the most frac-supply reports (Santa Rita, Glasscock, Mesa, Wintergarden, Middle Pecos, Evergreen, Irion County, Pecan Valley) and Duval. The other 24 are held. Nothing is sent until Ethan says so | `records_requests/water/DISPATCH_MANIFEST.md`, the oil set |
 | CI | **Add a payment method and a small Actions budget** (Ethan, in GitHub's billing settings), so jobs run again now. Until a run is green, the full local run (`platform/checks.sh`) is the gate | `.github/workflows/tests.yml` |
 | Stanton's daily-injection row | **Hand-check it** under the Stanton golden-parcel exception | the golden parcels below |
@@ -548,11 +548,13 @@ sentence, and the rest are its absences.
 
 ## FracFocus from the real download (2026-10-30)
 
-**The download.** Ethan downloaded `FracFocusCSV.zip` from FracFocus in a browser on 2026-10-29, which accepts its terms
-(option A), and shared it from his Drive by link, because FracFocus's file host refuses this environment. The copy here is
-443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256 `ce944d6e733f26be…`. It sits
-unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold 3.5 GB of CSV, dated 2026-10-29,
-FracFocus's export. Since round 3 (2026-10-30) the source of record is that zip as Ethan keeps it on his own computer, by its sha256; the copy this session read is temporary, and no Drive copy or link is a source.
+**The download.** Ethan downloaded `FracFocusCSV.zip` from FracFocus in a browser on 2026-10-29, which accepts its
+terms (option A), and shared it from Ethan's Drive by link, because FracFocus's file host refuses this environment.
+The copy here is 443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256
+`ce944d6e733f26be…`. It sits unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold
+3.5 GB of CSV, dated 2026-10-29, FracFocus's export. Since round 3 (2026-10-30) the source of record is that zip as
+Ethan keeps it on their own computer, by its sha256; the copy this session read is temporary, and no Drive copy or
+link is a source.
 
 **The columns against the readme.** The zip's own readme ("FRACFOCUS DATA DICTIONARY - Last updated: November 2023")
 names three tables, and the files match it column for column:
@@ -1084,7 +1086,7 @@ drafts attached runs each store's builder as `platform/RUN.md` lists it. The sto
 | `twdb_recorder_wells.json.gz`, `ghcn_precip.json.gz` and its rows | 30 days | 2026-11-21 | by 2026-11-21, then monthly, with the ETL suite's pins for them re-read at TWDB and NOAA | a cloud session |
 | `nclimdiv_county.json.gz` and its rows | 35 days | 2026-12-01 | by 2026-12-01 (a read after 2026-10-22 holds to 2026-12-31), with the suite's eight pinned checks re-read at NOAA's nClimDiv files | a cloud session |
 | `npdes_permits.json` | 30 days | 2026-11-15 | by 2026-11-15, then monthly | a session with room for EPA's 358 MB national zip, which has no Texas extract: a fresh cloud container, or Ethan's computer |
-| `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on his computer builds |
+| `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on Ethan's computer builds |
 | `protection_depths.json.gz` | 35 days | missing (not yet built); read 2026-11-08, due 2026-12-13 | step 36; weekly from a cloud session since 2026-11-08 (`--fetch`) | Claude Code on Ethan's computer; a cloud session since 2026-11-08 |
 | `platform/docs/water-freshness.md` | the ETL suite's 45 days | 2026-12-15 | regenerated and committed by 2026-12-14, and with every refresh | whoever refreshes |
 
@@ -1318,7 +1320,7 @@ Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
 with RSA key exchange (AES256-GCM-SHA384), which Python's default cipher list leaves out; curl reaches it, with the
 certificate verified. A search for a county with no operator answers "(Ewa_1028) Operator(s) required.", so the query
 lists a named operator's inactive wells and no county's or the state's. No list can be drawn from it here or on Ethan's
-computer, and item 7 of his download list (below) says so.
+computer, and item 7 of Ethan's download list (below) says so.
 
 ## Round 4, step 39: close the phase (status on 2026-10-30)
 
@@ -1707,14 +1709,14 @@ supply part gets no recycling row.
 
 ## Round 5, step 45: the oil set's send packet (2026-10-31)
 
-**Nothing has been sent.** Ethan sends the nine letters from his own e-mail: the eight districts with the most frac-supply
-reports, and Duval.
+**Nothing has been sent.** Ethan sends the nine letters from their own e-mail: the eight districts with the most
+frac-supply reports, and Duval.
 
 **The packet,** `records_requests/water/OIL_SET_SEND_PACKET.md`, gives for each letter:
 - the District's office contact, as its own website published it on 2026-10-31, with its TWDB directory entry and
   TCEQ's contact list;
 - a subject line;
-- the letter as ready-to-send text, the requester's name filled in, and the address Ethan sends from left for him.
+- the letter as ready-to-send text, the requester's name filled in, and the sending address left for Ethan.
 
 `make_oil_set_packet.py` writes it from the letter files, so the two cannot differ. It keeps no officer's name or
 personal address, as the manifest requires.
@@ -1742,11 +1744,11 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
   November 2026 to December 2027, are skipped. A letter sent on 2026-11-02 is due on 2026-11-17, and one sent on 11-16 is
   due on 12-02, after Thanksgiving.
 
-**Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
+**Next:** Ethan tells Claude Code the dates they are sent, and they go in the log and the request queue. On or after
 2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
 
-*Since then:* at Ethan's instruction, Claude Code sent the oil set, TCEQ's request and the other 24 from his Gmail on
-2026-10-31. The logs are the record of what went, not the queue (round 6, step 55).
+*Since then:* at Ethan's instruction, Claude Code sent the oil set, TCEQ's request and the other 24 from Ethan's
+Gmail on 2026-10-31. The logs are the record of what went, not the queue (round 6, step 55).
 
 ## Round 6, step 51: the refreshes, waiting on the Actions setting (2026-10-31)
 
@@ -1769,7 +1771,7 @@ setting is on. The daily check-in does this on 2026-11-01, and records it here.
 stop billing, so the schedules keep running until the setting is on. Each run still refreshes, checks and pushes its
 branch before GitHub refuses the pull request, so step 53's push times keep coming, and the first run after the setting
 goes on opens its pull request with nothing to restore. Each failing run also adds "Failed again" to issue #5, and
-GitHub e-mails Ethan that it failed. If he wants them paused after all, it is the same workflow-only pull request.
+GitHub e-mails Ethan that it failed. If Ethan wants them paused after all, it is the same workflow-only pull request.
 
 **Waiting on the setting until 2026-11-01, and done that day:** each of the 18 jobs has run once, with its minutes; issue
 #5 is closed; the first batch of refresh pull requests is re-read and merged (under "Weekly refresh merges" at the end
@@ -2218,9 +2220,9 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 - *Golden rows:* all eight re-read at source by `desal_check.py`, and every figure agreed. Fort Stockton lies 2.1 mi from an operating 7 MGD groundwater plant. Gardendale's nearest, 16.1 mi off in Midland County, is idle. The farthest is Reagan's, 53.6 mi. The golden check reads all 136 rows as checked.
 
 **4. The oil set: sent on 2026-10-31.** On 2026-10-31 Ethan asked Claude Code to send the requests itself ("gather the
-drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from his Gmail,
+drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from Ethan's Gmail,
 one e-mail each.
-- *Checked first:* his Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
+- *Checked first:* Ethan's Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
   public information request but the county clerks'. So none was asked twice.
 - *The addresses:* each district's own published address, cross-checked against TCEQ's GCD contact list. Santa Rita's
   site publishes no e-mail and Pecan Valley's served a verification page (not worked around), so those two went to the
@@ -2230,7 +2232,7 @@ one e-mail each.
   e-mail attachments, even where posted online, so nothing is left to fetch. Each is kept exactly as sent, with its
   recipients and Gmail id, in `records_requests/water/sent/2026-10-31/`.
 - *Replies are due 2026-11-17* (`oil_set_reply_log.csv`; `pia_due.py` now counts a request sent on a weekend from the
-  next business day). An estimate above $40 comes to Ethan, and none is accepted without him.
+  next business day). An estimate above $40 comes to Ethan, and none is accepted without Ethan's word.
 - `data/water/district_request_queue.json` still shows none sent: its tests hold the prepared queue to that, and the
   logs are the record of what went.
 
@@ -2260,7 +2262,7 @@ the same instruction (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`; t
   county by county. So this request is logged with the other water requests, as the oil set's letters are.
 
 **6. The other 24 letters: sent on 2026-10-31**, that evening (about 19:00 Central), when Ethan said "yes send the
-other 24 now too". They went from his Gmail the same way as the oil set.
+other 24 now too". They went from Ethan's Gmail the same way as the oil set.
 - *The letters:* 16 permit-register letters carrying the frac question as item 3, and 8 short frac-water letters, from
   their files under `records_requests/water/districts/`, with the same changes. Gmail held no thread with any of the
   24, sent or received.
@@ -2276,9 +2278,10 @@ other 24 now too". They went from his Gmail the same way as the oil set.
 - *Logged* in `records_requests/water/frac24_reply_log.csv`, each text as sent in
   `records_requests/water/sent/2026-10-31/`. The replies are due 2026-11-17, as are the oil set's: 33 district requests
   and TCEQ's, all out.
-- *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to all 34.
-  It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing: an acceptance
-  of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any request still unanswered.
+- *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to
+  all 34. It records each reply in its log and here, and brings Ethan anything that needs Ethan's attention. It
+  sends nothing: an acceptance of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any
+  request still unanswered.
 - *The check-in of 2026-11-01:* no office has replied. The 34 threads hold only the requests, and the inbox holds
   nothing from any of the offices. One record was wrong: Llano Estacado's thread holds a second bounce, from one of the
   two Gmail addresses (no such account), so the request reached the District at the other only. Its log row and sent
@@ -2333,12 +2336,12 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *How the mail was read:* the search previews showed North Texas GCD's thread with its 11-02 message, not its newest,
     so the first pass missed the newer one. Every one of the 35 threads was then read by its id, which found it, and
     Panhandle GCD's answer, which came at 18:07 UTC during the check-in.
-  - *North Texas GCD* (n=28, `clarification` again, 11-03): Ethan had sent the form's details by e-mail on 11-02; the
-    office wants them on its form. The form, a fillable PDF with no signature line, is filled with the details he sent
-    and kept outside the repository; the reply is drafted with a note to attach it before sending.
+  - *North Texas GCD* (n=28, `clarification` again, 11-03): Ethan had sent the form's details by e-mail on 11-02;
+    the office wants them on its form. The form, a fillable PDF with no signature line, is filled with the details
+    Ethan sent and kept outside the repository; the reply is drafted with a note to attach it before sending.
   - *Panhandle GCD* (n=29, `no_records`, 11-03): "No record outside of the rules exists. Water Code 36.117(b)(2) would
     not apply to the well you're describing, and our rules reflect that."
-  - *Southeast Texas GCD* (`frac24` n=32): Ethan sent the answer to its question himself on 11-02 (23:20 UTC). On 11-03
+  - *Southeast Texas GCD* (`frac24` n=32): Ethan sent the answer to its question on 11-02 (23:20 UTC). On 11-03
     the office wrote that the three documents of 11-02 "are all of the docs we have related to your request", so the
     request is complete (logged `no_records` after the `partial`). Its block does not take the answer yet: the office's
     own words point to its attachments, and the record that speaks to frac-supply wells is its exempt well registration
@@ -2470,10 +2473,10 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Hudspeth County UWCD No. 1* (n=56): no reply, and not yet a bounce. Gmail's delay notice of 11-05, 19:09 UTC,
     says the receiving host for `dellcity.com` refused connections, and it retries until 11-07, 18:20 UTC. The
     District's own contact page (`hcuwcd1.org`, read 2026-11-06) gives a second address, on its own domain, now in
-    the log; it is for Ethan, and nothing goes to it unless the delivery fails for good and he says so. The same site
-    lists the District's permitted wells with a well-location download (`wells.hcuwcd1.org`), naming each well's
-    holder. Only its first page was read, and nothing of it is kept; a plan round decides whether its counts become a
-    store.
+    the log; it is for Ethan, and nothing goes to it unless the delivery fails for good and Ethan says so. The same
+    site lists the District's permitted wells with a well-location download (`wells.hcuwcd1.org`), naming each
+    well's holder. Only its first page was read, and nothing of it is kept; a plan round decides whether its counts
+    become a store.
   - *Real-Edwards C&RD* (n=45): its thread counts a second message that the Gmail tools cannot read (it is not in the
     inbox, sent mail, drafts or trash as they see them). It may be in Spam; that is Ethan's to look at.
   - *Nothing is imported.* No file came. San Patricio County GCD's first sheet (Water_Used.xlsx) is still not saved:
@@ -2532,12 +2535,12 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     draft 2025 water use report and a zip of water use files. It wrote that all its permits are 30-year permits, each
     reviewed every five years. The message is 20.8 MB, more than the Gmail connector carries (its raw fetch failed),
     so, as with a Drive link, the files go to Ethan to save; they are hashed into `reply_attachments.csv` and read by
-    the register importer once he has.
+    the register importer once Ethan has.
   - *Nothing is imported:* no file could be read yet. The request queue is regenerated from the logs: of the 33
     frac-water and oil-set requests 13 are answered, and of the 36 register letters 9 are answered and four
     acknowledged.
 - *The check-in of 2026-11-11:* five offices wrote after the check-in of 11-10, two of them with records, and nothing
-  bounced. Nothing was sent; three replies are drafted for Ethan, and one office's files wait for him to save.
+  bounced. Nothing was sent; three replies are drafted for Ethan, and one office's files wait for Ethan to save.
   - *How the mail was read:* each of the 73 request threads and Plum Creek's new one by its Gmail id, the four with
     new mail in full and the rest as metadata, none of the rest holding a message newer than the check-in of 11-10
     recorded; every inbox thread with mail on 11-10 or 11-11, both pages of it; all mail since 11-10 that Ethan did
@@ -2548,13 +2551,13 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Duval County GCD* (`oil_set` n=9, `clarification`): at 20:59 UTC on 11-10, in a new thread rather than the
     request's own, the District's office wrote that its production permits from prior years "have expired and have
     been renewed by owners", that they are for a five-year period, that a letter went to the landowners with
-    production permits and "no renewals were forward to the Duval GCD office", and that "Most production permits have
-    new land owners with no interest in the production permits, up to November 2026". It asks: "Please give Duval
-    County Groundwater information about yourself and who you represent." It says nothing of reported production or of
-    the rules as adopted, the letter's second and third items, so its block takes nothing. A reply is drafted in that
-    thread: who Ethan is, the organization he gave North Texas GCD on 11-02, and the purpose as the letter stated it.
-    Whether the permits were renewed is not clear from the message; the office gives its telephone number for
-    questions.
+    production permits and "no renewals were forward to the Duval GCD office", and that "Most production permits
+    have new land owners with no interest in the production permits, up to November 2026". It asks: "Please give
+    Duval County Groundwater information about yourself and who you represent." It says nothing of reported
+    production or of the rules as adopted, the letter's second and third items, so its block takes nothing. A reply
+    is drafted in that thread: who Ethan is, the organization they gave North Texas GCD on 11-02, and the purpose
+    as the letter stated it. Whether the permits were renewed is not clear from the message; the office gives its
+    telephone number for questions.
   - *Brewster County GCD* (`frac24` n=12, acknowledged): at 20:39 UTC on 11-10 the District's office wrote that it has
     the request and is processing it, its general manager being new to the role, and that "there are currently no fees
     associated with this request". Its follow-up still comes after 11-17 if nothing more does.
@@ -2563,13 +2566,14 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     production volumes and a search result) and six PDF and image files named for 2025's total production by aquifer
     and its permit production by aquifer. The message is 11.8 MB, more than the Gmail connector carries (its raw fetch
     failed on 11-11), so, as with Plum Creek's, the files go to Ethan to save; they are hashed into
-    `reply_attachments.csv` and read once he has.
-  - *Comal Trinity GCD* (`registers` n=52, `clarification`): at 18:14 UTC on 11-11, "Please use the attached form to
-    submit your request." The form is the Texas Public Information Act request form (rev. 10/1/2019), a fillable PDF
-    with no signature line. It is completed outside the repository with the details Ethan sent North Texas GCD on
-    11-02 and a description of the two records, by e-mail, as electronic copies; its two questions on agreeing to
-    redactions keep the form's own answer, No, and are his to change. A reply is drafted in the thread, with a note to
-    attach the form: the Gmail connector attaches a local file only to a new message, not to a reply in a thread.
+    `reply_attachments.csv` and read once Ethan has.
+  - *Comal Trinity GCD* (`registers` n=52, `clarification`): at 18:14 UTC on 11-11, "Please use the attached form
+    to submit your request." The form is the Texas Public Information Act request form (rev. 10/1/2019), a fillable
+    PDF with no signature line. It is completed outside the repository with the details Ethan sent North Texas GCD
+    on 11-02 and a description of the two records, by e-mail, as electronic copies; its two questions on agreeing
+    to redactions keep the form's own answer, No, and are Ethan's to change. A reply is drafted in the thread, with
+    a note to attach the form: the Gmail connector attaches a local file only to a new message, not to a reply in a
+    thread.
   - *Menard County UWD* (`registers` n=57, `partial`): at 18:03 UTC on 11-11 the District's office sent a report from
     its database, made "to include the fields identified in your public information request": 43 non-exempt wells, all
     in Menard County, each with its use, aquifer, estimated depth, status and how its use is determined (38 by meter,
@@ -2590,7 +2594,7 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     stores yet.
 - *The check-in of 2026-11-12:* no office wrote after the check-in of 11-11, and nothing bounced. Nothing was sent,
   and nothing is imported; the nine drafts made before it wait for Ethan, among them Colorado County's acceptance of
-  its $50.00 estimate (due 11-23), and Central Texas GCD's and Plum Creek CD's files still wait for him to save.
+  its $50.00 estimate (due 11-23), and Central Texas GCD's and Plum Creek CD's files still wait for Ethan to save.
   - *How the mail was read:* each of the 75 request threads by its Gmail id, and the three offices' threads of their
     own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, none holding a message newer
     than the check-in of 11-11 recorded; 20 searches by sender and by domain from 11-10, four senders at a time, which
@@ -2701,7 +2705,7 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
     none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
 - *The mail check of 2026-12-12 (in the session):* no check-in read the mail from 2026-11-18 to 12-11, while Ethan
-  had the work stopped; he lifted the stop on 12-12. Seven offices wrote in that time, the first at 17:57 UTC on
+  had the work stopped; they lifted the stop on 12-12. Seven offices wrote in that time, the first at 17:57 UTC on
   11-17: six sent records and one sent its invoice again. Nothing was sent. For each of the 32 requests that are
   past due, unanswered and delivered, a follow-up is drafted for Ethan.
   - *How the mail was read:* the 71 request threads and the three reply threads the check-in names, each by its
@@ -2780,17 +2784,18 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
     none is only acknowledged, and of the 36 register letters 20 are answered and none is only acknowledged.
 
-**Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
-care what it cost". So for these 34 requests no quote waits on a question to him:
+**Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to them first, Ethan said "i
+dont care what it cost". So for these 34 requests no quote waits on a question to Ethan:
 - *An estimate or a quoted charge* gets an acceptance the same day, as a Gmail draft in that office's own thread: a
-  short reply saying he accepts the estimated charges and asking it to go ahead, repeating nothing of the request. The
+  short reply accepting the estimated charges and asking it to go ahead, repeating nothing of the request. The
   daily check-in drafts it, logs it (`fee_quoted`, `notes`), and tells Ethan the amount and the date it is due: ten
   business days after the estimate, or the request is withdrawn (§ 552.2615(b)).
-- *Sending it stays with Ethan.* Claude Code's permission check would not let an unattended check-in commit his money,
-  so the check-in drafts and does not send. Ethan sends the draft, or tells Claude Code in the session to send it.
-- *Paying is Ethan's.* An invoice, a deposit request or payment instructions go to him with the amount, how to pay and
-  the date due: TCEQ asks a 50% deposit on an estimate of $100 or more, payable within 10 business days or the request
-  is withdrawn. No card or bank details are entered anywhere, and no form or portal is submitted.
+- *Sending it stays with Ethan.* Claude Code's permission check would not let an unattended check-in commit Ethan's
+  money, so the check-in drafts and does not send. Ethan sends the draft, or tells Claude Code in the session to
+  send it.
+- *Paying is Ethan's.* An invoice, a deposit request or payment instructions go to Ethan with the amount, how to
+  pay and the date due: TCEQ asks a 50% deposit on an estimate of $100 or more, payable within 10 business days or
+  the request is withdrawn. No card or bank details are entered anywhere, and no form or portal is submitted.
 - *Anything else a reply needs*, such as a clarification or a narrowing, is drafted in Gmail for Ethan, as before.
 - The county clerks' deed-records campaign is not changed: it stays in its quoting phase (`EMAIL_RULES.md`).
 
@@ -3047,7 +3052,7 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     re-read at source ("Weekly refresh merges", 2026-12-15). #214 epa and #216 tceq-quality stay open, and the
     entry of 12-14 above is corrected here: it says Tuesday's merge re-reads all three held at the catch-up merge.
     Only #209's reader reads TCEQ's site. The reader of #214's and #216's rows reads TCEQ's map host, which the
-    question put to Ethan about the agencies' data hosts covers (2026-11-12). They wait on his answer, and no
+    question put to Ethan about the agencies' data hosts covers (2026-11-12). They wait on Ethan's answer, and no
     longer on the site.
   - *plan-reviews* was dispatched again on `main` at 17:07 UTC. It ran as run 132 (id 49598178299), its refresh
     step from 17:08 to 17:33 UTC, and failed as run 127 had. Every request it made of TCEQ's Water District
@@ -3389,7 +3394,7 @@ The replies to the 34 requests are due 2026-11-17. The routine for them is ready
 
 ## Round 7, step 66: Part B's second route, tested (2026-11-01)
 
-**Route B works.** Ethan downloads the files in his browser, attaches them to a private draft release, and the cloud
+**Route B works.** Ethan downloads the files in their browser, attaches them to a private draft release, and the cloud
 session builds from them. Tested on 2026-11-01:
 - `.github/workflows/partb-handoff.yml` (PR #7, workflow-only, merged into `main` under round 7's rule) is run by hand.
   Its first run (41325864134, 14 s, `mode=test`):
@@ -6543,9 +6548,20 @@ record cites by hash is on `main`.
   this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
   and ran nothing. Its smoke job, tests run 3808 (id 50563520124), passed every step from 01:11 to 01:16 UTC, in
   5.0 minutes, on its first attempt: its checkout took 62 seconds. #342 merged with a merge commit, `4c0ba056`, at
-  01:17 UTC. The push that merged it started the full job on main, run 3809 (id 50564107132), which had not ended
-  when this was written: its figures are owed to the next record. The merge commit went to the working branch with
-  the commit after it, under that commit's `checks.sh`.
+  01:17 UTC. The push that merged it ran the full job, run 3809 (id 50564107132), from 01:18 to 01:38 UTC: every
+  suite and the type check passed, in 20.4 minutes, against run 3807's 20.3. The ETL suite took 10.1 minutes
+  against 10.0, the app smoke 20 seconds against 26, the presentation suite 58 against 56, the portal suite 144
+  against 144, the tenancy suite 44 against 43 and the type check 105 against 106; the checkout took 45 seconds
+  against 46. The job ended 9.6 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #343:* the film builder says two aquifers under a tract as two, `ee311e43`. `checks.sh` passed in
+  full in 19.2 minutes (01:18 to 01:37 UTC), its ETL suite at 9,607 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3810 (id 50565942382), passed every step from 01:38 to 01:42 UTC, in 4.8 minutes, on its first attempt: its
+  checkout took 60 seconds. #343 merged with a merge commit, `aa7a3e9a`, at 01:44 UTC. The push that merged it
+  started the full job on main, run 3811 (id 50566480929), which had not ended when this was written: its figures
+  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6804,7 +6820,7 @@ The round-10 plan (`oilfield-water-next-steps-10`) keeps rounds 5 to 9's approva
   to send, and rebuild before 2027-03-17 (step 86).
 - **Prairielands GCD:** keep the register of 2026-09-22 and write to the District with the other letters (steps 86 and 88).
 - **The remaining permit-register letters:** send them, skipping any district whose register is read from a public source
-  or that has answered. Ethan, or a session he is present in, sends (step 88).
+  or that has answered. Ethan, or a session they are present in, sends (step 88).
 - **The two water drafts (Southeast Texas GCD, North Texas GCD):** send them on the same terms (step 88).
 - **Lost Pines' water levels:** a district store, dated and sourced, with no names (step 88).
 - **Pyright on pull requests into main**, data-only refresh pull requests still skipping (step 87).
@@ -6887,7 +6903,7 @@ now and says so (`read_at`: null). The reader also checks the disposal-well scre
 - *Today's counts:* Wells A 14,287, I 11,331, P 452 and 64 blank (26,134); Surface Intakes A 446 and I 115 (561).
 - *The question:* asks what A, I, P and a blank mean now, and what the old codes meant. It is a Gmail draft to
   PDWS@tceq.texas.gov (`r-538247264614640473`) for Ethan to send; its text and the reasoning are in
-  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at his word on 2026-11-04, 18:16 UTC (Gmail
+  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at Ethan's word on 2026-11-04, 18:16 UTC (Gmail
   `1a1a7c6ef0897a3f`), naming the map service in words (step 88, "Sent on 2026-11-04").
 - *Until it is answered:* the stores of 2026-09-18 stand, and `build_pws_sources.py` still refuses unknown codes. The
   rebuild, with the readers' glosses, follows the answer, before 2027-03-17.
@@ -6930,7 +6946,7 @@ production.
 ## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)
 
 **The two water drafts.**
-- *Southeast Texas GCD:* overtaken. Ethan answered the office's question himself on 2026-11-02 (23:20 UTC), and on 11-03
+- *Southeast Texas GCD:* overtaken. Ethan answered the office's question on 2026-11-02 (23:20 UTC), and on 11-03
   it wrote that the three documents of 11-02 "are all of the docs we have related to your request". Nothing is left to
   send.
 - *North Texas GCD:* Ethan sent the details on 11-02. On 11-03 the office asked for them on its own form. The form is
@@ -6990,7 +7006,7 @@ production.
 - *Sending:* nothing is sent. Once Ethan says so, each goes and is logged, and `pia_due.py --log` fills the due dates.
 
 **Sent on 2026-11-04, at Ethan's word.** In the session that afternoon, Ethan wrote "send whatever needs to be sent".
-What went, from his Gmail, by Claude Code:
+What went, from Ethan's Gmail, by Claude Code:
 - *The 36 permit-register letters,* 18:18 to 18:22 UTC. Gmail held no earlier thread with any of the 36, searched by
   each one's address just before sending, and none bounced.
   - Each copy as sent, with its Gmail message id, is in `records_requests/water/sent/2026-11-04/`; the README there has
@@ -7016,7 +7032,7 @@ What went, from his Gmail, by Claude Code:
 - *Not sent:*
   - North Texas GCD's reply of 11-03. It needs the filled form attached, and the Gmail tool takes an attachment only as
     its full contents, about 150,000 characters of encoding that one wrong character would spoil. The draft stays for
-    Ethan, with its note to attach the PDF he has.
+    Ethan, with its note to attach the PDF they have.
   - An older draft of Ethan's to a personal address (2026-10-28) that is not part of this work, left as it was.
   - Kinney County GCD's hand-written request, which round 10 keeps unsent.
   - No deed-records draft was pending. The county clerks' campaign stays in its quoting phase.
@@ -8673,33 +8689,33 @@ line that needs another of the parcel's fields stays silent there, which is not 
 
 ## Still to do
 
-- **Held-data item 4, the next districts**: Duval County, read on 2026-12-14 from the rules as adopted that its site
-  posts since the looks of that day (its office's reply of 2026-11-10 to the letter of 2026-10-31 had not mentioned
-  them); Permian Basin UWCD, Gateway, Texana, Victoria County,
-  Northern Trinity, Guadalupe County, San Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read
-  on 2026-11-13, and Hemphill County, Medina County, Wes-Tex, Sterling County, Clear Fork, Plateau, Coke County,
-  Middle Trinity, Real-Edwards, Red River, Corpus Christi ASRCD, Calhoun County, Menard County, Hickory UWCD No. 1,
-  Mesquite, Presidio County, Southern Trinity, Saratoga, Uvalde County, Clearwater, Kinney County, Barton
-  Springs/Edwards Aquifer, Headwaters, Hudspeth County, Central Texas, Cow Creek, Hill Country, Blanco-Pedernales,
-  Trinity Glen Rose, Southwestern Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and
-  disposal wells, Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose
-  rules are not held, Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands,
-  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose
-  site's robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
-  water export fee rule must come another way, Bandera County River Authority and
-  Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays
-  Trinity, whose entry was read from its drought management page and whose rules are not held. Every other district
-  with an entry has been read. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the
-  records that govern a frac-supply well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's
-  instruction, and the other 24 that evening at his word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`,
+- **Held-data item 4, the next districts**: Duval County, read on 2026-12-14 from the rules as adopted that its
+  site posts since the looks of that day (its office's reply of 2026-11-10 to the letter of 2026-10-31 had not
+  mentioned them); Permian Basin UWCD, Gateway, Texana, Victoria County, Northern Trinity, Guadalupe County, San
+  Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read on 2026-11-13, and Hemphill County,
+  Medina County, Wes-Tex, Sterling County, Clear Fork, Plateau, Coke County, Middle Trinity, Real-Edwards, Red
+  River, Corpus Christi ASRCD, Calhoun County, Menard County, Hickory UWCD No. 1, Mesquite, Presidio County,
+  Southern Trinity, Saratoga, Uvalde County, Clearwater, Kinney County, Barton Springs/Edwards Aquifer, Headwaters,
+  Hudspeth County, Central Texas, Cow Creek, Hill Country, Blanco-Pedernales, Trinity Glen Rose, Southwestern
+  Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and disposal wells, Brush
+  Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose rules are not held,
+  Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands, whose site
+  showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose site's
+  robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
+  water export fee rule must come another way, Bandera County River Authority and Groundwater District, whose site
+  refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays Trinity, whose entry was read
+  from its drought management page and whose rules are not held. Every other district with an entry has been read.
+  The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the records that govern a
+  frac-supply well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's instruction, and the
+  other 24 that evening at Ethan's word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`,
   `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
-  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
-  the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and
-  the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
-  rules take effect. FracFocus is built (below); its next download is
-  Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
-  Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
+  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number,
+  §9), the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day
+  water) and the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
+  rules take effect. FracFocus is built (below); its next download is Ethan's, in a browser on their own computer,
+  monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on Ethan's computer (round 3, step 27),
+  not on a VM: this work uses no Google Cloud (round 3, below).
 - **Round 5 (above):** the refresh workflow is on `main`, and the ETL suite no longer pins the stores it rewrites (step
   41). Its refresh pull requests wait on a repository setting only Ethan can turn on (issue #5). Once it is on, each job
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
@@ -9013,7 +9029,7 @@ line that needs another of the parcel's fields stays silent there, which is not 
   choose the figure by them.
 - **For Ethan from the readings of 2026-12-14:** the test job's limit of 30 minutes had 8.1 minutes to spare on
   run 3648, on a slow runner, and a checkout like the one #260's smoke job met would have used them. Raising
-  `timeout-minutes` in `.github/workflows/tests.yml` is his to make.
+  `timeout-minutes` in `.github/workflows/tests.yml` is Ethan's to make.
 - **A figure by county (from 2026-12-14):** an entry may give `production_limit_by_county_afy_per_acre`, and
   `readiness.py` then multiplies out the figure of the parcel's county. Middle Trinity GCD's is the only one. When
   a district's rules next set a figure by management zone, use it only where each zone is a whole county: the
@@ -9029,7 +9045,7 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
   link, but every commit between those days still holds the earlier files. Taking them out means rewriting the
-  repository's history, which is his to decide ("A commenter's name in the rules stores since September", below).
+  repository's history, which is Ethan's to decide ("A commenter's name in the rules stores since September", below).
 - **Well-log addresses in TWDB's BRACS store (from 2026-12-13):** an address is kept only where its file's name is
   numbers and codes for the kind of log, and is counted on its well otherwise: 4,541 of the October release's
   66,473. The codes are that release's. A quarterly refresh that counts many more means TWDB files logs under a
@@ -9041,91 +9057,97 @@ line that needs another of the parcel's fields stays silent there, which is not 
   read through `platform/qa/masked.py` before its store lands, as the fee reader's passages are: that reading
   caught a first name and surname at Refugio GCD's page on 2026-12-13, which the test now sees ("The crawlers'
   name test sees a first name and a surname" and "A masker in the repository", below).
-- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
-  The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
+- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55,
+  above). The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at Ethan's word
+  the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
   and which organization Ethan is with: a reply is drafted in its thread, and the organization is Ethan's to add. Red
   River GCD's open records form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for
   a phone call. (Step 55, above.)
-- **For Ethan from the check-in of 2026-11-06:** Colorado County GCD's question, the last five years or only the years
-  it has sheets for, which it wanted answered before noon Central on 11-06: a reply is drafted in its thread (five
-  years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are for: a
-  reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address waits for his
-  word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-06:** Colorado County GCD's question, the last five years or only the
+  years it has sheets for, which it wanted answered before noon Central on 11-06: a reply is drafted in its thread
+  (five years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are
+  for: a reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address
+  waits for Ethan's word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step
+  55, above.)
 - **For Ethan from the check-in of 2026-11-07:** Colorado County GCD's invoice, $50.00 by check payable to the
   District, for two hours of document retrieval: an acceptance is drafted in its thread, due by 2026-11-23, and the
-  answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery failed
-  for good on 11-07; the District's second address, from its own contact page, waits for his word. (Step 55, above.)
+  answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery
+  failed for good on 11-07; the District's second address, from its own contact page, waits for Ethan's word. (Step
+  55, above.)
 - **For Ethan from the check-in of 2026-11-09:** Upper Trinity GCD's question, the annual reports' summary or the raw
   data: an answer is drafted in its thread (the summary for production; the permit list itself for the register).
   Colorado County GCD's $50.00 acceptance and the answer to its question of 11-06 are still drafts; the acceptance is
   due by 2026-11-23. (Step 55, above.)
-- **For Ethan from the check-in of 2026-11-11:** Duval County GCD asks who he is and whom he represents: a reply is
-  drafted in its thread with the organization he gave North Texas GCD, his to confirm. Comal Trinity GCD wants its own
-  request form: the completed form was sent to him in the session, to attach to the draft in its thread, with the
-  form's two redaction answers his to settle. Menard County UWD sent its well list and nothing on reported production:
-  a two-line question is drafted. Central Texas GCD's nine files and Plum Creek's three were saved from Gmail on 11-13
-  with the attachment tool, so they are no longer his to save. The drafts to Culberson County, Colorado County (two,
-  the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
-- **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached its
-  limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step, was
-  cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45, one line
-  of `.github/workflows/tests.yml`, is his to make; until then a full run that runs long loses its type check, which
-  the smoke job and `platform/checks.sh` still run on every pull request's head. It was reached again on #134's merge
-  (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL suite in 10 in place of 17
-  ("The ETL suite in less time", below), so the change is no longer pressing; it would still leave room for a slow
-  checkout.
+- **For Ethan from the check-in of 2026-11-11:** Duval County GCD asks who Ethan is and whom they represent: a
+  reply is drafted in its thread with the organization they gave North Texas GCD, Ethan's to confirm. Comal Trinity
+  GCD wants its own request form: the completed form was sent to Ethan in the session, to attach to the draft in
+  its thread, with the form's two redaction answers Ethan's to settle. Menard County UWD sent its well list and
+  nothing on reported production: a two-line question is drafted. Central Texas GCD's nine files and Plum Creek's
+  three were saved from Gmail on 11-13 with the attachment tool, so they are no longer Ethan's to save. The drafts
+  to Culberson County, Colorado County (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity and
+  North Texas GCD still wait. (Step 55, above.)
+- **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached
+  its limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step,
+  was cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45,
+  one line of `.github/workflows/tests.yml`, is Ethan's to make; until then a full run that runs long loses its
+  type check, which the smoke job and `platform/checks.sh` still run on every pull request's head. It was reached
+  again on #134's merge (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL
+  suite in 10 in place of 17 ("The ETL suite in less time", below), so the change is no longer pressing; it would
+  still leave room for a slow checkout.
 - **For Ethan from the check-in of 2026-11-13:** TCEQ's estimate for the reclaimed-water request, $72.00 ($86.40 at
   most as invoiced), no deposit: an acceptance is drafted in its thread, due by 2026-12-01 (11-27 if Thanksgiving and
   the day after were counted), best sent by 11-25. Hemphill County UWCD's charge for its records, $15.00, which its
   statement gives no way to pay: a question is drafted in its thread. The drafts to Culberson County, Colorado County
   (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity, North Texas GCD, Duval County, Comal Trinity
-  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
+  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is Ethan's to pay by check. (Step 55, above.)
 - **For Ethan from the check-in of 2026-12-14:** issue #221, the tceq refresh failing, can be closed, since run
   126 passed: the session's permission check did not let the check-in close it. Issue #258, plan-reviews, stays
   open until that refresh passes. Duval County GCD's site now posts its rules as adopted, the third item of the
   letter of 2026-10-31, so the reply drafted to the office's question of 2026-11-10 need not ask for them again.
 - **For Ethan from the mail check of 2026-12-12:** Presidio County UWCD's $40.00, by check payable to the District,
-  with its records on a Google Drive link for him to download. Jeff Davis County UWCD's $36.00, by check, which the
-  District asked for again on 11-17. The 32 follow-up drafts to the offices past due, for him to send or to say so.
+  with its records on a Google Drive link for Ethan to download. Jeff Davis County UWCD's $36.00, by check, which the
+  District asked for again on 11-17. The 32 follow-up drafts to the offices past due, for Ethan to send or to say so.
   The acceptances of Colorado County GCD's $50.00, TCEQ's $72.00 and Irion County WCD's $45.00 were not sent by
   their dates, so each request may have to be made again. Hemphill County UWCD's $15.00 and November's other
   drafts still wait, as does Hudspeth County UWCD No. 1's second address. (Step 55, above.)
 - **For Ethan from the catch-up merge of 2026-12-12:** #214 epa and #216 tceq-quality stay open on a question that
-  is his. #209 tceq merged at Tuesday's merge of 2026-12-15, TCEQ's site being back. The other two are read by the
-  same water-quality rows, whose reader re-reads them at TCEQ's map host, and that host is among the agencies'
-  data hosts his question of 2026-11-12 covers. Until he answers, the two wait and their stores age: the EPA
-  industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine mining
-  as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and no
-  longer counts them, and whether it should read type 4, and in what words, is his to say. TWDB's WellReports map
-  service reset this session's connections on 12-12, so the demand rows' count of rig and fracking supply reports
-  was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on 11-18, was read
-  the same day: the rules as amended 10-27 sit under a new name (its section at the end of this file).
-- **For Ethan, 2026-12-12: the 30-minute limit again.** The full job on #228's merge (run 3588) took 11.7 minutes to
-  check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the type
-  check passed. Half a minute more and its last step, the type check, would have been cancelled, as on 2026-11-12.
-  The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is still his to
-  make. Since 2026-12-13 the ETL suite takes about a third less time ("The ETL suite's store release", at the end of
-  this file), which leaves a slow checkout some four minutes more; it does not cover one of 11.7 minutes.
+  is Ethan's. #209 tceq merged at Tuesday's merge of 2026-12-15, TCEQ's site being back. The other two are read by
+  the same water-quality rows, whose reader re-reads them at TCEQ's map host, and that host is among the agencies'
+  data hosts the question to Ethan of 2026-11-12 covers. Until Ethan answers, the two wait and their stores age:
+  the EPA industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine
+  mining as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and
+  no longer counts them, and whether it should read type 4, and in what words, is Ethan's to say. TWDB's
+  WellReports map service reset this session's connections on 12-12, so the demand rows' count of rig and fracking
+  supply reports was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on
+  11-18, was read the same day: the rules as amended 10-27 sit under a new name (its section at the end of this
+  file).
+- **For Ethan, 2026-12-12: the 30-minute limit again.** The full job on #228's merge (run 3588) took 11.7 minutes
+  to check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the
+  type check passed. Half a minute more and its last step, the type check, would have been cancelled, as on
+  2026-11-12. The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is
+  still Ethan's to make. Since 2026-12-13 the ETL suite takes about a third less time ("The ETL suite's store
+  release", at the end of this file), which leaves a slow checkout some four minutes more; it does not cover one of
+  11.7 minutes.
 - **For Ethan, 2026-12-13: the names in the pumpage-by-entity store.** `entity_pumpage.json` (built 2026-09-16) names
   the 6,292 entities of TWDB's water use survey as TWDB's public report gives them, and the pumpage line names each
   county's largest reporter. Most are cities, districts and companies. 252 names carry no word that marks an
   organization, and 154 of those are two or three plain words, so some may be a person's. Whether a rebuild keeps
-  every name, keeps a name only where it reads as an organization's, or keeps none, is his to say. Until then the
+  every name, keeps a name only where it reads as an organization's, or keeps none, is Ethan's to say. Until then the
   store is not rebuilt: it falls due on 2026-12-15 and is not stale before 2027-03-15. Its builder is under the
   network rule ("The pumpage-by-entity builder asks no refusal again", at the end of this file).
-- **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from his download of 2026-10-29,
-  passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is his to make in a browser, the
-  click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a new
-  `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells store's
-  builder reads the same download and refuses to build without it, and the protection depths wait for the wells
-  store (next), so this one download now holds back three refreshes.
+- **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from Ethan's download of
+  2026-10-29, passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is Ethan's to make in a
+  browser, the click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a
+  new `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells
+  store's builder reads the same download and refuses to build without it, and the protection depths wait for the
+  wells store (next), so this one download now holds back three refreshes.
 - **For Ethan, 2026-12-19: the film's three market lines.** The Central Texas film recorded on 18 October 2026 says
   three census tracts' medians as their counties': "the Census puts Lampasas County's median home value at $335,800
   and median rent at $1,250 a month", where the county's are $250,400 and $1,059, and the same of Bell County and
   Gillespie County. `narration.json` keeps the script as recorded. The builder and the presentation's card now say
   whose median it is; the film says it right only once it is built and recorded again, from a running portal with
-  the county rolls, which is his to decide ("The film's market line and the presentation's market card say whose
+  the county rolls, which is Ethan's to decide ("The film's market line and the presentation's market card say whose
   median it is", at the end of this file).
 - **For Ethan, 2026-12-19: the film's three hazards lines.** The same film says two census tracts' FEMA ratings as
   their counties': "FEMA's National Risk Index rates the county relatively low" of Lampasas County, whose own rating
@@ -9297,7 +9319,7 @@ Run early in a month, as the schedule has it (the 3rd), that window ends on the 
 golden parcels has reported yet. So each row now counts 334 days, to 2026-09-30, and the window's statewide total reads
 about a twelfth short: 1,639 million bbl, against 1,772 million for October 2025 to September 2026. The rows say so
 ("reported 334 days to 2026-09-30"). It could close two ways: end the window at the last month TexNet holds, or move
-the monthly run to the 20th. Neither is done without his word, since it changes what the row measures.
+the monthly run to the 20th. Neither is done without Ethan's word, since it changes what the row measures.
 *Decided in round 8: both, with the window's rule measured (step 72, above).*
 
 **Pushed once,** after `checks.sh` passed: the merges, the fixes above and the check-in's records.
@@ -9662,7 +9684,7 @@ nothing.
 **Held back (2), on a question that is Ethan's:** #214 epa and #216 tceq-quality. The same water-quality rows
 read both stores, and their reader, `water_quality_check.py`, re-reads them at TCEQ's contamination and outfalls
 map layers, live. That map host is among the agencies' data hosts the question put to Ethan covers (2026-11-12).
-TCEQ's site is back, so the site is no longer the reason. The two stay open until he answers.
+TCEQ's site is back, so the site is no longer the reason. The two stay open until Ethan answers.
 
 **Golden rows:** 38 stale after the merges, all re-read at source, none different: the 8 seismicity and 6
 SWD-screen rows (above), the 8 seismic-response-area rows, the 8 produced-water-permit rows and the 8 salinity
@@ -13064,8 +13086,9 @@ whose passage carries both kinds of words, is the suite's example of a cap in it
 
 ## Martin County's work resumed: the guides and this page say so (2026-11-14)
 
-Ethan unpaused Martin County for the proof of concept once the statewide layers he set as the bar were on `main` (#112,
-2026-11-11), and Permian Basin UWCD's rules were read on 2026-11-13. Several places still said the work was paused.
+Ethan unpaused Martin County for the proof of concept once the statewide layers they set as the bar were on `main`
+(#112, 2026-11-11), and Permian Basin UWCD's rules were read on 2026-11-13. Several places still said the work was
+paused.
 
 - **The knowledge pack's guides.** `01-start-here.md` said "Martin County work is paused", and the guardrails guide
   "Martin County is paused: no further Martin processing until Ethan says otherwise". Both now say the work resumed for
@@ -16071,7 +16094,7 @@ Calhoun County GCD's line was printed and searched: neither the address nor the 
 **What is not done.**
 - *The repository's history.* The stores' earlier versions, with the two links, are in every commit from
   2026-09-17 to this one. Taking them out means rewriting the history of the repository. That is for Ethan to
-  decide, and is put to him.
+  decide, and is put to them.
 - *The same word elsewhere.* The search of 16,324 tracked files for the surname as a word finds it in no water
   store but one: a well log's file name in TWDB's BRACS store, a lease's name and not the commenter. It is also in
   25 pages of Martin County's deed index, other people's deeds, which are not touched. The log's name raises its
@@ -16557,7 +16580,7 @@ the text files under `data/water/`. It counts 198 pairs:
 | What the pair is | Pairs |
 |---|---:|
 | the requester's own name, on the letters as sent and their packets | 152 |
-| his first name before another word, in a note addressed to him | 9 |
+| the requester's first name before another word, in a note addressed to the requester | 9 |
 | a place the test knows by both words | 9 |
 | a made-up name in the crawler's own comment | 1 |
 | other | 27 |
@@ -21927,3 +21950,19 @@ says so ("For Ethan, 2026-12-20: the film's Bell County water line").
 **What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the aquifers
 said from the field, two as two and one by its own name; a pair of districts said as both; and the three water lines
 saying them through the builder's helpers.
+
+## This file names Ethan rather than a gendered pronoun (2026-12-20)
+
+**What was wrong.** Ethan's pronouns are not stated, and this file gave Ethan a gendered pronoun in 66 lines, from
+the letters of October to the notes of December: of a decision left to Ethan, of the Gmail the letters went from, of
+a question waiting on Ethan's answer.
+
+**The change.** Each names Ethan, or says they, them or their: "Ethan's to decide", "from Ethan's Gmail", "until
+Ethan answers". Two sentences that stressed that Ethan did a thing in person say only that Ethan did it, and a row of
+the table of names in the repository's history speaks of the requester, as the row above it does. A paragraph that
+a change lengthened past the line limit is wrapped again, and nothing else in it changes. Two table rows, the
+FracFocus download's and the freshness table's row for the FracFocus store, were longer than the limit before and
+stay so.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): no line of this
+file holds a masculine pronoun.

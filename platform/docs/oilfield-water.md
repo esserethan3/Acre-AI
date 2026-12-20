@@ -6520,10 +6520,21 @@ record cites by hash is on `main`.
   full in 18.6 minutes (23:56 to 00:15 UTC), its ETL suite at 9,602 checks on this machine. Its runner-parity stage
   found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
   run 3804 (id 50558279542), passed every step from 00:15 to 00:21 UTC, in 5.9 minutes, on its first attempt: its
-  checkout took 67 seconds. #340 merged with a merge commit, `d0954c1e`, at 00:22 UTC. The push that merged it
-  started the full job on main, run 3805 (id 50558862058), which had not ended when this was written: its figures
-  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
-  commit's `checks.sh`.
+  checkout took 67 seconds. #340 merged with a merge commit, `d0954c1e`, at 00:22 UTC. The push that merged it ran
+  the full job, run 3805 (id 50558862058), from 00:22 to 00:42 UTC: every suite and the type check passed, in 20.1
+  minutes, against run 3803's 19.4. The ETL suite took 9.3 minutes against 9.3, the app smoke 37 seconds against
+  19, the presentation suite 56 against 54, the portal suite 128 against 130, the tenancy suite 43 against 40 and
+  the type check 98 against 105; the checkout took 62 seconds against 64. The job ended 9.9 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #341:* the groundwater planning line says the county's other planned aquifers with their years,
+  `5619fa18`. `checks.sh` passed in full in 21.4 minutes (00:22 to 00:43 UTC), its ETL suite at 9,603 checks on
+  this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
+  terms, which passed in 143 seconds. Its smoke job, tests run 3806 (id 50560941638), passed every step from 00:44
+  to 00:50 UTC, in 6.2 minutes, on its first attempt: its checkout took 49 seconds. #341 merged with a merge
+  commit, `0e65e0e2`, at 00:51 UTC. The push that merged it started the full job on main, run 3807 (id
+  50561645068), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -8907,7 +8918,11 @@ line that needs another of the parcel's fields stays silent there, which is not 
   the 2022 plan's figures as the State Water Plan's and left out the 2027 cycle's ("The film names each water plan,
   and the readiness text says a target as it states it"); and its net line, which gave a short tract's outline
   acreage after another figure without saying whose it is ("The film says whose acreage the net line's second
-  figure is"). Its other lines are not swept.
+  figure is"). Its hazards line, its checklist, rules-count and value lines, its water-level trend line and its cap
+  line's zones were mended the same night (the sections from "The film and the card say whose risk rating it is,
+  and the tornadoes' own years" to "The film says a figure set by management zone as the page says it"), and so was
+  the water desk's closed head of a trend whose wells disagree ("The water desk's closed head says where the wells
+  disagree"). Its other lines are not swept.
 - **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
   the district's or the water utility's, the research plan marks every question of both their kinds verified, the
   district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
@@ -21861,3 +21876,17 @@ Fault Zone) 6,469 acre-ft/yr (2030–2080)". It still lists five at most.
 Bailey County parcel over the Dockum and a Bell County parcel over the Trinity, read from the planning table held in
 the repository. The older check that a county's planned aquifers are listed where the one under the parcel is not
 planned ("MAG: TWDB's planning quantity, read as a county table and said as one") holds as it was.
+
+## The comparison table says a severe-weather record with no end year from its start (2026-12-20)
+
+**What was wrong.** The portal's comparison table gives the hail and wind record's years from the store's own
+periods, "(1996–2025)". The store's last year is the latest period it holds, and a store whose periods carry none
+would have printed "(1996–null)", as the presentation's card would have until the change of 2026-12-19 ("The film and
+the card say whose risk rating it is, and the tornadoes' own years").
+
+**The change.** The table says the years where the store gives an end year, and "since 1996" where it does not. The
+sweep note in the to-do list now names the narration builder's lines mended on the night of 2026-12-19 and the water
+desk's head.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the table's row
+in `app.js`.

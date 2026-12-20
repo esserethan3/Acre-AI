@@ -57183,6 +57183,18 @@ check("for the aquifer mapped here \u2014 Dockum 949 acre-ft/yr (2030\u20132080)
       "from its first decade to its last and a constant one with its span, as it says the aquifer under the parcel")
 del _slmg19, _b1mg19, _b2mg19
 
+# -------------------- the comparison table says a severe-weather record with no end year from its start (2026-12-20)
+# The portal's comparison table gives the hail and wind record's years from the store's own periods, "(1996–2025)",
+# and a store whose periods carry no end year would have printed "(1996–null)", as the presentation's card would have
+# until 2026-12-19. It says such a record from its start.
+print("\nthe comparison table says a severe-weather record with no end year from its start")
+_srcsn19 = open(os.path.join(_REPO, "platform", "portal", "static", "app.js"), encoding="utf-8").read()
+check("(${v.through ? v.since + '\u2013' + v.through : 'since ' + v.since})" in _srcsn19
+      and "(${v.since}\u2013${v.through})" not in _srcsn19,
+      "the comparison table says the hail and wind record's years where the store gives an end year, and from its "
+      "start where it does not")
+del _srcsn19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

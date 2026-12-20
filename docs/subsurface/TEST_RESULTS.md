@@ -4,7 +4,19 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-78 of 78 checks passed: minimum curvature (exact vertical, straight and circular-arc cases; a point between
+104 of 104 checks passed (78 at the first commit, b7af74ed; 26 added with production). The production checks: Arps'
+curves against their formulas; the hyperbolic tending to the exponential and equal to the harmonic at b of one; the
+modified hyperbolic continuous where it turns exponential, at its terminal decline; a synthetic hyperbolic recovered
+by the fit (qi to 1 per cent, Di to 2, b to 0.03, R² above 0.999) and preferred to the exponential by AIC; a
+forecast said not to be reserves; a month with no report kept apart from a filed nought; too few months not fitted;
+a shared lease neither fitted nor given a per-foot figure; the extract's keys and operator runs; the months held
+against the wells store's own sums (210 identical, 1 within 1 per cent, none apart); an allocation adding back to its
+lease by every rule; a bore's share ending when it moves to a lease of its own; a well on production before 1993
+given no first months and no fit; the scene's figures, fits and allocations; groups counted by basis; an operator's
+leases summed once and the operator a number; the type curve's percentiles in order; no dossier name in the
+production figures; the five new routes and their refusals.
+
+The first commit's 78: minimum curvature (exact vertical, straight and circular-arc cases; a point between
 stations on the arc; the 359-to-1 turn; the small-dogleg series; three surveys against wellpathpy 0.5.0 to a
 millionth of a foot; magnetic and grid references; every refusal; derived points; no step longer than its course),
 units, well ids, the record constructions (solved curve, impossible TVD set aside, elevation filing error set aside,
@@ -26,7 +38,14 @@ was 2.7e-12 ft. (wellpathpy was installed in a scratch environment, not as a dep
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-32 of 32 checks passed against a portal on a throwaway database with `ACRE_SUBSURFACE=on`, headless Chromium with
+39 of 39 checks passed with production (2026-12-20, about 07:00 UTC): the 32 below and seven more: a fitted well of
+its own lease and a shared-lease allocation in the scene; the first drawn with four curves said to be modelled; the
+second with the lease's months and its share drawn as a model; per-foot colour said to be a well's own; modelled
+recovery said not to be reserves; the production tab's groups, operators and type curve; operators shown as
+numbers only.
+
+At the first commit, 32 of 32 checks passed against a portal on a throwaway database with `ACRE_SUBSURFACE=on`,
+headless Chromium with
 software WebGL (SwiftShader), every host but the portal blocked: the scene with 112 real wells, none drawn as
 surveyed; selection and the inspector; operator and lease names absent; production with its basis; the documents and
 why the completion records are not read; landing colours said as inference; the section along a lateral; the
@@ -38,6 +57,15 @@ Performance on that software renderer (no GPU in this environment): the scene re
 9 to 13 frames a second while idle-rendering. A machine with a GPU renders the same scene at display rate; this was
 not measured here. The scene answer is about 1.3 MB of JSON, built in about 1.8 to 2.6 s, cached 15 minutes.
 
-## Not run
+## The repository's gate (`platform/checks.sh`) on the first commit, b7af74ed
 
-The repository's whole gate (`platform/checks.sh`) on this branch: see PROGRESS.md for its run.
+Run 2026-12-20 06:18 to 06:28 UTC. The ETL transform suite failed 3 checks, all of one kind: the water rules store's
+quotes held to the rulebooks on this machine. Two entries (Rolling Plains GCD, two base fields; Pineywoods GCD, two)
+quote words their held rulebooks no longer bear. This branch inherits that store from the integration branch; the
+water branch has since corrected all four fields (checked field by field), and this work touches neither the store
+nor its tool. checks.sh stops at its first failure, so every later block was then run on its own on the same commit:
+all 21 passed (golden parcels, refresh driver cases, both runner parity steps, earthquake reader, map build,
+missing intermediates, presentation 81, app smoke, engine regression 231, dsl-2 51, deed import 23, deed inspector
+29, deed index 45, tax delinquency, portal 637, tenancy 40, land records, integration 121, subsurface 78, portal
+browser smoke 92). The water branch's own gate passed on this machine at 05:23 UTC the same day, so merging it in
+should clear the three; that belongs with the push, which waits on Ethan.

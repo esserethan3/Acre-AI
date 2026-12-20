@@ -5,8 +5,12 @@
   rule). The Martin dossier's Commission export holds operator and lease names, and its P-16 record lists leases by
   name: the module reads only identifiers, dates, depths and acres from them (`scene._p16`), and the suite proves no
   name from that export reaches a scene, the report or an export.
-- **Numbers.** An operator's Commission number (P-5) and a lease number may be kept; neither is in the wells store
-  yet, so operator screening is not offered and says why.
+- **Numbers.** An operator's Commission number (P-5) and a lease number may be kept (Ethan's rule for this work),
+  and are: the monthly production extract (`data/subsurface/production`) keeps lease keys and, by month, the P-5 and
+  field numbers; the viewer shows them and groups by the P-5 number. The extract never splits a line's district,
+  lease, operator or field name out of it, and drops the well-number column as it reads; the suite checks that no
+  name from the dossier's export reaches the production figures. A person who wants a number's name looks it up in
+  the Commission's organization query; nothing here does.
 - **Titles.** A property's title is built from its numbers (section, block, abstract, county), never from a survey's
   name.
 - **Public records.** The Railroad Commission's, TWDB's and FracFocus's records are public; FracFocus's trade names,

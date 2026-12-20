@@ -34,6 +34,7 @@ import statistics
 import sys
 
 from . import formations as F, geodesy, measure, quality, store, trajectory as T, units, wellid
+from . import production as PR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RRCGIS = os.path.join(ROOT, "data", "subsurface", "rrcgis")
@@ -810,6 +811,7 @@ def build(
         scene["formations"] = _formations(raw, frame, basin, wells)
     if with_water and ground is not None:
         scene["water"] = _water_wells(county, frame, half, ground)
+    scene["production"] = _monthly_all(wells, {r["api"]: r for r in raw})
     scene["limitations"] = [
         "No directional survey is held for any well here: no path is class A. The Commission's completion packets, "
         "where surveys are filed, bar automated retrieval (robots.txt); a person can open them from each well's links.",
@@ -820,6 +822,118 @@ def build(
         "No terrain model is held: the ground is drawn flat at the wells' median filed elevation.",
     ]
     return scene
+
+
+def completed_length(w: dict) -> tuple[float | None, str | None]:
+    """The length a per-foot figure divides by: the gross perforated interval where the record has both ends, else
+    the lateral length on file; said with which it is."""
+    d = w.get("depths") or {}
+    top, bot = d.get("perf_top_md_ft"), d.get("perf_bottom_md_ft")
+    if isinstance(top, (int, float)) and isinstance(bot, (int, float)) and bot - top > 100:
+        return float(bot - top), "gross perforated interval (measured depths on the completion filing)"
+    if isinstance(d.get("lateral_ft"), (int, float)) and d["lateral_ft"] > 100:
+        return float(d["lateral_ft"]), "lateral length on file"
+    return None, None
+
+
+def _monthly_all(wells: list[dict], raw_by_api: dict) -> dict:
+    """Each well's monthly figures where an extract of the production dump holds its leases (prodmonthly.py), and a
+    modified hyperbolic curve for a well-basis well with a year of months from its peak; the months themselves are
+    served by /production."""
+    held = fitted = 0
+    extracts = set()
+    for w in wells:
+        p = w.get("production")
+        s = PR.series(w["api8"])
+        if s is None:
+            if isinstance(p, dict):
+                p["monthly"] = {"held": False, "why": "no extract of the production dump covers this well"}
+            continue
+        held += 1
+        extracts.add(s["extract"])
+        ft, basis = completed_length(w)
+        r = raw_by_api.get(w["api8"]) or {}
+        m = PR.metrics(s, completed_ft=ft if w.get("horizontal") else None, completed_basis=basis,
+                       test=r.get("test") if isinstance(r.get("test"), dict) else None)
+        dec = None
+        if s["basis"] == "well" and m.get("state") == "reported" and (m.get("producing_months") or 0) >= 12:
+            f = PR.fit(s, models=["modified_hyperbolic"])
+            mm = (f.get("models") or {}).get("modified_hyperbolic") or {}
+            if mm.get("state") == "fitted":
+                fitted += 1
+                dec = {
+                    "model": "modified_hyperbolic",
+                    "qi_bpd": mm["qi_bpd"],
+                    "di_nominal_a_year": mm["di_nominal_a_year"],
+                    "b": mm["b"],
+                    "first_year_decline": mm["first_year_decline"],
+                    "r2_log": mm["r2_log"],
+                    "months_fitted": f["months_fitted"],
+                    "modelled_recovery_bbl": mm["forecast"]["modelled_recovery_bbl"],
+                    "said_as": "modelled: a curve fitted to the reported months, a research estimate, not reserves",
+                }
+        ops = sorted({L["operator_no"] for L in s["leases"] if L.get("operator_no") and L.get("counted")})
+        alloc = None
+        if w.get("horizontal") and (s["basis"] == "lease" or s.get("own_months_start_late")):
+            al = PR.allocated_series(w["api8"], s)
+            if al:
+                per = {}
+                for meth, ser in al["series"].items():
+                    mm = PR.metrics(ser, completed_ft=ft, completed_basis=basis)
+                    pf = mm.get("per_1000_ft") or {}
+                    per[meth] = {
+                        "first_12_liquids_bbl": ((mm.get("first_months") or {}).get("12") or {}).get("liquids_bbl"),
+                        "cumulative_liquids_bbl": (mm.get("cumulative") or {}).get("liquids_bbl"),
+                        "first_12_per_1000_ft": pf.get("first_12_liquids_bbl"),
+                        "cumulative_per_1000_ft": pf.get("cumulative_liquids_bbl"),
+                    }
+                rng = {}
+                for k in ("first_12_per_1000_ft", "cumulative_per_1000_ft", "first_12_liquids_bbl",
+                          "cumulative_liquids_bbl"):
+                    vals = [v[k] for v in per.values() if v.get(k) is not None]
+                    rng[k] = [min(vals), max(vals)] if vals else None
+                alloc = {
+                    "state": "modelled",
+                    "lease": al["lease"],
+                    "methods": per,
+                    "range": rng,
+                    "bores_sharing": al["bores_with_months"],
+                    "bores_on_lease": len(al["bores"]),
+                    "said_as": "modelled: the lease's months given out among its bores by three rules; the spread "
+                    "between them is the allocation's uncertainty. Not a reported figure.",
+                }
+        mon = {
+            "held": True,
+            "extract": s["extract"],
+            "basis": s["basis"],
+            "leases": [{k: L[k] for k in ("lease", "kind", "bores_on_it", "operator_no", "field_no")}
+                       for L in s["leases"]],
+            "operator_no": ops[0] if len(ops) == 1 else None,
+            "operators_now": ops,
+            "metrics": m,
+            "decline": dec,
+            "allocated": alloc,
+            "own_months_start_late": s.get("own_months_start_late"),
+            "also_on": [{k: L[k] for k in ("lease", "bores_on_it", "liquids_bbl")} for L in s.get("also_on") or []],
+            "newest_month": s["newest_month"],
+            "dump": s.get("dump"),
+        }
+        if isinstance(p, dict):
+            p["monthly"] = mon
+        else:
+            w["production"] = {"basis": s["basis"], "monthly": mon,
+                               "note": "not in the wells store's summary; the months are the extract's"}
+    return {
+        "wells_with_months": held,
+        "wells_fitted": fitted,
+        "wells_allocated": sum(
+            1 for w in wells if (((w.get("production") or {}).get("monthly") or {}).get("allocated"))
+        ),
+        "extracts": sorted(extracts),
+        "rules": PR.__doc__.split("\n\n")[1].strip() if PR.__doc__ else None,
+        "assumptions": {"terminal_decline_a_year": PR.D_MIN, "stops_at_bpd": PR.Q_LIMIT_BPD,
+                        "horizon_years": PR.HORIZON_YEARS, "boe_mcf": PR.BOE_MCF},
+    }
 
 
 def _formations(raw: list[dict], frame: geodesy.Frame, basin: str, wells: list[dict]) -> dict:

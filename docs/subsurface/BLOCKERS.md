@@ -7,10 +7,11 @@ Each item says what is blocked, why, and what would clear it.
   (a review queue to build), a licensed data vendor's survey file, or the operator's.
 - **Reading scanned surveys, plats, logs.** Installing an OCR engine was declined in this session. What would clear
   it: a person keys or uploads the stations; text-based PDFs can be read without OCR once a person supplies them.
-- **Operator profiles, operator screening.** Names are not stored; the P-5 number is not in the wells store. What
-  would clear it: read lease-to-operator numbers from the held Production Data Query dump (allowed: numbers only).
-- **Monthly production, decline fits.** The store keeps summaries; the monthly rows are in the 3.7 GB dump held raw.
-  What would clear it: a per-lease monthly extract for the scene's leases (planned next).
+- **Produced water volumes.** Texas production reports carry no water; a well's water cut is read from its latest
+  filed test only. What would clear it: an operator's own volumes, or the Commission's disposal and injection
+  reports matched to a lease (not built).
+- **Monthly production outside the extracted areas.** Each area needs one run of `prodmonthly.py` against the held
+  dump (two minutes). What would clear it: running it per area, or a county-wide extract kept out of git.
 - **Appraisal parcel outline in 3D.** None is cached on this machine; the survey polygon is drawn instead. What
   would clear it: open the account's site page in the portal once (the portal caches the outline).
 - **Terrain.** USGS elevation services are on this work's do-not-ask list; no DEM is held. What would clear it: a

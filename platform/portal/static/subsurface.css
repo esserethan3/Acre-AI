@@ -123,3 +123,12 @@ body.light .presets button { background: rgba(255, 255, 255, .9); }
   .bottom { grid-template-columns: 1fr; }
   .depthscale { display: none; }
 }
+
+/* production charts: a canvas the width of its panel, a key under it */
+canvas.chart { display: block; width: 100%; height: 190px; margin: 6px 0 2px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; }
+canvas.chart.wide { height: 260px; max-width: 900px; }
+.chartbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11.5px; margin-top: 8px; }
+.chartkey { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--muted); }
+.chartkey i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; }
+.small { font-size: 11.5px; }
+.tw { overflow-x: auto; max-width: 100%; }

@@ -21,6 +21,18 @@
   the list puts on the tract pass nowhere under it.
 - Tests: the suite 78 of 78; pyright 0 errors; the browser check 32 of 32 with screenshots.
 
+- 06:16 UTC. The first milestone committed locally (b7af74ed), not pushed. The gate on it: the ETL suite's three
+  inherited rules-store quote failures (corrected on the water branch); every other block passes (TEST_RESULTS.md).
+- Phase 5, production and operators: `prodmonthly.py` reads an area's months from the held dump (Section 70: 571
+  leases, 75,944 filed months, agreeing with the wells store's own sums); `production.py` gives each well's figures
+  on its basis, four decline fits with their quality and a modelled recovery (never reserves), a modelled
+  allocation among a shared lease's bores by three rules reconciled to the lease, comparable groups, type curves and
+  operator profiles by P-5 number. The viewer draws a well's months and fits, colours by production, decline,
+  recovery, GOR, water cut and operator number, with percentiles within groups, and has a production tab.
+- Found on the way: the Commission restated 42-317-44896's months onto a lease of its own between the two dumps,
+  which the store (older) does not show; a well on production before 1993 has no first months in the dump.
+- Tests: the suite 104 of 104; pyright 0 errors; the browser check 39 of 39.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

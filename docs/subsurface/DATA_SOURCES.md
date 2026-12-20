@@ -5,7 +5,8 @@ Each record, where it comes from, how it is reached, and its state here:
 - **Well locations, depths, perforations, casing, formation tops, elevations, filing dates.** RRC Full Wellbore file
   (dbf900): bulk download, held; built into `data/oil/wells`. State: held.
 - **Production, monthly, by lease and gas well.** RRC Production Data Query dump: bulk download, held raw (3.7 GB);
-  summaries in the store. State: summaries in use.
+  summaries in the store; an area's months extracted by `prodmonthly.py` into `data/subsurface/production`
+  (numbers only). State: in use.
 - **Horizontal drilling permits.** RRC DAF318: bulk download; in the store. State: in use.
 - **Bottom-hole spots.** RRC open data (Well Bottom Location): `data/water/rrc_wellbores.json.gz`; in the store.
   State: in use.

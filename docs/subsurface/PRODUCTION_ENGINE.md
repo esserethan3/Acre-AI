@@ -1,28 +1,137 @@
 # Production
 
-## What a scene carries
+Two layers, each saying what it is.
 
-Each bore's production as the wells store builds it from the Commission's Production Data Query dump (January 1993
-to the dump's latest month, 2026-08 for the store read here), months flagged filed only:
+1. **The wells store's summaries** (`data/oil/wells`, oil-wells-12): each bore's production summed from the
+   Commission's Production Data Query dump listed 2026-10-27 (January 1993 to 2026-08), months flagged filed only.
+2. **The months themselves** for an area (`platform/subsurface/prodmonthly.py`), read from the newer dump held on
+   this machine (listed 2026-11-27, extracted by the Commission 14-NOV-26, January 1993 to 2026-09) and kept small in
+   `data/subsurface/production/<name>.json.gz`. The analytics (`platform/subsurface/production.py`) work on these.
 
-- basis: "well" (a lease or gas well with one bore: that bore's own production) or "lease of N wells" (the lease's,
-  shared by its wells, never split here); a total of several leases says how many;
-- cumulative oil, gas, condensate and casinghead gas; the first 6, 12 and 24 months; the last 12; the peak month;
-  months on file; the first year's filed and producing months.
+Where the two differ, the months are the newer: the Commission restates a lease's months between dumps. One case
+here: 42-317-44896 was moved onto a lease of its own (O-10-064580) with its history from 2023-07, so the older
+store still counts its oil in the shared lease O-10-059378.
 
-## Rules the viewer keeps
+## The extract
 
-- A lease's oil is shown as the lease's, marked shared, and is never divided among its wells or copied to each as
-  its own: the production view draws a shared lease's bar in a muted colour, and a colouring by production says to
-  compare like with like.
-- Per 1,000 lateral feet is computed only on a "well" basis.
-- No daily figure is derived from monthly records.
-- No estimated ultimate recovery is shown; decline fits, when the monthly series are added, will carry their fit,
-  their assumptions and the words "not reserves".
+    python3 platform/subsurface/prodmonthly.py --name martin-sec70 --lat 32.42992 --lon -101.890252 --miles 3
 
-## Not yet built
+It takes every bore the scene builder could draw for a radius up to `--miles` (its candidate box, 1.6 times the
+radius), finds each bore's leases in the Commission's well-completion table (OG_WELL_COMPLETION), and reads those
+leases' months from OG_LEASE_CYCLE. For Section 70: 1,518 bores in the box, 1,203 on 571 leases, 515 leases with
+months, 75,944 filed months; 419 KB compressed; 2 minutes on this machine.
 
-Monthly series per lease and gas well (the dump is held on this machine: `data/water/raw/rrc_pdq/PDQ_DSV.zip`),
-decline fits (exponential, hyperbolic, harmonic, modified hyperbolic), normalized curves, production by operator
-(needs the P-5 number, held in the same dump), and allocation between a lease's wells (to be done only with the
-method stated and the lease total reconciled). See FEATURE_MATRIX.md.
+Rules (the wells store's own, `platform/bulk/oil_sources.py`, so the two agree):
+
+- a month counts only where its report is flagged filed. A figure the table holds for a month not flagged filed is
+  listed under `unfiled_with_a_figure` and never summed;
+- months after the dump's newest production month are the coming cycle's, not reports, and are not read;
+- volumes as reported: oil and condensate in barrels, gas well gas and casinghead gas in thousand cubic feet;
+- produced water is not in Texas production reports: it is unavailable, never nought;
+- kept: lease keys, by month the operator's Commission number (P-5) and the field number (as runs), the months.
+  Never kept: the district, lease, operator and field names on each line (the split stops before them) and the
+  well-number column.
+
+**Reconciled with the store**: for every bore the store calls its own production from one lease, the months held
+through the store's latest month (2026-08) were summed and compared: 210 identical, 1 within 1 per cent, none apart.
+
+## A bore's basis
+
+| Basis | When | What is shown |
+|---|---|---|
+| well | the bore has a lease or gas well id of its own | its months, figures, per-foot figures, fitted curves |
+| lease | every lease it is on has other bores | the lease's months, once, marked shared; no per-foot figure, no fit |
+| allocated | a horizontal on one shared lease | a model: the lease's months given out by three rules (below) |
+| unavailable | no filed month for its leases | said as such; never nought |
+
+A bore with a lease of its own and also a shared one: its own lease's months are its figures; the shared lease is
+listed under `also_on` and never added. Where its own lease starts after its months on the shared lease, the first
+months are not its own lease's first and are not said as such (`own_months_start_late`).
+
+A bore on production before the dump begins (January 1993), by its first month or its completion date, has no
+"first months", no peak and no fitted decline: its months here are a later part of its life (`before_the_dump`).
+
+## Figures from the months
+
+Cumulative oil, gas, condensate and casinghead gas; oil and condensate together ("liquids"); barrels of oil
+equivalent at 6 mcf a barrel (an energy convention, said); the first 1, 2, 3, 6, 12 and 24 calendar months from the
+first month with production, said as about 30, 60, 90, 180 and 365 days, with the first month possibly partial; the
+best month of the first twelve, with its average daily rate (the month's volume over its days, said as an average);
+the last twelve months; gas-oil ratio to date and over the last twelve months; condensate yield for a gas well; shut-in
+runs (filed months of nought), months with no filed report (unknown), and nought since a month; water cut from the
+latest filed well test (W-10 or G-10), said to be a test's and not a volume; per 1,000 completed feet (the gross
+perforated interval where the completion filing gives both ends, else the lateral length on file, said which) on a
+"well" or an "allocated" basis only.
+
+## Decline curves (modelled)
+
+Arps' exponential, harmonic, hyperbolic and modified hyperbolic curves, fitted by least squares on the logarithm of
+the monthly average daily rate of oil and condensate (a month's error is a share of it), from the best of the first
+twelve months with production; months of nought are left out of the fit. Bounds: b from 0.01 to 2; the initial
+nominal decline from 0.0001 to 50 a year.
+
+Each fit carries: qi, Di, b, the first-year (effective) decline, R² on the logarithm, the typical miss as a share of
+a month's rate, AIC for comparing the four, standard errors from the fit's Jacobian, and any parameter at its bound.
+Only a "well" basis with at least 12 months from the peak is fitted.
+
+The forecast adds the curve's months to the reported ones until the rate falls to 5 barrels a day or 30 years from
+first production (both assumptions, stated on every result); the modified hyperbolic turns exponential at a terminal
+decline of 8 per cent a year (an assumption). The result is "modelled recovery": a research estimate and never
+reserves. On request, a residual bootstrap (200 resamplings of the fit's monthly misses) gives the P90, P50 and P10
+of the modelled recovery; it measures the fit, not the rock.
+
+**Checked**: on a synthetic hyperbolic series (qi 800 bbl/d, Di 2.0, b 0.9, 36 months) the fit recovers qi to 1 per
+cent, Di to 2 and b to 0.03, with R² above 0.999, and AIC prefers it to the exponential. The modified hyperbolic is
+continuous where it turns exponential, and its decline there is the terminal rate (the suite holds both).
+
+In the Section 70 scene (1.5 miles): 18 bores fitted; the 2022-23 horizontals' first-year declines run 71 to 88 per
+cent.
+
+## Allocation (modelled)
+
+Texas takes oil by lease; 113 of the 144 drilled horizontals within 3 miles of Section 70 share a lease with a bore
+not plugged before their completion. For a horizontal on one shared lease, the lease's months are given out among
+the bores on production that month (completed by then, not plugged, not yet moved to a lease of its own) by three
+rules:
+
+- by the latest filed well test's oil (gas for a gas well); equal shares in a month where a bore has no test above
+  nought;
+- equal shares;
+- by completed length (the median of the others where a bore has none).
+
+Every rule adds back to the lease's months to rounding (checked on every allocation: the largest miss on the Section
+70 leases is 5e-10 barrels). The spread between the rules is shown as the allocation's uncertainty. A month no bore
+is on record as producing in stays unallocated and is counted. The operator's own allocation is not public here;
+this is a model and is labelled one wherever it appears. In the Section 70 scene: 40 shared-lease horizontals.
+
+## Groups, type curves and operators
+
+- **Comparable groups** (`/production/compare`): the drilled horizontals by landing unit, completion year, lateral
+  band or operator number, each figure as P90, P50 and P10 with how many bores it has. Per-foot figures come from
+  well-basis bores only; a lease-basis bore is counted, never given the lease's production.
+- **Type curves** (`/production/typecurve`): by calendar month from first production, the P90, P50 and P10 of
+  monthly oil and condensate (a thousand completed feet's, where asked), with the number of bores reporting each
+  month; filters by landing unit, completion years and lateral length. A shared lease's months are left out.
+- **Operators** (`/operators`): the scene's wells by the operator number their lease reports under now (P-5):
+  wells, horizontals, wells under the property, leases, the leases' oil and gas (each lease summed once, never once
+  a well), completions by year, landing units, and the median first twelve months a 1,000 ft of their own-lease
+  horizontals. Numbers only; a person can look a number up in the Commission's organization query.
+
+## In the viewer
+
+The inspector draws a well's months (log or linear, monthly or cumulative), the fitted curves dashed, the
+allocation's share dashed with the rules' spread as a band, and completion, frac and first-production marks; a
+table of the four fits; the bootstrap spread on request. Colour modes: a well's own oil to date, first twelve
+months, either a 1,000 ft, oil in the timeline's month, gas-oil ratio, water cut (test), first-year decline
+(fitted), modelled recovery, operator number; percentiles within the whole scene, a landing unit, a completion year
+or a lateral band, with the group sizes on the legend; shared-lease wells are coloured by their modelled allocation
+only when the viewer asks. The production tab holds the groups, the type curve, the operators and every well's
+figures on its own basis.
+
+## Limits
+
+- No produced water volumes: Texas production reports carry none. Water cut is a test's.
+- The dump begins in January 1993.
+- Monthly reports only: no daily figure is derived except a month's average, said as one.
+- An extract is per area; a new area needs one run of `prodmonthly.py` against the held dump (two minutes).
+- The operator number is the lease's now; a well may have been drilled under another.

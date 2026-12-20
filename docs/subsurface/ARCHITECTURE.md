@@ -11,6 +11,9 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          formations.py the crosswalk, picks, surfaces, cross-validation, bench reading
          measure.py    distances, separation, footage under a polygon, lateral spacing
          water.py      completion water intensity and estimates
+         production.py a well's months on its basis, figures, four decline fits, allocation (modelled), groups,
+                       type curves, operators by number
+         prodmonthly.py an area's months read from the held production dump, kept small
          screen.py     structured filters and the sentence reader
          report.py     the report (HTML, Markdown) and exports (CSV, GeoJSON, KML, model points)
          geodesy.py    the local frame (transverse Mercator on the origin, feet)
@@ -20,6 +23,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
 stores   data/oil/wells/<county>.json.gz     (platform/bulk/build_oil_wells.py)
          data/water/sdr_tech/<County>.json.gz (drillers' reports)
          data/subsurface/rrcgis/<area>.json   (survey polygons and drawn lines)
+         data/subsurface/production/<area>.json.gz (an area's monthly production: lease and P-5 numbers, months)
          data/records/<county>/dossiers/...   (county research, read only, through platform/integration)
 ```
 

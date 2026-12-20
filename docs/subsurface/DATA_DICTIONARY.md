@@ -17,6 +17,7 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `formations` | `surfaces{unit}`, `picks[]`, `counts`, `method`, `is_not` |
 | `water` | drillers' reports: `wells[]`, `source`, `z_basis`, `is_not` |
 | `counts` | wells, by class, horizontal, under the property (all, drilled), surface on it, class A |
+| `production` | wells with months held, fitted and allocated; the extracts read; the rules and assumptions |
 | `legend`, `limitations`, `store` | the classes; what the scene cannot say; the wells store's dates |
 
 ## A well
@@ -36,7 +37,10 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `depths` | total depth, plug-back, perforations, lateral, displacement, permitted depth |
 | `dates` | permit issued, spud (dossier), drilled, completed (original, current), filing received, first production |
 | `survey_on_file` | directional survey or inclination report on file at the Commission; `held_here` false |
-| `production` | basis, months, cumulative and windowed volumes, peak, shared, note, source |
+| `production` | the wells store's summary: basis, months, volumes, peak, shared, note, source |
+| `production.monthly` | from the months held (PRODUCTION_ENGINE.md): `held`, `basis`, `leases`, `operators_now` |
+| | `metrics` (first months, peak, GOR, shut-in, water cut from a test, per 1,000 ft), `decline` (modelled) |
+| | `allocated` (modelled; three rules, their range, the bores sharing), `also_on`, `dump`, `newest_month` |
 | `completion` | FracFocus job, per-foot intensities, perforations, casing strings |
 | `formations` | filed tops in canonical units with depth and subsea; the count of names not read |
 | `landing` | the bench read against the surfaces, its distances, `near_boundary` or why none |

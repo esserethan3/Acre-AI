@@ -11,6 +11,9 @@ opened as a scene by its coordinates (`/api/v1/subsurface/scene/point`).
 | Survey stations | none held (surveys on file at the Commission for many; not retrievable here) |
 | Commission's drawn lines | 322 in the 6-mile box, 194 matched to an API; within 0-10 ft of the store's ends |
 | Formation surfaces | 8 (San Andres to Mississippian), 1,501 tops from 365 wells, errors 17-57 ft |
+| Monthly production | 98 of the 112 bores have months held (30 a lease of their own, 68 shared); 18 fitted |
+| Allocated (modelled) | 40 shared-lease horizontals, by three rules, each reconciled to the lease |
+| Operators | the P-5 numbers of the leases reporting now: 12 in the 1.5-mile scene |
 | Completion water | every completed horizontal with a disclosure |
 | Water wells | 27 drillers' reports with depths, screens, levels |
 | Land | the survey polygon (639.6 acres), the roll (625.0 acres, 4 accounts), the parcel drawing (638.1 acres) |

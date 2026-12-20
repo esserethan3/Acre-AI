@@ -25,6 +25,17 @@ Each route, its parameters, then what it answers:
 - `GET /report?pid=&fmt=html|md|json`: the report.
 - `GET /export?pid=&fmt=csv|geojson|kml|points`: the wells table; paths and polygons in 3D; model points (never
   survey stations).
+- `GET /production?pid=&api=&bootstrap=`: one well's months (`series`: basis, leases with their bore counts and P-5
+  numbers, `also_on`, `own_months_start_late`, `before_the_dump`, the months), `metrics`, `fit` (the four curves
+  with their quality and forecasts), `curves` (each fitted curve month by month), `allocated` (for a horizontal on a
+  shared lease: each rule's months and figures, the reconciliation), `events`, the store's `summary`; `bootstrap`
+  adds the fit's P90, P50 and P10. A well with no extract holding it answers `state: "unavailable"` with why.
+- `GET /production/area?pid=`: each well's months as `[yyyymm, oil and condensate, gas]`, a shared lease's once.
+- `GET /production/compare?pid=&by=landing|vintage|lateral|operator|county&horizontal_only=`: the groups, each figure
+  as P90, P50, P10 and n; 422 for another grouping.
+- `GET /production/typecurve?pid=&unit=&since=&until=&min_lateral_ft=&max_lateral_ft=&months=&per_1000_ft=`: the
+  curve by month from first production, with n each month; `months` 6 to 120, else 422.
+- `GET /operators?pid=`: the wells by the P-5 number their lease reports under now; numbers only.
 
 Sorts: `cum_oil`, `first12_oil`, `lateral`, `completed`, `under_ft`, `water`, with `-` for descending; a well without
 the value is listed last, never as nought.

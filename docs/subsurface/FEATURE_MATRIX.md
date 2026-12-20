@@ -28,8 +28,16 @@ it in a running portal with real records.
 | Inspector | identification, geometry, checks, completion, production | Verified end to end |
 | Inspector | tops, relation to the property, documents | Verified end to end |
 | Production | per-bore summaries on basis, comparisons, colouring by percentile | Verified end to end |
-| Production | monthly series, charts by month, decline fits | Not started (dump held) |
-| Operators | profiles, comparison, watchlist | Blocked by missing data (P-5 not in the store) |
+| Production | monthly series from the held dump, reconciled with the store's sums | Tested |
+| Production | the inspector's chart: log or linear, monthly or cumulative, events | Verified end to end |
+| Production | first months, peak, GOR, yield, shut-in runs, water cut from tests, per 1,000 ft | Verified end to end |
+| Production | decline fits: exponential, harmonic, hyperbolic, modified hyperbolic, bootstrap | Verified end to end |
+| Production | allocation among a shared lease's bores by three rules, reconciled (modelled) | Verified end to end |
+| Production | comparable groups, type curves (P90, P50, P10) | Verified end to end |
+| Production | colour by production, decline, recovery, GOR, water cut; percentile within groups | Verified end to end |
+| Production | produced water volumes | Blocked by missing data (not reported in Texas) |
+| Operators | profiles and comparison by P-5 number (numbers only) | Verified end to end |
+| Operators | watchlist | Not started |
 | Land | survey polygon, roll and drawn acreage, footage under, P-16 tracts' acres | Verified end to end |
 | Land | leases, units, depth-limited interests from the county research | Not started (integration holds instruments) |
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |

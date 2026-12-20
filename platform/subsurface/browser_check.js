@@ -1,6 +1,7 @@
 // The subsurface viewer in a real browser: the scene loads with real wells, the layers and the classes draw, a well
 // is selected and inspected, the timeline replays, a measurement is taken, the views and exports answer, and a phone
-// width works. Every host but the portal's is blocked. Run against a portal started with ACRE_SUBSURFACE=on:
+// width works. Production: a well's months and fitted curves, a shared lease's modelled allocation, the groups, the type
+// curve and the operators by number. Every host but the portal's is blocked. Run against a portal started with ACRE_SUBSURFACE=on:
 //   ACRE_DEMO_PASSWORD=... node platform/subsurface/browser_check.js [http://127.0.0.1:8411]
 // SUBSURFACE_SHOTS, a folder, keeps screenshots.
 const { chromium } = require('playwright');
@@ -58,7 +59,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const insp = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
   check(insp.includes(sel) && /Approximate/.test(insp) && /estimated/.test(insp), `inspector for ${sel}: class B with its estimated parts`);
   check(/not shown \(data rules\)/.test(insp), 'operator and lease names are not shown');
-  check(/Production/.test(insp) && /Basis/.test(insp), 'production is shown with its basis');
+  check(/Production/.test(insp) && /(own production|the lease's production|Basis)/.test(insp), 'production is shown with its basis');
   check(/Documents/.test(insp) && /robots/.test(insp), 'documents link out, and say why the completion records are not read');
   await shot(page, 'sub-02-selected.png');
   await page.click('[data-cam="east"]'); await page.waitForTimeout(1200);
@@ -105,6 +106,39 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     const body = await r.text();
     check(r.status() === 200 && re.test(body), `${q} answers`);
   }
+  // production: a well's own months with fitted curves, a shared lease with its modelled allocation, the tab
+  const picks = await page.evaluate(() => {
+    const ws = window.__subsurface.state.sc.wells, mo = w => ((w.production || {}).monthly || {});
+    return [ws.findIndex(w => mo(w).decline && w.horizontal), ws.findIndex(w => mo(w).allocated)];
+  });
+  check(picks[0] >= 0 && picks[1] >= 0, 'the scene holds a fitted well of its own lease and a shared-lease allocation');
+  await page.evaluate((i) => window.__subsurface.select(i), picks[0]);
+  await page.waitForFunction(() => { const c = document.querySelector('#prodChart'); return c && c.__chart; }, null, { timeout: 20000 }).catch(() => null);
+  const own = await page.evaluate(() => ({ chart: !!(document.querySelector('#prodChart') || {}).__chart,
+    key: (document.querySelector('#prodKey') || {}).innerText || '', fit: (document.querySelector('#prodFit') || {}).innerText || '' }));
+  check(own.chart && /modified hyperbolic \(modelled\)/.test(own.key) && /Best by AIC/.test(own.fit), 'a well of its own lease: its months drawn, four curves fitted and said to be modelled');
+  if (OUT) await page.locator('#inspector').screenshot({ path: `${OUT}/sub-09-production.png` });
+  await page.evaluate((i) => window.__subsurface.select(i), picks[1]);
+  await page.waitForFunction(() => { const c = document.querySelector('#prodChart'); return c && c.__chart; }, null, { timeout: 20000 }).catch(() => null);
+  const sh = await page.evaluate(() => (document.querySelector('#prodKey') || {}).innerText || '');
+  check(/the lease's/.test(sh) && /allocated by well test \(modelled\)/.test(sh), "a shared lease: the lease's months, and this well's share drawn as a model");
+  await page.selectOption('#colorBy', 'per1000_first12');
+  await page.waitForTimeout(400);
+  const lg = await page.evaluate(() => document.querySelector('#legend').innerText);
+  check(/a well's own/.test(lg), 'per-foot colour is a well\'s own production, said on the legend');
+  await page.selectOption('#colorBy', 'eur');
+  await page.waitForTimeout(400);
+  check(/not reserves/.test(await page.evaluate(() => document.querySelector('#legend').innerText)), 'modelled recovery is said not to be reserves');
+  await page.selectOption('#colorBy', 'class');
+  await page.evaluate(() => window.__subsurface.select(null));
+  await page.click('.tabs button[data-view=production]');
+  await page.waitForFunction(() => document.querySelectorAll('#cmpOut tr').length > 1 && document.querySelectorAll('#opOut tr').length > 1 && (document.querySelector('#tcChart') || {}).__chart, null, { timeout: 30000 }).catch(() => null);
+  const tab = await page.evaluate(() => ({ groups: document.querySelectorAll('#cmpOut tr').length - 1, ops: document.querySelectorAll('#opOut tr').length - 1,
+    tc: !!(document.querySelector('#tcChart') || {}).__chart, codes: [...document.querySelectorAll('#opOut code')].map(c => c.textContent) }));
+  check(tab.groups > 0 && tab.ops > 0 && tab.tc, `the production tab: ${tab.groups} groups, ${tab.ops} operators, a type curve`);
+  check(tab.codes.length > 0 && tab.codes.every(c => /^\d+$/.test(c)), 'operators are numbers, never names');
+  await shot(page, 'sub-10-production-tab.png');
+  await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });
   const pj = await pr.json();

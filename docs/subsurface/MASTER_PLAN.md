@@ -21,7 +21,7 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 | 2 | 3D viewer, inspector, layers, the Martin demonstration | done, browser-tested |
 | 3 | surveys and completions | engine ready; stations blocked (BLOCKERS.md); perforations, casing, frac in |
 | 4 | formations: crosswalk, picks, surfaces, cross-validation, sections, measurements | done |
-| 5 | production and operators | summaries on basis, comparisons, colouring; monthly series and P-5 next |
+| 5 | production and operators | done: months, figures, four fits, allocation (modelled), groups, type curves, P-5 |
 | 6 | minerals and land | survey polygon, acreage, footage under, P-16 tracts, county research link |
 | 7 | water | completion water, intensity, planned demand, drillers' reports in 3D |
 | 8 | screener, sentence-to-filters, stories | done; activity articles and economics next |
@@ -30,8 +30,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Monthly production series for the scene's leases from the held Production Data Query dump, and decline fits.
-2. Operator Commission numbers (P-5) by lease, from the same dump, under the data rules.
-3. Survey stations by a person's upload (a review queue), since automated retrieval is barred.
-4. Basin-scale tiles for counties at a time (aggregated draw, level of detail).
-5. Activity articles from the store's new permits and completions, held for review, never published.
+1. Survey stations by a person's upload (a review queue), since automated retrieval is barred.
+2. Basin-scale tiles for counties at a time (aggregated draw, level of detail).
+3. Activity articles from the store's new permits and completions, held for review, never published.
+4. Economics scenarios on the fitted curves, every input stated, never called verified.
+5. Formation thickness and structure contours; leases and units from the county research.

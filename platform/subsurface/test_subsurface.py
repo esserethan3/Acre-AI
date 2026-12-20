@@ -495,6 +495,121 @@ try:
 except Exception as exc:  # noqa: BLE001
     check(False, f"the Martin County scene builds ({type(exc).__name__}: {exc})")
 
+# ------------------------------------------------------------------------------------------------ production --
+print("production")
+import numpy as np  # noqa: E402
+
+from subsurface import prodmonthly as PM, production as PR  # noqa: E402
+
+qi, di, bq = 800.0, 2.0, 0.9
+r0 = PR.rate("hyperbolic", [0.0, 1.0], qi, di, bq)
+check(close(float(r0[0]), qi) and close(float(r0[1]), qi / (1 + bq * di) ** (1 / bq), 1e-9),
+      "Arps' hyperbolic curve")
+_h0 = float(PR.rate("hyperbolic", [1.0], qi, di, 1e-6)[0])
+_e1 = float(PR.rate("exponential", [1.0], qi, di, 0)[0])
+_h1 = float(PR.rate("hyperbolic", [2.0], qi, di, 1.0)[0])
+_hm = float(PR.rate("harmonic", [2.0], qi, di, 1)[0])
+check(
+    close(_h0, _e1, 1e-2) and close(_h1, _hm, 1e-9),
+    "the hyperbolic tends to the exponential as b falls to nought, and is the harmonic at b of one",
+)
+ts = (di / PR.D_MIN - 1) / (bq * di)
+qa, qb = (float(v) for v in PR.rate("modified_hyperbolic", [ts - 1e-7, ts + 1e-7], qi, di, bq))
+d_at = di / (1 + bq * di * ts)
+check(
+    close(qa, qb, 1e-6) and close(d_at, PR.D_MIN, 1e-12),
+    "the modified hyperbolic turns exponential where the decline reaches its terminal rate, without a step",
+)
+
+
+def _synthetic(months, f, start=202001):
+    out, ym = [], start
+    for i in range(months):
+        q = f(i / 12.0)
+        out.append([ym, int(round(q * PR.days_in(ym))), 0, 0, int(round(q * PR.days_in(ym) * 1.5))])
+        ym = PR.ym_add(ym, 1)
+    newest = PR.ym_str(PR.ym_add(start, months - 1))
+    return {"basis": "well", "months": out, "leases": [], "newest_month": newest}
+
+
+syn = _synthetic(36, lambda t: float(PR.rate("hyperbolic", [t], qi, di, bq)[0]))
+fz = PR.fit(syn)
+hy = fz["models"]["hyperbolic"]
+check(
+    fz["state"] == "fitted" and abs(hy["qi_bpd"] / qi - 1) < 0.01 and abs(hy["di_nominal_a_year"] / di - 1) < 0.02
+    and abs(hy["b"] - bq) < 0.03 and hy["r2_log"] > 0.999,
+    f"a fit recovers a known hyperbolic decline (qi {hy['qi_bpd']}, Di {hy['di_nominal_a_year']}, b {hy['b']})",
+)
+check(fz["best_by_aic"] in ("hyperbolic", "modified_hyperbolic") and fz["models"]["exponential"]["aic"] > hy["aic"],
+      "and the hyperbolic fits it better than the exponential by AIC")
+fc = hy["forecast"]
+check(fc["modelled_recovery_bbl"] > fc["reported_to_date_bbl"] and "not reserves" in fc["said_as"],
+      "a forecast adds modelled months to the reported ones and says it is not reserves")
+gap = _synthetic(14, lambda t: 300.0)
+gap["months"] = [m for i, m in enumerate(gap["months"]) if i != 5]
+gap["months"][7] = [gap["months"][7][0], 0, 0, 0, 0]
+sh = PR.metrics(gap)["shut_in"]
+check(sh["months_without_a_report"] == 1 and sh["months_shut_in"] == 1,
+      "a month with no filed report is unknown, a filed nought is a shut-in month: neither is taken for the other")
+short = _synthetic(6, lambda t: 300.0)
+check(PR.fit(short)["state"] == "not fitted" and "too few" in PR.fit(short)["reason"], "too few months are not fitted")
+lease = dict(syn, basis="lease")
+check(PR.fit(lease)["state"] == "not fitted" and PR.metrics(lease, completed_ft=10000)["per_1000_ft"] is None,
+      "a shared lease's months are not fitted and give no per-foot figure")
+check(PM.lease_key("O", "10", "59378") == "O-10-059378" and PM.lease_key("X", "10", "1") is None
+      and PM._runs([(202001, "1"), (202002, "1"), (202003, "2")]) == [[202001, 202002, "1"], [202003, 202003, "2"]],
+      "the extract's lease keys and its operator runs")
+ex = PM.load_all()
+rec = ex[0]["meta"]["reconciled_with_store"] if ex else {}
+check(bool(ex) and rec["differ"] == 0 and rec["same"] > 100,
+      f"the months held add up to the wells store's own sums ({rec})")
+al = PR.allocate("O-10-059378")
+check(al.get("state") == "modelled" and al["reconciled"]["largest_miss"] < 1e-6 and set(al["methods"]) ==
+      set(PR.ALLOC_METHODS), "an allocation gives out a lease's months by three rules, each adding back to the lease")
+moved = [x for x in al["bores"] if x["moved_to_own_lease"]]
+check(bool(moved) and all(x["end"] is not None for x in moved),
+      "a bore's share of a lease ends when it reports on a lease of its own")
+old = PR.series("31732783")
+check(old is not None and old["before_the_dump"] and PR.fit(old)["state"] == "not fitted"
+      and all(v is None for v in PR.metrics(old)["first_months"].values()),
+      "a well on production before the dump begins has no first months and no fitted decline")
+try:
+    wp = [w for w in sc["wells"] if ((w.get("production") or {}).get("monthly") or {}).get("held")]
+    dec = [w for w in wp if w["production"]["monthly"].get("decline")]
+    alw = [w for w in wp if w["production"]["monthly"].get("allocated")]
+    check(len(wp) > 50 and len(dec) >= 10 and len(alw) >= 20,
+          f"the scene's wells carry their months' figures ({len(wp)}), fits ({len(dec)}) and allocations ({len(alw)})")
+    check(all(w["production"]["monthly"]["basis"] == "well" for w in dec),
+          "only a well's own months are fitted")
+    check(all(w["production"]["monthly"]["metrics"].get("per_1000_ft") is None
+              for w in wp if w["production"]["monthly"]["basis"] == "lease"),
+          "a shared lease gives no well a per-foot figure")
+    cmpd = PR.compare(sc["wells"], "landing")
+    check(cmpd["groups"] and all(g["well_basis"] + g["lease_basis"] + g["without_months"] <= g["bores"]
+                                 for g in cmpd["groups"].values()), "the groups count their bores by basis")
+    ops = PR.operators(sc["wells"])
+    o1 = ops["operators"][0]
+    keys = {L["lease"] for w in sc["wells"] for L in (((w.get("production") or {}).get("monthly") or {}).get("leases")
+                                                       or []) if L.get("operator_no") == o1["operator_no"]}
+    tots = [PR.lease_total(k) for k in keys]
+    tot = sum(t[0] + t[2] for t in tots if t)
+    check(o1["leases_liquids_bbl"] == tot and all(str(r["operator_no"]).isdigit() for r in ops["operators"]),
+          "an operator's figure sums its leases once each, and the operator is a number")
+    items = []
+    for w in dec:
+        se = PR.series(w["api8"]) if w["horizontal"] else None
+        if se is not None:
+            items.append((se, SC.completed_length(w)[0]))
+    tcv = PR.type_curve(items, months=24)
+    ordered = all((c["n"] == 0) or (c["p90"] <= c["p50"] <= c["p10"]) for c in tcv["curve"])
+    check(tcv["bores"] > 0 and ordered and all(c["n"] <= tcv["bores"] for c in tcv["curve"]),
+          "the type curve's P90, P50 and P10 are in order")
+    blob = json.dumps([PR.operators(sc["wells"]), PR.compare(sc["wells"], "operator"),
+                       [PR.series(w["api8"]) for w in wp[:30]]]).upper()
+    check(not any(n in blob for n in names if len(n) > 3), "no operator or lease name reaches the production figures")
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the scene's production figures ({type(exc).__name__}: {exc})")
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402
@@ -526,6 +641,21 @@ try:
     check(r.status_code == 422, "a point outside Texas is refused")
     r = cl.get("/api/v1/subsurface/water/demand", params={"pid": "tx:48317:a346:bB:s70", "lateral_ft": 10000})
     check(r.status_code == 200 and r.json()["intensity"]["n"] > 5, "water demand from the area's disclosures")
+    pid = "tx:48317:a346:bB:s70"
+    hz = next(w for w in sc["wells"] if ((w.get("production") or {}).get("monthly") or {}).get("decline")
+              and w["horizontal"])
+    r = cl.get("/api/v1/subsurface/production", params={"pid": pid, "api": hz["api"]})
+    j = r.json()
+    check(r.status_code == 200 and j["state"] == "reported" and j["fit"]["state"] == "fitted"
+          and len(j["curves"]["modified_hyperbolic"]) > 12, "a well's months, figures and fitted curves")
+    r = cl.get("/api/v1/subsurface/production/compare", params={"pid": pid, "by": "nonsense"})
+    check(r.status_code == 422, "an unknown grouping is refused")
+    r = cl.get("/api/v1/subsurface/production/typecurve", params={"pid": pid, "months": 500})
+    check(r.status_code == 422, "a type curve past ten years is refused")
+    r = cl.get("/api/v1/subsurface/operators", params={"pid": pid})
+    check(r.status_code == 200 and r.json()["operators"], "the operators by number")
+    r = cl.get("/api/v1/subsurface/production/area", params={"pid": pid})
+    check(r.status_code == 200 and r.json()["wells"], "every well's months, compactly")
     r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
     check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
     API.bind(current=lambda req: {"workspace": {"plan": "basic"}, "id": 1})

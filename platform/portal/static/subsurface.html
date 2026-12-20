@@ -60,10 +60,27 @@
       <label>Colour by <select id="colorBy">
         <option value="class">Geometry class</option><option value="status">Status</option>
         <option value="landing">Landing unit</option><option value="year">Completion year</option>
-        <option value="cum_oil">Cumulative oil</option><option value="first12_oil">First 12 months' oil</option>
-        <option value="lateral">Lateral length</option><option value="water">Completion water</option>
-        <option value="intensity">Water per lateral foot</option>
+        <optgroup label="Production (a well's own)">
+          <option value="cum_oil">Cumulative oil</option><option value="first12_oil">First 12 months' oil</option>
+          <option value="per1000_first12">First 12 months a 1,000 ft</option><option value="per1000_cum">To date a 1,000 ft</option>
+          <option value="month_oil">Oil in the timeline's month</option><option value="gor">Gas-oil ratio</option>
+          <option value="water_cut">Water cut (well test)</option>
+        </optgroup>
+        <optgroup label="Modelled">
+          <option value="decline">First-year decline (fitted)</option><option value="eur">Modelled recovery (not reserves)</option>
+        </optgroup>
+        <optgroup label="Operator and completion">
+          <option value="operator">Operator number (P-5)</option>
+          <option value="lateral">Lateral length</option><option value="tvd">Landing depth (TVD)</option>
+          <option value="water">Completion water</option><option value="intensity">Water per lateral foot</option>
+          <option value="proppant">Proppant per lateral foot</option>
+        </optgroup>
       </select></label>
+      <label>Percentile within <select id="compareIn">
+        <option value="scene">the whole scene</option><option value="landing">each landing unit</option>
+        <option value="vintage">each completion year</option><option value="lateral">each lateral band</option>
+      </select></label>
+      <label class="small"><input type="checkbox" id="useAlloc"> Colour shared-lease wells by the modelled allocation</label>
       <label>Vertical exaggeration <output id="veOut">1×</output><input id="ve" type="range" min="1" max="10" step="0.5" value="1"></label>
       <label>Underground opacity <output id="ugOut">70%</output><input id="ug" type="range" min="10" max="100" step="5" value="70"></label>
       <label>Surface opacity <output id="sfOut">35%</output><input id="sf" type="range" min="0" max="100" step="5" value="35"></label>

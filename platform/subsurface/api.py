@@ -15,6 +15,11 @@ scene. Nothing here writes to the portal's database.
     POST /screen/parse   {"q": "..."}              a sentence read into those filters, deterministically, never answered
     GET  /report?pid=&fmt=html|md|json             the property's subsurface report (report.py)
     GET  /export?pid=&fmt=csv|geojson|kml|points   the wells, their paths and their model points
+    GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
+    GET  /production/area?pid=                     every well's months, compactly, for colouring by a month
+    GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
+    GET  /production/typecurve?pid=&unit=&...      P90, P50 and P10 by month since first production
+    GET  /operators?pid=                           the wells by operator number (P-5), numbers only
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
+from . import production as PR
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -270,3 +276,121 @@ def export(request: Request, pid: str, fmt: str = "csv", radius_mi: float | None
     return Response(
         body, media_type=mt, headers={"Content-Disposition": f'attachment; filename="subsurface_{name}.{ext}"'}
     )
+
+
+def _months_or_none(w: dict) -> dict | None:
+    return PR.series(w["api8"])
+
+
+@router.get("/production")
+def production(request: Request, pid: str, api: str, bootstrap: bool = False, radius_mi: float | None = None):
+    _user(request)
+    sc = scene_for(pid, _radius(radius_mi))
+    w = _well(sc, api)
+    s = _months_or_none(w)
+    if s is None:
+        return {
+            "api": w["api"],
+            "state": "unavailable",
+            "why": "no extract of the production dump holds this well's months (prodmonthly.py)",
+            "summary": w.get("production"),
+        }
+    ft, basis = SC.completed_length(w)
+    r = store.well(w["api8"]) or {}
+    m = PR.metrics(s, completed_ft=ft if w.get("horizontal") else None, completed_basis=basis,
+                   test=r.get("test") if isinstance(r.get("test"), dict) else None)
+    f = PR.fit(s)
+    al = PR.allocated_series(w["api8"], s) if w.get("horizontal") else None
+    allocated = None
+    if al:
+        allocated = {
+            "lease": al["lease"],
+            "allocation": al["allocation"],
+            "bores": al["bores"],
+            "methods": {meth: {"months": ser["months"], "note": ser["note"],
+                               "metrics": PR.metrics(ser, completed_ft=ft, completed_basis=basis)}
+                        for meth, ser in al["series"].items()},
+        }
+    return {
+        "api": w["api"],
+        "state": "reported" if m.get("state") == "reported" else "unavailable",
+        "series": s,
+        "metrics": m,
+        "fit": f,
+        "allocated": allocated,
+        "curves": {model: PR.curve_points(s, f, model) for model in PR.MODELS},
+        "bootstrap": PR.bootstrap(s) if bootstrap else None,
+        "events": [e for e in w.get("events") or [] if e.get("kind") in ("spud", "frac_job", "completed",
+                                                                          "first_production", "plugged", "shut_in")],
+        "summary": {k: v for k, v in (w.get("production") or {}).items() if k != "monthly"},
+    }
+
+
+@router.get("/production/area")
+def production_area(request: Request, pid: str, radius_mi: float | None = None):
+    _user(request)
+    return PR.area_months(scene_for(pid, _radius(radius_mi))["wells"])
+
+
+@router.get("/production/compare")
+def production_compare(request: Request, pid: str, by: str = "landing", horizontal_only: bool = True,
+                       radius_mi: float | None = None):
+    _user(request)
+    try:
+        return PR.compare(scene_for(pid, _radius(radius_mi))["wells"], by, horizontal_only)
+    except KeyError as e:
+        raise HTTPException(422, str(e).strip("'\""))
+
+
+@router.get("/production/typecurve")
+def production_typecurve(
+    request: Request,
+    pid: str,
+    unit: str | None = None,
+    since: str | None = None,
+    until: str | None = None,
+    min_lateral_ft: float | None = None,
+    max_lateral_ft: float | None = None,
+    months: int = 36,
+    per_1000_ft: bool = True,
+    radius_mi: float | None = None,
+):
+    _user(request)
+    if not 6 <= months <= 120:
+        raise HTTPException(422, "months is from 6 to 120")
+    sc = scene_for(pid, _radius(radius_mi))
+    items = []
+    picked = []
+    for w in sc["wells"]:
+        if not w.get("horizontal") or w.get("class") not in ("A", "B"):
+            continue
+        if unit and (w.get("landing") or {}).get("unit") != unit:
+            continue
+        c = (w.get("dates") or {}).get("completed") or ""
+        if since and (not c or c[: len(since)] < since):
+            continue
+        if until and (not c or c[: len(until)] > until):
+            continue
+        lat = (w.get("depths") or {}).get("lateral_ft")
+        if min_lateral_ft and not (lat and lat >= min_lateral_ft):
+            continue
+        if max_lateral_ft and not (lat and lat <= max_lateral_ft):
+            continue
+        s = _months_or_none(w)
+        if s is None:
+            continue
+        ft, _b = SC.completed_length(w)
+        items.append((s, ft))
+        picked.append(w["api"])
+    out = PR.type_curve(items, months=months, per_1000_ft=per_1000_ft)
+    out["filters"] = {"unit": unit, "since": since, "until": until, "min_lateral_ft": min_lateral_ft,
+                      "max_lateral_ft": max_lateral_ft}
+    out["wells"] = picked
+    return out
+
+
+@router.get("/operators")
+def operators(request: Request, pid: str, radius_mi: float | None = None):
+    _user(request)
+    return PR.operators(scene_for(pid, _radius(radius_mi))["wells"])
+

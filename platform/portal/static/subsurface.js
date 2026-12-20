@@ -18,6 +18,7 @@ const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
   layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, picks: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, secAz: '', secW: 1000, filters: {},
+  compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
 
 // ------------------------------------------------------------------------------------------------ the renderer ---
@@ -74,12 +75,52 @@ function rampColor(f) {
   f = Math.min(1, Math.max(0, f)); const i = f * (RAMP.length - 1), lo = Math.floor(i), hi = Math.min(RAMP.length - 1, lo + 1);
   return new THREE.Color(RAMP[lo]).lerp(new THREE.Color(RAMP[hi]), i - lo);
 }
+// each numeric colour mode: its unit, and what the figure is (said on the legend)
+const RAMP_MODES = {
+  cum_oil: ['bbl', 'a well\'s own oil to date; a lease of several wells is shared and not coloured'],
+  first12_oil: ['bbl', 'a well\'s own first twelve months\' oil; a shared lease is not coloured'],
+  per1000_first12: ['bbl / 1,000 ft', 'first twelve months\' oil and condensate a thousand completed feet, a well\'s own'],
+  per1000_cum: ['bbl / 1,000 ft', 'oil and condensate to date a thousand completed feet, a well\'s own'],
+  month_oil: ['bbl', 'oil and condensate reported for the timeline\'s month (the newest held without a date)'],
+  gor: ['scf/bbl', 'gas-oil ratio to date, a well\'s own'],
+  decline: ['%', 'first-year decline of the fitted curve (modelled)'],
+  eur: ['bbl', 'modelled recovery from the fitted curve: a research estimate, not reserves'],
+  water_cut: ['%', 'water cut of the latest well test filed, not a production volume'],
+  tvd: ['ft', 'landing true vertical depth, as drawn'],
+  lateral: ['ft', 'lateral length on file'], water: ['gal', 'completion water (FracFocus base water)'],
+  intensity: ['gal/ft', 'completion water a lateral foot'], proppant: ['lb/ft', 'proppant a lateral foot (FracFocus)'],
+  year: ['', 'completion year'],
+};
 const CAT = ['#ffb648', '#38c6d9', '#b48cff', '#39d07a', '#ff7a7a', '#e2d36b', '#7fa7ff', '#f29bd2', '#9aa6b4', '#62d6b4'];
+function mon(w) { return ((w.production || {}).monthly) || {}; }
+function own(w) { const mo = mon(w); return mo.held ? mo.basis === 'well' : (w.production || {}).basis === 'well'; }
+function monthOil(w) {    // the month's oil and condensate at the timeline's date, a well's own months only
+  const a = state.area; if (!a || !own(w)) return null;
+  const e = a.wells[w.api]; if (!e || !e.months) return null;
+  const t = state.time ? +state.time.slice(0, 7).replace('-', '') : (a.newest_month ? +a.newest_month.replace('-', '') : null);
+  if (!t) return null;
+  const row = e.months.find(r => r[0] === t);
+  return row ? row[1] : (e.months.length && e.months[0][0] <= t ? 0 : null);
+}
+function allocPer(w, k) {    // a shared-lease well's modelled figure, only where the viewer asks for allocations
+  const a = mon(w).allocated; if (!state.useAlloc || !a || !a.methods || !a.methods.test) return null;
+  return a.methods.test[k] ?? null;
+}
 function metric(w, m) {
   const p = w.production || {}, c = w.completion || {}, f = c.frac || {};
+  const mm = mon(w).metrics || {}, dc = mon(w).decline || {}, per = mm.per_1000_ft || {};
   switch (m) {
-    case 'cum_oil': return p.cumulative ? p.cumulative.oil_bbl : null;
-    case 'first12_oil': return p.first_12_months ? p.first_12_months.oil_bbl : null;
+    case 'cum_oil': return own(w) && p.cumulative ? p.cumulative.oil_bbl : null;
+    case 'first12_oil': return own(w) && p.first_12_months ? p.first_12_months.oil_bbl : null;
+    case 'per1000_first12': return per.first_12_liquids_bbl ?? allocPer(w, 'first_12_per_1000_ft');
+    case 'per1000_cum': return per.cumulative_liquids_bbl ?? allocPer(w, 'cumulative_per_1000_ft');
+    case 'gor': return own(w) ? (mm.gor_scf_per_bbl ?? null) : null;
+    case 'decline': return (dc.first_year_decline ?? null) === null ? null : dc.first_year_decline * 100;
+    case 'eur': return dc.modelled_recovery_bbl ?? null;
+    case 'month_oil': return monthOil(w);
+    case 'water_cut': { const t = mm.water_cut_from_test; return t && t.value !== null && t.value !== undefined ? t.value * 100 : null; }
+    case 'tvd': return (w.derived || {}).landing_tvd_ft ?? null;
+    case 'proppant': return (f.proppant_lb && (w.depths || {}).lateral_ft) ? f.proppant_lb / w.depths.lateral_ft : null;
     case 'lateral': return (w.depths || {}).lateral_ft ?? null;
     case 'water': return f.base_water_gal ?? null;
     case 'intensity': return (f.base_water_gal && (w.depths || {}).lateral_ft) ? f.base_water_gal / w.depths.lateral_ft : null;
@@ -87,25 +128,44 @@ function metric(w, m) {
   }
   return null;
 }
-function rankOf(m) {   // percentile within the scene's wells that have the value; the others drawn grey
-  const vals = state.sc.wells.map(w => metric(w, m)).filter(v => v !== null && v !== undefined).sort((a, b) => a - b);
-  return v => (v === null || v === undefined || !vals.length) ? null : (vals.length === 1 ? 0.5 : vals.findIndex(x => x >= v) / (vals.length - 1));
+const BANDS = [[0, 5000], [5000, 7500], [7500, 10000], [10000, 12500], [12500, 15000], [15000, 1e9]];
+function groupOf(w, g) {   // the comparison group a percentile is read within
+  if (g === 'landing') return (w.landing || {}).unit || null;
+  if (g === 'vintage') { const d = (w.dates || {}).completed; return d ? d.slice(0, 4) : null; }
+  if (g === 'lateral') { const l = (w.depths || {}).lateral_ft; const b = l ? BANDS.find(([a, z]) => l >= a && l < z) : null; return b ? b[0] : null; }
+  return 'scene';
+}
+function rankOf(m) {   // percentile within the well's comparison group, among wells that have the value; the others grey
+  const g = state.compareIn || 'scene', groups = {};
+  for (const w of state.sc.wells) {
+    const v = metric(w, m), k = groupOf(w, g);
+    if (v === null || v === undefined || k === null) continue;
+    (groups[k] = groups[k] || []).push(v);
+  }
+  Object.values(groups).forEach(a => a.sort((x, y) => x - y));
+  state.groupSizes = Object.fromEntries(Object.entries(groups).map(([k, a]) => [k, a.length]));
+  return (v, w) => {
+    if (v === null || v === undefined) return null;
+    const a = groups[w ? groupOf(w, g) : 'scene']; if (!a || !a.length) return null;
+    return a.length === 1 ? 0.5 : a.findIndex(x => x >= v) / (a.length - 1);
+  };
 }
 function catKey(w, m) {
   if (m === 'class') return w.class;
   if (m === 'status') return w.status.split(' (')[0].split(' since')[0];
   if (m === 'landing') return (w.landing || {}).unit || (w.horizontal ? 'not read' : 'vertical');
+  if (m === 'operator') { const mo = mon(w); return mo.held ? (mo.operator_no ? 'P-5 ' + mo.operator_no : (mo.operators_now || []).length > 1 ? 'more than one' : 'none on file') : 'no months held'; }
   return null;
 }
 function wellColor(w) {
   const m = state.colorBy;
   if (m === 'class') return new THREE.Color(CLASS_COLOR[w.class]);
-  if (m === 'status' || m === 'landing') {
+  if (m === 'status' || m === 'landing' || m === 'operator') {
     const keys = state.catKeys || [];
     const k = catKey(w, m), i = keys.indexOf(k);
     return new THREE.Color(i < 0 ? '#9aa6b4' : CAT[i % CAT.length]);
   }
-  return rampColor(state.rank ? state.rank(metric(w, m)) : null);
+  return rampColor(state.rank ? state.rank(metric(w, m), w) : null);
 }
 
 // ------------------------------------------------------------------------------------------------ the scene ---
@@ -141,8 +201,8 @@ function buildWells() {
   for (const k of ['wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'marks']) clearGroup(groups[k]);
   pickables.length = 0;
   const sc = state.sc;
-  if (['cum_oil', 'first12_oil', 'lateral', 'water', 'intensity', 'year'].includes(state.colorBy)) state.rank = rankOf(state.colorBy);
-  if (['status', 'landing'].includes(state.colorBy)) {
+  if (RAMP_MODES[state.colorBy]) state.rank = rankOf(state.colorBy);
+  if (['status', 'landing', 'operator'].includes(state.colorBy)) {
     const cnt = {}; sc.wells.forEach(w => { const k = catKey(w, state.colorBy); cnt[k] = (cnt[k] || 0) + 1; });
     state.catKeys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
   }
@@ -498,15 +558,7 @@ function inspector() {
     f.base_water_gal && dep.lateral_ft && ['Water per lateral foot', fmt(f.base_water_gal / dep.lateral_ft, 0, 'gal/ft')],
     f.proppant_lb && ['Proppant', `${fmt(f.proppant_lb)} lb (${esc(f.proppant_basis || '')})`],
     f.start && ['Frac job', `${esc(f.start)} to ${esc(f.end || '?')}`], f.tvd_ft && ['TVD on the disclosure', fmt(f.tvd_ft, 0, 'ft')]]);
-  if (p) {
-    h += '<h4>Production</h4>' + `<div class="note">${esc(p.note)}${p.shared ? ' — <b>shared</b>' : ''}. ${esc(p.source)}.</div>` + dl([
-      ['Basis', esc(p.basis)], ['Months on file', fmt(p.months)], ['First month', esc(p.first_month || '—')], ['Last month', esc(p.last_month || '—')],
-      ['Cumulative oil', vol((p.cumulative || {}).oil_bbl, 'bbl')], ['Cumulative gas', vol((p.cumulative || {}).gas_mcf, 'mcf')],
-      ['First 12 months, oil', vol((p.first_12_months || {}).oil_bbl, 'bbl')],
-      ['Last 12 months, oil + condensate', vol((p.last_12_months || {}).oil_and_condensate_bbl, 'bbl')],
-      ['Peak month', p.peak_month ? `${fmt(p.peak_month.oil_and_condensate_bbl)} bbl (${esc(p.peak_month.month)})` : '—'],
-      p.cumulative && dep.lateral_ft && p.basis === 'well' && ['Cum oil per 1,000 lateral ft', fmt(p.cumulative.oil_bbl / dep.lateral_ft * 1000, 0, 'bbl')]]);
-  }
+  h += productionHtml(w);
   const tops = (w.formations || {}).tops || [];
   if (tops.length) h += '<h4>Formation tops filed</h4>' + dl(tops.map(t => [t.unit, t.depth_ft ? `${fmt(t.depth_ft)} ft${t.subsea_ft !== null ? ' (' + fmt(t.subsea_ft) + ' subsea)' : ''}` : 'no depth'])) + `<div class="note">${esc(w.formations.basis)}${w.formations.names_not_read ? '; ' + w.formations.names_not_read + ' name(s) not read' : ''}.</div>`;
   h += '<h4>The property</h4>' + dl([['Surface location on it', rel.surface_on_property === undefined ? '—' : rel.surface_on_property ? 'yes' : 'no'],
@@ -521,8 +573,100 @@ function inspector() {
   h += '<h4>Documents</h4><ul>' + (w.documents || []).map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a> <span class="muted">${esc(d.how || '')}</span></li>`).join('') + '</ul>';
   h += `<p><button id="btnSecLat">Section along this lateral</button> <button id="btnClear">Clear selection</button></p>`;
   el.innerHTML = h;
+  loadProduction(w);
   $('#btnClear').onclick = () => select(null);
   $('#btnSecLat').onclick = () => { $('#secAz').value = 'lat'; state.secAz = 'lat'; updateClip(); faceSection(); };
+}
+const FIRST = { 1: 'about 30 days', 3: 'about 90 days', 6: 'about 180 days', 12: 'about 365 days' };
+function productionHtml(w) {
+  const p = w.production, mo = mon(w), dep = w.depths || {};
+  if (!p && !mo.held) return '';
+  let h = '<h4>Production</h4>';
+  if (!mo.held) {
+    if (!p) return h + '<div class="note">No production on file.</div>';
+    return h + `<div class="note">${esc(p.note)}${p.shared ? ' — <b>shared</b>' : ''}. ${esc(p.source)}. ${esc((p.monthly || {}).why || '')}.</div>` + dl([
+      ['Basis', esc(p.basis)], ['Months on file', fmt(p.months)], ['First month', esc(p.first_month || '—')], ['Last month', esc(p.last_month || '—')],
+      ['Cumulative oil', vol((p.cumulative || {}).oil_bbl, 'bbl')], ['Cumulative gas', vol((p.cumulative || {}).gas_mcf, 'mcf')]]);
+  }
+  const mm = mo.metrics || {}, c = mm.cumulative || {}, fm = mm.first_months || {}, per = mm.per_1000_ft, L0 = (mo.leases || [])[0] || {};
+  const basisSaid = mo.basis === 'well' ? "this well's own production, as reported" : `the lease's production, shared by its ${L0.bores_on_it} bores and never split here`;
+  h += `<div class="note"><b>${esc(basisSaid)}</b>. Months from the Commission's production dump (extracted ${esc((mo.dump || {}).extract_date || '?')}, to ${esc(mo.newest_month || '?')}). A month with no filed report is unknown, not nought.</div>`;
+  const wc = mm.water_cut_from_test;
+  h += dl([
+    ['Lease', (mo.leases || []).map(L => `<code>${esc(L.lease)}</code> ${esc(L.kind)}, ${L.bores_on_it} bore${L.bores_on_it === 1 ? '' : 's'}`).join('<br>') || '—'],
+    ['P-5 operator', (mo.operators_now || []).length ? mo.operators_now.map(esc).join(', ') + ' <span class="muted">the lease\'s now; no names</span>' : 'none on file'],
+    mm.state === 'reported' && ['Months', `${esc(mm.first_month)} to ${esc(mm.last_month)}, ${mm.producing_months} with production`],
+    mm.state !== 'reported' && ['Months', esc(mm.note || 'none on file')],
+    mm.state === 'reported' && ['To date', `${fmt(c.liquids_bbl)} bbl oil and condensate · ${fmt(c.gas_all_mcf)} mcf gas`],
+    mm.state === 'reported' && ['First 3, 6, 12 months', mm.first_months_note ? 'not this lease\'s first months (below)' : [3, 6, 12].map(n => fm[n] ? fmt(fm[n].liquids_bbl) : 'not yet').join(' · ') + ' bbl <span class="muted">about 90, 180 and 365 days; the first month may be partial</span>'],
+    mm.peak && ['Best early month', `${fmt(mm.peak.liquids_bbl)} bbl (${esc(mm.peak.month)}), about ${fmt(mm.peak.liquids_bpd)} bbl a day over the month`],
+    mm.state === 'reported' && ['Gas-oil ratio', mm.gor_scf_per_bbl === null || mm.gor_scf_per_bbl === undefined ? 'no oil on file' : `${fmt(mm.gor_scf_per_bbl)} scf/bbl to date · ${fmt(mm.gor_last_12_scf_per_bbl)} the last 12 months`],
+    ['Water cut', wc && wc.value !== null && wc.value !== undefined ? `${fmt(wc.value * 100)}% on the ${esc(wc.form)} test of ${esc(wc.date)} <span class="muted">a test, not a volume</span>` : 'no test on file; production reports carry no water'],
+    mm.shut_in && (mm.shut_in.months_shut_in || mm.shut_in.months_without_a_report || mm.shut_in.nought_since) && ['Shut in', `${mm.shut_in.months_shut_in} month${mm.shut_in.months_shut_in === 1 ? '' : 's'} reported at nought${mm.shut_in.months_without_a_report ? '; ' + mm.shut_in.months_without_a_report + ' with no report' : ''}${mm.shut_in.nought_since ? '; nought since ' + esc(mm.shut_in.nought_since) : ''}`],
+    per && ['A 1,000 completed ft', `${fmt(per.first_12_liquids_bbl)} bbl first 12 months · ${fmt(per.cumulative_liquids_bbl)} bbl to date <span class="muted">${esc(per.length_basis)}, ${fmt(per.length_ft)} ft</span>`],
+  ]);
+  if (mo.own_months_start_late) h += `<div class="note">${esc(mo.own_months_start_late.said_as)}.</div>`;
+  if ((mo.also_on || []).length) h += `<div class="note">Also on ${mo.also_on.map(L => `lease <code>${esc(L.lease)}</code> (${L.bores_on_it} bores, ${fmt(L.liquids_bbl)} bbl)`).join(', ')}: that lease's months are its own and are not added here.</div>`;
+  if (mo.decline) h += `<div class="note"><b>Fitted decline (modelled)</b>, modified hyperbolic over ${mo.decline.months_fitted} months: first-year decline ${fmt(mo.decline.first_year_decline * 100)}%, b ${fmt(mo.decline.b, 2)}, R² ${fmt(mo.decline.r2_log, 2)} on the logarithm; modelled recovery ${fmt(mo.decline.modelled_recovery_bbl)} bbl, a research estimate and not reserves.</div>`;
+  if (mo.allocated) {
+    const r = mo.allocated.range || {}, rg = k => r[k] ? `${fmt(r[k][0])}–${fmt(r[k][1])}` : 'not on file';
+    h += `<div class="note"><b>Allocated (modelled)</b>: the lease's months given out among the ${mo.allocated.bores_sharing} bores that report on it${mo.allocated.bores_on_lease !== mo.allocated.bores_sharing ? ` (the completion table lists ${mo.allocated.bores_on_lease})` : ''} by three rules (well test, equal shares, completed length). First 12 months ${rg('first_12_liquids_bbl')} bbl; a 1,000 ft ${rg('first_12_per_1000_ft')} bbl; to date ${rg('cumulative_liquids_bbl')} bbl. The spread is the allocation's uncertainty; none of it is a reported figure.</div>`;
+  }
+  h += `<div class="chartbar"><label><input type="checkbox" id="pcLog" checked> log</label> <label><input type="checkbox" id="pcCum"> cumulative</label> <label><input type="checkbox" id="pcFit" ${mo.decline ? 'checked' : ''}> fitted curves</label> <label><input type="checkbox" id="pcAlloc" ${mo.allocated ? 'checked' : 'disabled'}> allocated</label> <button id="pcBoot" ${mo.decline ? '' : 'disabled'}>Spread of the fit</button></div>`;
+  h += '<canvas id="prodChart" class="chart" role="img" aria-label="Monthly production"></canvas><div id="prodKey"></div><div id="prodHover" class="muted small">&nbsp;</div><div id="prodFit"></div>';
+  return h;
+}
+const FIT_COLORS = { exponential: '#7fa7ff', harmonic: '#b48cff', hyperbolic: '#ff7a7a', modified_hyperbolic: '#f2d23d' };
+const daysIn = ym => { const t = String(ym).replace('-', ''); return new Date(+t.slice(0, 4), +t.slice(4, 6), 0).getDate(); };
+async function loadProduction(w) {
+  const cv = $('#prodChart'); if (!cv) return;
+  let d = state.prodCache[w.api8];
+  if (!d) {
+    try { d = await (await fetch(`${API}/production?pid=${encodeURIComponent(PID)}&api=${encodeURIComponent(w.api)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`)).json(); } catch (e) { d = null; }
+    state.prodCache[w.api8] = d;
+  }
+  if (state.selected === null || state.sc.wells[state.selected] !== w || !$('#prodChart')) return;
+  if (!d || d.state !== 'reported') { $('#prodChart').replaceWith(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'No months to draw: ' + ((d || {}).why || ((d || {}).metrics || {}).note || 'none on file') + '.' })); return; }
+  const draw = () => {
+    const log = $('#pcLog').checked, cum = $('#pcCum').checked, fit = $('#pcFit').checked && !cum, al = $('#pcAlloc').checked;
+    const seriesOf = (rows, f) => { let t = 0; return rows.map(r => { const v = f(r); return [mIndex(r[0]), cum ? (t += v) : v]; }); };
+    const lines = [];
+    const lname = d.series.basis === 'well' ? '' : " (the lease's)";
+    lines.push({ name: 'oil + condensate, bbl' + lname, color: '#f2b33d', pts: seriesOf(d.series.months, r => r[1] + r[3]) });
+    lines.push({ name: 'gas, mcf' + lname, color: '#36b3a6', pts: seriesOf(d.series.months, r => r[2] + r[4]), width: 1.2 });
+    if (al && d.allocated) {
+      const ms = d.allocated.methods, mid = ms.test.months, idx = {};
+      for (const k of Object.keys(ms)) ms[k].months.forEach(r => { (idx[r[0]] = idx[r[0]] || []).push(r[1] + r[3]); });
+      let tl = 0, th = 0; const lo = [], hi = [];
+      Object.keys(idx).map(Number).sort((a, b) => a - b).forEach(ym => { const v = idx[ym]; const a = Math.min(...v), b = Math.max(...v); tl += a; th += b; lo.push([mIndex(ym), cum ? tl : a]); hi.push([mIndex(ym), cum ? th : b]); });
+      lines.push({ color: '#ffb648', pts: lo, band: hi });
+      lines.push({ name: 'this well, allocated by well test (modelled)', color: '#ffd27a', dash: true, pts: seriesOf(mid, r => r[1] + r[3]) });
+    }
+    if (fit && d.curves) for (const [k, pts] of Object.entries(d.curves)) if (pts.length) lines.push({ name: k.replace('_', ' ') + ' (modelled)', color: FIT_COLORS[k], dash: true, width: 1.2, pts: pts.map(p => [mIndex(p[0]), p[1] * daysIn(p[0])]) });
+    const ev = (d.events || []).filter(e => ['completed', 'frac_job', 'first_production'].includes(e.kind)).map(e => [mIndex((e.month || e.date).slice(0, 7)), { completed: 'completed', frac_job: 'frac', first_production: 'first' }[e.kind]]);
+    drawChart($('#prodChart'), lines, { log, events: ev, empty: 'no months to draw' });
+    $('#prodKey').innerHTML = chartLegend(lines);
+  };
+  ['#pcLog', '#pcCum', '#pcFit', '#pcAlloc'].forEach(s => { const e = $(s); if (e) e.onchange = draw; });
+  chartHover($('#prodChart'), $('#prodHover'));
+  draw();
+  const f = d.fit || {};
+  if (f.state === 'fitted') {
+    const rows = Object.entries(f.models).filter(([, m]) => m.state === 'fitted');
+    $('#prodFit').innerHTML = `<div class="note"><b>Decline curves fitted</b> to ${f.months_fitted} months from ${esc(f.start_month)} (oil and condensate, a month's volume over its days). Best by AIC: <b>${esc((f.best_by_aic || '').replace('_', ' '))}</b>. ${esc(f.note)}. Assumptions: terminal decline ${fmt(f.assumptions.terminal_decline_a_year * 100)}% a year, stop at ${fmt(f.assumptions.stops_at_bpd)} bbl a day or ${f.assumptions.horizon_years_from_first_production} years. ${esc(f.is_not)}.</div>` + table(rows, [
+      ['Model', r => esc(r[0].replace('_', ' '))], ['qi bbl/d', r => r[1].qi_bpd], ['Di a year', r => r[1].di_nominal_a_year], ['b', r => r[1].b],
+      ['First-year decline', r => fmt(r[1].first_year_decline * 100) + '%'], ['R² (log)', r => r[1].r2_log], ['Typical miss', r => esc(r[1].typical_miss)],
+      ['AIC', r => r[1].aic], ['Modelled recovery bbl', r => r[1].forecast.modelled_recovery_bbl]]);
+  } else if (f.reason) $('#prodFit').innerHTML = `<div class="note">No decline curve: ${esc(f.reason)}.</div>`;
+  const bb = $('#pcBoot');
+  if (bb) bb.onclick = async () => {
+    bb.disabled = true; bb.textContent = 'Resampling…';
+    try {
+      const r = await (await fetch(`${API}/production?pid=${encodeURIComponent(PID)}&api=${encodeURIComponent(w.api)}&bootstrap=true${RADIUS ? '&radius_mi=' + RADIUS : ''}`)).json();
+      const b = r.bootstrap; bb.textContent = b ? `P90 ${fmt(b.p90_bbl)} · P50 ${fmt(b.p50_bbl)} · P10 ${fmt(b.p10_bbl)} bbl` : 'No spread: too few months';
+      if (b) $('#prodFit').insertAdjacentHTML('beforeend', `<div class="note">${esc(b.said_as)} (${b.draws} draws of the ${esc(b.model.replace('_', ' '))}).</div>`);
+    } catch (e) { bb.textContent = 'The spread could not be read'; }
+  };
 }
 function propertyCard() {
   const sc = state.sc, p = sc.property || {}, ac = p.acreage || {}, c = sc.counts;
@@ -545,14 +689,16 @@ function legend() {
   if (m === 'class') {
     const cnt = {}; shown.forEach(w => cnt[w.class] = (cnt[w.class] || 0) + 1);
     el.innerHTML = sc.legend.map(c => `<span class="k"><i style="background:#${CLASS_COLOR[c.class].toString(16).padStart(6, '0')}"></i>${c.class} ${esc(c.name)} (${cnt[c.class] || 0})</span>`).join('') + '<span class="k"><i style="background:#ff4d5e"></i>perforated interval</span>';
-  } else if (m === 'status' || m === 'landing') {
+  } else if (m === 'status' || m === 'landing' || m === 'operator') {
     const cnt = {}; shown.forEach(w => { const k = catKey(w, m); cnt[k] = (cnt[k] || 0) + 1; });
-    el.innerHTML = (state.catKeys || []).map((k, i) => `<span class="k"><i style="background:${CAT[i % CAT.length]}"></i>${esc(k)} (${cnt[k] || 0})</span>`).join('') + (m === 'landing' ? '<span class="k muted">landing read against filed tops: an inference</span>' : '');
+    el.innerHTML = (state.catKeys || []).slice(0, 14).map((k, i) => `<span class="k"><i style="background:${CAT[i % CAT.length]}"></i>${esc(k)} (${cnt[k] || 0})</span>`).join('') + (m === 'landing' ? '<span class="k muted">landing read against filed tops: an inference</span>' : '') + (m === 'operator' ? '<span class="k muted">the number the lease reports under now (P-5); names are not shown</span>' : '');
   } else {
     const vals = sc.wells.map(w => metric(w, m)).filter(v => v !== null && v !== undefined).sort((a, b) => a - b);
     const miss = sc.wells.length - vals.length;
-    const unit = { cum_oil: 'bbl', first12_oil: 'bbl', lateral: 'ft', water: 'gal', intensity: 'gal/ft', year: '' }[m];
-    el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">percentile among ${vals.length} wells</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span>` + (m.includes('oil') ? '<span class="k muted">a lease\'s oil is shared by its wells: compare like with like</span>' : '') : '<span class="k">no well has this value</span>';
+    const [unit, what] = RAMP_MODES[m] || ['', ''];
+    const g = state.compareIn || 'scene', gs = state.groupSizes || {};
+    const within = g === 'scene' ? `percentile among ${vals.length} wells` : `percentile within each ${{ landing: 'landing unit', vintage: 'completion year', lateral: 'lateral band' }[g]}: ${Object.keys(gs).length} groups of ${Object.values(gs).join(', ')}`;
+    el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">${esc(within)}</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span><span class="k muted">${esc(what)}</span>` : `<span class="k">no well has this value</span><span class="k muted">${esc(what)}</span>`;
   }
 }
 
@@ -592,9 +738,64 @@ function readHash() {
   try { return JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { return null; }
 }
 
+// ---------------------------------------------------------------------------------------------- charts ---
+// A small canvas chart: months or month numbers along x, volumes up y, linear or logarithmic. Every line says what it
+// is in the legend; a modelled line is dashed. Hover reads the nearest month.
+function mIndex(ym) { const t = String(ym).replace('-', ''); return (+t.slice(0, 4)) * 12 + (+t.slice(4, 6)) - 1; }
+function mLabel(i) { return `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`; }
+function niceMax(v) { if (!(v > 0)) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
+function tokens() { const c = getComputedStyle(document.body); const g = n => (c.getPropertyValue(n) || '').trim(); return { ink: g('--ink') || '#d6dee8', muted: g('--muted') || '#8796a8', line: g('--line') || '#243142' }; }
+function drawChart(cv, lines, o = {}) {
+  const dpr = window.devicePixelRatio || 1, Wd = cv.clientWidth || 320, Ht = cv.clientHeight || 190;
+  cv.width = Math.round(Wd * dpr); cv.height = Math.round(Ht * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
+  const tk = tokens(); g.font = '10.5px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif');
+  const L = 50, R = 8, T = 8, Bm = 30, log = !!o.log;
+  const pts = lines.flatMap(l => l.pts.filter(p => p[1] !== null && p[1] !== undefined && Number.isFinite(p[1]) && (!log || p[1] > 0)));
+  if (!pts.length) { g.fillStyle = tk.muted; g.fillText(o.empty || 'nothing to draw', L, T + 18); cv.__chart = null; return; }
+  let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])); if (x1 === x0) x1 = x0 + 1;
+  let y0 = 0, y1 = niceMax(Math.max(...pts.map(p => p[1])));
+  if (log) { y0 = Math.pow(10, Math.floor(Math.log10(Math.min(...pts.map(p => p[1]))))); y1 = Math.pow(10, Math.ceil(Math.log10(Math.max(...pts.map(p => p[1]))))); if (y1 <= y0) y1 = y0 * 10; }
+  const X = x => L + (x - x0) / (x1 - x0) * (Wd - L - R);
+  const Y = y => log ? T + (1 - (Math.log10(y) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0))) * (Ht - T - Bm) : T + (1 - y / y1) * (Ht - T - Bm);
+  g.strokeStyle = tk.line; g.fillStyle = tk.muted; g.lineWidth = 1;
+  const yt = log ? (() => { const a = []; for (let v = y0; v <= y1 * 1.0001; v *= 10) a.push(v); return a; })() : [0, 0.25, 0.5, 0.75, 1].map(f => f * y1);
+  yt.forEach(v => { const y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(Wd - R, y); g.stroke(); g.fillText(v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v % 1e3 ? 1 : 0) + 'k' : String(+v.toPrecision(3)), 4, y + 3); });
+  const nx = Math.min(6, Math.max(2, Math.floor((Wd - L) / 70)));
+  for (let k = 0; k <= nx; k++) { const xv = x0 + (x1 - x0) * k / nx, x = X(xv); g.fillText(o.months ? String(Math.round(xv)) : mLabel(Math.round(xv)), x - 16, Ht - Bm + 14); }
+  if (o.xlabel) g.fillText(o.xlabel, L, Ht - 4);
+  for (const l of lines) {
+    if (l.band) {   // a range drawn as a filled band: pts are [x, lo], band [x, hi]
+      g.fillStyle = l.color; g.globalAlpha = 0.18; g.beginPath();
+      const lo = l.pts.filter(p => p[1] !== null && (!log || p[1] > 0)), hi = l.band.filter(p => p[1] !== null && (!log || p[1] > 0));
+      lo.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); hi.slice().reverse().forEach(p => g.lineTo(X(p[0]), Y(p[1])));
+      g.closePath(); g.fill(); g.globalAlpha = 1; continue;
+    }
+    g.strokeStyle = l.color; g.lineWidth = l.width || 1.6; g.setLineDash(l.dash ? [5, 4] : []); g.beginPath();
+    let on = false;
+    for (const p of l.pts) {
+      if (p[1] === null || p[1] === undefined || (log && p[1] <= 0)) { on = false; continue; }
+      const x = X(p[0]), y = Y(p[1]); if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; }
+    }
+    g.stroke(); g.setLineDash([]);
+  }
+  (o.events || []).forEach((e, k) => { const x = X(e[0]); if (x < L || x > Wd - R) return; g.strokeStyle = tk.muted; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, T); g.lineTo(x, Ht - Bm); g.stroke(); g.setLineDash([]); g.fillStyle = tk.muted; g.fillText(e[1], x + 3, Ht - Bm - 6 - 11 * (k % 3)); });
+  cv.__chart = { X, Y, x0, x1, lines, L, R, months: o.months };
+}
+function chartLegend(lines) { return '<div class="chartkey">' + lines.filter(l => !l.band && l.name).map(l => `<span><i style="background:${l.color}${l.dash ? ';background:repeating-linear-gradient(90deg,' + l.color + ' 0 5px,transparent 5px 8px)' : ''}"></i>${esc(l.name)}</span>`).join('') + '</div>'; }
+function chartHover(cv, out) {
+  cv.onmousemove = ev => {
+    const c = cv.__chart; if (!c) return; const r = cv.getBoundingClientRect(), px = ev.clientX - r.left;
+    const xv = Math.round(c.x0 + (px - c.L) / (r.width - c.L - c.R) * (c.x1 - c.x0));
+    const vals = c.lines.filter(l => !l.band && l.name).map(l => { const p = l.pts.find(q => q[0] === xv); return p && p[1] !== null ? `${l.name}: ${fmt(p[1])}` : null; }).filter(Boolean);
+    out.textContent = vals.length ? `${c.months ? 'month ' + xv : mLabel(xv)} · ${vals.join(' · ')}` : '';
+  };
+  cv.onmouseleave = () => { out.textContent = ''; };
+}
+
 // --------------------------------------------------------------------------------------------- the views ---
 function table(rows, cols) {
-  return '<table><tr>' + cols.map(c => `<th>${esc(c[0])}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + cols.map(c => { const v = c[1](r); return `<td class="${typeof v === 'number' ? 'n' : ''}">${typeof v === 'number' ? fmt(v) : (v ?? '—')}</td>`; }).join('') + '</tr>').join('') + '</table>';
+  return '<div class="tw"><table><tr>' + cols.map(c => `<th>${esc(c[0])}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + cols.map(c => { const v = c[1](r); return `<td class="${typeof v === 'number' ? 'n' : ''}">${typeof v === 'number' ? fmt(v) : (v ?? '—')}</td>`; }).join('') + '</tr>').join('') + '</table></div>';
 }
 async function showView(v) {
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
@@ -617,13 +818,60 @@ async function showView(v) {
       ['RMS error ft', r => r[1].cross_validation.rmse_ft ? Math.round(r[1].cross_validation.rmse_ft) : null],
       ['Subsea range ft', r => `${fmt(r[1].subsea_range_ft[0])} to ${fmt(r[1].subsea_range_ft[1])}`]]) + `<p class="muted">Picks read: ${fmt(sc.formations.counts.read)}; names not read: ${fmt(sc.formations.counts.unread_names)}; tops without a depth: ${fmt(sc.formations.counts.read_without_depth)}; wells read: ${fmt(sc.formations.counts.wells_read)} in an ${sc.formations.counts.box_mi}-mile box.</p>`;
   } else if (v === 'production') {
-    const rows = sc.wells.filter(w => w.production && w.production.cumulative).sort((a, b) => b.production.cumulative.oil_bbl - a.production.cumulative.oil_bbl);
-    const mx = Math.max(1, ...rows.map(w => w.production.cumulative.oil_bbl));
-    el.innerHTML = '<h2>Production on its reporting basis</h2><p class="muted">Texas reports oil by lease: a lease of several wells is the lease\'s and is shown with its basis, never split. Bars are cumulative oil since January 1993.</p>' + table(rows, [
-      ['API', r => esc(r.api)], ['Basis', r => esc(r.production.basis)], ['Cum oil bbl', r => r.production.cumulative.oil_bbl],
-      ['', r => `<div class="bar" style="width:${Math.round(220 * r.production.cumulative.oil_bbl / mx)}px;background:${r.production.shared ? '#7a6a3a' : '#f2b33d'}"></div>`],
-      ['Cum gas mcf', r => r.production.cumulative.gas_mcf], ['First 12 mo oil', r => (r.production.first_12_months || {}).oil_bbl],
-      ['Last 12 mo oil', r => (r.production.last_12_months || {}).oil_and_condensate_bbl], ['First month', r => esc(r.production.first_month)], ['Months', r => r.production.months]]);
+    const q = `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
+    const sp = sc.production || {};
+    const units = [...new Set(sc.wells.map(w => (w.landing || {}).unit).filter(Boolean))].sort();
+    el.innerHTML = `<h2>Production</h2><p class="muted">Texas reports oil by lease. A well on a lease of its own reports its own months ("well"); a lease of several bores is the lease's, shown once and never split; an allocation among a lease's bores is a model and is said to be one. ${sp.wells_with_months || 0} wells here have their months held (${esc((sp.extracts || []).join(', '))}), ${sp.wells_fitted || 0} have a fitted decline, and ${sp.wells_allocated || 0} shared-lease horizontals have a modelled allocation.</p>
+      <h3>Comparable groups</h3><p class="small">Group the drilled horizontals by <select id="cmpBy"><option value="landing">landing unit</option><option value="vintage">completion year</option><option value="lateral">lateral length</option><option value="operator">operator number</option></select></p><div id="cmpOut" class="muted">Reading…</div>
+      <h3>Type curve</h3><p class="small">Landing unit <select id="tcUnit"><option value="">any</option>${units.map(u => `<option>${esc(u)}</option>`).join('')}</select> completed since <input id="tcSince" type="number" min="1990" max="2100" placeholder="year" style="width:6em"> <label><input type="checkbox" id="tcPer" checked> a 1,000 completed ft</label> <label><input type="checkbox" id="tcLog"> log</label></p>
+      <canvas id="tcChart" class="chart wide" role="img" aria-label="Type curve"></canvas><div id="tcKey"></div><div id="tcHover" class="muted small">&nbsp;</div><div id="tcNote" class="note"></div>
+      <h3>Operators</h3><div id="opOut" class="muted">Reading…</div>
+      <h3>Every well</h3><div id="pwOut"></div>`;
+    const cmp = async () => {
+      const d = await (await fetch(`${API}/production/compare?${q}&by=${$('#cmpBy').value}`)).json();
+      const S = (o, k) => (o[k] || {}).n ? `${fmt(o[k].p50)} <span class="muted">(${fmt(o[k].p90)}–${fmt(o[k].p10)}, n ${o[k].n})</span>` : '—';
+      $('#cmpOut').innerHTML = `<p class="muted small">${esc(d.said_as)}</p>` + table(Object.entries(d.groups), [
+        ['Group', r => esc(r[0])], ['Bores', r => r[1].bores], ['Own lease', r => r[1].well_basis], ['Shared lease', r => r[1].lease_basis],
+        ['First 12 mo a 1,000 ft, bbl P50 (P90–P10)', r => S(r[1], 'first_12_liquids_per_1000_ft')], ['To date a 1,000 ft', r => S(r[1], 'cumulative_liquids_per_1000_ft')],
+        ['GOR scf/bbl', r => S(r[1], 'gor_scf_per_bbl')], ['First-year decline % (fitted)', r => S(r[1], 'first_year_decline_pct')],
+        ['Modelled recovery bbl', r => S(r[1], 'modelled_recovery_bbl')], ['Lateral ft', r => S(r[1], 'lateral_ft')]]);
+    };
+    const tc = async () => {
+      const per = $('#tcPer').checked;
+      const d = await (await fetch(`${API}/production/typecurve?${q}&per_1000_ft=${per}${$('#tcUnit').value ? '&unit=' + encodeURIComponent($('#tcUnit').value) : ''}${$('#tcSince').value ? '&since=' + $('#tcSince').value : ''}`)).json();
+      const c = d.curve || [], pts = k => c.map(r => [r.month, r[k]]);
+      const lines = [{ color: '#f2b33d', pts: pts('p90'), band: pts('p10') }, { name: `P50, ${per ? 'bbl a 1,000 ft' : 'bbl'} a month`, color: '#f2b33d', pts: pts('p50') },
+        { name: 'P90 (low case)', color: '#9aa6b4', dash: true, width: 1, pts: pts('p90') }, { name: 'P10 (high case)', color: '#9aa6b4', dash: true, width: 1, pts: pts('p10') },
+        { name: 'bores reporting the month', color: 'transparent', pts: c.map(r => [r.month, null]) }];
+      drawChart($('#tcChart'), lines, { log: $('#tcLog').checked, months: true, xlabel: 'months from first production', empty: 'no well-basis bore matches' });
+      $('#tcKey').innerHTML = chartLegend(lines.slice(0, 4));
+      $('#tcChart').__chart && (($('#tcChart').__chart.lines.find(l => l.name === 'bores reporting the month') || {}).pts = c.map(r => [r.month, r.n]));
+      chartHover($('#tcChart'), $('#tcHover'));
+      $('#tcNote').textContent = `${d.bores} bore${d.bores === 1 ? '' : 's'} with their own months. ${d.said_as}. A shared lease's months are not a well's and are left out; a first month is often partial.`;
+    };
+    const ops = async () => {
+      const d = await (await fetch(`${API}/operators?${q}`)).json();
+      $('#opOut').innerHTML = `<p class="muted small">Operator numbers only, never names. ${esc(d.said_as)} A person can find a number's name in <a href="${esc(d.lookup)}" target="_blank" rel="noopener">the Commission's organization lookup</a>.</p>` + table(d.operators, [
+        ['Operator number', r => `<code>${esc(r.operator_no)}</code>`], ['Wells', r => r.wells], ['Horizontal', r => r.horizontal], ['Under the property', r => r.under_property],
+        ['Leases', r => r.leases], ['Leases\' oil + condensate bbl', r => r.leases_liquids_bbl], ['Completions by year', r => esc(Object.entries(r.completed_by_year).map(([y, n]) => `${y}: ${n}`).join(', '))],
+        ['Landing units', r => esc(Object.entries(r.landing_units).map(([u, n]) => `${u} ${n}`).join(', '))],
+        ['First 12 mo a 1,000 ft (own lease), P50', r => r.first_12_liquids_per_1000_ft.n ? `${fmt(r.first_12_liquids_per_1000_ft.p50)} <span class="muted">n ${r.first_12_liquids_per_1000_ft.n}</span>` : '—']]);
+    };
+    const rows = sc.wells.filter(w => mon(w).held || (w.production && w.production.cumulative)).map(w => ({ w, mo: mon(w), mm: mon(w).metrics || {} }))
+      .sort((a, b) => ((b.mm.cumulative || {}).liquids_bbl || 0) - ((a.mm.cumulative || {}).liquids_bbl || 0));
+    $('#pwOut').innerHTML = '<p class="muted small">Sorted by oil and condensate to date on each well\'s own basis. A shared lease\'s figures are the lease\'s (marked) and repeat across its bores: never add them up.</p>' + table(rows, [
+      ['API', r => `<a href="#" data-sel="${sc.wells.indexOf(r.w)}">${esc(r.w.api)}</a>`], ['Basis', r => esc(r.mo.basis || (r.w.production || {}).basis || '')],
+      ['Lease', r => esc(((r.mo.leases || [])[0] || {}).lease || '')], ['P-5', r => esc((r.mo.operators_now || []).join(', '))],
+      ['To date bbl', r => r.mm.cumulative ? (r.mo.basis === 'well' ? fmt(r.mm.cumulative.liquids_bbl) : `<span class="muted">${fmt(r.mm.cumulative.liquids_bbl)} (lease)</span>`) : null],
+      ['First 12 mo bbl', r => ((r.mm.first_months || {})[12] || {}).liquids_bbl ?? null],
+      ['A 1,000 ft, first 12 mo', r => (r.mm.per_1000_ft || {}).first_12_liquids_bbl ?? (r.mo.allocated && r.mo.allocated.range.first_12_per_1000_ft ? `<span class="muted">${fmt(r.mo.allocated.range.first_12_per_1000_ft[0])}–${fmt(r.mo.allocated.range.first_12_per_1000_ft[1])} (modelled)</span>` : null)],
+      ['GOR', r => r.mm.gor_scf_per_bbl ?? null], ['First-year decline (fitted)', r => r.mo.decline ? fmt(r.mo.decline.first_year_decline * 100) + '%' : null],
+      ['Months', r => r.mm.producing_months ?? null], ['Last month', r => esc(r.mm.last_month || '')]]);
+    $$('[data-sel]', $('#pwOut')).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+    $('#cmpBy').onchange = cmp; ['#tcUnit', '#tcSince', '#tcPer', '#tcLog'].forEach(s => $(s).onchange = tc);
+    cmp().catch(() => { $('#cmpOut').textContent = 'The groups could not be read.'; });
+    tc().catch(() => { $('#tcNote').textContent = 'The type curve could not be read.'; });
+    ops().catch(() => { $('#opOut').textContent = 'The operators could not be read.'; });
   } else if (v === 'water') {
     el.innerHTML = '<h2>Water</h2><p class="muted">Reading…</p>';
     let d = null;
@@ -716,7 +964,9 @@ function wire() {
   $('#slice').oninput = e => { state.slice = +e.target.value / 100; updateClip(); };
   $('#secAz').onchange = e => { state.secAz = e.target.value; updateClip(); if (state.secAz !== '') faceSection(); };
   $('#secW').oninput = e => { state.secW = +e.target.value; $('#secWOut').textContent = fmt(state.secW) + ' ft'; updateClip(); };
-  $('#colorBy').onchange = e => { state.colorBy = e.target.value; buildWells(); writeHash(); };
+  $('#colorBy').onchange = async e => { state.colorBy = e.target.value; if (state.colorBy === 'month_oil') await loadArea(); buildWells(); writeHash(); };
+  $('#compareIn').onchange = e => { state.compareIn = e.target.value; buildWells(); };
+  $('#useAlloc').onchange = e => { state.useAlloc = e.target.checked; buildWells(); };
   $$('input[name=proj]').forEach(r => r.onchange = () => useCamera(r.value));
   $$('input[name=bg]').forEach(r => r.onchange = () => { document.body.classList.toggle('light', r.value === 'light'); renderer.setClearColor(r.value === 'light' ? 0xeef1f4 : 0x0d1117); });
   const refilter = () => { state.filters = { profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
@@ -755,6 +1005,12 @@ function wire() {
   };
   window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; if (e.key === 'm' || e.key === 'M') $('#btnMeasure').click(); if (e.key === 'Escape') select(null); if (e.key === 'r' || e.key === 'R') setView('iso'); });
   controls.addEventListener('end', writeHash);
+}
+async function loadArea() {   // every well's months, compactly, for colouring by the timeline's month
+  if (state.area) return state.area;
+  try { state.area = await (await fetch(`${API}/production/area?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`)).json(); } catch (e) { state.area = null; }
+  if (state.area) for (const e of Object.values(state.area.wells)) if (e.same_as && state.area.wells[e.same_as]) e.months = null;
+  return state.area;
 }
 function flash(msg) { const b = $('#banner'); b.hidden = false; b.textContent = msg; clearTimeout(state.flashT); state.flashT = setTimeout(() => { if (!story) b.hidden = true; }, 6000); }
 

@@ -55,7 +55,8 @@ it in a running portal with real records.
 | Screener | operator number, county, play, API, status, permit date, depth, oil, water, distance | Tested |
 | Screener | filters combined with an area drawn on the ground in 3D; shown alone in 3D; CSV | Verified end to end |
 | Screener | saved screens: the wells that entered and left since last marked seen | Verified end to end |
-| Screener | lease and field numbers; a neighbouring section or abstract | Not started (none per bore in the scene) |
+| Screener | lease and field numbers (the scene holds them per bore, from the monthly extract) | Not started |
+| Screener | a neighbouring section or abstract | Not started (the scene holds only the property's polygon) |
 | Screener | distance from infrastructure (pipelines, disposal wells) | Not started (no such layer in the scene) |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
 | Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |

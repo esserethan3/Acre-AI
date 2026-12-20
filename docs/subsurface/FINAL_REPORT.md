@@ -13,7 +13,8 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: seventeen commits sit on the local branch; the brief forbids pushing without the go-ahead.
+1. Push: twenty commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
 waiting.
@@ -31,7 +32,7 @@ million barrels of completion water, an estimate.
 - 17,445: bores of Martin County drawn at county scale, 214 filed depths set aside as filing errors.
 - 23,592: operator numbers profiled statewide; all 8,453 with twelve months reported agree with the operator store,
 none differs.
-- 277 / 70: suite and browser checks passing; the only red is inherited (below).
+- 298 / 77: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -82,6 +83,12 @@ workspace, kept once and sent nowhere by default; the Layers panel's order as th
 counties within 25 miles as tiles, nearest first, inside a drawing budget; and development corridors (brief section
 16): hypothetical room in a landing unit at a stated spacing, never a drilling design, with a research report.
 
+Then the screener (brief section 21): an operator's number, the county code, play, API number, status, permit and
+completion dates, depth, oil to date on its basis, disclosed water, distance from the property or a point, and an
+area drawn on the ground in 3D; the screened wells alone in 3D, a CSV of numbers and codes, and saved screens that
+list the wells that entered and left since last marked seen. A well without the figure a filter needs is left out,
+never taken as nought.
+
 ## 3. What was reused rather than rebuilt
 
 The integration's adapters (property ids, the dossier, appraisal outlines); `robotsrule.py` for every fetch; the
@@ -93,17 +100,17 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 
 `platform/subsurface/`: 30 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
-report, screen, water, rrcgis, api and the rest); about 14,600 lines with the viewer and its browser check. The
+report, screen, water, rrcgis, api and the rest); about 15,200 lines with the viewer and its browser check. The
 viewer: `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz` (419 KB).
-`data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Five portal tables:
-`subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`, `subsurface_operator_watch` and
-`subsurface_notices`. Eighteen documents and this report in `docs/subsurface/`.
+`data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Six portal tables:
+`subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`, `subsurface_operator_watch`,
+`subsurface_notices` and `subsurface_screens`. Eighteen documents and this report in `docs/subsurface/`.
 
-Seventeen local commits on `feature/renovo-subsurface` (b7af74ed to 6b0cba44): 320 (257 of them the operator
-profiles data) files, about 17,900 lines added. Existing files touched: the portal's mount of the module (`app.py`),
-one line of `checks.sh`, and the property page's link to the viewer (`property.html`, `property.js`): 26 lines in
-all.
+Nineteen local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 43cdc71d): 320 files
+(257 of them the operator profiles data), about 18,600 lines added. Existing files touched: the portal's mount of
+the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
+`property.js`): 26 lines in all.
 
 ## 5. What data is available
 
@@ -167,7 +174,7 @@ the corridors (not held). A scheduler for the builds and notices, and pushing an
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 277 of 277; the browser check, 70 of 70 against a running portal with software WebGL;
+Passed: the subsurface suite, 298 of 298; the browser check, 77 of 77 against a running portal with software WebGL;
 pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation; every
 later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal, tenancy,
 integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's export: no
@@ -176,7 +183,7 @@ errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on 0dd405ce (09:38 to 10:03 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on 43cdc71d (10:40 to 11:09 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -218,9 +225,9 @@ notices up to date; a scheduler may run them, none is set up, and nothing is sen
 
 ## 17. Deploying
 
-Set `ACRE_SUBSURFACE=on` where the portal runs; the module creates its five tables if missing; unset the flag to
-roll back, and run the `ROLLBACK` of `surveys`, `articles`, `alerts`, `operators` or `notices` to drop what people
-saved there too. `SUBSURFACE_BRAND`, `SUBSURFACE_TAGLINE` and `SUBSURFACE_PLANS` set the name and who has it.
+Set `ACRE_SUBSURFACE=on` where the portal runs; the module creates its six tables if missing; unset the flag to roll
+back, and run the `ROLLBACK` of `surveys`, `articles`, `alerts`, `operators`, `notices` or `screen` to drop what
+people saved there too. `SUBSURFACE_BRAND`, `SUBSURFACE_TAGLINE` and `SUBSURFACE_PLANS` set the name and who has it.
 
 ## 18. What commercialization requires
 
@@ -233,12 +240,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 44 of 65 verified end to end, 11 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 46 of 71 verified end to end, 12 tested or implemented, 4 not
 started, 9 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (seventeen commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (twenty commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
@@ -249,34 +256,38 @@ Martin County title work resumes.
 5. A scheduler for the builds and notices: operators.py --build and notices.py after each store refresh; both exist,
 and setting one up is a deployment decision.
 6. Infrastructure in the alerts: Pipelines, pits and transfer routes in the priority, once a source is agreed.
+7. Lease and field numbers in the screener: The scene holds each bore's lease id and field number from the monthly
+extract; a screen does not take them yet. Distance from infrastructure once a layer is held.
 
 ## Screenshots
 
 Taken by the browser check (headless Chromium, software WebGL, a throwaway database): A Wolfcamp horizontal
 selected: class B, its estimated parts named, its checks against the records it did not use, and the formation tops
-it lands among.; A cross-section along the selected lateral, the corridor clipped from the scene.; The timeline at
-2015: only what had been drilled or permitted by then.; Wells coloured by their first twelve months a 1,000
-completed ft, a well's own production only; shared leases stay grey unless the modelled allocation is asked for.; A
-well on its own lease: its months, four fitted decline curves (dashed, modelled), and the completion and
-first-production marks.; A well on a shared lease: the lease's months, and this well's share drawn as a model with
-the spread of three allocation rules.; The production tab: comparable groups by landing unit, the type curve with
-P90 to P10, and operators by Commission number.; The water tab: completion water intensity from FracFocus
-disclosures by year, what a 10,000 ft lateral would take at it (an estimate), and the drillers' water wells in the
-scene.; Economics for a new 10,000 ft lateral on the Wolfcamp type curve: every input shown and the prices and costs
-a labelled example until a person states their own; low, base and high cases, payout, break-even prices and the
-cumulative cash. Never called verified.; An isopach, Wolfcamp to Strawn: the difference of two interpolated
-surfaces, contoured, with the picks it rests on, the property's square and an error indication. Where surfaces
-cross, the node is left empty and counted.; Activity: a draft from the records, approved only after every figure was
-worked out again from the current records. Each fact says how it was worked out; nothing is published.; A water
-opportunity alert: horizontal permits near a stated supply location, their demand from the disclosed completions'
-intensity, and a research priority from stated weights, not a valuation.; County scale: Martin County's 17,445 bores
-as overview sticks; zoomed out only the horizontals and permits are drawn.; Basin scale: 8 counties round the
-property, a tile each, read nearest first: 113,281 stick segments.; An operator number's profile, statewide:
-standing, its P-5 code, production credited month by month to the number that filed it, its bores' own figures;
-isolate, follow or compare. Numbers only.; Development corridors in the Strawn at a stated 880 ft: hypothetical room
-in plan, said not to be reserves or a drilling design, with the ten things the records cannot settle.; The survey
-queue: a person's upload, checked against the records, waits for an administrator other than the uploader.; The
-viewer at phone width.
+it lands among. A cross-section along the selected lateral, the corridor clipped from the scene. The timeline at
+2015: only what had been drilled or permitted by then. Wells coloured by their first twelve months a 1,000 completed
+ft, a well's own production only; shared leases stay grey unless the modelled allocation is asked for. A well on its
+own lease: its months, four fitted decline curves (dashed, modelled), and the completion and first-production marks.
+A well on a shared lease: the lease's months, and this well's share drawn as a model with the spread of three
+allocation rules. The production tab: comparable groups by landing unit, the type curve with P90 to P10, and
+operators by Commission number. The water tab: completion water intensity from FracFocus disclosures by year, what a
+10,000 ft lateral would take at it (an estimate), and the drillers' water wells in the scene. Economics for a new
+10,000 ft lateral on the Wolfcamp type curve: every input shown and the prices and costs a labelled example until a
+person states their own; low, base and high cases, payout, break-even prices and the cumulative cash. Never called
+verified. An isopach, Wolfcamp to Strawn: the difference of two interpolated surfaces, contoured, with the picks it
+rests on, the property's square and an error indication. Where surfaces cross, the node is left empty and counted.
+Activity: a draft from the records, approved only after every figure was worked out again from the current records.
+Each fact says how it was worked out; nothing is published. A water opportunity alert: horizontal permits near a
+stated supply location, their demand from the disclosed completions' intensity, and a research priority from stated
+weights, not a valuation. County scale: Martin County's 17,445 bores as overview sticks; zoomed out only the
+horizontals and permits are drawn. Basin scale: 8 counties round the property, a tile each, read nearest first:
+113,281 stick segments. An operator number's profile, statewide: standing, its P-5 code, production credited month
+by month to the number that filed it, its bores' own figures; isolate, follow or compare. Numbers only. The
+screener: an area of about 826 acres drawn on the ground in 3D holds 30 wells. Every filter is a field the records
+hold; a well without the figure is left out, never taken as nought; operators are numbers. The 30 screened wells
+alone in 3D under the drawn area; the legend counts only what is shown (26 approximate, 4 permitted). Development
+corridors in the Strawn at a stated 880 ft: hypothetical room in plan, said not to be reserves or a drilling design,
+with the ten things the records cannot settle. The survey queue: a person's upload, checked against the records,
+waits for an administrator other than the uploader. The viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

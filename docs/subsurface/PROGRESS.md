@@ -115,6 +115,12 @@
   well without the figure a filter needs is left out, never taken as nought. One table, `subsurface_screens`,
   with its rollback. Suite 298 of 298; browser check 77 of 77.
 
+- The gate on 43cdc71d (10:40 to 11:09 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- The build report (FINAL_REPORT.md and its page) refreshed a fourth time: the screener, two new screenshots,
+  twenty commits, suite 298 and browser check 77.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

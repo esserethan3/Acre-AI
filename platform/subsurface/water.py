@@ -8,8 +8,9 @@ ESTIMATED. A planned well's demand is the comparable wells' water intensity (gal
 state one (the straight run from the permit's constructed heel to its bottom-hole spot), else a length the user
 gives. Comparable wells are the area's completed horizontals with a disclosure, optionally only those completed since a
 year. An estimate is never a forecast of when, or whether, a well will be completed: a permit is an activity
-indicator. Nor is it freshwater demand: an operator may supply a job with produced or recycled water, which the
-disclosures do not separate reliably, so the share that would be bought as fresh water is unknown and said so.
+indicator. Nor is it freshwater demand: an operator may supply a job with produced or recycled water. FracFocus 4.0
+lets a disclosure file its water's sources, and sources.py reads what those tables say; most older jobs file none, so
+the share that would be bought as fresh water is unknown for them and said so.
 """
 
 from __future__ import annotations

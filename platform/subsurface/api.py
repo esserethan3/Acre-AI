@@ -30,6 +30,7 @@ scene. Nothing here writes to the portal's database.
     GET  /districts?pid=&within_mi=                the groundwater districts round the property (TCEQ's layer)
     GET  /pipelines?pid=&within_mi=&fmt=json|csv   the Commission's pipelines round the property, numbers only
     GET  /supply?pid=&planned_mi=&fmt=json|csv     the tracts round the property as supply leads near planned activity
+    GET  /sources?pid=&fmt=json|csv                where completion water comes from, filed and estimated apart
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -84,7 +85,7 @@ from . import flags as FL, measure as M, report as REP, scene as SC, screen as S
 from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
-from . import districts as GCD, groundwater as GW, pipelines as PIPE, supply as SUP
+from . import districts as GCD, groundwater as GW, pipelines as PIPE, sources as SRC, supply as SUP
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -368,6 +369,23 @@ def supply(request: Request, pid: str, planned_mi: float = SUP.PLANNED_MI, fmt: 
     if fmt == "csv":
         return PlainTextResponse(SUP.csv_text(d), media_type="text/csv",
                                  headers={"Content-Disposition": 'attachment; filename="supply-leads.csv"'})
+    return d
+
+
+@router.get("/sources")
+def sources(request: Request, pid: str, fmt: str = "json", radius_mi: float | None = None):
+    """Where completion water comes from round the property: what FracFocus 4.0 water-source tables file (the
+    county by year and the jobs within 6 mi), the planned demand set out in the newest full year's filed mix as an
+    estimate, and the water sources held round the property, each kind apart and by number only. fmt=csv gives the
+    filed mix alone, a row per scope, year and category."""
+    u = _user(request)
+    if fmt not in ("json", "csv"):
+        raise HTTPException(422, "fmt is json or csv")
+    sc = scene_for(pid, _radius(radius_mi), u)
+    d = SRC.for_scene(sc)
+    if fmt == "csv":
+        return PlainTextResponse(SRC.csv_text(d), media_type="text/csv",
+                                 headers={"Content-Disposition": 'attachment; filename="water-sources-filed.csv"'})
     return d
 
 

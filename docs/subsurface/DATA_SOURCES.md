@@ -20,6 +20,14 @@ Each record, where it comes from, how it is reached, and its state here:
 - **Bottom-hole spots.** RRC open data (Well Bottom Location): `data/water/rrc_wellbores.json.gz`; in the store.
   State: in use.
 - **Completion water, proppant, TVD.** FracFocus registry download: bulk; in the store. State: in use.
+- **Where completion water came from.** FracFocus 4.0's water-source tables, in the registry download as held in
+  `data/water/fracfocus_tx.json.gz`: each category in FracFocus's own words with its percent of the job's water.
+  Read by `sources.py`. State: in use.
+- **Oilfield supply wells, disposal reported through TexNet, wastewater outfalls and their reported discharge,
+  produced-water discharge applications, University Lands' charges.** The stores the parcel site lines read
+  (`oilfield_supply_wells.json.gz`, `texnet_injection.json.gz`, `outfalls.json`, `dmr_flows.json`,
+  `produced_water_permits.json`, `university_lands_water.json`, all in `data/water`), through their ETL readers and
+  by number only. State: in use.
 - **Drawn horizontal and directional lines, surface locations with API, survey polygons.** RRC public map service:
   GET under robots.txt, an area at a time (`rrcgis.py`); `data/subsurface/rrcgis`. State: in use.
 - **Appraisal parcel outlines.** TxGIO StratMap (identify): the portal's own route when a site page opens; cache not

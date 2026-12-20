@@ -595,6 +595,50 @@ function supWaterHtml() {
     `<h3>What each lead still needs</h3><ul>${(d.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul><p>To verify: ${esc((d.verification || []).join('; '))}.</p>` +
     `<p class="muted">${esc(d.basis || '')}. ${esc(d.is_not || '')}.</p>`;
 }
+// ------------------------------------------------------------------ where the completion water comes from ---
+// What FracFocus 4.0 water-source tables file, the planned demand set out in that mix as an estimate, and the water
+// sources held round the property, each kind apart (sources.py). Never a supply, a price or water available.
+function loadSources() {
+  if (!state.srcLoading) state.srcLoading = (async () => {
+    try { const r = await fetch(`${API}/sources?${OPQ()}`); state.src = r.ok ? await r.json() : {}; }
+    catch (e) { state.src = {}; }
+  })();
+  return state.srcLoading;
+}
+function srcWaterHtml() {
+  const d = state.src || {}, f = d.filed, p = d.planned || {}, rd = d.round || {};
+  const H = '<h2 style="margin-top:18px">Where the completion water comes from</h2>';
+  if (!f) return H + '<p class="muted">The disclosures\' water-source tables could not be read.</p>';
+  const rowsF = [...f.county_by_year.map(r => ({ ...r, scope: `${esc(f.county || 'the county')} County, ${r.year}${r.full ? '' : ' (part year, to ' + esc(f.as_of) + ')'}` })),
+    { ...f.near_all, scope: `Within ${fmt(f.near_mi)} mi of the property, ${f.first_table_year} on` }];
+  const cats = []; for (const r of rowsF) for (const s of r.shares) if (!cats.includes(s.category)) cats.push(s.category);
+  const pc = (r, c) => { if (!r.with_table) return 'no table'; const s = r.shares.find(x => x.category === c); return s ? fmt(s.pct, 1) + '%' : 'none'; };
+  let h = H + `<p>FracFocus 4.0 lets a disclosure file where the job's water came from, each category in FracFocus's own words with its percent of the job's water. The shares below weigh each filed table by its job's base water. A job that files no table is counted apart: its source is unknown, never taken as fresh water. The table has no category for recycled water.</p>` +
+    '<h3>Filed: the share of the tabled water in each category</h3>' +
+    table(rowsF, [['Jobs in', r => r.scope], ['With base water', r => r.jobs], ['Filing a table', r => r.with_table], ...cats.map(c => [c, r => pc(r, c)])]);
+  if (p.rows && p.rows.length) {
+    h += `<h3>Estimated: the planned demand within ${fmt(f.near_mi)} mi in the county's ${p.year} filed mix</h3>` +
+      `<p>${fmt(p.permits)} horizontal permits with no completion on file within ${fmt(f.near_mi)} mi, issued since ${esc(p.since || '')}, would take ${fmt(p.demand_bbl.median)} bbl at the area's median water a perforated foot (${fmt(p.demand_bbl.low)} to ${fmt(p.demand_bbl.high)}). Set out in the shares ${p.year}'s filed tables report:</p>` +
+      table(p.rows, [['Category, as filed', r => esc(r.category)], ['Share', r => fmt(r.pct, 1) + '%'], ['Low, bbl', r => r.low], ['Median, bbl', r => r.median], ['High, bbl', r => r.high]]) +
+      `<p>Under 1,000 mg/L TDS as the tables class it: ${fmt(p.fresh_pct, 1)}%, ${fmt(p.fresh_bbl.median)} bbl at the median (${fmt(p.fresh_bbl.low)} to ${fmt(p.fresh_bbl.high)}). Of ${p.year}'s ${fmt(p.year_jobs)} jobs with base water in the county, ${fmt(p.year_with_table)} filed a table; the other ${fmt(p.unknown_jobs_pct, 1)}% are unknown, and the split stands for jobs like those that file one. ${esc(p.said_as || '')}.</p>`;
+  } else h += `<p class="muted">No estimate: ${esc(p.why || 'nothing to set out')}.</p>`;
+  h += '<h3>Water sources round the property, each kind apart</h3>';
+  const sw = rd.supply_wells;
+  h += sw ? `<p><b>Wells drilled for oilfield water.</b> ${fmt(sw.reports)} TWDB drillers' reports filed for oilfield water within ${fmt(sw.within_mi)} mi (rig supply ${fmt(sw.rig_supply)}, fracking supply ${fmt(sw.fracking_supply)}; ${fmt(sw.within_1mi)} within 1 mi, ${fmt(sw.within_2mi)} within 2 mi; the nearest ${fmt(sw.nearest_mi, 2)} mi away), completed ${sw.first_year}–${sw.last_year}; median borehole ${fmt(sw.median_depth_ft)} ft; ${fmt(sw.plugged)} carry a plugging report; a depth to water recorded while drilling on ${fmt(sw.levels)} (median ${fmt(sw.median_level_ft)} ft); ${fmt(sw.tests)} test yields, median ${fmt(sw.median_gpm)} gpm. <span class="muted">${esc(sw.is_not)}. ${esc(sw.source)}.</span></p>` : '<p class="muted">No drillers\' report for oilfield water is held within 5 mi.</p>';
+  const pw = rd.produced_water;
+  h += pw ? `<p><b>Produced water disposed of nearby.</b> ${fmt(pw.wells)} disposal wells within ${fmt(pw.within_mi)} mi report daily injection to the Railroad Commission through TexNet: from ${esc((pw.window || [])[0] || '')} to ${esc((pw.window || [])[1] || '')}, ${fmt(pw.reported)} reported and ${fmt(pw.with_volume)} with a volume, ${fmt(pw.bbl)} bbl in all, about ${fmt(pw.bbl / 365)} bbl a day.${(pw.months_since || []).length ? ' Since, not complete: ' + pw.months_since.map(m => `${esc(m.month)} ${fmt(m.bbl)} bbl (${m.wells_in_pct}% of TexNet's wells in)`).join(', ') + '.' : ''} <span class="muted">${esc(pw.is_not)}. ${esc(pw.source)}.</span></p>` : '<p class="muted">No disposal well within 5 mi reports through TexNet.</p>';
+  const rw = rd.reclaimed_water || {}, ofs = rw.outfalls || [];
+  h += `<p><b>Treated wastewater discharged.</b> ${ofs.length ? `${ofs.length} TCEQ-mapped permitted outfall${ofs.length === 1 ? '' : 's'} within ${fmt(rw.within_mi)} mi, ${fmt(rw.with_reported_flow)} with a reported discharge:` : `No TCEQ-mapped permitted outfall within ${fmt(rw.within_mi)} mi.`}</p>` +
+    (ofs.length ? table(ofs, [['Permit', r => esc(r.permit || '')], ['Outfall', r => esc(r.outfall || '')], ['NPDES', r => esc(r.npdes || '')], ['Distance', r => `${fmt(r.distance_mi, 1)} mi ${esc(r.bearing)}`],
+      ['Fiscal year', r => r.fiscal_year === null ? null : String(r.fiscal_year)], ['Mean reported discharge, MGD', r => r.mean_mgd === null ? null : fmt(r.mean_mgd, 3)], ['About, bbl a day', r => r.mean_bbl_per_day],
+      ['Monthly range, MGD', r => r.low_mgd === null ? null : `${fmt(r.low_mgd, 3)}–${fmt(r.high_mgd, 3)}`], ['Highest maximum, MGD', r => r.highest_max_mgd === null ? null : fmt(r.highest_max_mgd, 3)]]) : '') +
+    `<p class="muted">${esc(rw.is_not || '')}. ${esc(rw.source || '')}.</p>`;
+  const ap = rd.discharge_applications || {}, apps = ap.applications || [];
+  h += `<p><b>Applications to discharge treated produced water.</b> Within ${fmt(ap.within_mi)} mi: ${apps.length ? apps.map(a => `${esc(a.authorization)} in ${esc(a.county || 'an unstated')} County, ${fmt(a.distance_mi, 1)} mi away, first notice ${esc(a.first_notice || 'not on file')}${a.second_notice ? ', second notice ' + esc(a.second_notice) : ''}`).join('; ') : 'none pending'}. <span class="muted">${esc(ap.is_not || '')}.</span></p>`;
+  const uc = rd.published_charge;
+  if (uc) h += `<p><b>A published charge.</b> University Lands' ${uc.inside ? 'section holding the property' : 'nearest section'}, Block ${esc(uc.block)}, Section ${esc(uc.section)}${uc.county ? ', ' + esc(uc.county) + ' County' : ''}${uc.inside ? '' : `, lies ${fmt(uc.distance_mi, 1)} mi away`}, one of ${fmt(uc.sections_within_25mi)} within 25 mi. ${esc(uc.charges)}. <span class="muted">${esc(uc.is_not)}.</span></p>`;
+  return h + `<p><a id="srcCsv" href="${API}/sources?${OPQ()}&fmt=csv">The filed mix (CSV)</a> · <a id="srcJson" href="${API}/sources?${OPQ()}">Everything here (JSON)</a></p><p class="muted">${esc(d.is_not || '')}.</p>`;
+}
 function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
@@ -1812,7 +1856,7 @@ async function showView(v) {
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     // after the alerts: the protection records can arrive late, and nothing above should move when they do
-    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div><div id="pipeWater"><h2 style="margin-top:18px">Pipelines round the property</h2><p class="muted">Reading the Commission's pipeline layer…</p></div><div id="supWater"><h2 style="margin-top:18px">Supply leads near planned activity</h2><p class="muted">Reading the tracts round the property…</p></div>`;
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div><div id="pipeWater"><h2 style="margin-top:18px">Pipelines round the property</h2><p class="muted">Reading the Commission's pipeline layer…</p></div><div id="supWater"><h2 style="margin-top:18px">Supply leads near planned activity</h2><p class="muted">Reading the tracts round the property…</p></div><div id="srcWater"><h2 style="margin-top:18px">Where the completion water comes from</h2><p class="muted">Reading the disclosures' water-source tables…</p></div>`;
     wireAlerts();
     const fillProt = () => {
       const pw = $('#protWater'); if (!pw) return;
@@ -1834,6 +1878,8 @@ async function showView(v) {
     if (state.pipe === undefined) loadPipelines().then(fillPipe); else fillPipe();
     const fillSup = () => { const sw = $('#supWater'); if (sw) sw.innerHTML = supWaterHtml(); };
     if (state.sup === undefined) loadSupply().then(fillSup); else fillSup();
+    const fillSrc = () => { const sw = $('#srcWater'); if (sw) sw.innerHTML = srcWaterHtml(); };
+    if (state.src === undefined) loadSources().then(fillSrc); else fillSrc();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -2841,7 +2887,7 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, pipes: () => [groups.pipes.children.length, ((state.pipe || {}).lines || []).reduce((n, p) => n + (p.draw || []).length, 0)], loadPipelines, sup: () => ((state.sup || {}).tracts || []).length, loadSupply, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, pipes: () => [groups.pipes.children.length, ((state.pipe || {}).lines || []).reduce((n, p) => n + (p.draw || []).length, 0)], loadPipelines, sup: () => ((state.sup || {}).tracts || []).length, loadSupply, src: () => ((((state.src || {}).filed || {}).county_by_year) || []).length, loadSources, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },

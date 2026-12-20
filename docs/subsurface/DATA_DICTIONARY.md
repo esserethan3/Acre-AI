@@ -185,3 +185,19 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `tracts[].drillers_reports` | drillers' reports within 1 mi, and the median tested yield where a test is filed |
 | `tracts[].pipeline_ft` | the nearest line in service from its centre; null where the read does not reach |
 | `questions`, `verification` | what every lead still needs; the same for each |
+
+## Where completion water comes from (`GET /sources`, `sources.py`)
+
+| Field | Meaning |
+|---|---|
+| `filed.*.jobs`, `with_table` | jobs with base water reported; how many file a FracFocus 4.0 water-source table |
+| `filed.*.shares[]` | each category in FracFocus's own words: its share of the tabled water, weighted by job |
+| `filed.*.full` | whether the year is complete in the held store; the newest year is a part year |
+| `planned.rows[]` | the planned demand within 6 mi in the newest full year's filed county mix: an estimate |
+| `planned.fresh_bbl`, `fresh_pct` | the part the tables class as under 1,000 mg/L TDS: an estimate, not a purchase |
+| `planned.unknown_jobs_pct` | that year's jobs filing no table: their source is unknown, never taken as fresh |
+| `round.supply_wells` | TWDB drillers' reports filed for rig supply and fracking supply within 5 mi, counts only |
+| `round.produced_water` | disposal wells within 5 mi reporting daily injection through TexNet, and the barrels |
+| `round.reclaimed_water.outfalls[]` | permit, outfall and NPDES numbers, distance, and the reported mean discharge |
+| `round.discharge_applications` | pending applications to discharge treated produced water: numbers and dates |
+| `round.published_charge` | University Lands' nearest section by number and its published charges for its land |

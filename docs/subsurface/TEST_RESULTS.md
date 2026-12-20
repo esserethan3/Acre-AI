@@ -4,6 +4,11 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+405 of 405 checks passed. The 5 added with where the completion water comes from: a made-up fixture showing each
+table weighed by its job's water, a job without a table counted apart and a short table's remainder shown as not
+stated; round Section 70 the county's years with the shares adding to 100% where a table is filed; the planned split
+adding back to the demand, its fresh part the tables' under-1,000 TDS rows, the jobs without a table said as
+unknown; the sources round the property carrying numbers and no name; the route and its CSV. Before it,
 400 of 400 checks passed. The 3 added with the supply leads near planned activity: round Section 70 every tract of
 the survey drawing by number, the property's own marked, sorted by the planned demand near each, five questions and
 five things to verify; each lead's demand running low to median to high and a pipeline distance only where the read
@@ -180,6 +185,9 @@ suite's optional values were made explicit. The subsurface package is not among 
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
+115 of 115 checks passed with where the completion water comes from (the Water tab's section: the filed mix by year
+and near the property, the planned demand set out in it as an estimate, the sources round the property kept apart,
+the CSV of the filed mix). Before it,
 114 of 114 checks passed with the supply leads near planned activity (the Water tab's section: the tracts by number
 with the permits and demand near each, the water evidence, district and pipeline, the property's own row, what each
 lead still needs, every tract as CSV). Before it,
@@ -259,7 +267,14 @@ Performance on that software renderer (no GPU in this environment): the scene re
 9 to 13 frames a second while idle-rendering. A machine with a GPU renders the same scene at display rate; this was
 not measured here. The scene answer is about 1.3 MB of JSON, built in about 1.8 to 2.6 s, cached 15 minutes.
 
-## The repository's gate on the latest commit, 9451d3e8
+## The repository's gate on 6c11f26b
+
+Run 2026-12-20 19:23 to 19:43 UTC: the same three inherited ETL failures and nothing else; every later block run on
+its own passed, 21 of 21 (golden parcels, refresh driver cases, both runner parity steps, earthquake reader, map
+build, missing intermediates, presentation, app smoke, engine regression, dsl-2, the three deed suites, tax
+delinquency, portal, tenancy, land records, integration, subsurface 400 of 400, portal browser smoke).
+
+## The repository's gate on 9451d3e8
 
 Run 2026-12-20 18:40 to 19:02 UTC: the same three inherited ETL failures and nothing else; every later block run on
 its own passed, 21 of 21 (golden parcels, refresh driver cases, both runner parity steps, earthquake reader, map

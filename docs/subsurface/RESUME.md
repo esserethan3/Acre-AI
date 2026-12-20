@@ -5,7 +5,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Where it stands
 
-- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (400 checks), its browser check (114 checks).
+- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (405 checks), its browser check (115 checks).
 - Surveys (GEOMETRY_ENGINE.md): `surveys.py` and the Surveys tab; one table, `subsurface_surveys`, per workspace.
 - Production (PRODUCTION_ENGINE.md): `prodmonthly.py` reads an area's months from the held dump into
   `data/subsurface/production/martin-sec70.json.gz`; `production.py` reads figures, fits, allocations, groups.
@@ -53,6 +53,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 | `platform/subsurface/districts.py` | the groundwater districts round a scene, on TCEQ's layer |
 | `platform/subsurface/pipelines.py` | the Commission's pipelines round a scene, by number, never a name |
 | `platform/subsurface/supply.py` | the tracts round a scene as supply leads near planned activity |
+| `platform/subsurface/sources.py` | where completion water comes from, filed and estimated apart |
 | `platform/subsurface/production.py` | figures, decline fits, allocation, groups, type curves, operators |
 | `platform/subsurface/surveys.py` | a person's survey: read, checked, reviewed, drawn as class A |
 | `platform/subsurface/economics.py` | well, new-well and water-supply scenarios on stated inputs |

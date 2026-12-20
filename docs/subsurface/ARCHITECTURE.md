@@ -36,6 +36,8 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          districts.py  the groundwater districts round a scene on TCEQ's layer, their boundaries in its frame
          pipelines.py  the Commission's pipelines round a scene by number: drawn, nearest by commodity, screened
          supply.py  the tracts round a scene as supply leads near planned activity, with their evidence; unscored
+         sources.py  where completion water comes from: FracFocus 4.0 tables filed, the planned split estimated,
+                    the sources round a scene kept apart
          xsection.py   a vertical section along a line: wells clipped to a corridor and projected, tops, tracts
          stories.py    a person's own stories: steps of views and words, checked, kept in the workspace
          well_report.py  one well's report from the scene's record of it: numbers, never names

@@ -299,6 +299,18 @@
   things to verify with every lead; the property's own tract always shown. The Water tab's section and CSV. Suite
   400 of 400; browser check 114 of 114.
 
+- The gate on 6c11f26b (19:23 to 19:43 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- Where the completion water comes from (brief section 18; `sources.py`, `GET /sources`): what FracFocus 4.0 water-
+  source tables file, weighted by each job's water, for Martin County by year and within 6 mi of Section 70 (2025:
+  387 of 656 jobs filing a table, 67.1% produced water, 32.0% groundwater under 1,000 TDS), jobs filing none counted
+  apart as unknown; the planned demand within 6 mi set out in that mix as a labelled estimate; and the water sources
+  round the property kept apart and by number only: drillers' reports for rig and fracking supply, disposal reported
+  through TexNet, wastewater outfalls with their reported discharge, produced-water discharge applications and
+  University Lands' published charge. The Water tab's section, its CSV and JSON. Suite 405 of 405; browser check 115
+  of 115.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

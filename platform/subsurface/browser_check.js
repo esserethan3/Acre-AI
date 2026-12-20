@@ -499,6 +499,15 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   });
   check(/Supply leads near planned activity/.test(supT.text) && /\(the property\)/.test(supT.text) && /What each lead still needs/.test(supT.text) && /not a supply, a seller, a price/.test(supT.text) && supT.rows >= 10 && supT.head.startsWith('section,block,abstract,') && supT.csvRows === supT.n && supT.n >= 50,
     `the Water tab: supply leads near planned activity, ${supT.n} tracts by number with the permits and demand near each, the water evidence, district and pipeline, the property's own row, and what each lead still needs`);
+  await page.waitForFunction(() => document.querySelector('#srcWater table'), null, { timeout: 120000 }).catch(() => null);
+  const srcT = await page.evaluate(async () => {
+    const el = document.querySelector('#srcWater'), a = document.querySelector('#srcCsv');
+    let csv = '';
+    try { csv = a ? await (await fetch(a.href)).text() : ''; } catch (e) { csv = ''; }
+    return { text: el ? el.textContent : '', tables: document.querySelectorAll('#srcWater table').length, head: csv.split('\n')[0], csvRows: csv.trim().split('\n').length - 1, years: window.__subsurface.src() };
+  });
+  check(/Where the completion water comes from/.test(srcT.text) && /Filed: the share of the tabled water/.test(srcT.text) && /Produced Water/.test(srcT.text) && /Estimated: the planned demand/.test(srcT.text) && /never taken as fresh water/.test(srcT.text) && /Wells drilled for oilfield water/.test(srcT.text) && /Produced water disposed of nearby/.test(srcT.text) && /Treated wastewater discharged/.test(srcT.text) && /not a supply|none is a supply/.test(srcT.text) && srcT.tables >= 3 && srcT.head === 'scope,year,jobs_with_water,with_table,base_water_gal,table_gal,category,pct,gal' && srcT.csvRows >= srcT.years && srcT.years >= 5,
+    `the Water tab: where the completion water comes from, the filed mix over ${srcT.years} years of the county and near the property, the planned demand set out in it as an estimate, and the sources round the property kept apart`);
   await page.click('#pipeWater [data-pop]');
   await page.waitForFunction(() => document.querySelector('#opCard'), null, { timeout: 60000 }).catch(() => null);
   const pipeOp = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.dataset.no : ''; });

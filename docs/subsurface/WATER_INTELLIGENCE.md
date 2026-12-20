@@ -10,7 +10,7 @@ times a lateral length the user states, or, for a permit with no completion, the
 implies. In gallons, barrels, acre-feet and cubic metres, and as a rate over a stated number of days.
 
 Never said: that a permit will be drilled or when; that the water is fresh (a job may be supplied with produced or
-recycled water, which the disclosures do not separate reliably); that any supply is available.
+recycled water: what FracFocus 4.0 tables file about it is read in `sources.py`, below); that any supply is available.
 
 Around Section 70 the comparables are the scene's completed horizontals with a disclosure; the Water view lists
 them by completion year.
@@ -200,6 +200,31 @@ wells with a shoe have one; the shoe lies a median 1,299 ft below it (from 155 t
 water well's reported depth reach below the shoe. Reported depths side by side: neither is a finding about a well's
 casing, cement or integrity, and a water well nearby is not proof of water there to protect; the protection depth
 the letters set is the measure Rule 13 reads.
+
+## Where the completion water comes from (`sources.py`)
+
+**Filed.** FracFocus 4.0 lets a disclosure file where its water came from: each category in FracFocus's own words
+with its percent of the job's water. `GET /sources` weighs each filed table by its job's base water, for the scene's
+county by the year a job ended and for the jobs within 6 mi of the property. A job that files no table is counted
+apart as unknown, never as fresh water; a table short of 100% shows what it leaves out as not stated; the table has
+no category for recycled water. In Martin County 387 of the 656 jobs with base water that ended in 2025 filed a
+table, and those tables put 67.1% of their water as produced water, 32.0% as groundwater under 1,000 TDS and 0.9% as
+groundwater over it; within 6 mi of Section 70, 79 of 554 jobs since 2017 filed one, 52.1% groundwater under 1,000
+TDS and 47.9% produced water.
+
+**Estimated.** The planned demand within 6 mi (the alerts' construction: 25 horizontal permits with no completion on
+file round Section 70, a median 15,231,000 bbl) set out in the newest full year's filed county mix, with the share
+the tables class as under 1,000 TDS beside it and the 41.0% of 2025's jobs that filed no table said as unknown. An
+illustration in that mix, labelled so: never a forecast, a purchase or a demand for fresh water.
+
+**Round the property, each kind apart, by number only.** TWDB drillers' reports filed for rig supply and fracking
+supply within 5 mi (376 round Section 70); disposal wells reporting daily injection through TexNet within 5 mi (14,
+with 43,790,625 bbl reported from August 2025 to July 2026); TCEQ-mapped permitted wastewater outfalls within 25 mi
+with what each reported discharging in EPA's discharge monitoring reports (2, the nearer a mean 0.879 MGD in fiscal
+2026), with no register of Chapter 210 reuse authorisations held; pending applications to discharge treated produced
+water within 50 mi (1); and University Lands' published charge for water from its own land ($0.55 a barrel from
+January 1, 2026). No holder's, permittee's or applicant's name is carried. Each kind says what it is not, and none
+is a supply, a price paid, a contract or water available to anyone.
 
 ## Supply leads near planned activity
 

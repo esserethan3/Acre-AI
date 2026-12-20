@@ -75,6 +75,9 @@ it in a running portal with real records.
 | Infrastructure | a pipeline operator's P-5 number opened as that number's profile | Verified end to end |
 | Infrastructure | existing pipelines beside a supply's alert, listed and never scored | Tested |
 | Water | supply leads near planned activity: tracts round the property by number, with evidence | Verified end to end |
+| Water | where completion water came from: FracFocus 4.0 source tables filed, by year | Verified end to end |
+| Water | the planned demand in the newest full year's filed source mix, as an estimate | Verified end to end |
+| Water | sources round the property: supply wells, TexNet disposal, outfalls, applications | Verified end to end |
 | Infrastructure | water transfer lines, pits and transfer routes | Blocked by missing data (not on the layer) |
 | Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |
 | Water | from the protection depth down to the completed interval, the interpolated tops between | Tested |

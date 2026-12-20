@@ -2463,6 +2463,87 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"supply leads near planned activity ({type(exc).__name__}: {exc})")
 
 
+def _sources() -> None:
+    """Where completion water comes from: the filed mix weighs each table by its job's water and keeps jobs without a
+    table apart; the planned split adds back to the demand; the sources round the property carry numbers, no name."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, scene as SCN, sources as SRC
+
+    # A fixture, made up for the test: two tabled jobs and one without a table.
+    jobs = [("X", 2025, None, None, 100.0, [["Produced Water", 50.0], ["Groundwater, < 1000TDS", 50.0]]),
+            ("X", 2025, None, None, 300.0, [["Produced Water", 100.0]]),
+            ("X", 2025, None, None, 100.0, None),
+            ("X", 2025, None, None, 200.0, [["Groundwater, > 1000TDS", 90.0]])]
+    m = SRC.mix(jobs)
+    sh = {s["category"]: s["pct"] for s in m["shares"]}
+    check(m["jobs"] == 4 and m["with_table"] == 3 and m["table_gal"] == 600
+          and sh == {"Produced Water": 58.3, "Groundwater, < 1000TDS": 8.3, "Groundwater, > 1000TDS": 30.0,
+                     SRC.NOT_STATED: 3.3} and SRC.fresh_pct(m) == 8.3 and SRC.mix([])["shares"] == [],
+          "the filed mix weighs each table by its job's water, counts a job without a table apart and shows what "
+          "a table short of 100% leaves out as not stated")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    d = SRC.for_scene(sc)
+    f, p, rd = d["filed"], d["planned"], d["round"]
+    years = {r["year"]: r for r in f["county_by_year"]}
+    full = f["newest_full_year"]
+    check(f["county"] == sc["property"]["county"] and full == int(f["as_of"][:4]) - 1 and years[full]["full"]
+          and not years[full + 1]["full"]
+          and all(r["with_table"] <= r["jobs"] for r in [*f["county_by_year"], f["near_all"]])
+          and all(abs(sum(s["pct"] for s in r["shares"]) - 100.0) <= 0.5 for r in f["county_by_year"]
+                  if r["with_table"])
+          and any(s["category"] == "Produced Water" for s in years[full]["shares"]),
+          f"filed round Section 70: {len(years)} years of the county's tables, {years[full]['with_table']} of "
+          f"{years[full]['jobs']} jobs filing one in {full}, the shares adding to 100% where a table is filed")
+    dem = p["demand_bbl"]
+    fresh = sum(r["median"] for r in p["rows"] if SRC.FRESH_MARK in r["category"])
+    check(dem and p["rows"] and abs(sum(r["median"] for r in p["rows"]) - dem["median"]) <= len(p["rows"])
+          and all(r["low"] <= r["median"] <= r["high"] for r in p["rows"]) and p["fresh_bbl"]["median"] == fresh
+          and p["unknown_jobs_pct"] == round(100.0 * (p["year_jobs"] - p["year_with_table"]) / p["year_jobs"], 1)
+          and "estimated" in p["said_as"].lower() and "not a forecast" in p["said_as"],
+          f"estimated: {p['permits']} permits' demand set out in the {p['year']} filed mix adds back to the demand, "
+          f"the fresh share is the tables' under-1,000 TDS rows, and {p['unknown_jobs_pct']}% of jobs said unknown")
+
+    def keys(v, out):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                out.add(k)
+                keys(x, out)
+        elif isinstance(v, list):
+            for x in v:
+                keys(x, out)
+        return out
+
+    ks = keys(rd, set())
+    ow = rd["reclaimed_water"]["outfalls"]
+    check(not ks & {"permittee", "applicant", "holder", "name", "operator", "route", "confirmed_by"}
+          and rd["supply_wells"]["reports"] > 0 and rd["produced_water"]["wells"] > 0
+          and all(o["distance_mi"] <= SRC.OUTFALL_MI for o in ow)
+          and all(o["mean_mgd"] is None or o["mean_bbl_per_day"] == round(o["mean_mgd"] * 1e6 / 42.0) for o in ow)
+          and "not" in rd["reclaimed_water"]["is_not"] and "Chapter 210" in rd["reclaimed_water"]["is_not"],
+          f"round the property, by number only: {rd['supply_wells']['reports']} drillers' reports for oilfield "
+          f"water, {rd['produced_water']['wells']} TexNet disposal wells, {len(ow)} outfalls with their reported "
+          "discharge, each kind with what it is not")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/sources?pid={pid}")
+    cv = cl.get(f"/api/v1/subsurface/sources?pid={pid}&fmt=csv")
+    check(r.status_code == 200 and r.json()["filed"]["newest_full_year"] == full and cv.status_code == 200
+          and cv.text.startswith(",".join(SRC.CSV_COLS))
+          and cl.get(f"/api/v1/subsurface/sources?pid={pid}&fmt=xml").status_code == 422,
+          "the route gives the same, the filed mix as CSV; another format refused")
+
+
+try:
+    _sources()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"where the completion water comes from ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

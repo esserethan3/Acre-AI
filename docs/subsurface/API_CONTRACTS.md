@@ -93,6 +93,14 @@ Each route, its parameters, then what it answers:
   422 for a radius outside 0.5 to 6 miles or another format. `POST /screen` takes `max_from_pipeline_ft` with
   `pipeline_commodity` (natural gas, crude oil, highly volatile liquid; gas, crude or hvl for short) and gives each
   well's `nearest_pipeline_ft`.
+- `GET /sources?pid=&fmt=`: where completion water comes from round the property. `filed` (`county`, `as_of`,
+  `newest_full_year`, `first_table_year`, `county_by_year[]` and `near_by_year[]` with `year`, `full`, `jobs`,
+  `with_table`, `base_water_gal`, `table_gal`, `shares[]` of `category`, `pct`, `gal`; `near_all`, `near_mi`,
+  `source`, `rule`); `planned` (`permits`, `since`, `demand_bbl`, `year`, `rows[]` of `category`, `pct`, `low`,
+  `median`, `high`; `fresh_pct`, `fresh_bbl`, `year_jobs`, `year_with_table`, `unknown_jobs_pct`, `said_as`);
+  `round` (`supply_wells`, `produced_water`, `reclaimed_water` with `outfalls[]`, `discharge_applications`,
+  `published_charge`, each with its `source` and `is_not`); `is_not`. `fmt=csv` gives the filed mix alone, a row per
+  scope, year and category. 422 for another format.
 - `GET /supply?pid=&planned_mi=&fmt=`: the tracts round the property on the survey drawing as supply leads near
   planned activity (`planned_mi` 2 to 10, default 6): `tracts[]` (`section`, `block`, `abstract`, `acres`,
   `is_property`, `from_property_mi`, `bearing`; `planned` with `permits`, `lateral_ft`, `nearest_mi`, `demand_bbl`,

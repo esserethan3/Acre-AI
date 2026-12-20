@@ -109,3 +109,15 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `tops[]` | each interpolated surface sampled along the line; null outside its grid or its picks' hull |
 | `tracts[]` | where the line runs in each tract of the survey drawing, by number; not ownership |
 | `property_on_line[]` | where the line runs inside the property's survey polygon |
+
+## Where a point lies (`GET /point`, `measure.place`)
+
+| Field | Meaning |
+|---|---|
+| `point` | `x`, `y` (feet east and north of the scene's origin), `elevation_ft` (feet above sea level) |
+| `below_scene_ground_ft` | below the scene's ground: the median of the filed elevations, no terrain model |
+| `well.below_its_ground_ft` | below the picked well's own filed ground elevation |
+| `property` | `inside` (on the edge counts as inside) and `edge_ft`, the distance in plan to the edge |
+| `tract` | the survey drawing's tract holding the point, by section, block and abstract |
+| `unit` | the unit by the interpolated tops, `below_top_ft`, the next unit, or `why` none is read |
+| `unit.thickness_ft` | the unit's top less the next unit's top there: an isopach, not a measured thickness |

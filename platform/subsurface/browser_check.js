@@ -90,6 +90,14 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     const r = await fetch(`/api/v1/subsurface/measure?pid=${encodeURIComponent(pid)}&a=${hz[0].api8}&b=${hz[1].api8}`); return r.json();
   }, PID);
   check(m.separation && m.separation.distance_ft > 0 && /indicative/.test(m.qualifier), 'well-to-well separation answers, as indicative');
+  // where a picked point lies: its depth, the property's edge, the tract, the unit and the unit's thickness there
+  const hz0 = await page.evaluate(() => { const s = window.__subsurface.state; const w = s.sc.wells.find(x => x.horizontal && x.class === 'B' && x.heel && x.landing && x.landing.unit && (x.relation.path_under_property_plan_ft || 0) > 0); return { x: (w.heel.x + w.toe.x) / 2, y: (w.heel.y + w.toe.y) / 2, z: w.heel.z, well: s.sc.wells.indexOf(w), api: w.api, unit: w.landing.unit }; });
+  await page.evaluate(p => window.__subsurface.measureAt([{ x: p.x, y: p.y, z: p.z, well: p.well }]), hz0);
+  await page.waitForFunction(() => /Point 1/.test(document.querySelector('#measureOut').textContent), null, { timeout: 30000 }).catch(() => null);
+  const mtx = await page.evaluate(() => document.querySelector('#measureOut').textContent.replace(/\s+/g, ' '));
+  check(mtx.includes(`in the ${hz0.unit} by the interpolated tops`) && /ft below the scene's ground/.test(mtx) && /from its edge in plan/.test(mtx) && /Section \d+, Block/.test(mtx) && /thick here/.test(mtx) && /never a log pick/.test(mtx),
+    `where a picked point lies: the middle of ${hz0.api}'s lateral in the ${hz0.unit}, its depth, the property's edge, the tract and the unit's thickness there`);
+  await page.evaluate(() => window.__subsurface.measureAt(null));
   // the table views
   for (const v of ['wells', 'formations', 'production', 'water', 'stories', 'report']) {
     await page.click(`.tabs button[data-view="${v}"]`); await page.waitForTimeout(v === 'water' ? 2500 : 500);

@@ -1976,6 +1976,61 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"cross-section ({type(exc).__name__}: {exc})")
 
 
+def _place() -> None:
+    """Where a picked point lies: worked out by hand on a small scene, then a lateral's middle through the route."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, measure as M, scene as SCN
+
+    sq = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]  # noqa: E731
+    grid = {"x0": -5000.0, "y0": -5000.0, "dx": 1000.0, "dy": 1000.0, "nx": 11, "ny": 11}
+    surf = lambda z: {"grid": {**grid, "z": [[z] * 11 for _ in range(11)]}}  # noqa: E731
+    sc = {"ground_ft": 3000.0, "boundaries": [{"kind": "survey", "rings": [sq(-1000, 0, 1000, 2000)]}],
+          "formations": {"surfaces": {"Wolfcamp": surf(-6000.0), "Strawn": surf(-7000.0)}}}
+    tracts = [{"ring": sq(-1000, -2000, 1000, 0), "section": "1", "block": "B", "abstract": "317001"},
+              {"ring": sq(-1000, 0, 1000, 2000), "section": "2", "block": "B", "abstract": "317002"}]
+    well = {"api": "42-000-00001", "surface": {"z": 3010.0}}
+    a = M.place(sc, 0, 500, -6500, tracts=tracts, well=well)
+    b = M.place(sc, 0, -500, -6500, tracts=tracts)
+    c = M.place(sc, 0, 500, 2000, tracts=tracts)
+    check(a["below_scene_ground_ft"] == 9500.0 and a["well"]["below_its_ground_ft"] == 9510.0
+          and a["property"] == {"inside": True, "edge_ft": 500.0} and a["tract"]["abstract"] == "002"
+          and a["unit"]["unit"] == "Wolfcamp" and a["unit"]["below_top_ft"] == 500.0
+          and a["unit"]["thickness_ft"] == 1000.0
+          and b["property"] == {"inside": False, "edge_ft": 500.0} and b["tract"]["section"] == "1"
+          and c["unit"]["unit"] is None and "no interpolated top" in c["unit"]["why"],
+          "where a point lies, worked out by hand: 9,500 ft below the ground, inside the property 500 ft from its "
+          "edge, in the Wolfcamp 500 ft below its top, the Wolfcamp 1,000 ft thick there; outside, and above every "
+          "top")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    w = API._well(sc, "42-317-43576")
+    ld = w["landing"]
+    h = {"x": (w["heel"]["x"] + w["toe"]["x"]) / 2, "y": (w["heel"]["y"] + w["toe"]["y"]) / 2, "z": w["heel"]["z"]}
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    q = f"/api/v1/subsurface/point?pid={pid}&x={h['x']}&y={h['y']}&z={h['z']}"
+    d = cl.get(q + "&api=42-317-43576").json()
+    check(d["unit"]["unit"] == ld["unit"] and d["unit"]["below_top_ft"] == ld["below_top_ft"]
+          and d["unit"]["thickness_ft"] > 0 and d["tract"] and "name" not in str(d)
+          and d["well"]["below_its_ground_ft"] == round(w["surface"]["z"] - h["z"], 1),
+          f"the middle of 42-317-43576's lateral through the route: in the {d['unit']['unit']}, "
+          f"{d['unit']['below_top_ft']:,.0f} ft below its top as the scene's landing says, the unit "
+          f"{d['unit']['thickness_ft']:,.0f} ft thick there")
+    bad = [cl.get(f"/api/v1/subsurface/point?pid={pid}&x={v}&y=0&z=0").status_code for v in ("abc", "inf", "1e9")]
+    check(bad == [422, 422, 422] and cl.get(q + "&api=42-317-99999").status_code == 404,
+          "a point stated wrongly is refused, and a well not in the scene is not found")
+
+
+try:
+    _place()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"a point's place ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

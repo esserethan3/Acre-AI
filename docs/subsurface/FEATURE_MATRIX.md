@@ -31,6 +31,7 @@ it in a running portal with real records.
 | Formations | structure contours (3D and map), thickness between tops, nearest-pick distance | Verified end to end |
 | Measurement | point to point, well-to-well separation, lateral spacing | Tested; well-to-well in the browser |
 | Measurement | footage under a polygon | Tested |
+| Measurement | where a point lies: depth, elevation, property edge, tract, unit, thickness | Verified end to end |
 | Inspector | identification, geometry, checks, completion, production | Verified end to end |
 | Inspector | tops, relation to the property, documents | Verified end to end |
 | Inspector | operator, lease and field by number, and the surface tract by number; names never | Verified end to end |

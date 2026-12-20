@@ -200,6 +200,13 @@
   viewer's depth window), CSV and JSON. A research and screening drawing, never a design or an anti-collision study.
   Ownership boundaries are not held. Suite 367 of 367; browser check 99 of 99.
 
+- Where a picked point lies (brief section 11: depth below surface, elevation relative to sea level, distance to
+  property boundaries, formation thickness; `GET /point`, `measure.place`): the measure tool says, for each point
+  picked, its depth below the scene's ground and below its well's filed ground, its elevation, inside or outside the
+  property and the distance in plan to its edge, the survey drawing's tract by number, and the unit it falls in by the
+  interpolated tops with that unit's thickness there (an isopach, not a measured thickness), with what these are not.
+  Suite 370 of 370; browser check 100 of 100.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

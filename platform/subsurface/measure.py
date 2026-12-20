@@ -116,6 +116,57 @@ def boundary_distance(point, rings) -> float:
     return Polygon(rings[0], rings[1:]).exterior.distance(Point(point[0], point[1]))
 
 
+PLACE_IS_NOT = ("research measurements: the depth below the scene's ground, whose elevation is the median of the filed "
+                "elevations (no terrain model is held); the unit and its thickness from the interpolated tops of the "
+                "wells nearby, never a log pick; the tract from the survey drawing, which says nothing of ownership")
+
+
+def place(sc: dict, x, y, z, tracts: list | None = None, well: dict | None = None) -> dict:
+    """Where a point lies (brief section 11): its elevation and depth below the scene's ground (and below its well's
+    filed ground where it was picked on a well), inside or outside the property and the distance in plan to its
+    edge, the survey drawing's tract by number, and the unit it falls in against the interpolated tops, with that
+    unit's thickness there."""
+    from shapely.geometry import Point, Polygon
+
+    from . import formations as F, screen as SCR
+
+    def num(v, what):
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"{what} is a number of feet") from None
+        if not math.isfinite(f) or abs(f) > 200000:
+            raise ValueError(f"{what} lies within 200,000 ft of the scene's origin")
+        return f
+
+    px, py, pz = num(x, "the point's easting"), num(y, "the point's northing"), num(z, "the point's elevation")
+    ground = sc.get("ground_ft")
+    out: dict = {"point": {"x": round(px, 1), "y": round(py, 1), "elevation_ft": round(pz, 1)},
+                 "below_scene_ground_ft": None if ground is None else round(ground - pz, 1),
+                 "ground_basis": sc.get("ground_basis")}
+    sz = ((well or {}).get("surface") or {}).get("z")
+    if well and sz is not None:
+        out["well"] = {"api": well["api"], "its_ground_ft": sz, "below_its_ground_ft": round(sz - pz, 1)}
+    pt = Point(px, py)
+    prop = next((b for b in sc.get("boundaries") or [] if b.get("kind") == "survey" and b.get("rings")), None)
+    out["property"] = None
+    if prop:
+        poly = Polygon(prop["rings"][0], prop["rings"][1:]).buffer(0)
+        out["property"] = {"inside": bool(poly.covers(pt)), "edge_ft": round(boundary_distance((px, py), prop["rings"]),
+                                                                               1)}
+    out["tract"] = next((SCR.tract_label(t) for t in tracts or []
+                         if t.get("ring") and Polygon(t["ring"]).buffer(0).covers(pt)), None)
+    surfaces = (sc.get("formations") or {}).get("surfaces") or {}
+    b = F.bench_at(pz, px, py, surfaces) if surfaces else {"unit": None, "why": "no formation surfaces are held here"}
+    if b.get("unit") and b.get("next_top_subsea_ft") is not None:
+        b["thickness_ft"] = round(b["top_subsea_ft"] - b["next_top_subsea_ft"], 1)
+        b["thickness_basis"] = ("between the interpolated tops here (an isopach of the tops filed nearby), not a "
+                                "measured thickness")
+    out["unit"] = b
+    out["is_not"] = PLACE_IS_NOT
+    return out
+
+
 def lateral_spacing(a: dict, b: dict) -> dict | None:
     """Two horizontals' spacing: heel to heel, toe to toe, and the perpendicular distance between their laterals at
     the middle of their overlap, in plan and in depth. None where either lacks a heel and a toe."""

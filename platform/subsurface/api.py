@@ -24,6 +24,7 @@ scene. Nothing here writes to the portal's database.
     GET  /protection?pid=                          each well's protection depth, shoe, H-15 and W-3, as filed
     GET  /footage?pid=&api=                        a well's path by tract in plan, by number (the survey drawing)
     GET  /xsection?pid=&ax=&ay=&bx=&by=&corridor_ft=&fmt=   a cross-section along a line: JSON, SVG or CSV
+    GET  /point?pid=&x=&y=&z=&api=                 where a point lies: depth, property edge, tract, unit, thickness
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -268,6 +269,20 @@ def measure(request: Request, pid: str, a: str, b: str, radius_mi: float | None 
             )
     out["is_not"] = "anti-collision analysis or an engineering design: a research measurement"
     return out
+
+
+@router.get("/point")
+def point(request: Request, pid: str, x: float, y: float, z: float, api: str | None = None,
+          radius_mi: float | None = None):
+    """Where a point lies: its depth below the ground and elevation, inside or outside the property and the distance
+    to its edge, the survey drawing's tract by number, and the unit it falls in with that unit's thickness there."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    w = _well(sc, api) if api else None
+    try:
+        return M.place(sc, x, y, z, tracts=_tracts(sc), well=w)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
 
 
 @router.get("/water/demand")

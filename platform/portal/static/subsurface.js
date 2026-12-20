@@ -874,9 +874,12 @@ async function drawMeasure() {
   for (const v of P) { const m = new THREE.Mesh(new THREE.SphereGeometry(40, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.position.copy(v); groups.measure.add(m); }
   if (P.length === 2) groups.measure.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P), new THREE.LineBasicMaterial({ color: 0xffffff })));
   out.hidden = false;
-  if (state.mpts.length < 2) { out.innerHTML = 'Pick a second point.'; return; }
-  const [a, b] = state.mpts, dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
-  let html = `<b>Between the two points</b> (true geometry, no exaggeration)<br>3D ${fmt(Math.hypot(dx, dy, dz))} ft · horizontal ${fmt(Math.hypot(dx, dy))} ft · vertical ${fmt(Math.abs(dz))} ft`;
+  const pts = state.mpts.slice();
+  let html = 'Pick a second point.';
+  const [a, b] = pts;
+  if (b) {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  html = `<b>Between the two points</b> (true geometry, no exaggeration)<br>3D ${fmt(Math.hypot(dx, dy, dz))} ft · horizontal ${fmt(Math.hypot(dx, dy))} ft · vertical ${fmt(Math.abs(dz))} ft`;
   const wa = state.sc.wells[a.well], wb = state.sc.wells[b.well];
   if (wa && wb && a.well !== b.well) {
     try {
@@ -886,7 +889,30 @@ async function drawMeasure() {
       html += `<br><span class="muted">${esc(r.qualifier || r.why || '')}. ${esc(r.is_not || '')}.</span>`;
     } catch (e) { html += '<br><span class="muted">the measurement service did not answer</span>'; }
   }
-  out.innerHTML = html;
+  }
+  out.innerHTML = html + '<br><span class="muted">reading where the points lie…</span>';
+  const pl = await Promise.all(pts.map(placeOf));
+  if (!state.measure || state.mpts.length !== pts.length || state.mpts.some((p, i) => p !== pts[i])) return;
+  const isnot = (pl.find(Boolean) || {}).is_not;
+  out.innerHTML = html + pl.map((d, i) => placeSaid(d, i + 1)).join('') + (isnot ? `<br><span class="muted">${esc(isnot)}.</span>` : '');
+}
+async function placeOf(p) {   // where a picked point lies, read by the server; kept by its coordinates
+  const c = (state.placeCache = state.placeCache || {}), k = [p.x, p.y, p.z].map(v => Math.round(v)).join() + ',' + (p.well ?? '');
+  if (!(k in c)) {
+    const w = p.well !== undefined && p.well !== null ? state.sc.wells[p.well] : null;
+    try { const r = await fetch(`${API}/point?${OPQ()}&x=${p.x.toFixed(1)}&y=${p.y.toFixed(1)}&z=${p.z.toFixed(1)}${w ? '&api=' + encodeURIComponent(w.api) : ''}`); c[k] = r.ok ? await r.json() : null; }
+    catch (e) { c[k] = null; }
+  }
+  return c[k];
+}
+function placeSaid(d, i) {
+  if (!d) return `<br><span class="muted">Point ${i}: where it lies was not read</span>`;
+  const u = d.unit || {}, pr = d.property, parts = [`${fmt(d.below_scene_ground_ft)} ft below the scene's ground (elevation ${fmt(d.point.elevation_ft)} ft)`];
+  if (d.well) parts.push(`${fmt(d.well.below_its_ground_ft)} ft below ${esc(d.well.api)}'s filed ground`);
+  if (pr) parts.push(`${pr.inside ? 'inside' : 'outside'} the property, ${fmt(pr.edge_ft)} ft from its edge in plan`);
+  if (d.tract) parts.push(`${esc(tractText(d.tract))} (survey drawing)`);
+  parts.push(u.unit ? `in the ${esc(u.unit)} by the interpolated tops, ${fmt(u.below_top_ft)} ft below its top${u.thickness_ft !== undefined ? `; the ${esc(u.unit)} is ${fmt(u.thickness_ft)} ft thick here` : ''}` : esc(u.why || 'no unit read'));
+  return `<br><b>Point ${i}</b>: ${parts.join('; ')}`;
 }
 
 // -------------------------------------------------------------------------------------------- inspector ---
@@ -2503,6 +2529,7 @@ async function boot() {
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },
     depthWindow: () => ({ ...state.dwin, planes: renderer.clippingPlanes.length, forms: groups.forms.children.length, ve: state.ve }),
     corridors: () => groups.inventory.children.length, setSection,
+    measureAt: pts => { state.measure = !!pts; state.mpts = pts || []; $('#btnMeasure').setAttribute('aria-pressed', state.measure); return drawMeasure(); },
     section: () => ({ ...(secGeom() || {}), mode: state.secAz, off: state.secOff, w: state.secW, deg: state.secDeg, line: state.secLine, drawing: state.secDrawing,
       planes: renderer.clippingPlanes.length, marks: groups.secline.children.length, svg: $('#secSvg').getAttribute('href'), csv: $('#secCsv').getAttribute('href') }) };
 }

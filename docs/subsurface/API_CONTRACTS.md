@@ -65,6 +65,12 @@ Each route, its parameters, then what it answers:
   block, abstract), `property_on_line[]`, `counts`, `is_not`. `fmt=svg` draws it (`top_ft` and `base_ft`, feet below
   the scene's ground, narrow the drawing); `fmt=csv` gives every point. 422 for a line, corridor, range or format
   stated wrongly.
+- `GET /point?pid=&x=&y=&z=&api=`: where a point lies, in the scene's frame (feet east and north of its origin; z an
+  elevation, feet above sea level): `below_scene_ground_ft`, `well` (`below_its_ground_ft` from the picked well's
+  filed ground, where `api` is given), `property` (`inside`, `edge_ft` in plan), `tract` (section, block, abstract),
+  `unit` (formations.bench_at: the unit by the interpolated tops, `below_top_ft`, the next unit, `thickness_ft`
+  between the two tops there, or why none is read), `is_not`. 422 for a coordinate stated wrongly; 404 for a well not
+  in the scene.
 - `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
   digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
   (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the

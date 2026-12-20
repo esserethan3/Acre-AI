@@ -19,6 +19,7 @@ scene. Nothing here writes to the portal's database.
     POST /screen     {"pid", "filters", ...}       the same with a drawn area, a point and distance, CSV (fmt csv)
     POST /screens, GET /screens                    saved screens: what entered and left since last marked seen
     POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
+    GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
     GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb   wells, paths, points, months, workbook, model
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
@@ -56,7 +57,9 @@ scene. Nothing here writes to the portal's database.
 
 from __future__ import annotations
 
+import functools
 import json
+import os
 import statistics
 import threading
 import time
@@ -661,6 +664,30 @@ def _rings(sc: dict):
     return None
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+@functools.lru_cache(maxsize=8)
+def _tracts_at(path: str, lat0: float, lon0: float) -> tuple:
+    """The survey drawing's tracts in a scene's frame: section, block and abstract numbers only; no name is held."""
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    fr = geodesy.Frame(lat0, lon0)
+    return tuple({"section": s.get("section"), "block": s.get("block"), "abstract": s.get("abstract"),
+                  "ring": [list(fr.to_local(float(p[0]), float(p[1]))) for p in s["rings"][0]]}
+                 for s in d.get("surveys") or [] if s.get("rings"))
+
+
+def _tracts(sc: dict):
+    """The tracts round the scene's property, from the drawing file its survey boundary was read from, or None."""
+    for b in sc.get("boundaries") or []:
+        if b.get("kind") == "survey" and b.get("file"):
+            p = os.path.join(ROOT, b["file"])
+            if os.path.exists(p):
+                return list(_tracts_at(p, float(sc["frame"]["lat0"]), float(sc["frame"]["lon0"])))
+    return None
+
+
 def _screen_filters(d: dict, sc: dict) -> dict:
     """The filters as stated, with a drawn area and a point turned into the scene's frame."""
     if not isinstance(d.get("filters") or {}, dict):
@@ -690,7 +717,8 @@ async def screen_post(request: Request):
     d = await _body(request, "pid, filters, and optionally polygon or polygon_lonlat, near, limit, fmt")
     sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
     try:
-        out = SCR.run(sc["wells"], _screen_filters(d, sc), limit=int(d.get("limit") or 500), rings=_rings(sc))
+        out = SCR.run(sc["wells"], _screen_filters(d, sc), limit=int(d.get("limit") or 500), rings=_rings(sc),
+                      tracts=_tracts(sc))
     except (ValueError, TypeError) as e:
         raise HTTPException(422, str(e))
     if d.get("fmt") == "csv":
@@ -702,7 +730,7 @@ async def screen_post(request: Request):
 def _screen_view(u: dict, row) -> dict:
     s = SCR.row_to_screen(row)
     sc = scene_for(s["pid"], _radius(s["body"].get("radius_mi")), u)
-    out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc))
+    out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc), tracts=_tracts(sc))
     now, was = set(out["apis"]), set(s["apis"])
     return {**{k: s[k] for k in ("id", "name", "pid", "body", "created_at", "seen_at")}, "count": out["count"],
             "entered": sorted(now - was), "left": sorted(was - now),
@@ -731,7 +759,7 @@ async def screens_save(request: Request):
     sc = scene_for(pid, _radius(d.get("radius_mi")), u)
     body = {k: d[k] for k in ("filters", "polygon", "polygon_lonlat", "near", "radius_mi") if d.get(k) is not None}
     try:
-        out = SCR.run(sc["wells"], _screen_filters(body, sc), limit=0, rings=_rings(sc))
+        out = SCR.run(sc["wells"], _screen_filters(body, sc), limit=0, rings=_rings(sc), tracts=_tracts(sc))
     except (ValueError, TypeError) as e:
         raise HTTPException(422, str(e))
     sid = x("insert into subsurface_screens (workspace_id, name, pid, body_json, apis_json, created_by, created_at) "
@@ -760,6 +788,19 @@ def screens_seen(request: Request, sid: int):
     x("update subsurface_screens set apis_json=?, seen_at=? where id=? and workspace_id=?",
       (json.dumps(now), time.time(), sid, u["workspace_id"]))
     return _screen_view(u, _screen_row(u, sid))
+
+
+@router.get("/tracts")
+def tracts_get(request: Request, pid: str, radius_mi: float | None = None):
+    """The tracts round the property by section, block and abstract, in the scene's frame, from the Commission's
+    survey drawing that the property's own outline was read from."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    ts = _tracts(sc) or []
+    return {"tracts": [{**SCR.tract_label(t), "ring": [[round(v, 1) for v in p] for p in t["ring"]]} for t in ts],
+            "count": len(ts),
+            "source": "the Railroad Commission's map service, Surveys layer (the General Land Office's survey drawing)",
+            "is_not": "a survey on the ground or a title boundary; a survey's name is a grantee's and is not kept"}
 
 
 @router.post("/screens/{sid}/remove")

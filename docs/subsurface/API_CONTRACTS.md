@@ -32,6 +32,10 @@ Each route, its parameters, then what it answers:
   `lease` takes the Commission's lease or gas well id whole (the kind, the district and the number), as district
   and number, or as the number; `field` takes eight digits, or the first five for every reservoir of the field.
   Both are read as the monthly extract files them for each bore; rows and the CSV gain `lease_ids` and `field_nos`.
+  `section`, `block` and `abstract` take a tract round the property on the Commission's survey drawing (a well whose
+  surface lies in it or whose path crosses it in plan); rows gain `surface_tract` and the CSV its three numbers.
+- `GET /tracts?pid=`: the tracts round the property by section, block and abstract, with their outlines in the
+  scene's frame; `is_not` says the drawing is not a survey on the ground. A survey's name is never read.
 - `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,
   each with `count`, `entered` and `left` (API numbers) since it was saved or last marked seen; analysts and
   administrators save, mark and remove; a workspace sees its own.

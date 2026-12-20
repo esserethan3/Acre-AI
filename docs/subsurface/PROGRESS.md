@@ -125,6 +125,11 @@
   field by its number or first five digits, as the monthly extract files them for each bore; rows and the CSV
   carry both, numbers only. Suite 302 of 302; browser check 78 of 78.
 
+- The tracts round the property, by number: the 56 of the Commission's survey drawing that the property's outline
+  came from (no name is held); the screener takes a section, block or abstract and gives each row its surface
+  tract; a Tracts button draws them and reads the one under the cursor; the inspector gives a bore's operator,
+  lease and field by number and its surface tract. Suite 310 of 310; browser check 81 of 81.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

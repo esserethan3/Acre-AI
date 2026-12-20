@@ -75,6 +75,7 @@ body.light .presets button { background: rgba(255, 255, 255, .9); }
 .scalebar .bar { height: 5px; border: 1px solid var(--ink); border-top: none; margin-bottom: 2px; }
 .depthscale { right: 12px; top: 80px; bottom: 60px; width: 64px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
 .depthscale .tick { position: absolute; right: 0; border-top: 1px solid var(--line); width: 100%; text-align: right; padding-top: 1px; }
+.tractout { bottom: 34px !important; } .tractout:empty { display: none; }
 .coords { left: 50%; transform: translateX(-50%); bottom: 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(13, 17, 23, .6); padding: 2px 8px; border-radius: 3px; }
 .tooltip { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font-size: 12px; pointer-events: none; max-width: 300px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
 .measure-out { left: 12px; top: 52px; background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 8px 10px; font-size: 12px; max-width: 360px; }

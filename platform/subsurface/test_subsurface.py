@@ -1335,6 +1335,40 @@ def _screener() -> None:
              or w["relation"].get("surface_on_property")}
     got = set(SCR.run(wells, {"polygon": [[p[0], p[1]] for p in rings[0]]}, rings=rings)["apis"])
     check(got == under, f"a drawn area the property's own outline holds the {len(under)} wells under it or on it")
+    tr = API._tracts(sc)
+    assert tr, "the tracts round the section"
+    check(len(tr) == 56 and all(set(t) == {"section", "block", "abstract", "ring"} for t in tr),
+          "the tracts round the property: the 56 of the Commission's survey drawing, by number only")
+    s70 = set(SCR.run(wells, {"section": "70", "block": "b"}, rings=rings, tracts=tr)["apis"])
+    a346 = set(SCR.run(wells, {"abstract": "A-346"}, rings=rings, tracts=tr)["apis"])
+    check(s70 == under == a346, f"Section 70, Block B, and Abstract 346 hold the {len(under)} wells under it or on it")
+    from shapely.geometry import LineString as _LS, Point as _Pt, Polygon as _Pg
+
+    t73 = next(t for t in tr if t["section"] == "73" and t["block"] == "B")
+    p73 = _Pg(t73["ring"])
+    ind = {w["api"] for w in wells if (w.get("surface") and p73.intersects(_Pt(w["surface"]["x"], w["surface"]["y"])))
+           or (len(w.get("path") or []) > 1 and p73.intersects(_LS([(p[0], p[1]) for p in w["path"]])))}
+    o73 = SCR.run(wells, {"section": "73", "block": "B"}, rings=rings, tracts=tr)
+    check(set(o73["apis"]) == ind and len(ind) > 0 and "survey names are not kept" in o73["notes"][-1],
+          f"a neighbouring tract, Section 73, Block B, holds {len(ind)} wells, worked out again from its outline")
+    for bad, why in (({"section": "999"}, "no tract held"), ({"abstract": "A-"}, "abstract is a number")):
+        try:
+            SCR.run(wells, bad, rings=rings, tracts=tr)
+            msg = ""
+        except ValueError as e:
+            msg = str(e)
+        check(why in msg, f"a tract not held, or stated wrongly, is refused ({why})")
+    try:
+        SCR.run(wells, {"section": "70"}, rings=rings, tracts=None)
+        msg = ""
+    except ValueError as e:
+        msg = str(e)
+    check("no tract outlines are held" in msg, "where no outlines are held, a tract cannot be screened, and says so")
+    rows = SCR.run(wells, {}, rings=rings, tracts=tr, limit=500)["wells"]
+    on70 = {r["api"] for r in rows if (r["surface_tract"] or {}).get("section") == "70"}
+    check(on70 == {w["api"] for w in wells if w["relation"].get("surface_on_property")} and "surface_section" in
+          SCR.to_csv({"wells": rows}).splitlines()[0], f"each row's surface tract: the {len(on70)} surfaces on the "
+          "property read as Section 70")
     for bad in ({"operator": "abc"}, {"county": "x1"}, {"polygon": [[0, 0], [1, 1]]}, {"min_tvd_ft": "deep"},
                 {"lease": "lease one"}, {"field": "12"}):
         try:
@@ -1402,6 +1436,9 @@ def _screener() -> None:
           and not cl.get(f"{b}/screens", headers={"x-test-user": "other"}).json()["screens"],
           "a screen needs a name and the role; another workspace sees none")
     cl.post(f"{b}/screens/{s['id']}/remove")
+    tj = cl.get(f"{b}/tracts?pid={pid}").json()
+    check(tj["count"] == 56 and all(set(t) == {"section", "block", "abstract", "ring"} for t in tj["tracts"])
+          and "not kept" in tj["is_not"], "the tracts route: by number only, said not to be a survey on the ground")
     check(not cl.get(f"{b}/screens").json()["screens"], "a saved screen removed")
     con.executescript(SCR.ROLLBACK)
     check(not q("select name from sqlite_master where name='subsurface_screens'"), "the rollback drops the table")

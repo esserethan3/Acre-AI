@@ -59,6 +59,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const insp = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
   check(insp.includes(sel) && /Approximate/.test(insp) && /estimated/.test(insp), `inspector for ${sel}: class B with its estimated parts`);
   check(/not shown \(data rules\)/.test(insp), 'operator and lease names are not shown');
+  check(/Operator \(P-5\)/.test(insp) && /Surface tract/.test(insp) && /Section \d+, Block \w+/.test(insp), 'the inspector gives the operator, lease and field by number and the surface tract by number');
   check(/Production/.test(insp) && /(own production|the lease's production|Basis)/.test(insp), 'production is shown with its basis');
   check(/Documents/.test(insp) && /robots/.test(insp), 'documents link out, and say why the completion records are not read');
   await shot(page, 'sub-02-selected.png');
@@ -372,6 +373,28 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.click('#scrAll');
   check((await page.evaluate(() => window.__subsurface.visible())) === (await page.evaluate(() => window.__subsurface.wells)), 'every well shown again');
   if (svd) await page.evaluate(async (id) => fetch(`/api/v1/subsurface/screens/${id}/remove`, { method: 'POST' }), svd.id);
+  // the tracts round the property by number: a neighbour screened by section and block, drawn, read under the cursor
+  await page.click('.tabs button[data-view=wells]'); await page.waitForSelector('#scrForm [name=section]');
+  const before4 = await page.textContent('#scrOut');
+  await page.fill('#scrForm [name=section]', '73'); await page.fill('#scrForm [name=block]', 'B');
+  await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent !== b, before4, { timeout: 30000 }).catch(() => null);
+  const st4 = (await page.textContent('#scrOut')).replace(/\s+/g, ' ').trim();
+  const n4 = +((st4.match(/^([\d,]+) wells?/) || [])[1] || '-1').replace(/,/g, '');
+  const want4 = await page.evaluate(async (pid) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: { section: '73', block: 'B' } }) }); return (await r.json()).count; }, PID);
+  check(n4 === want4 && n4 > 0 && /Section 73, Block B, Abstract \d+/.test(st4) && /survey names are not kept/.test(st4), `a neighbouring tract, Section 73, Block B: ${n4} wells, as the route counts them`);
+  await page.click('.tabs button[data-view=viewer]');
+  await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(500);
+  await page.click('#btnTracts');
+  const nt = await page.evaluate(() => window.__subsurface.tracts());
+  const c73 = await page.evaluate(() => { const t = window.__subsurface.state.tracts.find(x => x.section === '73' && x.block === 'B'); const n = t.ring.length;
+    return window.__subsurface.toScreen(t.ring.reduce((a, p) => a + p[0], 0) / n, t.ring.reduce((a, p) => a + p[1], 0) / n); });
+  await page.mouse.move(c73.left, c73.top); await page.waitForTimeout(400);
+  const trTxt = await page.textContent('#tractOut');
+  check(nt >= 50 && /Section 73, Block B/.test(trTxt), `the tracts round the property drawn (${nt}), and the one under the cursor read by number`);
+  await shot(page, 'sub-21-tracts.png');
+  await page.click('#btnTracts');
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

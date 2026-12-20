@@ -8,10 +8,12 @@ What can be screened beyond the scene's own fields: an operator by its Commissio
 of the bore's lease or gas well now or the last before it left the cycle (operators.py); a county by the API number's
 code; a distance from a point or from the property's survey polygon; an area a person draws, in which a well's
 surface location or any point of its path in plan must lie; and a lease by the Commission's lease or gas well id and a
-field by its number, as the monthly extract files them for the bore (a bore with none on file is left out).
+field by its number, as the monthly extract files them for the bore (a bore with none on file is left out); and a
+tract round the property by its section, block or abstract on the Commission's survey drawing, in which a well's
+surface location or any point of its path in plan must lie.
 
-What cannot be screened, and why: an operator, a lease or a well by name (names are not stored, under this work's
-data rules); a distance from infrastructure the scene does not carry.
+What cannot be screened, and why: an operator, a lease, a well or a survey by name (names are not stored, under
+this work's data rules; a survey's name is a grantee's); a distance from infrastructure the scene does not carry.
 
 Saved screens (a watchlist of a sort): a workspace keeps a screen's statement and the wells it matched when saved, or
 when last marked seen; listed again, it says which wells have entered and which have left since.
@@ -113,6 +115,54 @@ def _lease_hit(key: tuple, lease: dict) -> bool:
     return num == (p[2].lstrip("0") or "0") and dist in (None, p[1]) and kind in (None, p[0])
 
 
+def _touches(w: dict, poly) -> bool:
+    """A well's surface location in the polygon, or its path crossing it in plan."""
+    from shapely.geometry import LineString, Point
+
+    pts = _plan_points(w)
+    return bool(pts) and (Point(pts[-1]).intersects(poly) or (len(pts) > 2 and LineString(pts[:-1]).intersects(poly)))
+
+
+def tract_label(t: dict) -> dict:
+    """A tract by its numbers: section, block and abstract (the drawing's county code taken off), never a name."""
+    ab = str(t.get("abstract") or "")
+    return {"section": str(t.get("section") or ""), "block": str(t.get("block") or ""),
+            "abstract": ab[3:] if len(ab) > 3 else ab}
+
+
+def tract_text(t: dict) -> str:
+    lab = tract_label(t)
+    return f"Section {lab['section']}, Block {lab['block']}, Abstract {lab['abstract']}"
+
+
+def _tract_hit(t: dict, want: dict) -> bool:
+    lab = tract_label(t)
+    if "section" in want and lab["section"].upper() != want["section"].strip().upper():
+        return False
+    if "block" in want and " ".join(lab["block"].upper().split()) != " ".join(want["block"].upper().split()):
+        return False
+    if "abstract" in want:
+        d = "".join(ch for ch in want["abstract"] if ch.isdigit()).lstrip("0")
+        if d not in (lab["abstract"].lstrip("0"), str(t.get("abstract") or "").lstrip("0")):
+            return False
+    return True
+
+
+def _surface_tracts(ws: list, tracts: list) -> dict:
+    """{api: the tract holding the well's surface location}, by number."""
+    from shapely.geometry import Point, Polygon
+
+    polys = [(Polygon(t["ring"]).buffer(0), tract_label(t)) for t in tracts]
+    out = {}
+    for w in ws:
+        s = w.get("surface") or {}
+        if s.get("x") is None:
+            continue
+        p = Point(s["x"], s["y"])
+        out[w["api"]] = next((lab for poly, lab in polys if poly.covers(p)), None)
+    return out
+
+
 def _unit_of(w: dict) -> set[str]:
     out = set()
     land = (w.get("landing") or {}).get("unit")
@@ -123,9 +173,9 @@ def _unit_of(w: dict) -> set[str]:
     return out
 
 
-def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None) -> dict:
+def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None, tracts: list | None = None) -> dict:
     """The scene's wells through the filters; rings are the property's survey polygon in the scene's frame, for a
-    distance from the property."""
+    distance from the property; tracts are the survey drawing's tracts round it ({section, block, abstract, ring})."""
     notes = []
     sel = list(wells)
     if f.get("operator"):
@@ -214,20 +264,31 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None)
             raise ValueError("polygon is a list of [x, y] points in the scene's frame")
         if len(ring) < 3:
             raise ValueError("polygon has at least three points")
-        from shapely.geometry import LineString, Point, Polygon
+        from shapely.geometry import Polygon
 
         poly = Polygon(ring).buffer(0)
         if poly.is_empty:
             raise ValueError("polygon encloses no area")
-
-        def touches(w: dict) -> bool:
-            pts = _plan_points(w)
-            return bool(pts) and (Point(pts[-1]).intersects(poly)
-                                  or (len(pts) > 2 and LineString(pts[:-1]).intersects(poly)))
-
-        sel = [w for w in sel if touches(w)]
+        sel = [w for w in sel if _touches(w, poly)]
         notes.append(f"the drawn area ({poly.area / 43560:,.0f} acres) holds a well whose surface location lies in "
                      "it or whose path crosses it in plan")
+    want_t = {k: str(f[k]) for k in ("section", "block", "abstract") if str(f.get(k) or "").strip()}
+    if want_t:
+        if "abstract" in want_t and not any(ch.isdigit() for ch in want_t["abstract"]):
+            raise ValueError("abstract is a number: 346 or A-346")
+        if not tracts:
+            raise ValueError("no tract outlines are held round this property: no section, block or abstract to screen")
+        hits = [t for t in tracts if _tract_hit(t, want_t)]
+        if not hits:
+            raise ValueError("no tract held round this property has that section, block and abstract")
+        from shapely.geometry import Polygon
+
+        polys = [Polygon(t["ring"]).buffer(0) for t in hits]
+        sel = [w for w in sel if any(_touches(w, p) for p in polys)]
+        said = "; ".join(tract_text(t) for t in hits[:4]) + ("; and more" if len(hits) > 4 else "")
+        notes.append(f"{'the tract' if len(hits) == 1 else f'the {len(hits)} tracts'} ({said}) of the Commission's "
+                     "survey drawing hold a well whose surface location lies in one or whose path crosses one in plan; "
+                     "survey names are not kept")
     if f.get("unit"):
         want = {u.strip() for u in str(f["unit"]).split(",") if u.strip()}
         canon = {F.read_name(u) or u for u in want}
@@ -278,6 +339,7 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None)
             notes.append(
                 "production is on its reporting basis: a lease's oil, shared by its wells, is not one well's"
             )
+    tract_of = _surface_tracts(sel[:limit], tracts) if tracts else {}
     rows = [
         {
             "api": w["api"],
@@ -298,6 +360,7 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None)
             "operator_no": _operator(w),
             "lease_ids": [L["lease"] for L in _leases(w) if L.get("lease")],
             "field_nos": sorted({str(L["field_no"]) for L in _leases(w) if L.get("field_no")}),
+            "surface_tract": tract_of.get(w["api"]),
         }
         for w in sel[:limit]
     ]
@@ -315,7 +378,12 @@ def _operator(w: dict):
 
 CSV_COLUMNS = ("api", "class", "horizontal", "status", "landing", "permit_issued", "completed", "lateral_ft",
                "depth_ft", "under_property_ft", "cum_oil_bbl", "production_basis", "water_gal", "play", "county",
-               "operator_no", "lease_ids", "field_nos")
+               "operator_no", "lease_ids", "field_nos", "surface_section", "surface_block", "surface_abstract")
+
+
+def _cell(r: dict, c: str):
+    v = (r.get("surface_tract") or {}).get(c[8:]) if c.startswith("surface_") else r.get(c)
+    return " ".join(v) if isinstance(v, list) else "" if v is None else v
 
 
 def to_csv(out: dict) -> str:
@@ -324,8 +392,7 @@ def to_csv(out: dict) -> str:
     wr = csv.writer(buf)
     wr.writerow(CSV_COLUMNS)
     for r in out["wells"]:
-        wr.writerow([" ".join(r[c]) if isinstance(r.get(c), list) else "" if r.get(c) is None else r.get(c)
-                     for c in CSV_COLUMNS])
+        wr.writerow([_cell(r, c) for c in CSV_COLUMNS])
     return buf.getvalue()
 
 

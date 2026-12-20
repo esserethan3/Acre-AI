@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
@@ -522,6 +522,7 @@ renderer.domElement.addEventListener('pointermove', ev => {
     } else tip.innerHTML = '';
     if (tip.innerHTML) { tip.hidden = false; const r = vp.getBoundingClientRect(); tip.style.left = (ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 10) + 'px'; }
   } else { tip.hidden = true; }
+  if (state.tractsOn) { const g = groundPoint(ev), t = g && tractAt(g.x, g.y); $('#tractOut').textContent = t ? `${tractText(t)} (survey drawing)` : ''; }
 });
 let downAt = null;
 renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
@@ -571,6 +572,36 @@ function toScreen(x, y) {
   return { left: r.left + (v.x + 1) / 2 * r.width, top: r.top + (1 - v.y) / 2 * r.height };
 }
 
+// ------------------------------------------------------------------------------- the tracts round the property ---
+// The Commission's survey drawing round the property, by number only: a survey's name is a grantee's, never kept.
+async function loadTracts() {
+  try { const r = await fetch(`${API}/tracts?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`); state.tracts = r.ok ? (await r.json()).tracts : []; }
+  catch (e) { state.tracts = []; }
+}
+function tractAt(x, y) {
+  for (const t of state.tracts || []) {
+    const R = t.ring; let inside = false;
+    for (let i = 0, j = R.length - 1; i < R.length; j = i++) {
+      const [xi, yi] = R[i], [xj, yj] = R[j];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    if (inside) return t;
+  }
+  return null;
+}
+const tractText = t => `Section ${t.section}, Block ${t.block}, Abstract ${t.abstract}`;
+function toggleTracts() {
+  state.tractsOn = !state.tractsOn; $('#btnTracts').setAttribute('aria-pressed', String(state.tractsOn));
+  clearGroup(groups.tracts); $('#tractOut').textContent = '';
+  if (!state.tractsOn) return;
+  for (const t of state.tracts || []) {
+    const P = t.ring.map(p => W(p[0], p[1], state.ground + 3));
+    groups.tracts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...P, P[0]]), new THREE.LineBasicMaterial({ color: 0x8b98a5, transparent: true, opacity: 0.75 })));
+  }
+  const n = (state.tracts || []).length;
+  flash(n ? `${n} tract${n === 1 ? '' : 's'} of the Commission's survey drawing round the property, by number; point at the ground to read one. Survey names are not kept.` : 'No tract outlines are held round this property.');
+}
+
 // -------------------------------------------------------------------------------------------- measure ---
 function addMeasure(h) {
   const t = unW(h.point);
@@ -607,6 +638,25 @@ function select(idx) {
   state.selected = idx; buildWells(); inspector(); updateClip(); writeHash();
 }
 function dl(pairs) { return '<dl>' + pairs.filter(p => p).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('') + '</dl>'; }
+const NAMES = '<span class="muted">names are not shown (data rules)</span>';
+function opCell(w) {
+  if (state.opOf === undefined) return '<span class="muted">reading the operator store…</span>';
+  const o = state.opOf[w.api];
+  return (o ? `<code>${esc(o[0])}</code> <span class="muted">${o[1] === 'now' ? 'the number of record now' : 'the last number of record'}</span>` : '<span class="muted">none on file</span>') + '; ' + NAMES;
+}
+const leasesOf = w => (((w.production || {}).monthly || {}).leases || []);
+function leaseCell(w) {
+  const ids = leasesOf(w).map(L => L.lease).filter(Boolean);
+  return (ids.length ? `<code>${esc(ids.join(' '))}</code> <span class="muted">the Commission's id</span>` : '<span class="muted">none on file in the monthly extract</span>') + '; ' + NAMES;
+}
+function fieldCell(w) {
+  const f = [...new Set(leasesOf(w).map(L => L.field_no).filter(Boolean))];
+  return f.length ? `<code>${esc(f.join(' '))}</code>` : '<span class="muted">none on file</span>';
+}
+function tractCell(w) {
+  const s = w.surface, t = s && s.x !== undefined && s.x !== null ? tractAt(s.x, s.y) : null;
+  return t ? `${esc(tractText(t))} <span class="muted">(the surface location on the Commission's survey drawing; survey names are not kept)</span>` : '<span class="muted">not on a tract held here</span>';
+}
 function inspector() {
   const el = $('#inspector');
   if (state.selected === null) { el.innerHTML = propertyCard(); return; }
@@ -618,7 +668,7 @@ function inspector() {
   if (w.survey) h += `<div class="note"><b>Survey ${w.survey.id}</b>: ${w.survey.stations} stations, accepted ${esc(new Date(w.survey.accepted_at * 1000).toISOString().slice(0, 10))} by a workspace administrator (user ${esc(w.survey.accepted_by)}), uploaded by user ${esc(w.survey.uploaded_by)}. ${esc(w.survey.source_note || '')}</div>`;
   else if (w.class !== 'A') h += `<div class="note"><a href="#" id="btnSurvey">Upload this well's directional survey</a> to have it reviewed and drawn as surveyed.</div>`;
   h += '<h4>Identification</h4>' + dl([['API', esc(w.api)], ['Well id', `<code>${esc(w.uid)}</code>`], ['Play', esc(w.play || '—')],
-    ['Operator', '<span class="muted">not shown (data rules)</span>'], ['Lease', '<span class="muted">not shown (data rules)</span>']]);
+    ['Operator (P-5)', opCell(w)], ['Lease', leaseCell(w)], ['Field number', fieldCell(w)], ['Surface tract', tractCell(w)]]);
   h += '<h4>Geometry</h4>' + dl([
     w.surface && ['Surface location', `${w.surface.lat.toFixed(6)}, ${w.surface.lon.toFixed(6)}`],
     w.bottom && ['Bottom-hole spot', `${w.bottom.lat.toFixed(6)}, ${w.bottom.lon.toFixed(6)}`],
@@ -861,6 +911,7 @@ async function loadOperatorBores() {
   const n = {};
   Object.values(state.opOf).forEach(([no, how]) => { if (how === 'now') n[no] = (n[no] || 0) + 1; });
   state.opNos = Object.entries(n).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  if (state.selected !== null && state.selected !== undefined) inspector();
   const sel = $('#fOperator');
   if (sel) sel.innerHTML = '<option value="">All</option>' + state.opNos.map(([no, c]) => `<option value="${esc(no)}">${esc(no)} (${c})</option>`).join('');
 }
@@ -1550,6 +1601,7 @@ async function screenView(el) {
       <label>API contains <input name="api" inputmode="numeric" placeholder="digits"></label>
       <label>Lease (Commission id) <input name="lease" placeholder="O-10-nnnnnn"></label>
       <label>Field number <input name="field" inputmode="numeric" placeholder="8 digits, or the first 5"></label>
+      <label>Section <input name="section" size="4"></label><label>Block <input name="block" size="6"></label><label>Abstract <input name="abstract" size="6" placeholder="number"></label>
       <label>Permitted since <input name="permitted_since" type="date"></label>
       <label>Completed since <input name="completed_since" type="date"></label>
       <label>Least lateral, ft <input name="min_lateral_ft" type="number" min="0" step="100"></label>
@@ -1581,7 +1633,7 @@ async function screenView(el) {
     const idx = new Map(sc.wells.map((w, i) => [w.api, i]));
     $('#scrOut').innerHTML = `<p><b>${fmt(d.count)}</b> well${d.count === 1 ? '' : 's'}${d.count > d.wells.length ? ` (the first ${fmt(d.wells.length)} listed)` : ''}.</p>` + (d.notes.length ? `<p class="muted small">${d.notes.map(esc).join(' · ')}</p>` : '') +
       table(d.wells, [['API', r2 => `<a href="#" data-sel="${idx.get(r2.api)}">${esc(r2.api)}</a>`], ['Class', r2 => r2.class], ['Status', r2 => esc(r2.status || '')], ['Landing', r2 => esc(r2.landing || '')],
-        ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Lease', r2 => (r2.lease_ids || []).length ? `<code>${esc(r2.lease_ids.join(' '))}</code>` : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
+        ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Lease', r2 => (r2.lease_ids || []).length ? `<code>${esc(r2.lease_ids.join(' '))}</code>` : '—'], ['Surface tract', r2 => r2.surface_tract ? esc(`Sec ${r2.surface_tract.section} · Blk ${r2.surface_tract.block} · A-${r2.surface_tract.abstract}`) : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
         ['Lateral, ft', r2 => r2.lateral_ft], ['Under the property, ft', r2 => r2.under_property_ft], ['Depth, ft', r2 => r2.depth_ft], ['Oil to date, bbl', r2 => r2.cum_oil_bbl === null || r2.cum_oil_bbl === undefined ? '—' : `${fmt(r2.cum_oil_bbl)} <span class="muted">${esc(r2.production_basis || '')}</span>`], ['Water, gal', r2 => r2.water_gal]]);
     $$('[data-sel]', $('#scrOut')).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
   };
@@ -1903,6 +1955,7 @@ function wire() {
   $('#btnCounty').onclick = toggleCounty;
   $('#btnBasin').onclick = toggleBasin;
   $('#btnArea').onclick = toggleArea;
+  $('#btnTracts').onclick = toggleTracts;
   $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
   $('#tl').oninput = e => setTime(+e.target.value);
   $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
@@ -1969,6 +2022,7 @@ async function boot() {
   const zs = sc.wells.flatMap(w => (w.path || []).map(p => p[2]));
   state.minZ = Math.min(state.ground - 1000, ...(zs.length ? zs : [state.ground - 9000])) - 300;
   state.dateRange = dateRange();
+  await loadTracts();
   const p = sc.property || {};
   $('#propTitle').textContent = (p.dossier || {}).title || 'Subsurface scene';
   $('#propFacts').innerHTML = `<b>${sc.counts.wells}</b> well bores within ${sc.radius_mi} mi · <b>${sc.counts.under_property}</b> paths under the property · class A <b>${sc.counts.class_a}</b> · ground ${fmt(sc.ground_ft)} ft`;
@@ -1978,7 +2032,7 @@ async function boot() {
   if (saved) restore(saved); else setView('iso', false);
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
-    area: () => state.area || [],
+    area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt,
     corridors: () => groups.inventory.children.length };
 }
 

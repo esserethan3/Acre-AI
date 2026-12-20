@@ -11,6 +11,9 @@
   lease, operator or field name out of it, and drops the well-number column as it reads; the suite checks that no
   name from the dossier's export reaches the production figures. A person who wants a number's name looks it up in
   the Commission's organization query; nothing here does.
+- **Tracts.** The tracts round a property are given by section, block and abstract number only (`api._tracts`,
+  from the survey drawing the property's outline was read from); a survey's name is a grantee's and is never read.
+  The inspector gives a bore's operator, lease and field by number and its surface tract by number, never a name.
 - **Titles.** A property's title is built from its numbers (section, block, abstract, county), never from a survey's
   name. The county research's scope describes its search in prose that names the survey, its findings quote
   documents and its checks record who read them: the scene takes only their counts, and links the property workspace

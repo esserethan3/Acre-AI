@@ -30,10 +30,14 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. A scheduler to run `operators.py --build` and `notices.py --db` after each store refresh: both exist and are
+1. Ethan's go-ahead to push `feature/renovo-subsurface`, with the water branch merged in to clear the inherited ETL
+   failures; then CI.
+2. A scheduler to run `operators.py --build` and `notices.py --db` after each store refresh: both exist and are
    tested; none is set up, which is a deployment decision.
-2. Infrastructure and district rules in the alerts' priority, once they can be read for a place.
-3. Lease and unit boundaries for the corridors, once the county research resumes and maps instruments.
-3. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.
-4. Basin-scale tiles for counties at a time (aggregated draw, level of detail); leases and units from the county
-   research.
+3. Infrastructure in the alerts' priority once a source is agreed; the supply's district is named beside each alert,
+   and its rules are not scored.
+4. Lease and unit boundaries for the corridors, and leases and units in 3D, once the county research resumes and
+   maps instruments.
+5. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.
+6. Another place's groundwater extract and production months, built from the held tables by
+   `groundwater.py` and `prodmonthly.py`, when a second property is demonstrated.

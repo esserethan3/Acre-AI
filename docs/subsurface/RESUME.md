@@ -28,8 +28,10 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Next steps
 
-1. Basin scale (several counties tiled by view); leases and units from the county research.
-2. Articles and alerts read after each store refresh; infrastructure in the alerts' priority.
+1. Push and merge, on Ethan's go-ahead (MASTER_PLAN.md, "Next, in order"); leases and units from the county
+   research when it resumes.
+2. A scheduler for the operator build and the notices after each store refresh; infrastructure in the alerts'
+   priority once a source is agreed.
 3. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.
 4. Another area's groundwater: `python3 platform/subsurface/groundwater.py --name NAME --lat .. --lon .. --miles 15`.
 

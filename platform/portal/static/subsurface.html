@@ -104,8 +104,15 @@
         <button id="dwShallow" type="button" title="The surface to 3,000 ft at 4× vertical exaggeration or more: the water wells, the protection depths and the surface casing">Shallow</button>
         <button id="dwAll" type="button">All depths</button>
         <output id="dwOut">all depths</output></div>
-      <label>Section along <select id="secAz"><option value="">off</option><option value="0">north–south</option><option value="90">east–west</option><option value="lat">the selected lateral</option></select></label>
+      <label>Section along <select id="secAz"><option value="">off</option><option value="0">north–south</option><option value="90">east–west</option><option value="lat">the selected lateral</option><option value="az">an azimuth</option><option value="line">a line drawn on the ground</option></select></label>
       <label>Section corridor <output id="secWOut">1,000 ft</output><input id="secW" type="range" min="200" max="6000" step="100" value="1000"></label>
+      <div class="xsec" id="secMore" hidden>
+        <label id="secDegWrap" hidden>azimuth, degrees from north <input id="secDeg" type="number" min="0" max="180" step="1" value="45"></label>
+        <button id="btnSecLine" type="button" aria-pressed="false" hidden title="Click two points on the ground: the section runs from the first (A) to the second (B)">Draw line</button>
+        <label>Move the plane across <output id="secOffOut">0 ft</output><input id="secOff" type="range" min="-6000" max="6000" step="100" value="0"></label>
+        <span>The section: <a id="secSvg" target="_blank" rel="noopener" title="The wells within the corridor projected onto the plane, each with its distance off it, the interpolated tops and the survey drawing's tract lines">drawing (SVG)</a> · <a id="secCsv">CSV</a> · <a id="secJson" target="_blank" rel="noopener">JSON</a></span>
+        <output id="secSaid"></output>
+      </div>
       <div class="row"><label><input type="radio" name="proj" value="persp" checked> Perspective</label><label><input type="radio" name="proj" value="ortho"> Orthographic</label></div>
       <div class="row"><label><input type="radio" name="bg" value="dark" checked> Dark</label><label><input type="radio" name="bg" value="light"> Light</label></div>
     </section>

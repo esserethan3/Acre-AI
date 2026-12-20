@@ -93,3 +93,19 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | | its own depth and the letters' (`against_its_depth`, `against_the_letter`), two flags, zones |
 | `separation` | `to`, `how`, `interval_top_tvd_ft`, `distance_ft`, `tops_between[]` {unit, depth_ft}, `basis` |
 | `injection[]` | a UIC well's `depth_ft` and `years` from its own letter, its interval's top and the distance |
+
+## A cross-section (`GET /xsection`, `xsection.py`)
+
+| Field | Meaning |
+|---|---|
+| `line` | `a`, `b` (feet east and north of the scene's origin), `length_ft`, `azimuth_deg` (A to B, from north) |
+| `corridor_ft` | the corridor's whole width; a well's part within half of it either side is drawn |
+| `wells[].pieces` | runs of [along ft from A, elevation ft above sea level, off ft], right of A to B positive |
+| `wells[].perforated` | the completion's perforated part inside the corridor, the same way |
+| `wells[].off_ft` | the least and most signed distance off the plane of the drawn part; `nearest_off_ft` |
+| `wells[].geometry` | what the class makes the path: surveyed, approximate (estimated parts), planned |
+| `wells[].landing` | the heel's unit (an inference from the interpolated tops), place and elevation |
+| `wells[].surface` | a well of locations only: its surface location along the line and off it |
+| `tops[]` | each interpolated surface sampled along the line; null outside its grid or its picks' hull |
+| `tracts[]` | where the line runs in each tract of the survey drawing, by number; not ownership |
+| `property_on_line[]` | where the line runs inside the property's survey polygon |

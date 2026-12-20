@@ -16,6 +16,7 @@ Table (created when the module is bound; additive; ROLLBACK drops it):
 from __future__ import annotations
 
 import json
+import math
 import re
 
 from . import formations as F
@@ -85,6 +86,30 @@ def clean_view(v) -> dict:
         if not (isinstance(v["tf"], str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-01", v["tf"])):
             raise ValueError("the period compared from is the first day of a month")
         out["tf"] = v["tf"]
+    if v.get("xs") is not None:
+        out["xs"] = _section(v["xs"])
+    return out
+
+
+SECTION_MODES = ("ns", "ew", "lat", "az", "line")
+
+
+def _section(x) -> dict:
+    """A section kept in a view: its mode (north-south, east-west, along the selected lateral, at an azimuth, or a
+    line drawn on the ground), its corridor, its azimuth or line, and how far the plane is moved across."""
+    if not isinstance(x, dict) or x.get("m") not in SECTION_MODES:
+        raise ValueError(f"a section's mode is one of {', '.join(SECTION_MODES)}")
+    out = {"m": x["m"], "w": _num(x.get("w", 1000), "a section's corridor", 100, 10000),
+           "o": _num(x.get("o", 0), "a section's move across", -20000, 20000)}
+    if x["m"] == "az":
+        out["az"] = _num(x.get("az"), "a section's azimuth", 0, 180)
+    if x["m"] == "line":
+        a = x.get("a")
+        if not (isinstance(a, list) and len(a) == 4):
+            raise ValueError("a drawn section line is [east, north, east, north] of its two ends")
+        out["a"] = [_num(v, "a section line's end", -200000, 200000) for v in a]
+        if math.hypot(out["a"][2] - out["a"][0], out["a"][3] - out["a"][1]) < 200:
+            raise ValueError("a drawn section line is at least 200 ft long")
     return out
 
 

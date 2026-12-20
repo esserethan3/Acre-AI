@@ -192,6 +192,14 @@
   drilled, none for a well of locations only. A research figure: not an allocation, a unit share or a royalty
   entitlement, and the drawing is not a title survey. Suite 358 of 358; browser check 97 of 97.
 
+- Cross-sections (brief section 11): a section along a line drawn on the ground with two clicks or at any azimuth,
+  besides north-south, east-west and the selected lateral; the plane moved across; kept in views and stories. Its
+  export (`GET /xsection`, `xsection.py`): the wells within the corridor clipped to it and projected onto the plane,
+  each labelled with its distance off it, their perforated parts and landings, the interpolated tops along the line,
+  the survey drawing's tract lines (not ownership) and the property's stretch; a drawing (SVG, narrowed to the
+  viewer's depth window), CSV and JSON. A research and screening drawing, never a design or an anti-collision study.
+  Ownership boundaries are not held. Suite 367 of 367; browser check 99 of 99.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

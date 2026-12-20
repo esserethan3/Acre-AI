@@ -14,6 +14,7 @@ it in a running portal with real records.
 | Viewer | PNG image, share link, saved views (in the browser) | Verified end to end |
 | Viewer | selection, hover, isolation by dimming, layer toggles and formation opacity | Verified end to end |
 | Viewer | depth slice, cross-section along N-S, E-W or a selected lateral with corridor width | Verified end to end |
+| Viewer | a section along a line drawn on the ground or any azimuth; the plane moved across | Verified end to end |
 | Viewer | a depth window in feet, clipped both ways, surfaces wholly outside it not drawn | Verified end to end |
 | Viewer | the shallow view: the surface to 3,000 ft at 4× or more, kept in views and stories | Verified end to end |
 | Viewer | layer reordering: the panel's order is the draw order, kept in the address | Verified end to end |
@@ -85,6 +86,7 @@ it in a running portal with real records.
 | Economics | water supply: volume served, revenue, costs, break-evens, three demand cases | Verified end to end |
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |
 | Reports | one well's report: page, Markdown, JSON, PDF; linked from the inspector | Verified end to end |
+| Reports | a section's drawing (SVG), CSV, JSON: wells projected, each off-plane distance said | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |

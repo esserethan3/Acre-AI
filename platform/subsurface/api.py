@@ -23,6 +23,7 @@ scene. Nothing here writes to the portal's database.
     GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
     GET  /protection?pid=                          each well's protection depth, shoe, H-15 and W-3, as filed
     GET  /footage?pid=&api=                        a well's path by tract in plan, by number (the survey drawing)
+    GET  /xsection?pid=&ax=&ay=&bx=&by=&corridor_ft=&fmt=   a cross-section along a line: JSON, SVG or CSV
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -76,7 +77,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
-from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR
+from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -924,6 +925,34 @@ def footage(request: Request, pid: str, api: str, radius_mi: float | None = None
         raise HTTPException(404, "no tract outlines are held round this property")
     return {"api": w["api"], "class": w["class"], "basis": QU.footage_basis(w["class"]),
             "tracts": SCR.footage_by_tract(w, tr), "is_not": SCR.FOOTAGE_IS_NOT}
+
+
+@router.get("/xsection")
+def xsection(request: Request, pid: str, ax: float, ay: float, bx: float, by: float, corridor_ft: float = 1000,
+             fmt: str = "json", top_ft: float | None = None, base_ft: float | None = None,
+             radius_mi: float | None = None):
+    """A vertical cross-section from A to B in the scene's frame (feet east and north of its origin): the wells within
+    the corridor projected onto the plane, each with its distance off it; the interpolated tops along the line; the
+    survey drawing's tract lines and the property's edges. JSON, SVG (top_ft and base_ft, feet below the scene's
+    ground, narrow the drawing) or CSV. A research and screening drawing, never a design."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    if fmt not in ("json", "svg", "csv"):
+        raise HTTPException(422, "fmt is json, svg or csv")
+    try:
+        line = XS.line_from(ax, ay, bx, by)
+        rng = XS.depth_range(top_ft, base_ft)
+        sec = XS.section(sc, line, corridor_ft, tracts=_tracts(sc))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    name = pid.replace(":", "_")
+    if fmt == "svg":
+        return Response(XS.svg(sec, top_ft=rng[0], base_ft=rng[1]), media_type="image/svg+xml",
+                        headers={"Content-Disposition": f'inline; filename="section_{name}.svg"'})
+    if fmt == "csv":
+        return Response(XS.csv_text(sec), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="section_{name}.csv"'})
+    return sec
 
 
 @router.get("/protection")

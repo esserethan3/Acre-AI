@@ -56,6 +56,15 @@ Each route, its parameters, then what it answers:
   surveyed path; approximate, on the record-built path; planned, on a permitted path never drilled; none for a well of
   locations only); `is_not`. 404 where no tract outline is held or the well is not in the scene. The well report
   carries the same rows.
+- `GET /xsection?pid=&ax=&ay=&bx=&by=&corridor_ft=&fmt=`: a vertical cross-section from A to B in the scene's frame
+  (feet east and north of its origin; 200 to 80,000 ft long; a corridor of 100 to 10,000 ft, its whole width). JSON:
+  `line` (ends, `length_ft`, `azimuth_deg`), `corridor_ft`, `ground_ft`, `wells[]` (`api`, `class`, `geometry`,
+  `status`, `pieces` and `perforated` as runs of [along, elevation, off], `off_ft` [least, most], `nearest_off_ft`,
+  `landing` where the heel lies in the corridor, or `surface` for a well of locations only), `tops[]` (`unit`,
+  `color`, `cross_validation_mae_ft`, `points` [along, elevation or null]), `tracts[]` (`from_ft`, `to_ft`, section,
+  block, abstract), `property_on_line[]`, `counts`, `is_not`. `fmt=svg` draws it (`top_ft` and `base_ft`, feet below
+  the scene's ground, narrow the drawing); `fmt=csv` gives every point. 422 for a line, corridor, range or format
+  stated wrongly.
 - `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
   digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
   (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the

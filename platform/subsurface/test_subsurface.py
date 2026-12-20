@@ -1551,6 +1551,11 @@ def _stories() -> None:
     check(dw == [None, 3000.0] and "dw" not in v, "a depth window kept with an open end, and none where none was set")
     tf = ST.clean({"title": "x", "steps": [{"view": {**view, "tf": "2021-06-01"}}]})[1][0]["view"]["tf"]
     check(tf == "2021-06-01" and "tf" not in v, "a period compared from a month kept, and none where none was set")
+    xs = [ST.clean({"title": "x", "steps": [{"view": {**view, "xs": x}}]})[1][0]["view"]["xs"] for x in
+          ({"m": "line", "w": 800, "o": 0, "a": [0, -1000, 0, 1000]}, {"m": "az", "az": 45, "w": 1000, "o": -300})]
+    check(xs == [{"m": "line", "w": 800.0, "o": 0.0, "a": [0.0, -1000.0, 0.0, 1000.0]},
+                 {"m": "az", "w": 1000.0, "o": -300.0, "az": 45.0}] and "xs" not in v,
+          "a section kept (a drawn line; an azimuth moved across), and none where none was set")
     for bad, why in (({"title": "", "steps": [{"view": view}]}, "a title"), ({"title": "x", "steps": []}, "from 1 to"),
                      ({"title": "x", "steps": [{"view": {**view, "c": [1, 2]}}]}, "three numbers"),
                      ({"title": "x", "steps": [{"view": {**view, "sel": "abc"}}]}, "eight-digit"),
@@ -1558,7 +1563,10 @@ def _stories() -> None:
                      ({"title": "x", "steps": [{"view": {**view, "ve": 99}}]}, "0.1 to 20"),
                      ({"title": "x", "steps": [{"view": {**view, "dw": [3000, 1000]}}]}, "top lies above"),
                      ({"title": "x", "steps": [{"view": {**view, "dw": [None, None]}}]}, "has an end"),
-                     ({"title": "x", "steps": [{"view": {**view, "tf": "2021-13-01"}}]}, "first day of a month")):
+                     ({"title": "x", "steps": [{"view": {**view, "tf": "2021-13-01"}}]}, "first day of a month"),
+                     ({"title": "x", "steps": [{"view": {**view, "xs": {"m": "diag"}}}]}, "a section's mode"),
+                     ({"title": "x", "steps": [{"view": {**view, "xs": {"m": "line", "a": [0, 0, 10, 10]}}}]},
+                      "at least 200 ft")):
         try:
             ST.clean(bad)
             msg = ""
@@ -1877,6 +1885,95 @@ try:
     _footage()
 except Exception as exc:  # noqa: BLE001
     check(False, f"footage by tract ({type(exc).__name__}: {exc})")
+
+
+def _xsection() -> None:
+    """A cross-section: worked out by hand on a small scene, then a north-south line through Section 70."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, scene as SCN, xsection as XS
+
+    sq = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]  # noqa: E731
+    grid = {"x0": -5000.0, "y0": -5000.0, "dx": 1000.0, "dy": 1000.0, "nx": 11, "ny": 11}
+    flat = {"grid": {**grid, "z": [[-6500.0] * 11 for _ in range(11)]}, "color": "#123456",
+            "cross_validation": {"mae_ft": 20.0}}
+    half = {"grid": {**grid, "ny": 6, "z": [[-6000.0] * 11 for _ in range(6)]}, "color": "#654321"}
+    sc = {"ground_ft": 3000.0, "boundaries": [{"kind": "survey", "rings": [sq(-1000, 0, 1000, 2000)]}],
+          "formations": {"surfaces": {"Wolfcamp": flat, "Dean": half}},
+          "wells": [{"api": "42-000-00001", "class": "B", "path": [[100, 500, 3000], [100, 500, -5000]]},
+                    {"api": "42-000-00002", "class": "D", "path": [[-1000, -1000, -6000], [1000, -1000, -6000]],
+                     "perforations": [{"path": [[-500, -1000, -6000], [500, -1000, -6000]]}]},
+                    {"api": "42-000-00003", "class": "B", "path": [[500, 0, 3000], [500, 0, -5000]]},
+                    {"api": "42-000-00004", "class": "C", "path": [], "surface": {"x": -50, "y": 1500, "z": 3010}},
+                    {"api": "42-000-00005", "class": "C", "path": [], "surface": {"x": 300, "y": 0}},
+                    {"api": "42-000-00006", "class": "A", "path": [[0, -3000, -7000], [0, 3000, -7000]],
+                     "heel": {"x": 0, "y": -1500, "z": -7000}, "landing": {"unit": "Wolfcamp", "basis": "inferred"}}]}
+    tracts = [{"ring": sq(-1000, -2000, 1000, 0), "section": "1", "block": "B", "abstract": "317001"},
+              {"ring": sq(-1000, 0, 1000, 2000), "section": "2", "block": "B", "abstract": "317002"}]
+    line = XS.line_from(0, -2000, 0, 2000)
+    sec = XS.section(sc, line, 400, tracts=tracts)
+    by = {w["api"][-1]: w for w in sec["wells"]}
+    check([w["api"][-1] for w in sec["wells"]] == ["6", "2", "1", "4"]
+          and by["1"]["pieces"] == [[[2500.0, 3000.0, 100.0], [2500.0, -5000.0, 100.0]]]
+          and by["2"]["pieces"] == [[[1000.0, -6000.0, -200.0], [1000.0, -6000.0, 200.0]]]
+          and by["2"]["perforated"] == by["2"]["pieces"] and by["2"]["geometry"].startswith("planned")
+          and by["6"]["pieces"] == [[[0.0, -7000.0, 0.0], [4000.0, -7000.0, 0.0]]]
+          and by["6"]["landing"]["along_ft"] == 500.0 and by["4"]["surface"] == {"along_ft": 3500.0, "off_ft": -50.0,
+                                                                                 "elevation_ft": 3010},
+          "a section worked out by hand: a vertical well 100 ft right of the line, a permitted lateral clipped to the "
+          "corridor (planned), a lateral along it with its landing, a location only; two wells beyond the corridor "
+          "left out")
+    tops = {t["unit"]: t for t in sec["tops"]}
+    dean = [p for p in tops["Dean"]["points"] if p[1] is not None]
+    check(all(p[1] == -6500.0 for p in tops["Wolfcamp"]["points"]) and dean and max(p[0] for p in dean) <= 2000
+          and len(dean) < len(tops["Dean"]["points"]) and tops["Wolfcamp"]["cross_validation_mae_ft"] == 20.0,
+          "the tops sampled along the line: a flat surface throughout, one held only to the south with its gap kept")
+    check(sec["tracts"] == [{"from_ft": 0.0, "to_ft": 2000.0, "section": "1", "block": "B", "abstract": "001"},
+                            {"from_ft": 2000.0, "to_ft": 4000.0, "section": "2", "block": "B", "abstract": "002"}]
+          and sec["property_on_line"] == [{"from_ft": 2000.0, "to_ft": 4000.0}],
+          "the line's tracts by number and the property's stretch of it")
+    svg, csv_ = XS.svg(sec), XS.csv_text(sec)
+    rows = csv_.splitlines()
+    check(svg.startswith("<svg") and "≤200 ft off" in svg and "location only, 50 ft off" in svg
+          and "vertical exaggeration" in svg and "not a geological interpretation" in svg
+          and rows[0].startswith("kind,api,class") and sum(r.startswith("perforated,") for r in rows) == 2
+          and any(r.startswith("tract (survey drawing),") for r in rows) and "name" not in csv_,
+          "the drawing labels each well with its distance off the plane and says what it is not; the CSV holds "
+          "every point, numbers only")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    line = XS.line_from(0, -12000, 0, 12000)
+    sec = XS.section(sc, line, 1000, tracts=API._tracts(sc))
+    offs = [abs(p[2]) for w in sec["wells"] for r in w.get("pieces") or [] for p in r]
+    keys = {k for w in sec["wells"] for k in w}
+    s70 = [t for t in sec["tracts"] if (t["section"], t["block"], t["abstract"]) == ("70", "B", "346")]
+    check(sec["counts"]["wells"] == len(sec["wells"]) > 0 and max(offs) <= 500.0
+          and keys <= {"api", "class", "geometry", "status", "pieces", "perforated", "off_ft", "nearest_off_ft",
+                       "landing", "surface"}
+          and len(s70) == 1 and sec["property_on_line"] == [{"from_ft": s70[0]["from_ft"], "to_ft": s70[0]["to_ft"]}],
+          f"a north-south line through Section 70: {sec['counts']['wells']} wells within 500 ft either side, numbers "
+          f"only; the property's stretch is Section 70's, {s70[0]['to_ft'] - s70[0]['from_ft']:,.0f} ft"
+          if s70 else "a north-south line through Section 70")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    q = f"/api/v1/subsurface/xsection?pid={pid}&ax=0&ay=-12000&bx=0&by=12000&corridor_ft=1000"
+    r, rs, rc = cl.get(q), cl.get(q + "&fmt=svg&top_ft=7000&base_ft=10000"), cl.get(q + "&fmt=csv")
+    bad = [cl.get(q + x).status_code for x in ("&fmt=pdf", "&corridor_ft=50", "&fmt=svg&top_ft=9000&base_ft=8000")]
+    bad.append(cl.get(f"/api/v1/subsurface/xsection?pid={pid}&ax=0&ay=0&bx=10&by=10").status_code)
+    check(r.status_code == 200 and r.json()["counts"] == sec["counts"]
+          and rs.headers["content-type"].startswith("image/svg+xml") and "Drawn from 7,000 to 10,000 ft" in rs.text
+          and rc.headers["content-type"].startswith("text/csv") and bad == [422] * 4,
+          "the route gives the same section as JSON, the drawing narrowed to a depth range, and the CSV; a format, "
+          "a corridor, a range and a line stated wrongly are refused")
+
+
+try:
+    _xsection()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"cross-section ({type(exc).__name__}: {exc})")
 
 
 # ----------------------------------------------------------------------------------- operators, statewide --

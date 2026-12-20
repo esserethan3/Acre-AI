@@ -460,6 +460,31 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     'the depth window: a top below its bottom refused, said so; all depths again draws every surface');
   await page.uncheck('[data-layer="prot"]');
   await page.evaluate(() => window.__subsurface.select(null));
+  // a cross-section: a line drawn on the ground with two clicks, its drawing from the server, the plane moved across
+  // and kept in the address, then an azimuth, then off
+  await page.selectOption('#secAz', 'line'); await page.waitForTimeout(300);
+  const sd0 = await page.evaluate(() => window.__subsurface.section());
+  await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(500);
+  for (const y of [-6000, 6000]) { const p = await page.evaluate(yy => window.__subsurface.toScreen(0, yy), y); await page.mouse.click(p.left, p.top); await page.waitForTimeout(250); }
+  await page.waitForTimeout(1200);
+  const sd1 = await page.evaluate(() => window.__subsurface.section());
+  const sx = sd1.svg ? await ctx.request.get(new URL(sd1.svg, BASE).toString()) : null;
+  const sxt = sx ? await sx.text() : '';
+  check(sd0.mode === 'line' && sd0.drawing && sd0.svg === null && Array.isArray(sd1.line) && Math.abs(sd1.line[0]) < 300 && Math.abs(sd1.line[1] + 6000) < 300
+    && Math.abs(sd1.line[3] - 6000) < 300 && sd1.planes >= 2 && sd1.marks === 3 && sx && sx.status() === 200 && /projected onto the plane/.test(sxt) && /ft off/.test(sxt),
+  `a section line drawn on the ground with two clicks (${Math.round(sd1.len || 0)} ft): the corridor clipped in 3D, its drawing from the server with each well's distance off the plane`);
+  await shot(page, 'sub-27-section.png');
+  await page.evaluate(() => { const o = document.querySelector('#secOff'); o.value = 500; o.dispatchEvent(new Event('input')); o.dispatchEvent(new Event('change')); });
+  await page.waitForTimeout(300);
+  const sd2 = await page.evaluate(() => { let h = null; try { h = JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))).xs; } catch (e) { h = null; } return [window.__subsurface.section(), h]; });
+  await page.selectOption('#secAz', 'az'); await page.fill('#secDeg', '45'); await page.dispatchEvent('#secDeg', 'change'); await page.waitForTimeout(900);
+  const sd3 = await page.evaluate(() => window.__subsurface.section());
+  await page.selectOption('#secAz', ''); await page.waitForTimeout(300);
+  const sd4 = await page.evaluate(() => { let h = {}; try { h = JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))); } catch (e) { h = {}; } return [window.__subsurface.section(), 'xs' in h, document.querySelector('#secMore').hidden]; });
+  check(Math.abs(sd2[0].a[0] - (sd1.line[0] + 500)) < 30 && sd2[1] && sd2[1].m === 'line' && sd2[1].o === 500 && /ax=/.test(sd2[0].svg) && sd2[0].svg !== sd1.svg
+    && sd3.mode === 'az' && Math.round(sd3.az) === 45 && Math.abs(sd3.cx - 500 * Math.SQRT1_2) < 2 && sd3.planes >= 2
+    && sd4[0].mode === '' && sd4[0].planes === 0 && !sd4[1] && sd4[2],
+  'the plane moved 500 ft across, its export following, kept in the address; at an azimuth of 45°; off again, nothing clipped and nothing kept');
   // the timeline: a month chosen, a year a step, and what happened between two dates
   await page.fill('#tlMonth', '2019-06'); await page.dispatchEvent('#tlMonth', 'change'); await page.waitForTimeout(300);
   const tm = await page.evaluate(() => [window.__subsurface.state.time, document.querySelector('#tlDate').textContent]);

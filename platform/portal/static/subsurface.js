@@ -17,7 +17,7 @@ const SEL = 0x38c6d9;
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
   layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, picks: false, contours: false, grid: true },
-  formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, filters: {},
+  formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, secDeg: 45, secOff: 0, secLine: null, secDrawing: false, secPts: [], filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
 
@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'tracts', 'uic', 'prot']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
@@ -444,11 +444,11 @@ function useCamera(kind) {
 }
 
 function faceSection() {     // look along the section's normal at its middle, so the slab reads as a cross-section
+  const g = secGeom(); if (!g) return;
   const w = state.selected !== null ? state.sc.wells[state.selected] : null;
-  let az = +state.secAz || 0, cx = 0, cy = 0, cz = state.ground - 4000;
-  if (state.secAz === 'lat' && w && w.heel && w.toe) { az = Math.atan2(w.toe.x - w.heel.x, w.toe.y - w.heel.y) * 180 / Math.PI; cx = (w.heel.x + w.toe.x) / 2; cy = (w.heel.y + w.toe.y) / 2; cz = w.heel.z; }
-  const a = az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-  const tgt = W(cx, cy, cz), b = bounds(), r = Math.max(...b.getSize(new THREE.Vector3()).toArray()) * 0.9;
+  const cz = state.secAz === 'lat' && w && w.heel ? w.heel.z : state.ground - 4000;
+  const a = g.az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+  const tgt = W(g.cx, g.cy, cz), b = bounds(), r = Math.max(...b.getSize(new THREE.Vector3()).toArray()) * 0.9;
   flyTo(tgt.clone().add(n.multiplyScalar(r * 1.3)), tgt, 700);
 }
 
@@ -460,16 +460,11 @@ function updateClip() {
     clipSlice.constant = (z - state.ground) * state.ve; planes.push(clipSlice);
     $('#sliceOut').textContent = 'above ' + fmt(z, 0) + ' ft';
   } else $('#sliceOut').textContent = 'off';
-  if (state.secAz !== '') {
-    let az = +state.secAz, cx = 0, cy = 0;
-    const w = state.selected !== null ? state.sc.wells[state.selected] : null;
-    if (state.secAz === 'lat') {
-      if (w && w.heel && w.toe) { az = Math.atan2(w.toe.x - w.heel.x, w.toe.y - w.heel.y) * 180 / Math.PI; cx = (w.heel.x + w.toe.x) / 2; cy = (w.heel.y + w.toe.y) / 2; }
-      else az = 0;
-    }
+  const sg = secGeom();
+  if (sg) {
     // a section line at azimuth az runs (sin az, -cos az) in three's x/z; its plane's normal, across it, is (cos az, sin az)
-    const a = az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-    const c = W(cx, cy, state.ground);
+    const a = sg.az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+    const c = W(sg.cx, sg.cy, state.ground);
     clipA.normal.copy(n); clipA.constant = -n.dot(c) + state.secW / 2;
     clipB.normal.copy(n).negate(); clipB.constant = n.dot(c) + state.secW / 2;
     planes.push(clipA, clipB);
@@ -480,6 +475,99 @@ function updateClip() {
   const out = Object.values(((state.sc || {}).formations || {}).surfaces || {}).filter(outsideWindow).length;
   $('#dwOut').textContent = dwOn() ? `${fmt(d.from || 0)} to ${d.to === null ? 'the deepest' : fmt(d.to)} ft below the scene's ground${out ? `; ${out} formation surface${out === 1 ? '' : 's'} wholly outside it, not drawn` : ''}` : 'all depths';
   renderer.clippingPlanes = planes;
+  secLinks();
+}
+
+// -------------------------------------------------------------------------------------------- cross-section ---
+// The section's plane: north-south or east-west through the scene's origin, along the selected lateral, at an
+// azimuth, or along a line drawn on the ground; moved across by an offset, positive to the right looking from A to B.
+// Its two ends in the scene's frame give the export: the server draws the wells within the corridor projected onto
+// the plane, each with its distance off it, with the interpolated tops and the survey drawing's tract lines.
+function reach() {   // how far from the scene's origin the drawn paths go, for a section across the whole scene
+  if (!state.reachFt) {
+    let r = 0;
+    for (const w of state.sc.wells) for (const p of w.path || []) r = Math.max(r, Math.hypot(p[0], p[1]));
+    state.reachFt = Math.min(39000, Math.max(3000, Math.ceil((r + 500) / 100) * 100));
+  }
+  return state.reachFt;
+}
+function secGeom() {
+  const m = state.secAz; if (m === '' || (m === 'line' && !state.secLine)) return null;
+  const w = state.selected !== null ? state.sc.wells[state.selected] : null;
+  let az = m === 'az' ? state.secDeg : (m === 'lat' || m === 'line') ? 0 : +m, a = null, b = null;
+  if (m === 'lat' && w && w.heel && w.toe) { a = [w.heel.x, w.heel.y]; b = [w.toe.x, w.toe.y]; }
+  if (m === 'line') { const L = state.secLine; a = [L[0], L[1]]; b = [L[2], L[3]]; }
+  if (a) az = Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI;
+  const r = az * Math.PI / 180, ux = Math.sin(r), uy = Math.cos(r), nx = Math.cos(r), ny = -Math.sin(r), o = state.secOff || 0;
+  if (a && m === 'lat') { a = [a[0] - ux * 1000, a[1] - uy * 1000]; b = [b[0] + ux * 1000, b[1] + uy * 1000]; }
+  if (!a) { const h = reach(); a = [-ux * h, -uy * h]; b = [ux * h, uy * h]; }
+  a = [a[0] + nx * o, a[1] + ny * o]; b = [b[0] + nx * o, b[1] + ny * o];
+  return { az, cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1]) };
+}
+function offSaid() { return state.secOff ? `${fmt(Math.abs(state.secOff))} ft ${state.secOff > 0 ? 'right' : 'left'}` : '0 ft'; }
+function secLinks() {
+  const m = state.secAz, g = secGeom(), more = $('#secMore');
+  drawSecPts();
+  if (!more) return;
+  more.hidden = m === ''; $('#secDegWrap').hidden = m !== 'az'; $('#btnSecLine').hidden = m !== 'line';
+  const q = g && g.len >= 200 ? `${API}/xsection?${OPQ()}&ax=${Math.round(g.a[0])}&ay=${Math.round(g.a[1])}&bx=${Math.round(g.b[0])}&by=${Math.round(g.b[1])}&corridor_ft=${state.secW}` : null;
+  const dw = dwOn() ? `&top_ft=${state.dwin.from || 0}${state.dwin.to !== null ? '&base_ft=' + state.dwin.to : ''}` : '';
+  for (const [id, f] of [['#secSvg', 'svg'], ['#secCsv', 'csv'], ['#secJson', 'json']]) {
+    const el = $(id);
+    if (q) { el.href = `${q}&fmt=${f}${f === 'svg' ? dw : ''}`; el.removeAttribute('aria-disabled'); }
+    else { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); }
+  }
+  $('#secSaid').textContent = m === '' ? '' : !g ? 'Draw line, then click two points on the ground.'
+    : `A to B ${fmt(g.len)} ft, heading ${fmt(((g.az % 360) + 360) % 360)}°${state.secOff ? `, moved ${offSaid()} of it` : ''}${dwOn() ? '; the drawing keeps the depth window' : ''}`;
+}
+function drawSecPts() {
+  clearGroup(groups.secline);
+  const L = state.secDrawing ? state.secPts : (state.secAz === 'line' && state.secLine ? [state.secLine.slice(0, 2), state.secLine.slice(2)] : []);
+  if (!L.length) return;
+  const P = L.map(p => W(p[0], p[1], state.ground + 4)), rad = Math.max(40, (state.half || 6000) / 150);
+  for (const v of P) { const s = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb020 })); s.position.copy(v); groups.secline.add(s); }
+  if (P.length > 1) groups.secline.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P), new THREE.LineBasicMaterial({ color: 0xffb020 })));
+}
+function toggleSecLine(on) {
+  state.secDrawing = on === undefined ? !state.secDrawing : on; state.secPts = [];
+  $('#btnSecLine').setAttribute('aria-pressed', state.secDrawing ? 'true' : 'false'); drawSecPts();
+  if (state.secDrawing) flash('Click two points on the ground: the section runs from the first (A) to the second (B).');
+}
+function addSecPoint(p) {
+  state.secPts.push([Math.round(p.x), Math.round(p.y)]); drawSecPts();
+  if (state.secPts.length < 2) return;
+  const [a, b] = state.secPts, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  state.secDrawing = false; state.secPts = []; $('#btnSecLine').setAttribute('aria-pressed', 'false');
+  if (len < 200) { drawSecPts(); flash('A section line is at least 200 ft long: none kept.'); return; }
+  setSection('line', { line: [...a, ...b], off: 0 });
+  flash(`Section line drawn, ${fmt(len)} ft from A to B. Its drawing, CSV and JSON are under the section controls.`);
+}
+function setSection(m, o = {}) {   // a section's mode and settings, from the controls, a kept view or a story's step
+  state.secAz = m;
+  if (o.w !== undefined) state.secW = Math.max(200, Math.min(6000, Math.round(+o.w / 100) * 100 || 1000));
+  if (o.deg !== undefined) state.secDeg = Math.max(0, Math.min(180, Math.round(+o.deg) || 0));
+  if (o.off !== undefined) state.secOff = Math.max(-6000, Math.min(6000, Math.round(+o.off / 100) * 100 || 0));
+  if (o.line !== undefined) state.secLine = o.line ? o.line.map(v => Math.round(+v)) : null;
+  $('#secAz').value = m; $('#secW').value = state.secW; $('#secWOut').textContent = fmt(state.secW) + ' ft';
+  $('#secDeg').value = state.secDeg; $('#secOff').value = state.secOff; $('#secOffOut').textContent = offSaid();
+  if (o.apply === false) return;
+  updateClip();
+  if (o.fly !== false && secGeom()) faceSection();
+  writeHash();
+}
+function secView() {   // the section kept in a view; none when it is off, or a line not yet drawn
+  const m = state.secAz; if (m === '' || (m === 'line' && !state.secLine)) return undefined;
+  const v = { m: { 0: 'ns', 90: 'ew' }[m] || m, w: state.secW, o: state.secOff };
+  if (m === 'az') v.az = state.secDeg;
+  if (m === 'line') v.a = state.secLine.slice();
+  return v;
+}
+function applySecView(x) {   // a kept section, checked; anything else turns the section off
+  const ok = x && typeof x === 'object' && ['ns', 'ew', 'lat', 'az', 'line'].includes(x.m)
+    && (x.m !== 'line' || (Array.isArray(x.a) && x.a.length === 4 && x.a.every(v => isFinite(+v))));
+  if (state.secDrawing) toggleSecLine(false);
+  if (!ok) { setSection('', { apply: false }); return; }
+  setSection({ ns: '0', ew: '90' }[x.m] || x.m, { w: x.w ?? 1000, off: x.o ?? 0, deg: x.m === 'az' ? x.az : undefined, line: x.m === 'line' ? x.a : undefined, apply: false });
 }
 function dwOn() { return state.dwin.from !== null || state.dwin.to !== null; }
 function outsideWindow(s) {   // a formation surface lying wholly above or below the depth window
@@ -567,6 +655,7 @@ let downAt = null;
 renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
 renderer.domElement.addEventListener('pointerup', ev => {
   if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 4) return;
+  if (state.secDrawing) { const p = groundPoint(ev); if (p) addSecPoint(p); return; }
   if (state.drawing) { const p = groundPoint(ev); if (p) { state.area.push([Math.round(p.x), Math.round(p.y)]); drawArea(); } return; }
   const h = pick(ev);
   if (state.measure) { if (h) addMeasure(h); return; }
@@ -898,7 +987,7 @@ function inspector() {
   loadProduction(w); loadFootage(w);
   const bs = $('#btnSurvey'); if (bs) bs.onclick = e => { e.preventDefault(); state.surveyApi = w.api; showView('surveys'); };
   $('#btnClear').onclick = () => select(null);
-  $('#btnSecLat').onclick = () => { $('#secAz').value = 'lat'; state.secAz = 'lat'; updateClip(); faceSection(); };
+  $('#btnSecLat').onclick = () => setSection('lat');
 }
 const FIRST = { 1: 'about 30 days', 3: 'about 90 days', 6: 'about 180 days', 12: 'about 365 days' };
 function productionHtml(w) {
@@ -1119,7 +1208,7 @@ function viewState() {    // what a saved view, the address and a story's step k
     L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
     lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined,
     f: Object.keys(state.formOn).filter(k => state.formOn[k]), dw: dwOn() ? [state.dwin.from, state.dwin.to] : undefined,
-    tf: state.tlFrom || undefined };
+    tf: state.tlFrom || undefined, xs: secView() };
 }
 function writeHash() {
   history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(viewState()))));
@@ -2279,6 +2368,7 @@ function restore(s, ms = 0) {
   state.dwin = (Array.isArray(s.dw) && cleanWindow(s.dw[0], s.dw[1])) || { from: null, to: null };
   state.tlFrom = typeof s.tf === 'string' && /^\d{4}-\d{2}-01$/.test(s.tf) ? s.tf : null; $('#tlFrom').value = state.tlFrom ? state.tlFrom.slice(0, 7) : '';
   $('#dwFrom').value = state.dwin.from ?? ''; $('#dwTo').value = state.dwin.to ?? '';
+  applySecView(s.xs);
   if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
   else if (ms && camera === ortho) { useCamera('persp'); $('input[name=proj][value=persp]').checked = true; }
   rebuild();
@@ -2301,8 +2391,13 @@ function wire() {
   $('#dwFrom').onchange = $('#dwTo').onchange = () => setDepthWindow($('#dwFrom').value, $('#dwTo').value);
   $('#dwShallow').onclick = () => setDepthWindow(0, SHALLOW_FT, true);
   $('#dwAll').onclick = () => setDepthWindow(null, null);
-  $('#secAz').onchange = e => { state.secAz = e.target.value; updateClip(); if (state.secAz !== '') faceSection(); };
+  $('#secAz').onchange = e => { const m = e.target.value; if (state.secDrawing && m !== 'line') toggleSecLine(false); setSection(m); if (m === 'line' && !state.secLine) toggleSecLine(true); };
   $('#secW').oninput = e => { state.secW = +e.target.value; $('#secWOut').textContent = fmt(state.secW) + ' ft'; updateClip(); };
+  $('#secW').onchange = () => writeHash();
+  $('#secDeg').onchange = e => setSection('az', { deg: e.target.value });
+  $('#secOff').oninput = e => { state.secOff = +e.target.value; $('#secOffOut').textContent = offSaid(); updateClip(); };
+  $('#secOff').onchange = () => writeHash();
+  $('#btnSecLine').onclick = () => toggleSecLine();
   $('#colorBy').onchange = async e => { state.colorBy = e.target.value; if (state.colorBy === 'month_oil') await loadArea(); buildWells(); writeHash(); };
   $('#compareIn').onchange = e => { state.compareIn = e.target.value; buildWells(); };
   $('#useAlloc').onchange = e => { state.useAlloc = e.target.checked; buildWells(); };
@@ -2407,7 +2502,9 @@ async function boot() {
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },
     depthWindow: () => ({ ...state.dwin, planes: renderer.clippingPlanes.length, forms: groups.forms.children.length, ve: state.ve }),
-    corridors: () => groups.inventory.children.length };
+    corridors: () => groups.inventory.children.length, setSection,
+    section: () => ({ ...(secGeom() || {}), mode: state.secAz, off: state.secOff, w: state.secW, deg: state.secDeg, line: state.secLine, drawing: state.secDrawing,
+      planes: renderer.clippingPlanes.length, marks: groups.secline.children.length, svg: $('#secSvg').getAttribute('href'), csv: $('#secCsv').getAttribute('href') }) };
 }
 
 function frame(now) {

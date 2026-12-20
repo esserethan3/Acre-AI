@@ -60,3 +60,16 @@ plan), the vertical depth on file (150 ft at the landing), the perforations' mea
 path's largest distance from it, and the survey's own columns (5 ft). An administrator other than the uploader
 accepts it; the well is then class A in that workspace, with its perforations placed on the survey by measured depth
 and no part of its path estimated.
+
+## Cross-sections (`platform/subsurface/xsection.py`)
+
+A section runs from A to B on the ground. Each point of a path is taken to its distance along the line and its
+distance off it, positive to the right looking from A to B. Each segment between two points is clipped to the
+corridor (along from 0 to the line's length, off within half the corridor) by the Liang-Barsky method in those two
+coordinates, its elevation carried linearly along the segment, so a lateral crossing the corridor is drawn only
+where it lies inside it, and a vertical segment is kept whole or not at all. The drawn points keep their distance
+off the plane: the drawing labels each well with the farthest of them, so a projected position is never read as one
+on the line. The interpolated tops are sampled along the line every 50 ft or one three-hundredth of its length,
+whichever is longer, from the formation surfaces' grids (bilinear), left blank outside a grid or its picks' hull.
+The line's stretches in each tract of the survey drawing and in the property come from their polygons' intersection
+with it (shapely). A worked case on a small scene is held in the suite, the numbers checked by hand.

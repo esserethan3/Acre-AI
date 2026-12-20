@@ -48,6 +48,12 @@ a { color: var(--accent); }
 .panel .dwin > span, .panel .dwin output { flex-basis: 100%; }
 .panel .dwin label { display: flex; gap: 4px; align-items: center; margin: 0; }
 .panel .dwin input { width: 72px; }
+.panel .xsec { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 6px 0; }
+.panel .xsec > span, .panel .xsec > label, .panel .xsec > output { flex-basis: 100%; }
+.panel .xsec label { display: flex; gap: 4px; align-items: center; margin: 0; }
+.panel .xsec input[type=number] { width: 72px; }
+.panel .xsec a[aria-disabled] { color: var(--muted); pointer-events: none; }
+.panel .xsec[hidden], .panel .xsec [hidden] { display: none; }
 .panel label:has(input[type=range]) { flex-wrap: wrap; }
 .panel output { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 12px; }
 .row { display: flex; gap: 12px; }

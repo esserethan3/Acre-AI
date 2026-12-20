@@ -1620,6 +1620,64 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"stories ({type(exc).__name__}: {exc})")
 
 
+# ------------------------------------------------------------------------------------------- the well report --
+print("the well report")
+
+
+def _well_report() -> None:
+    """One well's report from the scene's record of it: its numbers, figures on their basis, the open questions."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, operators as OP, scene as SCN, screen as SCR, well_report as WR
+
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    w = API._well(sc, "42-317-43576")
+    tr = API._tracts(sc)
+    assert tr, "the tracts round the section"
+    f = WR.facts(sc, w, tract=SCR._surface_tracts([w], tr).get(w["api"]), operator=OP.of_bore(w["api"]),
+                 nearest_disposal_ft=SCR._nearest(w, SCR._disposal(API._injection(sc))))
+    i = f["identification"]
+    check(i["operator_no"] == "628658" and i["lease_ids"] == ["O-10-056703"] and i["field_nos"] == ["85280300"]
+          and (i["surface_tract"] or {}).get("section") == "73" and f["nearest_disposal_ft"] > 0,
+          "a well's report: its operator, lease and field by number, its surface tract and nearest disposal well")
+    md, ht = WR.markdown(f), WR.html(f)
+    check("323,674 bbl oil" in md and "not reserves" in md and "on file at the Commission but not held here" in md
+          and "Two records disagree on the true vertical depth" in md and "<script" not in ht,
+          "its production on its basis, the decline said to be modelled, the survey and a disagreement raised")
+    rrc = json.load(open(os.path.join(SCN.RECORDS, "martin", "dossiers", "sec70-blk-b", "rrc.json"), encoding="utf-8"))
+    names = {str(x.get(k)).strip().upper() for x in rrc["wells"] for k in ("operator", "lease") if x.get(k)}
+    scope = json.load(open(os.path.join(SCN.RECORDS, "martin", "dossiers", "sec70-blk-b", "scope.json"),
+                           encoding="utf-8"))
+    sv_name = str((scope.get("survey") or {}).get("survey") or "").strip().upper()
+    blob = (md + ht).upper()
+    check(names and len(sv_name) > 3 and not any(n in blob for n in names if len(n) > 3) and sv_name not in blob,
+          "no operator, lease or survey name reaches the well report")
+    d = API._well(sc, next(x["api"] for x in sc["wells"] if x["class"] == "D"))
+    md_d = WR.markdown(WR.facts(sc, d))
+    check("**Total depth:** not on file" in md_d and "**Operator (P-5):** none on file" in md_d,
+          "a permit's report says a missing figure is not on file, never nought")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    b = "/api/v1/subsurface/report/well"
+    r_h = cl.get(f"{b}?pid={pid}&api=42-317-43576")
+    r_m = cl.get(f"{b}?pid={pid}&api=4231743576&fmt=md")
+    check(r_h.status_code == 200 and "Well 42-317-43576" in r_h.text and r_m.status_code == 200
+          and r_m.headers["content-type"].startswith("text/markdown")
+          and cl.get(f"{b}?pid={pid}&api=42-317-43576&fmt=doc").status_code == 422
+          and cl.get(f"{b}?pid={pid}&api=42-317-99999").status_code == 404,
+          "the route: a page, Markdown, 422 for a format not offered, 404 for a well not in the scene")
+
+
+try:
+    _well_report()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the well report ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

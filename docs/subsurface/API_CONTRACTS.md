@@ -39,6 +39,11 @@ Each route, its parameters, then what it answers:
   and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST /stories/{id}` with `{title, steps}`
   and `POST /stories/{id}/remove` for analysts and administrators; 422 for a story stated wrongly; 404 from
   another workspace. A step keeps only the viewer's keys, each checked; formation tops by the crosswalk's names.
+- `GET /report/well?pid=&api=&fmt=html|md|json|pdf`: one well's report from the scene's record of it: its numbers
+  (API, P-5, the lease's Commission id, the field number, the surface tract), geometry and how the path was built,
+  dates, completion, production on its basis with any fit said to be modelled, the tops filed nearby and the
+  landing (inferred), the property round it, where its filings are, and the open questions; 404 for a well not
+  in the scene, 422 for a format not offered. No name.
 - `GET /uic?pid=`: the injection and disposal wells round the property from the Commission's UIC records:
   `wells[]` (UIC and API numbers, type, permit, dates, the permitted interval with the unit its top and bottom lie
   in, inferred; the permitted rate and pressure; what the H-10 reports carried in the store's window), `counts`,

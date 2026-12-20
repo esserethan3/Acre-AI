@@ -21,6 +21,7 @@ scene. Nothing here writes to the portal's database.
     POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
     GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
     GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
+    GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
@@ -73,7 +74,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
-from . import stories as ST, uic as UIC
+from . import stories as ST, uic as UIC, well_report as WR
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -355,6 +356,32 @@ def report(request: Request, pid: str, fmt: str = "html", radius_mi: float | Non
     if fmt == "pdf":
         return Response(_pdf(REP.html(sc)), media_type="application/pdf",
                         headers={"Content-Disposition": f'inline; filename="subsurface_{pid.replace(":", "_")}.pdf"'})
+    raise HTTPException(422, "fmt is html, md, json or pdf")
+
+
+@router.get("/report/well")
+def report_well(request: Request, pid: str, api: str, fmt: str = "html", radius_mi: float | None = None):
+    """One well's report from the scene's record of it: its numbers, geometry, dates, completion, production on its
+    basis, formations, the property round it, where its filings are, and the open questions. No name."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    w = _well(sc, api)
+    tr = _tracts(sc)
+    try:
+        op = OP.of_bore(w["api"])
+    except Exception:  # noqa: BLE001 -- a store not built here leaves the number empty, not guessed
+        op = None
+    f = WR.facts(sc, w, tract=SCR._surface_tracts([w], tr).get(w["api"]) if tr else None, operator=op,
+                 nearest_disposal_ft=SCR._nearest(w, SCR._disposal(_injection(sc))))
+    if fmt == "json":
+        return f
+    if fmt == "md":
+        return PlainTextResponse(WR.markdown(f), media_type="text/markdown; charset=utf-8")
+    if fmt == "html":
+        return HTMLResponse(WR.html(f))
+    if fmt == "pdf":
+        return Response(_pdf(WR.html(f)), media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="well_{w["api8"]}.pdf"'})
     raise HTTPException(422, "fmt is html, md, json or pdf")
 
 

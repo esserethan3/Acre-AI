@@ -718,7 +718,8 @@ function inspector() {
   if (w.survey) h += `<div class="note"><b>Survey ${w.survey.id}</b>: ${w.survey.stations} stations, accepted ${esc(new Date(w.survey.accepted_at * 1000).toISOString().slice(0, 10))} by a workspace administrator (user ${esc(w.survey.accepted_by)}), uploaded by user ${esc(w.survey.uploaded_by)}. ${esc(w.survey.source_note || '')}</div>`;
   else if (w.class !== 'A') h += `<div class="note"><a href="#" id="btnSurvey">Upload this well's directional survey</a> to have it reviewed and drawn as surveyed.</div>`;
   h += '<h4>Identification</h4>' + dl([['API', esc(w.api)], ['Well id', `<code>${esc(w.uid)}</code>`], ['Play', esc(w.play || '—')],
-    ['Operator (P-5)', opCell(w)], ['Lease', leaseCell(w)], ['Field number', fieldCell(w)], ['Surface tract', tractCell(w)]]);
+    ['Operator (P-5)', opCell(w)], ['Lease', leaseCell(w)], ['Field number', fieldCell(w)], ['Surface tract', tractCell(w)],
+    ['This well\'s report', ['html', 'md', 'pdf'].map(k => `<a href="${API}/report/well?pid=${encodeURIComponent(PID)}&api=${encodeURIComponent(w.api)}${RADIUS ? '&radius_mi=' + RADIUS : ''}&fmt=${k}" target="_blank" rel="noopener" data-wrep="${k}">${{ html: 'page', md: 'Markdown', pdf: 'PDF' }[k]}</a>`).join(' · ')]]);
   h += '<h4>Geometry</h4>' + dl([
     w.surface && ['Surface location', `${w.surface.lat.toFixed(6)}, ${w.surface.lon.toFixed(6)}`],
     w.bottom && ['Bottom-hole spot', `${w.bottom.lat.toFixed(6)}, ${w.bottom.lon.toFixed(6)}`],

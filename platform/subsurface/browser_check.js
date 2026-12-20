@@ -60,6 +60,10 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(insp.includes(sel) && /Approximate/.test(insp) && /estimated/.test(insp), `inspector for ${sel}: class B with its estimated parts`);
   check(/not shown \(data rules\)/.test(insp), 'operator and lease names are not shown');
   check(/Operator \(P-5\)/.test(insp) && /Surface tract/.test(insp) && /Section \d+, Block \w+/.test(insp), 'the inspector gives the operator, lease and field by number and the surface tract by number');
+  const wrh = await page.getAttribute('#inspector [data-wrep="html"]', 'href');
+  const wr = wrh ? await ctx.request.get(new URL(wrh, BASE).toString()) : null;
+  const wrt = wr ? await wr.text() : '';
+  check(!!wr && wr.status() === 200 && wrt.includes(`Well ${sel}`) && /Open questions/.test(wrt) && /the numbers stand for them/.test(wrt), `the inspector links ${sel}'s own report, with its open questions and no name`);
   check(/Production/.test(insp) && /(own production|the lease's production|Basis)/.test(insp), 'production is shown with its basis');
   check(/Documents/.test(insp) && /robots/.test(insp), 'documents link out, and say why the completion records are not read');
   await shot(page, 'sub-02-selected.png');

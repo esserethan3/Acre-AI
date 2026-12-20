@@ -140,6 +140,11 @@
   with smooth moves, and opened by a link for members alone; two more demonstration stories from the scene's
   records. One table, `subsurface_stories`. Suite 331 of 331; browser check 85 of 85.
 
+- One well's report (brief section 29, `well_report.py`, `GET /report/well`): its numbers, geometry, dates,
+  completion, production on its basis, formations, the property round it, where its filings are and the open
+  questions, as a page, Markdown, JSON or PDF, linked from the inspector. Suite 336 of 336; browser check
+  86 of 86.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

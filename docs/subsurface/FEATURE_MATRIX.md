@@ -74,6 +74,7 @@ it in a running portal with real records.
 | Economics | a well's fitted months, or a new well on the type curve: three cases, sensitivity | Verified end to end |
 | Economics | water supply: volume served, revenue, costs, break-evens, three demand cases | Verified end to end |
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |
+| Reports | one well's report: page, Markdown, JSON, PDF; linked from the inspector | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |

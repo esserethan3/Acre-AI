@@ -248,6 +248,14 @@
   Basin UWCD; Mesa UWCD begins 6.5 miles north. A layer, and a Water tab section with the layer's vintage; a drawing,
   not a survey, and never a place freed of rules. Suite 384 of 384; browser check 108 of 108.
 
+- The gate on b11a54c1 (16:05 to 16:27 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- The build report (FINAL_REPORT.md and its page) refreshed an eighth time: the area's completion water by landing
+  unit and operator number with its pads, the aquifer tops, the groundwater observations and the groundwater
+  districts; a new image of the Water tab's groundwater section; the counts brought to this commit, and section 11's
+  test counts, which had been left at an earlier run, corrected.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

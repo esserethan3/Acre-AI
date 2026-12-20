@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: thirty-five commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+1. Push: forty commits, this report's the last, sit on the local branch; the brief forbids pushing without the
 go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
@@ -34,7 +34,9 @@ million barrels of completion water, an estimate.
 none differs.
 - 91 / 65: wells round Section 70 with a protection letter / a surface shoe on file; 64 read against each other
 under Rule 13's 200 ft, filed figures and never a finding.
-- 372 / 101: suite and browser checks passing; the only red is inherited (below).
+- 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
+read in both 2016 and 2026: measurements at those wells, never the property's water.
+- 384 / 108: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -115,6 +117,17 @@ with its perforated part, each figure said by the path's class (brief section 12
 research figure and never an allocation; and colour by gas, with the highest- or lowest-performing wells kept alone
 by the colouring's percentile (brief section 14).
 
+Then the water (brief sections 18 and 19): the area's completion water by landing unit and by the operator number of
+record in the job's month, and pads read from surface locations (twelve round Section 70, of two to eight wells);
+aquifer tops in 3D from TWDB's BRACS picks at 29 wells, interpolated with their cross-validated error, the Dockum's
+base set beside the protection depths; the water wells TWDB's Groundwater Database holds round the property, each
+with its water levels over the years and its latest samples of six analytes, a less-than kept as a limit, with the
+change at the wells read in both years (at the 20 read in both 2016 and 2026 the water stood a median 3.4 ft deeper)
+and every reading as CSV; and the groundwater districts on TCEQ's layer, their boundaries drawn on the ground under
+the county and basin overviews (Section 70 lies wholly in Permian Basin UWCD; Mesa UWCD begins 6.5 miles north).
+Each says what it is not: never the property's water, a supply, a connection between wells, or a place freed of
+rules.
+
 ## 3. What was reused rather than rebuilt
 
 The integration's adapters (property ids, the dossier, appraisal outlines); `robotsrule.py` for every fetch; the
@@ -124,18 +137,19 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 
 ## 4. What is new
 
-`platform/subsurface/`: 35 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
+`platform/subsurface/`: 38 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
-report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, api and the rest); about 18,500
-lines with the viewer and its browser check. The viewer: `platform/portal/static/subsurface.{html,css,js}`. Vendored
-three.js. Data: `data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz`
-(419 KB). `data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Seven
-portal tables: `subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`, `subsurface_operator_watch`,
-`subsurface_notices`, `subsurface_screens` and `subsurface_stories`. Eighteen documents and this report in
-`docs/subsurface/`.
+report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
+api and the rest); about 19,900 lines with the viewer and its browser check. The viewer:
+`platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
+`data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
+`data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
+each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys`, `subsurface_articles`,
+`subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
+`subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Thirty-four local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to b75285e9): 325 files
-(257 of them the operator profiles data), about 22,300 lines added. Existing files touched: the portal's mount of
+Thirty-nine local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to bd35e4e2): 329 files
+(257 of them the operator profiles data), about 23,900 lines added. Existing files touched: the portal's mount of
 the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
@@ -158,6 +172,11 @@ county's median are drawn at it, each counted.
 
 Operators statewide: 23,592 numbers with months or bores; 8,257 current; 722,254 bores linked to a lease or gas
 well, 583,928 with a number of record now; 741,675 changes of the number of record on file.
+
+Groundwater round Section 70: TWDB's Groundwater Database (the nightly zip of 2026-12-12) holds 346 water wells
+within 15 miles, with 6,928 water-level readings at 240 of them and 269 samples at 180, cut into a 75 KB extract
+with the zip's hash; TWDB's BRACS release of 2026-10-28 gives picks at 29 wells within 15 miles; TCEQ's district
+layer (read 2026-11-06) puts the property in Permian Basin UWCD.
 
 ## 6. Directional survey coverage: none held, by rule, with a reviewed way in
 
@@ -201,16 +220,16 @@ the corridors (not held). A scheduler for the builds and notices, and pushing an
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 355 of 355; the browser check, 96 of 96 against a running portal with software WebGL;
-pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation; every
-later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal, tenancy,
-integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's export: no
-errors, warnings, notes or hints.
+Passed: the subsurface suite, 384 of 384; the browser check, 108 of 108 against a running portal with software
+WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
+every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
+tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
+export: no errors, warnings, notes or hints.
 
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on b75285e9 (14:44 to 15:08 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on b11a54c1 (16:05 to 16:27 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -233,8 +252,8 @@ formation surfaces; cut a section along its lateral; replay the timeline to 2015
 months a 1,000 ft within each landing unit; open the production tab; open the report and its PDF; open the property
 workspace from the property card for the county's land research. Then the newer tabs: Economics (a well's or the
 type curve's scenarios), the Formations tab's maps, Activity (generate drafts, check one, approve it as an
-administrator, check the notices), the Water tab's alerts, an operator's profile from the Production tab, the
-Inventory tab's corridors, and the County and Basin buttons.
+administrator, check the notices), the Water tab's alerts, groundwater wells and districts, an operator's profile
+from the Production tab, the Inventory tab's corridors, and the County and Basin buttons.
 
 ## 15. Expanding to more counties
 
@@ -267,12 +286,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 68 of 95 verified end to end, 16 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 72 of 99 verified end to end, 16 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (thirty-five commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
@@ -324,14 +343,19 @@ cross-validated error, the survey drawing's tracts above and the property's stre
 never a design. The same line in 3D: drawn on the ground between its two ends, the scene clipped to the 1,000 ft
 corridor and turned to face it. Gas to date, gas-well and casinghead together and a well's own, with only the top
 quarter kept: 8 of the 30 wells with a value, by the percentile in the whole scene; the 82 without a value hidden
-and said so on the legend. An injection well inspected by its UIC number: the permitted interval drawn below the
-ground and read against the interpolated tops, said to be a permit and not what was injected; a cancellation on file
-is said beside the permit's flag. The 56 tracts of the Commission's survey drawing round the property, by number;
-the one under the cursor read as Section 73, Block B, Abstract 349. Survey names are not kept. A person's own story,
-opened by its link and played to its second step: the selected well restored, the words shown as written, never as
-markup. Development corridors in the Strawn at a stated 880 ft: hypothetical room in plan, said not to be reserves
-or a drilling design, with the ten things the records cannot settle. The survey queue: a person's upload, checked
-against the records, waits for an administrator other than the uploader. The viewer at phone width.
+and said so on the legend. The Water tab's groundwater observations from TWDB's Groundwater Database: 85 water wells
+within 10 miles, the change in depth to water at the wells read in both years of each span (each well's first usable
+reading of the year), a hydrograph of the nearest wells with five or more usable readings, readings more than three
+years apart left unjoined, and the wells nearest first with their latest samples. Measured at those wells, never the
+property's water, a supply or a connection with any oil or gas well. An injection well inspected by its UIC number:
+the permitted interval drawn below the ground and read against the interpolated tops, said to be a permit and not
+what was injected; a cancellation on file is said beside the permit's flag. The 56 tracts of the Commission's survey
+drawing round the property, by number; the one under the cursor read as Section 73, Block B, Abstract 349. Survey
+names are not kept. A person's own story, opened by its link and played to its second step: the selected well
+restored, the words shown as written, never as markup. Development corridors in the Strawn at a stated 880 ft:
+hypothetical room in plan, said not to be reserves or a drilling design, with the ten things the records cannot
+settle. The survey queue: a person's upload, checked against the records, waits for an administrator other than the
+uploader. The viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

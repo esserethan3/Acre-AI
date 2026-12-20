@@ -4,6 +4,10 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+407 of 407 checks passed. The 2 added: the property report carries the supply leads by number, the property's own
+among them, and where the completion water comes from, filed, estimated and round the property, each said for what
+it is; and a place in a county that files no table (Austin) gets no share, split, well count or zero made up, the
+outfall table there capped at the nearest ten with the rest in the JSON. Before it,
 405 of 405 checks passed. The 5 added with where the completion water comes from: a made-up fixture showing each
 table weighed by its job's water, a job without a table counted apart and a short table's remainder shown as not
 stated; round Section 70 the county's years with the shares adding to 100% where a table is filed; the planned split

@@ -316,6 +316,12 @@
 - The build report refreshed an eleventh time: the supply leads near planned activity and where the completion
   water comes from, with two figures; the counts brought to dd475ce5 (suite 405, browser check 115).
 
+- The property report (Markdown, HTML and its PDF) carries the supply leads near planned activity, the five with the
+  most planned demand near them and the property's own, and where the completion water comes from in plain
+  sentences: the filed mix, the planned split said as an estimate, and the sources round the property. Where a
+  county files no table, or nothing is held nearby, the section says so and makes nothing up: no share, split, well
+  count or zero; near a city the outfall table stops at the nearest ten. Suite 407 of 407.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

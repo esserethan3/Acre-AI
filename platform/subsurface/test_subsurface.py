@@ -2536,6 +2536,23 @@ def _sources() -> None:
           and cv.text.startswith(",".join(SRC.CSV_COLS))
           and cl.get(f"/api/v1/subsurface/sources?pid={pid}&fmt=xml").status_code == 422,
           "the route gives the same, the filed mix as CSV; another format refused")
+    # A place in a county that files no table: nothing is said that is not held.
+    ed = SRC.for_scene({"property": {"pid": "test:travis", "county": "Travis"}, "built": "t",
+                        "frame": {"lat0": 30.2672, "lon0": -97.7431}})
+    check(ed["filed"]["county_by_year"] == [] and ed["filed"]["first_table_year"] is None
+          and ed["planned"]["rows"] == [] and ed["planned"].get("why")
+          and ed["round"]["supply_wells"] is None and ed["round"]["produced_water"] is None
+          and SRC.csv_text(ed).strip() == ",".join(SRC.CSV_COLS),
+          "where a county files no table and nothing is held nearby, no share, split, well count or zero is made up")
+    md = REP.markdown(sc)
+    hm = REP.html(sc)
+    check("## Supply leads near planned activity" in md and "Section 70, Block B, Abstract 346" in md
+          and "What every lead still needs" in md and "## Where the completion water comes from" in md
+          and "never taken as fresh water" in md and "Estimated, not a forecast" in md
+          and "None of these is a supply" in md and "Where the completion water comes from" in hm
+          and "Supply leads near planned activity" in hm,
+          "the report carries the supply leads by number, the property's own among them, and where the completion "
+          "water comes from: filed, estimated and the sources round the property, each said for what it is")
 
 
 try:

@@ -213,7 +213,7 @@ def round_scene(sc: dict) -> dict:
     OS, TX, OF, DM, PW, UL = _etl()
     out: dict = {}
     n = OS.nearby(lat, lon)
-    out["supply_wells"] = None if not n else {
+    out["supply_wells"] = None if not (n and n.get("n")) else {
         "within_mi": _mi(n["searched_m"]), "reports": n["n"],
         "rig_supply": (n.get("by_use") or {}).get("rig", 0), "fracking_supply": (n.get("by_use") or {}).get("frac", 0),
         "within_1mi": n.get("within_1mi"), "within_2mi": n.get("within_2mi"),
@@ -228,7 +228,7 @@ def round_scene(sc: dict) -> dict:
     t = TX.nearby(lat, lon)
     tm = TX.meta() or {}
     after = (tm.get("after_window") or {}).get("by_month") or []
-    out["produced_water"] = None if not t else {
+    out["produced_water"] = None if not (t and t.get("n")) else {
         "within_mi": 5.0, "wells": t["n"], "reported": t["reported"], "with_volume": t["injected"],
         "bbl": round(t["bbl"]), "window": tm.get("window"),
         "months_since": [{"month": a.get("month"), "bbl": round(v), "wells_in_pct": round(100 * a["share"])}

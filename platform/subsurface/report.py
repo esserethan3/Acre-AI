@@ -330,6 +330,116 @@ def pipeline_lines(sc: dict) -> list[str]:
     return out
 
 
+def supply_lines(sc: dict, top: int = 5) -> list[str]:
+    """The supply leads near planned activity round the property in plain sentences (supply.py): the tracts of the
+    survey drawing by number with the most planned demand near them, the property's own, and what every lead still
+    needs. Research leads, never a supply, a seller or a price; nothing is scored."""
+    from . import supply as SUP
+    from .api import _tracts  # api imports this module, so its tracts are read here, not at import
+
+    try:
+        d = SUP.candidates(sc, _tracts(sc))
+    except Exception:  # noqa: BLE001
+        return ["The tracts round the property could not be read here."]
+    if not d.get("held"):
+        return [d.get("why") or "No tract outlines are held round this property."]
+    s = d["summary"]
+
+    def lead(t: dict) -> str:
+        pl = t["planned"]
+        dm = (pl["demand_bbl"] or {}).get("median")
+        where = ("the property" if t["is_property"] else "touching the property" if not t["from_property_mi"]
+                 else f"{t['from_property_mi']:.2f} mi {t['bearing']} of the property")
+        pipe = f"{t['pipeline_ft']:,} ft" if t["pipeline_ft"] is not None else "not within the read"
+        return (f"Section {t['section']}, Block {t['block']}, Abstract {t['abstract']} ({t['acres']:,.0f} ac, "
+                f"{where}): {pl['permits']:,} permits within {d['planned_mi']:g} mi"
+                + (f", {dm:,} bbl at the median" if dm else "")
+                + f"; {t['groundwater']['wells']:,} TWDB wells within {d['evidence_mi']:g} mi; the nearest pipeline "
+                f"in service {pipe}.")
+
+    ts = d["tracts"]
+    out = [f"{s['tracts']:,} tracts of the Commission's survey drawing round the property, by number: "
+           f"{s['with_planned']:,} have horizontal permits with no completion on file within {d['planned_mi']:g} mi "
+           f"of their centres, issued since {d['since']}. The {min(top, len(ts))} with the most planned demand near "
+           "them, then the property's own:"]
+    out += [lead(t) for t in ts[:top]]
+    out += [lead(t) for t in ts[top:] if t["is_property"]]
+    out.append("What every lead still needs: " + " ".join(d["questions"]))
+    out.append(f"To verify: {'; '.join(d['verification'])}. {d['is_not']}.")
+    return out
+
+
+def sources_lines(sc: dict) -> list[str]:
+    """Where completion water comes from round the property in plain sentences (sources.py): what FracFocus 4.0
+    tables file, the planned demand set out in that mix as an estimate, and the sources round the property, each
+    kind apart and by number only."""
+    from . import sources as SRC
+
+    try:
+        d = SRC.for_scene(sc)
+    except Exception:  # noqa: BLE001
+        return ["The disclosures' water-source tables could not be read here."]
+    f, p, rd = d["filed"], d["planned"], d["round"]
+
+    def mix(m: dict) -> str:
+        return ", ".join(f"{s['category']} {s['pct']:.1f}%" for s in m["shares"]) or "no table filed"
+
+    out = []
+    yr = next((r for r in f["county_by_year"] if r["year"] == f["newest_full_year"]), None)
+    na = f["near_all"]
+    if yr:
+        out.append(f"FracFocus 4.0 water-source tables, each weighed by its job's base water: of {f['county']} "
+                   f"County's {yr['jobs']:,} jobs with base water ending in {yr['year']}, {yr['with_table']:,} filed "
+                   f"a table ({mix(yr)}); within {f['near_mi']:g} mi of the property since "
+                   f"{f['first_table_year']}, {na['with_table']:,} of {na['jobs']:,} did ({mix(na)}). A job with no "
+                   "table is unknown, never taken as fresh water; the table has no category for recycled water.")
+    else:
+        out.append(f"No FracFocus 4.0 water-source table is held for {f['county'] or 'this'} County's jobs: where "
+                   "this place's completion water came from is not on file, and none is taken as fresh water.")
+    if p.get("rows"):
+        dm = p["demand_bbl"]
+        split = "; ".join(f"{r['category']} {r['median']:,} bbl" for r in p["rows"])
+        out.append(f"Estimated, not a forecast: the {p['permits']:,} horizontal permits with no completion on file "
+                   f"within {f['near_mi']:g} mi would take {dm['median']:,} bbl at the median ({dm['low']:,} to "
+                   f"{dm['high']:,}); in {p['year']}'s filed mix, {split}; under 1,000 mg/L TDS as the tables class "
+                   f"it, {p['fresh_bbl']['median']:,} bbl. {p['unknown_jobs_pct']:.1f}% of {p['year']}'s jobs filed "
+                   "no table, and the split stands for jobs like those that file one.")
+    sw = rd.get("supply_wells")
+    if sw:
+        out.append(f"{sw['reports']:,} TWDB drillers' reports filed for oilfield water within {sw['within_mi']:g} mi "
+                   f"(rig supply {sw['rig_supply']:,}, fracking supply {sw['fracking_supply']:,}), the nearest "
+                   f"{sw['nearest_mi']:.2f} mi away: a report says someone drilled for that use, not a well producing "
+                   "today.")
+    pw = rd.get("produced_water")
+    if pw:
+        win = pw.get("window") or ["", ""]
+        out.append(f"{pw['wells']:,} disposal wells within {pw['within_mi']:g} mi report daily injection through "
+                   f"TexNet: {pw['bbl']:,} bbl from {win[0]} to {win[1]}, as the operators reported it; produced "
+                   "water disposed of nearby, not water on offer.")
+    rw = rd.get("reclaimed_water") or {}
+    ofs = rw.get("outfalls") or []
+    if ofs:
+        o = ofs[0]
+        flow = (f", reported a mean {o['mean_mgd']:.3f} MGD in fiscal {o['fiscal_year']} (about "
+                f"{o['mean_bbl_per_day']:,} bbl a day)" if o["mean_mgd"] is not None
+                else ", with no reported flow held")
+        out.append(f"{len(ofs):,} TCEQ-mapped permitted wastewater outfalls within {rw['within_mi']:g} mi; the "
+                   f"nearest, permit {o['permit']}, {o['distance_mi']:.1f} mi {o['bearing']}{flow}: a discharge, not a "
+                   "supply; no register of Chapter 210 reuse authorisations is held.")
+    else:
+        out.append(f"No TCEQ-mapped permitted wastewater outfall within {rw.get('within_mi', SRC.OUTFALL_MI):g} mi.")
+    ap = rd.get("discharge_applications") or {}
+    apps = ap.get("applications") or []
+    out.append(f"Pending applications to discharge treated produced water within {ap.get('within_mi', 50):g} mi: "
+               + ("; ".join(f"{a['authorization']}, {a['distance_mi']:.1f} mi away" for a in apps) or "none")
+               + ". An application is not a permit.")
+    uc = rd.get("published_charge")
+    if uc:
+        out.append(f"{uc['charges']}: University Lands' charges for its own land, not a market price.")
+    out.append("None of these is a supply, a price paid, a contract or water available to anyone.")
+    return out
+
+
 def markdown(sc: dict) -> str:
     f = facts(sc)
     L = [
@@ -377,6 +487,8 @@ def markdown(sc: dict) -> str:
         )
     L += ["", "## Water round the property", ""] + [f"- {q}" for q in water_lines(sc)]
     L += ["", "## Pipelines round the property", ""] + [f"- {q}" for q in pipeline_lines(sc)]
+    L += ["", "## Supply leads near planned activity", ""] + [f"- {q}" for q in supply_lines(sc)]
+    L += ["", "## Where the completion water comes from", ""] + [f"- {q}" for q in sources_lines(sc)]
     L += ["", "## Open questions", ""] + [f"- {q}" for q in f["questions"]]
     L += ["", "## Limitations", ""] + [f"- {q}" for q in f["limitations"] or []]
     L += [
@@ -591,6 +703,8 @@ def html(sc: dict) -> str:
     qs = "".join(f"<li>{e(q)}</li>" for q in f["questions"])
     wat = "".join(f"<li>{e(q)}</li>" for q in water_lines(sc))
     pip = "".join(f"<li>{e(q)}</li>" for q in pipeline_lines(sc))
+    sup = "".join(f"<li>{e(q)}</li>" for q in supply_lines(sc))
+    src = "".join(f"<li>{e(q)}</li>" for q in sources_lines(sc))
     lim = "".join(f"<li>{e(q)}</li>" for q in f["limitations"] or [])
     c = f["counts"]
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
@@ -623,6 +737,8 @@ constructed path in plan: a research figure, not a production allocation.</p>
 <h2>The formations</h2><ul>{forms}</ul>
 <h2>Water round the property</h2><ul>{wat}</ul>
 <h2>Pipelines round the property</h2><ul>{pip}</ul>
+<h2>Supply leads near planned activity</h2><ul>{sup}</ul>
+<h2>Where the completion water comes from</h2><ul>{src}</ul>
 <h2>Open questions</h2><ul>{qs}</ul>
 <h2>Limitations</h2><ul>{lim}</ul>
 <p class=note>Research and screening only: not a title opinion, an engineering design, a reserves estimate or

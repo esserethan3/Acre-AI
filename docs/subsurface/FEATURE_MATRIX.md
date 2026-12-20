@@ -106,6 +106,7 @@ it in a running portal with real records.
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | the water round the property in the report: district, TWDB wells, aquifer tops, protection | Tested |
 | Reports | the pipelines round the property in the report: commodities, the nearest, the crossings | Tested |
+| Reports | supply leads and where the completion water comes from, in the report and its PDF | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |
 | Reports | LAS | Blocked by missing data (no log curves are held) |

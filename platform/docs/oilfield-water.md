@@ -6592,9 +6592,23 @@ record cites by hash is on `main`.
   Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's terms, which
   passed in 144 seconds. Its smoke job, tests run 3816 (id 50572998211), passed every step from 02:57 to 03:03 UTC,
   in 6.2 minutes, on its first attempt: its checkout took 61 seconds. #346 merged with a merge commit, `dbc0fd9d`,
-  at 03:04 UTC. The push that merged it started the full job on main, run 3817 (id 50573625032), which had not
-  ended when this was written: its figures are owed to the next record. The merge commit went to the working branch
-  with the commit after it, under that commit's `checks.sh`.
+  at 03:04 UTC. The push that merged it ran the full job, run 3817 (id 50573625032), from 03:04 to 03:19 UTC: every
+  suite and the type check passed, in 15.4 minutes, against run 3815's 15.2. The ETL suite took 7.2 minutes against
+  7.3, the app smoke 16 seconds against 11, the presentation suite 43 against 44, the portal suite 99 against 99,
+  the tenancy suite 33 against 33 and the type check 76 against 70; the checkout took 59 seconds against 55. The
+  job ended 14.6 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-20, #347:* the Edwards Aquifer Authority's rules are passed over where no Edwards is mapped under the
+  parcel, `805d77cd`. Its first gate, on `04d38916`, stopped in the ETL suite after 9,333 checks: four older checks
+  stand in for the rules lookup with a function of one argument, and the water read had come to pass it two. The
+  read now hands the lookup the stamp as read, one argument, and the commit was made again. `checks.sh` then passed
+  in full in 18.4 minutes (03:15 to 03:33 UTC), its ETL suite at 9,618 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3818 (id 50576287405), passed every step from 03:34 to 03:40 UTC, in 6.3 minutes, on its first attempt:
+  its checkout took 65 seconds. #347 merged with a merge commit, `b5e7f757`, at 03:40 UTC. The push that merged it
+  started the full job on main, run 3819 (id 50576857696), which had not ended when this was written: its figures
+  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22071,3 +22085,22 @@ the aquifer the site's overview carries.
 **What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the district
 picked with the Trinity, the Edwards-Trinity, the Edwards, nothing and no record mapped; the water read's facts and
 its things to confirm; and the presentation's and the letters' picks.
+
+## The timeline names the district that would permit a well (2026-12-20)
+
+**What was wrong.** The entitlement timeline's permit step named a two-district stamp as one board: "Operating
+permit from Edwards Aquifer Authority / Medina County GCD", from the "Edwards Aquifer Authority / Medina County GCD
+board". And the district water-quality clause, which gives a district's own county-wide sampling where no sample is
+positioned near the parcel, matched the stamp by its first word alone: of a parcel in the Authority's part of
+Atascosa County, stamped "Edwards Aquifer Authority / Evergreen UWCD", it said nothing, where Evergreen UWCD's county
+sampling runs to 512 characters.
+
+**The change.** The step names the district that would permit the well. Where no Edwards is mapped under the parcel
+it passes over the Authority, as the water read does (`timeline.permitting`): "Operating permit from Medina County
+GCD". With the Edwards mapped it names both, "Operating permit from Edwards Aquifer Authority or Medina County GCD,
+by the aquifer the well draws from", before "Edwards Aquifer Authority's or Medina County GCD's board". One district
+reads as before. The water-quality clause reads each district of the stamp.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the step for
+the Trinity, for the Edwards and the Trinity, and for one district; the timeline passing over the Authority on the
+same aquifers as the water read, seven of them tried; and the clause from a two-district stamp.

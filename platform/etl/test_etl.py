@@ -57347,6 +57347,41 @@ check('readiness.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aqu
       "the presentation's thresholds and the letters' district questions pick the district as the water read does")
 del _rdea20, _stea20, _pkea20, _wea20, _prea20, _vfea20
 
+# -------------------- the timeline names the district that would permit a well (2026-12-20)
+# The entitlement timeline's permit step named a two-district stamp as one board, "Operating permit from Edwards
+# Aquifer Authority / Medina County GCD", and the district water-quality clause matched the stamp's first word alone,
+# so a parcel in the Authority's part of Atascosa County lost Evergreen UWCD's county sampling. The step names the
+# district that would permit the well, passing over the Authority where no Edwards is mapped as the water read does,
+# or both, by the aquifer the well draws from; the clause reads each district of the stamp.
+print("\nthe timeline names the district that would permit a well")
+import timeline as _tltl20                                           # noqa: E402
+import districtquality as _dqtl20                                    # noqa: E402
+import readiness as _rdtl20                                          # noqa: E402
+_sttl20 = "Edwards Aquifer Authority / Medina County GCD"
+_gptl20 = lambda rec: next((s for s in _tltl20.steps_for(rec, {"water_afy": 500}) if s["key"] == "gcd_permit"),  # noqa
+                           {})
+_t1tl20 = _gptl20({"parcel.gcd": _sttl20, "parcel.major_aquifer": "Trinity"})
+_t2tl20 = _gptl20({"parcel.gcd": _sttl20, "parcel.major_aquifer": "Edwards / Trinity"})
+_t3tl20 = _gptl20({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity"})
+check(_t1tl20.get("label") == "Operating permit from Medina County GCD"
+      and _t1tl20.get("authority") == "Medina County GCD board — application, notice, hearing"
+      and _t2tl20.get("label") == ("Operating permit from Edwards Aquifer Authority or Medina County GCD, by the "
+                                   "aquifer the well draws from")
+      and _t2tl20.get("authority") == ("Edwards Aquifer Authority's or Medina County GCD's board — application, "
+                                       "notice, hearing")
+      and _t3tl20.get("label") == "Operating permit from Medina County GCD",
+      "the timeline's permit step names the district that would permit the well, or both by the aquifer it draws from, "
+      "and one district as before")
+check(all((len(_tltl20.permitting(_sttl20, {"parcel.major_aquifer": a})) == 1)
+          == _rdtl20.edwards_absent({"parcel.major_aquifer": a})
+          for a in ("Trinity", "Edwards / Trinity", "Edwards-Trinity (Plateau)", "Carrizo-Wilcox", "NONE",
+                    "Edwards (Balcones Fault Zone)", "Edwards Bfz / Trinity")),
+      "the timeline passes over the Authority on the same aquifers the water read does")
+check(_dqtl20.county_clause("Edwards Aquifer Authority / Evergreen UWCD", "Atascosa")
+      == _dqtl20.county_clause("Evergreen UWCD", "Atascosa") != "",
+      "the district water-quality clause reaches Evergreen UWCD's county sampling from a two-district stamp")
+del _tltl20, _dqtl20, _rdtl20, _sttl20, _gptl20, _t1tl20, _t2tl20, _t3tl20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

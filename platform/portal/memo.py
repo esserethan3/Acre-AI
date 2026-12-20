@@ -301,7 +301,10 @@ def next_actions(site: dict) -> list[str]:
                     f"{load:,.10g} MW, target energisation year, "
                     + (f"the nearest {kv:,.10g} kV line" if kv else "the nearest transmission line"))
     if o.get("gcd") and str(o["gcd"]).upper() not in ("NONE", "NULL"):       # the pass writes "NONE" where there is no district
-        acts.append(f"Ask {o['gcd']} about permitted production"
+        # a two-district stamp: the district that would permit the well, or each by its aquifer (2026-12-20)
+        gs = [x.strip() for x in _rd.stamp_read(o["gcd"], {"parcel.major_aquifer": o.get("aquifer")}).split(" / ")]
+        acts.append(f"Ask {_rd.names_said(gs, 'or')}" + ("" if len(gs) == 1 else ", whichever permits the well,")
+                    + " about permitted production"
                     + (f" for {_rd._afy(need)} acre-feet a year" if need > 0 else "")
                     + " and the spacing and export rules that apply")
     else:

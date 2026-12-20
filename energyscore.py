@@ -246,7 +246,10 @@ def score_water(rec: dict) -> SubScore:
         pens.append("aquifer not named here — supply unknown, not absent")
     if gcd and gcd != "NONE":
         s -= 5.0
-        pens.append(f"{gcd} regulates production — permit required")
+        # a two-district stamp, "A / B", is two regulators (2026-12-20)
+        gs = [x.strip() for x in str(gcd).split(" / ") if x.strip()] or [str(gcd)]
+        pens.append((gs[0] + " regulates" if len(gs) == 1 else ", ".join(gs[:-1]) + f" and {gs[-1]} regulate")
+                    + " production — permit required")
     elif gcd == "NONE":
         s += 10.0
         drivers.append("outside every groundwater district — pumping unregulated")

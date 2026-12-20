@@ -413,6 +413,11 @@ def _the_list(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def names_said(items: list[str], conj: str = "and") -> str:
+    """Names as a sentence lists them, "A and B" or, of the districts one of which would permit a well, "A or B"."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {conj} " + items[-1] if items else ""
+
+
 def aquifers_under_line(name: str, listed, rec: dict) -> str | None:
     """The fact of which aquifers a district's rules list TWDB's maps place under the parcel, or None where the record
     maps none."""
